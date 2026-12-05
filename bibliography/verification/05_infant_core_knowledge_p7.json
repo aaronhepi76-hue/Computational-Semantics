@@ -1,0 +1,112 @@
+[
+ {
+  "key": "xu2000large",
+  "entry_type": "article",
+  "authors": [
+   "Xu, Fei",
+   "Spelke, Elizabeth S."
+  ],
+  "year": 2000,
+  "title": "Large number discrimination in 6-month-old infants",
+  "venue": "Cognition",
+  "volume": "74",
+  "issue": "1",
+  "pages": "B1-B11",
+  "publisher": "Elsevier",
+  "doi": "10.1016/s0010-0277(99)00066-9",
+  "url": "https://doi.org/10.1016/s0010-0277(99)00066-9",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.crossref.org/works/10.1016/s0010-0277(99)00066-9",
+  "note": "Crossref (2 authors), PubMed PMID 10594312 and OpenAlex W2073036035 match authors, year, title, venue, volume, issue and pages. Abstract: 6-month-olds discriminate large sets by numerosity with extraneous variables controlled when the ratio is large (8 vs 16 but not 8 vs 12). Findings 18 and C3 and the landmark row match."
+ },
+ {
+  "key": "xu2002role",
+  "entry_type": "article",
+  "authors": [
+   "Xu, Fei"
+  ],
+  "year": 2002,
+  "title": "The role of language in acquiring object kind concepts in infancy",
+  "venue": "Cognition",
+  "volume": "85",
+  "issue": "3",
+  "pages": "223-250",
+  "publisher": "Elsevier",
+  "doi": "10.1016/s0010-0277(02)00109-9",
+  "url": "https://doi.org/10.1016/s0010-0277(02)00109-9",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12169410/",
+  "note": "Crossref and PubMed (PMID 12169410) match single author, year, title, venue, volume, issue and pages. PubMed abstract: four experiments with 9-month-olds; two distinct labels facilitated object individuation, but one label for both objects, two tones, two sounds or two emotional expressions did not; words may serve as 'essence placeholders'. Finding 12, D4 and the landmark row match."
+ },
+ {
+  "key": "xu2004emergence",
+  "entry_type": "article",
+  "authors": [
+   "Xu, Fei",
+   "Carey, Susan",
+   "Quint, Nina"
+  ],
+  "year": 2004,
+  "title": "The emergence of kind-based object individuation in infancy",
+  "venue": "Cognitive Psychology",
+  "volume": "49",
+  "issue": "2",
+  "pages": "155-190",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.cogpsych.2004.01.001",
+  "url": "https://doi.org/10.1016/j.cogpsych.2004.01.001",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "partially",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/15304370/",
+  "note": "Crossref and PubMed (PMID 15304370) match authors, year, title, venue, volume, issue and pages. The study tested only 12-month-olds: they failed to individuate by colour, size or a colour-size-pattern combination and by within-basic-level-kind shape differences, and succeeded only with cross-kind shape differences; the authors say representational systems 'begin to distinguish kinds and properties' by the end of the first year. Finding 11 said 12-month-olds 'succeed' after 'property or kind contrasts', implying property-based success; rewritten to add the qualification and marked [corrected by verifier]."
+ },
+ {
+  "key": "xu2005number",
+  "entry_type": "article",
+  "authors": [
+   "Xu, Fei",
+   "Spelke, Elizabeth S.",
+   "Goddard, Sydney"
+  ],
+  "year": 2005,
+  "title": "Number sense in human infants",
+  "venue": "Developmental Science",
+  "volume": "8",
+  "issue": "1",
+  "pages": "88-101",
+  "publisher": "Wiley",
+  "doi": "10.1111/j.1467-7687.2005.00395.x",
+  "url": "https://doi.org/10.1111/j.1467-7687.2005.00395.x",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.openalex.org/works/doi:10.1111/j.1467-7687.2005.00395.x",
+  "note": "Crossref matches authors, title, venue, volume, issue and pages; issue dated January 2005, published online 23 December 2004 (OpenAlex lists 2004). Abstract: 6-month-olds discriminated 16 vs 32 but not 16 vs 24 discs (ratio signature); with contour-length controls they discriminated large numbers, but showed no evidence of discriminating small numbers with total-filled-area controls. Findings 18, 22 and C3 match. Sources line annotated '(online 2004)'."
+ },
+ {
+  "key": "xu2007sortal",
+  "entry_type": "article",
+  "authors": [
+   "Xu, Fei"
+  ],
+  "year": 2007,
+  "title": "Sortal concepts, object individuation, and language",
+  "venue": "Trends in Cognitive Sciences",
+  "volume": "11",
+  "issue": "9",
+  "pages": "400-406",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.tics.2007.08.002",
+  "url": "https://doi.org/10.1016/j.tics.2007.08.002",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/17698404/",
+  "note": "Crossref and PubMed (PMID 17698404, Review) match single author, year, title, venue, volume, issue and pages. Abstract reviews how the notion of a sortal shaped work on object individuation and on the relationship between language and acquisition of kind concepts; it supports its use as a review citation alongside Xu 2002 in finding 12 and D4. Full text not read, so whether the review itself uses the phrase 'essence placeholders' was not confirmed (the phrase is in the Xu 2002 abstract). No keys outside the reported list were found in the notes text (155 keys in text = 155 reported)."
+ }
+]

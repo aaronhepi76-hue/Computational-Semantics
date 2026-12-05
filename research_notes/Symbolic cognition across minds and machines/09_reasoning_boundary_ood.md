@@ -3,7 +3,7 @@ id: "09"
 slug: reasoning_boundary_ood
 title: "The architectural boundary of genuine reasoning: variable binding, systematicity, and out-of-distribution compositional failures"
 cluster: C
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, alphaXiv, Crossref, OpenAlex, arXiv API, OpenReview API, Open Library, publisher pages]
@@ -428,8 +428,8 @@ effects.
 40. Chain-of-thought as distribution-bound: in a fully controlled environment (models
     trained from scratch), chain-of-thought performance degraded systematically with shifts
     in task, length and format away from training, described by the authors as "a brittle
-    mirage" outside the training distribution (Findings of the ACL: ACL 2026). Prompted chain-of-thought improved Blocksworld planning only when examples were
-    highly specific to the problem class, and gains vanished as stack size exceeded that
+    mirage" outside the training distribution (Findings of the ACL: ACL 2026). Prompted
+    chain-of-thought improved Blocksworld planning only when examples were highly specific to the problem class, and gains vanished as stack size exceeded that
     in the examples. [Marr:A] [Evidence:computational] [@zhao2025chain; @stechly2024chain]
 
 41. Traces are not the algorithm: chain-of-thought explanations can omit the feature that
@@ -619,9 +619,8 @@ distribution-bound one.
     authors call the conjecture informal and phenomenological rather than mechanistic; they
     report that it captures most known instances of length generalisation, is consistent
     with the failures they observed on standard addition, parity and copying with repeated
-    tokens, and guided
-    reformulations (index hints, reversed output order, scratchpads) that improved parity
-    and addition [corrected by verifier]. Huang et al. later proved, for an
+    tokens, and guided reformulations (index hints, reversed output order, scratchpads)
+    that improved parity and addition [corrected by verifier]. Huang et al. later proved, for an
     idealised inference scheme with learnable absolute positional encodings, which
     functions are identifiable in the limit from long inputs, and validated the theory as a
     predictor of success and failure. [Marr:A] [Evidence:formal; Evidence:computational]
@@ -1167,19 +1166,19 @@ inductive biases [@lake2019human; @lampinen2024language]. The answer determines 
 - [@thrush2022winoground] Thrush, T., Jiang, R., Bartolo, M., Singh, A., Williams, A., Kiela, D., & Ross, C. (2022). Winoground: Probing vision and language models for visio-linguistic compositionality. Proceedings of CVPR 2022, 5228–5238. doi:10.1109/cvpr52688.2022.00517. verified
 - [@turpin2023language] Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. Advances in Neural Information Processing Systems 36, 74952–74965. doi:10.52202/075280-3275. verified
 - [@vafa2024evaluating] Vafa, K., Chen, J. Y., Rambachan, A., Kleinberg, J., & Mullainathan, S. (2024). Evaluating the world model implicit in a generative model. Advances in Neural Information Processing Systems 37, 26941–26975. doi:10.52202/079017-0846. verified
-- [@valmeekam2023planbench] Valmeekam, K., Marquez, M., Olmo, A., Sreedharan, S., & Kambhampati, S. (2023). PlanBench: An extensible benchmark for evaluating large language models on planning and reasoning about change. Advances in Neural Information Processing Systems 36, 38975–38987. doi:10.52202/075280-1693. unverified
-- [@valmeekam2023planning] Valmeekam, K., Marquez, M., Sreedharan, S., & Kambhampati, S. (2023). On the planning abilities of large language models: A critical investigation. Advances in Neural Information Processing Systems 36, 75993–76005. doi:10.52202/075280-3320. unverified
-- [@valmeekam2024llms] Valmeekam, K., Stechly, K., & Kambhampati, S. (2024). LLMs still can't plan; can LRMs? A preliminary evaluation of OpenAI's o1 on PlanBench. arXiv:2409.13373. preprint. unverified
-- [@valmeekam2025beyond] Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S. (2025). Beyond semantics: The unreasonable effectiveness of reasonless intermediate tokens. Transactions on Machine Learning Research (per arXiv record). arXiv:2505.13775. unverified
-- [@wang2024grokked] Wang, B., Yue, X., Su, Y., & Sun, H. (2024). Grokked transformers are implicit reasoners: A mechanistic journey to the edge of generalization. Advances in Neural Information Processing Systems 37 (NeurIPS 2024). arXiv:2405.15071. unverified
-- [@wang2025reversal] Wang, B., & Sun, H. (2025). Is the reversal curse a binding problem? Uncovering limitations of transformers from a basic generalization failure. arXiv:2504.01928; ICLR 2026 per arXiv record. unverified
-- [@webb2023emergent] Webb, T., Holyoak, K. J., & Lu, H. (2023). Emergent analogical reasoning in large language models. Nature Human Behaviour, 7(9), 1526–1541. doi:10.1038/s41562-023-01659-w. unverified
-- [@webb2025evidence] Webb, T., Holyoak, K. J., & Lu, H. (2025). Evidence from counterfactual tasks supports emergent analogical reasoning in large language models. PNAS Nexus, 4(5), pgaf135. doi:10.1093/pnasnexus/pgaf135. unverified
-- [@woydt2025fodor] Woydt, T., Willig, M., Wüst, A., Helff, L., Stammer, W., Rothkopf, C. A., & Kersting, K. (2025). Fodor and Pylyshyn's legacy: Still no human-like systematic compositionality in neural networks. arXiv:2506.01820. preprint, position paper (OpenReview lists the first author as T. Tobiasch). unverified
-- [@wu2023recogs] Wu, Z., Manning, C. D., & Potts, C. (2023). ReCOGS: How incidental details of a logical form overshadow an evaluation of semantic interpretation. Transactions of the Association for Computational Linguistics, 11, 1719–1733. doi:10.1162/tacl_a_00623. unverified
-- [@wu2024reasoning] Wu, Z., Qiu, L., Ross, A., Akyürek, E., Chen, B., Wang, B., Kim, N., Andreas, J., & Kim, Y. (2024). Reasoning or reciting? Exploring the capabilities and limitations of language models through counterfactual tasks. Proceedings of NAACL 2024 (Long Papers), 1819–1862. doi:10.18653/v1/2024.naacl-long.102. unverified
-- [@yedetore2023poor] Yedetore, A., Linzen, T., Frank, R., & McCoy, R. T. (2023). How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech. Proceedings of the 61st Annual Meeting of the ACL (Long Papers), 9370–9393. doi:10.18653/v1/2023.acl-long.521. unverified
-- [@zhang2023paradox] Zhang, H., Li, L. H., Meng, T., Chang, K.-W., & Van den Broeck, G. (2023). On the paradox of learning to reason from data. Proceedings of IJCAI 2023, 3365–3373. doi:10.24963/ijcai.2023/375. unverified
-- [@zhao2025chain] Zhao, C., Tan, Z., Ma, P., Li, D., Jiang, B., Wang, Y., Yang, Y., & Liu, H. (2025). Is chain-of-thought reasoning of LLMs a mirage? A data distribution lens. arXiv:2508.01191. preprint (ACL 2026 per arXiv record). unverified
-- [@zhou2024algorithms] Zhou, H., Bradley, A., Littwin, E., Razin, N., Saremi, O., Susskind, J., Bengio, S., & Nakkiran, P. (2024). What algorithms can transformers learn? A study in length generalization. International Conference on Learning Representations (ICLR 2024). arXiv:2310.16028. unverified
-- [@zhou2024transformers] Zhou, Y., Alon, U., Chen, X., Wang, X., Agarwal, R., & Zhou, D. (2024). Transformers can achieve length generalization but not robustly. arXiv:2402.09371. preprint (ME-FoMo workshop 2024). unverified
+- [@valmeekam2023planbench] Valmeekam, K., Marquez, M., Olmo, A., Sreedharan, S., & Kambhampati, S. (2023). PlanBench: An extensible benchmark for evaluating large language models on planning and reasoning about change. Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks Track), 38975–38987. doi:10.52202/075280-1693. verified
+- [@valmeekam2023planning] Valmeekam, K., Marquez, M., Sreedharan, S., & Kambhampati, S. (2023). On the planning abilities of large language models: A critical investigation. Advances in Neural Information Processing Systems 36, 75993–76005. doi:10.52202/075280-3320. verified
+- [@valmeekam2024llms] Valmeekam, K., Stechly, K., & Kambhampati, S. (2024). LLMs still can't plan; can LRMs? A preliminary evaluation of OpenAI's o1 on PlanBench. arXiv:2409.13373. preprint. verified (no peer-reviewed version found)
+- [@valmeekam2025beyond] Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S. (2026). Beyond semantics: The unreasonable effectiveness of reasonless intermediate tokens. Transactions on Machine Learning Research. https://openreview.net/forum?id=gDE7YcRC3F. arXiv:2505.13775 (first posted 2025). corrected (year 2025 -> 2026: OpenReview TMLR record, J2C Certification, published May 2026, bibtex year 2026; key kept; an earlier version appeared at the NeurIPS 2025 FoRLM workshop with Stechly as first author)
+- [@wang2024grokked] Wang, B., Yue, X., Su, Y., & Sun, H. (2024). Grokking of implicit reasoning in transformers: A mechanistic journey to the edge of generalization. Advances in Neural Information Processing Systems 37, 95238–95265. doi:10.52202/079017-3017. arXiv:2405.15071. corrected (title of the NeurIPS 37 version of record per Crossref and OpenReview; the arXiv preprint is titled "Grokked transformers are implicit reasoners: A mechanistic journey to the edge of generalization"; key kept)
+- [@wang2025reversal] Wang, B., & Sun, H. (2026). Is the reversal curse a binding problem? Uncovering limitations of transformers from a basic generalization failure. International Conference on Learning Representations (ICLR 2026). https://openreview.net/forum?id=iiLLQhhrtb. arXiv:2504.01928 (first posted 2025). corrected (year and venue updated to the ICLR 2026 version of record, OpenReview poster; key kept)
+- [@webb2023emergent] Webb, T., Holyoak, K. J., & Lu, H. (2023). Emergent analogical reasoning in large language models. Nature Human Behaviour, 7(9), 1526–1541. doi:10.1038/s41562-023-01659-w. verified
+- [@webb2025evidence] Webb, T. W., Holyoak, K. J., & Lu, H. (2025). Evidence from counterfactual tasks supports emergent analogical reasoning in large language models. PNAS Nexus, 4(5), pgaf135. doi:10.1093/pnasnexus/pgaf135. verified
+- [@woydt2025fodor] Woydt, T., Willig, M., Wüst, A., Helff, L., Stammer, W., Rothkopf, C. A., & Kersting, K. (2025). Fodor and Pylyshyn's legacy: Still no human-like systematic compositionality in neural networks. arXiv:2506.01820. preprint, position paper. verified (arXiv v3, January 2026; OpenReview lists the first author as T. Tobiasch on ICML 2025 and NeurIPS 2025 position-paper-track submissions, neither accepted)
+- [@wu2023recogs] Wu, Z., Manning, C. D., & Potts, C. (2023). ReCOGS: How incidental details of a logical form overshadow an evaluation of semantic interpretation. Transactions of the Association for Computational Linguistics, 11, 1719–1733. doi:10.1162/tacl_a_00623. verified
+- [@wu2024reasoning] Wu, Z., Qiu, L., Ross, A., Akyürek, E., Chen, B., Wang, B., Kim, N., Andreas, J., & Kim, Y. (2024). Reasoning or reciting? Exploring the capabilities and limitations of language models through counterfactual tasks. Proceedings of NAACL 2024 (Long Papers), 1819–1862. doi:10.18653/v1/2024.naacl-long.102. verified
+- [@yedetore2023poor] Yedetore, A., Linzen, T., Frank, R., & McCoy, R. T. (2023). How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech. Proceedings of the 61st Annual Meeting of the ACL (Long Papers), 9370–9393. doi:10.18653/v1/2023.acl-long.521. verified
+- [@zhang2023paradox] Zhang, H., Li, L. H., Meng, T., Chang, K.-W., & Van den Broeck, G. (2023). On the paradox of learning to reason from data. Proceedings of IJCAI 2023, 3365–3373. doi:10.24963/ijcai.2023/375. verified
+- [@zhao2025chain] Zhao, C., Tan, Z., Ma, P., Li, D., Jiang, B., Wang, Y., Yang, Y., & Liu, H. (2026). Is chain-of-thought reasoning of LLMs a mirage? A data distribution lens. Findings of the Association for Computational Linguistics: ACL 2026, 15231–15261. doi:10.18653/v1/2026.findings-acl.749. arXiv:2508.01191 (first posted 2025). corrected (published in Findings of the ACL: ACL 2026, not the ACL 2026 main conference; year 2025 -> 2026 and pages and DOI added per Crossref; key kept)
+- [@zhou2024algorithms] Zhou, H., Bradley, A., Littwin, E., Razin, N., Saremi, O., Susskind, J., Bengio, S., & Nakkiran, P. (2024). What algorithms can transformers learn? A study in length generalization. International Conference on Learning Representations (ICLR 2024). arXiv:2310.16028. verified (OpenReview: ICLR 2024 poster)
+- [@zhou2024transformers] Zhou, Y., Alon, U., Chen, X., Wang, X., Agarwal, R., & Zhou, D. (2024). Transformers can achieve length generalization but not robustly. arXiv:2402.09371. preprint (ME-FoMo workshop 2024). verified (OpenReview: ME-FoMo 2024 poster, ICLR 2024 workshop)

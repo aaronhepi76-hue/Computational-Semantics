@@ -1,0 +1,145 @@
+{
+    "01": [
+        "Body of the QDPM authors' reply (BBS 46:e292) was inaccessible; only its abstract was read, so replies to individual commentaries are undocumented.",
+        "No published response by Marcus to the failed multi-lab replication of Marcus et al. 1999 (Geambasu et al. 2023) was found.",
+        "Full text of Fodor 2005 reply to Pinker not obtained; summarised only at the level of stance.",
+        "Dayan 2009 review content known only from a search summary plus metadata check; no other full-length peer-reviewed critique of Gallistel and King 2009 located.",
+        "No formal published critique of Dehaene et al. 2022 found; eLife reviewer scepticism on Sable-Meyer et al. 2026 seen only via search summaries.",
+        "Marcus 1998 sentence-frame example ('a rose is a rose, a blicket is a ___') and the species in Ferrigno et al. 2021 (baboons) and Johansson et al. 2014 (ferrets) need checking against the full texts.",
+        "Abstracts were unavailable for Fodor & McLaughlin 1990, McLaughlin 2009, Cummins 1996 and Green & Quilty-Dunn 2021; their characterisations rest on the note author's knowledge.",
+        "Source count (122) exceeds the 40-80 target because each BBS commentary needed to map the debate is cited separately; the verifier load is correspondingly higher."
+    ],
+    "02": [
+        "Full texts of Chomsky 2021 (Gengo Kenkyu) and Chomsky et al. 2023 (Merge and the SMT) not read; workspace-based MERGE and resource restrictions not summarised.",
+        "Exact 'unreal' rule inventories and sample sizes of Musso et al. 2003 not checked against full text.",
+        "No direct replication of Nelson et al. 2017 or of the Musso/Tettamanti impossible-language fMRI designs found.",
+        "Content of Ding 2023 and of Kallini & Potts 2026 (BBS) not read; cited by title only.",
+        "Specific critiques in Berwick et al. 2011 (of Perfors et al., Reali & Christiansen) and the Pearl & Lidz 2009 response recalled, not re-checked.",
+        "Martin & Doumas 2017, Skeide & Friederici 2016, Chomsky 2013 labelling details, and Hauser & Watumull 2017 claims not checked against full text.",
+        "2026 preprints on low-frequency synchrony (Martorell et al.) and high-gamma structure/probability coding (Slaats et al.) seen only as titles or abstracts and excluded.",
+        "Smith & Tsimpli 1995 monograph not accessed; Epun details taken from Smith, Tsimpli & Ouhalla 1993."
+    ],
+    "03": [
+        "No neural store for a long-term insect vector or for the solar ephemeris has been identified. Whether the stored long-term vector is a discrete, addressable symbol, as opposed to persistent activity, cannot yet be tested directly; Yilmaz 2022 and Patel 2024 point in different directions.",
+        "Whether sinusoidal or bump magnitude codes in the central complex meet the charter's discreteness criterion for symbols. This is a conceptual question that the literature has not settled.",
+        "I could not read the full text of Ziegler & Wehner 1997, so the decay constants come from the abstract as returned by search snippets. Springer/Nature paywalls also blocked full text for several JCP-A papers.",
+        "Holland 2000, on spatial cognition in birds, was not cited: no abstract was available.",
+        "Details of three edited-volume chapters are not confirmed against the publisher: Gallistel 1998 (Invitation to Cognitive Science), Gallistel 2000 (The New Cognitive Neurosciences, page range) and Rozin 1976. Gallistel 1990 and O'Keefe & Nadel 1978 are books without DOIs.",
+        "The Consensus search tool was rate-limited, so coverage of 2025-2026 work may be incomplete beyond what Crossref and OpenAlex returned. In particular, I found no 2025-2026 replication of the bee cognitive-map clock-shift experiments.",
+        "No independent replication of Cheeseman et al. 2014 was found, nor any decisive experiment separating a metric bee map from a decentralised vector-plus-view account.",
+        "How domain-specific calculators (path integrator, ephemeris, geometric module, interval timer) exchange their outputs, i.e. the integration or broadcast problem, has little direct empirical evidence in animals."
+    ],
+    "04": [
+        "No independent-laboratory replication found of the honeybee zero result (Howard et al. 2018) or of duckling relational imprinting (Martinho & Kacelnik 2016); the challenges to both are re-analyses, not new experiments.",
+        "Full texts not read for Gallistel & Gelman 2000 (abstract from a secondary index), Corballis 2009, Leahy & Carey 2020, Shaki & Fischer 2020, Gautam et al. 2021 (Cognition), MacLean et al. 2008 and Platt & Johnson 1971; claims kept at abstract or title level.",
+        "Rozin 1976 (Progress in Psychobiology and Physiological Psychology, vol. 6) has no Crossref or OpenAlex record; details come from secondary citations; marked [UNVERIFIED].",
+        "No study found that tests the same individual animals on transitive inference in social and arbitrary formats, or on relational matching, transitive inference and disjunctive syllogism together, so domain transfer is untested within subjects.",
+        "No single-neuron evidence found for role-filler binding of numerosity or for neural correlates of exclusion or disjunctive-syllogism reasoning in animals.",
+        "Whether the animal number scale is linear with scalar variability or logarithmic remains unresolved; no decisive post-2001 behavioural test was found.",
+        "Details of Ferrigno et al. 2021 (subject counts, percentages) were not verified from the full text; only the abstract and the Gautam et al. commentary were used.",
+        "The July 2025 correction to Jones & Call 2025 was reported by web search but not inspected."
+    ],
+    "05": [
+        "No published reply by Marcus (or the original authors) to ManyBabies 3 (Visser et al. 2026) was found; the ManyBabies 3 Discussion text was not obtained beyond the abstract.",
+        "No independent (other-lab) replication of Cesana-Arlotti et al. 2018 disjunctive-syllogism looking/pupil result was found; content of the 2018 Science erratum (aav4136) was not checked.",
+        "Newborn cross-modal number matching (Izard et al. 2009) has been followed up only by the same group (Coubart et al. 2014); no independent replication found.",
+        "No multi-lab replication exists for Gergely et al. 1995 teleological efficiency, Baillargeon drawbridge, or Xu & Carey 1996 kind-based individuation paradigms.",
+        "Quilty-Dunn, Porot & Mandelbaum's BBS reply section addressing Carey's commentary on logical connectives could not be accessed (publisher 403).",
+        "Spelke 2022 What Babies Know verified only at book/chapter-title level; specific chapter claims (e.g., on composition) rest on secondary summaries and abstracts.",
+        "ManyBabies 2 (Schuwerk et al.) is still a preprint; final peer-reviewed results may differ.",
+        "Single-study status: Papeo et al. 2024 (abstract thematic roles at 7 months) and Pomiechowska et al. 2024 (kind x quantity composition at 12 months) have no published replications.",
+        "Implementational evidence (fNIRS/EEG) for rule learning and symbolic labeling is limited to a few labs; no independent replication of Kabdebon & Dehaene-Lambertz 2019 was found."
+    ],
+    "06": [
+        "No preregistered large-sample replication of the adult verbal-shadowing reorientation effect (Hermer-Vazquez et al. 1999) was found.",
+        "No study tests people with congenital or childhood language deprivation (late first-language signers) on the logic, algebra and second-order ToM tasks used with aphasic adults; this is needed to separate 'built by language' from 'run in language'.",
+        "de Villiers & Pyers 2002, Wynn 1990/1992, Hermer-Vazquez et al. 2001, Le Corre et al. 2006, Margolis & Laurence 2008, Rips et al. 2006, Spelke 2003, Corballis 2011 and Byrne 2005: abstracts or full texts were not consulted; claims rest on memory or secondary sources.",
+        "Kinderman, Dunbar & Bentall 1998: the 'fifth-order' adult limit comes from secondary sources, not the abstract.",
+        "Fedorenko, Piantadosi & Gibson 2024: only the abstract and one rejoinder (Watumull 2024) were reviewed; other published replies were not located.",
+        "ManyBabies 2 (Schuwerk et al. 2025) located only as a PsyArXiv preprint; journal version not confirmed. No multi-site replication of ape false-belief anticipatory looking was found.",
+        "No counterfactual or modal-reasoning data in severe aphasia were found, and no comparative test of genuine counterfactual (as opposed to future-possibility) reasoning in animals.",
+        "Sabl\u00e9-Meyer et al. 2025 (eLife) is a reviewed preprint; its abstract reports that larger deep-learning vision models captured later parietal and prefrontal signals, which limits the network-failure claim.",
+        "Consensus and alphaXiv were not used; verification relied on Crossref, OpenAlex, PubMed and web search."
+    ],
+    "07": [
+        "No independent replication of the Fitch and Hauser (2004) tamarin result was found; no source specifically clears or implicates the 2004 data, although a separate 2002 tamarin paper from the same lab was retracted.",
+        "No study has tested animal generalisation of centre-embedding far beyond the trained depth, the test that would separate stack-like recursion from bounded sequence memory.",
+        "No study has tested whether an animal call combination can itself be embedded in a larger combination with a predictable change of meaning; no animal evidence of hierarchy that determines meaning was found.",
+        "No author response yet to Wartel et al. (2026) on the bonobo analysis; the chimpanzee source-manipulation result is an n = 6 preprint.",
+        "Lakretz and Dehaene (2021) appears to remain a preprint; no peer-reviewed version found.",
+        "Full text of Fitch and Hauser 2004, Abe and Watanabe 2011, Berthet et al. 2025 and Why Only Us was not accessible; claims rely on abstracts, secondary reviews, and (for Why Only Us) the Studdert-Kennedy and Terrace review.",
+        "Geometric regularity has been tested in only one non-human species (baboons); no corvid or great-ape data were found.",
+        "No published symbolic-camp reply to Becker et al. (2025) on the chimpanzee arcuate fascicle was found.",
+        "Formal analyses of very long-range structure in canary and nightingale song were not reviewed in depth."
+    ],
+    "08": [
+        "I did not read the full texts of Gallistel & King (2009), Langille & Gallistel (2020) or Gallistel (2021). Their arguments are reported from abstracts, publisher descriptions and secondary summaries; specific phrasings (e.g. 'infinitude of the possible') were deliberately left out.",
+        "Dayan (2009), the Nature Neuroscience review of Gallistel & King, could not be read (paywall). Its objection is reported only from a search summary and flagged as such.",
+        "Poeppel & Embick (2005) was confirmed only through secondary descriptions. The publisher (Erlbaum) and page range (103-118) are from memory and need checking against the book.",
+        "No peer-reviewed independent-laboratory replication of the Aplysia RNA-transfer result (B\u00e9d\u00e9carrats et al. 2018) was found; the critical comments located were press quotations and are not cited.",
+        "No published critique or replication of the Purkinje cell-intrinsic interval memory (Johansson et al. 2014) from outside the Lund research network was found.",
+        "No independent-laboratory replication of Frankland & Greene's lmSTC agent/patient topography was found; the internal (dissertation) replication was not examined directly.",
+        "No causal (stimulation or lesion) test of neural role registers or rank subspaces was found; all role-filler evidence is correlational.",
+        "I found no experiment that writes or reads a quantitative value into an engram (connectivity or molecular), the test that would decide the synapse-versus-molecule debate.",
+        "The van Bree (2024) commentary was seen only by title and summary; its argument should be read before a chapter cites it in detail.",
+        "Abstracts were not checked for Shadlen & Movshon 1999 (none available), Bowers 2009, Lisman 1985, Crick 1984 or Smolensky 1990; their claims are standard but marked as background.",
+        "The Consensus monthly quota ran out mid-search, so the 2024-2026 recency sweep used OpenAlex keyword search, which returned noisy results; some recent work on neural variable binding may be missed."
+    ],
+    "09": [
+        "No peer-reviewed reply by Lake and Baroni to Goodale & Mascarenhas (2026) was found.",
+        "Both replies to Shojaee et al. (Lawsen; Dellibarda Varela et al.) are arXiv preprints; no peer-reviewed resolution of the illusion-of-thinking dispute was found.",
+        "Peer-reviewed results for 2026 reasoning models on GSM-Symbolic, reversal and counterfactual-analogy tests were not found.",
+        "No study applies the full battery of diagnostics (length, role-filler, perturbation, counterfactual, obfuscation, coherence) to the same models with human controls.",
+        "No accepted quantitative threshold exists for 'strong systematicity' or for how large a counterfactual drop counts as failure, given that humans show content effects too.",
+        "Expressivity theory covers idealised transformers, not deployed systems with tool use, mixture-of-experts or long-context positional schemes; learnability theory for CoT is partial.",
+        "Lewis & Mitchell (2024, arXiv:2402.08955) venue could not be confirmed and is treated as a preprint; Woydt et al. author list differs between arXiv and OpenReview (Tobiasch).",
+        "Specific SCAN, Vafa et al. and ARC-AGI-2 numbers were taken from arXiv abstracts and AI-generated full-text summaries (alphaXiv), not from the PDFs directly; the verifier should check them against the papers.",
+        "Consensus and PubMed were not used; coverage relies on arXiv, OpenReview, Crossref, OpenAlex and web search."
+    ],
+    "10": [
+        "The full text of Bolhuis, Crain, Fong & Moro (2024, Nature correspondence) was paywalled; its three reasons were confirmed only through the authors' 2026 BBS commentary and secondary summaries.",
+        "Smith, Tsimpli & Ouhalla (1993, Lingua): no abstract available; the reported result (structure-independent rules not acquired as language by the savant) comes from secondary literature and needs checking against the text.",
+        "McCoy, Frank & Linzen (2020): claim based on title and secondary sources; abstract not retrieved.",
+        "Coelho Mollo & Milliere (2026, vector grounding problem): abstract not checked; cited only as a general philosophical challenge.",
+        "Mahowald et al. (2024): definitions quoted from the arXiv v3 preprint; the TiCS publisher wording was not checked.",
+        "Fox & Katzir (2024): only the abstract was read; its specific arguments are reported via Ziv et al.'s summary.",
+        "No published reply was found to Dentella et al. (2024, Scientific Reports), and no published response by Wilcox, Futrell & Levy to Lan, Chemla & Katzir (2024).",
+        "No study yet implements Hunter's (2025) matched constituency-offset vs count-offset contrast in an LM, and no independent large-sample replication of the Musso/Tettamanti impossible-language fMRI results was found.",
+        "Milway (2025, LingBuzz 008314), a conceptual critique of Kallini et al., was not checked; Ambridge's and Lupyan's BBS commentaries were not read.",
+        "Lan, Chemla & Katzir (2024, Linguistic Inquiry): final volume and issue not yet assigned in Crossref (advance online)."
+    ],
+    "11": [
+        "No human baseline for Mystery Blocksworld or for 20-40-step Blocksworld instances was found, so whether obfuscation is equally hard for humans is untested.",
+        "No peer-reviewed PlanBench evaluation of post-o1 reasoning models (2025-2026) by the Kambhampati group was found; later results exist only in preprints or model cards.",
+        "The LLM-Modulo travel-planning and scheduling studies are preprints or workshop papers; no independent replication with the same critic bank was found.",
+        "No direct reply by the Kambhampati group to AoT+ (Sel et al. 2025) or to Searchformer was found.",
+        "No independent replication of AlphaProof's IMO 2024 results on newly formalised problems was found; AlphaGeometry2 and Sinha et al. remain preprints.",
+        "No study quantifies silent semantic errors in LLM-acquired PDDL domain models or critics, as opposed to problem files (Planetarium covers problem files only).",
+        "LLM+P and the Searchformer paper have no peer-reviewed versions that I could confirm; the ICLR 2023 venue of Draft-Sketch-Prove and the TMLR venue of Beyond Semantics were taken from OpenReview or arXiv listings, not a publisher record.",
+        "The paper-level numbers for Self-Verification (e.g., graph colouring 16% to 2%, false-negative rates above 95%) and o1 on PlanBench were read from structured full-text summaries rather than the PDF tables and should be spot-checked by the verifier.",
+        "No head-to-head empirical comparison of Kautz's six architecture types on a fixed task was found."
+    ],
+    "12": [
+        "No independent replication (outside the originating lab) of symbol abstraction and symbolic induction heads was found; extensions to from-scratch models and VLMs share an author.",
+        "No peer-reviewed reply from the nativist/LoT side (Marcus, LoT-revival authors) directly addressing emergent symbolic mechanisms or binding IDs was found; their positions are inferred from earlier texts.",
+        "The Makelov et al. vs Wu et al. interpretability-illusion dispute has no agreed resolving test; a 2026 'pernicious divergence' preprint (arXiv 2609.39243) was seen but not used.",
+        "No source gives a quantitative IIA threshold for claiming that a network implements an algorithm; no published study applies all proposed criteria jointly to one LLM mechanism.",
+        "Venue not confirmed for Miller, Chughtai & Saunders 2024 (kept as preprint); volume/article numbers not confirmed for K\u00e4stner & Crook 2024 and Lovering & Pavlick 2022; page ranges not confirmed for Beckers et al. 2019 and Rischel & Weichwald 2021.",
+        "Several very recent items (Sutter et al. 2026 parasite features, Li & Webb 2026, McCoy et al. 2026, Zhang & Sheng 2026, Geiger, Harding & Icard 2025) are preprints whose peer-reviewed versions could not be checked.",
+        "Applications of causal abstraction to neural recordings in animals or humans (mentioned in Geiger et al. 2025, e.g. Dubois et al. 2020) were not searched; Consensus and PubMed were not used because the literature is mainly in ML venues indexed by arXiv/OpenAlex."
+    ],
+    "13": [
+        "No tractability or complexity result was found showing that Fodorian abduction (global belief fixation) can or cannot be computed classically; the globality debate remains argumentative.",
+        "No study was found that tests for role-bound, compositional content in the multiple-demand network, as opposed to domain-general activation.",
+        "No independent, preregistered elicitation study of Pirah\u00e3 embedding was found; the evidence is Everett's fieldwork, the Nevins et al. reanalysis and one corpus study.",
+        "Jackendoff & Pinker 2005 (reply to FHC), Nevins et al. 2009b, Fodor 2005 (reply to Pinker) and Fodor 2010 (TLS review) were verified bibliographically but not read in full; claims rest on abstracts or secondary summaries.",
+        "The 2025 Marcolli/Chomsky/Berwick mathematical-Merge work was not reviewed.",
+        "Replies in the Block (2023) Philosophy and Phenomenological Research book symposium were not located.",
+        "No reply from Spelke's group to the room-size and explicit-instruction failures (Ratliff & Newcombe 2008; Hupbach et al. 2007) was found.",
+        "No peer-reviewed classical (Fodor-Pylyshyn-style) reply to Lake & Baroni 2023 was found.",
+        "Dehaene's proposed primitives shared between geometry and arithmetic have no direct cross-domain transfer test yet.",
+        "No molecular code for a learned quantity has been demonstrated, so Gallistel's memory-substrate thesis remains untested at the implementational level (cross-ref 08).",
+        "First-edition page numbers for Fodor 2007 'The revenge of the given' could not be confirmed (Crossref lists only the 2023 reprint, pp. 99-109). No DOI was found for Smolensky & Legendre 2006.",
+        "The Consensus search tool hit its monthly quota partway through, so later searches used only Crossref, OpenAlex, PubMed, arXiv and web search."
+    ]
+}

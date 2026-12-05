@@ -1,7 +1,7 @@
 export const meta = {
   name: 'symbolic-cognition-gaps',
   description: 'Critique the verified notes for coverage gaps through three lenses, then merge into at most six gap-research briefs',
-  whenToUse: 'Completeness critique after the first research pass; args = {root, title, max_briefs, research_gaps: {id: [gaps]}}',
+  whenToUse: 'Completeness critique after the first research pass; args = {root, title, max_briefs}; reads workflows/research_gaps.json',
   phases: [
     { title: 'Critique', detail: 'four domain critics (coverage, landmarks, balance) and one cross-cutting critic' },
     { title: 'Plan', detail: 'merge and prioritise into gap-research briefs' },
@@ -61,7 +61,6 @@ const PLAN_SCHEMA = {
   required: ['briefs', 'deferred'],
 }
 
-const GAPS_IN = A.research_gaps || {}
 const READ = `Read first: ${ROOT}/docs/00_research_charter.md, ${ROOT}/docs/04_original_brief.md (the project lead's verbatim request), ${ROOT}/docs/03_search_plan.md and ${ROOT}/workflows/topics.json. Do NOT edit any file. The notes are in "${NOTES}/" (quote the path); each is long (about 100 KB), so read them section by section.`
 
 const LENS_TEXT = `Apply three lenses. (1) COVERAGE: compare the notes with every element of the original request and every key question in their briefs in topics.json; what is missing or thin? (2) LANDMARKS: as a specialist reviewer, which landmark papers, authors and experimental paradigms would you expect in an exhaustive review of this scope that are absent? Only list items you are confident exist, and prioritise those that would change a conclusion or are the strongest evidence for or against a symbolic claim. (3) BALANCE: where do the notes under-report notable challenges, failed replications or symbolic-camp responses (charter honesty clause), miss key exchanges in an internal debate, or confuse Marr levels? The researchers' own reported gaps for these notes: `
@@ -79,7 +78,7 @@ const critiques = await parallel([
 
 ${READ}
 
-Read notes ${C.notes.join(', ')} in full (file names start with the id). ${LENS_TEXT}${JSON.stringify(C.notes.map(id => ({ id, gaps: GAPS_IN[id] || [] })))}
+Read notes ${C.notes.join(', ')} in full (file names start with the id). ${LENS_TEXT}the entries for ids ${C.notes.join(', ')} in ${ROOT}/workflows/research_gaps.json (gaps the researchers reported themselves after the first pass).
 
 Return gaps with lens "${C.key}". Be concrete: name papers, authors and paradigms in seeds. Do not list gaps that any note already covers adequately (grep the other notes before proposing).`, { label: `critic:${C.key}`, phase: 'Critique', schema: GAPS_SCHEMA })),
   () => agent(`You are the cross-cutting completeness critic for an exhaustive academic literature review on symbolic representation across human, animal and artificial systems, in the git repository at ${ROOT}.

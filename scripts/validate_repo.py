@@ -4,8 +4,9 @@
 Checks
   1. Front matter: every notes file, chapter and report starts with YAML front matter
      containing the fields the protocol requires.
-  2. Citation keys: every [@key] in review/ and reports/ exists in
-     bibliography/references.bib and has verification = verified or corrected.
+  2. Citation keys: every [@key] in review/, reports/, agenda/, the evidence matrix and
+     the glossary exists in bibliography/references.bib and has verification = verified
+     or corrected.
   3. Marr tags: every chapter uses at least one [Marr:C|A|I] tag.
   4. Framing report (warnings only): occurrences of excluded framing terms in
      review/ and reports/, so a human can confirm each is a refutation context.
@@ -28,6 +29,13 @@ NOTES_DIR = ROOT / "research_notes" / TITLE
 REVIEW_DIR = ROOT / "review"
 REPORTS_DIR = ROOT / "reports"
 AGENDA_DIR = ROOT / "agenda"
+
+
+def EVIDENCE_FILES() -> list[Path]:
+    """The assembled evidence matrix and its domain sections, if present."""
+    out = [p for p in [ROOT / "bibliography" / "evidence_matrix.md"] if p.exists()]
+    sect = ROOT / "bibliography" / "evidence_matrix"
+    return out + (sorted(sect.glob("*.md")) if sect.is_dir() else [])
 BIB = ROOT / "bibliography" / "references.bib"
 VERIF_DIR = ROOT / "bibliography" / "verification"
 
@@ -118,7 +126,8 @@ def check_notes(strict: bool) -> None:
 
 
 def check_synthesis(bib: dict[str, dict[str, str]]) -> None:
-    files = sorted(REVIEW_DIR.glob("*.md")) + sorted(REPORTS_DIR.glob("*.md")) + sorted(AGENDA_DIR.glob("*.md"))
+    files = (sorted(REVIEW_DIR.glob("*.md")) + sorted(REPORTS_DIR.glob("*.md")) + sorted(AGENDA_DIR.glob("*.md"))
+             + sorted(EVIDENCE_FILES()) + sorted(p for p in [ROOT / "docs" / "02_glossary.md"] if p.exists()))
     for p in files:
         rel = p.relative_to(ROOT)
         if p.name.lower() == "readme.md":

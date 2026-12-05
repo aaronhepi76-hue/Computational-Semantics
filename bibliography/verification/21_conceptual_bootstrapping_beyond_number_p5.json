@@ -1,0 +1,201 @@
+[
+ {
+  "key": "tardiff2020specifying",
+  "entry_type": "article",
+  "authors": [
+   "Tardiff, Nathan",
+   "Bascandziev, Igor",
+   "Carey, Susan",
+   "Zaitchik, Deborah"
+  ],
+  "year": 2020,
+  "title": "Specifying the domain-general resources that contribute to conceptual construction: Evidence from the child's acquisition of vitalist biology",
+  "venue": "Cognition",
+  "volume": "195",
+  "issue": "",
+  "pages": "104090",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.cognition.2019.104090",
+  "url": "https://doi.org/10.1016/j.cognition.2019.104090",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/31751816/",
+  "note": "Crossref and PubMed match (issue February 2020, online November 2019; article number 104090). Abstract: 83 five- and six-year-olds; with accumulated knowledge and enrichment capacity controlled, shifting and inhibition predicted progress in constructing vitalist biology, working memory and fluid IQ did not. Supports KQ1 claim 12, Challenge 4 and the internal-debate use."
+ },
+ {
+  "key": "tincoff1999beginnings",
+  "entry_type": "article",
+  "authors": [
+   "Tincoff, Ruth",
+   "Jusczyk, Peter W."
+  ],
+  "year": 1999,
+  "title": "Some beginnings of word comprehension in 6-month-olds",
+  "venue": "Psychological Science",
+  "volume": "10",
+  "issue": "2",
+  "pages": "172-175",
+  "publisher": "SAGE Publications",
+  "doi": "10.1111/1467-9280.00127",
+  "url": "https://doi.org/10.1111/1467-9280.00127",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1111/1467-9280.00127",
+  "note": "Crossref and OpenAlex match. Abstract: 6-month-olds looked more at the video of the named parent when hearing \"mommy\" and \"daddy\"; a second experiment showed no such looking with unfamiliar parents. Supports KQ4 claim 56."
+ },
+ {
+  "key": "vamvakoussi2004understanding",
+  "entry_type": "article",
+  "authors": [
+   "Vamvakoussi, Xenia",
+   "Vosniadou, Stella"
+  ],
+  "year": 2004,
+  "title": "Understanding the structure of the set of rational numbers: A conceptual change approach",
+  "venue": "Learning and Instruction",
+  "volume": "14",
+  "issue": "5",
+  "pages": "453-467",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.learninstruc.2004.06.013",
+  "url": "https://doi.org/10.1016/j.learninstruc.2004.06.013",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://telearn.archives-ouvertes.fr/hal-00190233",
+  "note": "Crossref and Flinders University record match. Abstract and method read in the author deposit (HAL hal-00190233; the HAL cover page misprints the first page as 443, the article itself reads 453-467): 16 ninth graders individually interviewed; prior natural-number knowledge supports algebraic properties of rationals while discreteness is a fundamental presupposition constraining understanding of density; framed as conceptual change. Supports KQ1 claim 14 and the landmark-table row."
+ },
+ {
+  "key": "vosniadou1992mental",
+  "entry_type": "article",
+  "authors": [
+   "Vosniadou, Stella",
+   "Brewer, William F."
+  ],
+  "year": 1992,
+  "title": "Mental models of the earth: A study of conceptual change in childhood",
+  "venue": "Cognitive Psychology",
+  "volume": "24",
+  "issue": "4",
+  "pages": "535-585",
+  "publisher": "Elsevier",
+  "doi": "10.1016/0010-0285(92)90018-W",
+  "url": "https://doi.org/10.1016/0010-0285(92)90018-W",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "partially",
+  "evidence_url": "https://consensus.app/papers/details/w:632d4b6f-b217-401a-9b21-7fb6100f36f6/",
+  "note": "Crossref matches. Abstract (via Consensus): 1st-, 3rd- and 5th-graders' apparent inconsistency explained by consistent use of five alternative mental models; synthetic models (hollow sphere, flattened sphere) resolve inconsistency between an initial flat model and the culturally accepted sphere, through gradual reinterpretation of presuppositions. The notes' gloss of the paper as an 'intermediate view' between coherent-theory and knowledge-in-pieces accounts is not the paper's framing (it stresses consistent model use); Challenge 3 reworded to the abstract. Honesty note: later studies (Nobes et al. 2005; Panagiotaki et al. 2006, 2008; Nobes et al. 2022) argue the naive models are partly methodological artefacts; not added to the notes because not in scope of this verification."
+ },
+ {
+  "key": "waxman1995words",
+  "entry_type": "article",
+  "authors": [
+   "Waxman, Sandra R.",
+   "Markow, Dana B."
+  ],
+  "year": 1995,
+  "title": "Words as invitations to form categories: Evidence from 12- to 13-month-old infants",
+  "venue": "Cognitive Psychology",
+  "volume": "29",
+  "issue": "3",
+  "pages": "257-302",
+  "publisher": "Elsevier (Academic Press)",
+  "doi": "10.1006/cogp.1995.1016",
+  "url": "https://doi.org/10.1006/cogp.1995.1016",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/8556847/",
+  "note": "Crossref and PubMed match. Abstract: three experiments, modified novelty-preference paradigm, 12- to 13-month-olds; nouns and adjectives focused attention on object categories, particularly superordinate; progress in word learning associated with appreciation of the word-category link; initial bias to interpret a word as referring to the object and other members of its kind. Supports KQ4 claim 48 and the landmark-table row."
+ },
+ {
+  "key": "waxman2009early",
+  "entry_type": "article",
+  "authors": [
+   "Waxman, Sandra R.",
+   "Gelman, Susan A."
+  ],
+  "year": 2009,
+  "title": "Early word-learning entails reference, not merely associations",
+  "venue": "Trends in Cognitive Sciences",
+  "volume": "13",
+  "issue": "6",
+  "pages": "258-263",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.tics.2009.03.006",
+  "url": "https://doi.org/10.1016/j.tics.2009.03.006",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/19447670/",
+  "note": "Crossref and PubMed match. The notes' use (word learning entails reference, not mere association) follows the title; the abstract adds that perceptual-versus-conceptual and associative-versus-theory-based dichotomies are false and that children use both theories and statistics, which the notes do not contradict."
+ },
+ {
+  "key": "weiskopf2008origins",
+  "entry_type": "article",
+  "authors": [
+   "Weiskopf, Daniel A."
+  ],
+  "year": 2008,
+  "title": "The origins of concepts",
+  "venue": "Philosophical Studies",
+  "volume": "140",
+  "issue": "3",
+  "pages": "359-384",
+  "publisher": "Springer",
+  "doi": "10.1007/s11098-007-9150-8",
+  "url": "https://doi.org/10.1007/s11098-007-9150-8",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://wordsandobjects.net/wp-content/uploads/2020/01/origins-of-concepts.pdf",
+  "note": "Crossref matches (online September 2007, issue 140(3) 2008). Preprint abstract and introduction read: rejects the narrow hypothesis-formation-and-confirmation conception of learning; learning a concept is learning to token a new representation of a property under epistemically sensitive processes; sketches several mechanisms generating new primitives, with a worked example of learning from linguistic input; replies to objections that they cannot produce new content or be cognitive explanations. Supports KQ3 claim 41, Challenge 5 and the internal-debate use."
+ },
+ {
+  "key": "wiser1983heat",
+  "entry_type": "incollection",
+  "authors": [
+   "Wiser, Marianne",
+   "Carey, Susan"
+  ],
+  "year": 1983,
+  "title": "When heat and temperature were one",
+  "venue": "Mental Models (D. Gentner & A. L. Stevens, Eds.)",
+  "volume": "",
+  "issue": "",
+  "pages": "267-297",
+  "publisher": "Lawrence Erlbaum Associates (Hillsdale, NJ); reissued Psychology Press 2014",
+  "doi": "10.4324/9781315802725-13",
+  "url": "https://doi.org/10.4324/9781315802725-13",
+  "peer_reviewed": false,
+  "status": "verified",
+  "claim_fidelity": "partially",
+  "evidence_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9141013/fullTextXML",
+  "note": "Crossref record is the 2014 Psychology Press reissue (pp. 267-297); the original 1983 Erlbaum edition, chapter 12, pp. 267-297, editors Gentner and Stevens, is confirmed by the reference list of Fuchs et al. 2022 (Entropy 24, 646), which also reports that the chapter studies the Accademia del Cimento's Saggi, concentrating on artificial-freezing experiments, and quotes p. 289: the Experimenters' concept of heat had three aspects, substance, quality and force. Chapter not read. The notes' further claim that the analysis is used as a model for novices' heat/temperature confusions was not confirmed and was removed from KQ1 claim 8 and qualified in the synthesis table. DOI given is that of the reissue."
+ },
+ {
+  "key": "wiser2016conceptual",
+  "entry_type": "incollection",
+  "authors": [
+   "Wiser, Marianne",
+   "Smith, Carol L."
+  ],
+  "year": 2016,
+  "title": "How is conceptual change possible? Insights from science education",
+  "venue": "Core Knowledge and Conceptual Change (D. Barner & A. S. Baron, Eds.)",
+  "volume": "",
+  "issue": "",
+  "pages": "29-52",
+  "publisher": "Oxford University Press",
+  "doi": "10.1093/acprof:oso/9780190467630.003.0003",
+  "url": "https://doi.org/10.1093/acprof:oso/9780190467630.003.0003",
+  "peer_reviewed": false,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1093/acprof:oso/9780190467630.003.0003",
+  "note": "Crossref and OpenAlex match; editors Barner and Baron confirmed in the volume record (see spelke2016core, p4). Abstract: agrees Quinian bootstrapping is central to learning the atomic-molecular theory but argues the gap in concepts, epistemology and motivation is so wide that many other factors must be integrated into bootstrapping, and sketches a learning-progression framework to make it work. Supports KQ1 claim 7. The researcher's summary word 'multi-year' is not in the abstract and is not used in the notes."
+ }
+]

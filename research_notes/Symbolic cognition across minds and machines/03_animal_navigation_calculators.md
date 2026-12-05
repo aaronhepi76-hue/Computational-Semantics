@@ -249,12 +249,13 @@ operations criteria and unsettled for the read/write memory criterion.
     activity across distinct neuronal populations, with the amplitude of the sinusoid
     representing the length of the vector and its phase representing the angle".
     [Marr:A/I] [Evidence:neurophysiological] [@lyu2022building]
-27. In an independent study published alongside, PFNd and PFNv neurons multiply
+27. In a companion study published alongside (led by the Wilson lab, but with Lyu and
+    Maimon among its ten authors, so not fully independent), PFNd and PFNv neurons multiply
     translational-velocity signals with heading signals; their convergence on hΔB neurons
     rotates body-centric velocity into world-centric coordinates; perturbing PFNd disrupts
     idiothetic path integration in walking flies. The authors note that integrating this
     signal "should" yield a working memory of the path, a step not yet shown.
-    [Marr:A/I] [Evidence:neurophysiological] [@lu2022transforming]
+    [corrected by verifier] [Marr:A/I] [Evidence:neurophysiological] [@lu2022transforming]
 28. Goal-directed steering: FC2 neurons carry the fly's allocentric goal angle (focal
     optogenetic activation makes flies walk along experimenter-defined directions), and
     PFL3 neurons show conjunctive tuning to heading and goal and convert the comparison
@@ -352,8 +353,9 @@ from the centre of celestial rotation and are time-independent.
     pigeons, whose homing bearings shifted as predicted by the phase-shifted clock.
     [Marr:A] [Evidence:behavioural] [@schmidtkoenig1960sun]
 41. In migrating monarch butterflies the time compensation depends on circadian clocks,
-    and antennal clocks are necessary for proper time-compensated sun-compass
-    orientation; flight-simulator ("virtual migration") studies of tethered monarchs
+    the antennae are necessary for proper time-compensated sun-compass orientation, and
+    circadian clocks in the antennae likely provide its primary timing mechanism
+    [corrected by verifier]; flight-simulator ("virtual migration") studies of tethered monarchs
     characterise their orientation mechanisms as compass-based. [Marr:I] [Evidence:lesion] [Evidence:behavioural]
     [@froy2003illuminating; @merlin2009antennal; @mouritsen2002virtual]
 42. Correction to the brief: Emlen (1970) concerns the star compass, not the
@@ -500,8 +502,12 @@ supports a specialised boundary-geometry system.
 60. Spelke and Lee propose two core geometric systems shared across animals: a
     navigation system that records distance and direction from extended surfaces, and a
     form system that detects the shape of small objects; children combine them through
-    maps and language (cross-ref 05, 06). [Marr:C/A] [Evidence:review]
-    [@spelke2012core; @lee2010two; @lee2010modular; @lee2017boundary]
+    maps and language (cross-ref 05, 06) [@spelke2012core]. Lee and Spelke's earlier
+    two-system account differs in its second system: reorientation uses the shape of the
+    extended 3D surface layout to fix position and heading, while objects and surface
+    markings serve as beacons to locate goals, not to reorient [@lee2010two;
+    @lee2010modular]; Lee later synthesises this as a boundary-based view of spatial
+    cognition [@lee2017boundary]. [corrected by verifier] [Marr:C/A] [Evidence:review]
 61. In humans in virtual reality, location learning relative to landmarks shows
     overshadowing, blocking and learned irrelevance, whereas learning relative to
     boundaries shows none of these and is incidental, at similar rates; the authors
@@ -731,7 +737,7 @@ and 06 attribute to humans.
 | seelig2015neural; kim2017ring | Two-photon imaging, optogenetic bump writing | *Drosophila* | Landmarks vs darkness; artificial bump | Heading bump tracks landmarks, integrates self-motion, persists; written bump maintained | Heading variable held in a ring attractor | A/I | replicated |
 | green2017neural; turnerevans2017angular | Shifting neurons | *Drosophila* | Imaging, silencing, stimulation of P-EN | Angular velocity rotates heading bump | Update operation implemented by identified cells | A/I | replicated |
 | stone2017anatomically | Physiology plus EM plus model | Bees | Recordings of compass and speed neurons; connectomics | Complete path-integration and steering circuit proposed | Integrator cells as home-vector store (hypothesis) | A/I | single study (model) |
-| lyu2022building; lu2022transforming | Imaging, physiology, connectomics | *Drosophila* | Walking and sideways travel; PFN perturbation | Vectors as sinusoids; rotation and addition give allocentric travel direction | Explicit vector arithmetic in neurons | A/I | replicated (two independent labs) |
+| lyu2022building; lu2022transforming | Imaging, physiology, connectomics | *Drosophila* | Walking and sideways travel; PFN perturbation | Vectors as sinusoids; rotation and addition give allocentric travel direction | Explicit vector arithmetic in neurons | A/I | replicated (two labs in companion papers; Lyu and Maimon co-author both, so not fully independent) [corrected by verifier] |
 | mussellspires2024converting; westeinde2024transforming | Goal and steering circuits | *Drosophila* | FC2 activation; PFL imaging and stimulation | Allocentric goal stored and compared with heading to steer | Stored goal variable and comparison operation | A/I | replicated (two independent labs) |
 | patel2024parallel | Walking-bee PI assay | Bumblebee *Bombus terrestris* | Multiple training vectors; recall at familiar site | Vectors stored long-term, in parallel, recalled by place | Addressable long-term vector memory | A | single study |
 | yilmaz2022cold | Cold anaesthesia | Dung beetle *Scarabaeus galenus* | Cooling after vector acquisition | Distance then direction memory lost | Short-term PI memory depends on ongoing activity | I | single study |
@@ -987,31 +993,31 @@ through published reviews.
 - [@keinath2017environmental] Keinath, A. T., Julian, J. B., Epstein, R. A., & Muzzio, I. A. (2017). Environmental geometry aligns the hippocampal map during spatial reorientation. *Current Biology*, 27(3), 309-317. doi:10.1016/j.cub.2016.11.046. verified
 - [@kim2017idiothetic] Kim, I. S., & Dickinson, M. H. (2017). Idiothetic path integration in the fruit fly Drosophila melanogaster. *Current Biology*, 27(15), 2227-2238.e3. doi:10.1016/j.cub.2017.06.026. verified
 - [@kim2017ring] Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V. (2017). Ring attractor dynamics in the Drosophila central brain. *Science*, 356(6340), 849-853. doi:10.1126/science.aal4835. verified
-- [@knaden2006ant] Knaden, M., & Wehner, R. (2006). Ant navigation: Resetting the path integrator. *Journal of Experimental Biology*, 209(1), 26-31. doi:10.1242/jeb.01976. unverified
-- [@knaden2006importance] Knaden, M., Lange, C., & Wehner, R. (2006). The importance of procedural knowledge in desert-ant navigation. *Current Biology*, 16(21), R916-R917. doi:10.1016/j.cub.2006.09.059. unverified
-- [@lattal1999trial] Lattal, K. M. (1999). Trial and intertrial durations in Pavlovian conditioning: Issues of learning and performance. *Journal of Experimental Psychology: Animal Behavior Processes*, 25(4), 433-450. doi:10.1037/0097-7403.25.4.433. unverified
-- [@lee2010modular] Lee, S. A., & Spelke, E. S. (2010). A modular geometric mechanism for reorientation in children. *Cognitive Psychology*, 61(2), 152-176. doi:10.1016/j.cogpsych.2010.04.002. unverified
-- [@lee2010two] Lee, S. A., & Spelke, E. S. (2010). Two systems of spatial representation underlying navigation. *Experimental Brain Research*, 206(2), 179-188. doi:10.1007/s00221-010-2349-5. unverified
-- [@lee2012chicks] Lee, S. A., Spelke, E. S., & Vallortigara, G. (2012). Chicks, like children, spontaneously reorient by three-dimensional environmental geometry, not by image matching. *Biology Letters*, 8(4), 492-494. doi:10.1098/rsbl.2012.0067. unverified
-- [@lee2017boundary] Lee, S. A. (2017). The boundary-based view of spatial cognition: A synthesis. *Current Opinion in Behavioral Sciences*, 16, 58-65. doi:10.1016/j.cobeha.2017.03.006. unverified
-- [@legge2014combining] Legge, E. L. G., Wystrach, A., Spetch, M. L., & Cheng, K. (2014). Combining sky and earth: Desert ants (*Melophorus bagoti*) show weighted integration of celestial and terrestrial cues. *Journal of Experimental Biology*. doi:10.1242/jeb.107862. unverified (volume and pages not in Crossref record)
-- [@lejeune2006scalar] Lejeune, H., & Wearden, J. H. (2006). Scalar properties in animal timing: Conformity and violations. *Quarterly Journal of Experimental Psychology*, 59(11), 1875-1908. doi:10.1080/17470210600784649. unverified
-- [@lemoel2019central] Le Moël, F., Stone, T., Lihoreau, M., Wystrach, A., & Webb, B. (2019). The central complex as a potential substrate for vector based navigation. *Frontiers in Psychology*, 10, 690. doi:10.3389/fpsyg.2019.00690. unverified
-- [@lever2009boundary] Lever, C., Burton, S., Jeewajee, A., O'Keefe, J., & Burgess, N. (2009). Boundary vector cells in the subiculum of the hippocampal formation. *Journal of Neuroscience*, 29(31), 9771-9777. doi:10.1523/JNEUROSCI.1319-09.2009. unverified
-- [@lu2022transforming] Lu, J., Behbahani, A. H., Hamburg, L., Westeinde, E. A., Dawson, P. M., Lyu, C., Maimon, G., Dickinson, M. H., Druckmann, S., & Wilson, R. I. (2022). Transforming representations of movement from body- to world-centric space. *Nature*, 601(7891), 98-104. doi:10.1038/s41586-021-04191-x (online Dec 2021). unverified (brief's author order "Lu, Westeinde, Hamburg" is that of the bioRxiv preprint; the Nature version lists Behbahani second)
-- [@lyu2022building] Lyu, C., Abbott, L. F., & Maimon, G. (2022). Building an allocentric travelling direction signal via vector computation. *Nature*, 601(7891), 92-97. doi:10.1038/s41586-021-04067-0 (online Dec 2021). unverified
-- [@margules1988heading] Margules, J., & Gallistel, C. R. (1988). Heading in the rat: Determination by environmental shape. *Animal Learning & Behavior*, 16(4), 404-410. doi:10.3758/BF03209379. unverified
-- [@meck1983mode] Meck, W. H., & Church, R. M. (1983). A mode control model of counting and timing processes. *Journal of Experimental Psychology: Animal Behavior Processes*, 9(3), 320-334. doi:10.1037/0097-7403.9.3.320. unverified
-- [@menzel2005honey] Menzel, R., Greggers, U., Smith, A., Berger, S., Brandt, R., Brunke, S., Bundrock, G., Hülse, S., et al. (2005). Honey bees navigate according to a map-like spatial memory. *PNAS*, 102(8), 3040-3045. doi:10.1073/pnas.0408550102. unverified
-- [@menzel2011common] Menzel, R., Kirbach, A., Haass, W.-D., Fischer, B., Fuchs, J., Koblofsky, M., Lehmann, K., Reiter, L., Meyer, H., Nguyen, H., Jones, S., Norton, P., & Greggers, U. (2011). A common frame of reference for learned and communicated vectors in honeybee navigation. *Current Biology*, 21(8), 645-650. doi:10.1016/j.cub.2011.02.039. unverified
-- [@menzel2023navigation] Menzel, R. (2023). Navigation and dance communication in honeybees: A cognitive perspective. *Journal of Comparative Physiology A*, 209(4), 515-527. doi:10.1007/s00359-023-01619-9. unverified
-- [@merlin2009antennal] Merlin, C., Gegear, R. J., & Reppert, S. M. (2009). Antennal circadian clocks coordinate sun compass orientation in migratory monarch butterflies. *Science*, 325(5948), 1700-1704. doi:10.1126/science.1176221. unverified
-- [@miller1995assessment] Miller, R. R., Barnet, R. C., & Grahame, N. J. (1995). Assessment of the Rescorla-Wagner model. *Psychological Bulletin*, 117(3), 363-386. doi:10.1037/0033-2909.117.3.363. unverified
-- [@miller2007learning] Miller, N. Y., & Shettleworth, S. J. (2007). Learning about environmental geometry: An associative model. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(3), 191-212. doi:10.1037/0097-7403.33.3.191. unverified
-- [@miller2008associative] Miller, N. Y., & Shettleworth, S. J. (2008). An associative model of geometry learning: A modified choice rule. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(3), 419-422. doi:10.1037/0097-7403.34.3.419. unverified
-- [@mittelstaedt1980homing] Mittelstaedt, M.-L., & Mittelstaedt, H. (1980). Homing by path integration in a mammal. *Naturwissenschaften*, 67(11), 566-567. doi:10.1007/BF00450672. unverified
-- [@mouritsen2001migrating] Mouritsen, H., & Larsen, O. N. (2001). Migrating songbirds tested in computer-controlled Emlen funnels use stellar cues for a time-independent compass. *Journal of Experimental Biology*, 204(22), 3855-3865. doi:10.1242/jeb.204.22.3855. unverified
-- [@mouritsen2002virtual] Mouritsen, H., & Frost, B. J. (2002). Virtual migration in tethered flying monarch butterflies reveals their orientation mechanisms. *PNAS*, 99(15), 10162-10166. doi:10.1073/pnas.152137299. unverified
+- [@knaden2006ant] Knaden, M., & Wehner, R. (2006). Ant navigation: Resetting the path integrator. *Journal of Experimental Biology*, 209(1), 26-31. doi:10.1242/jeb.01976. verified
+- [@knaden2006importance] Knaden, M., Lange, C., & Wehner, R. (2006). The importance of procedural knowledge in desert-ant navigation. *Current Biology*, 16(21), R916-R917. doi:10.1016/j.cub.2006.09.059. verified
+- [@lattal1999trial] Lattal, K. M. (1999). Trial and intertrial durations in Pavlovian conditioning: Issues of learning and performance. *Journal of Experimental Psychology: Animal Behavior Processes*, 25(4), 433-450. doi:10.1037/0097-7403.25.4.433. verified
+- [@lee2010modular] Lee, S. A., & Spelke, E. S. (2010). A modular geometric mechanism for reorientation in children. *Cognitive Psychology*, 61(2), 152-176. doi:10.1016/j.cogpsych.2010.04.002. verified
+- [@lee2010two] Lee, S. A., & Spelke, E. S. (2010). Two systems of spatial representation underlying navigation. *Experimental Brain Research*, 206(2), 179-188. doi:10.1007/s00221-010-2349-5. verified
+- [@lee2012chicks] Lee, S. A., Spelke, E. S., & Vallortigara, G. (2012). Chicks, like children, spontaneously reorient by three-dimensional environmental geometry, not by image matching. *Biology Letters*, 8(4), 492-494. doi:10.1098/rsbl.2012.0067. verified
+- [@lee2017boundary] Lee, S. A. (2017). The boundary-based view of spatial cognition: A synthesis. *Current Opinion in Behavioral Sciences*, 16, 58-65. doi:10.1016/j.cobeha.2017.03.006. verified
+- [@legge2014combining] Legge, E. L. G., Wystrach, A., Spetch, M. L., & Cheng, K. (2014). Combining sky and earth: Desert ants (*Melophorus bagoti*) show weighted integration of celestial and terrestrial cues. *Journal of Experimental Biology*, 217(23), 4159-4166. doi:10.1242/jeb.107862. verified (volume, issue and pages from PubMed 25324340; not in Crossref record)
+- [@lejeune2006scalar] Lejeune, H., & Wearden, J. H. (2006). Scalar properties in animal timing: Conformity and violations. *Quarterly Journal of Experimental Psychology*, 59(11), 1875-1908. doi:10.1080/17470210600784649. verified
+- [@lemoel2019central] Le Moël, F., Stone, T., Lihoreau, M., Wystrach, A., & Webb, B. (2019). The central complex as a potential substrate for vector based navigation. *Frontiers in Psychology*, 10, 690. doi:10.3389/fpsyg.2019.00690. verified
+- [@lever2009boundary] Lever, C., Burton, S., Jeewajee, A., O'Keefe, J., & Burgess, N. (2009). Boundary vector cells in the subiculum of the hippocampal formation. *Journal of Neuroscience*, 29(31), 9771-9777. doi:10.1523/JNEUROSCI.1319-09.2009. verified
+- [@lu2022transforming] Lu, J., Behbahani, A. H., Hamburg, L., Westeinde, E. A., Dawson, P. M., Lyu, C., Maimon, G., Dickinson, M. H., Druckmann, S., & Wilson, R. I. (2022). Transforming representations of movement from body- to world-centric space. *Nature*, 601(7891), 98-104. doi:10.1038/s41586-021-04191-x (online Dec 2021). verified (brief's author order "Lu, Westeinde, Hamburg" is that of the bioRxiv preprint; the Nature version lists Behbahani second)
+- [@lyu2022building] Lyu, C., Abbott, L. F., & Maimon, G. (2022). Building an allocentric travelling direction signal via vector computation. *Nature*, 601(7891), 92-97. doi:10.1038/s41586-021-04067-0 (online Dec 2021). verified
+- [@margules1988heading] Margules, J., & Gallistel, C. R. (1988). Heading in the rat: Determination by environmental shape. *Animal Learning & Behavior*, 16(4), 404-410. doi:10.3758/BF03209379. verified
+- [@meck1983mode] Meck, W. H., & Church, R. M. (1983). A mode control model of counting and timing processes. *Journal of Experimental Psychology: Animal Behavior Processes*, 9(3), 320-334. doi:10.1037/0097-7403.9.3.320. verified
+- [@menzel2005honey] Menzel, R., Greggers, U., Smith, A., Berger, S., Brandt, R., Brunke, S., Bundrock, G., Hülse, S., et al. (2005). Honey bees navigate according to a map-like spatial memory. *PNAS*, 102(8), 3040-3045. doi:10.1073/pnas.0408550102. verified (15 authors per Crossref)
+- [@menzel2011common] Menzel, R., Kirbach, A., Haass, W.-D., Fischer, B., Fuchs, J., Koblofsky, M., Lehmann, K., Reiter, L., Meyer, H., Nguyen, H., Jones, S., Norton, P., & Greggers, U. (2011). A common frame of reference for learned and communicated vectors in honeybee navigation. *Current Biology*, 21(8), 645-650. doi:10.1016/j.cub.2011.02.039. verified
+- [@menzel2023navigation] Menzel, R. (2023). Navigation and dance communication in honeybees: A cognitive perspective. *Journal of Comparative Physiology A*, 209(4), 515-527. doi:10.1007/s00359-023-01619-9. verified
+- [@merlin2009antennal] Merlin, C., Gegear, R. J., & Reppert, S. M. (2009). Antennal circadian clocks coordinate sun compass orientation in migratory monarch butterflies. *Science*, 325(5948), 1700-1704. doi:10.1126/science.1176221. verified
+- [@miller1995assessment] Miller, R. R., Barnet, R. C., & Grahame, N. J. (1995). Assessment of the Rescorla-Wagner model. *Psychological Bulletin*, 117(3), 363-386. doi:10.1037/0033-2909.117.3.363. verified
+- [@miller2007learning] Miller, N. Y., & Shettleworth, S. J. (2007). Learning about environmental geometry: An associative model. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(3), 191-212. doi:10.1037/0097-7403.33.3.191. verified
+- [@miller2008associative] Miller, N. Y., & Shettleworth, S. J. (2008). An associative model of geometry learning: A modified choice rule. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(3), 419-422. doi:10.1037/0097-7403.34.3.419. verified
+- [@mittelstaedt1980homing] Mittelstaedt, M.-L., & Mittelstaedt, H. (1980). Homing by path integration in a mammal. *Naturwissenschaften*, 67(11), 566-567. doi:10.1007/BF00450672. verified
+- [@mouritsen2001migrating] Mouritsen, H., & Larsen, O. N. (2001). Migrating songbirds tested in computer-controlled Emlen funnels use stellar cues for a time-independent compass. *Journal of Experimental Biology*, 204(22), 3855-3865. doi:10.1242/jeb.204.22.3855. verified
+- [@mouritsen2002virtual] Mouritsen, H., & Frost, B. J. (2002). Virtual migration in tethered flying monarch butterflies reveals their orientation mechanisms. *PNAS*, 99(15), 10162-10166. doi:10.1073/pnas.152137299. verified
 - [@muller1988path] Müller, M., & Wehner, R. (1988). Path integration in desert ants, *Cataglyphis fortis*. *PNAS*, 85(14), 5287-5290. doi:10.1073/pnas.85.14.5287. unverified
 - [@mussellspires2024converting] Mussells Pires, P., Zhang, L., Parache, V., Abbott, L. F., & Maimon, G. (2024). Converting an allocentric goal into an egocentric steering signal. *Nature*, 626(8000), 808-818. doi:10.1038/s41586-023-07006-3. unverified
 - [@noorman2024maintaining] Noorman, M., Hulse, B. K., Jayaraman, V., Romani, S., & Hermundstad, A. M. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons. *Nature Neuroscience*, 27(11). doi:10.1038/s41593-024-01766-5. unverified (page range not in Crossref record)

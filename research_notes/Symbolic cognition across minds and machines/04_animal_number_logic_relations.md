@@ -3,7 +3,7 @@ id: "04"
 slug: animal_number_logic_relations
 title: Core number, abstract relations and logical inference in non-human animals
 cluster: B
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex]
@@ -72,9 +72,11 @@ published methodological challenge, failed replication or retraction is flagged.
    maps onto roughly 200 ms. Meck and Church proposed a single accumulator operating in
    "counting" or "timing" mode. [Marr:A] [Evidence:behavioural]
    [@meck1983mode]
-2. Rats can be trained to emit a required number of lever presses before switching
-   levers, and the distribution of run lengths tracks the required number, an early
-   demonstration that number controls behaviour independently of time. [Marr:A]
+2. Rats rewarded for pressing one lever at least a required number of times before
+   pressing a second lever (a premature switch reset the count) produced run lengths
+   whose distribution shifted with the required number, an early demonstration of
+   numerical control of behaviour; whether number rather than elapsed time controlled
+   the runs was not established by the sources checked [corrected by verifier]. [Marr:A]
    [Evidence:behavioural] [@platt1971localization]
 3. Rhesus monkeys trained to order numerosities 1–4 (with size, shape and colour varied
    to remove non-numerical cues) spontaneously ordered novel pairs drawn from 5–9 without
@@ -300,10 +302,12 @@ published methodological challenge, failed replication or retraction is flagged.
     inference. [Marr:I] [Evidence:lesion] [@dusek1997hippocampus]
 41. Inference by exclusion: great apes (four species) chose the baited cup when only the
     empty cup was shown or shaken silently, and controls ruled out attraction to noise and
-    learned cue use [@call2004inferences]; apes also inferred which of two foods remained
-    hidden after one was removed (the Premack procedure), but not when an arbitrary chip
-    stood for the removed item, with performance rising with age
-    [@premack1994levels; @call2006inferences]; three-cup tasks argue against a simple
+    learned cue use [@call2004inferences]; in the Premack procedure (two different
+    foods hidden, then one seen being eaten) only one of four chimpanzees in the original
+    study chose the container still holding food [@premack1994levels] [corrected by
+    verifier]; in Call's version apes inferred which food remained hidden, but not when
+    an arbitrary chip stood for the removed item, with performance rising with age
+    [@call2006inferences]; three-cup tasks argue against a simple
     "avoid the empty cup" rule [@call2022avoid]. Ravens (more than keas) and Grey parrots also
     choose by exclusion [@schloegl2009see; @pepperberg2013reasoning]. [Marr:A]
     [Evidence:comparative]
@@ -402,7 +406,7 @@ published methodological challenge, failed replication or retraction is flagged.
 | katz2006same | Set-size same/different | Pigeons (rhesus: katz2002mechanisms) | Training sets 8 → 1,024 | Transfer 51% → 85% | Abstract concept depends on exemplar breadth | A | replicated |
 | young1997entropy | 16-icon same/different arrays | Pigeons | Mixture arrays | Responding tracks array entropy | Perceptual-variability alternative to relational symbols | A | replicated (fagot2001discriminating; hochmann2017children) |
 | murphy2008rule | XYX vs XXY/YXX sequences | Rats | Novel-stimulus transfer | Transferred discrimination | Structural rule over sequences | A | contested (corballis2009rats; reply mondragon2009rats) |
-| mcgonigle1977monkeys; vonfersen1991transitive | Five-term series TI | Squirrel monkeys; pigeons | Premise pairs; BD test | Prefer B over D | Ordered-list representation | A | replicated (many species) |
+| mcgonigle1977monkeys; vonfersen1991transitive | Five-term series TI | Squirrel monkeys; pigeons | Premise pairs; BD test | Prefer B over D | Ordered-list representation on the symbolic reading; von Fersen et al. themselves proposed reinforcement-based value transfer [corrected by verifier] | A | replicated (many species) |
 | pazymino2004pinyon | Observed dominance encounters | Pinyon jays | Watch stranger vs known birds | Inferred own rank vs stranger | Social TI from indirect evidence | C/A | single study |
 | grosenick2007fish | Bystander fights | *A. burtoni* males | Watch pairwise fights only | Inferred implied hierarchy | Domain-specific TI representations | A | single study |
 | bond2003social; maclean2008social | Comparative TI on non-social stimuli | Corvids; lemurs | More vs less social species | Social species better (lemurs: only after random-order training; equal after ordered correction training) [corrected by verifier] | TI predisposition, not ability, tracks social ecology in lemurs [corrected by verifier] | C | replicated (two taxa) |
@@ -709,12 +713,17 @@ neurons, and rule neurons that abstract over stimuli.
 2. **Social-ecological specialisation of inference.** TI is better in more social species
    even with arbitrary stimuli [@bond2003social; @maclean2008social], although in lemurs
    the difference disappeared after training that presented the premises in serial order
-   [@maclean2008social] [corrected by verifier]; it was first
-   demonstrated under natural social conditions [@pazymino2004pinyon]; fish bystanders seem
+   [@maclean2008social] [corrected by verifier]; social TI was first
+   demonstrated under controlled conditions in pinyon jays, which inferred their own
+   dominance relative to strangers they had watched interacting with known birds
+   [@pazymino2004pinyon] [corrected by verifier]; fish bystanders seem
    to use both spatial and featural representations of rivals, from which Grosenick and
    colleagues infer that animals probably use "multiple domain-specific representations"
-   [@grosenick2007fish] [corrected by verifier]; wasp TI is linked to
-   hierarchy [@tibbetts2019transitive].
+   [@grosenick2007fish] [corrected by verifier]; the wasp authors only hypothesise that
+   species with social hierarchies may be predisposed to order information along one
+   dimension: no non-hierarchical species was tested, and their prediction that the more
+   social *P. dominula* would outperform *P. metricus* was not supported
+   [@tibbetts2019transitive] [corrected by verifier].
 3. **Inference overridden by domain biases.** Dogs' exclusion is masked by social-cue
    biases [@erdohegyi2007doglogic]; apes infer with causal cues (sound of food) but not
    with arbitrary markers [@call2004inferences; @call2006inferences]; ape four-cup logic
@@ -795,9 +804,11 @@ neurons, and rule neurons that abstract over stimuli.
    mapping [@howard2019symbolic].
 5. **Chick mental number line.** Comments argue that the analysis assumed chicks were
    unbiased between identical left and right stimuli and that the design had loopholes
-   [@harshaw2015comment; @mangalam2015comment]. Núñez and Fias argue that the data show at
-   most numerosity–space biases explainable by lateralised processing, not a number line
-   [@nunez2017ancestral]. *Response:* [@rugani2015response]; a new experiment controlling
+   [@harshaw2015comment; @mangalam2015comment]. Núñez and Fias argue that the data rest on loose
+   operational definitions and show neither numerosity-to-space mappings nor a number
+   line, that the chicks' baseline lateralised behaviour was overlooked, and that even
+   mere numerosity–space biases are not needed because lateralised processing in the
+   chick brain can explain the results [@nunez2017ancestral] [corrected by verifier]. *Response:* [@rugani2015response]; a new experiment controlling
    each chick's lateral bias found that numerical magnitude, not individual bias,
    explained left choices [@rugani2020numerical].
 6. **Duckling relational imprinting.** Hupé argues that a more robust statistical
@@ -827,8 +838,11 @@ neurons, and rule neurons that abstract over stimuli.
 10. **Transitive inference without logic.** *Target, in two sentences:* value-transfer
     and reinforcement accounts hold that end-anchored training gives B more accumulated
     reinforcement value than D, so "transitive" choice falls out of item values with no
-    ordered representation [@vonfersen1991transitive; @wynne1995reinforcement]; Vasconcelos
-    reviews the arguments on both sides [@vasconcelos2008transitive]. *Refutation:* in
+    ordered representation [@vonfersen1991transitive; @wynne1995reinforcement]; Vasconcelos's
+    review sides with them, concluding that reinforcement-based models are in a much better
+    empirical and theoretical position and that animal TI is a property of reinforcement
+    history rather than of inference [@vasconcelos2008transitive] [corrected by verifier].
+    *Refutation:* in
     monkeys measured values do not predict choices, list linking cannot be produced by
     values, and choices follow implied order even when reward value is set against it
     [@gazes2012cognitive; @jensen2019reward]; reward-prediction-error learners fail
@@ -884,8 +898,10 @@ neurons, and rule neurons that abstract over stimuli.
   computation needs an addressable read/write store, possibly molecular, for numbers
   carried across time [@gallistel2018finding; @gallistel2009memory] (debate continued
   in 08 and 13).
-- **What makes humans different: language, tokens, or many LoTs?** Premack: exposure to
-  a symbol code upgrades animal cognition [@premack1983codes], refined to "token training,
+- **What makes humans different: language, tokens, or many LoTs?** Premack: language training
+  enhanced chimpanzees' abstract judgments (analogies, proportions) but not spatial
+  inference; it cannot instil an abstract code, only improve the use of one the species
+  already has [@premack1983codes] [corrected by verifier], refined to "token training,
   not language" [@thompson1997languagenaive]. Gentner: relational language is needed to
   make relational capacity operational [@gentner2008relational; @gentner2010bootstrapping].
   Penn et al.: the discontinuity is deeper than language [@penn2008darwinsa]. Dehaene et
@@ -945,8 +961,9 @@ neurons, and rule neurons that abstract over stimuli.
 
 ## Sources
 
-Verification status for every entry: `unverified` (the verifier has not yet run). The
-note author located each record in Crossref, PubMed or OpenAlex unless stated otherwise.
+Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`) and,
+where useful, the record it was checked against. The note author located each record in
+Crossref, PubMed or OpenAlex unless stated otherwise.
 
 - [@aust2008inferential] Aust, U., Range, F., Steurer, M., & Huber, L. (2008). Inferential reasoning by exclusion in pigeons, dogs, and humans. *Animal Cognition*, 11(4), 587–597. https://doi.org/10.1007/s10071-008-0149-0 — verified
 - [@avarguesweber2012simultaneous] Avarguès-Weber, A., Dyer, A. G., Combe, M., & Giurfa, M. (2012). Simultaneous mastering of two abstract concepts by the miniature brain of bees. *PNAS*, 109(19), 7481–7486. https://doi.org/10.1073/pnas.1202576109 — verified
@@ -1048,56 +1065,56 @@ note author located each record in Crossref, PubMed or OpenAlex unless stated ot
 - [@nieder2009representation] Nieder, A., & Dehaene, S. (2009). Representation of number in the brain. *Annual Review of Neuroscience*, 32, 185–208. https://doi.org/10.1146/annurev.neuro.051508.135550 — verified
 - [@nieder2012supramodal] Nieder, A. (2012). Supramodal numerosity selectivity of neurons in primate prefrontal and posterior parietal cortices. *PNAS*, 109(29), 11860–11865. https://doi.org/10.1073/pnas.1204580109 — verified
 - [@nieder2016neuronal] Nieder, A. (2016). The neuronal code for number. *Nature Reviews Neuroscience*, 17(6), 366–382. https://doi.org/10.1038/nrn.2016.40 — verified
-- [@nieder2016representing] Nieder, A. (2016). Representing something out of nothing: The dawning of zero. *Trends in Cognitive Sciences*, 20(11), 830–842. https://doi.org/10.1016/j.tics.2016.08.008 — unverified
-- [@nieder2021evolutionary] Nieder, A. (2021). The evolutionary history of brains for numbers. *Trends in Cognitive Sciences*, 25(7), 608–621. https://doi.org/10.1016/j.tics.2021.03.012 — unverified
-- [@nunez2017ancestral] Núñez, R., & Fias, W. (2017). Ancestral mental number lines: What is the evidence? *Cognitive Science*, 41(8), 2262–2266. https://doi.org/10.1111/cogs.12296 — unverified (online 2015, issue 2017)
-- [@obozova2015analogical] Obozova, T., Smirnova, A., Zorina, Z., & Wasserman, E. (2015). Analogical reasoning in amazons. *Animal Cognition*, 18(6), 1363–1371. https://doi.org/10.1007/s10071-015-0882-0 — unverified
-- [@pazymino2004pinyon] Paz-y-Miño C., G., Bond, A. B., Kamil, A. C., & Balda, R. P. (2004). Pinyon jays use transitive inference to predict social dominance. *Nature*, 430(7001), 778–781. https://doi.org/10.1038/nature02723 — unverified
-- [@penn2007causal] Penn, D. C., & Povinelli, D. J. (2007). Causal cognition in human and nonhuman animals: A comparative, critical review. *Annual Review of Psychology*, 58, 97–118. https://doi.org/10.1146/annurev.psych.58.110405.085555 — unverified
-- [@penn2008darwinsa] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's mistake: Explaining the discontinuity between human and nonhuman minds. *Behavioral and Brain Sciences*, 31(2), 109–130. https://doi.org/10.1017/S0140525X08003543 — unverified
-- [@penn2008darwinsb] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's triumph: Explaining the uniqueness of the human mind without a deus ex machina. *Behavioral and Brain Sciences*, 31(2), 153–178. https://doi.org/10.1017/S0140525X08003798 — unverified
-- [@pepperberg1987acquisition] Pepperberg, I. M. (1987). Acquisition of the same/different concept by an African Grey parrot (*Psittacus erithacus*): Learning with respect to categories of color, shape, and material. *Animal Learning & Behavior*, 15(4), 423–432. https://doi.org/10.3758/BF03205051 — unverified
-- [@pepperberg2005number] Pepperberg, I. M., & Gordon, J. D. (2005). Number comprehension by a Grey parrot (*Psittacus erithacus*), including a zero-like concept. *Journal of Comparative Psychology*, 119(2), 197–209. https://doi.org/10.1037/0735-7036.119.2.197 — unverified
-- [@pepperberg2006grey] Pepperberg, I. M. (2006). Grey parrot numerical competence: A review. *Animal Cognition*, 9(4), 377–391. https://doi.org/10.1007/s10071-006-0034-7 — unverified
-- [@pepperberg2008difficulties] Pepperberg, I. M. (2008). Difficulties with "humaniqueness". *Behavioral and Brain Sciences*, 31(2), 143–144. https://doi.org/10.1017/S0140525X08003695 — unverified
-- [@pepperberg2012further] Pepperberg, I. M. (2012). Further evidence for addition and numerical competence by a Grey parrot (*Psittacus erithacus*). *Animal Cognition*, 15(4), 711–717. https://doi.org/10.1007/s10071-012-0470-5 — unverified (erratum: https://doi.org/10.1007/s10071-012-0476-z)
-- [@pepperberg2012grey] Pepperberg, I. M., & Carey, S. (2012). Grey parrot number acquisition: The inference of cardinal value from ordinal position on the numeral list. *Cognition*, 125(2), 219–232. https://doi.org/10.1016/j.cognition.2012.07.003 — unverified
-- [@pepperberg2013reasoning] Pepperberg, I. M., Koepke, A., Livingston, P., Girard, M., & Hartsfield, L. A. (2013). Reasoning by inference: Further studies on exclusion in grey parrots (*Psittacus erithacus*). *Journal of Comparative Psychology*, 127(3), 272–281. https://doi.org/10.1037/a0031641 — unverified
-- [@pepperberg2019logical] Pepperberg, I. M., Gray, S. L., Mody, S., Cornero, F. M., & Carey, S. (2019). Logical reasoning by a Grey parrot? A case study of the disjunctive syllogism. *Behaviour*, 156(5–8), 409–445. https://doi.org/10.1163/1568539X-00003528 — unverified
-- [@platt1971localization] Platt, J. R., & Johnson, D. M. (1971). Localization of position within a homogeneous behavior chain: Effects of error contingencies. *Learning and Motivation*, 2(4), 386–414. https://doi.org/10.1016/0023-9690(71)90020-8 — unverified (description of the procedure from the author's knowledge)
-- [@premack1983codes] Premack, D. (1983). The codes of man and beasts. *Behavioral and Brain Sciences*, 6(1), 125–136. https://doi.org/10.1017/S0140525X00015077 — unverified
-- [@premack1994levels] Premack, D., & Premack, A. J. (1994). Levels of causal understanding in chimpanzees and children. *Cognition*, 50(1–3), 347–362. https://doi.org/10.1016/0010-0277(94)90035-3 — unverified
-- [@premack2007human] Premack, D. (2007). Human and animal cognition: Continuity and discontinuity. *PNAS*, 104(35), 13861–13867. https://doi.org/10.1073/pnas.0706147104 — unverified
-- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261. https://doi.org/10.1017/S0140525X22002849 — unverified (online 2022)
-- [@ramirezcardenas2016neuronal] Ramirez-Cardenas, A., Moskaleva, M., & Nieder, A. (2016). Neuronal representation of numerosity zero in the primate parieto-frontal number network. *Current Biology*, 26(10), 1285–1294. https://doi.org/10.1016/j.cub.2016.03.052 — unverified
-- [@roitman2007monotonic] Roitman, J. D., Brannon, E. M., & Platt, M. L. (2007). Monotonic coding of numerosity in macaque lateral intraparietal area. *PLoS Biology*, 5(8), e208. https://doi.org/10.1371/journal.pbio.0050208 — unverified
-- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245–280). Academic Press. — unverifiable so far (no Crossref or OpenAlex record; details from secondary citations; content not checked against the text) [UNVERIFIED]
-- [@rugani2015number] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Number-space mapping in the newborn chick resembles humans' mental number line. *Science*, 347(6221), 534–536. https://doi.org/10.1126/science.aaa1379 — unverified
-- [@rugani2015response] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Response to Comments on "Number-space mapping in the newborn chick resembles humans' mental number line". *Science*, 348(6242), 1438. https://doi.org/10.1126/science.aab0002 — unverified
-- [@rugani2020numerical] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2020). Numerical magnitude, rather than individual bias, explains spatial numerical association in newborn chicks. *eLife*, 9, e54662. https://doi.org/10.7554/eLife.54662 — unverified
-- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: A putative signature of human singularity. *PNAS*, 118(16), e2023123118. https://doi.org/10.1073/pnas.2023123118 — unverified
-- [@sawamura2002numerical] Sawamura, H., Shima, K., & Tanji, J. (2002). Numerical representation for action in the parietal cortex of the monkey. *Nature*, 415(6874), 918–922. https://doi.org/10.1038/415918a — unverified
-- [@schloegl2009see] Schloegl, C., Dierks, A., Gajdon, G. K., Huber, L., Kotrschal, K., & Bugnyar, T. (2009). What you see is what you get? Exclusion performances in ravens and keas. *PLoS ONE*, 4(8), e6368. https://doi.org/10.1371/journal.pone.0006368 — unverified
-- [@shaki2020nothing] Shaki, S., & Fischer, M. H. (2020). Nothing to dance about: Unclear evidence for symbolic representations and numerical competence in honeybees. A comment on Howard et al. (2019). *Proceedings of the Royal Society B*, 287(1925), 20192840. https://doi.org/10.1098/rspb.2019.2840 — unverified (content known from the title only)
-- [@shettleworth2012modularity] Shettleworth, S. J. (2012). Modularity, comparative cognition and human uniqueness. *Philosophical Transactions of the Royal Society B*, 367(1603), 2794–2802. https://doi.org/10.1098/rstb.2012.0211 — unverified
-- [@skorupski2018counting] Skorupski, P., MaBouDi, H., Galpayage Dona, H. S., & Chittka, L. (2018). Counting insects. *Philosophical Transactions of the Royal Society B*, 373(1740), 20160513. https://doi.org/10.1098/rstb.2016.0513 — unverified (cited only as a review of insect numerical competence and its mechanisms)
-- [@smirnova2015crows] Smirnova, A., Zorina, Z., Obozova, T., & Wasserman, E. (2015). Crows spontaneously exhibit analogical reasoning. *Current Biology*, 25(2), 256–260. https://doi.org/10.1016/j.cub.2014.11.063 — unverified
-- [@smirnova2021crows] Smirnova, A. A., Obozova, T. A., Zorina, Z. A., & Wasserman, E. A. (2021). How do crows and parrots come to spontaneously perceive relations-between-relations? *Current Opinion in Behavioral Sciences*, 37, 109–117. https://doi.org/10.1016/j.cobeha.2020.11.009 — unverified
-- [@tencate2012revisiting] ten Cate, C., & Okanoya, K. (2012). Revisiting the syntactic abilities of non-human animals: Natural vocalizations and artificial grammar learning. *Philosophical Transactions of the Royal Society B*, 367(1598), 1984–1994. https://doi.org/10.1098/rstb.2012.0055 — unverified
-- [@thompson1997languagenaive] Thompson, R. K. R., Oden, D. L., & Boysen, S. T. (1997). Language-naive chimpanzees (*Pan troglodytes*) judge relations between relations in a conceptual matching-to-sample task. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(1), 31–43. https://doi.org/10.1037/0097-7403.23.1.31 — unverified
-- [@thompson2000categorical] Thompson, R. K. R., & Oden, D. L. (2000). Categorical perception and conceptual judgments by nonhuman primates: The paleological monkey and the analogical ape. *Cognitive Science*, 24(3), 363–396. https://doi.org/10.1207/s15516709cog2403_2 — unverified
-- [@tibbetts2019transitive] Tibbetts, E. A., Agudelo, J., Pandit, S., & Riojas, J. (2019). Transitive inference in *Polistes* paper wasps. *Biology Letters*, 15(5), 20190015. https://doi.org/10.1098/rsbl.2019.0015 — unverified
-- [@vasconcelos2008transitive] Vasconcelos, M. (2008). Transitive inference in non-human animals: An empirical and theoretical analysis. *Behavioural Processes*, 78(3), 313–334. https://doi.org/10.1016/j.beproc.2008.02.017 — unverified
-- [@veit2013abstract] Veit, L., & Nieder, A. (2013). Abstract rule neurons in the endbrain support intelligent behaviour in corvid songbirds. *Nature Communications*, 4, 2878. https://doi.org/10.1038/ncomms3878 — unverified
-- [@versace2017spontaneous] Versace, E., Spierings, M. J., Caffini, M., ten Cate, C., & Vallortigara, G. (2017). Spontaneous generalization of abstract multimodal patterns in young domestic chicks. *Animal Cognition*, 20(3), 521–529. https://doi.org/10.1007/s10071-017-1079-5 — unverified (cited only for the title-level claim)
-- [@viswanathan2013neuronal] Viswanathan, P., & Nieder, A. (2013). Neuronal correlates of a visual "sense of number" in primate parietal and prefrontal cortices. *PNAS*, 110(27), 11187–11192. https://doi.org/10.1073/pnas.1308141110 — unverified
-- [@vonfersen1991transitive] von Fersen, L., Wynne, C. D. L., Delius, J. D., & Staddon, J. E. R. (1991). Transitive inference formation in pigeons. *Journal of Experimental Psychology: Animal Behavior Processes*, 17(3), 334–341. https://doi.org/10.1037/0097-7403.17.3.334 — unverified
-- [@wagener2018neurons] Wagener, L., Loconsole, M., Ditz, H. M., & Nieder, A. (2018). Neurons in the endbrain of numerically naive crows spontaneously encode visual numerosity. *Current Biology*, 28(7), 1090–1094.e4. https://doi.org/10.1016/j.cub.2018.02.023 — unverified
-- [@wallis2001single] Wallis, J. D., Anderson, K. C., & Miller, E. K. (2001). Single neurons in prefrontal cortex encode abstract rules. *Nature*, 411(6840), 953–956. https://doi.org/10.1038/35082081 — unverified
-- [@wasserman2010same] Wasserman, E. A., & Young, M. E. (2010). Same–different discrimination: The keel and backbone of thought and reasoning. *Journal of Experimental Psychology: Animal Behavior Processes*, 36(1), 3–22. https://doi.org/10.1037/a0016327 — unverified
-- [@wynne1995reinforcement] Wynne, C. D. L. (1995). Reinforcement accounts for transitive inference performance. *Animal Learning & Behavior*, 23(2), 207–217. https://doi.org/10.3758/BF03199936 — unverified
-- [@young1997entropy] Young, M. E., & Wasserman, E. A. (1997). Entropy detection by pigeons: Response to mixed visual displays after same–different discrimination training. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(2), 157–170. https://doi.org/10.1037/0097-7403.23.2.157 — unverified
-- [@zanon2026stimuli] Zanon, M., Vallortigara, G., Garcia, J. E., Dyer, A. G., Avarguès-Weber, A., Giurfa, M., Greentree, A. D., & Howard, S. R. (2026). Stimuli that fit: A biology-aligned approach to numerical cognition research. *Proceedings of the Royal Society B*, 293(2069), 20253057. https://doi.org/10.1098/rspb.2025.3057 — unverified
+- [@nieder2016representing] Nieder, A. (2016). Representing something out of nothing: The dawning of zero. *Trends in Cognitive Sciences*, 20(11), 830–842. https://doi.org/10.1016/j.tics.2016.08.008 — verified (Crossref, PubMed abstract)
+- [@nieder2021evolutionary] Nieder, A. (2021). The evolutionary history of brains for numbers. *Trends in Cognitive Sciences*, 25(7), 608–621. https://doi.org/10.1016/j.tics.2021.03.012 — verified (Crossref, PubMed abstract)
+- [@nunez2017ancestral] Núñez, R., & Fias, W. (2017). Ancestral mental number lines: What is the evidence? *Cognitive Science*, 41(8), 2262–2266. https://doi.org/10.1111/cogs.12296 — verified (online 2015, issue 2017; claim wording corrected by verifier against the abstract)
+- [@obozova2015analogical] Obozova, T., Smirnova, A., Zorina, Z., & Wasserman, E. (2015). Analogical reasoning in amazons. *Animal Cognition*, 18(6), 1363–1371. https://doi.org/10.1007/s10071-015-0882-0 — verified (Crossref, PubMed abstract: two orange-winged amazons, spontaneous RMTS after identity MTS)
+- [@pazymino2004pinyon] Paz-y-Miño C., G., Bond, A. B., Kamil, A. C., & Balda, R. P. (2004). Pinyon jays use transitive inference to predict social dominance. *Nature*, 430(7001), 778–781. https://doi.org/10.1038/nature02723 — verified (claim corrected by verifier: first controlled demonstration of social TI, not of TI as such)
+- [@penn2007causal] Penn, D. C., & Povinelli, D. J. (2007). Causal cognition in human and nonhuman animals: A comparative, critical review. *Annual Review of Psychology*, 58, 97–118. https://doi.org/10.1146/annurev.psych.58.110405.085555 — verified (Crossref; online 2006)
+- [@penn2008darwinsa] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's mistake: Explaining the discontinuity between human and nonhuman minds. *Behavioral and Brain Sciences*, 31(2), 109–130. https://doi.org/10.1017/S0140525X08003543 — verified (Crossref abstract)
+- [@penn2008darwinsb] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's triumph: Explaining the uniqueness of the human mind without a deus ex machina. *Behavioral and Brain Sciences*, 31(2), 153–178. https://doi.org/10.1017/S0140525X08003798 — verified (Crossref abstract; authors' response to commentaries)
+- [@pepperberg1987acquisition] Pepperberg, I. M. (1987). Acquisition of the same/different concept by an African Grey parrot (*Psittacus erithacus*): Learning with respect to categories of color, shape, and material. *Animal Learning & Behavior*, 15(4), 423–432. https://doi.org/10.3758/BF03205051 — verified (Crossref)
+- [@pepperberg2005number] Pepperberg, I. M., & Gordon, J. D. (2005). Number comprehension by a Grey parrot (*Psittacus erithacus*), including a zero-like concept. *Journal of Comparative Psychology*, 119(2), 197–209. https://doi.org/10.1037/0735-7036.119.2.197 — verified (Crossref, abstract checked)
+- [@pepperberg2006grey] Pepperberg, I. M. (2006). Grey parrot numerical competence: A review. *Animal Cognition*, 9(4), 377–391. https://doi.org/10.1007/s10071-006-0034-7 — verified (Crossref, PubMed)
+- [@pepperberg2008difficulties] Pepperberg, I. M. (2008). Difficulties with "humaniqueness". *Behavioral and Brain Sciences*, 31(2), 143–144. https://doi.org/10.1017/S0140525X08003695 — verified (Crossref abstract; reference list includes the parrot studies)
+- [@pepperberg2012further] Pepperberg, I. M. (2012). Further evidence for addition and numerical competence by a Grey parrot (*Psittacus erithacus*). *Animal Cognition*, 15(4), 711–717. https://doi.org/10.1007/s10071-012-0470-5 — verified (erratum: *Animal Cognition*, 15(4), 719, https://doi.org/10.1007/s10071-012-0476-z)
+- [@pepperberg2012grey] Pepperberg, I. M., & Carey, S. (2012). Grey parrot number acquisition: The inference of cardinal value from ordinal position on the numeral list. *Cognition*, 125(2), 219–232. https://doi.org/10.1016/j.cognition.2012.07.003 — verified (Crossref, PubMed abstract)
+- [@pepperberg2013reasoning] Pepperberg, I. M., Koepke, A., Livingston, P., Girard, M., & Hartsfield, L. A. (2013). Reasoning by inference: Further studies on exclusion in grey parrots (*Psittacus erithacus*). *Journal of Comparative Psychology*, 127(3), 272–281. https://doi.org/10.1037/a0031641 — verified (Crossref, abstract checked)
+- [@pepperberg2019logical] Pepperberg, I. M., Gray, S. L., Mody, S., Cornero, F. M., & Carey, S. (2019). Logical reasoning by a Grey parrot? A case study of the disjunctive syllogism. *Behaviour*, 156(5–8), 409–445. https://doi.org/10.1163/1568539X-00003528 — verified (Crossref abstract; online 2018, issue 2019)
+- [@platt1971localization] Platt, J. R., & Johnson, D. M. (1971). Localization of position within a homogeneous behavior chain: Effects of error contingencies. *Learning and Motivation*, 2(4), 386–414. https://doi.org/10.1016/0023-9690(71)90020-8 — verified (Crossref; no abstract available; procedure checked against a secondary summary, PMC7870758; claim qualified by verifier)
+- [@premack1983codes] Premack, D. (1983). The codes of man and beasts. *Behavioral and Brain Sciences*, 6(1), 125–136. https://doi.org/10.1017/S0140525X00015077 — verified (Crossref abstract; claim qualified by verifier)
+- [@premack1994levels] Premack, D., & Premack, A. J. (1994). Levels of causal understanding in chimpanzees and children. *Cognition*, 50(1–3), 347–362. https://doi.org/10.1016/0010-0277(94)90035-3 — verified (Crossref; no abstract; result checked against secondary summaries, PMC3625412 and PMC3973590: one of four chimpanzees succeeded; claim corrected by verifier)
+- [@premack2007human] Premack, D. (2007). Human and animal cognition: Continuity and discontinuity. *PNAS*, 104(35), 13861–13867. https://doi.org/10.1073/pnas.0706147104 — verified (Crossref abstract)
+- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261. https://doi.org/10.1017/S0140525X22002849 — verified (online 2022; Crossref abstract)
+- [@ramirezcardenas2016neuronal] Ramirez-Cardenas, A., Moskaleva, M., & Nieder, A. (2016). Neuronal representation of numerosity zero in the primate parieto-frontal number network. *Current Biology*, 26(10), 1285–1294. https://doi.org/10.1016/j.cub.2016.03.052 — verified (Crossref, PubMed abstract)
+- [@roitman2007monotonic] Roitman, J. D., Brannon, E. M., & Platt, M. L. (2007). Monotonic coding of numerosity in macaque lateral intraparietal area. *PLoS Biology*, 5(8), e208. https://doi.org/10.1371/journal.pbio.0050208 — verified (Crossref, abstract checked)
+- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245–280). Academic Press. — unverifiable (no chapter-level record in Crossref or OpenAlex; Open Library confirms the series volume, Academic Press, 1976, eds. Sprague and Epstein, but not the chapter; title and pages from secondary citations; content not checked against the text) [UNVERIFIED]
+- [@rugani2015number] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Number-space mapping in the newborn chick resembles humans' mental number line. *Science*, 347(6221), 534–536. https://doi.org/10.1126/science.aaa1379 — verified (Crossref abstract)
+- [@rugani2015response] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Response to Comments on "Number-space mapping in the newborn chick resembles humans' mental number line". *Science*, 348(6242), 1438. https://doi.org/10.1126/science.aab0002 — verified (Crossref, OpenAlex abstract)
+- [@rugani2020numerical] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2020). Numerical magnitude, rather than individual bias, explains spatial numerical association in newborn chicks. *eLife*, 9, e54662. https://doi.org/10.7554/eLife.54662 — verified (Crossref, OpenAlex abstract)
+- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: A putative signature of human singularity. *PNAS*, 118(16), e2023123118. https://doi.org/10.1073/pnas.2023123118 — verified (Crossref, OpenAlex abstract)
+- [@sawamura2002numerical] Sawamura, H., Shima, K., & Tanji, J. (2002). Numerical representation for action in the parietal cortex of the monkey. *Nature*, 415(6874), 918–922. https://doi.org/10.1038/415918a — verified (Crossref, PubMed abstract)
+- [@schloegl2009see] Schloegl, C., Dierks, A., Gajdon, G. K., Huber, L., Kotrschal, K., & Bugnyar, T. (2009). What you see is what you get? Exclusion performances in ravens and keas. *PLoS ONE*, 4(8), e6368. https://doi.org/10.1371/journal.pone.0006368 — verified (Crossref, OpenAlex abstract)
+- [@shaki2020nothing] Shaki, S., & Fischer, M. H. (2020). Nothing to dance about: Unclear evidence for symbolic representations and numerical competence in honeybees. A comment on: Symbolic representation of numerosity by honeybees (*Apis mellifera*): Matching characters to small quantities. *Proceedings of the Royal Society B*, 287(1925), 20192840. https://doi.org/10.1098/rspb.2019.2840 — corrected (full title per Crossref/PubMed; arguments checked against PMC summary)
+- [@shettleworth2012modularity] Shettleworth, S. J. (2012). Modularity, comparative cognition and human uniqueness. *Philosophical Transactions of the Royal Society B*, 367(1603), 2794–2802. https://doi.org/10.1098/rstb.2012.0211 — verified (Crossref, OpenAlex abstract)
+- [@skorupski2018counting] Skorupski, P., MaBouDi, H., Galpayage Dona, H. S., & Chittka, L. (2018). Counting insects. *Philosophical Transactions of the Royal Society B*, 373(1740), 20160513. https://doi.org/10.1098/rstb.2016.0513 — verified (Crossref, OpenAlex abstract)
+- [@smirnova2015crows] Smirnova, A., Zorina, Z., Obozova, T., & Wasserman, E. (2015). Crows spontaneously exhibit analogical reasoning. *Current Biology*, 25(2), 256–260. https://doi.org/10.1016/j.cub.2014.11.063 — verified (Crossref, PubMed abstract; online 2014)
+- [@smirnova2021crows] Smirnova, A. A., Obozova, T. A., Zorina, Z. A., & Wasserman, E. A. (2021). How do crows and parrots come to spontaneously perceive relations-between-relations? *Current Opinion in Behavioral Sciences*, 37, 109–117. https://doi.org/10.1016/j.cobeha.2020.11.009 — verified (Crossref; no abstract available)
+- [@tencate2012revisiting] ten Cate, C., & Okanoya, K. (2012). Revisiting the syntactic abilities of non-human animals: Natural vocalizations and artificial grammar learning. *Philosophical Transactions of the Royal Society B*, 367(1598), 1984–1994. https://doi.org/10.1098/rstb.2012.0055 — verified (Crossref, OpenAlex abstract)
+- [@thompson1997languagenaive] Thompson, R. K. R., Oden, D. L., & Boysen, S. T. (1997). Language-naive chimpanzees (*Pan troglodytes*) judge relations between relations in a conceptual matching-to-sample task. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(1), 31–43. https://doi.org/10.1037/0097-7403.23.1.31 — verified (Crossref, OpenAlex abstract)
+- [@thompson2000categorical] Thompson, R. K. R., & Oden, D. L. (2000). Categorical perception and conceptual judgments by nonhuman primates: The paleological monkey and the analogical ape. *Cognitive Science*, 24(3), 363–396. https://doi.org/10.1207/s15516709cog2403_2 — verified (Crossref, OpenAlex abstract)
+- [@tibbetts2019transitive] Tibbetts, E. A., Agudelo, J., Pandit, S., & Riojas, J. (2019). Transitive inference in *Polistes* paper wasps. *Biology Letters*, 15(5), 20190015. https://doi.org/10.1098/rsbl.2019.0015 — verified (Crossref, PMC6548734; KQ7 claim corrected by verifier)
+- [@vasconcelos2008transitive] Vasconcelos, M. (2008). Transitive inference in non-human animals: An empirical and theoretical analysis. *Behavioural Processes*, 78(3), 313–334. https://doi.org/10.1016/j.beproc.2008.02.017 — verified (Crossref, PubMed abstract; Challenge 10 claim corrected by verifier)
+- [@veit2013abstract] Veit, L., & Nieder, A. (2013). Abstract rule neurons in the endbrain support intelligent behaviour in corvid songbirds. *Nature Communications*, 4, 2878. https://doi.org/10.1038/ncomms3878 — verified (Crossref, PubMed abstract)
+- [@versace2017spontaneous] Versace, E., Spierings, M. J., Caffini, M., ten Cate, C., & Vallortigara, G. (2017). Spontaneous generalization of abstract multimodal patterns in young domestic chicks. *Animal Cognition*, 20(3), 521–529. https://doi.org/10.1007/s10071-017-1079-5 — verified (Crossref, PubMed abstract)
+- [@viswanathan2013neuronal] Viswanathan, P., & Nieder, A. (2013). Neuronal correlates of a visual "sense of number" in primate parietal and prefrontal cortices. *PNAS*, 110(27), 11187–11192. https://doi.org/10.1073/pnas.1308141110 — verified (Crossref abstract, PMC3704030: monkeys performed a colour-matching task)
+- [@vonfersen1991transitive] von Fersen, L., Wynne, C. D. L., Delius, J. D., & Staddon, J. E. R. (1991). Transitive inference formation in pigeons. *Journal of Experimental Psychology: Animal Behavior Processes*, 17(3), 334–341. https://doi.org/10.1037/0097-7403.17.3.334 — verified (Crossref, OpenAlex abstract; evidence-table entry corrected by verifier)
+- [@wagener2018neurons] Wagener, L., Loconsole, M., Ditz, H. M., & Nieder, A. (2018). Neurons in the endbrain of numerically naive crows spontaneously encode visual numerosity. *Current Biology*, 28(7), 1090–1094.e4. https://doi.org/10.1016/j.cub.2018.02.023 — verified (Crossref, PubMed abstract)
+- [@wallis2001single] Wallis, J. D., Anderson, K. C., & Miller, E. K. (2001). Single neurons in prefrontal cortex encode abstract rules. *Nature*, 411(6840), 953–956. https://doi.org/10.1038/35082081 — verified (Crossref, PubMed abstract)
+- [@wasserman2010same] Wasserman, E. A., & Young, M. E. (2010). Same–different discrimination: The keel and backbone of thought and reasoning. *Journal of Experimental Psychology: Animal Behavior Processes*, 36(1), 3–22. https://doi.org/10.1037/a0016327 — verified (Crossref, OpenAlex abstract)
+- [@wynne1995reinforcement] Wynne, C. D. L. (1995). Reinforcement accounts for transitive inference performance. *Animal Learning & Behavior*, 23(2), 207–217. https://doi.org/10.3758/BF03199936 — verified (Crossref; abstract read from publisher PDF)
+- [@young1997entropy] Young, M. E., & Wasserman, E. A. (1997). Entropy detection by pigeons: Response to mixed visual displays after same–different discrimination training. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(2), 157–170. https://doi.org/10.1037/0097-7403.23.2.157 — verified (Crossref, OpenAlex abstract)
+- [@zanon2026stimuli] Zanon, M., Vallortigara, G., Garcia, J. E., Dyer, A. G., Avarguès-Weber, A., Giurfa, M., Greentree, A. D., & Howard, S. R. (2026). Stimuli that fit: A biology-aligned approach to numerical cognition research. *Proceedings of the Royal Society B*, 293(2069), 20253057. https://doi.org/10.1098/rspb.2025.3057 — verified (Crossref, PubMed abstract)
 
 ### Seed-landmark audit
 

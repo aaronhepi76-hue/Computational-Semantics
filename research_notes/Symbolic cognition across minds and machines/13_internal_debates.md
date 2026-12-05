@@ -281,9 +281,10 @@ that FLN is a claim about a capacity, not about surface embedding in every langu
     [Evidence:comparative] [@everett2005cultural; @everett2009piraha]
 26. Nevins, Pesetsky and Rodrigues, re-analysing Everett's own earlier descriptions, find
     "strong syntactic and semantic evidence" for embedded clauses and no evidence that
-    Pirahã lacks quantifiers, and argue that the remaining properties (such as the ban on
-    prenominal possessor recursion) are familiar from languages whose speakers have no such
-    cultural restriction; the exchange continued in a further reply. [Marr:C]
+    Pirahã lacks quantifiers, and argue that most of the other properties of the
+    constructions Everett discusses (such as the ban on prenominal possessor recursion) are
+    familiar from languages whose speakers have no such cultural restriction [corrected by
+    verifier]; the exchange continued in a further reply. [Marr:C]
     [Evidence:theoretical] [@nevins2009piraha; @nevins2009evidence]
 27. A corpus study of natural Pirahã speech (collected by Everett and Sheldon) found "no
     unambiguous evidence for recursive embedding of sentences or noun phrases" and judged
@@ -423,6 +424,9 @@ dispute has sharpened but not closed.
     Fodor pressed the circularity objection. Rey develops it: analogy and bootstrapping can
     select among hypotheses only if the hypotheses are already expressible, and the
     selection problem is made vivid by Goodman's "grue" and the poverty of the stimulus.
+    Rey nonetheless ends ecumenically: concepts can be both innate and learned, and
+    learning can increase the child's psychological, though not semantic, expressive power
+    [corrected by verifier].
     [Marr:C] [Evidence:theoretical] [@fodor2010woof] [UNVERIFIED] [@rey2014innate]
 39. Carey replies that a theory of conceptual development must specify the innate
     repertoire, the differences between initial and mature states, and the transforming
@@ -443,12 +447,16 @@ dispute has sharpened but not closed.
     be tested without already possessing the target concepts, so Fodor's argument fails
     for mathematical concepts, given a neo-logicist view of abstraction principles.
     [Marr:C] [Evidence:theoretical] [@buijsman2021acquiring]
-43. A LoT model in which number-word meanings are learned by recombining 15 preselected
-    primitives (Piantadosi et al.; inference framing out of scope) was criticised by Rips
-    and colleagues: the learned concept is not discontinuous with the primitives, so the
-    model "accords better with" Fodor's claim that learning does not increase expressive
-    power, and its partial knowledge is consistent with infinitely many non-standard
-    meanings (for example integers that stop at ten). [Marr:C/A] [Evidence:computational]
+43. Piantadosi, Tenenbaum and Goodman present a LoT model that learns number-word meanings
+    by composing a preselected set of primitive operations (15, on Rips and colleagues'
+    count; inference framing out of scope) and claim that it makes bootstrapping
+    computationally and philosophically well-founded and answers Rips and colleagues'
+    earlier critique, since modular (Mod-N) alternatives are representable but less
+    probable hypotheses [corrected by verifier]. Rips and colleagues reply that the learned
+    concept is not discontinuous with the primitives, so the model "accords better with"
+    Fodor's claim that learning does not increase expressive power, and its partial
+    knowledge is consistent with infinitely many non-standard meanings (for example
+    integers that stop after ten or loop back to one). [Marr:C/A] [Evidence:computational]
     [@piantadosi2012bootstrapping; @rips2013statistical]
 44. Spelke offers a third route: natural number is constructed when the compositional
     semantics of natural language combines the outputs of core systems for small exact
@@ -552,9 +560,11 @@ irrational quantities); and neural evidence on whether representations of a sing
 property are coded by monotonic magnitude (analog) or by combinatorial codes.
 
 **Status.** Active. The existence of more than one format is now widely accepted inside the
-camp [@quiltydunn2020perceptual; @pearson2015heterogeneity; @fodor2007revenge]; the
-disputes concern which systems use which format (perception versus working memory; ANS
-content) [@block2023perception; @clarke2021numbers].
+camp [@quiltydunn2020perceptual; @fodor2007revenge], and from the depictive side of the
+imagery debate Pearson and Kosslyn argue that at least one non-propositional format exists
+[@pearson2015heterogeneity] [corrected by verifier]; the disputes concern which systems
+use which format (perception versus working memory; ANS content)
+[@block2023perception; @clarke2021numbers].
 
 *Inferences (this note).* Gallistel's treatment of magnitudes as symbols in a read/write
 memory (D8) is the most radical "discrete-symbol" position: on it, an analog magnitude is
@@ -731,7 +741,9 @@ their connectivity. Both sides now cite the same optogenetic and cerebellar data
     [@gallistel2017coding; @gallistel2021physical; @gallistel2018finding]
 73. Engram cells in mice retained memory under protein-synthesis-inhibitor amnesia
     (optogenetic activation restored retrieval) even though synaptic strengthening was
-    absent, which Ryan et al. attribute to a retained pattern of engram-cell connectivity;
+    absent; retrieval correlated with retained engram-cell-specific connectivity, and Ryan
+    et al. propose that this connectivity pattern stores the memory while strengthened
+    synapses serve its natural retrieval [corrected by verifier];
     Josselyn and Tonegawa's review concludes that the findings "are beginning to define an
     engram as the basic unit of memory" [corrected by verifier].
     [Marr:I] [Evidence:neurophysiological] [@ryan2015engram; @josselyn2020memory]
@@ -767,9 +779,13 @@ stem lists rather than by retrieving whole stored forms [corrected by verifier].
     Pinker's Words and Rules theory keeps both a rule ("add -ed to a Verb") and an
     associative memory for irregulars. [Marr:A] [Evidence:computational]
     [@pinker1988language; @pinker1999words; @pinker2002past]
-77. German inflection supports the rule-as-default account: the regular suffix applies
-    "whenever memory access fails", in 21 circumstances for the regular past tense,
-    independently of its type frequency. [Marr:A] [Evidence:behavioural]
+77. Marcus and colleagues identify 21 circumstances in which the English regular past-tense
+    suffix applies as the default "whenever memory access fails" (for example novel,
+    unusual-sounding, and rootless and headless derived words), and show that the German
+    participle -t and plural -s, though they apply to a small minority of verbs and nouns,
+    behave in the same way as defaults, corroborated by two rating experiments on novel
+    German words; default status therefore does not depend on type frequency
+    [corrected by verifier]. [Marr:A] [Evidence:behavioural]
     [@marcus1995german]
 78. Patients with posterior aphasia and Alzheimer's disease made more errors on irregular
     than on regular and novel verbs, whereas patients with anterior aphasia and Parkinson's
@@ -831,8 +847,10 @@ networks trained to be systematic and with mechanistic analyses of symbol-like c
 84. Fodor and McLaughlin argue that in tensor-product representations the constituents of a
     complex representation are not tokened when it is tokened, so they cannot be causally
     efficacious in processing, and systematicity is not explained as a nomological
-    consequence of the architecture; McLaughlin later restates the systematicity challenge
-    as still unmet. [Marr:A] [Evidence:theoretical]
+    consequence of the architecture; McLaughlin later restates and defends the systematicity
+    challenge, arguing that thought is systematic and that connectionism must meet the
+    challenge if it is to offer an adequate alternative to the LoT hypothesis
+    [corrected by verifier]. [Marr:A] [Evidence:theoretical]
     [@fodor1990connectionism; @mclaughlin2009systematicity]
 85. Smolensky and Legendre's Integrated Connectionist/Symbolic architecture treats symbolic
     (optimality-theoretic) grammar as a higher-level description of harmony maximisation
@@ -845,9 +863,12 @@ networks trained to be systematic and with mechanistic analyses of symbol-like c
     [Evidence:review] [@kazanina2023neural]
 87. Lake and Baroni report that a standard network trained by meta-learning on a stream of
     compositional tasks matched human systematic generalisation in an instruction-learning
-    paradigm, presented as answering Fodor and Pylyshyn; Pavlick argues that the question
-    whether LLMs have symbolic structure is empirical and should be settled by analysis of
-    their representations. Mechanistic evidence is reviewed in 12. [Marr:A]
+    paradigm, presented as answering Fodor and Pylyshyn; Pavlick argues that whether LLMs
+    can serve as models of human language depends on their underlying competence, so the
+    debate should turn on empirical characterisation of their representations and
+    processing algorithms, and that recent empirical trends undermine the common assumption
+    that LLMs lack symbolic structure (or grounding), so negative conclusions are premature
+    [corrected by verifier]. Mechanistic evidence is reviewed in 12. [Marr:A]
     [Evidence:computational] [@lake2023human; @pavlick2023symbols]
 
 **Stakes.** Whether symbolic theories are theories of a level (compatible with any
@@ -888,7 +909,7 @@ acceptable as implementation, which is the position of the charter (§4.1).
 | futrell2016corpus | Corpus analysis | Pirahã natural speech | Search for embedding diagnostics | No unambiguous embedding; consistent with regular language | Surface recursion not attested in this corpus | C | single study |
 | rips2006giving | Formal analysis of bootstrapping | n/a | Inductive "next number" step | Underdetermines natural-number structure | Limits of bootstrapping (D4) | C | contested (margolis2008learn) |
 | rips2013statistical | Formal critique of a LoT learning model | n/a | Model's learned concepts vs primitives | No increase in expressive power; non-standard meanings consistent | Fodorian limit on learning | C/A | single study |
-| marcus1995german | Inflection judgements and corpus | German speakers | Default contexts, frequency | Regular suffix as default in 21 circumstances, independent of frequency | Rule over variable "Verb" (D9) | A | single study (multiple analyses) |
+| marcus1995german | Inflection judgements and corpus | German speakers | Default contexts, frequency | English regular suffix applies as default in 21 circumstances; German -t and -s behave as defaults despite low type frequency [corrected by verifier] | Rule over variable "Verb" (D9) | A | single study (multiple analyses) |
 | ullman1997neural | Past-tense production | Aphasia, Alzheimer's, Parkinson's, Huntington's patients | Regular, irregular, novel verbs | Double dissociation | Rule vs lexical memory at neural level | A/I | contested (embick2005cognitive, commenting on a later Ullman et al. aphasia study) [corrected by verifier] |
 | albright2003rules | Wug-test ratings and model comparison | English speakers | Phonological shape of novel stems | Similarity effects for regulars; multiple stochastic rules fit best | Rules without associative route (D9) | A | single study |
 | johansson2014memory | In vivo Purkinje recording with direct stimulation | Ferrets | Parallel-fibre stimulation; interneurons blocked | Cell-intrinsic learned timing | Memory of a quantity inside a cell (D8) | I | single study (follow-ups in 08) |
@@ -1064,56 +1085,56 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@johansson2014memory] Johansson, F., Jirenhed, D.-A., Rasmussen, A., Zucca, R., & Hesslow, G. (2014). Memory trace and timing mechanism localized to cerebellar Purkinje cells. *PNAS*, 111(41), 14930–14934. https://doi.org/10.1073/pnas.1415371111 — verified (Crossref; PubMed 25267641; abstract checked)
 - [@josselyn2020memory] Josselyn, S. A., & Tonegawa, S. (2020). Memory engrams: Recalling the past and imagining the future. *Science*, 367(6473), eaaw4325. https://doi.org/10.1126/science.aaw4325 — verified (Crossref; PubMed 31896692; abstract checked; claim corrected: the review says the findings are "beginning to define" the engram as the basic unit of memory)
 - [@kanwisher2010functional] Kanwisher, N. (2010). Functional specificity in the human brain: A window into the functional architecture of the mind. *PNAS*, 107(25), 11163–11170. https://doi.org/10.1073/pnas.1005062107 — verified (Crossref; PubMed 20484679; abstract and PMC full text checked; claim corrected: Kanwisher lists faces, places, bodies, visually presented words and thinking about others' thoughts, and treats language specificity as unresolved)
-- [@kazanina2023neural] Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007. https://doi.org/10.1016/j.tics.2023.07.012 — unverified (PubMed abstract checked)
-- [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J., Benn, Y., et al. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *PNAS*, 123(28). https://doi.org/10.1073/pnas.2520095123 — unverified (Crossref; abstract checked; bioRxiv preprint 2025, 10.1101/2025.07.26.666979)
-- [@lake2023human] Lake, B. M., & Baroni, M. (2023). Human-like systematic generalization through a meta-learning neural network. *Nature*, 623(7985), 115–121. https://doi.org/10.1038/s41586-023-06668-3 — unverified (Crossref; abstract checked)
-- [@langille2020locating] Langille, J. J., & Gallistel, C. R. (2020). Locating the engram: Should we look for plastic synapses or information-storing molecules? *Neurobiology of Learning and Memory*, 169, 107164. https://doi.org/10.1016/j.nlm.2020.107164 — unverified (PubMed abstract checked)
-- [@laurence2002radical] Laurence, S., & Margolis, E. (2002). Radical concept nativism. *Cognition*, 86(1), 25–55. https://doi.org/10.1016/S0010-0277(02)00127-0 — unverified (Crossref; content not checked)
-- [@laurence2024building] Laurence, S., & Margolis, E. (2024). *The Building Blocks of Thought: A Rationalist Account of the Origins of Concepts*. Oxford University Press. https://doi.org/10.1093/9780191925375.001.0001 — unverified (Crossref; content from chapter titles)
-- [@leslie2008generative] Leslie, A. M., Gelman, R., & Gallistel, C. R. (2008). The generative basis of natural number concepts. *Trends in Cognitive Sciences*, 12(6), 213–218. https://doi.org/10.1016/j.tics.2008.03.004 — unverified (PubMed abstract checked)
-- [@ludwig2008fodor] Ludwig, K., & Schneider, S. (2008). Fodor's challenge to the classical computational theory of mind. *Mind & Language*, 23(1), 123–143. https://doi.org/10.1111/j.1468-0017.2007.00332.x — unverified (Crossref; abstract checked)
-- [@machery2008massive] Machery, E. (2008). Massive modularity and the flexibility of human cognition. *Mind & Language*, 23(3), 263–272. https://doi.org/10.1111/j.1468-0017.2008.00341.x — unverified (Crossref; abstract checked)
-- [@maley2011analog] Maley, C. J. (2011). Analog and digital, continuous and discrete. *Philosophical Studies*, 155(1), 117–131. https://doi.org/10.1007/s11098-010-9562-8 — unverified (Crossref; online 2010; content from title and secondary knowledge)
-- [@mandelbaum2018seeing] Mandelbaum, E. (2018). Seeing and conceptualizing: Modularity and the shallow contents of perception. *Philosophy and Phenomenological Research*, 97(2), 267–283. https://doi.org/10.1111/phpr.12368 — unverified (Crossref; abstract checked; online 2017)
-- [@mandelbaum2022problems] Mandelbaum, E., Dunham, Y., Feiman, R., Firestone, C., Green, E. J., Harris, D., et al. (2022). Problems and mysteries of the many languages of thought. *Cognitive Science*, 46(12), e13225. https://doi.org/10.1111/cogs.13225 — unverified (Crossref; abstract checked)
-- [@marcus1995german] Marcus, G. F., Brinkmann, U., Clahsen, H., Wiese, R., & Pinker, S. (1995). German inflection: The exception that proves the rule. *Cognitive Psychology*, 29(3), 189–256. https://doi.org/10.1006/cogp.1995.1015 — unverified (Crossref; abstract checked)
-- [@marcus1999rule] Marcus, G. F., Vijayan, S., Bandi Rao, S., & Vishton, P. M. (1999). Rule learning by seven-month-old infants. *Science*, 283(5398), 77–80. https://doi.org/10.1126/science.283.5398.77 — unverified (Crossref)
-- [@marcus2001algebraic] Marcus, G. F. (2001). *The Algebraic Mind: Integrating Connectionism and Cognitive Science*. MIT Press. https://doi.org/10.7551/mitpress/1187.001.0001 — unverified (Crossref)
-- [@marcus2006cognitive] Marcus, G. F. (2006). Cognitive architecture and descent with modification. *Cognition*, 101(2), 443–465. https://doi.org/10.1016/j.cognition.2006.04.009 — unverified (PubMed abstract checked)
-- [@marcus2020next] Marcus, G. (2020). The next decade in AI: Four steps towards robust artificial intelligence. arXiv:2002.06177. — preprint; non-peer-reviewed; unverified (arXiv record checked)
-- [@margolis2008learn] Margolis, E., & Laurence, S. (2008). How to learn the natural numbers: Inductive inference and the acquisition of number concepts. *Cognition*, 106(2), 924–939. https://doi.org/10.1016/j.cognition.2007.03.003 — unverified (PubMed abstract checked)
-- [@margolis2011learning] Margolis, E., & Laurence, S. (2011). Learning matters: The role of learning in concept acquisition. *Mind & Language*, 26(5), 507–539. https://doi.org/10.1111/j.1468-0017.2011.01429.x — unverified (Crossref; abstract checked)
-- [@martins2019language] Martins, P. T., & Boeckx, C. (2019). Language evolution and complexity considerations: The no half-Merge fallacy. *PLOS Biology*, 17(11), e3000389. https://doi.org/10.1371/journal.pbio.3000389 — unverified (Crossref; abstract and full text checked)
-- [@mashour2020conscious] Mashour, G. A., Roelfsema, P., Changeux, J.-P., & Dehaene, S. (2020). Conscious processing and the global neuronal workspace hypothesis. *Neuron*, 105(5), 776–798. https://doi.org/10.1016/j.neuron.2020.01.026 — unverified (Crossref; content not checked)
-- [@mclaughlin2009systematicity] McLaughlin, B. P. (2009). Systematicity redux. *Synthese*, 170(2), 251–274. https://doi.org/10.1007/s11229-009-9582-0 — unverified (Crossref; no abstract; content from secondary sources)
-- [@monti2009boundaries] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2009). The boundaries of language and thought in deductive inference. *PNAS*, 106(30), 12554–12559. https://doi.org/10.1073/pnas.0902422106 — unverified (PubMed abstract checked)
-- [@naccache2025gnw] Naccache, L., Sergent, C., Dehaene, S., Wang, X.-J., Farisco, M., & Changeux, J.-P. (2025). GNW theoretical framework and the "adversarial testing of global neuronal workspace and integrated information theories of consciousness". *Neuroscience of Consciousness*, 2025(1), niaf037. https://doi.org/10.1093/nc/niaf037 — unverified (PubMed; abstract checked; erratum 2026, 10.1093/nc/niag020)
-- [@nevins2009evidence] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Evidence and argumentation: A reply to Everett (2009). *Language*, 85(3), 671–681. https://doi.org/10.1353/lan.0.0140 — unverified (Crossref; not read)
-- [@nevins2009piraha] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Pirahã exceptionality: A reassessment. *Language*, 85(2), 355–404. https://doi.org/10.1353/lan.0.0107 — unverified (Crossref; abstract checked)
-- [@pavlick2023symbols] Pavlick, E. (2023). Symbols and grounding in large language models. *Philosophical Transactions of the Royal Society A*, 381(2251), 20220041. https://doi.org/10.1098/rsta.2022.0041 — unverified (Crossref; abstract checked)
-- [@pearson2015heterogeneity] Pearson, J., & Kosslyn, S. M. (2015). The heterogeneity of mental representation: Ending the imagery debate. *PNAS*, 112(33), 10089–10092. https://doi.org/10.1073/pnas.1504933112 — unverified (Crossref; abstract checked)
-- [@piantadosi2012bootstrapping] Piantadosi, S. T., Tenenbaum, J. B., & Goodman, N. D. (2012). Bootstrapping in a language of thought: A formal model of numerical concept learning. *Cognition*, 123(2), 199–217. https://doi.org/10.1016/j.cognition.2011.11.005 — unverified (Crossref; characterised via rips2013statistical abstract; mixed source, inference framing out of scope)
-- [@pietraszewski2022why] Pietraszewski, D., & Wertz, A. E. (2022). Why evolutionary psychology should abandon modularity. *Perspectives on Psychological Science*, 17(2), 465–490. https://doi.org/10.1177/1745691621997113 — unverified (Crossref; abstract checked; online 2021)
-- [@pinker1988language] Pinker, S., & Prince, A. (1988). On language and connectionism: Analysis of a parallel distributed processing model of language acquisition. *Cognition*, 28(1–2), 73–193. https://doi.org/10.1016/0010-0277(88)90032-7 — unverified (Crossref)
-- [@pinker1990natural] Pinker, S., & Bloom, P. (1990). Natural language and natural selection. *Behavioral and Brain Sciences*, 13(4), 707–727. https://doi.org/10.1017/S0140525X00081061 — unverified (Crossref; abstract checked)
-- [@pinker1997mind] Pinker, S. (1997). *How the Mind Works*. W. W. Norton. No DOI — unverified (confirmed via Crossref-indexed reviews, e.g. https://doi.org/10.2307/417481)
-- [@pinker1999words] Pinker, S. (1999). *Words and Rules: The Ingredients of Language*. Basic Books. No DOI — unverified (confirmed via Crossref-indexed reviews, e.g. https://doi.org/10.1016/S1364-6613(00)01503-5)
-- [@pinker2002past] Pinker, S., & Ullman, M. T. (2002). The past and future of the past tense. *Trends in Cognitive Sciences*, 6(11), 456–463. https://doi.org/10.1016/S1364-6613(02)01990-3 — unverified (Crossref; content not checked)
-- [@pinker2005faculty] Pinker, S., & Jackendoff, R. (2005). The faculty of language: What's special about it? *Cognition*, 95(2), 201–236. https://doi.org/10.1016/j.cognition.2004.08.004 — unverified (PubMed abstract checked)
-- [@pinker2005mind] Pinker, S. (2005). So how does the mind work? *Mind & Language*, 20(1), 1–24. https://doi.org/10.1111/j.0268-1064.2005.00274.x — unverified (Crossref; abstract checked)
-- [@progovac2015evolutionary] Progovac, L. (2015). *Evolutionary Syntax*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198736547.001.0001 — unverified (Crossref; content not checked)
-- [@pylyshyn1999vision] Pylyshyn, Z. (1999). Is vision continuous with cognition? The case for cognitive impenetrability of visual perception. *Behavioral and Brain Sciences*, 22(3), 341–365. https://doi.org/10.1017/S0140525X99002022 — unverified (Crossref; abstract checked)
-- [@pylyshyn2002mental] Pylyshyn, Z. W. (2002). Mental imagery: In search of a theory. *Behavioral and Brain Sciences*, 25(2), 157–182. https://doi.org/10.1017/S0140525X02000043 — unverified (Crossref; abstract checked)
-- [@quiltydunn2020perceptual] Quilty-Dunn, J. (2020). Perceptual pluralism. *Noûs*, 54(4), 807–838. https://doi.org/10.1111/nous.12285 — unverified (Crossref; abstract checked; online 2019)
-- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46. https://doi.org/10.1017/S0140525X22002849 — unverified (Crossref; abstract checked; online 2022)
-- [@quiltydunn2023language] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The language-of-thought hypothesis as a working hypothesis in cognitive science. *Behavioral and Brain Sciences*, 46. https://doi.org/10.1017/S0140525X23002431 — unverified (Crossref; abstract checked; authors' response)
-- [@ratliff2008language] Ratliff, K. R., & Newcombe, N. S. (2008). Is language necessary for human spatial reorientation? Reconsidering evidence from dual task paradigms. *Cognitive Psychology*, 56(2), 142–163. https://doi.org/10.1016/j.cogpsych.2007.06.002 — unverified (PubMed abstract checked)
-- [@rey2014innate] Rey, G. (2014). Innate *and* learned: Carey, mad dog nativism, and the poverty of stimuli and analogies (yet again). *Mind & Language*, 29(2), 109–132. https://doi.org/10.1111/mila.12044 — unverified (Crossref; abstract checked)
-- [@rips2006giving] Rips, L. J., Asmuth, J., & Bloomfield, A. (2006). Giving the boot to the bootstrap: How not to learn the natural numbers. *Cognition*, 101(3), B51–B60. https://doi.org/10.1016/j.cognition.2005.12.001 — unverified (PubMed abstract checked)
-- [@rips2008numerical] Rips, L. J., Bloomfield, A., & Asmuth, J. (2008). From numerical concepts to concepts of number. *Behavioral and Brain Sciences*, 31(6), 623–642. https://doi.org/10.1017/S0140525X08005566 — unverified (Crossref; abstract checked)
-- [@rips2013statistical] Rips, L. J., Asmuth, J., & Bloomfield, A. (2013). Can statistical learning bootstrap the integers? *Cognition*, 128(3), 320–330. https://doi.org/10.1016/j.cognition.2013.04.001 — unverified (PubMed abstract checked)
-- [@ryan2015engram] Ryan, T. J., Roy, D. S., Pignatelli, M., Arons, A., & Tonegawa, S. (2015). Engram cells retain memory under retrograde amnesia. *Science*, 348(6238), 1007–1013. https://doi.org/10.1126/science.aaa5542 — unverified (PubMed abstract checked)
-- [@samuels1998evolutionary] Samuels, R. (1998). Evolutionary psychology and the massive modularity hypothesis. *British Journal for the Philosophy of Science*, 49(4), 575–602. https://doi.org/10.1093/bjps/49.4.575 — unverified (Crossref; abstract checked)
+- [@kazanina2023neural] Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007. https://doi.org/10.1016/j.tics.2023.07.012 — verified (Crossref; PubMed 37625973; abstract checked)
+- [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., et al. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *PNAS*, 123(28), e2520095123. https://doi.org/10.1073/pnas.2520095123 — verified (Crossref, 10 authors; OpenAlex abstract checked; article number added; bioRxiv preprint 2025, 10.1101/2025.07.26.666979)
+- [@lake2023human] Lake, B. M., & Baroni, M. (2023). Human-like systematic generalization through a meta-learning neural network. *Nature*, 623(7985), 115–121. https://doi.org/10.1038/s41586-023-06668-3 — verified (Crossref; PubMed 37880371; abstract checked)
+- [@langille2020locating] Langille, J. J., & Gallistel, C. R. (2020). Locating the engram: Should we look for plastic synapses or information-storing molecules? *Neurobiology of Learning and Memory*, 169, 107164. https://doi.org/10.1016/j.nlm.2020.107164 — verified (Crossref; PubMed 31945459; abstract checked)
+- [@laurence2002radical] Laurence, S., & Margolis, E. (2002). Radical concept nativism. *Cognition*, 86(1), 25–55. https://doi.org/10.1016/S0010-0277(02)00127-0 — verified (Crossref; PubMed 12208650; abstract checked)
+- [@laurence2024building] Laurence, S., & Margolis, E. (2024). *The Building Blocks of Thought: A Rationalist Account of the Origins of Concepts*. Oxford University Press. https://doi.org/10.1093/9780191925375.001.0001 — verified (Crossref; publisher abstract and Crossref chapter list checked, incl. "The Evolution of Fodor's Case against Concept Learning")
+- [@leslie2008generative] Leslie, A. M., Gelman, R., & Gallistel, C. R. (2008). The generative basis of natural number concepts. *Trends in Cognitive Sciences*, 12(6), 213–218. https://doi.org/10.1016/j.tics.2008.03.004 — verified (Crossref; PubMed 18468942; abstract checked)
+- [@ludwig2008fodor] Ludwig, K., & Schneider, S. (2008). Fodor's challenge to the classical computational theory of mind. *Mind & Language*, 23(1), 123–143. https://doi.org/10.1111/j.1468-0017.2007.00332.x — verified (Crossref; OpenAlex; abstract checked)
+- [@machery2008massive] Machery, E. (2008). Massive modularity and the flexibility of human cognition. *Mind & Language*, 23(3), 263–272. https://doi.org/10.1111/j.1468-0017.2008.00341.x — verified (Crossref; abstract checked; content-flexibility focus confirmed by the carruthers2008fodor abstract)
+- [@maley2011analog] Maley, C. J. (2011). Analog and digital, continuous and discrete. *Philosophical Studies*, 155(1), 117–131. https://doi.org/10.1007/s11098-010-9562-8 — verified (Crossref; online 2010, print 2011; abstract checked via Semantic Scholar)
+- [@mandelbaum2018seeing] Mandelbaum, E. (2018). Seeing and conceptualizing: Modularity and the shallow contents of perception. *Philosophy and Phenomenological Research*, 97(2), 267–283. https://doi.org/10.1111/phpr.12368 — verified (Crossref; OpenAlex abstract checked; online 2017, print 2018)
+- [@mandelbaum2022problems] Mandelbaum, E., Dunham, Y., Feiman, R., Firestone, C., Green, E. J., Harris, D., et al. (2022). Problems and mysteries of the many languages of thought. *Cognitive Science*, 46(12), e13225. https://doi.org/10.1111/cogs.13225 — verified (Crossref, 13 authors; abstract checked)
+- [@marcus1995german] Marcus, G. F., Brinkmann, U., Clahsen, H., Wiese, R., & Pinker, S. (1995). German inflection: The exception that proves the rule. *Cognitive Psychology*, 29(3), 189–256. https://doi.org/10.1006/cogp.1995.1015 — verified (Crossref; PubMed 8556846; abstract checked; claim corrected: the 21 default circumstances are documented for English, and German -t and -s are shown to behave likewise)
+- [@marcus1999rule] Marcus, G. F., Vijayan, S., Bandi Rao, S., & Vishton, P. M. (1999). Rule learning by seven-month-old infants. *Science*, 283(5398), 77–80. https://doi.org/10.1126/science.283.5398.77 — verified (Crossref; PubMed 9872745; abstract checked)
+- [@marcus2001algebraic] Marcus, G. F. (2001). *The Algebraic Mind: Integrating Connectionism and Cognitive Science*. MIT Press. https://doi.org/10.7551/mitpress/1187.001.0001 — verified (Crossref monograph record; publisher abstract via OpenAlex checked)
+- [@marcus2006cognitive] Marcus, G. F. (2006). Cognitive architecture and descent with modification. *Cognition*, 101(2), 443–465. https://doi.org/10.1016/j.cognition.2006.04.009 — verified (Crossref; PubMed 16750185; abstract checked)
+- [@marcus2020next] Marcus, G. (2020). The next decade in AI: Four steps towards robust artificial intelligence. arXiv:2002.06177. https://arxiv.org/abs/2002.06177 — preprint; non-peer-reviewed; verified (arXiv API record; DataCite 10.48550/arXiv.2002.06177; abstract checked)
+- [@margolis2008learn] Margolis, E., & Laurence, S. (2008). How to learn the natural numbers: Inductive inference and the acquisition of number concepts. *Cognition*, 106(2), 924–939. https://doi.org/10.1016/j.cognition.2007.03.003 — verified (Crossref; PubMed 17482155; abstract checked; online 2007)
+- [@margolis2011learning] Margolis, E., & Laurence, S. (2011). Learning matters: The role of learning in concept acquisition. *Mind & Language*, 26(5), 507–539. https://doi.org/10.1111/j.1468-0017.2011.01429.x — verified (Crossref; OpenAlex abstract checked)
+- [@martins2019language] Martins, P. T., & Boeckx, C. (2019). Language evolution and complexity considerations: The no half-Merge fallacy. *PLOS Biology*, 17(11), e3000389. https://doi.org/10.1371/journal.pbio.3000389 — verified (Crossref; PubMed 31774810; PLOS Biology Essay; abstract and full text checked)
+- [@mashour2020conscious] Mashour, G. A., Roelfsema, P., Changeux, J.-P., & Dehaene, S. (2020). Conscious processing and the global neuronal workspace hypothesis. *Neuron*, 105(5), 776–798. https://doi.org/10.1016/j.neuron.2020.01.026 — verified (Crossref; PubMed 32135090; abstract checked)
+- [@mclaughlin2009systematicity] McLaughlin, B. P. (2009). Systematicity redux. *Synthese*, 170(2), 251–274. https://doi.org/10.1007/s11229-009-9582-0 — verified (Crossref; OpenAlex; publisher abstract and full text not accessible; claim narrowed to the Semantic Scholar abstract summary)
+- [@monti2009boundaries] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2009). The boundaries of language and thought in deductive inference. *PNAS*, 106(30), 12554–12559. https://doi.org/10.1073/pnas.0902422106 — verified (Crossref; PubMed 19617569; abstract checked)
+- [@naccache2025gnw] Naccache, L., Sergent, C., Dehaene, S., Wang, X.-J., Farisco, M., & Changeux, J.-P. (2025). GNW theoretical framework and the "adversarial testing of global neuronal workspace and integrated information theories of consciousness". *Neuroscience of Consciousness*, 2025(1), niaf037. https://doi.org/10.1093/nc/niaf037 — verified (Crossref; PubMed 41080705; abstract checked; correction 2026, 10.1093/nc/niag020)
+- [@nevins2009evidence] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Evidence and argumentation: A reply to Everett (2009). *Language*, 85(3), 671–681. https://doi.org/10.1353/lan.0.0140 — verified (Crossref; Project MUSE record; not read beyond title and exchange context)
+- [@nevins2009piraha] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Pirahã exceptionality: A reassessment. *Language*, 85(2), 355–404. https://doi.org/10.1353/lan.0.0107 — verified (Crossref; OpenAlex abstract checked; claim 26 narrowed to "most" of the other properties, per abstract)
+- [@pavlick2023symbols] Pavlick, E. (2023). Symbols and grounding in large language models. *Philosophical Transactions of the Royal Society A*, 381(2251), 20220041. https://doi.org/10.1098/rsta.2022.0041 — verified (Crossref; OpenAlex abstract checked; claim 87 rewritten to match abstract)
+- [@pearson2015heterogeneity] Pearson, J., & Kosslyn, S. M. (2015). The heterogeneity of mental representation: Ending the imagery debate. *PNAS*, 112(33), 10089–10092. https://doi.org/10.1073/pnas.1504933112 — verified (Crossref; OpenAlex abstract checked; D5 Status use re-attributed: the authors argue from the depictive side, not inside the symbolic camp)
+- [@piantadosi2012bootstrapping] Piantadosi, S. T., Tenenbaum, J. B., & Goodman, N. D. (2012). Bootstrapping in a language of thought: A formal model of numerical concept learning. *Cognition*, 123(2), 199–217. https://doi.org/10.1016/j.cognition.2011.11.005 — verified (Crossref; PubMed abstract and author PDF checked; claim 43 now states the authors' own claim and their answer to Rips et al.; inference framing out of scope)
+- [@pietraszewski2022why] Pietraszewski, D., & Wertz, A. E. (2022). Why evolutionary psychology should abandon modularity. *Perspectives on Psychological Science*, 17(2), 465–490. https://doi.org/10.1177/1745691621997113 — verified (Crossref; PubMed; full text checked via Europe PMC PMC8902029; online 2021)
+- [@pinker1988language] Pinker, S., & Prince, A. (1988). On language and connectionism: Analysis of a parallel distributed processing model of language acquisition. *Cognition*, 28(1–2), 73–193. https://doi.org/10.1016/0010-0277(88)90032-7 — verified (Crossref; PubMed record without abstract; content checked against SEP "Connectionism" and the pinker2002past abstract)
+- [@pinker1990natural] Pinker, S., & Bloom, P. (1990). Natural language and natural selection. *Behavioral and Brain Sciences*, 13(4), 707–727. https://doi.org/10.1017/S0140525X00081061 — verified (Crossref; OpenAlex abstract checked)
+- [@pinker1997mind] Pinker, S. (1997). *How the Mind Works*. W. W. Norton. No DOI — verified (Library of Congress catalogue, LCCN 97001855: New York: Norton, c1997; https://lccn.loc.gov/97001855)
+- [@pinker1999words] Pinker, S. (1999). *Words and Rules: The Ingredients of Language*. Basic Books. No DOI — verified (Library of Congress catalogue, LCCN 99043013: New York: Basic Books, c1999; https://lccn.loc.gov/99043013)
+- [@pinker2002past] Pinker, S., & Ullman, M. T. (2002). The past and future of the past tense. *Trends in Cognitive Sciences*, 6(11), 456–463. https://doi.org/10.1016/S1364-6613(02)01990-3 — verified (Crossref; PubMed abstract checked)
+- [@pinker2005faculty] Pinker, S., & Jackendoff, R. (2005). The faculty of language: What's special about it? *Cognition*, 95(2), 201–236. https://doi.org/10.1016/j.cognition.2004.08.004 — verified (Crossref; PubMed abstract checked)
+- [@pinker2005mind] Pinker, S. (2005). So how does the mind work? *Mind & Language*, 20(1), 1–24. https://doi.org/10.1111/j.0268-1064.2005.00274.x — verified (Crossref; OpenAlex abstract checked)
+- [@progovac2015evolutionary] Progovac, L. (2015). *Evolutionary Syntax*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198736547.001.0001 — verified (Crossref; OpenAlex publisher abstract checked)
+- [@pylyshyn1999vision] Pylyshyn, Z. (1999). Is vision continuous with cognition? The case for cognitive impenetrability of visual perception. *Behavioral and Brain Sciences*, 22(3), 341–365. https://doi.org/10.1017/S0140525X99002022 — verified (Crossref; OpenAlex abstract checked)
+- [@pylyshyn2002mental] Pylyshyn, Z. W. (2002). Mental imagery: In search of a theory. *Behavioral and Brain Sciences*, 25(2), 157–182. https://doi.org/10.1017/S0140525X02000043 — verified (Crossref; OpenAlex abstract checked)
+- [@quiltydunn2020perceptual] Quilty-Dunn, J. (2020). Perceptual pluralism. *Noûs*, 54(4), 807–838. https://doi.org/10.1111/nous.12285 — verified (Crossref; OpenAlex abstract checked; online 2019)
+- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261. https://doi.org/10.1017/S0140525X22002849 — verified (Crossref; OpenAlex abstract checked; online 2022; article number e261 added)
+- [@quiltydunn2023language] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The language-of-thought hypothesis as a working hypothesis in cognitive science. *Behavioral and Brain Sciences*, 46, e292. https://doi.org/10.1017/S0140525X23002431 — verified (Crossref; OpenAlex abstract checked; authors' response; article number e292 added)
+- [@ratliff2008language] Ratliff, K. R., & Newcombe, N. S. (2008). Is language necessary for human spatial reorientation? Reconsidering evidence from dual task paradigms. *Cognitive Psychology*, 56(2), 142–163. https://doi.org/10.1016/j.cogpsych.2007.06.002 — verified (Crossref; PubMed abstract checked; online 2007)
+- [@rey2014innate] Rey, G. (2014). Innate *and* learned: Carey, mad dog nativism, and the poverty of stimuli and analogies (yet again). *Mind & Language*, 29(2), 109–132. https://doi.org/10.1111/mila.12044 — verified (Crossref; OpenAlex abstract checked; claim 38 qualified with Rey's ecumenical conclusion)
+- [@rips2006giving] Rips, L. J., Asmuth, J., & Bloomfield, A. (2006). Giving the boot to the bootstrap: How not to learn the natural numbers. *Cognition*, 101(3), B51–B60. https://doi.org/10.1016/j.cognition.2005.12.001 — verified (Crossref; PubMed abstract checked; Mod-10 example confirmed in piantadosi2012bootstrapping's summary of the paper)
+- [@rips2008numerical] Rips, L. J., Bloomfield, A., & Asmuth, J. (2008). From numerical concepts to concepts of number. *Behavioral and Brain Sciences*, 31(6), 623–642. https://doi.org/10.1017/S0140525X08005566 — verified (Crossref; OpenAlex abstract checked)
+- [@rips2013statistical] Rips, L. J., Asmuth, J., & Bloomfield, A. (2013). Can statistical learning bootstrap the integers? *Cognition*, 128(3), 320–330. https://doi.org/10.1016/j.cognition.2013.04.001 — verified (Crossref; PubMed abstract checked)
+- [@ryan2015engram] Ryan, T. J., Roy, D. S., Pignatelli, M., Arons, A., & Tonegawa, S. (2015). Engram cells retain memory under retrograde amnesia. *Science*, 348(6238), 1007–1013. https://doi.org/10.1126/science.aaa5542 — verified (Crossref; PubMed abstract checked; claim 73 qualified: connectivity proposed for storage, synaptic strengthening for retrieval)
+- [@samuels1998evolutionary] Samuels, R. (1998). Evolutionary psychology and the massive modularity hypothesis. *British Journal for the Philosophy of Science*, 49(4), 575–602. https://doi.org/10.1093/bjps/49.4.575 — verified (Crossref; OpenAlex abstract checked)
 - [@samuels2010classical] Samuels, R. (2010). Classical computationalism and the many problems of cognitive relevance. *Studies in History and Philosophy of Science Part A*, 41(3), 280–293. https://doi.org/10.1016/j.shpsa.2010.07.006 — unverified (Crossref; no abstract; content characterised from title and secondary sources)
 - [@schneider2011language] Schneider, S. (2011). *The Language of Thought: A New Philosophical Direction*. MIT Press. https://doi.org/10.7551/mitpress/9780262015578.001.0001 — unverified (Crossref; content from chapter titles, incl. "Jerry Fodor's globality challenge to the computational theory of mind")
 - [@shanahan2005applying] Shanahan, M., & Baars, B. (2005). Applying global workspace theory to the frame problem. *Cognition*, 98(2), 157–176. https://doi.org/10.1016/j.cognition.2004.11.007 — unverified (Crossref; content via author page summary)

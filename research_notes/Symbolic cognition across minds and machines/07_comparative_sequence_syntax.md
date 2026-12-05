@@ -3,7 +3,7 @@ id: "07"
 slug: comparative_sequence_syntax
 title: "Comparative evidence on sequence, recursion and syntax: animals versus humans"
 cluster: B
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, PubMed, Crossref, OpenAlex, PMC full text]
@@ -595,10 +595,12 @@ so far a small-sample preprint.
     operation for generating unbounded hierarchical structure, not a device for combining
     two calls. [Marr:C] [Evidence:theoretical] [@beckers2024evidence]
 75. Suzuki and Matsumoto replied that the critique rests on a misunderstanding of
-    core-Merge, which they define as combining two words into a single unit. Huybregts et
-    al. answered that the notion is "incoherent" and that invoking it is "arbitrary and
-    stipulatory". A further reply by Suzuki and Matsumoto is an unrefereed preprint.
-    [Marr:C] [Evidence:theoretical]
+    core-Merge, which they define as combining two words into a single unit. The same reply,
+    with the same abstract, had been posted in May 2024 as an unrefereed preprint titled
+    "Evidence for avian core-Merge is indisputable"; it answers Beckers et al., not the later
+    response. Huybregts et al. answered that the notion is "incoherent" and that invoking it
+    is "arbitrary and stipulatory". No published reply by Suzuki and Matsumoto to Huybregts
+    et al. was found. [corrected by verifier] [Marr:C] [Evidence:theoretical]
     [@suzuki2024commentary; @huybregts2024response; @suzuki2024evidence]
 76. Wartel et al. ran Berthet et al.'s published pipeline (multiple correspondence analysis
     followed by linear modelling of distances) on randomised data with no real
@@ -902,8 +904,9 @@ as an empirical question of formal semantics and pragmatics, decided case by cas
 
 ## Sources
 
-Status for all entries: `unverified` (the verifier has not yet run). "Metadata matched"
-means I matched authors, year, title, venue and DOI against Crossref, OpenAlex or PubMed.
+Status for each entry is the citation verifier's (verified or corrected), with its evidence in
+parentheses. "Metadata matched" means I matched authors, year, title, venue and DOI against
+Crossref, OpenAlex or PubMed.
 "Abstract checked" means I checked the claim against the abstract. "Full text checked"
 means I checked specific numbers against PMC or repository full text.
 
@@ -982,30 +985,30 @@ means I checked specific numbers against PMC or repository full text.
 - [@schlenker2016formalb] Schlenker, P., Chemla, E., Schel, A. M., Fuller, J., Gautier, J.-P., Kuhn, J., Veselinović, D., Arnold, K., Cäsar, C., Keenan, S., Lemasson, A., Ouattara, K., Ryder, R., & Zuberbühler, K. (2016). Formal monkey linguistics: the debate. *Theoretical Linguistics* 42(1–2), 173–201. doi:10.1515/tl-2016-0010. verified (verifier: Crossref, all 14 authors; OpenAlex abstract)
 - [@schlenker2023abcd] Schlenker, P., Coye, C., Leroux, M., & Chemla, E. (2023). The ABC-D of animal linguistics: are syntax and compositionality for real? *Biological Reviews* 98(4), 1142–1159. doi:10.1111/brv.12944. verified (verifier: Crossref, OpenAlex abstract)
 - [@schlenker2024minimal] Schlenker, P., Salis, A., Leroux, M., Coye, C., Rizzi, L., Steinert-Threlkeld, S., & Chemla, E. (2024). Minimal Compositionality versus Bird Implicatures: two theories of ABC-D sequences in Japanese tits. *Biological Reviews* 99(4), 1278–1297. doi:10.1111/brv.13068. verified (verifier: Crossref, OpenAlex abstract)
-- [@spierings2016budgerigars] Spierings, M. J., & ten Cate, C. (2016). Budgerigars and zebra finches differ in how they generalize in an artificial grammar learning experiment. *PNAS* 113(27), E3977–E3984. doi:10.1073/pnas.1600483113. unverified (metadata matched Crossref; abstract checked)
-- [@stobbe2012visual] Stobbe, N., Westphal-Fitch, G., Aust, U., & Fitch, W. T. (2012). Visual artificial grammar learning: comparative research on humans, kea (*Nestor notabilis*) and pigeons (*Columba livia*). *Philosophical Transactions of the Royal Society B* 367(1598), 1995–2006. doi:10.1098/rstb.2012.0096. unverified (metadata matched Crossref; abstract checked)
-- [@studdertkennedy2017beginning] Studdert-Kennedy, M., & Terrace, H. (2017). In the beginning: a review of Robert C. Berwick and Noam Chomsky's *Why Only Us*. *Journal of Language Evolution* 2(2), 114–125. doi:10.1093/jole/lzx005. unverified (metadata matched OpenAlex; full text checked)
-- [@suzuki2016experimental] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2016). Experimental evidence for compositional syntax in bird calls. *Nature Communications* 7, 10986. doi:10.1038/ncomms10986. unverified (metadata matched Crossref; abstract checked)
-- [@suzuki2017wild] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2017). Wild birds use an ordering rule to decode novel call sequences. *Current Biology* 27(15), 2331–2336.e3. doi:10.1016/j.cub.2017.06.031. unverified (metadata matched Crossref, PubMed; abstract checked)
-- [@suzuki2018call] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2018). Call combinations in birds and the evolution of compositional syntax. *PLoS Biology* 16(8), e2006532. doi:10.1371/journal.pbio.2006532. unverified (metadata matched Crossref; abstract checked)
-- [@suzuki2019animal] Suzuki, T. N., & Zuberbühler, K. (2019). Animal syntax. *Current Biology* 29(14), R669–R671. doi:10.1016/j.cub.2019.05.045. unverified (metadata matched OpenAlex; opening text checked)
-- [@suzuki2020syntax] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2020). The syntax–semantics interface in animal vocal communication. *Philosophical Transactions of the Royal Society B* 375(1789), 20180405 (online 2019). doi:10.1098/rstb.2018.0405. unverified (metadata matched Crossref; abstract checked)
-- [@suzuki2022experimental] Suzuki, T. N., & Matsumoto, Y. K. (2022). Experimental evidence for core-Merge in the vocal communication system of a wild passerine. *Nature Communications* 13, 5605. doi:10.1038/s41467-022-33360-3. unverified (metadata matched Crossref; abstract and full text checked, PMC9509327)
-- [@suzuki2024commentary] Suzuki, T. N., & Matsumoto, Y. K. (2024). Commentary: No evidence for language syntax in songbird vocalizations. *Frontiers in Ecology and Evolution* 12, 1430848. doi:10.3389/fevo.2024.1430848. unverified (metadata matched OpenAlex; opening text checked)
-- [@suzuki2024evidence] Suzuki, T. N., & Matsumoto, Y. K. (2024). Evidence for avian core-Merge is indisputable: a reply to Beckers et al. (2024). EcoEvoRxiv. doi:10.32942/X24C8P. **preprint**; unverified (metadata matched Crossref; content not checked)
-- [@tencate2012revisiting] ten Cate, C., & Okanoya, K. (2012). Revisiting the syntactic abilities of non-human animals: natural vocalizations and artificial grammar learning. *Philosophical Transactions of the Royal Society B* 367(1598), 1984–1994. doi:10.1098/rstb.2012.0055. unverified (metadata matched Crossref; abstract checked)
-- [@tencate2017assessing] ten Cate, C. (2017). Assessing the uniqueness of language: animal grammatical abilities take center stage. *Psychonomic Bulletin & Review* 24(1), 91–96 (online 2016). doi:10.3758/s13423-016-1091-9. unverified (metadata matched OpenAlex; abstract checked)
-- [@townsend2018compositionality] Townsend, S. W., Engesser, S., Stoll, S., Zuberbühler, K., & Bickel, B. (2018). Compositionality in animals and humans. *PLoS Biology* 16(8), e2006425. doi:10.1371/journal.pbio.2006425. unverified (metadata matched Crossref; abstract checked)
-- [@vanheijningen2009simple] van Heijningen, C. A. A., de Visser, J., Zuidema, W., & ten Cate, C. (2009). Simple rules can explain discrimination of putative recursive syntactic structures by a songbird species. *PNAS* 106(48), 20538–20543. doi:10.1073/pnas.0908113106. unverified (metadata matched Crossref; abstract checked)
-- [@wang2015representation] Wang, L., Uhrig, L., Jarraya, B., & Dehaene, S. (2015). Representation of numerical and sequential patterns in macaque and human brains. *Current Biology* 25(15), 1966–1974. doi:10.1016/j.cub.2015.06.035. unverified (metadata matched Crossref, PubMed; abstract checked)
-- [@wartel2026structure] Wartel, A., Lind, J., Lundin Kleberg, J., Tennie, C., Jonsson, M., Jon-And, A., & Ekström, A. G. (2026). Structure without semantics: no evidence for bonobo compositionality in Berthet et al. (2025). *PeerJ* 14, e21651. doi:10.7717/peerj.21651. unverified (metadata matched OpenAlex; abstract checked)
-- [@watson2020nonadjacent] Watson, S. K., Burkart, J. M., Schapiro, S. J., Lambeth, S. P., Mueller, J. L., & Townsend, S. W. (2020). Nonadjacent dependency processing in monkeys, apes, and humans. *Science Advances* 6(43), eabb0725. doi:10.1126/sciadv.abb0725. unverified (metadata matched OpenAlex; abstract checked)
-- [@watson2021reply] Watson, S. K., Burkart, J. M., Schapiro, S. J., Lambeth, S. P., Mueller, J. L., & Townsend, S. W. (2021). Reply to comment on "Nonadjacent dependency processing in monkeys, apes, and humans". *Science Advances* 7(30), eabj1517. doi:10.1126/sciadv.abj1517. unverified (metadata matched OpenAlex; abstract checked)
-- [@watumull2014recursion] Watumull, J., Hauser, M. D., Roberts, I. G., & Hornstein, N. (2014). On recursion. *Frontiers in Psychology* 4, 1017. doi:10.3389/fpsyg.2013.01017. unverified (metadata matched OpenAlex; abstract checked)
-- [@wilson2017conserved] Wilson, B., Marslen-Wilson, W. D., & Petkov, C. I. (2017). Conserved sequence processing in primate frontal cortex. *Trends in Neurosciences* 40(2), 72–82. doi:10.1016/j.tins.2016.11.004. unverified (metadata matched Crossref; abstract checked)
-- [@wolverton2024syntax] Wolverton, H., & Anderson, R. C. (2024). Syntax in animal communication: its study in songbirds and other taxa. *Journal of Avian Biology* 2024(11–12), e03258. doi:10.1111/jav.03258. unverified (metadata matched OpenAlex; abstract checked)
-- [@zhang2022working] Zhang, H., Zhen, Y., Yu, S., Long, T., Zhang, B., Jiang, X., Li, J., Fang, W., Sigman, M., Dehaene, S., & Wang, L. (2022). Working memory for spatial sequences: developmental and evolutionary factors in encoding ordinal and relational structures. *Journal of Neuroscience* 42(5), 850–864 (online 2021). doi:10.1523/JNEUROSCI.0603-21.2021. unverified (metadata matched Crossref; abstract checked)
-- [@zuberbuhler2020syntax] Zuberbühler, K. (2020). Syntax and compositionality in animal communication. *Philosophical Transactions of the Royal Society B* 375(1789), 20190062 (online 2019). doi:10.1098/rstb.2019.0062. unverified (metadata matched Crossref; abstract checked)
+- [@spierings2016budgerigars] Spierings, M. J., & ten Cate, C. (2016). Budgerigars and zebra finches differ in how they generalize in an artificial grammar learning experiment. *PNAS* 113(27), E3977–E3984. doi:10.1073/pnas.1600483113. verified (verifier: Crossref, PubMed abstract)
+- [@stobbe2012visual] Stobbe, N., Westphal-Fitch, G., Aust, U., & Fitch, W. T. (2012). Visual artificial grammar learning: comparative research on humans, kea (*Nestor notabilis*) and pigeons (*Columba livia*). *Philosophical Transactions of the Royal Society B* 367(1598), 1995–2006. doi:10.1098/rstb.2012.0096. verified (verifier: Crossref, OpenAlex abstract)
+- [@studdertkennedy2017beginning] Studdert-Kennedy, M., & Terrace, H. (2017). In the beginning: a review of Robert C. Berwick and Noam Chomsky's *Why Only Us*. *Journal of Language Evolution* 2(2), 114–125. doi:10.1093/jole/lzx005. verified (verifier: PubMed, Crossref; PMC6715309 full text checked; Crossref carries only the main title, PubMed and PMC give the subtitle)
+- [@suzuki2016experimental] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2016). Experimental evidence for compositional syntax in bird calls. *Nature Communications* 7, 10986. doi:10.1038/ncomms10986. verified (verifier: Crossref, OpenAlex abstract)
+- [@suzuki2017wild] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2017). Wild birds use an ordering rule to decode novel call sequences. *Current Biology* 27(15), 2331–2336.e3. doi:10.1016/j.cub.2017.06.031. verified (verifier: Crossref, PubMed abstract)
+- [@suzuki2018call] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2018). Call combinations in birds and the evolution of compositional syntax. *PLoS Biology* 16(8), e2006532. doi:10.1371/journal.pbio.2006532. verified (verifier: Crossref, OpenAlex abstract)
+- [@suzuki2019animal] Suzuki, T. N., & Zuberbühler, K. (2019). Animal syntax. *Current Biology* 29(14), R669–R671. doi:10.1016/j.cub.2019.05.045. verified (verifier: Crossref, OpenAlex text; quotation in finding 64 matches)
+- [@suzuki2020syntax] Suzuki, T. N., Wheatcroft, D., & Griesser, M. (2020). The syntax–semantics interface in animal vocal communication. *Philosophical Transactions of the Royal Society B* 375(1789), 20180405 (online 2019). doi:10.1098/rstb.2018.0405. verified (verifier: Crossref, PubMed abstract; PMC6895555 text checked for its phonological versus compositional syntax distinction)
+- [@suzuki2022experimental] Suzuki, T. N., & Matsumoto, Y. K. (2022). Experimental evidence for core-Merge in the vocal communication system of a wild passerine. *Nature Communications* 13, 5605. doi:10.1038/s41467-022-33360-3. verified (verifier: Crossref, PubMed, OpenAlex abstract)
+- [@suzuki2024commentary] Suzuki, T. N., & Matsumoto, Y. K. (2024). Commentary: No evidence for language syntax in songbird vocalizations. *Frontiers in Ecology and Evolution* 12, 1430848. doi:10.3389/fevo.2024.1430848. verified (verifier: Crossref; Frontiers full text checked: received 10 May 2024, published 23 July 2024; 'misunderstanding of the definition of core-Merge' confirmed)
+- [@suzuki2024evidence] Suzuki, T. N., & Matsumoto, Y. K. (2024). Evidence for avian core-Merge is indisputable: a reply to Beckers et al. (2024). EcoEvoRxiv. doi:10.32942/X24C8P. **preprint**; verified (verifier: Crossref posted-content record, EcoEvoRxiv landing page: posted 13 May 2024, version 1, not peer reviewed; its abstract is identical to suzuki2024commentary, so it is the preprint of that reply, not a further reply to huybregts2024response; finding 75 corrected)
+- [@tencate2012revisiting] ten Cate, C., & Okanoya, K. (2012). Revisiting the syntactic abilities of non-human animals: natural vocalizations and artificial grammar learning. *Philosophical Transactions of the Royal Society B* 367(1598), 1984–1994. doi:10.1098/rstb.2012.0055. verified (verifier: Crossref, OpenAlex abstract)
+- [@tencate2017assessing] ten Cate, C. (2017). Assessing the uniqueness of language: animal grammatical abilities take center stage. *Psychonomic Bulletin & Review* 24(1), 91–96 (online 2016). doi:10.3758/s13423-016-1091-9. verified (verifier: Crossref, OpenAlex abstract; online 1 July 2016)
+- [@townsend2018compositionality] Townsend, S. W., Engesser, S., Stoll, S., Zuberbühler, K., & Bickel, B. (2018). Compositionality in animals and humans. *PLoS Biology* 16(8), e2006425. doi:10.1371/journal.pbio.2006425. verified (verifier: Crossref, OpenAlex abstract)
+- [@vanheijningen2009simple] van Heijningen, C. A. A., de Visser, J., Zuidema, W., & ten Cate, C. (2009). Simple rules can explain discrimination of putative recursive syntactic structures by a songbird species. *PNAS* 106(48), 20538–20543. doi:10.1073/pnas.0908113106. verified (verifier: Crossref, OpenAlex abstract)
+- [@wang2015representation] Wang, L., Uhrig, L., Jarraya, B., & Dehaene, S. (2015). Representation of numerical and sequential patterns in macaque and human brains. *Current Biology* 25(15), 1966–1974. doi:10.1016/j.cub.2015.06.035. verified (verifier: Crossref, PubMed abstract)
+- [@wartel2026structure] Wartel, A., Lind, J., Lundin Kleberg, J., Tennie, C., Jonsson, M., Jon-And, A., & Ekström, A. G. (2026). Structure without semantics: no evidence for bonobo compositionality in Berthet et al. (2025). *PeerJ* 14, e21651. doi:10.7717/peerj.21651. verified (verifier: Crossref, PubMed abstract; online 21 August 2026; Crossref and PubMed index the third author as Kleberg, Johan Lundin)
+- [@watson2020nonadjacent] Watson, S. K., Burkart, J. M., Schapiro, S. J., Lambeth, S. P., Mueller, J. L., & Townsend, S. W. (2020). Nonadjacent dependency processing in monkeys, apes, and humans. *Science Advances* 6(43), eabb0725. doi:10.1126/sciadv.abb0725. verified (verifier: Crossref, OpenAlex abstract)
+- [@watson2021reply] Watson, S. K., Burkart, J. M., Schapiro, S. J., Lambeth, S. P., Mueller, J. L., & Townsend, S. W. (2021). Reply to comment on "Nonadjacent dependency processing in monkeys, apes, and humans". *Science Advances* 7(30), eabj1517. doi:10.1126/sciadv.abj1517. verified (verifier: Crossref, OpenAlex abstract)
+- [@watumull2014recursion] Watumull, J., Hauser, M. D., Roberts, I. G., & Hornstein, N. (2014). On recursion. *Frontiers in Psychology* 4, 1017. doi:10.3389/fpsyg.2013.01017. verified (verifier: Crossref, OpenAlex abstract; Frontiers full text checked; published 8 January 2014 in volume 4 (2013))
+- [@wilson2017conserved] Wilson, B., Marslen-Wilson, W. D., & Petkov, C. I. (2017). Conserved sequence processing in primate frontal cortex. *Trends in Neurosciences* 40(2), 72–82. doi:10.1016/j.tins.2016.11.004. verified (verifier: Crossref, OpenAlex abstract)
+- [@wolverton2024syntax] Wolverton, H., & Anderson, R. C. (2024). Syntax in animal communication: its study in songbirds and other taxa. *Journal of Avian Biology* 2024(11–12), e03258. doi:10.1111/jav.03258. verified (verifier: Crossref, OpenAlex abstract)
+- [@zhang2022working] Zhang, H., Zhen, Y., Yu, S., Long, T., Zhang, B., Jiang, X., Li, J., Fang, W., Sigman, M., Dehaene, S., & Wang, L. (2022). Working memory for spatial sequences: developmental and evolutionary factors in encoding ordinal and relational structures. *Journal of Neuroscience* 42(5), 850–864 (online 2021). doi:10.1523/JNEUROSCI.0603-21.2021. verified (verifier: Crossref, OpenAlex abstract)
+- [@zuberbuhler2020syntax] Zuberbühler, K. (2020). Syntax and compositionality in animal communication. *Philosophical Transactions of the Royal Society B* 375(1789), 20190062 (online 2019). doi:10.1098/rstb.2019.0062. verified (verifier: Crossref, OpenAlex abstract)
 
 ### Seed-list corrections
 

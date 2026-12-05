@@ -1,0 +1,27 @@
+[
+ {
+  "key": "futrell2016corpus",
+  "entry_type": "article",
+  "authors": [
+   "Futrell, Richard",
+   "Stearns, Laura",
+   "Everett, Daniel L.",
+   "Piantadosi, Steven T.",
+   "Gibson, Edward"
+  ],
+  "year": 2016,
+  "title": "A corpus investigation of syntactic embedding in Pirahã",
+  "venue": "PLoS ONE",
+  "volume": "11",
+  "issue": "3",
+  "pages": "e0145289",
+  "publisher": "Public Library of Science",
+  "doi": "10.1371/journal.pone.0145289",
+  "url": "https://doi.org/10.1371/journal.pone.0145289",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.crossref.org/works/10.1371/journal.pone.0145289",
+  "note": "Crossref matches all fields (5 authors, published 2016-03-02, PLOS ONE 11(3), e0145289). Abstract (OpenAlex W2296582821): 'We do not find unambiguous evidence for recursive embedding of sentences or noun phrases in the corpus ... plausibly consistent with an analysis of Pirahã as a regular language, although this is not the only plausible analysis.' Quotation in C7 verbatim. No citation keys in the text were missing from the researcher's list."
+ }
+]

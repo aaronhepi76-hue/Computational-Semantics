@@ -3,7 +3,7 @@ id: "01"
 slug: lot_ctm_foundations
 title: "Classical computational theory of mind, the Language of Thought, and Marr's levels"
 cluster: A
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex, arXiv API, publisher pages]
@@ -658,9 +658,10 @@ a network that implements symbols as evidence against symbols.
 60. *Pitfall 3: implementational-to-algorithmic inference.* Standard neuroscience methods
     (lesions, tuning curves, correlations, dimensionality reduction) applied to a simulated
     microprocessor running games failed to recover its known information-processing
-    architecture (Jonas & Kording 2017). Krakauer et al. (2017) argue that behavioural
-    (computational and algorithmic) analysis must precede and constrain neural
-    explanation. Poeppel and Embick (2005) name the *granularity mismatch* and *ontological
+    architecture (Jonas & Kording 2017). Krakauer et al. (2017) argue that careful
+    decomposition of behaviour is best suited to discovering component processes and their
+    algorithms, and that in most cases neural implementation is best investigated after
+    such behavioural work [corrected by verifier]. Poeppel and Embick (2005) name the *granularity mismatch* and *ontological
     incommensurability* between linguistic primitives (such as Merge) and neural
     primitives, which blocks naive linking (cross-ref 02). [Marr:I→A]
     [Evidence:computational] [Evidence:theoretical]
@@ -705,9 +706,13 @@ stands. [corrected by verifier]
     architecture, in which case connectionism is "at best" an implementation theory.
     [Marr:A vs I] [Evidence:theoretical] [@fodor1988connectionism]
 63. *Target response.* Smolensky's "proper treatment of connectionism" proposed a
-    subsymbolic level that is neither implementation nor elimination, and his
-    tensor-product representations bind fillers to roles by the tensor product, claiming
-    systematicity without classical constituents. As neural implementations of binding,
+    subsymbolic level that is neither implementation nor elimination. His tensor-product
+    representations bind fillers to roles by the tensor product and superpose the
+    bindings, giving fully distributed representations of symbolic structures that contain
+    no explicit token of their parts. The claim that this delivers systematicity without
+    classical constituents belongs to Smolensky's wider position as Fodor and McLaughlin
+    reconstruct it (finding 64); the 1990 paper itself presents the binding formalism
+    [corrected by verifier]. As neural implementations of binding,
     tensor products are in scope (charter §4.1); as an alternative to classicism they
     are the target. [Marr:A] [Evidence:theoretical]
     [@smolensky1988proper; @smolensky1990tensor]
@@ -720,8 +725,10 @@ stands. [corrected by verifier]
     [@fodor1990connectionism]
 65. Van Gelder's "functional compositionality", in which constituents are recoverable by
     decoding rather than literally present, was offered as a non-classical alternative
-    (target). McLaughlin (2009) restated the challenge and argued that no such proposal
-    had met it. [Marr:A] [Evidence:theoretical]
+    (target). McLaughlin (2009) defended the challenge: he explicated systematicity so
+    as to show that thought is indeed systematic, and hence that any non-classical
+    alternative to the LoT must meet the challenge [corrected by verifier]. [Marr:A]
+    [Evidence:theoretical]
     [@vangelder1990compositionality; @mclaughlin2009systematicity]
 66. Hadley distinguished *weak* systematicity (generalisation to novel combinations whose
     parts appeared in the same syntactic positions in training) from *strong*
@@ -731,8 +738,12 @@ stands. [corrected by verifier]
     [Evidence:theoretical] [@hadley1994systematicity]
 67. *Challenges to the argument itself (honesty clause).* Cummins argues that
     systematicity is not peculiar to language-like schemes, so it does not uniquely
-    favour a LoT. Aizawa argues that classical architectures explain systematicity no
-    better than connectionist ones unless supplemented by auxiliary assumptions. Johnson
+    favour a LoT. Aizawa's book-length treatment holds each systematicity and
+    productivity argument to an explicit explanatory standard and assesses how far
+    classical, connectionist and tensor-product architectures meet it. (The objection that
+    classical architectures explain systematicity no better than connectionist ones
+    without auxiliary hypotheses is Aizawa's, but it was first made in a 1997 article not
+    cited here, and how the book states it was not checked.) [corrected by verifier] Johnson
     argues that the systematicity of language, on which the argument for thought leans,
     is unclear or false on any non-trivial reading. QDPM themselves no longer rest the
     case on systematicity (finding 15). [Marr:A] [Evidence:theoretical]
@@ -825,7 +836,8 @@ species for ferrigno2021reasoning (baboons) against the full texts.
   approximate symbols [@griffiths2026whither]. The symbolic reply rests on nomological
   necessity [@fodor1990connectionism].
 - **The systematicity argument is itself weak.** [@cummins1996systematicity; @aizawa2003systematicity; @johnson2004systematicity].
-  Responses: the challenge remains unmet [@mclaughlin2009systematicity]; and QDPM shift
+  Responses: once systematicity is properly explicated, thought is systematic and the
+  challenge stands [@mclaughlin2009systematicity] [corrected by verifier]; and QDPM shift
   the evidential weight to six clustered properties [@quiltydunn2023best].
 - **LoT evidence is non-discriminating or unfalsifiable.**
   [@attah2023evidence; @pereplyotchik2023evidence; @roskies2023language; @madva2023stop].
@@ -866,8 +878,11 @@ species for ferrigno2021reasoning (baboons) against the full texts.
   [@schneider2011language].
 - **Representational vs computational LoT.** [@chalmers2023computational] vs the
   classical package [@fodor1988connectionism; @fodor1980methodological].
-- **Iconic, map-like and discursive formats.** Maps as systematic but non-LoT vehicles
-  [@camp2007thinking; @rescorla2009cognitive]; iconic perception [@block2023perception];
+- **Iconic, map-like and discursive formats.** Maps as systematic vehicles with
+  geometric rather than logical structure [@camp2007thinking; @rescorla2009cognitive];
+  Rescorla presents cognitive maps as a possible non-logical format for Mentalese, so
+  whether maps tell against a LoT depends on whether a LoT must be logically structured
+  [corrected by verifier]; iconic perception [@block2023perception];
   LoT-like object files [@green2021object; @quiltydunn2023best].
 - **Language and thought.** Language is not required for complex thought, including
   symbolic thought: a double dissociation between language and reasoning networks
@@ -1022,25 +1037,25 @@ species for ferrigno2021reasoning (baboons) against the full texts.
 - [@sablemeyer2022language] Sablé-Meyer, M., Ellis, K., Tenenbaum, J., & Dehaene, S. (2022). A language of thought for the mental representation of geometric shapes. *Cognitive Psychology*, 139, 101527. doi:10.1016/j.cogpsych.2022.101527 — verified (Crossref and PubMed PMID 36403385; online November 2022; claim wording corrected against abstract); mixed source (representational result only)
 - [@sablemeyer2026geometric] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). A geometric shape regularity effect in the human brain. *eLife*, 14, RP106464. doi:10.7554/eLife.106464 — verified (Crossref, 8 authors, version of record 12 January 2026; PubMed PMID 41524531; eLife reviewed preprint 2025)
 - [@amalric2016origins] Amalric, M., & Dehaene, S. (2016). Origins of the brain networks for advanced mathematics in expert mathematicians. *PNAS*, 113(18), 4909–4917. doi:10.1073/pnas.1603205113 — verified (Crossref and PubMed PMID 27071124)
-- [@jiang2018production] Jiang, X., Long, T., Cao, W., Li, J., Dehaene, S., & Wang, L. (2018). Production of supra-regular spatial sequences by macaque monkeys. *Current Biology*, 28(12), 1851–1859.e4. doi:10.1016/j.cub.2018.04.047 — unverified
-- [@ferrigno2020recursive] Ferrigno, S., Cheyette, S. J., Piantadosi, S. T., & Cantlon, J. F. (2020). Recursive sequence generation in monkeys, children, U.S. adults, and native Amazonians. *Science Advances*, 6(26), eaaz1002. doi:10.1126/sciadv.aaz1002 — unverified
-- [@smolensky1988proper] Smolensky, P. (1988). On the proper treatment of connectionism. *Behavioral and Brain Sciences*, 11(1), 1–23. doi:10.1017/S0140525X00052432 — unverified
-- [@smolensky1990tensor] Smolensky, P. (1990). Tensor product variable binding and the representation of symbolic structures in connectionist systems. *Artificial Intelligence*, 46(1–2), 159–216. doi:10.1016/0004-3702(90)90007-M — unverified
-- [@vangelder1990compositionality] van Gelder, T. (1990). Compositionality: A connectionist variation on a classical theme. *Cognitive Science*, 14(3), 355–384. doi:10.1016/0364-0213(90)90017-Q — unverified
-- [@hadley1994systematicity] Hadley, R. F. (1994). Systematicity in connectionist language learning. *Mind & Language*, 9(3), 247–272. doi:10.1111/j.1468-0017.1994.tb00225.x — unverified
-- [@cummins1996systematicity] Cummins, R. (1996). Systematicity. *Journal of Philosophy*, 93(12), 591–614. doi:10.2307/2941118 — unverified (characterisation not checked against text)
-- [@aizawa2003systematicity] Aizawa, K. (2003). *The Systematicity Arguments*. Dordrecht: Kluwer Academic. — unverified
-- [@johnson2004systematicity] Johnson, K. (2004). On the systematicity of language and thought. *Journal of Philosophy*, 101(3), 111–139. doi:10.5840/jphil2004101321 — unverified
-- [@mclaughlin2009systematicity] McLaughlin, B. P. (2009). Systematicity redux. *Synthese*, 170(2), 251–274. doi:10.1007/s11229-009-9582-0 — unverified
-- [@hummel2011getting] Hummel, J. E. (2011). Getting symbols out of a neural architecture. *Connection Science*, 23(2), 109–118. doi:10.1080/09540091.2011.569880 — unverified
-- [@martin2020tensors] Martin, A. E., & Doumas, L. A. A. (2020). Tensors and compositionality in neural systems. *Philosophical Transactions of the Royal Society B*, 375(1791), 20190306. doi:10.1098/rstb.2019.0306 — unverified
-- [@broadbent1985question] Broadbent, D. (1985). A question of levels: Comment on McClelland and Rumelhart. *Journal of Experimental Psychology: General*, 114(2), 189–192. doi:10.1037/0096-3445.114.2.189 — unverified
-- [@rumelhart1985levels] Rumelhart, D. E., & McClelland, J. L. (1985). Levels indeed! A response to Broadbent. *Journal of Experimental Psychology: General*, 114(2), 193–197. doi:10.1037/0096-3445.114.2.193 — unverified
-- [@churchland1988perspectives] Churchland, P. S., & Sejnowski, T. J. (1988). Perspectives on cognitive neuroscience. *Science*, 242(4879), 741–745. doi:10.1126/science.3055294 — unverified
-- [@love2015algorithmic] Love, B. C. (2015). The algorithmic level is the bridge between computation and brain. *Topics in Cognitive Science*, 7(2), 230–242. doi:10.1111/tops.12131 — unverified
-- [@krakauer2017neuroscience] Krakauer, J. W., Ghazanfar, A. A., Gomez-Marin, A., MacIver, M. A., & Poeppel, D. (2017). Neuroscience needs behavior: Correcting a reductionist bias. *Neuron*, 93(3), 480–490. doi:10.1016/j.neuron.2016.12.041 — unverified
-- [@jonas2017could] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. doi:10.1371/journal.pcbi.1005268 — unverified
-- [@poeppel2005defining] Poeppel, D., & Embick, D. (2005). Defining the relation between linguistics and neuroscience. In A. Cutler (Ed.), *Twenty-First Century Psycholinguistics: Four Cornerstones* (pp. 103–118). Mahwah, NJ: Lawrence Erlbaum. — unverified (bibliographic details from memory)
-- [@camp2007thinking] Camp, E. (2007). Thinking with maps. *Philosophical Perspectives*, 21(1), 145–182. doi:10.1111/j.1520-8583.2007.00124.x — unverified
-- [@rescorla2009cognitive] Rescorla, M. (2009). Cognitive maps and the language of thought. *British Journal for the Philosophy of Science*, 60(2), 377–407. doi:10.1093/bjps/axp012 — unverified
-- [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. doi:10.1038/s41586-024-07522-w — unverified
+- [@jiang2018production] Jiang, X., Long, T., Cao, W., Li, J., Dehaene, S., & Wang, L. (2018). Production of supra-regular spatial sequences by macaque monkeys. *Current Biology*, 28(12), 1851–1859.e4. doi:10.1016/j.cub.2018.04.047 — verified (Crossref; PubMed PMID 29887304, full text PMC6606444: two macaques, length-4 transfer in both, length-5 tested in one)
+- [@ferrigno2020recursive] Ferrigno, S., Cheyette, S. J., Piantadosi, S. T., & Cantlon, J. F. (2020). Recursive sequence generation in monkeys, children, U.S. adults, and native Amazonians. *Science Advances*, 6(26), eaaz1002. doi:10.1126/sciadv.aaz1002 — verified (Crossref; PubMed PMID 32637593; quoted summary sentence verbatim in PMC7319756; monkeys induced recursion only with additional exposure)
+- [@smolensky1988proper] Smolensky, P. (1988). On the proper treatment of connectionism. *Behavioral and Brain Sciences*, 11(1), 1–23. doi:10.1017/S0140525X00052432 — verified (Crossref; claim checked against abstract)
+- [@smolensky1990tensor] Smolensky, P. (1990). Tensor product variable binding and the representation of symbolic structures in connectionist systems. *Artificial Intelligence*, 46(1–2), 159–216. doi:10.1016/0004-3702(90)90007-M — verified (Crossref; claim wording corrected: the systematicity claim is not argued in this paper)
+- [@vangelder1990compositionality] van Gelder, T. (1990). Compositionality: A connectionist variation on a classical theme. *Cognitive Science*, 14(3), 355–384. doi:10.1016/0364-0213(90)90017-Q — verified (Crossref; claim checked against abstract)
+- [@hadley1994systematicity] Hadley, R. F. (1994). Systematicity in connectionist language learning. *Mind & Language*, 9(3), 247–272. doi:10.1111/j.1468-0017.1994.tb00225.x — verified (Crossref; abstract unavailable, definitions confirmed via Christiansen & Chater's reply in the same issue, which also notes Hadley's intermediate grade, quasi-systematicity)
+- [@cummins1996systematicity] Cummins, R. (1996). Systematicity. *Journal of Philosophy*, 93(12), 591–614. doi:10.2307/2941118 — verified (Crossref; characterisation not checked against text: no abstract or accessible copy)
+- [@aizawa2003systematicity] Aizawa, K. (2003). *The Systematicity Arguments* (Studies in Brain and Mind). Boston: Kluwer Academic. doi:10.1007/978-1-4615-0275-3 — corrected (place of publication was Dordrecht; Library of Congress LCCN 2002024549 and Crossref give Boston; DOI added; claim wording narrowed)
+- [@johnson2004systematicity] Johnson, K. (2004). On the systematicity of language and thought. *Journal of Philosophy*, 101(3), 111–139. doi:10.5840/jphil2004101321 — verified (Crossref; claim checked against the author's PDF of the article)
+- [@mclaughlin2009systematicity] McLaughlin, B. P. (2009). Systematicity redux. *Synthese*, 170(2), 251–274. doi:10.1007/s11229-009-9582-0 — verified (Crossref; claim narrowed to what an abstract-derived summary supports; body not accessible)
+- [@hummel2011getting] Hummel, J. E. (2011). Getting symbols out of a neural architecture. *Connection Science*, 23(2), 109–118. doi:10.1080/09540091.2011.569880 — verified (Crossref; claim checked against abstract)
+- [@martin2020tensors] Martin, A. E., & Doumas, L. A. A. (2020). Tensors and compositionality in neural systems. *Philosophical Transactions of the Royal Society B*, 375(1791), 20190306. doi:10.1098/rstb.2019.0306 — verified (Crossref; PubMed PMID 31840579; online December 2019, issue February 2020; abstract confirms the tensor-product critique; the identification of the alternative mechanism with DORA-style binding in time was not confirmable from the abstract)
+- [@broadbent1985question] Broadbent, D. (1985). A question of levels: Comment on McClelland and Rumelhart. *Journal of Experimental Psychology: General*, 114(2), 189–192. doi:10.1037/0096-3445.114.2.189 — verified (Crossref; position confirmed via the abstract of the reply)
+- [@rumelhart1985levels] Rumelhart, D. E., & McClelland, J. L. (1985). Levels indeed! A response to Broadbent. *Journal of Experimental Psychology: General*, 114(2), 193–197. doi:10.1037/0096-3445.114.2.193 — verified (Crossref; claim checked against abstract)
+- [@churchland1988perspectives] Churchland, P. S., & Sejnowski, T. J. (1988). Perspectives on cognitive neuroscience. *Science*, 242(4879), 741–745. doi:10.1126/science.3055294 — verified (Crossref; PubMed PMID 3055294; characterisation not checked against text: abstract is generic and the article is paywalled)
+- [@love2015algorithmic] Love, B. C. (2015). The algorithmic level is the bridge between computation and brain. *Topics in Cognitive Science*, 7(2), 230–242. doi:10.1111/tops.12131 — verified (Crossref; claim checked against abstract)
+- [@krakauer2017neuroscience] Krakauer, J. W., Ghazanfar, A. A., Gomez-Marin, A., MacIver, M. A., & Poeppel, D. (2017). Neuroscience needs behavior: Correcting a reductionist bias. *Neuron*, 93(3), 480–490. doi:10.1016/j.neuron.2016.12.041 — verified (Crossref; PubMed PMID 28182904; claim corrected against abstract, which hedges 'in most cases')
+- [@jonas2017could] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. doi:10.1371/journal.pcbi.1005268 — verified (Crossref; PubMed PMID 28081141; full text PMC5230747 confirms lesion, tuning-curve, correlation, Granger and dimensionality-reduction analyses on three games)
+- [@poeppel2005defining] Poeppel, D., & Embick, D. (2005). Defining the relation between linguistics and neuroscience. In A. Cutler (Ed.), *Twenty-First Century Psycholinguistics: Four Cornerstones* (pp. 103–118). Mahwah, NJ: Lawrence Erlbaum. — verified (volume: Library of Congress LCCN 2005040007; chapter and pages 103–118 confirmed in the reference list of Poeppel 2012, PMC3498052, which attributes both problems to it)
+- [@camp2007thinking] Camp, E. (2007). Thinking with maps. *Philosophical Perspectives*, 21(1), 145–182. doi:10.1111/j.1520-8583.2007.00124.x — verified (Crossref; characterisation not checked against text: no abstract or accessible copy)
+- [@rescorla2009cognitive] Rescorla, M. (2009). Cognitive maps and the language of thought. *British Journal for the Philosophy of Science*, 60(2), 377–407. doi:10.1093/bjps/axp012 — verified (Crossref; claim wording corrected against abstract)
+- [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. doi:10.1038/s41586-024-07522-w — verified (Crossref; PubMed PMID 38898296; claim checked against abstract)

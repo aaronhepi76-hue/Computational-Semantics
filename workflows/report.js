@@ -85,7 +85,7 @@ ${READ_FIRST}
 
 The question the report must answer is the project lead's full request in docs/04_original_brief.md (read it closely; every element it asks for must be addressed), as interpreted by the charter.
 
-Sources, in order of authority: the reviewed chapters in ${ROOT}/review/ (read all of them in full); ${ROOT}/bibliography/evidence_matrix.md; the notes in "${NOTES}/" (quote the path) where you need detail.
+Sources: (1) the fourteen chapter digests in ${ROOT}/review/digests/ (read all in full; they summarise the reviewed chapters' claims, keys, Marr levels, strongest evidence, challenges and verdicts); (2) ${ROOT}/bibliography/evidence_matrix.md (read in full, especially the strongest-evidence, counter-evidence and criteria-coverage sections); (3) the reviewed chapters in ${ROOT}/review/: read the "## Summary" and "## Open questions" of every chapter, and the full sections behind every claim you make (the chapters are the authority where a digest is unclear or terse); (4) the notes in "${NOTES}/" (quote the path) only where you need detail the chapters lack. Plan the report's structure before writing, and write it section by section.
 
 Save the report to exactly: ${REPORT}
 

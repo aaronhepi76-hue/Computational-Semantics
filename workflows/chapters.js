@@ -5,6 +5,7 @@ export const meta = {
   phases: [
     { title: 'Draft', detail: 'one writer per chapter, citing only verified bibliography keys' },
     { title: 'Review', detail: 'two fresh adversarial reviewers per chapter, in sequence: evidence and honesty, then argument, levels and coverage; each fixes in place' },
+    { title: 'Digest', detail: 'a structured digest of each reviewed chapter for the report writer' },
   ],
 }
 
@@ -24,6 +25,11 @@ const DRAFT_SCHEMA = {
     dropped_findings: { type: 'array', items: { type: 'string' }, description: 'important findings from the notes left out for lack of a verified citation' },
   },
   required: ['file', 'word_count', 'n_citations', 'summary', 'dropped_findings'],
+}
+const DIGEST_SCHEMA = {
+  type: 'object',
+  properties: { file: { type: 'string' }, word_count: { type: 'number' } },
+  required: ['file', 'word_count'],
 }
 const REVIEW_SCHEMA = {
   type: 'object',
@@ -100,6 +106,22 @@ Then add to the section "## Review log" at the end of the chapter (create it if 
 Return the structured object.`
 }
 
+function digestPrompt(id) {
+  return `You are writing a structured digest of ONE reviewed chapter of an academic literature review in the git repository at ${ROOT}, for the author of the integrated report, who will read the fourteen digests instead of the full chapters.
+
+The chapter is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json; read the chapter file in full (ignore its Review log).
+
+Write ${ROOT}/review/digests/${id}_digest.md (create the directory if needed) with YAML front matter (title: "Digest of Chapter ${id}", status: reviewed, date: 2026-12-05, sources: ["${id}"], method: LLM-assisted digest of a reviewed chapter, see workflows/chapters.js). Content, 1,200 to 2,000 words, using only claims and citation keys that appear in the chapter, with their Marr tags as in the chapter:
+1. "## Thesis": the chapter's main conclusions in 3 to 6 sentences.
+2. "## Key claims": numbered, one or two sentences each, with [@keys] and [Marr:X] tags, marking each claim's strength (established, replicated with caveats, single study, contested).
+3. "## Strongest evidence": the 3 to 6 strongest paradigms (paradigm, population or system, manipulation, result, keys, Marr level).
+4. "## Challenges and responses": each notable challenge, failed replication or counter-evidence, with the response and current status.
+5. "## Debates touched": which internal debates of the symbolic camp the chapter bears on and how.
+6. "## Verdicts on the criteria": for each criterion the chapter bears on (discreteness, operations over variables, role-filler binding, hierarchical recursion, systematic OOD generalisation, truth-preserving inference, addressable memory), the verdict for each population or system it discusses, with Marr level.
+7. "## Open questions": copied in short form.
+Do not add claims or keys that are not in the chapter. Return the structured object.`
+}
+
 log(`Chapters: ${IDS.join(', ')}`)
 
 const out = await pipeline(
@@ -120,7 +142,9 @@ const out = await pipeline(
         issue_types: issues.reduce((m, x) => { m[x.type] = (m[x.type] || 0) + 1; return m }, {}),
         residual_concerns: [...(r1 ? r1.residual_concerns : ['evidence review returned nothing']), ...(r2 ? r2.residual_concerns : ['argument review returned nothing'])],
       }
-    })
+    }),
+  (res, id) => agent(digestPrompt(id), { label: `digest:${id}`, phase: 'Digest', schema: DIGEST_SCHEMA })
+    .then(dg => ({ ...res, digest: dg ? dg.file : null }))
 )
 
 return out.filter(Boolean)

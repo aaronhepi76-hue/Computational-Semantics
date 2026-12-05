@@ -3,7 +3,7 @@ id: "16"
 slug: object_files_discrete_indexes
 title: "Object files as discrete indexes across species: core object systems in animals, the index without its features in infants, slot-like capacity limits and relational complexity"
 cluster: D
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, alphaXiv, Crossref, OpenAlex]
@@ -296,8 +296,11 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     choice), and Feigenson and Carey conclude that infants failed to represent 4 as
     "exactly 4", "approximately 4", "3" or even "a plurality" [@feigenson2005limits;
     @feigenson2003tracking; @feigenson2002representations]. Thirteen-month-olds who see four
-    *contrasting* objects hidden, by contrast, keep searching after retrieving two
-    [@zosh2015array]. [Marr:A] [Evidence:developmental]
+    *contrasting* objects hidden, by contrast, keep searching after retrieving two, but not
+    after retrieving three, which Zosh and Feigenson read as heterogeneity preventing
+    catastrophic forgetting (infants remember up to, not beyond, their capacity) rather than
+    expanding capacity [@zosh2015array] [corrected by verifier]. [Marr:A]
+    [Evidence:developmental]
 38. Visual short-term memory capacity, measured by preference for changing over unchanging
     streams of coloured squares (4- to 13-month-olds), rises from one item in the youngest
     infants to up to four in older infants [@rosssheehy2003development]; colour-location binding appears between 6.5
@@ -461,8 +464,10 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     that the statistical test used to identify number units is invalid because the image
     sample is tiny relative to the number of units, so that the same procedure would find
     "number neurons" in randomly initialised networks that are not trained at all; they
-    also report that networks trained explicitly on numerosity still had difficulty
-    acquiring an abstract concept of number (NeurIPS 2020) [@zhang2020numerosity].
+    describe their findings on networks trained explicitly on numerosity as mixed: such
+    networks still had difficulty acquiring an abstract concept of number, but were more
+    robust to distribution shift for small numbers than for large ones (NeurIPS 2020)
+    [@zhang2020numerosity] [corrected by verifier].
     [Marr:A] [Evidence:computational]
 60. Target: PLATO, a deep-learning model trained on video, showed VOE effects on probes of
     object persistence, solidity, continuity, unchangeableness and directional inertia, and
@@ -1091,16 +1096,16 @@ All seed items were found. Corrections and clarifications:
 - [@wood2020oneshot] Wood, J. N., & Wood, S. M. W. (2020). One-shot learning of view-invariant object representations in newborn chicks. *Cognition*, 199, 104192. https://doi.org/10.1016/j.cognition.2020.104192 — verified (Crossref, PubMed 32199170; abstract checked)
 - [@wood2024object] Wood, J. N., Ullman, T. D., Wood, B. W., Spelke, E. S., & Wood, S. M. W. (2024). Object permanence in newborn chicks is robust against opposing evidence. arXiv:2402.14641. https://doi.org/10.48550/arXiv.2402.14641 — verified (preprint, not peer-reviewed; arXiv and DataCite metadata and abstract checked; no journal version found in Crossref or OpenAlex, December 2026)
 - [@xu1996infants] Xu, F., & Carey, S. (1996). Infants' metaphysics: The case of numerical identity. *Cognitive Psychology*, 30(2), 111-153. https://doi.org/10.1006/cogp.1996.0005 — verified (Crossref, PubMed 8635312; abstract checked)
-- [@xu1999infants] Xu, F., Carey, S., & Welch, J. (1999). Infants' ability to use object kind information for object individuation. *Cognition*, 70(2), 137-166. https://doi.org/10.1016/S0010-0277(99)00007-4 — unverified (Crossref; PubMed abstract checked)
-- [@xu2002limitations] Xu, Y. (2002). Limitations of object-based feature encoding in visual short-term memory. *Journal of Experimental Psychology: Human Perception and Performance*, 28(2), 458-468. https://doi.org/10.1037/0096-1523.28.2.458 — unverified (Crossref; abstract checked)
-- [@xu2005object] Xu, F., & Baker, A. (2005). Object individuation in 10-month-old infants using a simplified manual search method. *Journal of Cognition and Development*, 6(3), 307-323. https://doi.org/10.1207/s15327647jcd0603_1 — unverified (Crossref; abstract checked)
-- [@xu2006dissociable] Xu, Y., & Chun, M. M. (2006). Dissociable neural mechanisms supporting visual short-term memory for objects. *Nature*, 440(7080), 91-95. https://doi.org/10.1038/nature04262 — unverified (Crossref; PubMed abstract checked; online 2005)
-- [@xu2007sortal] Xu, F. (2007). Sortal concepts, object individuation, and language. *Trends in Cognitive Sciences*, 11(9), 400-406. https://doi.org/10.1016/j.tics.2007.08.002 — unverified here (verified in note 05)
-- [@xu2009selecting] Xu, Y., & Chun, M. M. (2009). Selecting and perceiving multiple visual objects. *Trends in Cognitive Sciences*, 13(4), 167-174. https://doi.org/10.1016/j.tics.2009.01.008 — unverified (Crossref; PubMed abstract checked)
-- [@yao2024oriental] Yao, R., & Garcia-Pelegrin, E. (2024). Oriental pied hornbills (*Anthracoceros albirostris*) solve invisible displacement tasks in a test of Piagetian object permanence. *Biology Letters*, 20(1), 20230547. https://doi.org/10.1098/rsbl.2023.0547 — unverified (Crossref; abstract checked; second author's name to confirm)
-- [@yuvalgreenberg2008transient] Yuval-Greenberg, S., Tomer, O., Keren, A. S., Nelken, I., & Deouell, L. Y. (2008). Transient induced gamma-band response in EEG as a manifestation of miniature saccades. *Neuron*, 58(3), 429-441. https://doi.org/10.1016/j.neuron.2008.03.027 — unverified (Crossref; PubMed abstract checked)
-- [@zhang2008discrete] Zhang, W., & Luck, S. J. (2008). Discrete fixed-resolution representations in visual working memory. *Nature*, 453(7192), 233-235. https://doi.org/10.1038/nature06860 — unverified (Crossref; PubMed abstract checked)
-- [@zhang2009sudden] Zhang, W., & Luck, S. J. (2009). Sudden death and gradual decay in visual working memory. *Psychological Science*, 20(4), 423-428. https://doi.org/10.1111/j.1467-9280.2009.02322.x — unverified (Crossref; PubMed abstract checked)
-- [@zhang2020numerosity] Zhang, X., & Wu, X. (2020). On numerosity of deep neural networks. In *Advances in Neural Information Processing Systems 33* (NeurIPS 2020). arXiv:2011.08674. https://proceedings.neurips.cc/paper/2020/hash/13e36f06c66134ad65f532e90d898545-Abstract.html — unverified (arXiv metadata and abstract checked; proceedings page seen in search)
-- [@zosh2015array] Zosh, J. M., & Feigenson, L. (2015). Array heterogeneity prevents catastrophic forgetting in infants. *Cognition*, 136, 365-380. https://doi.org/10.1016/j.cognition.2014.11.042 — unverified (Crossref; PubMed abstract checked)
-- [@zucca2007piagetian] Zucca, P., Milos, N., & Vallortigara, G. (2007). Piagetian object permanence and its development in Eurasian jays (*Garrulus glandarius*). *Animal Cognition*, 10(2), 243-258. https://doi.org/10.1007/s10071-006-0063-2 — unverified (Crossref; PubMed abstract checked)
+- [@xu1999infants] Xu, F., Carey, S., & Welch, J. (1999). Infants' ability to use object kind information for object individuation. *Cognition*, 70(2), 137-166. https://doi.org/10.1016/S0010-0277(99)00007-4 — verified (Crossref, PubMed 10349761; abstract checked)
+- [@xu2002limitations] Xu, Y. (2002). Limitations of object-based feature encoding in visual short-term memory. *Journal of Experimental Psychology: Human Perception and Performance*, 28(2), 458-468. https://doi.org/10.1037/0096-1523.28.2.458 — verified (Crossref; OpenAlex abstract checked)
+- [@xu2005object] Xu, F., & Baker, A. (2005). Object individuation in 10-month-old infants using a simplified manual search method. *Journal of Cognition and Development*, 6(3), 307-323. https://doi.org/10.1207/s15327647jcd0603_1 — verified (Crossref; OpenAlex abstract checked)
+- [@xu2006dissociable] Xu, Y., & Chun, M. M. (2006). Dissociable neural mechanisms supporting visual short-term memory for objects. *Nature*, 440(7080), 91-95. https://doi.org/10.1038/nature04262 — verified (Crossref, PubMed 16382240; abstract checked; online 28 December 2005)
+- [@xu2007sortal] Xu, F. (2007). Sortal concepts, object individuation, and language. *Trends in Cognitive Sciences*, 11(9), 400-406. https://doi.org/10.1016/j.tics.2007.08.002 — verified (Crossref, PubMed 17698404; abstract checked; also verified in note 05)
+- [@xu2009selecting] Xu, Y., & Chun, M. M. (2009). Selecting and perceiving multiple visual objects. *Trends in Cognitive Sciences*, 13(4), 167-174. https://doi.org/10.1016/j.tics.2009.01.008 — verified (Crossref, PubMed 19269882; abstract checked)
+- [@yao2024oriental] Yao, R., & Garcia-Pelegrin, E. (2024). Oriental pied hornbills (*Anthracoceros albirostris*) solve invisible displacement tasks in a test of Piagetian object permanence. *Biology Letters*, 20(1), 20230547. https://doi.org/10.1098/rsbl.2023.0547 — verified (Crossref, PubMed 38290552; abstract checked; second author Elias Garcia-Pelegrin confirmed)
+- [@yuvalgreenberg2008transient] Yuval-Greenberg, S., Tomer, O., Keren, A. S., Nelken, I., & Deouell, L. Y. (2008). Transient induced gamma-band response in EEG as a manifestation of miniature saccades. *Neuron*, 58(3), 429-441. https://doi.org/10.1016/j.neuron.2008.03.027 — verified (Crossref, PubMed 18466752; abstract checked)
+- [@zhang2008discrete] Zhang, W., & Luck, S. J. (2008). Discrete fixed-resolution representations in visual working memory. *Nature*, 453(7192), 233-235. https://doi.org/10.1038/nature06860 — verified (Crossref, PubMed 18385672; abstract checked)
+- [@zhang2009sudden] Zhang, W., & Luck, S. J. (2009). Sudden death and gradual decay in visual working memory. *Psychological Science*, 20(4), 423-428. https://doi.org/10.1111/j.1467-9280.2009.02322.x — verified (Crossref, PubMed 19320861; abstract checked)
+- [@zhang2020numerosity] Zhang, X., & Wu, X. (2020). On numerosity of deep neural networks. In *Advances in Neural Information Processing Systems 33* (NeurIPS 2020). arXiv:2011.08674. https://proceedings.neurips.cc/paper/2020/hash/13e36f06c66134ad65f532e90d898545-Abstract.html — verified (NeurIPS proceedings page and BibTeX: vol. 33, pp. 1820-1829; arXiv metadata and abstract checked; finding 59 qualified)
+- [@zosh2015array] Zosh, J. M., & Feigenson, L. (2015). Array heterogeneity prevents catastrophic forgetting in infants. *Cognition*, 136, 365-380. https://doi.org/10.1016/j.cognition.2014.11.042 — verified (Crossref, PubMed 25543889; abstract checked; finding 37 qualified)
+- [@zucca2007piagetian] Zucca, P., Milos, N., & Vallortigara, G. (2007). Piagetian object permanence and its development in Eurasian jays (*Garrulus glandarius*). *Animal Cognition*, 10(2), 243-258. https://doi.org/10.1007/s10071-006-0063-2 — verified (Crossref, PubMed 17242935; abstract checked)

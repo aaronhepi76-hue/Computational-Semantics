@@ -552,9 +552,11 @@ that the informational theory of conditioning (KQ7) puts at the centre of learni
     standard deviation of timed responses grows in proportion to the timed interval), so
     response distributions for different intervals superpose when rescaled, and decisions
     use ratios of remembered to elapsed time. [Marr:C/A] [Evidence:theoretical] [Evidence:behavioural] [@gibbon1977scalar; @church1982temporal]
-67. The peak procedure isolated properties of an internal clock that can be stopped and
-    restarted and whose speed and memory components can be dissociated; an
-    information-processing model separates clock, memory and comparator stages.
+67. The peak procedure isolated properties of an internal clock in rats: timing stops
+    during a gap in the signal and resumes afterwards, and peak time (timing) is largely
+    separable from peak rate (motivational effects such as prefeeding or reinforcement
+    probability) [corrected by verifier]; an information-processing model separates
+    clock, memory and comparator stages.
     [Marr:A] [Evidence:behavioural] [@roberts1981isolation; @gibbon1984scalar]
 68. Rats appear to count and time with a common accumulator mechanism switched between
     modes (cross-ref 04). [Marr:A] [Evidence:behavioural] [@meck1983mode]
@@ -703,8 +705,12 @@ and, in humans, by language-mediated combination (06).
     with weights. [Marr:A] [Evidence:behavioural] [Evidence:computational]
     [@wehner2016steering; @legge2014combining]
 92. Comparative cognition reviews accept modularity in the sense of dedicated
-    mechanisms while questioning sharp module boundaries and treating human uniqueness as
-    a matter of how modules are combined. [Marr:C] [Evidence:review]
+    mechanisms (content-specific processing rules) while questioning sharp module
+    boundaries. On human uniqueness they differ: Shettleworth describes a mosaic of
+    uniquely human and shared, modular and domain-general processes, together with
+    uniquely human developmental mechanisms, whereas Spelke and Lee locate it in
+    combining core systems through symbol systems such as maps and language
+    [corrected by verifier]. [Marr:C] [Evidence:review]
     [@shettleworth2012modularity; @shettleworth2010cognition; @spelke2012core]
 93. Gallistel's own corollary: the symbol-processing capacity underlying the thoughts
     expressed in human language "appears to be evolutionarily ancient" and widespread,
@@ -754,7 +760,7 @@ and 06 attribute to humans.
 | doeller2008distinct | VR cue competition | Human adults | Landmarks vs boundaries | Boundaries learned incidentally; landmarks show blocking | Distinct learning rules for geometry | A/I | single study |
 | keinath2017environmental | CA1 recording during reorientation | Mouse | Chamber shapes, features | Map alignment set by geometry, predicts behaviour | Neural implementation of geometric heading recovery | I | single study |
 | gibbon1977scalar | Scalar timing | Rats, pigeons (reviewed) | Interval procedures | Weber-law variability, superposition | Durations stored as magnitudes and compared by ratio | C/A | replicated (with violations: lejeune2006scalar) |
-| roberts1981isolation | Peak procedure | Rat | Gaps, signal changes, drugs | Stop/reset and speed properties of clock | Clock, memory and comparator components | A | replicated |
+| roberts1981isolation | Peak procedure | Rat | Gaps in the signal; prefeeding; reinforcement probability | Timing stops during gaps; motivational changes mainly alter peak rate, not peak time | Clock, memory and comparator components | A | replicated [corrected by verifier] |
 | gibbon1977trial; harris2026information | Trial/intertrial ratio | Pigeon; rat | C/T from 1.5 to 300 | Trials to acquisition inversely related to C/T | Acquisition set by informativeness; rates encoded | C | replicated (contested in detail: lattal1999trial) |
 | ward2012conditioned | Informativeness vs fixed intervals | Mouse | Vary C/T; fix CS-US or US-US durations | Associability proportional to informativeness | Learning governed by information about US timing | C | single study |
 | gallistel2004learning | Individual learning curves | Pigeon, rabbit, rat, mouse | Re-analysis of multiple paradigms | Abrupt, step-like individual curves | Decision on stored evidence, not gradual strength | A | single study (multi-dataset) |
@@ -785,11 +791,14 @@ and 06 attribute to humans.
    independence depending on arena and features [@miller2007learning;
    @miller2008associative]; Pearce's experiments show wall colour can overshadow and block
    shape learning, and transfer between rectangle and kite suggests local rather than
-   global shape [@pearce2004transfer; @pearce2006potentiation; @pearce2001influence].
+   global shape [@pearce2004transfer; @pearce2006potentiation].
    Responses: (a) the same laboratory found a landmark that did not overshadow or block
    shape learning even when not less salient, "consistent with ... a dedicated module"
-   [@hayward2004failure]; (b) human boundary learning is incidental and immune to
-   overshadowing, blocking and learned irrelevance, while landmark learning is not,
+   [@hayward2004failure], and earlier found that a beacon attached to the platform
+   overshadowed shape learning in only one of five experiments and otherwise left it
+   intact or facilitated it, suggesting that learning based on shape differs from learning
+   based on discrete landmarks [@pearce2001influence] [corrected by verifier]; (b) human
+   boundary learning is incidental and immune to overshadowing, blocking and learned irrelevance, while landmark learning is not,
    showing two rule systems rather than one competitive pool [@doeller2008distinct];
    (c) modularity was revised to distinguish 3D boundary layout from surface features,
    so that wall colour is not "geometry" [@lee2010modular; @lee2010two;
@@ -1018,31 +1027,31 @@ through published reviews.
 - [@mittelstaedt1980homing] Mittelstaedt, M.-L., & Mittelstaedt, H. (1980). Homing by path integration in a mammal. *Naturwissenschaften*, 67(11), 566-567. doi:10.1007/BF00450672. verified
 - [@mouritsen2001migrating] Mouritsen, H., & Larsen, O. N. (2001). Migrating songbirds tested in computer-controlled Emlen funnels use stellar cues for a time-independent compass. *Journal of Experimental Biology*, 204(22), 3855-3865. doi:10.1242/jeb.204.22.3855. verified
 - [@mouritsen2002virtual] Mouritsen, H., & Frost, B. J. (2002). Virtual migration in tethered flying monarch butterflies reveals their orientation mechanisms. *PNAS*, 99(15), 10162-10166. doi:10.1073/pnas.152137299. verified
-- [@muller1988path] Müller, M., & Wehner, R. (1988). Path integration in desert ants, *Cataglyphis fortis*. *PNAS*, 85(14), 5287-5290. doi:10.1073/pnas.85.14.5287. unverified
-- [@mussellspires2024converting] Mussells Pires, P., Zhang, L., Parache, V., Abbott, L. F., & Maimon, G. (2024). Converting an allocentric goal into an egocentric steering signal. *Nature*, 626(8000), 808-818. doi:10.1038/s41586-023-07006-3. unverified
-- [@noorman2024maintaining] Noorman, M., Hulse, B. K., Jayaraman, V., Romani, S., & Hermundstad, A. M. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons. *Nature Neuroscience*, 27(11). doi:10.1038/s41593-024-01766-5. unverified (page range not in Crossref record)
-- [@okeefe1978hippocampus] O'Keefe, J., & Nadel, L. (1978). *The Hippocampus as a Cognitive Map*. Clarendon Press/Oxford University Press. No DOI (OpenAlex record; BBS précis doi:10.1017/S0140525X00063949). unverified
-- [@patel2022vector] Patel, R. N., Kempenaers, J., & Heinze, S. (2022). Vector navigation in walking bumblebees. *Current Biology*, 32(13), 2871-2883.e4. doi:10.1016/j.cub.2022.05.010. unverified
-- [@patel2024parallel] Patel, R. N., Roberts, N. S., Kempenaers, J., Zadel, A., & Heinze, S. (2024). Parallel vector memories in the brain of a bee as foundation for flexible navigation. *PNAS*, 121(30), e2402509121. doi:10.1073/pnas.2402509121. unverified
-- [@pearce2001influence] Pearce, J. M., Ward-Robinson, J., Good, M., Fussell, C., & Aydin, A. (2001). Influence of a beacon on spatial learning based on the shape of the test environment. *Journal of Experimental Psychology: Animal Behavior Processes*, 27(4), 329-344. doi:10.1037/0097-7403.27.4.329. unverified
-- [@pearce2004transfer] Pearce, J. M., Good, M. A., Jones, P. M., & McGregor, A. (2004). Transfer of spatial behavior between different environments: Implications for theories of spatial learning and for the role of the hippocampus in spatial learning. *Journal of Experimental Psychology: Animal Behavior Processes*, 30(2), 135-147. doi:10.1037/0097-7403.30.2.135. unverified
-- [@pearce2006potentiation] Pearce, J. M., Graham, M., Good, M. A., Jones, P. M., & McGregor, A. (2006). Potentiation, overshadowing, and blocking of spatial learning based on the shape of the environment. *Journal of Experimental Psychology: Animal Behavior Processes*, 32(3), 201-214. doi:10.1037/0097-7403.32.3.201. unverified
-- [@pfeffer2016optic] Pfeffer, S. E., & Wittlinger, M. (2016). Optic flow odometry operates independently of stride integration in carried ants. *Science*, 353(6304), 1155-1157. doi:10.1126/science.aaf9754. unverified
-- [@pisokas2020head] Pisokas, I., Heinze, S., & Webb, B. (2020). The head direction circuit of two insect species. *eLife*, 9, e53985. doi:10.7554/eLife.53985. unverified
-- [@raby2007planning] Raby, C. R., Alexis, D. M., Dickinson, A., & Clayton, N. S. (2007). Planning for the future by western scrub-jays. *Nature*, 445(7130), 919-921. doi:10.1038/nature05575. unverified
-- [@rescorla1968probability] Rescorla, R. A. (1968). Probability of shock in the presence and absence of CS in fear conditioning. *Journal of Comparative and Physiological Psychology*, 66(1), 1-5. doi:10.1037/h0025984. unverified
-- [@rescorla1988pavlovian] Rescorla, R. A. (1988). Pavlovian conditioning: It's not what you think it is. *American Psychologist*, 43(3), 151-160. doi:10.1037/0003-066X.43.3.151. unverified
-- [@riley2005flight] Riley, J. R., Greggers, U., Smith, A. D., Reynolds, D. R., & Menzel, R. (2005). The flight paths of honeybees recruited by the waggle dance. *Nature*, 435(7039), 205-207. doi:10.1038/nature03526. unverified
-- [@roberts1981isolation] Roberts, S. (1981). Isolation of an internal clock. *Journal of Experimental Psychology: Animal Behavior Processes*, 7(3), 242-268. doi:10.1037/0097-7403.7.3.242. unverified
-- [@ronacher1995desert] Ronacher, B., & Wehner, R. (1995). Desert ants *Cataglyphis fortis* use self-induced optic flow to measure distances travelled. *Journal of Comparative Physiology A*, 177(1). doi:10.1007/BF00243395. unverified (page range not in Crossref record)
-- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245-280). Academic Press. No DOI (OpenAlex record without venue). unverified (edited series; bibliographic details to be confirmed)
-- [@sayre2021projectome] Sayre, M. E., Templin, R., Chavez, J., Kempenaers, J., & Heinze, S. (2021). A projectome of the bumblebee central complex. *eLife*, 10, e68911. doi:10.7554/eLife.68911. unverified
-- [@schmidtkoenig1960sun] Schmidt-Koenig, K. (1960). The sun azimuth compass: One factor in the orientation of homing pigeons. *Science*, 131(3403), 826-828. doi:10.1126/science.131.3403.826. unverified
-- [@seelig2015neural] Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*, 521(7551), 186-191. doi:10.1038/nature14446. unverified
-- [@shanks1985forward] Shanks, D. R. (1985). Forward and backward blocking in human contingency judgement. *Quarterly Journal of Experimental Psychology Section B*, 37(1b), 1-21. doi:10.1080/14640748508402082. unverified
-- [@sherry1987evolution] Sherry, D. F., & Schacter, D. L. (1987). The evolution of multiple memory systems. *Psychological Review*, 94(4), 439-454. doi:10.1037/0033-295X.94.4.439. unverified
-- [@shettleworth2010cognition] Shettleworth, S. J. (2010). *Cognition, Evolution, and Behavior* (2nd ed.). Oxford University Press. doi:10.1093/oso/9780195319842.001.0001. unverified
-- [@shettleworth2012modularity] Shettleworth, S. J. (2012). Modularity, comparative cognition and human uniqueness. *Philosophical Transactions of the Royal Society B*, 367(1603), 2794-2802. doi:10.1098/rstb.2012.0211. unverified
+- [@muller1988path] Müller, M., & Wehner, R. (1988). Path integration in desert ants, *Cataglyphis fortis*. *PNAS*, 85(14), 5287-5290. doi:10.1073/pnas.85.14.5287. verified
+- [@mussellspires2024converting] Mussells Pires, P., Zhang, L., Parache, V., Abbott, L. F., & Maimon, G. (2024). Converting an allocentric goal into an egocentric steering signal. *Nature*, 626(8000), 808-818. doi:10.1038/s41586-023-07006-3. verified
+- [@noorman2024maintaining] Noorman, M., Hulse, B. K., Jayaraman, V., Romani, S., & Hermundstad, A. M. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons. *Nature Neuroscience*, 27(11), 2207-2217. doi:10.1038/s41593-024-01766-5. verified (pages 2207-2217 from PubMed PMID 39363052; not in the Crossref record)
+- [@okeefe1978hippocampus] O'Keefe, J., & Nadel, L. (1978). *The Hippocampus as a Cognitive Map*. Clarendon Press/Oxford University Press. No DOI (OpenAlex record; BBS précis doi:10.1017/S0140525X00063949). verified (Open Library catalogue: John O'Keefe and Lynn Nadel, Oxford: Clarendon Press, 1978, 570 pp.)
+- [@patel2022vector] Patel, R. N., Kempenaers, J., & Heinze, S. (2022). Vector navigation in walking bumblebees. *Current Biology*, 32(13), 2871-2883.e4. doi:10.1016/j.cub.2022.05.010. verified
+- [@patel2024parallel] Patel, R. N., Roberts, N. S., Kempenaers, J., Zadel, A., & Heinze, S. (2024). Parallel vector memories in the brain of a bee as foundation for flexible navigation. *PNAS*, 121(30), e2402509121. doi:10.1073/pnas.2402509121. verified
+- [@pearce2001influence] Pearce, J. M., Ward-Robinson, J., Good, M., Fussell, C., & Aydin, A. (2001). Influence of a beacon on spatial learning based on the shape of the test environment. *Journal of Experimental Psychology: Animal Behavior Processes*, 27(4), 329-344. doi:10.1037/0097-7403.27.4.329. verified
+- [@pearce2004transfer] Pearce, J. M., Good, M. A., Jones, P. M., & McGregor, A. (2004). Transfer of spatial behavior between different environments: Implications for theories of spatial learning and for the role of the hippocampus in spatial learning. *Journal of Experimental Psychology: Animal Behavior Processes*, 30(2), 135-147. doi:10.1037/0097-7403.30.2.135. verified
+- [@pearce2006potentiation] Pearce, J. M., Graham, M., Good, M. A., Jones, P. M., & McGregor, A. (2006). Potentiation, overshadowing, and blocking of spatial learning based on the shape of the environment. *Journal of Experimental Psychology: Animal Behavior Processes*, 32(3), 201-214. doi:10.1037/0097-7403.32.3.201. verified
+- [@pfeffer2016optic] Pfeffer, S. E., & Wittlinger, M. (2016). Optic flow odometry operates independently of stride integration in carried ants. *Science*, 353(6304), 1155-1157. doi:10.1126/science.aaf9754. verified
+- [@pisokas2020head] Pisokas, I., Heinze, S., & Webb, B. (2020). The head direction circuit of two insect species. *eLife*, 9, e53985. doi:10.7554/eLife.53985. verified
+- [@raby2007planning] Raby, C. R., Alexis, D. M., Dickinson, A., & Clayton, N. S. (2007). Planning for the future by western scrub-jays. *Nature*, 445(7130), 919-921. doi:10.1038/nature05575. verified
+- [@rescorla1968probability] Rescorla, R. A. (1968). Probability of shock in the presence and absence of CS in fear conditioning. *Journal of Comparative and Physiological Psychology*, 66(1), 1-5. doi:10.1037/h0025984. verified
+- [@rescorla1988pavlovian] Rescorla, R. A. (1988). Pavlovian conditioning: It's not what you think it is. *American Psychologist*, 43(3), 151-160. doi:10.1037/0003-066X.43.3.151. verified
+- [@riley2005flight] Riley, J. R., Greggers, U., Smith, A. D., Reynolds, D. R., & Menzel, R. (2005). The flight paths of honeybees recruited by the waggle dance. *Nature*, 435(7039), 205-207. doi:10.1038/nature03526. verified
+- [@roberts1981isolation] Roberts, S. (1981). Isolation of an internal clock. *Journal of Experimental Psychology: Animal Behavior Processes*, 7(3), 242-268. doi:10.1037/0097-7403.7.3.242. verified
+- [@ronacher1995desert] Ronacher, B., & Wehner, R. (1995). Desert ants *Cataglyphis fortis* use self-induced optic flow to measure distances travelled. *Journal of Comparative Physiology A*, 177(1), 21-27. doi:10.1007/BF00243395. verified (pages 21-27 from publisher-deposited citing references in Crossref; not in the Crossref record itself)
+- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245-280). Academic Press. No DOI (OpenAlex record W3110194620, without venue). verified (series volume 6, Academic Press, 1976, confirmed in the Open Library catalogue; volume, editors and pages 245-280 confirmed by citing references deposited in Crossref)
+- [@sayre2021projectome] Sayre, M. E., Templin, R., Chavez, J., Kempenaers, J., & Heinze, S. (2021). A projectome of the bumblebee central complex. *eLife*, 10, e68911. doi:10.7554/eLife.68911. verified
+- [@schmidtkoenig1960sun] Schmidt-Koenig, K. (1960). The sun azimuth compass: One factor in the orientation of homing pigeons. *Science*, 131(3403), 826-828. doi:10.1126/science.131.3403.826. verified
+- [@seelig2015neural] Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*, 521(7551), 186-191. doi:10.1038/nature14446. verified
+- [@shanks1985forward] Shanks, D. R. (1985). Forward and backward blocking in human contingency judgement. *Quarterly Journal of Experimental Psychology Section B*, 37(1b), 1-21. doi:10.1080/14640748508402082. verified
+- [@sherry1987evolution] Sherry, D. F., & Schacter, D. L. (1987). The evolution of multiple memory systems. *Psychological Review*, 94(4), 439-454. doi:10.1037/0033-295X.94.4.439. verified
+- [@shettleworth2010cognition] Shettleworth, S. J. (2010). *Cognition, Evolution, and Behavior* (2nd ed.). Oxford University Press. doi:10.1093/oso/9780195319842.001.0001. verified (Crossref gives print issue date 30 December 2009; Open Library catalogue gives 2010, Oxford University Press, New York, 700 pp.)
+- [@shettleworth2012modularity] Shettleworth, S. J. (2012). Modularity, comparative cognition and human uniqueness. *Philosophical Transactions of the Royal Society B*, 367(1603), 2794-2802. doi:10.1098/rstb.2012.0211. verified
 - [@sovrano2002modularity] Sovrano, V. A., Bisazza, A., & Vallortigara, G. (2002). Modularity and spatial reorientation in a simple mind: Encoding of geometric and nongeometric properties of a spatial environment by fish. *Cognition*, 85(2), B51-B59. doi:10.1016/S0010-0277(02)00110-5. unverified
 - [@sovrano2012spatial] Sovrano, V. A., Rigosi, E., & Vallortigara, G. (2012). Spatial reorientation by geometry in bumblebees. *PLoS ONE*, 7(5), e37449. doi:10.1371/journal.pone.0037449. unverified
 - [@spelke2012core] Spelke, E. S., & Lee, S. A. (2012). Core systems of geometry in animal minds. *Philosophical Transactions of the Royal Society B*, 367(1603), 2784-2793. doi:10.1098/rstb.2012.0210. unverified

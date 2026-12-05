@@ -1,10 +1,10 @@
 export const meta = {
   name: 'symbolic-cognition-chapters',
-  description: 'Draft literature-review chapters from verified notes, then adversarially review and fix each one',
+  description: 'Draft literature-review chapters from verified notes, then review and fix each one through two independent adversarial lenses',
   whenToUse: 'Layer-3 synthesis for the symbolic-cognition review; args = {root, title, chapters: [chapter ids from workflows/chapters.json]}',
   phases: [
     { title: 'Draft', detail: 'one writer per chapter, citing only verified bibliography keys' },
-    { title: 'Review', detail: 'a fresh adversarial reviewer per chapter checks framing, citation fidelity and Marr levels, and fixes in place' },
+    { title: 'Review', detail: 'two fresh adversarial reviewers per chapter, in sequence: evidence and honesty, then argument, levels and coverage; each fixes in place' },
   ],
 }
 
@@ -73,7 +73,19 @@ When the file is written, run: python3 ${ROOT}/scripts/validate_repo.py and fix 
 Return the structured object.`
 }
 
-function reviewPrompt(id, draft) {
+const LENSES = {
+  evidence: `LENS: EVIDENCE AND HONESTY.
+1. Citation fidelity. Every [@key] must exist in references.bib with verification {verified} or {corrected}. Every claim must match what the notes and the verification records say the source shows: no inflation of effect, species, sample, year, author, generality or level. Spot-check at least 12 landmark claims against the source's abstract or full text online (Crossref or OpenAlex with curl; WebSearch or WebFetch loaded via ToolSearch). Fix or remove misattributions; a claim whose only support is a partially-faithful or misrepresented record must be stated as the verification record corrected it.
+2. Honesty (charter 4.2). Restore any notable challenge, failed replication, contested status or subsymbolic success that the notes report but the chapter omits or states as settled; check that each is followed by the symbolic camp's response. Check that no contested claim is stated as settled and that strength language ("shows", "demonstrates", "suggests") matches the evidence.
+3. Framing (charter 4.1). Remove or recast any sentence that frames cognition as Bayesian inference, predictive processing, free-energy minimisation, pattern matching or next-token prediction other than as a refuted target, any scaling narrative and any autocomplete deflationism.`,
+  argument: `LENS: ARGUMENT, LEVELS AND COVERAGE. (A previous reviewer has already checked citation fidelity and honesty; do not undo those fixes, but correct any you can show to be wrong.)
+1. Marr discipline. Substantive claims carry a tag; tags are correct (behavioural evidence is not [Marr:I]; neural recordings are not [Marr:C]; an algorithmic claim needs evidence that identifies the representation or process); every cross-level inference states its linking argument.
+2. Coverage. The chapter answers every part of its brief in chapters.json, including the material from gap notes 14 to 21 that the brief names; the primary notes' most important findings and landmark paradigms are present (add them, with verified keys, if missing). Compare the chapter's section list with the brief clause by clause.
+3. Argument. Each section has a thesis and argues for it; the chapter's conclusions follow from the evidence presented; no repetition; no internal contradiction; cross-references to other chapters ("Chapter NN") match docs/03_search_plan.md; "## Summary" bullets state conclusions with Marr levels; "## Open questions" are each settleable by an experiment, proof or formal analysis.
+4. Style. Precise academic English; technical terms defined on first use; tables where they help; length within the target.`,
+}
+
+function reviewPrompt(id, draft, lens, last) {
   return `You are an adversarial reviewer-editor for ONE chapter of an academic literature review in the git repository at ${ROOT}. You have fresh eyes: assume the chapter contains errors until you have checked. You fix what you find, directly in the file.
 
 ${common()}
@@ -81,14 +93,9 @@ ${common()}
 The chapter is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json (read its brief, its "notes" and its "secondary_notes"). Read the chapter file in full, then its primary notes, and the sections of its secondary notes that the chapter draws on.
 ${draft ? `The writer reported: ${JSON.stringify({ summary: draft.summary, dropped_findings: draft.dropped_findings })}` : ''}
 
-CHECK AND FIX:
-1. Framing and honesty. Remove or recast any sentence that frames cognition as Bayesian inference, predictive processing, free-energy minimisation, pattern matching or next-token prediction other than as a refuted target, and any scaling narrative or autocomplete deflationism. Conversely, restore any notable challenge, failed replication or contested status that the notes report but the chapter omits or states as settled.
-2. Citation fidelity. Every [@key] must exist in references.bib with verification {verified} or {corrected}. Every claim must match what the notes and the verification records say the source shows: no inflation of effect, species, sample, year, author or level. Spot-check at least 8 landmark claims against the source's abstract online (Crossref or OpenAlex with curl, or WebSearch loaded via ToolSearch). Fix or remove misattributions.
-3. Marr discipline. Substantive claims carry a tag; tags are correct (behavioural evidence is not [Marr:I]; neural recordings are not [Marr:C]); cross-level inferences state their linking argument.
-4. Coverage and argument. The chapter answers every part of its brief; the notes' most important findings and landmark paradigms are present (add them, with verified keys, if missing); sections argue rather than list; no repetition; cross-references to other chapters are correct.
-5. Style. Precise academic English; terms defined on first use.
+${LENSES[lens]}
 
-Then append a section "## Review log" listing, one line each, the changes you made; set front matter status: reviewed; run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming this file.
+Then add to the section "## Review log" at the end of the chapter (create it if absent) a sub-heading "### ${lens === 'evidence' ? 'Evidence and honesty review' : 'Argument, levels and coverage review'}" listing, one line each, the changes you made.${last ? ' Set front matter status: reviewed.' : ''} Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming this file.
 
 Return the structured object.`
 }
@@ -98,17 +105,22 @@ log(`Chapters: ${IDS.join(', ')}`)
 const out = await pipeline(
   IDS,
   id => agent(draftPrompt(id), { label: `draft:${id}`, phase: 'Draft', schema: DRAFT_SCHEMA }),
-  (draft, id) => agent(reviewPrompt(id, draft), { label: `review:${id}`, phase: 'Review', schema: REVIEW_SCHEMA })
-    .then(rev => ({
-      id,
-      file: draft ? draft.file : null,
-      word_count: draft ? draft.word_count : null,
-      n_citations: draft ? draft.n_citations : null,
-      dropped_findings: draft ? draft.dropped_findings : [],
-      n_issues: rev ? rev.issues.length : null,
-      issue_types: rev ? rev.issues.reduce((m, x) => { m[x.type] = (m[x.type] || 0) + 1; return m }, {}) : null,
-      residual_concerns: rev ? rev.residual_concerns : ['review agent returned nothing'],
-    }))
+  (draft, id) => agent(reviewPrompt(id, draft, 'evidence', false), { label: `review-evidence:${id}`, phase: 'Review', schema: REVIEW_SCHEMA })
+    .then(r1 => ({ draft, r1 })),
+  ({ draft, r1 }, id) => agent(reviewPrompt(id, draft, 'argument', true), { label: `review-argument:${id}`, phase: 'Review', schema: REVIEW_SCHEMA })
+    .then(r2 => {
+      const issues = [...(r1 ? r1.issues : []), ...(r2 ? r2.issues : [])]
+      return {
+        id,
+        file: draft ? draft.file : null,
+        word_count: draft ? draft.word_count : null,
+        n_citations: draft ? draft.n_citations : null,
+        dropped_findings: draft ? draft.dropped_findings : [],
+        n_issues: issues.length,
+        issue_types: issues.reduce((m, x) => { m[x.type] = (m[x.type] || 0) + 1; return m }, {}),
+        residual_concerns: [...(r1 ? r1.residual_concerns : ['evidence review returned nothing']), ...(r2 ? r2.residual_concerns : ['argument review returned nothing'])],
+      }
+    })
 )
 
 return out.filter(Boolean)

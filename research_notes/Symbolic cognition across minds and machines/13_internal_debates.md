@@ -176,7 +176,9 @@ central processor, by workspace broadcast among modules, or by natural language.
     design could not test the theory's central claim. [Marr:I]
     [Evidence:neurophysiological] [@cogitate2025adversarial; @naccache2025gnw]
 14. Functional MRI identifies a few cortical regions highly specialised for one process
-    (faces, places, bodies, language), as modularists predict, and also a set of
+    (faces, places, bodies, visually presented words, and thinking about other people's
+    thoughts; Kanwisher treats the specificity of language regions as still unresolved)
+    [corrected by verifier], as modularists predict, and also a set of
     frontoparietal "multiple-demand" regions in which the same voxels respond across
     arithmetic, working memory and inhibition, often lying directly beside
     domain-specific regions. [Marr:I] [Evidence:neuroimaging]
@@ -421,7 +423,7 @@ dispute has sharpened but not closed.
     Fodor pressed the circularity objection. Rey develops it: analogy and bootstrapping can
     select among hypotheses only if the hypotheses are already expressible, and the
     selection problem is made vivid by Goodman's "grue" and the poverty of the stimulus.
-    [Marr:C] [Evidence:theoretical] [@fodor2010woof; @rey2014innate]
+    [Marr:C] [Evidence:theoretical] [@fodor2010woof] [UNVERIFIED] [@rey2014innate]
 39. Carey replies that a theory of conceptual development must specify the innate
     repertoire, the differences between initial and mature states, and the transforming
     processes, and maintains that her account meets Fodor's challenges to show how learning
@@ -719,16 +721,19 @@ their connectivity. Both sides now cite the same optogenetic and cerebellar data
     interneurons blocked, cells learned an adaptively timed response over hundreds of
     milliseconds without temporally patterned input, so the timing mechanism is intrinsic
     to the cell. [Marr:I] [Evidence:neurophysiological] [@johansson2014memory]
-72. Gallistel argues from this result that quantitative information is better encoded by a
-    cell-intrinsic molecular mechanism than by synaptic conductances, and that the
+72. Gallistel argues from this result that it is much easier to formulate a hypothesis about
+    how quantitative information is coded if the engram is a cell-intrinsic molecular
+    mechanism than if it consists of altered synaptic conductances, and that the
     information-carrying symbols of the engram, being rapidly generated in computation,
-    are molecules; he sketches a two's-complement-like number code realised in
-    polynucleotides. [Marr:I] [Evidence:theoretical]
+    are molecules; he sketches a two's-complement fixed-point number code whose
+    implementation he finds easier to imagine in polynucleotides than in plastic synapses
+    [corrected by verifier]. [Marr:I] [Evidence:theoretical]
     [@gallistel2017coding; @gallistel2021physical; @gallistel2018finding]
 73. Engram cells in mice retained memory under protein-synthesis-inhibitor amnesia
     (optogenetic activation restored retrieval) even though synaptic strengthening was
     absent, which Ryan et al. attribute to a retained pattern of engram-cell connectivity;
-    Josselyn and Tonegawa review the engram as "the basic unit of memory".
+    Josselyn and Tonegawa's review concludes that the findings "are beginning to define an
+    engram as the basic unit of memory" [corrected by verifier].
     [Marr:I] [Evidence:neurophysiological] [@ryan2015engram; @josselyn2020memory]
 74. Langille and Gallistel lay out the contest between an associative/connectionist
     conception (memory as reinstated activity patterns routed through engram circuits) and
@@ -871,7 +876,7 @@ acceptable as implementation, which is the position of the charter (§4.1).
 | Key | Paradigm | Population / species | Manipulation | Result | What it shows about symbols | Marr | Status |
 |-----|----------|----------------------|--------------|--------|-----------------------------|------|--------|
 | cosmides1989logic | Wason selection task | Adults | Rule framed as social contract vs descriptive | Better performance when violations are cheating | Content-specific reasoning procedures (massive-modularity evidence) | A | contested (interpretation; see fodor2000mind) |
-| hermervazquez1999sources | Disoriented search with dual task | Adults | Verbal vs rhythmic shadowing | Verbal shadowing blocks geometry-feature conjunction | Language as online combinatorial medium (D7) | A | failed replication (ratliff2008language; hupbach2007spatial) |
+| hermervazquez1999sources | Disoriented search with dual task | Adults | Verbal vs rhythmic shadowing | Verbal shadowing blocks geometry-feature conjunction | Language as online combinatorial medium (D7) | A | contested (effect found with incidental but not explicit instructions, and absent in larger rooms: ratliff2008language; hupbach2007spatial) [corrected by verifier] |
 | ratliff2008language | Disoriented search with dual task | Adults | Instructions; verbal vs spatial shadowing; room size | Effect only with incidental learning; spatial shadowing also disrupts; no effect in larger room | Language not necessary for cue conjunction | A | replicated (hupbach2007spatial) |
 | varley2005agrammatic | Calculation incl. bracket equations | 3 men, severe agrammatic aphasia | Recursive, structure-dependent arithmetic | Intact | Recursive computation survives loss of grammar (D7) | A/I | replicated (see 06) |
 | monti2009boundaries | fMRI, logical vs linguistic inference | Healthy adults | Connective-based vs syntactic inferences | Disjoint networks | Deduction not embedded in natural language | I | replicated (kean2026evidence) |
@@ -914,7 +919,7 @@ acceptable as implementation, which is the position of the charter (§4.1).
    evolutionary step [@martins2019language]. *Response:* proposed intermediate operations
    fail formally [@berwick2019all].
 6. **Bootstrapping.** Challenge: circularity and underdetermination [@rips2006giving;
-   @rey2014innate; @fodor2010woof]. *Response:* Carey [@carey2014learning]; Beck's
+   @rey2014innate] [@fodor2010woof] [UNVERIFIED]. *Response:* Carey [@carey2014learning]; Beck's
    constraint-based interpretation [@beck2017bootstrapping]; Margolis and Laurence
    [@margolis2008learn; @margolis2011learning].
 7. **Encapsulated perception.** Challenge: many reported top-down effects. *Response:* none
@@ -931,7 +936,8 @@ acceptable as implementation, which is the position of the charter (§4.1).
    efficacious tokens [@fodor1990connectionism; @mclaughlin2009systematicity].
 10. **Molecular memory.** Challenge: engram connectivity stores memory under amnesia
     [@ryan2015engram; @josselyn2020memory]. *Response:* synaptic strength is not the
-    store; quantities are best coded intracellularly [@gallistel2017coding;
+    store; a coding hypothesis for quantities is much easier to formulate if the engram is
+    intracellular and molecular [corrected by verifier] [@gallistel2017coding;
     @gallistel2021physical].
 
 ## Internal debates
@@ -1033,31 +1039,31 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@fodor1998concepts] Fodor, J. A. (1998). *Concepts: Where Cognitive Science Went Wrong*. Oxford University Press. https://doi.org/10.1093/0198236360.001.0001 — verified (Crossref; publisher abstract checked)
 - [@fodor2000mind] Fodor, J. A. (2000). *The Mind Doesn't Work That Way: The Scope and Limits of Computational Psychology*. MIT Press. https://doi.org/10.7551/mitpress/4627.001.0001 — verified (Crossref; publisher abstract; content cross-checked against pinker2005mind and ludwig2008fodor abstracts and SEP "Modularity of Mind")
 - [@fodor2005reply] Fodor, J. (2005). Reply to Steven Pinker "So how does the mind work?". *Mind & Language*, 20(1), 25–32. https://doi.org/10.1111/j.0268-1064.2005.00275.x — verified (Crossref; no abstract; text not read; stance corroborated by citing literature)
-- [@fodor2007revenge] Fodor, J. A. (2007). The revenge of the given. In B. P. McLaughlin & J. Cohen (Eds.), *Contemporary Debates in Philosophy of Mind* (pp. 105–116). Blackwell. (2nd ed. reprint 2023: https://doi.org/10.1002/9781394259847.ch7) — unverified (Crossref record for 2023 edition; 2007 pages not confirmed; content from secondary sources)
-- [@fodor2008lot] Fodor, J. A. (2008). *LOT 2: The Language of Thought Revisited*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199548774.001.0001 — unverified (Crossref; content via margolis2011learning abstract)
-- [@fodor2010woof] Fodor, J. (2010, October 8). Woof, woof [Review of *The Origin of Concepts*, by S. Carey]. *Times Literary Supplement*, pp. 7–8. — non-peer-reviewed; unverified (bibliographic details from the SEP "Language of Thought Hypothesis" bibliography via search; not read)
-- [@frankland2020concepts] Frankland, S. M., & Greene, J. D. (2020). Concepts and compositionality: In search of the brain's language of thought. *Annual Review of Psychology*, 71, 273–303. https://doi.org/10.1146/annurev-psych-122216-011829 — unverified (Crossref; abstract checked)
-- [@futrell2016corpus] Futrell, R., Stearns, L., Everett, D. L., Piantadosi, S. T., & Gibson, E. (2016). A corpus investigation of syntactic embedding in Pirahã. *PLOS ONE*, 11(3), e0145289. https://doi.org/10.1371/journal.pone.0145289 — unverified (Crossref; abstract checked)
-- [@gallistel2000nonverbal] Gallistel, C. R., & Gelman, R. (2000). Non-verbal numerical cognition: From reals to integers. *Trends in Cognitive Sciences*, 4(2), 59–65. https://doi.org/10.1016/S1364-6613(99)01424-2 — unverified (PubMed abstract checked)
-- [@gallistel2000time] Gallistel, C. R., & Gibbon, J. (2000). Time, rate, and conditioning. *Psychological Review*, 107(2), 289–344. https://doi.org/10.1037/0033-295X.107.2.289 — unverified (Crossref; content not checked)
-- [@gallistel2009memory] Gallistel, C. R., & King, A. P. (2009). *Memory and the Computational Brain: Why Cognitive Science Will Transform Neuroscience*. Wiley-Blackwell. https://doi.org/10.1002/9781444310498 — unverified (Crossref)
-- [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — unverified (Crossref; abstract checked)
-- [@gallistel2013neuroscience] Gallistel, C. R., & Matzel, L. D. (2013). The neuroscience of learning: Beyond the Hebbian synapse. *Annual Review of Psychology*, 64, 169–200. https://doi.org/10.1146/annurev-psych-113011-143807 — unverified (Crossref; abstract checked)
-- [@gallistel2017coding] Gallistel, C. R. (2017). The coding question. *Trends in Cognitive Sciences*, 21(7), 498–508. https://doi.org/10.1016/j.tics.2017.04.012 — unverified (PubMed abstract checked)
-- [@gallistel2018finding] Gallistel, C. R. (2018). Finding numbers in the brain. *Philosophical Transactions of the Royal Society B*, 373(1740), 20170119. https://doi.org/10.1098/rstb.2017.0119 — unverified (Crossref; abstract checked)
-- [@gallistel2021physical] Gallistel, C. R. (2021). The physical basis of memory. *Cognition*, 213, 104533. https://doi.org/10.1016/j.cognition.2020.104533 — unverified (PubMed abstract checked)
-- [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? *British Journal for the Philosophy of Science*, 72(3), 665–699. https://doi.org/10.1093/bjps/axx055 — unverified (Crossref; abstract checked; online 2017)
-- [@hauser2002faculty] Hauser, M. D., Chomsky, N., & Fitch, W. T. (2002). The faculty of language: What is it, who has it, and how did it evolve? *Science*, 298(5598), 1569–1579. https://doi.org/10.1126/science.298.5598.1569 — unverified (Crossref; abstract checked)
-- [@hauser2014mystery] Hauser, M. D., Yang, C., Berwick, R. C., Tattersall, I., Ryan, M. J., Watumull, J., Chomsky, N., & Lewontin, R. C. (2014). The mystery of language evolution. *Frontiers in Psychology*, 5, 401. https://doi.org/10.3389/fpsyg.2014.00401 — unverified (Crossref lists first six authors; abstract checked)
-- [@hermervazquez1999sources] Hermer-Vazquez, L., Spelke, E. S., & Katsnelson, A. S. (1999). Sources of flexibility in human cognition: Dual-task studies of space and language. *Cognitive Psychology*, 39(1), 3–36. https://doi.org/10.1006/cogp.1998.0713 — unverified (Crossref; result as summarised in ratliff2008language abstract)
-- [@hupbach2007spatial] Hupbach, A., Hardt, O., Nadel, L., & Bohbot, V. D. (2007). Spatial reorientation: Effects of verbal and spatial shadowing. *Spatial Cognition & Computation*, 7(2), 213–226. https://doi.org/10.1080/13875860701418206 — unverified (Crossref; abstract checked)
-- [@jackendoff1999possible] Jackendoff, R. (1999). Possible stages in the evolution of the language capacity. *Trends in Cognitive Sciences*, 3(7), 272–279. https://doi.org/10.1016/S1364-6613(99)01333-9 — unverified (Crossref; content not checked)
-- [@jackendoff2002foundations] Jackendoff, R. (2002). *Foundations of Language: Brain, Meaning, Grammar, Evolution*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198270126.001.0001 — unverified (Crossref)
-- [@jackendoff2005nature] Jackendoff, R., & Pinker, S. (2005). The nature of the language faculty and its implications for evolution of language (Reply to Fitch, Hauser, and Chomsky). *Cognition*, 97(2), 211–225. https://doi.org/10.1016/j.cognition.2005.04.006 — unverified (Crossref; content not checked)
-- [@jackendoff2011human] Jackendoff, R. (2011). What is the human language faculty? Two views. *Language*, 87(3), 586–624. https://doi.org/10.1353/lan.2011.0063 — unverified (Crossref; abstract checked)
-- [@johansson2014memory] Johansson, F., Jirenhed, D.-A., Rasmussen, A., Zucca, R., & Hesslow, G. (2014). Memory trace and timing mechanism localized to cerebellar Purkinje cells. *PNAS*, 111(41), 14930–14934. https://doi.org/10.1073/pnas.1415371111 — unverified (Crossref; abstract checked)
-- [@josselyn2020memory] Josselyn, S. A., & Tonegawa, S. (2020). Memory engrams: Recalling the past and imagining the future. *Science*, 367(6473), eaaw4325. https://doi.org/10.1126/science.aaw4325 — unverified (Crossref; abstract checked)
-- [@kanwisher2010functional] Kanwisher, N. (2010). Functional specificity in the human brain: A window into the functional architecture of the mind. *PNAS*, 107(25), 11163–11170. https://doi.org/10.1073/pnas.1005062107 — unverified (Crossref; abstract checked)
+- [@fodor2007revenge] Fodor, J. A. (2007). The revenge of the given. In B. P. McLaughlin & J. Cohen (Eds.), *Contemporary Debates in Philosophy of Mind* (pp. 105–116). Blackwell. (2nd ed. reprint 2023: https://doi.org/10.1002/9781394259847.ch7) — verified (Library of Congress record LCCN 2007010201 and its table of contents: Blackwell, Malden, Mass., c2007; chapter 7 begins p. 105 and chapter 8 p. 117, so pp. 105–116 confirmed; Crossref record for the 2023 second-edition reprint, pp. 99–109; content checked against the 2023 chapter abstract and secondary summaries, not the full text)
+- [@fodor2008lot] Fodor, J. A. (2008). *LOT 2: The Language of Thought Revisited*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199548774.001.0001 — verified (Crossref, typed edited-book but sole-authored; OpenAlex; publisher abstract; LOT 2 claim checked against SEP "Concepts": no concepts, not even complex ones, can be learned, and they are acquired by merely biological processes)
+- [@fodor2010woof] Fodor, J. (2010, October 8). Woof, woof [Review of *The Origin of Concepts*, by S. Carey]. *Times Literary Supplement*, pp. 7–8. — non-peer-reviewed; unverifiable (no Crossref, OpenAlex or library-catalogue record of the review; date and pages agree in the SEP "Language of Thought Hypothesis" bibliography and in the Crossref-indexed reference lists of beck2017bootstrapping and Carey 2015, *Disputatio*, doi:10.2478/disp-2015-0008, which summarises Fodor (2010) as denying that bootstrapping creates new primitives; review not read) [UNVERIFIED]
+- [@frankland2020concepts] Frankland, S. M., & Greene, J. D. (2020). Concepts and compositionality: In search of the brain's language of thought. *Annual Review of Psychology*, 71, 273–303. https://doi.org/10.1146/annurev-psych-122216-011829 — verified (Crossref; PubMed 31550985; abstract checked)
+- [@futrell2016corpus] Futrell, R., Stearns, L., Everett, D. L., Piantadosi, S. T., & Gibson, E. (2016). A corpus investigation of syntactic embedding in Pirahã. *PLOS ONE*, 11(3), e0145289. https://doi.org/10.1371/journal.pone.0145289 — verified (Crossref; PubMed 26934636; abstract checked)
+- [@gallistel2000nonverbal] Gallistel, C. R., & Gelman, R. (2000). Non-verbal numerical cognition: From reals to integers. *Trends in Cognitive Sciences*, 4(2), 59–65. https://doi.org/10.1016/S1364-6613(99)01424-2 — verified (Crossref; PubMed 10652523, which misrenders Gelman's forename; abstract checked)
+- [@gallistel2000time] Gallistel, C. R., & Gibbon, J. (2000). Time, rate, and conditioning. *Psychological Review*, 107(2), 289–344. https://doi.org/10.1037/0033-295X.107.2.289 — verified (Crossref; PubMed 10789198; abstract checked)
+- [@gallistel2009memory] Gallistel, C. R., & King, A. P. (2009). *Memory and the Computational Brain: Why Cognitive Science Will Transform Neuroscience*. Wiley-Blackwell. https://doi.org/10.1002/9781444310498 — verified (Crossref monograph record; Library of Congress record LCCN 2008044683, Chichester and Malden: Wiley-Blackwell, 2009; OpenAlex table of contents; full text not read)
+- [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — verified (Crossref; OpenAlex; abstract checked)
+- [@gallistel2013neuroscience] Gallistel, C. R., & Matzel, L. D. (2013). The neuroscience of learning: Beyond the Hebbian synapse. *Annual Review of Psychology*, 64, 169–200. https://doi.org/10.1146/annurev-psych-113011-143807 — verified (Crossref; PubMed 22804775; abstract checked)
+- [@gallistel2017coding] Gallistel, C. R. (2017). The coding question. *Trends in Cognitive Sciences*, 21(7), 498–508. https://doi.org/10.1016/j.tics.2017.04.012 — verified (Crossref; PubMed 28522379; abstract checked; claim corrected: the source says a coding hypothesis is much easier to formulate for a cell-intrinsic molecular engram, not that quantities are better encoded there)
+- [@gallistel2018finding] Gallistel, C. R. (2018). Finding numbers in the brain. *Philosophical Transactions of the Royal Society B*, 373(1740), 20170119. https://doi.org/10.1098/rstb.2017.0119 — verified (Crossref; PMC5784051; online January 2018; abstract checked; claim corrected: the two's-complement code is said to be easier to imagine implemented in polynucleotides than in plastic synapses, not shown to be so realised)
+- [@gallistel2021physical] Gallistel, C. R. (2021). The physical basis of memory. *Cognition*, 213, 104533. https://doi.org/10.1016/j.cognition.2020.104533 — verified (Crossref; PubMed 33375954; online December 2020; abstract checked)
+- [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? *British Journal for the Philosophy of Science*, 72(3), 665–699. https://doi.org/10.1093/bjps/axx055 — verified (Crossref; OpenAlex; advance access 2017; abstract checked)
+- [@hauser2002faculty] Hauser, M. D., Chomsky, N., & Fitch, W. T. (2002). The faculty of language: What is it, who has it, and how did it evolve? *Science*, 298(5598), 1569–1579. https://doi.org/10.1126/science.298.5598.1569 — verified (Crossref; PubMed 12446899; abstract checked)
+- [@hauser2014mystery] Hauser, M. D., Yang, C., Berwick, R. C., Tattersall, I., Ryan, M. J., Watumull, J., Chomsky, N., & Lewontin, R. C. (2014). The mystery of language evolution. *Frontiers in Psychology*, 5, 401. https://doi.org/10.3389/fpsyg.2014.00401 — verified (Crossref and PubMed 24847300 list all eight authors; abstract checked)
+- [@hermervazquez1999sources] Hermer-Vazquez, L., Spelke, E. S., & Katsnelson, A. S. (1999). Sources of flexibility in human cognition: Dual-task studies of space and language. *Cognitive Psychology*, 39(1), 3–36. https://doi.org/10.1006/cogp.1998.0713 — verified (Crossref; PubMed 10433786; abstract checked)
+- [@hupbach2007spatial] Hupbach, A., Hardt, O., Nadel, L., & Bohbot, V. D. (2007). Spatial reorientation: Effects of verbal and spatial shadowing. *Spatial Cognition & Computation*, 7(2), 213–226. https://doi.org/10.1080/13875860701418206 — verified (Crossref; OpenAlex; abstract checked; landmark-table status corrected: the study tested a large square room, not the original small rectangular one, so it is not a failed replication)
+- [@jackendoff1999possible] Jackendoff, R. (1999). Possible stages in the evolution of the language capacity. *Trends in Cognitive Sciences*, 3(7), 272–279. https://doi.org/10.1016/S1364-6613(99)01333-9 — verified (Crossref; PubMed 10377542; abstract checked: nine partially ordered steps)
+- [@jackendoff2002foundations] Jackendoff, R. (2002). *Foundations of Language: Brain, Meaning, Grammar, Evolution*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198270126.001.0001 — verified (Crossref, typed edited-book but sole-authored; publisher abstract checked)
+- [@jackendoff2005nature] Jackendoff, R., & Pinker, S. (2005). The nature of the language faculty and its implications for evolution of language (Reply to Fitch, Hauser, and Chomsky). *Cognition*, 97(2), 211–225. https://doi.org/10.1016/j.cognition.2005.04.006 — verified (Crossref; same issue as fitch2005evolution; no abstract; text not read)
+- [@jackendoff2011human] Jackendoff, R. (2011). What is the human language faculty? Two views. *Language*, 87(3), 586–624. https://doi.org/10.1353/lan.2011.0063 — verified (Crossref; abstract checked)
+- [@johansson2014memory] Johansson, F., Jirenhed, D.-A., Rasmussen, A., Zucca, R., & Hesslow, G. (2014). Memory trace and timing mechanism localized to cerebellar Purkinje cells. *PNAS*, 111(41), 14930–14934. https://doi.org/10.1073/pnas.1415371111 — verified (Crossref; PubMed 25267641; abstract checked)
+- [@josselyn2020memory] Josselyn, S. A., & Tonegawa, S. (2020). Memory engrams: Recalling the past and imagining the future. *Science*, 367(6473), eaaw4325. https://doi.org/10.1126/science.aaw4325 — verified (Crossref; PubMed 31896692; abstract checked; claim corrected: the review says the findings are "beginning to define" the engram as the basic unit of memory)
+- [@kanwisher2010functional] Kanwisher, N. (2010). Functional specificity in the human brain: A window into the functional architecture of the mind. *PNAS*, 107(25), 11163–11170. https://doi.org/10.1073/pnas.1005062107 — verified (Crossref; PubMed 20484679; abstract and PMC full text checked; claim corrected: Kanwisher lists faces, places, bodies, visually presented words and thinking about others' thoughts, and treats language specificity as unresolved)
 - [@kazanina2023neural] Kazanina, N., & Poeppel, D. (2023). The neural ingredients for a language of thought are available. *Trends in Cognitive Sciences*, 27(11), 996–1007. https://doi.org/10.1016/j.tics.2023.07.012 — unverified (PubMed abstract checked)
 - [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J., Benn, Y., et al. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *PNAS*, 123(28). https://doi.org/10.1073/pnas.2520095123 — unverified (Crossref; abstract checked; bioRxiv preprint 2025, 10.1101/2025.07.26.666979)
 - [@lake2023human] Lake, B. M., & Baroni, M. (2023). Human-like systematic generalization through a meta-learning neural network. *Nature*, 623(7985), 115–121. https://doi.org/10.1038/s41586-023-06668-3 — unverified (Crossref; abstract checked)

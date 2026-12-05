@@ -234,8 +234,10 @@ logical inference is not established, and that the argument crosses levels of an
     removes a non-logical "maybe A, maybe B" strategy, 2.5-year-olds fail and 3-year-olds
     succeed (Mody & Carey 2016). Monkeys (baboons) have been reported to reason by DS
     (Ferrigno et al. 2021). QDPM adopt LoT-based DS as a "working hypothesis" and
-    acknowledge Carey's scepticism. Leahy and Carey (2020) offer a non-DS alternative in
-    which possibilities are simulated sequentially and modal concepts are acquired late
+    acknowledge Carey's scepticism. Leahy and Carey (2020) offer a non-DS alternative:
+    early success can rest on minimal representations of possibility, which encode no
+    modal status and need not have logical structure, whereas modal representations that
+    mark possibility symbolically are acquired later [corrected by verifier]
     (cross-ref 04, 05). [Marr:A] [Evidence:developmental] [Evidence:comparative]
     [@cesanaarlotti2018precursors; @mody2016emergence; @ferrigno2021reasoning; @leahy2020acquisition; @quiltydunn2023best]
 20. *Intuitive (System-1) cognition.* Mandelbaum argues that implicit biases respond to
@@ -255,7 +257,8 @@ logical inference is not established, and that the argument crosses levels of an
     (a) *The evidence does not discriminate formats.* Given QDPM's own pluralism, the
     evidence fits other formats (Attah & Machery). The arguments "miss the mark" and the
     hypothesis may be unfalsifiable (Pereplyotchik). The LoT is at best a sometimes-useful
-    abstraction over mechanisms that do not meet LoT requirements (Roskies & Allen). The
+    abstraction over processes and mechanisms that fail to fully live up to LoT
+    requirements (Roskies & Allen) [corrected by verifier]. The
     target article engages straw opponents (Madva).
     (b) *Perception is iconic.* The cited object-file evidence concerns perceptual working
     memory, not perception, and perception is iconic; working-memory representations hold
@@ -281,8 +284,10 @@ logical inference is not established, and that the argument crosses levels of an
     Supportive or extending commentaries: older arguments remain potent against
     deflationism and dispositionalism (Antony); vision is compositional (Hafri, Green &
     Firestone); logical cognition dissociates from natural language (Cesana-Arlotti); the
-    LoT is a working hypothesis for development (Kibbe); linguistic structure can generate
-    hypotheses about distinctively human LoTs (Dupre). [Evidence:review]
+    LoT is a working hypothesis for development (Kibbe); on the assumption that language
+    structures thought, the formal structure of human language can generate hypotheses
+    about distinctively human cognitive traits (Dupre) [corrected by verifier].
+    [Evidence:review]
     [@attah2023evidence; @pereplyotchik2023evidence; @roskies2023language; @madva2023stop; @block2023perception; @carey2023nonlinguistic; @hochmann2023incomplete; @xu2023core; @kaufmann2023animal; @lupyan2023language; @griffiths2023hazards; @mcgrath2023properties; @chalmers2023computational; @antony2023never; @hafri2023compositionality; @dupre2023linguistic]
 23. The authors' reply, titled "The language-of-thought hypothesis as a working hypothesis
     in cognitive science", says commentators "raised concerns about the evidence and
@@ -560,8 +565,9 @@ human singularity.
     performance, but a symbolic model was needed for humans. [Marr:A]
     [Evidence:comparative] [@sablemeyer2021sensitivity]
 50. *Shape LoT.* A Logo-like language combines discrete numbers with continuous
-    integration through repetition, concatenation and embedding. Its shortest programs
-    generate the shapes most common across human cultures, and shape perception is
+    integration through repetition, concatenation and embedding. Its simplest programs
+    generate the fundamental geometric shapes observed in human cultures
+    [corrected by verifier], and shape perception is
     modelled as finding the shortest program. [Marr:A] [Evidence:computational]
     [Evidence:behavioural] [@sablemeyer2022language]
 51. *Neural signature (eLife version of record, 2026).* Functional MRI in adults and
@@ -780,7 +786,7 @@ should measure claimed counterexamples.
 | kahneman1992reviewing | Object-specific preview benefit | Adults | Feature previewed in moving objects | Benefit when feature reappears in same object | Individuals bound to separable features (object files) | A | replicated |
 | hafri2018encoding | Event-role switch cost | Adults | Target actor's role switches across trials (task-irrelevant) | Slower responses on role switches | Spontaneous agent/patient role encoding in vision | A | single study (with related work) |
 | cesanaarlotti2018precursors | Looking time and oculomotor measures, disjunctive syllogism | 12- and 19-month-olds; adults | Outcome consistent or inconsistent with exclusion | Longer looks; adult-like oculomotor signatures | Possible nonverbal logical operator (OR, NOT) | A | contested (carey2023nonlinguistic; leahy2020acquisition) |
-| mody2016emergence | Two-cup vs four-cup search | 2.5-, 3- and 5-year-olds | Four cups remove "maybe" strategy | 2.5-year-olds fail; 3-year-olds succeed | Explicit DS emerges late | A | single study (influential) |
+| mody2016emergence | Two-cup vs four-cup search | 23-month-olds (two cups); 2.5- to 5-year-olds (four cups) [corrected by verifier] | Four cups remove "maybe" strategy | 2.5-year-olds fail; 3-year-olds succeed | Explicit DS emerges late | A | single study (influential) |
 | ferrigno2021reasoning | Cup task, disjunctive syllogism | Monkeys (baboons) | Exclusion with control conditions | Above-chance exclusion | Possible nonlinguistic DS | A | contested (carey2023nonlinguistic) |
 | mandelbaum2016attitude | Logical interventions on implicit attitudes (review of studies) | Adults | Argument and logical form vs counterconditioning | Logical interventions shift implicit measures | Propositional, not associative, structure | A | contested |
 | piantadosi2016logical | Large-scale concept learning | Adults | Boolean and quantificational concepts | Best fit with full Boolean set plus first-order quantifiers | Candidate LoT primitives distinguishable empirically (inference framing out of scope) | A | single study |
@@ -869,8 +875,9 @@ species for ferrigno2021reasoning (baboons) against the full texts.
   [@fodor1975language] and with domain LoTs outside language areas
   [@dehaene2022symbols; @amalric2016origins]. Against it: nonlinguistic creatures may lack
   logical connectives, so language may be needed for them [@carey2023nonlinguistic];
-  linguistic structure may shape distinctively human thought [@dupre2023linguistic]
-  (cross-ref 06).
+  assuming, rather than arguing, that language structures thought, linguistic structure
+  can generate hypotheses about distinctively human cognitive traits
+  [@dupre2023linguistic] [corrected by verifier] (cross-ref 06).
 - **Concept nativism.** Radical nativism follows from the learning-as-hypothesis-testing
   argument [@fodor1975language]; bootstrapping alternatives are covered in 05, 06 and 13.
 - **Memory substrate.** Molecular, addressable read/write memory
@@ -990,31 +997,31 @@ species for ferrigno2021reasoning (baboons) against the full texts.
 - [@attah2023evidence] Attah, N. O., & Machery, E. (2023). Is evidence of language-like properties evidence of a language-of-thought architecture? *Behavioral and Brain Sciences*, 46, e264. doi:10.1017/S0140525X23001875 — verified; commentary (Crossref)
 - [@pereplyotchik2023evidence] Pereplyotchik, D. (2023). Evidence for LoTH: Slim pickings. *Behavioral and Brain Sciences*, 46, e286. doi:10.1017/S0140525X23002066 — verified; commentary (Crossref)
 - [@griffiths2023hazards] Griffiths, T. L., Kumar, S., & McCoy, R. T. (2023). On the hazards of relating representations and inductive biases. *Behavioral and Brain Sciences*, 46, e275. doi:10.1017/S0140525X23002042 — verified; commentary (Crossref)
-- [@mcgrath2023properties] McGrath, S. W., Russin, J., Pavlick, E., & Feiman, R. (2023). Properties of LoTs: The footprints or the bear itself? *Behavioral and Brain Sciences*, 46, e284. doi:10.1017/S0140525X23001863 — unverified; commentary
-- [@roskies2023language] Roskies, A. L., & Allen, C. (2023). Language-of-thought hypothesis: Wrong, but sometimes useful? *Behavioral and Brain Sciences*, 46, e288. doi:10.1017/S0140525X23001991 — unverified; commentary
-- [@madva2023stop] Madva, A. (2023). Stop me if you've heard this one before: The Chomskyan hammer and the Skinnerian nail. *Behavioral and Brain Sciences*, 46, e282. doi:10.1017/S0140525X23001851 — unverified; commentary
-- [@xu2023core] Xu, F. (2023). Is core knowledge in the format of LOT? *Behavioral and Brain Sciences*, 46, e291. doi:10.1017/S0140525X23001966 — unverified; commentary
-- [@antony2023never] Antony, L. (2023). Never not the best: LoT and the explanation of person-level psychology. *Behavioral and Brain Sciences*, 46, e262. doi:10.1017/S0140525X23001929 — unverified; commentary
-- [@hafri2023compositionality] Hafri, A., Green, E. J., & Firestone, C. (2023). Compositionality in visual perception. *Behavioral and Brain Sciences*, 46, e277. doi:10.1017/S0140525X23001838 — unverified; commentary
-- [@kaufmann2023animal] Kaufmann, A., & Newen, A. (2023). Animal thought exceeds language-of-thought. *Behavioral and Brain Sciences*, 46, e279. doi:10.1017/S0140525X23002017 — unverified; commentary
-- [@dupre2023linguistic] Dupre, G. (2023). Linguistic structure and the languages-of-thought. *Behavioral and Brain Sciences*, 46, e274. doi:10.1017/S0140525X23002054 — unverified; commentary
-- [@kahneman1992reviewing] Kahneman, D., Treisman, A., & Gibbs, B. J. (1992). The reviewing of object files: Object-specific integration of information. *Cognitive Psychology*, 24(2), 175–219. doi:10.1016/0010-0285(92)90007-O — unverified
-- [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? *British Journal for the Philosophy of Science*, 72(3), 665–699. doi:10.1093/bjps/axx055 — unverified (characterisation of its thesis not checked against text)
-- [@hafri2018encoding] Hafri, A., Trueswell, J. C., & Strickland, B. (2018). Encoding of event roles from visual scenes is rapid, spontaneous, and interacts with higher-level visual processing. *Cognition*, 175, 36–52. doi:10.1016/j.cognition.2018.02.011 — unverified
-- [@cesanaarlotti2018precursors] Cesana-Arlotti, N., Martín, A., Téglás, E., Vorobyova, L., Cetnarski, R., & Bonatti, L. L. (2018). Precursors of logical reasoning in preverbal human infants. *Science*, 359(6381), 1263–1266. doi:10.1126/science.aao3539 — unverified (an erratum exists: doi:10.1126/science.aav4136)
-- [@mody2016emergence] Mody, S., & Carey, S. (2016). The emergence of reasoning by the disjunctive syllogism in early childhood. *Cognition*, 154, 40–48. doi:10.1016/j.cognition.2016.05.012 — unverified
-- [@leahy2020acquisition] Leahy, B. P., & Carey, S. E. (2020). The acquisition of modal concepts. *Trends in Cognitive Sciences*, 24(1), 65–78. doi:10.1016/j.tics.2019.11.004 — unverified
-- [@ferrigno2021reasoning] Ferrigno, S., Huang, Y., & Cantlon, J. F. (2021). Reasoning through the disjunctive syllogism in monkeys. *Psychological Science*, 32(2), 292–300. doi:10.1177/0956797620971653 — unverified (species, baboons, from QDPM's description)
-- [@mandelbaum2016attitude] Mandelbaum, E. (2016). Attitude, inference, association: On the propositional structure of implicit bias. *Noûs*, 50(3), 629–658. doi:10.1111/nous.12089 — unverified
-- [@piantadosi2016logical] Piantadosi, S. T., Tenenbaum, J. B., & Goodman, N. D. (2016). The logical primitives of thought: Empirical foundations for compositional cognitive models. *Psychological Review*, 123(4), 392–424. doi:10.1037/a0039980 — unverified; mixed source (representational result only)
-- [@dehaene2022symbols] Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., & Sablé-Meyer, M. (2022). Symbols and mental programs: A hypothesis about human singularity. *Trends in Cognitive Sciences*, 26(9), 751–766. doi:10.1016/j.tics.2022.06.010 — unverified
-- [@amalric2017language] Amalric, M., Wang, L., Pica, P., Figueira, S., Sigman, M., & Dehaene, S. (2017). The language of geometry: Fast comprehension of geometrical primitives and rules in human adults and preschoolers. *PLoS Computational Biology*, 13(1), e1005273. doi:10.1371/journal.pcbi.1005273 — unverified
-- [@planton2021theory] Planton, S., van Kerkoerle, T., Abbih, L., Maheu, M., Meyniel, F., Sigman, M., Wang, L., Figueira, S., Romano, S., & Dehaene, S. (2021). A theory of memory for binary sequences: Evidence for a mental compression algorithm in humans. *PLoS Computational Biology*, 17(1), e1008598. doi:10.1371/journal.pcbi.1008598 — unverified (author list checked against Crossref)
-- [@alroumi2021mental] Al Roumi, F., Marti, S., Wang, L., Amalric, M., & Dehaene, S. (2021). Mental compression of spatial sequences in human working memory using numerical and geometrical primitives. *Neuron*, 109(16), 2627–2639.e4. doi:10.1016/j.neuron.2021.06.009 — unverified
-- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: A putative signature of human singularity. *PNAS*, 118(16), e2023123118. doi:10.1073/pnas.2023123118 — unverified
-- [@sablemeyer2022language] Sablé-Meyer, M., Ellis, K., Tenenbaum, J., & Dehaene, S. (2022). A language of thought for the mental representation of geometric shapes. *Cognitive Psychology*, 139, 101527. doi:10.1016/j.cogpsych.2022.101527 — unverified; mixed source (representational result only)
-- [@sablemeyer2026geometric] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). A geometric shape regularity effect in the human brain. *eLife*, 14, RP106464. doi:10.7554/eLife.106464 — unverified (eLife reviewed preprint 2025; version of record January 2026; author list checked against Crossref)
-- [@amalric2016origins] Amalric, M., & Dehaene, S. (2016). Origins of the brain networks for advanced mathematics in expert mathematicians. *PNAS*, 113(18), 4909–4917. doi:10.1073/pnas.1603205113 — unverified
+- [@mcgrath2023properties] McGrath, S. W., Russin, J., Pavlick, E., & Feiman, R. (2023). Properties of LoTs: The footprints or the bear itself? *Behavioral and Brain Sciences*, 46, e284. doi:10.1017/S0140525X23001863 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@roskies2023language] Roskies, A. L., & Allen, C. (2023). Language-of-thought hypothesis: Wrong, but sometimes useful? *Behavioral and Brain Sciences*, 46, e288. doi:10.1017/S0140525X23001991 — verified; commentary (Crossref: online 28 Sept 2023; claim wording corrected against abstract)
+- [@madva2023stop] Madva, A. (2023). Stop me if you've heard this one before: The Chomskyan hammer and the Skinnerian nail. *Behavioral and Brain Sciences*, 46, e282. doi:10.1017/S0140525X23001851 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@xu2023core] Xu, F. (2023). Is core knowledge in the format of LOT? *Behavioral and Brain Sciences*, 46, e291. doi:10.1017/S0140525X23001966 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@antony2023never] Antony, L. (2023). Never not the best: LoT and the explanation of person-level psychology. *Behavioral and Brain Sciences*, 46, e262. doi:10.1017/S0140525X23001929 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@hafri2023compositionality] Hafri, A., Green, E. J., & Firestone, C. (2023). Compositionality in visual perception. *Behavioral and Brain Sciences*, 46, e277. doi:10.1017/S0140525X23001838 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@kaufmann2023animal] Kaufmann, A., & Newen, A. (2023). Animal thought exceeds language-of-thought. *Behavioral and Brain Sciences*, 46, e279. doi:10.1017/S0140525X23002017 — verified; commentary (Crossref: online 28 Sept 2023; claim checked against abstract)
+- [@dupre2023linguistic] Dupre, G. (2023). Linguistic structure and the languages-of-thought. *Behavioral and Brain Sciences*, 46, e274. doi:10.1017/S0140525X23002054 — verified; commentary (Crossref: online 28 Sept 2023; claim wording corrected against abstract)
+- [@kahneman1992reviewing] Kahneman, D., Treisman, A., & Gibbs, B. J. (1992). The reviewing of object files: Object-specific integration of information. *Cognitive Psychology*, 24(2), 175–219. doi:10.1016/0010-0285(92)90007-O — verified (Crossref and PubMed PMID 1582172)
+- [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? *British Journal for the Philosophy of Science*, 72(3), 665–699. doi:10.1093/bjps/axx055 — verified (Crossref; online 2017, issue 2021; thesis checked against abstract: object files have a non-iconic, propositional format with discrete symbols for separate features)
+- [@hafri2018encoding] Hafri, A., Trueswell, J. C., & Strickland, B. (2018). Encoding of event roles from visual scenes is rapid, spontaneous, and interacts with higher-level visual processing. *Cognition*, 175, 36–52. doi:10.1016/j.cognition.2018.02.011 — verified (Crossref and PubMed PMID 29459238)
+- [@cesanaarlotti2018precursors] Cesana-Arlotti, N., Martín, A., Téglás, E., Vorobyova, L., Cetnarski, R., & Bonatti, L. L. (2018). Precursors of logical reasoning in preverbal human infants. *Science*, 359(6381), 1263–1266. doi:10.1126/science.aao3539 — verified (Crossref and PubMed PMID 29590076; erratum doi:10.1126/science.aav4136, Science 361(6408), 2018, confirmed in Crossref)
+- [@mody2016emergence] Mody, S., & Carey, S. (2016). The emergence of reasoning by the disjunctive syllogism in early childhood. *Cognition*, 154, 40–48. doi:10.1016/j.cognition.2016.05.012 — verified (Crossref and PubMed PMID 27239748; full text read via PMC4939102)
+- [@leahy2020acquisition] Leahy, B. P., & Carey, S. E. (2020). The acquisition of modal concepts. *Trends in Cognitive Sciences*, 24(1), 65–78. doi:10.1016/j.tics.2019.11.004 — verified (Crossref and PubMed PMID 31870542; online December 2019; claim corrected against abstract)
+- [@ferrigno2021reasoning] Ferrigno, S., Huang, Y., & Cantlon, J. F. (2021). Reasoning through the disjunctive syllogism in monkeys. *Psychological Science*, 32(2), 292–300. doi:10.1177/0956797620971653 — verified (Crossref and PubMed PMID 33493085; species, olive baboons (Papio anubis), confirmed from Europe PMC full-text annotations of PMC8258310)
+- [@mandelbaum2016attitude] Mandelbaum, E. (2016). Attitude, inference, association: On the propositional structure of implicit bias. *Noûs*, 50(3), 629–658. doi:10.1111/nous.12089 — verified (Crossref; online February 2015)
+- [@piantadosi2016logical] Piantadosi, S. T., Tenenbaum, J. B., & Goodman, N. D. (2016). The logical primitives of thought: Empirical foundations for compositional cognitive models. *Psychological Review*, 123(4), 392–424. doi:10.1037/a0039980 — verified (Crossref; online April 2016; results checked in author PDF); mixed source (representational result only)
+- [@dehaene2022symbols] Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., & Sablé-Meyer, M. (2022). Symbols and mental programs: A hypothesis about human singularity. *Trends in Cognitive Sciences*, 26(9), 751–766. doi:10.1016/j.tics.2022.06.010 — verified (Crossref and PubMed PMID 35933289)
+- [@amalric2017language] Amalric, M., Wang, L., Pica, P., Figueira, S., Sigman, M., & Dehaene, S. (2017). The language of geometry: Fast comprehension of geometrical primitives and rules in human adults and preschoolers. *PLoS Computational Biology*, 13(1), e1005273. doi:10.1371/journal.pcbi.1005273 — verified (Crossref and PubMed PMID 28125595)
+- [@planton2021theory] Planton, S., van Kerkoerle, T., Abbih, L., Maheu, M., Meyniel, F., Sigman, M., Wang, L., Figueira, S., Romano, S., & Dehaene, S. (2021). A theory of memory for binary sequences: Evidence for a mental compression algorithm in humans. *PLoS Computational Biology*, 17(1), e1008598. doi:10.1371/journal.pcbi.1008598 — verified (Crossref, 10 authors; PubMed PMID 33465081)
+- [@alroumi2021mental] Al Roumi, F., Marti, S., Wang, L., Amalric, M., & Dehaene, S. (2021). Mental compression of spatial sequences in human working memory using numerical and geometrical primitives. *Neuron*, 109(16), 2627–2639.e4. doi:10.1016/j.neuron.2021.06.009 — verified (Crossref and PubMed PMID 34228961)
+- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: A putative signature of human singularity. *PNAS*, 118(16), e2023123118. doi:10.1073/pnas.2023123118 — verified (Crossref and PubMed PMID 33846254)
+- [@sablemeyer2022language] Sablé-Meyer, M., Ellis, K., Tenenbaum, J., & Dehaene, S. (2022). A language of thought for the mental representation of geometric shapes. *Cognitive Psychology*, 139, 101527. doi:10.1016/j.cogpsych.2022.101527 — verified (Crossref and PubMed PMID 36403385; online November 2022; claim wording corrected against abstract); mixed source (representational result only)
+- [@sablemeyer2026geometric] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). A geometric shape regularity effect in the human brain. *eLife*, 14, RP106464. doi:10.7554/eLife.106464 — verified (Crossref, 8 authors, version of record 12 January 2026; PubMed PMID 41524531; eLife reviewed preprint 2025)
+- [@amalric2016origins] Amalric, M., & Dehaene, S. (2016). Origins of the brain networks for advanced mathematics in expert mathematicians. *PNAS*, 113(18), 4909–4917. doi:10.1073/pnas.1603205113 — verified (Crossref and PubMed PMID 27071124)
 - [@jiang2018production] Jiang, X., Long, T., Cao, W., Li, J., Dehaene, S., & Wang, L. (2018). Production of supra-regular spatial sequences by macaque monkeys. *Current Biology*, 28(12), 1851–1859.e4. doi:10.1016/j.cub.2018.04.047 — unverified
 - [@ferrigno2020recursive] Ferrigno, S., Cheyette, S. J., Piantadosi, S. T., & Cantlon, J. F. (2020). Recursive sequence generation in monkeys, children, U.S. adults, and native Amazonians. *Science Advances*, 6(26), eaaz1002. doi:10.1126/sciadv.aaz1002 — unverified
 - [@smolensky1988proper] Smolensky, P. (1988). On the proper treatment of connectionism. *Behavioral and Brain Sciences*, 11(1), 1–23. doi:10.1017/S0140525X00052432 — unverified

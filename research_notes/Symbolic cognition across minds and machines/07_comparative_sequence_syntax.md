@@ -80,10 +80,11 @@ of animal syntax has to be read against these distinctions.
    centre-embedding involves. Ojima and Okanoya argue that even second-generation, indexed
    A^nB^n grammars cannot test the learning of syntactic hierarchy. [Marr:C/A]
    [Evidence:review] [@ojima2014nonhierarchical]
-5. "Recursion" is used in at least four senses that map onto different Marr levels: the
-   competence capacity (computational), real-time processing operations (algorithmic) and
-   neural implementation. Lobina argues that AGL work blurs these levels and cannot inform
-   the computational-level role of recursion in grammar. [Marr:C/A/I]
+5. "Recursion" is used in at least four senses, some of which relate to different Marr
+   levels: the competence capacity (computational), real-time processing operations
+   (algorithmic) and neural implementation. Lobina argues that AGL work blurs these levels
+   and cannot inform the computational-level role of recursion in grammar. [corrected by
+   verifier] [Marr:C/A/I]
    [Evidence:theoretical] [@lobina2011recursion; @fitch2010three]
 6. Watumull, Hauser, Roberts and Hornstein argue that the recursion hypothesis of Hauser,
    Chomsky and Fitch (2002) concerned recursion in the Gödel and Turing sense: a
@@ -197,9 +198,10 @@ tasks without building hierarchy.
     non-adjacent dependencies to novel stimuli and detected violations. Marmosets and
     chimpanzees did not differ, which the authors read as an ancestral capacity at least
     about 40 million years old. [Marr:A] [Evidence:comparative] [@watson2020nonadjacent]
-24. Rawski, Idsardi and Heinz replied that the non-adjacent dependencies tested are also
-    consistent with phonological (subregular) dependencies in human languages, so they do
-    not show syntactic dependency learning. Watson et al. answered that this objection
+24. Rawski, Idsardi and Heinz replied that the results are also consistent with learning
+    the kind of non-adjacent dependencies found in human phonology, which form a subset of
+    those found in syntax, and cautioned against concluding that the animals learned
+    syntactic dependencies. [corrected by verifier] Watson et al. answered that this objection
     assumes language processing is necessarily hierarchical, and that their aim was the
     more basic capacity to recognise predictive relations. [Marr:C/A]
     [Evidence:theoretical] [@rawski2021comment; @watson2021reply]
@@ -348,9 +350,11 @@ non-recursive sequence memory is contested.
     capacity itself is not unique to humans". [Marr:A] [Evidence:comparative]
     [@ferrigno2020recursive]
 42. Liao, Brecht, Johnston and Nieder ran the same bracket protocol with two carrion crows.
-    The crows transferred centre-embedded structure to never-seen bracket pairings,
-    performed "on par with children", outperformed macaques, and kept producing recursive
-    sequences when lists were extended to deeper embeddings. [Marr:A]
+    The crows transferred centre-embedded structure to never-seen bracket pairings and
+    performed "on par with" 3- to 4-year-old children, better than macaques on first
+    exposure. After training on longer, three-pair lists, they also produced mostly
+    centre-embedded sequences on novel three-pair combinations; the authors did not test
+    transfer to depths beyond those trained. [corrected by verifier] [Marr:A]
     [Evidence:comparative] [@liao2022recursive]
 43. A reanalysis published online in October 2026 pooled previously published data
     (Ferrigno et al. 2020; Liao et al. 2022) with newly collected data; the combined
@@ -404,8 +408,9 @@ feeds the conceptual-intentional interface.
 
 **Gaps.** No animal study tested generalisation to depths of embedding well beyond
 training in a way that would separate stack-like recursion from bounded sequence memory.
-The crow study extended depth modestly (finding 42), and the authors of the RNN critique
-predict failure at greater depths (Challenges and responses). Neural recordings of
+The crow study raised the trained depth modestly, from two to three bracket pairs, but did
+not test transfer beyond the trained depth (finding 42) [corrected by verifier], and the
+authors of the RNN critique predict failure at greater depths (Challenges and responses). Neural recordings of
 recursion-like sequence generation in animals were not found for this note (see 08).
 
 ### KQ4. Geometric regularity as a putative signature of human singularity
@@ -709,7 +714,7 @@ depths and role–filler independence. The closest candidates combine meaning wi
 | abe2011songbirds | Spontaneous discrimination (habituation) plus lesion | Bengalese finches | Artificial grammars incl. centre-embedding; brain lesion | Discrimination by rule; abolished by lesion; depends on song exposure | Claimed hierarchical processing in songbirds | A/I | contested (beckers2012birdsong; beckers2017animals) |
 | stobbe2012visual | Visual AGL, simultaneous presentation | Kea, pigeons, humans | Patterns from rules of differing complexity; element-count violations | Birds generalise superficially but fail count-violation tests; humans succeed | No supra-regular rule in two bird species | A | single study |
 | spierings2016budgerigars | Go/no-go AGL, XYX vs XXY | Zebra finches, budgerigars | Novel combinations and novel element categories | Finches use element position; budgerigars generalise structure | Abstraction of identity relations varies across species | A | single study |
-| watson2020nonadjacent | AGL with non-adjacent dependencies | Common marmosets, chimpanzees, humans | Adjacent and non-adjacent dependency grammars; violations | All species generalise and detect violations | Ancestral non-adjacent dependency tracking | A | contested (rawski2021comment: subregular reading) |
+| watson2020nonadjacent | AGL with non-adjacent dependencies | Common marmosets, chimpanzees, humans | Adjacent and non-adjacent dependency grammars; violations | All species generalise and detect violations | Ancestral non-adjacent dependency tracking | A | contested (rawski2021comment: consistent with phonological rather than syntactic dependencies) [corrected by verifier] |
 | jiang2018production | Sequence production on a hexagon touchscreen | 2 rhesus macaques; preschool children | Repeat vs mirror grammars; novel and longer sequences; two-level embedding (one monkey) | Monkeys generalise to novel and longer sequences but needed 10,000–25,000 training trials to reach ~60% correct on length 4; children learn after ~5 demonstrations [corrected by verifier] | Supra-regular production possible with training; human advantage in speed and strategy | A | single study (convergent with malassis2020baboons) |
 | malassis2020baboons | Target-tracking prediction (RT to violations) | 14 Guinea baboons; humans | Mirror (context-free) vs repeat (context-sensitive) location sequences | Baboons sensitive to mirror violations only; humans to both | Context-free but not context-sensitive sensitivity in baboons | A | single study |
 | ferrigno2020recursive | Bracket-sequence generation with transfer | 3 rhesus macaques; US adults; Tsimane' adults; US children 3–5 | Training lists ambiguous between recursive and other orders; novel bracket pairs | Humans induce centre-embedding spontaneously; 2/3 monkeys after extra exposure | Recursive sequencing robust in humans; claimed not unique | A | contested (lakretz2021recursive, preprint); partly replicated in crows (liao2022recursive) |
@@ -778,8 +783,9 @@ tested on deeper centre-embedding than in training, and a simple sequence-memory
 offers a second non-recursive account of the monkey data [@lakretz2021recursive]. Jiang
 et al. stress that their macaques needed tens of thousands of trials, while children
 learned in a few demonstrations by chunking [@jiang2018production]. *Response from the
-continuity side.* Crows continued to produce recursive sequences when lists were extended
-to longer, deeper embeddings [@liao2022recursive]. A pooled reanalysis finds evidence of
+continuity side.* Crows trained on longer, three-pair lists continued to produce
+centre-embedded sequences on novel combinations at that depth, although transfer beyond the
+trained depth was not tested [@liao2022recursive] [corrected by verifier]. A pooled reanalysis finds evidence of
 hierarchical reasoning across ages and species, most consistent in adults and graded in
 children and non-humans [@dedhe2026flexibility] [corrected by verifier]. *Status.* Unresolved. The decisive test, generalisation far
 beyond the trained depth, has not been run.
@@ -814,8 +820,9 @@ a supporting argument for a saltational origin. I found no published symbolic-ca
 reply to Becker et al. (2025).
 
 **C7. New claims of supra-regular structure in natural call sequences.** A 2026 preprint
-claims supra-regular recursive grammars in bonobo, olive colobus and marmoset call
-sequences [@nitschke2026supraregular]. Orangutan long calls (Bornean flanged males) and
+claims that parts of bonobo, olive colobus and marmoset call sequences are "most likely
+generated by supra-regular recursive grammars" [@nitschke2026supraregular] [corrected by
+verifier]. Orangutan long calls (Bornean flanged males) and
 alarm calls (Sumatran females) show nested isochrony
 [@lameira2024recursive; @degregorio2025thirdorder] [corrected by verifier]. *Response
 (inferred; no published reply found).* By the criteria in KQ0, nested rhythm without
@@ -950,31 +957,31 @@ means I checked specific numbers against PMC or repository full text.
 - [@lefur2026nontrivial] Le Fur, A., Lemasson, A., Townsend, S. W., & Leroux, M. (2026). Non-trivial compositionality in chimpanzees: an experimental demonstration. bioRxiv. doi:10.64898/2026.10.05.756726. **preprint**; verified (verifier: Crossref posted-content record, bioRxiv API; posted 11 October 2026, version 1, not peer reviewed; abstract checked)
 - [@leroux2020call] Leroux, M., & Townsend, S. W. (2020). Call combinations in great apes and the evolution of syntax. *Animal Behavior and Cognition* 7(2), 131–139. doi:10.26451/abc.07.02.07.2020. verified (verifier: Crossref; full text checked)
 - [@leroux2023call] Leroux, M., Schel, A. M., Wilke, C., Chandia, B., Zuberbühler, K., Slocombe, K. E., & Townsend, S. W. (2023). Call combinations and compositional processing in wild chimpanzees. *Nature Communications* 14, 2225. doi:10.1038/s41467-023-37816-y. verified (verifier: Crossref, PubMed, OpenAlex abstract)
-- [@liao2022recursive] Liao, D. A., Brecht, K. F., Johnston, M., & Nieder, A. (2022). Recursive sequence generation in crows. *Science Advances* 8(44), eabq3356. doi:10.1126/sciadv.abq3356. unverified (metadata matched Crossref, PubMed; abstract and full text checked, PMC9629703)
-- [@lobina2011recursion] Lobina, D. J. (2011). Recursion and the competence/performance distinction in AGL tasks. *Language and Cognitive Processes* 26(10), 1563–1586. doi:10.1080/01690965.2011.560006. unverified (metadata matched Crossref; abstract checked)
-- [@malassis2020baboons] Malassis, R., Dehaene, S., & Fagot, J. (2020). Baboons (*Papio papio*) process a context-free but not a context-sensitive grammar. *Scientific Reports* 10, 7381. doi:10.1038/s41598-020-64244-5. unverified (metadata matched Crossref; abstract checked)
-- [@miyagawa2013emergence] Miyagawa, S., Berwick, R. C., & Okanoya, K. (2013). The emergence of hierarchical structure in human language. *Frontiers in Psychology* 4, 71. doi:10.3389/fpsyg.2013.00071. unverified (metadata matched OpenAlex; abstract checked)
-- [@nitschke2026supraregular] Nitschke, R., Krapp, L. S., Cathcart, C., Gallot, Q., Bosshard, A. B., Burkart, J. M., Berthet, M., Townsend, S. W., Surbeck, M., Zuberbühler, K., & Bickel, B. (2026). Supra-regular recursion in primate vocal sequences. bioRxiv. doi:10.64898/2026.09.19.752870. **preprint**; unverified (metadata matched OpenAlex; abstract checked)
-- [@ojima2014nonhierarchical] Ojima, S., & Okanoya, K. (2014). The non-hierarchical nature of the Chomsky hierarchy-driven artificial-grammar learning. *Biolinguistics* 8, 163–180. doi:10.5964/bioling.8997. unverified (metadata matched OpenAlex; abstract checked)
-- [@ouattara2009campbellsa] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys concatenate vocalizations into context-specific call sequences. *PNAS* 106(51), 22026–22031. doi:10.1073/pnas.0908118106. unverified (metadata matched Crossref; abstract checked)
-- [@ouattara2009campbellsb] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys use affixation to alter call meaning. *PLoS ONE* 4(11), e7808. doi:10.1371/journal.pone.0007808. unverified (metadata matched Crossref; abstract checked)
-- [@palazzolo2025bounded] Palazzolo, G. (2025). A bounded hierarchy framework for the evolution of syntax. *Biology & Philosophy* 40(5), 26. doi:10.1007/s10539-025-09998-w. unverified (metadata matched OpenAlex; abstract checked)
-- [@perruchet2005mastery] Perruchet, P., & Rey, A. (2005). Does the mastery of center-embedded linguistic structures distinguish humans from nonhuman primates? *Psychonomic Bulletin & Review* 12(2), 307–313. doi:10.3758/BF03196377. unverified (metadata matched Crossref, PubMed; abstract checked)
-- [@pinker2005faculty] Pinker, S., & Jackendoff, R. (2005). The faculty of language: what's special about it? *Cognition* 95(2), 201–236. doi:10.1016/j.cognition.2004.08.004. unverified (metadata matched OpenAlex; background)
-- [@planton2021theory] Planton, S., van Kerkoerle, T., Abbih, L., Maheu, M., Meyniel, F., Sigman, M., Wang, L., Figueira, S., Romano, S., & Dehaene, S. (2021). A theory of memory for binary sequences: evidence for a mental compression algorithm in humans. *PLoS Computational Biology* 17(1), e1008598. doi:10.1371/journal.pcbi.1008598. unverified (metadata matched OpenAlex; abstract checked)
-- [@poletiek2016baboons] Poletiek, F. H., Fitz, H., & Bocanegra, B. R. (2016). What baboons can (not) tell us about natural language grammars. *Cognition* 151, 108–112 (online 2015). doi:10.1016/j.cognition.2015.04.016. unverified (metadata matched PubMed; abstract checked)
-- [@rawski2021comment] Rawski, J., Idsardi, W. J., & Heinz, J. (2021). Comment on "Nonadjacent dependency processing in monkeys, apes, and humans". *Science Advances* 7(30), eabg0455. doi:10.1126/sciadv.abg0455. unverified (metadata matched OpenAlex; abstract checked)
-- [@reboul2025testing] Reboul, A., Claidière, N., Dautriche, I., & Fagot, J. (2025). Testing semantic compositionality in baboons (*Papio papio*) through relearning and generalization. *PLoS ONE* 20(11), e0334726. doi:10.1371/journal.pone.0334726. unverified (metadata matched OpenAlex; abstract checked)
-- [@rey2012centreembedded] Rey, A., Perruchet, P., & Fagot, J. (2012). Centre-embedded structures are a by-product of associative learning and working memory constraints: evidence from baboons (*Papio papio*). *Cognition* 123(1), 180–184. doi:10.1016/j.cognition.2011.12.005. unverified (metadata matched Crossref, PubMed; abstract checked)
-- [@rey2023associative] Rey, A., & Fagot, J. (2023). Associative learning accounts for recursive-structure generation in crows. *Learning & Behavior* 51(4), 347–348. doi:10.3758/s13420-022-00564-y. unverified (metadata matched PubMed; abstract checked)
-- [@rilling2008evolution] Rilling, J. K., Glasser, M. F., Preuss, T. M., Ma, X., Zhao, T., Hu, X., & Behrens, T. E. J. (2008). The evolution of the arcuate fasciculus revealed with comparative DTI. *Nature Neuroscience* 11(4), 426–428. doi:10.1038/nn2072. unverified (metadata matched OpenAlex, PubMed; abstract checked)
-- [@rizzi2016monkey] Rizzi, L. (2016). Monkey morpho-syntax and merge-based systems. *Theoretical Linguistics* 42(1–2), 139–145. doi:10.1515/tl-2016-0006. unverified (metadata matched OpenAlex; content not checked, cited only as a commentary in the debate)
-- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: a putative signature of human singularity. *PNAS* 118(16), e2023123118. doi:10.1073/pnas.2023123118. unverified (metadata matched Crossref; abstract checked)
-- [@schlenker2014monkey] Schlenker, P., Chemla, E., Arnold, K., Lemasson, A., Ouattara, K., Keenan, S., Stephan, C., Ryder, R., & Zuberbühler, K. (2014). Monkey semantics: two 'dialects' of Campbell's monkey alarm calls. *Linguistics and Philosophy* 37(6), 439–501. doi:10.1007/s10988-014-9155-7. unverified (metadata matched Crossref)
-- [@schlenker2016formala] Schlenker, P., Chemla, E., Schel, A. M., Fuller, J., Gautier, J.-P., Kuhn, J., Veselinović, D., Arnold, K., Cäsar, C., Keenan, S., Lemasson, A., Ouattara, K., Ryder, R., & Zuberbühler, K. (2016). Formal monkey linguistics. *Theoretical Linguistics* 42(1–2), 1–90. doi:10.1515/tl-2016-0001. unverified (metadata matched Crossref; abstract checked)
-- [@schlenker2016formalb] Schlenker, P., Chemla, E., Schel, A. M., Fuller, J., Gautier, J.-P., Kuhn, J., Veselinović, D., Arnold, K., Cäsar, C., Keenan, S., Lemasson, A., Ouattara, K., Ryder, R., & Zuberbühler, K. (2016). Formal monkey linguistics: the debate. *Theoretical Linguistics* 42(1–2), 173–201. doi:10.1515/tl-2016-0010. unverified (metadata matched Crossref)
-- [@schlenker2023abcd] Schlenker, P., Coye, C., Leroux, M., & Chemla, E. (2023). The ABC-D of animal linguistics: are syntax and compositionality for real? *Biological Reviews* 98(4), 1142–1159. doi:10.1111/brv.12944. unverified (metadata matched Crossref; abstract checked)
-- [@schlenker2024minimal] Schlenker, P., Salis, A., Leroux, M., Coye, C., Rizzi, L., Steinert-Threlkeld, S., & Chemla, E. (2024). Minimal Compositionality versus Bird Implicatures: two theories of ABC-D sequences in Japanese tits. *Biological Reviews* 99(4), 1278–1297. doi:10.1111/brv.13068. unverified (metadata matched Crossref; abstract checked)
+- [@liao2022recursive] Liao, D. A., Brecht, K. F., Johnston, M., & Nieder, A. (2022). Recursive sequence generation in crows. *Science Advances* 8(44), eabq3356. doi:10.1126/sciadv.abq3356. verified (verifier: Crossref, PubMed; PMC9629703 full text checked: two male carrion crows, 'on par with' 3- to 4-year-old children; three-pair lists were trained before testing, and transfer beyond the trained depth was not tested; finding 42, C4 and KQ3 Gaps qualified)
+- [@lobina2011recursion] Lobina, D. J. (2011). Recursion and the competence/performance distinction in AGL tasks. *Language and Cognitive Processes* 26(10), 1563–1586. doi:10.1080/01690965.2011.560006. verified (verifier: Crossref, OpenAlex abstract; abstract says only 'some' of the four senses relate to Marr levels: finding 5 qualified)
+- [@malassis2020baboons] Malassis, R., Dehaene, S., & Fagot, J. (2020). Baboons (*Papio papio*) process a context-free but not a context-sensitive grammar. *Scientific Reports* 10, 7381. doi:10.1038/s41598-020-64244-5. verified (verifier: Crossref, PubMed, OpenAlex abstract)
+- [@miyagawa2013emergence] Miyagawa, S., Berwick, R. C., & Okanoya, K. (2013). The emergence of hierarchical structure in human language. *Frontiers in Psychology* 4, 71. doi:10.3389/fpsyg.2013.00071. verified (verifier: Crossref, OpenAlex abstract; PMC3577014 full text checked for the 'Integration Hypothesis' label)
+- [@nitschke2026supraregular] Nitschke, R., Krapp, L. S., Cathcart, C., Gallot, Q., Bosshard, A. B., Burkart, J. M., Berthet, M., Townsend, S. W., Surbeck, M., Zuberbühler, K., & Bickel, B. (2026). Supra-regular recursion in primate vocal sequences. bioRxiv. doi:10.64898/2026.09.19.752870. **preprint**; verified (verifier: Crossref posted-content record, bioRxiv API: posted 21 September 2026, version 1, no published version; abstract checked; C7 qualified)
+- [@ojima2014nonhierarchical] Ojima, S., & Okanoya, K. (2014). The non-hierarchical nature of the Chomsky hierarchy-driven artificial-grammar learning. *Biolinguistics* 8, 163–180. doi:10.5964/bioling.8997. verified (verifier: Crossref, OpenAlex abstract)
+- [@ouattara2009campbellsa] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys concatenate vocalizations into context-specific call sequences. *PNAS* 106(51), 22026–22031. doi:10.1073/pnas.0908118106. verified (verifier: Crossref, OpenAlex abstract)
+- [@ouattara2009campbellsb] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys use affixation to alter call meaning. *PLoS ONE* 4(11), e7808. doi:10.1371/journal.pone.0007808. verified (verifier: Crossref, OpenAlex abstract)
+- [@palazzolo2025bounded] Palazzolo, G. (2025). A bounded hierarchy framework for the evolution of syntax. *Biology & Philosophy* 40(5), 26. doi:10.1007/s10539-025-09998-w. verified (verifier: Crossref, OpenAlex abstract)
+- [@perruchet2005mastery] Perruchet, P., & Rey, A. (2005). Does the mastery of center-embedded linguistic structures distinguish humans from nonhuman primates? *Psychonomic Bulletin & Review* 12(2), 307–313. doi:10.3758/BF03196377. verified (verifier: Crossref, PubMed abstract)
+- [@pinker2005faculty] Pinker, S., & Jackendoff, R. (2005). The faculty of language: what's special about it? *Cognition* 95(2), 201–236. doi:10.1016/j.cognition.2004.08.004. verified (verifier: Crossref, PubMed abstract)
+- [@planton2021theory] Planton, S., van Kerkoerle, T., Abbih, L., Maheu, M., Meyniel, F., Sigman, M., Wang, L., Figueira, S., Romano, S., & Dehaene, S. (2021). A theory of memory for binary sequences: evidence for a mental compression algorithm in humans. *PLoS Computational Biology* 17(1), e1008598. doi:10.1371/journal.pcbi.1008598. verified (verifier: Crossref, OpenAlex abstract)
+- [@poletiek2016baboons] Poletiek, F. H., Fitz, H., & Bocanegra, B. R. (2016). What baboons can (not) tell us about natural language grammars. *Cognition* 151, 108–112 (online 2015). doi:10.1016/j.cognition.2015.04.016. verified (verifier: Crossref, PubMed abstract; online 27 May 2015)
+- [@rawski2021comment] Rawski, J., Idsardi, W. J., & Heinz, J. (2021). Comment on "Nonadjacent dependency processing in monkeys, apes, and humans". *Science Advances* 7(30), eabg0455. doi:10.1126/sciadv.abg0455. verified (verifier: Crossref, PubMed; PMC8294766 full text checked: the comment says phonological non-adjacent dependencies are a subset of syntactic ones and does not use the term 'subregular'; finding 24 and landmark row corrected)
+- [@reboul2025testing] Reboul, A., Claidière, N., Dautriche, I., & Fagot, J. (2025). Testing semantic compositionality in baboons (*Papio papio*) through relearning and generalization. *PLoS ONE* 20(11), e0334726. doi:10.1371/journal.pone.0334726. verified (verifier: Crossref, OpenAlex abstract)
+- [@rey2012centreembedded] Rey, A., Perruchet, P., & Fagot, J. (2012). Centre-embedded structures are a by-product of associative learning and working memory constraints: evidence from baboons (*Papio papio*). *Cognition* 123(1), 180–184. doi:10.1016/j.cognition.2011.12.005. verified (verifier: Crossref, PubMed abstract)
+- [@rey2023associative] Rey, A., & Fagot, J. (2023). Associative learning accounts for recursive-structure generation in crows. *Learning & Behavior* 51(4), 347–348. doi:10.3758/s13420-022-00564-y. verified (verifier: Crossref, PubMed abstract; online 3 January 2023, December 2023 issue)
+- [@rilling2008evolution] Rilling, J. K., Glasser, M. F., Preuss, T. M., Ma, X., Zhao, T., Hu, X., & Behrens, T. E. J. (2008). The evolution of the arcuate fasciculus revealed with comparative DTI. *Nature Neuroscience* 11(4), 426–428. doi:10.1038/nn2072. verified (verifier: Crossref, PubMed abstract)
+- [@rizzi2016monkey] Rizzi, L. (2016). Monkey morpho-syntax and merge-based systems. *Theoretical Linguistics* 42(1–2), 139–145. doi:10.1515/tl-2016-0006. verified (verifier: Crossref; full text not accessible, content judged from title and Semantic Scholar summary; cited only as a commentary in the debate)
+- [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: a putative signature of human singularity. *PNAS* 118(16), e2023123118. doi:10.1073/pnas.2023123118. verified (verifier: Crossref, PubMed, OpenAlex abstract)
+- [@schlenker2014monkey] Schlenker, P., Chemla, E., Arnold, K., Lemasson, A., Ouattara, K., Keenan, S., Stephan, C., Ryder, R., & Zuberbühler, K. (2014). Monkey semantics: two 'dialects' of Campbell's monkey alarm calls. *Linguistics and Philosophy* 37(6), 439–501. doi:10.1007/s10988-014-9155-7. verified (verifier: Crossref; abstract closed, content judged from Semantic Scholar summary)
+- [@schlenker2016formala] Schlenker, P., Chemla, E., Schel, A. M., Fuller, J., Gautier, J.-P., Kuhn, J., Veselinović, D., Arnold, K., Cäsar, C., Keenan, S., Lemasson, A., Ouattara, K., Ryder, R., & Zuberbühler, K. (2016). Formal monkey linguistics. *Theoretical Linguistics* 42(1–2), 1–90. doi:10.1515/tl-2016-0001. verified (verifier: Crossref, all 14 authors; OpenAlex abstract)
+- [@schlenker2016formalb] Schlenker, P., Chemla, E., Schel, A. M., Fuller, J., Gautier, J.-P., Kuhn, J., Veselinović, D., Arnold, K., Cäsar, C., Keenan, S., Lemasson, A., Ouattara, K., Ryder, R., & Zuberbühler, K. (2016). Formal monkey linguistics: the debate. *Theoretical Linguistics* 42(1–2), 173–201. doi:10.1515/tl-2016-0010. verified (verifier: Crossref, all 14 authors; OpenAlex abstract)
+- [@schlenker2023abcd] Schlenker, P., Coye, C., Leroux, M., & Chemla, E. (2023). The ABC-D of animal linguistics: are syntax and compositionality for real? *Biological Reviews* 98(4), 1142–1159. doi:10.1111/brv.12944. verified (verifier: Crossref, OpenAlex abstract)
+- [@schlenker2024minimal] Schlenker, P., Salis, A., Leroux, M., Coye, C., Rizzi, L., Steinert-Threlkeld, S., & Chemla, E. (2024). Minimal Compositionality versus Bird Implicatures: two theories of ABC-D sequences in Japanese tits. *Biological Reviews* 99(4), 1278–1297. doi:10.1111/brv.13068. verified (verifier: Crossref, OpenAlex abstract)
 - [@spierings2016budgerigars] Spierings, M. J., & ten Cate, C. (2016). Budgerigars and zebra finches differ in how they generalize in an artificial grammar learning experiment. *PNAS* 113(27), E3977–E3984. doi:10.1073/pnas.1600483113. unverified (metadata matched Crossref; abstract checked)
 - [@stobbe2012visual] Stobbe, N., Westphal-Fitch, G., Aust, U., & Fitch, W. T. (2012). Visual artificial grammar learning: comparative research on humans, kea (*Nestor notabilis*) and pigeons (*Columba livia*). *Philosophical Transactions of the Royal Society B* 367(1598), 1995–2006. doi:10.1098/rstb.2012.0096. unverified (metadata matched Crossref; abstract checked)
 - [@studdertkennedy2017beginning] Studdert-Kennedy, M., & Terrace, H. (2017). In the beginning: a review of Robert C. Berwick and Noam Chomsky's *Why Only Us*. *Journal of Language Evolution* 2(2), 114–125. doi:10.1093/jole/lzx005. unverified (metadata matched OpenAlex; full text checked)
@@ -1011,7 +1018,8 @@ means I checked specific numbers against PMC or repository full text.
   interface in animal vocal communication" (volume 375, online 2019).
 - Beckers, Berwick, Okanoya & Bolhuis 2017: *Neuroscience & Biobehavioral Reviews* 81(Pt
   B), 238–246, online December 2016.
-- Schlenker et al. 2016 "Formal monkey linguistics": Crossref lists the first eight
-  authors; the seed's full author list (including Cäsar, Keenan, Lemasson, Ouattara, Ryder
-  and Zuberbühler) matches the OpenAlex record.
+- Schlenker et al. 2016 "Formal monkey linguistics": the seed's full author list of 14
+  (including Cäsar, Keenan, Lemasson, Ouattara, Ryder and Zuberbühler) matches the OpenAlex
+  record and, as of the verifier's check, the Crossref record, which now lists all 14
+  authors.
 - All other seeds were confirmed as stated.

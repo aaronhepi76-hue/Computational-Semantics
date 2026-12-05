@@ -1,0 +1,1210 @@
+---
+id: "15"
+slug: language_thought_online_use
+title: "Is thought run in language? Language-specific exact arithmetic, language regions in deduction, verbal interference with theory of mind, language deprivation, linguistic relativity and recursion outside language"
+cluster: D
+status: draft
+created: 2026-12-05
+method: LLM-assisted literature search; see workflows/
+tools: [web search, Consensus, PubMed, Crossref, OpenAlex, web fetch]
+queries:
+  - "Dehaene Spelke Pinel Stanescu Tsivkin 1999 sources of mathematical thinking"
+  - "Spelke Tsivkin bilingual training study exact approximate number"
+  - "language switching arithmetic bilingual fMRI"
+  - "language-switching costs bilingual mathematics learning"
+  - "core number representations shaped by language Basque vigesimal"
+  - "semantic dementia arithmetic preserved; is it invariably preserved"
+  - "Lemer Dehaene Spelke Cohen approximate quantities exact number words"
+  - "Dehaene Cohen double dissociation rote verbal quantitative arithmetic"
+  - "Gelman Butterworth number and language"
+  - "Goel Buchel Frith Dolan syllogistic reasoning dissociation"
+  - "Reverberi neural basis generation of conclusions elementary deduction"
+  - "Prado Chadha Booth meta-analysis 28 neuroimaging studies deduction"
+  - "deductive reasoning coordinate-based meta-analysis ALE"
+  - "Monti Osherson logic language and the brain"
+  - "Reverberi Shallice frontal lesions elementary deduction"
+  - "What do double dissociations prove; double dissociation inference to best explanation"
+  - "reverse inference neuroimaging; forward inference reasoning"
+  - "functional localization individual subjects language Broca's area domain-general"
+  - "Newton de Villiers thinking while talking false belief"
+  - "matched false-belief performance verbal nonverbal interference"
+  - "belief attribution despite verbal interference"
+  - "aphasia spatial reorientation concurrent verbal task"
+  - "dual-task interference spatial reorientation linguistic nonlinguistic"
+  - "verbal interference categorization; aphasia low-dimensional categorization"
+  - "anendophasia inner voice behavioural consequences"
+  - "deaf adult homesigners false belief"
+  - "grammatical subjects in home sign"
+  - "reduced neural selectivity mental states deaf delayed sign language"
+  - "Nicaraguan Sign Language theory of mind critical period"
+  - "neurolinguistic processing brain matures without language"
+  - "numerosity number signs deaf Nicaraguan adults"
+  - "late first language acquisition deaf adults reasoning cognition"
+  - "scalar implicature delayed first language acquisition"
+  - "Chelsea language deprivation reasoning Raven"
+  - "Li Gleitman turning the tables; Levinson returning the tables"
+  - "spatial reasoning Tenejapan Mayans"
+  - "cognitive cladistics hominid spatial cognition"
+  - "Papafragou Hulbert Trueswell event perception eye movements"
+  - "Russian blues verbal interference; limits of language colour discrimination"
+  - "lateralized category effect colour replication"
+  - "Boroditsky time Mandarin failed replication"
+  - "Hespos Spelke conceptual precursors tight loose fit"
+  - "Saxe Kanwisher temporo-parietal junction theory of mind"
+  - "left temporoparietal junction necessary belief lesion"
+  - "language and theory of mind networks naturalistic tracking"
+  - "no evidence of theory of mind reasoning in the human language network"
+  - "complement syntax false belief challenge German want; Cantonese general language"
+  - "language and false belief meta-analysis"
+  - "visual recursion verbal motor interference"
+  - "recursive hierarchical embedding vision posterior middle temporal lesions"
+  - "structural priming arithmetic relative clause attachment; replication"
+  - "domain-general structuring system priming music math action"
+related_topics: ["02", "05", "06", "07", "13", "18", "19", "20", "21"]
+---
+
+# Is thought run in language? Language-specific exact arithmetic, language regions in deduction, verbal interference with theory of mind, language deprivation, linguistic relativity and recursion outside language
+
+## Scope
+
+This note tests three positions on the relation between natural language (NL) and thought,
+labelled as in note 13 (D7):
+
+- **(b) LoT-first.** A language of thought (LoT) is prior to and independent of NL
+  [@fodor1975language; @pinker1994language; @gallistel2011prelinguistic;
+  @quiltydunn2023best].
+- **(c) Online medium.** NL is the medium in which adults combine the outputs of separate
+  core systems or modules, so that blocking language online blocks the combination
+  [@hermervazquez1999sources; @carruthers2002cognitive; @spelke2003makes].
+- **(c-dev) Built by language.** Acquiring NL (or specific NL constructions) constructs
+  representations that are then available without language [@shusterman2011cognitive;
+  @pyers2010evidence; @devilliers2007interface].
+
+Position (a), Chomsky's thesis that the internal generative procedure is primarily an
+instrument of thought [@chomsky2017language], is treated only where the evidence bears on
+it (KQ2, KQ7). The note covers the evidence that notes 06 and 13 omit: language-specific
+storage of exact arithmetic; the competing neuroimaging literature on language regions in
+deduction and the methodology of dissociation; verbal interference with theory of mind
+(ToM); language deprivation; the linguistic-relativity exchange; the implementational
+separation of the ToM and language networks; and recursion outside language. Items already
+verified in notes 05, 06 and 13 (for example @shusterman2011cognitive, @pyers2010evidence,
+@baldo2005problem, @baldo2010relational, @varley2005agrammatic, @frank2012verbal,
+@monti2009boundaries, @kean2026evidence) are used for reconciliation and are not
+re-verified here.
+
+Left to other notes: infant core number and object files (05, 16); animal number and
+logic (04, 17); bootstrapping beyond the natural numbers (21); modularity and dissociation
+evidence in general (18); recursive mentalising across species and LLMs (19); the full
+counter-evidence register (20); Merge and the neurobiology of syntax (02); comparative
+recursion (07).
+
+Marr levels are used as in the protocol. A recurring crossing in this note is from
+network-level non-overlap or lesion dissociation [Marr:I] to claims about representational
+format [Marr:A]. Each crossing is stated with its linking premise.
+
+## Key findings
+
+### KQ1. Exact versus approximate arithmetic and language
+
+**Takeaway.** Exact arithmetic facts learned in one language are stored in a
+language-specific (verbal) format and transfer poorly to another language, whereas
+approximate number and non-numerical facts transfer freely. Patient evidence doubly
+dissociates rote verbal arithmetic from quantity manipulation, and number knowledge can
+survive the loss of most word meanings in semantic dementia, though not invariably.
+Together with agrammatic-but-numerate patients and verbal interference on exact
+encoding, these results support a refined thesis: a public numeral code (verbal or
+signed, even iconic) builds exact large-number representation and is used online as a
+storage and encoding code; structured computation over numbers does not need NL grammar.
+"Language builds exact number but adults compute it outside language" survives only in
+this refined form.
+
+1. Russian-English bilinguals taught exact or approximate sums in one language retrieved
+   exact facts better in the language of training and generalised poorly to new exact
+   facts; approximate facts transferred across languages. Exact arithmetic recruited
+   left-lateralised networks the authors associate with word-association processes;
+   approximate arithmetic recruited bilateral parietal areas. The authors conclude that
+   exact arithmetic is "acquired in a language-specific format". [Marr:A/I; link:
+   behavioural transfer cost (A) plus activation contrast (I)] [Evidence:behavioural]
+   [Evidence:neuroimaging] [@dehaene1999sources]
+2. In three experiments, Russian-English bilingual students retrieved information about
+   exact numbers (new operations, equations, numerical facts) more effectively in the
+   language of training, but retrieved approximate numbers and non-numerical geographical
+   or historical facts equally well in both languages. Language specificity is therefore
+   a property of exact number, not of learned facts in general. [Marr:A]
+   [Evidence:behavioural] [@spelke2001language]
+3. Twenty English-Chinese bilinguals trained on exact base-7 addition showed
+   language-switching effects in left inferior frontal gyrus (LIFG) and left inferior
+   parietal lobule extending to angular gyrus; for approximate percentage estimation,
+   switching effects were mainly in bilateral posterior intraparietal sulcus but also in
+   LIFG, slightly dorsal to the exact-task site. Approximate arithmetic is therefore not
+   entirely free of language-dependent activity. [Marr:I] [Evidence:neuroimaging]
+   [@venkatraman2006effect]
+4. Twenty-nine bilingual adults trained for four days in one language showed
+   language-switching costs when solving trained problems in the other language; the
+   costs went with extra activation in intraparietal sulcus, precuneus, fusiform gyrus
+   and frontal areas, interpreted as additional numerical (magnitude) processing.
+   [Marr:A/I; link: extra quantity-network activity is read as a non-verbal fallback
+   route when the verbally stored fact is unavailable] [Evidence:neuroimaging]
+   [@grabner2012language]
+5. Challenge to the language independence of approximate quantity: in balanced
+   Basque-Spanish bilinguals, an early ERP distance effect for comparing Arabic digits
+   related through base 20 appeared only in those who first learned mathematics in Basque,
+   whose number words are partly vigesimal. The task had no verbal input. Quantity
+   representations may carry "verbal traces" from early learning. [Marr:A/I]
+   [Evidence:neurophysiological] [@salillas2014core]
+6. Two acalculic patients doubly dissociated: a left subcortical lesion impaired rote
+   verbal knowledge (including arithmetic tables) with intact quantity knowledge; a right
+   inferior parietal lesion impaired quantity (subtraction, number bisection) with
+   preserved rote facts. [Marr:A/I; link: lesion-behaviour double dissociation]
+   [Evidence:lesion] [@dehaene1997cerebral]
+7. A second double dissociation: a patient with a left parietal lesion and Gerstmann's
+   syndrome was more impaired in subtraction than multiplication, was severely slow in
+   approximation, and was impaired in subitising and numerical comparison with digits and
+   dot arrays; a patient with semantic dementia was more impaired in multiplication than
+   subtraction, with intact approximation and preserved non-symbolic numerosity processing.
+   [Marr:A/I] [Evidence:lesion] [@lemer2003approximate] [corrected by verifier]
+8. Semantic dementia can spare number. Patient IH lost semantic knowledge in all
+   categories except numbers; pictures were understood better than words but were still
+   severely impaired [@cappelletti2001spared]. Patient SG retrieved multiplication facts
+   as fast and accurately as controls, with normal problem-size and interference effects,
+   despite severe semantic loss [@zamarian2006knowing]. [Marr:A/I] [Evidence:lesion]
+9. Challenge: in 14 semantic-dementia patients, addition and subtraction were generally
+   good, but abnormalities grew with semantic severity: difficulty identifying arithmetic
+   signs, increasingly basic strategies for multiplication facts, and procedural errors
+   in multi-digit calculation; two patients declined longitudinally. Preservation is not
+   universal. [Marr:A] [Evidence:lesion] [@julien2008arithmetic]
+10. Gelman and Butterworth argue that numerical concepts have an ontogenetic origin and a
+    neural basis independent of language; they challenge Carey's bootstrapping account and
+    question interpretations of the Amazonian findings [@gelman2005number]. Indigenous
+    Australian children aged 4 to 7 who spoke languages with very few number words
+    (Warlpiri, Anindilyakwa) performed as well as English-speaking indigenous children on
+    reproducing sets of counters, cross-modal matching, nonverbal addition and sharing;
+    accuracy fell with set size in all groups and age was the only significant predictor
+    [@butterworth2008numerical] [corrected by verifier] (cross-ref 06, 21). [Marr:C/A]
+    [Evidence:review]
+11. Three men with large left perisylvian lesions and severe grammatical impairment, and
+    "some difficulty in processing phonological and orthographic number words", kept all
+    basic computational procedures and solved bracketed, structure-dependent problems
+    [@varley2005agrammatic]. A commentary draws the conclusion that mathematical
+    reasoning is independent of language in the mature system [@brannon2005independence].
+    [Marr:A/I] [Evidence:lesion]
+12. English speakers under verbal (but not matched non-verbal) interference show analog
+    estimation on exact matching tasks, mainly at encoding [@frank2012verbal]; Pirahã
+    speakers match large sets exactly only while the sets stay visible
+    [@frank2008number] (both verified in 06). [Marr:A] [Evidence:behavioural]
+13. Adult homesigners in a numerate culture fail exact matching above small set sizes
+    [@spaepen2011number] (verified in 06). Their number gestures do not work as cardinal
+    summaries in short-term memory ("one-one-one-one" rather than "four"), although their
+    gestures for objects, actions and attributes do work as word units
+    [@spaepen2013generating]. Yet adult homesigners invent number gestures that mark
+    cardinality and one-versus-many, integrated into their gesture systems
+    [@coppola2013communicating]. [Marr:A] [Evidence:behavioural]
+14. Thirty deaf and ten hearing Nicaraguan adults: immersion in a numerate culture was not
+    enough to make one fully numerate; a memorised sequence of number symbols was
+    required, but "even an unconventional, iconic system is sufficient", and the ability
+    to track precise quantities "can be acquired in adulthood". [Marr:A]
+    [Evidence:behavioural] [@flaherty2011numerosity]
+
+**Inferences.**
+- Three things must be kept apart: (i) a *store* of rote exact facts, which is verbal and
+  language-specific (findings 1 to 4, 6, 7); (ii) the *representation of exact large
+  cardinalities*, which needs a memorised, ordered list of number symbols and is encoded
+  online through it (findings 12 to 14); (iii) *structured computation* over numbers
+  (brackets, order of operations), which survives agrammatism and partial loss of number
+  words (finding 11). Varley's patients kept Arabic notation, so (iii) shows independence
+  from grammar, not from every symbol code.
+- What builds exact number is a public count list, which can be iconic and can be learned
+  in adulthood (finding 14). That is a symbol system, not NL syntax. The constructor is
+  thus not "language" in the sense of positions (a) or (c) but a numeral notation, in
+  line with the "cognitive technology" reading of @frank2008number.
+- "Language builds exact number but adults compute it outside language" is tenable if
+  "language" is narrowed to "a numeral code" and "compute" to structured operations.
+  Adults still *run* exact encoding and fact retrieval partly in a verbal numeral code
+  (findings 1 to 4, 12). That is an online use of lexical symbols, not of NL grammar.
+- Marr crossing: findings 1 and 3 infer a verbal *format* [Marr:A] partly from LIFG and
+  angular-gyrus activation [Marr:I]. The behavioural transfer costs (findings 1, 2, 4)
+  carry the format claim without that reverse inference; the imaging adds only
+  convergent localisation.
+- Findings 5 and 9 are the main counterweights: quantity representations may not be
+  fully language-free, and number knowledge in semantic dementia degrades with severity.
+
+**Gaps.** I could not check the Dehaene et al. (1999) full text for the exact activation
+coordinates; the left inferior frontal localisation is reported in the brief and in
+secondary sources, and the abstract says only "networks involved in word-association
+processes". No published reply by Dehaene or Spelke to @gelman2005number was located.
+
+### KQ2. Deduction and language regions; what dissociations can prove
+
+**Takeaway.** Language regions, especially left inferior frontal gyrus (BA 44/45), are
+active in several deduction paradigms, chiefly content-laden syllogisms, generation of
+conclusions from verbal premises, conditional (modus tollens) and categorical arguments.
+A meta-analysis of 28 studies places left IFG in a left frontoparietal deductive network.
+Monti and Osherson reply that language is confined to encoding verbal premises into
+non-verbal representations, attribute the IFG activations to baselines that do not
+remove reading and to deep frontal operculum rather than syntactic IFG, and point to
+lesion data. Lesion and individual-localiser evidence favour the reply for the
+inferential core, but neither side's imaging alone licenses a claim about representational
+format. The step from network non-overlap [Marr:I] to "the LoT is not NL" [Marr:A] needs
+at least four linking premises, of which two are open.
+
+15. In event-related fMRI of syllogisms, content-based reasoning recruited a left temporal
+    system and formally identical content-free reasoning recruited a parietal system; both
+    shared basal ganglia, right cerebellum, fusiform and left prefrontal cortex. Belief-logic
+    conflict recruited right prefrontal cortex. [Marr:I] [Evidence:neuroimaging]
+    [@goel2000dissociation]
+16. With belief manipulated, belief-laden reasoning engaged a left temporal system and
+    belief-neutral reasoning a bilateral parietal system; right lateral prefrontal cortex
+    was active when a belief-based response was inhibited. [Marr:I]
+    [Evidence:neuroimaging] [@goel2003explaining]
+17. Goel's review: imaging shows both language-based and visuospatial systems in logical
+    reasoning and points to a "fractionated system dynamically reconfigured" by task and
+    content, not a unitary system [@goel2007anatomy]. Lesions to left prefrontal cortex
+    impaired inferences with complete information, and right prefrontal lesions impaired
+    inferences with incomplete information [@goel2007hemispheric]. [Marr:C/I]
+    [Evidence:review] [Evidence:lesion]
+18. When people generated conclusions from elementary propositional premises, two
+    left-lateralised clusters, frontal (BA 44 and 6) and parietal (BA 40), met all
+    criteria for inference-specific activity; activity was shared by conditional and
+    disjunctive inferences and grew with reasoning time [@reverberi2007neural].
+    Categorical syllogisms recruited the same inferior frontal sections
+    [@reverberi2010conditional] (as summarised by @monti2012logic; the 2010 abstract was
+    not checked). [Marr:I] [Evidence:neuroimaging]
+19. Modus tollens arguments activated LIFG more than relational syllogisms, which
+    activated right temporo-parieto-occipital junction more; the argument type determines
+    which system is engaged. [Marr:I] [Evidence:neuroimaging] [@prado2010recomposing]
+20. A quantitative meta-analysis of 28 studies (1997 to 2010; 382 participants; multilevel
+    kernel density analysis) found consistent activation in a left frontoparietal system,
+    including left IFG (BA 45, 46, 9), middle frontal and precentral gyri, posterior
+    parietal cortex and left basal ganglia. Categorical arguments were most consistently
+    associated with left IFG (BA 9/44) and basal ganglia, relational arguments with
+    bilateral posterior parietal cortex, propositional arguments with left precentral
+    gyrus. The authors state that neither left rostrolateral prefrontal cortex nor medial
+    BA 8 (Monti's "core" regions) was consistently activated, and that the results fit
+    Goel's account better than Monti's. They concede that the data cannot give
+    "definitive evidence" for visuospatial or syntactic processing. [Marr:I]
+    [Evidence:review] [@prado2011brain]
+21. A later coordinate-based meta-analysis of 38 articles found left inferior parietal
+    lobule (BA 40), middle frontal (BA 6), medial frontal (BA 8), inferior frontal
+    (BA 45/46), caudate and insula; the authors read deduction as a succession of stages
+    beginning with decoding of linguistic information. [Marr:I] [Evidence:review]
+    [@wang2020deductive]
+22. Monti and Osherson's reply: the role of language in deduction "is confined to an
+    initial stage in which verbally presented information is encoded as non-verbal
+    representations", which are then manipulated by operations not based on the neural
+    mechanisms of NL. They argue that (i) Goel et al.'s baseline (a conclusion unrelated to
+    the premises) allows deduction before the conclusion appears and does not filter
+    reading, which explains BA 44 activation for both contentful and content-free
+    arguments; (ii) the LIFG site of @prado2010recomposing is deep frontal operculum,
+    linked to articulatory planning and subvocal rehearsal, not the lateral IFG of
+    syntactic tasks; (iii) left prefrontal patients with preserved language fail elementary
+    deduction, so linguistic resources are not sufficient. They concede an open
+    alternative: effortless inferences, or the *generation* of conclusions, may be
+    supported by language comprehension, while effortful *evaluation* is not.
+    [Marr:A/I] [Evidence:review] [@monti2012logic]
+23. Patients with left lateral and medial frontal lesions were impaired on elementary
+    deduction, right frontal patients were not; left lateral patients were impaired only
+    if they also had working-memory deficits; medial patients lost both deductive and
+    metadeductive (proof-difficulty) sensitivity. [Marr:A/I] [Evidence:lesion]
+    [@reverberi2009cortical]
+24. The core-region finding was replicated for categorical syllogisms with different
+    stimuli and auditory presentation [@rodriguezmoreno2009dynamics] (as reported by
+    @monti2012logic; abstract not checked). The core regions track deductive but not
+    non-deductive load [@coetzee2018core]; theta-burst inhibition of left BA 44 impaired
+    linguistic reasoning but not deduction [@coetzee2022dissociating]. In fMRI the language
+    network is not engaged during inductive or deductive logic and people with severe
+    aphasia perform logic tasks normally [@kean2026evidence] (all three verified in 06).
+    [Marr:I] [Evidence:neuroimaging] [Evidence:lesion]
+25. Group-averaged fMRI can blur functionally distinct neighbours: with individual
+    functional localisers, language-selective and domain-general (multiple-demand) regions
+    lie side by side within Broca's area [@fedorenko2012language]; group analysis "can
+    obscure functional specificity because of the anatomical variability across individual
+    brains" [@fedorenko2009neuroimaging]. Lesion-symptom mapping in 80 patients ties loss of
+    fluid intelligence to multiple-demand, not language, damage [@woolgar2018fluid]
+    (verified in 13). [Marr:I] [Evidence:neuroimaging] [Evidence:lesion]
+26. Reverse inference (inferring a process from activation of a region) is not
+    deductively valid; a quantitative analysis of a large activation database shows its
+    evidential value is limited by the selectivity of the region and should be used with
+    caution where selectivity is weak [@poldrack2006cognitive]. Imaging can test
+    psychological theories by "forward inference" if one assumes a systematic, ideally
+    one-to-one, function-structure mapping [@henson2005functional]; a review applies
+    forward inference to deductive and inductive reasoning imaging [@heit2015brain].
+    [Marr:I] [Evidence:theoretical]
+27. On dissociations: Van Orden, Pennington and Stone argue that inferring modules from
+    double dissociations presupposes modularity, and that modular theories fail to
+    converge on criteria for "pure" cases [@vanorden2001double]. Davies replies that
+    arguments from double dissociation to separate modules are inferences to the best,
+    not the only, explanation, whose force can be raised by lesion-location evidence
+    [@davies2010double], developing Shallice's methodology [@shallice1988neuropsychology].
+    [Marr:C] [Evidence:theoretical]
+
+**Inferences: the linking assumption.** The argument from findings 22 to 25 and note 06
+(findings 43 to 47) to "the LoT is not natural language" crosses from [Marr:I] to
+[Marr:A]. It needs these premises:
+
+- **L1 (locus).** If deduction used NL representations, it would engage the tissue that
+  computes them, and that tissue is the functionally localised language network.
+  Reasonable for lexical-syntactic form-meaning mapping, which is what the localiser
+  picks out (sentences > non-words). It is *not* established for an abstract
+  syntax shared by NL and thought (position a), which could be computed elsewhere.
+- **L2 (null).** Absence of differential activation means absence of use. Load designs
+  can subtract a constant linguistic contribution; Monti and Osherson answer that the
+  pattern replicated with a non-deductive baseline (finding 22). Lesion evidence
+  [@kean2026evidence; @varley2005agrammatic] supports L2 more strongly because it tests
+  necessity.
+- **L3 (selectivity).** Group-level LIFG activation in findings 15 to 21 can be assigned
+  to language only if the activated voxels are language-selective. Finding 25 shows that
+  this cannot be assumed; finding 26 shows that the inference is weak where selectivity is
+  low. This undercuts the pro-language reading of the meta-analyses more than it
+  undercuts the Monti or Kean results, which used individual localisers or lesion tests.
+- **L4 (format individuation).** Two computations in different networks have different
+  formats. This is the weakest premise. At [Marr:A], format is individuated by the
+  operations defined over it (constituents, connectives, embedding), not by location.
+  Separate networks could realise isomorphic formats, as cross-domain structural priming
+  suggests (KQ7).
+
+What the dissociations license, then, is a *necessity* claim: the inferential core of
+deduction, arithmetic and ToM in adults does not require the computations of the
+perisylvian language network. They do not license the stronger claims that the LoT lacks
+NL-like constituent structure, or that it was not built with the help of language.
+
+- Double dissociations (finding 27): the language-thought case rests on a *single*
+  dissociation (thought spared, language lost), replicated across patients, plus a
+  network-level dissociation in healthy people. For a necessity claim, a single
+  dissociation suffices if the language loss is real at the representational level. That
+  is why the residual-language objection (KQ3, finding 39) matters more than the
+  modularity objection.
+- Reconciliation of the imaging literatures: language regions are recruited by
+  verbal encoding, content-laden reasoning, conclusion generation and some argument
+  types; the core of valid-inference evaluation does not need them. This is an inference
+  from findings 15 to 25, not a result any study has shown directly.
+
+**Gaps.** Monti and Osherson (2012) do not discuss the Prado et al. (2011) meta-analysis
+(it appeared in the same year); I found no direct exchange between the two. No study
+has tested conclusion *generation* (the Reverberi paradigm) in people with severe aphasia,
+which would separate the two readings left open in finding 22.
+
+### KQ3. Online verbal interference beyond reorientation and number
+
+**Takeaway.** The one study reporting that verbal shadowing selectively impairs adults'
+non-verbal false-belief reasoning was not reproduced when interference tasks were matched
+for working-memory load, and a second paradigm found belief attribution intact under
+heavy verbal interference. With the aphasia evidence and the reorientation failures,
+the strong online version of (c) is not supported for adults. Selective online effects of
+verbal interference survive where a lexical code is used as a memory or selection aid
+(exact number, colour labels, single-dimension categorisation), and the lesion
+counter-evidence for complex reasoning has not gone away. Note 13's "robust" is defensible
+only with qualifications; its "most of the camp" has no source.
+
+28. Eighty-one adults performed a non-verbal false-belief task while shadowing recorded
+    speech or tapping a rhythm; verbal shadowing, but not tapping, significantly disrupted
+    false-belief reasoning. The authors conclude that language plays a key role in
+    "working theory of mind" in adults. [Marr:A] [Evidence:behavioural]
+    [@newton2007thinking]
+29. In two experiments (72 adults each), verbal shadowing again impaired false-belief
+    reasoning relative to no interference, but a non-verbal rhythm task matched for its
+    working-memory demands (in Experiment 2, on an independent spatial memory task)
+    impaired it equally, with no verbal-specific effect, "suggesting that language is not
+    specifically necessary for adult theory of mind". The authors add that this does not
+    show that linguistic resources never contribute to belief reasoning.
+    [corrected by verifier] [Marr:A] [Evidence:behavioural] [@dungan2012matched]
+30. In a fully non-verbal paradigm (silent cartoons in five conditions separating belief,
+    goal and physical-causation attribution), verbal shadowing in 58 adults lowered
+    overall performance but had no specific effect on belief attribution.
+    [Marr:A] [Evidence:behavioural] [@forgeotdarc2011belief]
+31. People with severe agrammatic or global aphasia integrated landmark and geometric cues
+    in the Hermer-Vazquez reorientation paradigm like healthy controls, even with a
+    concurrent verbal task meant to block residual lexical resources [@bek2010language].
+    In healthy adults, shadowing meaningful speech disrupted reorientation only when
+    instructions were unclear and extraneous visual information was present, and
+    shadowing prose and shadowing non-word syllables had similar effects
+    [@bek2013dual]. This adds to the room-size and instruction failures
+    [@ratliff2008language; @hupbach2007spatial] of the original result
+    [@hermervazquez1999sources]. [Marr:A] [Evidence:lesion] [Evidence:behavioural]
+32. Adults placed under verbal interference showed a pattern like aphasic patients:
+    impaired taxonomic categorisation along one perceptual dimension, preserved thematic
+    categorisation; visuospatial interference did not produce it
+    [@lupyan2009extracommunicative]. Twelve people with aphasia were selectively impaired
+    on low-dimensional categorisation ("things that are green"), in proportion to naming
+    impairment, not overall aphasia severity or lesion [@lupyan2013linking]. [Marr:A]
+    [Evidence:behavioural] [Evidence:lesion]
+33. Adults reporting little inner speech (n = 46) did worse than high-inner-speech adults
+    (n = 47) on verbal working memory and rhyme judgments, but not on task switching or on
+    categorical effects in perceptual judgments [@nedergaard2024everybody]. People with
+    aphasia were severely impaired on silent rhyme judgments even when overt naming and
+    auditory rhyme judgment were spared [@langlandhassan2015inner]. [Marr:A]
+    [Evidence:behavioural]
+34. In fMRI the language network responded during plausibility judgments on pictured
+    agent-patient events as well as sentences, but two people with global aphasia judged
+    pictured events close to controls: the network is "recruited but not necessary" for
+    non-verbal event semantics. [Marr:I] [Evidence:neuroimaging] [Evidence:lesion]
+    [@ivanova2021language]
+35. Lesion counter-evidence: in 107 left-hemisphere stroke patients, those with aphasia
+    were disproportionately impaired on the relational items of Raven's matrices, mapped
+    to left middle and superior temporal gyri and inferior parietal lobule
+    [@baldo2010relational]. An earlier study found that stroke patients' Wisconsin Card
+    Sorting Test and Raven's scores correlated with language comprehension and naming but
+    not with a visuospatial test, and that articulatory suppression impaired healthy
+    adults on the Wisconsin Card Sorting Test [@baldo2005problem] [corrected by verifier]
+    (both verified in 06). A later report adds a large aphasic group with a dissociation
+    between WAIS Picture Completion and Picture Arrangement, and replicates that patients
+    with the most profound core language deficits are especially impaired on the Wisconsin
+    Card Sorting Task; the authors suggest this may reflect a facilitative role of verbal
+    working memory and inner speech [@baldo2015impaired] [corrected by verifier].
+    [Marr:A/I] [Evidence:lesion] [Evidence:behavioural]
+36. Developmental reframing (verified in 05 and 06): task-relevant language (spatial or
+    non-spatial) enhances 4-year-olds' landmark use, read as language signalling
+    relevance rather than supplying a combinatorial format [@shusterman2011cognitive];
+    Nicaraguan signers with richer spatial language search better
+    [@pyers2010evidence]. [Marr:A] [Evidence:developmental]
+37. Jackendoff, within the symbolic camp, argues that on formal and empirical grounds the
+    overt form of language "cannot be the vehicle that the mind uses for reasoning", but
+    that inner speech gives attention a "handle" on relational and abstract aspects of
+    thought. [Marr:C/A] [Evidence:theoretical] [@jackendoff1996language]
+
+**Inferences: corrected status of position (c).**
+- *Strong (c)*, NL as the online medium of cross-domain combination in adults: not
+  supported. Where the combinatorial or inferential operation itself is tested, adults
+  succeed under verbal interference or with severe aphasia: belief attribution (finding
+  30; in finding 29 the verbal-interference cost is matched by non-verbal load
+  [corrected by verifier]), landmark-geometry conjunction (finding 31), event semantics
+  (finding 34), structured arithmetic (KQ1 finding 11), deduction (KQ2), visual
+  recursion (KQ7).
+- *Weak (c)*, lexical codes as optional online tools: supported and selective. Verbal
+  interference or aphasia affects tasks where a word serves as a memory code or a
+  selection cue: exact large numbers (KQ1 finding 12), colour category effects (KQ5),
+  single-dimension categorisation (finding 32), verbal working memory (finding 33). This
+  is Jackendoff's position (finding 37) and is compatible with (b).
+- The single positive ToM interference result (finding 28) replicated as an impairment,
+  but a non-verbal load matched for working-memory demands produced the same impairment
+  (finding 29). It should be listed as *not language-specific*, not as evidence for (c)
+  [corrected by verifier]. No later Newton-de Villiers-style study reversing
+  @dungan2012matched was located.
+- *Note 13's claim that the adult dissociation evidence is "robust"*: partly supported.
+  The aphasia and imaging dissociations for arithmetic, deduction, ToM and reorientation
+  come from several independent groups (Sheffield/UCL, Birmingham, UCLA, MIT) and from
+  lesion as well as imaging methods. But most lesion cases are small series or single
+  cases, all are adults with pre-morbid language, and there is lesion counter-evidence
+  for relational reasoning, problem solving and categorisation (findings 32, 35). A
+  defensible wording is "replicated across methods and laboratories for arithmetic,
+  deduction and belief attribution in adults with acquired aphasia, with counter-evidence
+  for relational reasoning and dimension-selective categorisation".
+- *Note 13's claim that the evidence "has moved most of the camp toward (b)"*: no source
+  supports it, and I found none. Fodor, Pinker and Gallistel held (b) before the
+  dissociation evidence [@fodor1975language; @pinker1994language;
+  @gallistel2011prelinguistic]; Dehaene's group places human-specific symbolic
+  competence in non-linguistic "languages of thought" [@dehaene2022symbols]; Chomsky
+  keeps (a) [@chomsky2017language; @watumull2024language]; Spelke's later book still
+  frames core knowledge as input to composition [@spelke2022babies; @spelke2024precis],
+  with the language-specific claims carried mainly by developmental studies
+  [@shusterman2011cognitive]. No survey of the camp exists. The claim should be deleted
+  or replaced by a list of named positions.
+
+**Gaps.** No preregistered, adequately powered replication of either Newton and
+de Villiers (2007) or Dungan and Saxe (2012) was found. No study combines verbal
+interference with *second-order* false belief in adults.
+
+### KQ4. Language deprivation: separating "built by language" from "run in language"
+
+**Takeaway.** Note 06's gap ("no study tests people deprived of a first language") can be
+partly answered. Deaf adults who never acquired a conventional language (homesigners),
+late first-language (L1) signers, and one adult with congenital hearing loss left
+unaddressed until hearing aids at 32, and so deprived of language until then
+[corrected by verifier], have been tested. They pass visual perspective taking,
+false-photograph tasks and most scalar implicatures, and build abstract grammatical categories in their own gesture systems; they
+fail false-belief tasks and exact large-number tasks unless they acquire a shared
+language or a count list. Exact number tracking can be acquired in adulthood, but false
+belief shows a sensitive period around age 10. This favours (c-dev) for specific
+concepts, joined to (b) for the capacities that emerge without input. No study has yet
+given late L1 learners the logic, algebra or second-order ToM tasks used with aphasic
+adults.
+
+38. Adult homesigners in Nicaragua performed like Cohort 1 signers of Nicaraguan Sign
+    Language and unschooled hearing Spanish speakers on Level 1 and 2 perspective taking
+    and the false-photograph task, but failed false-belief tasks "even when linguistic
+    demands were minimized"; comparison groups did better but did not all pass. "Language
+    and/or educational experiences" scaffold false-belief understanding, and lifelong
+    observation of others' behaviour does not substitute. [Marr:A]
+    [Evidence:behavioural] [@gagne2017visible]
+39. Three isolated deaf Nicaraguans aged 14 to 23, with no contact with any conventional
+    language, showed the grammatical category Subject in their home-sign gesture systems:
+    "abstract linguistic structure... can emerge in the gestural modality without
+    linguistic input". [Marr:A] [Evidence:behavioural] [@coppola2005grammatical]
+40. Twenty-two deaf Nicaraguans (7 to 39 years) who learned Nicaraguan Sign Language at
+    different ages: access to sign by age 10 strongly predicted false-belief and
+    mental-state narrative performance; those exposed after 10 still used mental-state
+    expressions. The authors propose age 10 as a crucial period for false belief.
+    [Marr:A] [Evidence:developmental] [@morgan2006nicaraguan]
+41. First-cohort Nicaraguan signers failed low-verbal false-belief tasks and improved over
+    two years as their mental-state vocabulary grew [@pyers2009language] (verified in 06).
+    Late-signing deaf children of hearing parents lag behind native signers on false
+    belief even with "thought picture" tasks that minimise verbal demands and with syntax,
+    spatial mental age and executive function controlled [@woolfe2002signposts]; 65 % of
+    signing deaf children aged 8 to 13 failed a simple false-belief test
+    [@peterson1995deafness]; language, not deafness per se, predicts ToM in deaf children
+    [@schick2007language] (verified in 06). [Marr:A] [Evidence:developmental]
+42. In fMRI of 33 signing children and 36 adults, deaf children whose first exposure to
+    American Sign Language was delayed by up to 7 years (n = 12) showed right
+    temporo-parietal junction (rTPJ) selectivity for ToM stories like that of younger
+    children with similar linguistic experience, not like age-matched native signers.
+    [Marr:I] [Evidence:neuroimaging] [@richardson2020reduced]
+43. A deaf adult whose language experience began in young adulthood showed, after 30
+    years of language use, limited perisylvian response to signed words and mainly
+    bilateral dorsal parietal and occipital responses [@mayberry2018neurolinguistic],
+    replicating two adolescents first exposed to language at about 14
+    [@ferjanramirez2014neural]. Learning a later language depends on the onset of language
+    experience in early life, whatever its modality [@mayberry2002linguistic]. [Marr:I]
+    [Evidence:neuroimaging] [Evidence:behavioural]
+44. Deaf adults with late first exposure to ASL computed scalar implicatures at high
+    rates overall, especially when implicatures did not rest on conventional lexical
+    scales; they computed fewer with conventional scales such as <all, some>. The authors
+    conclude that Gricean reasoning is not impaired by delayed L1 acquisition. [Marr:A]
+    [Evidence:behavioural] [@davidson2015adults]
+45. "Chelsea", a neurologically intact woman not exposed to language because of a hearing
+    loss present from birth and left unaddressed until she was fitted with hearing aids at
+    32, and who then acquired only limited language, performed well on several
+    visuospatial tasks but was disproportionately impaired on Raven's matrices and WAIS
+    Picture Arrangement [corrected by verifier]. [Marr:A] [Evidence:behavioural] (single
+    case of deprivation, reported with aphasia data) [@baldo2015impaired]
+46. Turkish deaf child homesigners did not use gesture to convey spatial relations and did
+    worse than matched hearing children on a non-linguistic spatial mapping task.
+    [Marr:A] [Evidence:developmental] [@gentner2013spatial]
+47. Number in deprivation: see KQ1 findings 13 and 14. Homesigners fail exact large
+    sets [@spaepen2011number]; a count list, even iconic, rescues exact tracking in
+    adulthood [@flaherty2011numerosity]. [Marr:A] [Evidence:behavioural]
+
+**Inferences.**
+- Aphasia tests *run in language* (adults who built their concepts with language, then
+  lost it); deprivation tests *built by language*. Together they give a crossed pattern
+  for false belief: aphasic adults keep first- and second-order false belief
+  [@varley2000evidence; @apperly2006intact], while adults who never had a shared language
+  fail it (findings 38, 40, 41). This is the strongest available evidence for (c-dev)
+  over both (c) and an unqualified (b) in this domain.
+- The construction is domain-specific in its timing. False belief shows a sensitive
+  period (finding 40), with neural correlates in rTPJ (finding 42); exact number does not
+  (finding 14). This suggests two kinds of construction: one that depends on conversation
+  about mental states during development, and one that needs only a learnable notation.
+- What emerges without input matters for (b): grammatical Subject (finding 39), number
+  gestures that mark cardinality (KQ1 finding 13), perspective taking and false
+  photographs (finding 38), Gricean implicature (finding 44). A structure-building
+  capacity is present without a conventional language; what is missing are particular
+  concepts that a shared symbol system delivers.
+- Confounds limit the inference. Homesigners and late signers also lack schooling,
+  conversational access to mental-state talk and peer interaction
+  [@peterson1995deafness; @woolfe2002signposts]; @gagne2017visible names "language
+  and/or educational experiences". Homesigners have a gesture system with linguistic
+  properties, so they are deprived of a *conventional* language, not of all symbolic
+  communication. Finding 45 is a single case.
+- Marr crossing: finding 42 shows reduced rTPJ selectivity [Marr:I]; the inference to
+  "delayed ToM representations" [Marr:A] rests on the assumption that rTPJ selectivity
+  indexes the maturity of belief representation, which the authors support with the
+  match to younger children.
+
+**Gaps.** No study has tested homesigners or late L1 signers on propositional deduction,
+algebra, bracketed arithmetic, or non-verbal second-order false belief, the tasks on which
+aphasic adults succeed. That is the decisive missing experiment for separating "built by
+language" from "run in language" across domains. The schooling confound has not been
+removed in any adult homesigner study I found.
+
+### KQ5. Linguistic relativity and the symbolic camp's Mentalese position
+
+**Takeaway.** The symbolic camp's anti-Whorfian position is that people think in a
+language-independent Mentalese [@pinker1994language; @fodor1975language]. In the
+best-studied domains (motion events, colour, time) the measurable effects of a particular
+language on non-linguistic performance are online and task-dependent: they appear under
+verbal encoding or speeded discrimination and vanish under verbal interference or when
+the task is not verbally coded. Several landmark Whorfian results failed to replicate.
+The spatial frame-of-reference case is the strongest claim of durable restructuring and
+remains contested; it does not separate the effect of language from that of culture.
+These results bear more on the existence of a language-independent conceptual base, (b),
+than on (c).
+
+48. Pinker argues that thought is conducted in a language-independent "mentalese", not
+    in English or any NL, and rejects strong linguistic determinism [@pinker1994language].
+    Fodor's learning argument holds that acquiring a NL requires a prior representational
+    system at least as expressive, so the LoT cannot be a NL [@fodor1975language] (both
+    verified in 01). [Marr:C] [Evidence:theoretical]
+49. Li and Gleitman reproduced, in English speakers, the different solutions to
+    rotation tasks reported for speakers of geocentric and egocentric languages, by
+    manipulating landmark cues; they conclude that language "may not be the key causal
+    factor" [@li2002turning]. Levinson, Kita, Haun and Rasch reply that Li and Gleitman
+    failed to distinguish the relevant frames of reference, misinterpreted their own
+    results, and that language induces distinct conceptual codings
+    [@levinson2002returning]. Target position: frames of reference vary across cultures in
+    language, cognition and gesture, and language can "restructure" spatial cognition
+    [@majid2004language]. [Marr:A] [Evidence:behavioural] [Evidence:review]
+50. With tasks that have a unique correct answer, Tseltal Mayan speakers, whose language
+    lacks projective left-right terms, easily solved egocentric (language-incongruent)
+    problems and did better on them than on geocentric ones. Cross-linguistic differences
+    in open-ended tasks are attributed to how participants interpret ambiguous
+    instructions. [Marr:A] [Evidence:behavioural] [@li2011spatial]
+51. Response from the Levinson group: all great ape genera and young children share an
+    inherited allocentric bias, while children's and adults' spatial strategies vary with
+    language and culture, which "mask the native tendencies" [@haun2006cognitive]. Dutch
+    and Namibian (Hai||om) children's non-linguistic spatial memory aligns with the
+    dominant linguistic frame; when told to use the non-habitual strategy they could not
+    switch easily, indicating a difference in competence, not only preference
+    [@haun2011plasticity]. [Marr:A] [Evidence:comparative] [Evidence:developmental]
+52. Greek and English speakers' eye movements to motion events diverged in line with
+    their verb lexicalisation only when they prepared verbal descriptions; during
+    free inspection for memory, attention was allocated alike, and differences arose only
+    after motion stopped. Effects of language arise "only when linguistic forms are
+    recruited to achieve the task". [Marr:A] [Evidence:behavioural]
+    [@papafragou2008language]
+53. English and Greek children and adults described motion differently but performed
+    identically on non-linguistic memory and categorisation [@papafragou2002shake].
+    English and Spanish speakers showed no language effect on recognition memory, and a
+    language-congruent effect on similarity judgments only after verbal encoding
+    [@gennari2002motion]. A dual-task follow-up tested event perception and memory in
+    both languages [@trueswell2010perceiving] (result not checked; see Gaps). [Marr:A]
+    [Evidence:behavioural]
+54. Russian speakers discriminated blues faster across the goluboy/siniy boundary; the
+    advantage was eliminated by a verbal but not a spatial dual task, and English speakers
+    showed none: the effect of language is "online" [@winawer2007russian]. A category
+    effect confined to the right visual field was also disrupted by verbal, not spatial,
+    load [@gilbert2006whorf]; a review concludes "Whorf was half right"
+    [@regier2009language]. [Marr:A] [Evidence:behavioural]
+55. Replication challenges: across ten versions of the lateralised experiments with 230
+    observers and controlled colours, category effects appeared equally in both visual
+    fields [@witzel2011lateralized]. Re-testing the Russian-blues paradigm with identical
+    tasks found a boundary speed advantage for goluboy/green but not for siniy/goluboy;
+    the siniy/goluboy boundary shifted with stimulus-frequency context
+    [@martinovic2020russian] (a corrigendum appeared in 2026). Six attempts failed to
+    replicate a Mandarin-English difference in temporal reasoning
+    [@january2007reevaluating; @boroditsky2001language]. [Marr:A] [Evidence:behavioural]
+56. Five-month-old infants in an English-speaking environment detected the tight-fit
+    versus loose-fit distinction that Korean marks and English does not, and categorised a
+    continuum of actions by it; the authors conclude that word learning links linguistic
+    forms to "universal, pre-existing representations". [Marr:A]
+    [Evidence:developmental] [@hespos2004conceptual]
+57. Reviews from the Gleitman group argue that cross-linguistic differences in
+    non-linguistic tasks mainly reflect online use of language as a resource in the task,
+    not restructured concepts [@gleitman2005language; @gleitman2012new] (texts not
+    checked; see Gaps). A 2025 review argues that recourse to language in non-verbal tasks
+    depends on goals, context-relevant knowledge and task demands
+    [@gennari2025situating]. [Marr:C/A] [Evidence:review]
+
+**Inferences.**
+- *Online or permanent?* Colour, motion and time effects are online (findings 52 to 55):
+  they depend on verbal encoding, vanish with verbal interference, or fail to replicate.
+  The infant result (finding 56) shows a pre-linguistic conceptual base from which
+  languages select. Only the spatial frame-of-reference data (finding 51) claim durable
+  differences in competence, and these are contested (findings 49, 50) and confounded
+  with culture, as @haun2006cognitive themselves say ("language and culture").
+- *Do they separate (b) from (c)?* Not directly. (c) concerns the *combination* of
+  core-system outputs, while relativity concerns language-*specific* categories. They
+  bear on (b): the online-only profile is what (b) plus optional verbal coding predicts
+  (finding 37). The frame-of-reference data, if the Levinson reading holds, would support
+  (c-dev) for spatial reasoning, in parallel with @pyers2010evidence and
+  @gentner2013spatial.
+- Marr: these are [Marr:A] claims about which representations a task uses; the
+  lateralisation claims (findings 54, 55) cross to [Marr:I] via visual-field
+  hemispheric projection, and the failure to replicate the lateralisation removes the
+  implementational support while leaving the online behavioural effect in place.
+
+**Gaps.** I could not access the abstracts or texts of @trueswell2010perceiving,
+@gleitman2005language or @gleitman2012new; their claims above are limited to existence
+and the authors' known general thesis. The page range of the 2005 chapter (cited in the
+literature as pp. 633 to 661) could not be confirmed in Crossref or OpenAlex. I found no
+published reply by Levinson's group specifically to @li2011spatial.
+
+### KQ6. Implementation of mentalising relative to language [Marr:I]
+
+**Takeaway.** Belief reasoning has a dedicated temporo-parietal network, and lesions
+there impair belief reasoning on tasks with reduced language and executive demands. With
+individual functional localisers, the ToM and language networks are distinct but
+synchronised; the ToM network tracks mental-state content whether it arrives by language
+or by silent film, and the language network shows no ToM response once linguistic
+confounds are removed. For the complement-syntax account, this means complement syntax
+cannot be the adult online format of belief representation, unless it is realised outside
+the language network. The developmental evidence that complements help to *build* false
+belief is mixed but not refuted.
+
+58. A region of temporo-parietal junction (TPJ-M) responded specifically when people read
+    about a character's mental states, not about physical details or non-social false
+    representations, and doubly dissociated from the extrastriate body area. [Marr:I]
+    [Evidence:neuroimaging] [@saxe2003people]
+59. Brain-damaged patients showed that left TPJ, as well as frontal cortex, is necessary
+    for reasoning about others' beliefs [@samson2004left]. In a case series of 12 patients
+    with a non-linguistic false-belief task with reduced executive demands, prefrontal
+    patients' errors were explained by executive problems, but errors of three TPJ
+    patients were not, suggesting a necessary role of TPJ in representing beliefs
+    [@apperly2004frontal]. [Marr:I] [Evidence:lesion]
+60. A review of imaging and lesion data describes ToM as supported by a distributed system
+    whose components (left-hemisphere language regions, frontal lobes, right
+    temporo-parietal cortex) are not solely dedicated to mental states, plus a core
+    domain-specific component centred on amygdala circuitry. [Marr:I] [Evidence:review]
+    [@siegal2002neural]
+61. The superior temporal sulcus contains subregions selective for particular kinds of
+    social input along a posterior-anterior axis, and some regions responsive to both
+    language and ToM. [Marr:I] [Evidence:neuroimaging] [@deen2015functional]
+62. With networks defined in each participant, language and ToM regions had higher
+    within-network than between-network correlations but were synchronised above
+    baseline at rest and during story comprehension [@paunov2019functionally]. In 43
+    participants watching or hearing naturalistic stimuli, the ToM network tracked
+    mental-state content whether conveyed linguistically or non-linguistically and
+    tracked an expository text only weakly; the language network tracked linguistic
+    stimuli, including text with no mental-state content [@paunov2022differential].
+    [Marr:I] [Evidence:neuroimaging]
+63. In 151 participants, every core language region responded more to false-belief than
+    to control vignettes, but these differences were largely due to linguistic confounds,
+    and there was no language-network effect in a non-verbal ToM task. Social responses
+    appeared in the network's right-hemisphere and angular "periphery", not selectively
+    for ToM. [Marr:I] [Evidence:neuroimaging] [@shain2023evidence]
+64. Complement-syntax account (verified in 06): complements ("she thinks [that p]")
+    provide a format for representing false belief [@devilliers2007interface] and mastery
+    of complements predicts later false belief [@devilliers2002complements]. Sixty
+    preschoolers who failed false-belief and sentential-complement pretests were randomly
+    assigned to false-belief, sentential-complement or relative-clause (control) training;
+    the complement-trained group improved on the complements and on a range of ToM tasks,
+    false-belief training improved ToM but not language, and the relative-clause group did
+    not improve on ToM [@hale2003influence] [corrected by verifier]. In 258
+    children from under-resourced communities followed over several months, complement
+    comprehension was the major proximal predictor of false belief by the third time
+    point, with vocabulary and inhibitory control paving the way
+    [@devilliers2025contributions]. [Marr:A] [Evidence:developmental]
+65. Challenges to the complement account: German-speaking children understood "want
+    that" complements well before "think that" and false belief, although German uses
+    the same that-complement for both [@perner2003want]; in English and Cantonese
+    4-year-olds, the complement-ToM correlation became insignificant once general language
+    comprehension was controlled [@cheung2004relative]. A meta-analysis of 104 studies
+    (N = 8,891) found a moderate-to-large language-false-belief relation, stronger from
+    earlier language to later false belief than the reverse, with general language
+    measures stronger than receptive vocabulary [@milligan2007language]. [Marr:A]
+    [Evidence:developmental] [Evidence:review]
+
+**Inferences.**
+- For adults, network non-overlap (findings 62, 63) [Marr:I] plus a single aphasic patient
+    (PH) with intact first- and second-order false belief despite impaired complement and
+    relative clauses [@apperly2006intact] [corrected by verifier] [Marr:A/I] make it
+    unlikely that adult belief attribution is computed by parsing complement structures in
+    the language network. The linking
+    premise is L1 of KQ2: complement-clause parsing is a syntactic operation that the
+    language network performs, so it would be visible there if used online.
+- The complement account need not claim online use. De Villiers's interface proposal
+  [@devilliers2007interface] is that complements supply the *format* (a proposition
+  embedded under an attitude, with its own truth value). The ToM network could realise
+  an embedding format isomorphic to complementation without the language network (L4 of
+  KQ2). The imaging data cannot rule this out; they rule out online borrowing of
+  linguistic machinery.
+- Developmentally, findings 40 to 42 and 64 favour language as a constructor, and
+  @richardson2020reduced locates the effect at [Marr:I] in rTPJ maturation. Findings 65
+  favour general language and conversational access over complement syntax specifically.
+  The developmental question is therefore not settled, but whatever language contributes,
+  it contributes by building a ToM-specific system that later runs without the language
+  network.
+- Cross-ref 19 for recursive (higher-order) mentalising.
+
+**Gaps.** No imaging study has compared ToM-network responses to first- versus
+second-order belief with language-network responses in the same individuals. Whether
+the left TPJ patients in @samson2004left had aphasia, and how severe, was not checked.
+
+### KQ7. Recursion outside language
+
+**Takeaway.** Independent of the Dehaene laboratory, four lines of evidence bear on a
+domain-general recursive code. Dual-task data show that representing visual recursion
+needs neither verbal nor motor resources. Lesion data show that posterior temporal
+cortex, a hub for syntax, is needed to acquire recursive embedding in vision, and visual
+and linguistic two-level embedding accuracies correlate. Cross-domain structural priming
+shows that bracketing in arithmetic, music and action descriptions primes relative-clause
+attachment and the reverse. Agrammatic patients solve bracketed arithmetic. These results
+favour a hierarchical structure-building code *shared* across domains and not owned by
+language. They do not support an online dependence on verbal resources.
+
+66. Adults acquired and used visual recursive representations equally well alone, with
+    sequential finger tapping, and with low- and high-load verbal interference; the
+    authors conclude that recursion "is available independently of language processing
+    abilities". [Marr:A] [Evidence:behavioural] [@martins2015representing]
+67. In fMRI of 40 adults, both hierarchical tasks on fractal images activated the dorsal
+    visual stream (occipito-parietal cortex, intraparietal sulcus, dorsolateral
+    prefrontal cortex); the task requiring generation of new hierarchical levels
+    additionally activated posterior cingulate, retrosplenial and medial, ventral and
+    anterior temporal regions. [Marr:I] [Evidence:neuroimaging] [@martins2014fractal]
+68. In 44 patients with chronic left-hemisphere lesions, posterior temporal (posterior
+    middle temporal gyrus) lesions slowed information accumulation (drift rate) in a
+    visual recursion task, read as impaired extraction of recursive rules; an effect on
+    decision boundary did not survive conservative correction. Visual and linguistic
+    recursive embedding accuracies correlated for sentences with two nested levels. The
+    authors read posterior temporal cortex as needed to acquire representations for
+    parsing recursive embedding in vision, and inferior frontal involvement as general
+    cognitive control. [Marr:I] [Evidence:lesion] [@martins2019recursive]
+69. Solving equations with or without brackets, such as 80 - (9 + 1) x 5 versus
+    80 - 9 + 1 x 5, primed high versus low relative-clause attachment in sentence
+    completion, but only when the equations were solved correctly
+    [@scheepers2011structural]. Priming ran in both directions between left- or
+    right-branching equations and adjective-noun-noun compounds
+    [@scheepers2014bidirectional]; it replicated in Russian with two- and three-site
+    attachment [@scheepers2019hierarchical] and in French with visual-world eye tracking,
+    appearing early in mathematically skilled participants [@pozniak2018cross]. [Marr:A]
+    [Evidence:behavioural]
+70. Structure in musical sequences primed relative-clause attachment, whereas matched
+    non-hierarchical colour sequences did not; primes from relative clauses, music,
+    mathematics and structured action descriptions primed within and across all four
+    domains. The authors conclude there is a domain-general structural processing
+    mechanism. [Marr:A] [Evidence:behavioural] [@vandecavey2016domain]
+71. Fitch and Martins review data that lateral premotor cortex including Broca's area
+    supports hierarchical processing in language, music and some action sequences, and
+    revive Lashley's proposal of a stack-like working-memory buffer for a "syntax of
+    action". [Marr:A/I] [Evidence:review] [@fitch2014hierarchical]
+72. Recursive and structure-dependent arithmetic survives severe agrammatism
+    [@varley2005agrammatic], and algebraic transformations survive severe aphasia
+    [@klessinger2007algebra]; advanced mathematics engages a network distinct from the
+    language network [@amalric2019distinct] (all verified in 06). [Marr:A/I]
+    [Evidence:lesion] [Evidence:neuroimaging]
+
+**Inferences.**
+- *Shared or independent?* At [Marr:A], priming (findings 69, 70) indicates shared
+  abstract structural representations, or shared procedures that build them, across
+  language, arithmetic, music and action. At [Marr:I], the picture is mixed: posterior
+  temporal cortex is needed for visual recursion (finding 68), which overlaps
+  language-syntax territory, while advanced mathematics avoids the language-selective
+  network (finding 72). Visual recursion does not need verbal *resources* such as inner
+  speech (finding 66). The parsimonious reading is a domain-general hierarchical code
+  that language uses but does not own.
+- *Relation to positions (a) and (b).* If the shared code is the structure-building
+  operation that Chomsky calls Merge, then (a) and (b) converge on a language-independent
+  recursive LoT, as note 13 suggested. If language-specific syntax is a separate
+  specialisation, then (b) holds and recursion is shared only at an abstract level. The
+  present evidence does not decide between these.
+- *Cautions.* Most priming studies manipulate one structural dimension (high versus low
+  attachment, left versus right branching), not depth of embedding; priming depends on
+  mathematical skill (findings 69). Martins 2019 is a single lesion study. Marr crossing
+  in finding 68: lesion locus [Marr:I] to "rule extraction from recursive structures"
+  [Marr:A] depends on reading drift rate as rule-extraction efficiency, which is the
+  authors' interpretation.
+- The independent results reduce note 06's reliance on the Dehaene laboratory; they come
+  from Vienna/Leipzig (Martins, Fitch), Glasgow (Scheepers), Ghent (Van de Cavey,
+  Hartsuiker), Paris (Pozniak, Hemforth) and Sheffield (Varley).
+
+**Gaps.** I found no failed replication of cross-domain structural priming, but also no
+preregistered large-sample replication from an independent laboratory; most replications
+include Scheepers as an author. No study has tested visual recursion in people with
+severe agrammatic aphasia whose lesions spare posterior temporal cortex, or in
+late-L1 signers.
+
+## Landmark papers and paradigms
+
+| Key | Paradigm | Population / species | Manipulation | Result | What it shows about symbols | Marr | Status |
+|-----|----------|----------------------|--------------|--------|-----------------------------|------|--------|
+| dehaene1999sources | Bilingual arithmetic training; ERP and fMRI | Russian-English bilingual adults | Exact vs approximate sums; test language | Exact facts language-specific, approximate transfer; left-lateralised vs bilateral parietal | Exact number facts stored in a verbal format; approximate quantity language-independent | A/I | replicated for exact specificity (spelke2001language; venkatraman2006effect; grabner2012language); language independence of approximation contested (venkatraman2006effect; salillas2014core) |
+| spelke2001language | Bilingual training, three experiments | Russian-English bilingual students | Exact vs approximate numbers vs non-numerical facts | Exact retrieval better in training language; approximate and non-numerical facts equal | Language specificity is specific to exact number | A | replicated (dehaene1999sources; venkatraman2006effect) |
+| lemer2003approximate | Acalculia case comparison | Left parietal patient; semantic dementia patient | Subtraction, multiplication, approximation, subitising | Double dissociation verbal vs quantity deficit | Two number codes: verbal and quantity | A/I | replicated (dehaene1997cerebral) |
+| cappelletti2001spared | Semantic dementia case | Patient IH | Numerical vs other semantic knowledge | Numbers spared, other categories lost | Number semantics separable from word semantics | A/I | contested (replicated zamarian2006knowing; not invariant: julien2008arithmetic) |
+| flaherty2011numerosity | Matching and counting tasks | 30 deaf and 10 hearing Nicaraguan adults | Counting ability within a numerate culture | Count list required; iconic list suffices; learnable in adulthood | Exact number is built by a notation, without a critical period | A | single study |
+| goel2000dissociation | fMRI syllogisms | Healthy adults | Content vs content-free | Left temporal vs parietal systems | Material-dependent recruitment of language regions | I | contested (baseline critique: monti2012logic) |
+| reverberi2007neural | fMRI, conclusion generation | Healthy adults | Conditional and disjunctive premises | Left BA 44/6 and BA 40 | Language-region involvement in elementary deduction | I | contested (monti2012logic); extended (reverberi2010conditional) |
+| prado2011brain | Meta-analysis (MKDA) | 28 studies, 382 participants | Argument type | Left frontoparietal + BG; left IFG for categorical | Left IFG in the deductive network at group level | I | contested (monti2012logic; group-level selectivity: fedorenko2012language) |
+| monti2012logic | Review and reply | — | Baselines, IFG subregions, lesions | Language confined to encoding | Inferential core is non-linguistic | A/I | contested (prado2011brain; reverberi2007neural) |
+| newton2007thinking | Dual-task false belief | 81 adults | Verbal shadowing vs tapping | Verbal shadowing disrupted false belief | Language as online ToM medium | A | contested: verbal impairment replicated but matched non-verbal load impaired equally (dungan2012matched); no belief-specific effect (forgeotdarc2011belief) [corrected by verifier] |
+| dungan2012matched | Dual-task false belief | 72 adults per experiment | Verbal vs non-verbal interference matched for working-memory load | Both impaired false belief equally relative to no interference [corrected by verifier] | Adult ToM not specifically dependent on language | A | replicated conceptually (forgeotdarc2011belief) |
+| bek2010language | Reorientation with concurrent verbal task | Severe agrammatic and global aphasia | Language loss plus verbal interference | Normal landmark-geometry integration | Spatial conjunction not run in language | A/I | replicated conceptually (ratliff2008language; bek2013dual) |
+| gagne2017visible | ToM battery | Adult homesigners and two comparison groups | No conventional language | Pass perspective taking and false photograph; fail false belief | False belief built by language and/or schooling | A | single study (convergent: pyers2009language; morgan2006nicaraguan) |
+| coppola2005grammatical | Elicited home sign | 3 deaf Nicaraguans aged 14-23 | No linguistic input | Grammatical Subject present | Abstract structure without input | A | single study |
+| richardson2020reduced | fMRI ToM | Deaf children with delayed ASL; native signers; adults | Age of ASL exposure | rTPJ selectivity like younger children | Language experience shapes the ToM network | I | single study |
+| mayberry2018neurolinguistic | aMEG, signed words | Deaf adult with language from young adulthood | Onset of L1 | Limited perisylvian, dorsal parietal-occipital response | Language network organisation needs early input | I | replicated (ferjanramirez2014neural; case studies) |
+| li2002turning / levinson2002returning | Rotation tasks | English speakers; Tseltal and Dutch comparisons | Landmark cues; frame-of-reference coding | Frame choice manipulable in English speakers vs language-induced codings | Whether language restructures spatial concepts | A | contested |
+| li2011spatial | Unique-solution spatial tasks | Tseltal Mayan adults | Language-congruent vs incongruent frames | Egocentric problems solved easily | No language-imposed limit on available frames | A | contested (haun2011plasticity) |
+| papafragou2008language | Eye tracking, motion events | Greek and English adults | Verbal description vs memorisation | Language effects only when preparing speech | Relativity effects are online and task-bound | A | replicated conceptually (gennari2002motion; papafragou2002shake) |
+| winawer2007russian | Speeded colour discrimination with dual task | Russian and English speakers | Verbal vs spatial interference | Category advantage abolished by verbal load | Online lexical effect on perception | A | contested (martinovic2020russian) |
+| gilbert2006whorf | Lateralised colour search | English speakers | Visual field; verbal vs spatial load | Category effect in RVF only | Lateralised online lexical effect | A/I | failed replication (witzel2011lateralized) |
+| hespos2004conceptual | Habituation | 5-month-old English-learning infants | Tight vs loose fit | Distinction detected | Conceptual base precedes language | A | single study |
+| saxe2003people | fMRI | Adults | Mental-state vs physical vs false-representation stories | TPJ-M specific to mental-state content | Dedicated substrate for belief content | I | replicated (deen2015functional; shain2023evidence) |
+| samson2004left | Lesion, false belief | Brain-damaged patients | Left TPJ damage | Belief reasoning impaired | TPJ necessary for belief representation | I | replicated (apperly2004frontal; same group) |
+| shain2023evidence | fMRI, individual localisers | 151 adults | Verbal and non-verbal ToM | No language-network ToM effect after linguistic confounds | ToM not computed in language network | I | replicated (paunov2022differential) |
+| martins2015representing | Visual recursion dual task | Adults | Verbal (two loads) and motor interference | No effect | Recursion not run in verbal resources | A | single study |
+| martins2019recursive | Lesion-behaviour, drift-diffusion analysis | 44 left-hemisphere patients | Recursion vs iteration in vision | Posterior temporal lesions slow drift rate | Shared posterior temporal resource for recursive embedding | I | single study |
+| scheepers2011structural | Cross-domain structural priming | English-speaking adults | Bracketed equations | RC attachment primed | Shared hierarchical representations across arithmetic and language | A | replicated (scheepers2014bidirectional; scheepers2019hierarchical; pozniak2018cross) |
+| vandecavey2016domain | Cross-domain structural priming | Dutch-speaking adults | Music, math, action, language primes; colour control | Priming within and across domains; none from colour | Domain-general structuring | A | single study (convergent with scheepers2011structural) |
+
+## Challenges and responses
+
+1. **Lesion evidence that language supports complex reasoning.** Aphasia predicts
+   impairment on Raven's relational items, problem solving and the Wisconsin Card Sorting
+   Task, and a language-deprived adult was impaired on Raven's and Picture Arrangement
+   [@baldo2005problem; @baldo2010relational; @baldo2015impaired]. *Response:* fluid
+   intelligence loss tracks multiple-demand, not language, damage [@woolgar2018fluid];
+   severe aphasics succeed on deduction, algebra and ToM [@kean2026evidence;
+   @klessinger2007algebra; @apperly2006intact]. The Baldo data are compatible with a
+   role for inner speech in maintaining task goals [@jackendoff1996language] rather than
+   with thought formatted in NL. The disagreement is not resolved: lesion overlap between
+   left temporal language cortex and relational reasoning is real.
+2. **Verbal interference impairs categorisation.** Verbal interference and aphasia
+   selectively impair single-dimension categorisation
+   [@lupyan2009extracommunicative; @lupyan2013linking]. *Response:* the effect concerns
+   selecting a dimension, a control function that labels can cue; it does not show that
+   categories are represented in NL. Low-inner-speech adults show no deficit in
+   categorical perceptual effects [@nedergaard2024everybody].
+3. **Approximate quantity is not fully language-free.** Language-switching effects
+   appear in LIFG for approximation [@venkatraman2006effect], and early quantity ERPs
+   depend on the language of first mathematics instruction [@salillas2014core].
+   *Response (symbolic camp):* none located specifically. The data are consistent with
+   verbal traces attached to Arabic-digit comparison, not with approximate magnitudes
+   being represented in NL.
+4. **Semantic dementia does not always spare arithmetic** [@julien2008arithmetic].
+   *Response:* the patterns of loss (sign identification, multiplication strategies,
+   place-value procedures) reverse the order of acquisition and track semantic severity;
+   the dissociation in @cappelletti2001spared and @zamarian2006knowing remains as
+   existence proofs, but universality claims should be dropped.
+5. **Imaging evidence places language regions in deduction**
+   [@goel2000dissociation; @reverberi2007neural; @prado2011brain; @wang2020deductive].
+   *Response:* @monti2012logic (baselines, deep frontal operculum, lesion insufficiency);
+   individual-localiser and lesion data [@fedorenko2012language; @kean2026evidence;
+   @coetzee2022dissociating]. Open point: conclusion generation and effortless inference
+   may engage language comprehension (conceded by @monti2012logic).
+6. **Double dissociations need not show separate systems.** @vanorden2001double argue
+   that the inference presupposes modularity; a non-modular network can produce a
+   double dissociation after damage [@plaut1995double] (a connectionist simulation,
+   engaged here only as the target). *Response:* the inference is to the best
+   explanation, strengthened by lesion location and converging methods
+   [@davies2010double; @shallice1988neuropsychology]. For D7 the relevant claim is
+   non-necessity, which a well-documented single dissociation supports without any
+   modularity premise.
+7. **Reverse inference from IFG activation** [@poldrack2006cognitive]: applies to both
+   sides. Pro-language readings of group-level IFG activation are weakened by low
+   selectivity at group level [@fedorenko2009neuroimaging]; anti-language readings of
+   non-activation rest on null results, which lesion tests convert into necessity tests.
+8. **Whorfian effects on colour and spatial cognition** [@winawer2007russian;
+   @gilbert2006whorf; @majid2004language; @haun2011plasticity]. *Response:* colour effects
+   are online and partly unreplicated [@witzel2011lateralized; @martinovic2020russian];
+   spatial effects are manipulable by task and cues [@li2002turning; @li2011spatial];
+   infants have the conceptual distinctions before the language marks them
+   [@hespos2004conceptual]. The Levinson group's rejoinders
+   [@levinson2002returning; @haun2011plasticity] keep the spatial case open.
+9. **Language builds ToM** [@gagne2017visible; @morgan2006nicaraguan;
+   @richardson2020reduced; @hale2003influence]. This is a challenge to an unqualified (b),
+   not to (b) as a claim about adult processing. *Response within the camp:* Pinker and
+   Fodor's (b) concerns the vehicle of thought, which can be compatible with language as
+   a developmental input that triggers or shapes concepts; whether this is triggering or
+   construction (the Fodor-Carey dispute; cross-ref 13, 21) is not settled by these data.
+
+## Internal debates
+
+**Positions and citations.**
+
+- (a) I-language as instrument of thought: @chomsky2017language; @watumull2024language.
+- (b) LoT prior to and independent of NL: @fodor1975language; @pinker1994language;
+  @gallistel2011prelinguistic; @quiltydunn2023best; with neuroimaging and aphasia support
+  from @monti2012logic, @kean2026evidence, @fedorenko2016language,
+  @fedorenko2024language (the last two outside the camp's frame).
+- (c) NL as online combinatorial medium: @hermervazquez1999sources;
+  @carruthers2002cognitive; @spelke2003makes; @newton2007thinking.
+- (c-dev) NL builds new representations: @spelke2022babies; @shusterman2011cognitive;
+  @pyers2010evidence; @pyers2009language; @devilliers2007interface;
+  @devilliers2025contributions; @flaherty2011numerosity (for a notation, not NL).
+- Language as attentional handle, not vehicle: @jackendoff1996language (within the camp);
+  online-strategy view of relativity effects: @gleitman2012new; @papafragou2008language.
+
+**Reconciled, evidence-weighted status for D7.**
+
+| Position | Adult processing ("run in") | Development ("built by") | Weight of evidence | Status |
+|----------|-----------------------------|--------------------------|--------------------|--------|
+| (b) LoT independent of NL | Strong: aphasia and network non-overlap for arithmetic, deduction, ToM, event semantics, recursion (KQ1, 2, 3, 6, 7) | Partial: infant precursors, homesigner grammar and number gestures emerge without input (KQ4, 5); but some concepts are not reached without a symbol system | High for necessity in adults; moderate for priority | Supported for adult processing; incomplete as a developmental account |
+| (c) NL as online combinatorial medium | Weak: shadowing effects on reorientation and false belief fail under matched or varied conditions; lesion patients combine without language (KQ3) | Not applicable | Low; selective lexical-code effects only | Not supported in strong form; weak form (optional lexical codes for encoding and selection) supported |
+| (c-dev) Built by language | Not applicable | Strong for false belief (deprivation, cohort, training, meta-analysis), with sensitive period and rTPJ correlates; strong for exact number but the constructor is any learnable count list, without a critical period; moderate for spatial conjunction | Moderate to high; confounded with schooling and conversational access | Supported for specific concepts; the constructor is often a public symbol system rather than NL grammar |
+| (a) I-language as instrument of thought | Undecided: depends on whether I-language is identified with the language network | Undecided | Cross-domain structural priming and posterior temporal recursion evidence suggest a shared structure-building code (KQ7) | Not refuted; converges with (b) if the shared code is Merge |
+
+Net verdict: the evidence supports a two-part view. Mature human thought is not run in
+NL: its inferential operations in arithmetic, deduction, belief attribution, spatial
+conjunction and visual recursion survive loss or blocking of language. But some human
+concepts (explicit false belief, exact large cardinalities, possibly flexible spatial
+conjunctions) are built with the help of a shared symbol system, and for false belief
+the help must arrive in childhood. The symbolic-camp version that best fits is (b) for
+the vehicle of thought plus (c-dev) for the acquisition of particular concepts, with
+lexical codes as optional online tools. Note 13's status line should be revised
+accordingly (KQ3 inferences).
+
+**Marr-level summary of the crossings.**
+
+- Network non-overlap [Marr:I] to "not NL format" [Marr:A]: valid only for "does not use
+  the computations of the language network" (premises L1 to L3); invalid for "lacks
+  NL-like constituent structure" (premise L4 fails).
+- Lesion dissociation [Marr:I] to necessity [Marr:A]: valid if language loss is shown at
+  the representational level, including inner speech
+  [@langlandhassan2015inner; @bek2010language].
+- Verbal-interference effects [Marr:A] to "medium of thought" [Marr:A]: valid only if
+  interference tasks are matched for non-linguistic load [@dungan2012matched;
+  @bek2013dual].
+- rTPJ selectivity [Marr:I] to ToM representational maturity [Marr:A]
+  [@richardson2020reduced]: rests on the assumption that selectivity indexes maturity.
+- Structural priming [Marr:A] to shared code; posterior temporal lesion [Marr:I] to shared
+  substrate: the two levels point the same way for recursion but not for advanced
+  mathematics, which avoids the language network [@amalric2019distinct].
+
+## Open questions
+
+- Do adults who acquired a first language late (after age 10) or never (homesigners)
+  solve propositional deduction, bracketed arithmetic, algebraic transformations and
+  non-verbal second-order false-belief tasks at the levels of aphasic adults? A matched
+  test battery would separate "built by language" from "run in language" domain by
+  domain.
+- Does severe aphasia impair the *generation* of deductive conclusions (Reverberi
+  paradigm) while sparing their *evaluation* (Monti paradigm)? This would settle the
+  alternative left open by @monti2012logic.
+- In individual-localiser fMRI, are the left IFG voxels active in categorical-syllogism
+  and conclusion-generation tasks language-selective or multiple-demand? A re-analysis of
+  @prado2011brain-type paradigms with individual functional regions would decide L3.
+- Does a preregistered, adequately powered replication with load-matched interference
+  tasks find any selective effect of verbal shadowing on adult false belief, first- or
+  second-order?
+- Do people with severe agrammatic aphasia whose posterior temporal cortex is spared
+  succeed on visual recursion, and do those with posterior temporal lesions fail on
+  bracketed arithmetic? This would test whether the shared recursive resource of
+  @martins2019recursive is the one used in arithmetic.
+- Does cross-domain structural priming manipulate depth of embedding, not only attachment
+  side, and does it replicate in a laboratory independent of the original group?
+- Can late-L1 adult learners acquire explicit false belief with intensive mental-state
+  language training after age 10, as late learners acquire exact number with a count
+  list [@flaherty2011numerosity]? A positive result would undercut the sensitive-period
+  reading of @morgan2006nicaraguan.
+- Do Tseltal and Hai||om speakers' frame-of-reference preferences persist in
+  unique-solution tasks with matched instructions and no cultural cue differences, as in
+  @li2011spatial, when tested by the Levinson group's procedures?
+
+## Sources
+
+New sources (verification status `unverified` until the verifier runs; bibliographic
+records were checked against Crossref, PubMed or OpenAlex while writing):
+
+- [@dehaene1999sources] Dehaene, S., Spelke, E., Pinel, P., Stanescu, R., & Tsivkin, S. (1999). Sources of mathematical thinking: Behavioral and brain-imaging evidence. *Science*, 284(5416), 970–974. https://doi.org/10.1126/science.284.5416.970 — verified (Crossref; PubMed 10320379; abstract checked)
+- [@spelke2001language] Spelke, E. S., & Tsivkin, S. (2001). Language and number: A bilingual training study. *Cognition*, 78(1), 45–88. https://doi.org/10.1016/S0010-0277(00)00108-6 — unverified
+- [@lemer2003approximate] Lemer, C., Dehaene, S., Spelke, E., & Cohen, L. (2003). Approximate quantities and exact number words: Dissociable systems. *Neuropsychologia*, 41(14), 1942–1958. https://doi.org/10.1016/S0028-3932(03)00123-4 — verified (Crossref; PubMed 14572527; abstract checked; parietal patient's approximation deficit is reported as severe slowness, text adjusted)
+- [@cappelletti2001spared] Cappelletti, M., Butterworth, B., & Kopelman, M. (2001). Spared numerical abilities in a case of semantic dementia. *Neuropsychologia*, 39(11), 1224–1239. https://doi.org/10.1016/S0028-3932(01)00035-5 — verified (Crossref; PubMed 11527560; abstract checked)
+- [@gelman2005number] Gelman, R., & Butterworth, B. (2005). Number and language: How are they related? *Trends in Cognitive Sciences*, 9(1), 6–10. https://doi.org/10.1016/j.tics.2004.11.004 — verified (Crossref; PubMed 15639434; abstract checked)
+- [@venkatraman2006effect] Venkatraman, V., Siong, S. C., Chee, M. W. L., & Ansari, D. (2006). Effect of language switching on arithmetic: A bilingual fMRI study. *Journal of Cognitive Neuroscience*, 18(1), 64–74. https://doi.org/10.1162/089892906775250030 — unverified
+- [@dehaene1997cerebral] Dehaene, S., & Cohen, L. (1997). Cerebral pathways for calculation: Double dissociation between rote verbal and quantitative knowledge of arithmetic. *Cortex*, 33(2), 219–250. https://doi.org/10.1016/S0010-9452(08)70002-9 — verified (Crossref; PubMed 9220256; abstract checked)
+- [@julien2008arithmetic] Julien, C. L., Thompson, J. C., Neary, D., & Snowden, J. S. (2008). Arithmetic knowledge in semantic dementia: Is it invariably preserved? *Neuropsychologia*, 46(11), 2732–2744. https://doi.org/10.1016/j.neuropsychologia.2008.05.010 — verified (Crossref; PubMed 18586284; abstract checked)
+- [@zamarian2006knowing] Zamarian, L., Karner, E., Benke, T., Donnemiller, E., & Delazer, M. (2006). Knowing 7 × 8, but not the meaning of 'elephant': Evidence for the dissociation between numerical and non-numerical semantic knowledge. *Neuropsychologia*, 44(10), 1708–1723. https://doi.org/10.1016/j.neuropsychologia.2006.03.032 — unverified
+- [@brannon2005independence] Brannon, E. M. (2005). The independence of language and mathematical reasoning. *Proceedings of the National Academy of Sciences*, 102(9), 3177–3178. https://doi.org/10.1073/pnas.0500328102 — verified (commentary; Crossref; PubMed 15728346; PMC full text checked)
+- [@grabner2012language] Grabner, R. H., Saalbach, H., & Eckstein, D. (2012). Language-switching costs in bilingual mathematics learning. *Mind, Brain, and Education*, 6(3), 147–155. https://doi.org/10.1111/j.1751-228X.2012.01150.x — verified (Crossref; abstract checked; online August 2012)
+- [@salillas2014core] Salillas, E., & Carreiras, M. (2014). Core number representations are shaped by language. *Cortex*, 52, 1–11. https://doi.org/10.1016/j.cortex.2013.12.009 — unverified
+- [@flaherty2011numerosity] Flaherty, M., & Senghas, A. (2011). Numerosity and number signs in deaf Nicaraguan adults. *Cognition*, 121(3), 427–436. https://doi.org/10.1016/j.cognition.2011.07.007 — verified (Crossref; PubMed 21899832; abstract checked)
+- [@spaepen2013generating] Spaepen, E., Coppola, M., Flaherty, M., Spelke, E., & Goldin-Meadow, S. (2013). Generating a lexicon without a language model: Do words for number count? *Journal of Memory and Language*, 69(4), 496–505. https://doi.org/10.1016/j.jml.2013.05.004 — unverified
+- [@coppola2013communicating] Coppola, M., Spaepen, E., & Goldin-Meadow, S. (2013). Communicating about quantity without a language model: Number devices in homesign grammar. *Cognitive Psychology*, 67(1–2), 1–25. https://doi.org/10.1016/j.cogpsych.2013.05.003 — verified (Crossref; PubMed 23872365; abstract checked)
+- [@goel2000dissociation] Goel, V., Buchel, C., Frith, C., & Dolan, R. J. (2000). Dissociation of mechanisms underlying syllogistic reasoning. *NeuroImage*, 12(5), 504–514. https://doi.org/10.1006/nimg.2000.0636 — verified (Crossref; PubMed 11034858; abstract checked)
+- [@goel2003explaining] Goel, V., & Dolan, R. J. (2003). Explaining modulation of reasoning by belief. *Cognition*, 87(1), B11–B22. https://doi.org/10.1016/S0010-0277(02)00185-3 — verified (Crossref; PubMed 12499108; abstract checked)
+- [@goel2007anatomy] Goel, V. (2007). Anatomy of deductive reasoning. *Trends in Cognitive Sciences*, 11(10), 435–441. https://doi.org/10.1016/j.tics.2007.09.003 — verified (Crossref; PubMed 17913567; abstract checked)
+- [@goel2007hemispheric] Goel, V., Tierney, M., Sheesley, L., Bartolo, A., Vartanian, O., & Grafman, J. (2007). Hemispheric specialization in human prefrontal cortex for resolving certain and uncertain inferences. *Cerebral Cortex*, 17(10), 2245–2250. https://doi.org/10.1093/cercor/bhl132 — verified (Crossref; PubMed 17158186; OpenAlex abstract checked; online December 2006, print October 2007; 18 PFC lesion patients)
+- [@reverberi2007neural] Reverberi, C., Cherubini, P., Rapisarda, A., Rigamonti, E., Caltagirone, C., Frackowiak, R. S. J., Macaluso, E., & Paulesu, E. (2007). Neural basis of generation of conclusions in elementary deduction. *NeuroImage*, 38(4), 752–762. https://doi.org/10.1016/j.neuroimage.2007.07.060 — unverified
+- [@reverberi2009cortical] Reverberi, C., Shallice, T., D'Agostini, S., Skrap, M., & Bonatti, L. L. (2009). Cortical bases of elementary deductive reasoning: Inference, memory, and metadeduction. *Neuropsychologia*, 47(4), 1107–1116. https://doi.org/10.1016/j.neuropsychologia.2009.01.004 — unverified
+- [@reverberi2010conditional] Reverberi, C., Cherubini, P., Frackowiak, R. S. J., Caltagirone, C., Paulesu, E., & Macaluso, E. (2010). Conditional and syllogistic deductive tasks dissociate functionally during premise integration. *Human Brain Mapping*, 31(9), 1430–1445. https://doi.org/10.1002/hbm.20947 — unverified (abstract not checked)
+- [@prado2010recomposing] Prado, J., Van der Henst, J.-B., & Noveck, I. A. (2010). Recomposing a fragmented literature: How conditional and relational arguments engage different neural systems for deductive reasoning. *NeuroImage*, 51(3), 1213–1221. https://doi.org/10.1016/j.neuroimage.2010.03.026 — unverified
+- [@prado2011brain] Prado, J., Chadha, A., & Booth, J. R. (2011). The brain network for deductive reasoning: A quantitative meta-analysis of 28 neuroimaging studies. *Journal of Cognitive Neuroscience*, 23(11), 3483–3497. https://doi.org/10.1162/jocn_a_00063 — unverified
+- [@wang2020deductive] Wang, L., Zhang, M., Zou, F., Wu, X., & Wang, Y. (2020). Deductive-reasoning brain networks: A coordinate-based meta-analysis of the neural signatures in deductive reasoning. *Brain and Behavior*, 10(12), e01853. https://doi.org/10.1002/brb3.1853 — unverified
+- [@monti2012logic] Monti, M. M., & Osherson, D. N. (2012). Logic, language and the brain. *Brain Research*, 1428, 33–42. https://doi.org/10.1016/j.brainres.2011.05.061 — unverified (author manuscript read)
+- [@rodriguezmoreno2009dynamics] Rodriguez-Moreno, D., & Hirsch, J. (2009). The dynamics of deductive reasoning: An fMRI investigation. *Neuropsychologia*, 47(4), 949–961. https://doi.org/10.1016/j.neuropsychologia.2008.08.030 — unverified (abstract not checked)
+- [@vanorden2001double] Van Orden, G. C., Pennington, B. F., & Stone, G. O. (2001). What do double dissociations prove? *Cognitive Science*, 25(1), 111–172. https://doi.org/10.1207/s15516709cog2501_5 — unverified
+- [@shallice1988neuropsychology] Shallice, T. (1988). *From Neuropsychology to Mental Structure*. Cambridge University Press. https://doi.org/10.1017/CBO9780511526817 — unverified
+- [@davies2010double] Davies, M. (2010). Double dissociation: Understanding its role in cognitive neuropsychology. *Mind & Language*, 25(5), 500–540. https://doi.org/10.1111/j.1468-0017.2010.01399.x — verified (Crossref; OpenAlex; abstract checked)
+- [@plaut1995double] Plaut, D. C. (1995). Double dissociation without modularity: Evidence from connectionist neuropsychology. *Journal of Clinical and Experimental Neuropsychology*, 17(2), 291–321. https://doi.org/10.1080/01688639508405124 — unverified
+- [@poldrack2006cognitive] Poldrack, R. A. (2006). Can cognitive processes be inferred from neuroimaging data? *Trends in Cognitive Sciences*, 10(2), 59–63. https://doi.org/10.1016/j.tics.2005.12.004 — unverified
+- [@henson2005functional] Henson, R. (2005). What can functional neuroimaging tell the experimental psychologist? *Quarterly Journal of Experimental Psychology Section A*, 58(2), 193–233. https://doi.org/10.1080/02724980443000502 — verified (Crossref; PubMed 15903115; abstract checked)
+- [@heit2015brain] Heit, E. (2015). Brain imaging, forward inference, and theories of reasoning. *Frontiers in Human Neuroscience*, 8, 1056. https://doi.org/10.3389/fnhum.2014.01056 — verified (Crossref; PubMed 25620926; OpenAlex abstract checked; published January 2015 in volume 8)
+- [@fedorenko2009neuroimaging] Fedorenko, E., & Kanwisher, N. (2009). Neuroimaging of language: Why hasn't a clearer picture emerged? *Language and Linguistics Compass*, 3(4), 839–865. https://doi.org/10.1111/j.1749-818X.2009.00143.x — verified (Crossref; OpenAlex abstract checked; quotation matches abstract)
+- [@newton2007thinking] Newton, A. M., & de Villiers, J. G. (2007). Thinking while talking: Adults fail nonverbal false-belief reasoning. *Psychological Science*, 18(7), 574–579. https://doi.org/10.1111/j.1467-9280.2007.01942.x — unverified
+- [@dungan2012matched] Dungan, J., & Saxe, R. (2012). Matched false-belief performance during verbal and nonverbal interference. *Cognitive Science*, 36(6), 1148–1156. https://doi.org/10.1111/j.1551-6709.2012.01248.x — verified (Crossref; PubMed 22486780; full text checked; claim corrected: both interference types impaired false belief equally)
+- [@forgeotdarc2011belief] Forgeot d'Arc, B., & Ramus, F. (2011). Belief attribution despite verbal interference. *Quarterly Journal of Experimental Psychology*, 64(5), 975–990. https://doi.org/10.1080/17470218.2010.524413 — verified (Crossref; PubMed 21161856; abstract checked)
+- [@bek2010language] Bek, J., Blades, M., Siegal, M., & Varley, R. (2010). Language and spatial reorientation: Evidence from severe aphasia. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 36(3), 646–658. https://doi.org/10.1037/a0018281 — verified (Crossref; PubMed 20438263; abstract checked)
+- [@bek2013dual] Bek, J., Blades, M., Siegal, M., & Varley, R. (2013). Dual-task interference in spatial reorientation: Linguistic and nonlinguistic factors. *Spatial Cognition & Computation*, 13(1), 26–49. https://doi.org/10.1080/13875868.2011.590622 — verified (Crossref; OpenAlex; abstract checked)
+- [@perner2003want] Perner, J., Sprung, M., Zauner, P., & Haider, H. (2003). Want that is understood well before say that, think that, and false belief: A test of de Villiers's linguistic determinism on German-speaking children. *Child Development*, 74(1), 179–188. https://doi.org/10.1111/1467-8624.t01-1-00529 — unverified
+- [@cheung2004relative] Cheung, H., Chen, H.-C., Creed, N., Ng, L., Wang, S. P., & Mo, L. (2004). Relative roles of general and complementation language in theory-of-mind development: Evidence from Cantonese and English. *Child Development*, 75(4), 1155–1170. https://doi.org/10.1111/j.1467-8624.2004.00731.x — corrected (second author is Hsuan-Chih Chen, family name Chen; Crossref and PubMed deposit the name inverted as 'Hsuan-Chih, Chen'; OpenAlex resolves it to Hsuan-Chih Chen; PubMed 15260870; abstract checked)
+- [@milligan2007language] Milligan, K., Astington, J. W., & Dack, L. A. (2007). Language and theory of mind: Meta-analysis of the relation between language ability and false-belief understanding. *Child Development*, 78(2), 622–646. https://doi.org/10.1111/j.1467-8624.2007.01018.x — unverified
+- [@hale2003influence] Hale, C. M., & Tager-Flusberg, H. (2003). The influence of language on theory of mind: A training study. *Developmental Science*, 6(3), 346–359. https://doi.org/10.1111/1467-7687.00289 — verified (Crossref; PubMed 16467908; abstract checked; claim corrected: the 60 children were split across three training conditions)
+- [@devilliers2025contributions] de Villiers, J. G., & de Villiers, P. (2025). The contributions of language and inhibitory control to false belief reasoning over time. *Frontiers in Psychology*, 15, 1455941. https://doi.org/10.3389/fpsyg.2024.1455941 — verified (Crossref; PubMed 39830840; abstract checked; issued January 2025 in volume 15)
+- [@gagne2017visible] Gagne, D. L., & Coppola, M. (2017). Visible social interactions do not support the development of false belief understanding in the absence of linguistic input: Evidence from deaf adult homesigners. *Frontiers in Psychology*, 8, 837. https://doi.org/10.3389/fpsyg.2017.00837 — verified (Crossref; PubMed 28626432; abstract and PMC5454053 full text checked; 4 homesigners)
+- [@coppola2005grammatical] Coppola, M., & Newport, E. L. (2005). Grammatical Subjects in home sign: Abstract linguistic structure in adult primary gesture systems without linguistic input. *Proceedings of the National Academy of Sciences*, 102(52), 19249–19253. https://doi.org/10.1073/pnas.0509306102 — verified (Crossref; PubMed 16357199; abstract checked)
+- [@richardson2020reduced] Richardson, H., Koster-Hale, J., Caselli, N., Magid, R., Benedict, R., Olson, H., Pyers, J., & Saxe, R. (2020). Reduced neural selectivity for mental states in deaf children with delayed exposure to sign language. *Nature Communications*, 11, 3246. https://doi.org/10.1038/s41467-020-17004-y — unverified
+- [@morgan2006nicaraguan] Morgan, G., & Kegl, J. (2006). Nicaraguan Sign Language and theory of mind: The issue of critical periods and abilities. *Journal of Child Psychology and Psychiatry*, 47(8), 811–819. https://doi.org/10.1111/j.1469-7610.2006.01621.x — unverified
+- [@mayberry2018neurolinguistic] Mayberry, R. I., Davenport, T., Roth, A., & Halgren, E. (2018). Neurolinguistic processing when the brain matures without language. *Cortex*, 99, 390–403. https://doi.org/10.1016/j.cortex.2017.12.011 — unverified (brief seed gave other page numbers; Crossref and PubMed give 390–403)
+- [@mayberry2002linguistic] Mayberry, R. I., Lock, E., & Kazmi, H. (2002). Linguistic ability and early language exposure. *Nature*, 417(6884), 38. https://doi.org/10.1038/417038a — unverified
+- [@ferjanramirez2014neural] Ferjan Ramirez, N., Leonard, M. K., Torres, C., Hatrak, M., Halgren, E., & Mayberry, R. I. (2014). Neural language processing in adolescent first-language learners. *Cerebral Cortex*, 24(10), 2772–2783. https://doi.org/10.1093/cercor/bht137 — verified (Crossref; PubMed 23696277; abstract checked; online May 2013)
+- [@davidson2015adults] Davidson, K., & Mayberry, R. I. (2015). Do adults show an effect of delayed first language acquisition when calculating scalar implicatures? *Language Acquisition*, 22(4), 329–354. https://doi.org/10.1080/10489223.2014.962140 — verified (Crossref; PubMed 26997850; online 2014; abstract checked)
+- [@baldo2015impaired] Baldo, J. V., Paulraj, S. R., Curran, B. C., & Dronkers, N. F. (2015). Impaired reasoning and problem-solving in individuals with language impairment due to aphasia or language delay. *Frontiers in Psychology*, 6, 1523. https://doi.org/10.3389/fpsyg.2015.01523 — verified (Crossref; PubMed 26578991; abstract checked; Chelsea description corrected in text)
+- [@gentner2013spatial] Gentner, D., Özyürek, A., Gürcanli, Ö., & Goldin-Meadow, S. (2013). Spatial language facilitates spatial cognition: Evidence from children who lack language input. *Cognition*, 127(3), 318–330. https://doi.org/10.1016/j.cognition.2013.01.003 — verified (Crossref; PubMed 23542409; abstract checked)
+- [@peterson1995deafness] Peterson, C. C., & Siegal, M. (1995). Deafness, conversation and theory of mind. *Journal of Child Psychology and Psychiatry*, 36(3), 459–474. https://doi.org/10.1111/j.1469-7610.1995.tb01303.x — unverified
+- [@woolfe2002signposts] Woolfe, T., Want, S. C., & Siegal, M. (2002). Signposts to development: Theory of mind in deaf children. *Child Development*, 73(3), 768–778. https://doi.org/10.1111/1467-8624.00437 — unverified
+- [@li2002turning] Li, P., & Gleitman, L. (2002). Turning the tables: Language and spatial reasoning. *Cognition*, 83(3), 265–294. https://doi.org/10.1016/S0010-0277(02)00009-4 — verified (Crossref; PubMed 11934404; abstract checked; quotation matches abstract)
+- [@levinson2002returning] Levinson, S. C., Kita, S., Haun, D. B. M., & Rasch, B. H. (2002). Returning the tables: Language affects spatial reasoning. *Cognition*, 84(2), 155–188. https://doi.org/10.1016/S0010-0277(02)00045-8 — verified (Crossref; PubMed 12175571; abstract checked)
+- [@li2011spatial] Li, P., Abarbanell, L., Gleitman, L., & Papafragou, A. (2011). Spatial reasoning in Tenejapan Mayans. *Cognition*, 120(1), 33–53. https://doi.org/10.1016/j.cognition.2011.02.012 — verified (Crossref; PubMed 21481854; abstract checked)
+- [@majid2004language] Majid, A., Bowerman, M., Kita, S., Haun, D. B. M., & Levinson, S. C. (2004). Can language restructure cognition? The case for space. *Trends in Cognitive Sciences*, 8(3), 108–114. https://doi.org/10.1016/j.tics.2004.01.003 — unverified
+- [@papafragou2008language] Papafragou, A., Hulbert, J., & Trueswell, J. (2008). Does language guide event perception? Evidence from eye movements. *Cognition*, 108(1), 155–184. https://doi.org/10.1016/j.cognition.2008.02.007 — unverified
+- [@papafragou2002shake] Papafragou, A., Massey, C., & Gleitman, L. (2002). Shake, rattle, 'n' roll: The representation of motion in language and cognition. *Cognition*, 84(2), 189–219. https://doi.org/10.1016/S0010-0277(02)00046-X — unverified
+- [@gennari2002motion] Gennari, S. P., Sloman, S. A., Malt, B. C., & Fitch, W. T. (2002). Motion events in language and cognition. *Cognition*, 83(1), 49–79. https://doi.org/10.1016/S0010-0277(01)00166-4 — verified (Crossref; PubMed 11814486 lists all four authors; abstract checked)
+- [@trueswell2010perceiving] Trueswell, J. C., & Papafragou, A. (2010). Perceiving and remembering events cross-linguistically: Evidence from dual-task paradigms. *Journal of Memory and Language*, 63(1), 64–82. https://doi.org/10.1016/j.jml.2010.02.006 — unverified (abstract not accessed)
+- [@winawer2007russian] Winawer, J., Witthoft, N., Frank, M. C., Wu, L., Wade, A. R., & Boroditsky, L. (2007). Russian blues reveal effects of language on color discrimination. *Proceedings of the National Academy of Sciences*, 104(19), 7780–7785. https://doi.org/10.1073/pnas.0701644104 — unverified
+- [@gilbert2006whorf] Gilbert, A. L., Regier, T., Kay, P., & Ivry, R. B. (2006). Whorf hypothesis is supported in the right visual field but not the left. *Proceedings of the National Academy of Sciences*, 103(2), 489–494. https://doi.org/10.1073/pnas.0509868103 — verified (Crossref; PubMed 16387848; abstract checked; online December 2005)
+- [@regier2009language] Regier, T., & Kay, P. (2009). Language, thought, and color: Whorf was half right. *Trends in Cognitive Sciences*, 13(10), 439–446. https://doi.org/10.1016/j.tics.2009.07.001 — unverified
+- [@witzel2011lateralized] Witzel, C., & Gegenfurtner, K. R. (2011). Is there a lateralized category effect for color? *Journal of Vision*, 11(12), 16. https://doi.org/10.1167/11.12.16 — unverified
+- [@martinovic2020russian] Martinovic, J., Paramei, G. V., & MacInnes, W. J. (2020). Russian blues reveal the limits of language influencing colour discrimination. *Cognition*, 201, 104281. https://doi.org/10.1016/j.cognition.2020.104281 — unverified (corrigendum: *Cognition* 275, 106566, 2026)
+- [@boroditsky2001language] Boroditsky, L. (2001). Does language shape thought? Mandarin and English speakers' conceptions of time. *Cognitive Psychology*, 43(1), 1–22. https://doi.org/10.1006/cogp.2001.0748 — verified (Crossref; PubMed 11487292; abstract checked; cited only as the target of January & Kako)
+- [@january2007reevaluating] January, D., & Kako, E. (2007). Re-evaluating evidence for linguistic relativity: Reply to Boroditsky (2001). *Cognition*, 104(2), 417–426. https://doi.org/10.1016/j.cognition.2006.07.008 — verified (Crossref; PubMed 16914131; abstract checked; online August 2006)
+- [@haun2006cognitive] Haun, D. B. M., Rapold, C. J., Call, J., Janzen, G., & Levinson, S. C. (2006). Cognitive cladistics and cultural override in Hominid spatial cognition. *Proceedings of the National Academy of Sciences*, 103(46), 17568–17573. https://doi.org/10.1073/pnas.0607999103 — verified (Crossref; PubMed 17079489; abstract and PMC1859970 full text checked; young children were German 4-year-olds)
+- [@haun2011plasticity] Haun, D. B. M., Rapold, C. J., Janzen, G., & Levinson, S. C. (2011). Plasticity of human spatial cognition: Spatial language and cognition covary across cultures. *Cognition*, 119(1), 70–80. https://doi.org/10.1016/j.cognition.2010.12.009 — verified (Crossref; PubMed 21238953; abstract checked)
+- [@hespos2004conceptual] Hespos, S. J., & Spelke, E. S. (2004). Conceptual precursors to language. *Nature*, 430(6998), 453–456. https://doi.org/10.1038/nature02634 — verified (Crossref; PubMed 15269769; abstract checked)
+- [@gleitman2005language] Gleitman, L., & Papafragou, A. (2005). Language and thought. In K. J. Holyoak & R. G. Morrison (Eds.), *The Cambridge Handbook of Thinking and Reasoning* (pp. 633–661). Cambridge University Press. — verified (Library of Congress CIP table of contents, ch. 26; OpenLibrary edition record; page range not confirmed in an authoritative record; content not checked)
+- [@gleitman2012new] Gleitman, L. R., & Papafragou, A. (2012). New perspectives on language and thought. In K. J. Holyoak & R. G. Morrison (Eds.), *The Oxford Handbook of Thinking and Reasoning* (pp. 543–568). Oxford University Press. https://doi.org/10.1093/oxfordhb/9780199734689.013.0028 — verified (Crossref; OpenAlex abstract checked)
+- [@gennari2025situating] Gennari, S. P. (2025). Situating language in higher-order cognition. *Language and Cognition*, 17, e62. https://doi.org/10.1017/langcog.2025.10021 — verified (Crossref; OpenAlex abstract checked)
+- [@lupyan2009extracommunicative] Lupyan, G. (2009). Extracommunicative functions of language: Verbal interference causes selective categorization impairments. *Psychonomic Bulletin & Review*, 16(4), 711–718. https://doi.org/10.3758/PBR.16.4.711 — verified (Crossref; PubMed 19648457; abstract checked; erratum in 16(5), 986)
+- [@lupyan2013linking] Lupyan, G., & Mirman, D. (2013). Linking language and categorization: Evidence from aphasia. *Cortex*, 49(5), 1187–1194. https://doi.org/10.1016/j.cortex.2012.06.006 — verified (Crossref; PubMed 22846462; abstract checked; online June 2012)
+- [@nedergaard2024everybody] Nedergaard, J. S. K., & Lupyan, G. (2024). Not everybody has an inner voice: Behavioral consequences of anendophasia. *Psychological Science*, 35(7), 780–797. https://doi.org/10.1177/09567976241243004 — unverified
+- [@langlandhassan2015inner] Langland-Hassan, P., Faries, F. R., Richardson, M. J., & Dietz, A. (2015). Inner speech deficits in people with aphasia. *Frontiers in Psychology*, 6, 528. https://doi.org/10.3389/fpsyg.2015.00528 — verified (Crossref; PubMed 25999876; abstract checked)
+- [@ivanova2021language] Ivanova, A. A., Mineroff, Z., Zimmerer, V., Kanwisher, N., Varley, R., & Fedorenko, E. (2021). The language network is recruited but not required for nonverbal event semantics. *Neurobiology of Language*, 2(2), 176–201. https://doi.org/10.1162/nol_a_00030 — verified (Crossref; abstract checked)
+- [@jackendoff1996language] Jackendoff, R. (1996). How language helps us think. *Pragmatics & Cognition*, 4(1), 1–34. https://doi.org/10.1075/pc.4.1.03jac — verified (Crossref; abstract checked; quotation matches abstract)
+- [@saxe2003people] Saxe, R., & Kanwisher, N. (2003). People thinking about thinking people: The role of the temporo-parietal junction in "theory of mind". *NeuroImage*, 19(4), 1835–1842. https://doi.org/10.1016/S1053-8119(03)00230-1 — unverified
+- [@samson2004left] Samson, D., Apperly, I. A., Chiavarino, C., & Humphreys, G. W. (2004). Left temporoparietal junction is necessary for representing someone else's belief. *Nature Neuroscience*, 7(5), 499–500. https://doi.org/10.1038/nn1223 — unverified
+- [@apperly2004frontal] Apperly, I. A., Samson, D., Chiavarino, C., & Humphreys, G. W. (2004). Frontal and temporo-parietal lobe contributions to theory of mind: Neuropsychological evidence from a false-belief task with reduced language and executive demands. *Journal of Cognitive Neuroscience*, 16(10), 1773–1784. https://doi.org/10.1162/0898929042947928 — verified (Crossref; PubMed 15701227; abstract checked)
+- [@deen2015functional] Deen, B., Koldewyn, K., Kanwisher, N., & Saxe, R. (2015). Functional organization of social perception and cognition in the superior temporal sulcus. *Cerebral Cortex*, 25(11), 4596–4609. https://doi.org/10.1093/cercor/bhv111 — verified (Crossref; PubMed 26048954; abstract checked)
+- [@paunov2019functionally] Paunov, A. M., Blank, I. A., & Fedorenko, E. (2019). Functionally distinct language and Theory of Mind networks are synchronized at rest and during language comprehension. *Journal of Neurophysiology*, 121(4), 1244–1265. https://doi.org/10.1152/jn.00619.2018 — unverified
+- [@paunov2022differential] Paunov, A. M., Blank, I. A., Jouravlev, O., Mineroff, Z., Gallée, J., & Fedorenko, E. (2022). Differential tracking of linguistic vs. mental state content in naturalistic stimuli by language and Theory of Mind (ToM) brain networks. *Neurobiology of Language*, 3(3), 413–440. https://doi.org/10.1162/nol_a_00071 — unverified
+- [@shain2023evidence] Shain, C., Paunov, A., Chen, X., Lipkin, B., & Fedorenko, E. (2023). No evidence of theory of mind reasoning in the human language network. *Cerebral Cortex*, 33(10), 6299–6319. https://doi.org/10.1093/cercor/bhac505 — unverified
+- [@siegal2002neural] Siegal, M., & Varley, R. (2002). Neural systems involved in 'theory of mind'. *Nature Reviews Neuroscience*, 3(6), 463–471. https://doi.org/10.1038/nrn844 — unverified
+- [@martins2014fractal] Martins, M. J., Fischmeister, F. P., Puig-Waldmüller, E., Oh, J., Geißler, A., Robinson, S., Fitch, W. T., & Beisteiner, R. (2014). Fractal image perception provides novel insights into hierarchical cognition. *NeuroImage*, 96, 300–308. https://doi.org/10.1016/j.neuroimage.2014.03.064 — unverified (brief's author list corrected)
+- [@martins2015representing] Martins, M. J. D., Muršič, Z., Oh, J., & Fitch, W. T. (2015). Representing visual recursion does not require verbal or motor resources. *Cognitive Psychology*, 77, 20–41. https://doi.org/10.1016/j.cogpsych.2015.01.004 — unverified
+- [@martins2019recursive] Martins, M. J. D., Krause, C., Neville, D. A., Pino, D., Villringer, A., & Obrig, H. (2019). Recursive hierarchical embedding in vision is impaired by posterior middle temporal gyrus lesions. *Brain*, 142(10), 3217–3229. https://doi.org/10.1093/brain/awz242 — unverified (brief's author list corrected)
+- [@scheepers2011structural] Scheepers, C., Sturt, P., Martin, C. J., Myachykov, A., Teevan, K., & Viskupova, I. (2011). Structural priming across cognitive domains: From simple arithmetic to relative-clause attachment. *Psychological Science*, 22(10), 1319–1326. https://doi.org/10.1177/0956797611416997 — unverified
+- [@scheepers2014bidirectional] Scheepers, C., & Sturt, P. (2014). Bidirectional syntactic priming across cognitive domains: From arithmetic to language and back. *Quarterly Journal of Experimental Psychology*, 67(8), 1643–1654. https://doi.org/10.1080/17470218.2013.873815 — unverified
+- [@scheepers2019hierarchical] Scheepers, C., Galkina, A., Shtyrov, Y., & Myachykov, A. (2019). Hierarchical structure priming from mathematics to two- and three-site relative clause attachment. *Cognition*, 189, 155–166. https://doi.org/10.1016/j.cognition.2019.03.021 — unverified (abstract not accessed; Russian replication reported in secondary summaries)
+- [@pozniak2018cross] Pozniak, C., Hemforth, B., & Scheepers, C. (2018). Cross-domain priming from mathematics to relative-clause attachment: A visual-world study in French. *Frontiers in Psychology*, 9, 2056. https://doi.org/10.3389/fpsyg.2018.02056 — unverified (corrigendum 10.3389/fpsyg.2018.02560)
+- [@vandecavey2016domain] Van de Cavey, J., & Hartsuiker, R. J. (2016). Is there a domain-general cognitive structuring system? Evidence from structural priming across music, math, action descriptions, and language. *Cognition*, 146, 172–184. https://doi.org/10.1016/j.cognition.2015.09.013 — unverified
+- [@fitch2014hierarchical] Fitch, W. T., & Martins, M. D. (2014). Hierarchical processing in music, language, and action: Lashley revisited. *Annals of the New York Academy of Sciences*, 1316(1), 87–104. https://doi.org/10.1111/nyas.12406 — verified (Crossref; PubMed 24697242; abstract checked)
+- [@spelke2024precis] Spelke, E. S. (2024). Précis of *What Babies Know*. *Behavioral and Brain Sciences*, 47, e120. https://doi.org/10.1017/S0140525X23002443 — unverified (online May 2023)
+
+Sources already verified elsewhere in the corpus (cited here for reconciliation; not
+re-verified):
+
+- [@fodor1975language] Fodor, J. A. (1975). *The Language of Thought*. Thomas Y. Crowell. — verified (OpenLibrary edition record, New York: Crowell, 1975, LCCN 75004843)
+- [@pinker1994language] Pinker, S. (1994). *The Language Instinct*. William Morrow. — verified (note 01)
+- [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — verified (Crossref; OpenAlex abstract checked)
+- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261. https://doi.org/10.1017/S0140525X22002849 — verified (note 01)
+- [@carruthers2002cognitive] Carruthers, P. (2002). The cognitive functions of language. *Behavioral and Brain Sciences*, 25(6), 657–674. https://doi.org/10.1017/S0140525X02000122 — verified (note 06; re-checked here: Crossref, PubMed 14598623, abstract)
+- [@spelke2003makes] Spelke, E. S. (2003). What makes us smart? Core knowledge and natural language. In D. Gentner & S. Goldin-Meadow (Eds.), *Language in Mind* (pp. 277–312). MIT Press. https://doi.org/10.7551/mitpress/4117.003.0017 — verified (note 06)
+- [@spelke2022babies] Spelke, E. S. (2022). *What Babies Know: Core Knowledge and Composition, Volume 1*. Oxford University Press. https://doi.org/10.1093/oso/9780190618247.001.0001 — verified (note 06)
+- [@hermervazquez1999sources] Hermer-Vazquez, L., Spelke, E. S., & Katsnelson, A. S. (1999). Sources of flexibility in human cognition: Dual-task studies of space and language. *Cognitive Psychology*, 39(1), 3–36. https://doi.org/10.1006/cogp.1998.0713 — verified (note 06; re-checked here: Crossref, PubMed 10433786, abstract)
+- [@ratliff2008language] Ratliff, K. R., & Newcombe, N. S. (2008). Is language necessary for human spatial reorientation? Reconsidering evidence from dual task paradigms. *Cognitive Psychology*, 56(2), 142–163. https://doi.org/10.1016/j.cogpsych.2007.06.002 — verified (note 06)
+- [@hupbach2007spatial] Hupbach, A., Hardt, O., Nadel, L., & Bohbot, V. D. (2007). Spatial reorientation: Effects of verbal and spatial shadowing. *Spatial Cognition & Computation*, 7(2), 213–226. https://doi.org/10.1080/13875860701418206 — verified (note 06; re-checked here: Crossref, OpenAlex abstract)
+- [@shusterman2011cognitive] Shusterman, A., Lee, S. A., & Spelke, E. S. (2011). Cognitive effects of language on human navigation. *Cognition*, 120(2), 186–201. https://doi.org/10.1016/j.cognition.2011.04.004 — verified (notes 05, 06)
+- [@pyers2010evidence] Pyers, J. E., Shusterman, A., Senghas, A., Spelke, E. S., & Emmorey, K. (2010). Evidence from an emerging sign language reveals that language supports spatial cognition. *Proceedings of the National Academy of Sciences*, 107(27), 12116–12120. https://doi.org/10.1073/pnas.0914044107 — verified (note 06)
+- [@pyers2009language] Pyers, J. E., & Senghas, A. (2009). Language promotes false-belief understanding: Evidence from learners of a new sign language. *Psychological Science*, 20(7), 805–812. https://doi.org/10.1111/j.1467-9280.2009.02377.x — verified (note 06)
+- [@baldo2005problem] Baldo, J. V., Dronkers, N. F., Wilkins, D., Ludy, C., Raskin, P., & Kim, J. (2005). Is problem solving dependent on language? *Brain and Language*, 92(3), 240–250. https://doi.org/10.1016/j.bandl.2004.06.103 — verified (note 06; re-checked here: Crossref, PubMed 15721957, abstract; attribution in finding 35 corrected)
+- [@baldo2010relational] Baldo, J. V., Bunge, S. A., Wilson, S. M., & Dronkers, N. F. (2010). Is relational reasoning dependent on language? A voxel-based lesion symptom mapping study. *Brain and Language*, 113(2), 59–64. https://doi.org/10.1016/j.bandl.2010.01.004 — verified (note 06; re-checked here: Crossref, PubMed 20206985, abstract)
+- [@varley2005agrammatic] Varley, R. A., Klessinger, N. J. C., Romanowski, C. A. J., & Siegal, M. (2005). Agrammatic but numerate. *Proceedings of the National Academy of Sciences*, 102(9), 3519–3524. https://doi.org/10.1073/pnas.0407470102 — verified (notes 06, 13)
+- [@varley2000evidence] Varley, R., & Siegal, M. (2000). Evidence for cognition without grammar from causal reasoning and 'theory of mind' in an agrammatic aphasic patient. *Current Biology*, 10(12), 723–726. https://doi.org/10.1016/S0960-9822(00)00538-8 — verified (note 06)
+- [@apperly2006intact] Apperly, I. A., Samson, D., Carroll, N., Hussain, S., & Humphreys, G. (2006). Intact first- and second-order false belief reasoning in a patient with severely impaired grammar. *Social Neuroscience*, 1(3–4), 334–348. https://doi.org/10.1080/17470910601038693 — verified (note 06; re-checked here: Crossref, PubMed 18633798, abstract; single-patient wording corrected in KQ6)
+- [@klessinger2007algebra] Klessinger, N., Szczerbinski, M., & Varley, R. (2007). Algebra in a man with severe aphasia. *Neuropsychologia*, 45(8), 1642–1648. https://doi.org/10.1016/j.neuropsychologia.2007.01.005 — verified (note 06; re-checked here: Crossref, PubMed 17306848, abstract)
+- [@frank2012verbal] Frank, M. C., Fedorenko, E., Lai, P., Saxe, R., & Gibson, E. (2012). Verbal interference suppresses exact numerical representation. *Cognitive Psychology*, 64(1–2), 74–92. https://doi.org/10.1016/j.cogpsych.2011.10.004 — verified (Crossref; PubMed 22112644; abstract checked)
+- [@frank2008number] Frank, M. C., Everett, D. L., Fedorenko, E., & Gibson, E. (2008). Number as a cognitive technology: Evidence from Pirahã language and cognition. *Cognition*, 108(3), 819–824. https://doi.org/10.1016/j.cognition.2008.04.007 — verified (Crossref; PubMed 18547557; abstract checked)
+- [@spaepen2011number] Spaepen, E., Coppola, M., Spelke, E. S., Carey, S. E., & Goldin-Meadow, S. (2011). Number without a language model. *Proceedings of the National Academy of Sciences*, 108(8), 3163–3168. https://doi.org/10.1073/pnas.1015975108 — verified (note 06)
+- [@butterworth2008numerical] Butterworth, B., Reeve, R., Reynolds, F., & Lloyd, D. (2008). Numerical thought with and without words: Evidence from indigenous Australian children. *Proceedings of the National Academy of Sciences*, 105(35), 13179–13184. https://doi.org/10.1073/pnas.0806045105 — verified (note 06; re-checked here: Crossref, PubMed 18757729, PMC full text; finding 10 wording corrected)
+- [@monti2009boundaries] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2009). The boundaries of language and thought in deductive inference. *Proceedings of the National Academy of Sciences*, 106(30), 12554–12559. https://doi.org/10.1073/pnas.0902422106 — verified (note 06)
+- [@coetzee2018core] Coetzee, J. P., & Monti, M. M. (2018). At the core of reasoning: Dissociating deductive and non-deductive load. *Human Brain Mapping*, 39(4), 1850–1861. https://doi.org/10.1002/hbm.23979 — verified (note 06; re-checked here: Crossref, PubMed 29341386, abstract)
+- [@coetzee2022dissociating] Coetzee, J. P., Johnson, M. A., Lee, Y., Wu, A. D., Iacoboni, M., & Monti, M. M. (2022). Dissociating language and thought in human reasoning. *Brain Sciences*, 13(1), 67. https://doi.org/10.3390/brainsci13010067 — verified (note 06; re-checked here: Crossref, PubMed 36672048, abstract; published 29 Dec 2022 in the 2023 volume)
+- [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., & Fedorenko, E. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *Proceedings of the National Academy of Sciences*, 123(28), e2520095123. https://doi.org/10.1073/pnas.2520095123 — verified (notes 06, 13; re-checked here: Crossref, PubMed 42406951, abstract)
+- [@fedorenko2016language] Fedorenko, E., & Varley, R. (2016). Language and thought are not the same thing: Evidence from neuroimaging and neurological patients. *Annals of the New York Academy of Sciences*, 1369(1), 132–153. https://doi.org/10.1111/nyas.13046 — verified (Crossref; PubMed 27096882; abstract checked)
+- [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. https://doi.org/10.1038/s41586-024-07522-w — verified (Crossref; PubMed 38898296; abstract checked)
+- [@fedorenko2012language] Fedorenko, E., Duncan, J., & Kanwisher, N. (2012). Language-selective and domain-general regions lie side by side within Broca's area. *Current Biology*, 22(21), 2059–2062. https://doi.org/10.1016/j.cub.2012.09.011 — verified (Crossref; PubMed 23063434; abstract checked)
+- [@woolgar2018fluid] Woolgar, A., Duncan, J., Manes, F., & Fedorenko, E. (2018). Fluid intelligence is supported by the multiple-demand system not the language system. *Nature Human Behaviour*, 2(3), 200–204. https://doi.org/10.1038/s41562-017-0282-3 — verified (note 13)
+- [@amalric2019distinct] Amalric, M., & Dehaene, S. (2019). A distinct cortical network for mathematical knowledge in the human brain. *NeuroImage*, 189, 19–31. https://doi.org/10.1016/j.neuroimage.2019.01.001 — verified (note 06; re-checked here: Crossref, PubMed 30611876, abstract)
+- [@devilliers2002complements] de Villiers, J. G., & Pyers, J. E. (2002). Complements to cognition: A longitudinal study of the relationship between complex syntax and false-belief-understanding. *Cognitive Development*, 17(1), 1037–1060. https://doi.org/10.1016/S0885-2014(02)00073-4 — verified (Crossref; OpenAlex; summary in de Villiers 2007, PMC2000852, checked)
+- [@devilliers2007interface] de Villiers, J. (2007). The interface of language and Theory of Mind. *Lingua*, 117(11), 1858–1878. https://doi.org/10.1016/j.lingua.2006.11.006 — verified (Crossref; PubMed 17973025; abstract checked)
+- [@schick2007language] Schick, B., de Villiers, P., de Villiers, J., & Hoffmeister, R. (2007). Language and theory of mind: A study of deaf children. *Child Development*, 78(2), 376–396. https://doi.org/10.1111/j.1467-8624.2007.01004.x — verified (note 06)
+- [@chomsky2017language] Chomsky, N. (2017). The language capacity: Architecture and evolution. *Psychonomic Bulletin & Review*, 24(1), 200–203. https://doi.org/10.3758/s13423-016-1078-6 — verified (note 06; re-checked here: Crossref, PubMed 27368638, abstract; online 2016)
+- [@watumull2024language] Watumull, J. (2024). Language is a "quite useless" tool: A rejoinder to Fedorenko, Piantadosi, and Gibson's "Language is primarily a tool for communication rather than thought". *Biolinguistics*, 18, e15229. https://doi.org/10.5964/bioling.15229 — verified (note 06)
+- [@dehaene2022symbols] Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., & Sablé-Meyer, M. (2022). Symbols and mental programs: A hypothesis about human singularity. *Trends in Cognitive Sciences*, 26(9), 751–766. https://doi.org/10.1016/j.tics.2022.06.010 — verified (note 07; re-checked here: Crossref, PubMed 35933289, abstract)

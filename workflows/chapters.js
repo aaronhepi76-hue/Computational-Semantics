@@ -55,7 +55,7 @@ function draftPrompt(id) {
 
 ${common()}
 
-YOUR CHAPTER is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json: it gives the output file, title, the ids of the notes to draw on, the brief, and a target length. If "skim_all_notes" is true, also skim the relevant sections of every other notes file. Read your notes files in full before writing.
+YOUR CHAPTER is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json: it gives the output file, title, the ids of the notes to draw on ("notes": primary sources, read them in full before writing; "secondary_notes": list their headings with grep '^#' and read in full the sections relevant to your brief), the brief, and a target length. If "skim_all_notes" is true, also skim the relevant sections of every other notes file. Notes 14 to 21 come from a gap-research round and were written to fill gaps in notes 01 to 13: integrate their findings into the chapter's argument rather than appending them as a separate section, and where a gap note qualifies or corrects a claim in an earlier note, follow the gap note and say so.
 
 CITATIONS. Use pandoc citations ([@key], several as [@key1; @key2]). Cite ONLY keys that exist in references.bib with verification = {verified} or {corrected}; check each key there (grep) before using it. If a finding in the notes rests only on a key that is missing, unverifiable or not_found, leave the finding out (and list it in dropped_findings) unless another verified key supports it. Respect every correction recorded in the verification records and every [corrected by verifier] note.
 
@@ -78,7 +78,7 @@ function reviewPrompt(id, draft) {
 
 ${common()}
 
-The chapter is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json (read its brief and its notes list). Read the chapter file in full, then its source notes.
+The chapter is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json (read its brief, its "notes" and its "secondary_notes"). Read the chapter file in full, then its primary notes, and the sections of its secondary notes that the chapter draws on.
 ${draft ? `The writer reported: ${JSON.stringify({ summary: draft.summary, dropped_findings: draft.dropped_findings })}` : ''}
 
 CHECK AND FIX:

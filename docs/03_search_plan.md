@@ -1,15 +1,18 @@
 ---
 title: Search plan and chapter map
 project: Symbolic cognition across minds and machines
-version: 1.0
+version: 1.1
 date: 2026-12-05
 status: active
 ---
 
 # Search plan and chapter map
 
-The review is decomposed into 13 subtopics, chosen to be mutually exclusive and jointly
-exhaustive with respect to the research questions in the charter. Full briefs (objective,
+The review was first decomposed into 13 subtopics (01 to 13, clusters A to C), chosen to be
+mutually exclusive and jointly exhaustive with respect to the research questions in the
+charter. A completeness critique of the verified notes (`workflows/gap.js`) then produced
+gap-research subtopics 14 to 21 (cluster D), each written to fill gaps in specific earlier
+notes and chapters; the gap plan, including the gaps deferred, is in `workflows/gap_plan.json`. Full briefs (objective,
 key questions, seed landmarks) are in `workflows/topics.json`, which is also the input to
 the research workflow. Subtopics are grouped into clusters only so that the work can run
 in parallel; the clusters carry no theoretical meaning.
@@ -31,28 +34,36 @@ in parallel; the clusters carry no theoretical meaning.
 | 11 | Neurosymbolic architectures, planning verification and LLM-Modulo | C | RQ4 |
 | 12 | Mechanistic tests: causal abstraction and compiled symbolic circuits | C | RQ5 |
 | 13 | Unresolved debates within the symbolic camp | A | RQ6 |
+| 14 | Gap: vertebrate dead reckoning, inherited migratory vectors, hippocampal-entorhinal path integration | D | RQ2, RQ6 |
+| 15 | Gap: is thought run in language? Exact arithmetic, deduction, theory of mind, language deprivation, relativity | D | RQ3 |
+| 16 | Gap: object files as discrete indexes across species | D | RQ2, RQ6 |
+| 17 | Gap: direct tests of symbols and role structure in non-human animals | D | RQ2 |
+| 18 | Gap: testing modularity: dissociations, complexity of central processes, encapsulation | D | RQ6 |
+| 19 | Gap: causal-counterfactual inference and recursive mentalising across animals, humans and LLMs | D | RQ3, RQ4 |
+| 20 | Gap: counter-evidence for the symbolic camp: solved compositional benchmarks, syntax in LMs, verifier-trained reasoning models | D | RQ4, RQ5 |
+| 21 | Gap: conceptual bootstrapping beyond number, infants and external symbols, classical accounts of human uniqueness | D | RQ3 |
 
-A gap-analysis round after the first pass may add notes numbered 14 and up; they are
-listed in the notes' front matter and in `CHANGELOG.md`.
+In the chapter map, notes in parentheses are secondary sources: chapter writers read only
+their relevant sections.
 
 ## Chapter map
 
 | Chapter file | Title | Draws mainly on notes |
 |--------------|-------|-----------------------|
-| `review/00_introduction_framework.md` | Introduction: what makes a representation symbolic, and Marr's levels | 01, all |
-| `review/01_classical_foundations.md` | Classical foundations: CTM, LoT, the algebraic mind, the computational brain | 01, 13 |
-| `review/02_biolinguistics.md` | Biolinguistics: Merge, hierarchy and the neurobiology of syntax | 02, 10 |
-| `review/03_animal_calculators.md` | Animal symbolic calculators: navigation, timing and geometry | 03 |
-| `review/04_animal_number_logic.md` | Number, relations and inference in non-human animals | 04 |
-| `review/05_infant_core_knowledge.md` | Core knowledge in pre-linguistic infants | 05 |
-| `review/06_comparative_syntax.md` | Sequence, recursion and syntax across species | 07 |
-| `review/07_human_singularity.md` | Human singularity: composing core systems | 06, 02 |
-| `review/08_implementation_memory.md` | Implementation: symbols, binding and memory in the brain | 08 |
-| `review/09_reasoning_boundary.md` | The reasoning boundary: criteria and the failures of subsymbolic systems | 09 |
-| `review/10_formal_functional.md` | Formal vs functional competence and impossible languages | 10, 02 |
-| `review/11_neurosymbolic.md` | Neurosymbolic architectures and LLM-Modulo | 11 |
-| `review/12_mechanistic.md` | Mechanistic tests: causal abstraction | 12 |
-| `review/13_internal_debates.md` | Internal debates of the symbolic camp | 13, all |
+| `review/00_introduction_framework.md` | Introduction: what makes a representation symbolic, and Marr's levels | 01 (also 16, 21), all |
+| `review/01_classical_foundations.md` | Classical foundations: CTM, LoT, the algebraic mind, the computational brain | 01, 13 (also 18) |
+| `review/02_biolinguistics.md` | Biolinguistics: Merge, hierarchy and the neurobiology of syntax | 02, 10 (also 18) |
+| `review/03_animal_calculators.md` | Animal symbolic calculators: navigation, timing and geometry | 03, 14 (also 17) |
+| `review/04_animal_number_logic.md` | Number, relations and inference in non-human animals | 04 (also 14, 16, 17, 19) |
+| `review/05_infant_core_knowledge.md` | Core knowledge in pre-linguistic infants | 05, 16 (also 14, 15, 21) |
+| `review/06_comparative_syntax.md` | Sequence, recursion and syntax across species | 07, 17 |
+| `review/07_human_singularity.md` | Human singularity: composing core systems | 06, 15, 19, 21 (also 02, 16, 17) |
+| `review/08_implementation_memory.md` | Implementation: symbols, binding and memory in the brain | 08 (also 14, 16) |
+| `review/09_reasoning_boundary.md` | The reasoning boundary: criteria and the failures of subsymbolic systems | 09, 19, 20 |
+| `review/10_formal_functional.md` | Formal vs functional competence and impossible languages | 10, 02, 20 (also 15, 19) |
+| `review/11_neurosymbolic.md` | Neurosymbolic architectures and LLM-Modulo | 11 (also 20) |
+| `review/12_mechanistic.md` | Mechanistic tests: causal abstraction | 12 (also 19, 20) |
+| `review/13_internal_debates.md` | Internal debates of the symbolic camp | 13, 18 (also 14, 15, 16, 17, 21), all |
 
 The integrated report (`reports/Symbolic cognition across minds and machines.md`)
 synthesises across chapters: the criteria for symbolhood, the graded strength of the

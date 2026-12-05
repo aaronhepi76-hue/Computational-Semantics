@@ -3,114 +3,208 @@
     "id": "00",
     "file": "review/00_introduction_framework.md",
     "title": "Introduction: what makes a representation symbolic, and Marr's levels",
-    "notes": ["01"],
+    "notes": [
+      "01"
+    ],
     "skim_all_notes": true,
     "target_words": "3500-5000",
-    "brief": "Open the review. State the question and the theoretical frame. Define precisely, with sources, each criterion of symbolhood used in the review: discreteness; substrate independence; operations over variables (algebraic rules) and the type/token distinction; role-filler independence and variable binding; hierarchical compositionality and recursion; systematicity and productivity; inferential promiscuity and truth preservation. For each criterion give a diagnostic test at the behavioural (computational), representational (algorithmic) and neural (implementational) level, and say what would count as evidence against it. Set out Marr's three levels, Pylyshyn's semantic/symbolic/physical levels and Newell's knowledge level, and the documented pitfalls of crossing levels. Explain the scope, the framing exclusions and the honesty clause in two short paragraphs. End with a roadmap of chapters 01-13."
+    "brief": "Open the review. State the question and the theoretical frame. Define precisely, with sources, each criterion of symbolhood used in the review: discreteness; substrate independence; operations over variables (algebraic rules) and the type/token distinction; role-filler independence and variable binding; hierarchical compositionality and recursion; systematicity and productivity; inferential promiscuity and truth preservation. For each criterion give a diagnostic test at the behavioural (computational), representational (algorithmic) and neural (implementational) level, and say what would count as evidence against it. Set out Marr's three levels, Pylyshyn's semantic/symbolic/physical levels and Newell's knowledge level, and the documented pitfalls of crossing levels. Explain the scope, the framing exclusions and the honesty clause in two short paragraphs. End with a roadmap of chapters 01-13.",
+    "secondary_notes": [
+      "16",
+      "21"
+    ]
   },
   {
     "id": "01",
     "file": "review/01_classical_foundations.md",
     "title": "Classical foundations: the computational theory of mind, the Language of Thought, the algebraic mind and the computational brain",
-    "notes": ["01", "13"],
+    "notes": [
+      "01",
+      "13"
+    ],
     "target_words": "6000-9000",
-    "brief": "The intellectual lineage and its core arguments: Turing and the physical symbol system hypothesis; Fodor's LoT (1975, 2008) and the systematicity/productivity argument with Pylyshyn (1988); Pinker's computational theory of mind and modular architecture, words and rules; Marcus's algebraic mind (operations over variables, generalisation outside the training space, structured representations, individuals vs kinds); Gallistel and King's argument from the nature of computation to addressable read/write memory; Spelke and Carey's core knowledge (brief, forward-referencing chapters 05 and 07); Dehaene's symbols and mental programs; Quilty-Dunn, Porot and Mandelbaum's LoT revival and its six properties, with the main commentary objections. Show how these converge on one picture and where they already diverge (forward-reference chapter 13)."
+    "brief": "The intellectual lineage and its core arguments: Turing and the physical symbol system hypothesis; Fodor's LoT (1975, 2008) and the systematicity/productivity argument with Pylyshyn (1988); Pinker's computational theory of mind and modular architecture, words and rules; Marcus's algebraic mind (operations over variables, generalisation outside the training space, structured representations, individuals vs kinds); Gallistel and King's argument from the nature of computation to addressable read/write memory; Spelke and Carey's core knowledge (brief, forward-referencing chapters 05 and 07); Dehaene's symbols and mental programs; Quilty-Dunn, Porot and Mandelbaum's LoT revival and its six properties, with the main commentary objections. Show how these converge on one picture and where they already diverge (forward-reference chapter 13).",
+    "secondary_notes": [
+      "18"
+    ]
   },
   {
     "id": "02",
     "file": "review/02_biolinguistics.md",
     "title": "Biolinguistics: Merge, hierarchy and the neurobiology of syntax",
-    "notes": ["02", "10"],
+    "notes": [
+      "02",
+      "10"
+    ],
     "target_words": "6000-9000",
-    "brief": "Chomsky's biolinguistic programme: I-language and competence; discrete infinity; Merge as the minimal recursive operation and why it yields hierarchy; structure dependence and the poverty of the stimulus with the key experiments; FLN/FLB (forward-reference chapter 13 for the debate); language as an instrument of thought with externalisation secondary; human neurobiology of hierarchical structure (constituent-size effects, frequency tagging of phrases and sentences, intracranial phrase-structure dynamics, the Broca's area / pars opercularis Merge findings, posterior temporal syntax) with methodological challenges and responses; impossible languages in human brains (Musso et al. 2003, Tettamanti et al. 2002, Smith and Tsimpli's savant). Keep the LLM side of impossible languages for chapter 10, but set up the argument here."
+    "brief": "Chomsky's biolinguistic programme: I-language and competence; discrete infinity; Merge as the minimal recursive operation and why it yields hierarchy; structure dependence and the poverty of the stimulus with the key experiments; FLN/FLB (forward-reference chapter 13 for the debate); language as an instrument of thought with externalisation secondary; human neurobiology of hierarchical structure (constituent-size effects, frequency tagging of phrases and sentences, intracranial phrase-structure dynamics, the Broca's area / pars opercularis Merge findings, posterior temporal syntax) with methodological challenges and responses; impossible languages in human brains (Musso et al. 2003, Tettamanti et al. 2002, Smith and Tsimpli's savant). Keep the LLM side of impossible languages for chapter 10, but set up the argument here.",
+    "secondary_notes": [
+      "18"
+    ]
   },
   {
     "id": "03",
     "file": "review/03_animal_calculators.md",
     "title": "Animal symbolic calculators: navigation, timing and geometry",
-    "notes": ["03"],
-    "target_words": "6000-9000",
-    "brief": "Gallistel's thesis that animals compute with symbols for vectors, angles, durations and places using specialised, innately structured mechanisms. Path integration (ants, bees) with the stilts-and-stumps and odometer experiments; the insect central-complex implementations of vector computation, assessed level by level; the sun compass and ephemeris function learned from partial experience; star compass; cognitive maps and shortcuts with the dispute; geometric reorientation across species and its controversies; interval timing, scalar timing, time-place and what-where-when memory; the anti-associationist argument (informativeness, timescale invariance) with the associative accounts presented only as targets. Conclude on what 'specialised calculator' means and why these systems are domain-restricted."
+    "notes": [
+      "03",
+      "14"
+    ],
+    "target_words": "7000-10000",
+    "brief": "Gallistel's thesis that animals compute with symbols for vectors, angles, durations and places using specialised, innately structured mechanisms. Path integration (ants, bees) with the stilts-and-stumps and odometer experiments; the insect central-complex implementations of vector computation, assessed level by level; the sun compass and ephemeris function learned from partial experience; star compass; cognitive maps and shortcuts with the dispute; geometric reorientation across species and its controversies; interval timing, scalar timing, time-place and what-where-when memory; the anti-associationist argument (informativeness, timescale invariance) with the associative accounts presented only as targets. Conclude on what 'specialised calculator' means and why these systems are domain-restricted.",
+    "secondary_notes": [
+      "17"
+    ]
   },
   {
     "id": "04",
     "file": "review/04_animal_number_logic.md",
     "title": "Number, relations and inference in non-human animals",
-    "notes": ["04"],
+    "notes": [
+      "04"
+    ],
     "target_words": "6000-9000",
-    "brief": "Animal number (format: analog magnitude vs discrete; ordinality; arithmetic; zero; number-space mapping) and neural number codes in monkeys, crows and other species; abstract relations and rule learning (same/different, relational matching, abstract-rule neurons); logical inference (transitive inference, exclusion and disjunctive syllogism) with associative alternatives only as targets; Penn, Holyoak and Povinelli's relational reinterpretation hypothesis. Assess, claim by claim, what these show about symbols and what they do not, and the evidence for domain restriction versus cross-domain integration."
+    "brief": "Animal number (format: analog magnitude vs discrete; ordinality; arithmetic; zero; number-space mapping) and neural number codes in monkeys, crows and other species; abstract relations and rule learning (same/different, relational matching, abstract-rule neurons); logical inference (transitive inference, exclusion and disjunctive syllogism) with associative alternatives only as targets; Penn, Holyoak and Povinelli's relational reinterpretation hypothesis. Assess, claim by claim, what these show about symbols and what they do not, and the evidence for domain restriction versus cross-domain integration.",
+    "secondary_notes": [
+      "14",
+      "16",
+      "17",
+      "19"
+    ]
   },
   {
     "id": "05",
     "file": "review/05_infant_core_knowledge.md",
     "title": "Core knowledge in pre-linguistic infants",
-    "notes": ["05"],
+    "notes": [
+      "05",
+      "16"
+    ],
     "target_words": "6000-9000",
-    "brief": "Spelke and Carey's core systems: objects (principles, object files and indexes, kind-based individuation), number (object tracking vs approximate number system, newborn abstract number), geometry (reorientation; cross-cultural core geometry), agents; algebraic rule learning in infants and newborns with the meta-analytic profile; pre-verbal logic (disjunctive syllogism at 12 months) versus the evidence that reasoning by exclusion emerges later, presented as a live debate. For each system give its format (discrete or analog), its signature limits, and replication status (honesty clause)."
+    "brief": "Spelke and Carey's core systems: objects (principles, object files and indexes, kind-based individuation), number (object tracking vs approximate number system, newborn abstract number), geometry (reorientation; cross-cultural core geometry), agents; algebraic rule learning in infants and newborns with the meta-analytic profile; pre-verbal logic (disjunctive syllogism at 12 months) versus the evidence that reasoning by exclusion emerges later, presented as a live debate. For each system give its format (discrete or analog), its signature limits, and replication status (honesty clause).",
+    "secondary_notes": [
+      "14",
+      "15",
+      "21"
+    ]
   },
   {
     "id": "06",
     "file": "review/06_comparative_syntax.md",
     "title": "Sequence, recursion and syntax across species",
-    "notes": ["07"],
+    "notes": [
+      "07",
+      "17"
+    ],
     "target_words": "5000-8000",
-    "brief": "What animals can and cannot do with sequences and grammars: artificial grammar learning (tamarins, starlings, finches) and the critiques; birdsong as a model of syntax; recursive sequence generation in monkeys and crows; supra-regular sequences in macaques; baboon grammars; geometric regularity as a human signature; call compositionality in birds and primates (Japanese tits, babblers, Campbell's monkeys, chimpanzees, bonobos). Distinguish linear concatenation and finite-state patterning from hierarchical recursive structure, and trivial from non-trivial compositionality. State what the evidence implies for the claim that Merge is uniquely human."
+    "brief": "What animals can and cannot do with sequences and grammars: artificial grammar learning (tamarins, starlings, finches) and the critiques; birdsong as a model of syntax; recursive sequence generation in monkeys and crows; supra-regular sequences in macaques; baboon grammars; geometric regularity as a human signature; call compositionality in birds and primates (Japanese tits, babblers, Campbell's monkeys, chimpanzees, bonobos). Distinguish linear concatenation and finite-state patterning from hierarchical recursive structure, and trivial from non-trivial compositionality. State what the evidence implies for the claim that Merge is uniquely human.",
+    "secondary_notes": []
   },
   {
     "id": "07",
     "file": "review/07_human_singularity.md",
     "title": "Human singularity: composing core systems into open-ended thought",
-    "notes": ["06", "02"],
-    "target_words": "6000-9000",
-    "brief": "How humans combine isolated core systems into an open-ended, cross-domain system: Quinian bootstrapping of the natural numbers and its critiques; natural language as combinatorial glue (verbal shadowing, Nicaraguan Sign Language, homesign, Amazonian number) versus thought without language (aphasia, mathematics network, deductive reasoning); Dehaene's domain-general recursive mental programs (geometry, sequences, human-baboon contrasts); recursive mentalising and its link to complement syntax; counterfactual inference and symbolic accounts of deduction; Hauser's humaniqueness. Set out the competing positions on the language-thought relation precisely (forward-reference chapter 13) and say what the evidence supports."
+    "notes": [
+      "06",
+      "15",
+      "19",
+      "21"
+    ],
+    "target_words": "7000-10000",
+    "brief": "How humans combine isolated core systems into an open-ended, cross-domain system: Quinian bootstrapping of the natural numbers and its critiques; natural language as combinatorial glue (verbal shadowing, Nicaraguan Sign Language, homesign, Amazonian number) versus thought without language (aphasia, mathematics network, deductive reasoning); Dehaene's domain-general recursive mental programs (geometry, sequences, human-baboon contrasts); recursive mentalising and its link to complement syntax; counterfactual inference and symbolic accounts of deduction; Hauser's humaniqueness. Set out the competing positions on the language-thought relation precisely (forward-reference chapter 13) and say what the evidence supports.",
+    "secondary_notes": [
+      "02",
+      "16",
+      "17"
+    ]
   },
   {
     "id": "08",
     "file": "review/08_implementation_memory.md",
     "title": "Implementation: symbols, binding and memory in the brain",
-    "notes": ["08"],
+    "notes": [
+      "08"
+    ],
     "target_words": "6000-9000",
-    "brief": "The implementational level. Gallistel's argument for an addressable read/write memory and against synaptic associative storage; molecular and intracellular memory evidence; the engram-cell and synaptic-plasticity response; the debate's current status. Neural evidence for role-filler binding, abstract variables and concept cells; neural architectures for variable binding and indirection (LISA/DORA, tensor products, holographic reduced representations, the assembly calculus, PFC-basal ganglia indirection) treated as implementational theories of symbols. Linking hypotheses and the granularity mismatch. End with what decisive implementational evidence would look like."
+    "brief": "The implementational level. Gallistel's argument for an addressable read/write memory and against synaptic associative storage; molecular and intracellular memory evidence; the engram-cell and synaptic-plasticity response; the debate's current status. Neural evidence for role-filler binding, abstract variables and concept cells; neural architectures for variable binding and indirection (LISA/DORA, tensor products, holographic reduced representations, the assembly calculus, PFC-basal ganglia indirection) treated as implementational theories of symbols. Linking hypotheses and the granularity mismatch. End with what decisive implementational evidence would look like.",
+    "secondary_notes": [
+      "14",
+      "16"
+    ]
   },
   {
     "id": "09",
     "file": "review/09_reasoning_boundary.md",
     "title": "The reasoning boundary: criteria, and the failures of subsymbolic systems",
-    "notes": ["09"],
+    "notes": [
+      "09",
+      "19",
+      "20"
+    ],
     "target_words": "7000-10000",
-    "brief": "State the necessary architectural conditions for genuine reasoning in the symbolic tradition (variable binding and operations over variables; systematicity and productivity; truth-preserving inference over structured world models; systematic generalisation outside the training distribution) and the diagnostics that separate algorithm from surface-string manipulation. Then assemble the evidence: the past-tense debate; systematic generalisation benchmarks; hierarchical generalisation failures; LLM failure modes on counterfactual, obfuscated and perturbed variants, reversal, multi-step composition, and implicit world models; formal expressivity results for transformers, stated with their exact assumptions. Report honestly where results are contested or gaps have narrowed, with the symbolic camp's reading."
+    "brief": "State the necessary architectural conditions for genuine reasoning in the symbolic tradition (variable binding and operations over variables; systematicity and productivity; truth-preserving inference over structured world models; systematic generalisation outside the training distribution) and the diagnostics that separate algorithm from surface-string manipulation. Then assemble the evidence: the past-tense debate; systematic generalisation benchmarks; hierarchical generalisation failures; LLM failure modes on counterfactual, obfuscated and perturbed variants, reversal, multi-step composition, and implicit world models; formal expressivity results for transformers, stated with their exact assumptions. Report honestly where results are contested or gaps have narrowed, with the symbolic camp's reading.",
+    "secondary_notes": []
   },
   {
     "id": "10",
     "file": "review/10_formal_functional.md",
     "title": "Formal versus functional competence, and impossible languages",
-    "notes": ["10", "02"],
+    "notes": [
+      "10",
+      "02",
+      "20"
+    ],
     "target_words": "6000-9000",
-    "brief": "The dissociation between formal linguistic competence and functional thought, its neural basis (language network vs multiple-demand and theory-of-mind networks), and its consequences for LLMs; the impossible-languages argument applied to LLMs, with Kallini et al. 2024 and other complicating results reported under the honesty clause together with the replies; the case that LLMs are not theories of I-language (Katzir; Kodner, Payne and Heinz; Lan, Chemla and Katzir; Bolhuis, Crain, Fong and Moro); behavioural tests of LLM grammatical competence from the symbolic side; form versus meaning. End with what an LLM would have to show to count as a model of linguistic competence."
+    "brief": "The dissociation between formal linguistic competence and functional thought, its neural basis (language network vs multiple-demand and theory-of-mind networks), and its consequences for LLMs; the impossible-languages argument applied to LLMs, with Kallini et al. 2024 and other complicating results reported under the honesty clause together with the replies; the case that LLMs are not theories of I-language (Katzir; Kodner, Payne and Heinz; Lan, Chemla and Katzir; Bolhuis, Crain, Fong and Moro); behavioural tests of LLM grammatical competence from the symbolic side; form versus meaning. End with what an LLM would have to show to count as a model of linguistic competence.",
+    "secondary_notes": [
+      "15",
+      "19"
+    ]
   },
   {
     "id": "11",
     "file": "review/11_neurosymbolic.md",
     "title": "Neurosymbolic architectures and the LLM-Modulo framework",
-    "notes": ["11"],
+    "notes": [
+      "11"
+    ],
     "target_words": "5000-8000",
-    "brief": "Kambhampati's analysis: PlanBench, Mystery Blocksworld, chain-of-thought and self-verification failures, evaluations of reasoning models, and the critique of anthropomorphising intermediate tokens; the LLM-Modulo architecture (generate-test with sound external verifiers and critics) and its case studies; other neurosymbolic systems (AlphaGeometry, AlphaProof, Logic-LM, LINC, NS-CL, program synthesis for ARC) and taxonomies (Kautz; Garcez and Lamb). For each architecture locate exactly where truth-preserving inference happens and what guarantee the symbolic component supplies."
+    "brief": "Kambhampati's analysis: PlanBench, Mystery Blocksworld, chain-of-thought and self-verification failures, evaluations of reasoning models, and the critique of anthropomorphising intermediate tokens; the LLM-Modulo architecture (generate-test with sound external verifiers and critics) and its case studies; other neurosymbolic systems (AlphaGeometry, AlphaProof, Logic-LM, LINC, NS-CL, program synthesis for ARC) and taxonomies (Kautz; Garcez and Lamb). For each architecture locate exactly where truth-preserving inference happens and what guarantee the symbolic component supplies.",
+    "secondary_notes": [
+      "20"
+    ]
   },
   {
     "id": "12",
     "file": "review/12_mechanistic.md",
     "title": "Mechanistic tests: causal abstraction and compiled symbolic circuits",
-    "notes": ["12"],
+    "notes": [
+      "12"
+    ],
     "target_words": "6000-9000",
-    "brief": "Causal abstraction as the formal account of when a low-level system implements a high-level algorithm (the algorithmic-implementational relation in Marr's sense); the intervention methods; compiled programs (RASP, Tracr, learned transformer programs); discovered circuits (modular arithmetic, induction heads, IOI, binding IDs, symbol-abstraction heads, tensor-product structure); the limits (interpretability illusions, non-identifiability, the non-linear representation dilemma, multiple algorithms, bag-of-heuristics arithmetic, incoherent world models). Derive explicit criteria under which continuous hardware demonstrably compiles a discrete symbolic circuit, and give both readings of positive findings for the symbolic camp."
+    "brief": "Causal abstraction as the formal account of when a low-level system implements a high-level algorithm (the algorithmic-implementational relation in Marr's sense); the intervention methods; compiled programs (RASP, Tracr, learned transformer programs); discovered circuits (modular arithmetic, induction heads, IOI, binding IDs, symbol-abstraction heads, tensor-product structure); the limits (interpretability illusions, non-identifiability, the non-linear representation dilemma, multiple algorithms, bag-of-heuristics arithmetic, incoherent world models). Derive explicit criteria under which continuous hardware demonstrably compiles a discrete symbolic circuit, and give both readings of positive findings for the symbolic camp.",
+    "secondary_notes": [
+      "19",
+      "20"
+    ]
   },
   {
     "id": "13",
     "file": "review/13_internal_debates.md",
     "title": "Internal debates of the symbolic camp",
-    "notes": ["13"],
+    "notes": [
+      "13",
+      "18"
+    ],
     "skim_all_notes": true,
     "target_words": "7000-10000",
-    "brief": "A structured map of the live disagreements among theorists who share the symbolic commitment: massive modularity vs a domain-general algebraic workspace; recursion and the faculty of language (HCF vs Pinker and Jackendoff; Minimalism vs Parallel Architecture; Pirahã); evolution of language (gradual adaptation vs single-step Merge); concept nativism vs bootstrapping; analog magnitudes vs discrete symbols and iconic vs discursive formats; one LoT vs many; the language-thought relation; molecular addressable memory vs neural circuit abstraction; the place of association within symbolic architectures; neurosymbolic integration and what emergent circuits mean. For each: positions and proponents, landmark exchanges, the empirical or formal stakes, what would decide it, current status. Include a summary table."
+    "brief": "A structured map of the live disagreements among theorists who share the symbolic commitment: massive modularity vs a domain-general algebraic workspace; recursion and the faculty of language (HCF vs Pinker and Jackendoff; Minimalism vs Parallel Architecture; Pirahã); evolution of language (gradual adaptation vs single-step Merge); concept nativism vs bootstrapping; analog magnitudes vs discrete symbols and iconic vs discursive formats; one LoT vs many; the language-thought relation; molecular addressable memory vs neural circuit abstraction; the place of association within symbolic architectures; neurosymbolic integration and what emergent circuits mean. For each: positions and proponents, landmark exchanges, the empirical or formal stakes, what would decide it, current status. Include a summary table.",
+    "secondary_notes": [
+      "14",
+      "15",
+      "16",
+      "17",
+      "21"
+    ]
   }
 ]

@@ -3,7 +3,7 @@ id: "03"
 slug: animal_navigation_calculators
 title: Specialised symbolic calculators in animal navigation, timing and spatial geometry
 cluster: B
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex]
@@ -231,8 +231,9 @@ operations criteria and unsettled for the read/write memory criterion.
     [Evidence:neurophysiological] [@kim2017ring]
 23. Clockwise- and anticlockwise-shifting neurons (P-EN) rotate the heading estimate in
     proportion to angular velocity; they are required for tracking heading in darkness,
-    and stimulating them shifts the heading signal predictably. The architecture is the
-    one long proposed in models of rodent head-direction cells. [Marr:A/I]
+    and stimulating them shifts the heading signal predictably. The circuit's central
+    features are analogous to (resemble) those of models long proposed for rodent
+    head-direction cells [corrected by verifier]. [Marr:A/I]
     [Evidence:neurophysiological] [@green2017neural; @turnerevans2017angular]
 24. In flies the compass neurons are required for sun-based navigation (straight-course
     flight relative to a sun stimulus). [Marr:I] [Evidence:lesion]
@@ -260,9 +261,10 @@ operations criteria and unsettled for the read/write memory criterion.
     optogenetic activation makes flies walk along experimenter-defined directions), and
     PFL3 neurons show conjunctive tuning to heading and goal and convert the comparison
     into an egocentric steering signal. A second study shows that PFL3R, PFL3L and PFL2
-    each receive a copy of the heading vector shifted by about 120 degrees, each compare it
-    with a common goal vector by a nonlinear transformation, and jointly drive turning
-    direction and steering speed. [Marr:A/I] [Evidence:neurophysiological]
+    each receive a shifted copy of the heading vector, their three reference frames offset
+    by about 120 degrees from one another; each compares its copy with a common goal vector
+    by a nonlinear transformation, and together they drive turning direction (PFL3R, PFL3L)
+    and steering speed (PFL2). [corrected by verifier] [Marr:A/I] [Evidence:neurophysiological]
     [@mussellspires2024converting; @westeinde2024transforming]
 29. The *Drosophila* central-complex connectome contains network motifs suited to vector
     computations; comparative work contrasts the head-direction circuits of the fruit fly
@@ -394,9 +396,12 @@ integration, stored vectors and view memories suffice. Recent bumblebee work sup
 middle position, a decentralised vector-based map. Both sides are computational; the
 dispute is over integration into a single metric frame, not over representation as such.
 
-45. Tolman's "cognitive map" and O'Keefe & Nadel's hippocampal theory set the criterion
-    that later work tests: novel shortcuts and goal-directed travel from arbitrary
-    locations imply an allocentric metric representation. [Marr:C]
+45. Tolman's "cognitive map" (a "comprehensive" rather than "strip" map, inferred from
+    rats choosing new paths toward the former food direction in the sunburst maze) and
+    O'Keefe & Nadel's hippocampal theory, which specified the map as an allocentric
+    metric representation, set the criterion that later work tests: novel shortcuts and
+    goal-directed travel from arbitrary locations imply such a map. Tolman himself did
+    not describe the map as metric or allocentric [corrected by verifier]. [Marr:C]
     [Evidence:theoretical] [@tolman1948cognitive; @okeefe1978hippocampus]
 46. Failed replication within the field: Gould (1986) reported that bees use "landmark
     maps"; Dyer (1991) found route-based memories but not cognitive maps in a familiar
@@ -746,7 +751,7 @@ and 06 attribute to humans.
 | lyu2022building; lu2022transforming | Imaging, physiology, connectomics | *Drosophila* | Walking and sideways travel; PFN perturbation | Vectors as sinusoids; rotation and addition give allocentric travel direction | Explicit vector arithmetic in neurons | A/I | replicated (two labs in companion papers; Lyu and Maimon co-author both, so not fully independent) [corrected by verifier] |
 | mussellspires2024converting; westeinde2024transforming | Goal and steering circuits | *Drosophila* | FC2 activation; PFL imaging and stimulation | Allocentric goal stored and compared with heading to steer | Stored goal variable and comparison operation | A/I | replicated (two independent labs) |
 | patel2024parallel | Walking-bee PI assay | Bumblebee *Bombus terrestris* | Multiple training vectors; recall at familiar site | Vectors stored long-term, in parallel, recalled by place | Addressable long-term vector memory | A | single study |
-| yilmaz2022cold | Cold anaesthesia | Dung beetle *Scarabaeus galenus* | Cooling after vector acquisition | Distance then direction memory lost | Short-term PI memory depends on ongoing activity | I | single study |
+| yilmaz2022cold | Cold anaesthesia | Dung beetle *Scarabaeus galenus* | Cooling after vector acquisition | Both components diminished; distance memory lost before direction | Short-term PI memory needs a cold-sensitive process, consistent with ongoing activity [corrected by verifier] | I | single study |
 | dyer1994development | Restricted sun experience | Honeybee | Sun seen only late afternoon; tested overcast mornings | Morning dances assume sun about 180 deg from evening azimuth, switch near noon | Innate ephemeris template generates values never experienced | C/A | single study |
 | emlen1970celestial | Planetarium rearing | Indigo bunting | Normal, no sky, or false rotation axis | Direction learned relative to the experienced rotation axis | Star compass learned from celestial rotation | C/A | single study |
 | menzel2005honey; menzel2011common | Harmonic radar displacement | Honeybee | Capture and release at unexpected sites; dance-recruited bees | Homing from arbitrary sites; shortcuts between danced and learned sites | Common metric frame for vectors (contested) | A | contested |
@@ -773,7 +778,9 @@ and 06 attribute to humans.
    showed systematic errors consistent with a simple approximation
    [@muller1988path]. Response: the computational-level description (vector integration
    in a geocentric frame) is unchanged; the error signature identifies the algorithm, and
-   the formal analysis shows that behaviour alone underdetermines the coordinate system
+   the formal analysis concludes that deducing the computational structure (coordinate
+   system) from behavioural data alone will be difficult or impossible, at least without
+   an analysis of random errors [corrected by verifier]
    [@vickerstaff2010coordinate; @gallistel1990organization].
 2. **The bee map claims rest on assumptions about available views.** Cheung and twelve
    co-authors argue that Cheeseman et al. assume bees can recognise where they are from
@@ -844,8 +851,9 @@ and 06 attribute to humans.
    distance [@esch2001honeybee]. Response: a code need only be homomorphic to the
    quantity it is used to reproduce; dancers and recruits share routes, so the code
    functions [@esch2001honeybee; @gallistel2017learning].
-10. **Short-term navigation memory appears activity-based.** Cold anaesthesia erases
-    beetle home vectors [@yilmaz2022cold]; models store the vector as accumulated
+10. **Short-term navigation memory appears activity-based.** Cold anaesthesia diminishes
+    both components of the beetle home-vector memory, distance before direction
+    [@yilmaz2022cold] [corrected by verifier]; models store the vector as accumulated
     activity [@stone2017anatomically]. Response: these concern the running integrator;
     multi-day and multiple long-term vectors [@ziegler1997timecourses;
     @patel2024parallel] still require a durable, addressable store, which is
@@ -881,7 +889,8 @@ and 06 attribute to humans.
    that learning mechanisms are specialised [@gallistel2000replacement] and that symbol
    processing supporting propositional structure is ancient and widespread
    [@gallistel2011prelinguistic]; Spelke's core-knowledge view holds that only humans
-   combine core systems productively, via language [@spelke2012core] (cross-ref 06);
+   combine core systems productively, via symbol systems such as maps and language
+   [corrected by verifier] [@spelke2012core] (cross-ref 06);
    Shettleworth treats modularity as graded [@shettleworth2012modularity].
 6. **Episodic-like memory: representational format.** What-where-when binding is
    accepted; whether it is episodic (mental time travel) or semantic knowledge of elapsed
@@ -895,9 +904,10 @@ and 06 attribute to humans.
   during recall of one of several stored vectors [@patel2024parallel]; a store should
   show a vector-specific pattern that persists across hours without activity and can be
   selectively disrupted.
-- Does a long-term home or food vector survive cold anaesthesia, as the running
-  integrator does not [@yilmaz2022cold]? Survival would dissociate a durable store from
-  the activity integrator.
+- Does a long-term home or food vector survive cold anaesthesia, which impairs the
+  short-term home-vector memory (distance before direction) [@yilmaz2022cold]
+  [corrected by verifier]? Survival would dissociate a durable store from the activity
+  integrator.
 - Can bees compute the vector difference between two stored vectors (a true novel
   shortcut) when both vectors were acquired in separate sessions and no shared
   landmarks are visible, with views controlled as Cheung et al. demand
@@ -922,7 +932,7 @@ and 06 attribute to humans.
 
 ## Sources
 
-All entries are `unverified` until the verifier runs. The researcher located a matching
+Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`). The researcher located a matching
 Crossref, OpenAlex or PubMed record for every entry with a DOI below and checked
 abstracts where available; books and chapters without DOIs were located in OpenAlex or
 through published reviews.
@@ -1052,42 +1062,42 @@ through published reviews.
 - [@sherry1987evolution] Sherry, D. F., & Schacter, D. L. (1987). The evolution of multiple memory systems. *Psychological Review*, 94(4), 439-454. doi:10.1037/0033-295X.94.4.439. verified
 - [@shettleworth2010cognition] Shettleworth, S. J. (2010). *Cognition, Evolution, and Behavior* (2nd ed.). Oxford University Press. doi:10.1093/oso/9780195319842.001.0001. verified (Crossref gives print issue date 30 December 2009; Open Library catalogue gives 2010, Oxford University Press, New York, 700 pp.)
 - [@shettleworth2012modularity] Shettleworth, S. J. (2012). Modularity, comparative cognition and human uniqueness. *Philosophical Transactions of the Royal Society B*, 367(1603), 2794-2802. doi:10.1098/rstb.2012.0211. verified
-- [@sovrano2002modularity] Sovrano, V. A., Bisazza, A., & Vallortigara, G. (2002). Modularity and spatial reorientation in a simple mind: Encoding of geometric and nongeometric properties of a spatial environment by fish. *Cognition*, 85(2), B51-B59. doi:10.1016/S0010-0277(02)00110-5. unverified
-- [@sovrano2012spatial] Sovrano, V. A., Rigosi, E., & Vallortigara, G. (2012). Spatial reorientation by geometry in bumblebees. *PLoS ONE*, 7(5), e37449. doi:10.1371/journal.pone.0037449. unverified
-- [@spelke2012core] Spelke, E. S., & Lee, S. A. (2012). Core systems of geometry in animal minds. *Philosophical Transactions of the Royal Society B*, 367(1603), 2784-2793. doi:10.1098/rstb.2012.0210. unverified
-- [@srinivasan2000honeybee] Srinivasan, M. V., Zhang, S., Altwein, M., & Tautz, J. (2000). Honeybee navigation: Nature and calibration of the "odometer". *Science*, 287(5454), 851-853. doi:10.1126/science.287.5454.851. unverified
-- [@srinivasan2014going] Srinivasan, M. V. (2014). Going with the flow: A brief history of the study of the honeybee's navigational "odometer". *Journal of Comparative Physiology A*, 200(6), 563-573. doi:10.1007/s00359-014-0902-6. unverified
-- [@stone2017anatomically] Stone, T., Webb, B., Adden, A., Weddig, N. B., Honkanen, A., Templin, R., Wcislo, W., Scimeca, L., Warrant, E., & Heinze, S. (2017). An anatomically constrained model for path integration in the bee brain. *Current Biology*, 27(20), 3069-3085.e11. doi:10.1016/j.cub.2017.08.052. unverified
-- [@sturzl2008information] Stürzl, W., Cheung, A., Cheng, K., & Zeil, J. (2008). The information content of panoramic images I: The rotational errors and the similarity of views in rectangular experimental arenas. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(1), 1-14. doi:10.1037/0097-7403.34.1.1. unverified
-- [@suddendorf2007evolution] Suddendorf, T., & Corballis, M. C. (2007). The evolution of foresight: What is mental time travel, and is it unique to humans? *Behavioral and Brain Sciences*, 30(3), 299-313. doi:10.1017/S0140525X07001975. unverified
-- [@suddendorf2008new] Suddendorf, T., & Corballis, M. C. (2008). New evidence for animal foresight? *Animal Behaviour*, 75(5), e1-e3. doi:10.1016/j.anbehav.2008.01.006. unverified
-- [@tolman1948cognitive] Tolman, E. C. (1948). Cognitive maps in rats and men. *Psychological Review*, 55(4), 189-208. doi:10.1037/h0061626. unverified
-- [@toledo2020cognitive] Toledo, S., Shohami, D., Schiffner, I., Lourie, E., Orchan, Y., Bartan, Y., & Nathan, R. (2020). Cognitive map-based navigation in wild bats revealed by a new high-throughput tracking system. *Science*, 369(6500), 188-193. doi:10.1126/science.aax6904. unverified
-- [@towne2008connection] Towne, W. F., & Moscrip, H. (2008). The connection between landscapes and the solar ephemeris in honeybees. *Journal of Experimental Biology*, 211(23), 3729-3736. doi:10.1242/jeb.022970. unverified
-- [@tsoar2011largescale] Tsoar, A., Nathan, R., Bartan, Y., Vyssotski, A., Dell'Omo, G., & Ulanovsky, N. (2011). Large-scale navigational map in a mammal. *PNAS*, 108(37). doi:10.1073/pnas.1107365108. unverified (page range not in Crossref record)
-- [@turnerevans2017angular] Turner-Evans, D., Wegener, S., Rouault, H., Franconville, R., Wolff, T., Seelig, J. D., Druckmann, S., & Jayaraman, V. (2017). Angular velocity integration in a fly heading circuit. *eLife*, 6, e23496. doi:10.7554/eLife.23496. unverified
-- [@twyman2010five] Twyman, A. D., & Newcombe, N. S. (2010). Five reasons to doubt the existence of a geometric module. *Cognitive Science*, 34(7), 1315-1356. doi:10.1111/j.1551-6709.2009.01081.x. unverified
-- [@vallortigara1990geometric] Vallortigara, G., Zanforlin, M., & Pasti, G. (1990). Geometric modules in animals' spatial representations: A test with chicks (*Gallus gallus domesticus*). *Journal of Comparative Psychology*, 104(3), 248-254. doi:10.1037/0735-7036.104.3.248. unverified
-- [@vallortigara2009doing] Vallortigara, G., Sovrano, V. A., & Chiandetti, C. (2009). Doing Socrates experiment right: Controlled rearing studies of geometrical knowledge in animals. *Current Opinion in Neurobiology*, 19(1), 20-26. doi:10.1016/j.conb.2009.02.002. unverified
-- [@vickerstaff2010coordinate] Vickerstaff, R. J., & Cheung, A. (2010). Which coordinate system for modelling path integration? *Journal of Theoretical Biology*, 263(2), 242-261. doi:10.1016/j.jtbi.2009.11.021. unverified
-- [@vonfrisch1967dance] von Frisch, K. (1967). *The Dance Language and Orientation of Bees*. Belknap Press of Harvard University Press. doi:10.4159/harvard.9780674418776 (1993 e-book record). unverified
-- [@ward2012conditioned] Ward, R. D., Gallistel, C. R., Jensen, G., Richards, V. L., Fairhurst, S., & Balsam, P. D. (2012). Conditioned stimulus informativeness governs conditioned stimulus-unconditioned stimulus associability. *Journal of Experimental Psychology: Animal Behavior Processes*, 38(3), 217-232. doi:10.1037/a0027621. unverified
-- [@ward2013information] Ward, R. D., Gallistel, C. R., & Balsam, P. D. (2013). It's the information! *Behavioural Processes*, 95, 3-7. doi:10.1016/j.beproc.2013.01.005. unverified
-- [@wehner1990insects] Wehner, R., & Menzel, R. (1990). Do insects have cognitive maps? *Annual Review of Neuroscience*, 13, 403-414. doi:10.1146/annurev.ne.13.030190.002155. unverified
-- [@wehner2003desert] Wehner, R. (2003). Desert ant navigation: How miniature brains solve complex tasks. *Journal of Comparative Physiology A*, 189(8), 579-588. doi:10.1007/s00359-003-0431-1. unverified
-- [@wehner2008desert] Wehner, R. (2008). The desert ant's navigational toolkit: Procedural rather than positional knowledge. *Navigation: Journal of the Institute of Navigation*, 55(2), 101-114. doi:10.1002/j.2161-4296.2008.tb00421.x. unverified
-- [@wehner2016steering] Wehner, R., Hoinville, T., Cruse, H., & Cheng, K. (2016). Steering intermediate courses: Desert ants combine information from various navigational routines. *Journal of Comparative Physiology A*, 202(7), 459-472. doi:10.1007/s00359-016-1094-z. unverified
-- [@wehner2020desert] Wehner, R. (2020). *Desert Navigator: The Journey of an Ant*. Belknap Press of Harvard University Press. doi:10.4159/9780674247918. unverified
-- [@wehner2023cognitive] Wehner, R., Hoinville, T., & Cruse, H. (2023). On the "cognitive map debate" in insect navigation. *Studies in History and Philosophy of Science*, 102, 87-89. doi:10.1016/j.shpsa.2023.08.004. unverified
-- [@westeinde2024transforming] Westeinde, E. A., Kellogg, E., Dawson, P. M., Lu, J., Hamburg, L., Midler, B., Druckmann, S., & Wilson, R. I. (2024). Transforming a head direction signal into a goal-oriented steering command. *Nature*, 626(8000), 819-826. doi:10.1038/s41586-024-07039-2. unverified (an author correction appeared in Nature 639:E21, 2025)
-- [@wittlinger2006ant] Wittlinger, M., Wehner, R., & Wolf, H. (2006). The ant odometer: Stepping on stilts and stumps. *Science*, 312(5782), 1965-1967. doi:10.1126/science.1126912. unverified
-- [@wittlinger2007desert] Wittlinger, M., Wehner, R., & Wolf, H. (2007). The desert ant odometer: A stride integrator that accounts for stride length and walking speed. *Journal of Experimental Biology*, 210(2), 198-207. doi:10.1242/jeb.02657. unverified
-- [@wohlgemuth2001ant] Wohlgemuth, S., Ronacher, B., & Wehner, R. (2001). Ant odometry in the third dimension. *Nature*, 411(6839), 795-798. doi:10.1038/35081069. unverified
-- [@wystrach2009ants] Wystrach, A., & Beugnon, G. (2009). Ants learn geometry and features. *Current Biology*, 19(1), 61-66. doi:10.1016/j.cub.2008.11.054. unverified
-- [@wystrach2011geometry] Wystrach, A., Cheng, K., Sosa, S., & Beugnon, G. (2011). Geometry, features, and panoramic views: Ants in rectangular arenas. *Journal of Experimental Psychology: Animal Behavior Processes*, 37(4), 420-435. doi:10.1037/a0023886. unverified
-- [@yilmaz2022cold] Yilmaz, A., Gagnon, Y., Byrne, M., Baird, E., & Dacke, M. (2022). Cold-induced anesthesia impairs path integration memory in dung beetles. *Current Biology*, 32(2), 438-444.e3. doi:10.1016/j.cub.2021.10.067 (online Nov 2021). unverified
-- [@zhou2009evidence] Zhou, W., & Crystal, J. D. (2009). Evidence for remembering when events occurred in a rodent model of episodic memory. *PNAS*, 106(23), 9525-9529. doi:10.1073/pnas.0904360106. unverified
-- [@ziegler1997timecourses] Ziegler, P. E., & Wehner, R. (1997). Time-courses of memory decay in vector-based and landmark-based systems of navigation in desert ants, *Cataglyphis fortis*. *Journal of Comparative Physiology A*, 181(1), 13-20. doi:10.1007/s003590050088. unverified (decay constants taken from the abstract as returned by a search engine; full text not read)
+- [@sovrano2002modularity] Sovrano, V. A., Bisazza, A., & Vallortigara, G. (2002). Modularity and spatial reorientation in a simple mind: Encoding of geometric and nongeometric properties of a spatial environment by fish. *Cognition*, 85(2), B51-B59. doi:10.1016/S0010-0277(02)00110-5. verified
+- [@sovrano2012spatial] Sovrano, V. A., Rigosi, E., & Vallortigara, G. (2012). Spatial reorientation by geometry in bumblebees. *PLoS ONE*, 7(5), e37449. doi:10.1371/journal.pone.0037449. verified
+- [@spelke2012core] Spelke, E. S., & Lee, S. A. (2012). Core systems of geometry in animal minds. *Philosophical Transactions of the Royal Society B*, 367(1603), 2784-2793. doi:10.1098/rstb.2012.0210. verified
+- [@srinivasan2000honeybee] Srinivasan, M. V., Zhang, S., Altwein, M., & Tautz, J. (2000). Honeybee navigation: Nature and calibration of the "odometer". *Science*, 287(5454), 851-853. doi:10.1126/science.287.5454.851. verified
+- [@srinivasan2014going] Srinivasan, M. V. (2014). Going with the flow: A brief history of the study of the honeybee's navigational "odometer". *Journal of Comparative Physiology A*, 200(6), 563-573. doi:10.1007/s00359-014-0902-6. verified
+- [@stone2017anatomically] Stone, T., Webb, B., Adden, A., Weddig, N. B., Honkanen, A., Templin, R., Wcislo, W., Scimeca, L., Warrant, E., & Heinze, S. (2017). An anatomically constrained model for path integration in the bee brain. *Current Biology*, 27(20), 3069-3085.e11. doi:10.1016/j.cub.2017.08.052. verified
+- [@sturzl2008information] Stürzl, W., Cheung, A., Cheng, K., & Zeil, J. (2008). The information content of panoramic images I: The rotational errors and the similarity of views in rectangular experimental arenas. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(1), 1-14. doi:10.1037/0097-7403.34.1.1. verified
+- [@suddendorf2007evolution] Suddendorf, T., & Corballis, M. C. (2007). The evolution of foresight: What is mental time travel, and is it unique to humans? *Behavioral and Brain Sciences*, 30(3), 299-313. doi:10.1017/S0140525X07001975. verified
+- [@suddendorf2008new] Suddendorf, T., & Corballis, M. C. (2008). New evidence for animal foresight? *Animal Behaviour*, 75(5), e1-e3. doi:10.1016/j.anbehav.2008.01.006. verified
+- [@tolman1948cognitive] Tolman, E. C. (1948). Cognitive maps in rats and men. *Psychological Review*, 55(4), 189-208. doi:10.1037/h0061626. verified
+- [@toledo2020cognitive] Toledo, S., Shohami, D., Schiffner, I., Lourie, E., Orchan, Y., Bartan, Y., & Nathan, R. (2020). Cognitive map-based navigation in wild bats revealed by a new high-throughput tracking system. *Science*, 369(6500), 188-193. doi:10.1126/science.aax6904. verified
+- [@towne2008connection] Towne, W. F., & Moscrip, H. (2008). The connection between landscapes and the solar ephemeris in honeybees. *Journal of Experimental Biology*, 211(23), 3729-3736. doi:10.1242/jeb.022970. verified
+- [@tsoar2011largescale] Tsoar, A., Nathan, R., Bartan, Y., Vyssotski, A., Dell'Omo, G., & Ulanovsky, N. (2011). Large-scale navigational map in a mammal. *PNAS*, 108(37), E718-E724. doi:10.1073/pnas.1107365108. verified (pages E718-E724 from PubMed 21844350; the Crossref record lacks them)
+- [@turnerevans2017angular] Turner-Evans, D., Wegener, S., Rouault, H., Franconville, R., Wolff, T., Seelig, J. D., Druckmann, S., & Jayaraman, V. (2017). Angular velocity integration in a fly heading circuit. *eLife*, 6, e23496. doi:10.7554/eLife.23496. verified
+- [@twyman2010five] Twyman, A. D., & Newcombe, N. S. (2010). Five reasons to doubt the existence of a geometric module. *Cognitive Science*, 34(7), 1315-1356. doi:10.1111/j.1551-6709.2009.01081.x. verified
+- [@vallortigara1990geometric] Vallortigara, G., Zanforlin, M., & Pasti, G. (1990). Geometric modules in animals' spatial representations: A test with chicks (*Gallus gallus domesticus*). *Journal of Comparative Psychology*, 104(3), 248-254. doi:10.1037/0735-7036.104.3.248. verified
+- [@vallortigara2009doing] Vallortigara, G., Sovrano, V. A., & Chiandetti, C. (2009). Doing Socrates experiment right: Controlled rearing studies of geometrical knowledge in animals. *Current Opinion in Neurobiology*, 19(1), 20-26. doi:10.1016/j.conb.2009.02.002. verified
+- [@vickerstaff2010coordinate] Vickerstaff, R. J., & Cheung, A. (2010). Which coordinate system for modelling path integration? *Journal of Theoretical Biology*, 263(2), 242-261. doi:10.1016/j.jtbi.2009.11.021. verified (online December 2009, issue March 2010)
+- [@vonfrisch1967dance] von Frisch, K. (1967). *The Dance Language and Orientation of Bees*. Belknap Press of Harvard University Press. doi:10.4159/harvard.9780674418776 (1993 e-book record). verified (Open Library catalogue: Cambridge, Mass., Belknap Press of Harvard University Press, 1967, 566 pp., translated by Leigh E. Chadwick)
+- [@ward2012conditioned] Ward, R. D., Gallistel, C. R., Jensen, G., Richards, V. L., Fairhurst, S., & Balsam, P. D. (2012). Conditioned stimulus informativeness governs conditioned stimulus-unconditioned stimulus associability. *Journal of Experimental Psychology: Animal Behavior Processes*, 38(3), 217-232. doi:10.1037/a0027621. verified
+- [@ward2013information] Ward, R. D., Gallistel, C. R., & Balsam, P. D. (2013). It's the information! *Behavioural Processes*, 95, 3-7. doi:10.1016/j.beproc.2013.01.005. verified
+- [@wehner1990insects] Wehner, R., & Menzel, R. (1990). Do insects have cognitive maps? *Annual Review of Neuroscience*, 13, 403-414. doi:10.1146/annurev.ne.13.030190.002155. verified
+- [@wehner2003desert] Wehner, R. (2003). Desert ant navigation: How miniature brains solve complex tasks. *Journal of Comparative Physiology A*, 189(8), 579-588. doi:10.1007/s00359-003-0431-1. verified
+- [@wehner2008desert] Wehner, R. (2008). The desert ant's navigational toolkit: Procedural rather than positional knowledge. *Navigation: Journal of the Institute of Navigation*, 55(2), 101-114. doi:10.1002/j.2161-4296.2008.tb00421.x. verified
+- [@wehner2016steering] Wehner, R., Hoinville, T., Cruse, H., & Cheng, K. (2016). Steering intermediate courses: Desert ants combine information from various navigational routines. *Journal of Comparative Physiology A*, 202(7), 459-472. doi:10.1007/s00359-016-1094-z. verified
+- [@wehner2020desert] Wehner, R. (2020). *Desert Navigator: The Journey of an Ant*. Belknap Press of Harvard University Press. doi:10.4159/9780674247918. verified (Open Library: Harvard University Press, hardcover ISBN 9780674045880 with LC call number QL568.F7 W427 2020, e-book ISBN 9780674247918, 2020; Crossref's De Gruyter deposit gives the subtitle as "The Journey of the Ant"; Belknap imprint not separately shown in the records reached)
+- [@wehner2023cognitive] Wehner, R., Hoinville, T., & Cruse, H. (2023). On the "cognitive map debate" in insect navigation. *Studies in History and Philosophy of Science*, 102, 87-89. doi:10.1016/j.shpsa.2023.08.004. verified (Crossref; December 2023 issue; PubMed 37875384)
+- [@westeinde2024transforming] Westeinde, E. A., Kellogg, E., Dawson, P. M., Lu, J., Hamburg, L., Midler, B., Druckmann, S., & Wilson, R. I. (2024). Transforming a head direction signal into a goal-oriented steering command. *Nature*, 626(8000), 819-826. doi:10.1038/s41586-024-07039-2. verified (online 7 Feb 2024; an author correction appeared in Nature 639(8056):E21, 2025, doi:10.1038/s41586-024-08245-8, confirmed in Crossref)
+- [@wittlinger2006ant] Wittlinger, M., Wehner, R., & Wolf, H. (2006). The ant odometer: Stepping on stilts and stumps. *Science*, 312(5782), 1965-1967. doi:10.1126/science.1126912. verified
+- [@wittlinger2007desert] Wittlinger, M., Wehner, R., & Wolf, H. (2007). The desert ant odometer: A stride integrator that accounts for stride length and walking speed. *Journal of Experimental Biology*, 210(2), 198-207. doi:10.1242/jeb.02657. verified
+- [@wohlgemuth2001ant] Wohlgemuth, S., Ronacher, B., & Wehner, R. (2001). Ant odometry in the third dimension. *Nature*, 411(6839), 795-798. doi:10.1038/35081069. verified
+- [@wystrach2009ants] Wystrach, A., & Beugnon, G. (2009). Ants learn geometry and features. *Current Biology*, 19(1), 61-66. doi:10.1016/j.cub.2008.11.054. verified
+- [@wystrach2011geometry] Wystrach, A., Cheng, K., Sosa, S., & Beugnon, G. (2011). Geometry, features, and panoramic views: Ants in rectangular arenas. *Journal of Experimental Psychology: Animal Behavior Processes*, 37(4), 420-435. doi:10.1037/a0023886. verified
+- [@yilmaz2022cold] Yilmaz, A., Gagnon, Y., Byrne, M., Baird, E., & Dacke, M. (2022). Cold-induced anesthesia impairs path integration memory in dung beetles. *Current Biology*, 32(2), 438-444.e3. doi:10.1016/j.cub.2021.10.067 (online Nov 2021). verified
+- [@zhou2009evidence] Zhou, W., & Crystal, J. D. (2009). Evidence for remembering when events occurred in a rodent model of episodic memory. *PNAS*, 106(23), 9525-9529. doi:10.1073/pnas.0904360106. verified
+- [@ziegler1997timecourses] Ziegler, P. E., & Wehner, R. (1997). Time-courses of memory decay in vector-based and landmark-based systems of navigation in desert ants, *Cataglyphis fortis*. *Journal of Comparative Physiology A*, 181(1), 13-20. doi:10.1007/s003590050088. verified (decay constants, tau = 4.5 days for direction and 2.5 days for distance, confirmed in the abstract of the Zurich Open Repository record, handle 20.500.14742/30823; full text not read)
 
 ### Seed corrections (for the verifier)
 

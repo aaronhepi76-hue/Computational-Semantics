@@ -118,9 +118,10 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     its absence, with a sex-dependent left-eye bias (an avian novelty signature) for
     violations of absence that controls attributed neither to perceptual mismatch nor to representing the
     object elsewhere. [Marr:A] [Evidence:comparative] [@szabo2022young]
-11. Newborn chicks whose entire visual experience was one virtual object rotating through
-    60° recognised it from novel viewpoints [@wood2013newborn], and later from a single
-    view (one-shot) [@wood2020oneshot]; chicks reared with one object whose two faces were
+11. Newborn chicks whose only visual object experience in the first week of life was one
+    virtual object rotating through a 60° viewpoint range recognised it from novel
+    viewpoints in the second week [@wood2013newborn] [corrected by verifier], and later
+    from a single view (one-shot) [@wood2020oneshot]; chicks reared with one object whose two faces were
     a purple circle and a yellow triangle distinguished it from a purple triangle/yellow
     circle object, binding colour and shape at the onset of visual experience
     [@wood2014newly]. [Marr:A] [Evidence:comparative]
@@ -147,11 +148,15 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     identity, as in adult object files. [Marr:A] [Evidence:comparative]
     [@flombaum2004dynamic] Free-ranging rhesus monkeys also spontaneously bind features to
     individuate objects across time and occlusion [@cheries2006units].
-16. Inferior temporal neurons in monkeys with no explicit training produced larger
-    "surprise" responses when a different object emerged from an occluder than the one that
-    went behind it, and "match" neurons reinstated object-selective delay activity just
-    before the expected object emerged. [Marr:I] [Evidence:neurophysiological]
-    [@puneeth2016neural]
+16. In two macaques trained only to fixate, a small subpopulation of inferior temporal
+    neurons (64 cells, about 8% of those recorded) produced larger "surprise" responses
+    when a different object emerged from an occluder than the one that went behind it, or
+    larger "match" responses when the same object re-emerged, and match neurons reinstated
+    object-selective delay activity just before the object emerged. Significant effects
+    occurred in about 4% of neuron-object pairs, close to the 5% expected by chance,
+    although their split into surprise and match effects departed from chance; the authors
+    describe "potential signals" of object permanence. [Marr:I]
+    [Evidence:neurophysiological] [@puneeth2016neural] [corrected by verifier]
 
 ### B. The small-set object-tracking signature across species (KQ2)
 
@@ -169,8 +174,11 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     expect exactly two objects after 1+1 [@uller2001spontaneous]. (Hauser-lab caution; not
     implicated)
 19. Red-backed salamanders spontaneously "go for more" live prey in the forced-choice method
-    used with infants and monkeys [@uller2003salamanders]; secondary reports give success
-    up to 2 vs 3 and failure at 3 vs 4 (full text not checked). With larger sets, two other
+    used with infants and monkeys [@uller2003salamanders]; a later paper co-authored by
+    Uller summarises the study as success with 1 vs 2 and 2 vs 3 live fruit flies but
+    failure with 3 vs 4 and 4 vs 6 (the same ratio as 2 vs 3), and notes that fly movement
+    and other variables that co-vary with number were not controlled
+    [@krusche2010quantity] [corrected by verifier]. With larger sets, two other
     plethodontid species (*Plethodon shermani* and *P. metcalfi*) chose 8 vs 16 live
     crickets (or videos of them) but not 8 vs 12, and failed 8 vs 16 with computer-animated
     stimuli, implicating prey movement as the dominant cue; the authors read the results as
@@ -348,9 +356,13 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     related 40-Hz activity appears near 8 months [@csibra2000gamma].
     [Marr:I] [Evidence:neurophysiological]
 45. fNIRS: in 6.5-month-olds, temporal cortex responds to featural-difference but not to
-    spatiotemporal-discontinuity events, while visual cortex responds to both, an early
-    dorsal-ventral division between "where" and "what" [@wilcox2009hemodynamic;
-    @wilcox2015object]. [Marr:I] [Evidence:neuroimaging]
+    spatiotemporal-discontinuity events, while visual cortex responds to both, which the
+    authors read as early functional specialisation of temporal (ventral-stream) cortex;
+    parietal cortex was not recorded [@wilcox2009hemodynamic]. Wilcox and Biondi's review
+    adds that posterior parietal (dorsal) cortex is active during shape-difference events
+    in infants aged 6 months and younger, which complicates a simple "where" versus
+    "what" split [@wilcox2015object] [corrected by verifier].
+    [Marr:I] [Evidence:neuroimaging]
 
 ### F. Diagnostics of discreteness in working memory (KQ5)
 
@@ -452,10 +464,13 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
     also report that networks trained explicitly on numerosity still had difficulty
     acquiring an abstract concept of number (NeurIPS 2020) [@zhang2020numerosity].
     [Marr:A] [Evidence:computational]
-60. Target: PLATO, a deep-learning model trained on video, passed VOE probes of object
-    permanence, solidity, continuity, unchangeableness and directional inertia, and the
-    authors report that its learning "depends critically on object-level
-    representations" [@piloto2022intuitive].
+60. Target: PLATO, a deep-learning model trained on video, showed VOE effects on probes of
+    object persistence, solidity, continuity, unchangeableness and directional inertia, and
+    the authors report that its learning "depends critically on object-level
+    representations": object-agnostic "flat" baselines showed severely diminished or absent
+    effects. PLATO did not learn to segment or track objects: ground-truth segmentation
+    masks supplied both the objects and their correspondence across frames
+    [@piloto2022intuitive] [corrected by verifier].
     [Marr:A] [Evidence:computational]
 61. Target: deep networks given the same impoverished "visual diet" as controlled-reared
     chicks develop comparable view-invariant recognition [@pandey2024parallel].
@@ -514,7 +529,10 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
    @prasad2019using]: Chiandetti and Vallortigara's chicks were familiarised with the object
    disappearing behind two identical screens before being tested with screens differing in
    slant, height or width, and preventing contact with the object did not change their
-   choices [corrected by verifier].
+   choices [corrected by verifier]. Prasad and colleagues' chicks, however, developed
+   permanence without seeing occlusion events but not when reared with temporally
+   non-smooth objects, which the authors read as support for temporal learning models
+   (see 2) [corrected by verifier].
    *Assessment:* Stage 6 claims outside apes, corvids and parrots remain
    weak.
 
@@ -534,8 +552,10 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
    [@hauser2000spontaneous; @hauser2003spontaneous], chicks [@rugani2008discrimination],
    guppies [@agrillo2012evidence] and possibly salamanders [@uller2003salamanders]. But
    trained rhesus [@cantlon2006shared], great apes [@hanus2007discrete;
-   @cacchione2014phylogenetic], naive baboons [@barnard2013inherently] and chicks under
-   another procedure [@rugani2014small] show ratio-dependence through the small range, and
+   @cacchione2014phylogenetic] and naive baboons [@barnard2013inherently] show
+   ratio-dependence through the small range; chicks under another procedure discriminated
+   pairs that straddle the small-large boundary (4 vs 6, 4 vs 8), which the authors
+   attribute to a single analog system [@rugani2014small] [corrected by verifier]; and
    salamander large-quantity choice tracks prey movement [@krusche2010quantity]. No
    independent-lab replication of the semi-free-ranging rhesus set-size result with the same
    paradigm was found. *Response:* the two-system view predicts that tasks select systems:
@@ -561,7 +581,9 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
    tuning in numerically naive animals [@kobylkov2022number] to an innate symbolic code.
    *Reply:* Zhang and Wu's methodological critique [@zhang2020numerosity]. No reply from the
    symbolic camp itself was found. (b) PLATO [@piloto2022intuitive] learns VOE-tested
-   intuitive physics from video. *Reply:* the model's own ablations show that object-level
+   intuitive physics from video, given ground-truth segmentation masks that supply objects
+   and their correspondence across frames [corrected by verifier]. *Reply:* the model's own
+   ablations show that object-level
    representations are critical, so the result supports, rather than replaces, a built-in
    individuation format; no published reply from core-knowledge theorists was found.
    (c) Chick-matched networks [@pandey2024parallel]. *Reply:* none found; the chick evidence
@@ -633,9 +655,11 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
    [@quiltydunn2023best]; Block replies that the LoT-like evidence concerns perceptual
    working memory, not perception (see 13) [@block2023border]. Independent feature failure
    [@fougnie2011object; @markov2021realworld] and content-independent pointers
-   [@thyer2022storage] favour the multiple-slots view; same-dimension competition
-   [@wheeler2002binding] and object-level CDA [@luria2011shape] show that the index
-   organises storage.
+   [@thyer2022storage] favour the multiple-slots view. Wheeler and Treisman's result that
+   same-dimension features compete while different dimensions are stored in parallel,
+   with attention needed to bind them [@wheeler2002binding], points to dimension-specific
+   feature stores rather than whole-object storage [corrected by verifier]; object-level
+   CDA [@luria2011shape] shows that the index organises storage.
 
 2. **Is the object index the source of small exact number?** Carey's bootstrapping account
    takes parallel individuation (object files) plus natural-language set quantifiers as
@@ -674,7 +698,8 @@ the semi-free-ranging rhesus paradigms are scarce (see Challenges 3).
 supported in birds and primates: visually naive chicks complete occluded objects, reason
 about hidden objects' size, bind colour and shape at first sight, individuate objects by
 property and kind, and prefer self-propelled agents; apes and some corvids and parrots
-solve invisible displacements; monkey IT neurons signal occlusion violations. The format
+solve invisible displacements; a small subpopulation of monkey IT neurons carries surprise
+and match signals across occlusion [corrected by verifier]. The format
 that best fits is an index with bound features and spatiotemporal priority.
 
 **Cited findings.** Findings 1-16; [@call2001object; @pepperberg1990object;
@@ -852,7 +877,9 @@ commentaries were checked at title level only.
 **Takeaway.** Number-tuned units in trained and untrained networks [@nasr2019number;
 @kim2021visual] weaken one inference in note 04 (tuning in naive animals implies an innate
 symbolic code) but face a methodological critique [@zhang2020numerosity]; PLATO
-[@piloto2022intuitive] succeeded only with object-level representations. No reply from the
+[@piloto2022intuitive] showed robust VOE effects only with object-level representations
+(object-agnostic baselines' effects were severely diminished or absent), and its objects
+were supplied by ground-truth segmentation masks [corrected by verifier]. No reply from the
 symbolic camp itself was found for either.
 
 **Cited findings.** Findings 59-61; Challenges 5.
@@ -1014,56 +1041,56 @@ All seed items were found. Corrections and clarifications:
 - [@pepperberg2015reply] Pepperberg, I. M. (2015). Reply to Jaakkola (2014): "Do animals understand invisible displacement? A critical review". *Journal of Comparative Psychology*, 129(2), 198-201. https://doi.org/10.1037/a0038319 — verified (Crossref, PubMed 25984939; abstract checked; a rejoinder by Jaakkola, J. Comp. Psychol. 2015, exists and is not cited here)
 - [@phillips2007evidence] Phillips, W., & Santos, L. R. (2007). Evidence for kind representations in the absence of language: Experiments with rhesus monkeys (*Macaca mulatta*). *Cognition*, 102(3), 455-463. https://doi.org/10.1016/j.cognition.2006.01.009 — verified (Crossref, PubMed 16516187; abstract checked)
 - [@phillips2010essentialism] Phillips, W., Shankar, M., & Santos, L. R. (2010). Essentialism in the absence of language? Evidence from rhesus monkeys (*Macaca mulatta*). *Developmental Science*, 13(4), F1-F7. https://doi.org/10.1111/j.1467-7687.2010.00982.x — verified (Crossref; PubMed 20590717 confirms pages F1-F7; abstract checked)
-- [@piazza2011subitizing] Piazza, M., Fumarola, A., Chinello, A., & Melcher, D. (2011). Subitizing reflects visuo-spatial object individuation capacity. *Cognition*, 121(1), 147-153. https://doi.org/10.1016/j.cognition.2011.05.007 — unverified (Crossref; PubMed abstract checked)
-- [@piloto2022intuitive] Piloto, L. S., Weinstein, A., Battaglia, P., & Botvinick, M. (2022). Intuitive physics learning in a deep-learning model inspired by developmental psychology. *Nature Human Behaviour*, 6(9), 1257-1267. https://doi.org/10.1038/s41562-022-01394-8 — unverified (Crossref; abstract checked; publisher correction 6:1181)
-- [@plate1998chunks] Plate, T. A. (1998). Chunks, bindings, STAR, and Holographic Reduced Representations. *Behavioral and Brain Sciences*, 21(6), 844-845. https://doi.org/10.1017/S0140525X98361762 — unverified (Crossref; title level only)
-- [@pollok2000development] Pollok, B., Prior, H., & Güntürkün, O. (2000). Development of object permanence in food-storing magpies (*Pica pica*). *Journal of Comparative Psychology*, 114(2), 148-157. https://doi.org/10.1037/0735-7036.114.2.148 — unverified (Crossref; abstract checked)
-- [@pomiechowska2021nonverbal] Pomiechowska, B., & Gliga, T. (2021). Nonverbal category knowledge limits the amount of information encoded in object representations: EEG evidence from 12-month-old infants. *Royal Society Open Science*, 8(3), 200782. https://doi.org/10.1098/rsos.200782 — unverified (Crossref; abstract checked)
-- [@prasad2019using] Prasad, A., Wood, S. M. W., & Wood, J. N. (2019). Using automated controlled rearing to explore the origins of object permanence. *Developmental Science*, 22(3), e12796. https://doi.org/10.1111/desc.12796 — unverified (Crossref; abstract checked)
-- [@pratte2017accounting] Pratte, M. S., Park, Y. E., Rademaker, R. L., & Tong, F. (2017). Accounting for stimulus-specific variation in precision reveals a discrete capacity limit in visual working memory. *Journal of Experimental Psychology: Human Perception and Performance*, 43(1), 6-17. https://doi.org/10.1037/xhp0000302 — unverified (Crossref; PubMed abstract checked)
-- [@puneeth2016neural] Puneeth, N. C., & Arun, S. P. (2016). A neural substrate for object permanence in monkey inferotemporal cortex. *Scientific Reports*, 6, 30808. https://doi.org/10.1038/srep30808 — unverified (Crossref; abstract checked)
-- [@pylyshyn1988tracking] Pylyshyn, Z. W., & Storm, R. W. (1988). Tracking multiple independent targets: Evidence for a parallel tracking mechanism. *Spatial Vision*, 3(3), 179-197. https://doi.org/10.1163/156856888X00122 — unverified (Crossref; "four to five targets" from general literature, not checked against text)
-- [@pylyshyn1989role] Pylyshyn, Z. (1989). The role of location indexes in spatial perception: A sketch of the FINST spatial-index model. *Cognition*, 32(1), 65-97. https://doi.org/10.1016/0010-0277(89)90014-0 — unverified here (verified in another note)
-- [@pylyshyn2001visual] Pylyshyn, Z. W. (2001). Visual indexes, preconceptual objects, and situated vision. *Cognition*, 80(1-2), 127-158. https://doi.org/10.1016/S0010-0277(00)00156-6 — unverified (Crossref)
-- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261 (online 2022). https://doi.org/10.1017/S0140525X22002849 — unverified here (verified in other notes; abstract checked)
-- [@regolin1995perception] Regolin, L., & Vallortigara, G. (1995). Perception of partly occluded objects by young chicks. *Perception & Psychophysics*, 57(7), 971-976. https://doi.org/10.3758/BF03205456 — unverified (Crossref; PubMed abstract checked)
-- [@rosasalva2015roots] Rosa-Salva, O., Mayer, U., & Vallortigara, G. (2015). Roots of a social brain: Developmental models of emerging animacy-detection mechanisms. *Neuroscience & Biobehavioral Reviews*, 50, 150-168. https://doi.org/10.1016/j.neubiorev.2014.12.015 — unverified (Crossref; title level only)
-- [@rosssheehy2003development] Ross-Sheehy, S., Oakes, L. M., & Luck, S. J. (2003). The development of visual short-term memory capacity in infants. *Child Development*, 74(6), 1807-1822. https://doi.org/10.1046/j.1467-8624.2003.00639.x — unverified (Crossref; abstract checked)
-- [@rouder2008assessment] Rouder, J. N., Morey, R. D., Cowan, N., Zwilling, C. E., Morey, C. C., & Pratte, M. S. (2008). An assessment of fixed-capacity models of visual working memory. *PNAS*, 105(16), 5975-5979. https://doi.org/10.1073/pnas.0711295105 — unverified (Crossref; PubMed abstract checked)
-- [@rugani2008discrimination] Rugani, R., Regolin, L., & Vallortigara, G. (2008). Discrimination of small numerosities in young chicks. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(3), 388-399. https://doi.org/10.1037/0097-7403.34.3.388 — unverified (Crossref; abstract checked)
-- [@rugani2009arithmetic] Rugani, R., Fontanari, L., Simoni, E., Regolin, L., & Vallortigara, G. (2009). Arithmetic in newborn chicks. *Proceedings of the Royal Society B*, 276(1666), 2451-2460. https://doi.org/10.1098/rspb.2009.0044 — unverified (Crossref; abstract checked)
-- [@rugani2014small] Rugani, R., Vallortigara, G., & Regolin, L. (2014). From small to large: Numerical discrimination by young domestic chicks (*Gallus gallus*). *Journal of Comparative Psychology*, 128(2), 163-171. https://doi.org/10.1037/a0034513 — unverified (Crossref; abstract checked; correction 128(3):250)
-- [@santos2002object] Santos, L. R., Sulkowski, G. M., Spaepen, G. M., & Hauser, M. D. (2002). Object individuation using property/kind information in rhesus macaques (*Macaca mulatta*). *Cognition*, 83(3), 241-264. https://doi.org/10.1016/S0010-0277(02)00006-9 — unverified (Crossref; PubMed abstract checked; Hauser co-author, not named in ORI notice)
-- [@scholl1999tracking] Scholl, B. J., & Pylyshyn, Z. W. (1999). Tracking multiple items through occlusion: Clues to visual objecthood. *Cognitive Psychology*, 38(2), 259-290. https://doi.org/10.1006/cogp.1998.0698 — unverified (Crossref)
-- [@scholl2001objects] Scholl, B. J. (2001). Objects and attention: The state of the art. *Cognition*, 80(1-2), 1-46. https://doi.org/10.1016/S0010-0277(00)00152-9 — unverified here (verified in another note)
-- [@schurgin2020psychophysical] Schurgin, M. W., Wixted, J. T., & Brady, T. F. (2020). Psychophysical scaling reveals a unified theory of visual memory strength. *Nature Human Behaviour*, 4(11), 1156-1172. https://doi.org/10.1038/s41562-020-00938-0 — unverified (Crossref; PubMed abstract checked; erratum 2021)
-- [@shin2017visual] Shin, H., & Ma, W. J. (2017). Visual short-term memory for oriented, colored objects. *Journal of Vision*, 17(9), 12. https://doi.org/10.1167/17.9.12 — unverified (Crossref; abstract checked)
-- [@stavans2019catastrophic] Stavans, M., Lin, Y., Wu, D., & Baillargeon, R. (2019). Catastrophic individuation failures in infancy: A new model and predictions. *Psychological Review*, 126(2), 196-225. https://doi.org/10.1037/rev0000136 — unverified here (verified in note 05)
-- [@sweller1998measure] Sweller, J. (1998). Can we measure working memory without contamination from knowledge held in long-term memory? *Behavioral and Brain Sciences*, 21(6), 845-846. https://doi.org/10.1017/S0140525X98371769 — unverified (Crossref; title level only)
-- [@szabo2022young] Szabó, E., Chiandetti, C., Téglás, E., Versace, E., Csibra, G., Kovács, Á. M., & Vallortigara, G. (2022). Young domestic chicks spontaneously represent the absence of objects. *eLife*, 11, e67208. https://doi.org/10.7554/eLife.67208 — unverified (Crossref; abstract checked)
-- [@thompson1997languagenaive] Thompson, R. K. R., Oden, D. L., & Boysen, S. T. (1997). Language-naive chimpanzees (*Pan troglodytes*) judge relations between relations in a conceptual matching-to-sample task. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(1), 31-43. https://doi.org/10.1037/0097-7403.23.1.31 — unverified here (verified in another note; abstract checked)
-- [@thyer2022storage] Thyer, W., Adam, K. C. S., Diaz, G. K., Velázquez Sánchez, I. N., Vogel, E. K., & Awh, E. (2022). Storage in visual working memory recruits a content-independent pointer system. *Psychological Science*, 33(10), 1680-1694. https://doi.org/10.1177/09567976221090923 — unverified (Crossref; PubMed abstract checked)
-- [@todd2004capacity] Todd, J. J., & Marois, R. (2004). Capacity limit of visual short-term memory in human posterior parietal cortex. *Nature*, 428(6984), 751-754. https://doi.org/10.1038/nature02466 — unverified (Crossref; PubMed abstract checked)
-- [@uller2001spontaneous] Uller, C., Hauser, M., & Carey, S. (2001). Spontaneous representation of number in cotton-top tamarins (*Saguinus oedipus*). *Journal of Comparative Psychology*, 115(3), 248-257. https://doi.org/10.1037/0735-7036.115.3.248 — unverified (Crossref; abstract checked; Hauser co-author, not named in ORI notice)
-- [@uller2003salamanders] Uller, C., Jaeger, R., Guidry, G., & Martin, C. (2003). Salamanders (*Plethodon cinereus*) go for more: Rudiments of number in an amphibian. *Animal Cognition*, 6(2), 105-112. https://doi.org/10.1007/s10071-003-0167-x — unverified (Crossref; PubMed abstract checked; set sizes not checked)
-- [@utochkin2020independent] Utochkin, I. S., & Brady, T. F. (2020). Independent storage of different features of real-world objects in long-term memory. *Journal of Experimental Psychology: General*, 149(3), 530-549. https://doi.org/10.1037/xge0000664 — unverified (Crossref; abstract checked)
-- [@vallortigara2012core] Vallortigara, G. (2012). Core knowledge of object, number, and geometry: A comparative and neural approach. *Cognitive Neuropsychology*, 29(1-2), 213-236. https://doi.org/10.1080/02643294.2012.654772 — unverified (Crossref; abstract checked)
-- [@vandenberg2012variability] van den Berg, R., Shin, H., Chou, W.-C., George, R., & Ma, W. J. (2012). Variability in encoding precision accounts for visual short-term memory limitations. *PNAS*, 109(22), 8780-8785. https://doi.org/10.1073/pnas.1117465109 — unverified (Crossref; PubMed abstract checked)
-- [@vandewalle2000bases] Van de Walle, G. A., Carey, S., & Prevor, M. (2000). Bases for object individuation in infancy: Evidence from manual search. *Journal of Cognition and Development*, 1(3), 249-280. https://doi.org/10.1207/S15327647JCD0103_1 — unverified (Crossref; abstract checked)
-- [@versace2018priors] Versace, E., Martinho-Truswell, A., Kacelnik, A., & Vallortigara, G. (2018). Priors in animal and artificial intelligence: Where does learning begin? *Trends in Cognitive Sciences*, 22(11), 963-965. https://doi.org/10.1016/j.tics.2018.07.005 — unverified (Crossref; title level only)
-- [@vogel2004neural] Vogel, E. K., & Machizawa, M. G. (2004). Neural activity predicts individual differences in visual working memory capacity. *Nature*, 428(6984), 748-751. https://doi.org/10.1038/nature02447 — unverified (Crossref; PubMed abstract checked)
-- [@volter2023dogs] Völter, C. J., Tomašić, A., Nipperdey, L., & Huber, L. (2023). Dogs' expectations about occlusion events: From expectancy violation to exploration. *Proceedings of the Royal Society B*, 290(2003), 20230696. https://doi.org/10.1098/rspb.2023.0696 — unverified (Crossref; abstract checked)
-- [@waltz1999system] Waltz, J. A., Knowlton, B. J., Holyoak, K. J., Boone, K. B., Mishkin, F. S., de Menezes Santos, M., Thomas, C. R., & Miller, B. L. (1999). A system for relational reasoning in human prefrontal cortex. *Psychological Science*, 10(2), 119-125. https://doi.org/10.1111/1467-9280.00118 — unverified (Crossref; abstract checked; full author list to confirm)
-- [@wheeler2002binding] Wheeler, M. E., & Treisman, A. M. (2002). Binding in short-term visual memory. *Journal of Experimental Psychology: General*, 131(1), 48-64. https://doi.org/10.1037/0096-3445.131.1.48 — unverified (Crossref; PubMed abstract checked)
-- [@wilcox1998object] Wilcox, T., & Baillargeon, R. (1998). Object individuation in infancy: The use of featural information in reasoning about occlusion events. *Cognitive Psychology*, 37(2), 97-155. https://doi.org/10.1006/cogp.1998.0690 — unverified here (verified in note 05; abstract checked)
-- [@wilcox2009hemodynamic] Wilcox, T., Bortfeld, H., Woods, R., Wruck, E., Armstrong, J., & Boas, D. (2009). Hemodynamic changes in the infant cortex during the processing of featural and spatiotemporal information. *Neuropsychologia*, 47(3), 657-662. https://doi.org/10.1016/j.neuropsychologia.2008.11.014 — unverified (Crossref; PubMed abstract checked)
-- [@wilcox2015object] Wilcox, T., & Biondi, M. (2015). Object processing in the infant: Lessons from neuroscience. *Trends in Cognitive Sciences*, 19(7), 406-413. https://doi.org/10.1016/j.tics.2015.04.009 — unverified (Crossref; PubMed abstract checked)
-- [@williams2022count] Williams, J. R., Robinson, M. M., Schurgin, M. W., Wixted, J. T., & Brady, T. F. (2022). You cannot "count" how many items people remember in visual working memory: The importance of signal detection-based measures for understanding change detection performance. *Journal of Experimental Psychology: Human Perception and Performance*, 48(12), 1390-1409. https://doi.org/10.1037/xhp0001055 — unverified (Crossref; abstract checked)
-- [@wood2013newborn] Wood, J. N. (2013). Newborn chickens generate invariant object representations at the onset of visual object experience. *PNAS*, 110(34), 14000-14005. https://doi.org/10.1073/pnas.1308246110 — unverified (Crossref; abstract checked)
-- [@wood2014newly] Wood, J. N. (2014). Newly hatched chicks solve the visual binding problem. *Psychological Science*, 25(7), 1475-1481. https://doi.org/10.1177/0956797614528955 — unverified (Crossref; PubMed abstract checked)
-- [@wood2020oneshot] Wood, J. N., & Wood, S. M. W. (2020). One-shot learning of view-invariant object representations in newborn chicks. *Cognition*, 199, 104192. https://doi.org/10.1016/j.cognition.2020.104192 — unverified (Crossref; PubMed abstract checked)
-- [@wood2024object] Wood, J. N., Ullman, T. D., Wood, B. W., Spelke, E. S., & Wood, S. M. W. (2024). Object permanence in newborn chicks is robust against opposing evidence. arXiv:2402.14641. https://doi.org/10.48550/arXiv.2402.14641 — unverified (preprint; arXiv metadata and abstract checked; no journal version found)
-- [@xu1996infants] Xu, F., & Carey, S. (1996). Infants' metaphysics: The case of numerical identity. *Cognitive Psychology*, 30(2), 111-153. https://doi.org/10.1006/cogp.1996.0005 — unverified here (verified in note 05)
+- [@piazza2011subitizing] Piazza, M., Fumarola, A., Chinello, A., & Melcher, D. (2011). Subitizing reflects visuo-spatial object individuation capacity. *Cognition*, 121(1), 147-153. https://doi.org/10.1016/j.cognition.2011.05.007 — verified (Crossref, PubMed 21679934; abstract checked)
+- [@piloto2022intuitive] Piloto, L. S., Weinstein, A., Battaglia, P., & Botvinick, M. (2022). Intuitive physics learning in a deep-learning model inspired by developmental psychology. *Nature Human Behaviour*, 6(9), 1257-1267. https://doi.org/10.1038/s41562-022-01394-8 — verified (Crossref, PubMed 35817932; PMC9489531 full text checked: ground-truth segmentation masks supply objects and cross-frame correspondence, flat baselines severely diminished or absent; claims qualified; publisher correction 6(8):1181)
+- [@plate1998chunks] Plate, T. A. (1998). Chunks, bindings, STAR, and Holographic Reduced Representations. *Behavioral and Brain Sciences*, 21(6), 844-845. https://doi.org/10.1017/S0140525X98361762 — verified (Crossref; abstract checked: argues vector-based relational schemes are not as clearly in STAR's favour as Halford et al. portray)
+- [@pollok2000development] Pollok, B., Prior, H., & Güntürkün, O. (2000). Development of object permanence in food-storing magpies (*Pica pica*). *Journal of Comparative Psychology*, 114(2), 148-157. https://doi.org/10.1037/0735-7036.114.2.148 — verified (Crossref, PubMed 10890586; abstract checked)
+- [@pomiechowska2021nonverbal] Pomiechowska, B., & Gliga, T. (2021). Nonverbal category knowledge limits the amount of information encoded in object representations: EEG evidence from 12-month-old infants. *Royal Society Open Science*, 8(3), 200782. https://doi.org/10.1098/rsos.200782 — verified (Crossref; abstract checked; N = 48 12-month-olds)
+- [@prasad2019using] Prasad, A., Wood, S. M. W., & Wood, J. N. (2019). Using automated controlled rearing to explore the origins of object permanence. *Developmental Science*, 22(3), e12796. https://doi.org/10.1111/desc.12796 — verified (Crossref; abstract checked; use in Challenge 1 qualified)
+- [@pratte2017accounting] Pratte, M. S., Park, Y. E., Rademaker, R. L., & Tong, F. (2017). Accounting for stimulus-specific variation in precision reveals a discrete capacity limit in visual working memory. *Journal of Experimental Psychology: Human Perception and Performance*, 43(1), 6-17. https://doi.org/10.1037/xhp0000302 — verified (Crossref; abstract checked)
+- [@puneeth2016neural] Puneeth, N. C., & Arun, S. P. (2016). A neural substrate for object permanence in monkey inferotemporal cortex. *Scientific Reports*, 6, 30808. https://doi.org/10.1038/srep30808 — verified (Crossref, PubMed 27484111; PMC4971456 full text checked: two monkeys, small subpopulation of neurons; claim qualified)
+- [@pylyshyn1988tracking] Pylyshyn, Z. W., & Storm, R. W. (1988). Tracking multiple independent targets: Evidence for a parallel tracking mechanism. *Spatial Vision*, 3(3), 179-197. https://doi.org/10.1163/156856888X00122 — verified (Crossref; OpenAlex abstract checked: up to 5 targets among 10 identical moving objects)
+- [@pylyshyn1989role] Pylyshyn, Z. (1989). The role of location indexes in spatial perception: A sketch of the FINST spatial-index model. *Cognition*, 32(1), 65-97. https://doi.org/10.1016/0010-0277(89)90014-0 — verified (Crossref, PubMed 2752706; abstract checked)
+- [@pylyshyn2001visual] Pylyshyn, Z. W. (2001). Visual indexes, preconceptual objects, and situated vision. *Cognition*, 80(1-2), 127-158. https://doi.org/10.1016/S0010-0277(00)00156-6 — verified (Crossref, PubMed 11245842; abstract checked)
+- [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261 (online 2022). https://doi.org/10.1017/S0140525X22002849 — verified (Crossref; abstract and preprint section 4.1 checked: object files said to have discrete constituents, role-filler independence, predicate-argument structure and abstract content)
+- [@regolin1995perception] Regolin, L., & Vallortigara, G. (1995). Perception of partly occluded objects by young chicks. *Perception & Psychophysics*, 57(7), 971-976. https://doi.org/10.3758/BF03205456 — verified (Crossref, PubMed 8532500; abstract checked)
+- [@rosasalva2015roots] Rosa-Salva, O., Mayer, U., & Vallortigara, G. (2015). Roots of a social brain: Developmental models of emerging animacy-detection mechanisms. *Neuroscience & Biobehavioral Reviews*, 50, 150-168. https://doi.org/10.1016/j.neubiorev.2014.12.015 — verified (Crossref, PubMed 25544151; abstract checked; Crossref and PubMed give the surname as "Rosa Salva")
+- [@rosssheehy2003development] Ross-Sheehy, S., Oakes, L. M., & Luck, S. J. (2003). The development of visual short-term memory capacity in infants. *Child Development*, 74(6), 1807-1822. https://doi.org/10.1046/j.1467-8624.2003.00639.x — verified (Crossref; abstract checked)
+- [@rouder2008assessment] Rouder, J. N., Morey, R. D., Cowan, N., Zwilling, C. E., Morey, C. C., & Pratte, M. S. (2008). An assessment of fixed-capacity models of visual working memory. *PNAS*, 105(16), 5975-5979. https://doi.org/10.1073/pnas.0711295105 — verified (Crossref; abstract checked)
+- [@rugani2008discrimination] Rugani, R., Regolin, L., & Vallortigara, G. (2008). Discrimination of small numerosities in young chicks. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(3), 388-399. https://doi.org/10.1037/0097-7403.34.3.388 — verified (Crossref, PubMed 18665721; abstract checked)
+- [@rugani2009arithmetic] Rugani, R., Fontanari, L., Simoni, E., Regolin, L., & Vallortigara, G. (2009). Arithmetic in newborn chicks. *Proceedings of the Royal Society B*, 276(1666), 2451-2460. https://doi.org/10.1098/rspb.2009.0044 — verified (Crossref; abstract checked)
+- [@rugani2014small] Rugani, R., Vallortigara, G., & Regolin, L. (2014). From small to large: Numerical discrimination by young domestic chicks (*Gallus gallus*). *Journal of Comparative Psychology*, 128(2), 163-171. https://doi.org/10.1037/a0034513 — verified (Crossref; abstract checked; online 2013; correction 128(3):250; use in Challenge 3 corrected, full text not checked)
+- [@santos2002object] Santos, L. R., Sulkowski, G. M., Spaepen, G. M., & Hauser, M. D. (2002). Object individuation using property/kind information in rhesus macaques (*Macaca mulatta*). *Cognition*, 83(3), 241-264. https://doi.org/10.1016/S0010-0277(02)00006-9 — verified (Crossref, PubMed 11934403; abstract checked; Hauser co-author, not named in ORI notice)
+- [@scholl1999tracking] Scholl, B. J., & Pylyshyn, Z. W. (1999). Tracking multiple items through occlusion: Clues to visual objecthood. *Cognitive Psychology*, 38(2), 259-290. https://doi.org/10.1006/cogp.1998.0698 — verified (Crossref, PubMed 10090804; abstract checked)
+- [@scholl2001objects] Scholl, B. J. (2001). Objects and attention: The state of the art. *Cognition*, 80(1-2), 1-46. https://doi.org/10.1016/S0010-0277(00)00152-9 — verified (Crossref, PubMed 11245838; abstract checked)
+- [@schurgin2020psychophysical] Schurgin, M. W., Wixted, J. T., & Brady, T. F. (2020). Psychophysical scaling reveals a unified theory of visual memory strength. *Nature Human Behaviour*, 4(11), 1156-1172. https://doi.org/10.1038/s41562-020-00938-0 — verified (Crossref, PubMed 32895546; abstract checked; publisher correction 5(6):804, online October 2020)
+- [@shin2017visual] Shin, H., & Ma, W. J. (2017). Visual short-term memory for oriented, colored objects. *Journal of Vision*, 17(9), 12. https://doi.org/10.1167/17.9.12 — verified (Crossref; OpenAlex abstract checked)
+- [@stavans2019catastrophic] Stavans, M., Lin, Y., Wu, D., & Baillargeon, R. (2019). Catastrophic individuation failures in infancy: A new model and predictions. *Psychological Review*, 126(2), 196-225. https://doi.org/10.1037/rev0000136 — verified (Crossref; abstract checked)
+- [@sweller1998measure] Sweller, J. (1998). Can we measure working memory without contamination from knowledge held in long-term memory? *Behavioral and Brain Sciences*, 21(6), 845-846. https://doi.org/10.1017/S0140525X98371769 — verified (Crossref; abstract checked: the commentary holds that telling relational-complexity effects from differences in expertise held in long-term memory is currently problematic)
+- [@szabo2022young] Szabó, E., Chiandetti, C., Téglás, E., Versace, E., Csibra, G., Kovács, Á. M., & Vallortigara, G. (2022). Young domestic chicks spontaneously represent the absence of objects. *eLife*, 11, e67208. https://doi.org/10.7554/eLife.67208 — verified (Crossref; eLife abstract checked)
+- [@thompson1997languagenaive] Thompson, R. K. R., Oden, D. L., & Boysen, S. T. (1997). Language-naive chimpanzees (*Pan troglodytes*) judge relations between relations in a conceptual matching-to-sample task. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(1), 31-43. https://doi.org/10.1037/0097-7403.23.1.31 — verified (Crossref, PubMed 9008861; abstract checked: the chimpanzees had conditional and numeric token training)
+- [@thyer2022storage] Thyer, W., Adam, K. C. S., Diaz, G. K., Velázquez Sánchez, I. N., Vogel, E. K., & Awh, E. (2022). Storage in visual working memory recruits a content-independent pointer system. *Psychological Science*, 33(10), 1680-1694. https://doi.org/10.1177/09567976221090923 — verified (Crossref, PubMed 36006809; abstract checked; online August 2022)
+- [@todd2004capacity] Todd, J. J., & Marois, R. (2004). Capacity limit of visual short-term memory in human posterior parietal cortex. *Nature*, 428(6984), 751-754. https://doi.org/10.1038/nature02466 — verified (Crossref, PubMed 15085133; abstract checked)
+- [@uller2001spontaneous] Uller, C., Hauser, M., & Carey, S. (2001). Spontaneous representation of number in cotton-top tamarins (*Saguinus oedipus*). *Journal of Comparative Psychology*, 115(3), 248-257. https://doi.org/10.1037/0735-7036.115.3.248 — verified (Crossref, PubMed 11594494; abstract checked: inconsistent outcomes were 1, 3, or one object of double mass; Hauser co-author, not named in ORI notice)
+- [@uller2003salamanders] Uller, C., Jaeger, R., Guidry, G., & Martin, C. (2003). Salamanders (*Plethodon cinereus*) go for more: Rudiments of number in an amphibian. *Animal Cognition*, 6(2), 105-112. https://doi.org/10.1007/s10071-003-0167-x — verified (Crossref, PubMed 12709845; abstract checked; set sizes taken from Krusche, Uller & Dicke 2010; finding 19 corrected)
+- [@utochkin2020independent] Utochkin, I. S., & Brady, T. F. (2020). Independent storage of different features of real-world objects in long-term memory. *Journal of Experimental Psychology: General*, 149(3), 530-549. https://doi.org/10.1037/xge0000664 — verified (Crossref, PubMed 31414858; abstract checked; online August 2019)
+- [@vallortigara2012core] Vallortigara, G. (2012). Core knowledge of object, number, and geometry: A comparative and neural approach. *Cognitive Neuropsychology*, 29(1-2), 213-236. https://doi.org/10.1080/02643294.2012.654772 — verified (Crossref, PubMed 22292801; abstract checked)
+- [@vandenberg2012variability] van den Berg, R., Shin, H., Chou, W.-C., George, R., & Ma, W. J. (2012). Variability in encoding precision accounts for visual short-term memory limitations. *PNAS*, 109(22), 8780-8785. https://doi.org/10.1073/pnas.1117465109 — verified (Crossref, PubMed 22582168; abstract checked)
+- [@vandewalle2000bases] Van de Walle, G. A., Carey, S., & Prevor, M. (2000). Bases for object individuation in infancy: Evidence from manual search. *Journal of Cognition and Development*, 1(3), 249-280. https://doi.org/10.1207/S15327647JCD0103_1 — verified (Crossref; OpenAlex abstract checked)
+- [@versace2018priors] Versace, E., Martinho-Truswell, A., Kacelnik, A., & Vallortigara, G. (2018). Priors in animal and artificial intelligence: Where does learning begin? *Trends in Cognitive Sciences*, 22(11), 963-965. https://doi.org/10.1016/j.tics.2018.07.005 — verified (Crossref, PubMed 30097305; abstract checked; short Forum article)
+- [@vogel2004neural] Vogel, E. K., & Machizawa, M. G. (2004). Neural activity predicts individual differences in visual working memory capacity. *Nature*, 428(6984), 748-751. https://doi.org/10.1038/nature02447 — verified (Crossref, PubMed 15085132; abstract checked)
+- [@volter2023dogs] Völter, C. J., Tomašić, A., Nipperdey, L., & Huber, L. (2023). Dogs' expectations about occlusion events: From expectancy violation to exploration. *Proceedings of the Royal Society B*, 290(2003), 20230696. https://doi.org/10.1098/rspb.2023.0696 — verified (Crossref, PubMed 37464755; abstract and methods checked, PMC10354481)
+- [@waltz1999system] Waltz, J. A., Knowlton, B. J., Holyoak, K. J., Boone, K. B., Mishkin, F. S., de Menezes Santos, M., Thomas, C. R., & Miller, B. L. (1999). A system for relational reasoning in human prefrontal cortex. *Psychological Science*, 10(2), 119-125. https://doi.org/10.1111/1467-9280.00118 — verified (Crossref; abstract checked; eight-author list confirmed)
+- [@wheeler2002binding] Wheeler, M. E., & Treisman, A. M. (2002). Binding in short-term visual memory. *Journal of Experimental Psychology: General*, 131(1), 48-64. https://doi.org/10.1037/0096-3445.131.1.48 — verified (Crossref, PubMed 11900102; abstract checked; internal debate 1 wording corrected)
+- [@wilcox1998object] Wilcox, T., & Baillargeon, R. (1998). Object individuation in infancy: The use of featural information in reasoning about occlusion events. *Cognitive Psychology*, 37(2), 97-155. https://doi.org/10.1006/cogp.1998.0690 — verified (Crossref, PubMed 9878104; abstract checked)
+- [@wilcox2009hemodynamic] Wilcox, T., Bortfeld, H., Woods, R., Wruck, E., Armstrong, J., & Boas, D. (2009). Hemodynamic changes in the infant cortex during the processing of featural and spatiotemporal information. *Neuropsychologia*, 47(3), 657-662. https://doi.org/10.1016/j.neuropsychologia.2008.11.014 — verified (Crossref, PubMed 19071143; full text checked, PMC2705971: probes over occipital and temporal cortex only; finding 45 corrected)
+- [@wilcox2015object] Wilcox, T., & Biondi, M. (2015). Object processing in the infant: Lessons from neuroscience. *Trends in Cognitive Sciences*, 19(7), 406-413. https://doi.org/10.1016/j.tics.2015.04.009 — verified (Crossref, PubMed 26008625; full text checked, PMC4968402; finding 45 corrected)
+- [@williams2022count] Williams, J. R., Robinson, M. M., Schurgin, M. W., Wixted, J. T., & Brady, T. F. (2022). You cannot "count" how many items people remember in visual working memory: The importance of signal detection-based measures for understanding change detection performance. *Journal of Experimental Psychology: Human Perception and Performance*, 48(12), 1390-1409. https://doi.org/10.1037/xhp0001055 — verified (Crossref, PubMed 36222675; abstract checked)
+- [@wood2013newborn] Wood, J. N. (2013). Newborn chickens generate invariant object representations at the onset of visual object experience. *PNAS*, 110(34), 14000-14005. https://doi.org/10.1073/pnas.1308246110 — verified (Crossref, PubMed 23918372; abstract checked; finding 11 wording corrected)
+- [@wood2014newly] Wood, J. N. (2014). Newly hatched chicks solve the visual binding problem. *Psychological Science*, 25(7), 1475-1481. https://doi.org/10.1177/0956797614528955 — verified (Crossref, PubMed 24840718; abstract checked)
+- [@wood2020oneshot] Wood, J. N., & Wood, S. M. W. (2020). One-shot learning of view-invariant object representations in newborn chicks. *Cognition*, 199, 104192. https://doi.org/10.1016/j.cognition.2020.104192 — verified (Crossref, PubMed 32199170; abstract checked)
+- [@wood2024object] Wood, J. N., Ullman, T. D., Wood, B. W., Spelke, E. S., & Wood, S. M. W. (2024). Object permanence in newborn chicks is robust against opposing evidence. arXiv:2402.14641. https://doi.org/10.48550/arXiv.2402.14641 — verified (preprint, not peer-reviewed; arXiv and DataCite metadata and abstract checked; no journal version found in Crossref or OpenAlex, December 2026)
+- [@xu1996infants] Xu, F., & Carey, S. (1996). Infants' metaphysics: The case of numerical identity. *Cognitive Psychology*, 30(2), 111-153. https://doi.org/10.1006/cogp.1996.0005 — verified (Crossref, PubMed 8635312; abstract checked)
 - [@xu1999infants] Xu, F., Carey, S., & Welch, J. (1999). Infants' ability to use object kind information for object individuation. *Cognition*, 70(2), 137-166. https://doi.org/10.1016/S0010-0277(99)00007-4 — unverified (Crossref; PubMed abstract checked)
 - [@xu2002limitations] Xu, Y. (2002). Limitations of object-based feature encoding in visual short-term memory. *Journal of Experimental Psychology: Human Perception and Performance*, 28(2), 458-468. https://doi.org/10.1037/0096-1523.28.2.458 — unverified (Crossref; abstract checked)
 - [@xu2005object] Xu, F., & Baker, A. (2005). Object individuation in 10-month-old infants using a simplified manual search method. *Journal of Cognition and Development*, 6(3), 307-323. https://doi.org/10.1207/s15327647jcd0603_1 — unverified (Crossref; abstract checked)

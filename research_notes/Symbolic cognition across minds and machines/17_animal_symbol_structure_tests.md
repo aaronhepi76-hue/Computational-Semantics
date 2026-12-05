@@ -3,7 +3,7 @@ id: "17"
 slug: animal_symbol_structure_tests
 title: "Direct tests of symbols and role structure in non-human animals: language-trained animals, primate social and referential knowledge, and geometric regularity in crows"
 cluster: D
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex, Europe PMC, OSF API]
@@ -160,9 +160,10 @@ The apes thus show role assignment by linear position without hierarchy.
    whereas the child tended to do better on "the conjunctive", which the authors say places
    a greater burden on short-term memory [corrected by verifier]. [Marr:A]
    [Evidence:comparative] [@savagerumbaugh1993language]
-10. Tomasello published a critical review of the monograph under the title "Can an ape
-    understand a sentence?". Its specific objections were not checked for this note (see
-    Gaps). [Marr:A] [Evidence:review] [@tomasello1994ape]
+10. Tomasello reviewed the monograph in *Language & Communication* under the title "Can an
+    ape understand a sentence?". No abstract or text was accessible, so whether and how the
+    review criticises the monograph was not checked (see Gaps) [corrected by verifier].
+    [Marr:A] [Evidence:review] [@tomasello1994ape]
 11. Yang's formal test of productivity measures "diversity", the proportion of words that
     combine with more than one partner, against what independent combination predicts given
     Zipfian frequencies. Children's early two-word determiner–noun combinations matched the
@@ -179,9 +180,15 @@ The apes thus show role assignment by linear position without hierarchy.
     and eventually generalise them. Kanzi is "dendrophobic". His non-hierarchical strategy
     impairs his comprehension, yet he never acquires the hierarchical structure. The
     diagnostic construction is the request with a coordinated noun phrase ("the X and the
-    Y"), whose two conjuncts must be grouped as one constituent. Secondary reports of the
-    analysis give Kanzi 4 of 18 such requests correct, and he ignored the first conjunct on
-    9 of 18 [figures not checked against the journal text]. [Marr:A] [Evidence:comparative]
+    Y"), whose two conjuncts must be grouped as one constituent. Of 18 usable
+    coordinated-NP requests, Kanzi responded correctly to 4 (22.2%), ignored the first
+    conjunct on 9 and the second on 5, a significant drop from his 71.5% overall accuracy
+    (binomial p = 1.1 × 10⁻⁵). Alia was correct on 13 of 19 (68.4%), in line with her
+    overall accuracy (Kanzi versus Alia, Fisher p = 0.008). Truswell excluded 8 of 26
+    trials, most of which the original authors had scored as correct. On the original
+    authors' figures (Kanzi 7 of 21, Alia 12 of 21) the difference is not significant
+    (p = 0.21, Truswell's computation) [corrected by verifier; figures checked against the
+    author's accepted manuscript]. [Marr:A] [Evidence:comparative]
     [@truswell2017dendrophobia; @fitch2014computational]
 13. In the same journal issue as Kako's paper, Pepperberg questioned whether any component of
     language is uniquely human and whether training a specific construct (for example the
@@ -200,18 +207,24 @@ The apes thus show role assignment by linear position without hierarchy.
   (finding 11).
 - **Fitch's dendrophilia (note 07, D1).** Note 07 reads the training results (macaques,
   crows) as favouring Fitch's "propensity" framing over a categorical Merge difference.
-  Truswell's data point the other way for linguistic comprehension. The human infant is not
-  initially more tree-seeking, but eventually acquires constituency. Kanzi, with comparable
-  exposure, never does. On this evidence the human–ape difference is a difference in what
-  can be *acquired* (capacity), not only in initial bias or learning speed. That is closer
-  to the biolinguistic capacity claim than to a graded propensity. "Dendrophilia" should be
-  read as a capacity to construct constituents, not an initial preference [@truswell2017dendrophobia].
+  Truswell does not reject that framing; he modifies it. Humans are not natural
+  "dendrophiles": infants are not initially tree-seeking and acquire coordinate-NP
+  constituency only gradually. But humans have "a capacity to learn to recognize and
+  manipulate such hierarchical structures when sufficient evidence mandates it", whereas
+  Kanzi had not acquired the grammar of NP-coordination by age 8. Citing baboon data on
+  nested dependencies, Truswell concludes that the inter-species differences "appear to be
+  a matter of degree", as the dendrophilia hypothesis predicts and the recursion-only
+  hypothesis does not [@truswell2017dendrophobia] [corrected by verifier]. This note's own
+  inference: in linguistic comprehension the ape's limit concerns what can be *acquired*,
+  not only initial bias or learning speed. Whether that is a categorical capacity
+  difference or the extreme of a graded one is not settled by data from one bonobo.
 - **Yang's test is the only quantitative benchmark in this literature.** It applies to
   production corpora. No equivalent productivity test exists for comprehension corpora.
 
 **Gaps.**
-- Truswell's full text (exact counts by construction type and Alia's coordinated-NP
-  accuracy) could not be retrieved; the figures in finding 12 need checking.
+- The figures in finding 12 were checked by the verifier against Truswell's accepted
+  manuscript (Edinburgh Research Explorer), not the typeset journal text. The coding
+  discrepancy with the original authors (finding 12) is unresolved [corrected by verifier].
 - The content of Tomasello's (1994) review, Kako's four-property verdicts per animal, and
   the specific replies were not checked beyond titles and abstracts (publisher pages
   inaccessible).
@@ -362,8 +375,8 @@ independence *within hierarchical, embeddable structure*.
   mammals parse rather than match whole strings. A memorised list of sign strings cannot
   explain the extraction of non-adjacent grammatical units. This bears on finding 29: it
   refutes the equivalence-class reading of these specific results.
-- Dog word learning is real but individually rare, socially scaffolded and not
-  shape-based (findings 21, 25, 26). The ERP result (finding 27) supports reference,
+- Dog word learning is real but individually rare, socially scaffolded and, in the one
+  dog tested, not shape-based (findings 21, 25, 26) [corrected by verifier]. The ERP result (finding 27) supports reference,
   not syntax.
 
 **Gaps.**
@@ -556,7 +569,9 @@ compositionality and for the honeybee-versus-Gallistel tension in note 03.
 48. Wheeler and Fischer argue that the idea of functionally referential calls as word-like
     has largely been abandoned. Because such calls are by definition context-specific,
     processing them probably needs simpler operations than processing unspecific calls.
-    The concept was useful but "its time has passed". [Marr:C] [Evidence:review]
+    They grant that the concept was historically important but argue that it "has outlived
+    its usefulness and become a red herring" in the search for links between primate
+    communication and human language [corrected by verifier]. [Marr:C] [Evidence:review]
     [@wheeler2012functionally]
 49. Townsend and Manser review mammalian cases against the Macedonia–Evans criteria. They
     conclude that the framework is still informative but needs integration with other
@@ -774,8 +789,8 @@ must be restated as a graded human advantage, not a categorical marker.
 |-----|----------|----------------------|--------------|--------|-----------------------------|------|--------|
 | terrace1979ape | Corpus and videotape analysis of signing | Chimpanzee (Nim) | Distributional analysis of >19,000 multisign utterances; discourse analysis of videotapes | Positional regularities, but most utterances prompted by teacher; frequent interruptions | No evidence of sentence construction in ape production | A | replicated (pattern seen in films of other apes; quantified by yang2013ontogeny) |
 | yang2013ontogeny | Statistical productivity test (diversity vs Zipf-based expectation) | Children's corpora; Nim's corpus | Observed vs predicted combinatorial diversity | Children match grammar (ρc = 0.977); Nim far below (P < 0.004) | Child combinations rule-governed; ape combinations rote | C/A | single study (formal re-analysis) |
-| savagerumbaugh1993language | Comprehension of 660 novel spoken requests | Bonobo (Kanzi, 8 y); child (Alia, 2 y) | Novel requests incl. word-order reversals and conjunctions | Both comprehend novel requests; equal on reversals; bonobo better on "word recursion", child better on conjunctions [corrected by verifier] | Reference and linear role assignment in an ape | A | contested (seidenberg1987communication on earlier lexigram data; tomasello1994ape; reanalysed by truswell2017dendrophobia) |
-| truswell2017dendrophobia | Re-analysis by construction type | Same corpus | Coordinated NPs vs other requests | Kanzi uses a non-hierarchical strategy and never acquires constituency; infants do | Flat role assignment without hierarchy ("dendrophobia") | A | single study (re-analysis) |
+| savagerumbaugh1993language | Comprehension of 660 novel spoken requests | Bonobo (Kanzi, 8 y); child (Alia, 2 y) | Novel requests incl. word-order reversals and conjunctions | Both comprehend novel requests; equal on reversals; bonobo better on "word recursion", child better on conjunctions [corrected by verifier] | Reference and linear role assignment in an ape | A | contested (seidenberg1987communication on earlier lexigram data; reanalysed by truswell2017dendrophobia); reviewed in tomasello1994ape, content not checked [corrected by verifier] |
+| truswell2017dendrophobia | Re-analysis by construction type | Same corpus | Coordinated NPs vs other requests | Kanzi uses a non-hierarchical strategy and never acquires constituency; infants do | Flat role assignment without hierarchy ("dendrophobia") | A | single study (re-analysis; on the original authors' scoring the Kanzi–Alia difference on coordinated NPs is not significant) [corrected by verifier] |
 | herman1984comprehension | Artificial-language relational sentences | Bottlenose dolphins (Ake: gestural, inverse grammar; Phoenix: acoustic, linear grammar) | Reversible object roles (transported vs destination); novel sentences up to five words | Correct role assignment by word order; novel sentences understood | Role–filler independence over a fixed-arity template | A | replicated across two dolphins and two grammars; extended by herman1993responses; contested (schusterman1988artificial) |
 | herman1993responses | Anomalous-string probes | Dolphin (Ake) | Semantic and syntactic violations; embedded grammatical subsets | Rejects some anomalies; extracts non-adjacent grammatical units | Parsing, not whole-string matching | A | single study |
 | gisiner1992sequence | Anomalous sign combinations | California sea lion (Rocky) | Reordered, deleted, added signs | Sequential and hierarchical conditional relations learned from limited forms | Role- and class-sensitive structure in a pinniped | A | single study |
@@ -828,8 +843,8 @@ true mapping test [@griebel2012vocabulary]. *Response:* Fischer et al. replied t
 and Abelev [@fischer2004pluralistic]. Later work shows rapid social learning in gifted dogs but not
 via exclusion [@fugazza2021rapid], label learning by overhearing [@dror2026dogs], and an
 N400-like semantic mismatch effect [@boros2024neural]. *Status:* reference in some dogs is
-well supported. Fast mapping by exclusion is not. Shape-based kind extension is absent
-[@vanderzee2012word], although function-based extension has been reported
+well supported. Fast mapping by exclusion is not. Shape-based kind extension was absent in
+the one dog tested [@vanderzee2012word] [corrected by verifier], although function-based extension has been reported
 [@fugazza2025dogs].
 
 **C5. Animal social knowledge reduces to equivalence classes (target).** Schusterman and
@@ -867,7 +882,8 @@ nested structures [@liao2022recursive] [corrected by verifier]. See note 07 for 
 **D-a. Is the human–animal difference in role structure categorical or graded?**
 - *Categorical (capacity) view.* Hierarchical constituency is absent in the best-trained
   ape even after years of exposure, and production is unproductive
-  [@truswell2017dendrophobia; @yang2013ontogeny]. Penn et al. place the discontinuity in
+  [@truswell2017dendrophobia; @yang2013ontogeny]. Truswell himself reads the human–animal
+  difference as one of degree [corrected by verifier]. Penn et al. place the discontinuity in
   higher-order relational reinterpretation [@penn2008darwinsa].
 - *Graded (precursor) view.* Discrete, combinatorial, hierarchical and rule-governed social
   knowledge is shared with primates and was the substrate for language
@@ -1000,16 +1016,16 @@ camp needs a diagnostic that does not reduce to model comparison (KQ5 Inferences
 - [@seyfarth2017precursors] Seyfarth, R. M., & Cheney, D. L. (2017). Precursors to language: Social cognition and pragmatic inference in primates. *Psychonomic Bulletin & Review*, 24(1), 79–84. https://doi.org/10.3758/s13423-016-1059-9 — verified (Crossref and PubMed 27368618 match; online 1 July 2016; abstract supports finding 37, including 'rich pragmatic inference')
 - [@shanker1999kanzi] Shanker, S. G., Savage-Rumbaugh, E. S., & Taylor, T. J. (1999). Kanzi: A new beginning. *Animal Learning & Behavior*, 27(1), 24–25. https://doi.org/10.3758/BF03199427 — verified (Crossref and OpenAlex match; its place among the replies to Kako is confirmed by the title of kako1999response; content not checked)
 - [@slocombe2010chimpanzees] Slocombe, K. E., Kaller, T., Call, J., & Zuberbühler, K. (2010). Chimpanzees extract social information from agonistic screams. *PLoS ONE*, 5(7), e11473. https://doi.org/10.1371/journal.pone.0011473 — verified (Crossref and OpenAlex match; abstract supports finding 33)
-- [@suzuki2018alarm] Suzuki, T. N. (2018). Alarm calls evoke a visual search image of a predator in birds. *PNAS*, 115(7), 1541–1545. https://doi.org/10.1073/pnas.1718884115 — unverified (PubMed 29378940 abstract checked)
-- [@suzuki2020other] Suzuki, T. N. (2020). Other species' alarm calls evoke a predator-specific search image in birds. *Current Biology*, 30(13), 2616–2620.e2. https://doi.org/10.1016/j.cub.2020.04.062 — unverified (PubMed 32413306 abstract checked)
-- [@terrace1979ape] Terrace, H. S., Petitto, L. A., Sanders, R. J., & Bever, T. G. (1979). Can an ape create a sentence? *Science*, 206(4421), 891–902. https://doi.org/10.1126/science.504995 — unverified (Crossref abstract checked)
-- [@tomasello1994ape] Tomasello, M. (1994). Can an ape understand a sentence? A review of *Language Comprehension in Ape and Child* by E. S. Savage-Rumbaugh et al. *Language & Communication*, 14(4), 377–390. https://doi.org/10.1016/0271-5309(94)90027-2 — unverified (Crossref; content not checked)
-- [@townsend2013functionally] Townsend, S. W., & Manser, M. B. (2013). Functionally referential communication in mammals: The past, present and the future. *Ethology*, 119(1), 1–11. https://doi.org/10.1111/eth.12015 — unverified (OpenAlex abstract checked; online 2012)
-- [@truswell2017dendrophobia] Truswell, R. (2017). Dendrophobia in bonobo comprehension of spoken English. *Mind & Language*, 32(4), 395–415. https://doi.org/10.1111/mila.12150 — unverified (OpenAlex abstract checked; coordinated-NP figures from secondary report, to check)
-- [@vanderzee2012word] van der Zee, E., Zulch, H., & Mills, D. (2012). Word generalization by a dog (*Canis familiaris*): Is shape important? *PLoS ONE*, 7(11), e49382. https://doi.org/10.1371/journal.pone.0049382 — unverified (abstract checked via Consensus)
-- [@wheeler2012functionally] Wheeler, B. C., & Fischer, J. (2012). Functionally referential signals: A promising paradigm whose time has passed. *Evolutionary Anthropology*, 21(5), 195–205. https://doi.org/10.1002/evan.21319 — unverified (OpenAlex abstract checked)
-- [@wheeler2015blurred] Wheeler, B. C., & Fischer, J. (2015). The blurred boundaries of functional reference: A response to Scarantino & Clay. *Animal Behaviour*, 100, e9–e13. https://doi.org/10.1016/j.anbehav.2014.11.007 — unverified (Crossref; title-level only)
-- [@wilson2022evolutionary] Wilson, V. A. D., Zuberbühler, K., & Bickel, B. (2022). The evolutionary origins of syntax: Event cognition in nonhuman primates. *Science Advances*, 8(25), eabn8464. https://doi.org/10.1126/sciadv.abn8464 — unverified (OpenAlex abstract checked)
-- [@wilson2024humans] Wilson, V. A. D., Sauppe, S., Brocard, S., Ringen, E. J., Daum, M. M., Wermelinger, S., Gu, N., Andrews, C., Isasi-Isasmendi, A., Bickel, B., & Zuberbühler, K. (2024). Humans and great apes visually track event roles in similar ways. *PLoS Biology*, 22(11), e3002857. https://doi.org/10.1371/journal.pbio.3002857 — unverified (OpenAlex abstract checked)
-- [@yang2013ontogeny] Yang, C. (2013). Ontogeny and phylogeny of language. *PNAS*, 110(16), 6324–6327. https://doi.org/10.1073/pnas.1216803110 — unverified (PMC3631656 full text checked by note author)
-- [@zuberbuhler1999conceptual] Zuberbühler, K., Cheney, D. L., & Seyfarth, R. M. (1999). Conceptual semantics in a nonhuman primate. *Journal of Comparative Psychology*, 113(1), 33–42. https://doi.org/10.1037/0735-7036.113.1.33 — unverified (OpenAlex abstract checked)
+- [@suzuki2018alarm] Suzuki, T. N. (2018). Alarm calls evoke a visual search image of a predator in birds. *PNAS*, 115(7), 1541–1545. https://doi.org/10.1073/pnas.1718884115 — verified (Crossref and PubMed 29378940 match; online 29 January 2018; abstract supports finding 47: calls given 'when and only when encountering a predatory snake', approach to a snake-like moving stick only during snake-alarm playback)
+- [@suzuki2020other] Suzuki, T. N. (2020). Other species' alarm calls evoke a predator-specific search image in birds. *Current Biology*, 30(13), 2616–2620.e2. https://doi.org/10.1016/j.cub.2020.04.062 — verified (Crossref and PubMed 32413306 match; online 14 May 2020; abstract supports finding 47: coal tits approach the snake-like stick during Japanese tit snake-alarm playback only)
+- [@terrace1979ape] Terrace, H. S., Petitto, L. A., Sanders, R. J., & Bever, T. G. (1979). Can an ape create a sentence? *Science*, 206(4421), 891–902. https://doi.org/10.1126/science.504995 — verified (Crossref match, four authors; abstract supports finding 5)
+- [@tomasello1994ape] Tomasello, M. (1994). Can an ape understand a sentence? A review of *Language Comprehension in Ape and Child* by E. S. Savage-Rumbaugh et al. *Language & Communication*, 14(4), 377–390. https://doi.org/10.1016/0271-5309(94)90027-2 — verified (Crossref and OpenAlex match; no abstract and no accessible text, so content not checked; finding 10 and the landmark-table row corrected by verifier to drop the unchecked 'critical' characterisation)
+- [@townsend2013functionally] Townsend, S. W., & Manser, M. B. (2013). Functionally referential communication in mammals: The past, present and the future. *Ethology*, 119(1), 1–11. https://doi.org/10.1111/eth.12015 — verified (Crossref and OpenAlex match; online 24 September 2012, issue January 2013; abstract supports finding 49)
+- [@truswell2017dendrophobia] Truswell, R. (2017). Dendrophobia in bonobo comprehension of spoken English. *Mind & Language*, 32(4), 395–415. https://doi.org/10.1111/mila.12150 — verified (Crossref and OpenAlex match; online 23 July 2017; author's accepted manuscript read via Edinburgh Research Explorer: 18 usable coordinated-NP trials, Kanzi 4 correct, first NP ignored on 9, second on 5; Alia 13 of 19; original authors' figures 7 of 21 versus 12 of 21, not significant; Truswell concludes the differences 'appear to be a matter of degree'; finding 12, the KQ1 dendrophilia inference, D-a and the landmark-table row corrected by verifier)
+- [@vanderzee2012word] van der Zee, E., Zulch, H., & Mills, D. (2012). Word generalization by a dog (*Canis familiaris*): Is shape important? *PLoS ONE*, 7(11), e49382. https://doi.org/10.1371/journal.pone.0049382 — verified (Crossref, PubMed 23185321 and PLoS API match; abstract supports finding 25 for a single five-year-old border collie, and the authors call for more research; the generalisations in the KQ2 inference and C4 corrected by verifier)
+- [@wheeler2012functionally] Wheeler, B. C., & Fischer, J. (2012). Functionally referential signals: A promising paradigm whose time has passed. *Evolutionary Anthropology*, 21(5), 195–205. https://doi.org/10.1002/evan.21319 — verified (Crossref and OpenAlex match; journal full title *Evolutionary Anthropology: Issues, News, and Reviews*; abstract supports finding 48 except the quotation 'its time has passed', which is not in the abstract; finding 48 corrected by verifier to quote 'has outlived its usefulness and become a red herring')
+- [@wheeler2015blurred] Wheeler, B. C., & Fischer, J. (2015). The blurred boundaries of functional reference: A response to Scarantino & Clay. *Animal Behaviour*, 100, e9–e13. https://doi.org/10.1016/j.anbehav.2014.11.007 — verified (Crossref and OpenAlex match; online 2014, issue February 2015; highlights: Scarantino and Clay's revision 'does not solve its central problems' and 'blurs' functional reference; supports finding 49)
+- [@wilson2022evolutionary] Wilson, V. A. D., Zuberbühler, K., & Bickel, B. (2022). The evolutionary origins of syntax: Event cognition in nonhuman primates. *Science Advances*, 8(25), eabn8464. https://doi.org/10.1126/sciadv.abn8464 — verified (Crossref and PubMed 35731868 match; abstract supports finding 39)
+- [@wilson2024humans] Wilson, V. A. D., Sauppe, S., Brocard, S., Ringen, E., Daum, M. M., Wermelinger, S., Gu, N., Andrews, C., Isasi-Isasmendi, A., Bickel, B., & Zuberbühler, K. (2024). Humans and great apes visually track event roles in similar ways. *PLoS Biology*, 22(11), e3002857. https://doi.org/10.1371/journal.pbio.3002857 — corrected (Crossref, PubMed 39591401 and the PLoS byline list the fourth author as Erik Ringen with no middle initial, so 'Ringen, E. J.' corrected to 'Ringen, E.'; abstract supports finding 39)
+- [@yang2013ontogeny] Yang, C. (2013). Ontogeny and phylogeny of language. *PNAS*, 110(16), 6324–6327. https://doi.org/10.1073/pnas.1216803110 — verified (Crossref and PubMed 23576720 match; PMC3631656 full text checked by verifier: ρc = 0.977, memory model significantly underpredicts children's diversity (P < 0.002), Nim 'considerably below the expected diversity of a rule-based system' (P < 0.004); supports finding 11)
+- [@zuberbuhler1999conceptual] Zuberbühler, K., Cheney, D. L., & Seyfarth, R. M. (1999). Conceptual semantics in a nonhuman primate. *Journal of Comparative Psychology*, 113(1), 33–42. https://doi.org/10.1037/0735-7036.113.1.33 — verified (Crossref and OpenAlex match; abstract supports finding 44: habituation transferred across acoustic but not semantic differences)

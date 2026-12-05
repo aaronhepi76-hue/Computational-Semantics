@@ -3,7 +3,7 @@ id: "14"
 slug: vertebrate_navigation_birds_hippocampal
 title: "Vertebrate navigation calculators: dead reckoning and inherited vectors in birds, and the hippocampal-entorhinal implementation of path integration"
 cluster: D
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex, arXiv API, WebFetch]
@@ -78,7 +78,9 @@ errors.
    point with full view, walked straight home whatever the shape of the outward route.
    Orientation did not differ between active and passive outward journeys. In two-leg
    outward journeys the home direction was computed during the outward trip, and the
-   results also suggested a distance estimate. The author concluded that all results
+   results also suggested a distance estimate. Complete visual shielding during the
+   outward journey prevented homeward orientation, so the integration depended on visual
+   input gathered en route [corrected by verifier]. The author concluded that all results
    "may be accounted for" by path integration. [Marr:C] [Evidence:behavioural]
    [@vonsaintpaul1982geese]
 2. In the same volume, Mittelstaedt and Mittelstaedt presented experimental evidence for
@@ -104,11 +106,15 @@ errors.
    navigational system". Site-specific information is preferred because it lets the bird
    re-determine its course repeatedly and correct errors. [Marr:C] [Evidence:review]
    [@wiltschko1999orientierungssystem; @wiltschko2017homing]
-5. Pigeons fully anaesthetised for about two hours during displacement oriented and
-   homed as well as controls. The authors present this as a negative result and say it
-   does not settle when navigational information is acquired. Earlier anaesthesia
-   experiments had also been negative. Pigeons therefore do not need information
-   gathered while being transported, at least as adults. [Marr:C]
+5. Walcott and Schmidt-Koenig displaced pigeons while fully anaesthetised, to test
+   whether pigeons gather navigational information en route. Their opening paragraph
+   notes that earlier anaesthesia experiments had given negative results and that the
+   two authors, working independently, obtained "essentially identical results". The
+   researcher's further summary (about two hours of anaesthesia; orientation and homing
+   as good as controls; the authors' caveat that this does not settle when navigational
+   information is acquired) could not be checked against the full text [corrected by
+   verifier]. If it holds, pigeons do not need information gathered while being
+   transported, at least as adults. [Marr:C]
    [Evidence:behavioural] [@walcott1973effect]
 6. Wallraff's synthesis of pigeon homing concludes that birds displaced far beyond
    familiar landmarks determine their position relative to home "neither by path
@@ -247,14 +253,23 @@ not combine it with an estimate of their own position.
     Sea turtles, salmon and at least some birds appear to imprint on the magnetic field of
     their natal area. [Marr:C] [Evidence:behavioural; Evidence:review]
     [@lohmann2004geomagnetic; @lohmann2022magnetic]
-24. Adult lesser black-backed gulls displaced off their migratory route needed intact
-    olfactory nerves to navigate back, which supports a non-magnetic (olfactory) map
-    component in at least some species. [Marr:C] [Evidence:behavioural]
+24. Adult lesser black-backed gulls translocated about 1,000 km west, outside their
+    migratory corridor, oriented toward their population-specific corridor if intact or
+    if the ophthalmic branch of the trigeminal nerve was cut. Gulls with the olfactory
+    nerve cut kept a southerly heading but did not compensate. After an eastward
+    displacement that turned out to lie within the corridor, the groups did not differ.
+    Samples were small (3 to 8 tracked birds per group), and the authors conclude only
+    that airborne olfactory information "seems to be important ... in some
+    circumstances". This supports an olfactory map component in at least some species
+    [corrected by verifier]. [Marr:C] [Evidence:behavioural]
     [@wikelski2015true; @wallraff2005beyond]
 25. Head-direction cells recorded in the medial pallium (hippocampal formation) of
     streaked-shearwater chicks just before their first migration preferred north. The
-    preference stayed stable across locations and environmental cues, a candidate neural
-    link between the inherited compass and the head-direction system. [Marr:A/I]
+    preference stayed stable across locations and environmental cues. The authors
+    speculate that these cells may be part of a magnetic compass guiding the juveniles'
+    first migration, list alternatives (a magnetic map, or spontaneous north-south body
+    alignment) and call for magnetic-field manipulations to test this; the study does not
+    address whether the compass is inherited [corrected by verifier]. [Marr:A/I]
     [Evidence:neurophysiological] [@takahashi2022head]
 26. Reviews summarise that true navigation in birds usually requires migratory
     experience, the field is "a controversial field, with many conflicting and confusing
@@ -749,9 +764,12 @@ show that grid structure follows from the task alone.
     argue that such models need substantial built-in inductive bias, an informal "no free
     lunch" result for neuroscience. [Marr:A] [Evidence:computational]
     [@schaeffer2022free]
-67. *Reply, for honesty.* Sorscher and colleagues maintain that hexagonal grids arise in
-    networks trained to path integrate under simple, biologically plausible constraints,
-    and give a theory of why. The dispute is over whether those constraints are
+67. *Counter-position, for honesty.* Sorscher and colleagues maintain that hexagonal
+    grids arise in networks trained to path integrate under simple, biologically
+    plausible constraints, and give a theory of why. Their paper is not a reply: its 2020
+    preprint and the authors' 2019 NeurIPS model are among the models Schaeffer and
+    colleagues re-examine, and the published version does not cite Schaeffer and
+    colleagues [corrected by verifier]. The dispute is over whether those constraints are
     "fundamental". On either view grid structure needs constraints beyond the task, which
     is the point the refutation makes. [Marr:A] [Evidence:computational;
     Evidence:theoretical] [@sorscher2023unified]
@@ -760,9 +778,9 @@ show that grid structure follows from the task alone.
 
 | Key | Paradigm | Population / species | Manipulation | Result | What it shows about symbols | Marr | Status |
 |---|---|---|---|---|---|---|---|
-| vonsaintpaul1982geese | Walking homing after outward journeys | Goslings of several species; adult domestic geese | Active vs passive outward routes; two-leg routes | Straight homing regardless of route; home direction (and possibly distance) computed en route | Short-range path-integrated home vector in a bird | C | single study (one laboratory; book chapter) |
+| vonsaintpaul1982geese | Walking homing after outward journeys | Goslings of several species; adult domestic geese | Active vs passive outward routes; two-leg routes | Straight homing regardless of route; home direction (and possibly distance) computed en route; no homeward orientation after complete visual shielding en route [corrected by verifier] | Short-range, vision-dependent path-integrated home vector in a bird | C | single study (one laboratory; book chapter) |
 | wiltschko1985pigeon | Transport-manipulation displacement | Homing pigeons of different ages | Transport in distorted magnetic field or darkness | Young birds disoriented; experienced birds unaffected | Route-based compass integration early in development, replaced by a site-based map | C/A | contested (consistent same-lab series; independent record unclear) |
-| walcott1973effect | Anaesthesia during displacement | Homing pigeons | Full anaesthesia during transport | Orientation and homing speed unaffected | Experienced birds do not need outward-journey information | C | replicated (agrees with earlier negative results) |
+| walcott1973effect | Anaesthesia during displacement | Homing pigeons | Full anaesthesia during transport | Negative result, as in earlier anaesthesia experiments; orientation and homing details not checked by verifier [corrected by verifier] | Experienced birds do not need outward-journey information | C | replicated (agrees with earlier negative results) |
 | padget2019shearwaters | Natural-experiment GPS tracking | Manx shearwater (707 trips) | Trips with or without intervening land; trip length and tortuosity | Oriented home from hundreds of km; accuracy independent of trip length and tortuosity; obstacles not encoded | Homing is map-like, not path-integrated | C | single study |
 | perdeck1958two | Mass displacement with ring recoveries | Starlings (juveniles vs adults) | Netherlands to Switzerland | Adults corrected; juveniles kept the original direction | Juvenile vector programme vs adult map | C | contested (interpretation as "innate": piersma2020rethinking) |
 | thorup2007evidence | Continental displacement, radio tracking | White-crowned sparrow | 3,700 km west to east | Adults corrected rapidly; juveniles did not | Learned continent-scale map in adults; vector in juveniles | C | contested (juvenile compensation in thorup2011juvenile, thorup2020flying) |
@@ -773,7 +791,7 @@ show that grid structure follows from the task alone.
 | kamil1997seedstoring | Two-landmark search | Clark's nutcracker | Inter-landmark distance varied; novel distances in tests | Searched at new halfway point | Relational rule over a distance variable | C/A | replicated (kamil2000geometric; jones2002comparative) |
 | balda1992longterm | Cache recovery after long intervals | Clark's nutcracker | Retention 11–285 days | Above-chance recovery at all intervals | Durable store of many place records | C | single study (consistent with field data) |
 | okeefe1971hippocampus | Single-unit recording | Rat | Free movement on platform | Location-specific hippocampal firing | Neural code for position | I | replicated |
-| taube1990head | Single-unit recording | Rat (postsubiculum) | Free movement; cue rotation | Head-direction cells | Neural register for heading | I | replicated |
+| taube1990head | Single-unit recording | Rat (postsubiculum) | Free movement in a cylinder with one cue card (cue-card rotation is in the companion paper II) [corrected by verifier] | Head-direction cells | Neural register for heading | I | replicated |
 | hafting2005microstructure | Single-unit recording | Rat (dMEC) | Open field; landmark removal | Grid cells; persist without landmarks | Periodic metric code for position | I | replicated (yartsev2011grid in bats) |
 | stensola2012entorhinal | Large-sample grid recordings | Rat | Up to 186 cells per animal; geometry changes | Discrete modules with independent responses | Discrete components of a position code (vehicle and syntax) | I/A | replicated (gardner2022toroidal uses modules) |
 | gardner2022toroidal | Topological analysis of population activity | Rat | Hundreds of grid cells; environments; sleep | Toroidal manifold preserved across states | Continuous attractor vehicle for a phase variable | A/I | single study (consistent with yoon2013specific) |
@@ -791,7 +809,8 @@ show that grid structure follows from the task alone.
 ## Challenges and responses
 
 C1. **Do birds dead-reckon at all over ecologically relevant ranges?**
-*Challenge:* anaesthetised pigeons home normally [@walcott1973effect]. Distant homing does
+*Challenge:* anaesthesia during displacement, here and in earlier experiments, gave
+negative results [@walcott1973effect] [corrected by verifier]. Distant homing does
 not use path integration [@wallraff2005beyond]. Shearwater accuracy does not degrade with
 path length [@padget2019shearwaters]. *Response:* the symbolic camp's claim need not be
 that birds use path integration for long-distance homing. Path integration is shown at
@@ -875,17 +894,18 @@ needed.
 
 C9. **Network emergence as an alternative to built-in structure.** Addressed in KQ7.
 Grid emergence in trained networks depends on implementation choices
-[@schaeffer2022free]; a reply defends the constraints as biologically plausible
-[@sorscher2023unified].
+[@schaeffer2022free]; the published version of one of the targeted models defends the
+constraints as biologically plausible [@sorscher2023unified] [corrected by verifier].
 
 ## Internal debates
 
 1. **Map calculator versus vector toolkit in vertebrates.** The pigeon "map" is a
    directionally oriented representation of gradients that extrapolates and allows free
    movement between goals [@wiltschko1999orientierungssystem]. Gallistel likewise treats
-   the cognitive map as built on dead reckoning [@gallistel1990organization]. Against
-   this, Wallraff accepts site-based navigation but questions whether "map" is the right
-   term for the olfactory mechanism [@wallraff2005beyond]. Wehner argues for explaining
+   the cognitive map as built on dead reckoning [@gallistel1990organization]. Wallraff
+   accepts site-based navigation but discusses whether "map" is an adequate term for
+   either the olfactory or the visual mechanism [@wallraff2005beyond] [corrected by
+   verifier]. Wehner argues for explaining
    navigation by identified basic mechanisms rather than grand theories
    [@wehner1998navigation]. Guilford and Biro read familiar-area homing as landmark
    pilotage along learned routes [@guilford2014route]. This mirrors the insect
@@ -1025,41 +1045,41 @@ parentheses.
 - [@payne2025remote] Payne, H. L., & Aronov, D. (2025). Remote activation of place codes by gaze in a highly visual animal. *Nature*, 643(8073), 1037–1043. https://doi.org/10.1038/s41586-025-09101-z — verified (Crossref; PubMed abstract checked)
 - [@perdeck1958two] Perdeck, A. C. (1958). Two types of orientation in migrating starlings, *Sturnus vulgaris* L., and chaffinches, *Fringilla coelebs* L., as revealed by displacement experiments. *Ardea*, 46, 1–37. https://doi.org/10.5253/arde.v1i2.p1 — verified (the Crossref record from the Netherlands Ornithologists' Union matches author, title and journal but carries garbled 2002, volume '38-90' metadata; verifier: the Crossref-deposited reference list of piersma2020rethinking gives Ardea 46, first page 1, 1958)
 - [@peyrache2015internally] Peyrache, A., Lacroix, M. M., Petersen, P. C., & Buzsáki, G. (2015). Internally organized mechanisms of the head direction sense. *Nature Neuroscience*, 18(4), 569–575. https://doi.org/10.1038/nn.3968 — verified (Crossref; PubMed abstract checked)
-- [@piersma2020rethinking] Piersma, T., Loonstra, A. H. J., Verhoeven, M. A., & Oudman, T. (2020). Rethinking classic starling displacement experiments: Evidence for innate or for learned migratory directions? *Journal of Avian Biology*, 51(5), e02337. https://doi.org/10.1111/jav.02337 — unverified (Crossref; OpenAlex abstract checked)
-- [@roberts2007rats] Roberts, W. A., Cruz, C., & Tremblay, J. (2007). Rats take correct novel routes and shortcuts in an enclosed maze. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(2), 79–91. https://doi.org/10.1037/0097-7403.33.2.79 — unverified (Crossref; OpenAlex abstract checked)
-- [@sarel2017vectorial] Sarel, A., Finkelstein, A., Las, L., & Ulanovsky, N. (2017). Vectorial representation of spatial goals in the hippocampus of bats. *Science*, 355(6321), 176–180. https://doi.org/10.1126/science.aak9589 — unverified (Crossref; OpenAlex abstract checked)
-- [@schaeffer2022free] Schaeffer, R., Khona, M., & Fiete, I. (2022). No free lunch from deep learning in neuroscience: A case study through models of the entorhinal-hippocampal circuit. *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*, 16052–16067. https://doi.org/10.52202/068431-1168 (preprint: https://doi.org/10.1101/2022.08.07.503109) — unverified (Crossref; abstract checked)
-- [@seelig2015neural] Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*, 521(7551), 186–191. https://doi.org/10.1038/nature14446 — unverified here (verified in note 03)
-- [@hulse2021connectome] Hulse, B. K., Haberkern, H., Franconville, R., Turner-Evans, D. B., Takemura, S., Wolff, T., et al. (2021). A connectome of the *Drosophila* central complex reveals network motifs suitable for flexible navigation and context-dependent action selection. *eLife*, 10, e66039. https://doi.org/10.7554/eLife.66039 — unverified here (verified in note 03)
-- [@sherry1989hippocampus] Sherry, D. F., & Vaccarino, A. L. (1989). Hippocampus and memory for food caches in black-capped chickadees. *Behavioral Neuroscience*, 103(2), 308–318. https://doi.org/10.1037/0735-7044.103.2.308 — unverified (Crossref; abstract not checked)
-- [@shrager2008neural] Shrager, Y., Kirwan, C. B., & Squire, L. R. (2008). Neural basis of the cognitive map: Path integration does not require hippocampus or entorhinal cortex. *Proceedings of the National Academy of Sciences*, 105(33), 12034–12038. https://doi.org/10.1073/pnas.0805414105 — unverified (Crossref; OpenAlex abstract checked)
-- [@sorscher2023unified] Sorscher, B., Mel, G. C., Ocko, S. A., Giocomo, L. M., & Ganguli, S. (2023). A unified theory for the computational and mechanistic origins of grid cells. *Neuron*, 111(1), 121–137.e13. https://doi.org/10.1016/j.neuron.2022.10.003 — unverified (Crossref; PubMed abstract checked)
-- [@spetch1996learning] Spetch, M. L., Cheng, K., & MacDonald, S. E. (1996). Learning the configuration of a landmark array: I. Touch-screen studies with pigeons and humans. *Journal of Comparative Psychology*, 110(1), 55–68. https://doi.org/10.1037/0735-7036.110.1.55 — unverified (Crossref; OpenAlex abstract checked)
-- [@sreenivasan2011grid] Sreenivasan, S., & Fiete, I. (2011). Grid cells generate an analog error-correcting code for singularly precise neural computation. *Nature Neuroscience*, 14(10), 1330–1337. https://doi.org/10.1038/nn.2901 — unverified (Crossref; PubMed abstract checked)
-- [@stensola2012entorhinal] Stensola, H., Stensola, T., Solstad, T., Frøland, K., Moser, M.-B., & Moser, E. I. (2012). The entorhinal grid map is discretized. *Nature*, 492(7427), 72–78. https://doi.org/10.1038/nature11649 — unverified (Crossref; PubMed abstract checked)
-- [@takahashi2022head] Takahashi, S., Hombe, T., Matsumoto, S., Ide, K., & Yoda, K. (2022). Head direction cells in a migratory bird prefer north. *Science Advances*, 8(5), eabl6848. https://doi.org/10.1126/sciadv.abl6848 — unverified (OpenAlex abstract checked)
-- [@taube1990head] Taube, J. S., Muller, R. U., & Ranck, J. B., Jr. (1990). Head-direction cells recorded from the postsubiculum in freely moving rats. I. Description and quantitative analysis. *Journal of Neuroscience*, 10(2), 420–435. https://doi.org/10.1523/JNEUROSCI.10-02-00420.1990 — unverified (Crossref; PubMed abstract checked)
-- [@thorup2007evidence] Thorup, K., Bisson, I.-A., Bowlin, M. S., Holland, R. A., Wingfield, J. C., Ramenofsky, M., & Wikelski, M. (2007). Evidence for a navigational map stretching across the continental U.S. in a migratory songbird. *Proceedings of the National Academy of Sciences*, 104(46), 18115–18119. https://doi.org/10.1073/pnas.0704734104 — unverified (Crossref; OpenAlex abstract checked)
-- [@thorup2011juvenile] Thorup, K., Ortvad, T. E., Rabøl, J., Holland, R. A., Tøttrup, A. P., & Wikelski, M. (2011). Juvenile songbirds compensate for displacement to oceanic islands during autumn migration. *PLoS ONE*, 6(3), e17903. https://doi.org/10.1371/journal.pone.0017903 — unverified (Crossref; PubMed abstract checked)
-- [@thorup2020flying] Thorup, K., Vega, M. L., Snell, K. R. S., Lubkovskaia, R., Willemoes, M., Sjöberg, S., Sokolov, L. V., & Bulyuk, V. (2020). Flying on their own wings: Young and adult cuckoos respond similarly to long-distance displacement during migration. *Scientific Reports*, 10, 7698. https://doi.org/10.1038/s41598-020-64230-x — unverified (Crossref; OpenAlex abstract checked; full author list confirmed via Crossref)
-- [@toledo2020cognitive] Toledo, S., Shohami, D., Schiffner, I., Lourie, E., Orchan, Y., Bartan, Y., & Nathan, R. (2020). Cognitive map-based navigation in wild bats revealed by a new high-throughput tracking system. *Science*, 369(6500), 188–193. https://doi.org/10.1126/science.aax6904 — unverified (PubMed record and abstract checked)
-- [@tsoar2011largescale] Tsoar, A., Nathan, R., Bartan, Y., Vyssotski, A., Dell'Omo, G., & Ulanovsky, N. (2011). Large-scale navigational map in a mammal. *Proceedings of the National Academy of Sciences*, 108(37), E718–E724. https://doi.org/10.1073/pnas.1107365108 — unverified (Crossref; PubMed abstract checked; pages need confirmation)
-- [@vancauter2013distinct] Van Cauter, T., Camon, J., Alvernhe, A., Elduayen, C., Sargolini, F., & Save, E. (2013). Distinct roles of medial and lateral entorhinal cortex in spatial cognition. *Cerebral Cortex*, 23(2), 451–459. https://doi.org/10.1093/cercor/bhs033 — unverified (Crossref, online 2012; PubMed abstract checked)
-- [@vonsaintpaul1982geese] von Saint Paul, U. (1982). Do geese use path integration for walking home? In F. Papi & H. G. Wallraff (Eds.), *Avian Navigation* (Proceedings in Life Sciences, pp. 298–307). Springer. https://doi.org/10.1007/978-3-642-68616-0_30 — unverified (Crossref; chapter abstract via search snippet)
-- [@walcott1973effect] Walcott, C., & Schmidt-Koenig, K. (1973). The effect on pigeon homing of anesthesia during displacement. *The Auk*, 90(2), 281–286. https://digitalcommons.usf.edu/auk/vol90/iss2/4 — unverified (no DOI found; SORA/USF archive record; pages from archive file name)
-- [@wallraff2005avian] Wallraff, H. G. (2005). *Avian Navigation: Pigeon Homing as a Paradigm*. Springer. https://doi.org/10.1007/b137573 — unverified (Crossref book record; content not checked)
-- [@wallraff2005beyond] Wallraff, H. G. (2005). Beyond familiar landmarks and integrated routes: Goal-oriented navigation by birds. *Connection Science*, 17(1–2), 91–106. https://doi.org/10.1080/09540090500138218 — unverified (OpenAlex abstract checked)
-- [@wang2002human] Wang, R. F., & Spelke, E. S. (2002). Human spatial representation: Insights from animals. *Trends in Cognitive Sciences*, 6(9), 376–382. https://doi.org/10.1016/S1364-6613(02)01961-7 — unverified (Crossref; abstract not checked)
-- [@wehner1998navigation] Wehner, R. (1998). Navigation in context: Grand theories and basic mechanisms. *Journal of Avian Biology*, 29(4), 370–386. https://doi.org/10.2307/3677156 — unverified (Crossref; abstract not checked; pages need confirmation)
-- [@wei2015principle] Wei, X.-X., Prentice, J., & Balasubramanian, V. (2015). A principle of economy predicts the functional architecture of grid cells. *eLife*, 4, e08362. https://doi.org/10.7554/eLife.08362 — unverified (Crossref; PubMed abstract checked)
-- [@westeinde2024transforming] Westeinde, E. A., Kellogg, E., Dawson, P. M., Lu, J., Hamburg, L., Midler, B., Druckmann, S., & Wilson, R. I. (2024). Transforming a head direction signal into a goal-oriented steering command. *Nature*, 626(8000), 819–826. https://doi.org/10.1038/s41586-024-07039-2 — unverified here (verified in note 03; PubMed abstract checked)
-- [@wikelski2015true] Wikelski, M., Arriero, E., Gagliardo, A., Holland, R. A., Huttunen, M. J., Juvaste, R., et al. (2015). True navigation in migrating gulls requires intact olfactory nerves. *Scientific Reports*, 5, 17061. https://doi.org/10.1038/srep17061 — unverified (Crossref; PubMed abstract partly checked)
-- [@wiltschko1978evidence] Wiltschko, R., & Wiltschko, W. (1978). Evidence for the use of magnetic outward-journey information in homing pigeons. *Naturwissenschaften*, 65(2), 112–113. https://doi.org/10.1007/BF00440557 — unverified (Crossref; content via wiltschko1999orientierungssystem abstract)
-- [@wiltschko1982role] Wiltschko, W., & Wiltschko, R. (1982). The role of outward journey information in the orientation of homing pigeons. In F. Papi & H. G. Wallraff (Eds.), *Avian Navigation* (pp. 239–252). Springer. https://doi.org/10.1007/978-3-642-68616-0_24 — unverified (Crossref; abstract via Consensus)
-- [@wiltschko1985pigeon] Wiltschko, R., & Wiltschko, W. (1985). Pigeon homing: Change in navigational strategy during ontogeny. *Animal Behaviour*, 33(2), 583–590. https://doi.org/10.1016/S0003-3472(85)80082-8 — unverified (Crossref; abstract via Consensus)
-- [@wiltschko1999orientierungssystem] Wiltschko, R., & Wiltschko, W. (1999). Das Orientierungssystem der Vögel II. Heimfinden und Navigation. *Journal für Ornithologie*, 140(2), 129–164. https://doi.org/10.1007/BF01653595 — unverified (Crossref; English abstract via Consensus)
-- [@wiltschko2017homing] Wiltschko, W., & Wiltschko, R. (2017). Homing pigeons as a model for avian navigation? *Journal of Avian Biology*, 48(1), 66–74. https://doi.org/10.1111/jav.01270 — unverified (Crossref; OpenAlex abstract checked)
-- [@winter2015disruption] Winter, S. S., Clark, B. J., & Taube, J. S. (2015). Disruption of the head direction cell network impairs the parahippocampal grid cell signal. *Science*, 347(6224), 870–874. https://doi.org/10.1126/science.1259591 — unverified (Crossref; PubMed abstract checked)
-- [@wynn2020natal] Wynn, J., Padget, O., Mouritsen, H., Perrins, C., & Guilford, T. (2020). Natal imprinting to the Earth's magnetic field in a pelagic seabird. *Current Biology*, 30(14), 2869–2873.e2. https://doi.org/10.1016/j.cub.2020.05.039 — unverified (Crossref; PubMed abstract checked)
-- [@yartsev2011grid] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2011). Grid cells without theta oscillations in the entorhinal cortex of bats. *Nature*, 479(7371), 103–107. https://doi.org/10.1038/nature10583 — unverified (Crossref; PubMed abstract checked)
-- [@yoon2013specific] Yoon, K., Buice, M. A., Barry, C., Hayman, R., Burgess, N., & Fiete, I. R. (2013). Specific evidence of low-dimensional continuous attractor dynamics in grid cells. *Nature Neuroscience*, 16(8), 1077–1084. https://doi.org/10.1038/nn.3450 — unverified (Crossref; PubMed abstract checked)
+- [@piersma2020rethinking] Piersma, T., Loonstra, A. H. J., Verhoeven, M. A., & Oudman, T. (2020). Rethinking classic starling displacement experiments: Evidence for innate or for learned migratory directions? *Journal of Avian Biology*, 51(5), e02337. https://doi.org/10.1111/jav.02337 — verified (Crossref; OpenAlex abstract checked; verifier: Crossref abstract confirms juveniles kept the Dutch-site direction and the 'jury is out' conclusion; findings 14, C2 supported)
+- [@roberts2007rats] Roberts, W. A., Cruz, C., & Tremblay, J. (2007). Rats take correct novel routes and shortcuts in an enclosed maze. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(2), 79–91. https://doi.org/10.1037/0097-7403.33.2.79 — verified (Crossref; OpenAlex abstract checked; verifier: above chance on some tests in Experiments 1 and 2, better than controls in Experiment 3)
+- [@sarel2017vectorial] Sarel, A., Finkelstein, A., Las, L., & Ulanovsky, N. (2017). Vectorial representation of spatial goals in the hippocampus of bats. *Science*, 355(6321), 176–180. https://doi.org/10.1126/science.aak9589 — verified (Crossref; OpenAlex abstract checked; verifier: PubMed 28082589; goal-direction cells, many tuned to an occluded goal, and goal-distance cells in CA1)
+- [@schaeffer2022free] Schaeffer, R., Khona, M., & Fiete, I. (2022). No free lunch from deep learning in neuroscience: A case study through models of the entorhinal-hippocampal circuit. *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*, 16052–16067. https://doi.org/10.52202/068431-1168 (preprint: https://doi.org/10.1101/2022.08.07.503109) — verified (Crossref; abstract checked; verifier: NeurIPS proceedings PDF says grid emergence 'depends wholly' on structural and readout choices 'rather than on the path integration task')
+- [@seelig2015neural] Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*, 521(7551), 186–191. https://doi.org/10.1038/nature14446 — verified (Crossref; verifier: PubMed 25971509 abstract checked; also verified in note 03)
+- [@hulse2021connectome] Hulse, B. K., Haberkern, H., Franconville, R., Turner-Evans, D. B., Takemura, S., Wolff, T., et al. (2021). A connectome of the *Drosophila* central complex reveals network motifs suitable for flexible navigation and context-dependent action selection. *eLife*, 10, e66039. https://doi.org/10.7554/eLife.66039 — verified (Crossref, 13 authors; verifier: abstract checked; also verified in note 03)
+- [@sherry1989hippocampus] Sherry, D. F., & Vaccarino, A. L. (1989). Hippocampus and memory for food caches in black-capped chickadees. *Behavioral Neuroscience*, 103(2), 308–318. https://doi.org/10.1037/0735-7044.103.2.308 — verified (Crossref; verifier: OpenAlex abstract checked, hippocampal aspiration reduced cache-recovery accuracy to chance without reducing caching)
+- [@shrager2008neural] Shrager, Y., Kirwan, C. B., & Squire, L. R. (2008). Neural basis of the cognitive map: Path integration does not require hippocampus or entorhinal cortex. *Proceedings of the National Academy of Sciences*, 105(33), 12034–12038. https://doi.org/10.1073/pnas.0805414105 — verified (Crossref; OpenAlex abstract checked; verifier: patients impaired only when long-term memory demands were increased)
+- [@sorscher2023unified] Sorscher, B., Mel, G. C., Ocko, S. A., Giocomo, L. M., & Ganguli, S. (2023). A unified theory for the computational and mechanistic origins of grid cells. *Neuron*, 111(1), 121–137.e13. https://doi.org/10.1016/j.neuron.2022.10.003 — verified (Crossref; PubMed abstract checked; verifier: bioRxiv preprint December 2020, cited as a target by schaeffer2022free; the Neuron reference list does not cite Schaeffer, so finding 67 and C9 no longer call it a reply)
+- [@spetch1996learning] Spetch, M. L., Cheng, K., & MacDonald, S. E. (1996). Learning the configuration of a landmark array: I. Touch-screen studies with pigeons and humans. *Journal of Comparative Psychology*, 110(1), 55–68. https://doi.org/10.1037/0735-7036.110.1.55 — verified (Crossref; OpenAlex abstract checked)
+- [@sreenivasan2011grid] Sreenivasan, S., & Fiete, I. (2011). Grid cells generate an analog error-correcting code for singularly precise neural computation. *Nature Neuroscience*, 14(10), 1330–1337. https://doi.org/10.1038/nn.2901 — verified (Crossref; verifier: PubMed 21909090 abstract checked; ideal-observer analysis)
+- [@stensola2012entorhinal] Stensola, H., Stensola, T., Solstad, T., Frøland, K., Moser, M.-B., & Moser, E. I. (2012). The entorhinal grid map is discretized. *Nature*, 492(7427), 72–78. https://doi.org/10.1038/nature11649 — verified (Crossref; verifier: PubMed 23222610 abstract checked)
+- [@takahashi2022head] Takahashi, S., Hombe, T., Matsumoto, S., Ide, K., & Yoda, K. (2022). Head direction cells in a migratory bird prefer north. *Science Advances*, 8(5), eabl6848. https://doi.org/10.1126/sciadv.abl6848 — verified (Crossref; OpenAlex abstract checked; verifier: PMC8816328 full text; 22 of 95 cells were HD cells in nine chicks; the compass link is the authors' speculation with listed alternatives and nothing on inheritance, so finding 25 was narrowed)
+- [@taube1990head] Taube, J. S., Muller, R. U., & Ranck, J. B., Jr. (1990). Head-direction cells recorded from the postsubiculum in freely moving rats. I. Description and quantitative analysis. *Journal of Neuroscience*, 10(2), 420–435. https://doi.org/10.1523/JNEUROSCI.10-02-00420.1990 — verified (Crossref; PubMed abstract checked; verifier: cue-card rotation is reported in paper II, 10.1523/JNEUROSCI.10-02-00436.1990, so the table row was corrected)
+- [@thorup2007evidence] Thorup, K., Bisson, I.-A., Bowlin, M. S., Holland, R. A., Wingfield, J. C., Ramenofsky, M., & Wikelski, M. (2007). Evidence for a navigational map stretching across the continental U.S. in a migratory songbird. *Proceedings of the National Academy of Sciences*, 104(46), 18115–18119. https://doi.org/10.1073/pnas.0704734104 — verified (Crossref; OpenAlex abstract checked)
+- [@thorup2011juvenile] Thorup, K., Ortvad, T. E., Rabøl, J., Holland, R. A., Tøttrup, A. P., & Wikelski, M. (2011). Juvenile songbirds compensate for displacement to oceanic islands during autumn migration. *PLoS ONE*, 6(3), e17903. https://doi.org/10.1371/journal.pone.0017903 — verified (Crossref; PubMed abstract checked; verifier: OpenAlex abstract says first-year birds can compensate 'in some circumstances', with species differences)
+- [@thorup2020flying] Thorup, K., Vega, M. L., Snell, K. R. S., Lubkovskaia, R., Willemoes, M., Sjöberg, S., Sokolov, L. V., & Bulyuk, V. (2020). Flying on their own wings: Young and adult cuckoos respond similarly to long-distance displacement during migration. *Scientific Reports*, 10, 7698. https://doi.org/10.1038/s41598-020-64230-x — verified (Crossref; OpenAlex abstract checked; full author list confirmed via Crossref)
+- [@toledo2020cognitive] Toledo, S., Shohami, D., Schiffner, I., Lourie, E., Orchan, Y., Bartan, Y., & Nathan, R. (2020). Cognitive map-based navigation in wild bats revealed by a new high-throughput tracking system. *Science*, 369(6500), 188–193. https://doi.org/10.1126/science.aax6904 — verified (Crossref; PubMed record and abstract checked)
+- [@tsoar2011largescale] Tsoar, A., Nathan, R., Bartan, Y., Vyssotski, A., Dell'Omo, G., & Ulanovsky, N. (2011). Large-scale navigational map in a mammal. *Proceedings of the National Academy of Sciences*, 108(37), E718–E724. https://doi.org/10.1073/pnas.1107365108 — verified (Crossref; PubMed abstract checked; verifier: PubMed 21844350 confirms pages E718–E724)
+- [@vancauter2013distinct] Van Cauter, T., Camon, J., Alvernhe, A., Elduayen, C., Sargolini, F., & Save, E. (2013). Distinct roles of medial and lateral entorhinal cortex in spatial cognition. *Cerebral Cortex*, 23(2), 451–459. https://doi.org/10.1093/cercor/bhs033 — verified (Crossref, online 2012, issue February 2013; PubMed abstract checked)
+- [@vonsaintpaul1982geese] von Saint Paul, U. (1982). Do geese use path integration for walking home? In F. Papi & H. G. Wallraff (Eds.), *Avian Navigation* (Proceedings in Life Sciences, pp. 298–307). Springer. https://doi.org/10.1007/978-3-642-68616-0_30 — verified (Crossref; verifier: Springer chapter page confirms editors, pages and abstract; the abstract also reports that complete visual shielding en route prevented homeward orientation, so finding 1 and the table row were qualified)
+- [@walcott1973effect] Walcott, C., & Schmidt-Koenig, K. (1973). The effect on pigeon homing of anesthesia during displacement. *The Auk*, 90(2), 281–286. https://digitalcommons.usf.edu/auk/vol90/iss2/4 — verified (no DOI or Crossref record; verifier: USF Digital Commons SORA record confirms authors, title, The Auk 90(2), 1973; pages 281–286 not independently confirmed; only the opening paragraph was readable, so finding 5, C1 and the table row were narrowed)
+- [@wallraff2005avian] Wallraff, H. G. (2005). *Avian Navigation: Pigeon Homing as a Paradigm*. Springer. https://doi.org/10.1007/b137573 — verified (Crossref book record; verifier: Springer book page confirms Hans G. Wallraff, Springer 2005, XII + 229 pp., ISBN 978-3-540-22385-6; description: pigeons use an olfactory map in distant unfamiliar areas)
+- [@wallraff2005beyond] Wallraff, H. G. (2005). Beyond familiar landmarks and integrated routes: Goal-oriented navigation by birds. *Connection Science*, 17(1–2), 91–106. https://doi.org/10.1080/09540090500138218 — verified (Crossref; OpenAlex abstract checked; verifier: the abstract says the adequacy of the term 'map' is discussed for both mechanisms, so internal debate 1 was narrowed)
+- [@wang2002human] Wang, R. F., & Spelke, E. S. (2002). Human spatial representation: Insights from animals. *Trends in Cognitive Sciences*, 6(9), 376–382. https://doi.org/10.1016/S1364-6613(02)01961-7 — verified (Crossref; verifier: PubMed 12200179 abstract checked; the three systems, path integration, view-dependent place recognition and reorientation, confirmed via a 2025 review, PMC12116597)
+- [@wehner1998navigation] Wehner, R. (1998). Navigation in context: Grand theories and basic mechanisms. *Journal of Avian Biology*, 29(4), 370–386. https://doi.org/10.2307/3677156 — verified (Crossref; pages 370–386 confirmed in Semantic Scholar; verifier read OpenAlex abstract)
+- [@wei2015principle] Wei, X.-X., Prentice, J., & Balasubramanian, V. (2015). A principle of economy predicts the functional architecture of grid cells. *eLife*, 4, e08362. https://doi.org/10.7554/eLife.08362 — verified (Crossref; verifier read OpenAlex abstract)
+- [@westeinde2024transforming] Westeinde, E. A., Kellogg, E., Dawson, P. M., Lu, J., Hamburg, L., Midler, B., Druckmann, S., & Wilson, R. I. (2024). Transforming a head direction signal into a goal-oriented steering command. *Nature*, 626(8000), 819–826. https://doi.org/10.1038/s41586-024-07039-2 — verified (Crossref, 8 authors; verifier read OpenAlex abstract)
+- [@wikelski2015true] Wikelski, M., Arriero, E., Gagliardo, A., Holland, R. A., Huttunen, M. J., Juvaste, R., et al. (2015). True navigation in migrating gulls requires intact olfactory nerves. *Scientific Reports*, 5, 17061. https://doi.org/10.1038/srep17061 — verified (Crossref, 24 authors; verifier read the Europe PMC full text, PMC4657012; claim narrowed)
+- [@wiltschko1978evidence] Wiltschko, R., & Wiltschko, W. (1978). Evidence for the use of magnetic outward-journey information in homing pigeons. *Naturwissenschaften*, 65(2), 112–113. https://doi.org/10.1007/BF00440557 — verified (Crossref; Springer page; full text paywalled, content via the 1982 and 1985 abstracts)
+- [@wiltschko1982role] Wiltschko, W., & Wiltschko, R. (1982). The role of outward journey information in the orientation of homing pigeons. In F. Papi & H. G. Wallraff (Eds.), *Avian Navigation* (pp. 239–252). Springer. https://doi.org/10.1007/978-3-642-68616-0_24 — verified (Crossref, editors confirmed on the book record; Springer chapter abstract checked)
+- [@wiltschko1985pigeon] Wiltschko, R., & Wiltschko, W. (1985). Pigeon homing: Change in navigational strategy during ontogeny. *Animal Behaviour*, 33(2), 583–590. https://doi.org/10.1016/S0003-3472(85)80082-8 — verified (Crossref; abstract checked via Consensus)
+- [@wiltschko1999orientierungssystem] Wiltschko, R., & Wiltschko, W. (1999). Das Orientierungssystem der Vögel II. Heimfinden und Navigation. *Journal für Ornithologie*, 140(2), 129–164. https://doi.org/10.1007/BF01653595 — verified (Crossref; quoted phrases checked against the English summary on the Springer page)
+- [@wiltschko2017homing] Wiltschko, W., & Wiltschko, R. (2017). Homing pigeons as a model for avian navigation? *Journal of Avian Biology*, 48(1), 66–74. https://doi.org/10.1111/jav.01270 — verified (Crossref; OpenAlex abstract checked)
+- [@winter2015disruption] Winter, S. S., Clark, B. J., & Taube, J. S. (2015). Disruption of the head direction cell network impairs the parahippocampal grid cell signal. *Science*, 347(6224), 870–874. https://doi.org/10.1126/science.1259591 — verified (Crossref; verifier read OpenAlex abstract)
+- [@wynn2020natal] Wynn, J., Padget, O., Mouritsen, H., Perrins, C., & Guilford, T. (2020). Natal imprinting to the Earth's magnetic field in a pelagic seabird. *Current Biology*, 30(14), 2869–2873.e2. https://doi.org/10.1016/j.cub.2020.05.039 — verified (Crossref; PubMed abstract checked, PMID 32559442)
+- [@yartsev2011grid] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2011). Grid cells without theta oscillations in the entorhinal cortex of bats. *Nature*, 479(7371), 103–107. https://doi.org/10.1038/nature10583 — verified (Crossref; PubMed abstract checked, PMID 22051680)
+- [@yoon2013specific] Yoon, K., Buice, M. A., Barry, C., Hayman, R., Burgess, N., & Fiete, I. R. (2013). Specific evidence of low-dimensional continuous attractor dynamics in grid cells. *Nature Neuroscience*, 16(8), 1077–1084. https://doi.org/10.1038/nn.3450 — verified (Crossref; PubMed abstract checked, PMID 23852111)

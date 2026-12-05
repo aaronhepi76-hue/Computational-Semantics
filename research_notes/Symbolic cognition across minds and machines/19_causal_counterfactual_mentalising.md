@@ -3,7 +3,7 @@ id: "19"
 slug: causal_counterfactual_mentalising
 title: "Causal-counterfactual inference and recursive mentalising across animals, humans and LLMs"
 cluster: D
-status: draft
+status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [PubMed, alphaXiv, Crossref, OpenAlex]
@@ -539,18 +539,22 @@ domain, restricted across task formats.
 37. *Metatool and sequential tool use.* Six of seven crows first tried to extract the
     long tool with the short one (short stick to obtain a long stick to obtain food),
     and four obtained the meat on their first trial; the authors proposed analogical
-    reasoning [@taylor2007spontaneous] [corrected by verifier]. A three-stage problem
-    was solved on the first trial, which the authors argue cannot be explained by
-    chaining of learned links [@taylor2010complex]. With up to three tools in random
+    reasoning [@taylor2007spontaneous] [corrected by verifier]. Crows with prior
+    experience of each stage's behaviour linked the stages into a novel three-stage
+    sequence on the first trial, which the authors argue was not based on resurgence,
+    chaining or conditional reinforcement but on transfer of an abstract causal rule
+    [@taylor2010complex] [corrected by verifier]. With up to three tools in random
     order across six tasks, seven crows' performance suggested that sequential tool use
     can rest on several mechanisms, so success alone does not establish analogical
     reasoning [@wimpenny2009cognitive]. Crows solved metatool problems whose stages
     were out of sight and avoided distractor apparatus and non-functional tools; the
     authors infer planning several moves ahead [@gruber2019new]. [Marr:A]
     [Evidence:comparative]
-38. *Aesop's fable.* Four rooks raised a water level with stones, chose larger stones,
-    and chose water over sawdust [@bird2009rooks]. New Caledonian crows preferred water
-    over sand, sinking over floating, solid over hollow objects and higher water levels,
+38. *Aesop's fable.* All four rooks raised a water level with stones; three rapidly
+    learned to use large stones over small ones and that sawdust could not be
+    manipulated like water [@bird2009rooks] [corrected by verifier]. New Caledonian
+    crows preferred water over sand, sinking over floating, solid over hollow objects
+    and higher water levels,
     but failed a width discrimination and a U-tube, a profile likened to 5-7-year-old
     children [@jelbert2014using]. A modified study found U-tube and volume
     discriminations solvable, no support for inference about a hidden mechanism, and
@@ -562,10 +566,12 @@ domain, restricted across task formats.
     found improvement tied to successful trials, no transfer, and a paradigm that, as
     used, cannot distinguish causal understanding from learning
     [@hennefield2018metaanalytic]. [Marr:A] [Evidence:review]
-40. *Hidden agents.* Eight crows inspected and abandoned a food site more after a stick
-    moved with no visible agent than after a human was seen to cause the movement
-    [@taylor2012new]; a direct replication with four crows did not reproduce the effect,
-    with low power acknowledged [@oneill2021new]. [Marr:A] [Evidence:comparative]
+40. *Hidden agents.* Eight crows inspected the hide and abandoned probing for food
+    with a tool more often when a stick moved with no human seen entering or leaving
+    the hide than when a human had been seen entering the hide before the movement and
+    leaving it afterwards [@taylor2012new] [corrected by verifier]; a direct
+    replication with four crows did not reproduce the effect, with low power
+    acknowledged [@oneill2021new]. [Marr:A] [Evidence:comparative]
 41. *Chimpanzee folk physics.* A programme of tool tests concluded that chimpanzees
     reason about observable features of tools, not unobservable causal properties
     [@povinelli2000folk]; a behaviour-analytic review contested the book's inferences
@@ -573,12 +579,18 @@ domain, restricted across task formats.
     perceptual relational reasoning suffices for chimpanzee successes and that adding
     task variants cannot license inferences to higher-order causal reasoning
     [@povinelli2020more]. [Marr:A] [Evidence:behavioural] [Evidence:theoretical]
-42. *Reviews and theory.* Animals' causal cognition is reviewed as not grounded in
-    representations of unobservable causal mechanisms [@penn2007causal]. The relational
+42. *Reviews and theory.* A comparative, critical review found that the evidence on
+    animal causal cognition fits neither the traditional associationist nor the
+    inferential account, human and nonhuman causal cognition differing in more
+    multifarious ways than that dichotomy allows [@penn2007causal] [corrected by
+    verifier]. The relational
     reinterpretation hypothesis holds that only humans reinterpret perceptual relations
     as higher-order, role-governed structural relations [@penn2008darwinsa]. Great apes
-    infer food location from causal cues (noise of shaking) but not from arbitrary
-    cues [@call2004inferences] (04, KQ7). [Marr:A] [Evidence:review]
+    chose the baited cup when only the empty cup was shown or shaken silently; controls
+    ruled out attraction to noisy cups and learning of the auditory cue during the
+    study, and the author concluded that the apes understood that the food caused the
+    noise rather than merely associating noise with food [@call2004inferences]
+    [corrected by verifier] (04, KQ7). [Marr:A] [Evidence:review]
     [Evidence:theoretical]
 
 **Inferences (this note's).**
@@ -640,8 +652,9 @@ together. Intermediate cases are listed in the table below.
 
 43. Monkeys' choices depended on fictive outcomes (rewards they would have received for
     unchosen options); dorsal anterior cingulate neurons signalled fictive as well as
-    experienced outcomes, about half of the recorded neurons responding to both
-    [@hayden2009fictive]. [Marr:A/I] [Evidence:neurophysiological]. Linking inference:
+    experienced outcomes: half of the 68 recorded neurons (34) reflected fictive reward
+    size and about a third (24) were tuned to both experienced and fictive outcomes
+    [@hayden2009fictive] [corrected by verifier]. [Marr:A/I] [Evidence:neurophysiological]. Linking inference:
     neurons whose firing covaries with a displayed but unobtained reward (I) implement
     an outcome variable for the unchosen action (A).
 44. In rock-paper-scissors against a computer, monkeys' choices were influenced by
@@ -669,39 +682,55 @@ together. Intermediate cases are listed in the table below.
     their choices [@camille2004involvement]. Patients with prefrontal lesions were
     impaired only on spontaneous, not prompted, counterfactual thinking
     [@gomezbeldarrain2005only]. In fMRI, regret-related activity involved orbitofrontal
-    cortex and choices came to avoid anticipated regret [@coricelli2005regret] (abstract
-    not re-checked in this pass). Lateral frontopolar, dorsomedial frontal and
+    cortex and choices came to avoid anticipated regret [@coricelli2005regret]. Lateral frontopolar, dorsomedial frontal and
     posteromedial cortex encoded evidence for the best unchosen option and a
     counterfactual prediction error [@boorman2011counterfactual]. [Marr:I]
     [Evidence:lesion] [Evidence:neuroimaging]
 48. Truth-value N400 effects were as large and as early for counterfactual sentences as
-    for real-world sentences, with no processing delay [@nieuwland2012if]. Left
+    for real-world sentences, with no processing delay, in negated counterfactuals whose
+    described consequences were true and predictable given the counterfactual premise;
+    the authors restrict the conclusion to sufficiently constraining contexts
+    [@nieuwland2012if] [corrected by verifier]. Left
     inferior frontal gyrus (BA47) responded equally to falsehood in both contexts, while
     right BA47 responded more to counterfactual falsehoods [@nieuwland2012establishing].
     Counterfactual (subjunctive) conditionals, compared with hypothetical (indicative)
-    ones, engaged right cuneus and right caudate under both visual and auditory
-    presentation, interpreted as sustaining factual and supposed representations
-    together [@kulakova2013processing]. [Marr:A/I] [Evidence:neurophysiological]
+    ones, engaged right cuneus under both visual and auditory presentation, with a
+    right caudate effect that was only marginally significant at the whole-brain level
+    (cluster p(FWE) = .06; both regions stronger for counterfactuals in each modality in
+    post hoc tests; N = 21), interpreted as sustaining factual and supposed
+    representations together [@kulakova2013processing] [corrected by verifier]. [Marr:A/I] [Evidence:neurophysiological]
     [Evidence:neuroimaging]. Linking inference: equal and immediate truth-value effects
     (I-level ERP) imply that the supposed world is available as a context for semantic
     evaluation as soon as words are integrated (A).
 49. Counterfactual thinking about past events was compared with episodic remembering
-    and future thinking in fMRI [@vanhoeck2013counterfactual], and a review maps
-    counterfactual reasoning onto distributed prefrontal, medial temporal and parietal
-    systems [@vanhoeck2015cognitive] (both abstracts not re-checked in this pass).
+    and future thinking in fMRI [@vanhoeck2013counterfactual], and a review proposes that
+    counterfactual reasoning depends on three interacting networks: mental simulation
+    (medial temporal lobe and prefrontal cortex), cognitive control (fronto-parietal and
+    cingulo-opercular networks) and motivation and valuation (limbic regions and
+    ventromedial prefrontal cortex) [@vanhoeck2015cognitive] [corrected by verifier].
     [Marr:I] [Evidence:neuroimaging] [Evidence:review]
 50. When judging whether one billiard ball caused another to go through a gate, people
     spontaneously looked to where the second ball would have gone had the first been
-    absent, more so when asked for causal judgments, and causal judgments tracked
-    certainty that the outcome would have differed [@gerstenberg2017eyetracking].
+    absent, more so when asked for causal (or explicitly counterfactual) judgments than
+    when asked only about the outcome (no difference between the causal and
+    counterfactual conditions; 10 participants per condition), and causal judgments
+    tracked certainty that the outcome would have differed
+    [@gerstenberg2017eyetracking] [corrected by verifier].
     [Marr:A] [Evidence:behavioural]
-51. Regret and relief about risky decisions emerge at about 6-7 years
-    [@mccormack2016development]. A dual-systems account holds that animals have only a
+51. In a gambling task, 6- and 7-year-olds (as well as 8- and 9-year-olds) reported
+    regret and relief appropriate to whether the unchosen gamble's prize was better or
+    worse; younger children were not tested, so the study shows these emotions by at
+    least 6-7 years rather than an age of emergence
+    [@mccormack2016development] [corrected by verifier]. A dual-systems account holds that animals have only a
     temporal updating system, keeping a model of the present current, whereas humans
     also have a temporal reasoning system that represents events as located in time
     [@hoerl2019thinking]. [Marr:A] [Evidence:developmental] [Evidence:theoretical]
-52. *Alternative possibilities in apes.* Four-year-olds, but not younger children or
-    apes, covered both exits of an inverted-Y tube [@redshaw2016children]; with a
+52. *Alternative possibilities in apes.* Spontaneous first-trial covering of both
+    exits of an inverted-Y tube increased linearly with age from 2 to 4 years (none of
+    the 2-year-olds, most of the 4-year-olds; 90 children); none of 8 chimpanzees and
+    orangutans covered both on the first trial, and apes and 2-year-olds who eventually
+    passed did so in a manner consistent with trial-and-error learning
+    [@redshaw2016children] [corrected by verifier]; with a
     socially determined version, 4-year-olds covered both possibilities while
     chimpanzees and younger children typically covered one
     [@suddendorf2017preparatory]. In a preregistered study chimpanzees protected both
@@ -824,13 +853,13 @@ format from depth in any system.
 | seed2009chimpanzees | Trap problem without tool | Chimpanzees | Tool vs no tool | 8/8 learn; 1 transfers; tool impairs | Task demands mask or limit causal representation | A | single study |
 | gruber2019new | Out-of-sight metatool problems | New Caledonian crows | Distractor apparatus, non-functional tools | Correct multi-stage sequences | Hierarchical sub-goal representation in tool domain | A | single study |
 | ghirlanda2017aesops | Re-analysis of Aesop's fable data | Corvids | Trial-by-trial modelling | Object preference plus trial-and-error fits | Challenge to causal-understanding reading | A | contested |
-| taylor2012new | Hidden causal agent | New Caledonian crows | Visible vs hidden agent moves stick | More caution after hidden-agent movement | Inference to unobserved cause | A | failed replication (oneill2021new) |
+| taylor2012new | Hidden causal agent | New Caledonian crows | Stick moves after a human is seen entering the hide (and later leaving) vs with no human seen [corrected by verifier] | More caution after hidden-agent movement | Inference to unobserved cause | A | failed replication (oneill2021new) |
 | hayden2009fictive | Fictive reward display | Rhesus monkeys | Show unchosen rewards | Choices and dACC track fictive outcomes | Foregone-outcome variable, not counterfactual inference | A/I | replicated in kind (abe2011distributed) |
 | steiner2014behavioral | Restaurant Row | Rats | Own-choice loss vs bad luck | Look-back; OFC/vStr represent missed action | Regret: foregone outcome plus agency | A/I | replicated in kind (sweis2018mice) |
 | laurent2015factual | Conditioned inhibitor and choice | Rats | Cue predicting outcome absence | Elevates action predicting that absence | Learned non-occurrence mapping | A | single study (extended by laurent2016extinction) |
 | camille2004involvement | Gambles with unchosen outcome shown | OFC patients; controls | Complete vs partial feedback | No regret, no anticipation | OFC necessary for regret | I | single study |
 | nieuwland2012if | ERP truth-value in counterfactual sentences | Adults | Counterfactual vs real-world truth | Equal, immediate N400 effects | Supposed world available for evaluation at once | A/I | single study |
-| redshaw2016children | Inverted-Y tube | Children 2-4; great apes | Two possible exits | 4-year-olds cover both; apes do not | Representing mutually exclusive possibilities | A | contested (engelmann2023chimpanzees; redshaw2024can) |
+| redshaw2016children | Inverted-Y tube | Children 2-4; great apes (chimpanzees, orangutans; n = 8) | Two possible exits | First-trial covering of both rises linearly with age (most 4-year-olds); no ape on first trial; later passes consistent with trial and error [corrected by verifier] | Representing mutually exclusive possibilities | A | contested (engelmann2023chimpanzees; redshaw2024can) |
 
 ## Challenges and responses
 
@@ -913,8 +942,9 @@ format from depth in any system.
   operation.
 - **Counterfactual thought as a separate system.** Hoerl and McCormack argue that a
   temporal reasoning system, absent in animals, is needed to represent events as
-  located in time [@hoerl2019thinking]; regret emerges at 6-7 years
-  [@mccormack2016development]. Against a strong discontinuity, rats and mice show
+  located in time [@hoerl2019thinking]; regret about risky decisions is present by at
+  least 6-7 years, the youngest age tested [@mccormack2016development] [corrected by
+  verifier]. Against a strong discontinuity, rats and mice show
   regret-like comparisons with orbitofrontal coding [@steiner2014behavioral;
   @sweis2018mice]. The D2 distinction locates the disagreement: regret needs a
   foregone outcome tied to one's own past choice, counterfactual inference needs a
@@ -968,42 +998,42 @@ format from depth in any system.
 
 ## Sources
 
-- [@abe2011distributed] Abe, H., & Lee, D. (2011). Distributed coding of actual and hypothetical outcomes in the orbital and dorsolateral prefrontal cortex. *Neuron*, 70(4), 731–741. https://doi.org/10.1016/j.neuron.2011.03.026 — unverified
+- [@abe2011distributed] Abe, H., & Lee, D. (2011). Distributed coding of actual and hypothetical outcomes in the orbital and dorsolateral prefrontal cortex. *Neuron*, 70(4), 731–741. https://doi.org/10.1016/j.neuron.2011.03.026 — verified
 - [@bareinboim2022pearls] Bareinboim, E., Correa, J. D., Ibeling, D., & Icard, T. (2022). On Pearl's hierarchy and the foundations of causal inference. In *Probabilistic and Causal Inference: The Works of Judea Pearl* (pp. 507–556). ACM Books. https://doi.org/10.1145/3501714.3501743 — verified
 - [@beck2006children] Beck, S. R., Robinson, E. J., Carroll, D. J., & Apperly, I. A. (2006). Children's thinking about counterfactuals and future hypotheticals as possibilities. *Child Development*, 77(2), 413–426. https://doi.org/10.1111/j.1467-8624.2006.00879.x — verified
 - [@binz2023using] Binz, M., & Schulz, E. (2023). Using cognitive psychology to understand GPT-3. *PNAS*, 120(6), e2218523120. https://doi.org/10.1073/pnas.2218523120 — verified
-- [@bird2009rooks] Bird, C. D., & Emery, N. J. (2009). Rooks use stones to raise the water level to reach a floating worm. *Current Biology*, 19(16), 1410–1414. https://doi.org/10.1016/j.cub.2009.07.033 — unverified
+- [@bird2009rooks] Bird, C. D., & Emery, N. J. (2009). Rooks use stones to raise the water level to reach a floating worm. *Current Biology*, 19(16), 1410–1414. https://doi.org/10.1016/j.cub.2009.07.033 — verified
 - [@blaisdell2006causal] Blaisdell, A. P., Sawa, K., Leising, K. J., & Waldmann, M. R. (2006). Causal reasoning in rats. *Science*, 311(5763), 1020–1022. https://doi.org/10.1126/science.1121872 — verified
-- [@boorman2011counterfactual] Boorman, E. D., Behrens, T. E. J., & Rushworth, M. F. S. (2011). Counterfactual choice and learning in a neural network centered on human lateral frontopolar cortex. *PLoS Biology*, 9(6), e1001093. https://doi.org/10.1371/journal.pbio.1001093 — unverified
+- [@boorman2011counterfactual] Boorman, E. D., Behrens, T. E. J., & Rushworth, M. F. S. (2011). Counterfactual choice and learning in a neural network centered on human lateral frontopolar cortex. *PLoS Biology*, 9(6), e1001093. https://doi.org/10.1371/journal.pbio.1001093 — verified
 - [@bortoletto2025brittle] Bortoletto, M., Ruhdorfer, C., Shi, L., & Bulling, A. (2025). Brittle minds, fixable activations: Understanding belief representations in language models. *Findings of EMNLP 2025*, 22521–22543. https://doi.org/10.18653/v1/2025.findings-emnlp.1226 — verified
 - [@byrne2016counterfactual] Byrne, R. M. J. (2016). Counterfactual thought. *Annual Review of Psychology*, 67, 135–157. https://doi.org/10.1146/annurev-psych-122414-033249 — verified
-- [@call2004inferences] Call, J. (2004). Inferences about the location of food in the great apes (*Pan paniscus*, *Pan troglodytes*, *Gorilla gorilla*, and *Pongo pygmaeus*). *Journal of Comparative Psychology*, 118(2), 232–241. https://doi.org/10.1037/0735-7036.118.2.232 — unverified (verified in 04)
+- [@call2004inferences] Call, J. (2004). Inferences about the location of food in the great apes (*Pan paniscus*, *Pan troglodytes*, *Gorilla gorilla*, and *Pongo pygmaeus*). *Journal of Comparative Psychology*, 118(2), 232–241. https://doi.org/10.1037/0735-7036.118.2.232 — verified
 - [@call2008does] Call, J., & Tomasello, M. (2008). Does the chimpanzee have a theory of mind? 30 years later. *Trends in Cognitive Sciences*, 12(5), 187–192. https://doi.org/10.1016/j.tics.2008.02.010 — verified
-- [@camille2004involvement] Camille, N., Coricelli, G., Sallet, J., Pradat-Diehl, P., Duhamel, J.-R., & Sirigu, A. (2004). The involvement of the orbitofrontal cortex in the experience of regret. *Science*, 304(5674), 1167–1170. https://doi.org/10.1126/science.1094550 — unverified
+- [@camille2004involvement] Camille, N., Coricelli, G., Sallet, J., Pradat-Diehl, P., Duhamel, J.-R., & Sirigu, A. (2004). The involvement of the orbitofrontal cortex in the experience of regret. *Science*, 304(5674), 1167–1170. https://doi.org/10.1126/science.1094550 — verified
 - [@chen2024tombench] Chen, Z., Wu, J., Zhou, J., Wen, B., Bi, G., Jiang, G., Cao, Y., Hu, M., Lai, Y., Xiong, Z., & Huang, M. (2024). ToMBench: Benchmarking theory of mind in large language models. *Proceedings of ACL 2024 (Vol. 1: Long Papers)*, 15959–15983. https://doi.org/10.18653/v1/2024.acl-long.847 — verified
 - [@chen2025counterbench] Chen, Y., Singh, V. K., Ma, J., & Tang, R. (2026). CounterBench: Evaluating and improving counterfactual reasoning in large language models. *Proceedings of the AAAI Conference on Artificial Intelligence*, 40(36), 30350–30358. https://doi.org/10.1609/aaai.v40i36.40287 (preprint arXiv:2502.11008, v2 2026) — corrected (was listed as an arXiv preprint dated 2025; published in the AAAI 2026 proceedings)
 - [@chi2024unveiling] Chi, H., Li, H., Yang, W., Liu, F., Lan, L., Ren, X., Liu, T., & Han, B. (2024). Unveiling causal reasoning in large language models: Reality or mirage? *Advances in Neural Information Processing Systems 37*, 96640–96670. https://doi.org/10.52202/079017-3064 — verified
-- [@coricelli2005regret] Coricelli, G., Critchley, H. D., Joffily, M., O'Doherty, J. P., Sirigu, A., & Dolan, R. J. (2005). Regret and its avoidance: A neuroimaging study of choice behavior. *Nature Neuroscience*, 8(9), 1255–1262. https://doi.org/10.1038/nn1514 — unverified
+- [@coricelli2005regret] Coricelli, G., Critchley, H. D., Joffily, M., O'Doherty, J. P., Sirigu, A., & Dolan, R. J. (2005). Regret and its avoidance: A neuroimaging study of choice behavior. *Nature Neuroscience*, 8(9), 1255–1262. https://doi.org/10.1038/nn1514 — verified
 - [@dehaan2026evaluating] de Haan, I. B., van der Putten, P., & van Duijn, M. (2026). Evaluating theory of mind in reasoning models: Robustness over reasoning. In *Discovery Science (DS 2026)*, Lecture Notes in Computer Science (pp. 364–379). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-41086-3_24 (preprint arXiv:2608.04646) — corrected (was listed as an arXiv preprint; published in the Discovery Science 2026 proceedings, LNCS, online October 2026)
 - [@dettki2025large] Dettki, H., Lake, B. M., Wu, C. M., & Rehder, B. (2025). Do large language models reason causally like us? Even better? *Proceedings of the Annual Meeting of the Cognitive Science Society*, 47. arXiv:2502.10215. https://arxiv.org/abs/2502.10215 — verified
 - [@dwyer2009causal] Dwyer, D. M., Starns, J. J., & Honey, R. C. (2009). "Causal reasoning" in rats: A reappraisal. *Journal of Experimental Psychology: Animal Behavior Processes*, 35(4), 578–586. https://doi.org/10.1037/a0015007 — verified
-- [@engelmann2023chimpanzees] Engelmann, J. M., Völter, C. J., Goddu, M. K., Call, J., Rakoczy, H., & Herrmann, E. (2023). Chimpanzees prepare for alternative possible outcomes. *Biology Letters*, 19(6), 20230179. https://doi.org/10.1098/rsbl.2023.0179 — unverified
+- [@engelmann2023chimpanzees] Engelmann, J. M., Völter, C. J., Goddu, M. K., Call, J., Rakoczy, H., & Herrmann, E. (2023). Chimpanzees prepare for alternative possible outcomes. *Biology Letters*, 19(6), 20230179. https://doi.org/10.1098/rsbl.2023.0179 — verified
 - [@frohberg2022crass] Frohberg, J., & Binder, F. (2022). CRASS: A novel data set and benchmark to test counterfactual reasoning of large language models. *Proceedings of LREC 2022*, 2126–2140. https://aclanthology.org/2022.lrec-1.229 — verified
 - [@gandhi2023understanding] Gandhi, K., Fränken, J.-P., Gerstenberg, T., & Goodman, N. D. (2023). Understanding social reasoning in language models with language models. *Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks)*, 13518–13529. https://doi.org/10.52202/075280-0595 — verified
 - [@gao2023chatgpt] Gao, J., Ding, X., Qin, B., & Liu, T. (2023). Is ChatGPT a good causal reasoner? A comprehensive evaluation. *Findings of EMNLP 2023*, 11111–11126. https://doi.org/10.18653/v1/2023.findings-emnlp.743 — verified
-- [@gerstenberg2017eyetracking] Gerstenberg, T., Peterson, M. F., Goodman, N. D., Lagnado, D. A., & Tenenbaum, J. B. (2017). Eye-tracking causality. *Psychological Science*, 28(12), 1731–1744. https://doi.org/10.1177/0956797617713053 — unverified
-- [@ghirlanda2017aesops] Ghirlanda, S., & Lind, J. (2017). 'Aesop's fable' experiments demonstrate trial-and-error learning in birds, but no causal understanding. *Animal Behaviour*, 123, 239–247. https://doi.org/10.1016/j.anbehav.2016.10.029 — unverified
-- [@gomezbeldarrain2005only] Gomez Beldarrain, M., Garcia-Monco, J. C., Astigarraga, E., Gonzalez, A., & Grafman, J. (2005). Only spontaneous counterfactual thinking is impaired in patients with prefrontal cortex lesions. *Cognitive Brain Research*, 24(3), 723–726. https://doi.org/10.1016/j.cogbrainres.2005.03.013 — unverified
+- [@gerstenberg2017eyetracking] Gerstenberg, T., Peterson, M. F., Goodman, N. D., Lagnado, D. A., & Tenenbaum, J. B. (2017). Eye-tracking causality. *Psychological Science*, 28(12), 1731–1744. https://doi.org/10.1177/0956797617713053 — verified
+- [@ghirlanda2017aesops] Ghirlanda, S., & Lind, J. (2017). 'Aesop's fable' experiments demonstrate trial-and-error learning in birds, but no causal understanding. *Animal Behaviour*, 123, 239–247. https://doi.org/10.1016/j.anbehav.2016.10.029 — verified
+- [@gomezbeldarrain2005only] Gomez Beldarrain, M., Garcia-Monco, J. C., Astigarraga, E., Gonzalez, A., & Grafman, J. (2005). Only spontaneous counterfactual thinking is impaired in patients with prefrontal cortex lesions. *Cognitive Brain Research*, 24(3), 723–726. https://doi.org/10.1016/j.cogbrainres.2005.03.013 — verified
 - [@gong2026think] Gong, N., Li, H., Dong, S., Lian, J., Fu, Y., & Xie, X. (2026). To think or not to think, that is the question for large reasoning models in theory of mind tasks. arXiv:2602.10625. https://arxiv.org/abs/2602.10625 — verified; preprint
-- [@gruber2019new] Gruber, R., Schiestl, M., Boeckle, M., Frohnwieser, A., Miller, R., Gray, R. D., Clayton, N. S., & Taylor, A. H. (2019). New Caledonian crows use mental representations to solve metatool problems. *Current Biology*, 29(4), 686–692.e3. https://doi.org/10.1016/j.cub.2019.01.008 — unverified
+- [@gruber2019new] Gruber, R., Schiestl, M., Boeckle, M., Frohnwieser, A., Miller, R., Gray, R. D., Clayton, N. S., & Taylor, A. H. (2019). New Caledonian crows use mental representations to solve metatool problems. *Current Biology*, 29(4), 686–692.e3. https://doi.org/10.1016/j.cub.2019.01.008 — verified
 - [@gu2026simpletom] Gu, Y., Tafjord, O., Kim, H., Moore, J., Le Bras, R., Clark, P., & Choi, Y. (2026). SimpleToM: Exposing the gap between explicit ToM inference and implicit ToM application in LLMs. *ICLR 2026*. arXiv:2410.13648. https://arxiv.org/abs/2410.13648 — verified
 - [@harris1996children] Harris, P. L., German, T., & Mills, P. (1996). Children's use of counterfactual thinking in causal reasoning. *Cognition*, 61(3), 233–259. https://doi.org/10.1016/S0010-0277(96)00715-9 — verified
-- [@hayden2009fictive] Hayden, B. Y., Pearson, J. M., & Platt, M. L. (2009). Fictive reward signals in the anterior cingulate cortex. *Science*, 324(5929), 948–950. https://doi.org/10.1126/science.1168488 — unverified
-- [@hennefield2018metaanalytic] Hennefield, L., Hwang, H. G., Weston, S. J., & Povinelli, D. J. (2018). Meta-analytic techniques reveal that corvid causal reasoning in the Aesop's Fable paradigm is driven by trial-and-error learning. *Animal Cognition*, 21(6), 735–748. https://doi.org/10.1007/s10071-018-1206-y — unverified
-- [@hoerl2019thinking] Hoerl, C., & McCormack, T. (2019). Thinking in and about time: A dual systems perspective on temporal cognition. *Behavioral and Brain Sciences*, 42, e244. https://doi.org/10.1017/S0140525X18002157 — unverified
+- [@hayden2009fictive] Hayden, B. Y., Pearson, J. M., & Platt, M. L. (2009). Fictive reward signals in the anterior cingulate cortex. *Science*, 324(5929), 948–950. https://doi.org/10.1126/science.1168488 — verified
+- [@hennefield2018metaanalytic] Hennefield, L., Hwang, H. G., Weston, S. J., & Povinelli, D. J. (2018). Meta-analytic techniques reveal that corvid causal reasoning in the Aesop's Fable paradigm is driven by trial-and-error learning. *Animal Cognition*, 21(6), 735–748. https://doi.org/10.1007/s10071-018-1206-y — verified
+- [@hoerl2019thinking] Hoerl, C., & McCormack, T. (2019). Thinking in and about time: A dual systems perspective on temporal cognition. *Behavioral and Brain Sciences*, 42, e244. https://doi.org/10.1017/S0140525X18002157 — verified (online 2018)
 - [@hu2025reevaluating] Hu, J., Sosa, F., & Ullman, T. D. (2025). Re-evaluating theory of mind evaluation in large language models. *Philosophical Transactions of the Royal Society B*, 380(1932), 20230499. https://doi.org/10.1098/rstb.2023.0499 — verified
 - [@jamali2021single] Jamali, M., Grannan, B. L., Fedorenko, E., Saxe, R., Báez-Mendoza, R., & Williams, Z. M. (2021). Single-neuronal predictions of others' beliefs in humans. *Nature*, 591(7851), 610–614. https://doi.org/10.1038/s41586-021-03184-0 — verified (author correction: Nature 618, E25, 2023, https://doi.org/10.1038/s41586-023-06263-6)
-- [@jelbert2014using] Jelbert, S. A., Taylor, A. H., Cheke, L. G., Clayton, N. S., & Gray, R. D. (2014). Using the Aesop's fable paradigm to investigate causal understanding of water displacement by New Caledonian crows. *PLoS ONE*, 9(3), e92895. https://doi.org/10.1371/journal.pone.0092895 — unverified
+- [@jelbert2014using] Jelbert, S. A., Taylor, A. H., Cheke, L. G., Clayton, N. S., & Gray, R. D. (2014). Using the Aesop's fable paradigm to investigate causal understanding of water displacement by New Caledonian crows. *PLoS ONE*, 9(3), e92895. https://doi.org/10.1371/journal.pone.0092895 — verified
 - [@jin2023cladder] Jin, Z., Chen, Y., Leeb, F., Gresele, L., Kamal, O., Lyu, Z., Blin, K., Gonzalez Adauto, F., Kleiman-Weiner, M., Sachan, M., & Schölkopf, B. (2023). CLadder: Assessing causal reasoning in language models. *Advances in Neural Information Processing Systems 36*, 31038–31065. https://doi.org/10.52202/075280-1353 — verified
 - [@jin2024large] Jin, Z., Liu, J., Lyu, Z., Poff, S., Sachan, M., Mihalcea, R., Diab, M., & Schölkopf, B. (2024). Can large language models infer causation from correlation? *ICLR 2024*. arXiv:2306.05836. https://arxiv.org/abs/2306.05836 — verified
 - [@jones2024comparing] Jones, C. R., Trott, S., & Bergen, B. (2024). Comparing humans and large language models on an experimental protocol inventory for theory of mind evaluation (EPITOME). *Transactions of the Association for Computational Linguistics*, 12, 803–819. https://doi.org/10.1162/tacl_a_00674 — verified
@@ -1014,36 +1044,36 @@ format from depth in any system.
 - [@kinderman1998theory] Kinderman, P., Dunbar, R., & Bentall, R. P. (1998). Theory-of-mind deficits and causal attributions. *British Journal of Psychology*, 89(2), 191–204. https://doi.org/10.1111/j.2044-8295.1998.tb02680.x — verified
 - [@kosinski2024evaluating] Kosinski, M. (2024). Evaluating large language models in theory of mind tasks. *PNAS*, 121(45), e2405460121. https://doi.org/10.1073/pnas.2405460121 — verified
 - [@krupenye2016great] Krupenye, C., Kano, F., Hirata, S., Call, J., & Tomasello, M. (2016). Great apes anticipate that other individuals will act according to false beliefs. *Science*, 354(6308), 110–114. https://doi.org/10.1126/science.aaf8110 — verified
-- [@kulakova2013processing] Kulakova, E., Aichhorn, M., Schurz, M., Kronbichler, M., & Perner, J. (2013). Processing counterfactual and hypothetical conditionals: An fMRI investigation. *NeuroImage*, 72, 265–271. https://doi.org/10.1016/j.neuroimage.2013.01.060 — unverified
+- [@kulakova2013processing] Kulakova, E., Aichhorn, M., Schurz, M., Kronbichler, M., & Perner, J. (2013). Processing counterfactual and hypothetical conditionals: An fMRI investigation. *NeuroImage*, 72, 265–271. https://doi.org/10.1016/j.neuroimage.2013.01.060 — verified
 - [@kulke2018implicit] Kulke, L., von Duhn, B., Schneider, D., & Rakoczy, H. (2018). Is implicit theory of mind a real and robust phenomenon? Results from a systematic replication study. *Psychological Science*, 29(6), 888–900. https://doi.org/10.1177/0956797617747090 — verified
-- [@laurent2015factual] Laurent, V., & Balleine, B. W. (2015). Factual and counterfactual action-outcome mappings control choice between goal-directed actions in rats. *Current Biology*, 25(8), 1074–1079. https://doi.org/10.1016/j.cub.2015.02.044 — unverified
-- [@laurent2016extinction] Laurent, V., Chieng, B., & Balleine, B. W. (2016). Extinction generates outcome-specific conditioned inhibition. *Current Biology*, 26(23), 3169–3175. https://doi.org/10.1016/j.cub.2016.09.021 — unverified
+- [@laurent2015factual] Laurent, V., & Balleine, B. W. (2015). Factual and counterfactual action-outcome mappings control choice between goal-directed actions in rats. *Current Biology*, 25(8), 1074–1079. https://doi.org/10.1016/j.cub.2015.02.044 — verified
+- [@laurent2016extinction] Laurent, V., Chieng, B., & Balleine, B. W. (2016). Extinction generates outcome-specific conditioned inhibition. *Current Biology*, 26(23), 3169–3175. https://doi.org/10.1016/j.cub.2016.09.021 — verified
 - [@le2019revisiting] Le, M., Boureau, Y.-L., & Nickel, M. (2019). Revisiting the evaluation of theory of mind through question answering. *Proceedings of EMNLP-IJCNLP 2019*, 5871–5876. https://doi.org/10.18653/v1/D19-1598 — verified
 - [@leising2008special] Leising, K. J., Wong, J., Waldmann, M. R., & Blaisdell, A. P. (2008). The special status of actions in causal reasoning in rats. *Journal of Experimental Psychology: General*, 137(3), 514–527. https://doi.org/10.1037/0096-3445.137.3.514 — verified
 - [@li2023counterfactual] Li, J., Yu, L., & Ettinger, A. (2023). Counterfactual reasoning: Testing language models' understanding of hypothetical scenarios. *Proceedings of ACL 2023 (Vol. 2: Short Papers)*, 804–815. https://doi.org/10.18653/v1/2023.acl-short.70 — verified
 - [@limongelli1995comprehension] Limongelli, L., Boysen, S. T., & Visalberghi, E. (1995). Comprehension of cause-effect relations in a tool-using task by chimpanzees (*Pan troglodytes*). *Journal of Comparative Psychology*, 109(1), 18–26. https://doi.org/10.1037/0735-7036.109.1.18 — verified
-- [@logan2014modifications] Logan, C. J., Jelbert, S. A., Breen, A. J., Gray, R. D., & Taylor, A. H. (2014). Modifications to the Aesop's fable paradigm change New Caledonian crow performances. *PLoS ONE*, 9(7), e103049. https://doi.org/10.1371/journal.pone.0103049 — unverified
-- [@machado2003you] Machado, A., & Silva, F. J. (2003). You can lead an ape to a tool, but …: A review of Povinelli's *Folk Physics for Apes*. *Journal of the Experimental Analysis of Behavior*, 79(2), 267–286. https://doi.org/10.1901/jeab.2003.79-267 — unverified
+- [@logan2014modifications] Logan, C. J., Jelbert, S. A., Breen, A. J., Gray, R. D., & Taylor, A. H. (2014). Modifications to the Aesop's fable paradigm change New Caledonian crow performances. *PLoS ONE*, 9(7), e103049. https://doi.org/10.1371/journal.pone.0103049 — verified
+- [@machado2003you] Machado, A., & Silva, F. J. (2003). You can lead an ape to a tool, but …: A review of Povinelli's *Folk Physics for Apes: The Chimpanzee's Theory of How the World Works*. *Journal of the Experimental Analysis of Behavior*, 79(2), 267–286. https://doi.org/10.1901/jeab.2003.79-267 — corrected
 - [@marticorena2011monkeys] Marticorena, D. C. W., Ruiz, A. M., Mukerji, C., Goddu, A., & Santos, L. R. (2011). Monkeys represent others' knowledge but not their beliefs. *Developmental Science*, 14(6), 1406–1416. https://doi.org/10.1111/j.1467-7687.2011.01085.x — verified
 - [@martinordas2008tubes] Martín-Ordás, G., Call, J., & Colmenares, F. (2008). Tubes, tables and traps: Great apes solve two functionally equivalent trap tasks but show no evidence of transfer across tasks. *Animal Cognition*, 11(3), 423–430. https://doi.org/10.1007/s10071-007-0132-1 — verified
-- [@mccormack2016development] McCormack, T., O'Connor, E., Beck, S. R., & Feeney, A. (2016). The development of regret and relief about the outcomes of risky decisions. *Journal of Experimental Child Psychology*, 148, 1–19. https://doi.org/10.1016/j.jecp.2016.02.008 — unverified
-- [@nieuwland2012establishing] Nieuwland, M. S. (2012). Establishing propositional truth-value in counterfactual and real-world contexts during sentence comprehension: Differential sensitivity of the left and right inferior frontal gyri. *NeuroImage*, 59(4), 3433–3440. https://doi.org/10.1016/j.neuroimage.2011.11.018 — unverified
-- [@nieuwland2012if] Nieuwland, M. S., & Martin, A. E. (2012). If the real world were irrelevant, so to speak: The role of propositional truth-value in counterfactual sentence comprehension. *Cognition*, 122(1), 102–109. https://doi.org/10.1016/j.cognition.2011.09.001 — unverified
+- [@mccormack2016development] McCormack, T., O'Connor, E., Beck, S. R., & Feeney, A. (2016). The development of regret and relief about the outcomes of risky decisions. *Journal of Experimental Child Psychology*, 148, 1–19. https://doi.org/10.1016/j.jecp.2016.02.008 — verified
+- [@nieuwland2012establishing] Nieuwland, M. S. (2012). Establishing propositional truth-value in counterfactual and real-world contexts during sentence comprehension: Differential sensitivity of the left and right inferior frontal gyri. *NeuroImage*, 59(4), 3433–3440. https://doi.org/10.1016/j.neuroimage.2011.11.018 — verified
+- [@nieuwland2012if] Nieuwland, M. S., & Martin, A. E. (2012). If the real world were irrelevant, so to speak: The role of propositional truth-value in counterfactual sentence comprehension. *Cognition*, 122(1), 102–109. https://doi.org/10.1016/j.cognition.2011.09.001 — verified
 - [@nyhout2019mature] Nyhout, A., & Ganea, P. A. (2019). Mature counterfactual reasoning in 4- and 5-year-olds. *Cognition*, 183, 57–66. https://doi.org/10.1016/j.cognition.2018.10.027 — verified
 - [@ogrady2015ease] O'Grady, C., Kliesch, C., Smith, K., & Scott-Phillips, T. C. (2015). The ease and extent of recursive mindreading, across implicit and explicit tasks. *Evolution and Human Behavior*, 36(4), 313–322. https://doi.org/10.1016/j.evolhumbehav.2015.01.004 — verified
-- [@oneill2021new] O'Neill, L., Linder, G., van Buuren, M., & von Bayern, A. M. P. (2021). New Caledonian crows and hidden causal agents revisited. *Animal Behavior and Cognition*, 8(2), 166–189. https://doi.org/10.26451/abc.08.02.06.2021 — unverified
-- [@penn2007causal] Penn, D. C., & Povinelli, D. J. (2007). Causal cognition in human and nonhuman animals: A comparative, critical review. *Annual Review of Psychology*, 58, 97–118. https://doi.org/10.1146/annurev.psych.58.110405.085555 — unverified
+- [@oneill2021new] O'Neill, L., Linder, G., van Buuren, M., & von Bayern, A. M. P. (2021). New Caledonian crows and hidden causal agents revisited. *Animal Behavior and Cognition*, 8(2), 166–189. https://doi.org/10.26451/abc.08.02.06.2021 — verified
+- [@penn2007causal] Penn, D. C., & Povinelli, D. J. (2007). Causal cognition in human and nonhuman animals: A comparative, critical review. *Annual Review of Psychology*, 58, 97–118. https://doi.org/10.1146/annurev.psych.58.110405.085555 — verified
 - [@penn2007lack] Penn, D. C., & Povinelli, D. J. (2007). On the lack of evidence that non-human animals possess anything remotely resembling a 'theory of mind'. *Philosophical Transactions of the Royal Society B*, 362(1480), 731–744. https://doi.org/10.1098/rstb.2006.2023 — verified
-- [@penn2008darwinsa] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's mistake: Explaining the discontinuity between human and nonhuman minds. *Behavioral and Brain Sciences*, 31(2), 109–130. https://doi.org/10.1017/S0140525X08003543 — unverified (verified in 04)
+- [@penn2008darwinsa] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's mistake: Explaining the discontinuity between human and nonhuman minds. *Behavioral and Brain Sciences*, 31(2), 109–130. https://doi.org/10.1017/S0140525X08003543 — verified
 - [@perner1985john] Perner, J., & Wimmer, H. (1985). "John thinks that Mary thinks that..." Attribution of second-order beliefs by 5- to 10-year-old children. *Journal of Experimental Child Psychology*, 39(3), 437–471. https://doi.org/10.1016/0022-0965(85)90051-7 — verified
-- [@povinelli2000folk] Povinelli, D. J. (2000). *Folk Physics for Apes: The Chimpanzee's Theory of How the World Works*. Oxford University Press. — unverified (book; ISBN not checked)
-- [@povinelli2020more] Povinelli, D. J., & Henley, T. (2020). More rope tricks reveal why more task variants will never lead to strong inferences about higher-order causal reasoning in chimpanzees. *Animal Behavior and Cognition*, 7(3), 392–418. https://doi.org/10.26451/abc.07.03.08.2020 — unverified
+- [@povinelli2000folk] Povinelli, D. J. (2000). *Folk Physics for Apes: The Chimpanzee's Theory of How the World Works*. Oxford University Press. ISBN 978-0-19-857220-6. — verified
+- [@povinelli2020more] Povinelli, D. J., & Henley, T. (2020). More rope tricks reveal why more task variants will never lead to strong inferences about higher-order causal reasoning in chimpanzees. *Animal Behavior and Cognition*, 7(3), 392–418. https://doi.org/10.26451/abc.07.03.08.2020 — verified
 - [@prakash2026language] Prakash, N., Shapira, N., Sharma, A. S., Riedl, C., Belinkov, Y., Rott Shaham, T., Bau, D., & Geiger, A. (2026). Language models use lookbacks to track beliefs. *ICLR 2026*. https://doi.org/10.48550/arXiv.2505.14685 — verified
 - [@qin2019counterfactual] Qin, L., Bosselut, A., Holtzman, A., Bhagavatula, C., Clark, E., & Choi, Y. (2019). Counterfactual story reasoning and generation. *Proceedings of EMNLP-IJCNLP 2019*, 5042–5052. https://doi.org/10.18653/v1/D19-1509 — verified
 - [@rafetseder2010counterfactual] Rafetseder, E., Cristi-Vargas, R., & Perner, J. (2010). Counterfactual reasoning: Developing a sense of "nearest possible world". *Child Development*, 81(1), 376–389. https://doi.org/10.1111/j.1467-8624.2009.01401.x — verified
 - [@rafetseder2013counterfactual] Rafetseder, E., Schwitalla, M., & Perner, J. (2013). Counterfactual reasoning: From childhood to adulthood. *Journal of Experimental Child Psychology*, 114(3), 389–404. https://doi.org/10.1016/j.jecp.2012.10.010 — verified
-- [@redshaw2016children] Redshaw, J., & Suddendorf, T. (2016). Children's and apes' preparatory responses to two mutually exclusive possibilities. *Current Biology*, 26(13), 1758–1762. https://doi.org/10.1016/j.cub.2016.04.062 — unverified (verified in 06)
-- [@redshaw2024can] Redshaw, J., & Suddendorf, T. (2024). Can chimpanzees conceive of mutually exclusive future possibilities? A comment on 'Chimpanzees prepare for alternative possible outcomes' (2023). *Biology Letters*, 20(6), 20230409. https://doi.org/10.1098/rsbl.2023.0409 — unverified
+- [@redshaw2016children] Redshaw, J., & Suddendorf, T. (2016). Children's and apes' preparatory responses to two mutually exclusive possibilities. *Current Biology*, 26(13), 1758–1762. https://doi.org/10.1016/j.cub.2016.04.062 — verified
+- [@redshaw2024can] Redshaw, J., & Suddendorf, T. (2024). Can chimpanzees conceive of mutually exclusive future possibilities? A comment on: 'Chimpanzees prepare for alternative possible outcomes' (2023), by Engelmann et al. *Biology Letters*, 20(6), 20230409. https://doi.org/10.1098/rsbl.2023.0409 — corrected (title completed: the published title ends "(2023), by Engelmann et al.")
 - [@riemer2025position] Riemer, M., Ashktorab, Z., Bouneffouf, D., Das, P., Liu, M., Weisz, J. D., & Campbell, M. (2025). Position: Theory of mind benchmarks are broken for large language models. *ICML 2025* (position track). arXiv:2412.19726. https://arxiv.org/abs/2412.19726 — verified
 - [@riggs1998errors] Riggs, K. J., Peterson, D. M., Robinson, E. J., & Mitchell, P. (1998). Are errors in false belief tasks symptomatic of a broader difficulty with counterfactuality? *Cognitive Development*, 13(1), 73–90. https://doi.org/10.1016/S0885-2014(98)90021-1 — verified
 - [@rutz2016tool] Rutz, C., Sugasawa, S., van der Wal, J. E. M., Klump, B. C., & St Clair, J. J. H. (2016). Tool bending in New Caledonian crows. *Royal Society Open Science*, 3(8), 160439. https://doi.org/10.1098/rsos.160439 — verified
@@ -1055,28 +1085,28 @@ format from depth in any system.
 - [@shapira2023well] Shapira, N., Zwirn, G., & Goldberg, Y. (2023). How well do large language models perform on faux pas tests? *Findings of ACL 2023*, 10438–10451. https://doi.org/10.18653/v1/2023.findings-acl.663 — verified
 - [@shapira2024clever] Shapira, N., Levy, M., Alavi, S. H., Zhou, X., Choi, Y., Goldberg, Y., Sap, M., & Shwartz, V. (2024). Clever Hans or neural theory of mind? Stress testing social reasoning in large language models. *Proceedings of EACL 2024 (Vol. 1)*, 2257–2273. https://doi.org/10.18653/v1/2024.eacl-long.138 — verified
 - [@sloman2005do] Sloman, S. A., & Lagnado, D. A. (2005). Do we "do"? *Cognitive Science*, 29(1), 5–39. https://doi.org/10.1207/s15516709cog2901_2 — verified
-- [@steiner2012road] Steiner, A. P., & Redish, A. D. (2012). The road not taken: Neural correlates of decision making in orbitofrontal cortex. *Frontiers in Neuroscience*, 6, 131. https://doi.org/10.3389/fnins.2012.00131 — unverified
-- [@steiner2014behavioral] Steiner, A. P., & Redish, A. D. (2014). Behavioral and neurophysiological correlates of regret in rat decision-making on a neuroeconomic task. *Nature Neuroscience*, 17(7), 995–1002. https://doi.org/10.1038/nn.3740 — unverified
+- [@steiner2012road] Steiner, A. P., & Redish, A. D. (2012). The road not taken: Neural correlates of decision making in orbitofrontal cortex. *Frontiers in Neuroscience*, 6, 131. https://doi.org/10.3389/fnins.2012.00131 — verified
+- [@steiner2014behavioral] Steiner, A. P., & Redish, A. D. (2014). Behavioral and neurophysiological correlates of regret in rat decision-making on a neuroeconomic task. *Nature Neuroscience*, 17(7), 995–1002. https://doi.org/10.1038/nn.3740 — verified
 - [@strachan2024testing] Strachan, J. W. A., Albergo, D., Borghini, G., Pansardi, O., Scaliti, E., Gupta, S., Saxena, K., Rufo, A., Panzeri, S., Manzi, G., Graziano, M. S. A., & Becchio, C. (2024). Testing theory of mind in large language models and humans. *Nature Human Behaviour*, 8(7), 1285–1295. https://doi.org/10.1038/s41562-024-01882-z — verified
 - [@street2026llms] Street, W., Siy, J. O., Keeling, G., Baranes, A., Barnett, B., McKibben, M., Kanyere, T., Lentz, A., Agüera y Arcas, B., & Dunbar, R. I. M. (2026). LLMs achieve adult human performance on higher-order theory of mind tasks. *Frontiers in Human Neuroscience*, 19, 1633272. https://doi.org/10.3389/fnhum.2025.1633272 — verified (preprint arXiv:2405.18870, 2024)
-- [@suddendorf2017preparatory] Suddendorf, T., Crimston, J., & Redshaw, J. (2017). Preparatory responses to socially determined, mutually exclusive possibilities in chimpanzees and children. *Biology Letters*, 13(6), 20170170. https://doi.org/10.1098/rsbl.2017.0170 — unverified
-- [@sweis2018mice] Sweis, B. M., Thomas, M. J., & Redish, A. D. (2018). Mice learn to avoid regret. *PLoS Biology*, 16(6), e2005853. https://doi.org/10.1371/journal.pbio.2005853 — unverified
+- [@suddendorf2017preparatory] Suddendorf, T., Crimston, J., & Redshaw, J. (2017). Preparatory responses to socially determined, mutually exclusive possibilities in chimpanzees and children. *Biology Letters*, 13(6), 20170170. https://doi.org/10.1098/rsbl.2017.0170 — verified
+- [@sweis2018mice] Sweis, B. M., Thomas, M. J., & Redish, A. D. (2018). Mice learn to avoid regret. *PLoS Biology*, 16(6), e2005853. https://doi.org/10.1371/journal.pbio.2005853 — verified
 - [@taylor2007spontaneous] Taylor, A. H., Hunt, G. R., Holzhaider, J. C., & Gray, R. D. (2007). Spontaneous metatool use by New Caledonian crows. *Current Biology*, 17(17), 1504–1507. https://doi.org/10.1016/j.cub.2007.07.057 — verified
 - [@taylor2009new] Taylor, A. H., Hunt, G. R., Medina, F. S., & Gray, R. D. (2009). Do New Caledonian crows solve physical problems through causal reasoning? *Proceedings of the Royal Society B*, 276(1655), 247–254. https://doi.org/10.1098/rspb.2008.1107 — verified
-- [@taylor2010complex] Taylor, A. H., Elliffe, D., Hunt, G. R., & Gray, R. D. (2010). Complex cognition and behavioural innovation in New Caledonian crows. *Proceedings of the Royal Society B*, 277(1694), 2637–2643. https://doi.org/10.1098/rspb.2010.0285 — unverified
-- [@taylor2012new] Taylor, A. H., Miller, R., & Gray, R. D. (2012). New Caledonian crows reason about hidden causal agents. *PNAS*, 109(40), 16389–16391. https://doi.org/10.1073/pnas.1208724109 — unverified
+- [@taylor2010complex] Taylor, A. H., Elliffe, D., Hunt, G. R., & Gray, R. D. (2010). Complex cognition and behavioural innovation in New Caledonian crows. *Proceedings of the Royal Society B*, 277(1694), 2637–2643. https://doi.org/10.1098/rspb.2010.0285 — verified
+- [@taylor2012new] Taylor, A. H., Miller, R., & Gray, R. D. (2012). New Caledonian crows reason about hidden causal agents. *PNAS*, 109(40), 16389–16391. https://doi.org/10.1073/pnas.1208724109 — verified
 - [@tebbich2007nontoolusing] Tebbich, S., Seed, A. M., Emery, N. J., & Clayton, N. S. (2007). Non-tool-using rooks, *Corvus frugilegus*, solve the trap-tube problem. *Animal Cognition*, 10(2), 225–231. https://doi.org/10.1007/s10071-006-0061-4 — verified
 - [@trott2023large] Trott, S., Jones, C. R., Chang, T. H., Michaelov, J. A., & Bergen, B. K. (2023). Do large language models know what humans know? *Cognitive Science*, 47(7), e13309. https://doi.org/10.1111/cogs.13309 — verified
 - [@ullman2023large] Ullman, T. D. (2023). Large language models fail on trivial alterations to theory-of-mind tasks. arXiv:2302.08399. https://doi.org/10.48550/arXiv.2302.08399 — verified; preprint
 - [@vanduijn2023theory] van Duijn, M. J., van Dijk, B., Kouwenhoven, T., de Valk, W., Spruit, M. R., & van der Putten, P. (2023). Theory of mind in large language models: Examining performance of 11 state-of-the-art models vs. children aged 7-10 on advanced tests. *Proceedings of CoNLL 2023*, 389–402. https://doi.org/10.18653/v1/2023.conll-1.25 — verified
-- [@vanhoeck2013counterfactual] Van Hoeck, N., Ma, N., Ampe, L., Baetens, K., Vandekerckhove, M., & Van Overwalle, F. (2013). Counterfactual thinking: An fMRI study on changing the past for a better future. *Social Cognitive and Affective Neuroscience*, 8(5), 556–564. https://doi.org/10.1093/scan/nss031 — unverified (online 2012)
-- [@vanhoeck2015cognitive] Van Hoeck, N., Watson, P. D., & Barbey, A. K. (2015). Cognitive neuroscience of human counterfactual reasoning. *Frontiers in Human Neuroscience*, 9, 420. https://doi.org/10.3389/fnhum.2015.00420 — unverified
+- [@vanhoeck2013counterfactual] Van Hoeck, N., Ma, N., Ampe, L., Baetens, K., Vandekerckhove, M., & Van Overwalle, F. (2013). Counterfactual thinking: An fMRI study on changing the past for a better future. *Social Cognitive and Affective Neuroscience*, 8(5), 556–564. https://doi.org/10.1093/scan/nss031 — verified (online 2012)
+- [@vanhoeck2015cognitive] Van Hoeck, N., Watson, P. D., & Barbey, A. K. (2015). Cognitive neuroscience of human counterfactual reasoning. *Frontiers in Human Neuroscience*, 9, 420. https://doi.org/10.3389/fnhum.2015.00420 — verified
 - [@visalberghi1994lack] Visalberghi, E., & Limongelli, L. (1994). Lack of comprehension of cause-effect relations in tool-using capuchin monkeys (*Cebus apella*). *Journal of Comparative Psychology*, 108(1), 15–22. https://doi.org/10.1037/0735-7036.108.1.15 — verified
 - [@waldmann2005seeing] Waldmann, M. R., & Hagmayer, Y. (2005). Seeing versus doing: Two modes of accessing causal knowledge. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 31(2), 216–227. https://doi.org/10.1037/0278-7393.31.2.216 — verified
 - [@waldmann2012rats] Waldmann, M. R., Schmid, M., Wong, J., & Blaisdell, A. P. (2012). Rats distinguish between absence of events and lack of evidence in contingency learning. *Animal Cognition*, 15(5), 979–990. https://doi.org/10.1007/s10071-012-0524-8 — verified
 - [@weir2002shaping] Weir, A. A. S., Chappell, J., & Kacelnik, A. (2002). Shaping of hooks in New Caledonian crows. *Science*, 297(5583), 981. https://doi.org/10.1126/science.1073433 — verified
 - [@wilson2023recursive] Wilson, R., Hruby, A., Perez-Zapata, D., van der Kleij, S. W., & Apperly, I. A. (2023). Is recursive "mindreading" really an exception to limitations on recursive thinking? *Journal of Experimental Psychology: General*, 152(5), 1454–1468. https://doi.org/10.1037/xge0001322 — verified
-- [@wimpenny2009cognitive] Wimpenny, J. H., Weir, A. A. S., Clayton, L., Rutz, C., & Kacelnik, A. (2009). Cognitive processes associated with sequential tool use in New Caledonian crows. *PLoS ONE*, 4(8), e6471. https://doi.org/10.1371/journal.pone.0006471 — unverified
+- [@wimpenny2009cognitive] Wimpenny, J. H., Weir, A. A. S., Clayton, L., Rutz, C., & Kacelnik, A. (2009). Cognitive processes associated with sequential tool use in New Caledonian crows. *PLoS ONE*, 4(8), e6471. https://doi.org/10.1371/journal.pone.0006471 — verified
 - [@wu2023hitom] Wu, Y., He, Y., Jia, Y., Mihalcea, R., Chen, Y., & Deng, N. (2023). Hi-ToM: A benchmark for evaluating higher-order theory of mind reasoning in large language models. *Findings of EMNLP 2023*, 10691–10706. https://doi.org/10.18653/v1/2023.findings-emnlp.717 — verified
 - [@wu2024reasoning] Wu, Z., Qiu, L., Ross, A., Akyürek, E., Chen, B., Wang, B., Kim, N., Andreas, J., & Kim, Y. (2024). Reasoning or reciting? Exploring the capabilities and limitations of language models through counterfactual tasks. *Proceedings of NAACL 2024 (Long Papers)*, 1819–1862. https://doi.org/10.18653/v1/2024.naacl-long.102 — verified
 - [@yu2023ifqa] Yu, W., Jiang, M., Clark, P., & Sabharwal, A. (2023). IfQA: A dataset for open-domain question answering under counterfactual presuppositions. *Proceedings of EMNLP 2023*, 8276–8288. https://doi.org/10.18653/v1/2023.emnlp-main.515 — verified

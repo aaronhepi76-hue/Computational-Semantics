@@ -1,9 +1,9 @@
 export const meta = {
   name: 'symbolic-cognition-gaps',
   description: 'Critique the verified notes for coverage gaps through three lenses, then merge into at most six gap-research briefs',
-  whenToUse: 'Completeness critique after the first research pass; args = {root, title, max_briefs}',
+  whenToUse: 'Completeness critique after the first research pass; args = {root, title, max_briefs, research_gaps: {id: [gaps]}}',
   phases: [
-    { title: 'Critique', detail: 'coverage, landmark evidence, and balance/debates lenses' },
+    { title: 'Critique', detail: 'four domain critics (coverage, landmarks, balance) and one cross-cutting critic' },
     { title: 'Plan', detail: 'merge and prioritise into gap-research briefs' },
   ],
 }
@@ -61,22 +61,35 @@ const PLAN_SCHEMA = {
   required: ['briefs', 'deferred'],
 }
 
-const READ = `Read first: ${ROOT}/docs/00_research_charter.md, ${ROOT}/docs/04_original_brief.md (the project lead's verbatim request), ${ROOT}/docs/03_search_plan.md and ${ROOT}/workflows/topics.json. Then read the verified notes in "${NOTES}/" (quote the path; files 01 to 13). For each note read at least the Scope, Key findings, Landmark papers table, Internal debates, Open questions and Sources sections; read more where your lens requires. Do NOT edit any file.`
+const GAPS_IN = A.research_gaps || {}
+const READ = `Read first: ${ROOT}/docs/00_research_charter.md, ${ROOT}/docs/04_original_brief.md (the project lead's verbatim request), ${ROOT}/docs/03_search_plan.md and ${ROOT}/workflows/topics.json. Do NOT edit any file. The notes are in "${NOTES}/" (quote the path); each is long (about 100 KB), so read them section by section.`
 
-const LENSES = [
-  { key: 'coverage', text: 'COVERAGE. Compare the notes against every element of the original request and every research question and key question in the briefs. Which requested elements are missing or thin? (For example: path integration in BIRDS as well as insects; geometric sensitivity across species; recursive mentalising; counterfactual inference; each named theorist\'s framework; Marr levels for each domain.) Which key questions in topics.json went unanswered (the notes\' own gap lists are a good start)?' },
-  { key: 'landmarks', text: 'LANDMARK EVIDENCE. As an expert in comparative cognition, developmental psychology, biolinguistics, cognitive neuroscience and AI evaluation, list landmark papers, authors and experimental paradigms that a specialist reviewer would expect in an exhaustive review of this scope and that are absent from all notes. Only list items you are confident exist; mark each as needing verification. Prioritise those that would change a conclusion or are the strongest evidence for or against a symbolic claim.' },
-  { key: 'balance', text: 'BALANCE, DEBATES AND HONESTY. Within the charter\'s framing rules, where do the notes under-report notable challenges, failed replications or symbolic-camp responses (honesty clause)? Which internal debates of the symbolic camp are missing or mapped without the key exchanges? Where are Marr levels confused? Where would the synthesis be one-sided in a way a critical reviewer would catch?' },
+const LENS_TEXT = `Apply three lenses. (1) COVERAGE: compare the notes with every element of the original request and every key question in their briefs in topics.json; what is missing or thin? (2) LANDMARKS: as a specialist reviewer, which landmark papers, authors and experimental paradigms would you expect in an exhaustive review of this scope that are absent? Only list items you are confident exist, and prioritise those that would change a conclusion or are the strongest evidence for or against a symbolic claim. (3) BALANCE: where do the notes under-report notable challenges, failed replications or symbolic-camp responses (charter honesty clause), miss key exchanges in an internal debate, or confuse Marr levels? The researchers' own reported gaps for these notes: `
+
+const CRITICS = [
+  { key: 'theory', notes: ['01', '02', '13'] },
+  { key: 'animal', notes: ['03', '04', '07'] },
+  { key: 'human', notes: ['05', '06', '08'] },
+  { key: 'machine', notes: ['09', '10', '11', '12'] },
 ]
 
 phase('Critique')
-const critiques = await parallel(LENSES.map(L => () => agent(`You are a completeness critic for an exhaustive academic literature review on symbolic representation across human, animal and artificial systems, in the git repository at ${ROOT}.
+const critiques = await parallel([
+  ...CRITICS.map(C => () => agent(`You are a completeness critic for an exhaustive academic literature review on symbolic representation across human, animal and artificial systems, in the git repository at ${ROOT}.
 
 ${READ}
 
-Your lens: ${L.text}
+Read notes ${C.notes.join(', ')} in full (file names start with the id). ${LENS_TEXT}${JSON.stringify(C.notes.map(id => ({ id, gaps: GAPS_IN[id] || [] })))}
 
-Return gaps with lens "${L.key}". Be concrete: name papers, authors and paradigms in seeds. Do not list gaps that the notes already cover adequately.`, { label: `critic:${L.key}`, phase: 'Critique', schema: GAPS_SCHEMA })))
+Return gaps with lens "${C.key}". Be concrete: name papers, authors and paradigms in seeds. Do not list gaps that any note already covers adequately (grep the other notes before proposing).`, { label: `critic:${C.key}`, phase: 'Critique', schema: GAPS_SCHEMA })),
+  () => agent(`You are the cross-cutting completeness critic for an exhaustive academic literature review on symbolic representation across human, animal and artificial systems, in the git repository at ${ROOT}.
+
+${READ}
+
+Do not read the notes in full. For every note (01 to 13), read the front matter, the section headings (grep '^#'), the "Landmark papers and paradigms" table and the "Open questions" section. Then check, element by element, that the original request is covered somewhere: each named theorist's framework (Chomsky, Pinker, Fodor, Quilty-Dunn, Marcus, Gallistel, Spelke, Carey, Dehaene, Marr, Mahowald, Fedorenko, Moro, Kambhampati); dead-reckoning path integration in insects AND birds; geometric sensitivity; core number and object systems; recursive syntax; conceptual bootstrapping; unbounded abstraction; counterfactual inference; recursive mentalising; discrete variable binding; truth-preserving inference over structured world models; systematic out-of-distribution generalisation; formal vs functional competence; impossible languages; LLM-Modulo; surface-string manipulation vs algorithmic implementation; causal abstraction; strongest empirical proofs for discrete symbols; massive modularity vs domain-general algebraic workspace; molecular addressable memory vs neural circuit abstraction; Marr levels throughout. Use grep across the notes to confirm coverage before reporting a gap.
+
+Return gaps with lens "cross-cutting".`, { label: 'critic:cross-cutting', phase: 'Critique', schema: GAPS_SCHEMA }),
+])
 
 phase('Plan')
 const all = critiques.filter(Boolean).flatMap(c => c.gaps.map(g => ({ lens: c.lens, ...g })))
@@ -85,7 +98,7 @@ const plan = await agent(`You are the research editor of an exhaustive academic 
 
 ${READ}
 
-Three critics proposed these gaps:
+Five critics (four domain critics and one cross-cutting critic) proposed these gaps:
 ${JSON.stringify(all, null, 1)}
 
 Merge duplicates and decide which gaps genuinely need one more round of research. Produce at most ${MAX} research briefs, each a coherent subtopic that one researcher can cover in one notes file, in the same shape as the entries of workflows/topics.json (id: "14", "15", ... in priority order; slug in snake_case; cluster "D"; title; objective; key_questions; seeds; plus chapters: the chapter ids in workflows/chapters.json this note should feed). Seeds are unverified pointers. Put everything you leave out in deferred, with a reason. Prefer critical gaps, then gaps that bear on the strongest evidence or on a requested element of the original brief. Respect the charter's framing exclusions.`, { label: 'gap-editor', phase: 'Plan', schema: PLAN_SCHEMA })

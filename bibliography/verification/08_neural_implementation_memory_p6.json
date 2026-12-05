@@ -1,0 +1,40 @@
+[
+  {
+    "key": "jonas2017neuroscientist",
+    "entry_type": "article",
+    "authors": ["Jonas, Eric", "Kording, Konrad Paul"],
+    "year": 2017,
+    "title": "Could a neuroscientist understand a microprocessor?",
+    "venue": "PLoS Computational Biology",
+    "volume": "13",
+    "issue": "1",
+    "pages": "e1005268",
+    "publisher": "Public Library of Science (PLoS)",
+    "doi": "10.1371/journal.pcbi.1005268",
+    "url": "https://doi.org/10.1371/journal.pcbi.1005268",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1005268",
+    "note": "Crossref, OpenAlex and PubMed (PMID 28081141) match: two authors, published 12 January 2017, 13(1) e1005268. Abstract: popular neuroscience data-analysis methods applied to a microprocessor 'reveal interesting structure in the data but do not meaningfully describe the hierarchy of information processing'. Findings 60 and 67 are consistent with this."
+  },
+  {
+    "key": "piccinini2013neural",
+    "entry_type": "article",
+    "authors": ["Piccinini, Gualtiero", "Bahar, Sonya"],
+    "year": 2013,
+    "title": "Neural computation and the computational theory of cognition",
+    "venue": "Cognitive Science",
+    "volume": "37",
+    "issue": "3",
+    "pages": "453-488",
+    "publisher": "Wiley",
+    "doi": "10.1111/cogs.12012",
+    "url": "https://doi.org/10.1111/cogs.12012",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "partially",
+    "evidence_url": "https://api.crossref.org/works/10.1111/cogs.12012",
+    "note": "Crossref, OpenAlex and PubMed (PMID 23126542) match: two authors, Cogn Sci 37(3):453-488, issue April 2013, online 5 Nov 2012. 'Sui generis' claim supported by abstract. Finding 62's 'need not posit digital symbols' softened their stated conclusion that theories relying on non-neural notions of computation 'ought to be replaced or reinterpreted'; finding 62 and C7 rewritten."
+  }
+]

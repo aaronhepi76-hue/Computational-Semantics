@@ -1,0 +1,30 @@
+[
+ {
+  "key": "zhou2024algorithms",
+  "entry_type": "inproceedings",
+  "authors": [
+   "Zhou, Hattie",
+   "Bradley, Arwen",
+   "Littwin, Etai",
+   "Razin, Noam",
+   "Saremi, Omid",
+   "Susskind, Joshua M.",
+   "Bengio, Samy",
+   "Nakkiran, Preetum"
+  ],
+  "year": 2024,
+  "title": "What algorithms can transformers learn? A study in length generalization",
+  "venue": "International Conference on Learning Representations (ICLR 2024)",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "publisher": "",
+  "doi": "10.48550/arXiv.2310.16028",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/45ed1a72597594c097152ef9cc187762-Abstract-Conference.html",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "partially",
+  "evidence_url": "https://openreview.net/forum?id=AssIuHnmHX",
+  "note": "ICLR 2024 poster on OpenReview (AssIuHnmHX) and ICLR proceedings page; OpenAlex W4387947637; arXiv 2310.16028 (v1 only, labelled Preprint). Eight authors, title, year and venue match; the DOI is the arXiv DOI (the ICLR version has none). The conjecture is that a decoder-only transformer trained to completion is 'likely' to length-generalise if realizability, simplicity (RASP-L) and diversity conditions hold; the authors call it informal and phenomenological, not mechanistic. Finding 20 and the KQ cited-findings line dropped the probabilistic wording, the diversity condition and the non-mechanistic caveat; both rewritten."
+ }
+]

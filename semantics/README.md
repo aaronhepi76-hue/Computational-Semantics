@@ -1,45 +1,71 @@
 # Semantics area
 
-This directory holds the **semantics project** that the literature review will feed
-(charter §1): the Claude Fable Semantics itself, research on implementing it, and audits
-of that research. It is kept apart from the literature review by
-[ADR-0004](../docs/decisions/ADR-0004-semantics-area.md).
+This directory is central to the repository's twin mission under
+[ADR-0005](../docs/decisions/ADR-0005-semantics-and-harness-mission.md) (which
+supersedes the firewall in [ADR-0004](../docs/decisions/ADR-0004-semantics-area.md)):
 
-## Firewall
+1. **Strengthen, stress-test, and refine the Claude Fable Semantics**
+   ([`claude_fable_semantics.md`](claude_fable_semantics.md)): formalize prose clauses,
+   test theorem hypotheses and Part XV defeat conditions, relate CFS precisely to
+   causal abstraction and cognitive science, and surface explicit strengthening
+   proposals for author approval; and
+2. **Design and build a symbolic harness for LLMs to drive**, grounded in CFS and
+   informed by the symbolic-cognition and neurosymbolic literature corpus.
 
-The review pipeline, `research_notes/` → `bibliography/` → `review/` → `reports/` and
-`agenda/`, does not read from this directory.
+## Governance and evidential hygiene (ADR-0005)
 
-- **Nothing in `semantics/` may be cited, linked or listed in `sources:` from
-  `review/`, `reports/` or `agenda/`.** `make validate` fails if one of those files
-  refers to `semantics/`.
-- **The semantics must not steer the review.** Topic choice, briefs, searches, emphasis
-  and conclusions in the review layers are set by the charter alone, never by what the
-  semantics needs (charter §1, downstream-bias rule; ADR-0001 point 4).
-- Reading goes one way: work here may read and cite the review, stating each source's
-  verification status as recorded in `bibliography/`. It never writes back.
-- Sources cited here are **not** verified under ADR-0002 unless an audit file says so,
-  and they are not merged into `bibliography/references.bib`.
+- **No gag firewall:** The `ADR-0004` reference ban and one-way reading restriction are
+  repealed. `semantics/` and the synthesis/agenda layers (`review/`, `reports/`,
+  `agenda/`) may freely cross-reference cognitive-science findings, candidate formal
+  strengthenings to CFS, and harness engineering.
+- **Bibliographic separation (`ADR-0002` retained):** Sources and web URLs inside
+  `semantics/` are **not** merged into `bibliography/references.bib`. Literature-review
+  layers (`review/`, `reports/`, `agenda/`) still require `bibliography/references.bib`
+  keys with `verification = verified` or `corrected`. Verification records for
+  `semantics/research/` are stored separately in `semantics/research/verification/*.json`
+  and checked by `make validate`.
+- **Versioned CFS baseline:** [`claude_fable_semantics.md`](claude_fable_semantics.md)
+  remains the versioned baseline. Research, audits, and specifications test its
+  definitions and theorems and propose explicit strengthenings for author approval
+  before updating the baseline.
+- **Spec-before-code discipline:** Formal build proposals and harness/CFS-refinement
+  specifications are written and audited in `semantics/spec/` (alongside research
+  agendas in `semantics/research/` and audits in `semantics/audit/`) before production
+  harness code is written.
 
-## Files
+## Directory & files
 
 | Path | What it is | Provenance |
 |------|------------|------------|
-| [`claude_fable_semantics.md`](claude_fable_semantics.md) | The Claude Fable Semantics: a structural class of explanatory creativity, with selected and constructed correspondence (Parts 0–XVI). | User-supplied revision, imported 2026-12-05. Body byte-for-byte as supplied; changes only by a new revision from its author. |
-| [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) | "Symbolic Languages and Harness Architectures for Claude Fable Semantics": proposed symbolic languages and harness stacks (Catlab/AlgebraicJulia, Z3/cvc5, Clingo, egglog, Lean 4, Maude, Rosette, constrained decoding…). | Owner-supplied Google Doc ([original](https://docs.google.com/document/d/1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g/edit)), imported 2026-12-05. Read it with the audit. |
-| [`research/clean_gdoc_export.py`](research/clean_gdoc_export.py) | The mechanical cleanup applied to the Google Docs Markdown export (heading bold markers, Works cited layout, URL escapes). | Committed so the import can be repeated and checked. |
-| [`audit/00_audit_summary.md`](audit/00_audit_summary.md) | Verdict on the research doc, top findings and next steps. | LLM-assisted. |
-| [`audit/01_fidelity_to_semantics.md`](audit/01_fidelity_to_semantics.md) | Does the doc state the semantics correctly? Findings graded critical / major / minor. | LLM-assisted audit. |
-| [`audit/02_citations_and_tool_claims.md`](audit/02_citations_and_tool_claims.md) | Do the Works cited entries exist and support the text, and do the tools do what the doc says? | LLM-assisted audit. |
-| [`audit/03_repo_crosswalk.md`](audit/03_repo_crosswalk.md) | What in this repository's review bears on the doc and the semantics, with verification status. | LLM-assisted. |
+| [`claude_fable_semantics.md`](claude_fable_semantics.md) | The Claude Fable Semantics (CFS): a structural class of explanatory creativity, with selected and constructed correspondence (Parts 0–XVI). | User-supplied baseline, imported 2026-12-05. Body byte-for-byte unchanged; changes only via explicit strengthening proposals approved by its author (ADR-0005). |
+| [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) | "Symbolic Languages and Harness Architectures for Claude Fable Semantics": survey of proposed symbolic languages and harness stacks. | Owner-supplied Google Doc ([original](https://docs.google.com/document/d/1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g/edit)), imported 2026-12-05 (`status: audited`). Read alongside [`audit/00_audit_summary.md`](audit/00_audit_summary.md). |
+| [`research/clean_gdoc_export.py`](research/clean_gdoc_export.py) | Mechanical cleanup applied to the Google Docs Markdown export (heading bold markers, Works cited layout, URL escapes). | Committed so the import can be repeated and checked. |
+| [`research/00_gaps_1_2_5_research_agenda.md`](research/00_gaps_1_2_5_research_agenda.md) | Slice 1 (Gaps 1, 2, 5) research agenda across Tracks R1–R3 and spec-readiness gates `G1–G4`. | LLM-assisted research design (`status: verified`). |
+| [`research/01_cfs_ir_and_llm_protocol.md`](research/01_cfs_ir_and_llm_protocol.md) | Track R1 (Gap 1): multi-sorted `CFS-IR` AST, role/query/`(A)` formalization, Pydantic/JSON-Schema audit, 12-tool MCP protocol (`CS1–CS7`). | LLM-assisted (`status: verified`; 14 records in [`research/verification/01_cfs_ir_and_llm_protocol.json`](research/verification/01_cfs_ir_and_llm_protocol.json)). |
+| [`research/02_solver_algorithms_z3_clingo.md`](research/02_solver_algorithms_z3_clingo.md) | Track R2 (Gap 2): Z3 `5.5.0` `(F1)` portfolio, SCM causal-abstraction separation, `NC+`, `(K)`/`≡_ℓ`, Clingo `5.8.3` `(S)`/`(K2)/(K3)`, $\Sigma_2^P$/treewidth proofs (`R2-S1–R2-S5`). | LLM-assisted (`status: verified`; 23 records in [`research/verification/02_solver_algorithms_z3_clingo.json`](research/verification/02_solver_algorithms_z3_clingo.json)). |
+| [`research/03_witnesses_and_part_xv_workbench.md`](research/03_witnesses_and_part_xv_workbench.md) | Track R3 (Gap 5): Derivation 10 `{0..5}`, Part V–VII witnesses, 12/12 Part XV theorem & hypothesis-drop checks, Attacks A–E (`S-NC1`, `S-D1`, `S-D11`, `S-D10`, `S-I2/S-CT2`, `S-AttE`). | LLM-assisted (`status: verified`; 10 records in [`research/verification/03_witnesses_and_part_xv_workbench.json`](research/verification/03_witnesses_and_part_xv_workbench.json)). |
+| [`audit/00_audit_summary.md`](audit/00_audit_summary.md) | Verdict on the Google Doc survey, top findings across fidelity/citations/crosswalk, and remediation steps. | LLM-assisted (`status: verified`). |
+| [`audit/01_fidelity_to_semantics.md`](audit/01_fidelity_to_semantics.md) | Does the Google Doc state CFS accurately? Findings graded critical / major / minor. | LLM-assisted audit (`status: verified`). |
+| [`audit/02_citations_and_tool_claims.md`](audit/02_citations_and_tool_claims.md) | Do the Works cited entries exist and support the text, and do tool claims hold? | LLM-assisted audit (`status: verified`). |
+| [`audit/03_repo_crosswalk.md`](audit/03_repo_crosswalk.md) | Crosswalk mapping verified repository findings and tooling to the Google Doc and CFS. | LLM-assisted (`status: verified`). |
+| [`audit/04_build_proposal_audit.md`](audit/04_build_proposal_audit.md) | Two-lens adversarial audit of `spec/00_–03_` (CFS mathematical fidelity & strengthening soundness; cross-spec consistency, empirical grounding & guardrails). | LLM-assisted two-lens adversarial audit (`status: verified`). |
+| [`spec/00_build_proposal_overview.md`](spec/00_build_proposal_overview.md) | Build Proposal Overview (Slice 1: Gaps 1, 2, 5): single-runtime blueprint, proposed target layout (`NOT YET BUILT`), R1–R3 decision table, M1–M5 plan, 8-item human audit checklist. | LLM-assisted specification (pre-code human audit). |
+| [`spec/01_cfs_strengthening_proposals.md`](spec/01_cfs_strengthening_proposals.md) | Canonical reconciliation of 18 Track R1–R3 findings into `CFS-S01`–`CFS-S12` (Tiers 1–3), CFS loci/lines, and `strengthened_v1` vs. `strict_baseline` mode contracts. | LLM-assisted specification (pre-code human audit). |
+| [`spec/02_cfs_ir_and_driver_protocol_spec.md`](spec/02_cfs_ir_and_driver_protocol_spec.md) | Normative `CFS-IR` v1.0 type grammar (`I-01`–`I-08`, `ExprDAG_FlatSSA`, external `Θ`/`𝒩`, `VerdictEnvelope`) and 12-tool MCP driver protocol. | LLM-assisted specification (pre-code human audit). |
+| [`spec/03_verification_kernel_and_witness_spec.md`](spec/03_verification_kernel_and_witness_spec.md) | Normative Z3 `5.5.0` / Clingo `5.8.3` verification kernel (`derive_roles`, 4-stage `(F1)`, `NC++`, `(K)`/`≡_ℓ`, `(S)`/`(K2)/(K3)`, complexity envelope) and golden Suites `W1–W6`. | LLM-assisted specification (pre-code human audit). |
 
 ## Rules for files here
 
-- Front matter on every Markdown file except this README: at least `title`, and
-  `imported` (imported material) or `created` (new work). Say "LLM-assisted"; do not
-  record model names or versions. `make validate` checks this.
-- Do not edit imported bodies. Fix an imported document at its source and re-import; for
-  the Google Doc, re-export with
+- Front matter on every Markdown file in `semantics/` except `README.md`: at least
+  `title`, and `imported` (imported material) or `created` (new work). Say
+  `"LLM-assisted"`; do not record model names or versions. `make validate` checks this.
+- Verification records in `semantics/research/verification/*.json` (when present) must be
+  JSON arrays of objects with at least `key`, `authors`, `year`, `title`, and `status`
+  (`make validate` checks this).
+- Never conflate Marr levels (`[Marr:C|A|I]`) with the CFS part–whole grain index `ℓ`.
+- Do not silently edit imported bodies (`claude_fable_semantics.md`,
+  `symbolic_languages_for_fable_harness.md`). Propose CFS amendments explicitly for
+  author approval (`ADR-0005`); for the Google Doc, re-export with
   `gdrive readonly export 1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g export.md --format md`
   and run `python3 semantics/research/clean_gdoc_export.py export.md`.
 - No invented citations, here as everywhere in the repository (`CLAUDE.md`).

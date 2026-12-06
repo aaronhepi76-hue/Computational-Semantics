@@ -4,7 +4,26 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-05
 
-### Semantics area (outside the review)
+### Slice 1 Build Proposal, Formal Specification Suite, and Two-Lens Audit (`semantics/spec/`, `semantics/audit/`)
+- Added normative, pre-coding Slice 1 specification suite (zero production `.py` packages created inside the repository; `semantics/claude_fable_semantics.md` and `semantics/research/symbolic_languages_for_fable_harness.md` preserved byte-for-byte unchanged):
+  - `semantics/spec/00_build_proposal_overview.md`: Executive architectural blueprint (`Python 3.12.16 + z3-solver 5.5.0.0 + clingo 5.8.3 + pydantic 2.14.4 + jsonschema 4.26.0`), Slice 1 (Gaps 1, 2, 5) vs. Slice 2 (Gaps 3, 4) vs. external `Θ`/`𝒩` boundary, proposed target package layout (`NOT YET BUILT`), research-to-spec decision table, M1–M5 build milestones & SLAs, and 8-item human audit decision checklist.
+  - `semantics/spec/01_cfs_strengthening_proposals.md`: Reconciles all 18 Track R1–R3 findings into 12 canonical proposals (`CFS-S01`–`CFS-S12` across Tiers 1–3) with exact CFS loci/lines, proof/Z3 witness citations, and `strengthened_v1` vs. `strict_baseline` mode contracts.
+  - `semantics/spec/02_cfs_ir_and_driver_protocol_spec.md`: Normative `CFS-IR` v1.0 type grammar (`I-01`–`I-08` strict JSON-Schema invariants, `ExprDAG_FlatSSA` zero-`eval()`, external `ThetaInterface`/`NormativeInterface`, `VerdictEnvelope`) and 12-tool MCP driver protocol (`sha256:` handles, `ReplayLogEntry`, phase-active filtering `<= 9 < 16` unions/turn).
+  - `semantics/spec/03_verification_kernel_and_witness_spec.md`: Normative Z3 `5.5.0` / Clingo `5.8.3` verification kernel (`derive_roles`, 4-stage hybrid `(F1)` portfolio, `NC++`, `(K)`/`≡_ℓ`, `(S)`/`(H1)–(H3)` guard, open-world `(K2)/(K3)` receipts, complexity envelope) and golden witness / Part XV refutation workbench (`Suites W1–W6`).
+- Audited the full specification suite across two adversarial lenses in `semantics/audit/04_build_proposal_audit.md` and updated indexes in `semantics/README.md`, `README.md`, and `CHANGELOG.md`.
+
+### Gaps 1, 2, and 5 Research Agenda & Empirical Reports (`semantics/research/`)
+- Added `semantics/research/00_gaps_1_2_5_research_agenda.md` defining Tracks R1–R3 and spec-readiness gates `G1–G4`.
+- Added verified empirical & formal reports backed by 47 source verification records (`14 + 23 + 10`) in `semantics/research/verification/` and reproducible scratch-lab benchmarks:
+  - `semantics/research/01_cfs_ir_and_llm_protocol.md` (`CS1–CS7`, schema compatibility probes, collider-bias discovery, `300/300` relabelling pass).
+  - `semantics/research/02_solver_algorithms_z3_clingo.md` (`R2-S1–R2-S5`, `Theorem CA-1..CA-3` SCM separation, `Theorem NC-1`, `Theorem K-1`, `Lemma S-1` caching, `Theorem C-1..C-3` refuting `E`-only separator injectivity).
+  - `semantics/research/03_witnesses_and_part_xv_workbench.md` (`S-NC1`, `S-D1`, `S-D11`, `S-D10`, `S-I2/S-CT2`, `S-AttE`, Derivation 10 `{0..5}`, Part V–VII witnesses, 12/12 Part XV theorem & hypothesis-drop checks, Attacks A–E).
+
+### Governance & Mission Alignment (`ADR-0005`)
+- Added `docs/decisions/ADR-0005-semantics-and-harness-mission.md` establishing the twin mission (strengthening/stress-testing CFS and building an LLM-driven symbolic harness) and repealing `ADR-0004`'s cross-reference firewall in favour of evidential hygiene (`ADR-0002` bibliography separation preserved).
+- Updated `docs/00_research_charter.md` (`v1.1`), `CLAUDE.md`, `docs/decisions/ADR-0001-theoretical-scope-and-exclusions.md`, `docs/decisions/ADR-0004-semantics-area.md` (marked `superseded by ADR-0005`), and `scripts/validate_repo.py` (removed `FIREWALL_RE` ban; added `semantics/research/verification/*.json` validation and `semantics/spec/` front-matter coverage).
+
+### Semantics area (initial import and Google Doc audits)
 - New top-level `semantics/`, firewalled from the review layers by ADR-0004
   (`docs/decisions/ADR-0004-semantics-area.md`): nothing in it may be cited from
   `review/`, `reports/` or `agenda/`, and the semantics must not steer the review.

@@ -1,12 +1,17 @@
 # Symbolic cognition across minds and machines
 
-An exhaustive literature review and theoretical synthesis on **symbolic structures and
-symbolic representations** in human reasoning, non-human biological cognition (animals
-and pre-linguistic infants) and non-reasoning artificial systems, grounded in classical
-computational cognitive science, biolinguistics and the Language of Thought tradition.
+A research and engineering repository with two linked goals ([ADR-0005](docs/decisions/ADR-0005-semantics-and-harness-mission.md)),
+grounded in an exhaustive literature review and theoretical synthesis on **symbolic
+structures and symbolic representations** in human reasoning, non-human biological
+cognition (animals and pre-linguistic infants) and neurosymbolic/artificial systems:
 
-The repository is also a worked example of how to run an LLM-assisted research agenda
-so that every claim stays traceable, checkable and open to revision.
+1. **Strengthen, stress-test, and refine the Claude Fable Semantics**
+   ([`semantics/claude_fable_semantics.md`](semantics/claude_fable_semantics.md)); and
+2. **Design and build a symbolic harness for LLMs to drive**, specified and verified
+   from the semantics and informed by the cognitive-science and neurosymbolic corpus.
+
+The repository is also a worked example of how to run an LLM-assisted research and
+specification agenda so that every claim stays traceable, checkable and open to revision.
 
 ## Start here
 
@@ -19,7 +24,8 @@ so that every claim stays traceable, checkable and open to revision.
 | Scope, questions, exclusions, evidence standards | [`docs/00_research_charter.md`](docs/00_research_charter.md) |
 | How the work was done and checked | [`docs/01_protocol.md`](docs/01_protocol.md), [`docs/decisions/`](docs/decisions/) |
 | Terms (variable binding, Merge, role–filler independence…) | [`docs/02_glossary.md`](docs/) |
-| The downstream semantics project (Claude Fable Semantics, harness research, audits); not part of the review | [`semantics/`](semantics/README.md) ([ADR-0004](docs/decisions/ADR-0004-semantics-area.md)) |
+| Semantics & symbolic harness area (CFS baseline, R1–R3 research, audits, specs) | [`semantics/`](semantics/README.md) ([ADR-0005](docs/decisions/ADR-0005-semantics-and-harness-mission.md)) |
+| Slice 1 build proposal & spec suite (`00_–03_` + `CFS-S01..S12`) | [`semantics/spec/00_build_proposal_overview.md`](semantics/spec/00_build_proposal_overview.md), [`01_`](semantics/spec/01_cfs_strengthening_proposals.md), [`02_`](semantics/spec/02_cfs_ir_and_driver_protocol_spec.md), [`03_`](semantics/spec/03_verification_kernel_and_witness_spec.md), [`audit/04_`](semantics/audit/04_build_proposal_audit.md) |
 
 ## Research questions
 
@@ -41,11 +47,11 @@ so that every claim stays traceable, checkable and open to revision.
 ```
 ├── CLAUDE.md, AGENTS.md          rules for any agent working here (read first)
 ├── docs/
-│   ├── 00_research_charter.md    questions, scope, exclusions, honesty clause, standards
+│   ├── 00_research_charter.md    mission, questions, scope, exclusions, honesty clause, standards
 │   ├── 01_protocol.md            pipeline, notes format, tags, citation verification
 │   ├── 02_glossary.md            key terms
 │   ├── 03_search_plan.md         subtopic decomposition and chapter map
-│   └── decisions/                architecture decision records (ADRs) for method choices
+│   └── decisions/                architecture decision records (ADR-0001..ADR-0005)
 ├── workflows/                    orchestration scripts and topic briefs (topics.json)
 ├── research_notes/<title>/       layer 1: one notes file per subtopic
 ├── bibliography/
@@ -55,10 +61,11 @@ so that every claim stays traceable, checkable and open to revision.
 ├── review/                       layer 3: literature-review chapters
 ├── reports/                      layer 4: integrated theoretical synthesis
 ├── agenda/                       layer 4: research agenda and open questions
-├── semantics/                    downstream semantics project, firewalled from the review (ADR-0004)
-│   ├── claude_fable_semantics.md the Claude Fable Semantics (imported, body unchanged)
-│   ├── research/                 harness research (imported Google Doc + export cleanup script)
-│   └── audit/                    audits of the research: summary, fidelity, citations, repo crosswalk
+├── semantics/                    semantics strengthening & symbolic harness area (ADR-0005)
+│   ├── claude_fable_semantics.md versioned Claude Fable Semantics baseline (changes via author approval)
+│   ├── research/                 00_–03_ Gaps 1, 2, 5 agenda & reports (+ verification/01_–03_.json)
+│   ├── audit/                    audits 00_–03_ (Google Doc) + 04_build_proposal_audit.md (spec suite)
+│   └── spec/                     00_–03_ Slice 1 build proposal, CFS-S01..S12, CFS-IR/MCP & kernel specs
 ├── scripts/                      validate_repo.py (offline), verify_bib.py (Crossref)
 ├── Makefile                      make validate | verify-bib | html | pdf
 └── .github/workflows/validate.yml  CI: runs the offline checks on every push
@@ -71,7 +78,7 @@ so that every claim stays traceable, checkable and open to revision.
    decision record. This keeps many agents aligned and stops scope drift.
 2. **Agent instruction file.** `CLAUDE.md` (mirrored by `AGENTS.md`) states the binding
    rules every agent session loads: framing, honesty, citation integrity, Marr tags,
-   layer discipline.
+   layer discipline, evidential hygiene.
 3. **Decompose, then parallelise.** The question is split into mutually exclusive,
    jointly exhaustive subtopics (`workflows/topics.json`), each researched by its own
    agent with an explicit brief and seed list.
@@ -92,6 +99,12 @@ so that every claim stays traceable, checkable and open to revision.
 10. **Reproducible orchestration.** Workflow scripts and briefs are committed, so the run
     can be inspected, criticised and repeated; provenance says "LLM-assisted" rather than
     naming models.
+11. **Evidential hygiene & spec-before-code (ADR-0005).** Synthesis layers and
+    `semantics/` cross-reference freely without a gag firewall while keeping
+    `bibliography/references.bib` segregated from unverified web URLs (`ADR-0002`);
+    `semantics/claude_fable_semantics.md` stays a versioned baseline refined through
+    explicit proposals, and formal specifications in `semantics/spec/` are audited
+    before production harness code is built.
 
 ## Working with the repository
 

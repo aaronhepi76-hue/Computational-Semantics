@@ -27,6 +27,10 @@ and LLM agents asked to argue one side tend to overstate it.
    implementational theories; mixed sources (for example probabilistic-LoT work) are
    used only for their representational claims.
 4. The downstream semantics project must not bias topic choice or emphasis.
+   *(Clarified and superseded by [ADR-0005](ADR-0005-semantics-and-harness-mission.md):
+   this requires methodological non-cherry-picking during the cognitive-science literature
+   review, not isolating or excluding the semantics-strengthening and symbolic-harness
+   mission.)*
 
 ## Consequences
 
@@ -34,3 +38,7 @@ and LLM agents asked to argue one side tend to overstate it.
   one-sidedness that hides counter-evidence.
 - `scripts/validate_repo.py` lists every occurrence of excluded framing terms for human
   review instead of banning the words, since they legitimately appear in refutations.
+- Per [ADR-0005](ADR-0005-semantics-and-harness-mission.md), `review/`, `reports/`,
+  `agenda/`, and `semantics/` may freely cross-reference cognitive-science findings,
+  candidate formal strengthenings to CFS, and harness engineering under evidential
+  hygiene.

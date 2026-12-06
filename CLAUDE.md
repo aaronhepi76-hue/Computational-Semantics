@@ -1,17 +1,22 @@
 # Instructions for agents working in this repository
 
-This repository holds an academic literature review and theoretical synthesis on symbolic
-representation across human reasoning, non-human cognition and non-reasoning artificial
-systems. It is built with LLM agents under human direction. These rules apply to every
-agent session.
+This repository pursues two linked missions grounded in an academic literature review
+and theoretical synthesis on symbolic representation across human reasoning, non-human
+cognition, and artificial/neurosymbolic systems (`ADR-0005`): (1) strengthening,
+stress-testing, and refining the Claude Fable Semantics (`semantics/claude_fable_semantics.md`),
+and (2) designing and building a symbolic harness for LLMs to drive. It is built with
+LLM agents under human direction. These rules apply to every agent session.
 
 ## Read first
 
-1. `docs/00_research_charter.md`: questions, scope, framing exclusions, honesty clause,
-   evidence standards. Binding.
+1. `docs/00_research_charter.md`: mission, questions, scope, framing exclusions, honesty
+   clause, evidence standards. Binding.
 2. `docs/01_protocol.md`: artifact layers, notes format, citation keys, Marr and
    evidence tags, verification statuses. Binding.
-3. `docs/03_search_plan.md`: subtopics and chapter map.
+3. `docs/decisions/ADR-0005-semantics-and-harness-mission.md`: twin mission, repeal of
+   the ADR-0004 firewall, evidential hygiene, versioned CFS baseline discipline. Binding.
+4. `docs/03_search_plan.md`: subtopics and chapter map (and `semantics/README.md` when
+   working in `semantics/`).
 
 ## Core rules
 
@@ -22,21 +27,37 @@ agent session.
 - **Honesty.** The framing rule never licenses hiding evidence. Report notable challenges
   and failed replications of symbolic-camp claims, with the camp's response (charter
   §4.2).
-- **No invented citations.** Cite only works you have confirmed exist. Use pandoc keys
-  (`[@marcus1999rule]`). In `review/` and `reports/`, cite only keys in
-  `bibliography/references.bib` whose `verification` field is `verified` or `corrected`.
+- **No invented citations & evidential hygiene.** Cite only works you have confirmed
+  exist. Use pandoc keys (`[@marcus1999rule]`). In `review/`, `reports/`, and
+  `agenda/`, empirical and academic citations may use only keys in
+  `bibliography/references.bib` whose `verification` field is `verified` or `corrected`
+  (`ADR-0002`), so unverified web URLs in imported `semantics/` docs never leak into
+  `references.bib`. Verification records for `semantics/research/` are stored in
+  `semantics/research/verification/*.json`.
 - **Marr levels.** Tag substantive claims `[Marr:C]`, `[Marr:A]` or `[Marr:I]`. When a
-  claim crosses levels, state the linking inference.
-- **Layers.** Notes (`research_notes/`) → verification (`bibliography/`) → chapters
-  (`review/`) → report and agenda (`reports/`, `agenda/`). Write only in the layer your
-  task names; do not edit another agent's notes file unless your task is to verify it.
-- **Semantics firewall.** `semantics/` (the downstream semantics project) sits outside
-  the layers. Never cite, link or list it as a source from `review/`, `reports/` or
-  `agenda/`, and never let it steer the review (ADR-0004).
-- **Provenance.** Front matter on every file you write (see protocol). Say
-  "LLM-assisted"; do not record model names or versions.
-- **Downstream bias.** The material will be used in a semantics project. Do not let that
-  steer topic choice or emphasis.
+  claim crosses levels, state the linking inference. In `semantics/`, never conflate
+  Marr levels with the CFS part–whole grain index `ℓ`.
+- **Layers & areas.** Review pipeline: notes (`research_notes/`) → verification
+  (`bibliography/`) → chapters (`review/`) → report and agenda (`reports/`, `agenda/`).
+  Semantics & harness area (`semantics/`): versioned CFS baseline
+  (`claude_fable_semantics.md`), `research/` (+ `research/verification/`), `audit/`,
+  and `spec/`. Write only in the layer/files your task names; do not edit another
+  agent's notes file unless your task is to verify it.
+- **Cross-referencing & CFS baseline (`ADR-0005`).** The `ADR-0004` reference firewall is
+  repealed. `review/`, `reports/`, `agenda/`, and `semantics/` may freely
+  cross-reference cognitive-science findings, candidate formal strengthenings to CFS,
+  and harness engineering, subject to evidential hygiene above. Keep
+  `semantics/claude_fable_semantics.md` as the versioned baseline: test its definitions
+  and theorems and propose explicit strengthenings in `semantics/research/`,
+  `semantics/audit/`, or `semantics/spec/` for author approval rather than editing the
+  baseline in place. Audit formal specs in `semantics/spec/` before writing production
+  harness code.
+- **Methodological objectivity (no cherry-picking).** Literature searches and notes
+  (`research_notes/`) must preserve scientific objectivity and the honesty clause
+  (charter §4.2): do not cherry-pick or omit counter-evidence to flatter CFS or the
+  harness design (`ADR-0005`).
+- **Provenance.** Front matter on every file you write (see protocol and
+  `semantics/README.md`). Say "LLM-assisted"; do not record model names or versions.
 
 ## Tools that work here
 
@@ -50,7 +71,8 @@ agent session.
 ## Checks
 
 - `make validate` runs `scripts/validate_repo.py` (offline): front matter, citation keys,
-  verification status, Marr tags, the `semantics/` front matter and firewall, and a
+  verification status, Marr tags, `semantics/` front matter and
+  `semantics/research/verification/*.json` records (`ADR-0004`/`ADR-0005`), and a
   framing-term report for human review.
 - `make verify-bib` runs `scripts/verify_bib.py` (network): re-checks DOIs and titles in
   `bibliography/references.bib` against Crossref.

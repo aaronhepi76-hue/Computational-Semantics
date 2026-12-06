@@ -1,7 +1,7 @@
 ---
 title: Research charter
 project: Symbolic cognition across minds and machines
-version: 1.0
+version: 1.1
 date: 2026-12-05
 status: active
 ---
@@ -9,14 +9,30 @@ status: active
 # Research charter
 
 This charter fixes the questions, scope, theoretical frame, exclusions and evidence
-standards for the review. Every agent and human contributor reads it before doing any
+standards for the repository. Every agent and human contributor reads it before doing any
 work in this repository. Changes to it are made only through a decision record in
-`docs/decisions/`.
+`docs/decisions/` (see in particular [ADR-0005](decisions/ADR-0005-semantics-and-harness-mission.md)).
 
 ## 1. Purpose
 
-An exhaustive academic literature review and theoretical synthesis of **symbolic
-structures and symbolic representations** across three kinds of system:
+Per [ADR-0005](decisions/ADR-0005-semantics-and-harness-mission.md), this repository
+pursues two linked overarching objectives grounded in the symbolic-cognition and
+neurosymbolic literature corpus:
+
+1. **Strengthen, stress-test, and refine the Claude Fable Semantics**
+   (`semantics/claude_fable_semantics.md`): formalize prose clauses, test theorem
+   hypotheses and Part XV defeat conditions, map exact formal relations and separations
+   against neighbouring frameworks (such as structural causal models and causal
+   abstraction), and surface explicit strengthening proposals for author approval while
+   preserving the baseline intact; and
+2. **Design and build a symbolic harness for LLMs to drive**: specify, formally verify,
+   and (following human audit of formal specifications) implement an auditable symbolic
+   harness grounded in the semantics and informed by cognitive-science and neurosymbolic
+   evidence.
+
+To support both objectives with rigorous foundations, the repository conducts an
+exhaustive academic literature review and theoretical synthesis of **symbolic structures
+and symbolic representations** across three kinds of system:
 
 1. human reasoning;
 2. non-human biological cognition (animals, and pre-linguistic human infants);
@@ -24,9 +40,16 @@ structures and symbolic representations** across three kinds of system:
    networks), together with the neurosymbolic architectures that pair them with
    symbolic components.
 
-Downstream use: the material will feed a project in semantics. **By instruction of the
-project lead, that downstream use must not bias topic selection, emphasis or
-conclusions.** The review is written for cognitive science, not for semantics.
+**Evidential hygiene (`ADR-0005`, clarifying `docs/04_original_brief.md`):** The project
+lead's instruction (*"This is for my semantics project. But do not use that to bias your
+focus"*) mandates methodological non-cherry-picking during the cognitive-science
+literature review (`research_notes/`, `bibliography/`): do not suppress counter-evidence
+(§4.2) or distort empirical coverage to flatter a downstream design. It does **not**
+exclude or firewall semantics. Synthesis and agenda documents (`review/`, `reports/`,
+`agenda/`) and `semantics/` may freely cross-reference cognitive-science findings,
+candidate formal strengthenings to CFS, and harness engineering, provided empirical and
+academic citations in `review/`, `reports/`, and `agenda/` use verified
+`bibliography/references.bib` keys (`ADR-0002`).
 
 ## 2. Theoretical frame
 
@@ -147,7 +170,10 @@ No citation enters a review chapter or report unless its bibliographic record ha
 verified against an authoritative source (publisher, Crossref, OpenAlex, PubMed, arXiv,
 library catalogue) and the claim it supports has been checked against the source's
 abstract or text. Unverifiable sources are marked and kept out of the synthesis. See the
-protocol.
+protocol. Under [ADR-0005](decisions/ADR-0005-semantics-and-harness-mission.md),
+unverified sources inside `semantics/` are not merged into `bibliography/references.bib`;
+semantics-area research verification records are stored separately in
+`semantics/research/verification/`.
 
 ## 6. Deliverables
 
@@ -161,3 +187,7 @@ protocol.
 | Integrated theoretical synthesis | `reports/Symbolic cognition across minds and machines.md` |
 | Research agenda (open questions) | `agenda/research_agenda.md` |
 | Glossary | `docs/02_glossary.md` |
+| Versioned Claude Fable Semantics (CFS) baseline | `semantics/claude_fable_semantics.md` |
+| Harness & CFS-strengthening research (+ verification records) | `semantics/research/`, `semantics/research/verification/` |
+| Audits of semantics fidelity, citations/tools & repo crosswalk | `semantics/audit/` |
+| Audited build proposals & formal specifications | `semantics/spec/` |

@@ -1,10 +1,29 @@
 ---
 title: "ADR-0004: A firewalled semantics area"
-status: accepted
+status: superseded by ADR-0005
 date: 2026-12-05
 ---
 
 # ADR-0004: A firewalled semantics area
+
+> [!NOTE]
+> **Superseded by [ADR-0005](ADR-0005-semantics-and-harness-mission.md) (2026-12-05).**
+> ADR-0005 corrects an earlier charter misinterpretation that treated the review as
+> `"not for semantics"`, establishes the twin repository mission (strengthening/stress-testing
+> CFS and building an LLM-driven symbolic harness), and replaces the gag firewall with
+> evidential hygiene:
+> - **What stays:** the top-level `semantics/` directory layout (expanded with
+>   `semantics/spec/` and `semantics/research/verification/`), YAML front-matter provenance
+>   (`title` plus `imported` or `created`, `"LLM-assisted"` without model names or
+>   versions), `ADR-0002` bibliographic separation (unverified web URLs inside `semantics/`
+>   do not merge into `bibliography/references.bib`), mechanical cleanup discipline for
+>   imports, and keeping `semantics/claude_fable_semantics.md` as the versioned baseline
+>   until author-approved revision.
+> - **What is repealed:** point 2's cross-reference firewall ban (`FIREWALL_RE` forbidding
+>   `review/`, `reports/`, or `agenda/` from referencing `semantics/`), point 3's
+>   one-way-only reading restriction, and treating `semantics/claude_fable_semantics.md` as
+>   untouchable rather than an active subject of formal stress-testing and explicit
+>   strengthening proposals.
 
 ## Context
 

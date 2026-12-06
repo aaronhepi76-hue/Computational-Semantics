@@ -10,11 +10,12 @@ Checks
   3. Marr tags: every chapter uses at least one [Marr:C|A|I] tag.
   4. Framing report (warnings only): occurrences of excluded framing terms in
      review/ and reports/, so a human can confirm each is a refutation context.
-  5. Verification records: every JSON file in bibliography/verification/ parses and
-     each record has the protocol's required fields.
-  6. Semantics area (ADR-0004): every Markdown file in semantics/ except README.md has
-     front matter with title and imported or created; no file in review/, reports/ or
-     agenda/ refers to semantics/ (the firewall).
+  5. Verification records: every JSON file in bibliography/verification/ parses as a
+     JSON array of dicts and each record has the protocol's required fields.
+  6. Semantics area (ADR-0004 / ADR-0005): every Markdown file in semantics/ except
+     README.md has front matter with title and imported or created; every JSON file in
+     semantics/research/verification/ (if present) parses as a JSON array of dicts with
+     the required verification fields.
 
 Exit status is 1 if any error-level check fails, 0 otherwise. Warnings never fail.
 Usage: python3 scripts/validate_repo.py [--strict-notes]
@@ -33,7 +34,7 @@ REVIEW_DIR = ROOT / "review"
 REPORTS_DIR = ROOT / "reports"
 AGENDA_DIR = ROOT / "agenda"
 SEMANTICS_DIR = ROOT / "semantics"
-FIREWALL_RE = re.compile(r"(?<![\w-])semantics/|claude_fable_semantics|symbolic_languages_for_fable_harness")
+SEMANTICS_VERIF_DIR = SEMANTICS_DIR / "research" / "verification"
 
 
 def EVIDENCE_FILES() -> list[Path]:
@@ -161,10 +162,10 @@ def check_synthesis(bib: dict[str, dict[str, str]]) -> None:
                 warnings.append(f"{rel}: framing term '{term}' x{n} (confirm refutation/exclusion context)")
 
 
-def check_verification() -> None:
-    if not VERIF_DIR.exists():
+def check_verification_dir(verif_dir: Path) -> None:
+    if not verif_dir.exists():
         return
-    for p in sorted(VERIF_DIR.glob("*.json")):
+    for p in sorted(verif_dir.glob("*.json")):
         rel = p.relative_to(ROOT)
         try:
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -175,13 +176,20 @@ def check_verification() -> None:
             errors.append(f"{rel}: top level is not a JSON array")
             continue
         for i, rec in enumerate(data):
+            if not isinstance(rec, dict):
+                errors.append(f"{rel}[{i}]: record is not a JSON object")
+                continue
             missing = VERIF_FIELDS - set(rec)
             if missing:
                 errors.append(f"{rel}[{i}]: missing {sorted(missing)}")
 
 
+def check_verification() -> None:
+    check_verification_dir(VERIF_DIR)
+
+
 def check_semantics() -> None:
-    """ADR-0004: front matter in semantics/, and no review-layer file refers to it."""
+    """ADR-0004 / ADR-0005: front matter in semantics/ and verification JSON in semantics/research/verification/."""
     if SEMANTICS_DIR.exists():
         for p in sorted(SEMANTICS_DIR.rglob("*.md")):
             rel = p.relative_to(ROOT)
@@ -195,11 +203,7 @@ def check_semantics() -> None:
                 errors.append(f"{rel}: front matter missing ['title']")
             if not ({"imported", "created"} & fm.keys()):
                 errors.append(f"{rel}: front matter needs 'imported' or 'created'")
-    for d in (REVIEW_DIR, REPORTS_DIR, AGENDA_DIR):
-        for p in sorted(d.rglob("*.md")) if d.exists() else []:
-            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-                if FIREWALL_RE.search(line):
-                    errors.append(f"{p.relative_to(ROOT)}:{n}: refers to semantics/ (firewall, ADR-0004)")
+    check_verification_dir(SEMANTICS_VERIF_DIR)
 
 
 def main() -> int:

@@ -2,6 +2,16 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-06
+
+### Milestone M1: `CFS-IR` v1.0, Z3 Compiler, Role Engine, and Exit Gates (`src/fable_harness/`, `tests/fable_harness/`)
+- Implemented Milestone M1 of the Slice 1 symbolic verification harness (`pyproject.toml`, `Makefile` `test-harness` target, `.gitignore`; `semantics/claude_fable_semantics.md` and `semantics/research/symbolic_languages_for_fable_harness.md` preserved byte-for-byte unchanged):
+  - `src/fable_harness/ir/`: `CFS-IR` v1.0 strict schemas (`base.py`, `errors.py`, `sorts.py`, `expr_dag.py`, `builders.py`, `organization.py`, `question.py`, `transport.py`, `primitives.py`, `criticism.py`, `verdicts.py`), all 12 MCP tool schemas and phase schedule (`mcp_schemas.py`), and JSON Schema Draft `2020-12` / `sha256:` handle adapters (`schema_adapters.py`).
+  - `src/fable_harness/kernel/`: isolated-context multi-sorted Z3 compiler (`z3_compiler.py`), domain/Kleene/cylinder/reporting/exposure checks (`algebra_checks.py`), and `projections_equal`, interventional `derive_roles`, and `infer_respect` (`roles.py`) supporting `strengthened_v1` and `strict_baseline`.
+  - `tests/fable_harness/`: all three Milestone M1 exit gates and property/unit tests passing via `make test-harness` (`38 passed`, `0 failed` across `test_schema_compat.py`, `test_w1_deriv10.py`, `test_w5_part7.py`, and `test_ir_and_algebra.py`).
+- **Pending:** Milestones M2–M5 (`f1_portfolio.py`, `f2_a_nc_nv.py`, `kinds_equiv.py`, `clingo_support.py`, `clingo_receipts.py`, `mcp/` server/handles/metamorphic, and Suites `W2`–`W4` / `W6`).
+- Updated `README.md`, `semantics/README.md`, and `CHANGELOG.md`.
+
 ## 2026-12-05
 
 ### Slice 1 Build Proposal, Formal Specification Suite, and Two-Lens Audit (`semantics/spec/`, `semantics/audit/`)

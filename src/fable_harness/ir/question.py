@@ -1,0 +1,127 @@
+"""QuestionIR, ScopeExclusion, and closed 5-variant QueryAST."""
+
+from __future__ import annotations
+
+from typing import Annotated, Literal, Union
+
+from pydantic import Field, model_validator
+
+from fable_harness.ir.base import StrictModel, SemanticsMode, ensure_unique_keys
+from fable_harness.ir.errors import CFSIRError
+from fable_harness.ir.expr_dag import ExprDAG
+from fable_harness.ir.sorts import GroundVal
+
+
+class ScopeExclusion(StrictModel):
+    """Explicit pre-failure scope exclusion rationale for an admitted edit outside C."""
+
+    edit_id: str
+    reason_kind: Literal["physical_scope", "formal_scope", "normal_condition", "omission_role_limit"]
+    rationale: Annotated[str, Field(min_length=1)]
+
+    @model_validator(mode="after")
+    def _nonempty_edit_id(self) -> ScopeExclusion:
+        if not self.edit_id:
+            raise CFSIRError(
+                "ScopeExclusion edit_id must be non-empty.",
+                details={"reason_kind": self.reason_kind},
+            )
+        return self
+
+
+class QProd(StrictModel):
+    """Production query evaluating projected solutions or quotient partitions over target_ports."""
+
+    kind: Literal["production"]
+    target_ports: Annotated[list[str], Field(min_length=1)]
+    partition_map: list[tuple[list[GroundVal], str]] | None
+
+
+class QId(StrictModel):
+    """Identification query evaluating observation fibres, feature images, or (I1)/(I2) truth."""
+
+    kind: Literal["identification"]
+    obs_ports: Annotated[list[str], Field(min_length=1)]
+    feature_expr: ExprDAG
+    obs_value: list[GroundVal] | None
+    mode: Literal["fibre", "feature_set", "identified_bool"]
+
+
+class QObs(StrictModel):
+    """Obstruction query evaluating (O1) step-invariant separation from start to goal."""
+
+    kind: Literal["obstruction"]
+    start_pred: ExprDAG
+    goal_pred: ExprDAG
+    step_comp: str
+    invariant_expr: ExprDAG | None
+
+
+class QRule(StrictModel):
+    """Rule-status query evaluating constitutive Rule(a, b) status fibres."""
+
+    kind: Literal["rule_status"]
+    rule_comp: str
+    state_ports: Annotated[list[str], Field(min_length=1)]
+    status_ports: Annotated[list[str], Field(min_length=1)]
+    query_state: list[GroundVal] | None
+
+
+class QPurposeAR(StrictModel):
+    """Purpose-achievement query evaluating (AR) strictly independently of N."""
+
+    kind: Literal["purpose_achievement"]
+    effect_ports: Annotated[list[str], Field(min_length=1)]
+    action_port: str
+    context_port: str
+    action_val: GroundVal
+    context_val: GroundVal
+    goal_pred: ExprDAG
+
+
+QueryAST = Union[QProd, QId, QObs, QRule, QPurposeAR]
+
+RespectKind = Literal[
+    "production",
+    "identification",
+    "obstruction",
+    "rule_status",
+    "purpose_achievement",
+    "misposed",
+]
+
+
+class QuestionIR(StrictModel):
+    """CFS Part III question p = (D, C, b_0, Q, O_p, rho_p)."""
+
+    question_id: Annotated[str, Field(min_length=1)]
+    org_handle: Annotated[str, Field(min_length=1)]
+    baseline_boundary: Annotated[str, Field(min_length=1)]
+    contract_pairs: Annotated[list[tuple[str, str]], Field(min_length=1)]
+    scope_exclusions: list[ScopeExclusion]
+    query: QueryAST
+    obligations_O: list[str]
+    contract_provenance: Literal["declared", "selected", "constructed", "induced"]
+    inferred_respect: RespectKind
+    cfs_semantics_mode: SemanticsMode
+
+    @model_validator(mode="after")
+    def _validate_scope_exclusions(self) -> QuestionIR:
+        ensure_unique_keys(
+            [se.edit_id for se in self.scope_exclusions],
+            label="scope_exclusion edit_id",
+        )
+        return self
+
+
+__all__ = [
+    "ScopeExclusion",
+    "QProd",
+    "QId",
+    "QObs",
+    "QRule",
+    "QPurposeAR",
+    "QueryAST",
+    "RespectKind",
+    "QuestionIR",
+]

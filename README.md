@@ -26,6 +26,7 @@ specification agenda so that every claim stays traceable, checkable and open to 
 | Terms (variable binding, Merge, role–filler independence…) | [`docs/02_glossary.md`](docs/) |
 | Semantics & symbolic harness area (CFS baseline, R1–R3 research, audits, specs) | [`semantics/`](semantics/README.md) ([ADR-0005](docs/decisions/ADR-0005-semantics-and-harness-mission.md)) |
 | Slice 1 build proposal & spec suite (`00_–03_` + `CFS-S01..S12`) | [`semantics/spec/00_build_proposal_overview.md`](semantics/spec/00_build_proposal_overview.md), [`01_`](semantics/spec/01_cfs_strengthening_proposals.md), [`02_`](semantics/spec/02_cfs_ir_and_driver_protocol_spec.md), [`03_`](semantics/spec/03_verification_kernel_and_witness_spec.md), [`audit/04_`](semantics/audit/04_build_proposal_audit.md) |
+| Symbolic harness package (Milestone M1 complete; M2–M5 pending) | [`src/fable_harness/`](src/fable_harness/), [`tests/fable_harness/`](tests/fable_harness/), [`pyproject.toml`](pyproject.toml) |
 
 ## Research questions
 
@@ -66,8 +67,13 @@ specification agenda so that every claim stays traceable, checkable and open to 
 │   ├── research/                 00_–03_ Gaps 1, 2, 5 agenda & reports (+ verification/01_–03_.json)
 │   ├── audit/                    audits 00_–03_ (Google Doc) + 04_build_proposal_audit.md (spec suite)
 │   └── spec/                     00_–03_ Slice 1 build proposal, CFS-S01..S12, CFS-IR/MCP & kernel specs
+├── src/fable_harness/            symbolic harness (Milestone M1 complete; M2–M5 pending)
+│   ├── ir/                       CFS-IR v1.0 schemas, ExprDAG, 12-tool MCP schemas, adapters
+│   └── kernel/                   Z3 compiler, static/algebra checks, interventional role engine
+├── tests/fable_harness/          M1 exit gates & property/schema tests (38 passed)
+├── pyproject.toml                fable-harness package & pytest configuration
 ├── scripts/                      validate_repo.py (offline), verify_bib.py (Crossref)
-├── Makefile                      make validate | verify-bib | html | pdf
+├── Makefile                      make validate | verify-bib | test-harness | html | pdf
 └── .github/workflows/validate.yml  CI: runs the offline checks on every push
 ```
 
@@ -110,6 +116,7 @@ specification agenda so that every claim stays traceable, checkable and open to 
 
 ```bash
 make validate        # offline consistency checks (also run in CI)
+make test-harness    # run Milestone M1 symbolic harness pytest suite (38 passed; M2–M5 pending)
 make verify-bib      # re-check DOIs and titles against Crossref (network)
 make html            # build HTML with pandoc + citeproc into build/
 ```

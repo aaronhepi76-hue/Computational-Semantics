@@ -54,6 +54,16 @@ supersedes the firewall in [ADR-0004](../docs/decisions/ADR-0004-semantics-area.
 | [`spec/02_cfs_ir_and_driver_protocol_spec.md`](spec/02_cfs_ir_and_driver_protocol_spec.md) | Normative `CFS-IR` v1.0 type grammar (`I-01`–`I-08`, `ExprDAG_FlatSSA`, external `Θ`/`𝒩`, `VerdictEnvelope`) and 12-tool MCP driver protocol. | LLM-assisted specification (pre-code human audit). |
 | [`spec/03_verification_kernel_and_witness_spec.md`](spec/03_verification_kernel_and_witness_spec.md) | Normative Z3 `5.5.0` / Clingo `5.8.3` verification kernel (`derive_roles`, 4-stage `(F1)`, `NC++`, `(K)`/`≡_ℓ`, `(S)`/`(K2)/(K3)`, complexity envelope) and golden Suites `W1–W6`. | LLM-assisted specification (pre-code human audit). |
 
+## Harness implementation status (Slice 1)
+
+- **Milestone M1 (Complete — `38 passed` via `make test-harness`):**
+  - **Packaging & build:** [`../pyproject.toml`](../pyproject.toml), [`../Makefile`](../Makefile) (`test-harness` target), [`../.gitignore`](../.gitignore).
+  - **`CFS-IR` v1.0 & protocol schemas ([`../src/fable_harness/ir/`](../src/fable_harness/ir/)):** `StrictModel` base (`extra="forbid"`, zero defaults), 7 `PortSort` variants & `GroundVal`, non-recursive `ExprDAG_FlatSSA` & `ExprBuilder`, `OrganizationIR` / `EditAlgebra` / `AlgebraicReparamDecl`, `QuestionIR`, `TransportIR` / `CandidateAccountIR`, external `ThetaInterface` / `NormativeInterface` / `ScopeAndNormalLedger`, `CriticismIR`, `VerdictEnvelope` (`GradedStandardFS`, `TrajectoryBoundT2`), 12-tool `MCP_TOOLS` & `MCP_PHASE_SCHEDULE` (`mcp_schemas.py`), and JSON Schema Draft `2020-12` / `sha256:` handle adapters (`schema_adapters.py`).
+  - **Z3 compiler, algebra checks & role engine ([`../src/fable_harness/kernel/`](../src/fable_harness/kernel/)):** isolated-context `CompiledOrg` (`z3_compiler.py`), domain/Kleene/cylinder/reporting & exposure checks (`algebra_checks.py`), and `projections_equal`, interventional `derive_roles`, and `infer_respect` (`roles.py`) supporting `strengthened_v1` and `strict_baseline`.
+  - **Exit gates & tests ([`../tests/fable_harness/`](../tests/fable_harness/)):** all three M1 exit gates passing (`38 passed`, `0 failed`) across `test_schema_compat.py` (`I-01`–`I-08`, 12-tool & phase union checks), `test_w1_deriv10.py` (`W1-01`, `W1-02a/b`, `W4-06` XOR/collider trap), `test_w5_part7.py` (`W5-06` `QF_NRA` shadow, `W5-01` `QF_LRA`, `W5-02` `QF_LIA`), and `test_ir_and_algebra.py`.
+- **Milestones M2–M5 (Pending):** `kernel/{f1_portfolio,f2_a_nc_nv,kinds_equiv,clingo_support,clingo_receipts}.py`, `mcp/{server,handles,metamorphic}.py`, and Suites `W2`–`W4` / `W6` remain pending per [`spec/00_build_proposal_overview.md`](spec/00_build_proposal_overview.md).
+- **Baseline integrity:** [`claude_fable_semantics.md`](claude_fable_semantics.md) and [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) remain unchanged.
+
 ## Rules for files here
 
 - Front matter on every Markdown file in `semantics/` except `README.md`: at least

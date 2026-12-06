@@ -67,12 +67,27 @@ def validate_static_and_algebra(
                 port_id=rep.auxiliary_port_id,
             )
 
+    has_bv = any(z3.is_bv(v) for pid in co.port_order for v in co.port_vars[pid])
+    s_shared: z3.Solver | None = None
+    if not has_bv:
+        s_shared = z3.Solver(ctx=co.ctx)
+        s_shared.set("timeout", timeout_ms)
+        setattr(co, "_shared_qf_solver", s_shared)
+
     # 3. Per-port Z3 domain nonemptiness (X_v != empty).
     for p in org.ports:
-        s = z3.Solver(ctx=co.ctx)
-        s.set("timeout", timeout_ms)
-        s.add(co.domain_constraint_for_port(p.port_id))
-        res = s.check()
+        if s_shared is not None:
+            s_shared.push()
+            try:
+                s_shared.add(co.domain_constraint_for_port(p.port_id))
+                res = s_shared.check()
+            finally:
+                s_shared.pop()
+        else:
+            s = z3.Solver(ctx=co.ctx)
+            s.set("timeout", timeout_ms)
+            s.add(co.domain_constraint_for_port(p.port_id))
+            res = s.check()
         if res != z3.sat:
             raise EmptyDomainError(
                 f"Domain for port {p.port_id!r} is empty or unsolvable (Z3 returned {res}).",
@@ -152,11 +167,20 @@ def validate_static_and_algebra(
         rel_expr = co.compile_component_rel(j, edit_id, b)
         target_disj = _z3_or(co.ctx, [co.eq_port_val(v, tv) for tv in tag.target_values])
         fp_dom = _z3_and(co.ctx, [co.domain_constraint_for_port(pid) for pid in fp])
-        s = z3.Solver(ctx=co.ctx)
-        s.set("timeout", timeout_ms)
-        s.add(fp_dom)
-        s.add(rel_expr != target_disj)
-        res = s.check()
+        if s_shared is not None:
+            s_shared.push()
+            try:
+                s_shared.add(fp_dom)
+                s_shared.add(rel_expr != target_disj)
+                res = s_shared.check()
+            finally:
+                s_shared.pop()
+        else:
+            s = z3.Solver(ctx=co.ctx)
+            s.set("timeout", timeout_ms)
+            s.add(fp_dom)
+            s.add(rel_expr != target_disj)
+            res = s.check()
         if res != z3.unsat:
             other_ports = [op for op in fp if op != v]
             raise PortSetCylinderError(
@@ -228,10 +252,18 @@ def validate_static_and_algebra(
         for b in org.boundaries:
             sol_1b = co.sol_formula(id_e, b)
             sol_1b_cache[b] = sol_1b
-            s_ne = z3.Solver(ctx=co.ctx)
-            s_ne.set("timeout", timeout_ms)
-            s_ne.add(sol_1b)
-            res_ne = s_ne.check()
+            if s_shared is not None:
+                s_shared.push()
+                try:
+                    s_shared.add(sol_1b)
+                    res_ne = s_shared.check()
+                finally:
+                    s_shared.pop()
+            else:
+                s_ne = z3.Solver(ctx=co.ctx)
+                s_ne.set("timeout", timeout_ms)
+                s_ne.add(sol_1b)
+                res_ne = s_ne.check()
             if res_ne == z3.unknown:
                 raise TimeoutError(
                     f"Z3 returned unknown checking baseline Sol_D({id_e!r}, {b!r}) nonemptiness."

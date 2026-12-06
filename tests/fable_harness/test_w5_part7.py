@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import math
 import time
+from itertools import permutations
 
 import z3
 
@@ -12,11 +14,13 @@ from fable_harness.ir import (
     EditDecl,
     EditIdentityTag,
     ExprBuilder,
+    GroundEnum,
     GroundReal,
     OrganizationIR,
     PortDecl,
     QId,
     QProd,
+    QRule,
     RealSort,
     RelationEntry,
     SMTRel,
@@ -24,9 +28,16 @@ from fable_harness.ir import (
 )
 from fable_harness.kernel import (
     CompiledOrg,
+    check_account,
+    check_query_fidelity,
     derive_roles,
     infer_respect,
     validate_static_and_algebra,
+)
+from tests.fable_harness.m2_witness_builders import (
+    build_w5_03_eliminative_explanation,
+    build_w5_04_skew3_formal,
+    build_w5_05_constitutive_rule,
 )
 from tests.fable_harness.witness_builders import (
     build_mod5_or_mod3_qflia,
@@ -270,3 +281,121 @@ def test_w5_02_mod3_23_token_obstruction_vs_divisible() -> None:
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     assert elapsed_ms <= 100.0, f"W5-02 took {elapsed_ms:.2f} ms > 100.0 ms"
+
+
+def test_w5_03_eliminative_zeroed_coupling_vs_component_deletion() -> None:
+    """W5-03: Zeroed coupling E_zero passes Account while deleted component E_del fails (F1)/(F2)/(A)/(NC)."""
+    d_elim, q_elim, cand_zero, cand_del = build_w5_03_eliminative_explanation()
+    co_d = validate_static_and_algebra(d_elim)
+    co_ez = validate_static_and_algebra(cand_zero.model_org)
+    co_ed = validate_static_and_algebra(cand_del.model_org)
+
+    t0 = time.perf_counter()
+    v_zero = check_account(co_d, co_ez, q_elim, cand_zero)
+    v_del = check_account(co_d, co_ed, q_elim, cand_del)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    det_zero = json.loads(v_zero.details_json)
+    assert v_zero.status == "certified"
+    assert det_zero["F1"] is True
+    assert det_zero["F2"] is True
+    assert det_zero["A"] is True
+    assert det_zero["NonCircular"] is True
+    assert det_zero["NonVacuous"] is True
+    assert det_zero["Account"] is True
+
+    det_del = json.loads(v_del.details_json)
+    assert v_del.status == "refuted"
+    assert det_del["F1"] is False
+    assert det_del["F2"] is False
+    assert det_del["A"] is False
+    assert det_del["NonCircular"] is False
+    assert det_del["NonVacuous"] is True
+    assert det_del["Account"] is False
+    assert elapsed_ms <= 100.0, f"W5-03 took {elapsed_ms:.2f} ms > 100.0 ms"
+
+
+def test_w5_04_skew3_leibniz_qfnra_and_formal_contract() -> None:
+    """W5-04: 3x3 skew-symmetric Leibniz det3 in QF_NRA + 4-edit formal D_skew_formal Account=True."""
+    d_sk, e_sk, q_sk, cand_sk = build_w5_04_skew3_formal()
+    co_d = validate_static_and_algebra(d_sk)
+    co_e = validate_static_and_algebra(e_sk)
+
+    t0 = time.perf_counter()
+    # 1. Symbolic QF_NRA Leibniz expansion of 3x3 skew-symmetric matrix determinant
+    mat = [[z3.Real(f"m_{i}{j}") for j in range(3)] for i in range(3)]
+    perms_3 = list(permutations(range(3)))
+
+    def _sgn(perm: tuple[int, ...]) -> int:
+        inv = sum(1 for i in range(len(perm)) for j in range(i + 1, len(perm)) if perm[i] > perm[j])
+        return 1 if inv % 2 == 0 else -1
+
+    det3 = z3.Sum(*[_sgn(p) * mat[0][p[0]] * mat[1][p[1]] * mat[2][p[2]] for p in perms_3])
+    skew3 = z3.And(
+        *(mat[i][i] == 0 for i in range(3)),
+        *(mat[j][i] == -mat[i][j] for i in range(3) for j in range(i + 1, 3)),
+    )
+    s_skew = z3.Solver()
+    s_skew.add(skew3, det3 != 0)
+    assert s_skew.check() == z3.unsat
+
+    # Nonzero 3x3 skew witness [[0,1,0],[-1,0,0],[0,0,0]]
+    s_nv = z3.Solver()
+    s_nv.add(skew3, mat[0][1] == 1, mat[0][2] == 0, mat[1][2] == 0, det3 == 0)
+    assert s_nv.check() == z3.sat
+
+    # Drop skewness -> I_3 has det = 1 != 0
+    s_i3 = z3.Solver()
+    for i in range(3):
+        for j in range(3):
+            s_i3.add(mat[i][j] == (1 if i == j else 0))
+    s_i3.add(det3 != 0)
+    assert s_i3.check() == z3.sat and s_i3.model().evaluate(det3) == 1
+
+    # Drop oddness (n = 2) -> [[0, 1], [-1, 0]] skew-symmetric has det = 1 != 0
+    a2 = [[z3.Real(f"a_{i}{j}") for j in range(2)] for i in range(2)]
+    det2 = a2[0][0] * a2[1][1] - a2[0][1] * a2[1][0]
+    s_j2 = z3.Solver()
+    s_j2.add(a2[0][0] == 0, a2[1][1] == 0, a2[1][0] == -a2[0][1], a2[0][1] == 1, det2 != 0)
+    assert s_j2.check() == z3.sat and s_j2.model().evaluate(det2) == 1
+
+    # 2. Full formal Account check on 4-edit formal contract {1, rm_skew, rm_odd, rm_both}
+    v_sk = check_account(co_d, co_e, q_sk, cand_sk)
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+
+    det_sk = json.loads(v_sk.details_json)
+    assert v_sk.status == "certified"
+    assert det_sk["F1"] is True
+    assert det_sk["F2"] is True
+    assert det_sk["A"] is True
+    assert det_sk["NonCircular"] is True
+    assert det_sk["NonVacuous"] is True
+    assert det_sk["Account"] is True
+    assert elapsed_ms <= 150.0, f"W5-04 took {elapsed_ms:.2f} ms > 150.0 ms"
+
+
+def test_w5_05_constitutive_rule_invariance_and_qrule_fidelity() -> None:
+    """W5-05: Constitutive Rule <= Z x Sigma is world-edit invariant, rule-edit variable."""
+    d_rule, q_rule, cand_rule, _, _ = build_w5_05_constitutive_rule()
+    co_rule = validate_static_and_algebra(d_rule)
+
+    t0 = time.perf_counter()
+    # Rule signature invariant under world_1 vs 1, variable under rule_flip vs 1.
+    rel_base = co_rule.get_effective_rel_spec("rule", "1", "b0")
+    rel_world = co_rule.get_effective_rel_spec("rule", "world_1", "b0")
+    rel_flip = co_rule.get_effective_rel_spec("rule", "rule_flip", "b0")
+    assert rel_base == rel_world
+    assert rel_flip != rel_base
+
+    # Evaluate QRule query fidelity through check_query_fidelity.
+    v_q = check_query_fidelity(co_rule, co_rule, q_rule, cand_rule)
+    assert v_q.status == "certified"
+
+    # Verify status at z=0 flips from 'valid' (1, world_1) to 'invalid' (rule_flip).
+    s_flip = z3.Solver(ctx=co_rule.ctx)
+    s_flip.add(co_rule.sol_formula("rule_flip", "b0"))
+    assert s_flip.check() == z3.sat
+    assert co_rule.decode_port_val(s_flip.model(), "sigma") == GroundEnum(kind="enum", value="invalid")
+
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    assert elapsed_ms <= 50.0, f"W5-05 took {elapsed_ms:.2f} ms > 50.0 ms"

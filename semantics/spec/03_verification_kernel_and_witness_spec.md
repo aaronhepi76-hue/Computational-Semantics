@@ -434,7 +434,7 @@ Every production implementation of the Gap 2 kernel MUST pass **Suites W1–W6**
 
 | Test ID | Witness / Scenario | Key Inputs | `F1` | `F2` | `A` | `NC` (`strict` / `NC++`) | `NV` | `Account` (`NC++`) | Min CEX / Separating Mechanism | SLA |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `W3-01a` | `1a` Observed-answers table (static `(0,0)`) | `D_binary_causal` (`x→y`), `E_obs_table` ignoring `set_x1` | `False` | `False` | `False` | `True` / `True` | `True` | **`False`** | Fails `(F1)`, `(F2)`, `(A)` on intervention `set_x1` | `<= 100 ms` |
+| `W3-01a` | `1a` Observed-answers table (static `(0,0)`) | `D_binary_causal` (`x→y`), `E_obs_table` ignoring `set_x1` | `False` | `False` | `False` | `True` / `False` | `True` | **`False`** | Fails `(F1)`, `(F2)`, `(A)` on intervention `set_x1` (`NC++` also flags constant `xe=0` clamp) | `<= 100 ms` |
 | `W3-01b` | `1b` Intervention-complete response table | `E_resp_table` (`kx + k_resp`) / `genuine_response_table` | `True` | `True` | `True` | `True` / `True` | `True` | **`True`** | Valid account (`kx` upstream intervention mediates `ye`) | `<= 100 ms` |
 | `W3-02a` | `2a` Reversed `h = s/c` on `C_prod` (`QF_NRA` + discrete) | `D_shad_prod` vs `E_rev_on_prod` (`ks` in bg ignores `set_h_3`); Z3 `c=2,s=6,h=4,h*c=s` | **`False`** | **`False`** (`unsat` in `QF_NRA`) | **`False`** | `False` / **`False`** | `True` | **`False`** | `ks` ignores `set_h_3`; `QF_NRA` `unsat` | `<= 100 ms` |
 | `W3-02b` | `2b` Reversed `h = s/c` on `C_id` (`QF_NRA` + discrete) | `D_shad_id` vs `E_rev_on_id` (`obs_s_3, obs_c_2, alt_rule`); Z3 `s=10,c=2` | `True` | `True` | `True` | `True` / `True` | `True` | **`True`** | Valid on identification contract; Z3 solves `h = 5` in `QF_NRA` | `<= 100 ms` |

@@ -4,6 +4,13 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-06
 
+### Milestone M2: Hybrid (F1) Portfolio, (F2)/(A)/NC++/NonVacuous Kernel, and Suites W1–W5 (`src/fable_harness/kernel/`, `tests/fable_harness/`)
+- Completed Milestone M2 of the Slice 1 symbolic verification harness (`make test-harness` `65 passed, 0 failed` with all per-test SLAs met; `make validate` `0` errors):
+  - `src/fable_harness/kernel/`: 4-stage hybrid `(F1)` verification portfolio (`f1_portfolio.py`: component-exposure gate, folded forward sweep, independent cluster decomposition, BFS `|U| <= 2`, selector-folded finite MBQI & `QF_LRA` Maximal-Grow CEGAR + `qe` projection, minimal failing subset shrinking), exact relational hash-join fast path for small discrete `ExtRel`/`FullRel` models (`finite_eval.py`, including `ExprConst` maps and `try_finite_query_fidelity`), whole-target `(F2)` & `tau` monoid homomorphism with `(F1)` whole-target short-circuiting, query pushforward & pullback factorization `(A)`, `QRange_C(t)`, `NC++` (`CFS-S01`) vs. `strict_baseline`, `NonVacuous`, and orchestrator `check_account` (`f2_a_nc_nv.py`), plus shared-context prefixing, projection caching, and non-BV `push()/pop()` solver reuse (`z3_compiler.py`, `algebra_checks.py`, `roles.py`).
+  - `semantics/spec/03_verification_kernel_and_witness_spec.md`: documented the `W3-01a` `NC (strict / NC++) = True / False` expectation under `CFS-S01` (`NC++` rejects constant auxiliary dummy ports).
+  - `tests/fable_harness/`: full M1+M2 exit gates and witness suites `W1`–`W5` passing (`65 passed`, `0 failed` across `test_schema_compat.py`, `test_ir_and_algebra.py`, `test_w1_deriv10.py`, `test_w2_grouping.py`, `test_w3_nonaccounts.py`, `test_w4_kernel.py`, `test_w5_part7.py`, with `conftest.py` flushing cross-test Z3 finalizers).
+- **Pending:** Milestones M3–M5 (`kinds_equiv.py`, `clingo_support.py`, `clingo_receipts.py`, `mcp/` server/handles/metamorphic, and Suite `W6`).
+
 ### Milestone M1: `CFS-IR` v1.0, Z3 Compiler, Role Engine, and Exit Gates (`src/fable_harness/`, `tests/fable_harness/`)
 - Implemented Milestone M1 of the Slice 1 symbolic verification harness (`pyproject.toml`, `Makefile` `test-harness` target, `.gitignore`; `semantics/claude_fable_semantics.md` and `semantics/research/symbolic_languages_for_fable_harness.md` preserved byte-for-byte unchanged):
   - `src/fable_harness/ir/`: `CFS-IR` v1.0 strict schemas (`base.py`, `errors.py`, `sorts.py`, `expr_dag.py`, `builders.py`, `organization.py`, `question.py`, `transport.py`, `primitives.py`, `criticism.py`, `verdicts.py`), all 12 MCP tool schemas and phase schedule (`mcp_schemas.py`), and JSON Schema Draft `2020-12` / `sha256:` handle adapters (`schema_adapters.py`).

@@ -95,12 +95,14 @@ class CompiledOrg:
         org: OrganizationIR,
         ctx: z3.Context | None = None,
         reparameterizations: list[AlgebraicReparamDecl] | None = None,
+        var_prefix: str = "",
     ) -> None:
         self.org = org
         self.ctx: z3.Context = ctx if ctx is not None else z3.Context()
         self.reparameterizations: list[AlgebraicReparamDecl] = (
             list(reparameterizations) if reparameterizations is not None else []
         )
+        self._var_prefix: str = var_prefix
 
         self.port_order: list[str] = [p.port_id for p in org.ports]
         self.ports: dict[str, PortDecl] = {p.port_id: p for p in org.ports}
@@ -126,6 +128,9 @@ class CompiledOrg:
         self.port_vars: dict[str, list[z3.ExprRef]] = {}
         self._port_field_sorts: dict[str, list[ScalarSortUnion]] = {}
         self._rel_cache: dict[tuple[str, str, str], z3.BoolRef] = {}
+        self._env_rel_cache: dict[
+            tuple[int, str, str, str], tuple[dict[str, list[z3.ExprRef]], z3.BoolRef]
+        ] = {}
 
         for p in org.ports:
             self._init_port(p)
@@ -137,9 +142,32 @@ class CompiledOrg:
         cached = self._enum_cache.get(key)
         if cached is not None:
             return cached
-        sort_name = f"Enum_{len(self._enum_cache)}"
+
+        ctx_cache: dict[tuple[str, ...], tuple[z3.SortRef, dict[str, z3.ExprRef]]] | None = (
+            getattr(self.ctx, "_fable_enum_cache", None)
+        )
+        if ctx_cache is None:
+            ctx_cache = {}
+            setattr(self.ctx, "_fable_enum_cache", ctx_cache)
+        ctx_meta: dict[str, tuple[tuple[str, ...], dict[str, z3.ExprRef]]] | None = getattr(
+            self.ctx, "_fable_enum_meta", None
+        )
+        if ctx_meta is None:
+            ctx_meta = {}
+            setattr(self.ctx, "_fable_enum_meta", ctx_meta)
+
+        cached_ctx = ctx_cache.get(key)
+        if cached_ctx is not None:
+            z3_es, ctor_map = cached_ctx
+            self._enum_cache[key] = (z3_es, ctor_map)
+            self._enum_sort_meta[z3_es.name()] = (key, ctor_map)
+            return z3_es, ctor_map
+
+        sort_name = f"Enum_{len(ctx_cache)}"
         z3_es, consts = z3.EnumSort(sort_name, list(key), ctx=self.ctx)
         ctor_map = dict(zip(key, consts))
+        ctx_cache[key] = (z3_es, ctor_map)
+        ctx_meta[z3_es.name()] = (key, ctor_map)
         self._enum_cache[key] = (z3_es, ctor_map)
         self._enum_sort_meta[z3_es.name()] = (key, ctor_map)
         return z3_es, ctor_map
@@ -160,26 +188,27 @@ class CompiledOrg:
             self._port_field_sorts[p.port_id] = [s]
 
     def _make_scalar_var(self, z3_name: str, s: ScalarSortUnion) -> z3.ExprRef:
+        sym_name = f"{self._var_prefix}{z3_name}"
         if isinstance(s, BoolSort):
             self.z3_sorts[z3_name] = ("bool", s, None)
-            return z3.Bool(z3_name, ctx=self.ctx)
+            return z3.Bool(sym_name, ctx=self.ctx)
         if isinstance(s, EnumSort):
             z3_es, ctor_map = self._get_or_create_enum_sort(s)
             self.z3_sorts[z3_name] = ("enum", s, z3_es)
             self.enum_constructors[z3_name] = ctor_map
-            return z3.Const(z3_name, z3_es)
+            return z3.Const(sym_name, z3_es)
         if isinstance(s, IntRangeSort):
             self.z3_sorts[z3_name] = ("int_range", s, None)
-            return z3.Int(z3_name, ctx=self.ctx)
+            return z3.Int(sym_name, ctx=self.ctx)
         if isinstance(s, FiniteSetSort):
             self.z3_sorts[z3_name] = ("finite_set", s, None)
-            return z3.BitVec(z3_name, s.universe_size, ctx=self.ctx)
+            return z3.BitVec(sym_name, s.universe_size, ctx=self.ctx)
         if isinstance(s, IntSort):
             self.z3_sorts[z3_name] = ("int", s, None)
-            return z3.Int(z3_name, ctx=self.ctx)
+            return z3.Int(sym_name, ctx=self.ctx)
         if isinstance(s, RealSort):
             self.z3_sorts[z3_name] = ("real", s, None)
-            return z3.Real(z3_name, ctx=self.ctx)
+            return z3.Real(sym_name, ctx=self.ctx)
         raise FragmentViolationError(f"Unsupported scalar port sort {s!r}.")
 
     def _fresh_scalar_var(self, z3_name: str, s: ScalarSortUnion) -> z3.ExprRef:
@@ -267,6 +296,9 @@ class CompiledOrg:
     ) -> tuple[dict[str, list[z3.ExprRef]], list[z3.ExprRef], z3.BoolRef]:
         """Allocate fresh isolated Z3 variables in self.ctx and return (env, vars_list, dom)."""
         target_pids = self.port_order if port_ids is None else list(port_ids)
+        seq = getattr(self.ctx, "_fable_env_seq", 0) + 1
+        setattr(self.ctx, "_fable_env_seq", seq)
+        eff_prefix = f"{prefix}_{seq}"
         env: dict[str, list[z3.ExprRef]] = {}
         vars_list: list[z3.ExprRef] = []
         dom_clauses: list[z3.BoolRef] = []
@@ -278,12 +310,12 @@ class CompiledOrg:
             if isinstance(p.sort, TupleSort):
                 vs: list[z3.ExprRef] = []
                 for idx, fs in enumerate(p.sort.field_sorts):
-                    v = self._fresh_scalar_var(f"{prefix}__{pid}__f{idx}", fs.sort)
+                    v = self._fresh_scalar_var(f"{eff_prefix}__{pid}__f{idx}", fs.sort)
                     vs.append(v)
                     vars_list.append(v)
                 env[pid] = vs
             else:
-                v = self._fresh_scalar_var(f"{prefix}__{pid}", p.sort)
+                v = self._fresh_scalar_var(f"{eff_prefix}__{pid}", p.sort)
                 env[pid] = [v]
                 vars_list.append(v)
             dom_clauses.append(self.domain_constraint_for_port(pid, var_override=env[pid]))
@@ -514,7 +546,13 @@ class CompiledOrg:
                 raise FragmentViolationError(
                     f"Enum literal {sym!r} is not in declared enum symbols {list(syms)}."
                 )
-            _, ctor_map = self._enum_sort_meta[sort_name]
+            ctx_meta = getattr(self.ctx, "_fable_enum_meta", {})
+            meta_entry = self._enum_sort_meta.get(sort_name) or ctx_meta.get(sort_name)
+            if meta_entry is None:
+                raise FragmentViolationError(
+                    f"Unknown enum sort metadata for {sort_name!r}.",
+                )
+            _, ctor_map = meta_entry
             return _CompiledVal(expr=ctor_map[sym], sort_tag=target_tag, deg=0, const_int=None)
 
         if lit_kind == "bitset_lit":
@@ -643,6 +681,7 @@ class CompiledOrg:
         fragment: SMTFragment | None = None,
         finite_only: bool = False,
         require_bool: bool = False,
+        expected_sort_tag: tuple[Any, ...] | None = None,
     ) -> Any:
         """Compile a flat SSA ExprDAG into a Z3 AST via closed structural dispatch (zero eval)."""
         active_env = env if env is not None else self.port_vars
@@ -998,10 +1037,20 @@ class CompiledOrg:
                         f"ExprIte condition must be Bool, got {c.sort_tag[0]!r}.",
                         node_idx=node_idx,
                     )
-                t_val, e_val = self._resolve_pair(
-                    local_vals[node.then_idx],
-                    local_vals[node.else_idx],
-                )
+                t_raw = local_vals[node.then_idx]
+                e_raw = local_vals[node.else_idx]
+                lit_map = {"enum_lit": "enum", "bitset_lit": "finite_set", "tuple_lit": "tuple"}
+                if (
+                    expected_sort_tag is not None
+                    and t_raw.sort_tag[0] in lit_map
+                    and e_raw.sort_tag[0] in lit_map
+                    and lit_map[t_raw.sort_tag[0]] == expected_sort_tag[0]
+                    and lit_map[e_raw.sort_tag[0]] == expected_sort_tag[0]
+                ):
+                    t_val = self._resolve_literal_against_tag(t_raw, expected_sort_tag)
+                    e_val = self._resolve_literal_against_tag(e_raw, expected_sort_tag)
+                else:
+                    t_val, e_val = self._resolve_pair(t_raw, e_raw)
                 if t_val.sort_tag != e_val.sort_tag:
                     raise FragmentViolationError(
                         f"ExprIte branch sort mismatch: {t_val.sort_tag} vs {e_val.sort_tag}.",
@@ -1097,8 +1146,20 @@ class CompiledOrg:
 
         root = vals[dag.root_idx]
         if root.sort_tag[0] in ("enum_lit", "bitset_lit", "tuple_lit"):
+            if expected_sort_tag is not None:
+                root = self._resolve_literal_against_tag(root, expected_sort_tag)
+            else:
+                raise FragmentViolationError(
+                    f"ExprDAG root cannot be an untyped literal ({root.sort_tag[0]}).",
+                    node_idx=dag.root_idx,
+                )
+        if (
+            expected_sort_tag is not None
+            and root.sort_tag != expected_sort_tag
+            and (root.sort_tag, expected_sort_tag) != (("int",), ("real",))
+        ):
             raise FragmentViolationError(
-                f"ExprDAG root cannot be an untyped literal ({root.sort_tag[0]}).",
+                f"ExprDAG root sort {root.sort_tag} does not match expected sort {expected_sort_tag}.",
                 node_idx=dag.root_idx,
             )
         if require_bool and root.sort_tag != ("bool",):
@@ -1184,14 +1245,14 @@ class CompiledOrg:
         env: dict[str, list[z3.ExprRef]] | None = None,
     ) -> z3.BoolRef:
         """Compile the effective relation L_j(a, b) into a Z3 BoolRef."""
+        if comp_id not in self.comps:
+            raise CFSIRError(f"Unknown comp_id {comp_id!r}.", comp_id=comp_id)
+        if edit_id not in self.edits:
+            raise CFSIRError(f"Unknown edit_id {edit_id!r}.", edit_id=edit_id)
+        if boundary_id not in self.org.boundaries:
+            raise CFSIRError(f"Unknown boundary_id {boundary_id!r}.", boundary_id=boundary_id)
+        eff_edit = edit_id if comp_id in self.edits[edit_id].repl else self.org.identity_edit
         if env is None:
-            if comp_id not in self.comps:
-                raise CFSIRError(f"Unknown comp_id {comp_id!r}.", comp_id=comp_id)
-            if edit_id not in self.edits:
-                raise CFSIRError(f"Unknown edit_id {edit_id!r}.", edit_id=edit_id)
-            if boundary_id not in self.org.boundaries:
-                raise CFSIRError(f"Unknown boundary_id {boundary_id!r}.", boundary_id=boundary_id)
-            eff_edit = edit_id if comp_id in self.edits[edit_id].repl else self.org.identity_edit
             cache_key = (comp_id, eff_edit, boundary_id)
             cached = self._rel_cache.get(cache_key)
             if cached is not None:
@@ -1200,8 +1261,16 @@ class CompiledOrg:
             compiled = self.compile_relation_spec(comp_id, spec, env=None)
             self._rel_cache[cache_key] = compiled
             return compiled
+        ekey = (id(env), comp_id, eff_edit, boundary_id)
+        ecached = self._env_rel_cache.get(ekey)
+        if ecached is not None and ecached[0] is env:
+            return ecached[1]
         spec = self.get_effective_rel_spec(comp_id, edit_id, boundary_id)
-        return self.compile_relation_spec(comp_id, spec, env=env)
+        compiled = self.compile_relation_spec(comp_id, spec, env=env)
+        if len(self._env_rel_cache) >= 4096:
+            self._env_rel_cache.clear()
+        self._env_rel_cache[ekey] = (env, compiled)
+        return compiled
 
     def sol_formula(
         self,

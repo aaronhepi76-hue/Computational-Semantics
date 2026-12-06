@@ -19,6 +19,7 @@ so that every claim stays traceable, checkable and open to revision.
 | Scope, questions, exclusions, evidence standards | [`docs/00_research_charter.md`](docs/00_research_charter.md) |
 | How the work was done and checked | [`docs/01_protocol.md`](docs/01_protocol.md), [`docs/decisions/`](docs/decisions/) |
 | Terms (variable binding, Merge, role–filler independence…) | [`docs/02_glossary.md`](docs/) |
+| The downstream semantics project (Claude Fable Semantics, harness research, audits); not part of the review | [`semantics/`](semantics/README.md) ([ADR-0004](docs/decisions/ADR-0004-semantics-area.md)) |
 
 ## Research questions
 
@@ -54,6 +55,10 @@ so that every claim stays traceable, checkable and open to revision.
 ├── review/                       layer 3: literature-review chapters
 ├── reports/                      layer 4: integrated theoretical synthesis
 ├── agenda/                       layer 4: research agenda and open questions
+├── semantics/                    downstream semantics project, firewalled from the review (ADR-0004)
+│   ├── claude_fable_semantics.md the Claude Fable Semantics (imported, body unchanged)
+│   ├── research/                 harness research (imported Google Doc + export cleanup script)
+│   └── audit/                    audits of the research: summary, fidelity, citations, repo crosswalk
 ├── scripts/                      validate_repo.py (offline), verify_bib.py (Crossref)
 ├── Makefile                      make validate | verify-bib | html | pdf
 └── .github/workflows/validate.yml  CI: runs the offline checks on every push

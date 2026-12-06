@@ -30,6 +30,9 @@ agent session.
 - **Layers.** Notes (`research_notes/`) → verification (`bibliography/`) → chapters
   (`review/`) → report and agenda (`reports/`, `agenda/`). Write only in the layer your
   task names; do not edit another agent's notes file unless your task is to verify it.
+- **Semantics firewall.** `semantics/` (the downstream semantics project) sits outside
+  the layers. Never cite, link or list it as a source from `review/`, `reports/` or
+  `agenda/`, and never let it steer the review (ADR-0004).
 - **Provenance.** Front matter on every file you write (see protocol). Say
   "LLM-assisted"; do not record model names or versions.
 - **Downstream bias.** The material will be used in a semantics project. Do not let that
@@ -47,7 +50,8 @@ agent session.
 ## Checks
 
 - `make validate` runs `scripts/validate_repo.py` (offline): front matter, citation keys,
-  verification status, Marr tags, and a framing-term report for human review.
+  verification status, Marr tags, the `semantics/` front matter and firewall, and a
+  framing-term report for human review.
 - `make verify-bib` runs `scripts/verify_bib.py` (network): re-checks DOIs and titles in
   `bibliography/references.bib` against Crossref.
 - `make pdf` builds the report and chapters with pandoc and citeproc.

@@ -12,6 +12,9 @@ Checks
      review/ and reports/, so a human can confirm each is a refutation context.
   5. Verification records: every JSON file in bibliography/verification/ parses and
      each record has the protocol's required fields.
+  6. Semantics area (ADR-0004): every Markdown file in semantics/ except README.md has
+     front matter with title and imported or created; no file in review/, reports/ or
+     agenda/ refers to semantics/ (the firewall).
 
 Exit status is 1 if any error-level check fails, 0 otherwise. Warnings never fail.
 Usage: python3 scripts/validate_repo.py [--strict-notes]
@@ -29,6 +32,8 @@ NOTES_DIR = ROOT / "research_notes" / TITLE
 REVIEW_DIR = ROOT / "review"
 REPORTS_DIR = ROOT / "reports"
 AGENDA_DIR = ROOT / "agenda"
+SEMANTICS_DIR = ROOT / "semantics"
+FIREWALL_RE = re.compile(r"(?<![\w-])semantics/|claude_fable_semantics|symbolic_languages_for_fable_harness")
 
 
 def EVIDENCE_FILES() -> list[Path]:
@@ -175,6 +180,28 @@ def check_verification() -> None:
                 errors.append(f"{rel}[{i}]: missing {sorted(missing)}")
 
 
+def check_semantics() -> None:
+    """ADR-0004: front matter in semantics/, and no review-layer file refers to it."""
+    if SEMANTICS_DIR.exists():
+        for p in sorted(SEMANTICS_DIR.rglob("*.md")):
+            rel = p.relative_to(ROOT)
+            if p.name.lower() == "readme.md":
+                continue
+            fm = front_matter(p)
+            if fm is None:
+                errors.append(f"{rel}: no front matter")
+                continue
+            if "title" not in fm:
+                errors.append(f"{rel}: front matter missing ['title']")
+            if not ({"imported", "created"} & fm.keys()):
+                errors.append(f"{rel}: front matter needs 'imported' or 'created'")
+    for d in (REVIEW_DIR, REPORTS_DIR, AGENDA_DIR):
+        for p in sorted(d.rglob("*.md")) if d.exists() else []:
+            for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                if FIREWALL_RE.search(line):
+                    errors.append(f"{p.relative_to(ROOT)}:{n}: refers to semantics/ (firewall, ADR-0004)")
+
+
 def main() -> int:
     strict = "--strict-notes" in sys.argv
     bib = parse_bib(BIB)
@@ -183,6 +210,7 @@ def main() -> int:
     check_notes(strict)
     check_verification()
     check_synthesis(bib)
+    check_semantics()
     for w in warnings:
         print(f"WARNING  {w}")
     for e in errors:

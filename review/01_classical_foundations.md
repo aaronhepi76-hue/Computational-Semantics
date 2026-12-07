@@ -290,16 +290,15 @@ causally used.
 role–filler binding, which conjunctive codes such as tensor products violate
 [@hummel2011getting]. Martin and Doumas report a simulation and two behavioural
 experiments in which tensor products violate variable–value independence while human
-judgements do not [@martin2020tensors] [Marr:A/I]; the linking inference is that a
-binding scheme proposed for neural implementation is excluded at the algorithmic level
-when its predicted judgements diverge from human ones. On the positive side, two
-neighbouring subregions of left mid-superior temporal cortex carried information about
-the agent and the patient of described events, with codes that generalised across
-sentences; the regions "may function like topographically defined data registers"
-[@frankland2015architecture] [Marr:A/I]. The linking hypothesis is that role-specific
-spatial codes realise role variables. This single fMRI study did not report a test of
-whether the *same* filler carries a common code across the two roles, which role–filler
-independence requires, and a preprint reanalysis of its data concluded that the role
+judgements do not [@martin2020tensors] [Marr:A/I]: a binding scheme proposed for neural
+implementation is excluded at the algorithmic level when its predictions diverge from
+human judgements. On the positive side, neighbouring subregions of left mid-superior
+temporal cortex carried information about the agent and the patient of described events,
+with codes that generalised across sentences, and "may function like topographically
+defined data registers" [@frankland2015architecture] [Marr:A/I]; the linking hypothesis is
+that role-specific spatial codes realise role variables. This single fMRI study did not
+report a test of whether the *same* filler carries a common code across roles, as
+role–filler independence requires, and a preprint reanalysis concluded that the role
 encodings are "non-orthogonal, and therefore spatially overlapping"
 [@lalisse2021distributed], which sits uneasily with separate registers.
 
@@ -379,25 +378,25 @@ researchers and met partial replies, whereas the challenges from inside the rule
 target the associative half and the neural mapping (gap note 18 corrects an earlier note
 on this point).
 
-**The developmental and genetic arguments.** The 1990s case for a grammar module ran from
-a selective behavioural dissociation [Marr:A] to a genetically specified module
-[Marr:I]. It fails at the first step, because the dissociations proved not to be
-selective. The KE family's inherited disorder includes a striking articulatory impairment
-and broad intellectual, linguistic and orofacial deficits, and "provides no support for
-the existence of 'grammar genes'" [@varghakhadem1995praxic] [Marr:A]. In Williams
-syndrome the reported regular–irregular split failed to replicate once verbal mental age
-was controlled [@thomas2001past], and syntax and morphology are no better than nonverbal
-ability predicts [@brock2007language] [Marr:A]; what survives is knowledge of scope,
-c-command and De Morgan's laws [@musolino2010uncovering] [Marr:C/A]. The rule camp's
-residual developmental case is narrower: van der Lely argues that specific language
-impairment is heterogeneous and that at least one subgroup has an impairment specific to
-grammar [@vanderlely2005domain] [Marr:A], but no independent large replication of the
-subgroup criteria was located, and the case is not a clean double dissociation.
-Pinker and Jackendoff cited selection on *FOXP2* against the recursion-only view of the
-language faculty [@pinker2005faculty; @enard2002molecular], but Neanderthals carry both
-derived changes [@krause2007derived] and a reanalysis of global genomes found no evidence
-of recent selection [@atkinson2018evidence] [Marr:I]. The genetic argument no longer
-discriminates between piecemeal adaptation and the recursion-only view (Chapter 02).
+**The developmental and genetic arguments.** The 1990s case for a grammar module ran
+from a selective behavioural dissociation [Marr:A] to a genetically specified module
+[Marr:I], and it fails at the first step. The KE family's inherited disorder includes a
+striking articulatory impairment and broad intellectual, linguistic and orofacial
+deficits, and "provides no support for the existence of 'grammar genes'"
+[@varghakhadem1995praxic] [Marr:A]. In Williams syndrome the reported regular–irregular
+split failed to replicate once verbal mental age was controlled [@thomas2001past], and
+syntax and morphology are no better than nonverbal ability predicts [@brock2007language]
+[Marr:A]; what survives is knowledge of scope, c-command and De Morgan's laws
+[@musolino2010uncovering] [Marr:C/A]. The residual case is van der Lely's claim that
+specific language impairment is heterogeneous, with at least one subgroup impaired
+specifically in grammar [@vanderlely2005domain] [Marr:A]; no independent large
+replication of the subgroup criteria was located, and it is not a clean double
+dissociation. Pinker and Jackendoff cited selection on *FOXP2* against the recursion-only
+view of the language faculty [@pinker2005faculty; @enard2002molecular], but Neanderthals
+carry both derived changes [@krause2007derived] and a reanalysis of global genomes found
+no evidence of recent selection [@atkinson2018evidence] [Marr:I]. The genetic argument no
+longer discriminates between piecemeal adaptation and the recursion-only view
+(Chapter 02).
 
 **Open problem.** In aphasic patients selected without regard to their inflectional
 profile, does a regular deficit survive phonological matching, and in what proportion? A
@@ -609,25 +608,22 @@ a geometric regularity effect appeared in every human group regardless of age, e
 and culture but not in baboons; ventral-visual-pathway network models predicted baboon
 performance and a symbolic model was needed for humans [@sablemeyer2021sensitivity]
 [Marr:A]. Gap note 17 qualifies its reading as a signature of human singularity. On
-slow-paced trials of a delayed
-match-to-sample task, baboons showed "a small contribution of the LoT representations ...
-though weaker than in humans" [@sablemeyer2026comparing] [Marr:A]. In a match-to-sample
-task, four rhesus macaques and four olive baboons showed reliable symbolic feature
-weights; with rotated shapes these roughly tripled and exceeded those of preschoolers
-tested with unrotated shapes, and they correlated with a rotation-invariant visual model.
-The authors conclude for graded continuity, suggesting that apparent symbolic representation "may largely emerge" from
-rotation-invariant encoding [@li2026continuity] [Marr:A]. Large vision networks predict
-human performance on two shape tasks better than the symbolic model, though they fall
-short on geometric drawings [@pajot2026neural] [Marr:A]; in imaging, late dorsal parietal
-and prefrontal signals were captured by discrete geometric features or by bigger vision
-networks [@sablemeyer2026geometric] [Marr:A/I], the linking inference being that a model
-whose features capture a region's signals describes the code that region carries. If large
-networks can fit human data, a network fit cannot by itself mark a non-symbolic code in
-baboons, which weakens the diagnostic the original contrast relied on. A reported
-regularity effect in two crows [@schmidbauer2025crows] is contested by a preprint
-re-analysis, by the group whose uniqueness claim the crow study challenged, which favours
-a perceptual model [@sablemeyer2025response]; no reply from the crow authors was
-located.
+slow-paced trials of a delayed match-to-sample task, baboons showed "a small contribution
+of the LoT representations ... though weaker than in humans" [@sablemeyer2026comparing]
+[Marr:A]. Four rhesus macaques and four olive baboons showed reliable symbolic feature
+weights, which roughly tripled with rotated shapes, exceeded those of preschoolers tested
+with unrotated shapes, and correlated with a rotation-invariant visual model; the authors
+conclude for graded continuity, suggesting that apparent symbolic representation "may
+largely emerge" from rotation-invariant encoding [@li2026continuity] [Marr:A]. Large
+vision networks predict human performance on two shape tasks better than the symbolic
+model, though not on geometric drawings [@pajot2026neural] [Marr:A], and late dorsal
+parietal and prefrontal signals were captured by discrete geometric features or by bigger
+vision networks [@sablemeyer2026geometric] [Marr:A/I], on the linking inference that a
+model whose features capture a region's signals describes its code. If large networks can
+fit human data, a network fit cannot by itself mark a non-symbolic code in baboons. A
+reported regularity effect in two crows [@schmidbauer2025crows] is contested by a
+preprint re-analysis from the group whose uniqueness claim it challenged, which favours a
+perceptual model [@sablemeyer2025response]; no reply from the crow authors was located.
 
 Diagnostics that do not rest on model comparison therefore carry more weight, and two
 such results still favour a structural reading of the human effect. Congenitally blind
@@ -848,26 +844,26 @@ a massively modular system and a network alike. The frame problem is not a speci
 embarrassment for the LoT, and the workspace proposal would still need a tractability
 proof for the function it computes.
 
-*Empirical bearings on architecture.* The brain shows both highly selective regions and a
+*Empirical bearings on architecture.* Highly selective regions coexist with a
 frontoparietal "multiple-demand" network whose voxels respond across arithmetic, working
 memory and inhibition [@fedorenko2013broad; @duncan2010multiple] [Marr:I]; in 80 patients
 with focal lesions, damage weighted by multiple-demand maps, but not language maps,
 predicted loss of fluid intelligence [@woolgar2018fluid] [Marr:I]. Reading these findings
-as architecture [Marr:A] assumes that a region's selectivity reflects the function it
-computes; by pitfall 3 that needs behavioural decomposition, which the lesion result
-partly supplies. The global neuronal workspace, the best-developed candidate for a
-domain-general broadcast medium [@dehaene2001towards; @mashour2020conscious], is under
-challenge: a preregistered adversarial collaboration confirmed some of its predictions
-but found a general absence of ignition at stimulus offset and limited prefrontal
-representation of some conscious content [@cogitate2025adversarial]; its proponents
-reply that other analyses validate key predictions and that the design could not test
-the theory's central claim [@naccache2025gnw] [Marr:I]. The social-contract content effect in the Wason selection
-task, the main experimental support for massive modularity, recurs across studies and
-cultures [@cosmides1989logic; @sugiyama2002cross]; the inference to a cheater-detection
-module is contested [@sperber1995relevance; @carlisle2005questioning] and defended
-[@fiddick2000interpretation; @stone2002selective] [Marr:A], the lesion evidence resting
-on a single patient. The architecture is mixed: specialised and general systems coexist,
-with the origin and number of specialisations open (Chapter 13).
+as architecture [Marr:A] assumes that selectivity reflects the function computed, which by
+pitfall 3 needs the behavioural decomposition that the lesion result partly supplies. The
+global neuronal workspace, the best-developed candidate for a domain-general broadcast
+medium [@dehaene2001towards; @mashour2020conscious], is under challenge: a preregistered
+adversarial collaboration confirmed some of its predictions but found a general absence
+of ignition at stimulus offset and limited prefrontal representation of some conscious
+content [@cogitate2025adversarial], and its proponents reply that other analyses validate
+key predictions and that the design could not test the central claim
+[@naccache2025gnw] [Marr:I]. The social-contract effect in the Wason selection task, the
+main experimental support for massive modularity, recurs across studies and cultures
+[@cosmides1989logic; @sugiyama2002cross]; the inference to a cheater-detection module is
+contested [@sperber1995relevance; @carlisle2005questioning] and defended
+[@fiddick2000interpretation; @stone2002selective] [Marr:A], with lesion evidence from a
+single patient. Specialised and general systems coexist; their origin and number are open
+(Chapter 13).
 
 **Open problem.** The remaining half of Fodor's problem is empirical: how many active
 incoherence constraints does a naturalistic belief revision involve? If few, fixed-parameter
@@ -908,26 +904,24 @@ not engaged during formal logical reasoning [@kean2026evidence] [Marr:I]. The
 verbal-shadowing result for language as glue [@hermervazquez1999sources] appeared with
 incidental learning but not explicit instructions, and not in a larger room
 [@ratliff2008language; @hupbach2007spatial]; people with severe aphasia integrated
-geometric and landmark cues normally [@bek2010language] [Marr:A]. Verbal interference with
-adult false-belief reasoning was matched by a non-verbal load of equal working-memory
-demand [@dungan2012matched], and in a non-verbal cartoon paradigm verbal shadowing had no
-specific effect on belief attribution [@forgeotdarc2011belief] [Marr:A]. Gap note 15
-corrects an earlier note that called this evidence "robust" and said it had moved "most
-of the camp" toward the LoT-first view; no survey supports a claim about the camp. The
-evidence is replicated across methods and laboratories for
-arithmetic, deduction and belief attribution, but most lesion series are small, all
-concern adults who had language before injury, and there is lesion counter-evidence for
-relational reasoning and single-dimension categorisation
+geometric and landmark cues normally [@bek2010language]; and verbal interference with
+adult false-belief reasoning was matched by an equally demanding non-verbal load
+[@dungan2012matched] and had no specific effect in a non-verbal cartoon paradigm
+[@forgeotdarc2011belief] [Marr:A]. This evidence is replicated across methods and
+laboratories for arithmetic, deduction and belief attribution (gap note 15 withdraws an
+earlier note's claims that it is "robust" and has moved "most of the camp"), but most
+lesion series are small, all concern adults who had language before injury, and there is
+lesion counter-evidence for relational reasoning and single-dimension categorisation
 [@baldo2010relational; @lupyan2013linking]. The LoT-first reply is that fluid-intelligence
 loss tracks multiple-demand rather than language damage [@woolgar2018fluid], that the
 relational-reasoning deficits fit a role for inner speech in maintaining task goals
 rather than thought formatted in natural language [@jackendoff1996language], and that the
-categorisation effect concerns selecting a dimension, which a label can cue. The lesion
-overlap between left temporal language cortex and relational reasoning remains
-unexplained. The inference from network non-overlap [Marr:I] to format [Marr:A] is valid
-only for the conclusion that thought does not use the language network's computations,
-not that it lacks language-like constituent structure. The Chomskyan reply adds that
-dissociation studies test performance, not competence [@watumull2024language].
+categorisation effect concerns selecting a dimension, which a label can cue; the lesion
+overlap between left temporal cortex and relational reasoning remains unexplained. The
+inference from network non-overlap [Marr:I] to format [Marr:A] is valid only for the
+conclusion that thought does not use the language network's computations, not that it
+lacks language-like constituent structure. The Chomskyan reply adds that dissociation
+studies test performance, not competence [@watumull2024language].
 
 **Open problem.** Does the association between left temporal lesions and
 relational-reasoning deficits survive when task goals are cued non-verbally throughout?

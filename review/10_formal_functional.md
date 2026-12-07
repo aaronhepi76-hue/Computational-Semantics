@@ -275,22 +275,23 @@ character gave large zero-shot gains and was robust on out-of-distribution story
 [@sclar2023minding] [Marr:A].
 
 *The construct problem.* Mahowald et al. operationalise formal competence as what the human
-language network computes, but they define it to include "statistical regularities". That
-differs from competence in Chomsky's sense, a mind-internal generative procedure
+language network computes, but define it to include "statistical regularities", whereas
+competence in Chomsky's sense is a mind-internal generative procedure
 [@chomsky1965aspects; @chomsky1986knowledge]. Showing that an LLM approximates the string
-distribution of English therefore does not show that it has formal competence in the
-I-language sense [Marr:C]. The two halves of the argument are logically independent: the
-symbolic camp can accept the warning against inferring "bad at language" from "bad at
-thought" while rejecting the inference from good performance on strings to possession of a
-grammar [@murphy2026machine; @katzir2023large].
+distribution of English therefore does not show formal competence in the I-language sense
+[Marr:C]. Because the human network builds hierarchical constituents, the relevant evidence
+is whether models do so too, which Sections 7 and 8 assess. The two halves of Mahowald et
+al.'s conclusion are logically independent: the symbolic camp can accept the warning against
+inferring "bad at language" from "bad at thought" while rejecting the inference from good
+performance on strings to possession of a grammar [@murphy2026machine; @katzir2023large].
 
-*Brain scores.* A related argument infers shared computation from the fact that transformer
-activations predict language-network responses, reportedly capturing "nearly 100%" of
-explainable variance [@schrimpf2021neural] (target). A re-analysis of the same three
-datasets found that under shuffled train–test splits a feature encoding only temporal
-autocorrelation outperformed GPT2-XL. With contiguous splits, the trained model's score on
-the main fMRI dataset was largely explained by sentence length, sentence position and static
-word embeddings, with a small additional share explained by sense-specific embeddings and
+*Brain scores.* A related argument infers shared computation from the finding that
+transformer activations predict language-network responses, reportedly capturing "nearly
+100%" of explainable variance [@schrimpf2021neural] (target). Re-analysing the same three
+datasets, Feghhi et al. found that under shuffled train–test splits a feature encoding only
+temporal autocorrelation outperformed GPT2-XL. With contiguous splits, the trained model's
+score on the main fMRI dataset was largely explained by sentence length, sentence position
+and static word embeddings, with a small additional share from sense-specific embeddings and
 contextual representations of sentence structure; word position explained most of it on the
 intracranial dataset, and the third dataset was predicted at chance [@feghhi2024large]
 (preprint) [Marr:I]. Neural predictivity is not evidence of shared computation unless such
@@ -302,9 +303,12 @@ structure discussed next.
 **Thesis.** The boundary of possible languages is a computational-level claim about the
 class of grammars a human can attain: rules stated over hierarchical structure, never over
 linear counts [Marr:C]. The human evidence for it is of two kinds at two levels:
-behavioural learnability, which bears on the learner's hypothesis space [Marr:A], and
-selective neural recruitment, which is an implementational correlate [Marr:I]. Both support
-the boundary; both rest on few studies.
+behavioural learnability, which bears on the learner's hypothesis space [Marr:A; linking
+inference: which rules a learner acquires from given input, and how readily, is evidence
+about how its learning procedure ranks hypotheses], and selective neural recruitment, which
+is an implementational correlate [Marr:I]. Both support the boundary; both rest on few
+studies. The same link licenses the algorithmic tags on language-model learnability results
+in Section 5.
 
 *Behavioural evidence.* Smith, Tsimpli and Ouhalla taught the invented language Epun to
 Christopher, a polyglot savant with impaired general ("central") cognition, and to four
@@ -316,9 +320,9 @@ admitted to being baffled" by the word-counting rule. The structure-dependent bu
 rules "were within the abilities of the control group but proved beyond Christopher in the
 initial stages", which the authors attribute to central problem solving that Christopher
 lacks [@smith1993learning] [Marr:C/A]. (A common retelling, that the controls solved the
-word-counting rule as a puzzle, is not supported by the text; note 10's verifier corrected
-it. The quotations come from note 02's reading of the full text; the verifier could not
-re-check them against the paywalled article.) Adults exposed to noun-phrase patterns
+word-counting rule as a puzzle, is not supported by the text. The quotations rest on note
+02's reading of the full text, which the verifier could not re-check against the paywalled
+article.) Adults exposed to noun-phrase patterns
 consistent with both an order-preserving and a
 structure-preserving grammar "overwhelmingly favor[ed] structural similarity over
 preservation of superficial order" [@culbertson2014language], and children aged 3 to 5
@@ -358,10 +362,8 @@ the pattern of their auxiliary-doubling errors tracks surface co-occurrences in 
 the authors conclude that current data do not support structure dependence as an innate
 constraint [@ambridge2008structure] [Marr:A]. Note 02 observes that these errors are not
 systematic and that Ambridge et al.'s argument concerns the source of the constraint rather
-than its existence. On the source, the symbolic reply is that the decisive evidence is
-present in the input but far too rare to suffice [@legate2002empirical], and that sequence
-models trained on child-sized input generalise linearly [@yedetore2023poor] (Chapter 02).
-The most consequential complication is internal: Tettamanti et al. (2009) find the BA44
+than its existence; the symbolic reply on the source, the argument from the poverty of the
+stimulus, is taken up in Section 6. The most consequential complication is internal: Tettamanti et al. (2009) find the BA44
 signature for non-linguistic sequences,
 which weakens the claim that the boundary is specific to language. Moro is a co-author of
 that study, whose authors read it as a single "grammar without words" serving several
@@ -380,8 +382,9 @@ and whether it is confined to the language network or shared with MD regions.
 
 **Thesis.** The argument that LLMs lack a counterpart to the human boundary was stated in a
 strong form, equal facility for possible and impossible languages, which is false as
-stated. A narrower form survives: no tested language model shows the human asymmetry
-between matched constituency-based and count-based dependencies [Marr:A].
+stated. The narrower form the theory needs, a human-like asymmetry between matched
+constituency-based and count-based dependencies, has been neither shown nor tested in any
+language model, so the studies offered against the argument do not refute it [Marr:A].
 
 Moro, Greco and Cappa argue that "the existence of impossible languages for humans does not
 have any equivalent for LLM", "making them unsuitable models of the human language faculty"
@@ -405,15 +408,17 @@ about 100 million words: random and deterministic shuffles, local and even–odd
 partial and full reversals, and count-based "hop" rules that place an agreement marker four
 tokens or four words after the verb. Their core finding is that "GPT-2 struggles to learn
 impossible languages when compared to English as a control, challenging the core claim".
-Perplexity separated the shuffles most clearly. For the hop languages perplexity
-differences were small, but targeted surprisal tests and interchange interventions showed
-the natural (NoHop) rule learned earlier and more robustly than the count-based rules
+Perplexity, a measure of how poorly a model predicts held-out text, separated the shuffles
+most clearly. For the hop languages perplexity differences were small, but targeted
+surprisal tests (surprisal is a word's negative log probability in context) and interchange
+interventions showed the natural (NoHop) rule learned earlier and more robustly than the
+count-based rules
 [@kallini2024mission] [Marr:A]. This is the strongest challenge to the impossible-languages
 argument; Table 3 lists the results and critiques that followed.
 
-*Does the comparison test structure dependence?* Hunter argues that the decisive WordHop
-versus NoHop comparison confounds count-based versus constituency-based rules with
-non-adjacent versus adjacent dependency. The linguistically relevant asymmetry is between
+*Does the comparison test structure dependence?* Hunter argues that the decisive comparison,
+WordHop (marker four words after the verb) versus NoHop (marker adjacent to it), confounds
+count-based versus constituency-based rules with non-adjacent versus adjacent dependency. The linguistically relevant asymmetry is between
 count-based and constituency-based *non-adjacent* dependencies, as in auxiliary inversion
 or hierarchical agreement; Kallini et al.'s comparison "leave[s] the issue untouched".
 Hunter proposes matched alternatives: a marker placed at a constituency-defined offset
@@ -427,7 +432,8 @@ learned *more* easily; "GPT-2 provides no systematic separation between the poss
 impossible" [@ziv2026biasless] [Marr:A]. A twelve-language study gives partial support to
 Kallini et al.: GPT-2 small "can largely distinguish attested languages from their impossible
 counterparts" but not perfectly, and perplexity failed to separate attested from unattested
-noun-phrase orders; the biases found are "weaker than those found in human learners"
+noun-phrase orders (Greenberg's Universal 20), although a generalisation test did; the
+biases found are "weaker than those found in human learners"
 [@yang2025anything] [Marr:A]. "Subtly implausible" word orders were learned more slowly but
 eventually similarly on some metrics; the authors conclude that language models show
 typologically aligned learning preferences and that some typological patterns may arise
@@ -453,10 +459,10 @@ dependence as such.
 forward text [@luo2024beyond] (preprint). Pretrained models fine-tuned on Kallini-style
 languages narrowed the perplexity gap to about 1–3% for reverse and hop languages at 14
 billion parameters, while shuffle gaps persisted at about 10–40% [@jia2026scaling] (preprint)
-[Marr:A]. By 2026 Kallini and Potts argued that language models have "strong potential as
-investigative tools" for probing the distinction, and proposed a "phased research program
-in which LM architectures are iteratively refined to better discriminate between possible
-and impossible languages" [@kallini2026language] [Marr:A]. On note 10's reading, not the
+[Marr:A]. Kallini and Potts now argue that language models have "strong potential as
+investigative tools" for the distinction, and propose a "phased research program in which
+LM architectures are iteratively refined to better discriminate between possible and
+impossible languages" [@kallini2026language] [Marr:A]. On note 10's reading, not the
 authors' claim, the programme implicitly grants that current architectures do not yet
 discriminate adequately.
 
@@ -481,7 +487,7 @@ reason the debate has not converged (Table 4).
 | Measure | Humans | Language models | Level | Comparable as reported? |
 |---|---|---|---|---|
 | Whether count-based rules are acquired as grammar at all | Epun: structure-independent rules defeated every learner; structure-dependent impossible rules learned only by controls with intact central cognition [@smith1993learning] | Count-based hop rules are learned, more slowly [@kallini2024mission] | A | Partly: the human result is acquisition versus non-acquisition, the model result a difference in speed |
-| Preference for structure over surface order | Strong preference [@culbertson2014language] | Weak, language-dependent biases [@yang2025anything; @ziv2026biasless] | A | Yes, but no study has used Hunter's matched contrast |
+| Preference for structure over surface order | Strong preference when two grammars fit the same input [@culbertson2014language] | Weak, language-dependent biases [@yang2025anything; @ziv2026biasless] | A | Partly: the closest model test (Universal 20 orders) separated attested orders by generalisation but not by perplexity [@yang2025anything]; no study has used Hunter's matched contrast |
 | Selective internal recruitment for possible rules | Broca's area rises for possible rules only [@musso2003broca; @tettamanti2002neural] | Untested: would require showing a distinct mechanism for possible rules | I in humans; A/I in models | No: ease of learning is not the analogue of selective recruitment |
 | Population-level non-attestation | Typology [@moro2016impossible] | Generation and transmission failure [@janarthan2026transformers] | C | A proposed linking hypothesis, not a test |
 
@@ -498,11 +504,12 @@ supply but have not yet supplied for a matched contrast [Marr:A/I; the link is a
 map from network states to rule-specific variables].
 
 Second, even a robust ease-of-learning asymmetry in a model would not by itself show a
-human-like boundary. In the human data the boundary is categorical at the level of the
-language faculty: structure-independent rules either fail outright or are learned by
-non-linguistic systems [@smith1993learning], and Broca's recruitment distinguishes rule
-types rather than learning rates [@musso2003broca]. A model that learns all rules, some
-faster, has a gradient where the human faculty has a boundary [Marr:C/A].
+human-like boundary. In the human data the boundary separates rule types, not learning
+rates: structure-independent rules defeated every learner of Epun, structure-dependent but
+impossible rules were mastered only by learners with intact general problem solving
+[@smith1993learning], and Broca's recruitment distinguished rule types [@musso2003broca]. A
+model that learns all rules, some faster, has a gradient where the human faculty has a
+boundary [Marr:C/A].
 
 Third, on note 10's inference, the size result cuts against using model ease of learning as
 evidence of a grammar-specific bias: a human-like boundary predicts that a better learner of
@@ -513,9 +520,8 @@ prior training are confounded.
 
 **Concession and defensible claim.** The unqualified claim that LLMs learn possible and
 impossible languages "with equal facility" [@chomsky2023noam] is not true of every impossible
-language: random shuffles, at least, are learned less well [@kallini2024mission]. The claim
-the symbolic camp can defend is narrower. The test of a human-like boundary in any learner is
-an asymmetry between matched constituency-based and count-based non-adjacent dependencies
+language: random shuffles, at least, are learned less well [@kallini2024mission]. The test
+of a human-like boundary in any learner is an asymmetry between matched constituency-based and count-based non-adjacent dependencies
 [@hunter2025kallini], measured across many languages [@ziv2026biasless; @yang2025anything],
 with randomness, complexity and locality controlled [@bowers2026studies;
 @janarthan2026transformers]. No published language-model study meets all three conditions.
@@ -531,8 +537,12 @@ count-offset contrast in a language model, in any language.
 converge on five arguments: models fail to reach human generalisations from human-sized
 data; they explain no typology; they draw no competence–performance distinction; they draw
 no grammaticality–likelihood distinction; and a predictive artefact is not an interpretable
-theory [Marr:C]. The strongest is the empirical, data-matched form of the argument from the
-poverty of the stimulus (APS) [Marr:A].
+theory [Marr:C]. Bolhuis, Crain, Fong and Moro's three reasons (Section 5.1) restate the
+first (vast data versus minimal input), the I-language/E-language contrast behind the fourth
+(strings versus mind-internal structure), and the impossible-language argument of Section
+5. The strongest is the empirical, data-matched form of the argument from the poverty of
+the stimulus (APS) [Marr:A; linking inference: what a learner generalises from fixed input
+is evidence about its inductive bias].
 
 *The target.* Piantadosi claimed that modern language models are better linguistic theories
 than generative proposals and "refute" Chomsky's approach [@piantadosi2024modern] (target
@@ -547,10 +557,13 @@ requires a gap in the other, was violated by a chat model in exchanges recorded 
 2023, and four LLMs failed it in earlier tests; since children acquire the constraint
 reliably, they are "suitably biased" and the models are not [@katzir2023large] [Marr:C/A].
 Lan, Chemla and Katzir answer Wilcox, Futrell and Levy, who reported that language models
-acquire filler–gap dependencies, their unboundedness and island constraints, and took this
-as evidence against the APS "for this particular structure" [@wilcox2024using]. Looking at
-parasitic gaps and ATB movement, they find that current networks "do not succeed in acquiring
-or even adequately approximating wh-movement" from corpora the size of children's input. One
+acquire filler–gap dependencies (between a fronted phrase and the gap it binds), their
+unboundedness and island constraints (bans on gaps inside certain constituents, such as
+relative clauses), and took this as evidence against the APS "for this particular structure"
+[@wilcox2024using]. Looking at parasitic gaps (a gap licensed only by another gap, as in
+*Which paper did you file __ without reading __?*) and ATB movement, they find that current
+networks "do not succeed in acquiring or even adequately approximating wh-movement" from
+corpora the size of children's input. One
 model improved considerably when the training data were artificially enriched with these
 constructions, which suggests, tentatively in the authors' words, that the failure reflects
 poverty of the input and so *supports* the APS [@lan2024large] [Marr:A]. LSTMs and
@@ -584,10 +597,10 @@ what aeroplanes reveal about bird flight; and that "scientific theories must pro
 interpretable explanations, not just predictions" [@kodner2023linguistics] (preprint)
 [Marr:C]. Rawski and Heinz argue that any learner must constrain its hypothesis space, so a
 general-purpose learner without stated biases is not a theory of human learning
-[@rawski2019free], and Rawski and Baumont call such models "useful tools, but useless as
-theories" [@rawski2023modern] (non-peer-reviewed) [Marr:C]. Fox and Katzir give "methodological and
-empirical reasons to reject this suggestion out of hand" in reply to Ambridge and Blything
-[@fox2024large]. Children receive orders of magnitude less input than LLMs
+[@rawski2019free]; Rawski and Baumont call such models "useful tools, but useless as
+theories" [@rawski2023modern] (non-peer-reviewed) [Marr:C]. Fox and Katzir give
+"methodological and empirical reasons to reject this suggestion out of hand" in reply to
+Ambridge and Blything [@fox2024large]. Children receive orders of magnitude less input than LLMs
 [@frank2023bridging], which motivated pretraining on developmentally plausible corpora of
 100 million words or fewer [@warstadt2023findings]; Bowers argues that even matched-data
 successes do not license conclusions about human priors, because learning environments
@@ -599,12 +612,11 @@ systems and working proofs of concept for gradient, usage-based approaches to la
 "useless for linguistics" [@bolhuis2026large], have "not in fact demonstrated 'mastery' of
 syntax" [@murphy2026machine], explain neither the character of human languages nor
 acquisition [@lidz2026llms], lack explanatory adequacy [@culbertson2026language], and are
-falsified by impossible-language studies [@bowers2026studies]; Heinz objects that the target
-casts opponents as "polarized extremes" [@heinz2026neutral] [Marr:C]. McCoy argues,
-conciliatorily, that language
-models "can also instantiate theories based on formal structures" [@mccoy2026strange], and
-Millière that causal abstraction can test "whether LMs converge on algorithms posited by
-linguistic theory" [@milliere2026keeping]. Futrell and Mahowald reply that their critics
+falsified by impossible-language studies [@bowers2026studies]; Heinz and Rawski object that
+the target casts opponents as "polarized extremes" [@heinz2026neutral] [Marr:C].
+Conciliatory commentaries argue that language models "can also instantiate theories based on
+formal structures" [@mccoy2026strange] and that causal abstraction can test "whether LMs
+converge on algorithms posited by linguistic theory" [@milliere2026keeping]. Futrell and Mahowald reply that their critics
 commit a "String Statistics Strawman" [@futrell2026fight] [Marr:C]. The symbolic camp's
 empirical reply does not depend on that objection: it rests on data-matched generalisation
 failures [@lan2024large; @yedetore2023poor].
@@ -625,11 +637,12 @@ Transformers pretrained and then fine-tuned on question formation and passivisat
 pretraining on child-directed speech induced a hierarchical bias with about an order of
 magnitude less data than pretraining on web text or Wikipedia, and model depth mattered more
 than width; the authors suggest that in cognitively plausible settings such models may be
-more data-efficient than previously thought [@mueller2023plant] [Marr:C]. This sits in
-tension with Yedetore et al.'s result, and the notes record no symbolic-camp reply specific
-to it. The test that matters for the APS is whether such a bias extends to ATB and parasitic gaps
-at child-sized input, where Lan et al. found failure. The tension was set out in an earlier
-exchange [@pater2019generative; @linzen2019linguistics; @baroni2022proper]. The most
+more data-efficient than previously thought [@mueller2023plant] [Marr:A, by the link stated
+in the thesis]. This sits in tension with Yedetore et al.'s result, and the notes record no
+symbolic-camp reply specific to it. The test that matters for the APS is whether such a bias
+extends to ATB and parasitic gaps at child-sized input, where Lan et al. found failure. The
+broader question of what networks can contribute to linguistic theory was debated earlier
+[@pater2019generative; @linzen2019linguistics; @rawski2019free; @baroni2022proper]. The most
 defensible role inside the symbolic camp is that of **proxy**:
 LLMs as stand-ins for relatively linguistically neutral learners, which could help decide
 whether a target theory acquires a pattern from a corpus and whether it makes attested
@@ -637,66 +650,67 @@ patterns easier to learn; "At present this help is quite limited" [@ziv2026large
 [Marr:C/A]. This is a refinement, not a concession: networks estimate what a neutral learner can
 extract, which the APS needs, without being theories.
 
-**Open problem.** Whether any network without an explicit hierarchical bias, trained on about
-10⁷ to 10⁸ words of child-directed speech, acquires ATB and parasitic-gap constraints, and
-whether its dependence on enriched input matches the frequency of these constructions in
-children's input.
+**Open problem.** Whether any network without an explicit hierarchical bias acquires ATB and
+parasitic-gap constraints from 10⁷ to 10⁸ words of child-directed speech.
 
 ## 7. Behavioural tests of grammatical competence
 
 **Thesis.** Behavioural studies from the symbolic side report instability, a yes-bias,
 chance-level comprehension of simple constructions, failures on nested long-range
-dependencies and failures to map syntax onto meaning [Marr:A]. The main reply is
-methodological, and the dispute is partly about which read-out measures competence.
+dependencies and failures to map syntax onto meaning [Marr:C]. The main reply is
+methodological, and the dispute is partly about which read-out measures competence. Only
+failures that survive a change of read-out bear on the algorithm.
 
 Dentella, Günther and Leivada asked three models for 2,400 grammaticality judgements on
 eight phenomena, from plural attraction to negative polarity items. Accuracy was above
 chance but variable for grammatical items and *below* chance for ungrammatical ones;
 answers were unstable, all models showed a yes-response bias, and repetition did not help.
 The authors contrast this with 80 humans tested on the same tasks
-[@dentella2023systematic] [Marr:A]. Hu, Mahowald, Lupyan, Ivanova and Levy re-evaluated the
-same 80 sentences "using
-well-established practices", comparing string probabilities within minimal pairs instead of
-prompting for judgements, and found that the models "not only achieve high accuracy overall,
-but also capture fine-grained variation in human linguistic judgments" [@hu2024language]
-[Marr:A]. Leivada, Günther and Dentella reply that applying different evaluation standards
-to humans and models "overestimates AI performance" [@leivada2024reply], and warn against
-unlicensed generalisations from tasks diagnostic in humans and against double standards
-[@leivada2024evaluating] [Marr:A].
+[@dentella2023systematic] [Marr:C]. Hu, Mahowald, Lupyan, Ivanova and Levy re-evaluated the
+same 80 sentences "using well-established practices", comparing string probabilities within
+minimal pairs (sentences that differ only in grammaticality) instead of prompting for
+judgements, and found that the models "not only achieve high accuracy overall, but also
+capture fine-grained variation in human linguistic judgments" [@hu2024language] [Marr:C].
+Leivada, Günther and Dentella reply that applying different evaluation standards to humans
+and models "overestimates AI performance" [@leivada2024reply], and warn against unlicensed
+generalisations from tasks diagnostic in humans and against double standards
+[@leivada2024evaluating] [Marr:C].
 
 In a comprehension study, seven models and 400 humans answered questions about short texts
-built from high-frequency constructions. Averaged across
-models, accuracy was "at chance"; individually, three models were above chance (the best at a
-mean of 0.83) and at least one was below; the models wavered between repetitions, made
-"distinctly non-human errors" and were outperformed by humans. The authors suggest that this
-"may be due to" the lack of "a compositional operator for regulating grammatical and semantic
-information" [@dentella2024testing] [Marr:A]. A text-to-image model tested on ten phenomena,
-including binding, passives, structural ambiguity, negation and quantification, "fails to
-accurately represent inferred meanings, performing at or near chance", in contrast to young
-children [@leivada2023dall] [Marr:A]. A reasoning-trained model passed some tests that rely
-on surface
-statistics but failed to generalise basic phrase-structure rules, failed on comparatives with
-semantically illegal cardinality comparisons ("Escher sentences"), and appeared "incapable of
-representing multiple parses" [@murphy2025fundamental] [Marr:A]. On nested agreement, LSTM
-language models performed below chance on the embedded long-range dependency where humans were
-above chance [@lakretz2021mechanisms]; Transformer models were near-perfect on short embedded
-dependencies but fell below chance when three words were added to the embedded dependency
-[@lakretz2022transformers] [Marr:A].
+built from high-frequency constructions. Averaged across models, accuracy was "at chance";
+individually, three models were above chance (the best at a mean of 0.83) and at least one
+was below; the models wavered between repetitions, made "distinctly non-human errors" and
+were outperformed by humans. The authors suggest that this "may be due to" the lack of "a
+compositional operator for regulating grammatical and semantic information"
+[@dentella2024testing] [Marr:C]. A text-to-image model tested on ten phenomena, including
+binding, passives, structural ambiguity, negation and quantification, "fails to accurately
+represent inferred meanings, performing at or near chance", in contrast to young children
+[@leivada2023dall] [Marr:C]. A reasoning-trained model passed some tests that rely on
+surface statistics but failed to generalise basic phrase-structure rules, failed on
+comparatives with semantically illegal cardinality comparisons ("Escher sentences"), and
+appeared "incapable of representing multiple parses" [@murphy2025fundamental] [Marr:C]. On
+nested agreement, LSTM language models performed below chance on the embedded long-range
+dependency where humans were above chance [@lakretz2021mechanisms]; Transformer models were
+near-perfect on short embedded dependencies but fell below chance when three words were
+added to the embedded dependency [@lakretz2022transformers] [Marr:C]. The LSTM failure was
+predicted from an identified single-dependency mechanism (Section 8.4).
 
 **Interpretation.** The Dentella–Hu exchange shows that a model's "judgements" depend on
-the read-out [Marr:A]. Neither read-out by itself measures a grammar. Probability comparisons
-measure the likelihood of strings in an E-language, which Katzir and Leivada et al. argue is
-distinct from grammaticality [@katzir2023large; @leivada2025large] (the second a
-preprint); prompted judgements add
-instruction-following noise. The failures that matter most are structural and
-compositional: nested long-range dependencies, meaning-sensitive comprehension and
-syntax-to-image mapping bear directly on hierarchical compositionality and role–filler
-binding [Marr:A]. Two limits apply. No published reply to the comprehension study was found,
-and most symbolic-side tests use closed commercial models whose training data and
+the read-out [Marr:C]. Neither read-out by itself measures a grammar. Probability
+comparisons measure the likelihood of strings in an E-language, which Katzir and Leivada et
+al. argue is distinct from grammaticality [@katzir2023large; @leivada2025large] (the second
+a preprint); prompted judgements add instruction-following noise. The failures that matter
+most are structural and compositional: nested long-range dependencies, meaning-sensitive
+comprehension and syntax-to-image mapping bear directly on hierarchical compositionality and
+role–filler binding [Marr:C/A; linking inference: a systematic failure on a class of
+structures that survives a change of read-out is evidence that the procedure lacks the
+operation that builds them]. The nested-agreement failures meet that condition best, because
+a mechanism predicts them. Two limits apply. No published reply to the comprehension study
+was found, and most symbolic-side tests use closed commercial models whose training data and
 post-training are unknown, so repeatability across model versions is not established.
 
-**Open problem.** Whether the yes-bias and instability survive when identical read-outs and
-repetition protocols are applied to humans and models.
+**Open problem.** Whether the yes-bias and instability survive identical read-outs and
+repetition protocols for humans and models.
 
 ## 8. Counter-evidence: hierarchical syntax inside language models
 
@@ -775,7 +789,7 @@ non-parametric minimal-pair stimuli [@sinha2021masked] [Marr:A].
 | @lakretz2019emergence | Single-unit ablation | Sparse, gated number mechanism | Capacity of one long-range dependency | A |
 | @finlayson2021causal | Causal mediation | Structure-dependent agreement mechanisms | Construction-specific | A |
 | @ravfogel2021counterfactual | Counterfactual intervention | Relative-clause boundary used causally | Single construction | A |
-| @lakretz2021mechanisms; @lakretz2022transformers | Nested agreement | Below chance on embedded long-range dependencies | No recursive mechanism found | A |
+| @lakretz2021mechanisms; @lakretz2022transformers | Mechanism-based prediction; nested-agreement tests | Below chance on embedded long-range dependencies | No recursive mechanism found | C/A |
 
 ### 8.4 The symbolic camp's response, and what remains
 
@@ -795,17 +809,16 @@ errors are failures of knowledge rather than of resources [@katzir2023large] [Ma
 Fourth, structural generalisation to new syntactic configurations remains hard without
 built-in structure (Chapter 09). Pretrained sequence-to-sequence models "achieve very low
 accuracy in generalizing to linguistic structures that were not seen in training"
-[@yao2022structural]; fine-tuned T5 models scored 0–5.3% on structural cases of a
-semantic-parsing benchmark [@kim2022uncontrolled] (preprint); and with the benchmark's
-standard logical forms every Transformer variant scored 0% on deeper centre embedding where a
-compositional parser scored 99.5–100% [@li2023slog] [Marr:C]. Three qualifications apply.
-With variable-free logical forms, pretrained models' overall scores rose above 70%, though
-deeper centre embedding stayed below 10%, and the compositional parser itself scored 0% on
-two other cases [@li2023slog]. Some structural failures trace to incidental features of the
-benchmark's logical forms [@wu2023recogs]. And a hand-written
-program compilable into a transformer solves the structural splits [@bruns2025exploring]
-(preprint), which shows that a transformer-expressible procedure exists, not that training
-finds it [Marr:A].
+[@yao2022structural]; fine-tuned T5 models scored 0–5.3% on the structural cases of a
+semantic-parsing benchmark [@kim2022uncontrolled] (preprint); and with standard logical forms
+every Transformer variant scored 0% on deeper centre embedding, where a compositional parser
+scored 99.5–100% [@li2023slog] [Marr:C]. Three qualifications apply: with variable-free
+logical forms pretrained models exceeded 70% overall, though deeper centre embedding stayed
+below 10%, and the compositional parser scored 0% on two other cases [@li2023slog]; some
+structural failures trace to incidental features of the logical forms [@wu2023recogs]; and a
+hand-written program compilable into a transformer solves the structural splits
+[@bruns2025exploring] (preprint), which shows that a transformer-expressible procedure
+exists, not that training finds it [Marr:A].
 
 The residual is real. Interventions show causal use of hierarchical information, which is
 more than correlation [@ravfogel2021counterfactual; @finlayson2021causal]. Two readings
@@ -826,8 +839,7 @@ it [@fodor1990connectionism] (Chapter 01). Causal abstraction is the tool that c
 between the two readings (Chapter 12).
 
 **Open problem.** Whether causal intervention can find, in any trained language model, a
-mechanism that keeps two nested long-range agreement dependencies separate, so that both are
-predicted above chance and ablating separate units breaks each one.
+mechanism that keeps two nested long-range agreement dependencies separate.
 
 ## 9. Form and meaning
 
@@ -852,8 +864,8 @@ raw text alone", because higher-order co-occurrence structure is stable across l
 modalities [@sogaard2023grounding]. Coelho Mollo and Millière argue that model states can
 achieve referential grounding by
 meeting teleosemantic conditions, even without multimodality or embodiment
-[@coelhomollo2026vector] [Marr:C]. No direct reply by Bender and Koller to either
-was found.
+[@coelhomollo2026vector] [Marr:C]. No direct reply by Bender and Koller to Søgaard or to
+Coelho Mollo and Millière was found.
 
 *The symbolic position.* Behavioural evidence of insensitivity to underlying meaning
 [@dentella2024testing] and of failures to compose syntax into meaning [@leivada2023dall;
@@ -869,15 +881,15 @@ reference. Conceptual-role replies concern reference and leave the generative ar
 untouched, because a conceptual-role semantics still needs role–filler binding and systematic
 composition, which is where the behavioural failures of Section 7 concentrate [Marr:A].
 
-**Open problem.** Whether a model's interpretation of novel combinations is stable across
-repetitions and read-outs when lexical content is replaced by unseen strings, which would
-separate compositional mapping from reliance on familiar co-occurrence.
+**Open problem.** Whether a model's interpretation of novel combinations stays stable across
+repetitions and read-outs when content words are replaced by unseen strings.
 
 ## 10. What a language model would have to show
 
 **Thesis.** The literature yields a set of necessary conditions for treating a language model
 as a model of I-language rather than of E-language strings. None is sufficient alone, and no
-current model meets them all [Marr:C/A]. The list below is note 10's synthesis of the cited
+tested model meets them all: tested models fail C1, and several conditions are untested
+[Marr:C/A]. The list below is note 10's synthesis of the cited
 sources; no single paper states it as a checklist.
 
 An I-language is a computational-level object, with an algorithmic realisation, that pairs
@@ -894,7 +906,7 @@ capacity. Behaviour can test the first; only an internal analysis can establish 
 | Condition | Content | Sources | Level | Current status |
 |---|---|---|---|---|
 | C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB and parasitic gaps; contested for islands [@wilcox2024using] |
-| C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form |
+| C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality, and not shrinking with model size | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form |
 | C3 Competence–performance separation | Errors on hard constructions recover with more resources, like performance errors | @katzir2023large; @fox2024large; @lakretz2021mechanisms | C/A | Untested |
 | C4 Grammaticality independent of likelihood | Well-formedness represented separately from string probability | @chomsky1957syntactic; @katzir2023large; @leivada2025large | C | Evidence against (preprint) |
 | C5 Mechanistically verified structure | Internal causal structure implements the grammar's categories and operations, with an abstraction map to derivations | @mitchell2020priorless; @milliere2026keeping; @mccoy2026strange; @kodner2023linguistics | A/I | Partial and bounded mechanisms only |

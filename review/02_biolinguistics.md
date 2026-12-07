@@ -741,8 +741,9 @@ the substrate of grammar acquisition. The visuo-spatial result cuts both ways. B
 selective for hierarchy but not for language, which fits a computation that is
 domain-general in use yet specific to humans (Section 4). No failed replication has been
 reported, but neither has a direct replication. The samples are small (14 participants in
-the first study), the behavioural case is a single savant, and the imaging comes from one
-research circle. "Unreal" rules may be harder, or handled by non-linguistic systems. That
+the first study), the behavioural case is a single savant with four linguistically trained
+controls, and the imaging comes from one research circle. No response from that circle to
+the domain-general reading of the visuo-spatial result was found. "Unreal" rules may be harder, or handled by non-linguistic systems. That
 is not a confound, since Smith and colleagues predicted it, but it means the neural
 contrast may index difficulty or general problem solving rather than the boundary of the
 faculty.
@@ -752,17 +753,23 @@ impossible languages for humans does not have any equivalent for LLM", "making t
 unsuitable models of the human language faculty" [@moro2023large]. The argument's strong
 public form, that such models "learn humanly possible and humanly impossible languages with
 equal facility", comes from a newspaper essay that was not peer reviewed
-[@chomsky2023noam]. That claim rested on recurrent networks that learned agreement equally
-well in unnatural structures [@mitchell2020priorless]. A small GPT-2 model was later
-reported to struggle "to learn impossible languages when compared to English"
-[@kallini2024mission]. Hunter showed that the decisive comparison confounds count-based
-rules with non-adjacent dependencies [@hunter2025kallini]. When the method was extended to
-nine languages, only 28 of 54 pairs of language and perturbation went in the expected
-direction [@ziv2026biasless] [Marr:A]. The human evidence specifies what a fair test needs:
-a matched asymmetry between constituency-based and count-based dependencies, measured
-across languages, with complexity controlled [@bowers2026studies], and a categorical
-signature, not merely slower learning. One concession is owed: the "equal facility" claim
-is not true of every impossible language. Chapter 10 assesses the evidence on machines.
+[@chomsky2023noam]. The essay linked that claim to recurrent networks that learned
+agreement equally well in unnatural structures [@mitchell2020priorless;
+@bowers2026studies]. A small GPT-2 model was later reported to struggle "to learn
+impossible languages when compared to English" [@kallini2024mission]. Hunter argued that
+the decisive comparison confounds the contrast between count-based and
+constituency-based rules with the contrast between non-adjacent and adjacent dependencies,
+so that it leaves the relevant asymmetry untested [@hunter2025kallini]. When the method was extended to nine languages, only 28 of 54 pairs
+of language and perturbation went in the expected direction [@ziv2026biasless] [Marr:A].
+A twelve-language study found partial separation instead: GPT-2 small "can largely
+distinguish" attested from impossible languages, without perfect separation and with
+biases "weaker than those found in human learners" [@yang2025anything]. Taken with the
+human evidence, these critiques specify what a fair test needs: a matched asymmetry between
+constituency-based and count-based dependencies [@hunter2025kallini], measured across
+languages [@ziv2026biasless], with complexity and randomness controlled
+[@bowers2026studies], and a categorical signature, not merely slower learning. One
+concession is owed: the "equal facility" claim is not true of every impossible language.
+Chapter 10 assesses the evidence on machines.
 
 *Open problem.* Does the Broca's-area signature replicate with preregistered rules, more
 than 40 participants and localisers defined in each participant, in both adults and
@@ -815,8 +822,8 @@ human allele "was a target of natural selection" and that its phenotype affects 
 recursion [@pinker2005faculty]. Fitch, Hauser and Chomsky assigned FOXP2 to FLB
 [@fitch2005evolution]. Jackendoff and Pinker replied that selection for language is more
 likely than selection for orofacial praxis [@jackendoff2005nature] [Marr:C]. The genetic
-premise then failed. Both derived changes were found in Neanderthals, which places them
-before a common ancestor of about 300,000–400,000 years ago [@krause2007derived]; this
+premise then failed. Both derived changes were found in Neanderthals, which suggests that
+they predate a common ancestor of about 300,000–400,000 years ago [@krause2007derived]; this
 finding was questioned on grounds of gene flow and contamination [@coop2008timing]. A
 regulatory change derived in modern humans was proposed as a candidate for a recent sweep
 [@maricic2013recent]. Atkinson and colleagues then re-analysed hundreds of genomes from
@@ -853,7 +860,8 @@ profiles of infants and adults are reversed [@paterson1999cognitive], which supp
 syndrome know scope and c-command, entailments and De Morgan's laws, and the relation among
 these; they fall slightly below mental-age controls only on that relation
 [@musolino2010uncovering]. Reflexive binding is intact, while pronoun constraints are
-delayed and raising is severely delayed [@perovic2007complex] [Marr:C/A]. Behavioural
+delayed in younger children and comprehension of raising is extremely limited
+[@perovic2007complex] [Marr:C/A]. Behavioural
 knowledge, an algorithmic-level fact, here indicates a grammar that respects c-command, a
 computational-level fact, in a population of low general ability. It does not show grammar
 spared relative to cognition.
@@ -885,7 +893,7 @@ Table 6. Dissociation evidence for a grammar module.
 |------|----------------|------------------|--------|
 | KE family | Inherited grammar-specific deficit | Broad phenotype: articulation, praxis, nonverbal deficits | Grammar-specific reading not supported |
 | FOXP2 selection | Recent sweep in modern humans | Shared with Neanderthals; no recent selection (2018) | Premise unsupported; neutral for Merge |
-| Williams syndrome | Grammar intact, cognition impaired | Irregular deficit not replicated; c-command and reflexive binding present, other structures delayed | Weak claim survives |
+| Williams syndrome | Grammar intact, cognition impaired | Irregular deficit not replicated; c-command and reflexive binding present, pronouns delayed, raising very limited | Weak claim survives |
 | Grammatical SLI | Grammar-specific subgroup | Case reports, ERP and priming; heterogeneity; procedural account | Contested |
 | Christopher | Language learning spared, cognition impaired | Structure-independent rules defeat all learners | Single case |
 
@@ -903,11 +911,11 @@ Table 7. Biolinguistic claims by Marr level.
 | Claim | Level | Strength | Principal qualification |
 |-------|-------|----------|-------------------------|
 | Rules are structure-dependent | C | Strong | Data premise disputed; hierarchy vs language-specific constraint unseparated |
-| Learners need hierarchy in their representations | A | Strong | Developmental replications sparse |
+| Learners need hierarchy in their representations | A | Strong for the learners tested | Wilcox et al. 2024 report filler–gap and island learning; developmental replications sparse |
 | Comprehension builds constituents incrementally | A | Strong where models are compared | Parser varies; linear effects widespread |
 | A left fronto-temporal network computes structure | I | Strong for the network, contested for nodes | BA44 vs pMTG; no syntax-selective region per individual |
-| Frequency tagging indexes constituency | I | Moderate | Registered null; prosody; task chunking |
-| Possible/impossible boundary has a neural correlate | I (to C) | Moderate | Few small studies; BA44 effect also non-linguistic |
+| Frequency tagging indexes constituency | I | Weak; strong only for endogenous multi-word units | Registered null; prosody; task chunking |
+| Possible/impossible boundary has a neural correlate | I (to C) | Weak to moderate | Two small convergent studies from one circle, unreplicated; BA44 effect also non-linguistic |
 | The core system is modality-independent | C/I | Strong | Mostly comprehension and lateralisation data |
 | A grammar module dissociates in development | A | Weak | KE broad; Williams grammar not intact; G-SLI contested |
 | Language is primarily an instrument of thought | C | Contested | Dissociation from reasoning; reply concedes domain-generality |
@@ -925,9 +933,10 @@ biological story told about that fact.
 
 - Grammatical rules are stated over hierarchical structure, not linear order. The
   strongest current form of the poverty-of-the-stimulus argument concerns the learner: no
-  learner without hierarchy built into its representations has generalised
-  structure-dependently across constructions from child-like input. [Marr:C]; learner
-  evidence [Marr:A].
+  learner tested without hierarchy built into its representations has generalised
+  structure-dependently across constructions from child-like input. Language models'
+  reported learning of filler–gap dependencies and islands is the contested exception.
+  [Marr:C]; learner evidence [Marr:A].
 - Merge, binary set formation applied to its own outputs, yields hierarchy, discrete
   infinity and role–filler independence by construction. It is atemporal, still under
   formal revision, and fixes no algorithm. [Marr:C]
@@ -941,8 +950,8 @@ biological story told about that fact.
   "merge" signatures index parser operations, not Merge. [Marr:A/I]
 - Count-based "impossible" rules are learned differently from possible rules and do not
   recruit Broca's area as possible rules do. The evidence is small, unreplicated and partly
-  domain-general, but it fixes the test any learner must pass. [Marr:I], bearing on
-  [Marr:C]
+  domain-general, and the savant study's controls were linguistically trained, but it
+  fixes the test any learner must pass. [Marr:I], bearing on [Marr:C]
 - The developmental double dissociation for a grammar module has not survived. The KE
   phenotype is broad, Williams-syndrome grammar is not intact, and FOXP2 shows no recent
   selection. What remains is structure-dependent knowledge in Williams syndrome and a
@@ -974,3 +983,26 @@ biological story told about that fact.
 - Matched on verbal and nonverbal ability and tested on one battery, do children with G-SLI
   and individuals with Williams syndrome show a crossed pattern on structure dependence and
   c-command?
+
+## Review log
+
+### Evidence and honesty review
+
+- Spot-checked 21 landmark claims against abstracts or full text (OpenAlex, PubMed, publisher PDF); all quotations checked were verbatim.
+- Section 3: Berwick et al.'s "language-specific constraint" now attaches to the step from constituency to structure-dependent rules, as their paper and the verification record say.
+- Section 3: Yang et al.'s claim that children use Merge-built structures from the start is attributed to them, not stated as fact.
+- Section 3 and Table 2: McCoy et al. tested nine sequential architectures plus tree-structured ones, not nine in all.
+- Section 3: Yedetore et al.'s conclusion restored with its hedge ("suggest") and scope ("from text alone").
+- Section 3: Lan et al.'s result stated as their argument; Wilcox et al.'s challenge restored at full strength (unboundedness, island constraints, evidence against the POS argument "for this particular structure"); no reply by Wilcox et al. found.
+- Section 3: "shows that children's hypothesis space includes constituent structure" softened to evidence by elimination over the learners tested.
+- Section 4: "genetic premise ... has collapsed" narrowed to the recent-selection premise.
+- Section 6.2: the registered null result restated as its authors describe it (contradicting the hierarchical account, consistent with the lexical one); "the lexical challenge has been met" and "a purely lexical account is untenable" softened, as the null result remains unexplained.
+- Section 7: Kazanina and Tavano's caveat on the limits of current models restored.
+- Section 8: from the full text of Smith et al. (1993), added the authors' own caveats: the four controls were linguistics undergraduates, linguistically naive controls "might have had greater success", too few controls for statistics, and Christopher's later progress; Table 5 updated.
+- Section 8: noted that no response from the Moro circle to the domain-general reading of Tettamanti et al. (2009) was found.
+- Section 8: the op-ed's "equal facility" claim is described as "linked to" Mitchell and Bowers (2020), not as resting on it; Hunter (2025) "argued", not "showed", and his confound is stated exactly.
+- Section 8: restored the partial subsymbolic success of Yang et al. (2025), whom note 10 records as partial support for Kallini et al.; the fair-test conditions are now cited to their separate sources (Hunter, Ziv et al., Bowers and Mitchell).
+- Section 9: Krause et al.'s dating hedged ("suggests"); Perovic and Wexler's raising and pronoun results stated as the record gives them; Table 6 updated.
+- Table 7: frequency tagging rated weak for constituency (strong only for multi-word units), to match Section 6.2; the possible/impossible neural correlate rated weak to moderate; the learner-premise row qualified by Wilcox et al.
+- Summary: the learner-premise bullet names the contested filler–gap exception; the impossible-languages bullet notes the linguistically trained controls.
+- Framing check (charter §4.1): no excluded framing found; associationist and usage-based models appear only as named targets of refutation.

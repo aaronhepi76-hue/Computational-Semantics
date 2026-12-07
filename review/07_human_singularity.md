@@ -98,10 +98,10 @@ which of two count words denotes the larger quantity, or that successive words d
 exactly one [@davidson2012learning]. They generalise the successor function (every number
 n has a successor n + 1, named by the next word of the list) to all numbers in their list,
 and judge that every number has a successor, only at about 5.5 to 6 years, roughly two
-years later [@cheung2017infinity]. [Marr:A] Within almost
-every one of five languages, mastery of the count list's productive morphology predicts
-successor knowledge, and children learning opaque count lists (Hindi, Gujarati) lag behind
-[@schneider2020children]. Carey and Barner now describe two phases: small number words are
+years later [@cheung2017infinity]. [Marr:A] Within almost every one of five languages,
+mastery of the count list's productive morphology predicts successor knowledge, and children
+learning opaque count lists (Hindi, Gujarati) lag behind [@schneider2020children]. Carey and
+Barner now describe two phases: small number words are
 learned by association with small sets, larger ones by mastering exact counting algorithms
 that implement the successor function and Hume's principle (one-to-one correspondence
 guarantees equality) [@carey2019ontogenetic]. [Marr:C/A] This concedes part of the critics'
@@ -131,19 +131,19 @@ iconic system is sufficient" for full numeracy, and that precise quantity tracki
 acquired in adulthood [@flaherty2011numerosity].
 
 Adult processing evidence separates three things (note 15). (i) A *store* of rote exact
-facts is verbal and
-language-specific: bilinguals taught exact sums in one language retrieve them better in
-that language, whereas approximate sums transfer freely [@dehaene1999sources;
+facts is verbal and language-specific: bilinguals taught exact sums in one language retrieve
+them better in that language, whereas approximate sums transfer freely [@dehaene1999sources;
 @spelke2001language; @venkatraman2006effect; @grabner2012language], and acalculic patients
 doubly dissociate rote arithmetic from quantity manipulation [@dehaene1997cerebral;
 @lemer2003approximate]. [Marr:A] (ii) *Exact large cardinalities* are encoded online through
 a numeral list, as the Tsimane', interference and homesign data show. (iii) *Structured
 computation* survives loss of grammar: three men with severe agrammatism after large left
 perisylvian lesions kept calculation and solved bracketed, structure-dependent problems
-[@varley2005agrammatic; @brannon2005independence, a non-peer-reviewed commentary]. [Marr:A/I] The link between levels is a
-lesion–behaviour dissociation: if the damaged tissue computed a grammar that structured
-arithmetic needs, damage should impair it. The patients kept Arabic notation, so the result
-shows independence from grammar, not from every symbol code.
+[@varley2005agrammatic; @brannon2005independence, a non-peer-reviewed commentary].
+[Marr:A/I] The link between levels is a lesion–behaviour dissociation: if the damaged tissue
+computed a grammar that structured arithmetic needs, damage should impair it. The patients
+kept Arabic notation, so the result shows independence from grammar, not from every symbol
+code.
 
 The slogan "language builds exact number but adults compute it outside language" is
 therefore tenable only if "language" is narrowed to a numeral notation and "compute" to
@@ -152,9 +152,8 @@ language: early event-related-potential distance effects in Basque–Spanish bil
 on the language in which mathematics was learned [@salillas2014core], and number knowledge
 in semantic dementia is spared in some patients [@cappelletti2001spared;
 @zamarian2006knowing] but degrades with semantic severity in others [@julien2008arithmetic].
-[Marr:A/I] Both inferences run from a neural or lesion measure to the representation: the
-ERP is read as indexing the quantity code, and the lesion pattern as showing what that code
-depends on. Imaging arguments for a verbal format from left inferior frontal and angular
+[Marr:A/I] (The link: the ERP and the lesion pattern are read as indexing the quantity
+code.) Imaging arguments for a verbal format from left inferior frontal and angular
 activation are reverse inferences from implementation to representation; the behavioural
 transfer costs carry the format claim without them.
 
@@ -247,25 +246,23 @@ Rational number is the case on which the camp's own primitives disagree. A presu
 discreteness carried over from the natural numbers blocks understanding that infinitely many
 numbers lie between any two rationals [@vamvakoussi2004understanding;
 @stafylidou2004development]; children who accepted numbers between 0 and 1 also read
-fraction notation as division and treated matter as infinitely divisible
-[@smith2005never]. [Marr:A] Siegler and colleagues centre an integrated theory of whole
-numbers and fractions on numerical magnitude [@siegler2011integrated; @siegler2013fractions],
-and the natural-number bias partly survives into expert mathematicians
-[@obersteiner2013natural; @dewolf2015representation]. The rival primitive is a non-verbal
-ratio magnitude. Gallistel and Gelman argue that the primitive arithmetic machinery is
-real-valued [@gallistel2000nonverbal]; six-month-olds discriminate ratios
-[@mccrink2007ratio]; and non-symbolic ratio acuity predicts symbolic achievement
-[@matthews2016individual]. [Marr:A] In adults, fMRI adaptation shows fronto-parietal
-populations tuned to fractions independently of notation [@jacob2009notation]; read as
-evidence for an abstract ratio code, the inference runs from notation-invariant tuning to a
-shared representation. [Marr:A/I] Clarke and Beck argue that the
-approximate number system represents rational numbers [@clarke2021number]; Dimakou and
-colleagues reply that proportions are computed from natural-number representations
-[@dimakou2022rational]. If the ratio account is right, the whole-number bias comes from the
-culturally acquired count list, and bootstrapping rational number overrides a symbolic
-structure rather than building from nothing. [Marr:C/A] The linking inference is that an
-innate analog format at the algorithmic level would fix which computational-level
-description of the bias is correct.
+fraction notation as division and treated matter as infinitely divisible [@smith2005never].
+[Marr:A] Siegler and colleagues centre an integrated theory of whole numbers and fractions
+on numerical magnitude [@siegler2011integrated; @siegler2013fractions], and the
+natural-number bias partly survives into expert mathematicians [@obersteiner2013natural;
+@dewolf2015representation]. The rival primitive is a non-verbal ratio magnitude. Gallistel
+and Gelman argue that the primitive arithmetic machinery is real-valued
+[@gallistel2000nonverbal]; six-month-olds discriminate ratios [@mccrink2007ratio]; and
+non-symbolic ratio acuity predicts symbolic achievement [@matthews2016individual]. [Marr:A]
+In adults, fMRI adaptation shows fronto-parietal populations tuned to fractions
+independently of notation [@jacob2009notation], and the notation invariance is read as an
+abstract ratio code. [Marr:A/I] Clarke and Beck argue that the approximate number system
+represents rational numbers [@clarke2021number]; Dimakou and colleagues reply that
+proportions are computed from natural-number representations [@dimakou2022rational]. If the
+ratio account is right, the whole-number bias comes from the culturally acquired count list,
+and bootstrapping rational number overrides a symbolic structure rather than building from
+nothing. [Marr:C/A] The linking inference is that an innate analog format at the algorithmic
+level would fix which computational-level description of the bias is correct.
 
 ### 3.4 Is the mechanism specified?
 
@@ -278,8 +275,8 @@ simulations of Kepler's reasoning [@gentner1997analogical; @gentner2010bootstrap
 algorithmic detail for the analogical step, and Heintz adds, in a non-peer-reviewed
 commentary, that learners must presume a placeholder relevant before they understand it
 [@heintz2011presuming]. [Marr:A] The verdict is that bootstrapping is specified
-computationally and its algorithmic sub-processes are borrowed from analogy research; the
-Kepler simulations implement the analogical step, while implemented formal models of
+computationally and its algorithmic sub-processes are borrowed from analogy research: the
+Kepler simulations implement only the analogical step, and implemented models of
 bootstrapping as a whole, such as Piantadosi and colleagues', target number words and
 closely related counting systems and compose a preselected set of primitives
 [@piantadosi2012bootstrapping; @rips2013statistical]. No account says how a
@@ -422,27 +419,28 @@ Online effects of verbal interference survive where a word serves as a memory or
 code. [Marr:A] Verbal interference mimics aphasic impairment in categorising by a single
 perceptual dimension [@lupyan2009extracommunicative; @lupyan2013linking], and adults who
 report little inner speech do worse on verbal working memory and rhyme judgements but not on
-task switching or categorical effects in perceptual judgement [@nedergaard2024everybody]. Exact-number encoding (section 2.5) is the
-clearest case. Linguistic relativity fits the same profile. Russian speakers' faster
-discrimination across the *goluboy/siniy* boundary was abolished by verbal but not spatial
-load [@winawer2007russian; @regier2009language], but a lateralised colour-category effect
-[@gilbert2006whorf] did not replicate in 230 observers, who showed category effects equally in
-both visual fields [@witzel2011lateralized]; a retest with tasks identical to Winawer and
-colleagues' found a boundary advantage for *goluboy/zelenyy* (light blue/green) but not for
-*siniy/goluboy* [@martinovic2020russian]; and a
-Mandarin–English difference in temporal reasoning failed six replication attempts
+task switching or categorical effects in perceptual judgement [@nedergaard2024everybody].
+Exact-number encoding (section 2.5) is the clearest case. Linguistic relativity fits the
+same profile. Russian speakers' faster discrimination across the *goluboy/siniy* boundary
+was abolished by verbal but not spatial load [@winawer2007russian; @regier2009language], but
+a right-visual-field colour-category effect, read through hemispheric projection as
+left-hemisphere lexical involvement [@gilbert2006whorf], did not replicate in 230 observers,
+who showed category effects equally in both visual fields [@witzel2011lateralized]
+[Marr:A/I]; a retest
+with tasks identical to Winawer and colleagues' found a boundary advantage for
+*goluboy/zelenyy* (light blue/green) but not for *siniy/goluboy* [@martinovic2020russian];
+and a Mandarin–English difference in temporal reasoning failed six replication attempts
 [@january2007reevaluating; @boroditsky2001language]. Greek and English speakers' eye
 movements to motion events diverged from the first second when they prepared descriptions;
 when they memorised the events, their eye movements were alike while the motion unfolded and
 diverged only after it stopped, when speakers attended to aspects their language does not
-encode [@papafragou2008language]. English-learning infants detect a fit distinction
-that Korean marks and English does not [@hespos2004conceptual]. [Marr:A] Durable
-restructuring of spatial frames of reference remains contested [@li2002turning;
-@levinson2002returning; @li2011spatial; @haun2006cognitive; @haun2011plasticity]. This
-online, task-bound profile is what a language-independent conceptual base plus optional
-verbal coding predicts. Jackendoff argued, within the symbolic camp, that language gives
-attention a "handle" on relational and abstract aspects of thought without being its vehicle
-[@jackendoff1996language]. [Marr:C/A]
+encode [@papafragou2008language]. English-learning infants detect a fit distinction that
+Korean marks and English does not [@hespos2004conceptual]. [Marr:A] Durable restructuring of
+spatial frames of reference remains contested [@li2002turning; @levinson2002returning;
+@li2011spatial; @haun2006cognitive; @haun2011plasticity]. This online, task-bound profile is
+what a language-independent conceptual base plus optional verbal coding predicts. Jackendoff
+argued, within the symbolic camp, that language gives attention a "handle" on relational and
+abstract aspects of thought without being its vehicle [@jackendoff1996language]. [Marr:C/A]
 
 *Open problem.* A preregistered, multi-site replication of adult verbal shadowing, with
 matched spatial controls and several room sizes, has not been run.
@@ -490,9 +488,9 @@ rather than gives rise to human cognitive sophistication [@fedorenko2024language
 ### 5.3 The competing imaging literature
 
 Several imaging results that the dissociation reviews underweight place language regions in
-deduction. Content-based syllogisms recruit a left temporal system and content-free ones a parietal
-system, which Goel reads as a "fractionated system dynamically reconfigured" by task and
-content [@goel2000dissociation; @goel2003explaining; @goel2007anatomy]. Generating
+deduction. Content-based syllogisms recruit a left temporal system and content-free ones a
+parietal system, which Goel reads as a "fractionated system dynamically reconfigured" by
+task and content [@goel2000dissociation; @goel2003explaining; @goel2007anatomy]. Generating
 conclusions from propositional premises recruits left BA44/6 and BA40
 [@reverberi2007neural], and integrating the premises of conditional and syllogistic problems
 activates left BA44/45, which the authors suggest reflects syntactic or formal-linguistic
@@ -567,35 +565,36 @@ has an independent neural or behavioural signature. [Marr:C]
 ### 5.6 Built by language: deprivation
 
 Deprivation evidence tests the other half of the distinction. Four adult Nicaraguan
-homesigners matched comparison groups (six first-cohort signers and eight hearing adults with
-minimal schooling) on visual perspective taking and the false-photograph task but failed
-false-belief tasks "even when linguistic demands were minimized", although the comparison
-groups did not all pass [@gagne2017visible]. Among 22 deaf Nicaraguans, access to sign
-language by about age 10 strongly predicted false-belief performance [@morgan2006nicaraguan]; first-cohort signers
-improved on low-verbal false belief as their mental-state vocabulary grew
-[@pyers2009language]; late-signing deaf children lag native signers even on low-verbal tasks
-[@woolfe2002signposts]; and language, not deafness, predicts theory of mind in deaf children
-[@schick2007language]. [Marr:A] Deaf children whose exposure to sign
-was delayed showed right temporo-parietal selectivity for mental-state stories like that of
-younger children with similar linguistic experience [@richardson2020reduced]; the inference
-to delayed belief representation assumes that this selectivity indexes representational
-maturity. [Marr:I] Other capacities emerge without input: home-sign systems have the
-grammatical category Subject [@coppola2005grammatical], late signers compute scalar
-implicatures [@davidson2015adults], and homesigners invent cardinality-marking gestures
-[@coppola2013communicating]. [Marr:A] Relational reasoning may be another casualty: a
-neurologically intact woman without language exposure until hearing aids were fitted at 32,
-who then acquired only limited language, performed well on several visuospatial tasks but was
-disproportionately impaired on Raven's matrices and picture arrangement, which the authors
-suggest may reflect the absence of verbal working memory and inner speech
-[@baldo2015impaired]. [Marr:A] This is a single case.
+homesigners matched comparison groups (six first-cohort signers and eight hearing adults
+with minimal schooling) on visual perspective taking and the false-photograph task but
+failed false-belief tasks "even when linguistic demands were minimized", although the
+comparison groups did not all pass [@gagne2017visible]. Among 22 deaf Nicaraguans, access to
+sign language by about age 10 strongly predicted false-belief performance
+[@morgan2006nicaraguan]; first-cohort signers improved on low-verbal false belief as their
+mental-state vocabulary grew [@pyers2009language]; late-signing deaf children lag native
+signers even on low-verbal tasks [@woolfe2002signposts]; and language, not deafness,
+predicts theory of mind in deaf children [@schick2007language]. [Marr:A] Deaf children whose
+exposure to sign was delayed showed right temporo-parietal selectivity for mental-state
+stories like that of younger children with similar linguistic experience
+[@richardson2020reduced]; the inference to delayed belief representation assumes that this
+selectivity indexes representational maturity. [Marr:I] Other capacities emerge without
+input: home-sign systems have the grammatical category Subject [@coppola2005grammatical],
+late signers compute scalar implicatures [@davidson2015adults], and homesigners invent
+cardinality-marking gestures [@coppola2013communicating]. [Marr:A] Relational reasoning may
+be another casualty: a neurologically intact woman without language exposure until hearing
+aids were fitted at 32, who then acquired only limited language, performed well on several
+visuospatial tasks but was disproportionately impaired on Raven's matrices and picture
+arrangement, which the authors suggest may reflect the absence of verbal working memory and
+inner speech [@baldo2015impaired]. [Marr:A] This is a single case.
 
 Infant studies challenge the claim that false belief must wait for language: 15-month-olds
 looked longer when an actor searched in a way inconsistent with her true or false belief
 [@onishi2005infants]. The response is that implicit false-belief measures replicate poorly:
 a preregistered replication of four anticipatory-looking tasks in adults reliably reproduced
 only one, which failed once confounds were removed [@kulke2018implicit], and in the
-multi-lab ManyBabies 2 study (a preprint) toddlers' anticipatory looking did not
-differentiate knowledge from ignorance [@schuwerk2025action]. Because Onishi and Baillargeon
+multi-lab ManyBabies 2 study (a preprint, listed as accepted in *Child Development*) adults
+(n = 703) differentiated knowledge from ignorance in anticipatory looking while toddlers
+(n = 521) did not [@schuwerk2025action]. Because Onishi and Baillargeon
 used violation-of-expectation looking rather than anticipatory looking, these failures bear on
 their result only indirectly, and the infant evidence remains contested rather than refuted.
 [Marr:A]
@@ -663,9 +662,9 @@ action descriptions primes attachment whereas matched colour sequences do not
 [@vandecavey2016domain]. [Marr:A] Fitch and Martins review evidence that lateral premotor
 cortex, including Broca's area, supports hierarchical processing in language, music and some
 action sequences [@fitch2014hierarchical]. [Marr:A/I] Most priming studies manipulate
-attachment side rather than depth of embedding, most include Scheepers as an author, and the
-robustness of the mathematics-to-language effect in large independent samples is not
-established by the sources verified for this review. The implementation is shared, not
+attachment side rather than depth of embedding, most include Scheepers as an author, and no
+large independent replication of the mathematics-to-language effect was found. The
+implementation is shared, not
 language-free: in 44 left-hemisphere patients, posterior temporal lesions slowed visual
 recursion, and in an exploratory analysis visual and linguistic embedding accuracies
 correlated [@martins2019recursive]; in an fMRI comparison of humans and untrained macaques,
@@ -726,55 +725,57 @@ syntax helps build this format during development; it does not run it in adults.
 ### 7.2 Development and adult limits
 
 First-order false belief was established with the unexpected-transfer paradigm
-[@wimmer1983beliefs]; second-order attribution ("John thinks that Mary thinks...") emerges at
-about 5 to 7 years depending on method [@perner1985john; @miller2009children;
+[@wimmer1983beliefs]; second-order attribution ("John thinks that Mary thinks...") emerges
+at about 5 to 7 years depending on method [@perner1985john; @miller2009children;
 @sullivan1994preschoolers]. [Marr:A] Adult depth is contested. Errors rose steeply around
 fifth order on the original higher-order task [@kinderman1998theory], and adults tracked at
 least seven levels whether states were described explicitly or conveyed implicitly, more
-easily in the implicit format [@ogrady2015ease]; but with stricter tasks level-5 accuracy fell to 17 and 15 per
-cent (against 80 per cent on the originals), reaching 45 per cent only with bonuses,
-unlimited time and a taught strategy [@wilson2023recursive]. [Marr:A] Recursive mindreading
-is effortful and limited like recursion elsewhere, which suggests a shared embedding
-bottleneck and removes depth as a marker of singularity.
+easily in the implicit format [@ogrady2015ease]; but with stricter tasks level-5 accuracy
+fell to 17 and 15 per cent (against 80 per cent on the originals), reaching 45 per cent only
+with bonuses, unlimited time and a taught strategy [@wilson2023recursive]. [Marr:A]
+Recursive mindreading is effortful and limited like recursion elsewhere, which suggests a
+shared embedding bottleneck and removes depth as a marker of singularity.
 
 ### 7.3 Complement syntax as constructor
 
 Complement clauses ("she thinks [that the toy is in the box]") let a false proposition be
 embedded under a true one, and de Villiers proposes that, from the false-belief stage after
 about age 4, they supply the representational format for false belief, while describing the
-earlier interface as bidirectional [@devilliers2007interface]. [Marr:A] Complement mastery predicted
-later false belief longitudinally [@devilliers2002complements]; among 176 deaf children,
-vocabulary and complement comprehension independently predicted verbal and low-verbal theory
-of mind [@schick2007language]; a meta-analysis of 104 studies (N = 8,891) found a
-moderate-to-large language–false-belief relation, stronger from earlier language to later
-false belief than the reverse [@milligan2007language]; complement training improved false
-belief whereas relative-clause training did not [@hale2003influence; @lohmann2003role]; and
-in 258 children from under-resourced communities, complement comprehension was the major
-proximal predictor of false belief [@devilliers2025contributions]. [Marr:A]
+earlier interface as bidirectional [@devilliers2007interface]. [Marr:A] Complement mastery
+predicted later false belief longitudinally [@devilliers2002complements]; among 176 deaf
+children, vocabulary and complement comprehension independently predicted verbal and
+low-verbal theory of mind [@schick2007language]; a meta-analysis of 104 studies (N = 8,891)
+found a moderate-to-large language–false-belief relation, stronger from earlier language to
+later false belief than the reverse [@milligan2007language]; complement training improved
+false belief whereas relative-clause training did not [@hale2003influence;
+@lohmann2003role]; and in 258 children from under-resourced communities, complement
+comprehension was the major proximal predictor of false belief
+[@devilliers2025contributions]. [Marr:A]
 
 Three challenges qualify the account. German-speaking children understood "want that"
 complements well before "think that" and false belief, although German uses the same
 complementiser for both [@perner2003want]; in English and Cantonese 4-year-olds the
 complement effect vanished once general language comprehension was controlled
 [@cheung2004relative]; and in the meta-analysis, measures of memory for complements gave the
-largest effect but not a significantly larger one than other language measures, so it neither
-singles out complements nor counts against them [@milligan2007language]. [Marr:A] What links
-complements to attitudes is also open:
-truth contrast between clauses, rather than recursion as such, may be the trigger
-[@devilliers2014recursive; @hollebrandse2014children]; in 89 Turkish children, complex working
-memory was the main predictor of second-order false belief [@arslan2017syntactic]; and in 414
-adults, higher-order intentionality predicted recursive-syntax performance, a relation
-reported to reverse above fifth order [@oesch2017emergence]. Corballis's thesis that recursion, not language, is the key to the
-human mind, with mentalising as recursive embedding of perspective [@corballis2011recursive;
-@suddendorf2007evolution], is weakened at high depths but not at levels two and three.
-[Marr:C]
+largest effect but not a significantly larger one than other language measures, so it
+neither singles out complements nor counts against them [@milligan2007language]. [Marr:A]
+What links complements to attitudes is also open: truth contrast between clauses, rather
+than recursion as such, may be the trigger [@devilliers2014recursive;
+@hollebrandse2014children]; in 89 Turkish children, complex working memory was the main
+predictor of second-order false belief [@arslan2017syntactic]; and in 414 adults,
+higher-order intentionality predicted recursive-syntax performance, a relation reported to
+reverse above fifth order [@oesch2017emergence]. Corballis's thesis that recursion, not
+language, is the key to the human mind, with mentalising as recursive embedding of
+perspective [@corballis2011recursive; @suddendorf2007evolution], is weakened at high depths
+but not at levels two and three. [Marr:C]
 
 ### 7.4 Not run in language
 
-PH, a single patient with impaired complement clauses, passed first-order and non-verbal
-second-order false belief, though the authors leave open a role for "ToM semantics", the
-lexical semantics of mental-state terms [@apperly2006intact]. [Marr:A/I] The interference evidence, as corrected in the gap
-research, is not language-specific. Verbal shadowing, but not tapping, impaired 81 adults on
+Adult belief attribution does not borrow the language network's machinery for complements.
+PH (section 5.2) passed false-belief tasks despite impaired complement clauses, though the
+authors leave open a role for "ToM semantics", the lexical semantics of mental-state terms
+[@apperly2006intact]; he is a single case. [Marr:A/I] The interference
+evidence is not language-specific. Verbal shadowing, but not tapping, impaired 81 adults on
 non-verbal false belief [@newton2007thinking]; but in two experiments of 72 adults each, a
 non-verbal rhythm task matched for working-memory load impaired it equally, "suggesting that
 language is not specifically necessary for adult theory of mind" [@dungan2012matched]; and in
@@ -798,17 +799,17 @@ monkeys represent others' knowledge but not their beliefs [@marticorena2011monke
 [Marr:A] Great apes looked in anticipation of an agent searching where he falsely believed
 an object to be [@krupenye2016great], and only apes that had themselves experienced the
 barrier as opaque did so, which tells against a pure behaviour-rule reading
-[@kano2019great]. But a preregistered replication of four anticipatory-looking tasks in adults
-reliably replicated only one, which failed once confounds were removed [@kulke2018implicit],
-and in the multi-lab ManyBabies 2 study (a preprint, listed as accepted in *Child
-Development*) adults (n = 703) differentiated knowledge from ignorance in anticipatory
-looking while toddlers (n = 521) did not [@schuwerk2025action]. This weakens ape claims that
-rest on the same measure; Penn and Povinelli had already argued that the protocols then in
-use gave no compelling evidence that animals represent unobservable mental states
-[@penn2007lack]. No animal study tests second-order attitudes. On a true/false
-statement-verification benchmark, one large language model matched adults' aggregate accuracy
-across orders two to six; humans were significantly better only at fifth order, and the
-model's higher score at sixth order was not a significant difference. The authors read this
+[@kano2019great]. But the anticipatory-looking measure replicates poorly in humans (section
+5.6) [@kulke2018implicit; @schuwerk2025action], which weakens ape claims that rest on it;
+Penn and Povinelli had already argued that the protocols then in use gave no compelling
+evidence that animals represent unobservable mental states [@penn2007lack]. [Marr:A] No
+animal study tests second-order attitudes, so the claim that the attitude-embedding format
+is uniquely human is untested in animals rather than supported by animal failures.
+
+On a true/false statement-verification benchmark, one large language model matched adults'
+aggregate accuracy across orders two to six; humans were significantly better only at fifth
+order, and the model's higher score at sixth order was not a significant difference. The
+authors read this
 as evidence of theory-of-mind capabilities while declining to identify it with the human
 ability [@street2026llms]. The human curve on this format is non-monotonic, stricter tasks
 show much lower human depth [@wilson2023recursive], and accuracy on one format does not show
@@ -824,25 +825,27 @@ load-matched verbal interference to adult second-order false belief.
 
 Structured counterfactual inference, which supposes an antecedent contrary to fact, holds
 the rest of a structured causal or role model fixed, propagates the change to unobserved
-consequences and keeps factual and supposed worlds together, is the best-supported candidate
-for a uniquely human inferential operation. [Marr:C/A] The animal literature documents its
-components but never the operation.
+consequences and keeps factual and supposed worlds together, is the strongest candidate for a
+uniquely human inferential operation. [Marr:C/A] The animal literature documents its
+components but has never tested the operation itself, so the candidacy rests on an untested
+gap, not on animal failures. Human adults, by contrast, meet all five diagnostics set out
+below (sections 8.2 and 8.3).
 
 ### 8.2 A distinction the literature needs
 
-The gap research on causal and counterfactual inference (note 19) separates a
-*foregone-outcome representation*, which encodes the value of an unchosen option, displayed
-or learned, as one more outcome variable, from *structured counterfactual inference*. Its
-diagnostics are that the counterfactual value is computed rather than displayed, the
-antecedent is novel, consequences require multi-step propagation, answers depend on causal
-structure, and factual and supposed worlds are held together (Table 4). [Marr:A]
+Following note 19, this chapter separates a *foregone-outcome representation*, which encodes
+the value of an unchosen option, displayed or learned, as one more outcome variable, from
+*structured counterfactual inference*. Its diagnostics are that the counterfactual value is
+computed rather than displayed, the antecedent is novel, consequences require multi-step
+propagation, answers depend on causal structure, and factual and supposed worlds are held
+together (Table 4). [Marr:A]
 
 Table 4. Counterfactual-like representations and the evidence for them.
 
 | Representation | Evidence | Meets the diagnostics? | Marr |
 |----------------|----------|------------------------|------|
 | Foregone outcome | Monkeys' choices and anterior cingulate and prefrontal neurons track rewards for unchosen options [@hayden2009fictive; @abe2011distributed] | No: the value is displayed or learned | A; I |
-| Regret | Rats and mice respond to missed offers caused by their own choices [@steiner2014behavioral; @sweis2018mice]; orbitofrontal patients report no regret [@camille2004involvement; @coricelli2005regret] | Partly: the lost option must be recalled | A; I |
+| Regret | Rats and mice respond to missed offers caused by their own choices [@steiner2014behavioral; @sweis2018mice]; orbitofrontal patients report no regret [@camille2004involvement], and medial orbitofrontal activity tracks regret in healthy adults [@coricelli2005regret] | Partly: the lost option must be recalled | A; I |
 | Non-occurrence mapping | Rats learn action–outcome-absence relations dependent on infralimbic cortex [@laurent2015factual; @laurent2016extinction] | No: a learned contingency | A; I |
 | Alternative future possibilities | First-trial covering of both exits of a forked tube rises from none of the 2-year-olds to most 4-year-olds, and no ape does so on the first trial, though some apes and 2-year-olds later pass by apparent trial and error [@redshaw2016children; @suddendorf2017preparatory]; chimpanzees protect both food pieces from a competitor [@engelmann2023chimpanzeesa], with leaner explanations argued [@redshaw2024can] | Future, not counterfactual; contested in apes | A |
 | Intervention versus observation | Humans distinguish seeing from doing [@waldmann2005seeing; @sloman2005do]; rats discount their own interventions [@blaisdell2006causal], challenged by a response-competition replication [@dwyer2009causal] | In humans; contested in rats | A |
@@ -855,17 +858,22 @@ representation of reality, an ability that develops through childhood, contribut
 false-belief reasoning and is impaired after prefrontal injury [@byrne2005rational;
 @byrne2016counterfactual]. [Marr:C/A] When counterfactual and basic conditional reasoning
 give different answers, children find the tasks hard well into the school years
-[@rafetseder2010counterfactual; @rafetseder2013counterfactual], yet with a clear, novel
-causal structure 4-year-olds are above chance and 5-year-olds at ceiling
-[@nyhout2019mature; @harris1996children; @beck2006children]. [Marr:A] In adults, truth-value
-N400 effects are as large and early for counterfactual as for real-world sentences in
-constraining contexts [@nieuwland2012if]: the supposed world is available for semantic
-evaluation as soon as words are integrated. [Marr:A/I] People judging whether one billiard
-ball caused another's motion spontaneously look to where the second ball would have gone had
-the first been absent [@gerstenberg2017eyetracking]. Prefrontal patients are impaired on
+[@rafetseder2010counterfactual; @rafetseder2013counterfactual]. Yet 3- to 5-year-olds answer
+counterfactual questions accurately in causal-reasoning tasks [@harris1996children], and with a
+clear, novel causal structure 4-year-olds are above chance and 5-year-olds at ceiling
+[@nyhout2019mature]; marking both possible outcomes, or answering an open counterfactual
+question, is harder than answering a single one [@beck2006children]. [Marr:A] In adults, the
+N400 (an event-related-potential component sensitive to semantic fit) shows truth-value
+effects as large and early for counterfactual as for real-world sentences in constraining
+contexts [@nieuwland2012if]: the supposed world is available for semantic evaluation as soon
+as words are integrated. [Marr:A/I] People judging whether one billiard ball caused
+another's motion spontaneously look to where the second ball would have gone had the first
+been absent [@gerstenberg2017eyetracking]. [Marr:A] Prefrontal patients are impaired on
 spontaneous but not prompted counterfactual thinking [@gomezbeldarrain2005only], which
-separates generating antecedents from evaluating supplied ones [@vanhoeck2015cognitive].
-[Marr:I] Children report regret and relief by at least 6 to 7 years
+suggests that prefrontal cortex is needed to generate counterfactual antecedents rather than
+to evaluate supplied ones; a review places counterfactual reasoning in interacting networks
+for simulation, cognitive control and valuation [@vanhoeck2015cognitive]. [Marr:A/I]
+Children report regret and relief by at least 6 to 7 years
 [@mccormack2016development], and Hoerl and McCormack argue that animals have only a temporal
 updating system whereas humans also represent events as located in time
 [@hoerl2019thinking]. [Marr:A]
@@ -898,17 +906,20 @@ Aesop's-fable paradigm are explained by object preferences plus trial and error
 small direct replication [@taylor2012new; @oneill2021new]. Povinelli and Henley argue that
 first-order perceptual relations suffice for chimpanzee successes [@povinelli2020more], and
 Penn and Povinelli conclude that animal causal cognition fits neither the traditional
-associationist nor the inferential account [@penn2007causal]. None of these studies tests counterfactual
-inference. [Marr:A]
+associationist nor the inferential account [@penn2007causal]. [Marr:A] None of these
+studies tests counterfactual inference: they test prospective causal prediction, which is
+why the claim of section 8.1 rests on an untested gap.
 
 ### 8.5 Symbolic accounts of deduction
 
-Rule-based and model-based accounts of human deduction both posit structured symbolic
-representations: natural deduction with variables [@rips1994psychology], mental-logic
-inference schemas [@braine1998mental], and structured, iconic models of possibilities
+The symbolic accounts of human deduction agree on a structured format and disagree on the
+procedure; what the evidence fixes best is the capacity limit on the bindings they share.
+Rule-based and model-based accounts both posit structured symbolic representations: natural
+deduction with variables [@rips1994psychology], mental-logic inference schemas
+[@braine1998mental], and structured, iconic models of possibilities
 [@johnsonlaird2010mental; @khemlani2018facts]. [Marr:A] A meta-analysis of twelve theories of
-syllogistic reasoning found none adequate [@khemlani2012theories]. A capacity measure
-complements them. Relational complexity, the number of arguments that must be bound in
+syllogistic reasoning found none adequate [@khemlani2012theories]. [Marr:A] A capacity
+measure complements them. Relational complexity, the number of arguments that must be bound in
 parallel, has a soft adult limit of four [@halford1998processing; @halford2005variables];
 ternary relations are mastered at a median age of five [@andrews2002cognitive]; prefrontal
 patients fail to integrate relations [@waltz1999system]; and rising complexity recruits
@@ -935,30 +946,31 @@ structured operation in any non-human species.
 Hauser proposes four uniquely human capacities ("humaniqueness"): generative computation;
 mental symbols that readily externalise experience; "promiscuous interfaces" that combine
 representations from different domains, as number, belief, causality and harm combine in a
-moral judgement; and abstract thought [@hauser2009possibility, a non-peer-reviewed perspective
-essay]. [Marr:C] Penn, Holyoak and
-Povinelli argue that humans alone approximate the higher-order, systematic, relational
-capacities of a physical symbol system, a discontinuity that "runs much deeper than even the
-spectacular scaffolding provided by language or culture alone can explain"
-[@penn2008darwinsa; @penn2008darwinsb]. [Marr:C/A] Premack found animal–human similarities
-small and dissimilarities large across eight cases [@premack2007human], treats language as
-one of six human symbol systems [@premack2004language], and rejects relational
-reinterpretation because chimpanzees solve simple analogies, explaining human
-domain-generality instead by the "interweaving of evolutionarily independent abilities"
-[@premack2010humans]. [Marr:C] Pinker proposes that intelligence is an adaptation to a
-knowledge-using, socially interdependent "cognitive niche", with metaphorical abstraction
-letting humans co-opt intuitive theories evolved for physical and social problems
-[@pinker2010cognitive; @pinker2007stuff], and rejects the hypothesis that recursion alone is
-uniquely human [@pinker2005faculty]. [Marr:C/A] Gallistel locates uniqueness in the
-externalisation of ancient predicate–argument structures [@gallistel2011prelinguistic].
-Berwick and Chomsky locate it in Merge, which "is likely to have emerged quite recently"
-[@berwick2016why; @bolhuis2014language], whereas Hauser and colleagues argue that the
-evolutionary evidence is too poor to test such claims [@hauser2014mystery]. Outside the camp,
-Deacon places the threshold at "symbolic reference", co-evolving with an expanded prefrontal
-cortex [@deacon1997symbolic], a proposal criticised for unorthodox use of "reference",
-"index" and "symbol" (a non-peer-reviewed review) [@hurford1998review]; and the
-cultural-niche account rests human success on cumulative social learning
-[@boyd2011cultural]. Table 5 sets the accounts against the evidence of this chapter.
+moral judgement; and abstract thought [@hauser2009possibility, a non-peer-reviewed
+perspective essay]. [Marr:C] Penn, Holyoak and Povinelli argue that humans alone approximate
+the higher-order, systematic, relational capacities of a physical symbol system, a
+discontinuity that "runs much deeper than even the spectacular scaffolding provided by
+language or culture alone can explain" [@penn2008darwinsa; @penn2008darwinsb]. [Marr:C/A]
+Premack found animal–human similarities small and dissimilarities large across eight cases
+[@premack2007human], treats language as one of six human symbol systems
+[@premack2004language], and rejects relational reinterpretation because chimpanzees solve
+simple analogies, explaining human domain-generality instead by the "interweaving of
+evolutionarily independent abilities" [@premack2010humans]. [Marr:C] Pinker proposes that
+intelligence is an adaptation to a knowledge-using, socially interdependent "cognitive
+niche", with metaphorical abstraction letting humans co-opt intuitive theories evolved for
+physical and social problems [@pinker2010cognitive; @pinker2007stuff], and rejects the
+hypothesis that recursion alone is uniquely human [@pinker2005faculty]. [Marr:C/A] Gallistel
+locates uniqueness in the externalisation of ancient predicate–argument structures
+[@gallistel2011prelinguistic]. Berwick and Chomsky locate it in Merge, which "is likely to
+have emerged quite recently" [@berwick2016why; @bolhuis2014language], whereas Hauser and
+colleagues argue that the evolutionary evidence is too poor to test such claims
+[@hauser2014mystery]. [Marr:C] Outside the camp, Deacon places the threshold at "symbolic
+reference", enabled by an expanded prefrontal cortex and co-evolving with language
+[@deacon1997symbolic]; his link between levels is that enabling relation, a proposal
+criticised for unorthodox use of "reference", "index" and "symbol" (a non-peer-reviewed
+review) [@hurford1998review]. [Marr:C/I] The cultural-niche account rests human success on
+cumulative social learning [@boyd2011cultural]. [Marr:C] Table 5 sets the accounts against
+the evidence of this chapter.
 
 Table 5. Accounts of human uniqueness.
 
@@ -1043,16 +1055,19 @@ Table 6. Evidence for the language–thought positions.
 | (d) | Supported for format (MDL fits, additivity, amodality) | Not tested in deprivation | Format supported; uniqueness graded |
 | (e) | Supported and selective (exact number, colour labels, single-dimension categorisation) | Not applicable | Compatible with (b) and (d) |
 
-The evidence supports a two-part view. Mature human thought is not run in natural language:
-its inferential operations in arithmetic, deduction, belief attribution, spatial conjunction
-and visual recursion survive the loss or blocking of language. [Marr:A] But some human
-concepts (explicit false belief, exact large cardinalities, possibly flexible spatial
-conjunctions) are built with the help of a shared symbol system, and for false belief that
-help appears to need to arrive in childhood, on small and schooling-confounded samples. The best fit is (b) or (d) for the vehicle of thought, (c-dev)
-for the acquisition of particular concepts and (e) for online use. Two cautions follow. No
-survey shows that the dissociation evidence has moved most of the symbolic camp toward (b):
-Fodor, Pinker and Gallistel held (b) before it, Dehaene's group places human-specific
-competence in non-linguistic languages of thought, and Chomsky keeps (a). And whether (a)
+The evidence supports a two-part view. Mature human thought does not run on the machinery of
+natural language: its inferential operations in arithmetic, deduction, belief attribution,
+spatial conjunction and visual recursion survive the loss or blocking of language. [Marr:A]
+As section 5.4 shows, this leaves open whether the format of thought shares natural
+language's constituent structure. But some human concepts (explicit false belief, exact
+large cardinalities, possibly flexible spatial conjunctions) are built with the help of a
+shared symbol system, and for false belief that help appears to need to arrive in childhood,
+on small and schooling-confounded samples. [Marr:A] The best fit is (b) or (d) for the
+vehicle of thought, (c-dev) for the acquisition of particular concepts and (e) for online
+use. Two cautions follow. The dissociation evidence has not demonstrably moved the symbolic
+camp toward (b): Fodor, Pinker and Gallistel held (b) before it, Dehaene's group places
+human-specific competence in non-linguistic languages of thought, and Chomsky keeps (a).
+And whether (a)
 converges with (b) and (d) depends on whether the shared structure-building code revealed by
 cross-domain priming and posterior temporal recursion data is Merge, which present evidence
 does not decide.
@@ -1070,10 +1085,11 @@ does not decide.
 - [Marr:A] Natural language is not the online medium of cross-domain combination in adults;
   it helps children build cross-domain conjunctions and role–filler bindings, and adults use
   lexical codes as optional tools.
-- [Marr:I] The inferential core of adult arithmetic, algebra, deduction and belief
-  attribution does not require the perisylvian language network; via explicit premises about
-  locus, null results, selectivity and format, this licenses only an algorithmic-level
-  necessity claim.
+- [Marr:A/I] The inferential core of adult arithmetic, algebra, deduction and belief
+  attribution does not require the perisylvian language network. Given explicit premises
+  about locus, null results and selectivity, this licenses an algorithmic-level necessity
+  claim (the core does not use that network's computations); because the format premise
+  fails, it does not show that the format of thought lacks natural-language-like structure.
 - [Marr:A] Aphasia and deprivation form a crossed pattern for false belief: the best-supported
   reading is that it is built with the help of language, with a sensitive period, but not run
   in it; the deprivation samples are small and confounded with schooling, and infant
@@ -1081,12 +1097,21 @@ does not decide.
 - [Marr:C/A] Recursive mental programs whose difficulty tracks minimum description length
   are well supported as a human format; comparative data make their uniqueness a matter of
   degree, spontaneity and cross-domain reuse.
+- [Marr:A] Cross-domain structural priming, recursion under verbal interference and
+  agrammatic arithmetic point to a hierarchical structure-building code that language
+  shares with arithmetic, music and action rather than owns; whether that code is Merge is
+  undecided.
 - [Marr:A] The best candidates for uniquely human operations are an attitude-embedding
   format, not mentalising depth, and structured counterfactual inference, of which animals
-  show only components.
+  show only components. For both, uniqueness rests partly on the absence of animal tests.
 - [Marr:C] The classical accounts converge on cross-domain combination as the human
   difference, and the comparative profile fits interface and relational accounts better
   than recursion-only accounts.
+- [Marr:C/A] On the language–thought relation, the evidence favours a language of thought
+  prior to natural language, or several internal languages of thought, as the vehicle of
+  thought; construction by a public symbol system for particular concepts; and lexical codes
+  as optional online tools. Natural language as the adult online medium is not supported,
+  and the dissociation evidence neither supports nor refutes Chomsky's I-language thesis.
 
 ## Open questions
 
@@ -1096,8 +1121,9 @@ does not decide.
 - Does training on an artificial count list with transparent recursive morphology causally
   accelerate successor-function knowledge, relative to an opaque list of equal length?
 - Does training that builds a placeholder notation for density or fractions yield larger,
-  more transferable conceptual change than matched training without the notation, and can
-  bootstrapping be formally specified for such a case?
+  more transferable conceptual change than matched training without the notation? Can a
+  formal model of bootstrapping for such a case be shown to yield a representational system
+  that expresses distinctions its input systems cannot?
 - In a preregistered multi-site study with load-matched verbal and spatial shadowing and
   several room sizes, does verbal shadowing selectively disrupt adults' conjunction of
   geometry and landmark?

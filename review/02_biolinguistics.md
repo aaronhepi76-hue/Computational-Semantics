@@ -224,25 +224,26 @@ combines a computational-level constraint with a learning algorithm that is sens
 frequency.
 
 *Computational tests.* One study trained nine sequential sequence-to-sequence
-architectures, and tree-structured ones, on data that were ambiguous between a linear and a
-hierarchical rule. Most sequential architectures generalised question formation linearly.
-Two preferred the hierarchical rule: a GRU with location-based attention and a simple
-recurrent network with content-based attention. Only the tree-structured models chose the
-hierarchical rule on both question formation and tense reinflection [@mccoy2020syntax]
-[Marr:A]. LSTMs and Transformers trained on child-directed speech generalised "in a way
-more consistent with an incorrect linear rule". The authors conclude that the results
-"suggest that human-like generalization from text alone requires stronger biases than the
-general sequence-processing biases of standard neural network architectures"
-[@yedetore2023poor]. Lan, Chemla and Katzir argue that networks trained on child-sized
-corpora "do not succeed in acquiring or even adequately approximating wh-movement" in
-parasitic-gap and across-the-board constructions. Enriched data helped one model, which
-the authors take as tentative support for the POS argument [@lan2024large] [Marr:A]. This
-answered Wilcox, Futrell and Levy, who reported that language models acquire filler–gap
-dependencies together with their unboundedness and island constraints, and who took this
-as evidence against the POS argument "for this particular structure" [@wilcox2024using].
-No published reply by Wilcox and colleagues to Lan and colleagues was found, so the
-filler–gap case remains contested. Chapter 10 treats these studies as tests of models. Here they estimate what a learner without
-built-in hierarchy extracts from realistic input.
+architectures, and tree-structured ones, on data that were ambiguous between a linear and
+a hierarchical rule. Most sequential architectures generalised question formation
+linearly. Two preferred the hierarchical rule: a GRU with location-based attention and a
+simple recurrent network with content-based attention. Only the tree-structured models
+chose the hierarchical rule on both question formation and tense reinflection
+[@mccoy2020syntax] [Marr:A]. LSTMs and Transformers trained on child-directed speech
+generalised "in a way more consistent with an incorrect linear rule". The authors conclude
+that the results "suggest that human-like generalization from text alone requires stronger
+biases than the general sequence-processing biases of standard neural network
+architectures" [@yedetore2023poor]. Lan, Chemla and Katzir argue that networks trained on
+child-sized corpora "do not succeed in acquiring or even adequately approximating
+wh-movement" in parasitic-gap and across-the-board constructions. Enriched data helped one
+model, which the authors take as tentative support for the POS argument [@lan2024large]
+[Marr:A]. This answered Wilcox, Futrell and Levy, who reported that language models
+acquire filler–gap dependencies together with their unboundedness and island constraints,
+and who took this as evidence against the POS argument "for this particular structure"
+[@wilcox2024using]. No published reply by Wilcox and colleagues to Lan and colleagues was
+found, so the filler–gap case remains contested. Chapter 10 treats these studies as tests
+of models. Here they estimate what a learner without built-in hierarchy extracts from
+realistic input.
 
 The inference has a limit. The failure of the hierarchy-free learners tested so far on
 child-like input is evidence, by elimination over those learners, that children's
@@ -462,31 +463,32 @@ contrary to a purely abstract hierarchical account [@burroughs2021grammatical]. 
 low-frequency responses also track chunks defined by arbitrary task rules
 [@jin2020lowfrequency].
 
-Three results answer the lexical challenge. Reversing words within phrases preserved lexical
-regularities but abolished delta-band synchrony in 31 Mandarin speakers
-[@lo2022hierarchy]. Pairs of semantically related words produced weaker 1 Hz responses than
-sentences, and the authors conclude that tracking reflects multi-word chunks built by
+Three results answer the lexical challenge. Reversing words within phrases preserved
+lexical regularities but abolished delta-band synchrony in 31 Mandarin speakers
+[@lo2022hierarchy]. Pairs of semantically related words produced weaker 1 Hz responses
+than sentences, and the authors conclude that tracking reflects multi-word chunks built by
 syntactic or task-related rules [@lu2023deltaband]. N-gram statistics do not explain the
 tracking either [@ding2017rulebased]. These answers do not explain the registered null
 result, which was designed against the same lexical model and favoured it, so the lexical
-question is answered for those stimuli rather than closed. A published exchange of letters then showed that the
-hierarchical premise is disputed even among researchers who accept the effect. Kazanina and
-Tavano argue that oscillations cannot build structure by chunking, because phrase durations
-are irregular and linear chunking misses hierarchy [@kazanina2023neurala]. Lo and colleagues
-defended delta-band chunking by questioning the premise that syntax consists of
-hierarchical phrase structures [@lo2023linguistic]. Kazanina and Tavano replied that the
-construction and dependency grammars Lo and colleagues invoke are hierarchical too
-[@kazanina2023replya]. Ding defended a structure-building account, on which activity
-changes "when a new word is added to the structure or the unit closes"
-[@ding2023lowfrequency]. These three items are correspondence and were not peer reviewed.
+question is answered for those stimuli rather than closed. A published exchange of letters
+then showed that the hierarchical premise is disputed even among researchers who accept
+the effect. Kazanina and Tavano argue that oscillations cannot build structure by
+chunking, because phrase durations are irregular and linear chunking misses hierarchy
+[@kazanina2023neurala]. Lo and colleagues defended delta-band chunking by questioning the
+premise that syntax consists of hierarchical phrase structures [@lo2023linguistic].
+Kazanina and Tavano replied that the construction and dependency grammars Lo and
+colleagues invoke are hierarchical too [@kazanina2023replya]. Ding defended a
+structure-building account, on which activity changes "when a new word is added to the
+structure or the unit closes" [@ding2023lowfrequency]. These three items are
+correspondence and were not peer reviewed.
 
 On balance, a purely lexical account is hard to sustain against the reversal and
 paired-word results, although the registered null result remains unexplained. The
-task-chunking result cuts both ways. If chunks defined by arbitrary rules yield the same signature, frequency tagging
-cannot by itself distinguish syntactic constituency from domain-general grouping. Add the
-registered null result and the contribution of prosody, and the paradigm shows only that
-listeners build multi-word units endogenously. It does not show that those units are
-hierarchical constituents.
+task-chunking result cuts both ways. If chunks defined by arbitrary rules yield the same
+signature, frequency tagging cannot by itself distinguish syntactic constituency from
+domain-general grouping. Add the registered null result and the contribution of prosody,
+and the paradigm shows only that listeners build multi-word units endogenously. It does
+not show that those units are hierarchical constituents.
 
 ### 6.3 Intracranial dynamics and the comparison of parsers
 
@@ -743,33 +745,33 @@ domain-general in use yet specific to humans (Section 4). No failed replication 
 reported, but neither has a direct replication. The samples are small (14 participants in
 the first study), the behavioural case is a single savant with four linguistically trained
 controls, and the imaging comes from one research circle. No response from that circle to
-the domain-general reading of the visuo-spatial result was found. "Unreal" rules may be harder, or handled by non-linguistic systems. That
-is not a confound, since Smith and colleagues predicted it, but it means the neural
-contrast may index difficulty or general problem solving rather than the boundary of the
-faculty.
+the domain-general reading of the visuo-spatial result was found. "Unreal" rules may be
+harder, or handled by non-linguistic systems. That is not a confound, since Smith and
+colleagues predicted it, but it means the neural contrast may index difficulty or general
+problem solving rather than the boundary of the faculty.
 
 *The argument about machines.* Moro, Greco and Cappa argue that "the existence of
 impossible languages for humans does not have any equivalent for LLM", "making them
 unsuitable models of the human language faculty" [@moro2023large]. The argument's strong
-public form, that such models "learn humanly possible and humanly impossible languages with
-equal facility", comes from a newspaper essay that was not peer reviewed
+public form, that such models "learn humanly possible and humanly impossible languages
+with equal facility", comes from a newspaper essay that was not peer reviewed
 [@chomsky2023noam]. The essay linked that claim to recurrent networks that learned
 agreement equally well in unnatural structures [@mitchell2020priorless;
 @bowers2026studies]. A small GPT-2 model was later reported to struggle "to learn
 impossible languages when compared to English" [@kallini2024mission]. Hunter argued that
-the decisive comparison confounds the contrast between count-based and
-constituency-based rules with the contrast between non-adjacent and adjacent dependencies,
-so that it leaves the relevant asymmetry untested [@hunter2025kallini]. When the method was extended to nine languages, only 28 of 54 pairs
-of language and perturbation went in the expected direction [@ziv2026biasless] [Marr:A].
-A twelve-language study found partial separation instead: GPT-2 small "can largely
-distinguish" attested from impossible languages, without perfect separation and with
-biases "weaker than those found in human learners" [@yang2025anything]. Taken with the
-human evidence, these critiques specify what a fair test needs: a matched asymmetry between
-constituency-based and count-based dependencies [@hunter2025kallini], measured across
-languages [@ziv2026biasless], with complexity and randomness controlled
-[@bowers2026studies], and a categorical signature, not merely slower learning. One
-concession is owed: the "equal facility" claim is not true of every impossible language.
-Chapter 10 assesses the evidence on machines.
+the decisive comparison confounds the contrast between count-based and constituency-based
+rules with the contrast between non-adjacent and adjacent dependencies, so that it leaves
+the relevant asymmetry untested [@hunter2025kallini]. When the method was extended to nine
+languages, only 28 of 54 pairs of language and perturbation went in the expected direction
+[@ziv2026biasless] [Marr:A]. A twelve-language study found partial separation instead:
+GPT-2 small "can largely distinguish" attested from impossible languages, without perfect
+separation and with biases "weaker than those found in human learners"
+[@yang2025anything]. Taken with the human evidence, these critiques specify what a fair
+test needs: a matched asymmetry between constituency-based and count-based dependencies
+[@hunter2025kallini], measured across languages [@ziv2026biasless], with complexity and
+randomness controlled [@bowers2026studies], and a categorical signature, not merely slower
+learning. One concession is owed: the "equal facility" claim is not true of every
+impossible language. Chapter 10 assesses the evidence on machines.
 
 *Open problem.* Does the Broca's-area signature replicate with preregistered rules, more
 than 40 participants and localisers defined in each participant, in both adults and

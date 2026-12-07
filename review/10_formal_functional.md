@@ -13,44 +13,44 @@ method: "LLM-assisted synthesis, see workflows/chapters.js"
 
 Discussion of large language models (LLMs) and human language often runs two inferences
 together: from fluent text to thought, and from fluent text to knowledge of a grammar. This
-chapter argues three things. The human evidence that language and reasoning are implemented
-in separable systems blocks the first inference, and the symbolic camp accepts this
-(Sections 2 and 3). The second inference is unsupported, because the evidence offered for it
-measures the distribution of strings, not the generative procedure that the classical
-tradition takes linguistic competence to be (Sections 6 to 9). And the impossible-languages
-argument is false in its popular form, but its narrower form, an asymmetry between matched
+chapter argues three things. Human evidence that language and reasoning are implemented in
+separable systems blocks the first inference, and the symbolic camp accepts this (Sections
+2 and 3). The second inference is unsupported, because the evidence offered for it measures
+the distribution of strings, not the generative procedure that the classical tradition
+takes linguistic competence to be (Sections 6 to 9). And the impossible-languages argument
+is false in its popular form, but its narrower form, an asymmetry between matched
 structure-based and count-based rules, has not been refuted, because no study of language
-models has yet tested it (Sections 4 and 5). Section 10 states what an LLM would have to
-show to count as a model of linguistic competence.
+models has tested it (Sections 4 and 5). Section 10 states what an LLM would have to show to
+count as a model of linguistic competence.
 
 Four constructs must be kept apart.
 
-- **Formal linguistic competence**, in the sense of Mahowald and colleagues, is "the
-  knowledge of rules and statistical regularities of language": the capacities needed for
-  "getting the form of language right", namely phonotactics, productive morphology, the fit
-  of words to syntactic slots, and syntax [@mahowald2024dissociating] [Marr:C]. (The
-  wording is that of the authors' final arXiv version and of the PubMed Central author
-  manuscript; the publisher's typeset text was not checked.)
+- **Formal linguistic competence**, for Mahowald and colleagues, is "the knowledge of rules
+  and statistical regularities of language", the capacities for "getting the form of
+  language right": phonotactics, productive morphology, the fit of words to syntactic slots,
+  and syntax [@mahowald2024dissociating] [Marr:C]. (The wording is that of the authors'
+  final arXiv version and PubMed Central author manuscript; the typeset text was not
+  checked.)
 - **Functional linguistic competence** is the set of "non-language-specific cognitive
   functions that are required when using language … in real-world circumstances": formal
   reasoning, world knowledge, situation modelling, and social reasoning including theory of
   mind (ToM) [@mahowald2024dissociating] [Marr:C].
 - An **I-language** is an internal, individual and intensional generative procedure that
-  pairs hierarchical structures with sound and meaning. It contrasts with an
-  **E-language**, a set of utterances. **Competence**, the knowledge the grammar
-  characterises, contrasts with **performance**, its use under limits of memory and time
-  [@chomsky1965aspects; @chomsky1986knowledge; @everaert2015structures] [Marr:C].
+  pairs hierarchical structures with sound and meaning; an **E-language** is a set of
+  utterances. **Competence**, the knowledge the grammar characterises, contrasts with
+  **performance**, its use under limits of memory and time [@chomsky1965aspects;
+  @chomsky1986knowledge; @everaert2015structures] [Marr:C].
 - An **impossible language**, in Moro's sense, is a logically possible rule system that no
-  human grammar instantiates and that the language faculty does not acquire. The paradigm
-  case is a rule stated over linear positions or word counts ("rigid" distances) rather than
-  over hierarchical constituents [@moro2008boundaries; @moro2016impossible] [Marr:C].
+  human grammar instantiates and that the language faculty does not acquire, paradigmatically
+  a rule stated over linear positions or word counts ("rigid" distances) rather than over
+  hierarchical constituents [@moro2008boundaries; @moro2016impossible] [Marr:C].
 
-Mahowald et al.'s formal competence includes statistical regularities; an I-language does
-not. Much of the dispute turns on that difference. Marr's three levels [@marr1982vision]
-organise the evidence (Table 1). The chapter's main methodological claim is that the
-impossible-language comparison has usually set human neural selectivity (implementational)
-against LLM ease of learning (behavioural, used as evidence about the algorithm); Section 5.3
-separates them.
+Formal competence in Mahowald et al.'s sense includes statistical regularities; an
+I-language does not, and much of the dispute turns on that difference. Marr's three levels
+[@marr1982vision] organise the evidence (Table 1). The chapter's main methodological claim
+is that the impossible-language comparison has usually set human neural selectivity
+(implementational) against LLM ease of learning (behavioural, used as evidence about the
+algorithm); Section 5.3 separates them.
 
 **Table 1. The chapter's questions by Marr level.**
 
@@ -64,88 +64,84 @@ separates them.
 
 ## 2. Language and thought come apart in the human brain
 
-**Thesis.** In adult humans, a left fronto-temporal network that is selective for language
-is separable from the domain-general multiple-demand (MD) network and from the ToM network,
-and the core of arithmetic, deduction and belief reasoning survives acquired aphasia,
-although relational reasoning and some categorisation do not. This is an implementational
-result [Marr:I]. With stated linking premises it supports a necessity claim about
-procedures: the inferential core of these capacities does not require the computations of
-the language network [Marr:A]. It does not by itself show that the format of thought lacks
-language-like constituent structure.
+**Thesis.** In adults, a left fronto-temporal network selective for language is separable
+from the domain-general multiple-demand (MD) network and from the ToM network, and the core
+of arithmetic, deduction and belief reasoning survives acquired aphasia, although relational
+reasoning and some categorisation do not. This is an implementational result [Marr:I].
+With stated linking premises it supports a necessity claim about procedures: the
+inferential core of these capacities does not require the language network's computations
+[Marr:A]. It does not show that the format of thought lacks language-like constituent
+structure.
 
 ### 2.1 Selectivity, necessity and the ToM network
 
-*Selectivity.* Fedorenko, Behr and Kanwisher defined language regions in each participant
-(sentences versus lists of nonwords) and found "little or no response" in them to
-arithmetic, working memory, cognitive control and music, the non-linguistic functions most
-often claimed to share these regions [@fedorenko2011functional] [Marr:I]. Separate frontal and
-parietal MD regions respond across arithmetic, working memory and inhibition, often directly
-beside language-selective ones, including inside Broca's area [@fedorenko2013broad;
-@fedorenko2012language] [Marr:I]. Comprehension of computer code (Python, and the graphical
-language ScratchJr) drove strong bilateral MD responses but weak or no language-network
-responses, although code is "structurally similar to natural language"
-[@ivanova2020comprehension]. Independently, code comprehension shares fronto-parietal
-resources with formal logical inference [@liu2020computer] [Marr:I]. Explicit symbol
-manipulation in an artificial formal language therefore runs outside the language network.
+*Selectivity.* With language regions defined in each participant (sentences versus nonword
+lists), Fedorenko, Behr and Kanwisher found "little or no response" in them to arithmetic,
+working memory, cognitive control and music [@fedorenko2011functional] [Marr:I]. Frontal
+and parietal MD regions respond across arithmetic, working memory and inhibition, often
+directly beside language-selective ones, including inside Broca's area
+[@fedorenko2013broad; @fedorenko2012language] [Marr:I]. Comprehending computer code
+(Python; the graphical language ScratchJr) drove strong MD responses but weak or no
+language-network responses, although code is "structurally similar to natural language"
+[@ivanova2020comprehension], and code comprehension shares fronto-parietal resources with
+formal logical inference [@liu2020computer] [Marr:I]. Explicit symbol manipulation in an
+artificial formal language therefore runs outside the language network.
 
-*Necessity.* Lesion evidence tests necessity rather than recruitment. An agrammatic aphasic
-patient retained causal reasoning and ToM performance [@varley2000evidence]. Three men with
-large left perisylvian lesions and severe grammatical impairment kept all basic calculation
-procedures, including problems "involving recursiveness and structure-dependent operations"
-such as bracket equations [@varley2005agrammatic]. Algebraic transformations likewise
-survive severe aphasia [@klessinger2007algebra] [Marr:A/I; the inference runs from a lesion
-dissociation (I) to calculation procedures that do not require grammatical computation (A)]. In functional imaging, deduction and algebra
-dissociate from sentence processing [@monti2009boundaries; @monti2012thought], and advanced
-mathematical reflection in professional mathematicians recruits networks distinct from the
-language areas [@amalric2016origins] [Marr:I]. The most direct recent test found that the
-language network is not engaged during inductive or deductive logic, that people with
-severe aphasia perform logic tasks normally, that induction recruits the MD network, and
-that deduction draws on regions distinct from both [@kean2026evidence] [Marr:I]. Even
-event semantics does not require the language network: two individuals with global aphasia
-judged pictured events' plausibility near control level [@ivanova2021language] [Marr:I].
+*Necessity.* Lesions test necessity rather than recruitment. An agrammatic aphasic patient
+retained causal reasoning and ToM performance [@varley2000evidence]. Three men with large
+left perisylvian lesions and severe agrammatism kept all basic calculation procedures,
+including problems "involving recursiveness and structure-dependent operations" such as
+bracket equations [@varley2005agrammatic], and algebraic transformations survive severe
+aphasia [@klessinger2007algebra] [Marr:A/I; the inference runs from a lesion dissociation
+(I) to calculation procedures that do not require grammatical computation (A)]. In fMRI,
+deduction and algebra dissociate from sentence processing [@monti2009boundaries;
+@monti2012thought], and advanced mathematical reflection in professional mathematicians
+recruits networks distinct from the language areas [@amalric2016origins] [Marr:I]. The most
+direct recent test found the language network unengaged during inductive or deductive logic
+and logic intact in severe aphasia; induction recruited the MD network, and deduction drew
+on regions distinct from both [@kean2026evidence] [Marr:I]. Two people with global aphasia
+also judged the plausibility of pictured events near control level [@ivanova2021language]
+[Marr:I].
 
 *Mentalising.* With networks defined in each participant, language and ToM regions are
-distinct but synchronised [@paunov2019functionally]. In 43 participants watching or
-hearing naturalistic stimuli, the ToM network tracked mental-state content whether it was
-conveyed linguistically or not, while the language network tracked linguistic stimuli
-whether or not they had mental-state content [@paunov2022differential]. In 151
-participants, every core language region responded more to false-belief than to control
-vignettes, but these differences were largely due to linguistic confounds, and there was
-no language-network effect in a non-verbal ToM task [@shain2023evidence] [Marr:I]. A single
-aphasic patient whose comprehension of complement and relative clauses was impaired passed
-first-order and non-verbal second-order false-belief tasks; the authors leave open a role
-for the semantics of belief reports [@apperly2006intact] [Marr:A/I].
-
-Reviews describe the core language network as modality-independent, language-selective,
-plausibly storing linguistic knowledge and combining words and constructions, and distinct
-from the systems for knowledge and reasoning [@fedorenko2016language;
-@fedorenko2024languageb] [Marr:I]. A preprint reports
-distinct amodal networks for syntax and semantics, mathematics, and social knowledge
-[@moreno2025languages] (preprint) [Marr:I].
+distinct but synchronised [@paunov2019functionally]. With naturalistic stimuli (43
+participants), the ToM network tracked mental-state content whether or not it was conveyed
+linguistically, and the language network tracked linguistic stimuli with or without such
+content [@paunov2022differential]. In 151 participants, the language regions' greater
+response to false-belief vignettes was largely due to linguistic confounds, and a non-verbal
+ToM task produced no language-network effect [@shain2023evidence] [Marr:I]. One aphasic
+patient with impaired comprehension of complement and relative clauses passed first-order
+and non-verbal second-order false-belief tasks; the authors leave open a role for the
+semantics of belief reports [@apperly2006intact] [Marr:A/I]. Reviews describe the core
+language network as modality-independent, language-selective, plausibly storing linguistic
+knowledge and combining words and constructions, and distinct from the systems for
+knowledge and reasoning [@fedorenko2016language; @fedorenko2024languageb]; a preprint
+reports distinct amodal networks for syntax and semantics, mathematics, and social
+knowledge [@moreno2025languages] (preprint) [Marr:I].
 
 ### 2.2 What the language network computes
 
-The network dissociated from reasoning is not a store of word sequences. Where tested against
-sequential alternatives, its activity tracks hierarchical constituents (Chapter 02).
-Activation rose parametrically with constituent size, and in inferior frontal and posterior
-temporal regions the effect survived replacing content words by pseudowords
+The network dissociated from reasoning is not a store of word sequences: where tested
+against sequential alternatives, its activity tracks hierarchical constituents (Chapter
+02). Activation rose parametrically with constituent size, and in inferior frontal and
+posterior temporal regions the effect survived replacing content words by pseudowords
 [@pallier2011cortical] [Marr:I]. Intracranial high-gamma power rose with each word and
 "decreased suddenly whenever words could be merged into a phrase", and phrase-structure
 models beat transition-probability models at most sites [@nelson2017neurophysiological]
 [Marr:A/I; the link is model comparison of parser node counts against site-wise activity].
-That "merge" signature is a parser's reduce step, not the competence-level operation Merge
-(Chapter 02). Individual-subject fMRI found no region more engaged by syntactic than by
+That signature is a parser's reduce step, not the competence-level operation Merge (Chapter
+02). Individual-subject fMRI found no region more engaged by syntactic than by
 lexico-semantic processing [@fedorenko2020lack]; the biolinguistic reply cites meta-analytic
 convergence on left Brodmann area 44 (BA44, part of Broca's area) and posterior temporal
-cortex once word-list confounds are removed [@zaccarella2017reviewing] [Marr:I]. The point
-here is narrower: the formal competence the human network implements includes incremental
-construction of hierarchical constituents [Marr:A/I; the link is the parser-model comparison
-above]. That, not string-level fit, is the standard a model of formal competence must meet.
+cortex once word-list confounds are removed [@zaccarella2017reviewing] [Marr:I]. The formal
+competence the human network implements therefore includes incremental construction of
+hierarchical constituents [Marr:A/I; by the parser-model comparison above]. That, not
+string-level fit, is the standard a model of formal competence must meet.
 
 ### 2.3 Challenges and responses
 
-*Language regions in deduction.* A competing imaging literature finds language regions
-active in deduction. Content-based syllogistic reasoning recruited a left temporal system
+*Language regions in deduction.* Competing imaging work finds language regions active in
+deduction. Content-based syllogistic reasoning recruited a left temporal system
 [@goel2000dissociation], and a meta-analysis of 28 studies found consistent left inferior
 frontal activation, which its authors judged to fit Goel's account better than Monti's while
 conceding that the data cannot give "definitive evidence" of syntactic processing
@@ -155,74 +151,69 @@ representations", that the competing baselines did not remove reading, and that 
 prefrontal patients with preserved language fail elementary deduction [@monti2012logic;
 @reverberi2009cortical] [Marr:A/I]. Theta-burst inhibition of left BA44 impaired linguistic
 reasoning but not deduction [@coetzee2022dissociating]; group-averaged imaging can blur
-language-selective and MD regions that lie side by side [@fedorenko2012language]; and reverse
-inference from activation to process is weak where selectivity is low
-[@poldrack2006cognitive] [Marr:I]. The lesion and individual-localiser evidence therefore
-favours the reply for the inferential core of deduction. One alternative stays open, and
-Monti and Osherson concede it: the *generation* of conclusions, as opposed to their
-evaluation, may draw on language comprehension [@monti2012logic]. Generating conclusions
-from elementary conditional and disjunctive premises produced inference-specific activity in
-left frontal BA 44/6 and parietal BA 40 [@reverberi2007neural] [Marr:I], and conclusion
-generation has not been tested in severe aphasia. Separately, Drijvers, Small and Skipper
-argue that "language is widely distributed throughout the brain" [@drijvers2025language],
-and Fedorenko, Ivanova and Regev defend a core, selective network [@fedorenko2025reply]
-[Marr:I]; the exchange bears on how cleanly formal competence can be localised, not on the
-lesion evidence for necessity.
+adjacent language-selective and MD regions [@fedorenko2012language]; and reverse inference
+from activation to process is weak where selectivity is low [@poldrack2006cognitive]
+[Marr:I]. Lesion and individual-localiser evidence therefore favours the reply for the
+inferential core of deduction. One alternative stays open, as Monti and Osherson concede:
+the *generation* of conclusions, as opposed to their evaluation, may draw on language
+comprehension [@monti2012logic]. Generating conclusions from conditional and disjunctive
+premises produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
+[@reverberi2007neural] [Marr:I], and conclusion generation has not been tested in severe
+aphasia. Drijvers, Small and Skipper argue that "language is widely distributed throughout
+the brain", and Fedorenko, Ivanova and Regev defend a core, selective network
+[@drijvers2025language; @fedorenko2025reply] [Marr:I]; the exchange bears on how cleanly
+formal competence can be localised, not on the lesion evidence for necessity.
 
 *Lesion counter-evidence.* Not every form of reasoning survives aphasia. Among 107
 left-hemisphere stroke patients, those with aphasia were disproportionately impaired on the
 relational items of Raven's matrices, with deficits mapped to left middle and superior
-temporal gyri and inferior parietal lobule [@baldo2010relational]; card-sorting and
-Raven's scores tracked language comprehension and naming, and articulatory suppression
-impaired healthy adults on card sorting [@baldo2005problem]; and people with aphasia were
-selectively impaired at categorising along a single dimension, in proportion to their naming
-deficit [@lupyan2013linking] [Marr:A/I]. Baldo and colleagues suggest a facilitative role
-for verbal working memory and inner speech [@baldo2015impaired]. These results fit lexical
-codes used as optional memory and selection aids rather than language as the medium of
-inference, but they confine the necessity claim below to arithmetic, deduction and belief
-attribution [Marr:A].
+temporal gyri and inferior parietal lobule [@baldo2010relational]; card-sorting and Raven's
+scores tracked language comprehension and naming, and articulatory suppression impaired
+healthy adults on card sorting [@baldo2005problem]; and people with aphasia were selectively
+impaired at categorising along a single dimension, in proportion to their naming deficit
+[@lupyan2013linking] [Marr:A/I]. Baldo and colleagues suggest a facilitative role for verbal
+working memory and inner speech [@baldo2015impaired]. These results fit lexical codes as
+optional memory and selection aids rather than language as the medium of inference, but
+they confine the necessity claim to arithmetic, deduction and belief attribution [Marr:A].
 
 *From network to format.* Note 10 read the dissociation, and Kean et al.'s conclusion that
 "the language of thought is not natural language" [@kean2026evidence], as support for a
 language of thought distinct from natural language at the algorithmic level
-[@fodor1975language]. Gap note 15 qualifies this reading, and this chapter follows it. The
-step from network non-overlap [Marr:I] to representational format [Marr:A] needs four
-linking premises: that natural-language representations would engage the localised network
-(locus); that absence of activation means absence of use (null); that activated voxels are
-language-selective (selectivity); and that different networks imply different formats
-(format individuation). Lesion evidence supports the null premise more strongly than
-imaging does, because it tests necessity, and individual localisers answer the selectivity
-objection that group-level activations raise. The locus premise is not established for an
-abstract syntax shared by language and thought, and format individuation is the weakest,
-because at the algorithmic level a
-format is individuated by the operations defined over it, not by its location. The
-dissociations therefore license a *necessity* claim: the inferential core of adult
-deduction, arithmetic and ToM does not require the computations of the perisylvian language
-network [Marr:A/I]. They do not show that thought lacks language-like constituent structure,
-or that it was not built with the help of language (Chapter 07).
+[@fodor1975language]. This chapter follows gap note 15 in qualifying that reading. The step
+from network non-overlap [Marr:I] to representational format [Marr:A] needs four linking
+premises: natural-language representations would engage the localised network (locus);
+absence of activation means absence of use (null); activated voxels are language-selective
+(selectivity); and different networks imply different formats (format individuation).
+Lesions support the null premise more strongly than imaging, because they test necessity,
+and individual localisers answer the selectivity objection. The locus premise is not
+established for an abstract syntax shared by language and thought, and format
+individuation is the weakest, because at the algorithmic level a format is individuated by
+the operations defined over it, not by its location. The dissociations therefore license
+only a *necessity* claim: the inferential core of adult deduction, arithmetic and ToM does
+not require the computations of the perisylvian language network [Marr:A/I]. They do not
+show that thought lacks language-like constituent structure, or that it was not built with
+the help of language (Chapter 07).
 
 *What the dissociation means for language.* Fedorenko, Piantadosi and Gibson conclude that
 language is "primarily a tool for communication" that "reflects, rather than gives rise to"
-human cognitive sophistication [@fedorenko2024languagea]. Chomskyan biolinguists hold
-instead that language is an instrument of thought, a "mind-internal computational system
-that recursively generates hierarchical thought structures" [@bolhuis2026large;
+human cognitive sophistication [@fedorenko2024languagea]. Chomskyan biolinguists hold that
+language is an instrument of thought, a "mind-internal computational system that
+recursively generates hierarchical thought structures" [@bolhuis2026large;
 @everaert2015structures]. Watumull replies that language creates thoughts, "primarily" for
 communicating with oneself, and that dissociation studies test the use of linguistic
 competence, not the competence itself, so they do not refute the identification of thought
-with language; he also questions inferring the function of language from "language network"
-activity [@watumull2024language] [Marr:C]. Evidence on recursion outside language narrows
-the dispute. Visual recursion survived low- and high-load verbal interference
+with language [@watumull2024language] [Marr:C]. Recursion outside language narrows the
+dispute. Visual recursion survived low- and high-load verbal interference
 [@martins2015representing], and bracketing in arithmetic, structure in music and structured
 action descriptions primed relative-clause attachment [@scheepers2011structural;
-@vandecavey2016domain] [Marr:A]. The priming evidence is provisional: most replications
-include Scheepers as an author, and no preregistered, large-sample replication from an
-independent laboratory is recorded. The parsimonious reading is a domain-general
-hierarchical structure-building code that language uses but does not own [Marr:A]. This
-divides the symbolic camp. Fodorian theorists can accept the dissociation outright;
-Merge-based accounts must locate the generative procedure outside the perisylvian network,
-and Hauser and Watumull's Universal Generative Faculty, a generative engine shared across
-language, mathematics, morality and music, is one candidate [@hauser2017universal]
-(Chapter 13).
+@vandecavey2016domain] [Marr:A], although most priming replications include Scheepers and
+no preregistered, large-sample, independent replication is recorded. The parsimonious
+reading is a domain-general hierarchical structure-building code that language uses but
+does not own [Marr:A]. This divides the symbolic camp. Fodorian theorists can accept the
+dissociation outright; Merge-based accounts must locate the generative procedure outside the
+perisylvian network, for example in Hauser and Watumull's Universal Generative Faculty,
+shared across language, mathematics, morality and music [@hauser2017universal] (Chapter
+13).
 
 **Open problem.** Whether conclusion generation, as opposed to evaluation, survives severe
 aphasia; and whether the hierarchical code shared across language, arithmetic and music is
@@ -236,18 +227,17 @@ evidence of reasoning [Marr:C]. It rejects the inference from string-level succe
 competence, because Mahowald et al.'s construct includes statistical regularities, whereas
 the human language network builds hierarchical constituents (Section 2.2) [Marr:C/A].
 
-Mahowald et al. motivate their distinction by two fallacies: "good at language → good at
-thought" and its contrapositive, "bad at thought → bad at language". They conclude that
-LLMs "possess substantial formal linguistic competence, at least in English", describe
-their functional competence as "patchy" and often dependent on specialised fine-tuning or
-coupling to external modules, and recommend architectural or emergent modularity
-[@mahowald2024dissociating] [Marr:C/A]. On their own framework, fluent output cannot
-show that a model reasons, because in humans reasoning is implemented in networks that do
-not process linguistic form (Section 2). Any claim that an LLM reasons therefore needs
-independent evidence at the level of functional competence: out-of-distribution,
-variable-binding and planning tests (Chapters 09 and 11) [Marr:C]. The second half of their
-conclusion, and the call for modularity, converge with the symbolic camp's architectural
-proposals.
+Mahowald et al. motivate their distinction by two fallacies, "good at language → good at
+thought" and its contrapositive, "bad at thought → bad at language". They conclude that LLMs
+"possess substantial formal linguistic competence, at least in English", that their
+functional competence is "patchy" and often depends on specialised fine-tuning or coupling
+to external modules, and that architectural or emergent modularity is needed
+[@mahowald2024dissociating] [Marr:C/A]. On their own framework, fluent output cannot show
+that a model reasons, because human reasoning is implemented in networks that do not process
+linguistic form; a claim that an LLM reasons needs independent evidence from
+out-of-distribution, variable-binding and planning tests (Chapters 09 and 11) [Marr:C]. The
+second half of their conclusion and the call for modularity converge with the symbolic
+camp's architectural proposals.
 
 *Functional competence in practice: theory of mind.* The ToM literature shows where the
 patches lie (Chapter 09). On canonical vignettes, one model solved 75% of 40 false-belief
@@ -269,30 +259,30 @@ when a sentence states what a character can observe [@prakash2026language] [Marr
 link is an interchange intervention, which swaps internal states between inputs and tests
 whether outputs change as a pointer-dereference causal model predicts]. It was found in
 simplified two-character stories whose prompts state how beliefs form, and its
-generalisation is reported only as preliminary: binding and retrieval are present, inference
-of perceptual access is not shown. An explicit, graph-structured belief state for each
-character gave large zero-shot gains and was robust on out-of-distribution story structures
-[@sclar2023minding] [Marr:A].
+generalisation is reported only as preliminary: binding and retrieval are present,
+inference of perceptual access is not shown. An explicit, graph-structured belief state for
+each character gave large zero-shot gains and was robust on out-of-distribution story
+structures [@sclar2023minding] [Marr:A].
 
 *The construct problem.* Mahowald et al. operationalise formal competence as what the human
 language network computes, but define it to include "statistical regularities", whereas
-competence in Chomsky's sense is a mind-internal generative procedure
-[@chomsky1965aspects; @chomsky1986knowledge]. Showing that an LLM approximates the string
-distribution of English therefore does not show formal competence in the I-language sense
-[Marr:C]. Because the human network builds hierarchical constituents, the relevant evidence
-is whether models do so too, which Sections 7 and 8 assess. The two halves of Mahowald et
-al.'s conclusion are logically independent: the symbolic camp can accept the warning against
-inferring "bad at language" from "bad at thought" while rejecting the inference from good
-performance on strings to possession of a grammar [@murphy2026machine; @katzir2023large].
+competence in Chomsky's sense is a mind-internal generative procedure [@chomsky1965aspects;
+@chomsky1986knowledge]. Showing that an LLM approximates the string distribution of English
+therefore does not show formal competence in the I-language sense [Marr:C]. Because the
+human network builds hierarchical constituents, the relevant evidence is whether models do
+too, which Sections 7 and 8 assess. The two halves of Mahowald et al.'s conclusion are
+logically independent: the symbolic camp can accept the warning against inferring "bad at
+language" from "bad at thought" while rejecting the inference from good performance on
+strings to possession of a grammar [@murphy2026machine; @katzir2023large].
 
 *Brain scores.* A related argument infers shared computation from the finding that
 transformer activations predict language-network responses, reportedly capturing "nearly
 100%" of explainable variance [@schrimpf2021neural] (target). Re-analysing the same three
 datasets, Feghhi et al. found that under shuffled train–test splits a feature encoding only
-temporal autocorrelation outperformed GPT2-XL. With contiguous splits, the trained model's
-score on the main fMRI dataset was largely explained by sentence length, sentence position
-and static word embeddings, with a small additional share from sense-specific embeddings and
-contextual representations of sentence structure; word position explained most of it on the
+temporal autocorrelation outperformed GPT2-XL. With contiguous splits, the model's score on
+the main fMRI dataset was largely explained by sentence length, sentence position and static
+word embeddings, with a small further share from sense-specific embeddings and contextual
+representations of sentence structure; word position explained most of it on the
 intracranial dataset, and the third dataset was predicted at chance [@feghhi2024large]
 (preprint) [Marr:I]. Neural predictivity is not evidence of shared computation unless such
 confounds are removed; a model of I-language should predict the *selective* signatures of
@@ -302,43 +292,41 @@ structure discussed next.
 
 **Thesis.** The boundary of possible languages is a computational-level claim about the
 class of grammars a human can attain: rules stated over hierarchical structure, never over
-linear counts [Marr:C]. The human evidence for it is of two kinds at two levels:
-behavioural learnability, which bears on the learner's hypothesis space [Marr:A; linking
-inference: which rules a learner acquires from given input, and how readily, is evidence
-about how its learning procedure ranks hypotheses], and selective neural recruitment, which
-is an implementational correlate [Marr:I]. Both support the boundary; both rest on few
-studies. The same link licenses the algorithmic tags on language-model learnability results
-in Section 5.
+linear counts [Marr:C]. The human evidence is of two kinds at two levels: behavioural
+learnability, which bears on the learner's hypothesis space [Marr:A; linking inference:
+which rules a learner acquires from given input, and how readily, is evidence about how its
+learning procedure ranks hypotheses], and selective neural recruitment, an implementational
+correlate [Marr:I]. Both support the boundary; both rest on few studies. The same link
+licenses the algorithmic tags on language-model learnability in Section 5.
 
 *Behavioural evidence.* Smith, Tsimpli and Ouhalla taught the invented language Epun to
 Christopher, a polyglot savant with impaired general ("central") cognition, and to four
-controls. Epun mixed possible rules, rules that were structure-dependent but linguistically
-impossible, and structure-independent rules, such as an emphatic suffix attached to "the
-third orthographic word" of the clause. Possible rules were learned by all.
-"Structure-independent operations proved impossible for everyone": the controls "all
-admitted to being baffled" by the word-counting rule. The structure-dependent but impossible
-rules "were within the abilities of the control group but proved beyond Christopher in the
-initial stages", which the authors attribute to central problem solving that Christopher
-lacks [@smith1993learning] [Marr:C/A]. (A common retelling, that the controls solved the
-word-counting rule as a puzzle, is not supported by the text. The quotations rest on note
+controls. Epun mixed possible rules, structure-dependent but linguistically impossible
+rules, and structure-independent rules, such as an emphatic suffix attached to "the third
+orthographic word" of the clause. All learned the possible rules. "Structure-independent
+operations proved impossible for everyone": the controls "all admitted to being baffled" by
+the word-counting rule. The structure-dependent but impossible rules "were within the
+abilities of the control group but proved beyond Christopher in the initial stages", which
+the authors attribute to central problem solving that Christopher lacks
+[@smith1993learning] [Marr:C/A]. (The common retelling that the controls solved the
+word-counting rule as a puzzle is not supported by the text. The quotations rest on note
 02's reading of the full text, which the verifier could not re-check against the paywalled
-article.) Adults exposed to noun-phrase patterns
-consistent with both an order-preserving and a
-structure-preserving grammar "overwhelmingly favor[ed] structural similarity over
+article.) Adults exposed to noun-phrase patterns consistent with both an order-preserving
+and a structure-preserving grammar "overwhelmingly favor[ed] structural similarity over
 preservation of superficial order" [@culbertson2014language], and children aged 3 to 5
 "unerringly hypothesize structure-dependent rules" when forming yes/no questions
 [@crain1987structure] [Marr:C/A] (Chapter 02).
 
 *Neural evidence.* Fourteen adults learning novel rules showed selective activation of a
 left network including Broca's area for hierarchical but not rigid-position rules
-[@tettamanti2002neural] [Marr:I]. German speakers who
-learned real rules of Italian or Japanese and "unreal" rules built from the same lexicon but
-violating principles of Universal Grammar showed that "Increase of activation over time in
-Broca's area was specific for 'real' language acquisition only, independent of the kind of
-language" [@musso2003broca] [Marr:I]. When the rigid versus non-rigid contrast was moved to
-visuo-spatial sequences, acquisition of non-rigid rules again activated left BA44 and rigid
-rules did not; the authors conclude that "one single 'grammar without words' serves
-different higher cognitive functions" [@tettamanti2009syntax] [Marr:I].
+[@tettamanti2002neural] [Marr:I]. In German speakers who learned real rules of Italian or
+Japanese and "unreal" rules built from the same lexicon but violating principles of
+Universal Grammar (UG), "Increase of activation over time in Broca's area was specific for
+'real' language acquisition only, independent of the kind of language" [@musso2003broca]
+[Marr:I]. When the rigid versus non-rigid contrast was moved to visuo-spatial sequences,
+non-rigid rules again activated left BA44 and rigid rules did not; the authors conclude that
+"one single 'grammar without words' serves different higher cognitive functions"
+[@tettamanti2009syntax] [Marr:I].
 
 **Table 2. Human impossible-language paradigms.**
 
@@ -350,31 +338,30 @@ different higher cognitive functions" [@tettamanti2009syntax] [Marr:I].
 | @musso2003broca | fMRI rule learning over time | German adults | Real vs UG-violating rules, same lexicon | Rising Broca's activation for real rules only | I | Convergent with Tettamanti et al. |
 | @tettamanti2009syntax | fMRI, non-linguistic rules | 16 adults | Rigid vs non-rigid visuo-spatial rules | BA44 for non-rigid rules outside language | I | Single study |
 
-**Challenges and responses.** The fMRI studies are few, adult, small (n = 14 in
-Tettamanti et al. 2002) and from one research circle; no independent large-sample
-replication with modern individual-subject localisers has been found
-[@tettamanti2002neural; @musso2003broca] [Marr:I]. The Epun study rests on one savant and
-four controls. A further limit is that "unreal" rules may simply be harder to learn; that
-they are handled by non-linguistic systems, by contrast, is Smith et al.'s own prediction,
-not a confound. On the developmental side, two elicited-production studies found that
-children occasionally produce structure-dependence errors of the canonical kind, and that
-the pattern of their auxiliary-doubling errors tracks surface co-occurrences in the input;
-the authors conclude that current data do not support structure dependence as an innate
-constraint [@ambridge2008structure] [Marr:A]. Note 02 observes that these errors are not
-systematic and that Ambridge et al.'s argument concerns the source of the constraint rather
-than its existence; the symbolic reply on the source, the argument from the poverty of the
-stimulus, is taken up in Section 6. The most consequential complication is internal: Tettamanti et al. (2009) find the BA44
-signature for non-linguistic sequences,
-which weakens the claim that the boundary is specific to language. Moro is a co-author of
-that study, whose authors read it as a single "grammar without words" serving several
-cognitive functions [@tettamanti2009syntax]; no work reconciling this with the
-language-specific reading of Musso et al. (2003) was found. The result fits the suggestion
-that the core recursive computation may be domain-general in use while still
-human-specific [@hauser2002faculty], and it matches the cross-domain priming of Section 2.3.
+**Challenges and responses.** The fMRI studies are few, adult, small (n = 14 in Tettamanti
+et al. 2002) and from one research circle; no independent large-sample replication with
+individual-subject localisers has been found [@tettamanti2002neural; @musso2003broca]
+[Marr:I]. The Epun study rests on one savant and four controls. "Unreal" rules may also
+simply be harder to learn; that they are handled by non-linguistic systems, by contrast, is
+Smith et al.'s own prediction, not a confound. Developmentally, two elicited-production
+studies found that children occasionally produce structure-dependence errors of the
+canonical kind and that their auxiliary-doubling errors track surface co-occurrences in the
+input; the authors conclude that current data do not support structure dependence as an
+innate constraint [@ambridge2008structure] [Marr:A]. Note 02 observes that these errors are
+not systematic and that the argument concerns the source of the constraint rather than its
+existence; the symbolic reply on the source, the argument from the poverty of the stimulus,
+is taken up in Section 6. The most consequential complication is internal: Tettamanti et
+al. (2009) find the BA44 signature for non-linguistic sequences, which weakens the claim that
+the boundary is specific to language. Moro co-authored that study, whose authors read it as
+a single "grammar without words" serving several cognitive functions
+[@tettamanti2009syntax]; no work reconciling it with the language-specific reading of Musso
+et al. (2003) was found. The result fits the suggestion that the core recursive computation
+may be domain-general in use while still human-specific [@hauser2002faculty], and it matches
+the cross-domain priming of Section 2.3.
 
 **Open problem.** Whether the Broca's-area signature for possible versus impossible rules
-replicates with preregistered rule sets, individual-subject localisers and samples above 40,
-and whether it is confined to the language network or shared with MD regions.
+replicates with preregistered rule sets, individual-subject localisers and samples above
+40, and whether it is confined to the language network or shared with MD regions.
 
 ## 5. Impossible languages and language models
 
@@ -928,48 +915,59 @@ constructions (Section 8).
 If a model met C1 to C6, the principled response, already stated by Katzir and by McCoy,
 would be that its inductive biases and representations *are* a theory of the language
 faculty, perhaps a novel one, to be stated and evaluated as such [@katzir2023large;
-@mccoy2026strange] [Marr:C]. That would vindicate, not refute, the claim that competence is a
-structured, biased, mind-internal system. Pro-model authors hold that dismissing language
+@mccoy2026strange] [Marr:C]. That would vindicate, not refute, the claim that competence is
+a structured, biased, mind-internal system. Pro-model authors hold that dismissing language
 models via the competence–performance distinction "may be premature"
 [@milliere2024language], that deep networks should be treated as theories making explicit
 predictions about acceptability [@baroni2022proper], and that the question is empirical
-[@pavlick2023symbols] [Marr:C]. The conditions are compatible with that stance: they say what
-the empirical case would have to contain.
+[@pavlick2023symbols] [Marr:C]. The conditions accept that stance and specify what the
+empirical case must contain.
 
 ## Summary
 
-- [Marr:I] In adult humans a language-selective network is separable from the
-  multiple-demand and theory-of-mind networks, and arithmetic, deduction and belief reasoning
-  survive severe aphasia. With stated linking premises this licenses a necessity claim at
-  [Marr:A]: the inferential core of these capacities does not require the language network's
+- [Marr:I] In adults a language-selective network is separable from the multiple-demand
+  and theory-of-mind networks, and arithmetic, deduction and belief reasoning survive
+  acquired aphasia, although relational reasoning and dimension-selective categorisation do
+  not. With stated linking premises this licenses a necessity claim at [Marr:A]: the
+  inferential core of these capacities does not require the language network's
   computations. It does not show that thought lacks language-like constituent structure.
-- [Marr:C] Fluent text is therefore no evidence of reasoning, which the symbolic camp accepts.
-  Mahowald et al.'s "formal competence" includes statistical regularities, so string-level
-  success does not establish competence in the I-language sense.
-- [Marr:A] Functional competence in language models is patchy: theory-of-mind successes on
-  canonical vignettes often fail under premise-relevant perturbations, reasoning-trained
-  models are more robust than earlier ones but do not solve every variant, and explicit
-  symbolic belief states
-  improve robustness.
-- [Marr:C/A] Human impossible-language evidence, behavioural and implementational, supports a
-  boundary on attainable grammars, but rests on few, small studies, and BA44's selectivity for
-  non-rigid rules extends beyond language.
-- [Marr:A] The claim that language models learn possible and impossible languages "with equal
-  facility" is false as stated, but Kallini et al.'s graded differences do not isolate
+- [Marr:C] Fluent text is therefore no evidence of reasoning, which the symbolic camp
+  accepts. Because Mahowald et al.'s "formal competence" includes statistical regularities,
+  string-level success does not establish competence in the I-language sense.
+- [Marr:C] Functional competence in language models is patchy: theory-of-mind successes on
+  canonical vignettes often fail under premise-relevant perturbations, and reasoning-trained
+  models are more robust but do not solve every variant. At [Marr:A], an explicit symbolic
+  belief state improves robustness, and the one identified internal mechanism binds and
+  retrieves beliefs without shown inference of perceptual access.
+- [Marr:A/I] Human impossible-language evidence supports a boundary on attainable grammars,
+  in learnability (A) and in Broca's-area recruitment (I), but rests on few, small studies,
+  and BA44's selectivity for non-rigid rules extends beyond language.
+- [Marr:A] The claim that language models learn possible and impossible languages "with
+  equal facility" is false as stated, but Kallini et al.'s graded differences do not isolate
   structure dependence, fail to generalise across nine languages and track complexity and
-  locality. No tested model shows the matched constituency-versus-count asymmetry, and a
-  learning-speed difference is not the analogue of human neural selectivity.
+  locality. The matched constituency-versus-count contrast the theory requires has not been
+  tested in any model, and a learning-speed difference is not the analogue of human neural
+  selectivity [Marr:I].
 - [Marr:A] The strongest case that language models are not theories of I-language is
-  data-matched: failures on ATB, parasitic gaps and auxiliary inversion from child-sized input,
-  together with no competence–performance or grammaticality–likelihood distinction.
+  data-matched: failures on ATB, parasitic gaps and auxiliary inversion from child-sized
+  input, together with the absence of competence–performance and grammaticality–likelihood
+  distinctions [Marr:C].
+- [Marr:C] Symbolic-side behavioural tests report instability, a yes-bias and failures on
+  nested dependencies and syntax-to-meaning mapping, but results depend on the read-out, and
+  neither prompted judgements nor string probabilities measure a grammar; only the
+  nested-agreement failures are tied to a mechanism [Marr:A].
 - [Marr:A] Language models encode hierarchical information that they use causally, but the
   mechanisms found are sparse and construction-specific, the best-documented one handles one
   long-range dependency at a time, and probing critiques remove much of the correlational
   evidence.
+- [Marr:C/A] The form–meaning argument concerns reference (C) and the generative argument
+  concerns structure building (A); conceptual-role and grounding replies answer the first
+  and leave the second untouched.
 - [Marr:C/A] A model of linguistic competence would need matched-data generalisation, a
   correctly shaped possible/impossible asymmetry, a competence–performance separation,
   grammaticality independent of likelihood, verified structure with an abstraction map to
-  derivations, and compositional form–meaning mapping; none yet meets these conditions.
+  derivations, and compositional form–meaning mapping. Tested models fail the first, and no
+  model has been shown to meet the rest.
 
 ## Open questions
 
@@ -997,6 +995,9 @@ the empirical case would have to contain.
 - Does a model's internal state predict language-network responses beyond sentence length,
   position and static embeddings on contiguous splits, and does it predict the *selective*
   response to structure (possible > impossible rules)?
+- When content words are replaced by unseen strings, does a model's interpretation of novel
+  combinations (agent and patient, scope, binding) stay stable across repetitions and
+  read-outs, and does it match children's interpretations of the same items?
 
 ## Review log
 

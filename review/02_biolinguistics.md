@@ -431,8 +431,8 @@ Table 3. Neural paradigms for hierarchical structure.
 | Frequency tagging | Ding et al. 2016; Sheng et al. 2019; Lu et al. 2026 | Phrase- and sentence-rate responses for a known language | Registered null result; prosody; task-defined chunking | I |
 | Intracranial build-up | Nelson et al. 2017; Fedorenko et al. 2016 | Activity builds word by word and drops at phrase closure | No direct replication | A/I |
 | Naturalistic model comparison | Brennan et al. 2016; Coopmans et al. 2025; Zacharopoulos et al. 2026 | Hierarchical metrics add predictive power | Linear effects widespread; parser varies | A |
-| Minimal phrases (fMRI) | Zaccarella & Friederici 2015; Zaccarella et al. 2017a, 2017b | Ventral-anterior BA44 and pSTS | No syntax-selective region; BA45 in Chinese | I |
-| Minimal phrases (intracranial) | Murphy et al. 2022, 2024a | pSTS mosaic; posterior before frontal | One research group | I |
+| Minimal phrases (fMRI) | Zaccarella & Friederici 2015; Zaccarella et al. 2017 (two papers) | Ventral-anterior BA44 and pSTS | No syntax-selective region; BA45 in Chinese | I |
+| Minimal phrases (intracranial) | Murphy et al. 2022, 2024 | pSTS mosaic; posterior before frontal | One research group | I |
 
 ### 6.1 Constituent size
 
@@ -617,8 +617,8 @@ that linear order belongs to externalisation (Section 5).
 In newborns the language network is bilateral, and its connectivity within each hemisphere
 is immature [@perani2011neural]. Left inferior frontal connectivity matures into
 adolescence, and complex grammar is not mastered before about age seven
-[@skeide2016ontogeny]. Verification of that source did not confirm a specific link to the
-BA44–pSTC pathway. The human arcuate fasciculus has expanded temporal projections compared
+[@skeide2016ontogeny]; whether the late-maturing connection is specifically the dorsal
+BA44–pSTC pathway is not confirmed by the study's abstract. The human arcuate fasciculus has expanded temporal projections compared
 with those of chimpanzees and macaques [@rilling2008evolution] [Marr:I]. These are
 correlations between a substrate and a capacity; Chapter 06 sets them beside comparative
 behaviour.
@@ -669,8 +669,10 @@ The scheme concerns how all three levels are connected. Results on constituent s
 frequency tagging and minimal phrases are correlational. Coopmans and colleagues tested
 parsers that "build exactly the same structure but differ in when syntactic information is
 added" [@coopmans2025language]. That is an integrated link at the algorithmic level
-[Marr:A], but it chooses among parsing strategies, not among theories of Merge. No link is
-yet explanatory.
+[Marr:A], but it chooses among parsing strategies, not among theories of Merge. The parser
+comparisons of Nelson and colleagues and of Giglio and colleagues, and the hierarchical
+versus sequential comparisons of Section 6.3, are integrated in the same limited sense. No
+link is yet explanatory.
 
 The "merge" signature of Section 6.3 is a parser's reduce step, not Chomsky's Merge.
 Calling both "Merge" confuses levels. The defensible thesis is that comprehension uses an
@@ -705,9 +707,9 @@ load, as Makuuchi and colleagues did [@makuuchi2009segregating].
 
 **Thesis.** Rules stated over linear position or word counts can be learned, but not as
 natural-language rules are. They do not recruit Broca's area as possible rules do, and in
-one case they defeated a gifted language learner. The neural evidence is an
-implementational correlate, and the evidence from that learner, a savant, bears on the
-computational and algorithmic levels. The evidence base is small and partly
+the one behavioural study they defeated a gifted language learner and his controls alike.
+The neural evidence is an implementational correlate, and the behavioural evidence bears on
+the computational and algorithmic levels. The evidence base is small and partly
 domain-general. It nonetheless fixes the test that any learner must pass.
 
 An *impossible language*, in Moro's sense, is a logically possible rule system that no
@@ -728,7 +730,8 @@ Tettamanti and colleagues taught 14 adults hierarchical rules and fixed-position
 Broca's area was selectively activated by the hierarchical rules, and its activation rose
 with proficiency only for them [@tettamanti2002neural] [Marr:I]. Musso and colleagues taught
 German speakers "real" rules of Italian or Japanese and "unreal" rules built from the same
-lexicon but violating Universal Grammar. Later work describes the unreal rules as counting
+lexicon but violating Universal Grammar (UG, the genetically given component of the
+language faculty). Later work describes the unreal rules as counting
 word positions [@kallini2024mission]. "Increase of activation over time in Broca's area
 was specific for 'real' language acquisition only, independent of the kind of language"
 [@musso2003brocas; @marcus2003brocas] [Marr:I]. When the same contrast was applied to

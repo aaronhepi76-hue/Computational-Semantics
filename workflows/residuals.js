@@ -1,7 +1,7 @@
 export const meta = {
   name: 'symbolic-cognition-residuals',
   description: 'Close the honesty, verification and consistency gaps that chapter reviewers left as residual concerns: triage, verify missing sources into notes and bibliography, rebuild; then patch and independently check each chapter, digest and evidence-matrix row',
-  whenToUse: 'After workflows/chapters.js and the evidence matrix; args = {root, title, stage: "verify"} first, then {root, title, stage: "patch", chapters: [ids], matrix: true|false}',
+  whenToUse: 'After workflows/chapters.js and the evidence matrix; args = {root, title, round: 1|2, stage: "verify"} first, then {root, title, round, stage: "patch", chapters: [ids], matrix: true|false}. Round 2 takes what round 1 left open.',
   phases: [
     { title: 'Triage', detail: 'deduplicate and classify every residual concern' },
     { title: 'Verify', detail: 'one verifier per affected note: find, verify and record missing sources and full-text checks' },
@@ -11,17 +11,26 @@ export const meta = {
   ],
 }
 
-// LLM-assisted. Input: workflows/residuals_2026-12-07.json (182 residual concerns and
-// dropped findings returned by the chapter writers and reviewers of workflows/chapters.js).
+// LLM-assisted. Round 1 input: workflows/residuals_2026-12-07.json (182 residual concerns
+// and dropped findings returned by the chapter writers and reviewers of workflows/chapters.js).
+// Round 2 input: workflows/residuals2_2026-12-07.json (what round 1's patchers did not apply
+// and its checkers left as residual concerns).
 
 const A = args || {}
 const ROOT = A.root
 const TITLE = A.title
 const NOTES = `${ROOT}/research_notes/${TITLE}`
-const RESIDUALS = `${ROOT}/workflows/residuals_2026-12-07.json`
-const TRIAGE = `${ROOT}/workflows/residuals_triage_2026-12-07.json`
+const ROUND = A.round || 1
+const SUF = ROUND === 1 ? '' : String(ROUND)
+const RESIDUALS = `${ROOT}/workflows/residuals${SUF}_2026-12-07.json`
+const TRIAGE = `${ROOT}/workflows/residuals${SUF}_triage_2026-12-07.json`
 const DATE = '2026-12-07'
-const OUTCOMES = `${ROOT}/workflows/residuals_verify_outcomes_2026-12-07.json`
+const OUTCOMES = `${ROOT}/workflows/residuals${SUF}_verify_outcomes_2026-12-07.json`
+const TRIAGE1 = `${ROOT}/workflows/residuals_triage_2026-12-07.json`
+const OUTCOMES1 = `${ROOT}/workflows/residuals_verify_outcomes_2026-12-07.json`
+const PFILE = ROUND === 1 ? 'p90' : 'p91'
+const IDP = ROUND === 1 ? 'R' : 'S'
+const PASS = ROUND === 1 ? `honesty and verification pass (${DATE})` : `honesty and verification pass, round 2 (${DATE})`
 
 const BLIND = `BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This is evidential work: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths. Because CFS names the semantics, never abbreviate any other term as CFS.`
 
@@ -35,8 +44,8 @@ const TRIAGE_SCHEMA = {
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'R01, R02, ...' },
-          type: { type: 'string', enum: ['SOURCE', 'CHECK', 'CONSISTENCY', 'NOTES_FIX', 'RESTORE', 'DROP'] },
+          id: { type: 'string', description: 'R01, R02, ... in round 1; S01, S02, ... in round 2' },
+          type: { type: 'string', enum: ['SOURCE', 'CHECK', 'CONSISTENCY', 'NOTES_FIX', 'RESTORE', 'BIB', 'MATRIX', 'DROP'] },
           priority: { type: 'string', enum: ['honesty', 'fidelity', 'consistency', 'minor'] },
           chapters: { type: 'array', items: { type: 'string' }, description: 'chapter ids to patch, e.g. ["07","10","13"]' },
           notes: { type: 'array', items: { type: 'string' }, description: 'note ids whose content or verification records are involved, e.g. ["15"]; the first is where a new source is recorded' },
@@ -60,7 +69,7 @@ const VERIFY_SCHEMA = {
         type: 'object',
         properties: {
           id: { type: 'string' },
-          result: { type: 'string', enum: ['added', 'checked_confirmed', 'checked_corrected', 'not_found', 'unverifiable', 'notes_fixed'] },
+          result: { type: 'string', enum: ['added', 'checked_confirmed', 'checked_corrected', 'not_found', 'unverifiable', 'notes_fixed', 'resolved'] },
           keys: { type: 'array', items: { type: 'string' }, description: 'bibliography keys added or affected' },
           finding: { type: 'string', description: '<= 80 words: what the source shows or what the check found, with Marr level' },
         },
@@ -105,7 +114,9 @@ if (A.stage === 'verify') {
   phase('Triage')
   const triage = await agent(`${CONTEXT}
 
-TASK: triage the residual concerns in ${RESIDUALS}: a JSON array of 182 entries, each {stage, chapter, kind, text}, returned by the writers ("dropped_findings") and reviewers ("residual_concerns") of the fourteen chapters. Read all of them.
+TASK: triage the residual concerns in ${RESIDUALS}. ${ROUND === 1
+  ? 'It is a JSON array of 182 entries, each {stage, chapter, kind, text}, returned by the writers ("dropped_findings") and reviewers ("residual_concerns") of the fourteen chapters.'
+  : `It is a JSON array of entries, each {chapter, kind, text}, that round 1 of this pass left open: items its chapter and matrix patchers did not apply ("not_applied") and concerns its independent checkers raised ("residual_concerns"). Round 1's triage is ${TRIAGE1} (ids R01...) and its verifiers' outcomes are ${OUTCOMES1}; the chapters, digests, notes (with their "Addendum: honesty and verification pass" sections) and verification records already contain round 1's changes. Number this round's items S01, S02, ...`} Read all of them.
 
 Group duplicates (the same missing source is often reported by several chapters) and classify each group:
 - SOURCE: a specific work (a failed replication, critique, reply, challenge study, published comment, correction notice) that is missing from the notes and references.bib, or present only as unverifiable, and that should be verified and added. Include works the concerns describe without full details (for example "the PKMzeta-knockout studies") and say what to look for.
@@ -113,14 +124,16 @@ Group duplicates (the same missing source is often reported by several chapters)
 - CONSISTENCY: chapters that state the same matter differently, or a chapter that contradicts a verification record or a correction. Give the correct statement in resolution, after checking the notes and records yourself.
 - NOTES_FIX: a correction confined to a notes file or a verification record (for example a note that still states a claim its verifier corrected).
 - RESTORE: content a writer omitted on framing or scope grounds that the charter permits and the brief needs (see the honesty and framing rules above).
-- DROP: length, line wrapping, style, cross-reference wording, or concerns already resolved in the current files (check with grep). Give the reason in resolution; every entry must be covered by some item, so nothing is silently dropped.
+- BIB: bibliography hygiene with no change to what any text claims: duplicate keys or duplicate verification records for the same work (name the canonical key, usually the one with the canonical DOI, and every duplicate), or a check made at the chapter stage that is not yet stored in the verification record or note it rests on (name the record and what to add).
+- MATRIX: an evidence-matrix row whose Strength or Status cell no longer matches the chapters. Check the current matrix first: a concurrent matrix pass may already have fixed it.
+- DROP: length, line wrapping, style, cross-reference wording, or concerns already resolved in the current files (check with grep). Give the reason in resolution; every entry must be covered by some item, so nothing is silently dropped.${ROUND === 1 ? '' : ' Chapter length above the brief\'s target is a DROP: the pass does not cut honesty material, and the overrun is recorded as an accepted deviation. A source that stays unreadable after round 1 and is already flagged as such in the text is a DROP unless a new route to the text is named.'}
 
-For each item list the chapters to patch (every chapter that states the matter, found by grep across ${ROOT}/review/*.md, not only the chapter that reported it) and the notes involved (the first note is where a new source is recorded: the note whose topic it belongs to).
+For each item list the chapters to patch (every chapter that states the matter, found by grep across ${ROOT}/review/*.md, not only the chapter that reported it) and the notes involved (the first note is where a new source is recorded: the note whose topic it belongs to).${ROUND === 1 ? '' : ' For a CONSISTENCY item, do not settle the common statement yourself: state the disagreement precisely (which chapters say what) and leave resolution as "to be settled by the verifier"; the verifier of its first note checks the sources and writes it.'}
 
 Write the items as JSON to ${TRIAGE} (an object {"items": [...]}) and return the same object.`, { label: 'triage', phase: 'Triage', schema: TRIAGE_SCHEMA, effort: 'high' })
 
   if (!triage) return { error: 'triage failed' }
-  const work = triage.items.filter(i => ['SOURCE', 'CHECK', 'NOTES_FIX'].includes(i.type))
+  const work = triage.items.filter(i => (ROUND === 1 ? ['SOURCE', 'CHECK', 'NOTES_FIX'] : ['SOURCE', 'CHECK', 'NOTES_FIX', 'CONSISTENCY']).includes(i.type))
   const byNote = {}
   for (const it of work) {
     const n = (it.notes && it.notes[0]) || 'misc'
@@ -137,22 +150,24 @@ ${JSON.stringify(items, null, 1)}
 
 For each SOURCE item: find the exact work(s) with Crossref, OpenAlex or PubMed (curl), or the publisher's page; confirm authors, year, title, venue and DOI; read the abstract, and the full text where it is open. Record what the work shows, exactly and without inflation.
 For each CHECK item: read the full text or the primary source (open-access copy, PubMed Central, arXiv or alphaXiv, publisher page) and confirm or correct the claim.
-For each NOTES_FIX item: make the correction.
+For each NOTES_FIX item: make the correction.${ROUND === 1 ? '' : `
+For each CONSISTENCY item: read the notes, records and, where they are open, the primary texts; write the single statement every chapter should make (exact scope, sample, species, level and status, with keys), and give it in "finding" (up to 150 words for these) and in the note addendum. Say which chapters' current wording is wrong and how.`}
 
 RECORDING (you are the only agent writing these files, so there are no edit conflicts):
-1. Verification records for new works go in ${ROOT}/bibliography/verification/<note file stem>_p90.json (p90 marks this ${DATE} pass; create it, or append if it exists). Use the existing record fields; status verified, corrected, unverifiable or not_found; claim_fidelity for the claim as you will state it in the note; a note field quoting the abstract or text that supports it. Keys follow the repository pattern (firstauthorYEARfirstword, lower case); check with grep that a new key does not already exist in references.bib for a different work.
+1. Verification records for new works go in ${ROOT}/bibliography/verification/<note file stem>_${PFILE}.json (${PFILE} marks this ${PASS}; create it, or append if it exists). Use the existing record fields; status verified, corrected, unverifiable or not_found; claim_fidelity for the claim as you will state it in the note; a note field quoting the abstract or text that supports it. Keys follow the repository pattern (firstauthorYEARfirstword, lower case); check with grep that a new key does not already exist in references.bib for a different work.
 2. Corrections to existing records (a CHECK that changes fidelity or detail): edit that record in place and say what changed in its note field.
-3. Append to the note "${NOTES}/${note}_*.md" a section "## Addendum: honesty and verification pass (${DATE})" (create it once, at the end of the file before "## Sources" if that section exists, otherwise at the end), with one entry per item: the finding stated as the notes state findings (claim, [Marr:X] tag, [@key] citations, and for a challenge the symbolic camp's response where one exists, cited), and for a CHECK the outcome. Add new works to the note's "## Sources" list if it has one.
+3. ${ROUND === 1 ? `Append to the note "${NOTES}/${note}_*.md" a section "## Addendum: honesty and verification pass (${DATE})" (create it once, at the end of the file before "## Sources" if that section exists, otherwise at the end),` : `In the note "${NOTES}/${note}_*.md", add a sub-section "### Round 2" at the end of its "## Addendum: honesty and verification pass (${DATE})" section (create that section, before "## Sources" if it exists, if the note has none),`} with one entry per item: the finding stated as the notes state findings (claim, [Marr:X] tag, [@key] citations, and for a challenge the symbolic camp's response where one exists, cited), and for a CHECK the outcome. Add new works to the note's "## Sources" list if it has one.
 Do not edit chapters, digests or the evidence matrix (a later stage does). Return the structured object.`, { label: `verify:${note}`, phase: 'Verify', schema: VERIFY_SCHEMA }))
 
   phase('Rebuild')
   const rebuild = await agent(`${CONTEXT}
 
-TASK: rebuild the bibliography after a verification pass that wrote new records to ${ROOT}/bibliography/verification/*_p90.json and corrected some existing records.
+TASK: rebuild the bibliography after a verification pass that wrote new records to ${ROOT}/bibliography/verification/*_${PFILE}.json and corrected some existing records.${ROUND === 1 ? '' : `
+0. First apply the BIB items in ${TRIAGE}. For duplicate keys of one work: keep the canonical key's record, merge into it any check or note the duplicate record carries, delete the duplicate record, and replace every use of the duplicate key (grep ${ROOT}/review, ${ROOT}/reports, ${ROOT}/agenda, ${ROOT}/bibliography/evidence_matrix* and "${NOTES}/") with the canonical key, changing nothing else. For checks not yet stored: add them to the named record's note field (quote the text and say where it was read) or to the note's addendum. Then do steps 1 to 4.`}
 1. Run python3 ${ROOT}/scripts/build_bib.py and fix every problem it reports in the JSON records (not in the generated .bib).
 2. For every new key (compare the generated references.bib with git show HEAD:bibliography/references.bib), check the DOI and title against Crossref with curl, and fix mismatches in the JSON; then rebuild.
 3. Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR that concerns the bibliography or the notes.
-4. Add a short "## Honesty and verification pass (${DATE})" section to ${ROOT}/bibliography/README.md: what the p90 files are, how many records were added or corrected, and the updated counts by status.
+4. ${ROUND === 1 ? `Add a short "## Honesty and verification pass (${DATE})" section to ${ROOT}/bibliography/README.md: what the p90 files are, how many records were added or corrected, and the updated counts by status.` : `Extend the "## Honesty and verification pass (${DATE})" section of ${ROOT}/bibliography/README.md with a round 2 paragraph: what the p91 files are, the duplicates merged, the records added or corrected, and the updated counts by status.`}
 Return the structured object.`, { label: 'rebuild', phase: 'Rebuild', schema: REBUILD_SCHEMA })
 
   return { triage_counts: triage.items.reduce((m, i) => { m[i.type] = (m[i.type] || 0) + 1; return m }, {}), verified: verified.filter(Boolean), rebuild }
@@ -165,23 +180,24 @@ if (A.stage === 'patch') {
 
   const patchPrompt = t => `${CONTEXT}
 
-TASK: apply the outcomes of the ${DATE} honesty and verification pass to ${t.kind === 'chapter'
+TASK: apply the outcomes of the ${PASS} to ${t.kind === 'chapter'
     ? `chapter ${t.id} (the file named by "id": "${t.id}" in ${ROOT}/workflows/chapters.json) and its digest ${ROOT}/review/digests/${t.id}_digest.md`
     : `the evidence matrix: its domain sections in ${ROOT}/bibliography/evidence_matrix/ and the assembled ${ROOT}/bibliography/evidence_matrix.md`}.
 
-Inputs: the triage in ${TRIAGE} (items whose "chapters" list ${t.kind === 'chapter' ? `contains "${t.id}"` : 'is non-empty and that bear on a matrix row'}); the verifiers' outcomes in ${OUTCOMES} (per item id: result, keys and finding; each verifier's "report" also lists points the chapters must act on, read those that name your items); the "## Addendum: honesty and verification pass (${DATE})" sections at the end of the notes in "${NOTES}/" (grep for them); the new and corrected records in ${ROOT}/bibliography/verification/*_p90.json and the rebuilt references.bib.
+Inputs: the triage in ${TRIAGE} (items whose "chapters" list ${t.kind === 'chapter' ? `contains "${t.id}"` : 'is non-empty and that bear on a matrix row'}); the verifiers' outcomes in ${OUTCOMES} (per item id: result, keys and finding; each verifier's "report" also lists points the chapters must act on, read those that name your items); the "## Addendum: honesty and verification pass (${DATE})" sections at the end of the notes in "${NOTES}/" (grep for them${ROUND === 1 ? '' : '; this round\'s entries are under "### Round 2"'}); the new and corrected records in ${ROOT}/bibliography/verification/*_${PFILE}.json and the rebuilt references.bib.
 
 For each relevant item:
 - SOURCE with result added: integrate the finding where the matter is discussed, as a challenge, failed replication, critique or reply, with the response where one exists, and adjust strength language (and, in the matrix, the Strength and Status cells) to match. Cite only keys now in references.bib with verification {verified} or {corrected}.
 - SOURCE not found or unverifiable: leave the text, but make sure no claim relies on the missing work.
 - CHECK: correct the claim if the check corrected it; remove hedges the check made unnecessary.
-- CONSISTENCY: make the text state the resolution.
+- CONSISTENCY: make the text state the resolution${ROUND === 1 ? '' : ' (in round 2, the verifier\'s finding for the item in the outcomes file)'}.
+- MATRIX (matrix target only): align the Strength and Status cells and the row text with the chapters.
 - RESTORE: restore the content in the permitted form (as a refutation target or as counter-evidence).
-Keep the argument coherent: change the Summary, Open questions, tables and any thesis sentence that the new evidence affects. ${t.kind === 'chapter' ? `Update the digest to match the chapter (claims, strength labels, challenges). Add to the chapter's "## Review log" a sub-heading "### Honesty and verification pass (${DATE})" with one line per change.` : 'Append to each changed domain section\'s "### Audit log" one line per change, and update the assembled matrix\'s affected rows, counts, strongest-counter-evidence and criteria-coverage sections.'} Do not add a relation section. Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming your files. Return the structured object.`
+Keep the argument coherent: change the Summary, Open questions, tables and any thesis sentence that the new evidence affects. ${t.kind === 'chapter' ? `Update the digest to match the chapter (claims, strength labels, challenges). Add to the chapter's "## Review log" a sub-heading "### ${PASS[0].toUpperCase() + PASS.slice(1)}" with one line per change.` : 'Append to each changed domain section\'s "### Audit log" one line per change, and update the assembled matrix\'s affected rows, counts, strongest-counter-evidence and criteria-coverage sections.'} Do not add a relation section. Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming your files. Return the structured object.`
 
   const checkPrompt = (t, p) => `${CONTEXT}
 
-TASK: you are an independent adversarial checker of the ${DATE} honesty and verification patch to ${t.kind === 'chapter' ? `chapter ${t.id} (see ${ROOT}/workflows/chapters.json) and ${ROOT}/review/digests/${t.id}_digest.md` : 'the evidence matrix (sections and assembled file)'}. The patcher reported: ${JSON.stringify(p || 'nothing')}
+TASK: you are an independent adversarial checker of the patch made by the ${PASS} to ${t.kind === 'chapter' ? `chapter ${t.id} (see ${ROOT}/workflows/chapters.json) and ${ROOT}/review/digests/${t.id}_digest.md` : 'the evidence matrix (sections and assembled file)'}. The patcher reported: ${JSON.stringify(p || 'nothing')}
 
 Check with git diff and by reading the changed passages:
 1. Every new or changed claim matches the note addendum and the verification record it cites (no inflation of sample, effect, species, generality or level); every key is verified or corrected in references.bib.

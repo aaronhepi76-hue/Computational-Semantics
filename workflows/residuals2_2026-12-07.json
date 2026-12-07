@@ -1,0 +1,792 @@
+[
+ {
+  "chapter": "01",
+  "kind": "not_applied",
+  "text": "R29 (CONSISTENCY): no change needed. Chapter 01 and its digest already use the canonical keys berwick2016why and sablemeyer2026geometric, and do not cite musso2003brocas, berwick2016only, sablemeyer2025geometric or kambhampati2025stop."
+ },
+ {
+  "chapter": "01",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength and Status cells: not edited, because this task's scope was chapter 01 and its digest only."
+ },
+ {
+  "chapter": "01",
+  "kind": "not_applied",
+  "text": "Length: the honesty additions take the chapter to about 11,200 words (excluding keys and tags), above the 9,000-word target. The new material was condensed, not cut, and this is recorded in the review log."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The chapter is now about 11,450 words of prose, well above the 9,000-word target. Condensing it needs an editorial pass outside this item list."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "abraham2019plasticity's verification record (08_p1) covers only the abstract. The quotations 'is not yet known' and the compatibility point come from the note 08 addendum (R27 verifier read the text), but the JSON record was not updated with them."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "embick2005cognitive is still checked only against the March 2000 draft, and ullman2005moving (claim_fidelity not_checked) is cited for existence only. Both are flagged in the text, but the published wording is still unverified."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Dayan's further objections (functionalist concession, cortical uniformity, finite-state contrast) remain unchecked. The SEP's report that Dayan, Donahoe and Mole think network models can accommodate some case studies is in the note 08 addendum but is not used in Chapter 01, as the R09 instruction limits use to the separation doubt."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The evidence matrix Strength and Status cells for these items were not edited, which is outside the scope of this chapter-and-digest check."
+ },
+ {
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "raymond2018computational is co-authored by Medina, a network-timing modeller, so it is independent of the Lund group but not neutral. The text calls it an independent laboratory without noting this."
+ },
+ {
+  "chapter": "13",
+  "kind": "not_applied",
+  "text": "R29 (consistency): no change needed. The chapter already uses the canonical key berwick2016why and cites none of the other duplicated works (musso, sablemeyer2025geometric, kambhampati), so nothing was edited. This is recorded in the review log."
+ },
+ {
+  "chapter": "13",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength and Status cells were not edited: this task covered only chapter 13 and its digest."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The chapter is now about 12,300 words of prose, above the 7,000–10,000 target, because this pass added challenges and replies. Trimming is left to a later editorial pass."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "§8.1 says the necessity claim 'holds for reorientation, formal deduction and arithmetic', which is the canonical R41 wording. The §8 thesis, Table 13.2 and Summary bullet 6 also list belief attribution and visual recursion, drawn from single-case aphasia and dual-task evidence. This reads as a slight inconsistency, but I left the R41 wording as mandated."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The R24 common statement cites reverberi2009cortical as lesion support for the necessity claim. Strictly, that study shows that patients with preserved language were impaired, so linguistic resources are not sufficient. That is Monti and Osherson's reading, not a direct test that deduction can proceed without language. The wording follows the triage resolution."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The §7 and §8.5 'shared syntax' reading now rests partly on martins2015representing (visual recursion acquired under verbal interference). That result bears more on language-independence than on one syntax shared across domains. This follows note 15's Challenge 10 and was not changed."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The Monti and Osherson section locators (sec. 1.2.3, 3.2, 4) come from the authors' revised manuscript, not the published Brain Research text. The chapter flags this, but the locators need rechecking if the published text becomes accessible."
+ },
+ {
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The evidence matrix Strength and Status cells for cross-domain priming, frames of reference and the Purkinje timing result were not updated in this task. They are now out of step with chapter 13 and its digest."
+ },
+ {
+  "chapter": "00",
+  "kind": "not_applied",
+  "text": "Evidence matrix (bibliography/evidence_matrix*): Strength/Status cells were not edited. The task scoped this pass to chapter 00 and its digest, and no matrix row is owned by chapter 00."
+ },
+ {
+  "chapter": "00",
+  "kind": "not_applied",
+  "text": "R44: the trained lengths 2 and 3 were not added to chapter 00. They come from a WebFetch of the PMC full text that is not yet in note 07 or its verification record, so the chapter uses only the common statement (transfer to untrained length 4)."
+ },
+ {
+  "chapter": "00",
+  "kind": "not_applied",
+  "text": "R29: the duplicate verification records and note keys were not merged. This is bibliography and notes work outside chapter 00, which already uses the canonical key."
+ },
+ {
+  "chapter": "00",
+  "kind": "not_applied",
+  "text": "R09: the functionalist-concession, cortical-uniformity and finite-state objections attributed to Dayan were not stated. The full text is still unverifiable, so the chapter says only that they could not be checked."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Note 10 and the wilcox2024using verification record do not yet record the training sizes (GRNN 90M Wikipedia tokens, about an 8-year-old's input at 11M words/year; LingBuzz 006327, pp. 13-14). Chapters 00, 02, 09 and 10 rely on the chapter-stage check alone, so a note/record addendum is needed."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Note 15 records Reverberi et al. (2009) as showing that non-language frontal regions are needed for deduction. The R24 common statement treats it as support for the claim that 'the inferential core does not require the language network'. That claim rests mainly on the stimulation and aphasia data; the lesion study supports it only indirectly. Other chapters using the R24 wording may carry the same looseness."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The R61 triage resolution itself says note 05 treats Kabdebon et al. as 'the strongest remaining infant evidence'. Note 05 lists three studies. Chapters 05 and 13, if they follow the resolution verbatim, may overstate in the same way."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Jiang et al.: verification record 07 p2 says 10,000-25,000 trials were needed to reach about 60% correct on length 4. The common statement calls length 4 'untrained'. The R44 wording should be reconciled with note 07 when the trained lengths (2 and 3) are added to the note."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The 'Bayes-factor analysis' wording for ManyBabies 3 in §3.3 and the digest predates this pass and was not changed."
+ },
+ {
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The chapter body (about 7,950 words) is well above its 3,500-5,000-word target."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "R20 (CHECK, confirmed): no change needed. Chapter 10 does not attribute a workspace formulation of Merge; it mentions Merge only as the competence-level operation, with a reference to Chapter 02. Logged."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "R23 (Skeide and Friederici part): not applicable. skeide2016ontogeny and skeide2016brain are not cited in Chapter 10."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "R29 (bibliography merge): the chapter already uses only the canonical musso2003broca. references.bib still holds both musso2003broca and musso2003brocas, but merging verification records is outside this task's files."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "R50 (note part): the triage also asked for the Mahowald quotation to be added to note 10's Challenges. Notes are a different layer, and this task named only the chapter and digest, so note 10 was not edited. The quotation was checked against the arXiv v3 full text before it was used in the chapter."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "Evidence matrix: the Strength and Status cells in bibliography/evidence_matrix/ were not edited, because this task named only Chapter 10 and its digest. Cross-domain priming (now contested), Smith et al. and Musso et al. (behavioural boundary weaker than reported) and the deduction rows may need matching updates there."
+ },
+ {
+  "chapter": "10",
+  "kind": "not_applied",
+  "text": "Length: the chapter body is now about 11,900 words, up from about 9,000 and above the 6,000–9,000 target. The added material is all required honesty or verification content; no further compression was done in this pass."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Chapter body is now about 11,400 words before the Summary (the target is 6,000–9,000). The patcher's additions and this check's R64 and honesty additions are all required content, but a compression pass is still owed."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "R64 was applied to Chapter 10 although the triage listed only Chapter 12, because the note 20 addendum says the qualification applies wherever the Lakretz et al. (2022) result is restated. Other chapters that restate 'Transformers below chance' should be checked the same way."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Wilcox et al.'s training-data sizes (R21) rest on chapter patchers' and this checker's reading of the LingBuzz 006327 manuscript. No verification record or note addendum stores that check; a verifier should append it to the wilcox2024using record."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Musso et al.'s full-text check (R67) is stored in the musso2003brocas record, while the chapter cites the canonical musso2003broca. The R29 merge of the two verification records is still pending."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The Mahowald et al. 'overturned' quotation (R50) is still not in note 10's Challenges, because notes are outside this task's layer."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Evidence-matrix rows on cross-domain priming, Smith et al., Musso et al., deduction and Lakretz/Lampinen may need matching Strength and Status updates. The bibliography/evidence_matrix/ files show concurrent edits by other agents, which this checker did not touch."
+ },
+ {
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The open question in the chapter and digest still asks for a 'categorical' learnability asymmetry, while §5.2 now records that Hunter requires only an asymmetry. Left unchanged as pre-existing wording outside the pass's items."
+ },
+ {
+  "chapter": "02",
+  "kind": "not_applied",
+  "text": "R21 (partial): the Wilcox et al. input-size check was done during this chapter pass against the authors' 2021 LingBuzz manuscript (lingbuzz/006327), not the Linguistic Inquiry version, and the text says so. No verifier outcome exists for it, and I did not update the verification record for wilcox2024using because it is outside this task's files. Whether Mueller & Linzen's child-directed corpus is child-sized was not established, and the text says that too."
+ },
+ {
+  "chapter": "02",
+  "kind": "not_applied",
+  "text": "R29 (partial): the chapter and digest use the canonical keys, but the duplicate verification records (musso2003brocas/musso2003broca, berwick2016only/berwick2016why) have not been merged and both keys are still in references.bib. That is bibliography-stage work outside this task's files."
+ },
+ {
+  "chapter": "02",
+  "kind": "not_applied",
+  "text": "Evidence matrix: Strength and Status cells were not edited, because this task names only chapter 02 and its digest."
+ },
+ {
+  "chapter": "02",
+  "kind": "not_applied",
+  "text": "R18/R23 (scope note): the two preprints and skeide2016ontogeny were read only in abstract, and hauser2017universal only at title level. The text marks each of these, and no claim relies solely on them."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The Wilcox et al. input-size check (90M tokens, about an eight-year-old's input, with some acquisition failures) and the Mahowald quotations rest on chapter-stage checks against the 2021 LingBuzz manuscript and the PMC author manuscript. They are recorded in no note and in neither the wilcox2024using nor the mahowald2024dissociating verification record. R50 also asked for the Mahowald quotation to be added to note 10's Challenges, and that was not done. Both belong to the notes and bibliography stage."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Duplicate verification records for the same works (musso2003brocas/musso2003broca, berwick2016only/berwick2016why) are still unmerged, and both keys are in references.bib (R29, bibliography stage). The chapter and digest now cite only the canonical keys."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Four sources stay limited: Martorell et al. 2026, Slaats & Hervais-Adelman 2026, skeide2016brain and harrigan2026preferential were read in abstract only, and hauser2017universal at title level only. The text marks each, and none is sole support."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Mueller & Linzen's child-directed corpus size relative to a child's input is still unestablished; the chapter says so."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Evidence matrix Strength/Status cells for these items were not edited, since they are outside this task's files."
+ },
+ {
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Chapter prose is now about 10,800 words, above the 9,000-word target, because of the required challenges, replies and qualifications."
+ },
+ {
+  "chapter": "03",
+  "kind": "not_applied",
+  "text": "Evidence matrix (R03, R04, R35, R36, R38, R47): the Strength and Status cells in bibliography/evidence_matrix/E01_animal_navigation_timing.md and E07_neural_implementation_memory.md were not edited, because this task names only chapter 03 and its digest. Rows E01-20 (step-like curves now contested), E01-28 (reply and critique citations), E01-30 (bat theta exchange), E01-14 (doeller2008parallel) and E07-02 (no independent replication or dedicated critique located; independent readings) still need the matching update."
+ },
+ {
+  "chapter": "03",
+  "kind": "not_applied",
+  "text": "R03: the triage wording 'low-frequency theta-band rhythmicity' was not used, because the verifier found that the comment's abstract does not contain it."
+ },
+ {
+  "chapter": "03",
+  "kind": "not_applied",
+  "text": "R04: the two data features that Kamil and Jones say argue against the averaging model were not described, because the reply PDF was unreadable (HTTP 403). Biegler et al.'s argument is reported only through the reply's summary (fidelity not_checked)."
+ },
+ {
+  "chapter": "03",
+  "kind": "not_applied",
+  "text": "R35: no design details were added (anaesthesia duration, controls, results or caveat), because the full text remains inaccessible. The chapter stays limited to the verified opening paragraph."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Evidence matrix rows E01-14, E01-20, E01-28, E01-30 and E07-02 still need the updates for R03, R04, R35, R36, R38 and R47 that the patcher listed. The matrix was outside this task, so it was not edited. The E01 file already shows uncommitted changes from another agent, so whoever owns task 11 should check whether those rows are already done."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Kamil and Jones (1999): the reply's PDF and Biegler et al.'s own text could not be read. The averaging critique and the 'two features' against it are therefore known only from the reply's opening paragraphs."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Walcott and Schmidt-Koenig (1973): the full text is still inaccessible, so the duration, controls, data and caveat are unconfirmed. The chapter correctly limits itself to the opening paragraph."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "The authors' caution quoted from Harris and Gallistel (2026), that the linear trend does not mean a steady rise in each subject, comes from note 03's full-text reading (addendum A5). The harris2026information verification record does not quote it, so the record could be extended."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "The new open question on whether naive insects path integrate on their first trip was not checked against the literature on desert-ant learning walks. That literature may show early use, though not innateness. A later pass should check whether such studies exist and cite them if so."
+ },
+ {
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Later evidence on theta and grid firing, after the 2012 exchange, was not searched. The chapter says so."
+ },
+ {
+  "chapter": "07",
+  "kind": "not_applied",
+  "text": "R29 (partly): the duplicate verification records and bib entries (berwick2016only/berwick2016why, sablemeyer2025geometric/sablemeyer2026geometric, musso) still exist in references.bib. Merging them is out of scope for a chapter-stage task; only the chapter's key usage was made canonical."
+ },
+ {
+  "chapter": "07",
+  "kind": "not_applied",
+  "text": "R44 (partly): the trained mirror lengths (2 and 3) were not added, because note 07 and its verification record still do not carry them."
+ },
+ {
+  "chapter": "07",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength and Status cells were not edited, because this task covers chapter 07 and its digest only. The matrix rows for scheepers2011structural, vandecavey2016domain, haun2011plasticity, vosniadou1992mental and monti2012logic still need the contested or partially status from this pass."
+ },
+ {
+  "chapter": "07",
+  "kind": "not_applied",
+  "text": "Length: chapter prose is now about 11,900 words, above the 7,000-10,000 target, because of the added challenges and replies. The additions were tightened but not cut further."
+ },
+ {
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "The evidence matrix rows for scheepers2011structural, vandecavey2016domain, haun2011plasticity, vosniadou1992mental and monti2012logic still carry the old Strength and Status values. A matrix-stage task needs to set them to contested or partially."
+ },
+ {
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Duplicate verification records and bib entries flagged by R29 still exist and need a bibliography-stage merge: berwick2016only/berwick2016why, sablemeyer2025geometric/sablemeyer2026geometric, musso2003brocas/musso2003broca and kambhampati2025stop/stopa."
+ },
+ {
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "The monti2012logic page and section locators come from the authors' revised manuscript, not the published Brain Research text. The chapter says so. If the published text becomes reachable, the locators should be re-checked."
+ },
+ {
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Chapter prose is about 12,000 words, above the 7,000–10,000 target, because of the added challenges and replies."
+ },
+ {
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "lau2026do (the journal version of the Lau null) has not been read (fidelity not_checked). The chapter cites only the dissertation, lau2023representation."
+ },
+ {
+  "chapter": "08",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength/Status cells (e.g. the rows for johansson2014memory, tsokas2024kibra, bedecarrats2018rna, frankland2015architecture and yartsev2011grid): not edited. This task names only Chapter 08 and its digest, and other agents are editing files concurrently. The matrix cells should be aligned in a separate step."
+ },
+ {
+  "chapter": "08",
+  "kind": "not_applied",
+  "text": "R09: Dayan's functionalist-concession, cortical-uniformity and finite-state versus Turing-machine objections remain unchecked (the full text is paywalled). The chapter states this and relies on none of them."
+ },
+ {
+  "chapter": "08",
+  "kind": "not_applied",
+  "text": "R48: the content of mattei2018memory is not characterised, because its text was not read (claim_fidelity not_checked). It is cited only as an unread commentary."
+ },
+ {
+  "chapter": "08",
+  "kind": "not_applied",
+  "text": "R02: the chapter does not report any reply by the 2013 knockout authors to the compensation account. The verifier did not search for one, and the chapter says so."
+ },
+ {
+  "chapter": "08",
+  "kind": "not_applied",
+  "text": "Length: the chapter body is now about 11,800 words, against a brief target of 6,000-9,000. It was already about 9,700 before this pass. No trimming was done, so as not to remove honesty material."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The new R27 and R48 passages quote titley2017neurocentric, poo2016memory, abraham2019plasticity, langille2018synaptic and lisman2018memory. Those quotations come only from the note 08 addendum: the verification records for these keys (08_neural_implementation_memory_p1/p2.json) still describe only abstracts, and poo2016memory's record still says 'Cited as see also only'. The records should be updated with the passages the verifier read."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Evidence-matrix Strength/Status cells were not aligned with the new chapter wording, for example the rows for johansson2014memory, bedecarrats2018rna, tsokas2024kibra, frankland2015architecture and yartsev2011grid. This was outside this task's file scope and the patcher deferred it."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "R09: Dayan's functionalist-concession, cortical-uniformity and finite-state objections are still unchecked (paywalled). The separation doubt rests on the Stanford Encyclopedia's report alone. No search for a direct reply from Gallistel to Dayan is on record."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "R02: no search for a reply by the 2013 knockout authors to the compensation account was made. The chapter says so."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "R48: mattei2018memory is cited as unread (claim_fidelity not_checked, peer_reviewed false)."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "R03: only the abstracts of the Barry et al. comment and the Yartsev et al. reply were read, and later evidence on theta and grid firing was not searched."
+ },
+ {
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Length: the chapter body is about 12,000 words, against a 6,000-9,000 target. This check added a little more qualifying text and trimmed nothing."
+ },
+ {
+  "chapter": "05",
+  "kind": "not_applied",
+  "text": "Evidence matrix (bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md): not edited. The task names only the chapter and digest, and none of these items changes a Strength or Status cell. E04-14 (rule learning) is already C with failed replication; E04-15 (neural measures) is B; E04-22 (composition and roles) is B as a single study of social events only; E04-24 (invisible displacement) is B, secure only in great apes. Adding wagner2026stability, meewis2026evidence or the comparative citations to those rows is left to whoever maintains the matrix."
+ },
+ {
+  "chapter": "05",
+  "kind": "not_applied",
+  "text": "R13 parts addressed to Chapter 00: not applied here. This task covers Chapter 05 only."
+ },
+ {
+  "chapter": "05",
+  "kind": "not_applied",
+  "text": "R42 parts addressed to Chapters 00 and 08, and R41 and R61 parts addressed to Chapters 00, 01, 07, 10 and 13: not applied here. This task covers Chapter 05 only."
+ },
+ {
+  "chapter": "05",
+  "kind": "not_applied",
+  "text": "Length target: not met. Prose is about 9,900 words against 6,000 to 9,000. No evidential content was cut to compensate, following the Chapter 13 precedent for this pass."
+ },
+ {
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Chapter prose is still about 9,900 words against the 6,000 to 9,000 target. The R43 resolution suggested trimming comparative asides in sections 2 and 3.3. The patcher did not trim them, choosing not to cut evidential content."
+ },
+ {
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The full texts of meewis2026evidence and hafri2024cognitive were not read: sample sizes, statistics and any comments on Papeo et al. are unchecked. leslie1987infants is cited with claim_fidelity not_checked, so it is described only in Meewis et al.'s words."
+ },
+ {
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The chapter repeats kean2026evidence's claim that formal logic is intact in severe aphasia; the number of patients is not in the verification record."
+ },
+ {
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The parts of R13, R41, R42 and R61 addressed to Chapters 00, 01, 07, 08, 10 and 13 are outside this check. Their consistency with Chapter 05's wording (D2 as a linking inference; the kabdebon reading; the aphasia common statement) depends on those chapters' own passes."
+ },
+ {
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The evidence matrix file E04_infant_core_knowledge_objects.md has uncommitted changes in the working tree. The patcher says it did not edit the matrix, so these appear to come from a concurrent matrix pass (E04-14, E04-15 and E04-22 now cite the new keys). I did not review or edit them; that pass should check E04-22's wording against 'without consistent support' for non-social roles."
+ },
+ {
+  "chapter": "04",
+  "kind": "not_applied",
+  "text": "Evidence matrix (bibliography/evidence_matrix/E02_animal_number_relations_logic.md, rows E02-15 rule neurons and E02-36 network number units): not edited, because this task names only chapter 04 and its digest. Those rows still lack the R12 re-test results, and E02-36's Status 'contested' and Strength may need revisiting in the matrix stage."
+ },
+ {
+  "chapter": "04",
+  "kind": "not_applied",
+  "text": "R04: the two features of Kamil and Jones's data that they say argue against the averaging model were not read (the PDF returned HTTP 403), so the chapter does not describe them. Biegler et al.'s text was not read either, so their critique is reported only through the reply."
+ },
+ {
+  "chapter": "04",
+  "kind": "not_applied",
+  "text": "R12: the two Nieder reviews (Cerebral Cortex 2025; Trends in Cognitive Sciences 2026) have no bibliography key and their full texts were not checked, so they are not mentioned. karami2025investigation (population-level geometry compared with human IPS) was left out to keep the paragraph short; it does not change the stated direction."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Evidence matrix rows E02-15 (rule neurons) and E02-36 (network number units) in bibliography/evidence_matrix/E02_animal_number_relations_logic.md still lack the R12 and R39 results. E02-36's status and strength should be revisited at the matrix stage. The patcher flagged this as out of scope."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Kamil and Jones's two data features against the averaging model, and Biegler et al.'s own text, are still unread (HTTP 403). The nutcracker exchange therefore rests on the opening of the reply alone."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Two reviews by Nieder (Cerebral Cortex 2025; Trends in Cognitive Sciences 2026) cite Chapalain et al., but their full texts were not checked and they have no bibliography key. The claim that no reply was found from the number-neuron or symbolic camp is limited by this."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Three of the R12 sources (truong2026reassessing, cai2026perceptual, cho2026learning) are preprints. The direction stated could change when they are published."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "In section 8, the description of cook2021mind as 'from the laboratory where the sea-lion work was done' rests on note 17's addendum (Long Marine Laboratory). The cook2021mind verification record does not state it. cook2021mind is also recorded as peer_reviewed false (an edited volume)."
+ },
+ {
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Chapter 03's handling of R04 (nutcracker critique and reply) was not checked here, because this task covers only chapter 04 and its digest."
+ },
+ {
+  "chapter": "06",
+  "kind": "not_applied",
+  "text": "R29 (rest of resolution): merging the duplicate verification records (berwick2016only and berwick2016why) and rebuilding references.bib is bibliography-layer work outside this task. Evidence-matrix row E03 line 22 still cites berwick2016only; the matrix is not among the files this task names, so it is left for the matrix stage. The other duplicate keys in R29 (musso2003brocas, sablemeyer2025geometric, kambhampati2025stop) are not cited in chapter 06 or its digest."
+ },
+ {
+  "chapter": "06",
+  "kind": "not_applied",
+  "text": "R44 (notes part): adding the trained lengths and the PMC6606444 source to note 07 finding 38 and its verification record is notes and bibliography work outside this task. Chapter 06 already stated 'length 5 in one monkey' in its main Section 4 text; only the challenges, Section 10 and Summary statements needed correcting."
+ },
+ {
+  "chapter": "06",
+  "kind": "not_applied",
+  "text": "R45 (Friederici 2006): listed for no chapter, and the verifier reports that Chapter 06 Section 2 already uses the corrected one-way-dissociation reading. No change made."
+ },
+ {
+  "chapter": "06",
+  "kind": "not_applied",
+  "text": "Pre-existing overlong line 89 in the digest (claim 12) was not reflowed. It is unrelated to this pass and raises no validator error."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Chapter 06 cites berwick2016why with page-referenced book passages (pp. 79, 156-164). The verification record that holds those page checks is the duplicate berwick2016only record in bibliography/verification/07_comparative_sequence_syntax_p1.json. The berwick2016why records (06 p1, 13 p1, 18 p1) contain no book-text checks. The R29 record merge and bib rebuild are still needed at the bibliography stage."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Evidence-matrix row E03 (line 22) still cites berwick2016only. That is left to the matrix stage."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Note 07 finding 38 and its jiang2018production record still lack the trained lengths (2 and 3) and the R44 common statement. I confirmed them against PMC6606444 here, but the note and record were not updated because that is notes and bibliography work."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "herman1984comprehension stays cited for the reversible relational sentences and the novel sentences. Its text and abstract were never accessible, so the attribution rests on Herman (2010) crediting the 1984 paper."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "The associative-learning challenge rests only on Cook, Reichmuth and Hanke (2021), whose record marks it peer_reviewed false. Schusterman and Gisiner's 1997 chapter itself has not been checked."
+ },
+ {
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Becker (2026) is a Forum opinion piece. Its record sets peer_reviewed true but notes that editorial review is at the editor's discretion."
+ },
+ {
+  "chapter": "09",
+  "kind": "not_applied",
+  "text": "R53: the '(preprint)' flags on Lewis and Mitchell in evidence-matrix rows E08.25 (bibliography/evidence_matrix/E08_reasoning_boundary_ood.md) and E08-25 (bibliography/evidence_matrix.md) were not changed. The matrix is outside this task's named files (chapter 09 and its digest) and is left to the matrix stage, as the verifier's report says. The same applies to rows E08.6/E08-06, which still need the Csordas finding-69 wording (that is R52, not a chapter 09 item)."
+ },
+ {
+  "chapter": "09",
+  "kind": "not_applied",
+  "text": "R21: the Mueller & Linzen and Wilcox et al. data sizes come from texts read in this pass (the arXiv v1 of Mueller & Linzen and the 2021 LingBuzz manuscript of Wilcox et al.), not from the verification records. The records (20_..._p2.json mueller2023plant, 10_..._p4.json wilcox2024using) were not edited, because bibliography/verification is a different layer. The published Linguistic Inquiry full text of Wilcox et al. is closed access and was not checked, so the chapter flags the sizes as coming from the 2021 manuscript. Chapters 00, 02 and 10 also carry R21 and were not touched."
+ },
+ {
+  "chapter": "09",
+  "kind": "not_applied",
+  "text": "R57: only chapter 09 and its digest were changed. Chapters 00, 10, 11 and 12 share the item and are left to their own tasks. Behavioural sentences that were already tagged [Marr:C/A] before this pass were not each re-audited for an explicit link; the resolution names only [Marr:A] tags."
+ },
+ {
+  "chapter": "09",
+  "kind": "not_applied",
+  "text": "Length: the chapter now exceeds the 7,000-10,000-word target (about 11,600 words of prose, keys, tags and tables excluded). This pass did not condense it, and the overrun is recorded in the review log."
+ },
+ {
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "The Mueller and Linzen figures (5M words, 0.73/0.49, about 100M words of C4, passivisation 0.99) and the Wilcox et al. figures (90M tokens, about 8 years of child input, equivalence to GPT-3, acquisition failures) were checked against full texts, but the mueller2023plant and wilcox2024using verification records still cover only the abstracts. A verification pass should add them (bibliography/verification/20_llm_counterevidence_compositional_syntax_p2.json and 10_formal_functional_impossible_p4.json). The Wilcox sizes come from the 2021 LingBuzz manuscript; the published Linguistic Inquiry text was not checked."
+ },
+ {
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Chapter prose is about 11,850 words, above the 7,000-10,000-word target. Condensation is left for an editorial pass."
+ },
+ {
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Evidence-matrix rows E08.25/E08-25 (Lewis and Mitchell '(preprint)' flag) and E08.6/E08-06 (Csordas re-split wording, R52) are still uncorrected; they belong to the matrix stage."
+ },
+ {
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Chapters 00, 02 and 10 also carry R21. If they describe the Mueller and Linzen result only as a majority or question-formation preference, they need the same passivisation qualification (object accuracy 0.99). If they restate the Lakretz contrast, they need the Lampinen (2024) challenge."
+ },
+ {
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Other agents were editing chapters 06, 11 and 12 and their digests concurrently. I did not touch them."
+ },
+ {
+  "chapter": "11",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength/Status cells: not edited. All four chapter-11 items are CHECK or CONSISTENCY, no SOURCE item applies, and the task names only the chapter and its digest as files to change."
+ },
+ {
+  "chapter": "11",
+  "kind": "not_applied",
+  "text": "R54 parts aimed at Chapter 09 ('relative to priors' wording) and note 09: outside this task's files, so left to the Chapter 09 stage."
+ },
+ {
+  "chapter": "11",
+  "kind": "not_applied",
+  "text": "R57 for hybrid-system performance figures tagged [Marr:A] (LLM+P, Logic-LM, LINC, AlphaGeometry, NS-VQA and others): tags kept. The new convention sentence says these [Marr:A] tags rest on known construction and component ablations, so retagging each figure was not needed."
+ },
+ {
+  "chapter": "11",
+  "kind": "not_applied",
+  "text": "Sel et al. OpenReview discussion: the verifier could not retrieve it, and no chapter claim relies on it."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "In the aggregated /home/user/Computational-Semantics/bibliography/evidence_matrix.md, rows E10-07 ('AoT+ and LLM-Modulo both reached 82%') and E10-14 ('corrected models solved 48 tasks with sound domain-independent planners') still hold the uncorrected wording. The domain file /home/user/Computational-Semantics/bibliography/evidence_matrix/E10_neurosymbolic_planning.md already has the corrections. This is outside this task's files; regenerating or syncing the aggregate is left to the evidence-matrix stage."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Both evidence-matrix versions of E10-14 call Guan et al. 'a feasibility demonstration ... rather than a comparison'. The full text has a same-task comparison with VAL back-prompting (95%/100% against 48%/33%), so the matrix-stage rationale for the B rating may need revisiting."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Two ARC Prize 2024 quotations in Section 8 and the digest, 'to pull away from brute-force search' and 'does not carry a useful signal towards AGI', appear in note 11's addendum but not in the chollet2024arc record note. The record confirms the surrounding claims from secs. 3.1 and 4.2."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Hybrid performance figures keep [Marr:A] under the chapter-wide convention sentence rather than a per-sentence link. This is consistent with Chapter 09's 'for hybrids, the algorithmic claim rests on their known construction', but a stricter reading of R57 would add a link to each sentence."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "The Sel et al. OpenReview discussion was not retrieved, so any instance-set clarification there remains unchecked."
+ },
+ {
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "The chapter is about 8,950 words, above the 5,000 to 8,000 target."
+ },
+ {
+  "chapter": "12",
+  "kind": "not_applied",
+  "text": "Evidence matrix Strength and Status cells (e.g. any lakretz2022transformers or yang2025emergent rows): not edited. workflows/residuals.js patches the matrix as a separate target, and this task named only chapter 12 and its digest."
+ },
+ {
+  "chapter": "12",
+  "kind": "not_applied",
+  "text": "R63 verifier flag: Al-Saeedi & Härmä (2025, COLING 2025 workshop) may bear on whether symbol abstraction heads have been replicated outside the original laboratory. It is not in references.bib and has had no SOURCE check, so it is not cited. The chapter's 'no replication outside the original laboratory ... found in the sources reviewed' stays as a search result, and no claim depends on the work."
+ },
+ {
+  "chapter": "12",
+  "kind": "not_applied",
+  "text": "R57 action for Chapter 09 (adding linking inferences where it tags behavioural results [Marr:A]): belongs to chapter 09, not this task."
+ },
+ {
+  "chapter": "12",
+  "kind": "not_applied",
+  "text": "No triage item for chapter 12 was of type RESTORE or SOURCE not found/unverifiable, so those branches did not apply."
+ },
+ {
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "Al-Saeedi & Härmä (2025, COLING 2025 workshop), 'Emergence of symbolic abstraction heads for in-context learning in large language models', may be an independent report of symbol abstraction heads by another group. It has had no SOURCE check and is not in references.bib, so it is correctly left uncited. Until it is checked, the 12.6 statement that no replication outside the original laboratory was found 'in the sources reviewed' (and digest claim 10, 'one laboratory') may be incomplete. A SOURCE item should be queued for note 12."
+ },
+ {
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "Evidence matrix rows were not checked or edited here: E11 and any rows for lakretz2022transformers (record fidelity now 'partially'), yang2025emergent, lakretz2019emergence and lampinen2024can. They need the same condition-specific scope, the post hoc framing for the LSTM mechanism, and the prompted counter-result. The patcher deferred these to workflows/residuals.js."
+ },
+ {
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "R57 and R60 also apply to chapters 09 and 10 (Bruns wording, linking inferences for behavioural [Marr:A] tags). They were outside this task and were not checked."
+ },
+ {
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The new K8 clause requiring matched human–model comparison conditions is the chapter's own extension of a criterion, motivated by Lampinen (2024). It reads coherently, but the author may want to confirm that criteria should take on evaluation-design requirements of this kind."
+ },
+ {
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "Pavlick's characterisation in 12.10 (challenge reading) was not rechecked against the R65 full-text finding, which was scoped to chapter 13. The current wording does not contradict that finding."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R16: matrix rows cite gallistel2013neuroscience only for the narrower point that synaptic properties do not explain associative learning. No row carries the 'learning recast as computation' compression."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R20: no matrix row states or attributes the workspace reformulation of Merge."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R28: no matrix row infers that the Spelke strand endorses operations over variables or role-filler binding."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R31: chapter-table status issue. No matrix row cites mccoy2020does or uses 'replicated across architectures' for it."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R34: rozin1976evolution is not cited in the matrix."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R37: chapter-table innateness labels. The matrix has no innate-component column or row making that claim."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R42: chapter-level D1/D2 labelling. Matrix row E04-32 already gives the continuous-resource challenge and the slot reply; the matrix does not use D1/D2 labels."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R43: E04-25 already covers invisible displacement in birds and dogs, with Pepperberg's reply, Jaakkola's critique and the dog associative control."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R44: E03-09 already states that length 5 was tested in one monkey only."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R45: the matrix Friederici row (E05) already gives the corrected reading: operculum for both grammars, BA44 additionally for phrase-structure violations."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R51: no matrix row attributes the 'a model that did this would then be a theory' response to Katzir or McCoy."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R57: chapter Marr-tag convention. Matrix rows carry their own C or C/A tags with stated linking inferences; no row was changed for this item."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R58: kwisthout2011bayesian and the resource-rational part of rich2020how are already in E12-32 and E12-33."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "not_applied",
+  "text": "R68-R75: DROP items, so no action."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "Wilcox input-size figures in the E09.19 contested entry (about 90M tokens of adult-directed text, about eight years of a child's input) were checked against the LingBuzz 006327 manuscript, but they are absent from note 10 and from the wilcox2024using verification record."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "The Mahowald 'overturned' quotation (R50) was not added to the note 10 Challenges as the triage resolution requires; the matrix and the corrected conditional wording rest on the chapter-stage check."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "The Summary counts paragraph (assembled, 'Overlapping A rows') still says the A rows show that 'deduction, algebra, code comprehension and belief attribution do not require the language network'. For code the evidence is non-engagement only. This wording was not part of this pass and was left unchanged."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "The E05-21 row cites no source for 'and for reorientation, E06'. The reorientation necessity claim rests on the E06 aphasic reorientation row, which R41 marks as partly qualified."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "review/ chapters and digests are also modified in the working tree by other passes. They were not audited here."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "Dayan's review record is bibliographically verified, but its claim fidelity could not be checked. Hafri (dispatch) and Meewis rest on abstracts only, and the Lau 2026 text was not read. Rows citing them carry that limitation."
+ },
+ {
+  "chapter": "matrix",
+  "kind": "residual_concerns",
+  "text": "The E07-08 row now refers to synaptic-camp reviews citing the result in passing without citing them in the row (lisman2017criteria and lisman2018memory are named in note 08 R27). Adding those keys would need a check that they are verified in references.bib."
+ }
+]

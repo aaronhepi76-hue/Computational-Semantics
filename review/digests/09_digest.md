@@ -16,15 +16,24 @@ training distribution) converge on one test: behaviour invariant to a rule's var
 and to irrelevant change, degrading only with the algorithm's own complexity [Marr:C/A].
 Networks trained from scratch fail it at novel roles and structures, converse relations,
 greater length or depth, and perturbed or obfuscated variants; pretrained and
-reasoning-tuned LLMs show the same signature with a higher threshold [Marr:A]. SCAN, CFQ and
-COGS are largely solved, but every method near ceiling on the length, compound-divergence
-and structural splits contains an explicit grammar, parser, decomposition or executor, and
-structural generalisation remains the hard core [Marr:A]. LLM theory-of-mind and
+reasoning-tuned LLMs show the same signature with a higher threshold [Marr:C/A]. SCAN, CFQ
+and COGS are largely solved, but every method near ceiling on the length,
+compound-divergence and structural splits contains an explicit grammar, parser,
+decomposition or executor, and structural generalisation remains the hard core
+[Marr:C/A]. Hierarchical generalisation without built-in structure has appeared mostly
+with more data or training than children receive or with particular objectives; near child
+scale, models pretrained on child-directed speech generalised hierarchically only by
+majority on question formation but almost always on passivisation, and language models
+learned filler-gap dependencies and islands from adult-directed text of late-childhood size
+[Marr:C/A]. LLM theory-of-mind and
 causal-counterfactual successes on canonical items fail structure-sensitivity, renaming and
 coherence diagnostics, and imposed symbolic states or procedures restore much of the gap
-[Marr:A]. The evidence supports the weaker thesis that systematic generalisation needs
+[Marr:C/A]. The evidence supports the weaker thesis that systematic generalisation needs
 symbolic structure somewhere in the system, not the stronger thesis that no trained network
-can acquire it; each thesis is contested [Marr:A].
+can acquire it; each thesis is contested [Marr:A]. Behavioural results are tagged [Marr:C];
+used as evidence about procedures they are tagged [Marr:C/A], by the linking inference that
+behaviour varying with a factor the computed function ignores is evidence against a
+procedure over variables (for hybrids, the procedure is known by construction).
 
 ## Key claims
 
@@ -36,16 +45,16 @@ can acquire it; each thesis is contested [Marr:A].
 2. Networks trained by back-propagation cannot extend universally quantified one-to-one
    mappings beyond the training space [@marcus1998rethinking; @marcus2001algebraic]
    [Marr:C/A]. *Contested* in reach: for operations over variables the gap has narrowed but
-   familiarity dependence persists [Marr:A].
+   familiarity dependence persists [Marr:C/A].
 3. Children's overregularisation is rare (median 2.5%), steady and uncorrelated with parental
    regular-verb proportion [@marcus1992overregularization]; the German *-s* plural is a
-   minority default [@marcus1995german; @pinker1999words] [Marr:A]. *Contested*
-   [@mcclelland2002rules] [Marr:A/I]; [@maratsos2000overregularizations] [Marr:A].
+   minority default [@marcus1995german; @pinker1999words] [Marr:C/A]. *Contested*
+   [@mcclelland2002rules] [Marr:A/I]; [@maratsos2000overregularizations] [Marr:C/A].
 4. From scratch, recurrent networks reached 99.8% on random SCAN splits but at best 20.8% on
    length and 1.2% on add-jump [@lake2018generalization]; COGS models scored 96–99% in
-   distribution and 16–35% on generalisation [@kim2020cogs] [Marr:A]. *Replicated with
+   distribution and 16–35% on generalisation [@kim2020cogs] [Marr:C]. *Replicated with
    caveats*: configuration raised COGS to 81% [@csordas2021devil; @ontanon2022making]
-   [Marr:A].
+   [Marr:C].
 5. By 2023, methods built on pretrained Transformers reached 95% or more on every SCAN split,
    CFQ MCD and COGS generalisation; every method near ceiling on the hard splits contains an
    explicit compositional component [@zhou2023least; @drozdov2023compositional;
@@ -61,23 +70,31 @@ can acquire it; each thesis is contested [Marr:A].
    embeddings to about 6–32% [@kim2022uncontrolled] [Marr:C]. *Single study* (preprint,
    unreplicated).
 9. Only tree-structured models consistently generalised hierarchically [@mccoy2020syntax];
-   child-scale LSTMs and Transformers favoured a linear rule [@yedetore2023poor] [Marr:A].
-   *Contested* [@mueller2022coloring; @murty2023grokking; @ahuja2025learning;
-   @mueller2023plant] [Marr:A].
+   child-scale LSTMs and Transformers favoured a linear rule [@yedetore2023poor]; networks
+   trained on child-sized corpora did not acquire parasitic gaps or across-the-board
+   extraction [@lan2024large] [Marr:C/A]. *Contested* [@mueller2022coloring;
+   @murty2023grokking; @ahuja2025learning] [Marr:C]: deeper encoder-decoder Transformers
+   pretrained on 5 million words of child-directed speech preferred the hierarchical rule
+   by majority, not consistently, on question formation (main-auxiliary accuracy 0.73) and
+   almost always on passivisation (object accuracy 0.99) [@mueller2023plant], and language
+   models trained on 90 million tokens of text or more learned filler-gap dependencies and
+   islands, with failures in some cases [@wilcox2024using] [Marr:C/A].
 10. LLM accuracy tracks task and output probability (GPT-4 shift cipher 51% versus 13%)
     [@mccoy2024embers], falls on counterfactual variants [@wu2024reasoning], and drops by up
-    to 65% with one irrelevant clause [@mirzadeh2025gsmsymbolic] [Marr:A]. *Replicated with
-    caveats*: o1 is more robust yet probability-sensitive (preprint) [@mccoy2024language]
-    [Marr:A].
+    to 65% with one irrelevant clause [@mirzadeh2025gsmsymbolic] [Marr:C/A]. *Replicated
+    with caveats*: o1 is more robust yet probability-sensitive (preprint)
+    [@mccoy2024language] [Marr:C/A].
 11. Fine-tuning on "A is B" does not yield the converse above chance (GPT-4 79% versus 33%)
     [@berglund2024reversal], across scale [@allenzhu2025physics; @kitouni2024factorization]
-    [Marr:A]. *Replicated*; mitigated [@golovneva2024reverse; @wang2025reversal] [Marr:A].
+    [Marr:C/A]. *Replicated*; mitigated [@golovneva2024reverse; @wang2025reversal]
+    [Marr:C/A].
 12. Accuracy falls from near perfect to near zero as computation-graph depth grows
     [@dziri2023faith]; large reasoning models collapse beyond a complexity threshold
-    [@shojaee2025illusion] [Marr:A]. *Replicated with caveats*.
+    [@shojaee2025illusion] [Marr:C/A]. *Replicated with caveats*.
 13. Taxi-route Transformers give valid next turns yet fail Myhill-Nerode coherence and
     detours [@vafa2024evaluating]; Othello board states emerge [@li2023emergent], but on
-    Vafa's metrics only from synthetic, not championship, games [Marr:A]. *Single studies*.
+    Vafa's metrics only from synthetic, not championship, games [Marr:C/A]. *Single
+    studies*.
 14. Log-precision single-pass Transformers lie in uniform TC0 [@merrill2023parallelism];
     polynomially many intermediate steps give exactly P [@merrill2024expressive] [Marr:A].
     *Established under stated assumptions*; expressivity is not learnability [@deletang2023neural;
@@ -98,14 +115,14 @@ can acquire it; each thesis is contested [Marr:A].
 
 - **SCAN** (recurrent sequence-to-sequence networks, from scratch): "jump" seen only in
   isolation, or longer outputs; at best 1.2% and 20.8% against 99.8% on a random split
-  [@lake2018generalization] [Marr:A].
+  [@lake2018generalization] [Marr:C].
 - **SLOG** (Transformer from scratch, T5, LLaMA, AM parser): seventeen structural cases; 0%
   on deeper centre embedding for every Transformer, 99.5–100% for the parser [@li2023slog]
   [Marr:C/A].
 - **Reversal curse** (fine-tuned LLMs across sizes and families): train "A is B", query the
-  converse; not above chance [@berglund2024reversal] [Marr:A].
+  converse; not above chance [@berglund2024reversal] [Marr:C/A].
 - **Embers of autoregression** (five LLMs, eleven deterministic tasks): output probability
-  varied where it is irrelevant; accuracy tracked it [@mccoy2024embers] [Marr:A].
+  varied where it is irrelevant; accuracy tracked it [@mccoy2024embers] [Marr:C/A].
 - **Corr2Cause** (seventeen LLMs; fine-tuned models): near random unscaffolded; fine-tuned
   models dropped by up to 62.30 points under variable renaming [@jin2024large] [Marr:C/A].
 - **Ullman perturbations** (GPT-3.5): transparent bag labelled "chocolate"; 95% probability
@@ -117,33 +134,51 @@ can acquire it; each thesis is contested [Marr:A].
   properties [@quiltydunn2023best] [Marr:C]. Benchmarks do not answer the kinds argument.
 - **Past tense** [@kirov2018recurrent]. Response: fits unstable across runs and worse than a
   rule-based model; no speaker-like plural extension [@corkery2019encoder;
-  @mccurdy2020inflecting] [Marr:A]. Contested.
+  @mccurdy2020inflecting] [Marr:C/A]. Contested.
 - **Benchmarks largely solved** (Table 3). Response: removing the scaffold drops SCAN length
-  to 2–17%, so it does the compositional work [Marr:A]. Residual: in least-to-most prompting
+  to 2–17%, so it does the compositional work [Marr:C/A]. Residual: in least-to-most prompting
   the network parses and composes itself; no reply by the camp's principal figures located.
   Unresolved.
 - **MLC** [@lake2023human] [Marr:C/A]. Response: unsystematic slightly outside
-  meta-training [@goodale2026fodor; @woydt2025fodor] [Marr:A]; grammars generate the
+  meta-training [@goodale2026fodor; @woydt2025fodor] [Marr:C/A]; grammars generate the
   episodes (an inference).
 - **Metalearning, neurocompositional encoding, rich experience** [@russin2024frege]
   [Marr:C/A]; [@smolensky2022neurocompositional] [Marr:A/I]; [@pavlick2023symbols;
-  @botvinick2017building; @hill2020environmental] [Marr:A]. Response: structure remains the
+  @botvinick2017building; @hill2020environmental] [Marr:C/A]. Response: structure remains the
   target whatever its source [@lake2017building]; distribution-dependent systematicity fails
   the challenge [@goodale2026fodor; @fodor1990connectionism] [Marr:C/A].
-- **Format artefacts** [@wu2023recogs] [Marr:C]; RASP programs solve structural cases
-  [@bruns2025exploring] [Marr:A]. Status: failures concern what training finds, not
-  expressivity [Marr:A].
+- **Format artefacts** [@wu2023recogs] [Marr:C]; hand-written RASP programs reach
+  near-perfect scores on most COGS and ReCOGS_pos structural splits (92.2 on ReCOGS_pos
+  obj_pp_to_subj_pp) (preprint) [@bruns2025exploring], so a Transformer-expressible
+  procedure exists [Marr:A]. Status: failures concern what training finds, not
+  expressivity [Marr:C/A].
 - **Lexical exposure reply's limits**: unreplicated preprint; contamination evidence mixed
   [@zhang2024careful; @balunovic2025matharena] [Marr:C].
 - **Hierarchical generalisation emerges** [@mueller2022coloring; @murty2023grokking;
-  @ahuja2025learning]. Response: data requirement and child-scale result [@yedetore2023poor];
-  the objective result is unanswered [Marr:A].
+  @ahuja2025learning; @wilcox2024using]. Response: data requirement and child-scale results
+  [@yedetore2023poor; @lan2024large] [Marr:C/A]. Unanswered: the objective result, and the
+  hierarchical bias after pretraining on 5 million words of child-directed speech (by
+  majority on question formation, almost always on passivisation) [@mueller2023plant]
+  [Marr:C/A].
+- **Nested agreement** [@lampinen2024can] [Marr:C]: the zero-shot below-chance Transformer
+  result [@lakretz2022transformers] reverses with a two-shot prompt. Response: no reply by
+  Lakretz and colleagues located; prompting need not make the human comparison fairer
+  [@dentella2025language]. Unresolved; no mechanism either way.
 - **Analogy** [@webb2023emergent; @webb2025evidence]. Response: humans stay accurate on
-  permuted alphabets [@lewis2024using]; a code-executing LLM is a hybrid [Marr:A]. No
-  peer-reviewed exchange.
+  permuted and symbol alphabets (overall accuracy across alphabets 0.753 against
+  0.350–0.488 for GPT models), though these
+  participants scored above Webb and colleagues' on the originals [@lewis2024using]; a
+  code-executing LLM is a hybrid [Marr:C/A]. No peer-reviewed exchange.
 - **Puzzle collapse** [@lawsen2025comment]. Response: failures "not purely" output limits
-  [@dellibardavarela2025rethinking] [Marr:A]; USAMO proofs below 30% [@petrov2025proof]
+  [@dellibardavarela2025rethinking] [Marr:C/A]; USAMO proofs below 30% [@petrov2025proof]
   [Marr:C]. Conclusion stands in part.
+- **ARC-AGI-1 progress** (33% to 55.5% in 2024) [@chollet2024arc] [Marr:C]: deep-learning
+  guidance did not decisively beat brute-force program search, transduction-only and
+  induction-only submissions both scored about 40%, and 49% of the private set fell to
+  2020 brute-force search [@chollet2024arc; @li2025combining] [Marr:C]. Qualifies the
+  program-synthesis reading. Response: the organisers expect guided search to pull away
+  from brute force and built ARC-AGI-2 in answer [@chollet2024arc]; ARC-AGI-2 remains far
+  below humans.
 - **Natural-language olympiad scores** (35 of 42) [@luong2025advanced; @bechard2025openai]
   [Marr:C]: the
   most direct challenge to unreliable learned self-verification; no published reply.
@@ -160,8 +195,9 @@ can acquire it; each thesis is contested [Marr:A].
 ## Debates touched
 
 - **Innate or learned structure**: architectural [@fodor1988connectionism;
-  @marcus2001algebraic], learned to learn [@lake2017building; @lake2023human], or efficient
-  program acquisition [@chollet2019measure] [Marr:C/A].
+  @marcus2001algebraic], learned to learn [@lake2017building; @lake2023human], or
+  skill-acquisition efficiency relative to priors, with skills synthesised as programs over
+  built-in Core Knowledge priors [@chollet2019measure] [Marr:C/A].
 - **Implementation versus elimination**: causally efficacious [@fodor1990connectionism] or
   graded constituents [@smolensky1988proper]; revived by the binding diagnosis of reversal
   [@wang2025reversal] [Marr:C/A].
@@ -179,33 +215,38 @@ can acquire it; each thesis is contested [Marr:A].
   chain-of-thought steps write discrete tokens later steps read (interpretation) [Marr:A/I].
 - **Operations over variables**: networks from scratch fail beyond the training space
   [Marr:C/A]; LLMs narrowed, familiarity dependence persists [@wu2024reasoning;
-  @mccoy2024embers] [Marr:A]; code-executing models succeed as hybrids [Marr:A]; adults
+  @mccoy2024embers] [Marr:C/A]; code-executing models succeed as hybrids [Marr:C/A]; adults
   stay accurate on counterfactual alphabets [@lewis2024using] [Marr:C/A]; children's rare,
   steady overregularisation and the German *-s* default are read as a rule over a stem
-  variable, contested [Marr:A].
+  variable, contested [Marr:C/A].
 - **Role–filler binding**: LLMs fail reversal and Winoground [@thrush2022winoground]
-  [Marr:A]; mitigated, multi-place relations untested [Marr:A]; collapse under renaming
+  [Marr:C/A]; mitigated, multi-place relations untested [Marr:C/A]; collapse under renaming
   shows tokens, not roles [@jin2024large] [Marr:C/A]; binding IDs with pointer-dereference
   for stated visibility [@prakash2026language] [Marr:A/I].
-- **Hierarchical recursion**: sequence models at child scale prefer linear rules; pretrained
-  ones generalise with far more data [Marr:A]; Transformers 0% on SLOG centre embedding
+- **Hierarchical recursion**: sequence models at child scale mostly prefer linear rules;
+  pretrained ones generalise with far more data, except deeper encoder-decoder models
+  pretrained on child-directed speech, hierarchical by majority on question formation and
+  almost always on passivisation [@mueller2023plant] [Marr:C/A]; Transformers 0% on SLOG centre embedding
   [Marr:C/A]; LSTMs below chance where humans above on embedded dependencies
-  [@lakretz2021mechanisms] [Marr:A]; stack-augmented networks generalise
-  [@deletang2023neural] [Marr:A]; adults track at least seven mentalising orders
-  [@ogrady2015ease], but errors rise steeply around fifth order [@kinderman1998theory;
-  @wilson2023recursive] [Marr:A].
+  [@lakretz2021mechanisms], as their sparse mechanism predicts [Marr:C/A]; challenged: prompted, a 70B
+  Transformer beat the human error rates, and the human advantage is marginal on
+  reanalysis [@lampinen2024can] [Marr:C];
+  stack-augmented networks generalise [@deletang2023neural] [Marr:C/A]; adults track at
+  least seven mentalising orders [@ogrady2015ease], but errors rise steeply around fifth
+  order [@kinderman1998theory; @wilson2023recursive] [Marr:C/A].
 - **Systematic OOD generalisation**: from scratch fail; pretrained solve lexical, not
-  structural, splits without explicit structure [Marr:A]; adults compose novel instructions
+  structural, splits without explicit structure [Marr:C/A]; adults compose novel instructions
   [@lake2019human] [Marr:C/A]; ARC-AGI-2 frontier systems 0.9–3.0%, each task solved by at least
-  two non-expert humans (organisers' report) [@chollet2025arcagi] [Marr:C]; animals transfer poorly in causal domains [Marr:A].
+  two non-expert humans (organisers' report) [@chollet2025arcagi] [Marr:C]; animals
+  transfer poorly in causal domains [Marr:C/A].
 - **Truth-preserving inference**: LLMs make valid steps but plan greedily
-  [@saparov2023language] and compound error [@dziri2023faith] [Marr:A]; guarantees only from
-  symbolic checkers, e.g. Lean [@hubert2025olympiad] [Marr:A]; causal operations fail
+  [@saparov2023language] and compound error [@dziri2023faith] [Marr:C/A]; guarantees only
+  from symbolic checkers, e.g. Lean [@hubert2025olympiad] [Marr:A]; causal operations fail
   unscaffolded [Marr:C/A]; children hold supposed and factual worlds apart at four to five
-  [@nyhout2019mature] [Marr:A].
+  [@nyhout2019mature] [Marr:C/A].
 - **Addressable memory**: digit-position embeddings act as addresses [@mcleish2024transformers;
   @zhou2024transformers] [Marr:A]; the chain-of-thought buffer as read/write tape
-  (interpretation) [Marr:A/I]; memory layers aid reversal [@wang2025reversal] [Marr:A].
+  (interpretation) [Marr:A/I]; memory layers aid reversal [@wang2025reversal] [Marr:C/A].
 
 ## Open questions
 
@@ -213,7 +254,8 @@ can acquire it; each thesis is contested [Marr:A].
 - Does dynamic least-to-most keep COGS structural accuracy with all words replaced?
 - Does per-step Hanoi error stay flat with unlimited tokens and the algorithm given?
 - Do disentangled-concept models pass fully crossed three-place converse inference?
-- Does any architecture without built-in hierarchy generalise hierarchically at child scale?
+- Does any architecture without built-in hierarchy generalise question formation
+  consistently, not just by majority, hierarchically at child scale?
 - Under which training distributions does next-step accuracy coincide with Myhill-Nerode
   coherence?
 - Do reasoning models pass CounterBench and Corr2Cause renaming unscaffolded, and do adults

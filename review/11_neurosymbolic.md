@@ -33,12 +33,15 @@ The chapter argues five theses.
    time, and their residual success depends on the names of actions and predicates, which a
    procedure over the domain model would ignore. In the tests reviewed, chain-of-thought
    prompting and self-critique did not repair this, because the model does not verify; one
-   contrary prompting result has not been tested on obfuscated domains. [Marr:C/A] (link:
+   contrary prompting result has not been tested on obfuscated domains, and its
+   comparisons are not shown to use the same instances. [Marr:C/A] (link:
    success that a structure-preserving renaming destroys cannot come from a procedure
    over the domain model; Section 2)
 2. Reasoning models (o1, the only ones evaluated on PlanBench in the sources reviewed)
    narrowed the gap but still collapse as plans lengthen and give no guarantee [Marr:C];
-   their intermediate tokens are weak evidence about the algorithm [Marr:A].
+   their intermediate tokens are weak evidence about the algorithm [Marr:C/A] (link: an
+   answer that survives corruption of the trace does not depend on the trace being a valid
+   derivation; Section 4).
 3. In every high-performing hybrid reviewed, LLM-Modulo included, the guarantee belongs to
    the symbolic component and holds only relative to a formal statement or model; the
    translation of the natural-language problem into that statement or model is the one
@@ -55,7 +58,14 @@ The chapter argues five theses.
 
 **Levels, status and framing.** Soundness and completeness are properties of an
 input–output function relative to a specification [Marr:C]; which component performs the
-inference is algorithmic [Marr:A]. The engineering evidence bears on human reasoning only
+inference is algorithmic [Marr:A]. As in Chapter 09, a benchmark result is tagged
+[Marr:C] when it reports which input–output function a system computes; where a sentence
+uses it as evidence about representations or procedures, the tag is [Marr:C/A] and the
+sentence states the linking inference. For the hybrids, claims about which component
+performs which step rest on the systems' known construction and on component ablations,
+and are tagged [Marr:A]; so is a sentence that reports a hybrid's results together with
+the component each result is credited to, the construction being the link. A sentence
+that reports scores alone is tagged [Marr:C]. The engineering evidence bears on human reasoning only
 through the linking argument of Section 11. Preprints are marked "(preprint)"; blogs, journalism and technical reports "(non-peer-reviewed)". Claims that
 prompting, self-critique or intermediate tokens produce reasoning are stated once as
 targets, and the weight falls on the tests. Where a source (the journal version of
@@ -114,7 +124,8 @@ applies its operations to variables bound to whatever names the domain uses; ren
 structure-preserving transformation, so that procedure's success would be invariant under
 it. A large Blocksworld–Mystery gap therefore shows that residual success depends on the
 familiar vocabulary, not on the action schemas: the planning analogue of the role–filler
-and out-of-distribution diagnostics of Chapter 09. [Marr:A]
+and out-of-distribution diagnostics of Chapter 09. [Marr:C/A] (link: the invariance
+argument just stated)
 
 Of 50 human participants given Blocksworld, 39 (78%) produced a valid plan, 35 of them
 optimal; no human baseline on Mystery Blocksworld was collected. Participants shown GPT-4
@@ -130,10 +141,22 @@ the given graph)
 **Challenges and responses.** (i) *Obfuscation is unfair to LLMs.* Only a human baseline
 on Mystery Blocksworld could test this, and none exists. (ii) *Better prompting plans
 autonomously.* AoT+ prompting reports results on Blocksworld, Logistics and two inductive
-benchmarks that match or beat prior methods "all autonomously"; on Blocksworld with GPT-4
-it and LLM-Modulo both reach 82%, and it exceeds the 78% human baseline only with GPT-4 or
-Claude [@sel2025llms]. No test of AoT+ on obfuscated domains or long plans, and no reply
-from the Kambhampati group, was found. (iii) *Fine-tuning on optimal plans works.* It
+benchmarks that match or beat prior methods, LLM-Modulo included, "all autonomously",
+exceeding the 78% human Blocksworld baseline only with GPT-4 or Claude (82%)
+[@sel2025llms]. [Marr:C] The comparisons are not shown to be like for like: the paper does
+not report which instances it evaluated; its GPT-4 LLM-Modulo figures (82% Blocksworld,
+70% Logistics) equal Valmeekam and colleagues' results on 50 instances per domain that
+GPT-4 had already failed, a harder selection if they were carried over; and the human
+baseline gave each participant one random instance from the 600-instance set
+[@sel2025llms; @valmeekam2023planning]. [Marr:C] The challenge stands nonetheless: AoT+,
+which uses no external verifier, matched or beat the paper's own LLM-Modulo runs. No test
+of it on obfuscated domains or long plans, and no reply from the Kambhampati group, was
+found; the relevant counter-evidence is that
+chain-of-thought gains depend on problem-specific demonstrations and decay with size, and
+that performance tracks exemplar–query similarity (Section 3) [@stechly2024chain;
+@verma2024brittle]. [Marr:C/A] (link: success tied to the demonstrated subclass and sizes
+is not produced by a procedure over the domain model, as argued in Section 3) (iii)
+*Fine-tuning on optimal plans works.* It
 improves planning, but a model fine-tuned on 3–7-block Blocksworld solved 96.3% in
 distribution and 34.2% of 8–20-block instances, and one trained on 1–2-package Logistics
 99.8% against 10.8% on 3–5 packages (preprint) [@bohnet2024exploring]: the drop expected of
@@ -141,14 +164,17 @@ a procedure tied to its training sizes rather than one iterating over a variable
 (link: a loop over a variable extends to any bound, so a sharp drop just beyond the
 trained sizes counts against it) (iv) *Transformers can learn to search.* Searchformer,
 trained on A* search dynamics, solved 93.7% of unseen Sokoban puzzles optimally with up to 26.8% fewer search steps than the A* it was trained on
-[@lehnert2024beyond], a real challenge to any claim that networks cannot learn search
-behaviour. The response is that the point concerns guarantees: Searchformer's outputs carry
-none, and verifiable training traces do not make traces faithful (Section 4). [Marr:A]
+[@lehnert2024beyond] [Marr:C], a real challenge to any claim that networks cannot learn
+search behaviour. The response is that the point concerns guarantees: Searchformer's
+outputs carry none [Marr:C], and verifiable training traces do not make traces faithful
+(Section 4). [Marr:C/A] (link: as in Section 4, an answer that survives corruption of the
+training traces does not depend on the trace being a valid derivation)
 
 Most of the PlanBench evidence comes from the benchmark's authors. Of the independent
 studies above, CogEval and Bohnet and colleagues agree that performance drops on harder or
-out-of-distribution structures, whereas AoT+ reports that prompting alone reaches the human
-baseline on standard Blocksworld; the dispute over autonomous planning is therefore open
+out-of-distribution structures, whereas AoT+ reports that prompting alone exceeds the human
+baseline on standard Blocksworld with two models, though on an unreported instance set
+not shown to match the baseline's; the dispute over autonomous planning is therefore open
 for unobfuscated, in-distribution instances, and the evidence against autonomous planning
 is strongest where names or sizes depart from the familiar. [Marr:C]
 
@@ -172,12 +198,13 @@ Claude-3-Opus). With every prompt, accuracy decayed as goal-stack height grew be
 heights shown [@stechly2024chain]. Scalable last-letter concatenation and multi-step
 arithmetic showed the same pattern; in arithmetic every single-step operation was correct
 while long problems failed, so the failure is not accumulated error in primitive steps
-[@stechly2024chain]. The linking inference: a procedure acquired from the demonstration
-would extend beyond the examples as a loop over a variable extends to any bound; decay with
-height shows that what was acquired is tied to the demonstrated instances. [Marr:A] A
+[@stechly2024chain]. [Marr:C] The linking inference: a procedure acquired from the
+demonstration would extend beyond the examples as a loop over a variable extends to any
+bound; decay with height shows that what was acquired is tied to the demonstrated
+instances. [Marr:C/A] A
 parallel test of ReAct prompting [@yao2023react] found performance insensitive to the
 content of the interleaved "reasoning traces" and driven by exemplar–query similarity
-(preprint) [@verma2024brittle]. [Marr:A] (link: if varying the content of a trace leaves
+(preprint) [@verma2024brittle]. [Marr:C/A] (link: if varying the content of a trace leaves
 performance unchanged, that content is not an input the answer depends on)
 
 *Target:* LLMs improve by critiquing their own outputs [@madaan2023selfrefine].
@@ -191,7 +218,7 @@ into the mid-80s; the detail of its feedback mattered little except in Blockswor
 binary against 87% first-error); and simply resampling the original prompt until the sound
 verifier accepted (k = 15) kept most of the gain [@stechly2025self]; two earlier workshop
 papers from the same group report the same pattern (preprints) [@stechly2023gpt4;
-@valmeekam2023large]. [Marr:A] Independently, "intrinsic"
+@valmeekam2023large]. [Marr:C] Independently, "intrinsic"
 self-correction without external feedback failed to improve, and sometimes degraded,
 answers across reasoning benchmarks [@huang2024large]. [Marr:C]
 
@@ -218,7 +245,8 @@ across verifiers of graded soundness (sound, LLM-based, learned against a sound 
 **Thesis.** The LRMs evaluated (o1-preview and o1-mini) jumped on PlanBench, obfuscated
 variants included. What persisted is the absence of a guarantee, collapse as plans lengthen
 and weak detection of unsolvability [Marr:C]; intermediate tokens need not be derivations
-[Marr:A].
+[Marr:C/A] (link: an answer that survives corruption of the trace does not depend on the
+trace being a valid derivation).
 
 o1-preview solved 97.8% of the 600 Blocksworld instances (best LLM, LLaMA 3.1 405B:
 62.6%), 52.8% of Mystery Blocksworld (no LLM above 5%) and 37.3% of a randomised-name
@@ -251,7 +279,7 @@ In trace distillation, correct traces led to correct answers in only 28% of case
 best-performing traces were rated least interpretable [@bhambri2025interpretable]. Other
 groups find that chain-of-thought explanations omit features that change the answer
 [@turpin2023language] and that reasoning models acknowledged hints they used in fewer than
-20% of cases in many settings (preprint) [@chen2025reasoning]. [Marr:A] (link: if
+20% of cases in many settings (preprint) [@chen2025reasoning]. [Marr:C/A] (link: if
 corrupted traces support the same accuracy as valid ones, the answer does not depend on
 the trace being a valid derivation)
 
@@ -272,11 +300,16 @@ generalised pre-norm) gives exactly the class P [@merrill2024expressive]. [Marr:
 (link: the theorems relate classes of computable functions to what a fixed architecture
 can realise with a given budget of serial steps) Meaningless filler tokens can replace
 chain-of-thought on some parallelisable 3SUM-like tasks, though learning to use them needs
-dense supervision [@pfau2024lets]. [Marr:A] The tokens can thus serve as external serial
+dense supervision [@pfau2024lets]. [Marr:C/A] (link: if meaningless tokens support the
+accuracy that a chain of thought supports, the gain comes from the computation that the
+extra token positions allow, not from what the tokens say) The tokens can thus serve as
+external serial
 working memory, which in principle makes a reasoning model a sequential machine with a
 scratchpad (the results bound what the tokens can add, not what a trained model uses them
 for); the open question is whether what is written is a derivation the answer depends on,
-and the corrupted-trace and distillation results suggest that often it is not. [Marr:A]
+and the corrupted-trace and distillation results suggest that often it is not. [Marr:C/A]
+(link: the expressivity results are formal; the behavioural results bear on the procedure
+through the corrupted-trace inference stated above)
 The dispute over reasoning-model collapse on puzzles of growing size
 [@shojaee2025illusion] and the expressivity results are reviewed in Chapter 09; Chapter 12
 sets out the criteria that a mechanistic test of what the tokens do would have to meet.
@@ -314,13 +347,14 @@ architecture" [@kambhampati2024position]. [Marr:A]
 
 | Study | Domain | Generator | Sound component | Result | Status |
 |---|---|---|---|---|---|
-| VAL back-prompting [@valmeekam2023planning] | Blocksworld, Logistics, Mystery; 50 previously failed instances each; up to 15 rounds | GPT-4 | VAL | 82%, 70%, 10%; every returned plan correct | peer-reviewed |
+| VAL back-prompting [@valmeekam2023planning] | Blocksworld, Logistics, Mystery; 50 instances each that GPT-4 had failed one-shot; up to 15 rounds | GPT-4 | VAL | 82%, 70%, 10%; every returned plan correct | peer-reviewed |
 | LPG seeding [@valmeekam2023planning] | same | GPT-4 plan as seed | LPG local-search planner | less search than empty or random seeds in Blocksworld and Logistics; in Mystery little gain over random and more steps than empty; every plan correct | peer-reviewed |
 | Travel planning [@gundawar2024robusta] | TravelPlanner validation, 180 queries | GPT-4-Turbo, GPT-3.5-Turbo | binary critics from hard constraints plus a format critic | final pass 4.4% to 20.6% and 0% to 5% | workshop preprint |
 | Scheduling [@gundawar2024robustb] | four scheduling domains | several LLMs | "a complete set of sound verifiers" | substantial gains; "can never output any fallacious output" | preprint |
 | LRM-Modulo [@valmeekam2025systematic] | planning and scheduling | o1 | external verifiers | guaranteed outputs; higher performance | peer-reviewed (journal) |
 
-[Marr:A]
+[Marr:C/A] (link: the generator and sound-component columns describe the known
+construction, an algorithmic matter; the result column is computational)
 
 On TravelPlanner (1,225 queries over a sandbox of about four million records), GPT-4-based
 agents had reached a 0.6% final pass rate [@xie2024travelplanner]; in the LLM-Modulo study,
@@ -354,8 +388,10 @@ no valid plan within k rounds grow with plan length, compared with a classical p
 
 **Thesis.** Where the problem fits a representation with a complete solver, moving the LLM
 from generator to translator or author of a symbolic artefact buys completeness as well as
-soundness, and success rates rise far above generate-and-test (in comparisons across
-studies, not head to head). The guarantee then attaches to an LLM-written formal object
+soundness, provided the solver runs in a complete configuration (the model-writer study
+does not report one), and success rates rise far above generate-and-test (mostly in
+comparisons across studies; the model-writer study's comparison with VAL back-prompting on
+the same tasks is the one head-to-head test). The guarantee then attaches to an LLM-written formal object
 that nothing checks against the original problem. [Marr:C/A]
 
 *Translator.* LLM+P has the LLM translate a natural-language problem into a PDDL problem
@@ -369,9 +405,16 @@ came from mis-specified problem files, such as missing initial conditions (prepr
 
 *Model-writer.* Guan and colleagues had GPT-4 write a PDDL domain model, rendered it in
 natural language for non-experts, and folded corrections from validators and humans back
-in before sound planners planned. GPT-4 produced high-quality models for over 40 actions,
-and the corrected models solved 48 tasks; human effort went once into the model rather than
-into every plan [@guan2023leveraging]. [Marr:A]
+in before a domain-independent planner planned. GPT-4's initial models (41 actions in
+three domains) contained 59 errors as annotated by PDDL experts, and correcting the 56
+factual ones took 59 feedback messages. On 48 tasks (27 Household, 21 Logistics) whose
+goals GPT-4 translated into PDDL, Fast Downward with the LLM-acquired model found valid plans for 95% of Household and
+100% of Logistics tasks, every failure a goal-translation error, against 15% and 0% for
+GPT-4 alone and 48% and 33% for GPT-4 back-prompted by VAL; human effort went once into
+the model, not into every plan [@guan2023leveraging]. [Marr:A] The paper claims the
+planners' "correctness guarantee" but reports no search configuration and claims no
+completeness, so the guarantee is soundness of returned plans for the corrected model and
+the GPT-4-translated goals [@guan2023leveraging]. [Marr:C]
 
 *The unverified link.* Planetarium checks generated PDDL problem files for semantic
 equivalence with ground truth: for GPT-4o, 96.1% parsed and 94.4% were solvable, but only
@@ -413,8 +456,11 @@ Newell and Simon's heuristic search over symbol structures [@newell1976computer]
 **Challenge.** Relocation moves error to where it is silent: a wrong but parsable model
 yields correct answers to the wrong question, and solver feedback cannot repair semantic
 errors. The response is to spend human effort once on model correction
-[@guan2023leveraging; @kambhampati2024position]. No controlled study measures how often
-LLM-written domain models are wrong in ways validators cannot detect. [Marr:C]
+[@guan2023leveraging; @kambhampati2024position]. The model-writer study itself shows a
+second unverified link: in its planner runs, every failure came from GPT-4's translation of
+the goals into PDDL [@guan2023leveraging]. No controlled study
+measures how often LLM-written domain models are wrong in ways validators cannot detect.
+[Marr:C]
 
 **Open problem.** What fraction of errors in LLM-written PDDL *domain* models are semantic
 and validator-invisible? Planetarium-style equivalence checking of domains would answer it.
@@ -527,26 +573,39 @@ it extends with new symbolic abstractions, alternating with training a network t
 search; it rediscovered basic functional-programming concepts, vector algebra and
 classical physical laws, building multi-layered, interpretable, reusable libraries
 [@ellis2021dreamcoder; @ellis2023dreamcoder]. [Marr:A] The Abstraction and Reasoning
-Corpus (ARC) was designed to measure skill acquisition on novel tasks (preprint)
-[@chollet2019measure]. The ARC Prize 2024 raised the private-set state of the art from 33%
-to 55.5%, driven by "deep learning-guided program synthesis and test-time training"
-(non-peer-reviewed report) [@chollet2024arc]. A peer-reviewed analysis found that inductive
-program synthesis and transduction (predicting outputs directly with a network) solve
-*different* problems, induction excelling at precise computation and composing concepts,
-and that their ensemble approaches human-level performance [@li2025combining]. In 2025 the
-top competition score on ARC-AGI-2 was 24%, with per-task "refinement loops" (iterative
-program optimisation guided by feedback) the defining theme (non-peer-reviewed report)
-[@chollet2026arc]. [Marr:A] A synthesised program is guaranteed only to fit the
+Corpus (ARC) was designed to measure skill acquisition on novel tasks, and Chollet called
+it "perhaps best understood as a program synthesis benchmark" (preprint)
+[@chollet2019measure, sec. III.1.4]. The ARC Prize 2024 raised the private-set state of the
+art from 33% to 55.5%, driven by "deep learning-guided program synthesis and test-time
+training" (non-peer-reviewed report) [@chollet2024arc]. [Marr:C] A peer-reviewed analysis
+found that inductive program synthesis and transduction (predicting outputs directly with a
+network) solve *different* problems, induction excelling at precise computation and
+composing concepts, and that their ensemble approaches human-level performance
+[@li2025combining]. [Marr:A] In 2025 the top competition score on ARC-AGI-2 was 24%, with
+per-task "refinement loops" (iterative program optimisation guided by feedback) the
+defining theme (non-peer-reviewed report) [@chollet2026arc]. [Marr:C] A synthesised
+program is guaranteed only to fit the
 demonstration pairs. [Marr:C] Program synthesis over a DSL is where this literature touches the
 "languages of thought" programme, in which human concept learning is modelled as finding
 short programs in a mental language [@dehaene2022symbols] (Chapters 01 and 07). [Marr:C/A]
 (link: that one program-description format underlies both; the engineering results do not
 test it)
 
-**Challenge.** That transduction solves problems induction does not [@li2025combining]
-qualifies any claim that discrete program search alone suffices on few-shot novelty. The
-same study also limits the challenge: neither method subsumes the other, so transduction
-does not replace program search either. [Marr:A]
+**Challenges and responses.** Chollet had judged that ARC "does not appear to be
+approachable by any existing machine learning technique (including Deep Learning)"
+[@chollet2019measure, sec. III.1.4]. By 2024, transduction-only entries (networks trained
+at test time to predict outputs) and induction-only entries each scored around 40%, and
+"only an ensemble of both can compete for the state of the art" (non-peer-reviewed report)
+[@chollet2024arc, sec. 3.3]; the two solve different problems [@li2025combining].
+[Marr:C] This qualifies any claim that discrete program search alone suffices on few-shot
+novelty, but neither method subsumes the other, so transduction does not replace program
+search either. [Marr:A] A second qualification weakens ARC-AGI-1 as evidence for either
+side: 49% of its private set had been solved by at least one 2020 brute-force
+program-search entry, so much of it is "overly susceptible" to brute force and "does not
+carry a useful signal towards AGI", and guided synthesis had not yet decisively beaten
+brute-force search over a DSL [@chollet2024arc, secs. 3.1 and 4.2]. The organisers'
+response is that guided search is expected "to pull away from brute-force search" and
+that ARC-AGI-2 was built in answer [@chollet2024arc, secs. 3.1 and 4.2]. [Marr:C]
 
 **Open problem.** What share of solver-backed reasoning errors is semantic
 mistranslation? Equivalence checking of FOLIO formalisations would measure it.
@@ -584,7 +643,7 @@ algorithmic equivalence with human cognition)
 | NS-VQA, NS-CL | 3 | perception to symbolic scene, then symbolic execution |
 | LLM+P, Logic-LM, LINC, SatLM, PAL | 3 | language as input; LLM translates, solver infers |
 | LLM-Modulo | closest to 2 | symbolic test loop in charge; network generates rather than evaluates |
-| LLM-built PDDL models, ToS, LLM-written heuristics, generalised planners | none cleanly | LLM writes artefacts once; search or execution runs without it |
+| LLM-built PDDL models, ToS, LLM-written heuristics, generalised planners | none cleanly | LLM writes artefacts once (for the PDDL models it also translates each task's goal); search or execution runs without it |
 
 [Marr:A]
 
@@ -618,10 +677,13 @@ separate proposal generator, not an implementation of the symbolic component: a 
 relation from the one they discussed (Chapter 13). *What role for the LLM?* Generator of
 candidates, models and critics (LLM-Modulo), translator (LLM+P, LINC, Logic-LM) or one-off
 author of artefacts (ToS): the designs disagree about where approximate knowledge enters,
-not about where guarantees come from. *Compile or accrete?* Chollet's measure of
-intelligence and the ARC results favour discrete program search guided by learned
-intuition [@chollet2019measure; @chollet2024arc], though on ARC induction does best in an
-ensemble with transduction (Section 8), and DreamCoder grows a library of
+not about where guarantees come from. *Compile or accrete?* Chollet's formalism treats
+the intelligent system as a program-synthesis engine and sketches an ARC solver that
+searches a DSL hard-coding Core Knowledge priors, ranking candidates by a criterion that
+"may be trained" on earlier solutions (preprint) [@chollet2019measure, secs. II.2.3 and
+III.1.4]; guidance of that search by deep learning is the ARC Prize 2024 report's later
+reading (non-peer-reviewed report) [@chollet2024arc, sec. 3.1]. On ARC, induction does
+best in an ensemble with transduction (Section 8), and DreamCoder grows a library of
 symbolic abstractions [@ellis2021dreamcoder]; Kautz instead proposes training the network
 on the engine's results so that it calls the engine less often [@kautz2022third]. All put
 discrete programs at the centre; they differ on whether expertise accrues as symbolic
@@ -752,11 +814,35 @@ self-verification carries a guarantee. The boundary is therefore qualified, not
 withdrawn: learned self-verification has reached competition-level performance on
 natural-language proofs, and sound guarantees still come only from symbolic checkers.
 [Marr:C/A] The trace critique of Section 4 undercuts the inference from readable traces to
-a human-like algorithm but does not touch these scores. The results also sharpen a
-disagreement over how to read the hybrids of Sections 5–8: as evidence that a symbolic
-component is needed, or as engineering conveniences that learned components may absorb.
-On the evidence reviewed, the first reading holds for guarantees; for performance alone,
-the second cannot be excluded. [Marr:C/A]
+a human-like algorithm but does not touch these scores.
+
+**How to read the hybrids.** The results also bear on whether the hybrids of Sections 5–8
+show that a symbolic component is needed or are engineering conveniences that learned
+components may absorb. This dichotomy and the verdict below are the review's inference; no
+verified source states them in these terms. For the first reading, Marcus cites AlphaGo,
+where "Deep learning alone produces weaker play", and Google's continued use of its
+Knowledge Graph, which "speaks both to the value of symbols and the value of hybrids"
+(non-peer-reviewed essay) [@marcus2020next, sec. 2.1.2]. For the second, Kautz says that
+Lample and Charton's network, trained on a symbolic system's outputs, "so thoroughly
+absorbed its lessons that it could simply guess the correct answer", and proposes that a
+network trained on a solver's input/output pairs could "learn to invoke System 2 less
+frequently", which reduces the symbolic component's use without removing it, in the design
+he judges most promising (Section 9) [@kautz2022third; @lample2020deep]; Marcus reports,
+at second hand, Hinton likening hybrid models to "obsolete gasoline engines in the era of electric cars" and
+Bengio's bet that "deep learning variants can achieve the form of symbolic-like computation
+which humans may actually perform but using a substrate very different from GOFAI"
+[@marcus2020next, secs. 2.1.3–2.1.4]. The symbolic camp replies that Lample and Charton's
+system handles "only a quite limited subset" of problems (non-peer-reviewed commentary)
+[@davis2019use], and that one "can't take it for granted that any given neural network
+offers an alternative" to symbol manipulation until its components are mapped onto
+symbolic operations [@marcus2020next, sec. 2.1.4]. [Marr:A] The review's verdict, on the
+evidence reviewed: the first reading holds for guarantees, since no learned component in
+Sections 5–10 supplies one; for performance alone the second cannot be excluded, since the
+natural-language olympiad systems scored at competition level without a symbolic checker,
+in results that are mostly not peer-reviewed (Table 3). [Marr:C/A]
+(link: in every system reviewed a guarantee is secured by a formally specified component,
+an algorithmic fact; a performance score is a computational-level fact that does not
+identify the component that produced it)
 
 **Open problem.** What fraction of the natural-language IMO 2025 proofs claimed at gold
 level pass the Lean kernel once formalised?
@@ -774,7 +860,7 @@ natural-language problem. [Marr:C/A]
 |---|---|---|---|---|---|
 | LLM-Modulo with VAL; LRM-Modulo [@kambhampati2024position; @valmeekam2025systematic] | candidate plans; help write models and critics | hard critics; meta-controller | soundness of returned plans; no completeness | critics' domain models | model and critic construction |
 | LLM+P [@liu2023llmp] | natural language to PDDL problem and back | Fast Downward | correct (optimal in optimal configuration); complete within time bound | human domain file plus LLM problem file | problem-file translation |
-| LLM-built PDDL models [@guan2023leveraging] | write domain model; mediate feedback | validators; domain-independent planner | the planner's guarantees for the corrected model | corrected domain model | residual model errors |
+| LLM-built PDDL models [@guan2023leveraging] | write domain model; translate goals; mediate feedback | validators; Fast Downward (configuration not reported) | soundness of returned plans; completeness not claimed | corrected domain model and LLM-translated goals | residual model errors; goal translation |
 | ToS / AutoToS [@katz2024thought; @cao2026automating] | successor and goal-test code | uninformed search over code-defined space | sound and complete if code correct | code, checked by unit tests | test coverage |
 | LLM-written heuristics [@correa2025classical] | heuristic code | greedy best-first search over the PDDL model | every returned plan valid in the model | human-written PDDL model | none for validity; heuristic quality affects only search effort |
 | Generalised planners [@silver2024generalized] | planner program | program execution; VAL only while debugging on training tasks | none for new tasks | training tasks | the program's generality |
@@ -792,16 +878,18 @@ guarantee columns state what is computed relative to what)
 RLVR-trained models and the natural-language olympiad systems (Section 10) have no row:
 nothing symbolic checks their outputs at inference. The formal provers of Table 3
 (Seed-Prover, Aristotle) share AlphaProof's row. Where a row has a guarantee, it is of one
-of four kinds: soundness of returned outputs (LLM-Modulo and LRM-Modulo, LLM-written
-heuristics, AlphaGeometry, AlphaProof, FunSearch); soundness, and completeness where the
-solver is complete, relative to a formal model (LLM+P, LLM-built PDDL models, ToS, the SMT
+of four kinds: soundness of returned outputs (LLM-Modulo and LRM-Modulo, LLM-built PDDL
+models, LLM-written heuristics, AlphaGeometry, AlphaProof, FunSearch); soundness, and
+completeness where the solver is complete, relative to a formal model (LLM+P, ToS, the SMT
 pipeline); faithfulness of the answer to a formal specification or parse (Logic-LM, LINC,
 SatLM, Faithful CoT, NS-VQA, NS-CL); and consistency with demonstrations only (DreamCoder, ARC synthesis). The
 generalised planners have none for new tasks. None covers the match between formal
 statement and problem. Where the LLM writes the statement and errs, the guarantee
 attaches to the wrong object, as with Planetarium's 24.8% semantic correctness, Logic-LM's
-unrepairable semantic mistranslations and LLM+P's missing initial conditions
-[@zuo2025planetarium; @pan2023logiclm; @liu2023llmp]. [Marr:C] The network's contribution,
+unrepairable semantic mistranslations, LLM+P's missing initial conditions and the
+goal-translation errors behind every planner failure in the model-writer study
+[@zuo2025planetarium; @pan2023logiclm; @liu2023llmp; @guan2023leveraging]. [Marr:C] The
+network's contribution,
 in every case, is the generative step the symbolic component cannot perform efficiently
 alone (constructions, tactics, candidate plans, heuristics, translation into a formal
 language), the steps classical AI also found hardest to automate; its errors cost
@@ -828,27 +916,39 @@ disavowal makes explicit for his own design [@kautz2022third]. [Marr:I]
   success fell from 210 of 600 to 1 of 600 under structure-preserving renaming, so its
   residual success did not come from a procedure over the domain model; a specialised
   prompting method reports more on standard Blocksworld but is untested on renamed or
-  larger instances. [Marr:C/A]
+  larger instances, and its comparisons with the verifier loop and the human baseline are
+  not shown to use the same instances. [Marr:C/A]
 - Chain-of-thought gains were subclass-specific and decayed beyond demonstrated sizes;
   self-critique lowered accuracy in three of four domains because the LLM rejected most
   correct answers; verifier-loop gains come mostly from sound external tests, as the
   resampling control shows. [Marr:C/A]
 - The reasoning models evaluated on PlanBench (o1) gained greatly but still collapse with
   plan length, detect unsolvability poorly and give no guarantee [Marr:C]; intermediate
-  tokens can in principle serve as working memory but are not reliably derivations on
-  which answers depend [Marr:A].
+  tokens can in principle serve as working memory, but because answers survive corrupted
+  traces they are not reliably derivations on which answers depend [Marr:C/A].
 - LLM-Modulo is sound relative to its hard critics' models and incomplete;
   formalise-and-solve designs add completeness and succeed far more often where a
   complete solver applies. [Marr:C/A]
 - Across planning, mathematics, logic, vision and program synthesis, guaranteed
   truth-preserving inference is performed by a discrete symbolic component, relative to a
-  formal statement or model whose translation from natural language is unverified; where
+  formal statement or model whose translation from natural language is unverified (in
+  the model-writer study, every planner failure came from GPT-4's goal translation); where
   an LLM-written program replaces the symbolic search, the guarantee disappears.
   [Marr:C/A]
+- On ARC, program search and direct transduction solve different problems, and each
+  scored about 40% alone in 2024 [Marr:C], so neither method subsumes the other [Marr:A];
+  much of ARC-AGI-1 yields to brute-force search, which weakens it as evidence for either
+  side (non-peer-reviewed report). [Marr:C]
 - The taxonomies classify engineering architectures; every system reviewed puts an
   explicit symbolic module, not neurally implemented symbols, in charge of its guaranteed
   step. The evidence is consistent with, but does not establish, the classical claim that
   reliable reasoning needs a symbolic component. [Marr:A]
+- Reading the hybrids as showing that a symbolic component is needed, or as conveniences
+  that learned components may absorb, is the review's dichotomy, with Marcus and Kautz as
+  anchors for the two readings. The review's verdict, on the evidence reviewed: a symbolic
+  component is needed for guarantees, which only formally specified components supplied;
+  for performance alone absorption cannot be excluded, since a score does not identify the
+  component that produced it. [Marr:C/A]
 - RLVR puts a symbolic checker into training but gives no guarantee at inference; the
   2025 natural-language olympiad proofs are the most direct challenge to the unreliability
   of learned self-verification, but are largely non-peer-reviewed and unguaranteed, and
@@ -860,6 +960,8 @@ disavowal makes explicit for his own design [@kautz2022third]. [Marr:I]
 - Do human participants given Mystery Blocksworld and its 20–40-step variants, with the
   PDDL description, show the name-dependence of LLMs, or does their success track the
   domain model?
+- On one reported instance set that includes Mystery Blocksworld and 20–40-step plans, how
+  do AoT+ prompting, LLM-Modulo and human participants compare?
 - On procedurally generated planning domains with no published instances, does an LRM
   trained on validator-filtered traces generalise to longer plans and obfuscated names at
   the rate of a classical planner?
@@ -868,15 +970,19 @@ disavowal makes explicit for his own design [@kautz2022third]. [Marr:I]
 - Across verifiers of graded soundness (sound, LLM-based, learned against a sound
   checker), how much of a verifier-loop gain survives when feedback is reduced to
   accept/reject?
-- What fraction of errors in LLM-written PDDL domain models and critics, and in
-  first-order formalisations of expert-written logic problems such as FOLIO, are semantic
-  and undetectable by validators or solvers, as measured by equivalence checking against
-  ground truth?
+- What fraction of errors in LLM-written PDDL domain models, goal translations and
+  critics, and in first-order formalisations of expert-written logic problems such as
+  FOLIO, are semantic and undetectable by validators or solvers, as measured by
+  equivalence checking against ground truth?
 - At matched compute on a fresh, independently translated geometry set, how many
   AlphaGeometry solutions survive when the learned constructor is replaced by Wu's method
   or Gröbner-basis methods?
 - Does a network trained on a symbolic engine's input–output pairs (Kautz's type 4)
-  generalise to held-out structural compositions defined by the engine's grammar?
+  generalise to held-out structural compositions defined by the engine's grammar? The
+  answer would bear, for that task, on whether learned components can absorb the symbolic
+  one (Section 10).
+- On a few-shot benchmark that resists brute-force search, does deep-learning-guided
+  program search beat both brute-force DSL search and transduction?
 - What fraction of natural-language olympiad proofs claimed at gold level pass the Lean
   kernel once formalised?
 - Does training a frontier-scale model on olympiad proofs with corrupted intermediate
@@ -932,3 +1038,36 @@ disavowal makes explicit for his own design [@kautz2022third]. [Marr:I]
 - Summary: bullets 1–3 retagged; bullet 1 now carries the AoT+ caveat. Bullet 5 adds the formal-model and generalised-planner contrast; bullet 6 adds the explicit-module finding.
 - Open questions: added the verifier-soundness question from Section 3. Merged the FOLIO mistranslation question from Section 8 into the PDDL-model question. Split the compound olympiad question into two.
 - Length: about 7,900 words, excluding tables and link parentheticals, within the 5,000–8,000 target.
+
+### Honesty and verification pass (2026-12-07)
+
+Applied the outcomes of `workflows/residuals_verify_outcomes_2026-12-07.json` for triage items R54, R55, R56 and R57 (note 11 addendum; records corrected in place in `bibliography/verification/11_neurosymbolic_planning_p1.json` to `_p4.json`, no `_p90` file for note 11), LLM-assisted. Changes:
+
+- Levels paragraph (R57, consistency): stated the review's Marr-level convention, as in Chapter 09: a benchmark result is [Marr:C] when it reports the input–output function, [Marr:C/A] with the linking inference stated when it is used as evidence about procedures, and claims about which component of a hybrid performs which step are [Marr:A] because they rest on known construction and component ablations.
+- Thesis 2, Section 2 (invariance paragraph; Searchformer), Section 3 (chain-of-thought; ReAct), Section 4 (thesis; corrupted traces; filler tokens) and Summary bullet 3 (R57): behavioural results used as evidence about procedures retagged from [Marr:A] to [Marr:C/A], with the link stated where it was missing; the result sentences for chain-of-thought decay, the sound-verifier conditions and Searchformer's scores tagged [Marr:C].
+- Table 1 (R57, R55): tag changed from [Marr:A] to [Marr:C/A] with the link (construction columns algorithmic, result column computational); the VAL back-prompting row now says the 50 instances per domain were ones GPT-4 had failed one-shot.
+- Section 2, challenge (ii) (R55, checked and corrected): removed the like-for-like "both reach 82%" comparison of AoT+ and LLM-Modulo; stated the instance sets (Sel et al. report none; their GPT-4 LLM-Modulo figures equal Valmeekam et al.'s results on 50 previously failed instances; the human baseline gave each participant one random instance from 600); kept the challenge and added the symbolic camp's counter-evidence [@stechly2024chain; @verma2024brittle], with its link.
+- Thesis 1, Section 2 evidence-split paragraph and Summary bullet 1 (R55): the AoT+ result is now described as exceeding the human baseline with two models on instance sets that are unreported or differ, and its comparisons as not shown to use the same instances.
+- Section 6, model-writer paragraph (R56, checked and corrected): "the corrected models solved 48 tasks" replaced by the full-text figures (59 errors in 41 actions; 59 feedback messages; valid plans for 95% of Household and 100% of Logistics tasks with Fast Downward, the failures from goal translation; 15% and 0% for GPT-4 alone; 48% and 33% with VAL back-prompting); the guarantee is now stated as soundness of returned plans for the corrected model and the GPT-4-translated goals, with completeness not claimed.
+- Section 6 thesis and challenge (R56): completeness made conditional on a complete solver configuration, which the model-writer study does not report; goal translation added as a second unverified link.
+- Table 2 (R56): the row for LLM-built PDDL models now notes that the LLM also translates each task's goal.
+- Table 4 and Section 11 typology (R56): the LLM-built PDDL models row now reads "soundness of returned plans; completeness not claimed", relative to the corrected model and LLM-translated goals, with goal translation as an unverified link; the row moved from the soundness-and-completeness kind of guarantee to the soundness kind; goal-translation errors added to the examples of guarantees attached to the wrong object.
+- Section 8 (R54, checked and corrected): Chollet's description of ARC as "a program synthesis benchmark" cited with its section; ARC scores retagged [Marr:C] and the induction–transduction comparison [Marr:A]; the challenge now gives the counter-evidence to the program-synthesis reading (Chollet's 2019 expectation that no existing machine-learning technique could approach ARC; transduction-only and induction-only entries each about 40%, with only an ensemble competitive; 49% of the ARC-AGI-1 private set solved by 2020 brute-force entries) and the program-synthesis side's response (guided search expected to pull away; ARC-AGI-2) [@chollet2024arc; @li2025combining].
+- Section 9, "Compile or accrete?" (R54, checked and corrected): "discrete program search guided by learned intuition" removed; Chollet (2019) now cited with sections for program synthesis over a DSL with a ranking criterion that may be trained, and the deep-learning-guidance reading attributed to the ARC Prize 2024 report (its finding that guided synthesis had not yet decisively beaten brute-force search is reported in Section 8).
+- Section 10, reading of the hybrids (R54): the needed-versus-absorbable dichotomy and its verdict are now labelled as the review's inference, given a heading, and anchored in verified sources for each reading [@marcus2020next; @kautz2022third; @lample2020deep], with the opposing views Marcus reports at second hand (Hinton, Bengio) and the symbolic camp's replies [@davis2019use; @marcus2020next]; link stated.
+- Summary (R54, R56): new bullets on ARC (neither method subsumes the other; brute-force susceptibility) and on the reading of the hybrids as the review's inference; bullet 5 notes goal translation in the model-writer study.
+- Open questions (R54, R55, R56): added a same-instance comparison of AoT+, LLM-Modulo and humans; added goal translations to the error-fraction question; noted the bearing of the type 4 question on absorption; added a question on guided versus brute-force program search on a benchmark that resists brute force.
+- Length: about 8,850 words, excluding tables and link parentheticals, above the 8,000-word target because of the counter-evidence and instance-set statements added in this pass.
+
+### Adversarial check of the honesty and verification pass (2026-12-07)
+
+LLM-assisted check of the pass above against note 11's addendum and the `11_neurosymbolic_planning_p1.json` to `_p4.json` records; every key in the chapter and digest is `verified` or `corrected` in `references.bib`, and the chapter cites only `kambhampati2025stopa` (R29). Changes:
+
+- Levels paragraph (R57): the convention now also covers sentences that report a hybrid's results together with the component each result is credited to ([Marr:A], construction as the link) and sentences that report scores alone ([Marr:C]). The pass kept [Marr:A] on hybrid results (LLM+P, Logic-LM, LINC, Guan et al. and others) on the ground that the convention covered them, which as worded it did not, and it had tagged the Section 3 sound-verifier scores [Marr:C].
+- Section 4, working-memory sentence (R57): [Marr:A] changed to [Marr:C/A] with the link, matching thesis 2 and Summary bullet 3, which make the same claim.
+- Section 2, evidence-split paragraph (R55): "instance sets that are unreported or differ from the baseline's" changed to "an unreported instance set not shown to match the baseline's"; the records establish that the sets are unreported and may differ, not that they differ.
+- Section 6 thesis (R56): "in comparisons across studies, not head to head" qualified, since the Guan et al. figures added by the pass include a same-task comparison with VAL back-prompting (48% and 33% against 95% and 100%).
+- Section 10, "How to read the hybrids" (R54): restored the hedge "on the evidence reviewed", which the pass had dropped from the verdict; added that Kautz's proposal reduces calls to the engine without removing it, in the design he judges most promising, so that he is not presented as holding the absorption reading outright; marked the olympiad results behind the performance clause as mostly not peer-reviewed.
+- Summary, reading of the hybrids (R54): "not excluded for performance alone" attached grammatically to "needed"; rewritten so that the dichotomy is the review's, the verdict carries "on the evidence reviewed", and absorption is the reading not excluded for performance.
+- Digest: thesis tag for intermediate tokens changed to [Marr:C/A] with the link, as in thesis 2 (R57); key claim 8 heading limited to complete solvers, the Guan et al. guarantee stated as soundness because no configuration is reported and no completeness claimed (the pass had written that the paper "claims soundness"), and the head-to-head caveat corrected (R56); the AoT+ challenge now says "not shown to be like for like", attributes exemplar–query similarity to the ReAct test, and carries tags and a link (R55); the Compile-or-accrete entry marks the preprint and the non-peer-reviewed report, and the Necessity-or-convenience verdict regains "on the evidence reviewed" with the Kautz qualification (R54).
+- Length: about 8,950 words by the same count (tables, citation keys, tags and link parentheticals excluded), above the 8,000-word target for the reasons given in the pass.

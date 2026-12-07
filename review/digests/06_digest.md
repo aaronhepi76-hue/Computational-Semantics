@@ -22,8 +22,9 @@ only within structures of fixed arity and depth: no composed unit is shown re-en
 further combination of the same kind [Marr:A]. The geometric regularity effect is a graded
 human advantage, not a categorical signature [Marr:A]. The uniqueness of Merge over
 meaning-bearing units is unrefuted, but three auxiliary claims have weakened (a sharp
-regular/supra-regular boundary, a uniquely human tract, a categorical geometric signature),
-and the core claim survives partly because it is defined where sequence data cannot reach
+regular/supra-regular boundary, a uniquely human tract, including the chimpanzee clause of
+Berwick and Chomsky's proposed implementation, and a categorical geometric signature), and
+the core claim survives partly because it is defined where sequence data cannot reach
 [Marr:C].
 
 ## Key claims
@@ -58,7 +59,8 @@ and the core claim survives partly because it is defined where sequence data can
    [@malassis2020baboons], rhesus [@ferrigno2020recursive] and crows [@liao2022recursive]
    produce or anticipate mirror or centre-embedded sequences after training; pooled data
    show graded hierarchical reasoning [@dedhe2026flexibility] [Marr:A]. *Replicated with
-   caveats*: small samples; transfer beyond trained depth is at most one or two items.
+   caveats*: small samples; transfer beyond trained depth is one length in both macaques
+   and two in one (length 5 and the two-rule embedding were tested in one monkey only).
 8. **Human strategy.** Only humans spontaneously extract spatial relations and chunk;
    monkeys fit an item-by-position code [@zhang2022working]; human sequence memory tracks
    minimal description length (MDL) [@planton2021theory; @alroumi2021mental] [Marr:A]; only
@@ -90,26 +92,33 @@ and the core claim survives partly because it is defined where sequence data can
     [@yang2013ontogeny] [Marr:C/A]. *Established* failure.
 14. **Trained comprehension.** Kanzi understood novel and reversed-order requests
     [@savagerumbaugh1993language]; dolphins distinguished reversible relational instructions
-    [@herman1984comprehension]; the sea lion Rocky showed hierarchical conditional relations
-    within fixed-length instructions [@gisiner1992sequence] [Marr:A]. *Single subjects or
-    laboratories*; Kanzi failed coordinated noun phrases [@truswell2017dendrophobia]
-    [Marr:A] (*contested* on trial exclusion).
+    [@herman1984comprehension], with sentences of up to five words
+    [@herman2010laboratory]; the sea lion Rocky [@cook2021mind] showed hierarchical
+    conditional relations within fixed-length instructions [@gisiner1992sequence]
+    [Marr:A]. *Single subjects or laboratories*; Kanzi failed coordinated noun phrases
+    [@truswell2017dendrophobia] [Marr:A] (*contested* on trial exclusion); the sea lion's
+    investigators later offered an associative reading [@cook2021mind] (*contested*).
 15. **Wild role binding.** Baboons, chimpanzees and ravens bind individuals to rank roles;
     baboons classify by rank and kin at once [@cheney1995responses;
     @bergman2003hierarchical; @slocombe2010chimpanzees; @massen2014ravens] [Marr:A].
     *Replicated with caveats*; format and cross-domain reuse unsettled.
 16. **Merge.** No positive evidence in any non-human species for composing meaningful units
     into recursively reusable hierarchical objects [Marr:C]; nested-sequence results do not
-    bear directly on a generative function [@watumull2014recursion] [Marr:C]; a weaker,
-    direct chimpanzee temporal connection [@becker2025long] removes an argument for
-    saltation [Marr:I]. Core *unrefuted*; auxiliaries weakened.
+    bear directly on a generative function [@watumull2014recursion] [Marr:C]. Berwick and
+    Chomsky tentatively link their proposed rewiring to the completion of a dorsal–ventral
+    fibre-tract "ring" from a middle-temporal lexicon to BA 44, which they say is
+    incomplete in macaques and chimpanzees (pp. 157–164, "necessarily speculative")
+    [@berwick2016why] [Marr:C/I]; a weaker, direct chimpanzee arcuate connection to the
+    middle temporal gyrus [@becker2025long] weakens an argument for saltation and
+    challenges that chimpanzee clause [@becker2026arcuate] [Marr:I], though whether it
+    completes the ring is open. Core *unrefuted*; auxiliaries weakened.
 
 ## Strongest evidence
 
 - **Mirror sequences** (two macaques): trained on mirror lengths 2 and 3, they transferred
-  above chance to untrained length 4 (length 5 in one) and new layouts, after 10,000 to
-  25,000 trials; most children aged 5–6 learned after five demonstrations
-  [@jiang2018production] [Marr:A].
+  above chance to untrained length 4 and new layouts (length 5 and the two-rule embedding
+  tested in one monkey only), after 10,000 to 25,000 trials; most children aged 5–6
+  learned after five demonstrations [@jiang2018production] [Marr:A].
 - **Bracket transfer** (adults, children, rhesus, crows): US and Tsimane' adults and children
   aged 3–5 induced centre-embedding spontaneously; three rhesus did so only after extra
   exposure [@ferrigno2020recursive]; two carrion crows transferred to never-seen pairings,
@@ -118,9 +127,9 @@ and the core claim survives partly because it is defined where sequence data can
   mobbing from one loudspeaker but not from two with the same timing
   [@suzuki2022experimental] [Marr:A], the "important exception" [@schlenker2023abcd].
 - **Reversible instructions** (two dolphins): "take the ball to the hoop" versus "take the
-  hoop to the ball", novel sentences of up to five words [@herman1984comprehension];
-  Akeakamai extracted non-adjacent grammatical subsets from anomalous strings
-  [@herman1993responses] [Marr:A].
+  hoop to the ball", novel sentences [@herman1984comprehension], up to five words long
+  [@herman2010laboratory]; Akeakamai extracted non-adjacent grammatical subsets from
+  anomalous strings [@herman1993responses] [Marr:A].
 - **Two-level playbacks** (wild baboons): stronger responses to rank reversals between
   families than within them [@bergman2003hierarchical; @cheney1995responses] [Marr:A].
 - **Geometric regularity** (humans): intruders among regular quadrilaterals easier to detect
@@ -174,26 +183,39 @@ and the core claim survives partly because it is defined where sequence data can
 - **Kanzi's coordination failure**: on the original figures (7 of 21 versus 12 of 21) the
   difference is not significant [@truswell2017dendrophobia] [Marr:A]. Open.
 - **Marine-mammal syntax**: learned skills and two rules [@schusterman1988artificial] versus
-  [@herman1988language; @herman1999dolphin]; Kako's critique [@kako1999elements] drew
-  replies and a response [@pepperberg1999rethinking; @shanker1999kanzi; @kako1999response].
-  Equivalence classes [@schusterman1998functional] cannot encode theme versus goal [Marr:A],
-  nor, by an unpublished inference, the baboon two-level asymmetry.
+  [@herman1988language; @herman1999dolphin]; the sea lion's investigators later (1997)
+  proposed complex associative learning, as reported by a review that still concludes
+  "syntax-relevant abilities are spread very widely" [@cook2021mind] [Marr:A] (1997 text
+  unchecked; no test of the associative account against novel combinations); Kako's
+  critique [@kako1999elements] drew replies and a response [@pepperberg1999rethinking;
+  @shanker1999kanzi; @kako1999response]. Equivalence classes [@schusterman1998functional]
+  cannot encode theme versus goal [Marr:A], nor, by an unpublished inference, the baboon
+  two-level asymmetry.
 - **Domain restriction** [@penn2008darwinsa] [Marr:C]: survives for spontaneous use, not
   availability of binding. **Format** [@camp2009language; @camp2007thinking] [Marr:A]:
   stands.
-- **Arcuate fasciculus** [@rilling2008evolution; @becker2025long] [Marr:I]: no symbolic-camp reply.
+- **Arcuate fasciculus** [@rilling2008evolution; @becker2025long] [Marr:I]: bears directly
+  on the book's claim that the ring is incomplete in chimpanzees; Becker names Berwick and
+  Chomsky and argues against saltatory emergence and for a more continuous Merge
+  [@becker2026arcuate] [Marr:C/I] (no new data; states the claim in arcuate–middle-temporal
+  terms where the book draws an arcuate–superior-temporal-sulcus gap). No reply by Berwick
+  or Chomsky found; their "no half-Merge" rejoinder [@berwick2019all; @martins2019language]
+  addresses graded substrate to graded operation, not the anatomy [Marr:C/I]. The book's
+  own mechanism (a small genomic change to one fibre) fits strengthening, by the chapter's
+  inference.
 
 ## Debates touched
 
 - **Merge and the narrow faculty**: recursion plus interfaces [@hauser2002faculty;
   @fitch2005evolution] versus much more special to humans [@pinker2005faculty] [Marr:C];
-  Merge plus interfaces from a recent rewiring [@berwick2016only] [Marr:C/I], unmodified
-  since emergence [@bolhuis2014language] [Marr:C]. Sequence data cannot reach the core.
+  Merge plus interfaces from a slight rewiring, dated 200,000–60,000 years ago and
+  "likely before 80,000" [@berwick2016why] [Marr:C/I], unmodified since emergence
+  [@bolhuis2014language] [Marr:C]. Sequence data cannot reach the core.
 - **Single operation versus dendrophilia**: tree-inferring propensity with a neural stack
   [@fitch2014computational] [Marr:C/A/I], modified as an acquisition limit
   [@truswell2017dendrophobia] [Marr:A]; training results favour graded framing.
 - **Several languages of thought** [@dehaene2022symbols] [Marr:C/A/I]: Dehaene and
-  colleagues and Berwick and Chomsky [@berwick2016only] both predict non-human failure at
+  colleagues and Berwick and Chomsky [@berwick2016why] both predict non-human failure at
   spontaneous symbolic compression, but differ on whether geometry needs language-specific
   Merge.
 - **What compositionality and syntax require**: functional definitions
@@ -230,11 +252,11 @@ and the core claim survives partly because it is defined where sequence data can
   fixed structures, and Kanzi failed coordinated constituents [Marr:A]; no Merge over
   meaning-bearing units in any non-human [Marr:C]; humans induce centre-embedding
   spontaneously [Marr:A].
-- **Systematic OOD generalisation**: macaques one or two lengths beyond training; crows and
-  pooled data not beyond trained depth [Marr:A]; dolphins and Kanzi on novel instructions
-  [Marr:A]; Sofia 3 of 10 on untrained combinations [@ramos2012twoitem] [Marr:A]; Nim not
-  productive [Marr:C/A]; human adults generalise across novel depths
-  [@dedhe2023cognitive] [Marr:A].
+- **Systematic OOD generalisation**: macaques one length beyond training (two in one
+  monkey); crows and pooled data not beyond trained depth [Marr:A]; dolphins and Kanzi on
+  novel instructions [Marr:A]; Sofia 3 of 10 on untrained combinations
+  [@ramos2012twoitem] [Marr:A]; Nim not productive [Marr:C/A]; human adults generalise
+  across novel depths [@dedhe2023cognitive] [Marr:A].
 - **Truth-preserving inference**: not assessed; the chapter reports only word learning by
   exclusion in dogs, which supports reference, not syntax [@kaminski2004word;
   @griebel2012vocabulary] [Marr:A].
@@ -258,3 +280,7 @@ and the core claim survives partly because it is defined where sequence data can
 - Baboons faster on non-social two-level orderings mirroring rank and kin?
 - Does canary song require a supra-regular grammar against bounded-memory fits?
 - Can a call's referent change role with its combination partner?
+- Does an associative account fitted to a trained sea lion's or dolphin's history predict
+  its responses to novel sign combinations as well as a two-rule grammar?
+- Does the weak chimpanzee arcuate–middle-temporal connection complete the ring Berwick
+  and Chomsky's implementation requires?

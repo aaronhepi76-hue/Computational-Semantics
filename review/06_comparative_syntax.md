@@ -232,13 +232,14 @@ a conjecture derived from the algorithmic one.
 
 Jiang and colleagues trained two macaques to reproduce spatial sequences on a hexagon in
 the same ("repeat") or reverse ("mirror") order; mirror sequences need a supra-regular
-grammar. Trained on mirror sequences of lengths 2 and 3, the monkeys transferred above
-chance to novel sequences, to untrained length-4 sequences (length 5 in the one monkey
-tested) and to new layouts, and one monkey learned and generalised sequences that combine
-two abstract rules. Learning was slow: they received 10,000 to 25,000 training trials before
-performing at about 60% correct on length 4, whereas most children aged 5–6 learned after
-five demonstrations by chunking.
-The authors conclude that supra-regular grammars are "accessible to nonhuman primates
+grammar. Trained on mirror sequences of lengths 2 and 3, both monkeys transferred above
+chance to novel sequences, to untrained length-4 sequences and to new layouts. Length 5
+was tested in one monkey only, which transferred to it; the same monkey alone was trained
+on sequences that combine two abstract rules ("next" and "mirror") and generalised them
+to untrained shapes. The full six-item sequence was trained, not generalised. Learning was
+slow: they received 10,000 to 25,000 training trials before performing at about 60%
+correct on length 4, whereas most children aged 5–6 learned after five demonstrations by
+chunking. The authors conclude that supra-regular grammars are "accessible to nonhuman primates
 through extensive training" and that human uniqueness "may lie in the speed and learning
 strategy" [@jiang2018production; @fitch2018biolinguistics] [Marr:A]. Fourteen Guinea
 baboons slowed at violations of a context-free mirror grammar but not of a
@@ -284,10 +285,11 @@ and that a sequence-memory model gives a second non-recursive account of the mon
 success within the trained depth does not diagnose recursion. The continuity side cites
 the crows' performance at a raised depth [@liao2022recursive], the pooled evidence
 [@dedhe2026flexibility] and, most directly, the macaques' above-chance transfer from
-trained mirror lengths 2 and 3 to untrained lengths 4 and 5 [@jiang2018production]
-[Marr:A]. The crow and pooled studies did not test beyond the trained depth, and the
-macaques went one or two items beyond it; on this chapter's reading, that falls short of
-the depths needed to separate a stack-like procedure from bounded sequence memory.
+trained mirror lengths 2 and 3 to untrained length 4 in both monkeys and length 5 in the
+one monkey tested [@jiang2018production] [Marr:A]. The crow and pooled studies did not
+test beyond the trained depth, and the macaques went one item beyond it (two in one
+monkey); on this chapter's reading, that falls short of the depths needed to separate a
+stack-like procedure from bounded sequence memory.
 
 The human signature lies in strategy. In a common spatial-sequence task, only humans of
 every age spontaneously extracted the spatial relations between consecutive items and
@@ -566,7 +568,8 @@ a bonobo, two dolphins, a sea lion and possibly one dog shows arbitrary referenc
 role–filler independence over templates of fixed arity. No language-trained animal has
 shown constituency that can be embedded as an argument of a further combination, or
 productive combination; the nearest case is a sea lion's hierarchical relations among
-subsets of signs within fixed-length instructions. [Marr:A]
+subsets of signs within fixed-length instructions, which her investigators later suggested
+complex associative learning could explain. [Marr:A]
 
 Note 07 can be read as saying that role–filler independence is untested in animals. Note
 17 corrects that reading, and this chapter follows it: reversible relational instructions
@@ -612,13 +615,14 @@ cannot show whether that limit is categorical.
 **Marine mammals.** Herman and colleagues trained two bottlenose dolphins on artificial
 languages: Akeakamai a gestural language with an inverse grammar, Phoenix an acoustic one
 read left to right. The dolphins distinguished "take the ball to the hoop" from "take the
-hoop to the ball" and understood novel sentences of up to five words combining object,
-modifier and action terms [@herman1984comprehension; @herman2010laboratory] [Marr:A].
-Because the same object names served as transported object and destination with the role
-fixed by order, this tests
-role–filler independence directly. Akeakamai rarely rejected anomalous strings containing
-a grammatical subset, even of non-adjacent gestures: PERSON BALL HOOP FETCH has no parse
-but contains grammatical three-item subsequences [@herman1993responses] [Marr:A]. A
+hoop to the ball" and responded correctly to novel sentences [@herman1984comprehension];
+Herman's later review reports that "Sentences as long as five words, and requiring
+word-order processing, were understood within each language" [@herman2010laboratory]
+[Marr:A]. Because the same object names served as transported object and destination with
+the role fixed by order, this tests role–filler independence directly. Akeakamai rarely
+rejected anomalous strings containing a grammatical subset, even of non-adjacent gestures:
+PERSON BALL HOOP FETCH has no parse but contains grammatical three-item subsequences
+[@herman1993responses] [Marr:A]. A
 memorised list of strings cannot extract non-adjacent units, so this is the strongest
 evidence that a trained animal parses its input rather than retrieving whole stored
 strings; it comes from one dolphin. She also reported whether a
@@ -627,11 +631,28 @@ language's inverse rule [@herman2010laboratory]. Schusterman and Gisiner argued 
 dolphins and sea lions rely on two phrase-structure rules and three learned skills,
 including conditional sequential discrimination [@schusterman1988artificial]; Herman
 defended the syntactic reading [@herman1988language; @herman1999dolphin]. The sea lion
-Rocky's own responses to reordered, deleted or added signs showed sequential conditional
-relations between sign classes and *hierarchical* conditional relations between subsets of
-signs within a combination [@gisiner1992sequence] [Marr:A]. That is hierarchical grouping
+Rocky (named in a later review from her laboratory [@cook2021mind]) responded to
+reordered, deleted or added signs in ways that showed sequential conditional relations
+between sign classes and *hierarchical* conditional relations between subsets of signs
+within a combination [@gisiner1992sequence] [Marr:A]. That is hierarchical grouping
 inside a fixed-length instruction; whether such a group can itself be embedded was not
 tested.
+
+*The researchers' own deflationary reading.* That 2021 review reports that Schusterman
+and Gisiner later (1997) "argued that these impressive capabilities could potentially be
+explained not via specific language- or meaning-related adaptations, but through complex
+associative learning", and it summarises "a general consensus" that non-human animals
+"have not demonstrated an ability to use grammar or syntax in a systematic way", although
+some respond to the order of symbols [@cook2021mind] [Marr:A]. The challenge continues
+their 1988 argument [@schusterman1988artificial]; the 1997 chapter itself has not been
+checked, so the report rests on the review. The response remains Herman's defence of a
+syntactic and referential reading [@herman1988language; @herman1999dolphin], and the
+review itself concludes that sea lions' appropriate responses to "novel combinations of
+'word' order" suggest "that syntax-relevant abilities are spread very widely in the animal
+kingdom" [@cook2021mind] [Marr:A]. No source read here tests an associative account
+against Rocky's responses to novel combinations, so this section's claims for the sea
+lion stand as reported behaviour whose syntactic interpretation its own investigators
+later questioned.
 
 *Equivalence classes as target.* Another sea lion, Rio, formed stimulus equivalence
 classes and transferred functions among members in 28 of 30 tests, and Schusterman and
@@ -673,7 +694,7 @@ replies from all three groups [@pepperberg1999rethinking; @herman1999dolphin;
 | Nim (chimpanzee) | Positional regularities | Productivity; non-imitative production |
 | Kanzi (bonobo) | Reference; role assignment by word order | Coordinated-phrase constituency |
 | Akeakamai, Phoenix (dolphins) | Role–filler independence; non-adjacent units in anomalies (Akeakamai only) | Embedding of a relational phrase |
-| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations | Embedding of a relational phrase |
+| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations (an associative reading was later offered by the researchers themselves) | Embedding of a relational phrase |
 | Chaser (dog) | Reference; separate names and commands; possibly roles | Independent replication of role reversals |
 | Alex (parrot) | Dimension–value binding | Role reversal; embedding |
 
@@ -739,29 +760,67 @@ ordering faster when it mirrors their rank-and-kin schema.
 
 **Thesis.** No study refutes the claim that only humans generate unbounded hierarchical
 structure over meaning-bearing units by recursive Merge. Three auxiliary claims have
-weakened: a sharp regular/supra-regular boundary, a uniquely human tract, and a
-categorical geometric signature. The core claim survives partly because it is defined
-where sequence data cannot reach. [Marr:C]
+weakened: a sharp regular/supra-regular boundary, a uniquely human tract (including the
+chimpanzee clause of Berwick and Chomsky's proposed implementation), and a categorical
+geometric signature. The core claim survives partly because it is defined where sequence
+data cannot reach. [Marr:C]
 
 Hauser, Chomsky and Fitch proposed that the narrow faculty of language may consist only of
 recursion and the interface mappings, and that comparative data should test which
 components are shared [@hauser2002faculty; @fitch2005evolution]; Pinker and Jackendoff
 argued that much more of language is special to humans [@pinker2005faculty] [Marr:C].
 Berwick and Chomsky reduce the core of language to Merge plus interface mappings, treat
-language as primarily an instrument of thought, ascribe its computational system to a
-recent, slight rewiring of the brain (the proposed implementation of Merge), and treat
-birdsong as relevant only to externalisation [@berwick2016only;
-@studdertkennedy2017beginning] [Marr:C/I]. Bolhuis and colleagues argue that the faculty
-"is likely to have emerged quite recently", some 70,000–100,000 years ago, and "does not
-seem to have undergone modification since", which they take to be consistent with the
-Strong Minimalist Thesis, on which a single repeatable set-forming operation is the core
-of language [@bolhuis2014language] [Marr:C]. The neural pillar has softened. The human
-arcuate fasciculus has a temporal-lobe projection "much smaller or absent" in chimpanzees
-and macaques [@rilling2008evolution], but post-mortem imaging shows a direct, weaker
-chimpanzee connection to the middle temporal gyrus, suggesting gradual strengthening
-[@becker2025long] [Marr:I]. If the innovation is computational, a quantitative tract
-difference is consistent with it; but the finding removes an argument for saltational
-origin, and no symbolic-camp reply has appeared.
+language as primarily an instrument of thought, suggest that unbounded Merge "may have
+arisen from something as straightforward as a slight rewiring of the brain" (p. 79), and
+treat birdsong as relevant only to externalisation [@berwick2016why;
+@studdertkennedy2017beginning] [Marr:C/I]. They date the change to a window between about
+200,000 and 60,000 years ago, "likely before 80,000 years ago", some 5,000–6,000
+generations rather than "overnight in one generation" (pp. 156–157) [@berwick2016why].
+Turning to how the change was implemented, a question they call "necessarily speculative"
+(p. 157), they tentatively link the rewiring, the proposed implementation of Merge, to the
+completion of a fibre-tract "ring". Word-like elements are posited to be stored in middle
+temporal cortex as a "lexicon", and dorsal and ventral tracts "together form a complete 'ring' that moves
+information from the lexicon to the areas on the dorsal side where it is used by Merge"
+(pp. 159–161, figures 4.4–4.6). The ring's dorsal limb, from posterior temporal cortex to
+BA 44 through the arcuate and superior longitudinal fasciculi, is "not yet myelinated" at
+birth (p. 161); the book draws here on Perani and colleagues, whose newborn data show
+immature connectivity within each hemisphere [@perani2011neural] (Chapter 02,
+Section 6.6). In the macaque the ring is incomplete, with the gap drawn between the arcuate
+fasciculus and a superior temporal sulcus fibre, and "The same holds for chimpanzees"
+(pp. 163–164) [@berwick2016why] [Marr:C/I]. The link between levels is the authors'
+speculative mapping of Merge's components (the operation, word-like elements and a
+workspace) onto regions and tracts. Bolhuis and colleagues argue that the faculty "is
+likely to have emerged quite recently", some 70,000–100,000 years ago, and "does not seem
+to have undergone modification since", which they take to be consistent with the Strong
+Minimalist Thesis, on which a single repeatable set-forming operation is the core of
+language [@bolhuis2014language] [Marr:C].
+
+The neural pillar has softened. The human arcuate fasciculus has a temporal-lobe
+projection "much smaller or absent" in chimpanzees and macaques [@rilling2008evolution],
+but post-mortem imaging shows a direct, weaker chimpanzee arcuate connection into the
+middle temporal gyrus, suggesting gradual strengthening [@becker2025long] [Marr:I]. This
+bears directly on the book's chimpanzee clause, which comes with no data or citation of its
+own. In a 2026 opinion article, Becker, the study's first author, names Berwick and
+Chomsky (2016) among authors who cited absent arcuate–middle-temporal connectivity in
+non-human primates as evidence that the connection is linked to the human-specific core
+language faculty. He argues that the finding casts "into doubt the idea of a saltatory,
+human-specific emergence" and "may also suggest a more continuous evolution of MERGE"
+[@becker2026arcuate] [Marr:C/I]. The article reports no new data, and it states the
+book's claim in arcuate–middle-temporal terms where the book's own figure draws an
+arcuate–superior-temporal-sulcus gap. No reply by Berwick or Chomsky to either paper has
+been found. Two points bear on the challenge. First, the book's own mechanism is
+quantitative, "a small genomic change in a growth factor for one of the fibers" (p. 164)
+[@berwick2016why]; strengthening a pre-existing weak fibre fits that mechanism, though not
+the book's statement that the ring is incomplete in chimpanzees. This is the chapter's
+inference, not the authors' reply. Second, Berwick and Chomsky reject the decomposition of
+Merge into steps proposed by Martins and Boeckx, who argued that Merge's atomicity in the
+computational description does not carry over to its implementation [@berwick2019all;
+@martins2019language] [Marr:C/I]. That exchange addresses the inference from a graded
+substrate to a graded operation, not the anatomical finding. The finding
+therefore weakens an argument for saltational origin and challenges one clause of the
+book's implementation proposal, that the ring is incomplete in chimpanzees, although
+whether a weak connection completes the ring as the book defines it is open; if the
+innovation is computational, a quantitative tract difference remains consistent with it.
 
 The evidence supports four graded conclusions:
 
@@ -786,7 +845,7 @@ The evidence supports four graded conclusions:
 
 | Position | Locus of the difference | Grain | Sources |
 |----------|-------------------------|-------|---------|
-| Single operation | Merge plus interfaces; recent innovation | Categorical | [@berwick2016only; @bolhuis2018meaningful] |
+| Single operation | Merge plus interfaces; recent innovation | Categorical | [@berwick2016why; @bolhuis2018meaningful] |
 | Dendrophilia | Propensity to infer trees; neural stack | Graded | [@fitch2014computational] |
 | Modified dendrophilia | Acquiring hierarchy when evidence requires | Degree, with an acquisition limit in apes | [@truswell2017dendrophobia] |
 | Several languages of thought | Recursive symbolic codes for geometry, number, sequences | Proposed as categorical; graded on recent data | [@dehaene2022symbols; @sablemeyer2026comparing] |
@@ -800,7 +859,7 @@ sequence processing [@jiang2018production; @ferrigno2020recursive], while Truswe
 re-analysis places the bonobo's limit in what is acquired [@truswell2017dendrophobia].
 Dehaene and colleagues and Berwick and Chomsky both predict non-human failure at
 spontaneous symbolic compression but differ on whether geometry needs language-specific
-Merge [@dehaene2022symbols; @berwick2016only] (Chapter 07; Chapter 13). Palazzolo argues
+Merge [@dehaene2022symbols; @berwick2016why] (Chapter 07; Chapter 13). Palazzolo argues
 that both the "unbounded hierarchy" and "compositional semantics" frameworks face problems
 [@palazzolo2025bounded] [Marr:C]. The deepest difficulty is evidential: if recursion is a
 property of the generative function, behavioural sequence tasks can neither refute nor
@@ -808,8 +867,8 @@ confirm uniqueness. Dehaene and colleagues answer that recursion can be operatio
 as generalisation of self-embedding beyond the trained depth
 [@dehaene2015neural; @lakretz2021recursive] [Marr:C/A]. That operationalisation is the
 bridge from the computational claim to comparative data. Its decisive form, depths well
-beyond training, has not been run in any animal; the macaques' transfer one or two
-lengths beyond training is the closest approach (Section 4).
+beyond training, has not been run in any animal; the macaques' transfer one length
+beyond training (two in one monkey) is the closest approach (Section 4).
 
 **Open problem.** No paradigm yet combines structure-dependent composition of
 meaning-bearing units, generalisation to unseen depths and role–filler independence within
@@ -829,9 +888,10 @@ embedding.
 - Birdsong is a model of externalisation, not of Merge: its units carry no compositional
   meaning, and its syntax is at most k-reversible regular. [Marr:C]
 - Trained macaques, baboons and crows produce or anticipate mirror and centre-embedded
-  sequences, macaques transferring to one or two untrained lengths beyond those trained;
-  humans differ in speed, spontaneity, chunking and compression; whether the animal
-  successes are recursive is untested at depths well beyond training. [Marr:A]
+  sequences, both macaques transferring to one untrained length beyond those trained and
+  one macaque to two; humans differ in speed, spontaneity, chunking and compression;
+  whether the animal successes are recursive is untested at depths well beyond training.
+  [Marr:A]
 - The geometric regularity effect is a graded human advantage, not a categorical
   signature: robust in humans across cultures, ages and modalities, absent in baboons in
   the intruder task but weakly present at slow presentation, graded in monkeys and partly
@@ -847,9 +907,16 @@ embedding.
 - Trained dolphins, a sea lion and a bonobo, and wild baboons, chimpanzees and ravens, show
   role–filler independence over fixed-arity structures; no animal shows constituency
   that can be embedded in a further combination (a sea lion's hierarchical grouping of signs
-  stays within fixed-length instructions), and ape production is not productive. [Marr:A]
+  stays within fixed-length instructions, and her investigators later offered an
+  associative reading), and ape production is not productive. [Marr:A]
 - The uniqueness of Merge over meaning-bearing units is unrefuted, but its auxiliary claims
-  have weakened and the core claim is partly protected by its definition. [Marr:C]
+  have weakened and the core claim is partly protected by its definition [Marr:C].
+  Berwick and Chomsky's proposed implementation, completion of a dorsal–ventral
+  fibre-tract ring that they say is incomplete in chimpanzees, is directly challenged by a
+  weaker but direct chimpanzee arcuate connection to the middle temporal gyrus, with no
+  reply found, although whether that connection completes the ring is open [Marr:I];
+  because the tract is offered only as the implementation, the computational claim is
+  untouched by it. [Marr:C/I]
 
 ## Open questions
 
@@ -878,6 +945,13 @@ embedding.
   fitted to the same data?
 - Can a call's evoked referent occupy different roles (target to approach versus danger to
   avoid) depending on the call it is combined with?
+- Does an associative-learning account fitted to a language-trained sea lion's or
+  dolphin's training history predict its responses to novel reordered, deleted or added
+  signs as well as a two-rule grammar does?
+- Does the weak chimpanzee arcuate connection to the middle temporal gyrus complete the
+  dorsal–ventral ring that Berwick and Chomsky's proposed implementation requires, or
+  leave the arcuate–superior-temporal-sulcus gap the book draws for the macaque?
+  (Chapter 02)
 
 ## Review log
 
@@ -922,3 +996,19 @@ embedding.
 - Summary: added a birdsong bullet [Marr:C] and a single-call reference bullet [Marr:A], which together cover Sections 3 and 6. The geometry bullet now states its conclusion: a graded human advantage, and model fit alone does not diagnose a symbolic code.
 - Open questions: added a formal grammar-class analysis of long-range birdsong and a test of whether a call's evoked referent changes role in combination, both from the section open problems.
 - Coverage checked clause by clause against the brief and against the landmark tables of notes 07 and 17. Every landmark paradigm is present, and no keys were added. Chapter cross-references (02, 03, 04, 07, 08, 13) match docs/03_search_plan.md. Paragraphs containing overlong lines were rewrapped. Prose is about 8,000 words, excluding citations and tables.
+
+### Honesty and verification pass (2026-12-07)
+
+- R44 (consistency), Section 4: Jiang et al. (2018) restated to the common statement: both macaques transferred to untrained length 4; length 5 was tested, and the two-rule ("next" and "mirror") embedding trained and tested, in one monkey only; the full six-item sequence was trained, not generalised.
+- R44 (consistency), Section 4 challenges: "untrained lengths 4 and 5" corrected to length 4 in both monkeys and length 5 in the one monkey tested; "one or two items beyond" corrected to one item (two in one monkey).
+- R44 (consistency), Section 10 and Summary: the macaques' transfer beyond training restated as one length in both monkeys and two in one.
+- R46a (check corrected), Section 8: the five-word sentence figure now cited to Herman (2010) alone, quoting its wording; Herman et al. (1984) kept for the two languages, the reversible relational sentences and the novel sentences; the unread detail that the sentences combined object, modifier and action terms removed.
+- R46b (check confirmed), Section 8: the sea lion's name, Rocky, now cited to Cook, Reichmuth and Hanke (2021), used only for the name.
+- R46b (honesty clause), Section 8: added the sea-lion researchers' own later (1997) associative-learning reading and the reported consensus that no animal uses grammar systematically, as reported by Cook et al. (2021), with Herman's replies and Cook et al.'s own conclusion as the response; the section thesis, Table 3 (Rocky row) and the role-structure Summary bullet now record the associative reading.
+- R49 (check confirmed), Section 10: the link between Berwick and Chomsky's "rewiring" and the dorsal pathway is now stated with page references (pp. 79, 156–164, figures 4.4–4.6): the proposed rewiring completes a dorsal–ventral fibre-tract "ring" from a middle-temporal lexicon to BA 44, whose dorsal limb is unmyelinated at birth (Perani et al. 2011; Chapter 02, Section 6.6), and which the book says is incomplete in macaques and chimpanzees; the book's speculative status and its own dating window (about 200,000 to 60,000 years ago, likely before 80,000) added.
+- R49 (source added), Section 10: Becker (2026) added as a challenge naming the book and arguing against saltatory emergence and for a more continuous Merge, with its limits (no new data; arcuate–middle-temporal framing against the book's arcuate–superior-temporal-sulcus gap); no Berwick or Chomsky reply found; the "no half-Merge" exchange (Berwick and Chomsky 2019; Martins and Boeckx 2019) reported as addressing the substrate-to-operation inference, not the anatomy; the fit of a strengthened fibre with the book's own small-change mechanism labelled as the chapter's inference.
+- R49, Section 10 thesis, closing sentence and Summary: the tract finding is now said to challenge the chimpanzee clause of the book's implementation proposal while leaving the computational claim untouched; whether the weak connection completes the ring is stated as open.
+- R29 (consistency): the duplicate key berwick2016only replaced by the canonical berwick2016why in Section 10 (text, Table 4, challenges) and in the digest.
+- Open questions: added a test of an associative account against trained marine mammals' responses to novel sign combinations, and whether the chimpanzee arcuate connection completes the ring Berwick and Chomsky's proposal requires.
+- Digest: thesis, claims 7, 14 and 16, the mirror-sequence and reversible-instruction evidence, the marine-mammal and arcuate challenges, the debates, the out-of-distribution verdict and the open questions updated to match.
+- Adversarial check of this pass: the Jiang et al. (2018) trained lengths (2 and 3), the length-4 test in both monkeys, the length-5 test in monkey G alone and the two-rule training of that monkey alone were re-checked against the PMC full text (PMC6606444), and Section 4 now says the two-rule sequences were trained, not only tested, in one monkey. Section 10 now quotes the book's hedge on the rewiring ("may have arisen from"), says the authors "tentatively link" it to the ring and that their level mapping is speculative, and cites Perani et al. (2011) only for what its verified abstract supports (immature intrahemispheric connectivity in newborns). Because whether the chimpanzee connection completes the ring is open, "removes an argument for saltational origin" became "weakens", here and in digest claim 16. The Summary bullet on the tract now records that no reply was found and that ring completion is open; Section 8's closing sentence says the investigators "questioned" the syntactic interpretation rather than "disputed" the mechanism.

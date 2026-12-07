@@ -236,14 +236,19 @@ construction. PSL is Turing-universal, and the authors stress that the result ad
 computability, not learnability [@smolensky2025mechanisms]. [Marr:A/I] IIT belongs in the
 same family, compiling through the training objective [@geiger2022inducing].
 
-Compilation also bounds the inference from structural failure to impossibility. Using
-RASP, a single-author preprint wrote flat, non-tree-structured rules that reached
-near-perfect accuracy on the structural generalisation splits of COGS and ReCOGS_pos
-[@bruns2025exploring]. A transformer-expressible procedure therefore exists for these
-splits without recursive tree rules, though it does not follow that training finds it.
-[Marr:A] Structural failures of trained transformers on compositional benchmarks (Chapter
-09) are therefore evidence about what training finds without structural priors, not proof
-that no transformer can compute the mapping (the qualification note 20 draws).
+Compilation also bounds the inference from structural failure to impossibility. In a
+single-author preprint, hand-written flat RASP programs (19 rules plus masking, with no
+tree-structured rules), run in the RASP interpreter, reached near-perfect scores on most
+COGS and ReCOGS_pos structural splits (for example pp_recursion 98.4 and cp 99.9;
+obj_pp_to_subj_pp 100 on COGS but 92.2 on ReCOGS_pos) [@bruns2025exploring]. [Marr:C/A]
+Linking inference: the program's procedure (A) is known by construction, so its scores (C)
+show that a transformer-expressible procedure without recursive tree rules computes most of
+these mappings; they do not show that training finds it. Structural failures of trained
+transformers on compositional benchmarks (Chapter 09) are therefore evidence about what
+training finds without structural priors, not proof that no transformer can compute the
+mapping (the qualification note 20 draws). [Marr:C/A] Linking inference: a benchmark
+failure (C) shows which function a trained model computes, and bears on procedures (A)
+only for the procedures that training reached.
 
 Formal expressivity results bound what a transformer can compute with a given number of
 serial steps. Under standard complexity conjectures, a linear number of intermediate generated
@@ -399,7 +404,9 @@ higher-order beliefs reuse the lookback recursively is untested (Chapter 07). [M
 Robustness appears when the structured state is supplied from outside: an explicit
 decoding-time tracker of graph-structured belief states, including nested ones, gave large
 zero-shot gains and was robust on out-of-distribution story structures
-[@sclar2023minding] (Chapter 11). [Marr:A]
+[@sclar2023minding] (Chapter 11). [Marr:C/A] Linking inference: the tracker's procedure (A)
+is known by design, so the behavioural gains (C) can be credited to the structured state it
+supplies.
 
 **Abstract variables.** The strongest emergent-symbol finding concerns algebraic rule
 induction. The task is to continue ABA or ABB sequences built from arbitrary tokens, a
@@ -410,9 +417,12 @@ The available symbolic-camp response cites newborn neural sensitivity to repetit
 structure [@gervain2008neonate] [Marr:I], but a neural response to repetition does not by
 itself identify a variable-based rule rather than an identity detector at the algorithmic
 level; no reply by the original authors to the multi-laboratory null was found; see
-Chapter 05.) In 13 open
-models (GPT-2, Gemma-2, Qwen2.5, Llama-3.1), Yang et al. found a three-stage mechanism
-[@yang2025emergent]:
+Chapter 05.) Yang et al. stated a three-stage mechanism as a hypothesis before reporting
+any result. They drew its first stage from the relational cross-attention of the
+Abstractor, an architecture proposed earlier by authors including two of theirs
+[@altabaa2024abstractors], its second from induction heads [@olsson2022incontext] and its
+binding assumption from binding IDs [@feng2024language]. In 13 open models (GPT-2,
+Gemma-2, Qwen2.5, Llama-3.1) they found it [@yang2025emergent]:
 
 - *symbol abstraction heads* map tokens to abstract variables on the basis of their
   relations;
@@ -420,15 +430,21 @@ models (GPT-2, Gemma-2, Qwen2.5, Llama-3.1), Yang et al. found a three-stage mec
 - *retrieval heads* output the token bound to the predicted variable.
 
 The evidence combined causal mediation (patching contexts in which the same token occupies
-different roles), attention and representational-similarity analyses, and ablations. In
-Llama-3.1 70B, the only model for which decoding was reported, linear decoders read the
-abstract variable from head outputs with about 98% accuracy on token sets disjoint from
-training. The mechanism was robust in Gemma-2, Qwen2.5 and Llama-3.1, equivocal in GPT-2
+different roles), attention and representational-similarity analyses, and ablations. The
+mediation was designed from the hypothesis, to isolate the hypothesised heads at the
+positions where each stage should act; which heads realise each stage was found
+empirically, by thresholding head-level mediation scores with permutation tests. Rivals
+within the same family of mechanisms were tested: symbolic induction heads and standard
+induction heads were disjoint sets (prefix-matching and mediation scores correlated at
+r = 0.11). In Llama-3.1 70B, the only model for which decoding was reported, linear
+decoders read the abstract variable from head outputs with about 98% accuracy on token sets
+disjoint from training. The mechanism was robust in Gemma-2, Qwen2.5 and Llama-3.1, equivocal in GPT-2
 models (which also performed poorly), and present for analogies. The variables were not
 perfectly abstract: head outputs carried some token-specific information alongside an
-abstract subspace, and abstract-variable structure was weaker on error trials
-[@yang2025emergent]. [Marr:A/I] Follow-ups sharing an
-author report that networks trained from scratch on abstract sequence tasks develop the
+abstract subspace, and abstract-variable structure was weaker on error trials. The authors
+leave open "the extent to which language models precisely implement symbolic processes, as
+opposed to merely approximating these processes" [@yang2025emergent]. [Marr:A/I]
+Follow-ups sharing an author report that networks trained from scratch on abstract sequence tasks develop the
 same signatures, more strongly with greater data diversity, even in modified transformers
 and multilayer perceptrons (preprint) [@li2026drives], and that vision–language models bind
 features through a content-independent spatial indexing scheme [@assouel2025visual].
@@ -474,25 +490,32 @@ reading of the reported evidence.
 | IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion shown on IOI (alongside a success case guided by the prior circuit analysis) [@makelov2024subspace]; random-network triviality on IOI [@sutter2025nonlinear] | Replicated; reused |
 | Binding IDs [@feng2024language] | Content-independent role–filler indices | Continuous; mixed schemes [@gurarieh2026mixing] | Replicated, refined |
 | Lookbacks [@prakash2026language] | Pointer-like retrieval of beliefs | Stated visibility only; higher orders untested | Single study |
-| Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables | Token leakage; no IIA under DAS; one laboratory | Single study |
+| Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables (model specified in advance) | Token leakage; no IIA under DAS; non-symbolic rivals untested; one laboratory | Single study |
 | Tensor-product structure [@mccoy2019rnns] | Role–filler composition | Task-dependent; LLM extension a preprint | Replicated (role learning) |
 | Othello board state [@li2023emergent] | Structured state variables | Coherence depends on training data [@vafa2024evaluating] | Replicated |
 | Arithmetic [@nikankin2025arithmetic] | (counter-case) | Heuristic mixture, not one algorithm | Contested |
 
 *Challenge and open problem.* For the strongest finding, symbol abstraction heads, no
 replication outside the original laboratory and no IIA for the full three-stage
-architecture under a DAS-style alignment with generalisation tests were found; the evidence
-is patching-based mediation plus representational analyses. Section 12.9 asks which of
-these mechanisms pass explicit criteria.
+architecture under a DAS-style alignment with generalisation tests were found in the
+sources reviewed; the evidence is patching-based mediation plus representational analyses.
+The high-level model was specified in advance, as the paper reports it, but informally (in
+words and a schematic, without value sets or an alignment map, and with no preregistration
+reported), and no non-symbolic rival (memorised token roles, positional heuristics, a
+heuristic mixture) was specified or tested in the study [@yang2025emergent]. Section 12.9
+asks which of these mechanisms pass explicit criteria.
 
 ## 12.7 Syntactic agreement and number units: candidate compiled circuits for grammar
 
 **Thesis.** Subject–verb agreement is the best-studied case in which causal interventions
 show that language models *use* hierarchical information rather than merely encode it. The
 mechanisms found are candidates for compiled grammatical circuits: sparse, gated and partly
-localisable. They are also construction-specific and capacity-limited, and no recursive
-mechanism has been shown, one that keeps two or more nested long-range dependencies apart.
-[Marr:A/I] The causal studies and the gap on nesting are documented in note 20.
+localisable. They are also construction-specific and capacity-limited, and in the sources
+reviewed no recursive mechanism has been shown, one that keeps two or more nested
+long-range dependencies apart. [Marr:A/I] The causal studies and the gap on nesting are
+documented in note 20. The below-chance failure on nesting has an identified mechanism
+behind it only for the LSTM. [Marr:A/I] For transformers it is a zero-shot result, confined
+to some conditions, that a short prompt removed in a larger model. [Marr:C]
 
 **The computational-level profile, briefly.** Chapter 10 reviews the behavioural record.
 LSTMs tracked subject–verb agreement across intervening material when trained with explicit
@@ -519,10 +542,11 @@ tests showed them markedly worse [@sinha2021masked]. [Marr:A/I] Probe success ca
 without word-order-sensitive syntax, so the evidential weight must rest on interventions.
 
 **Causal evidence: number units, syntax units and mediation.** In a trained LSTM language
-model, Lakretz et al. ablated units one at a time. Two long-range "number units", one for
-singular and one for plural, were the only units whose ablation brought agreement in
-incongruent conditions to around chance; ablating the singular unit, for example, dropped
-accuracy from 87.2% to 54.2%. A separate "syntax unit" tracked the subject–verb dependency
+model, Lakretz et al. ablated units one at a time and then interpreted those whose ablation
+mattered, so the mechanism was found by search, not specified in advance. Two long-range
+"number units", one for singular and one for plural, were the only units whose ablation
+brought agreement in incongruent conditions to around chance; ablating the singular unit,
+for example, dropped accuracy from 87.2% to 54.2%. A separate "syntax unit" tracked the subject–verb dependency
 and had outlier weights onto the number units' input and forget gates. Short-range units
 encoded the most recent noun and were not syntax-sensitive [@lakretz2019emergence].
 [Marr:A/I] Linking inference: if a single physical unit (I) is necessary for agreement
@@ -540,35 +564,78 @@ models converge on similar abstract analyses across English filler–gap constru
 additional factors (frequency, filler type, context) that standard theory does not predict
 [@boguraev2025causal]. [Marr:A/I]
 
-**Nested dependencies: the limit.** The sparse mechanism carries a prediction: a single
-pair of long-range number units can hold one open dependency at a time, so it should fail
-when a second long-range dependency is embedded inside the first. It does. LSTM language
-models scored below chance on the embedded long-range dependency, where human participants
-stayed above chance, though only marginally (Italian materials); elsewhere, human and model
-error patterns were remarkably similar [@lakretz2021mechanisms]. Transformer language models
-were near-perfect on short embedded dependencies, significantly better than the earlier
-recurrent-network and human results, but fell below chance when three words lengthened the
-embedded dependency [@lakretz2022transformers]. [Marr:C/A] Linking inference: for the
-LSTM, the failure was predicted from the unit-level mechanism, so the behavioural result
-(C) corroborates the algorithmic account (A) of a single-slot store; the transformer result
-is behavioural evidence only, since no transformer mechanism in the sources reviewed here
-was shown to predict it. No published causal-intervention study has found a recursive
-mechanism, one that keeps two or more nested long-range dependencies separate, in any
-trained language model (note 20 records the gap; this chapter found none either).
-[Marr:A/I] The contrast with humans matters for Chapter 02. On this chapter's reading,
-above-chance degradation with depth is what a recursive procedure under a performance
-limit should produce, whereas below-chance performance is what a non-recursive mechanism
-that systematically writes the wrong value should produce. [Marr:C/A] Because the human
-margin above chance was small, this contrast is suggestive rather than decisive.
+**Nested dependencies: the limit.** The sparse mechanism, once identified, carries a
+prediction: a single pair of long-range number units can hold one open dependency at a
+time, so it should fail when a second long-range dependency is embedded inside the first.
+It does. LSTM language models scored below chance on the embedded long-range dependency,
+where human participants stayed above chance, though only marginally (Italian materials);
+elsewhere, human and model error patterns were remarkably similar
+[@lakretz2021mechanisms]. [Marr:C] Transformer language models were
+near-perfect on short embedded dependencies, significantly better than the earlier
+recurrent-network and human results. When a three-word prepositional phrase lengthened the
+embedded dependency, the causal GPT-2 models fell below chance on it in one incongruent
+condition (a singular inner noun between plural nouns), and the masked RoBERTa models in
+both incongruent conditions; every model stayed above chance on the main, longer
+dependency, and the Italian transformers were set aside as under-trained
+[@lakretz2022transformers]. [Marr:C] Linking inference: for the LSTM, the failure was
+predicted from the unit-level mechanism, so the behavioural result (C) corroborates the
+algorithmic account (A) of a single-slot store [Marr:C/A]. The transformer study ran no
+ablation, probe or intervention, and its authors call the mechanisms of syntactic
+processing in transformers "poorly understood" [@lakretz2022transformers]; causal mediation
+analysis of GPT-2 covered agreement across object relative clauses only with short inner
+dependencies [@finlayson2021causal]. No transformer mechanism that predicts the failure was reported in
+the sources reviewed, so the transformer result is behavioural evidence only. No
+causal-intervention study in the sources reviewed has found a recursive mechanism, one that
+keeps two or more nested long-range dependencies separate, in any trained language model;
+searches of the works citing these studies found none either (note 20), which is a search
+result, not proof of absence. [Marr:A/I]
 
-**Why a candidate, and why only a candidate.** Three features make the LSTM mechanism a
-strong candidate. Its high-level model (a number feature and a dependency span) comes from
-grammar, not from the analysis. Its causal evidence uses naturally occurring units, so the
-worry about dormant pathways (Section 12.8) is smaller than for learned subspaces, where
-linear alignment search can "find" an agreement feature through one direction that
-discriminates the input and another that steers the output, a *parasite feature*
-[@sutter2026parasite]. And its predicted failure on nesting was confirmed. Two features
-limit it: it does not generalise across depth, and in transformer language models
+*Challenge: zero-shot versus prompted evaluation.* Lampinen notes that the human
+participants of the 2021 study had instructions and substantial training while the models
+were evaluated zero-shot, and re-tested the long-nested stimuli of the transformer study
+with the same likelihood scoring. Evaluated zero-shot, Chinchilla (70B) was also worse than
+chance in two difficult conditions, reproducing the original pattern in a larger model.
+With a two-shot prompt of short nested sentences that shared no words with the test items,
+it beat the human error rates in every condition, and a 7B model also outperformed humans; a further plural prefix, a deeper nesting not tested in humans, raised
+the model's error in that condition but left it below the human error rate in an easier
+one. A reanalysis of the human data (55 participants) found that on first encounter after
+training humans were not clearly above chance on the hardest structures, and their learning
+over repeated trials was only marginal. Lampinen lists the limits himself: humans were
+tested in Italian and the models in English, humans flagged violations while models chose a
+verb form, and whether such models could learn these structures from a human-like amount of
+language experience "remains to be seen". The study is behavioural and reports no mechanism
+[@lampinen2024can]. [Marr:C] *Response.* No reply by Lakretz and colleagues was found.
+Critics of human-like grammatical competence in language models reply in general terms
+that trying several prompts may help models answer correctly, but that it is not clear such
+practice makes the comparison with humans fair [@dentella2025language]. The below-chance
+transformer result therefore holds for the zero-shot evaluation of the models tested, not
+for transformers as such.
+
+The contrast with humans matters for Chapter 02. On this chapter's reading, above-chance
+degradation with depth is what a recursive procedure under a performance limit should
+produce, whereas below-chance performance is what a non-recursive mechanism that
+systematically writes the wrong value should produce. [Marr:C/A] The contrast is
+suggestive rather than decisive, and weaker for transformers than for the LSTM. The human
+margin above chance was small and, on first encounter, in doubt; the human–model
+comparisons did not match instructions or training (nor, for the transformers, language);
+and for a larger transformer the below-chance profile disappeared under a short prompt
+[@lakretz2021mechanisms; @lampinen2024can]. Only for the LSTM does an identified mechanism
+stand behind the below-chance profile.
+
+**Why a candidate, and why only a candidate.** Two features make the LSTM mechanism a
+strong candidate. Its causal evidence uses naturally occurring units, so the worry about
+dormant pathways (Section 12.8) is smaller than for learned subspaces, where linear
+alignment search can "find" an agreement feature through one direction that discriminates
+the input and another that steers the output, a *parasite feature* [@sutter2026parasite].
+And the mechanism made a prediction that was then confirmed: a single-slot store should
+fail on nested long-range agreement, and it did [@lakretz2021mechanisms]. How it was found
+qualifies it. The task it serves (a number feature carried across a dependency span) comes
+from grammar, but its algorithmic model (two number units, a gating syntax unit, a single
+slot) was read off the network after units were ablated one at a time
+[@lakretz2019emergence]. Like the modular-addition circuit (Section 12.5), it was therefore
+identified after the fact, not specified before the search; the nesting result tests a
+prediction derived from it, which is not the same as prior specification. Two further
+features limit it: it does not generalise across depth, and in transformer language models
 different constructions are handled by different mechanisms [@finlayson2021causal], so no
 single rule has been shown. [Marr:A/I] Section 12.9 scores it against explicit criteria.
 
@@ -579,10 +646,18 @@ common constructions. [Marr:A] The expressivity results of Section 12.4 leave op
 transformer's serial budget, rather than its training, limits recursion in a single pass
 [@merrill2024expressive]; but LSTMs, which take one serial step per word, fail in the same
 below-chance way [@lakretz2021mechanisms], so the serial budget cannot be the whole
-explanation. [Marr:C/A] On the reading of below-chance performance given above, the
-profile tilts toward the second reading without settling the question. Deciding requires
-interventions that look for separate, or recursively reused, components for each of two
-nested dependencies (Open questions).
+explanation. [Marr:C/A] Nor did the prompted transformer need added serial steps: its
+gains came from two in-context examples, with verb forms still scored by likelihood in a
+single pass [@lampinen2024can], so at the depths tested the serial budget was not what kept
+the zero-shot Chinchilla model below chance (this inference is the chapter's own).
+[Marr:C/A] On the reading of below-chance performance given above, the LSTM profile, which
+its identified mechanism predicts, tilts toward the second reading without settling the
+question. For transformers the behavioural evidence no longer tilts clearly either way: the
+below-chance profile is a zero-shot result that a short prompt removed in a larger model,
+and the prompted success is itself behavioural and shows no recursive mechanism
+[@lakretz2022transformers; @lampinen2024can].
+Deciding requires interventions that look for separate, or recursively reused, components
+for each of two nested dependencies (Open questions).
 
 ## 12.8 The limits of mechanistic evidence
 
@@ -753,10 +828,12 @@ source states them jointly. [Marr:A/I]
 - **K8. Recursion where recursion is claimed.** The alignment holds at depth two or more,
   with separate components for each embedded instance or one component reused under
   recursive interchange interventions. Failure with depth is *capacity-shaped* (graceful
-  and above chance, as human performance on nested agreement was, if narrowly; and
-  improved by added resources such as serial steps), not *item-shaped* or below chance
-  [@geiger2025causala;
-  @lakretz2021mechanisms; @lakretz2022transformers; @merrill2024expressive]. Note 19 uses
+  and above chance, as trained human performance on nested agreement was, if narrowly;
+  and improved by added resources such as serial steps), not *item-shaped* or below
+  chance, and any comparison with human performance is made under matched conditions
+  (instructions, training or examples, language, response type), since an unmatched
+  comparison can reverse the verdict [@geiger2025causala; @lakretz2021mechanisms;
+  @lakretz2022transformers; @lampinen2024can; @merrill2024expressive]. Note 19 uses
   the same capacity-versus-item distinction to separate structured inference from
   retrieval in mentalising.
 
@@ -786,16 +863,34 @@ modular-addition circuit was reverse-engineered rather than specified in advance
 meets K1 only after the fact; Fourier-space ablations give a form of K3, and weights,
 activations and ablations converge within a run, but K9 fails across runs, where the
 variation is documented rather than explained [@zhong2023clock]. Symbol abstraction heads
-come with an explicit discrete model and partly meet K4 (disjoint-token decoding in one
-model); K2 with random controls, K3 as IIA under DAS and K5 were not found reported; and
-K6, with the rivals clause of K1, is open: standard interventions cannot by themselves
-exclude memorised roles, although in a later preprint pretrained Gemma 2 and Llama 3.1 kept
-reading the pattern under fixed-role fine-tuning [@zhang2026emergent]. Binding IDs meet K1
-and, through swap interventions, a form of K3, but fall short of K6 and K7. The LSTM
-agreement mechanism meets K1, a form of K3 (necessity shown by unit ablation) and plausibly
-K5, and fails K8; in transformer language models agreement is split across
-construction-specific mechanisms [@finlayson2021causal], against the single-program clause
-of K6. [Marr:A/I] The verdict: continuous hardware
+come with an explicit discrete model which, unlike the modular-addition circuit's, was
+specified before the search, as the paper reports it: a three-stage hypothesis drawn from
+the Abstractor, induction heads and binding IDs, with mediation designed to isolate the
+hypothesised heads [@yang2025emergent; @altabaa2024abstractors]. It therefore meets the
+prior and symbolic clauses of K1, with two limits: "prior" means prior in design and
+report, since no preregistration is reported, and the model is stated in words and a
+schematic rather than as a causal model with value sets and an alignment map. The rivals
+clause of K1 is met only within the same family of mechanisms (symbolic induction heads
+were separated from standard induction heads) and stays open for non-symbolic shortcuts,
+which the study did not specify. The heads partly meet K4 (disjoint-token decoding in one
+model); K2 with random controls, K3 as IIA under DAS and K5 were not found reported; and K6
+is open: standard interventions cannot by themselves exclude memorised roles, although in
+a later preprint pretrained Gemma 2 and Llama 3.1 kept reading the pattern under
+fixed-role fine-tuning [@zhang2026emergent]. Binding IDs meet K1 and, through swap
+interventions, a form of K3, but fall short of K6 and K7. The LSTM agreement mechanism was
+identified post hoc by single-unit ablation [@lakretz2019emergence], so, like the
+modular-addition circuit, it meets K1 only after the fact; Lakretz et al. then used it to
+predict, and confirmed, failure on nested long-range agreement [@lakretz2021mechanisms],
+which is a prediction test, not prior specification. It meets a form of K3 (necessity
+shown by unit ablation) and plausibly K5, and fails K8. In transformer language models
+agreement is split across construction-specific mechanisms [@finlayson2021causal], against
+the single-program clause of K6, and K8 is not shown. [Marr:A/I] Zero-shot, the
+transformers tested fell below chance on the lengthened embedded dependency in one or both
+incongruent conditions while staying above chance on the main one; a larger model given a
+two-shot prompt had lower error than the humans in every tested condition, its error rising
+at a deeper nesting yet staying below the human rate in an easier condition
+[@lakretz2022transformers; @lampinen2024can]. [Marr:C] No mechanism behind either profile
+was examined. [Marr:A/I] The verdict: continuous hardware
 *can* compile a discrete symbolic circuit, as compiled models show; trained networks have
 been shown to satisfy subsets of the criteria; no mechanism in a pretrained language model
 has been shown to satisfy all ten.
@@ -825,11 +920,15 @@ filler-invariant representations [@yang2025emergent], content-independent indice
 dereferencing, systematic performance arrives when a shallow heuristic phase gives way to
 an addressable-memory mechanism [@wu2025transformers]. Where such mechanisms are missing or
 partial, networks fail where the symbolic camp predicts: below chance on nested agreement
-[@lakretz2021mechanisms; @lakretz2022transformers], without coherent world models in
+in LSTMs and, evaluated zero-shot and in some conditions, in transformers
+[@lakretz2021mechanisms; @lakretz2022transformers] (though a two-shot prompt lets a larger
+transformer beat the human error rates [@lampinen2024can]), without coherent world models in
 navigation, logic puzzles and championship-trained Othello (though the synthetic-data
 Othello model recovered the true one) [@vafa2024evaluating], and with heuristic arithmetic
-[@nikankin2025arithmetic]. [Marr:C/A] Linking inference: where the mechanism (A) is absent
-or partial, the behavioural failure (C) it predicts is observed.
+[@nikankin2025arithmetic]. [Marr:C/A] Linking inference: where the mechanism (A) is known
+to be absent or partial, as for the LSTM's single-slot store, the behavioural failure (C) it
+predicts is observed; the transformer nesting failure has no identified mechanism behind it
+and is behavioural evidence only.
 
 **The challenge reading.** Networks without built-in symbols learned equality, ABA-type
 sequential equality from positive examples only, and hierarchical equality zero-shot, which
@@ -924,7 +1023,9 @@ or noise around discrete values. [Marr:A/I]
 *Open problem.* None of the three readings has been tested on a mechanism that meets the
 criteria of Section 12.9. Until one is, the vindication reading rests on partial
 abstractions, the challenge reading partly on preprints, and the deflationary reading on
-documented failures that a better-trained network might not show.
+documented failures that a better-trained or differently evaluated network might not show,
+as a prompted larger transformer already does not on nested agreement
+[@lampinen2024can].
 
 ## Summary
 
@@ -942,10 +1043,16 @@ documented failures that a better-trained network might not show.
   pointer-like lookbacks, filler-invariant abstract variables), but these are approximate,
   mixed with other pathways and dependent on seed, model and training data.
 - [Marr:A/I] Causal interventions show that language models use hierarchical information
-  for agreement through sparse, gated, construction-specific mechanisms. [Marr:C] LSTM and
-  transformer language models fall below chance on nested long-range dependencies (for the
-  LSTM, as its mechanism predicts), where humans stayed narrowly above chance; no recursive
-  mechanism has been shown in any trained language model.
+  for agreement through sparse, gated, construction-specific mechanisms; the LSTM
+  mechanism was identified post hoc, by single-unit ablation, but correctly predicted its
+  own failure on nested agreement. [Marr:C] Evaluated zero-shot, LSTM and transformer
+  language models fall below chance on nested long-range dependencies (transformers in one
+  or both incongruent conditions of the embedded dependency, while above chance on the
+  main one), where trained humans stayed narrowly above chance; with a two-shot prompt a
+  larger transformer beat the human error rates, and a reanalysis finds first-encounter
+  human performance on the hardest structures not clearly above chance. [Marr:A/I] Only
+  the LSTM failure has an identified mechanism behind it, and in the sources reviewed no
+  recursive mechanism has been shown in any trained language model.
 - [Marr:A/I] The non-linear representation dilemma, interpretability illusions, parasite
   features, non-identifiability and role-memorising shortcuts make implementation claims
   informative only relative to a stated map class, with controls and generalisation tests.
@@ -973,16 +1080,23 @@ documented failures that a better-trained network might not show.
   sweep over map classes would decide it.
 - **Independent replication of symbol abstraction heads.** Do these heads appear in models
   trained by other groups and for other rule types (AAB, ABC), and do they pass DAS-style
-  IIA with random-network controls and on-manifold checks against parasite pathways?
+  IIA with random-network controls, on-manifold checks against parasite pathways, and
+  tests against non-symbolic rivals (memorised roles, positional heuristics) specified in
+  advance alongside the three-stage model?
 - **Roles versus relations.** When training data hold token roles fixed, which conditions
   make models read roles from relations rather than memorise them, and can an
   interventional test separate the two without a behavioural out-of-distribution test
   (the shortcut preprint's design supplies the setup)?
-- **Nested agreement and serial budget.** Can causal intervention find, in any trained
-  language model, a mechanism that keeps two nested long-range agreement dependencies
-  separate, with both predicted above chance and ablation of separate components (or
-  recursive interchange on a reused one) breaking each selectively? Does allowing
-  intermediate generated steps turn below-chance failure into capacity-shaped degradation?
+- **Nested agreement, serial budget and prompting.** Can causal intervention find, in any
+  trained language model, a mechanism that keeps two nested long-range agreement
+  dependencies separate, with both predicted above chance and ablation of separate
+  components (or recursive interchange on a reused one) breaking each selectively? Does
+  allowing intermediate generated steps turn below-chance failure into capacity-shaped
+  degradation? When a two-shot prompt lets a larger transformer beat the human error rates
+  [@lampinen2024can], does interchange intervention find separate or reused components
+  for the two dependencies, or a non-recursive mechanism? A human–model comparison matched
+  for instructions, training, language and response type would show whether a human
+  advantage survives.
 - **Value class or graded distance.** For binding IDs and abstract-variable subspaces, does
   moving the aligned representation along the subspace switch the retrieved filler
   categorically, or produce confusion graded by distance? Measuring the departure from an
@@ -1043,3 +1157,23 @@ documented failures that a better-trained network might not show.
 - Open questions: added a K7 question (categorical switch versus graded confusion); two questions tightened.
 - Coverage: brief checked clause by clause (causal abstraction, intervention methods, RASP, Tracr, Transformer Programs, the six named circuit families, the six named limits, criteria, both readings, agreement and number units with the nesting limit, notes 19 and 20); no gap found beyond the additions above.
 - Length: tightened several passages; prose remains near the upper end of the 6,000–9,000-word target.
+
+### Honesty and verification pass (2026-12-07)
+
+- 12.4 (R60, R57): Bruns restated with the common wording (hand-written flat RASP programs, 19 rules plus masking, run in the RASP interpreter; near-perfect on most COGS and ReCOGS_pos structural splits, with obj_pp_to_subj_pp 100 on COGS but 92.2 on ReCOGS_pos); "near-perfect on the structural splits" removed; retagged [Marr:C/A] with linking inferences for the program's scores and for benchmark failures.
+- 12.6 (R57): Sclar et al.'s belief-tracker gains retagged from [Marr:A] to [Marr:C/A] with the linking inference (procedure known by design, gains are behavioural).
+- 12.6 (R63): Yang et al.'s three-stage model now stated as a hypothesis specified before any result, drawn from the Abstractor [@altabaa2024abstractors] (new verified key), induction heads and binding IDs; head search designed from it, heads per stage found empirically; within-family rival tested (symbolic vs standard induction heads, r = 0.11); authors' open question on precise implementation versus approximation added.
+- 12.6 (R63): Table 12.2 symbol-abstraction row and the section's challenge paragraph record that the model was prior but informal (no value sets, alignment map or preregistration) and that no non-symbolic rival was specified or tested.
+- 12.7 (R59): LSTM mechanism stated as found by single-unit ablation search (confirmed from the lakretz2019emergence record), so identified post hoc; "Why a candidate" rewritten: its high-level model no longer said to come from grammar rather than the analysis; the nesting result is a confirmed prediction, not prior specification.
+- 12.7 (R64, check corrected): Lakretz et al. (2022) narrowed per the full text: below chance on the lengthened embedded dependency only in one incongruent condition (causal GPT-2) or both (masked RoBERTa); all models above chance on the main dependency; Italian transformers set aside; the study ran no ablation, probe or intervention and calls transformer mechanisms "poorly understood"; Finlayson et al. covered only short inner dependencies.
+- 12.7 (R64, check confirmed): mechanism statement kept as "no transformer mechanism that predicts the failure was reported in the sources reviewed"; the universal "no published causal-intervention study has found" restated as a search result over the sources reviewed.
+- 12.7 (R64, source added): new challenge paragraph on Lampinen (2024): zero-shot Chinchilla also below chance in two conditions, but a two-shot prompt beat human error rates in every condition; human reanalysis not clearly above chance on first encounter; author's own caveats; no Lakretz reply found; general reply from Dentella et al. (2025) on fair prompting comparisons; conclusion that the below-chance transformer result holds for zero-shot evaluation only.
+- 12.7 (R64): thesis, human-contrast paragraph and two-readings paragraph revised: the contrast is weaker for transformers than for the LSTM; the tilt toward a non-recursive solution now holds only for the LSTM, whose mechanism predicts it; added the chapter's inference that the prompted gains needed no added serial steps.
+- 12.9 (R63): symbol abstraction heads now meet K1's prior and symbolic clauses (prior in design and report; informal model), with the rivals clause met only within the mechanism family and open for non-symbolic shortcuts.
+- 12.9 (R59): LSTM agreement mechanism now meets K1 only after the fact, like the modular-addition circuit; the 2021 nesting result described as a prediction test.
+- 12.9 (R64): K8 now requires matched human–model comparison conditions and cites Lampinen; trained-human margin made explicit; transformer K8 status stated as not shown (below chance zero-shot, below human error with a two-shot prompt, no mechanism examined).
+- 12.10 (R64): vindication-reading failure list restricted to LSTMs and zero-shot transformers with the prompted counter-result; linking inference limited to cases with an identified mechanism; open-problem paragraph notes that a prompted larger transformer already avoids the nested-agreement failure.
+- Summary (R59, R64): agreement bullet rewritten (post hoc LSTM mechanism with confirmed prediction; condition-specific, zero-shot below-chance transformer result; Lampinen's prompted result and human reanalysis; recursive-mechanism gap stated for the sources reviewed).
+- Open questions (R63, R64): replication question adds non-symbolic rivals specified in advance; nested-agreement question adds the mechanism a two-shot prompt recruits and a matched human–model comparison.
+- Digest updated to match (thesis, claims 5, 10, 12 and 13, evidence table, challenges, debates, criteria verdicts, open questions; R57 retags for Bruns and Sclar et al.).
+- Adversarial check of this pass: transformer below-chance result scoped to some conditions wherever restated (12.7 thesis, 12.9 K8 status, 12.10 vindication list, digest thesis and verdict row); "a short prompt removes" narrowed to a larger model (12.7, digest); the serial-budget inference limited to the zero-shot Chinchilla model; Marr tags split where mechanism (A/I) and behaviour (C) were joined under one tag (12.7 thesis, 12.9, Summary); citation added for the "poorly understood" quotation; digest wording on the human reanalysis aligned with the chapter ("not clearly above chance").

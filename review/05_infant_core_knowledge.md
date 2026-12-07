@@ -342,8 +342,7 @@ discuss possible associative alternatives [@phillips2007evidence], great apes
 individuated by property and kind
 [@mendes2008ape], and young chicks individuated by colour, shape or size and, with the
 caveat that property differences cannot be fully excluded, by kind
-[@fontanari2011object; @fontanari2014use]. [Marr:A] Following gap note 16, which qualifies
-note 05, the strong claim that kind sortals depend on language is not supported, while the
+[@fontanari2011object; @fontanari2014use]. [Marr:A] Following gap note 16, the strong claim that kind sortals depend on language is not supported, while the
 weaker claim, that labels help human infants recruit kind information, survives. The
 thesis follows from task dependence: if property and kind contrasts are used at 9 to 10
 months in simpler tasks, after function demonstrations or with labels, success at 12
@@ -380,7 +379,7 @@ that is non-functional or very imprecise for small numbers [@coubart2014dissocia
 Nine-month-olds expect 5 + 5 to yield about
 10 and 10 − 5 to yield about 5, approximate arithmetic over ANS magnitudes
 [@mccrink2004large]. [Marr:A] The cross-modal match at birth is the strongest evidence that
-the register is abstract: a single visual magnitude cannot carry an auditory sequence.
+the register is abstract.
 
 *The OTS signature.* The set-size data are those of section 3.2. For small sets, several
 habituation studies found that infants tracked continuous extent (contour length, area)
@@ -651,9 +650,9 @@ to consistent and inconsistent test items [@geambasu2023robustness]. ManyBabies 
 registered-report conceptual replication in 30 laboratories (31 samples; 839 infants
 tested, 650 analysed; 5 to 12 months), found no rule-learning effect, strong statistical
 evidence for the null, no moderation by age, multilingualism or procedure, and no evidence
-of learning in 30 of 31 samples [@visser2026manybabies]. A different 2009 bilingual-infant
-paper by Kovács and Mehler, on cognitive gains rather than rule learning, also failed a
-close multi-centre replication [@spit2023robustness]. [Marr:C] No published reply by
+of learning in 30 of 31 samples [@visser2026manybabies]. A different 2009 Kovács–Mehler
+paper, on bilingual cognitive gains, also failed a close multi-centre replication
+[@spit2023robustness]. [Marr:C] No published reply by
 Marcus or co-authors to ManyBabies 3 was found.
 
 **Responses available to the camp.** Neural sensitivity to repetition structure
@@ -729,9 +728,8 @@ no 2-year-olds or great apes, prepared for two mutually exclusive outcomes on th
 trial by covering both exits of an inverted-Y tube; some apes and 2-year-olds later
 passed by trial and error [@redshaw2016childrens]. [Marr:A]
 
-**The methodological middle.** Five ancillary demands (physical reasoning, action
-planning, working memory, language and temporal context) can mask possibility reasoning in
-common tasks [@turankucuk2026ancillary]; 3-year-olds pass some modal tasks when they
+**The methodological middle.** Five ancillary demands, among them action planning and
+working memory, can mask possibility reasoning in common tasks [@turankucuk2026ancillary]; 3-year-olds pass some modal tasks when they
 control the outcome [@baumann2026understanding] and a new disjunctive-syllogism task
 [@alderete2025three] (preprint). These narrow the gap from above but do not reach the first
 year. [Marr:C]
@@ -922,10 +920,10 @@ between them (Chapter 13).
   agents and social partners; their limits mark format where diagnostics have been
   applied (objects, number), and whether they are perceptual or conceptual is unresolved.
   [Marr:C]
-- Object files are discrete in both senses: about three pointers that fail catastrophically
-  and ratio-independently above that limit (D2) and persist when their features are lost
-  (D1), the clearest infant case of a variable with separately bound values; the
-  feature-loss signature comes from one research group. [Marr:A]
+- Object files are discrete in both senses, about three pointers that fail
+  catastrophically and ratio-independently above that limit (D2) and persist when their
+  features are lost (D1, shown by one research group): the clearest infant case of a
+  variable with separately bound values. [Marr:A]
 - The 12-month shift to kind-based individuation changes which information infants
   recruit, not their representational type; language is one route to kinds, not a
   precondition, and whether infant kinds are sortals is open. [Marr:A]
@@ -955,9 +953,8 @@ between them (Chapter 13).
 
 ## Open questions
 
-- Does a preregistered multi-laboratory replication show 6-month-olds surprised at an
-  object's vanishing but not at its change of shape, and do features from different
-  dimensions fail independently in infants?
+- Does a multi-laboratory replication show 6-month-olds surprised at an object's vanishing
+  but not its change of shape, and do features of different dimensions fail independently?
 - Does a content-independent EEG load signal appear in infants and saturate at three?
 - Do infants or monkeys keep an individual's identity across a change of kind, under the
   controls used in infant individuation work?

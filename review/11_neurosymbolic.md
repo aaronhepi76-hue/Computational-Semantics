@@ -673,14 +673,19 @@ guarantee unless a checker runs again, as in LRM-Modulo [@valmeekam2025systemati
 Whether RLVR adds procedures or reweights the base model's is contested: base models win
 at large k in pass@k comparisons [@yue2025does], random rewards help one model family
 through a clipping bias [@shao2025spurious], a single training example gives large gains,
-mostly format correction [@wang2025reinforcement], and in small models pretrained from
+mostly format correction [@wang2025reinforcement], in small models pretrained from
 scratch on controlled data mixtures RL converges on one pretraining distribution's format
-[@zhao2025echo]; against this, prolonged RL solves some tasks the base never solved at any
-k, although on others, notably in mathematics, the boundary stayed level or narrowed
-[@liu2025prorl], and a chain-of-thought-aware metric shows RLVR extending the boundary
-[@wen2026reinforcement]. Chapter 09 reviews this evidence; most of it is
-behavioural, and no study compares the internal procedures of a base model and its RLVR
-descendant (Chapter 12). [Marr:C]
+[@zhao2025echo], and RL improved a base model only if it already showed behaviours such as
+verification and backtracking, which priming, even with wrong answers, could supply
+[@gandhi2025cognitive]; against this, prolonged RL solves some tasks the base never solved
+at any k, although on others, notably in mathematics, the boundary stayed level or
+narrowed [@liu2025prorl], and a chain-of-thought-aware metric shows RLVR extending the
+boundary [@wen2026reinforcement]. Chapter 09 reviews this evidence. Most of it is
+behavioural [Marr:C], and it bears on procedures only through an inference: if the base
+model solves a problem at some k, a procedure that solves it was already available to
+sampling, so pass@k bounds what RL changes without identifying it. [Marr:C/A] No study
+compares the internal procedures of a base model and its RLVR descendant; Chapter 12 sets
+out the methods such a comparison would need.
 
 *The olympiad results.* Table 3 separates what the symbolic component guarantees from
 what the network contributes.
@@ -700,10 +705,12 @@ what the network contributes.
 | Huang–Yang pipeline [@huang2025winning] | proofs; learned self-critique and revision | none | the authors' own assessment | 5/6 IMO 2025 with each of three models | preprint |
 | DeepSeekMath-V2 [@shao2025deepseekmathv2] | proofs; learned proof verifier as reward | none | the authors' mathematical experts | gold-level IMO 2025; 118/120 Putnam 2024, with scaled test-time compute | preprint |
 
-[Marr:A]
+[Marr:C/A] (link: the "network contributes" and "symbolic guarantee" columns locate
+components, an algorithmic matter; the result and correctness columns are computational)
 
-Seed-Prover's fifth IMO 2025 proof came after the deadline, three of its proofs needed a "heavy" setting that runs for days, and it proved
-121 of 155 formalised past IMO problems [@chen2025seedprover]. The Gemini model worked
+Seed-Prover's fifth IMO 2025 proof came after the deadline, three of its proofs needed a
+"heavy" setting that runs for days, and it proved 121 of 155 formalised past IMO problems
+[@chen2025seedprover]. The Gemini model worked
 within the 4.5-hour limit, and its blog notes that the coordinators' certification of the
 proofs "does not extend to validating our system, processes, or underlying model"
 [@luong2025advanced]; the OpenAI model worked in two 4.5-hour
@@ -759,7 +766,7 @@ level pass the Lean kernel once formalised?
 
 **Thesis.** In every architecture reviewed, truth-preserving inference with a guarantee is
 performed by a discrete symbolic component; the network contributes proposals and
-translations; and nothing guarantees that the formal statement matches the
+translations; and nothing guarantees that the formal statement or model matches the
 natural-language problem. [Marr:C/A]
 
 **Table 4. Location of the guarantee, system by system.**

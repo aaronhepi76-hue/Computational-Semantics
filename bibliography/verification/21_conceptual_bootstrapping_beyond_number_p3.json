@@ -257,13 +257,13 @@
   "issue": "",
   "pages": "3-44",
   "publisher": "University of Minnesota Press",
-  "doi": "10.5749/9780816683963-003",
-  "url": "https://doi.org/10.5749/9780816683963-003",
+  "doi": "",
+  "url": "",
   "peer_reviewed": true,
   "status": "verified",
   "claim_fidelity": "partially",
   "evidence_url": "https://www.jimdavies.org/summaries/nersessian1992.html",
-  "note": "Crossref record is the 2010 online edition (pp. 3-44) of the 1992 volume. Secondary chapter summary confirms conceptual change as problem solving via analogy, imagistic reasoning, thought experiment and limiting-case analysis, with Faraday and Maxwell cases. 'First set out' overstated: Nersessian's 'A cognitive-historical approach to meaning in scientific theories' appeared in 1987 (10.1007/978-94-009-3519-8_9). Finding 31 rewritten."
+  "note": "Crossref record is the 2010 online edition (pp. 3-44) of the 1992 volume. Secondary chapter summary confirms conceptual change as problem solving via analogy, imagistic reasoning, thought experiment and limiting-case analysis, with Faraday and Maxwell cases. 'First set out' overstated: Nersessian's 'A cognitive-historical approach to meaning in scientific theories' appeared in 1987 (10.1007/978-94-009-3519-8_9). Finding 31 rewritten. [Bibliography build 2026-12-05: DOI 10.5749/9780816683963-003 dropped from the bib entry because it identifies the University of Minnesota Press 2010 online edition (Crossref issued 2010), not the 1992 printed volume cited.]"
  },
  {
   "key": "nersessian2008creating",

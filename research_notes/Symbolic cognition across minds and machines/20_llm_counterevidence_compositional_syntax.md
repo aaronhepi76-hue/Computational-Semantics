@@ -855,7 +855,7 @@ challenge.
 
 71. **The position (ICML 2026 position paper).** Kambhampati et al. argue that
     intermediate tokens should not be anthropomorphised as "reasoning" or "thinking"
-    traces, and that doing so misleads evaluation and design [@kambhampati2025stop]. A
+    traces, and that doing so misleads evaluation and design [@kambhampati2025stopa]. A
     peer-reviewed companion argues that reasoning-model gains come from generate-and-test
     against verifiers during training and inference, not from human-like reasoning
     [@kambhampati2025reasoning]. [Marr:A] [Evidence:theoretical]
@@ -996,7 +996,7 @@ Each challenge is stated with the finding numbers above; the reply follows.
    claims are non-peer-reviewed. *Residual:* these results are the most direct challenge
    to the claim that LLM self-verification is unreliable, and no published reply
    addressing them specifically was found.
-7. **"Traces show the reasoning."** *Replies:* [@kambhampati2025stop;
+7. **"Traces show the reasoning."** *Replies:* [@kambhampati2025stopa;
    @valmeekam2025beyond; @bhambri2025interpretable; @turpin2023language;
    @chen2025reasoning].
 
@@ -1026,7 +1026,7 @@ Each challenge is stated with the finding numbers above; the reply follows.
   natural-language IMO results sharpen this disagreement. Cross-reference 11, 21 (formal
   notation as an external symbol system).
 - **Status of intermediate tokens.** Kambhampati's group denies them the status of
-  reasoning traces [@kambhampati2025stop]. Expressivity theory gives them a functional
+  reasoning traces [@kambhampati2025stopa]. Expressivity theory gives them a functional
   role as serial memory [@merrill2024expressive]. Whether that role makes a reasoning
   model a symbol-manipulating sequential machine bears on the language-of-thought versus
   natural-language question in note 15.
@@ -1138,7 +1138,7 @@ Each challenge is stated with the finding numbers above; the reply follows.
 - [@shao2025deepseekmathv2] Shao, Z., Luo, Y., Lu, C., Ren, Z. Z., Hu, J., Ye, T., Gou, Z., Ma, S., & Zhang, X. (2025). DeepSeekMath-V2: Towards self-verifiable mathematical reasoning. arXiv:2511.22570. preprint. verified (arXiv API: nine authors, title and year match; no peer-reviewed version found)
 - [@dekoninck2025open] Dekoninck, J., Petrov, I., Minchev, K., Marinov, M., Drencheva, M., Konova, L., Shumanov, M., Tsvetkov, K., Drenchev, N., Todorov, L., Nikolova, K., Georgiev, N., Kalinkova, V., Ismoldayev, M., Balunović, M., & Vechev, M. (2026). The Open Proof Corpus: A large-scale study of LLM-generated mathematical proofs. International Conference on Learning Representations (ICLR 2026), 22214–22244. arXiv:2506.21621 (2025). corrected (published at ICLR 2026 per the ICLR proceedings and OpenReview, with Balunović and Vechev moved to the end of the author list; was cited as a preprint with arXiv author order; key keeps the preprint year)
 - [@petrov2025proof] Petrov, I., Dekoninck, J., Baltadzhiev, L., Drencheva, M., Minchev, K., Balunović, M., Jovanović, N., & Vechev, M. (2025). Proof or bluff? Evaluating LLMs on 2025 USA Math Olympiad. arXiv:2503.21934. preprint (also an AI4Math@ICML 2025 workshop poster). verified (arXiv API; also verified in note 09)
-- [@kambhampati2025stop] Kambhampati, S., Valmeekam, K., Bhambri, S., Palod, V., Saldyt, L. P., Stechly, K., Samineni, S. R., Kalwar, D., & Biswas, U. (2026). Position: Stop anthropomorphizing intermediate tokens as reasoning/thinking traces! Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, 170819–170835. arXiv:2504.09762 (v2, 2025, ten authors with Gundawar, under the title without "Position:"; v1 of this identifier is the Annals paper). corrected (published version per PMLR has nine authors in a new order and the "Position:" title; was cited as the ten-author 2025 preprint; key keeps the preprint year)
+- [@kambhampati2025stopa] Kambhampati, S., Valmeekam, K., Bhambri, S., Palod, V., Saldyt, L. P., Stechly, K., Samineni, S. R., Kalwar, D., & Biswas, U. (2026). Position: Stop anthropomorphizing intermediate tokens as reasoning/thinking traces! Proceedings of the 43rd International Conference on Machine Learning (ICML 2026), PMLR 306, 170819–170835. arXiv:2504.09762 (v2, 2025, ten authors with Gundawar, under the title without "Position:"; v1 of this identifier is the Annals paper). corrected (published version per PMLR has nine authors in a new order and the "Position:" title; was cited as the ten-author 2025 preprint; key keeps the preprint year)
 - [@kambhampati2025reasoning] Kambhampati, S., Stechly, K., & Valmeekam, K. (2025). (How) do reasoning models reason? Annals of the New York Academy of Sciences, 1547(1), 33–40. doi:10.1111/nyas.15339. verified (Crossref; preprint text arXiv:2504.09762v1 checked; also verified in notes 09, 11)
 - [@valmeekam2025beyond] Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S. (2026). Beyond semantics: The unreasonable effectiveness of reasonless intermediate tokens. Transactions on Machine Learning Research. https://openreview.net/forum?id=gDE7YcRC3F. arXiv:2505.13775. verified (OpenReview: accepted by TMLR, bibtex year 2026; key keeps the preprint year; also verified as corrected in notes 09, 11)
 - [@stechly2024chain] Stechly, K., Valmeekam, K., & Kambhampati, S. (2024). Chain of thoughtlessness? An analysis of CoT in planning. Advances in Neural Information Processing Systems 37, 29106–29141. doi:10.52202/079017-0917. verified (Crossref; also verified in notes 09, 11)

@@ -168,13 +168,13 @@
   "issue": "",
   "pages": "267-297",
   "publisher": "Lawrence Erlbaum Associates (Hillsdale, NJ); reissued Psychology Press 2014",
-  "doi": "10.4324/9781315802725-13",
-  "url": "https://doi.org/10.4324/9781315802725-13",
+  "doi": "",
+  "url": "",
   "peer_reviewed": false,
   "status": "verified",
   "claim_fidelity": "partially",
   "evidence_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9141013/fullTextXML",
-  "note": "Crossref record is the 2014 Psychology Press reissue (pp. 267-297); the original 1983 Erlbaum edition, chapter 12, pp. 267-297, editors Gentner and Stevens, is confirmed by the reference list of Fuchs et al. 2022 (Entropy 24, 646), which also reports that the chapter studies the Accademia del Cimento's Saggi, concentrating on artificial-freezing experiments, and quotes p. 289: the Experimenters' concept of heat had three aspects, substance, quality and force. Chapter not read. The notes' further claim that the analysis is used as a model for novices' heat/temperature confusions was not confirmed and was removed from KQ1 claim 8 and qualified in the synthesis table. DOI given is that of the reissue."
+  "note": "Crossref record is the 2014 Psychology Press reissue (pp. 267-297); the original 1983 Erlbaum edition, chapter 12, pp. 267-297, editors Gentner and Stevens, is confirmed by the reference list of Fuchs et al. 2022 (Entropy 24, 646), which also reports that the chapter studies the Accademia del Cimento's Saggi, concentrating on artificial-freezing experiments, and quotes p. 289: the Experimenters' concept of heat had three aspects, substance, quality and force. Chapter not read. The notes' further claim that the analysis is used as a model for novices' heat/temperature confusions was not confirmed and was removed from KQ1 claim 8 and qualified in the synthesis table. DOI given is that of the reissue. [Bibliography build 2026-12-05: DOI 10.4324/9781315802725-13 dropped from the bib entry because it identifies the 2014 Psychology Press reissue (Crossref issued 2014), not the 1983 Erlbaum edition cited.]"
  },
  {
   "key": "wiser2016conceptual",

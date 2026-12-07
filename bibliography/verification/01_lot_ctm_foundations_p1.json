@@ -439,13 +439,13 @@
   "issue": "",
   "pages": "",
   "publisher": "W. H. Freeman (San Francisco); MIT Press reissue 2010",
-  "doi": "10.7551/mitpress/9780262514620.001.0001",
-  "url": "https://doi.org/10.7551/mitpress/9780262514620.001.0001",
+  "doi": "",
+  "url": "https://lccn.loc.gov/81015076",
   "peer_reviewed": false,
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://lx2.loc.gov/sru/lcdb?version=1.1&operation=searchRetrieve&query=bath.isbn=0716712849&recordSchema=mods&maximumRecords=1",
-  "note": "Library of Congress: San Francisco: W.H. Freeman, c1982, LCCN 81015076, ISBN 0716712849. The DOI is the 2010 MIT Press reissue (Crossref), as the Sources line states. Three levels (computational theory: what, why, logic of strategy; representation and algorithm; hardware implementation) match chapter 1."
+  "note": "Library of Congress: San Francisco: W.H. Freeman, c1982, LCCN 81015076, ISBN 0716712849. The DOI is the 2010 MIT Press reissue (Crossref), as the Sources line states. Three levels (computational theory: what, why, logic of strategy; representation and algorithm; hardware implementation) match chapter 1. [Bibliography build 2026-12-05: DOI 10.7551/mitpress/9780262514620.001.0001 dropped from the bib entry because it identifies the 2010 MIT Press reissue (Crossref issued 2010), not the 1982 W. H. Freeman edition cited; URL set to the Library of Congress record.]"
  },
  {
   "key": "poggio2012levels",

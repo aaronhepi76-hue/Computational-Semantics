@@ -214,7 +214,7 @@
   "note": "arXiv API v6: eight authors, title and year match; also an AI4Math@ICML 2025 workshop poster and an ETH Research Collection record; no archival peer-reviewed version found. Abstract: expert human grading of full solutions to six USAMO 2025 problems; no model exceeded 30%, most below 5%. Also verified in note 09."
  },
  {
-  "key": "kambhampati2025stop",
+  "key": "kambhampati2025stopa",
   "entry_type": "inproceedings",
   "authors": [
    "Kambhampati, Subbarao",

@@ -646,7 +646,7 @@ together. Intermediate cases are listed in the table below.
 | Foregone outcome | Value of unchosen option | hayden2009fictive; abe2011distributed; boorman2011counterfactual | none (value displayed or learned) | A (outcome variable); I (dACC, DLPFC, OFC, lFPC) |
 | Regret | Foregone outcome attributed to own alternative choice | steiner2014behavioral; sweis2018mice; camille2004involvement; coricelli2005regret | (i) partly: the lost option must be recalled | A (comparison plus agency); I (OFC, ventral striatum) |
 | Non-occurrence mapping | Action predicts absence of a specific outcome | laurent2015factual; laurent2016extinction | none (learned contingency) | A; I (infralimbic cortex) |
-| Alternative future possibilities | Two mutually exclusive future outcomes | redshaw2016children; suddendorf2017preparatory; engelmann2023chimpanzees | future, not counterfactual; contested | A |
+| Alternative future possibilities | Two mutually exclusive future outcomes | redshaw2016children; suddendorf2017preparatory; engelmann2023chimpanzeesa | future, not counterfactual; contested | A |
 | Intervention versus observation | Produced events cut from usual causes | blaisdell2006causal; leising2008special; waldmann2005seeing; sloman2005do | (iv) in humans; contested in rats | A |
 | Structured counterfactual inference | Supposed world propagated from contrary antecedent | nyhout2019mature; rafetseder2013counterfactual; gerstenberg2017eyetracking; nieuwland2012if | (i)-(v) in humans | C/A; I (right IFG, cuneus, caudate, PFC) |
 
@@ -734,7 +734,7 @@ together. Intermediate cases are listed in the table below.
     socially determined version, 4-year-olds covered both possibilities while
     chimpanzees and younger children typically covered one
     [@suddendorf2017preparatory]. In a preregistered study chimpanzees protected both
-    food pieces more when a competitor could target either [@engelmann2023chimpanzees];
+    food pieces more when a competitor could target either [@engelmann2023chimpanzeesa];
     a comment argues that leaner explanations remain available
     [@redshaw2024can]. [Marr:A] [Evidence:comparative] [Evidence:developmental]
 
@@ -859,7 +859,7 @@ format from depth in any system.
 | laurent2015factual | Conditioned inhibitor and choice | Rats | Cue predicting outcome absence | Elevates action predicting that absence | Learned non-occurrence mapping | A | single study (extended by laurent2016extinction) |
 | camille2004involvement | Gambles with unchosen outcome shown | OFC patients; controls | Complete vs partial feedback | No regret, no anticipation | OFC necessary for regret | I | single study |
 | nieuwland2012if | ERP truth-value in counterfactual sentences | Adults | Counterfactual vs real-world truth | Equal, immediate N400 effects | Supposed world available for evaluation at once | A/I | single study |
-| redshaw2016children | Inverted-Y tube | Children 2-4; great apes (chimpanzees, orangutans; n = 8) | Two possible exits | First-trial covering of both rises linearly with age (most 4-year-olds); no ape on first trial; later passes consistent with trial and error [corrected by verifier] | Representing mutually exclusive possibilities | A | contested (engelmann2023chimpanzees; redshaw2024can) |
+| redshaw2016children | Inverted-Y tube | Children 2-4; great apes (chimpanzees, orangutans; n = 8) | Two possible exits | First-trial covering of both rises linearly with age (most 4-year-olds); no ape on first trial; later passes consistent with trial and error [corrected by verifier] | Representing mutually exclusive possibilities | A | contested (engelmann2023chimpanzeesa; redshaw2024can) |
 
 ## Challenges and responses
 
@@ -917,7 +917,7 @@ format from depth in any system.
    contested Povinelli's inferences [@machado2003you]. *Response:* transfer remains
    rare [@seed2009chimpanzees; @martinordas2008tubes], and first-order perceptual
    relational reasoning suffices for the successes [@povinelli2020more].
-9. **Apes represent alternative possibilities** [@engelmann2023chimpanzees], against
+9. **Apes represent alternative possibilities** [@engelmann2023chimpanzeesa], against
    earlier negative findings [@redshaw2016children; @suddendorf2017preparatory].
    *Response:* leaner explanations remain [@redshaw2024can]; in any case the result
    concerns future possibilities, not counterfactual inference.
@@ -1017,7 +1017,7 @@ format from depth in any system.
 - [@dehaan2026evaluating] de Haan, I. B., van der Putten, P., & van Duijn, M. (2026). Evaluating theory of mind in reasoning models: Robustness over reasoning. In *Discovery Science (DS 2026)*, Lecture Notes in Computer Science (pp. 364–379). Springer Nature Switzerland. https://doi.org/10.1007/978-3-032-41086-3_24 (preprint arXiv:2608.04646) — corrected (was listed as an arXiv preprint; published in the Discovery Science 2026 proceedings, LNCS, online October 2026)
 - [@dettki2025large] Dettki, H., Lake, B. M., Wu, C. M., & Rehder, B. (2025). Do large language models reason causally like us? Even better? *Proceedings of the Annual Meeting of the Cognitive Science Society*, 47. arXiv:2502.10215. https://arxiv.org/abs/2502.10215 — verified
 - [@dwyer2009causal] Dwyer, D. M., Starns, J. J., & Honey, R. C. (2009). "Causal reasoning" in rats: A reappraisal. *Journal of Experimental Psychology: Animal Behavior Processes*, 35(4), 578–586. https://doi.org/10.1037/a0015007 — verified
-- [@engelmann2023chimpanzees] Engelmann, J. M., Völter, C. J., Goddu, M. K., Call, J., Rakoczy, H., & Herrmann, E. (2023). Chimpanzees prepare for alternative possible outcomes. *Biology Letters*, 19(6), 20230179. https://doi.org/10.1098/rsbl.2023.0179 — verified
+- [@engelmann2023chimpanzeesa] Engelmann, J. M., Völter, C. J., Goddu, M. K., Call, J., Rakoczy, H., & Herrmann, E. (2023). Chimpanzees prepare for alternative possible outcomes. *Biology Letters*, 19(6), 20230179. https://doi.org/10.1098/rsbl.2023.0179 — verified
 - [@frohberg2022crass] Frohberg, J., & Binder, F. (2022). CRASS: A novel data set and benchmark to test counterfactual reasoning of large language models. *Proceedings of LREC 2022*, 2126–2140. https://aclanthology.org/2022.lrec-1.229 — verified
 - [@gandhi2023understanding] Gandhi, K., Fränken, J.-P., Gerstenberg, T., & Goodman, N. D. (2023). Understanding social reasoning in language models with language models. *Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks)*, 13518–13529. https://doi.org/10.52202/075280-0595 — verified
 - [@gao2023chatgpt] Gao, J., Ding, X., Qin, B., & Liu, T. (2023). Is ChatGPT a good causal reasoner? A comprehensive evaluation. *Findings of EMNLP 2023*, 11111–11126. https://doi.org/10.18653/v1/2023.findings-emnlp.743 — verified

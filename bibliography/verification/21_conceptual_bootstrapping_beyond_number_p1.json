@@ -191,13 +191,13 @@
   "issue": "",
   "pages": "257-291",
   "publisher": "Lawrence Erlbaum Associates (Hillsdale, NJ); reissued Psychology Press 2014, pp. 269-304",
-  "doi": "10.4324/9781315807805-18",
-  "url": "https://doi.org/10.4324/9781315807805-18",
+  "doi": "",
+  "url": "",
   "peer_reviewed": false,
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.4324/9781315807805-18",
-  "note": "Crossref record of the 2014 Psychology Press reissue (pp. 269-304; no author metadata); 1991 Erlbaum volume confirmed by Crossref-indexed review (ISBN 0-8058-0438-2); chapter authorship and original pp. 257-291 from bibliographies and PhilPapers. Opening text (OpenAlex) frames enrichment versus radical change; claim now limited to the enrichment/conceptual-change distinction."
+  "note": "Crossref record of the 2014 Psychology Press reissue (pp. 269-304; no author metadata); 1991 Erlbaum volume confirmed by Crossref-indexed review (ISBN 0-8058-0438-2); chapter authorship and original pp. 257-291 from bibliographies and PhilPapers. Opening text (OpenAlex) frames enrichment versus radical change; claim now limited to the enrichment/conceptual-change distinction. [Bibliography build 2026-12-05: DOI 10.4324/9781315807805-18 dropped from the bib entry because it identifies the 2014 Psychology Press reissue (Crossref issued 2014), not the 1991 Erlbaum edition cited.]"
  },
  {
   "key": "carey1994domain",

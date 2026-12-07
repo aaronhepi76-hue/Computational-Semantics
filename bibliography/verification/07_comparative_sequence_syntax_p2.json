@@ -341,7 +341,8 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://www.federalregister.gov/documents/2012/09/06/2012-21992/findings-of-research-misconduct",
-  "note": "Crossref (title now prefixed 'RETRACTED:'; updated-by retraction 10.1016/j.cognition.2010.08.013, Cognition 117(1):106, October 2010), PubMed (PMID 12208654, 'Retracted Publication') and OpenAlex (is_retracted true) match. ORI findings (Federal Register, 6 Sept 2012): 'Respondent published fabricated data in Figure 2' of this paper. Supports the KQ1 Gaps note that it was retracted for data fabrication; cited only to flag the retraction."
+  "note": "Crossref (title now prefixed 'RETRACTED:'; updated-by retraction 10.1016/j.cognition.2010.08.013, Cognition 117(1):106, October 2010), PubMed (PMID 12208654, 'Retracted Publication') and OpenAlex (is_retracted true) match. ORI findings (Federal Register, 6 Sept 2012): 'Respondent published fabricated data in Figure 2' of this paper. Supports the KQ1 Gaps note that it was retracted for data fabrication; cited only to flag the retraction. [Bibliography audit 2026-12-05: added the retraction field (Crossref retraction notice 10.1016/j.cognition.2010.08.013, Cognition 117(1):106, October 2010; OpenAlex is_retracted true), so the bib entry's note flags the retraction wherever the entry is printed. Bibliographic fields unchanged.]",
+  "retraction": "Retracted; retraction notice: Cognition 117(1), 106 (2010), doi:10.1016/j.cognition.2010.08.013"
  },
  {
   "key": "hochmann2008humans",

@@ -51,7 +51,7 @@
   ],
   "year": 1986,
   "title": "On learning the past tenses of English verbs",
-  "venue": "Parallel Distributed Processing: Explorations in the Microstructure of Cognition, Vol. 2: Psychological and Biological Models (eds. McClelland, Rumelhart & the PDP Research Group)",
+  "venue": "Parallel Distributed Processing: Explorations in the Microstructure of Cognition, Vol. 2: Psychological and Biological Models (J. L. McClelland, D. E. Rumelhart, & the PDP Research Group, Eds.)",
   "volume": "2",
   "issue": "",
   "pages": "216-271",
@@ -62,7 +62,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.7551/mitpress/5236.003.0008",
-  "note": "Crossref chapter record (MIT Press, 1986) has title and container but no authors or pages; OpenAlex W2571532437 gives Rumelhart, McClelland. First page 216 confirmed from Crossref-deposited references in Albright & Hayes 2003, Pinker & Ullman 2002 and McClelland & Patterson 2002; end page 271 is the standard citation (not independently confirmed). Model description (two-layer pattern associator over Wickelfeature units, no explicit rules) confirmed via Pinker & Prince (1988) abstract and text; chapter itself not read."
+  "note": "Crossref chapter record (MIT Press, 1986) has title and container but no authors or pages; OpenAlex W2571532437 gives Rumelhart, McClelland. First page 216 confirmed from Crossref-deposited references in Albright & Hayes 2003, Pinker & Ullman 2002 and McClelland & Patterson 2002; end page 271 is the standard citation (not independently confirmed). Model description (two-layer pattern associator over Wickelfeature units, no explicit rules) confirmed via Pinker & Prince (1988) abstract and text; chapter itself not read. [Bibliography audit 2026-12-05: editors in the venue given with initials, 'J. L. McClelland, D. E. Rumelhart, & the PDP Research Group, Eds.' (as in the 09_reasoning_boundary_ood_p4 record of the same chapter), so the bib editor field is no longer surnames only.]"
  },
  {
   "key": "pinker1994language",

@@ -69,7 +69,7 @@ def main() -> int:
                 continue
             m = data["message"]
             ctitle = (m.get("title") or [""])[0]
-            cyear = str((m.get("issued", {}).get("date-parts") or [[""]])[0][0])
+            cyear = str((m.get("issued", {}).get("date-parts") or [[""]])[0][0] or "")  # [[null]] = no date
             s = sim(title, ctitle)
             ok = s > 0.8 and (not year or not cyear or abs(int(year) - int(cyear)) <= 1)
             rows.append((key, "ok" if ok else "mismatch", f"title sim {s:.2f}; year {year} vs {cyear}", ctitle))

@@ -598,12 +598,12 @@
   "issue": "",
   "pages": "2126-2140",
   "publisher": "European Language Resources Association",
-  "doi": "",
+  "doi": "10.63317/34bje4jp4zxa",
   "url": "https://aclanthology.org/2022.lrec-1.229/",
   "peer_reviewed": true,
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://aclanthology.org/2022.lrec-1.229.bib",
-  "note": "ACL Anthology bib matches all fields (Marseille, June 2022, pp. 2126-2140). Abstract (arXiv:2112.11941): questionized counterfactual conditionals with a crowd-validated human baseline; six state-of-the-art models tested; the benchmark poses a valid challenge. Finding 27 matches."
+  "note": "ACL Anthology bib matches all fields (Marseille, June 2022, pp. 2126-2140). Abstract (arXiv:2112.11941): questionized counterfactual conditionals with a crowd-validated human baseline; six state-of-the-art models tested; the benchmark poses a valid challenge. Finding 27 matches. [Bibliography build 2026-12-05: DOI 10.63317/34bje4jp4zxa added; Crossref proceedings-article record (ELRA, LREC 2022, pp. 2126-2140, authors Frohberg and Binder) matches title, authors, pages and year.]"
  }
 ]

@@ -599,7 +599,7 @@ whereas the neural signatures index real-time parsing operations.
       Structures to Encoding rather than implementing Encoding. [corrected by verifier]
 
     [Marr:A/I] [Evidence:theoretical]
-    [@kazanina2023neural; @martin2017mechanism; @murphy2024rose]
+    [@kazanina2023neurala; @martin2017mechanism; @murphy2024rose]
 62. Content-sensitivity of oscillations: delta-band mutual information was highest for
     natural Dutch sentences, compared with jabberwocky, word lists and acoustic controls.
     The authors read this as linguistic structure and meaning organising oscillations
@@ -734,7 +734,7 @@ Merge itself, or memory and control for a parser, is not settled (see Internal d
   because phrase durations are irregular and linear chunking misses hierarchical
   structure (Kazanina & Tavano, 2023). [corrected by verifier]
   [@frank2018lexical; @kalenkovich2022frequency; @glushko2022overt;
-  @burroughs2021grammatical; @kazanina2023neural]
+  @burroughs2021grammatical; @kazanina2023neurala]
 - *Response.* Reversing words within phrases abolishes the response although lexical
   regularities are kept (Lo et al., 2022). Lexical-semantic relatedness predicted by
   word2vec does not produce sentence-like responses (Lu et al., 2023). Ding et al.
@@ -951,7 +951,7 @@ against Crossref and/or PubMed.
 - [@lu2023deltaband] Lu, Y., Jin, P., Ding, N., & Tian, X. (2023). Delta-band neural tracking primarily reflects rule-based chunking instead of semantic relatedness between words. *Cerebral Cortex* 33(8), 4448–4458 (online 2022). doi:10.1093/cercor/bhac354. verified (verifier: Crossref, OpenAlex abstract; online Sep 2022; finding 37 conclusion qualified)
 - [@jin2020lowfrequency] Jin, P., Lu, Y., & Ding, N. (2020). Low-frequency neural activity reflects rule-based chunking during speech listening. *eLife* 9, e55613. doi:10.7554/eLife.55613. verified (verifier: Crossref, OpenAlex abstract)
 - [@kaufeld2020linguistic] Kaufeld, G., Bosker, H. R., ten Oever, S., Alday, P. M., Meyer, A. S., & Martin, A. E. (2020). Linguistic structure and meaning organize neural oscillations into a content-specific hierarchy. *Journal of Neuroscience* 40(49), 9467–9475. doi:10.1523/JNEUROSCI.0302-20.2020. verified (verifier: Crossref, OpenAlex abstract; online Oct 2020)
-- [@kazanina2023neural] Kazanina, N., & Tavano, A. (2023). What neural oscillations can and cannot do for syntactic structure building. *Nature Reviews Neuroscience* 24(2), 113–128 (online 2022). doi:10.1038/s41583-022-00659-5. verified (verifier: Crossref, PubMed; online Dec 2022; position checked against the OSF preprint of the revised manuscript and the published correspondence; finding 61 and C3 corrected: the authors argue against oscillatory chunking as a structure-building mechanism)
+- [@kazanina2023neurala] Kazanina, N., & Tavano, A. (2023). What neural oscillations can and cannot do for syntactic structure building. *Nature Reviews Neuroscience* 24(2), 113–128 (online 2022). doi:10.1038/s41583-022-00659-5. verified (verifier: Crossref, PubMed; online Dec 2022; position checked against the OSF preprint of the revised manuscript and the published correspondence; finding 61 and C3 corrected: the authors argue against oscillatory chunking as a structure-building mechanism)
 - [@lo2023linguistic] Lo, C.-W., Henke, L., Martorell, J., & Meyer, L. (2023). When linguistic dogma rejects a neuroscientific hypothesis. *Nature Reviews Neuroscience* 24(11), 725. doi:10.1038/s41583-023-00738-1. verified (verifier: Crossref, PubMed; correspondence; content checked against the publisher preview and the authors’ reply; C3 response corrected: Lo et al. question the hierarchical premise rather than defend it)
 - [@ding2023lowfrequency] Ding, N. (2023). Low-frequency neural parsing of hierarchical linguistic structures. *Nature Reviews Neuroscience* 24(12), 792. doi:10.1038/s41583-023-00749-y. verified (verifier: Crossref, PubMed; correspondence; content checked against the publisher preview and Kazanina & Tavano’s published reply, doi:10.1038/s41583-023-00750-5; C3 response qualified)
 - [@kazanina2023replya] Kazanina, N., & Tavano, A. (2023). Reply to 'When linguistic dogma rejects a neuroscientific hypothesis'. *Nature Reviews Neuroscience* 24(11), 726–727. doi:10.1038/s41583-023-00739-0. verified (verifier: Crossref, PubMed; correspondence; content checked against the publisher preview; C3 response corrected: the reply defends hierarchical representation)

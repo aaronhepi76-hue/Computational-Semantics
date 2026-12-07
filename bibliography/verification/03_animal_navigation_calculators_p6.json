@@ -437,13 +437,13 @@
     "issue": "",
     "pages": "",
     "publisher": "Belknap Press of Harvard University Press",
-    "doi": "10.4159/harvard.9780674418776",
-    "url": "https://doi.org/10.4159/harvard.9780674418776",
+    "doi": "",
+    "url": "https://openlibrary.org/books/OL23797147M",
     "peer_reviewed": false,
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://openlibrary.org/books/OL23797147M",
-    "note": "Open Library catalogue (OL23797147M; also OL15582643M, Belknap Press/Oxford University Press, Cambridge, Mass./London) confirms 1967, Belknap Press of Harvard University Press, 566 pp., translated by Leigh E. Chadwick. The DOI is Harvard University Press's digital edition (Crossref issued 1993, with Seeley foreword), kept as in the Sources line. Finding 12 cites it for von Frisch's reading of the dance as a code for direction and distance; consistent with the book's description."
+    "note": "Open Library catalogue (OL23797147M; also OL15582643M, Belknap Press/Oxford University Press, Cambridge, Mass./London) confirms 1967, Belknap Press of Harvard University Press, 566 pp., translated by Leigh E. Chadwick. The DOI is Harvard University Press's digital edition (Crossref issued 1993, with Seeley foreword), kept as in the Sources line. Finding 12 cites it for von Frisch's reading of the dance as a code for direction and distance; consistent with the book's description. [Bibliography build 2026-12-05: DOI 10.4159/harvard.9780674418776 dropped from the bib entry because it identifies Harvard University Press's digital edition (Crossref issued 1993), not the 1967 edition cited; URL set to the Open Library record.]"
   },
   {
     "key": "ward2012conditioned",

@@ -155,7 +155,8 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12208654",
-  "note": "Crossref title 'RETRACTED: Rule learning by cotton-top tamarins'; updated-by retraction notice 10.1016/j.cognition.2010.08.013 (Cognition 117(1):106, 2010); PubMed flags retraction. Note correctly cites it only to flag the retraction."
+  "note": "Crossref title 'RETRACTED: Rule learning by cotton-top tamarins'; updated-by retraction notice 10.1016/j.cognition.2010.08.013 (Cognition 117(1):106, 2010); PubMed flags retraction. Note correctly cites it only to flag the retraction. [Bibliography audit 2026-12-05: added the retraction field (Crossref retraction notice 10.1016/j.cognition.2010.08.013, Cognition 117(1):106, October 2010; OpenAlex is_retracted true), so the bib entry's note flags the retraction wherever the entry is printed. Bibliographic fields unchanged.]",
+  "retraction": "Retracted; retraction notice: Cognition 117(1), 106 (2010), doi:10.1016/j.cognition.2010.08.013"
  },
  {
   "key": "hochmann2017children",

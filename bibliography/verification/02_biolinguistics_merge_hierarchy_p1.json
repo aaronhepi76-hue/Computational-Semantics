@@ -117,13 +117,13 @@
   "issue": "",
   "pages": "",
   "publisher": "MIT Press (Cambridge, MA)",
-  "doi": "10.7551/mitpress/9780262527347.001.0001",
-  "url": "https://doi.org/10.7551/mitpress/9780262527347.001.0001",
+  "doi": "",
+  "url": "https://openlibrary.org/works/OL71655W",
   "peer_reviewed": false,
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.7551/mitpress/9780262527347.001.0001",
-  "note": "DOI is the 20th-anniversary edition (released Dec 2014, 2015 imprint, new preface); 1995 first edition confirmed by Open Library (OL71655W). Bare phrase structure (ch. 4) replaces X-bar theory with Merge for phrase-structure building; Move was still a separate operation in 1995, which the claim's wording respects."
+  "note": "DOI is the 20th-anniversary edition (released Dec 2014, 2015 imprint, new preface); 1995 first edition confirmed by Open Library (OL71655W). Bare phrase structure (ch. 4) replaces X-bar theory with Merge for phrase-structure building; Move was still a separate operation in 1995, which the claim's wording respects. [Bibliography build 2026-12-05: DOI 10.7551/mitpress/9780262527347.001.0001 dropped from the bib entry because it identifies the 2015 twentieth-anniversary edition, not the 1995 first edition cited; URL set to the Open Library work record.]"
  },
  {
   "key": "chomsky2005three",

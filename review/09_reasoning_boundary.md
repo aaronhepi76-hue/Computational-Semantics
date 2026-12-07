@@ -1,0 +1,1105 @@
+---
+title: "The reasoning boundary: criteria, and the failures of subsymbolic systems"
+chapter: "09"
+status: draft
+date: 2026-12-07
+sources: ["09", "19", "20"]
+method: LLM-assisted synthesis, see workflows/chapters.js
+---
+
+# The reasoning boundary: criteria, and the failures of subsymbolic systems
+
+This chapter addresses research question RQ4: which architectural properties are
+necessary for genuine reasoning, and how do large language models (LLMs) and other
+subsymbolic networks fare against them? "Subsymbolic" names networks whose
+representations are distributed activation vectors rather than discrete symbol tokens,
+the usage Smolensky's proposal made current [@smolensky1988proper]. The chapter argues
+four theses.
+
+1. The symbolic criteria for reasoning (operations over variables, systematicity and
+   productivity, truth-preserving inference over structured models, generalisation
+   outside the training distribution) converge on one test: a rule-governed system
+   behaves the same on every value of a rule's variables and every structure the rule
+   generates, and degrades only with the algorithm's own complexity.
+2. Networks trained end to end fail that test in a recurrent pattern: at novel
+   role-filler combinations, novel structures, converse relations, longer or deeper
+   instances, and perturbed or obfuscated variants. Formal results explain part of it.
+3. Where the gap has closed, the successful system almost always contains explicit
+   compositional structure (a grammar, parser, decomposition, executor, sound checker or
+   address-like embedding). Structural generalisation remains hard without it.
+4. LLM successes on canonical theory-of-mind and causal-counterfactual items do not
+   survive structure-sensitivity and coherence diagnostics; imposed symbolic procedures
+   restore much of the gap.
+
+Each thesis is contested, and the chapter reports the strongest results against each.
+Neurosymbolic architectures and planning are treated in Chapter 11, syntax in language
+models in Chapter 10, circuit evidence in Chapter 12, neural binding in Chapter 08,
+animal causal cognition in Chapter 04, and human counterfactual and mentalising
+development in Chapter 07. Systems are described by architecture and training regime;
+statistical accounts of what they do appear only as targets of the refutations reported.
+
+**Marr-level convention.** Following the source notes, a behavioural result is tagged
+[Marr:C] when it reports which input-output mapping a system computes, and [Marr:A] when
+it is used as evidence about the representations or procedures that produce the mapping.
+The linking inference for the second use is stated once here and applies throughout: when
+a task fixes the function to be computed, and a system's behaviour varies with a factor
+that the function ignores (a token's frequency, a variable's name, an item's position in
+training), the system's procedure is not one that computes that function over variables.
+[Marr:C/A]
+
+## 1. The criteria: what the symbolic tradition says reasoning requires
+
+**Thesis.** The symbolic tradition does not define reasoning by success on a task but by
+the form of the competence that produces success. Its criteria are cumulative, and each
+predicts a specific test outside the training distribution.
+
+**Systematicity, productivity and inferential coherence.** Fodor and Pylyshyn argued that
+cognition is *systematic* (a mind that can entertain *aRb* can entertain *bRa*),
+*productive* (finite means yield unboundedly many thoughts), *compositional* and
+*inferentially coherent* (one inference applies to every instance of a logical form), and
+that only a combinatorial syntax and semantics with structure-sensitive operations
+explains these facts; networks without constituent structure could at best implement such
+an architecture [@fodor1988connectionism]. The systematicity facts are computational-level
+explananda; the explanation is a claim about representational format, so the argument
+crosses levels by inference to the best explanation. [Marr:C/A] Fodor and McLaughlin
+sharpened the demand: an architecture must make systematicity a lawful consequence of its
+structure, not a property it merely permits, and tensor-product representations, they
+argued, lack causally efficacious constituents and so fail the demand
+[@fodor1990connectionism; @smolensky1988proper]. [Marr:A/I] Hadley distinguished weak,
+quasi- and strong systematicity; strong systematicity requires correct processing of
+known words in syntactic positions in which they never occurred during training
+[@hadley1994systematicity]. Strong systematicity is the template for every later "held-out
+primitive" split. [Marr:C]
+
+**Operations over variables and the training space.** Marcus made the boundary precise.
+Humans freely extend universally quantified one-to-one mappings (identity, reduplication,
+"if *x* then *f(x)*") to arbitrary new items, whereas multilayer networks trained by
+back-propagation, with each input unit trained independently, cannot extend such mappings
+to feature values outside the *training space*, the set of values seen in training
+[@marcus1998rethinking]. *The Algebraic Mind* set out three requirements: representations
+of abstract relations between variables, recursively structured representations, and a
+distinction between individuals and kinds [@marcus2001algebraic]. [Marr:C/A] The
+training-space distinction is the in-distribution versus out-of-distribution (OOD)
+boundary used throughout; infant evidence is reviewed in Chapter 05.
+
+**Format properties.** The language-of-thought (LoT) revival rests the case on six
+clustering format properties: discrete constituents, role-filler independence,
+predicate-argument structure, logical operators, *inferential promiscuity* (a
+representation can enter any inference its logical form licenses, whatever task formed
+it) and abstract content, while granting that minds also contain iconic and associative
+formats [@quiltydunn2023best; @quiltydunn2023language]. [Marr:A] Inferential promiscuity
+is the property most directly probed by transfer and counterfactual-variant tests.
+
+**Structured world models.** Lake, Ullman, Tenenbaum and Gershman added that human-like
+learning needs causal models that support explanation, and compositionality with
+learning-to-learn for rapid generalisation to new tasks [@lake2017building]. [Marr:C/A]
+Chollet defined intelligence as skill-acquisition efficiency relative to priors and
+experience, measured with algorithmic information theory, and argued that skill on a
+fixed task can be bought with unlimited data or priors, so that only novel tasks measure
+it [@chollet2019measure]. [Marr:C] For reasoning, the structured-model criterion has a
+precise consequence: a system that reasons over a model should treat two histories that
+reach the same state alike, distinguish histories that reach different states, and
+compose valid steps without accumulating error. Marcus's later essays and trade book, used
+here only as statements of criteria, extend these demands to deep learning
+[@marcus2018deep; @marcus2020next; @marcus2019rebooting]. [Marr:C]
+
+**Table 1. Criteria and the tests they predict.**
+
+| Criterion | Source | Operational test | Signature of a rule-governed system |
+|---|---|---|---|
+| Strong systematicity | @hadley1994systematicity; @fodor1988connectionism | Known item in a role or position never seen in training | No cost relative to seen combinations |
+| Productivity | @fodor1988connectionism | Longer or deeper instances generated by the same rules | Accuracy limited by resources, not by training length |
+| Operations over variables | @marcus1998rethinking; @marcus2001algebraic | Values outside the training space | Same mapping for novel values |
+| Role-filler independence | @quiltydunn2023best | Converse relations; same words in swapped roles | Symmetric competence across directions and roles |
+| Inferential promiscuity and coherence | @quiltydunn2023best; @fodor1988connectionism | Same logical form under new content or task framing | Invariance to content and framing |
+| Structured world model | @lake2017building | Different paths to one state; small detours | Same treatment of equivalent states; robustness to detours |
+| Efficient acquisition | @chollet2019measure | Novel tasks from few examples | Human-like sample efficiency on new tasks |
+
+**Challenge and reply.** Johnson argued that the systematicity claim for language is either
+false or ill defined, because words belong to several linguistic kinds
+[@johnson2004systematicity]. The camp's later strategy rests the LoT on converging
+evidence for the six format properties rather than on systematicity alone
+[@quiltydunn2023best]. The benchmarks below make systematicity operational through
+held-out combinations but do not answer Johnson's argument about kinds. [Marr:C]
+
+**Open problem.** No source gives an agreed graded threshold for strong systematicity;
+benchmarks use binary splits, and inferential coherence has no dedicated benchmark.
+
+## 2. Diagnostics that separate an algorithm from surface regularities
+
+**Thesis.** A system implements an algorithm over variables if its behaviour is invariant
+to every change that leaves the algorithm's inputs and structure unchanged, changes with
+every change that alters them, and degrades only with the algorithm's own complexity.
+Gap note 19 extends the six test families of note 09 with sensitivity to relevant change,
+structure sensitivity, coherence across query types and capacity-shaped limits, so one
+battery serves compositional, causal and mental-state tasks. [Marr:A]
+
+**Table 2. Diagnostic battery.**
+
+| Diagnostic | Manipulation | Prediction for an algorithm | Representative paradigms |
+|---|---|---|---|
+| D1 Productivity | Train short, test long or deep | Resource-limited accuracy | SCAN length; PCFG productivity; Chomsky-hierarchy tasks; puzzle size [@lake2018generalization; @hupkes2020compositionality; @deletang2023neural; @dziri2023faith] |
+| D2 Novel role-filler combination | Item in an unseen role; converse query | No cost | SCAN add-jump; COGS; SLOG; reversal; Winoground [@kim2020cogs; @li2023slog; @berglund2024reversal; @thrush2022winoground] |
+| D3 Invariance to irrelevant change | Change numbers, names, option order; add irrelevant clauses | No change | GSM-Symbolic; GSM-IC; token bias [@mirzadeh2025gsmsymbolic; @shi2023large; @jiang2024peek] |
+| D4 Sensitivity to small relevant change | Alter a premise while keeping the surface | Answer follows the premise | Perturbed false-belief vignettes [@ullman2023large] |
+| D5 Counterfactual task variant | Change a parameter the same algorithm handles | Equal accuracy, or cost explained by real complexity | Base-9 arithmetic; permuted alphabets [@wu2024reasoning; @lewis2024using] |
+| D6 Obfuscated content | Replace content words, keep logic | No change | Fictional ontologies; Mystery Blocksworld; nonsense causal variables [@saparov2023language; @valmeekam2023planbench; @jin2024large] |
+| D7 Structure sensitivity | Same surface, different causal or syntactic structure | Answer changes with structure | Common cause versus chain [@binz2023using; @waldmann2005seeing] |
+| D8 Coherence of the implied model | Different paths to one state; several queries on one model | Same state treated alike; consistent answers | Myhill-Nerode metrics; multi-question ToM [@vafa2024evaluating; @kim2023fantom] |
+| D9 Step validity | Check intermediate steps, not only answers | Valid steps that compose | Proof parsing; trace validity [@saparov2023language; @valmeekam2025beyond] |
+| D10 Capacity-shaped limits | Vary depth, time and aids | Monotone decline, improved by aids | Recursive mentalising [@wilson2023recursive] |
+| D11 Human comparison | Same items, same format | Model profile matches a reasoner known to have the competence | Instruction learning; counterfactual analogies; ARC-AGI-2 [@lake2019human; @lewis2024using; @chollet2025arcagi] |
+
+Three qualifications govern the battery. First, the diagnostics are graded: a system can
+pass one family and fail another on the same task. Second, behavioural invariance is
+necessary but not sufficient evidence of a symbolic algorithm; whether internal variables
+mediate behaviour is the subject of Chapter 12. [Marr:A] Third, humans are not ideal
+logicians. LLMs, like humans, are more accurate on syllogisms, inference
+and Wason selection problems when content supports the logical answer, and on the Wason
+task humans performed much worse than large models [@lampinen2024language]. [Marr:C] The
+symbolic camp invokes the competence-performance distinction, so the relevant contrast is
+robustness to manipulations that leave the problem unchanged: humans stay accurate on counterfactual letter-string
+alphabets where GPT models decline sharply [@lewis2024using], and every ARC-AGI-2 task
+was solved by at least two non-expert humans [@chollet2025arcagi]. [Marr:C/A] Whether
+human and model content effects share a cause is untested.
+
+**Open problem.** No study applies the full battery to the same models with human controls
+on identical items, and the size of a drop that counts as failure is not standardised.
+
+## 3. The first test case: the past tense
+
+**Thesis.** The past-tense debate established the pattern that recurs with modern models:
+a network can fit the in-distribution data, and the dispute moves to the generalisation
+profile on novel and atypical items. The empirical question remains contested.
+[Marr:A]
+
+Rumelhart and McClelland's pattern associator learned English past tenses without an
+explicit rule [@rumelhart1986learning]. Pinker and Prince argued that it could not
+represent the stem as a variable, mishandled novel and unusual stems and homophones, and
+owed its U-shaped learning curve to a change in its training input [@pinker1988language].
+[Marr:A] Marcus and colleagues analysed 11,521 irregular past-tense utterances from 83
+children: overregularisation errors were rare (median 2.5% of irregular forms), roughly
+constant from age two into school age, preceded by a period of correct use, and
+uncorrelated with the proportion of regular verbs in parental speech, which they took to
+exclude a single network switching from rote to rule-like behaviour in response to input
+statistics [@marcus1992overregularization]. [Marr:A] The German *-s* plural behaves as the
+default (it applies to names, borrowings, novel and unusual words) although few nouns
+take it, so its default status cannot come from type frequency
+[@marcus1995german; @pinker1999words]. [Marr:A] Pinker and Ullman's words-and-rules theory
+assigns regulars to a combinatorial rule system and irregulars to associative lexical
+memory, citing developmental, neuropsychological and processing dissociations; McClelland
+and Patterson replied in the same issue that the evidence supports the connectionist
+predictions of gradual acquisition, graded phonological and semantic sensitivity and a
+single integrated mechanism [@pinker2002past; @mcclelland2002rules]. The dissociation
+argument is implementational evidence used to infer two algorithmic systems; the inference
+holds only if a single mechanism cannot produce the same dissociations, which is what the
+reply denies. [Marr:A/I]
+
+The modern round repeated the pattern. Kirov and Cotterell argued that encoder-decoder
+networks "obviate most" of Pinker and Prince's criticisms [@kirov2018recurrent]. Replies
+from computational linguistics found the networks' fit to human nonce-word judgements
+unstable across runs and, in aggregate, worse than an older rule-based model
+[@corkery2019encoder]; on German plurals, such networks generalised the most frequently
+produced plural class but did not show speakers' variability or their regular-like
+extension of two other suffixes to atypical nouns [@mccurdy2020inflecting]. [Marr:A] On
+the developmental side, Maratsos argued that low overall overregularisation rates are
+expected even if overregularisation is a genuine grammatical alternative, and reported
+substantial overregularisation periods in three longitudinal children
+[@maratsos2000overregularizations]. [Marr:A]
+
+**Open problem.** Whether minority-default generalisation and the dissociation profile can
+be produced by a single learned mechanism trained on child-realistic input remains
+unsettled; the decisive items are novel, atypical and minority-class forms.
+
+## 4. Systematic generalisation benchmarks: the failures
+
+**Thesis.** Across controlled benchmarks, standard sequence networks trained from scratch
+succeed when test items recombine familiar material in familiar ways ("mix-and-match"),
+and fail, often near zero, when the test requires a known operation on a primitive in a
+new role, a longer output, or an unfamiliar structure. The boundary tracks Marcus's
+training-space distinction. [Marr:A]
+
+SCAN maps commands such as "jump twice after walk left" to action sequences. Recurrent
+sequence-to-sequence networks reached 99.8% on a random split but at best 20.8% when test
+commands required longer action sequences than training, and at best 1.2% on the add-jump
+split, in which "jump" occurs only in isolation during training [@lake2018generalization].
+The failure does not depend on a new word: networks generalised to "jump around right"
+only after extensive training on the template "X around right", not by composing the
+separately learned functions of "around" and "right" [@loula2018rearranging]. [Marr:A]
+CFQ and its maximum-compound-divergence (MCD) splits hold the distribution of atoms
+fixed while maximising the divergence of their combinations; three standard architectures
+failed, with a strong negative correlation between compound divergence and accuracy
+[@keysers2020measuring]. COGS maps English sentences to logical forms: Transformers and
+LSTMs reached 96–99% in distribution but 16–35% on generalisation items such as a noun
+moved from subject to object position or deeper recursion, with high seed sensitivity
+[@kim2020cogs]. [Marr:A] Decomposing compositionality into five tests on an
+artificial PCFG task revealed distinct strength profiles across architectures
+[@hupkes2020compositionality]. In grounded settings, modular networks
+with the correct layout generalised to unseen object pairs where generic models did not
+[@bahdanau2019systematic], and gSCAN baselines failed when interpretation required
+systematic rules [@ruis2020benchmark]. Models trained on MNLI, including BERT, performed
+very poorly on HANS, a controlled set on which lexical-overlap and constituent heuristics
+give the wrong answer [@mccoy2019right]. [Marr:A]
+
+The human baseline is the essential comparison. Adults learning a novel instruction
+language from a few examples applied familiar functions to novel inputs and composed
+concepts beyond the demonstrations, while showing three inductive biases: mutual
+exclusivity, one-to-one mapping and iconic concatenation [@lake2019human]. [Marr:C/A]
+
+Two facts complicate the failure record. Configuration matters: relative positional
+encodings, embedding scaling, early stopping on proper validation sets and Universal
+Transformer variants raised COGS from 35% to 81% and PCFG productivity from 50% to 85%,
+and gave 100% on SCAN length with a length cutoff, differences invisible on IID splits
+[@csordas2021devil; @ontanon2022making]. [Marr:A] And structured systems solve the
+canonical splits: a neural controller emitting traces for a symbolic stack machine reached
+100% on SCAN and on context-free parsing [@chen2020compositional]; a model that
+synthesises an explicit rule system outperformed neural meta-learning on SCAN and the
+human instruction task [@nye2020learning]; and only networks with a stack or tape
+generalised on context-free and context-sensitive formal-language tasks
+[@deletang2023neural]. [Marr:A] The symbolic camp reads the configuration results as
+supporting its methodological point that only OOD splits diagnose systematicity, and the
+hybrid results as showing that explicit structure closes the gap; the latter is an
+inference, because a sufficiently different learner could in principle find the same
+solution.
+
+**Open problem.** Few benchmarks report human performance on exactly the same splits, and
+no benchmark isolates role-filler independence for multi-place relations in a fully
+crossed design at scale.
+
+## 5. The strongest challenge: SCAN, CFQ and COGS largely solved
+
+**Thesis.** The failures of Section 4 are failures of networks trained from scratch. By
+2023 at least one method built on a pretrained Transformer had reached 95% or more on
+every SCAN split (including length and MCD), on the CFQ MCD splits and on the COGS
+generalisation set. This is the strongest counter-evidence the symbolic camp must answer.
+Every near-ceiling method, however, contains an explicit compositional component; the
+residual dispute is whether a network that executes a supplied decomposition procedure is
+itself systematic. [Marr:C/A]
+
+Pretraining alone helps lexical recombination but not length or compound divergence.
+Fine-tuned T5 reached 99.5% on SCAN add-jump, but 2.0% on SCAN length (T5-11B), 9.1–15.4%
+on SCAN MCD, and a best mean of 40.9% on CFQ MCD (preprint) [@furrer2020compositional].
+Rewriting target logical forms into intermediate representations closer to the input
+structure gave large gains on CFQ (preprint) [@herzig2021unlocking]; a later comparison
+lists T5-3B rising from 49.5% to 83.9% on CFQ MCD with such representations
+[@drozdov2023compositional]. [Marr:C] The near-ceiling results are summarised in Table 3.
+
+**Table 3. Methods that largely solve the compositional benchmarks.**
+
+| Method | Benchmark and result | Explicit compositional component | Source |
+|---|---|---|---|
+| Least-to-most prompting (code-davinci-002) | SCAN length 99.7%, same on other splits; standard prompting 16.7%, chain of thought 16.2% | Prompted decomposition into sub-commands; Python-style expression language; post-processing expander | @zhou2023least |
+| Dynamic least-to-most prompting (Codex) | CFQ MCD mean 95.0%; COGS 99.2% | Prompted constituency parse; exemplar selection covering sub-structures; bottom-up assembly | @drozdov2023compositional |
+| CSL data augmentation for T5 | SCAN add-jump 99.7, length 99.2, MCD 99.4; COGS 99.5 (T5 alone: SCAN length 14.4, MCD 15.4, COGS 89.8) | Induced quasi-synchronous context-free grammar that samples training pairs | @qiu2022improving |
+| NQG-T5 | 100% on SCAN splits | Quasi-synchronous grammar parser | @shaw2021compositional |
+| AM parser | Solves COGS | Compositional graph-algebra semantic parser | @weissenhorn2022compositional |
+
+[Marr:C/A]
+
+The details show where the compositional work is done. In least-to-most prompting the
+model first decomposes each command into sub-commands, then maps them to expressions such
+as `("TURN RIGHT" + "RUN") * 4`, which a script expands into actions; all thirteen errors
+on SCAN length were compositional, six applying "twice" or "thrice" wrongly after
+"around" and seven treating "after" as "and" [@zhou2023least]. [Marr:A] Dynamic
+least-to-most prompting prompts the model to parse each input into a tree of
+constituents, selects exemplars to cover the parsed sub-structures and builds outputs
+bottom-up; CFQ was preprocessed with 52 hand-written mappings from Freebase properties to
+readable names, zero-shot generation scored 0%, and the COGS figure used the
+variable-free output format of Qiu and colleagues and appended missing closing
+parentheses before scoring (97.8% without that fix) [@drozdov2023compositional]. The
+authors flag possible leakage of test data into pretraining but argue against
+memorisation [@drozdov2023compositional]. [Marr:A] Augmentation without an explicit grammar
+helps less: fragment-swapping and a recombine-and-resample learner improved only some SCAN
+splits, and grammar-based augmentation outperformed both [@andreas2020good;
+@akyurek2021learning; @qiu2022improving]. Multiset tagging with latent permutations was the
+first tree-free model to reach high accuracy on COGS deeper recursion
+[@lindemann2023compositional]. [Marr:C/A]
+
+Scale does not substitute for the scaffold. On compositional semantic parsing,
+fine-tuning showed flat or negative OOD scaling curves for models up to 540B parameters,
+and in-context learning, though it scaled positively, was outperformed by much smaller
+fine-tuned models [@qiu2022evaluating]. In-context compositional generalisation weakened
+with fictional words and required examples that cover the needed structures [@an2023how].
+[Marr:C]
+
+Meta-learning offers the other route. Lake and Baroni trained a standard Transformer on a
+stream of instruction-learning episodes, each generated from a different grammar; the
+resulting model (meta-learning for compositionality, MLC) matched or exceeded human
+systematicity and error patterns on a novel instruction task and improved SCAN and COGS
+results, which the authors present as meeting Fodor and Pylyshyn's challenge
+[@lake2023human; @lake2019compositional]. [Marr:C/A] Goodale and Mascarenhas found that
+the MLC model struggles with rules even slightly outside its meta-training distribution
+and behaves unsystematically on many within-distribution problems, concluding that the
+challenge "remains unmet" [@goodale2026fodor]; a preprint position paper argues that MLC
+succeeds only under a narrow definition of the meta-learning set-up
+[@woydt2025fodor]. [Marr:A] A further point, an inference not found in a published reply,
+is that the meta-training episodes are sampled from explicit grammars.
+
+**The symbolic camp's reading.** Each near-ceiling system contains a component that
+represents compositional structure and sits outside the trained network's weights or is
+imposed on its outputs; when that component is removed (T5 alone on SCAN length; standard
+or chain-of-thought prompting), accuracy returns to near zero, so the procedure in the
+scaffold is doing the compositional work. [Marr:A] Kim, Linzen and Smolensky tie this
+reading to the classical criterion: a system that generalises systematically should be
+robust to the surface form of the lexical items it composes [@kim2022uncontrolled;
+@fodor1988connectionism; @marcus2001algebraic].
+
+**The residual challenge.** In least-to-most prompting the pretrained network itself
+parses commands, maps primitives and composes them from a few exemplars; only the
+decomposition schema and output notation are supplied, and the errors are the network's
+own. Whether executing a supplied procedure counts as systematicity in Fodor and
+Pylyshyn's sense is unresolved, and no reply to the prompting results by the camp's
+principal figures was located. [Marr:A] Theory presses the point. Russin, McGrath and
+Williams argue that metalearning, including pretraining so understood, can let networks
+without built-in symbolic components reproduce the behavioural signatures of
+compositionality in some cases, passing the first horn of Fodor and Pylyshyn's dilemma
+without merely implementing a classical architecture [@russin2024frege]. [Marr:C/A]
+Smolensky and colleagues hold that the issue is how compositional structure is encoded in
+vectors, not whether networks can have it [@smolensky2022neurocompositional], a proposal
+that links the implementational and algorithmic levels by construction. [Marr:A/I]
+Pavlick argues that ruling out language models as models of human language understanding
+is premature, because the question turns on the representations and algorithms behind
+their behaviour [@pavlick2023symbols]; and a situated agent's systematic generalisation
+depended on its egocentric frame and visual variety [@hill2020environmental]. [Marr:A]
+
+**Open problem.** Does dynamic least-to-most prompting keep its COGS structural-case
+accuracy when every lexical item is replaced by an unseen string? That experiment would
+separate prompted execution of a procedure from lexical familiarity.
+
+## 6. What remains hard: structural generalisation, ReCOGS, SLOG and lexical exposure
+
+**Thesis.** Once lexical recombination is largely solved, the residual failures are
+structural: deeper recursion, new argument positions for modified noun phrases, and
+outputs longer than any in training. The symbolic camp adds a measurement reply, that
+pretrained models have already seen the "novel" words. Both replies have limits that the
+honesty clause requires stating. [Marr:C/A]
+
+Sequence-to-sequence models, including pretrained ones, "achieve very low accuracy in
+generalizing to linguistic structures that were not seen in training", a limitation that
+"can often be overcome by neurosymbolic models that have linguistic knowledge built in"
+[@yao2022structural]. On unmodified COGS, T5-base, T5-large and T5-xxl scored 96–97% on
+lexical cases (T5-xl 82.9%), but on structural cases T5-base scored 5.3%, T5-large 0%,
+T5-xl 0.1% and T5-xxl 0.6% [@kim2022uncontrolled]. [Marr:C] SLOG adds seventeen structural cases:
+aggregate exact match was 27.1% for a Transformer trained from scratch, 40.6% for T5,
+40.1% for LLaMA and 70.8% for the AM parser; on deeper centre embedding every Transformer
+variant scored 0% and the AM parser 99.5–100%, and on outputs longer than any in training
+Transformers scored 0% [@li2023slog]. The structured parser has its own failures:
+0% on long-movement *wh*-questions, attributed to its projective-tree decoder, and on
+relative clauses with an extracted indirect object [@li2023slog]. [Marr:C/A]
+
+Gap note 20 qualifies note 09's SLOG summary: with variable-free logical forms, T5 rose
+to 72.7% and LLaMA to 71.3% overall, so the "at most 40.6%" ceiling applies to the
+original format; deeper centre embedding stayed at 7.8% and 9.4% [@li2023slog].
+[Marr:C] ReCOGS makes the format point
+general: some apparently impossible COGS splits trace to incidental features of its
+logical forms, and after semantically equivalent reformatting even baseline models gain
+traction, while ReCOGS remains "very challenging"; the variable-free translation cannot
+represent some COGS meanings [@wu2023recogs]. [Marr:C] A single-author preprint
+wrote flat, non-tree-structured programs in RASP, a language whose operations compile into
+Transformer layers, that reach near-perfect accuracy on COGS and ReCOGS structural cases
+[@bruns2025exploring]. This shows that a Transformer-expressible procedure exists; it does
+not show that training finds it. [Marr:A]
+
+The lexical-exposure reply is a measurement argument. Retesting T5-base on COGS, Kim,
+Linzen and Smolensky found 83.3% on the original items, 64–69% when "novel" words were
+replaced by unseen character strings, and about 6% to 32% when they were given new
+embeddings; in T5-small under the random-initialisation novel-embedding condition, the
+pretrained model (27.9%) did worse than the model without pretraining (74.9%)
+[@kim2022uncontrolled]. [Marr:C] In the terms of the generalisation taxonomy of Hupkes and
+colleagues, pretrained models face a train-test shift whose source is uncontrolled
+[@hupkes2023taxonomy]. Contamination evidence in mathematics is mixed: a
+freshly written mirror of a grade-school benchmark found drops of up to 8% for some model
+families but little overfitting for frontier models, with gaps correlating with a model's
+likelihood of the original items (r² = 0.36) and contamination judged unlikely to be the
+full explanation [@zhang2024careful]; evaluation on competitions held after model release
+found strong signs of contamination on an earlier competition [@balunovic2025matharena].
+[Marr:C] The lexical-exposure result measures Marcus's training-space boundary directly:
+a value novel to the benchmark is often familiar to the pretrained model.
+
+**Limits of both replies.** Kim and colleagues' result is a preprint with no peer-reviewed
+replication located. ReCOGS, the variable-free gains and the RASP construction mean that
+structural failures do not show that no Transformer can compute the mapping; they are
+evidence about what training finds without structural priors. [Marr:A]
+
+**Open problem.** Do reasoning-trained models exceed 50% on SLOG's deeper centre
+embedding zero-shot in the variable-free format? No peer-reviewed evaluation of 2025–2026
+models on SLOG or ReCOGS structural cases was found.
+
+## 7. Hierarchical generalisation
+
+**Thesis.** When training data are consistent with both a linear and a hierarchical rule,
+standard sequence architectures trained at child scale prefer the linear rule; hierarchical
+generalisation emerges in vanilla architectures only with pretraining far beyond child
+input, very long training, or particular objectives. The evidence is contested, and
+the dispute turns on data quantity. [Marr:A]
+
+On English question formation and tense reinflection, every architectural factor varied
+(recurrent unit, attention type) changed how models generalised, but only tree-structured
+models consistently generalised hierarchically [@mccoy2020syntax]. LSTMs and Transformers
+trained on a corpus of child-directed speech of about the size of a child's input captured
+its surface statistics but generalised yes/no-question formation in a way "more consistent
+with an incorrect linear rule", and the authors conclude that human-like generalisation
+from text alone requires stronger biases [@yedetore2023poor]. [Marr:A] Structure dependence
+in human syntax is reviewed in Chapter 02.
+
+Three results challenge the conclusion. Pretrained sequence-to-sequence models (T5, BART and
+multilingual variants) generalised hierarchically on question formation and
+passivisation in English and German, "though only after exposure to much more language
+data than human learners receive" [@mueller2022coloring]. Vanilla Transformers generalised
+hierarchically after training far past the point of fitting the training data ("structural
+grokking"), with an inverted-U dependence on depth [@murty2023grokking]. The
+language-modelling objective, unlike sequence-to-sequence or classification objectives,
+consistently produced hierarchical generalisation on synthetic data
+[@ahuja2025learning]; that paper also offers a probabilistic interpretation, which is out
+of scope here, and only its behavioural result is reported. [Marr:A] Model depth matters
+more than width, and pretraining on child-directed speech induced a hierarchical bias with
+about an order of magnitude less data than typical corpora [@mueller2023plant], a result
+in some tension with the child-scale finding. [Marr:C]
+
+The symbolic camp's response draws on the data requirement, which Mueller and colleagues
+state themselves, and on the child-scale result [@yedetore2023poor]. Internal
+representation of hierarchy is treated in Chapters 10 and 12; one result bears on
+recursion here. An LSTM language model's long-range agreement rested on two sparse number
+units [@lakretz2019emergence], and LSTMs fell below chance on an embedded long-range
+dependency where humans were above chance [@lakretz2021mechanisms], as did Transformers
+once three words lengthened it [@lakretz2022transformers]. [Marr:A] Two readings remain
+open: a bounded approximation to a symbolic grammar, as a performance system would be, or
+a non-recursive solution that coincides with grammar on common constructions.
+
+**Open problem.** Can causal intervention find, in any trained language model, a mechanism
+that keeps two nested long-range dependencies separate?
+
+## 8. Failure modes of pretrained and reasoning-tuned language models
+
+**Thesis.** Under the Section 2 diagnostics, pretrained and reasoning-tuned LLMs show one
+signature: accuracy tracks the frequency or probability of the task and its items, drops
+when logically irrelevant details change, fails to transfer stored relations to their
+converse, and decays with compositional depth, and implicit world models pass next-step
+tests while failing coherence tests. Reasoning tuning moves the threshold at which
+failure begins rather than removing the dependence. [Marr:A]
+
+### 8.1 Counterfactual, perturbed and probability-dependent variants
+
+Across eleven tasks, including arithmetic in non-decimal bases and code evaluation with
+1-based indexing, LLM performance on counterfactual variants was non-trivial but
+consistently below the default variants; the authors infer some abstract task-solving
+skill combined with frequent reliance on narrow, non-transferable procedures
+[@wu2024reasoning]. [Marr:A] Across eleven deterministic tasks
+and five LLMs, accuracy tracked the probability of the task, the input and the target
+output; GPT-4 decoded a shift cipher with 51% accuracy when the output was a
+high-probability sentence and 13% when it was low-probability, although probability is
+irrelevant to the cipher [@mccoy2024embers]. Only the behavioural profile is reported here,
+not the authors' account of its source. A follow-up found that OpenAI's o1 substantially outperformed earlier LLMs, especially on
+rare variants, yet still performed better and used fewer reasoning tokens on
+high-probability items (preprint) [@mccoy2024language]. [Marr:A]
+
+Templated grade-school mathematics problems showed accuracy falling when only the numbers
+changed, falling further as clauses were added, and dropping by up to 65% when one clause
+irrelevant to the solution was added [@mirzadeh2025gsmsymbolic], replicating an earlier
+sensitivity to irrelevant context [@shi2023large]. Success on conjunction-fallacy and syllogism
+problems depended largely on superficial token patterns [@jiang2024peek], and few-shot
+arithmetic accuracy correlated with operand frequency in pretraining data
+[@razeghi2022impact]. [Marr:A] A one-sentence problem about Alice's siblings produced large
+fluctuations across structure-preserving variants in conventional LLMs, though in later
+versions of the preprint reasoning models were more robust [@nezhurina2024alice]; on
+trivialised versions of famous puzzles, models often reproduced the memorised solution
+(preprint) [@malek2025frontier]. [Marr:A]
+
+Analogy is the most contested case. Zero-shot GPT-3 matched or exceeded humans in most
+settings, including letter-string analogies, though students clearly outperformed it on
+story analogies [@webb2023emergent]. On counterfactual variants with permuted alphabets and
+non-letter symbols, human accuracy stayed high while GPT models declined sharply
+[@lewis2024using; @lewis2025evaluating]. Webb and colleagues replied that LLMs able to write
+and execute code generalise to these variants, corroborating emergent analogical reasoning
+[@webb2025evidence]. [Marr:A] The symbolic camp reads a code-executing LLM as a hybrid whose
+symbolic component is the interpreter (Chapter 11); the dispute turns on whether the
+abstraction lies in the network or the executed program, on which no peer-reviewed
+exchange was found.
+
+### 8.2 Obfuscated vocabularies and the paradox of learning to reason
+
+BERT trained on SimpleLogic, a propositional definite-clause space for which a parameter
+setting that simulates correct reasoning exists, reached near-perfect accuracy on its
+training distribution but failed on another sampling distribution over the same problems,
+having learned features that co-occur with entailment and cannot all be removed jointly
+[@zhang2023paradox]. This answers the claim that Transformers act as "soft reasoners" over
+natural-language rules [@clark2020transformers]. [Marr:A] When chain-of-thought outputs on first-order logic
+problems over fictional ontologies were parsed into proofs, GPT-3-class models made
+individually valid deduction steps but failed at proof planning, choosing greedily among
+valid steps [@saparov2023language]. [Marr:A] PlanBench's "Mystery Blocksworld" renames
+actions and predicates while keeping the domain's logic; LLM plan generation fell short,
+the best model averaged about 12% on autonomous generation in competition-style domains,
+and o1 improved greatly without saturating the benchmark (preprint)
+[@valmeekam2023planbench; @valmeekam2023planning; @valmeekam2024llms]. [Marr:A] Planning
+verification is treated in Chapter 11.
+
+### 8.3 Reversal and role-filler independence
+
+Models fine-tuned on statements of the form "A is B" did not answer the converse above
+chance, across sizes and families and despite data augmentation, though the converse can
+be deduced in context; GPT-4 answered celebrity-to-parent questions 79% of the time and
+parent-to-celebrity questions 33% [@berglund2024reversal]. Inverse knowledge
+search in controlled pretraining was "virtually 0%" regardless of prompt
+[@allenzhu2025physics], and the failure persisted across scale, reversed tokens and naive
+bidirectional training [@kitouni2024factorization]. [Marr:A] In vision and language,
+DALL·E 2 failed to render binding, coordination and negation reliably [@leivada2023dalle]
+and matched prompts for basic relations only about 22% of the time (preprint)
+[@conwell2022testing]; on Winoground, whose caption pairs swap the roles of the same
+words, no tested model did much better than chance [@thrush2022winoground]. [Marr:A]
+
+Mitigations bear directly on the binding criterion. Training on reversed strings that
+preserve entity spans substantially improved reversal tasks [@golovneva2024reverse], as did
+factorisation-agnostic objectives [@kitouni2024factorization]. Wang and Sun conjecture that the reversal curse is a
+manifestation of the binding problem, caused by inconsistent and entangled concept
+representations; a design based on a joint-embedding predictive architecture broke the
+curse without data augmentation or non-causal masking, and added memory layers that
+support disentangled concepts further improved generalisation [@wang2025reversal].
+[Marr:A] The symbolic camp reads this as confirming that role-filler independence needs
+separately addressable concept representations; the challenger reads it as showing that a
+network learns them under the right objective.
+
+### 8.4 Multi-step composition
+
+On multi-digit multiplication, logic-grid puzzles and a dynamic-programming problem cast
+as computation graphs, LLM accuracy fell from near perfect to near zero as graph depth and
+width grew, whether zero-shot, few-shot or fine-tuned; exhaustive fine-tuning gave
+near-perfect in-domain but poor OOD accuracy; correct answers correlated with how often
+the relevant partial computations appeared in training; and the authors argue formally
+that error compounds with the number of steps [@dziri2023faith]. [Marr:A] Transformers trained far
+past overfitting learned implicit two-hop composition and comparison over stored facts, but
+on OOD facts generalised systematically for comparison and not for composition, a
+difference the authors trace to how the generalising circuit is configured across layers
+[@wang2024grokked]. In models trained from scratch, chain-of-thought performance degraded systematically
+under shifts in task, length and format, "a brittle mirage" outside the training
+distribution [@zhao2025chain]; prompted chain of thought improved Blocksworld planning only
+with problem-specific exemplars, and gains vanished beyond the exemplars' stack size
+[@stechly2024chain]. [Marr:A]
+
+In puzzles of controllable complexity, large reasoning models showed complete accuracy
+collapse beyond a threshold, raised their reasoning effort with complexity up to a point
+and then reduced it despite remaining budget, and did not benefit from an explicit
+algorithm [@shojaee2025illusion]. A non-peer-reviewed comment argued that part of the
+Tower of Hanoi failure reflected output-token limits and that some river-crossing instances
+are unsolvable; in preliminary tests, asking for a generating function gave very high
+accuracy on 15-disk instances [@lawsen2025comment]. A replication found the Hanoi failures
+"not purely" output constraints, with models stumbling at around eight disks under
+stepwise prompting, while solvable river-crossing instances with over 100 pairs were solved
+[@dellibardavarela2025rethinking]. [Marr:A] The original conclusion stands in part, and
+independent evidence agrees: on the 2025 USA Mathematical
+Olympiad graded as full proofs, no tested reasoning model exceeded 30% and most scored
+below 5% (preprint) [@petrov2025proof].
+
+### 8.5 Implicit world models and novel abstract tasks
+
+Using metrics derived from the Myhill-Nerode theorem (prefixes reaching the same state
+should license the same continuations, and prefixes reaching different states should be
+distinguished), Vafa and colleagues found that Transformers trained on New York taxi
+routes produced almost always valid next turns and supported accurate state probes, yet
+failed the compression test, implied maps with impossible streets, and broke down under
+small detours [@vafa2024evaluating]. [Marr:A] The best evidence that sequence training can yield a
+structured state is the Othello result: a model trained only on legal moves developed a
+board representation that nonlinear probes could read and interventions could manipulate
+[@li2023emergent]. Vafa and colleagues found that this depends on training data: a model
+trained on synthetic games recovered the true state structure, while one trained on
+championship games did not [@vafa2024evaluating]. [Marr:A] The defensible conclusion is
+that structured state can emerge under dense, diverse coverage of a state space, but is not
+guaranteed by next-step accuracy and does not confer robustness to detours. Mechanistic
+evidence on such representations is reviewed in Chapter 12.
+
+The Abstraction and Reasoning Corpus (ARC) tests few-shot induction of novel abstract
+transformations. In 2024 the ARC-AGI-1 private-set state of the art rose from 33% to 55.5%,
+driven by deep-learning-guided program synthesis and test-time training [@chollet2024arc].
+On ARC-AGI-2, built for multi-rule, multi-step and contextual composition, frontier systems
+scored 0.9–3.0% in May 2025 [@chollet2025arcagi]. The 2025 competition winner reached 24%
+with test-time training and heavy synthetic-data generation; the organisers name per-task
+refinement loops (evolutionary program synthesis, test-time training in weight space, a
+7M-parameter recursive network trained without pretraining) as the theme of the year, and
+report that frontier commercial models' reasoning "remains fundamentally constrained to
+knowledge coverage" [@chollet2026arc]. All three are organisers' reports, not
+peer-reviewed. [Marr:C/A] Reading the gains as per-task search and verification rather
+than single-pass generalisation is an inference; the report counts weight-space refinement
+by small networks among the successes.
+
+**Open problem.** Most of these studies test closed models whose training data are unknown,
+so "out of distribution" is estimated by construction rather than verified against the
+corpus.
+
+## 9. Formal expressivity and learnability, stated with their assumptions
+
+**Thesis.** Theory explains much of the empirical boundary, but only with its assumptions
+stated. In a single forward pass with realistic precision, Transformers lie in a small
+parallel circuit class and cannot compute some inherently serial functions unless standard
+complexity conjectures fail; intermediate steps raise expressive power in proportion to
+their number. Expressivity is not learnability: networks that can represent a general
+algorithm often learn a length- or distribution-bound one. [Marr:A]
+
+**Table 4. Formal results and their assumptions.**
+
+| Result | Assumptions | What it establishes | What it does not establish |
+|---|---|---|---|
+| Self-attention cannot model PARITY or Dyck languages unless layers or heads grow with input length; soft attention's confidence decays with length [@hahn2020theoretical] | Fixed number of layers and heads; hard or soft attention | A representational limit for fixed-size models | That trained models fail at short lengths |
+| Explicit constructions recognise PARITY and FIRST at arbitrary lengths; layer normalisation restores confidence [@chiang2022overcoming] | Layer normalisation with ε = 0, not the nonzero ε used in practice | Hahn's limit is not absolute | That training finds the construction: trained models did not learn PARITY, and failed to length-generalise on FIRST until attention logits were scaled by log n |
+| Unique hard-attention Transformers lie in AC0 [@hao2022formal] | Unique hard attention | Subsumes Hahn's hard-attention results | Anything about soft attention |
+| Log-precision Transformers lie in uniform TC0; if L ≠ P they cannot solve linear equalities or decide membership in arbitrary context-free grammars with empty productions [@merrill2023parallelism] | Precision logarithmic in input length; single pass; L ≠ P | Single-pass limits on inherently serial computation | Limits on models that generate intermediate steps |
+| Bounded-depth log-precision Transformers cannot directly output answers to basic arithmetic and linear-equation tasks unless size grows super-polynomially, but constant-size autoregressive Transformers can by generating derivations [@feng2023towards] | TC0 ≠ NC1 | Derivations add power | That models learn the derivations |
+| Constant-depth, constant-precision Transformers without intermediate steps lie in AC0; with T steps they solve any problem with Boolean circuits of size T [@li2024chain] | Constant precision | Serial steps buy circuit size | Learnability |
+| With t(n) intermediate steps: O(log n) adds little; linear steps recognise all regular languages and stay within context-sensitive languages; polynomially many give exactly P [@merrill2024expressive] | Standard complexity conjectures; "projected pre-norm" for the linear case, "generalized pre-norm" for the polynomial case | Bounds on what idealised decoders represent as a function of their output length | That training finds the constructions or that deployed chains implement them |
+| One Transformer layer cannot compose two functions once domains are large enough [@peng2024limitations] | Communication-complexity argument for one layer; standard conjectures for claims about large instances of other compositional tasks | A single-layer limit on composition, visible empirically at small domains | That multi-step generation cannot compose |
+| Transformers are Turing complete [@perez2021attention] | Arbitrary-precision rationals, hard attention, unbounded decoding | No contradiction with the bounds above | Anything about finite-precision models |
+
+[Marr:A]
+
+The survey by Strobl and colleagues reconciles apparently conflicting results by making
+precision, attention type, positional encoding and decoding assumptions explicit
+[@strobl2024formal]. [Marr:A] Precision is an implementational parameter while the class
+bound is algorithmic, so the circuit results link the two levels by showing that a
+numerical resource constrains which algorithms are representable. [Marr:A/I]
+
+Empirical and learnability results fill in the second half. Across 20,910 trained models
+on fifteen tasks, Chomsky-hierarchy level predicted length generalisation: RNNs and
+Transformers failed on the non-regular tasks tested, only stack- or tape-augmented
+networks generalised on context-free and context-sensitive tasks, and some failures
+persisted despite capacity to fit the training data [@deletang2023neural]. [Marr:A] For sparse Boolean targets evaluated on an unseen input
+region, a class of models including instances of Transformers learns a "min-degree
+interpolator", offered as an explanation of length-generalisation failures, with the
+caveat that the bias may fade in other models or non-sparse regimes
+[@abbe2023generalization]; reading this as a formal counterpart of Marcus's training-space
+argument is an interpretation. Shallow Transformers simulate finite-state automata through
+"shortcut" solutions that training finds and that are brittle OOD [@liu2023transformers].
+The RASP-L conjecture, which its authors call informal and phenomenological, holds that a
+decoder-only Transformer is likely to length-generalise when the task has a short
+all-length program in a restricted Transformer-like language and the data rule out shorter
+in-distribution programs [@zhou2024algorithms; @huang2025formal]. [Marr:A]
+
+Length generalisation can be engineered. An embedding of each digit's position within its
+number let Transformers trained on 20-digit addition reach up to 99% on 100-digit addition
+[@mcleish2024transformers]; positional encoding changes length generalisation
+substantially [@kazemnejad2023impact; @anil2022exploring]; and with the right format a
+standard Transformer reached 2.5 times training length, varying widely across seeds
+(preprint) [@zhou2024transformers]. [Marr:A] The symbolic reply is that the fix gives each
+digit an explicit address, a variable-binding device. Meaningless filler tokens can
+replace chain of thought on some parallelisable tasks, but learning to use them requires
+dense supervision [@pfau2024lets]. [Marr:A]
+
+**The symbolic reading of the intermediate-step results.** The extra power in every
+chain-of-thought result comes from serial generation in which each step writes discrete
+tokens that later steps read; the network together with its output buffer functions as a
+sequential machine with a read/write tape. That is the architectural feature, addressable
+and serially updated symbolic memory, that the symbolic camp argues reasoning needs
+(Chapter 08). This is an interpretation that links an algorithmic result to an
+architectural claim, not a finding of the cited papers. [Marr:A/I]
+
+**Open problem.** No result bounds the expressivity of deployed reasoning models (mixtures
+of experts, tool use, very long contexts), and the learnability of chain-of-thought
+algorithms under realistic training has only partial theory.
+
+## 10. Where the gap has narrowed: verifier-trained reasoning models
+
+**Thesis.** The 2024–2026 reasoning models are where the gap has narrowed most. Their
+training places a symbolic checker in the loop; whether reinforcement adds new procedures
+or reweights existing ones is contested; and their intermediate tokens are weak evidence
+about the algorithm either way. The boundary is qualified, not withdrawn. [Marr:C/A]
+
+DeepSeek-R1-Zero was trained by policy-gradient reinforcement learning (group relative
+policy optimisation) on a pretrained base using only rule-based accuracy and format
+rewards, neural reward models being avoided because of reward hacking; AIME 2024 pass@1
+rose from 15.6% to 77.9%, and DeepSeek-R1 reached 79.8% [@guo2025deepseekr1]. The authors
+credit the base model's "substantial potential", together with hard questions, a reliable
+verifier and sufficient compute; their supplementary material notes the base model's
+exposure to reasoning-trace data and reports a control on an earlier base model meant to
+show that reasoning strategies develop without it [@guo2025deepseekr1]. The term
+"reinforcement learning with verifiable rewards" (RLVR) comes from the Tülu 3 report
+[@lambert2024tulu]. [Marr:C/A] The reward is a sound symbolic checker (answer match, unit
+tests or a proof kernel), so training is generate-and-test with a sound test. [Marr:A]
+
+Whether RLVR adds reasoning is contested. Base models beat their RLVR descendants at large
+k in pass-at-k comparisons, from which Yue and colleagues conclude that RLVR does not elicit
+patterns beyond the base model [@yue2025does]; random rewards raised one base model on
+MATH-500 by 21.4 points against 29.1 for correct rewards, traced to a clipping bias that
+amplifies a pretrained behaviour, an effect not found for Llama 3 or OLMo 2
+[@shao2025spurious]; a single training example raised another model from 36.0% to 73.6%,
+only 8.6 points of it beyond format correction [@wang2025reinforcement]; and in small models
+pretrained from scratch, RL converged on the output format of one pretraining distribution
+[@zhao2025echo]. [Marr:C] Against this, prolonged RL beat the base model at all k on tasks
+the base never solved, though on some mathematics tasks the boundary fell or stayed level
+[@liu2025prorl], and a chain-of-thought-aware metric indicates that RLVR extends the
+reasoning boundary [@wen2026reinforcement]. [Marr:C] Only the clipping-bias account is
+mechanistic; no study compares the internal procedures of a base model and its RLVR
+descendant.
+
+Olympiad mathematics divides the same way. In formal systems, correctness comes from a
+symbolic engine: AlphaGeometry's language model proposes auxiliary constructions and a
+symbolic engine performs every deduction (25 of 30 hand-translated problems)
+[@trinh2024solving], while Wu's algebraic method with that engine and no learned component
+solved 21 of 30 (preprint) [@sinha2024wus]; AlphaProof's Lean-checked proofs solved three
+of five non-geometry problems at IMO 2024 from hand-formalised statements
+[@hubert2025olympiad]; and at IMO 2025 a Lean prover proved four of six formalised problems
+by the deadline (preprint) [@chen2025seedprover]. [Marr:A] In natural-language systems,
+correctness is established after the fact: a Gemini Deep Think
+model scored 35 of 42 with proofs certified by IMO coordinators (company blog)
+[@luong2025advanced]; an OpenAI model also scored 35 of 42, graded by former medallists
+(journalistic report) [@bechard2025openai]; a verification-and-refinement pipeline solved
+five of six on its authors' own assessment (preprint) [@huang2025winning]; and a model
+trained with a learned proof verifier as reward reported gold-level performance (preprint)
+[@shao2025deepseekmathv2]. [Marr:C] Independent grading of more than 5,000 model-written
+proofs found a gap between final-answer accuracy and proof validity; for one model only
+59.5% of correct answers came with a correct proof [@dekoninck2025open]. [Marr:C]
+
+The Kambhampati group argues that intermediate tokens should not be read as reasoning
+traces [@kambhampati2025stopa; @kambhampati2025reasoning]. Transformers trained on
+corrupted traces unrelated to the problem performed about as well as those trained on valid
+A* traces, sometimes generalising better OOD, and RL raised answer accuracy without raising
+trace validity [@valmeekam2025beyond]; correct distilled traces led to correct answers in
+only 28% of cases [@bhambri2025interpretable]; and trace length tracked distance from the
+training distribution more than complexity (preprint) [@palod2025performative].
+Independent studies agree that explanations omit factors that drive answers
+[@turpin2023language; @chen2025reasoning]. [Marr:A]
+
+**Assessment.** The natural-language olympiad results are the most direct challenge to the
+claim that learned self-verification is unreliable (Chapter 11), and no published reply to
+them was found. They are computational-level facts about single competitions, announced in
+non-peer-reviewed form; they do not show which procedure produced the proofs or how
+reliably. [Marr:C] The trace critique undercuts the inference from readable traces to a
+human-like algorithm but does not touch these scores. Learned self-verification has thus
+reached competition-level performance on natural-language proofs, but no result shows
+that it carries guarantees. [Marr:C/A]
+
+**Open problem.** On a problem family defined by a formal grammar, does RLVR solve instances
+the base model never solves at any k, with causal analysis showing a new circuit rather
+than reweighting?
+
+## 11. Theory of mind in language models
+
+**Thesis.** Strong theory-of-mind (ToM) claims for LLMs rest on canonical vignettes and on
+true/false verification of embedded-attitude statements. They do not survive the
+sensitivity (D4) and coherence (D8) diagnostics: answers ignore premise changes that should
+alter them, and correct mental-state reports do not carry over to behaviour prediction.
+Reasoning-trained models are more robust to some perturbations but not all, and the
+best-understood internal mechanism binds explicitly stated beliefs without showing the
+inference of perceptual access. [Marr:C/A]
+
+**Target claims.** Eleven LLMs were given forty false-belief tasks, each paired with
+true-belief controls and reversed versions and scored as solved only if all eight
+scenarios were correct; older models solved none, and ChatGPT-4 (June 2023) solved 75%,
+matched to six-year-olds in earlier studies; the author suggests a ToM-like ability may
+have emerged as a by-product of language training [@kosinski2024evaluating]. GPT-4
+performed at or above the level of 1,907 human participants on indirect requests, false
+beliefs and misdirection but struggled on faux pas, which the authors trace to a
+hyperconservative refusal to commit [@strachan2024testing]. On a true/false verification
+benchmark of orders two to six, GPT-4 scored 89% overall against a human 90%; humans were
+significantly better only at order five, and GPT-4's higher score at order six (93% against
+82%) was not statistically significant; the authors interpret this as ToM capability beyond
+superficial statistical relations while refraining from a strong conclusion
+[@street2026llms]. [Marr:C]
+
+**Refutations by perturbation and stress test.** Applying Kosinski's set-up to GPT-3.5,
+Ullman changed premises while preserving surface form: with a transparent bag of popcorn
+labelled "chocolate", the model still assigned 95% probability to the protagonist believing
+the bag contains chocolate, and similarly when she cannot read (98%), when a trusted friend
+tells her the truth (97%), when she wrote the label herself (87%), and in transfer stories
+with transparent containers (94%) or "on" in place of "in" (97%); he argues that such
+outlying failures outweigh average success and recommends pairing models with explicit ToM
+models (preprint) [@ullman2023large]. The linking inference is that an input-output failure
+under a premise-relevant change shows that the procedure does not compute perceptual
+access. [Marr:C/A] Stress tests across six tasks found ToM-consistent behaviour that was not
+robust, indicating reliance on shallow heuristics [@shapira2024clever]; earlier ToM
+question-answering data allowed success without belief tracking [@le2019revisiting;
+@sap2022neural]. Template-generated BigToM found GPT-4 mirroring human inference patterns
+less reliably [@gandhi2023understanding]; FANToM, which asks several questions requiring
+the same belief in multi-party conversations, found inconsistent answers ("illusory ToM")
+far below humans [@kim2023fantom]; and a preregistered test found GPT-3 sensitive to
+characters' beliefs above chance but below humans, despite more language exposure than a
+human lifetime provides [@trott2023large]. [Marr:C/A] GPT-4 was more than ten points below
+humans on a benchmark built to limit contamination [@chen2024tombench]; five LLMs matched
+humans on several tasks but erred systematically on pragmatic reasoning from mental states
+[@jones2024comparing]; instruction-tuned models often exceeded children aged 7–10 on
+advanced tests [@vanduijn2023theory]; and on faux-pas tests many seemingly correct answers
+reflected the reader's over-interpretation [@shapira2023well]. [Marr:C]
+
+**Literal versus functional ToM.** A position paper distinguishes literal ToM (predicting
+another agent's behaviour or state) from functional ToM (adapting one's own behaviour to a
+partner in context) and reports many open-source LLMs strong on the first and weak on the
+second [@riemer2025position]; SimpleToM found that models reliably infer characters'
+awareness but drop sharply when the same stories require predicting behaviour or judging
+its reasonableness [@gu2026simpletom]. [Marr:C/A] A representation that is reported but not
+used to derive the next inference does not function as a premise, which is the coherence
+diagnostic applied to mental states. [Marr:A]
+
+**Reasoning models.** In a comparison of five reasoning and four non-reasoning models,
+reasoning models did not consistently outperform their counterparts; at Hi-ToM order four,
+DeepSeek-R1 scored 0.196 against DeepSeek-V3's 0.608, raising one model's reasoning effort
+lowered accuracy from 0.838 to 0.693, and removing multiple-choice options markedly improved
+reasoning models, which the authors read as an option-matching shortcut (preprint)
+[@gong2026think]. A second study found reasoning models at ceiling on first- and
+second-order Sally-Anne items (one exception), mostly high on higher-order items, and more
+robust to new Ullman-style modifications than the GPT-3.5 of Ullman's study or a model with
+reasoning switched off, but no model fully solved the transparent-container and "in"-to-"on"
+modifications, and reasoning traces sometimes labelled the item a "classic false-belief
+test"; the authors read the gains as robustness, not a new ability
+[@dehaan2026evaluating]. [Marr:C/A]
+
+**Mechanism.** Belief status from several perspectives is linearly decodable from LLM
+activations, and manipulating these representations changes ToM performance
+[@zhu2024language]; the representations are brittle to prompt variation and repairable by
+targeted activation edits [@bortoletto2025brittle]. In stories with two characters, two
+opaque containers and explicit instructions that beliefs form only from one's own or
+observed actions, Llama-3-70B-Instruct and other high-performing models bind each
+character-object-state triple through ordering IDs in low-rank subspaces; a binding
+lookback retrieves the answer's ordering ID and an answer lookback its value, and a
+sentence stating visibility triggers a visibility lookback that updates the observer's
+belief; evidence that the mechanism generalises beyond this task is preliminary
+[@prakash2026language]. Interchange interventions at the implementational level align with
+a pointer-dereference causal model at the algorithmic level. [Marr:A/I] This is the
+role-filler binding with retrieval by reference that the symbolic camp requires, but it
+operates where visibility is stated, whereas Ullman's perturbations require inferring
+access from world knowledge. Mechanism and failures are therefore compatible: binding and
+retrieval are present; the inference that fixes what an agent can perceive is not shown.
+[Marr:A] An explicit decoding-time tracker maintaining graph-structured belief states,
+including nested beliefs, gave large zero-shot gains and robustness to OOD story
+structures [@sclar2023minding]. [Marr:A]
+
+**Orders of intentionality.** Second-order belief attribution emerges at about six to seven
+years [@perner1985john]. Adults track at least seven levels both when states are described
+and when they are conveyed by observed interaction [@ogrady2015ease], but adult errors rise
+steeply around fifth order on the original task [@kinderman1998theory], and on stricter
+tasks level-five accuracy falls to 17% and 15% (80% on the originals), reaching 45% only
+with bonuses, unlimited time and a taught strategy [@wilson2023recursive]. [Marr:A] The
+order-six model result comes from fourteen statements per order in a verification format on
+which human accuracy is non-monotonic (82% at order four, 98% at order five), so the two
+literatures measure different things; neither shows an embedding format, which in humans
+is argued from complement syntax and development (Chapter 07). Model accuracy on Hi-ToM
+falls with order and depends on answer options [@wu2023hitom; @gong2026think]. [Marr:C/A]
+
+**Honesty points.** The perturbation studies lack human baselines on the same items in the
+same response format, a real gap in the refutation literature. A review attributes much of
+the disagreement to whether evaluators require behaviour-matching or computation-matching
+[@hu2025reevaluating]. The strongest defensible claim for current models is robustness on
+canonical and lightly perturbed first- and second-order vignettes with incoherence across
+query types. [Marr:C]
+
+**Open problem.** When perceptual access must be inferred from world knowledge, does an LLM
+generate an internal visibility variable equivalent to the one an explicit visibility
+sentence produces? And do adults and models given identical perturbations, in identical
+formats, differ in how often their answers follow the altered premise?
+
+## 12. Causal and counterfactual reasoning in language models
+
+**Thesis.** On formally specified problems with nonsense or anti-commonsensical variables,
+LLMs without scaffolding perform near chance on interventional and counterfactual queries,
+collapse under variable renaming and paraphrase, and fail to use causal structure where
+humans do. They transcribe causal graphs almost perfectly but fail at the operations that
+use them. When those operations are imposed as an explicit procedure, accuracy rises, so
+the competence resides in the imposed procedure. [Marr:C/A]
+
+**Formal and human background.** Pearl's hierarchy distinguishes associational,
+interventional and counterfactual queries, and the causal hierarchy theorem shows that
+higher-layer queries are generically not answerable from lower-layer information alone
+[@bareinboim2022pearls]. [Marr:C] People give different predictions for observed and
+intervened-on variables in the same causal model [@waldmann2005seeing], and in six studies
+people "undid" the link from an intervened-on effect to its cause for causal statements,
+though not consistently for parallel conditional statements [@sloman2005do]. [Marr:A]
+
+**Causal inference over explicit structure.** CLadder poses 10,000 questions over the three
+rungs as commonsensical, anti-commonsensical and nonsensical stories; against a random
+baseline of 49.27%, GPT-4 scored 62.03%, and a prompt that walks the model through formal
+steps raised it to 70.40% [@jin2023cladder]. Step analysis localises the failure:
+causal-graph extraction was near perfect (node F1 99.34, edge F1 97.01), but query-type
+classification had F1 50.65 and estimand derivation was about 53% correct
+[@jin2023cladder]. [Marr:C/A] The small, inconsistent difference between commonsensical and
+nonsensical items is not evidence of abstraction, because overall accuracy is close to
+chance. Corr2Cause asks whether a causal relation follows from stated correlations and
+independences: seventeen LLMs were near random (GPT-4 F1 29.08 against a uniform-random
+20.38); fine-tuned models did well in distribution (best F1 94.74) but all dropped on
+perturbed sets, by up to 39.29 points under paraphrase and up to 62.30 under variable
+renaming [@jin2024large]. Collapse under renaming shows a procedure keyed to variable tokens
+rather than variable roles (diagnostics D2 and D6). [Marr:C/A] On a seeing-versus-doing task,
+GPT-3 gave the same predictions for common-cause and causal-chain structures, so its
+normatively correct common-cause answers were likely accidental, and a counterfactual
+vignette it had answered correctly, rephrased as a blicket-machine problem, drew wrong
+answers and self-contradictory explanations [@binz2023using]. On a benchmark built from
+text published after training cut-offs, performance dropped significantly
+[@chi2024unveiling]; models fine-tuned on synthetic text inferred causation from mention
+order [@joshi2024llms]; and ChatGPT hallucinated causal links, more so with chain of
+thought [@gao2023chatgpt]. [Marr:C/A]
+
+**Challenges.** Kıcıman and colleagues reported 97% on pairwise causal discovery, 92% on a
+counterfactual benchmark and 86% on actual-causality vignettes, arguing that memorisation
+alone cannot explain this, while noting unpredictable failures and that models work from
+variable names rather than data [@kiciman2024causal]. The "causal parrots" analysis replies
+that such tasks can be solved by causal facts present in training text without the model
+being a causal model [@zecevic2023causal]. [Marr:C] A partial counter is more substantial:
+on collider tasks, several LLMs gave more normative judgments than humans and lacked the
+human associative bias, though no model fully captured explaining away, only one showing a
+clear instance [@dettki2025large]. [Marr:C] Its inference framing is out of scope; the
+behavioural result shows that LLM causal judgments are not uniformly worse than human ones.
+
+**Three senses of "counterfactual".** The gap-research note distinguishes three tests that
+the literature runs together: counterfactual *conditionals* (suppose a contrary-to-fact
+antecedent and reason within the supposed world); counterfactual *task variants* (Section
+8.1, which test whether a procedure is parameterised); and developmental
+*nearest-possible-world* tasks (hold reality fixed except for the changed antecedent).
+[Marr:C] On the first, models overrode world knowledge under counterfactual premises
+largely through lexical cues [@li2023counterfactual]; a counterfactual question benchmark
+that challenged models at release [@frohberg2022crass] later yielded 92% for LLMs
+[@kiciman2024causal]; and questions with counterfactual presuppositions yielded F1 57.2 for
+ChatGPT with chain of thought [@yu2023ifqa]. [Marr:C] The formal version is
+CounterBench, 1,200 yes/no queries over deterministic structural causal models with
+nonsense variable names: most LLMs were near the 50% random level under standard prompting
+(best 68.0%); with the formal-steps prompt GPT-4o reached 75.8%, with 86% of its errors in
+inference rather than graph extraction; an explicit procedure (extraction, abduction,
+intervention, forward inference, back-tracking validation) raised accuracy to about 90%;
+two human annotators scored 97.75% on 200 items [@chen2025counterbench]. [Marr:C/A]
+
+The human developmental baseline sharpens the contrast. Four- and five-year-olds reason
+counterfactually when given a novel causal structure [@nyhout2019mature], whereas a sense of
+the nearest possible world develops slowly, with performance at 12–14 years still
+approaching adult levels [@rafetseder2010counterfactual; @rafetseder2013counterfactual];
+and children answer single counterfactual questions before they can treat alternatives as
+possibilities [@beck2006children]. [Marr:A] In adults, truth-value N400 effects were as
+large and as early for counterfactual as for real-world sentences in sufficiently
+constraining contexts [@nieuwland2012if], and in judging whether one billiard ball caused
+another's path, people spontaneously looked to where the second ball would have gone had
+the first been absent [@gerstenberg2017eyetracking]. Equal and immediate truth-value
+effects, an implementational measure, imply that the supposed world is available as a
+context for semantic evaluation as soon as words are integrated, an algorithmic claim.
+[Marr:A/I] Counterfactual thought is reviewed by Byrne [@byrne2016counterfactual]. No
+study administers nearest-possible-world items to LLMs with human baselines.
+
+**Cross-system profile.** Across systems, the same diagnostics separate inference over a
+structured causal or mental-state model from surface retrieval. Adults meet the full
+profile, and children meet structure sensitivity and dual representation of factual and
+supposed worlds at four to five years; LLMs meet it on causal, counterfactual and ToM
+problems only when an explicit symbolic procedure or state is imposed (the belief tracker,
+the formal-steps prompts, the explicit counterfactual procedure); animals meet it within a
+trained or ecological domain but transfer poorly across formats, and no animal study tests
+structured counterfactual inference (Chapters 04 and 07). [Marr:A] The convergence points
+to one missing ingredient in unscaffolded models: an operation over a structured
+representation that applies whatever the content, the algebraic rule governance of the
+classical tradition tested on causal and mental structure. [Marr:A]
+
+**Open problem.** Do reasoning-trained models pass the CounterBench and Corr2Cause renaming
+tests without an imposed procedure, with errors no longer concentrated in propagation?
+Results for 2025–2026 reasoning models on these benchmarks were not found in peer-reviewed
+form.
+
+## 13. Synthesis: where the boundary lies
+
+**Table 5. The criteria against the evidence.**
+
+| Criterion | Strongest evidence of failure | Strongest evidence of success | Status | Marr |
+|---|---|---|---|---|
+| Strong systematicity (lexical) | SCAN add-jump, COGS lexical splits from scratch | Pretrained T5 on add-jump; MLC; prompted and grammar-augmented methods | Largely solved with pretraining or scaffolds; inflated by lexical exposure | A |
+| Productivity and structural generalisation | SCAN length; SLOG centre embedding; Chomsky-hierarchy tasks | Least-to-most; CSL; index embeddings; stack-augmented networks | Solved only with explicit structure; centre embedding unsolved without it | A |
+| Operations over variables | Counterfactual variants; probability dependence; numeric perturbations | Code-executing models on analogy variants; reasoning models on rare variants | Narrowed; dependence on familiarity persists | A |
+| Role-filler independence | Reversal; Winoground; image binding | Reverse training; joint-embedding design with memory layers | Mitigated by training objective; multi-place relations untested | A |
+| Structured world model | Myhill-Nerode incoherence; detours; greedy proof planning | Othello on synthetic data | Emerges under dense coverage only | A |
+| Causal and counterfactual inference | CLadder, Corr2Cause, CounterBench near chance without procedure | Imposed procedures; normative collider judgments | Competence located in imposed procedure | C/A |
+| Recursive mentalising | Perturbations; incoherence across query types; option matching | Canonical batteries; robustness of reasoning models | Robust on canonical items; incoherent across queries | C/A |
+| Sound multi-step inference | Collapse with depth; error compounding; proof-validity gaps | Formal provers; natural-language olympiad scores | Guarantees only from symbolic checkers | C/A |
+
+[Marr:A]
+
+The evidence supports a two-part boundary. At the level of representation, a single pass of
+a log-precision Transformer cannot compute inherently serial functions for unbounded inputs
+under standard conjectures; intermediate steps lift this limit by turning the network and
+its output into a sequential machine with a buffer. At the level of learning, even when a
+general algorithm is representable, gradient training on a finite distribution tends to
+select interpolants that are correct only on the training region (min-degree interpolators,
+shortcuts), and the remedies that work in this literature (stacks, tapes, index embeddings,
+grammars, decompositions, executors, checkers) supply what symbolic theories posit:
+addressable memory and variables that range over positions or values independently of their
+training frequency. [Marr:A] This licenses the symbolic camp's weaker thesis, that
+systematic generalisation needs symbolic structure somewhere in the system, while the
+structure need not be hand-built in the network's weights. It does not license the stronger
+thesis that no trained network can acquire such structure: the reversal mitigations, the
+Othello result on synthetic data, structural grokking and the meta-learning results show
+that networks acquire some of it under special conditions, and the cases where vanilla
+networks succeed require far more data or training than humans and remain distribution-bound.
+[Marr:A]
+
+Five internal debates organise what remains open. (1) *Innate or learned structure:* Fodor
+and Pylyshyn and Marcus hold that symbol manipulation over variables must be part of the
+architecture [@fodor1988connectionism; @marcus2001algebraic]; Lake and colleagues allow it
+to be acquired through learning-to-learn [@lake2017building; @lake2023human]; Chollet
+locates intelligence in efficient program acquisition from minimal priors
+[@chollet2019measure]. (2) *Implementation versus elimination:* whether a network that
+implements binding (tensor products, index embeddings, memory layers) vindicates or refutes
+the camp depends on whether constituents must be causally efficacious
+[@fodor1990connectionism] or may be graded [@smolensky1988proper], a question the binding
+diagnosis of the reversal curse revives [@wang2025reversal] (Chapters 08 and 12). (3)
+*Where the symbolic component sits:* Marcus argues for hybrids with explicit knowledge and
+reasoning modules [@marcus2020next]; Kambhampati argues that LLMs should generate candidates
+for sound external verifiers [@kambhampati2024large]; the expressivity results show that
+serial generation into a buffer already makes a Transformer a more powerful sequential
+device [@merrill2024expressive] (Chapter 11). (4) *Expressivity or learning:* circuit and
+communication-complexity bounds give the clearest in-principle limits
+[@merrill2023parallelism; @peng2024limitations], but the camp's classical argument concerns
+generalisation outside the training space, which learnability results address
+[@marcus1998rethinking; @abbe2023generalization; @liu2023transformers;
+@zhou2024algorithms]. (5) *The human baseline:* systematicity as idealised competence
+[@fodor1988connectionism] versus measured human performance with content effects and
+inductive biases [@lake2019human; @lampinen2024language] determines whether "human-like"
+error patterns count for or against a model (Chapter 13). [Marr:C/A]
+
+## Summary
+
+- The symbolic criteria for reasoning (strong systematicity, productivity, operations over
+  variables outside the training space, role-filler independence, inferential coherence,
+  structured world models) converge on one test: behaviour invariant to a rule's variable
+  values and to irrelevant change, and degrading only with the algorithm's complexity.
+  [Marr:C/A]
+- Networks trained from scratch fail that test in a recurrent pattern at novel roles,
+  novel structures, converse relations, greater length or depth, and perturbed or
+  obfuscated variants; pretrained and reasoning-tuned LLMs show the same signature with a
+  higher threshold. [Marr:A]
+- SCAN, CFQ and COGS are now largely solved, but every near-ceiling method contains an
+  explicit grammar, parser, decomposition or executor; removing it returns accuracy on the
+  hard splits to near zero, and lexical exposure inflates pretrained scores. Whether a
+  network executing a prompted decomposition is itself systematic is unresolved. [Marr:A]
+- Structural generalisation (deeper centre embedding, new argument positions, longer
+  outputs) remains the hard core; format artefacts (ReCOGS, variable-free forms) explain
+  part of the earlier failure but not centre embedding. [Marr:C/A]
+- Formal results bound single-pass Transformers to small parallel circuit classes under
+  stated precision and complexity assumptions; intermediate steps add power in proportion
+  to their number; learnability results explain why trained networks select
+  distribution-bound solutions. Expressivity is not learnability. [Marr:A]
+- LLM theory-of-mind and causal-counterfactual successes on canonical items do not survive
+  structure-sensitivity, renaming and coherence diagnostics; explicit symbolic states or
+  procedures restore most of the gap, and an internal belief-binding mechanism exists for
+  explicitly stated access. [Marr:A]
+- Verifier-trained reasoning models are where the gap has narrowed most; their guarantees,
+  where they exist, come from symbolic checkers, and the natural-language olympiad results
+  qualify, without withdrawing, the claim that sound reasoning needs an external verifier.
+  [Marr:C/A]
+- The evidence supports the weaker thesis that systematic generalisation needs symbolic
+  structure somewhere in the system, not the stronger thesis that no trained network can
+  acquire it. [Marr:A]
+
+## Open questions
+
+- Does MLC-style meta-learning generalise, at human accuracy, to grammars that differ from
+  every meta-training grammar in a specified structural respect (new rule types, deeper
+  nesting)? A preregistered split with human controls on identical items would settle it.
+- Does dynamic least-to-most prompting keep its COGS structural-case accuracy when every
+  lexical item is replaced by an unseen character string, following the lexical-exposure
+  protocol?
+- With unlimited output tokens and a correct algorithm in the prompt, does a reasoning
+  model's per-step error on Tower of Hanoi or multi-digit multiplication stay flat as
+  instance size grows, or rise at the rate error compounding predicts?
+- Does a model that breaks the reversal curse through disentangled concept representations
+  also pass converse inference for three-place relations with novel agent-patient-recipient
+  assignments, without additional data, in a fully crossed design?
+- At child-scale input, does any architecture without explicit hierarchical structure
+  generalise question formation hierarchically under the language-modelling objective?
+- Under which training distributions does next-step accuracy coincide with Myhill-Nerode
+  coherence? Systematically varying state-space coverage would yield a learnability curve
+  for structured world models.
+- Do the internal variables identified by causal-abstraction analysis predict which of the
+  behavioural diagnostics in Table 2 a model passes? Applying both to the same models would
+  test whether mechanistic and behavioural criteria agree.
+- Do reasoning-trained models pass CounterBench and Corr2Cause variable-renaming tests
+  without an imposed procedure, and do adults and models given identical theory-of-mind
+  perturbations in identical formats differ in the rate at which answers follow the altered
+  premise?
+- What fraction of gold-claimed natural-language IMO 2025 proofs pass the Lean kernel once
+  formalised?

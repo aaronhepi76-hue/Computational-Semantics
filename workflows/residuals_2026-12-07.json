@@ -1,0 +1,1094 @@
+[
+ {
+  "stage": "draft",
+  "chapter": "01",
+  "kind": "dropped_findings",
+  "text": "Fodor (2010) TLS review 'Woof, woof' circularity objection to Carey's bootstrapping: key fodor2010woof is unverifiable. rey2014innate carries the circularity point instead."
+ },
+ {
+  "stage": "draft",
+  "chapter": "01",
+  "kind": "dropped_findings",
+  "text": "Dayan (2009): the specific objections to Gallistel and King (a functionalist concession, cortical uniformity and others) could not be checked against the text. Only the verified fact that the review was critical is cited."
+ },
+ {
+  "stage": "draft",
+  "chapter": "01",
+  "kind": "dropped_findings",
+  "text": "Shusterman et al. (2011): left out because one note record misrepresents what it found."
+ },
+ {
+  "stage": "draft",
+  "chapter": "01",
+  "kind": "dropped_findings",
+  "text": "Cummins (1996) and Churchland and Sejnowski: details only hedged, because the specific claims could not be checked against the full text."
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "eLife assessment's reviewer doubt that the shape-sequence findings warrant the label 'language of thought' (seen only via search summaries; no verified key)"
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "Details of Dayan's 2009 argument against Gallistel and King beyond the verified summary (only the general critique is cited)"
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "2024-2026 reassessments of number-selective units in networks (note 16; keys unverified)"
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "A published Marcus response to Geambasu et al. 2023 or ManyBabies 3 (none located; omitted rather than asserted)"
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "Frequency-tagging confound critiques of Ding et al. 2016 (referenced only by chapter cross-reference, not cited, as no verified key was checked here)"
+ },
+ {
+  "stage": "draft",
+  "chapter": "00",
+  "kind": "dropped_findings",
+  "text": "The thesis that classical architectures explain systematicity no better than connectionist ones without auxiliary hypotheses (attributed to Aizawa 1997, not cited; the book's wording was unchecked, so only the explanatory-standard claim is used)"
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The Rabagliati phrase 'statistically robust evidence' comes from the verification record (full text), not the abstract I checked online."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The Frankland and Greene full-text check (no cross-role analysis reported; role-neutral noun decoding failed) relied on a WebFetch page summary. Only the conservative 'did not report a test' wording was used."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Dayan's specific objections, Cummins 1996 and Churchland and Sejnowski 1988 remain checkable only at abstract or secondary level. The chapter hedges them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The chapter's evidential prose refers to 'the research notes' and 'the gap research (note 15/17/18)'. This meta-commentary may be a style issue for the style or Marr reviewer."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Table 4 cell 'How much association? None [@gallistel2013neuroscience]' compresses Gallistel's position. The note 13 takeaway supports it, but the abstract speaks of LTP not explaining associative learning."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Several edited paragraphs now have over-long, unwrapped source lines. This does not affect the render, but a style pass may rewrap them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "FOXP2 nuances in note 18 are not reported: Coop et al.'s reply to Krause, and the Maricic intron-8 candidate sweep. The chapter's conclusion still follows the note's inference."
+ },
+ {
+  "stage": "draft",
+  "chapter": "02",
+  "kind": "dropped_findings",
+  "text": "Martorell et al. (2026 bioRxiv preprint): structure-driven rather than lexically driven low-frequency synchrony. Note 02 saw only the title or abstract; no verified key."
+ },
+ {
+  "stage": "draft",
+  "chapter": "02",
+  "kind": "dropped_findings",
+  "text": "Slaats et al. (2026 preprint): joint coding of structure and probability in high gamma. Note 02 saw only the title or abstract; no verified key."
+ },
+ {
+  "stage": "draft",
+  "chapter": "02",
+  "kind": "dropped_findings",
+  "text": "Milway (2025, LingBuzz 008314): conceptual critique of Kallini et al., cited by Ziv et al. Unchecked in note 10; no verified key."
+ },
+ {
+  "stage": "draft",
+  "chapter": "02",
+  "kind": "dropped_findings",
+  "text": "No other finding was dropped. Every other claim used from notes 02, 10 and 18 rests on keys marked verified or corrected."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The chapter is now about 5,900 words excluding citations, above the 3,500-5,000 target, mostly because of the restored challenges and responses. A later style/length pass should trim without dropping them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Several interpretive bridges are still the chapter's or the gap notes' own inferences, now labelled as such: the D1/D2 reading of navigation codes, the claim that Piccinini (2025) contests only D2/D3, and the index/content split. A Marr-discipline reviewer should confirm they are presented as inferences throughout."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The Dayan (2009) colocation argument was left out because its record says it was corroborated only by search excerpts; only the verified opening-paragraph point is used."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The IMO 2025 natural-language result rests on a non-peer-reviewed DeepMind blog (luong2025advanced). Per charter 5.1 it is not the sole support for a claim about reasoning (dekoninck2025open is peer reviewed), but a later reviewer may prefer to move it to Chapter 11 only."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Other review/ and evidence_matrix files show uncommitted changes from other agents. I did not touch them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The claim that Chomsky (2021) and Chomsky et al. (2023) reformulate Merge over workspaces rests on the note author's background knowledge; the verifiers did not read those texts (the chapter says the reformulation is 'not assessed here')."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Whether Wilcox, Futrell and Levy's models were trained on child-sized input was not checked. This decides whether their result is a true exception to the claim 'no learner tested ... from child-like input'."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The Smith, Tsimpli and Ouhalla (1993) quotations were confirmed from a full-text PDF hosted on a university course site (ehu.eus), not from the publisher."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The Skeide and Friederici (2016) and Hauser and Watumull (2017) claims were checked only against an abstract or title and summary; their full texts were not accessible."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "By wc -w the file is about 10,500 words including tables and the review log; prose without tables, citations or the log is about 8,855, inside the 6,000-9,000 target."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Other files under review/ show uncommitted changes in the working tree made by other agents; this review touched only review/02_biolinguistics.md."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "Length: the body is about 6,300 words including tables and citation keys, above the 3,500-5,000 target. Reaching 5,000 would mean cutting challenges and replies restored by the evidence-and-honesty review (language-model syntax successes, the IMO 2025 result, the inflection debate, the macaque recursion caveats), which this lens must not undo. If the target is binding, a later pass could replace some of that detail with cross-references to Chapters 02, 05, 10 and 11."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The new brain-level diagnostic for logical inference rests on a contested literature (Monti and Osherson; Coetzee et al. versus Prado et al.). Chapter 07 should present that dispute consistently with the one sentence given here."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The rhesus set-size result (hauser2000spontaneous) is flagged as having no independent replication. A later reviewer may prefer to drop it rather than rely on a single-laboratory paradigm."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "00",
+  "kind": "residual_concerns",
+  "text": "The claim that no study has tested whether QDPM's properties co-occur more often than chance comes from the writer and the notes. A targeted search could confirm that no such clustering analysis exists."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Length is at the 9,000-word ceiling only on a prose count that excludes citation keys and Marr tags (about 8,997). The raw count including keys and tags is about 9,410."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The Frankland reanalysis (lalisse2021distributed) is a preprint drawn from note 08, which is not one of this chapter's primary notes. Its key is verified with fidelity 'partially'; the quoted phrase matches the verification record."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The two-sided reading of the Ryan et al. amnesia result in Section 6 is the chapter's own analysis. No published Gallistel response to it was located."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "The convergence claim (Section 11, Summary) still infers that the Spelke strand endorses operations over variables and role\u2013filler binding; Spelke's texts may not state this explicitly."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Planton et al.'s 'auditory and visual' modality and Sabl\u00e9-Meyer et al. 2022's two confirming experiments rest on the verification records, not on a re-read of the full texts in this pass."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "01",
+  "kind": "residual_concerns",
+  "text": "Comparative 2026 results (Li et al., Pajot et al., Sabl\u00e9-Meyer et al. 2026, Dighiero-Brecht preprint) are recent and unreplicated. The graded-uniqueness conclusion may shift."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "references.bib holds duplicate verified keys for the same works: musso2003brocas/musso2003broca and berwick2016only/berwick2016why. Chapters 02, 10 and 18 use different keys for each, which may yield duplicate reference-list entries."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Prose length is at the 9,000-word ceiling (by a count that excludes tables, citations and the review log); wc -w on the whole file is about 11,250. A later stage that adds text will exceed the target unless it also cuts."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The glosses for parasitic gaps and across-the-board extraction, and the N-bar example 'yellow bottle', are textbook illustrations rather than claims checked against sources. The 'yellow bottle' example is not confirmed as Lidz et al.'s stimulus."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "Table 2 status 'replicated across architectures' for McCoy et al. 2020 is not one of the protocol's four status values."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "02",
+  "kind": "residual_concerns",
+  "text": "The new open question on a human matched-offset test (constituency-defined vs count-defined agreement markers) assumes no such human study exists. Note 10 records only that none has been run on language models."
+ },
+ {
+  "stage": "draft",
+  "chapter": "04",
+  "kind": "dropped_findings",
+  "text": "Kamil and colleagues' later statement (1999 reply to Biegler et al.) that nutcracker test distances lay within the trained range, which would make the halfway-rule transfer interpolation: no bibliography key exists for the reply, so the chapter says only that the literature has not settled interpolation versus extrapolation."
+ },
+ {
+  "stage": "draft",
+  "chapter": "03",
+  "kind": "dropped_findings",
+  "text": "Attribution of the interpolation (not extrapolation) point to Kamil and Jones's 1999 reply to Biegler et al. (Animal Behaviour 57) was dropped because the reply has no bibliography key; the fact is kept, stated as a property of the 1997 design and cited to kamil1997seedstoring."
+ },
+ {
+  "stage": "draft",
+  "chapter": "03",
+  "kind": "dropped_findings",
+  "text": "Identification of the rat novel-shortcut task in Grieves and Dudchenko (2013) as a replication of the Hazen, Lockman and Pick (1978) child task was omitted; the 1978 study has no bibliography key."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "The Kamil and Jones 1999 reply (Animal Behaviour, doi 10.1006/anbe.1998.1004, 'How do they, indeed? A reply to Biegler et al.') exists in Crossref but has no references.bib key. The chapter states its content only through note 14's record. A bibliography entry would let it be cited directly."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "rozin1976evolution is marked unverifiable in note 04's record and verified in note 03's (OpenAlex chapter record), with content never checked. It is cited once as background at title level."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Note 14's KQ3 takeaway still says 'the literature does not settle' interpolation versus extrapolation, against its own verifier note. That is a notes-layer fix for the note's owner or verifier."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "The cross-reference 'Continuous-resource accounts ... (Chapter 00)' depends on Chapter 00 keeping its resource-model passage. Chapters 05 and 08 are not yet written and might be better targets later."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "The Hauser-lab rhesus paradigms, the bee-zero and bee-arithmetic results, and the duckling relational imprinting still have no independent replication. The chapter flags this but leans on them for parts of sections 3 and 5."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "yartsev2011grid: a published Nature comment (2012, 488:E1-2, with a reply) disputes the bat argument against oscillatory-interference models. The notes and the bibliography do not have it, so it was not added. The chapter's 'counts against' wording is moderate but leaves out a contested exchange."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "kamil1997seedstoring: the point that the novel distances lay within the trained range (interpolation) comes from the authors' 1999 reply in Animal Behaviour, which has no bibliography key. The chapter states it as a property of the 1997 design, but the 1997 abstract does not give the ranges. Adding the reply to references.bib would make the attribution exact."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "walcott1973effect: only the opening paragraph has been verified, so the anaesthesia result rests on thin verification. Rechecking the full text (SORA archive) is advisable."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "gallistel2004learning: individual curves being step-like is presented without challenge. The notes record no reanalysis showing that abrupt individual curves can arise from gradual processes, but a targeted search for one may be warranted."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "hermer1994geometric (toddler reorientation): replication and feature-use challenges belong to note 05 and Chapter 05. This chapter cites the toddler result only for geometry encoding and defers there."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "sablemeyer2025response is a non-peer-reviewed preprint and is the only model fit of the crow data. The chapter labels it a preprint, but the crow conclusion should be revisited if a peer-reviewed reply or reanalysis appears."
+ },
+ {
+  "stage": "draft",
+  "chapter": "05",
+  "kind": "dropped_findings",
+  "text": "None dropped for citation reasons: every finding used rests on keys verified or corrected in references.bib. Omitted for scope or length only: PLATO and network number-unit work, Halford's relational complexity, corvid and parrot object permanence, salamander and guppy quantity details, and the Wilcox 2009 hemodynamic study (removed because it recorded only occipital and temporal cortex, so it cannot support a parietal claim)."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Each section's closing 'Open problem' in \u00a78, \u00a79 and \u00a710 repeats an item in '## Open questions' verbatim. Protocol \u00a75 asks each section to state its open problem, so they were left in place."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Including tables the chapter is about 10,260 words. Prose alone (9,678) is within the 7,000\u201310,000 target."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "The \u00a711 table still lists innate components ('integration architecture' for insects, 'clock architecture' for timing) for which the chapter cites no developmental or controlled-rearing evidence."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "The 'Against the four tests' tally is the review's own judgement. T2 for the inherited migratory vector rests only on its entering a compass operation."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "The fMRI component of doeller2008distinct (hippocampal versus striatal learning) is absent from the verified record. If verified, it would restore implementational evidence for boundary geometry in humans."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "03",
+  "kind": "residual_concerns",
+  "text": "Several pre-existing prose lines exceed the file's usual wrap width (cosmetic only)."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Length: about 9,130 words of prose (about 9,570 counting citation keys and tags), against a 6,000-9,000 target. It was already about 9,280 when the review started. Further cuts would remove evidence or honesty-clause content; a later editor could cut the duplicated per-section 'Open problem' lines or Table 4 versus the Summary."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "The PubMed abstract of veit2013abstract confirms abstract-rule coding in crow NCL but does not name the rules (match/non-match). The reworded section 5 open problem avoids depending on this, but no source was found for the claim that no bird or insect single-neuron recordings code stimulus sameness itself; it follows note 04 ('was found')."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "rozin1976evolution is 'unverifiable' in note 04's verification record but 'verified' (not_checked) in references.bib via note 03's record; the chapter cites it once as background (writer's flag, unchanged)."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Kamil et al.'s 1999 reply (interpolation, not extrapolation) has no bibliography key; the chapter states it via the gap research without citing it, as the previous reviewer left it."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "04",
+  "kind": "residual_concerns",
+  "text": "Several primate object-tracking and singular-plural results rest on Hauser-lab paradigms without independent replication; the chapter flags this, but the primate conclusions remain fragile."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The chapter is now about 10,300 words by wc, including a review log of about 700 words. Prose alone is about 9,500, above the 6000-9000 target. A later pass could trim the comparative asides in sections 2 and 3.3."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The network number-unit work (Nasr 2019, Kim 2021) and the Zhang and Wu reply were left out on purpose. They target note 04's inference from number neurons in naive animals, which this chapter does not make. Chapter 04 should carry them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Some cells in Tables 1 and 3 are the chapter's own inferences, such as 'Predicted if model updating is effortful'. Only Jasbi et al. (a preprint) and Feiman et al. back the minimal-account column, and only for the 12-month data."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Lucca et al. 2025 (ManyBabies 4) has a correction notice (10.1111/desc.70029) whose content was not checked. The Current Biology dispatch commenting on Papeo et al. 2024 was not consulted."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The adult aphasia evidence against language as the online combiner (Bek 2010) is a small lesion series. Note 15 flags small series and lesion counter-evidence for relational reasoning; the chapter states only the reorientation result."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Raw wc -w on the whole file is about 11,070 because of the four tables and two review logs. Only the prose measure (about 8,900) is within the 6,000 to 9,000 target; if the target counts tables, the chapter is still long."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Treating the OTS pointer set as D2 (a few all-or-none states) is this chapter's reading. Chapter 00 says explicitly only that object files are a discrete index whose features may be graded; the integrated report should align the two."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "In-section open problems still partly repeat the end-of-chapter Open questions list. The protocol requires both, so the overlap is structural."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Section 6's new Format paragraph makes untested inferences ('candidate D1 register', 'distinct role registers'), flagged as such in the text."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Chapter 04 does not cover animal object permanence. This chapter now covers apes and Jaakkola briefly, but the corvid, parrot and dog results in gap note 16 are covered in no chapter."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "Landau, Gleitman and Spelke 1981 (blind child, gap note 14) was added and then removed for length. It is a candidate landmark for core geometry if the length budget allows."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "05",
+  "kind": "residual_concerns",
+  "text": "The git diff is large because paragraphs were reflowed; a word-level diff is the easier way to review the changes."
+ },
+ {
+  "stage": "draft",
+  "chapter": "07",
+  "kind": "dropped_findings",
+  "text": "Fodor's TLS review of Carey (key fodor2010woof) pressing the circularity objection to Quinian bootstrapping: key unverifiable, so the review is not cited; the circularity objection is carried instead by fodor1975language, fodor1981present, fodor2008lot and rey2014innate."
+ },
+ {
+  "stage": "draft",
+  "chapter": "08",
+  "kind": "dropped_findings",
+  "text": "Dayan's (2009) objection that in the brain storage and computation appear colocated and broadly distributed rather than separated as in a von Neumann machine: the key dayan2009neurocomputational is verified, but the verifier could read only the opening paragraph and this point rests on search-engine excerpts of the paywalled review, so only the verified opening-paragraph quotation is used."
+ },
+ {
+  "stage": "draft",
+  "chapter": "08",
+  "kind": "dropped_findings",
+  "text": "Critical comments on the Aplysia RNA-transfer result (bedecarrats2018rna): note 08 found these only in non-peer-reviewed press coverage with no bibliography key, so the chapter reports only that no independent peer-reviewed replication was found."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Note 07 (finding 38, KQ3 gaps, C4) does not record that Jiang 2018 trained mirror lengths 2-3 and tested 4-5 untrained. This detail came from the PMC full text via WebFetch, so note 07 and its verification record should be amended to match the chapter."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Note 07 finding 26 and its landmark use still state the clean Friederici 2006 double dissociation that the note-02 verifier corrected. The note should be brought into line."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Herman 1984: no abstract or text is accessible; the five-word sentence figure rests partly on Herman 2010 and later work."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "The sea lion in Gisiner and Schusterman 1992 is named Rocky on the note's authority; the 1992 abstract does not name her."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Kanzi evidence rests on one bonobo, and Truswell's exclusion of 8 trials is an unresolved coding dispute (not significant on the original scoring). The chapter reports this, but the constituency conclusion is fragile."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Several pre-existing lines exceed 100 characters (e.g. the Girard-Buttoz sentence in Section 7); cosmetic only."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Verifier note on vandecavey2016domain records a failed large-sample replication of Scheepers et al. (2011) (Tooley & Dawkins 2026, Memory & Cognition, doi 10.3758/s13421-026-01901-6). It is not in references.bib, so the chapter can only hedge \u00a76.2. Verify it, add it to the bibliography and cite it."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Verifier note on vosniadou1992mental records challenges to the earth mental-model findings as partly methodological artefacts (Nobes et al. 2005, 2022; Panagiotaki et al. 2006, 2008). None is in references.bib; \u00a73.6 still uses Vosniadou and Brewer against knowledge-in-pieces without them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "monti2012logic: the deep-frontal-operculum point and the generation/evaluation concession are unverified (no open full text). The chapter now flags them, but the open question on generating versus evaluating conclusions depends partly on them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Chapter length is about 10,600 words including tables and the review log, slightly above the 7,000-10,000 target. Later stages may need to trim."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "The writer dropped fodor2010woof (unverifiable). The circularity objection rests on fodor1975language, fodor1981present, fodor2008lot and rey2014innate, which is adequate, but Fodor's direct review of Carey 2009 is not represented."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "\u00a75.6 now leans on a single language-deprived case (baldo2015impaired) and on Gagne and Coppola's four homesigners. The open-question battery in \u00a75.6 remains the decisive test."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The PKM\u03b6-knockout challenge papers (memory persisting in \u03b6-knockout mice) are in neither note 08 nor references.bib. The chapter now reports only the Tsokas et al. compensation account of them. Note 08 should add and verify the original challenge studies."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Dayan's colocation objection to Gallistel & King remains unverified (paywalled; search-engine excerpts only). It stays dropped, but it is a notable challenge worth restoring if someone reads the full text."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Note 08 records no independent critique of the Purkinje intrinsic-timing result or of the bat no-theta argument. The absence of challenges there may reflect search scope rather than consensus, and network-timing accounts of eyeblink conditioning get little coverage."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The 8.4 statement that synaptic-plasticity theorists do not share the Ryan\u2013Gallistel reading is the review's synthesis from the Table 8.2 sources (Langille & Brown; Lisman et al.; Titley et al.), not a quoted reply to Ryan et al. (2015)."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Many prose lines, some written before this review, exceed the usual wrap width. This is cosmetic only, since pandoc reflows them."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "review/08_implementation_memory.md is untracked in git, so there is no diff baseline for this review's changes."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Prose is about 8,000 words excluding citations and tables, at the top of the 5,000-8,000 target; counting table text (~550 words) it is slightly over."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Watumull/Lobina recursion claim tagged [Marr:C/A/I] is a meta-claim about senses of recursion across levels rather than a cross-level inference; left as written."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "Section 10 does not state whether Berwick and Chomsky's proposed rewiring is the arcuate-fasciculus loop; the link to the Becker et al. (2025) tract finding is therefore implicit and could be made explicit if note 07 or 02 supports it."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "leroux2020call (great-ape call-combination review) from note 07 is not cited; judged minor."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "06",
+  "kind": "residual_concerns",
+  "text": "The working tree contains uncommitted changes to many other chapters and evidence-matrix files from other agents; only review/06_comparative_syntax.md was edited here."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Counting tables (citation-heavy cells), the body runs to roughly 9,600 words, above the 9,000 target. Prose alone (about 8,600) is within it. A later pass could shorten the working-memory slots-versus-resources paragraph in 8.8, which carries behavioural detail better suited to Chapters 05 and 13. That trim must keep the honesty additions (Elmore, Alvarez, Bays, Luck non-replication)."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The 'Is the index discrete?' paragraph in 8.8 and the capacity-signature paragraph in 8.6 are mostly behavioural (algorithmic-level) evidence in an implementational chapter. Each is linked to the chapter's argument, but neither has a neural test of the inference it supports."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "Chapter 03, section 4, also covers the hippocampal-entorhinal implementation, so the two chapters overlap. The report writer should avoid restating both."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The gloss that oscillatory-interference models generate grid periodicity from theta-band interference is background description. The Yartsev verification record supports only 'strongly argue against oscillatory interference models'."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "08",
+  "kind": "residual_concerns",
+  "text": "The section on the relation to the semantics and harness has not been written. It belongs to a later stage (ADR-0006)."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Prose is about 9,940 words, close to the 10,000-word upper bound; any later addition needs an offsetting cut."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "The chapter still refers to 'note NN' in the text (the convention in other chapters). A reader-facing final version might cite sources directly instead."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Section 4.2's sentence on Cheng and Newcombe 2005 (a review of the geometric module) does little for the argument about online shadowing. Kept because the previous reviewer placed it for honesty."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Section 5.3 still reports Monti and Osherson's deep-operculum and conclusion-generation points as unchecked against the source (flagged by the previous reviewer). A full-text check of monti2012logic would settle them."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Section 8.1's statement that human adults meet all five counterfactual diagnostics rests on note 19's synthesis across studies; no single study tests all five."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "07",
+  "kind": "residual_concerns",
+  "text": "Other files in the working tree (review/02, 08, 09, 10 and evidence_matrix E08) carry uncommitted changes from other agents; this review did not touch them."
+ },
+ {
+  "stage": "draft",
+  "chapter": "10",
+  "kind": "dropped_findings",
+  "text": "Milway (2025, LingBuzz 008314): a conceptual critique of Kallini et al. (2024). Note 10 lists it only as unchecked, and it has no verified bibliography key, so it was left out."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Tooley & Dawkins (2026, Memory & Cognition, doi 10.3758/s13421-026-01901-6, confirmed on Crossref) failed to replicate Scheepers et al.'s (2011) math-to-language priming with large samples. It is not in references.bib, so it cannot be cited here; it should be verified, added to note 15 and the bibliography, and cited in \u00a72.3."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The Mahowald et al. full text says LLMs 'have already overturned claims about the fundamental impossibility of acquiring certain linguistic knowledge\u2014including hierarchical structure and abstract categories'. This challenge to the argument from the poverty of the stimulus is not in note 10; consider adding it to the note and \u00a76."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The Smith, Tsimpli & Ouhalla (1993) quotations rest on note 02's full-text reading; the verifier could not re-check them (paywalled)."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Monti & Osherson (2012) points (ii), (iii) and the conclusion-generation concession rest on the researcher's reading of an author manuscript the verifier could not access."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The Hauser & Watumull (2017) record was verified only from its title and a Semantic Scholar summary, with no abstract."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "\u00a710's claim that Katzir and McCoy already stated the 'model would then be a theory' response is note 10's inference; Katzir's abstract does not state it."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The chapter is about 10,800 words including tables and the review log, above the 6000\u20139000 target. A later pass may need to trim."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Milway (2025, LingBuzz 008314), a conceptual critique of Kallini et al., remains unchecked and uncited."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Note 09 finding 69 (and probably the evidence matrix row) still reports Csord\u00e1s et al.'s '100% on SCAN length with a length cutoff' without saying it is a 26-token re-split. This should be corrected by the verifier stage; I did not edit the notes."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "lewis2024using is recorded in references.bib as an arXiv preprint; a peer-reviewed (e.g. CogSci 2024) version may exist and should be checked."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Section 12's thesis calls CLadder performance 'near chance' (GPT-4 62.03% against a 49.27% baseline). This follows note 19 but is borderline; the anti-commonsensical and nonsensical framing carries the claim."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Section 7's thesis ('only with pretraining far beyond child input') is in some tension with Mueller et al. 2023 (child-directed speech needed an order of magnitude less data). The tension is reported in the text, but the thesis wording was left as drafted."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Twelve-plus spot-checks were run on abstracts or full text via OpenAlex, arXiv and alphaXiv. Figures not in abstracts (e.g. CLadder step F1s, ToM percentages) rest on the verification records, not on fresh full-text checks."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "The chapter has no relation section yet. Per ADR-0006 it goes between '## Open questions' and the new '## Review log'."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "The new Section 10 sentence on how to read the hybrids (symbols needed vs learned components may absorb) follows note 20's uncited internal-debates entry and carries no citation."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "AoT+ and LLM-Modulo both at 82% on Blocksworld may compare different instance sets (LLM-Modulo used 50 previously failed instances); not checked against the AoT+ paper's Table 3."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "USAMO figures (none above 30%, most below 5%) come from the arXiv v6 abstract of petrov2025proof; note 20 says exact scores were not re-extracted."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Note 11 cites the anthropomorphising paper as kambhampati2025stop while the chapter uses kambhampati2025stopa (the ICML 2026 version); both resolve, but a later pass may want to reconcile the keys."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Marr-level discipline was not re-audited beyond tagging new sentences; that is another reviewer's lens."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Behavioural benchmark results used as evidence about procedures carry [Marr:A] under the chapter's convention, while the notes tag several of them [Marr:C]. This is consistent inside the chapter but differs from the notes and from other chapters."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Prose length is about 9,940 words counted by whitespace (keys, tags, tables and headings excluded), close to the 10,000 ceiling. A regex count that splits hyphenated tokens gives about 10,100. Tables add roughly 1,100 more."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Several section-level 'Open problem' statements (Sections 1, 2, 4, 8, 9, 12) are gap statements, not questions that an experiment could settle. Only the final '## Open questions' list was held to that standard."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "Some 2025\u20132026 results added or retained (Malek et al., Zhou et al. 2024, Palod et al., Aristotle, Seed-Prover) are preprints. They are marked as such but have no peer-reviewed replication."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "09",
+  "kind": "residual_concerns",
+  "text": "A WIP commit (f079e99) by another process captured part of this review mid-edit. The working tree holds the final state, which is not committed."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The Smith et al. (1993) quotations still rest on note 02's full-text reading; the paywalled article was not re-checked."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The inventory of Musso et al.'s 'unreal' rules was not checked against the paper, so how well it matches Moro-style count-based rules is unconfirmed."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Jia et al. (2026) is a preprint, and model size is confounded with pretraining on natural text; the third consequence in \u00a75.3 depends on it."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The C1\u2013C8 checklist in \u00a710 is note 10's synthesis, not a published checklist; the chapter flags this, but the condition statuses are the chapter's own judgement."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "The earlier Evidence and honesty review log refers to 'Table 5' under the old numbering; my log entry says so, but the old line was left unchanged."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Kean et al.'s 'logic intact in severe aphasia' sits uneasily beside Baldo's relational-reasoning deficits. The task difference (Kean's logic problems versus Raven's relational matrices) is asserted, not analysed in the chapter."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "10",
+  "kind": "residual_concerns",
+  "text": "Length is within target only just, if table pipes are counted (8,999 tokens); further additions will push it over."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Logic-LM's '39.2% / 18.4%' gains are described as 'relative' gains; I could not confirm from the notes whether the paper reports relative or absolute improvements, and left the earlier reviewer's wording unchanged."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Length is about 7,900 words excluding tables and link parentheticals, but about 8,200 if the protocol-required link parentheticals are counted, so the chapter sits at the top of the 5,000\u20138,000 target."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Table 4's LLM-built PDDL models row gives the guarantee as 'the planner's guarantees for the corrected model' because note 11 says only that the planners are sound; whether Guan et al.'s planners were run in complete configurations was not checked."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "11",
+  "kind": "residual_concerns",
+  "text": "Chollet 2019 is cited, following note 11's internal debates, as favouring discrete program search guided by learned intuition; the verification record covers the abstract, not this interpretive claim."
+ },
+ {
+  "stage": "draft",
+  "chapter": "13",
+  "kind": "dropped_findings",
+  "text": "Fodor's 2010 TLS review 'Woof, woof' pressing the circularity objection against Quinian bootstrapping: key fodor2010woof unverifiable, so the point is carried by rey2014innate"
+ },
+ {
+  "stage": "draft",
+  "chapter": "13",
+  "kind": "dropped_findings",
+  "text": "The intractability of probabilistic rival models is not rescued by approximation (kwisthout2011bayesian): omitted for framing reasons (charter 4.1) although the key is verified"
+ },
+ {
+  "stage": "draft",
+  "chapter": "13",
+  "kind": "dropped_findings",
+  "text": "Resource-rational reformulations of tractable cognition: omitted for framing reasons"
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The narrow human margin in Lakretz 2021 (p = 0.028) comes from the verification record, not a full-text check. If it is wrong, the 12.7 wording may need further adjustment."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The de Haan et al. 2026 details (two unsolved variants; the comparison with Claude with thinking off) rest on a 'partially' verification record; the full text was not re-fetched."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "12.7 and 12.9 say the agreement mechanism meets K1 (a high-level model specified in advance). Lakretz et al. found the number units by post hoc single-unit ablation, so K1 may be met only after the fact, as with modular addition. This is a judgement call and was left unchanged."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The chapter refers to research notes by number in its prose ('note 19', 'the gap note'). This may not suit a standalone review readership; that is a style question for a later pass."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The Bruns 2025 RASP result is called 'near-perfect' on ReCOGS_pos, which matches the abstract. The verification record lists one split at 92.2%, so 'near-perfect' may overstate a few splits."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The vandecavey2016domain verification record mentions a large-sample failed replication of the Scheepers et al. (2011) arithmetic-to-language priming effect (Tooley & Dawkins 2026, Memory & Cognition). It is in neither note 15 nor references.bib, so it cannot be cited. \u00a77 and \u00a78.5 lean on cross-domain priming, so a verifier should add it to note 15 and the bibliography."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The chapter is now about 11,400 words including the review log, above the 7,000\u201310,000 target. A style pass could trim it without losing the restored qualifications."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "Chapter 05 should be checked for consistency with the corrected reading of kabdebon2019symbolic: the authors claim abstract variables, which note 05 treats as the strongest remaining, unreplicated infant evidence."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The Embick and Marantz content in the notes was checked against the authors' 2000 draft, not the published 2005 comment. The chapter now avoids quoting it, but the characterisation is still unverified against the published text."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "No abstract was available on OpenAlex for woolgar2018fluid, bird2003deficits, krause2007derived, ullman2005neural or snedeker2004developing; their claims rest on the verification records."
+ },
+ {
+  "stage": "review-evidence",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The narrowed FOXP2 status (ancient selection neither established nor excluded) should be propagated to Chapter 02 or 07 if they state that the FOXP2 premise collapsed outright."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "Length: prose is about 9,400 words excluding tables and citations (about 10,200 with tables), slightly above the 6,000\u20139,000 target; the remaining content is all evidential and further cuts would drop coverage the brief requires."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "12.9 says symbol abstraction heads 'come with an explicit discrete model'; whether Yang et al. specified the three-stage model before their search was not checked against the full text."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The K7 conclusion for binding IDs (leaning to a graded format) is the chapter's inference from Feng and Steinhardt's abstract ('distance reflects discernability') and Gur-Arieh et al.; no source applies K7 directly."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "The statement that no transformer mechanism was shown to predict the Lakretz et al. (2022) nested-agreement failure rests on note 20 and the abstracts; the full text was not checked."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "12",
+  "kind": "residual_concerns",
+  "text": "Chapter 02 (biolinguistics) is cross-referenced as the search plan requires; the cross-reference was not checked against that chapter's final content."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "Length is still about 1% above the 10,000-word target for prose excluding tables and citation keys, and about 11,000 words with the three tables included."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The relativity, beyond-number and hierarchical-code paragraphs depend partly on gap-note inferences, which the text marks as such. A specialist should check the reading of haun2011plasticity; its published critique (Abarbanell et al. 2011) is not in references.bib, so it could not be cited."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "Table 13.3 still lists Pavlick and Geiger under 'emergence' in the Implementation row. That characterisation comes from the debates note and was not rechecked against the sources."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The writer omitted kwisthout2011bayesian and resource-rational reformulations on framing grounds. A complexity reviewer may want a non-framing mention of other tractability work in \u00a71.2."
+ },
+ {
+  "stage": "review-argument",
+  "chapter": "13",
+  "kind": "residual_concerns",
+  "text": "The \u00a78.2 correction (deduction is 'replicated' only for the inferential core) is an inference across two literatures, not a single study's finding. It should be reflected consistently in the integrated report."
+ }
+]

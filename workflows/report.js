@@ -6,6 +6,7 @@ export const meta = {
     { title: 'Write', detail: 'integrated report, research agenda, glossary' },
     { title: 'Review', detail: 'three independent lenses: framing and honesty, citation fidelity, argument and completeness' },
     { title: 'Revise', detail: 'apply every review finding to the report' },
+    { title: 'Check', detail: 'adversarial checks of the agenda and glossary; a final check that the report revision applied every major issue' },
   ],
 }
 
@@ -41,6 +42,15 @@ const ISSUES_SCHEMA = {
   },
   required: ['lens', 'issues'],
 }
+const CHECK_SCHEMA = {
+  type: 'object',
+  properties: {
+    file: { type: 'string' },
+    issues: { type: 'array', items: { type: 'string' }, description: 'one line per problem found and the fix applied' },
+    residual_concerns: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['file', 'issues', 'residual_concerns'],
+}
 const REVISE_SCHEMA = {
   type: 'object',
   properties: {
@@ -70,6 +80,13 @@ Write ${ROOT}/agenda/research_agenda.md with front matter (title, status: draft,
 3. A short priority list: the ten questions whose answers would most change the overall picture, with one sentence each on why.
 ${CITE_RULES}
 Return the structured object.`, { label: 'agenda', phase: 'Write', schema: DOC_SCHEMA })
+  .then(w => w && agent(`You are an independent adversarial checker of the research agenda of an academic literature review in the git repository at ${ROOT}. Assume it contains errors until you have checked; fix what you find directly in the file.
+
+${READ_FIRST}
+
+Agenda: ${ROOT}/agenda/research_agenda.md (the writer reported: ${JSON.stringify(w)}). Sources: the "## Open questions" and "## Summary" sections of every chapter in ${ROOT}/review/, chapter 13 in full, the notes' "Open questions" sections in "${NOTES}/" (quote the path), and ${ROOT}/bibliography/evidence_matrix.md.
+
+CHECK: (1) coverage: every open question in every chapter's "## Open questions" is either an agenda question or merged into one (list any you add); (2) each question is phrased so that an experiment, proof or formal analysis could settle it, and says which claim or debate it would decide; (3) the stated status of the evidence behind each question matches the chapters, including failed replications and contested results (charter 4.2); (4) every key exists in references.bib with verification {verified} or {corrected} and supports what it is cited for; (5) Marr levels are correct; (6) the priority list follows from the questions; (7) framing (charter 4.1) and no reference to CFS, the harness or semantics/ paths. Then set front matter status: reviewed, add a "## Review note" at the end (LLM-assisted; independently checked; one line per change), run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming the agenda. Return the structured object.`, { label: 'check:agenda', phase: 'Check', schema: CHECK_SCHEMA }).then(c => ({ written: w, check: c })))
 
 const glossP = agent(`You are writing the glossary for an academic literature review in the git repository at ${ROOT}.
 
@@ -79,6 +96,13 @@ Sources: the chapters in ${ROOT}/review/ and the notes in "${NOTES}/" (quote the
 
 Write ${ROOT}/docs/02_glossary.md with front matter (title, status: draft, date: 2026-12-07, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Define, alphabetically, every technical term the review relies on (aim for 60 to 100), for example: algebraic rule, approximate number system, assembly calculus, bootstrapping (Quinian), causal abstraction, central complex, core knowledge, discrete infinity, distributed alignment search, ephemeris function, externalisation, FLN/FLB, formal vs functional competence, I-language, impossible language, inferential promiscuity, interchange intervention, language of thought, LLM-Modulo, Marr's levels, Merge (external, internal), object file, path integration, poverty of the stimulus, productivity, read/write memory, role-filler independence, structure dependence, systematicity, tensor-product representation, variable binding. Each entry: a precise one- to three-sentence definition as used in this review, the Marr level(s) it concerns where relevant, a key citation, and the chapter(s) where it matters. ${CITE_RULES}
 Return the structured object.`, { label: 'glossary', phase: 'Write', schema: DOC_SCHEMA })
+  .then(w => w && agent(`You are an independent adversarial checker of the glossary of an academic literature review in the git repository at ${ROOT}. Assume it contains errors until you have checked; fix what you find directly in the file.
+
+${READ_FIRST}
+
+Glossary: ${ROOT}/docs/02_glossary.md (the writer reported: ${JSON.stringify(w)}). Sources: the chapters in ${ROOT}/review/ and the notes in "${NOTES}/" (quote the path).
+
+CHECK: (1) every definition matches how the chapters use the term and how the cited source defines it (fix contested terms so that the definition says which camp's usage it gives and notes the rival usage); (2) coverage: grep the chapters for technical terms used in two or more chapters that have no entry, and add them; (3) every key exists in references.bib with verification {verified} or {corrected}; (4) Marr levels and chapter pointers are correct; (5) entries are alphabetical; (6) framing (charter 4.1), and no reference to CFS, the harness or semantics/ paths (the glossary is a blind layer under ADR-0006; spell out "continuous flash suppression" if needed). Then set front matter status: reviewed, add a "## Review note" at the end (LLM-assisted; independently checked; one line per change), run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming the glossary. Return the structured object.`, { label: 'check:glossary', phase: 'Check', schema: CHECK_SCHEMA }).then(c => ({ written: w, check: c })))
 
 const report = await agent(`You are writing the integrated theoretical synthesis of an exhaustive academic literature review in the git repository at ${ROOT}.
 
@@ -139,6 +163,17 @@ Then append a short section "## Method and review note" stating that the report 
 
 Return the structured object.`, { label: 'revise', phase: 'Revise', schema: REVISE_SCHEMA }) : null
 
+phase('Check')
+const majors = allIssues.filter(i => i.severity === 'major')
+const finalCheck = revised ? await agent(`You are the final independent checker of the integrated synthesis report of an academic literature review in the git repository at ${ROOT}. Fix what you find directly in the file.
+
+${READ_FIRST}
+
+Report: ${REPORT}. Reviewers raised these MAJOR issues: ${JSON.stringify(majors, null, 1)}
+The reviser reported: ${JSON.stringify(revised)}
+
+CHECK: (1) every major issue was applied correctly, or rejected for a reason that holds up when you check the chapters and sources; apply any that were not; (2) the revision introduced no new error: run git diff on the report if it is tracked, otherwise read the changed sections named in "## Method and review note", and check new claims against the chapters and references.bib (verification {verified} or {corrected} only); (3) the executive summary and the comparison table agree with the body; (4) no reference to CFS, the harness or semantics/ paths. Extend "## Method and review note" with one line saying a final check was made and listing its changes. Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming the report. Return the structured object.`, { label: 'check:report', phase: 'Check', schema: CHECK_SCHEMA }) : null
+
 const agenda = await agendaP
 const glossary = await glossP
 
@@ -146,6 +181,7 @@ return {
   report,
   review_counts: reviews.filter(Boolean).map(r => ({ lens: r.lens, n: r.issues.length, major: r.issues.filter(i => i.severity === 'major').length })),
   revised,
+  finalCheck,
   agenda,
   glossary,
 }

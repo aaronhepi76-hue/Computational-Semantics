@@ -1,7 +1,7 @@
 ---
 title: "Biolinguistics: Merge, hierarchy and the neurobiology of syntax"
 chapter: "02"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["02", "10", "18"]
 method: "LLM-assisted synthesis, see workflows/chapters.js"
@@ -32,13 +32,13 @@ survived re-analysis. And the thesis that language is primarily an instrument of
 faces a robust dissociation between the language network and reasoning; the best reply to
 it concedes that the generative capacity is not exclusively linguistic.
 
-Sections 1 and 2 set out the object of inquiry and the operation Merge. Section 3 covers
-structure dependence, Section 4 the faculty of language in the broad and narrow senses
-(debated in Chapter 13), and Section 5 language and thought. Sections 6 and 7 cover the
-neurobiology and the linking problem. Section 8 covers impossible languages in human
-learners, extended to language models in Chapter 10, and Section 9 the dissociation
-evidence. Section 10 gives a synthesis by level. Comparative evidence is in Chapter 06,
-the composition of core systems in Chapter 07 and neural binding in Chapter 08.
+Sections 1 and 2 set out the object of inquiry and Merge; Section 3 covers structure
+dependence, Section 4 the broad and narrow faculty of language (debated in Chapter 13),
+Section 5 language and thought, Sections 6 and 7 the neurobiology and the linking problem,
+Section 8 impossible languages in human learners (extended to language models in Chapter
+10), Section 9 the dissociation evidence, and Section 10 a synthesis by level. Comparative
+evidence is in Chapter 06, the composition of core systems in Chapter 07 and neural binding
+in Chapter 08.
 
 ## 1. The object of inquiry: I-language, competence and discrete infinity
 
@@ -66,8 +66,8 @@ outputs [@watumull2014recursion] [Marr:C]. Huybregts argues that infinite genera
 null hypothesis for any generative procedure. In his view, scenarios in which language
 evolved step by step from a finite proto-language confuse performance with competence, weak
 with strong generation, and cardinal with ordinal numbers: "infinite generation cannot be
-reached with a stepwise approach" [@huybregts2019infinite] [Marr:C]. Table 1 states the
-four distinctions and their consequences.
+reached with a stepwise approach" [@huybregts2019infinite] [Marr:C]. Table 1 lists the
+four distinctions.
 
 Table 1. Four distinctions that govern what counts as evidence.
 
@@ -99,9 +99,7 @@ unchanged [@everaert2015structures] [Marr:C]. External Merge combines distinct o
 in {read, that book}. Internal Merge re-merges a term of an object, as in {which book, John
 read which book}. Internal Merge is the source of displacement, and only the structurally
 most prominent copy is pronounced. Merge's outputs map to the conceptual–intentional
-interface, with an ancillary mapping to the sensory–motor interface. Bolhuis and colleagues
-call it "a single repeatable operation that takes exactly two syntactic elements a and b
-and assembles them to form the set {a, b}" [@bolhuis2014language].
+interface, with an ancillary mapping to the sensory–motor interface.
 
 Three properties follow from the definition alone [Marr:C]. First, a set can be an input to
 Merge, so repetition builds nested sets of unbounded depth, which gives hierarchy and
@@ -132,9 +130,9 @@ formally coherent [@marcolli2025mathematical] [Marr:C].
 *Challenges and responses.* Usage-based accounts, the target here, hold that sequential
 structure has "considerable explanatory power" in language use [@frank2012hierarchical]
 and that recursion "emerges gradually by piggybacking on domain-general sequence learning
-abilities" [@christiansen2015language] [Marr:A]. These are claims about processing and
-learning. The symbolic camp's three replies move the dispute to the computational level:
-whatever the algorithm, it must compute a mapping that is stated over hierarchy. Structure dependence,
+abilities" [@christiansen2015language] [Marr:A]. The symbolic camp's three replies move
+this dispute about processing and learning to the computational level: whatever the
+algorithm, it must compute a mapping stated over hierarchy. Structure dependence,
 negative-polarity licensing and constrained ambiguity cannot be stated over strings, and
 "approximating observational phenomena is very different from formulating an explanatory
 account" [@everaert2015structures] [Marr:C]. Infinite generation cannot be reached
@@ -163,10 +161,10 @@ gives the example in many works from *Aspects* onward [@chomsky1965aspects;
 @chomsky1986knowledge], as Pullum and Scholz catalogue [@pullum2002empirical], and he states
 the general argument in the *Rules and Representations* précis [@chomsky1980rules]
 [Marr:C]. Negative-polarity *anybody* likewise needs a c-commanding licenser, not a
-preceding one. "The book I bought did not appeal to anybody" is well formed, but "\*The
-book I did not buy appealed to anybody" is not, hence "linear order should not enter into
-the syntactic–semantic computation" [@everaert2015structures] [Marr:C]. (A node c-commands
-its sister and everything its sister contains.)
+preceding one (a node c-commands its sister and everything its sister contains). "The book
+I bought did not appeal to anybody" is well formed, but "\*The book I did not buy appealed
+to anybody" is not, hence "linear order should not enter into the syntactic–semantic
+computation" [@everaert2015structures] [Marr:C].
 
 Table 2. Paradigms bearing on structure dependence.
 
@@ -222,12 +220,10 @@ errors. Their auxiliary-doubling errors track surface co-occurrence, which Ambri
 and Pine take as evidence against an innate constraint [@ambridge2008structure;
 @ambridge2014child] [Marr:A]. But children do not systematically produce the canonical
 structure-independent error, so the dispute concerns the constraint's source, not its
-existence. Generative acquisition research now models the input sensitivity at issue.
-Yang and colleagues argue that children use Merge-built structures from the earliest
-stages, while their developmental trajectories depend on the quantity of input
-[@yang2017growth] [Marr:C/A]. This account
-combines a computational-level constraint with a learning algorithm that is sensitive to
-frequency.
+existence. Within the generative programme, Yang and colleagues argue that children use
+Merge-built structures from the earliest stages, while their developmental trajectories
+depend on the quantity of input [@yang2017growth] [Marr:C/A]. This account combines a
+computational-level constraint with a learning algorithm that is sensitive to frequency.
 
 *Computational tests.* One study trained nine sequential sequence-to-sequence
 architectures, and tree-structured ones, on data that were ambiguous between a linear and
@@ -241,14 +237,14 @@ that the results "suggest that human-like generalization from text alone require
 biases than the general sequence-processing biases of standard neural network
 architectures" [@yedetore2023poor]. Lan, Chemla and Katzir argue that networks trained on
 child-sized corpora "do not succeed in acquiring or even adequately approximating
-wh-movement" in parasitic-gap constructions (one gap licensed by another, as in "Which
-paper did you file __ without reading __?") and across-the-board constructions (extraction
-from every conjunct). Enriched data helped one model, which the authors take as tentative
+wh-movement" in parasitic-gap constructions (a second gap that depends on the first) and
+across-the-board constructions (extraction from every conjunct). Enriched data helped one
+model, which the authors take as tentative
 support for the POS argument [@lan2024large] [Marr:A]. This answered Wilcox, Futrell and
 Levy, who reported that language models acquire filler–gap dependencies (between a
 displaced phrase and the position where it is interpreted) together with their
-unboundedness and island constraints (structures out of which no such dependency can
-reach), and who took this as evidence against the POS argument "for this particular structure"
+unboundedness and island constraints (structures that block such dependencies), and who
+took this as evidence against the POS argument "for this particular structure"
 [@wilcox2024using]. No published reply by Wilcox and colleagues to Lan and colleagues was
 found, so the filler–gap case remains contested. Chapter 10 treats these studies as tests
 of models. Here they estimate what a learner without built-in hierarchy extracts from
@@ -256,8 +252,9 @@ realistic input.
 
 The inference has a limit. The failure of the hierarchy-free learners tested so far on
 child-like input is evidence, by elimination over those learners, that children's
-hypothesis space includes constituent structure [Marr:A]. That supports
-the computational-level claim. By Berwick and colleagues' own argument, however, it does
+hypothesis space includes constituent structure [Marr:A]. If the hypotheses are framed
+over constituents, the rules a child can attain are stated over structure, which is the
+computational-level claim. By Berwick and colleagues' own argument, however, it does
 not show that the constraint is specific to language, since hierarchy and structure
 dependence are distinct [@berwick2011poverty]. No large multi-site replication of Crain and
 Nakayama's design was found.
@@ -271,7 +268,7 @@ and across-the-board constraints together?
 **Thesis.** The distinction between the broad and narrow faculty of language is a
 computational-level research proposal. The evolutionary claims about Merge concern the
 origin of a computational object, and the evidence bearing on them is indirect. Chapter 13
-treats the debate.
+(Sections 3 and 4) treats the debate.
 
 Hauser, Chomsky and Fitch separate the faculty of language in the broad sense (FLB) from
 the faculty in the narrow sense (FLN). FLB comprises sensory–motor and
@@ -309,8 +306,7 @@ do not reveal computations, that genetics is far from linking genes to linguisti
 processes, and that models rest on untested assumptions [@hauser2014mystery] [Marr:C]. The
 chain of inference runs from artefacts to symbolic behaviour, from that behaviour to a
 symbolic capacity, and from that capacity to a Merge-based I-language, and each link is
-indirect. The claim concerns when a computational-level capacity appeared; no
-implementational marker of it has been identified.
+indirect.
 Section 9 shows that the recent-selection premise of the gradualist rival's genetic
 argument is now unsupported, but that this does not support emergence in a single step.
 
@@ -333,7 +329,7 @@ making externalization (e.g., as speech or sign) an ancillary process"
 [@everaert2015structures] [Marr:C]. Their example is "How many mechanics did they ask if
 fixed the cars?". The sentence is blocked although it expresses "a perfectly fine thought",
 so "communicative efficiency is sacrificed for the sake of internal computational
-efficiency", and they find the reverse case "impossible to find". Chomsky describes each
+efficiency", and cases running the other way "seem impossible to find". Chomsky describes each
 language as a generative procedure that yields interpreted hierarchical expressions, "a
 kind of language of thought". On his account externalisation is ancillary and is where
 languages mainly differ, and linear order is a reflex of the sensory–motor system
@@ -357,7 +353,7 @@ Bedouin Sign Language developed systematic word order within a generation
 level. One network serves both sign and speech, which suggests a computation defined over
 abstract structure rather than over signals [Marr:C/I]. And the hierarchical structure of
 an emerging sign language is absent from co-speech gesture in the same manual modality, so
-learners supply it rather than the modality.
+it comes from the learners, not from the modality [Marr:C/A].
 
 *The challenge from dissociation.* Language regions localised in individual participants
 show "little or no response" to arithmetic, working memory, cognitive control or music
@@ -378,10 +374,10 @@ aspects of thought "engage distinct brain regions from, and do not depend on, la
 [@fedorenko2016language]. Only the later review by Fedorenko, Piantadosi and Gibson adds
 that language is "primarily a tool for communication" that "reflects, rather than gives
 rise to" human cognitive sophistication [@fedorenko2024language]. Mahowald and colleagues'
-distinction between formal and functional competence rests on these data, but their
-"formal competence" includes statistical regularities and so differs from I-language
-[@mahowald2024dissociating]; Chapter 10 discusses it. Whether the language network is a
-natural kind is itself disputed [@drijvers2025language; @fedorenko2025reply].
+formal–functional distinction rests on these data, but their "formal competence" includes
+statistical regularities and so is not I-language [@mahowald2024dissociating] (Chapter
+10). Whether the language network is a natural kind is itself disputed
+[@drijvers2025language; @fedorenko2025reply].
 
 *Responses.* Watumull argues that language is not "for" anything but creates thoughts,
 "primarily" for communicating with oneself. He also argues that dissociation studies test
@@ -415,7 +411,7 @@ Broca's area)? The lesions studied so far were large and perisylvian.
 
 **Thesis.** Independent methods find responses that scale with constituent structure, not
 only with word position or transitional statistics. The evidence is strongest at the
-algorithmic level, where parsers that build trees predict neural activity better than
+algorithmic level, where tree-building parsers predict neural activity better than
 sequential models fitted to the same data. At the implementational level the responses
 localise to a left fronto-temporal network. The network comprises BA44 and BA45 of the
 inferior frontal gyrus (IFG), the posterior superior temporal sulcus and middle temporal
@@ -458,7 +454,7 @@ only for a language the listener knew [@ding2016cortical] [Marr:I]. The result h
 reproduced with EEG [@ding2017characterizing] and with MEG source imaging implicating left
 ATL and IFG [@sheng2019cortical]. In stereo-EEG of 20 patients, superior temporal and
 inferior frontal sites built phrases and sentences while Heschl's gyrus tracked syllables
-[@lu2026intracranial]. Natural sentences also yield higher delta-band mutual information
+[@lu2026intracranial]. Natural sentences yield higher delta-band mutual information
 than jabberwocky or word lists [@kaufeld2020linguistic].
 
 Five challenges remain [Marr:I]. First, a word-level vector model, the associationist
@@ -484,17 +480,16 @@ than sentences, and the authors conclude that tracking reflects multi-word chunk
 syntactic or task-related rules [@lu2023deltaband]. N-gram statistics do not explain the
 tracking either [@ding2017rulebased]. These answers leave the registered null result,
 designed against the same lexical model, unexplained, so the lexical question is answered
-for their stimuli, not closed. A published exchange of letters
-then showed that the hierarchical premise is disputed even among researchers who accept
-the effect. Kazanina and Tavano argue that oscillations cannot build structure by
-chunking, because phrase durations are irregular and linear chunking misses hierarchy
+for their stimuli, not closed. A published exchange shows that
+the hierarchical premise is disputed even among researchers who accept the effect.
+Kazanina and Tavano argue that oscillations cannot build structure by chunking, because
+phrase durations are irregular and linear chunking misses hierarchy
 [@kazanina2023neurala]. Lo and colleagues defended delta-band chunking by questioning the
-premise that syntax consists of hierarchical phrase structures [@lo2023linguistic].
-Kazanina and Tavano replied that the construction and dependency grammars Lo and
-colleagues invoke are hierarchical too [@kazanina2023replya]. Ding defended a
-structure-building account, on which activity changes "when a new word is added to the
-structure or the unit closes" [@ding2023lowfrequency]. These three items are
-correspondence and were not peer reviewed.
+premise that syntax consists of hierarchical phrase structures [@lo2023linguistic]; Kazanina
+and Tavano answered that the construction and dependency grammars invoked are hierarchical
+too [@kazanina2023replya]. Ding defended a structure-building account, on which activity
+changes "when a new word is added to the structure or the unit closes"
+[@ding2023lowfrequency]. These three replies are correspondence, not peer reviewed.
 
 On balance, a purely lexical account is hard to sustain against the reversal and
 paired-word results. The task-chunking result cuts both ways: if chunks defined by
@@ -529,17 +524,16 @@ builds headed phrases predicts it (algorithm). With naturalistic stimuli the pic
 graded. Hierarchical metrics predicted left temporal fMRI responses beyond Markov metrics,
 but linear effects were widespread, including in the IFG [@brennan2016abstract] [Marr:A].
 A combined MEG and EEG study found "a large dominance of hierarchical processing"
-[@zacharopoulos2026disentangling].
+[@zacharopoulos2026disentangling] [Marr:A].
 
 The parser is not fixed. Parsers that build the same tree differ in when they posit a
 node: a top-down parser posits it before its words, a bottom-up parser after all of them,
 and a left-corner parser after its first constituent. Top-down node counts fitted MEG
-responses to Dutch stories best
-[@coopmans2025language]. In naturalistic fMRI, comprehension fitted a bottom-up parser and
-production a top-down one [@giglio2024diverging]. Nelson and colleagues' readers fitted a
-bottom-up or left-corner parser [Marr:A]. One reading is that these are language- or
-task-specific algorithms for a single competence grammar, as Marr's framework allows. That
-is an interpretation, not a result.
+responses to Dutch stories best [@coopmans2025language], and in naturalistic fMRI
+comprehension fitted a bottom-up parser and production a top-down one
+[@giglio2024diverging] [Marr:A]. One reading is that these are language- or task-specific
+algorithms for a single competence grammar, as Marr's framework allows. That is an
+interpretation, not a result.
 
 ### 6.4 Broca's area and the pars opercularis
 
@@ -558,17 +552,17 @@ tracked semantics [@goucha2015language]. Friederici proposes that BA44 and the a
 fasciculus "have evolved to subserve the human capacity to process syntax"
 [@friederici2017languagea]. Friederici and colleagues describe "a biologically determined
 computational cognitive mechanism that yields an unbounded array of hierarchically
-structured expressions" [@friederici2017languageb] [Marr:C/I]. The link from that mechanism
-to a cortical network is the correlational link supplied by these contrasts.
+structured expressions" [@friederici2017languageb] [Marr:C/I]. Only the correlational
+contrasts above link that mechanism to a cortical network.
 
 Two further results bear on what Broca's region computes. Grodzinsky and Santi conclude
 that its role in comprehension "is best explained by the syntactic movement account"
-[@grodzinsky2008battle] [Marr:A/I]. In Section 2's terms, which are this chapter's
-reading, the region would then process the filler–gap dependencies that Internal Merge
-creates. It would not implement Internal Merge itself, which is atemporal (Section 7).
-Intracranial probes in Broca's area
-recorded lexical (about 200 ms), grammatical (about 320 ms) and phonological (about 450 ms)
-stages during inflection [@sahin2009sequential] [Marr:A/I]. A distinct grammatical stage
+[@grodzinsky2008battle] [Marr:A/I]. On this chapter's reading, the region would then
+process the filler–gap dependencies that Internal Merge creates, not implement Internal
+Merge, which is atemporal (Section 7).
+Intracranial probes in Broca's area recorded lexical (about 200 ms), grammatical (about
+320 ms) and phonological (about 450 ms) stages during inflection [@sahin2009sequential]
+[Marr:A/I]. A distinct grammatical stage
 is what a separate computation predicts, but it does not prove that the stage applies a
 rule rather than retrieving a stored form.
 
@@ -617,11 +611,11 @@ that linear order belongs to externalisation (Section 5).
 In newborns the language network is bilateral, and its connectivity within each hemisphere
 is immature [@perani2011neural]. Left inferior frontal connectivity matures into
 adolescence, and complex grammar is not mastered before about age seven
-[@skeide2016ontogeny]; whether the late-maturing connection is specifically the dorsal
-BA44–pSTC pathway is not confirmed by the study's abstract. The human arcuate fasciculus has expanded temporal projections compared
-with those of chimpanzees and macaques [@rilling2008evolution] [Marr:I]. These are
-correlations between a substrate and a capacity; Chapter 06 sets them beside comparative
-behaviour.
+[@skeide2016ontogeny]; the study's abstract does not confirm that the late-maturing
+connection is specifically the dorsal BA44–pSTC pathway. The human arcuate fasciculus has
+expanded temporal projections compared with those of chimpanzees and macaques
+[@rilling2008evolution] [Marr:I]. These are correlations between a substrate and a
+capacity; Chapter 06 sets them beside comparative behaviour.
 
 ### 6.7 Where is structure built?
 
@@ -665,14 +659,12 @@ kinds of link [@embick2015towards] [Marr:C/A/I]:
 - *integrated* links, where neural data decide among such theories;
 - *explanatory* links, where neurobiology explains why the theory is as it is.
 
-The scheme concerns how all three levels are connected. Results on constituent size,
-frequency tagging and minimal phrases are correlational. Coopmans and colleagues tested
-parsers that "build exactly the same structure but differ in when syntactic information is
-added" [@coopmans2025language]. That is an integrated link at the algorithmic level
-[Marr:A], but it chooses among parsing strategies, not among theories of Merge. The parser
-comparisons of Nelson and colleagues and of Giglio and colleagues, and the hierarchical
-versus sequential comparisons of Section 6.3, are integrated in the same limited sense. No
-link is yet explanatory.
+Results on constituent size, frequency tagging and minimal phrases are correlational.
+Coopmans and colleagues tested parsers that "build exactly the same structure but differ in
+when syntactic information is added" [@coopmans2025language]. That is an integrated link at
+the algorithmic level [Marr:A], but it chooses among parsing strategies, not among theories
+of Merge. The other model comparisons of Section 6.3 are integrated in the same limited
+sense. No link is yet explanatory.
 
 The "merge" signature of Section 6.3 is a parser's reduce step, not Chomsky's Merge.
 Calling both "Merge" confuses levels. The defensible thesis is that comprehension uses an
@@ -690,18 +682,17 @@ There are candidate bridges between the levels [Marr:A/I]:
 - Martin and Doumas report that a DORA-style model, which binds roles to fillers in time,
   reproduces the cortical tracking of hierarchy [@martin2017mechanism].
 - Murphy's ROSE model assigns Representations to single units and ensembles, Operations to
-  high gamma, and Structures to low-frequency synchronisation and cross-frequency
-  coupling. Encoding uses distinct forms of low-frequency and phase–amplitude coupling:
-  delta–theta between pSTS and IFG, theta–gamma from IFG to conceptual hubs
-  [@murphy2024rose].
+  high gamma, Structures to low-frequency synchronisation and cross-frequency coupling, and
+  Encoding to specific low-frequency and phase–amplitude couplings linking pSTS, IFG and
+  conceptual hubs [@murphy2024rose].
 
 These are implementational theories of symbolic computation, in scope under the charter
 (Chapter 08). None has yet been tested against a rival mechanism that builds the same
 structures, which is what an integrated link at the implementational level would require.
 
-*Open problem.* Does a filler–gap dependency produce a neural signal that a matched
-paraphrase without displacement does not? The test would need to control working-memory
-load, as Makuuchi and colleagues did [@makuuchi2009segregating].
+*Open problem.* Fitted to the same intracranial recordings, do the oscillatory signatures
+of hierarchy favour a model that binds roles to fillers in time over a rival mechanism that
+builds the same structures?
 
 ## 8. Impossible languages in human brains and minds
 
@@ -758,41 +749,40 @@ They also note that so few controls allow no statistically significant compariso
 
 *Interpretation and strength.* Linear rules are learned slowly, by general problem
 solving, or not at all, and they do not engage BA44 as hierarchical rules do. That fits a
-hypothesis space restricted to structure-dependent rules [Marr:C/I]. The link from neural
-selectivity to a constraint on attainable grammars assumes that the selective region is
-the substrate of grammar acquisition. The visuo-spatial result cuts both ways. BA44 is
-selective for hierarchy but not for language, which fits a computation that is
-domain-general in use yet specific to humans (Section 4). No failed replication has been
-reported, but neither has a direct replication. The samples are small (14 participants in
-the first study), the behavioural case is a single savant with four linguistically trained
-controls, and the imaging comes from one research circle. No response from that circle to
-the domain-general reading of the visuo-spatial result was found. "Unreal" rules may be
-harder, or handled by non-linguistic systems. That is not a confound, since Smith and
-colleagues predicted it, but it means the neural contrast may index difficulty or general
-problem solving rather than the boundary of the faculty.
+hypothesis space restricted to structure-dependent rules [Marr:C/I], on the linking
+assumption that the selective region is the substrate of grammar acquisition. The
+visuo-spatial result cuts both ways: BA44 is selective for hierarchy but not for language,
+which fits a computation that is domain-general in use yet specific to humans (Section 4).
+No response from the Moro circle to this domain-general reading was found. There is
+neither a failed nor a direct replication. The samples are small (14 participants in the
+first study), the behavioural case is one savant with four linguistically trained
+controls, and the imaging comes from one research circle. "Unreal" rules may also be
+harder, or handled by non-linguistic systems. Smith and colleagues predicted this, so it is
+not a confound, but the neural contrast may then index difficulty or general problem
+solving rather than the boundary of the faculty.
 
 *The argument about machines.* Moro, Greco and Cappa argue that "the existence of
 impossible languages for humans does not have any equivalent for LLM", "making them
-unsuitable models of the human language faculty" [@moro2023large]. The argument's strong
-public form, that such models "learn humanly possible and humanly impossible languages
-with equal facility", comes from a newspaper essay that was not peer reviewed
-[@chomsky2023noam]. The essay linked that claim to recurrent networks that learned
-agreement equally well in unnatural structures [@mitchell2020priorless;
-@bowers2026studies]. A small GPT-2 model was later reported to struggle "to learn
-impossible languages when compared to English" [@kallini2024mission]. Hunter argued that
-the decisive comparison confounds the contrast between count-based and constituency-based
-rules with the contrast between non-adjacent and adjacent dependencies, so that it leaves
-the relevant asymmetry untested [@hunter2025kallini]. When the method was extended to nine
-languages, only 28 of 54 pairs of language and perturbation went in the expected direction
-[@ziv2026biasless] [Marr:A]. A twelve-language study found partial separation instead:
-GPT-2 small "can largely distinguish" attested from impossible languages, without perfect
-separation and with biases "weaker than those found in human learners"
-[@yang2025anything]. Taken with the human evidence, these critiques specify what a fair
-test needs: a matched asymmetry between constituency-based and count-based dependencies
-[@hunter2025kallini], measured across languages [@ziv2026biasless], with complexity and
-randomness controlled [@bowers2026studies], and a categorical signature, not merely slower
-learning. One concession is owed: the "equal facility" claim is not true of every
-impossible language. Chapter 10 assesses the evidence on machines.
+unsuitable models of the human language faculty" [@moro2023large]. The strong public form,
+that such models "learn humanly possible and humanly impossible languages with equal
+facility", comes from a newspaper essay that was not peer reviewed [@chomsky2023noam],
+which linked it to recurrent networks that learned agreement equally well in unnatural
+structures [@mitchell2020priorless; @bowers2026studies]. A small GPT-2 model was later
+reported to struggle "to learn impossible languages when compared to English"
+[@kallini2024mission]. Hunter argued that the decisive comparison confounds count-based
+versus constituency-based rules with non-adjacent versus adjacent dependencies, leaving
+the relevant asymmetry untested [@hunter2025kallini]. Extended to nine languages, the
+method put only 28 of 54 language–perturbation pairs in the expected direction
+[@ziv2026biasless]. A twelve-language study found that GPT-2 small "can largely
+distinguish" attested from impossible languages, without perfect separation and with
+biases "weaker than those found in human learners" [@yang2025anything] [Marr:A]. The
+"equal facility" claim is therefore not true of every impossible language. The human
+evidence sets the standard at the computational level, as a claim about the class of
+attainable grammars [Marr:C]. A fair test of any learner needs a matched asymmetry between
+constituency-based and count-based dependencies [@hunter2025kallini], measured across
+languages [@ziv2026biasless], with complexity and randomness controlled
+[@bowers2026studies], and a categorical signature, not merely slower learning. Chapter 10
+(Section 5) assesses the evidence on machines.
 
 *Open problem.* Does the Broca's-area signature replicate with preregistered rules, more
 than 40 participants and localisers defined in each participant, in both adults and
@@ -806,10 +796,9 @@ impairment (SLI) and the KE family, and spared with intelligence impaired in Wil
 syndrome. That evidence has not survived in its original form. Four narrower findings
 remain: a contested grammatical subgroup of SLI, heritable tense marking that separates
 from phonological memory, one savant, and structure-dependent principles that are present
-but delayed in Williams syndrome. After the 2018 re-analysis, FOXP2 is neutral for Merge.
-The gap research on modularity qualifies the earlier notes here. Those notes rested the
-developmental support on the savant alone, and the gap note adds the Williams-syndrome
-evidence on c-command as the strongest current case. This section follows the gap note.
+but delayed in Williams syndrome. The last is the strongest; the savant is a single case.
+After the 2018 re-analysis, FOXP2 is neutral for Merge. Chapter 13 (Section 2.2) sets
+these cases in the wider debate over modularity.
 
 Four methodological points constrain every case below [Marr:A]. Dissociations show
 separable components only if the "subtraction" and "transparency" assumptions hold
@@ -853,20 +842,18 @@ regulatory change derived in modern humans was proposed as a candidate for a rec
 around the world. They found no evidence of recent positive or balancing selection, and the
 original signal "appears to have been due to sample composition" [@atkinson2018evidence]
 [Marr:I]. Fisher described this as a revision of the gene's evolutionary story
-[@fisher2019human]. Mice carrying the human substitutions show altered
-cortico-basal-ganglia circuits [@enard2009humanized]. Fisher treats genes such as FOXP2 as
-entry points into neural mechanisms, not as genes "for" language [@fisher2017evolution].
+[@fisher2019human].
 
-The consequences divide [Marr:C/I]. Here facts about a gene, its phenotype and its
-selection history, were offered as evidence about which computational components evolved.
-Pinker and Jackendoff's argument needed both a broad phenotype and recent selection. Recent
+The inference was cross-level: facts about a gene, its phenotype and its selection history
+were offered as evidence about which computational components evolved [Marr:C/I]. Pinker
+and Jackendoff's argument needed both a broad phenotype and recent selection. Recent
 selection is now unsupported, and ancient selection is neither established nor excluded.
 The phenotype centres on orofacial sequencing, which Fitch, Hauser and Chomsky had already
 placed in FLB. The argument therefore no longer discriminates between the hypotheses. For
 single-step Merge, FOXP2 is neutral. A variant shared with Neanderthals cannot mark a change
 specific to *Homo sapiens*, but the biolinguistic account places FOXP2 in externalisation
-[@berwick2016only] and dates the faculty from artefacts [@bolhuis2014language]. No gene is
-linked to hierarchical structure building as such.
+[@berwick2016only] and never dated the faculty by it (Section 4). No gene is linked to
+hierarchical structure building as such.
 
 *Williams syndrome.* Bellugi and colleagues reported relative strengths in language and
 face processing alongside profound spatial impairment [@bellugi2000neurocognitive].
@@ -879,36 +866,39 @@ verbal mental age [@karmiloffsmith1997language]. Syntax, morphology, phonology a
 pragmatics are no better than nonverbal ability predicts [@brock2007language]. The
 profiles of infants and adults are reversed [@paterson1999cognitive], which supports
 "modularisation" from biases that are initially only domain-relevant
-[@karmiloffsmith1998development]. What survives bears on this chapter. People with Williams
+[@karmiloffsmith1998development]. People with Williams
 syndrome know scope and c-command, entailments and De Morgan's laws, and the relation among
-these; they fall slightly below mental-age controls only on that relation
-[@musolino2010uncovering]. Reflexive binding is intact, while pronoun constraints are
-delayed in younger children and comprehension of raising is extremely limited
-[@perovic2007complex] [Marr:C/A]. Behavioural
-knowledge, an algorithmic-level fact, here indicates a grammar that respects c-command, a
-computational-level fact, in a population of low general ability. It does not show grammar
-spared relative to cognition.
+these; they fall slightly below mental-age controls only on that relation, which the
+authors attribute to limited processing resources [@musolino2010uncovering]. Reflexive
+binding is intact, while pronoun constraints are delayed in younger children and
+comprehension of raising is extremely limited [@perovic2007complex] [Marr:C/A]. Task
+performance here indicates a grammar that respects c-command, a computational-level fact,
+in a population of low general ability; the shortfall on the relation is attributed to an
+algorithmic-level limit on resources. It does not show grammar spared relative to
+cognition.
 
 *Grammatical SLI.* Van der Lely and colleagues reported a boy with normal auditory and
 nonverbal performance and a severe grammatical impairment [@vanderlely1998evidence].
 Children with grammatical SLI (G-SLI) lacked the advantage for regular forms that
 language-matched controls show [@vanderlely2001past]. Van der Lely argues that at least one
 subgroup of SLI is specific to grammar [@vanderlely2005domain] [Marr:A]. ERPs showed a
-selective abnormality in grammar-specific responses [@fonteneau2008electrical]. In
-*wh*-questions, 14 G-SLI children showed priming at the verb rather than at the gap. This is
-consistent with a failure to build filler–gap dependencies, the dependencies that Internal
-Merge creates [@marinis2007online] [Marr:A/I]. Three findings tell against a module. In
-173 twin pairs, tense marking and phonological memory were each heritable but showed
-"minimal phenotypic and etiological overlap", and most SLI is multifactorial
-[@bishop2006distinct; @bishop2006what]. The CATALISE consensus dropped the requirement of a
-gap between verbal and nonverbal ability [@bishop2017phase]. And Ullman's procedural-deficit
+selective abnormality in grammar-specific responses [@fonteneau2008electrical] [Marr:I]. In
+*wh*-questions, 14 G-SLI children showed cross-modal priming at the verb rather than at the
+gap. This is consistent with a failure to build filler–gap dependencies, the dependencies
+that Internal Merge creates [@marinis2007online] [Marr:A]. Three findings limit the module
+reading. In 173 twin pairs, tense marking and phonological memory were each heritable but
+showed "minimal phenotypic and etiological overlap", and most SLI is multifactorial
+[@bishop2006distinct; @bishop2006what] [Marr:A/I]. This separates two components, but not
+grammar from general cognition. The 2017 CATALISE consensus, which
+renamed SLI developmental language disorder, dropped the requirement of a gap between
+verbal and nonverbal ability [@bishop2017phase]. And Ullman's procedural-deficit
 hypothesis holds that SLI is "not specific to language" [@ullman2005specific;
 @ullman2020neurocognition] [Marr:A/I]. The subgroup remains contested, and no independent
 large replication of its criteria was found.
 
-Christopher (Section 8) supplies the other half of the putative dissociation. His most
-informative result, however, is that the boundary of structure dependence held for him and
-for the controls alike [@smith1993learning].
+Christopher (Section 8) supplies the other half of the putative dissociation, but his most
+informative result is that the boundary of structure dependence held for him and his
+controls alike [@smith1993learning].
 
 Table 6. Dissociation evidence for a grammar module.
 
@@ -939,16 +929,16 @@ Table 7. Biolinguistic claims by Marr level.
 | A left fronto-temporal network computes structure | I | Strong for the network, contested for nodes | BA44 vs pMTG; no syntax-selective region per individual |
 | Frequency tagging indexes constituency | I | Weak; strong only for endogenous multi-word units | Registered null; prosody; task chunking |
 | Possible/impossible boundary has a neural correlate | I (to C) | Weak to moderate | Two small convergent studies from one circle, unreplicated; BA44 effect also non-linguistic |
-| The core system is modality-independent | C/I | Strong | Mostly comprehension and lateralisation data |
+| The core system is modality-independent | C/I | Strong | Region-level overlap and lateralisation; no constituent-size test in sign |
 | A grammar module dissociates in development | A | Weak | KE broad; Williams grammar not intact; G-SLI contested |
 | Language is primarily an instrument of thought | C | Contested | Dissociation from reasoning; reply concedes domain-generality |
 | Merge emerged in one recent step | C | Weak, untestable at present | Evidence indirect; FOXP2 neutral |
 
-Read across the table, the pattern is clear. The more a claim concerns the form of the
-computation, the better it is supported. The more it concerns where the computation runs,
-when it arose and how specific it is to language, the weaker the support. The best-supported
-claims are those the charter uses to define symbolic representation: operations over
-variables, defined over hierarchy and insensitive to linear position. The programme has thus
+The more a claim concerns the form of the computation, the better it is supported. The
+more it concerns where the computation runs, when it arose and how specific it is to
+language, the weaker the support. The best-supported claims concern properties that
+Chapter 00 uses to define symbolic representation: hierarchical compositionality, with
+rules stated over structural rather than linear positions. The programme has thus
 established a computational-level fact about human cognition more securely than the
 biological story told about that fact.
 
@@ -971,10 +961,17 @@ biological story told about that fact.
   cannot separate constituency from rule-based chunking. [Marr:I]
 - Nearly all neural evidence is correlational in Embick and Poeppel's sense. Neural
   "merge" signatures index parser operations, not Merge. [Marr:A/I]
+- The core system is modality-independent: sign and speech share a left-lateralised
+  network, and learners of emerging sign languages create hierarchical structure absent
+  from co-speech gesture. [Marr:I]; emergence [Marr:C/A]
+- FLN/FLB is a research proposal. The emergence of Merge in one recent step is weakly
+  supported and untestable at present, because the evidence is archaeological and
+  indirect. [Marr:C]
 - Count-based "impossible" rules are learned differently from possible rules and do not
   recruit Broca's area as possible rules do. The evidence is small, unreplicated and partly
   domain-general, and the savant study's controls were linguistically trained, but it
-  fixes the test any learner must pass. [Marr:I], bearing on [Marr:C]
+  fixes the test any learner must pass. Neural evidence [Marr:I]; behavioural [Marr:C/A];
+  both bear on [Marr:C]
 - The developmental double dissociation for a grammar module has not survived. The KE
   phenotype is broad, Williams-syndrome grammar is not intact, and FOXP2 shows no recent
   selection. What remains is structure-dependent knowledge in Williams syndrome and a
@@ -986,16 +983,18 @@ biological story told about that fact.
 
 ## Open questions
 
-- Does focal stimulation of BA44, or a lesion there, impair comprehension tasks that
-  require building minimal phrases while sparing tasks that reward only anticipation?
+- Does focal stimulation of, or a lesion in, BA44 impair building minimal phrases in
+  comprehension tasks that do not reward anticipation?
 - With working-memory load controlled, does a filler–gap dependency produce an intracranial
   signal that a matched paraphrase without displacement does not?
-- Take word sequences that admit two parses differing only in constituent boundaries, with
-  syntax resolving the parse in an incidental task. Do phrase-rate responses follow the
-  syntactic parse?
+- For word sequences that admit two parses differing only in constituent boundaries,
+  resolved by syntax in an incidental task, do phrase-rate responses follow the syntactic
+  parse?
 - Does the Broca's-area signature for possible versus impossible rules replicate with
   preregistered rule sets, more than 40 participants and localisers defined in each
   participant, in adults and in children? Is it confined to the language network?
+- Do human learners of an artificial language show a categorical asymmetry between
+  agreement markers at a constituency-defined offset and at a matched count-defined offset?
 - Do deaf native signers show Pallier and colleagues' parametric effect of constituent size
   in BA44 and pSTS?
 - Does recursive structure in bracket arithmetic or visuo-spatial hierarchies survive
@@ -1029,3 +1028,23 @@ biological story told about that fact.
 - Table 7: frequency tagging rated weak for constituency (strong only for multi-word units), to match Section 6.2; the possible/impossible neural correlate rated weak to moderate; the learner-premise row qualified by Wilcox et al.
 - Summary: the learner-premise bullet names the contested filler–gap exception; the impossible-languages bullet notes the linguistically trained controls.
 - Framing check (charter §4.1): no excluded framing found; associationist and usage-based models appear only as named targets of refutation.
+
+### Argument, levels and coverage review
+
+- Section 6.4 and Table 4: removed a level conflation. Grodzinsky and Santi's movement account now makes Broca's region a processor of the filler–gap dependencies that Internal Merge creates, not a locus of the atemporal operation itself, matching Section 7.
+- Section 8 thesis: corrected "in one case they defeated a gifted language learner"; structure-independent rules defeated the savant and his controls alike.
+- Section 9: the twin result is now presented consistently with the thesis. It separates two components, not grammar from cognition, and so limits rather than refutes the module reading.
+- Section 9: the cross-modal priming result is retagged [Marr:A] (behavioural, not [Marr:I]); the ERP result is tagged [Marr:I]; the twin result is tagged [Marr:A/I].
+- Section 9: the Williams-syndrome link from performance to grammar restates Musolino et al.'s attribution of the shortfall to processing resources. Performance indicates a grammar respecting c-command [Marr:C]; the shortfall reflects a resource limit [Marr:A].
+- Sections 4 and 9: replaced pipeline commentary ("gap research", "notes") with the cited substance: Bolhuis et al. date the faculty from artefacts and deny that FOXP2 is "the" language gene. Added cross-references to Chapter 13, Sections 2.2, 3 and 4.
+- Section 2: the usage-based challenge is tagged [Marr:A], with the linking argument stated: the replies move the dispute to the computational level. Removed a duplicate definition of Merge (Bolhuis et al.).
+- Section 3: stated the link from the learners' hypothesis space [Marr:A] to structure dependence [Marr:C].
+- Section 5: added Amalric and Dehaene (2016; verified) on mathematical reflection sparing the language areas. Sharpened the sign-language link: emerging sign languages have structure that co-speech gesture in the same modality lacks. Restored the hedge in Everaert et al.'s "seem impossible to find".
+- Section 7: Nelson et al.'s, Giglio et al.'s and the other Section 6.3 model comparisons are now classed as integrated links, matching the section thesis ("a few studies are integrated"). The section's open problem, which duplicated Section 2's, is replaced by a test of implementational models against rivals that build the same structures.
+- Section 8: tightened the machine-side set-up, which Chapter 10 Section 5 develops. Stated that the fair test is set at [Marr:C], as a claim about the class of attainable grammars; all honesty qualifications are kept.
+- Definitions added on first use: c-command, N-bar, filler–gap dependency, island, parasitic gap, across-the-board extraction, labels, EPP, Transfer, No-Tampering Condition, top-down, bottom-up and left-corner parsing, MEG, ECoG, STS, BA44, UG and CATALISE.
+- Section 6: compressed redundant restatements of the registered null result in 6.2 and of the parser result in 6.3. Fixed Table 3's citation labels ("2024a", "2017a, 2017b") and reworded the Skeide and Friederici caveat without pipeline language.
+- Table 7: the modality-independence qualification now reads "region-level overlap and lateralisation; no constituent-size test in sign", replacing "mostly comprehension"; the evidence includes production and lesion data. Section 10 now refers to Chapter 00's definition, not the charter.
+- Summary: added bullets on modality independence and on FLN/FLB and single-step emergence; the impossible-languages bullet now gives separate levels for neural and behavioural evidence.
+- Open questions: added a human artificial-language test of the matched constituency-offset versus count-offset contrast, and tightened the wording of three items.
+- Length: prose without tables, citations or this log is about 9,000 words. Trims (section map, duplicate sentences, the FOXP2 mouse aside) offset the additions.

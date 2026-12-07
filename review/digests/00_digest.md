@@ -71,7 +71,8 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
     *Multiple realisability established in engineered systems*; no neural intervention test.
 12. A default inflection rule applies whenever memory fails, blind to similarity, while
     irregulars are graded by similarity [@prasada1993generalisation; @pinker1999words;
-    @marcus1995german] [Marr:A]. *Replicated behaviour; mechanism contested.*
+    @marcus1995german] [Marr:A]. *Reported in several studies; the mechanism is contested*
+    [@mcclelland2002rules].
 13. Infant algebraic rule learning [@marcus1999rule] shows a small meta-analytic effect
     [@rabagliati2019profile] but failed a four-lab replication [@geambasu2023robustness] and
     ManyBabies 3 [@visser2026manybabies] [Marr:A]. *Failed replication*; the training-space
@@ -83,14 +84,15 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
     *Correlational and mixed.*
 15. Structure dependence is established in human behaviour [@crain1987structure;
     @everaert2015structures; @culbertson2014language] [Marr:C]; its neural correlates
-    [@pallier2011cortical; @ding2016cortical; @musso2003broca] [Marr:I] are *contested*.
+    [@pallier2011cortical; @ding2016cortical; @musso2003broca] [Marr:I] are correlational and
+    partly *contested*.
 16. Two macaques produced and generalised supra-regular mirror sequences after 10,000 to
     25,000 trials [@jiang2018production] [Marr:A]. *Single study*; the human advantage lies
     in speed and strategy of acquisition.
 17. Meta-learned systematicity [@lake2023human] failed a re-test [@goodale2026fodor], and
     near-ceiling benchmark results used explicit scaffolds [@qiu2022improving;
-    @zhou2023least; @drozdov2023compositional] [Marr:A]. *Contested*; no network meets the
-    nomological criterion [@fodor1990connectionism].
+    @zhou2023least; @drozdov2023compositional] [Marr:A]. *Contested*; no trained network has been
+    shown to meet the nomological criterion [@fodor1990connectionism].
 18. In engineered hybrids, guaranteed truth preservation is carried by a discrete component
     [@kambhampati2024position; @hubert2025olympiad] [Marr:A/I]. *Established architectural
     fact*, not a psychological one.
@@ -121,8 +123,8 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
 
 ## Challenges and responses
 
-- **Cluster method**: non-discriminating, unfalsifiable, object files concern working memory,
-  clustering unexplained [@attah2023evidence; @pereplyotchik2023evidence;
+- **Cluster method**: non-discriminating, unfalsifiable, object files concern perceptual working
+  memory, clustering unexplained [@attah2023evidence; @pereplyotchik2023evidence;
   @block2023perception; @mcgrath2023properties]; reply: a working hypothesis
   [@quiltydunn2023language]. Open.
 - **Read/write memory**: no mechanism proposed [@dayan2009neurocomputational]; neural
@@ -137,22 +139,25 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
   settled [Marr:A].
 - **Nondigital LoT** (preprint) [@piccinini2025neural]: contests D2 and D3, not D1 [Marr:I].
 - **Infant rule learning**: no reply by Marcus located; the remaining EEG study
-  [@kabdebon2019symbolic] cannot separate a variable rule from an identity detector
-  [Marr:A/I]. Failed.
+  [@kabdebon2019symbolic] does not alone decide between a variable rule and an identity
+  detector [Marr:A/I]. Failed replication; the training-space argument is unaffected.
 - **Past tense**: one integrated mechanism [@mcclelland2002rules] versus rule plus
   dissociations [@pinker2002past; @ullman1997neural]; many stochastic rules beat analogy
   [@albright2003rules] [Marr:A]. Contested.
-- **Tensor-like codes**: constituents not tokened [@fodor1990connectionism]; a preprint
-  reanalysis finds tensor-like encodings [@lalisse2021distributed]; language-model binding is
-  continuous in format [@feng2024language] [Marr:A/I]. Open.
+- **Conjunctive and tensor-like codes**: hippocampal conjunctive coding
+  [@kolibius2023hippocampal]; a preprint reanalysis finds tensor-like encodings
+  [@lalisse2021distributed]; language-model binding is continuous in format
+  [@feng2024language] [Marr:A/I]. Response: the neural evidence is correlational, and tensor
+  constituents are not tokened [@fodor1990connectionism]. Open.
 - **Frequency tagging**: a non-combining lexical model reproduces the peaks
   [@frank2018lexical]; reply: within-phrase word reversal abolishes them [@lo2022hierarchy];
   Broca's-area rule-learning studies are few and small, and a visuospatial analogue exists
   [@tettamanti2009syntax] [Marr:A/I]. Contested.
 - **Source of structure dependence** [@ambridge2008structure]: input present but too rare
   [@legate2002empirical] [Marr:A]. Concerns source, not existence.
-- **Macaque recursion** [@ferrigno2020recursive]: embedded outputs do not show a recursive
-  procedure [@watumull2014recursion] [Marr:A].
+- **Macaque recursion** [@jiang2018production; @ferrigno2020recursive]: the authors locate the
+  human difference in speed and strategy; the camp replies that embedded outputs do not show
+  a recursive procedure [@watumull2014recursion] [Marr:A].
 - **Language-model syntax** [@gulordava2018colorless; @warstadt2020blimp] [Marr:C]: failure on
   lengthened embeddings [@lakretz2022transformers], linear-rule bias [@mccoy2020syntax;
   @yedetore2023poor], partial exceptions [@mueller2023plant] [Marr:A]. Open.
@@ -177,11 +182,12 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
   held iconic [@block2023perception].
 - **Analog versus digital**: the D1/D2/D3 split [@goodman1968languages; @lewis1971analog]
   [Marr:A]; the grid code suggests D2 is not necessary [Marr:C/A].
-- **Memory**: addressable read/write store versus *sui generis* neural computation
-  [Marr:C/I] [Marr:I].
+- **Memory**: an addressable read/write store [@gallistel2009memory] [Marr:C/I] versus
+  *sui generis* neural computation [@piccinini2013neural] [Marr:I].
 - **Recursion**: senses attach to different levels [@fitch2010three; @lobina2011recursion]
   [Marr:C]; pairing versus counting [@jager2012formal] [Marr:A].
-- **Nativism**: the source of structure dependence; infant logic [@carey2023nonlinguistic;
+- **Nativism**: the source of structure dependence [@ambridge2008structure;
+  @legate2002empirical]; infant logic [@carey2023nonlinguistic;
   @cesanaarlotti2018precursors] [Marr:A].
 - **Modularity and globality**: Fodor's worry formalised, binding all architectures [Marr:C].
 - **Rules**: one default rule versus many stochastic rules [@albright2003rules] [Marr:A].
@@ -192,14 +198,15 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
 
 - **Discreteness**: insect heading meets D1, not D2 [Marr:A/I]; the mammalian grid code is
   digit-structured with analog digits [Marr:A/I]; animal magnitude codes meet D1, fail D2
-  [Marr:A]; object files (infants, adults) pass the best battery, the index better supported
-  than discrete content [Marr:A].
-- **Operations over variables**: met in adult inflection [Marr:A]; infant algebraic rules
+  [Marr:A]; object files (infants, adults; rhesus in one unreplicated paradigm) pass the best
+  battery, the index better supported than discrete content [Marr:A].
+- **Operations over variables**: default-rule signature in adult inflection, mechanism
+  contested [Marr:A]; infant algebraic rules
   unsupported after replication [Marr:A]; monkey prefrontal rule neurons and language-model
   variable heads (single laboratory) are implementational candidates [@wallis2001single;
   @yang2025emergent] [Marr:A/I]; back-propagation networks argued unable to generalise
   outside the training space [Marr:C/A].
-- **Role–filler binding**: adults code roles spontaneously, near four bound roles
+- **Role–filler binding**: adults code roles spontaneously, with a soft limit near four bound roles
   [@hafri2018encoding; @halford1998processing] [Marr:A]; human and macaque neural codes
   correlational and mixed, no causal test [Marr:A/I]; bonobo role reversal by flat template
   [Marr:A]; language models symbol-like in function, continuous in format [Marr:A/I].
@@ -209,15 +216,15 @@ Fodor's globality worry, now partly formal, binds every architecture [Marr:C/A].
   supra-regular production slowly, centre-embedding only with extra exposure [Marr:A];
   language models score 83.0% against 88.6% on minimal pairs [Marr:C] but fail lengthened
   embeddings, with no causal nested mechanism [Marr:A].
-- **Systematic OOD generalisation**: humans systematic in competence with performance errors
-  [Marr:A]; no trained network meets the nomological criterion [Marr:C/A].
-- **Truth-preserving inference**: infant disjunction signatures exist but are unestablished
-  [Marr:A]; animal logical operators unestablished [Marr:C/A]; adult attitudes respond to
+- **Systematic OOD generalisation**: humans err too, which the camp reads as performance
+  errors over a systematic competence [Marr:A]; no trained network meets the nomological criterion [Marr:C/A].
+- **Truth-preserving inference**: infant looking and pupil signatures at 12 to 19 months
+  [@cesanaarlotti2018precursors], but discrete operators unestablished [Marr:A]; animal logical operators unestablished [Marr:C/A]; adult attitudes respond to
   logical intervention [@mandelbaum2016attitude] [Marr:A]; brain deduction network contested
   [Marr:I]; hybrids guaranteed by their discrete component, formalisation unguaranteed
   [Marr:A/I]; models without a checker carry no guarantee [Marr:C].
-- **Addressable memory**: argued from computation [Marr:C/I]; implementation unproposed and
-  contested [Marr:I].
+- **Addressable memory**: argued from the nature of computation [Marr:C/I]; no molecular
+  mechanism proposed, and the digital store contested [Marr:I].
 
 ## Open questions
 

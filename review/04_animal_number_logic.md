@@ -1,7 +1,7 @@
 ---
 title: "Number, relations and inference in non-human animals"
 chapter: "04"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["04", "14", "16", "17", "19"]
 method: LLM-assisted synthesis, see workflows/chapters.js.
@@ -27,10 +27,9 @@ does much of the work below: discreteness of *variables* (a finite set of regist
 distinct roles) differs from discreteness of *values* (each register takes one of
 finitely many differentiated states), and both differ from discreteness of the physical
 *vehicle* (countable cells or modules), which is an implementational fact that settles
-nothing about format. The distinction is the gap note's analysis, built on Lewis's and
-Goodman's accounts of analog and notational representation and on Maley's argument that
-analog need not mean continuous [@lewis1971analog; @goodman1968languages;
-@maley2011analog]. [Marr:A]
+nothing about format. The distinction builds on Lewis's and Goodman's accounts of analog
+and notational representation and on Maley's argument that analog need not mean
+continuous [@lewis1971analog; @goodman1968languages; @maley2011analog]. [Marr:A]
 
 **Table 1.** Criteria for symbolhood used in this chapter.
 
@@ -44,18 +43,16 @@ analog need not mean continuous [@lewis1971analog; @goodman1968languages;
 | Role–filler independence | Same filler in different roles, fixed by structure | Role-swap designs | A |
 | Cross-domain recombination | Structure reused outside its domain of origin (Generality Constraint) | Within-subject transfer across domains | C/A |
 
-The argument has four steps. Number is an abstract variable that enters ordering and
-arithmetic, but its dominant format has analog values; a small-set index system is
-present in several species; exact labels appear only after training, and no animal
-induces a successor function (sections 2 and 3). Neural codes for number and rules are
-the strongest implementational evidence for variable-like states, but they leave storage
-and role binding open (section 4). First-order relations and transitive inference are
-widespread, transitive inference defeats its associative target, relations between
-relations are limited, the disjunctive syllogism is contested and structured
-counterfactual inference is undemonstrated (sections 5 to 7). Role–filler binding is
-documented within the social domain but not reused across domains, so animal
-symbol-like computation is general within a domain and restricted across domains, which
-partly confirms and partly erodes the relational reinterpretation hypothesis (sections 8
+The argument runs as follows. Number is an abstract variable with analog values;
+small-set indexes exist in several species, exact labels need training, and no animal
+induces a successor function, the rule that every number *n* has a next number *n*+1
+(sections 2 and 3). Number and rule neurons are the strongest implementational evidence
+for variable-like states but leave storage and role binding open (section 4). Transitive
+inference defeats its associative target; relations between relations are limited, the
+disjunctive syllogism is contested and structured counterfactual inference is
+undemonstrated (sections 5 to 7). Role binding is documented within the social domain but
+not shown across domains, which leaves the relational reinterpretation hypothesis
+unrefuted on cross-domain reuse and eroded on relational representation (sections 8
 to 10).
 
 ## 2. Number as an abstract, arithmetic variable
@@ -92,10 +89,12 @@ cues, and the acoustics of the first call predicted the total, indicating a plan
 numerical sequence [@liao2024crows]. Humans, monkeys and numerate and innumerate
 Tsimane' adults spontaneously categorise sets by number rather than area, the bias
 stronger in humans and growing with mathematical experience, so symbolic numeracy
-amplifies rather than creates the shared system [@ferrigno2017universal]. Number
+amplifies rather than creates the shared system [@ferrigno2017universal]. [Marr:A] Number
 sensitivity reaches flies, whose ratio-dependent preference for larger sets is reduced by
 silencing LC11 neurons [@bengochea2023numerical], and zebrafish, whose dorso-central
-pallium responds to numerosity change [@messina2022neurons]. [Marr:A]
+pallium responds to numerosity change [@messina2022neurons]. [Marr:A/I] The silencing and
+gene-expression results locate number sensitivity in identified circuits; they bear on
+the algorithm only through the ratio-dependent behaviour they modulate.
 
 **Challenges and responses.** Numerosity correlates with continuous magnitudes. Leibovich
 and colleagues argue that this makes it nearly impossible to study numerosity in
@@ -107,9 +106,10 @@ visual filters with a simple associative rule suffices for those stimuli
 [@maboudi2020bumblebees; @skorupski2018counting]. Clarke and Beck rebut the congruency,
 confound and imprecision arguments and defend the claim that the number sense represents
 natural and rational numbers [@clarke2021number]; tuning invariant to area, density and
-modality resists any single continuous cue (section 4); and Zanon and colleagues argue
-that analyses using the low spatial frequencies bees actually see show numerosity
-processing [@zanon2026stimuli]. The filter model shows sufficiency for one stimulus set,
+modality resists any single continuous cue (section 4); and Zanon and colleagues, a group
+that includes the authors of the original bee studies, argue that analyses using the low
+spatial frequencies bees actually see show numerosity processing [@zanon2026stimuli]. The
+filter model shows sufficiency for one stimulus set,
 not that bees ignore number when continuous cues are controlled, and sequential
 inspection with memory for visited items is itself one-to-one tagging, which changes the
 algorithm rather than removing number. A historical standard still applies: Davis and
@@ -138,9 +138,10 @@ compute expected income from a foraging patch. Primitive arithmetic is over real
 integers are derived [@gallistel2000nonverbal]. [Marr:C/A] On this functional criterion
 magnitudes are symbols, because they enter computations that respect the arithmetic of
 what they represent [@gallistel2009memory]. Beck argues that they fail a structural
-criterion: analog magnitude states violate the Generality Constraint, do not recombine
-systematically with other concepts, and so carry non-conceptual content
-[@beck2012generality; @beck2015analogue]. [Marr:A]
+criterion, the Generality Constraint (a thinker who can think that *a* is *F* and that *b*
+is *G* can also think that *a* is *G* and that *b* is *F*): analog magnitude states do not
+recombine systematically with other concepts in this way, and so carry non-conceptual
+content [@beck2012generality; @beck2015analogue]. [Marr:A]
 
 Table 1 dissolves part of the dispute. Note 04 judged that number magnitudes fail the
 discreteness criterion; the gap research on magnitude codes restricts that verdict to
@@ -155,16 +156,19 @@ remains disputed. Brannon and colleagues read pigeon subtraction as evidence for
 linear scale with scalar variability [@brannon2001numerical]; Dehaene disputed that the
 data decide the question [@dehaene2001subtracting], and the authors replied
 [@gallistel2001response]. Neural tuning is described as logarithmically compressed in
-monkeys and crows [@nieder2003coding; @ditz2015neurons], while monkeys' symbol addition suggests a
-relative, shifting scale [@livingstone2014symbol]. [Marr:A] Compressed tuning does not
+monkeys and crows [@nieder2003coding; @ditz2015neurons] [Marr:I], while monkeys' symbol
+addition suggests a relative, shifting scale [@livingstone2014symbol] [Marr:A]. Compressed tuning does not
 by itself fix the algorithmic scale; that linking inference would need a model of how
 downstream operations read the population, which is not settled.
 
 ### 3.2 The object-tracking signature across species
 
 Note 04 described animal number as analog throughout; the gap research on object files
-qualifies this, and the chapter follows the qualification. A ratio-independent limit near
-three or four appears when items are introduced singly and tracked as individuals. Over
+qualifies this, and the chapter follows the qualification. An object file is a discrete
+index that points to an individual and can survive feature change; a set of open files
+represents a small cardinality exactly. A ratio-independent limit near three or four, the
+signature of such indexes, appears when items are introduced singly and tracked as
+individuals. Over
 200 semi-free-ranging rhesus monkeys watching apple slices placed into two containers
 chose the larger set for 1 vs 2, 2 vs 3, 3 vs 4 and 3 vs 5 but failed 4 vs 5, 4 vs 6,
 4 vs 8 and 3 vs 8 [@hauser2000spontaneous]; failure at 4 vs 8, a 1:2 ratio, is the set-size signature,
@@ -176,22 +180,26 @@ contour, area and spacing equated discriminated 1 vs 2 and 2 vs 3 but not 3 vs 4
 4 vs 6 [@rugani2008discrimination], and guppies and undergraduates tested on the same
 ratios were ratio-independent for one to four items and ratio-dependent above, which
 Agrillo and colleagues take as two systems shared by humans and fish
-[@agrillo2012evidence; @agrillo2018understanding]. Red-backed salamanders "go for more" live
-prey [@uller2003salamanders]; a later summary reports success at 1 vs 2 and 2 vs 3 but
-failure at 3 vs 4 and 4 vs 6, with prey movement uncontrolled, and in two other
-plethodontid species large-set choice tracked prey movement, which the authors read as
-consistent with analog magnitudes [@krusche2010quantity]. [Marr:A]
+[@agrillo2012evidence; @agrillo2018understanding]. Salamander evidence is weak: a set-size
+limit for live prey [@uller2003salamanders] is reported only in a later summary, with prey
+movement uncontrolled, and in two related species choice tracked prey movement, which the
+authors read as consistent with analog magnitudes [@krusche2010quantity]. [Marr:A]
 
-The format matters. An object file is a discrete index that points to an individual and
-can survive feature change: rhesus monkeys assign identity by spatiotemporal continuity
-over feature differences [@flombaum2004dynamic]. Two carrion crows on a
+The format matters. Rhesus monkeys assign identity by spatiotemporal continuity over
+feature differences [@flombaum2004dynamic], as an index does. Two carrion crows on a
 change-localisation task had a capacity of about four items with largely independent
 hemifield capacities [@balakhonov2017crows], as monkeys do [@buschman2011neural], and
 load effects in the crow nidopallium caudolaterale are "virtually identical" to those in
 monkey prefrontal cortex [@hahn2021working]. [Marr:A/I] The linking inference is that a
-capacity near four, matched by neural load effects, indicates a fixed set of discrete
-storage positions rather than one shared quantity; the hemifield result is behavioural in
-crows and neural in monkeys.
+capacity near four with independent hemifield limits indicates discrete storage resources
+rather than one shared quantity; the hemifield result is behavioural in crows and neural in
+monkeys. It supports discrete indexes, and so exact small cardinalities, not discrete
+featural content: within a hemifield the information held about each item falls as items
+are added, which Buschman and colleagues describe as slot-like resources each containing
+a limited pool [@buschman2011neural], and the computation crows and monkeys share is
+divisive normalization, in which each item's signal is scaled down by the total load
+[@hahn2021working].
+Continuous-resource accounts contest even the item limit (Chapter 00).
 
 **Challenges and responses.** Trained rhesus monkeys show ratio-dependence with no
 small-number discontinuity [@cantlon2006shared], as do great apes judging up to ten items
@@ -208,11 +216,12 @@ tasks select systems: indexes when items are tracked singly, magnitudes when att
 goes to the collection [@feigenson2004core; @rugani2014small], and guppies show both
 signatures in one design [@agrillo2012evidence]. The object-tracking system is supported
 in birds and fish; its primate support is narrower than its citation rate suggests.
-[Marr:A] A third distinction is unexplained. Under conditions designed not to elicit
+[Marr:A] A third finding needs explaining. Under conditions designed not to elicit
 magnitude or one-to-one comparison, rhesus monkeys chose 1 vs 2 and 1 vs 5 but not 2 vs 3,
 2 vs 4 or 2 vs 5, which Barner and colleagues read as a non-linguistic singular–plural
-distinction [@barner2008evidence], whereas infants fail 1 vs 4 [@feigenson2005limits] and toddlers succeed only at 22 to 24
-months, when they produce plural nouns [@barner2007relation]. [Marr:A]
+distinction [@barner2008evidence]; infants fail 1 vs 4 [@feigenson2005limits] and toddlers
+succeed only at 22 to 24 months, when they produce plural nouns [@barner2007relation], so
+monkeys appear to do what younger humans cannot. [Marr:A]
 
 ### 3.3 Zero
 
@@ -226,13 +235,15 @@ distance effects [@kirschhock2021behavioral]; Nieder frames this as a precursor 
 zero concept [@nieder2016representing]. [Marr:A/I] The linking inference is that the
 parietal-to-prefrontal transformation implements treating absence as the minimum of an
 ordered variable. That is a property of the magnitude format: a limiting magnitude, not
-a symbol for the empty set that enters exact arithmetic. The bee result has no
-independent replication [@maboudi2021nonnumerical; @zanon2026stimuli].
+a symbol for the empty set that enters exact arithmetic. The trained labels show that an
+arbitrary sign can be attached to the empty set, but Ai's zero transferred incompletely
+across tasks [@biro2001use], and no animal has been shown to use zero as an exact operand.
+[Marr:A] The bee result is unreplicated (section 2).
 
 ### 3.4 Labels, reversal and the successor question
 
-Discrete values and bidirectional reference appear, if at all, after training with
-arbitrary tokens. The chimpanzee Ai labelled set sizes with Arabic numerals
+Discrete labels for values beyond the object-tracking range, and bidirectional reference,
+appear, if at all, after training with arbitrary tokens. The chimpanzee Ai labelled set sizes with Arabic numerals
 [@matsuzawa1985use]; the chimpanzee Sheba, without training on combination, summed
 numerals placed at locations [@boysen1989numerical]. Alex comprehended English number
 labels for subsets of heterogeneous arrays at over 80% accuracy [@pepperberg2005number;
@@ -260,7 +271,8 @@ natural-language quantifiers, and analog magnitudes are mapped onto numerals onl
 magnitudes instead [@gallistel2000nonverbal]. The animal data cannot decide between them,
 because no animal has been shown to induce the successor principle and Alex's inference
 concerns two values in one subject. If the rhesus results hold, monkeys have parallel
-individuation, a singular–plural distinction and magnitudes [@hauser2000spontaneous;
+individuation (the index system of section 3.2), a singular–plural distinction and
+magnitudes [@hauser2000spontaneous;
 @barner2008evidence; @flombaum2005rhesus], so what they lack is the placeholder list and
 its linguistic support, which is Carey's position (Chapter 07). [Marr:C/A]
 
@@ -271,15 +283,14 @@ eight with the right, but eight with the left after familiarisation with 20, sug
 relative number–space mapping before cultural experience [@rugani2015number]. Comments
 argued that the analysis assumed unbiased chicks and that the design had loopholes
 [@harshaw2015comment; @mangalam2015comment]; Núñez and Fias argue that the data show
-neither numerosity-to-space mappings nor a number line and that lateralised processing in
-the chick brain explains them [@nunez2017ancestral]. The authors replied
-[@rugani2015response], and an experiment controlling each chick's lateral bias found
-that numerical magnitude, not individual bias, explained left choices
-[@rugani2020numerical]. Rhesus monkeys also map number onto space
-[@drucker2014rhesus]. [Marr:A] The cross-domain mapping differs in humans: space
-interferes with time judgments more than the reverse in humans, whereas monkeys show
-symmetric interference [@merritt2010monkeys]. A magnitude–space association is shared; the
-asymmetric, metaphor-like mapping is not. [Marr:A]
+neither numerosity-to-space mappings nor a number line, lateralised processing in the
+chick brain explaining them [@nunez2017ancestral]. The authors replied
+[@rugani2015response], and the same group later found, controlling each chick's lateral
+bias, that numerical magnitude explained left choices [@rugani2020numerical]. Rhesus
+monkeys also map number onto space [@drucker2014rhesus]. [Marr:A] In a nonverbal task,
+space interfered with time judgments more than the reverse in 16 humans, whereas two
+rhesus monkeys showed symmetric interference [@merritt2010monkeys]: a magnitude–space
+association is shared, the asymmetric, metaphor-like mapping is not. [Marr:A]
 
 **Open problem.** Whether any animal represents exact successor relations beyond the
 object-tracking range is untested except in single-subject parrot work.
@@ -290,7 +301,8 @@ object-tracking range is untested except in single-subject parrot work.
 training and in independently evolved pallial structures, and rule neurons that hold the
 active operation apart from its operands, are the strongest implementational evidence for
 variable-like states in non-human brains. Their format is graded tuning, and they leave
-storage and role binding open. [Marr:I]
+storage and role binding open. [Marr:A/I] The evidence is implementational; each step to
+the algorithmic level is a linking inference, stated below.
 
 **Number neurons.** In monkeys matching the number of items in successive displays, with
 area, density and shape controlled, many lateral prefrontal neurons were tuned to a
@@ -298,8 +310,8 @@ preferred numerosity, and overlapping tuning curves account for the distance and
 effects [@nieder2002representation]; the tuning is compressed [@nieder2003coding].
 Numerosity-selective neurons in the intraparietal sulcus complete a parieto-frontal
 network and encode sequential and simultaneous numerosities [@nieder2004parietofrontal;
-@nieder2006temporal; @nieder2009representation]. Monotonic "summation" coding in area
-LIP [@roitman2007monotonic] coexists with tuned "labelled-line" neurons, and parietal
+@nieder2006temporal; @nieder2009representation]. Monotonic "summation" coding in the
+lateral intraparietal area (LIP) [@roitman2007monotonic] coexists with tuned "labelled-line" neurons, and parietal
 neurons encode the number of self-generated actions [@sawamura2002numerical;
 @nieder2016neuronal]. [Marr:I] Some prefrontal and parietal neurons respond alike to the
 number of auditory pulses and visual items [@nieder2012supramodal], and in crows a
@@ -318,23 +330,22 @@ turn a perceived number into a planned number of pecks [@kirschhock2022number]; 
 argues for convergent evolution [@nieder2021evolutionary]. [Marr:I] That one coding scheme
 appears in a layered cortex and a nuclear pallium suggests that it is defined above its
 tissue, the implementational face of substrate independence; the inference is from
-convergence, not from a demonstrated common algorithm.
+convergence, not from a demonstrated common algorithm. [Marr:A/I]
 
-**Challenges and responses.** Units tuned to numerosity with Weber-law discrimination have
-been reported in a deep network trained for object recognition [@nasr2019number] and in
-untrained, randomly initialised networks [@kim2021visual], which challenges the inference
-from tuning in naive animals to an innate code. Zhang and Wu reply that the test used to
-find such units is invalid when the image sample is small relative to the number of
-units, since it finds "number neurons" even in untrained networks, and they call their
-own results on networks trained on numerosity mixed [@zhang2020numerosity]. No reply from
-the symbolic camp itself was found. The gap research on object files flags this as weakening note 04's
-inference from naive animals to an inborn code, and the chapter accepts the
-qualification: tuning alone does not diagnose a
-symbolic code, which fits this chapter's reading: tuning establishes abstraction and a
-variable, not discrete values or role structure. [Marr:A/I] From inside the camp,
-Gallistel objects that tuned firing-rate codes do not explain how a number is written to
-memory and carried forward; he sketches a fixed-point code that he argues is easier to
-implement in cell-intrinsic molecules than in synapses [@gallistel2018finding;
+**Challenges and responses.** Units tuned to numerosity with ratio-dependent (Weber-law)
+discrimination have been reported in a deep network trained for object recognition
+[@nasr2019number] and in untrained, randomly initialised networks [@kim2021visual], which
+challenges the inference from tuning in naive animals to an innate code. Zhang and Wu reply
+that the test used to find such units is invalid when the image sample is small relative to
+the number of units, since it finds "number neurons" even in untrained networks, and call
+their own results on numerosity-trained networks mixed [@zhang2020numerosity]. No reply
+from the symbolic camp itself was found. Following the gap research on object files, which
+flags this as weakening note 04's inference to an inborn code, the chapter holds that
+tuning alone does not diagnose a symbolic code: it establishes abstraction and a variable,
+not discrete values or role structure. [Marr:A/I] From inside the camp, Gallistel objects that tuned
+firing-rate codes do not explain how a number is written to memory and carried forward;
+he sketches a fixed-point code whose implementation he finds easier to imagine at the
+cell-intrinsic molecular level than at the circuit level [@gallistel2018finding;
 @gallistel2009memory] (Chapter 08). Labelled-line neurons describe a number held; an
 addressable store describes a number preserved and retrieved. [Marr:I]
 
@@ -384,7 +395,7 @@ compatible with a relational primitive in a small brain [Marr:I]; whether it sup
 cross-modal transfer is unshown. Hupé argues that a more robust analysis undermines the
 duckling result [@hupe2017comment], Langbein and Puppe that it holds only for some stimulus
 sets, those most relevant to survival [@langbein2017comment]; Martinho and Kacelnik defend
-their analysis [@martinho2017response]. No independent replication exists. [Marr:A]
+their analysis [@martinho2017response]. No independent replication was found. [Marr:A]
 
 The most general alternative is perceptual variability. Pigeon and baboon responding to
 multi-icon arrays tracks display entropy [@young1997entropy; @fagot2001discriminating],
@@ -412,8 +423,7 @@ receiving a symbol system [@thompson2000categorical]. But 6 of 29 symbol-naive b
 learned two-item relational matching and 5 transferred it [@fagot2011generalized]; hooded
 crows trained only on identity matching spontaneously performed relational matching
 [@smirnova2015crows], as did two orange-winged amazons [@obozova2015analogical;
-@smirnova2021crows]. These two-item results are the hardest data for a strong
-discontinuity thesis. [Marr:A] In a spatial mapping task chimpanzees, bonobos and
+@smirnova2021crows]. [Marr:A] In a spatial mapping task chimpanzees, bonobos and
 three-year-olds all used relational similarity, children more so, and only children were
 drawn to competing object matches, so the human–ape gap is not explained by apes'
 attention to objects [@christie2016sensitivity]. [Marr:A] Kroupin and Carey reversed
@@ -426,24 +436,24 @@ inductive bias rather than incapacity, a possibility untested in animals. [Marr:
 Rats discriminated XYX from XXY and YXX sequences and transferred to novel stimuli
 [@murphy2008rule]. Corballis argued that they may have attended only to the first and last
 items [@corballis2009rats]; Mondragón and colleagues replied that this concerns which rule
-was learned, not whether one was [@mondragon2009rats]. Endress, Nespor and Mehler hold that
-repetitions and edges are handled by perceptual and memory primitives distinct from
-algebraic rules [@endress2009perceptual], as ten Cate and Okanoya argue for animal
-artificial-grammar results [@tencate2012revisiting]; both reject associative accounts and
-disagree on whether animals have a general rule mechanism (Chapter 06). The tamarin
+was learned, not whether one was [@mondragon2009rats]. Endress, Nespor and Mehler, and ten
+Cate and Okanoya for animal artificial grammars, assign repetitions and edges to
+perceptual and memory primitives distinct from algebraic rules [@endress2009perceptual;
+@tencate2012revisiting], a dispute inside the camp (Chapter 06). The tamarin
 rule-learning study [@hauser2002rule] is retracted and cited only to flag this. [Marr:A]
 In a natural domain, Clark's nutcrackers trained to search halfway between two landmarks
 searched at the new halfway point when the separation changed [@kamil1997seedstoring;
-@kamil2000geometric], and pigeons and jackdaws learned the task with "quantitative rather
-than qualitative" differences [@jones2002comparative]. The rule is a function of a
-variable applied to untrained values, but the literature does not settle whether test
-distances fell outside the trained range (extrapolation) or only between trained values
-(interpolation), and the competence belongs to a spatial calculator shared by caching and
-non-caching birds, not to a domain-general one (Chapter 03). [Marr:C/A]
+@kamil2000geometric], a function of a variable applied to untrained values. The transfer
+may be interpolation: the gap research on navigation records the authors' later statement
+that the 1997 test separations lay within the trained range, and no test outside it was
+found. Pigeons and jackdaws learned the task with "quantitative rather than qualitative"
+differences [@jones2002comparative], so the rule belongs to a spatial calculator shared by
+caching and non-caching birds, not to a domain-general one (Chapter 03). [Marr:C/A]
 
-**Open problem.** No study has recorded "same" and "different" in single neurons of birds
-or insects, or tested for a relational code that abstracts over number, colour and shape at
-once.
+**Open problem.** The rule neurons of section 4 encode which rule is in force. No study was
+found that records, in birds or insects, single neurons signalling whether two stimuli
+are the same or different, or that tests for a relational code abstracting over number,
+colour and shape at once.
 
 ## 6. Logical inference: transitivity, exclusion and the disjunctive syllogism
 
@@ -479,7 +489,9 @@ fish infer rank with no reinforced premises [@pazymino2004pinyon; @grosenick2007
 Gazes and colleagues concede that very large value manipulations control some pairings
 [@gazes2012cognitive]. [Marr:A] Hippocampal-system lesions in rats spared premise learning
 but impaired the B-versus-D judgment, implicating relational memory [@dusek1997hippocampus].
-[Marr:I]
+[Marr:A/I] The linking inference is that a structure needed for the novel comparison but
+not for the premises holds the relations between premises; the lesion locates that step
+without identifying its format.
 
 **Domain.** Highly social pinyon jays learned an arbitrary transitive series faster than
 scrub-jays [@bond2003social]; gregarious ring-tailed lemurs beat mongoose lemurs with
@@ -487,7 +499,7 @@ randomly ordered premises, but after serial-order correction training both perfo
 equally, so MacLean and colleagues place the difference in a predisposition to order items
 linearly, not in the ability to infer [@maclean2008social]. The wasp authors only
 hypothesise a link to social hierarchy: no non-hierarchical species was tested and their
-predicted species difference was not found [@tibbetts2019transitive]. [Marr:C] The data fit
+predicted species difference was not found [@tibbetts2019transitive]. [Marr:C/A] The data fit
 a specialisation tied to a domain of origin, but the lemur result shows that it concerns
 how readily items are ordered, not whether an ordered representation is available.
 Relational-complexity theory sharpens the question. It measures capacity by the number of
@@ -501,7 +513,8 @@ comparison. The theory's authors assert that the metric separates "higher specie
 
 ### 6.2 Exclusion
 
-Great apes of four species chose the baited cup when only the empty cup was shown or
+Inference by exclusion selects an option because its alternative has been ruled out. Great
+apes of four species chose the baited cup when only the empty cup was shown or
 silently shaken, with noise attraction and cue learning ruled out [@call2004inferences]. In
 the Premack procedure only one of four chimpanzees chose the container still holding food
 [@premack1994levels]; in Call's version apes inferred which food remained, but not when an
@@ -517,9 +530,12 @@ excluding a known negative [@aust2008inferential]. [Marr:A]
 The two-cup task can be solved by avoiding the empty cup without the syllogism (A or B;
 not A; therefore B). Mody and Carey's four-cup task separates them: three- to
 five-year-olds passed and 2.5-year-olds did not, so animals' two-cup successes may be
-non-deductive [@mody2016emergence]; explicit modal concepts emerge late in childhood
-[@leahy2020acquisition]. [Marr:C/A] A Grey parrot, Griffin, passed three- and four-cup
-tasks with an adjacency strategy excluded [@pepperberg2019logical]. Ferrigno and
+non-deductive [@mody2016emergence]. Leahy and Carey reconcile infants' success with
+possibilities and preschoolers' difficulty by separating modal representations, which mark
+possibility symbolically, from minimal representations that encode no modal status and
+need not have logical structure [@leahy2020acquisition]. [Marr:C/A] A Grey parrot,
+Griffin, passed three- and four-cup tasks with an adjacency strategy excluded
+[@pepperberg2019logical]. Ferrigno and
 colleagues read olive baboons' choices as the full syllogism without language
 [@ferrigno2021reasoning], but the baboons made "not A, so B" and not the converse "A, so
 not B", the pattern of 2.5- to 4-year-olds and of an inclusive "or"
@@ -536,13 +552,14 @@ after occluded than visible baiting [@jones2024chimpanzees] and prepared for two
 alternative possibilities [@engelmann2021chimpanzees]. [Marr:A]
 
 **Assessment.** Success on "not A, so B" without the converse is what an inclusive-or or a
-mere "B is possible" representation predicts. Primates fail the converse; the parrot
-exception is one individual. Both sides are representationalist: they dispute whether
+mere "B is possible" representation predicts. Primates largely fail the converse; the
+parrot exception is one individual. Both sides are representationalist: they dispute whether
 connectives are core primitives, as infant work has suggested [@cesanaarlotti2018precursors]
-(Chapter 05), or are built late, probably with language [@mody2016emergence;
+(Chapter 05), or are built late, perhaps with the help of language [@mody2016emergence;
 @leahy2020acquisition]. Quilty-Dunn, Porot and Mandelbaum count logical operators among the
-language-of-thought properties of complex animal reasoning [@quiltydunn2023best]; the
-evidence supports that for exclusion, not yet for exclusive disjunction in primates.
+language-of-thought properties of complex animal reasoning [@quiltydunn2023best]; exclusion
+is consistent with that claim but, as the two-cup analysis shows, need not involve
+disjunction, and the evidence does not yet support exclusive disjunction in primates.
 [Marr:C/A]
 
 **Table 2.** Key inference paradigms.
@@ -551,10 +568,10 @@ evidence supports that for exclusion, not yet for exclusive disjunction in prima
 |----------|---------|-----------------------|--------|-------|------|--------|
 | List linking [@gazes2012cognitive] | Rhesus | One pair links two lists | 14-item order | Operation on ordered structure | A | Replicated in kind [@jensen2019reward] |
 | Social transitive inference [@pazymino2004pinyon; @grosenick2007fish] | Jays; cichlids | Observation only | Rank inferred | Inference without reinforced premises | C/A | Single studies |
-| Hippocampal lesion [@dusek1997hippocampus] | Rats | Lesion after premise training | Inference impaired | Relational memory substrate | I | Single study |
+| Hippocampal disconnection [@dusek1997hippocampus] | Rats | Disconnection, then premise training | Premises learned; inference absent | Relational memory substrate | I | Single study |
 | Two-cup exclusion [@call2004inferences] | Great apes | Empty cup shown or shaken | Baited cup chosen | Exclusion with causal content | A | Replicated [@call2006inferences] |
 | Four-cup converse [@gautam2021monkeys] | Baboons | "A, so not B" | Fails | Inclusive "or" | C/A | Contested [@ferrigno2021reasoning] |
-| Reversed controls [@jones2025contrasting] | 24 apes | Correct choice reversed | Breakdown | Logic not flexible | A | Single study |
+| Reversed controls [@jones2025contrasting] | Apes (Exp. 2: 9 who passed Exp. 1, 9 naive chimpanzees) | Correct choice reversed | Breakdown | Logic not flexible | A | Single study |
 | Three- and four-cup [@pepperberg2019logical] | Grey parrot (n = 1) | Adjacency controlled | Passes | Syllogism-consistent choices | C/A | Single subject |
 
 **Open problem.** Corvids, other parrots and monkeys have not been tested on four-cup tasks
@@ -572,22 +589,23 @@ nose-poked much less during a tone produced by their own lever press than during
 observed tone, with no such difference for a direct-cause cue, as if the intervention cut
 the tone from its cause [@blaisdell2006causal]; the discounting was specific to the rat's
 own actions and appeared on the first test trial [@leising2008special], and rats
-distinguished absent outcomes from lack of evidence [@waldmann2012rats]. A replication
-found reciprocal lever pressing and food-well approach, and reduced approach after
-lever-produced cues in the control conditions too, and attributed the effect to response
-competition [@dwyer2009causal]. The original authors' inference model is out of this
+distinguished absent outcomes from lack of evidence, though a renewal explanation is
+discussed [@waldmann2012rats]. A replication found reciprocal lever pressing and food-well
+approach, and reduced approach after lever-produced cues in the control conditions too,
+where the causal account predicts none, and attributed the effect to response competition
+[@dwyer2009causal]; the negative relation between pressing and approach held across
+conditions, not within them, so the competition account is not itself decisive. The original authors' inference model is out of this
 review's scope; the representational claim stays contested until response competition is
 designed out. [Marr:A]
 
-**Trap problems and tools.** Three of four capuchins stayed at chance on a trap tube and one
-succeeded by a distance rule [@visalberghi1994lack]; two of five chimpanzees succeeded with
-that rule excluded [@limongelli1995comprehension]. Without tools all eight chimpanzees
-solved a trap problem but only one transferred [@seed2009chimpanzees], and apes showed no
-transfer between trap-tube and trap-platform tasks [@martinordas2008tubes]. Seven of eight
-rooks solved a two-trap tube but six of seven failed two further transfer tasks
-[@seed2006investigating], none of the three non-tool-using rooks that solved a version
-passed transfers [@tebbich2007nontoolusing], and New Caledonian crows solved some
-trap variants but not others [@taylor2009new]. [Marr:A] Within the tool domain crows do
+**Trap problems and tools.** On a trap tube one of four capuchins succeeded, by a distance
+rule [@visalberghi1994lack], and two of five chimpanzees with that rule excluded
+[@limongelli1995comprehension]. All eight chimpanzees solved a tool-free trap problem but
+only one transferred [@seed2009chimpanzees]; apes did not transfer between trap-tube and
+trap-platform tasks [@martinordas2008tubes]; six of the seven rooks that solved a two-trap
+tube failed two further transfers [@seed2006investigating], non-tool-using rooks passed
+none [@tebbich2007nontoolusing], and New Caledonian crows solved some trap variants but
+not others [@taylor2009new]. [Marr:A] Within the tool domain crows do
 more. Six of seven first tried to extract a long tool with a short one, four obtaining
 meat on the first trial [@taylor2007spontaneous]; crows with experience of each stage
 linked them into a novel three-stage sequence on the first trial, which the authors read
@@ -629,7 +647,8 @@ a displayed but unobtained reward implement an outcome variable for the unchosen
 None of this requires a supposed world. Alternative-possibility studies are contested: no
 ape covered both exits of an inverted-Y tube on the first trial whereas most four-year-olds
 did [@redshaw2016children; @suddendorf2017preparatory], a preregistered study found
-chimpanzees protecting both food pieces [@engelmann2023chimpanzeesa], and leaner
+chimpanzees protecting both food pieces more when a competitor could target either
+[@engelmann2023chimpanzeesa], and leaner
 explanations have been argued [@redshaw2024can]. Hoerl and McCormack hold that animals
 lack a system representing events as located in time [@hoerl2019thinking]. [Marr:A]
 
@@ -640,11 +659,10 @@ learned causal structure rather than displayed.
 
 **Thesis.** Baboons, chimpanzees and ravens bind known individuals to relational roles and
 detect violations that depend on which filler occupies which role: role–filler
-independence in an untrained domain. Note 04 stated that evidence of role binding in a
-structure reused across domains is missing; the gap research on animal symbol tests
-finds that statement true but open to the false reading that animal role binding is
-absent altogether. Following the gap research, this chapter separates within-domain role
-binding, which is documented, from cross-domain reuse, which is not. [Marr:A]
+independence in an untrained domain. Note 04's statement that cross-domain role binding is
+missing is true but invites the false reading that animal role binding is absent; following
+the gap research on animal symbol tests, this chapter separates within-domain binding,
+which is documented, from cross-domain reuse, which is not. [Marr:A]
 
 **Evidence.** Baboons responded more strongly to causally inconsistent call sequences, in
 which a lower-ranking female apparently grunted and a higher-ranking one answered with
@@ -674,10 +692,11 @@ and adults all prefer animate agents [@wilson2022evolutionary; @wilson2024humans
 that vertebrate action representation has predicate–argument form
 [@gallistel2011prelinguistic]. [Marr:C/A]
 
-**Challenges and responses.** The associative target is the equivalence class
-[@schusterman1998functional]. The two-level baboon result needs an ordering among classes
-and among individuals across classes, which unordered substitutability classes cannot
-encode; this is the gap note's inference, as no published exchange was found. [Marr:A]
+**Challenges and responses.** The associative target is the equivalence class, a symmetric,
+unordered set of stimuli treated as mutually substitutable [@schusterman1998functional].
+The two-level baboon result needs an ordering among classes
+and among individuals across classes, which such classes cannot encode; this is the gap
+note's inference, as no published exchange was found. [Marr:A]
 The serious challenge is internal: Camp questions whether the properties ascribed to
 baboon thought establish a language-like medium and argues that formats neither imagistic
 nor linguistic have been neglected [@camp2009language; @camp2007thinking]. The data establish
@@ -689,11 +708,17 @@ origin, and no study shows baboons applying the rank-and-kin schema to non-socia
 But in trained animals role binding operates over arbitrary symbols: dolphins
 distinguished "take the ball to the hoop" from "take the hoop to the ball" by word order
 and understood novel sentences [@herman1984comprehension; @herman1993responses], and a sea
-lion learned role-sensitive sign combinations [@gisiner1992sequence] (Chapter 06). The
-capacity for role binding is not confined to social content across species, even though
-no individual is shown to carry a schema across domains. Domain restriction survives as a
-claim about individual organisation and spontaneous use, not about the availability of
-role binding. [Marr:A]
+lion learned role-sensitive sign combinations [@gisiner1992sequence] (Chapter 06).
+Schusterman and Gisiner attributed such comprehension to a few learned conditional
+discriminations [@schusterman1988artificial]; against this, a dolphin extracted
+non-adjacent grammatical units from anomalous strings [@herman1993responses] and the sea
+lion showed hierarchical conditional relations between subsets of signs
+[@gisiner1992sequence]. The binding is to a fixed-arity template, no embedding was tested,
+and the dolphin paradigm, whose subjects have died, has no post-2010 replication
+[@herman2010laboratory]. [Marr:A] So role binding is not confined to social content across
+species, although no individual is shown to carry a schema across domains: domain
+restriction survives as a claim about individual organisation and spontaneous use, not
+about the availability of role binding. [Marr:A]
 
 **Open problem.** Can baboons or ravens learn an arbitrary two-level ordering faster when
 it mirrors their rank-and-kin schema?
@@ -701,34 +726,37 @@ it mirrors their rank-and-kin schema?
 ## 9. Geometric regularity: from a categorical marker to a graded difference
 
 **Thesis.** The geometric regularity effect was offered as a signature of human
-singularity. Note 04 reported the effect as absent in baboons; the gap research on animal
-symbol tests revises this, and the chapter follows the revision. The categorical claim no
-longer holds: a robust human effect and a graded human advantage remain, but the
+singularity. Following the gap research on animal symbol tests, which revises note 04's
+report of absence in baboons, the categorical claim no longer holds: a robust human effect and a graded human advantage remain, but the
 non-human evidence is mixed and the diagnostic used to classify it is strained. [Marr:A]
 
 **The original contrast.** Humans of every population tested, including unschooled Himba
 adults and kindergartners, detect intruders far more easily among regular quadrilaterals;
 baboons showed no such effect after extensive training. A deep visual network captured
 the baboon data and a symbolic model of Euclidean properties the human data
-[@sablemeyer2021sensitivity]. Dehaene and colleagues generalise this to multiple discrete,
-recursively compositional human languages of thought (LoTs) in mathematics, music and
-shape [@dehaene2022symbols]; their Logo-like geometric language predicts shape difficulty from
-minimum description length, with additive costs for composed shapes
+[@sablemeyer2021sensitivity]. Dehaene and colleagues build on it the hypothesis that
+humans, unlike other primates, have multiple discrete, recursively compositional languages
+of thought (LoTs) in mathematics, music and shape [@dehaene2022symbols]; their Logo-like
+geometric language predicts shape difficulty from minimum description length (the length
+of the shortest program in the language that draws the shape), with additive costs for
+composed shapes
 [@sablemeyer2022language] (representational result only). Congenitally blind adults show
 the effect in touch, and the symbolic model predicts their performance better than a
 visual network [@adriano2025sensitivity]. [Marr:A]
 
 **Crows.** Two carrion crows were above chance on their first quadrilateral trials, with
-detection rising with regularity; rewards followed every correct response, the authors
-fitted no model, and they conclude that the result challenges "the idea that intuitive
-shape geometry is uniquely human", while noting that a larger deviant (75% of vertex distance against 33% for baboons) complicates
-comparison [@schmidbauer2025crows]. A re-analysis of the shared data (preprint, not
-peer-reviewed) found the network always a significant predictor and the geometric model
-never, with geometry explaining almost nothing beyond the network, and no correlation of
-either crow with human behaviour [@sablemeyer2025response]. The crow authors link the
-result to crows' rudimentary understanding of nested structures [@liao2022recursive], whose associative
-reading is disputed [@rey2023associative]. On two birds, easier stimuli and the only model
-fit, symbolic geometry in crows is not established. [Marr:A]
+detection rising with regularity; rewards followed every correct response and the authors
+fitted no model. They conclude that the result challenges "the idea that intuitive shape
+geometry is uniquely human", noting that a larger deviant (75% of vertex distance against
+33% for baboons) complicates comparison [@schmidbauer2025crows], and link it to crows'
+rudimentary grasp of nested structures [@liao2022recursive], which Rey and Fagot argue
+associative learning can explain [@rey2023associative] (Chapter 06). A re-analysis of the
+shared data by Sablé-Meyer and Dehaene, authors of the baboon study (preprint, not
+peer-reviewed), found the network always a significant predictor and the geometric model
+never, geometry explaining almost nothing beyond the network and neither crow correlating
+with human behaviour [@sablemeyer2025response]; no reply by the crow authors was found. On
+two birds, easier stimuli and the only model fit, symbolic geometry in crows is not
+established. [Marr:A]
 
 **Primates.** Baboons in a delayed match-to-sample task showed "a small contribution of
 the LoT representations", weaker than in humans, on slow trials, and only humans used
@@ -740,7 +768,8 @@ rotation-invariant model of high-level visual cortex, and the authors conclude t
 appears to be symbolic representation may largely emerge from rotation-invariant
 encoding" [@li2026continuity]. Baboons trained to categorise perpendicularity and
 parallelism did not acquire the regularity effect (preprint, not peer-reviewed)
-[@dighierobrecht2026testing]. Networks trained on very large image sets now predict human
+[@dighierobrecht2026testing]: they learned the features but did not compose them, the most
+direct, if single, evidence that the human effect is structural rather than featural. Networks trained on very large image sets now predict human
 quadrilateral performance better than the symbolic model on two tasks, though not on
 geometric drawings [@pajot2026neural]. [Marr:A]
 
@@ -759,48 +788,52 @@ explain crow or monkey performance beyond a rotation-invariant visual model?
 ## 10. Domain restriction versus cross-domain integration
 
 **Thesis.** Animal symbol-like computation is general within a core domain and restricted
-across domains, tasks and formats. Penn, Holyoak and Povinelli's hypothesis is confirmed
-in that cross-domain reuse of role-governed structure has not been shown, and eroded in
-that first-order and some higher-order relational capacities, and within-domain role
-binding, are not uniquely human. [Marr:C/A]
+across domains, tasks and formats. Penn, Holyoak and Povinelli's hypothesis is unrefuted
+where it predicts an absence (cross-domain reuse of role-governed structure has not been
+shown, though the restriction is inferred across studies, not measured within subjects)
+and eroded where it denies animals relational representation (first-order and some
+higher-order relations, and within-domain role binding, are not uniquely human).
+[Marr:C/A]
 
 **The hypothesis.** Penn and colleagues argue that animals approximate only the lower rungs
 of a physical symbol system: they represent perceptually grounded first-order relations
 but not higher-order, role-governed relations systematically recombinable across domains,
 a gap that pervades relational, causal, social, spatial and numerical cognition and is
-deeper than language explains. They point to symbolic-connectionist models of the
-LISA/DORA family as mechanism [@penn2008darwinsa; @penn2007causal], which implement
-role–filler binding by temporal synchrony and discover relational predicates
-[@hummel1997distributed; @hummel2003symbolic; @doumas2008theory] (Chapter 08). Premack's
-survey of teaching, memory, causal reasoning, planning, deception, transitive inference,
-theory of mind and language finds small similarities and large dissimilarities
-[@premack2007human]. [Marr:A] Commentators objected that the hypothesis redescribes the
+deeper than language explains [@penn2008darwinsa]. [Marr:A] As mechanism they point to
+symbolic-connectionist models of the LISA/DORA family, which implement role–filler binding
+by temporal synchrony and discover relational predicates [@hummel1997distributed;
+@hummel2003symbolic; @doumas2008theory] (Chapter 08). [Marr:A/I] Premack's survey of
+teaching, memory, causal reasoning, planning, deception, transitive inference, theory of
+mind and language finds small similarities and large dissimilarities [@premack2007human].
+[Marr:C] Commentators objected that the hypothesis redescribes the
 gap [@bermudez2008reinterpretation], that relational language makes the human capacity
-operational [@gentner2008relational; @gentner2010bootstrapping], that it neglects parrot
+operational [@gentner2008relational; see also @gentner2010bootstrapping], that it neglects parrot
 data [@pepperberg2008difficulties], and that infants share many cited limits
 [@hallinan2008ontogeny]; the authors replied that it is a representational-level
 specification [@penn2008darwinsb]. [Marr:C]
 
 **What the evidence shows.** Relational matching in baboons, crows and parrots
 [@fagot2011generalized; @smirnova2015crows; @obozova2015analogical], relational similarity
-in chimpanzees and bonobos [@christie2016sensitivity], social role binding (section 8) and
-graded geometry in monkeys (section 9) erode the claim that higher-order relational
-structure is absent. But no study shows animals binding fillers to roles in a structure
-then reused across domains by the same route, and the predisposition to order items for
-transitive inference tracks social ecology [@bond2003social; @maclean2008social]. The discontinuity lies in cross-domain reuse
-and spontaneous deployment, not in the presence of relational representation. Table 3
-sorts the evidence by the sense of restriction. [Marr:A]
+in chimpanzees and bonobos [@christie2016sensitivity] and social role binding (section 8)
+erode the claim that higher-order relational structure is absent; graded geometric
+sensitivity in monkeys (section 9) weakly erodes a separate categorical claim about
+geometric languages of thought, since rotation invariance may explain it. No study shows
+fillers bound to roles in a structure reused across domains by the same route, and the
+predisposition to order items for transitive inference tracks social ecology
+[@bond2003social; @maclean2008social]. Any discontinuity therefore lies in cross-domain
+reuse and spontaneous deployment, not in relational representation. Table 3 sorts the
+evidence by the sense of restriction. [Marr:A]
 
 **Table 3.** Evidence for and against domain restriction.
 
 | Line | Sense | Evidence | Strength |
 |------|-------|----------|----------|
-| Task-bound signs | Task | No sign reversal in bees [@howard2019symbolic]; ape relational matching after token training [@thompson1997languagenaive; @thompson2000categorical] | Strong |
+| Task-bound signs | Task | No sign reversal in bees [@howard2019symbolic]; ape relational matching after token training [@thompson1997languagenaive; @thompson2000categorical] | Moderate (one bee study, contested; symbol-naive baboons and crows match relations [@fagot2011generalized; @smirnova2015crows]) |
 | Restricted causal transfer | Task | Trap solutions do not transfer [@seed2006investigating; @seed2009chimpanzees; @martinordas2008tubes] | Strong |
 | Social specialisation of inference | Domain | Social species better at transitive inference [@bond2003social; @maclean2008social] | Moderate |
 | Inference overridden by biases | Task, domain | Dogs' exclusion masked by social cues [@erdohegyi2007doglogic]; no inference from arbitrary markers [@call2006inferences]; inflexible ape logic [@jones2025contrasting] | Moderate |
 | Format restriction | Format | Magnitudes violate the Generality Constraint [@beck2012generality]; numeracy amplifies number bias [@ferrigno2017universal] | Moderate |
-| No cross-domain compression | Format, domain | Symmetric space–time interference [@merritt2010monkeys]; weak baboon geometry [@sablemeyer2026comparing] | Moderate |
+| No cross-domain compression | Format, domain | Symmetric space–time interference in two monkeys [@merritt2010monkeys]; weak baboon geometry [@sablemeyer2026comparing] | Moderate |
 | Stimulus-category restriction | Domain | Duckling relations only for some stimuli [@langbein2017comment] | Weak |
 | Counter: within-domain generality | — | Supramodal number and rule neurons [@nieder2012supramodal; @ditz2020formatdependent; @veit2013abstract]; cross-modal rule transfer in bees [@giurfa2001concepts] | Strong |
 | Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence] | Moderate |
@@ -810,10 +843,16 @@ Shettleworth's mosaic of modular and domain-general processes attempts a reconci
 [@shettleworth2012modularity], and Rozin's earlier proposal that intelligence evolves by
 making dedicated competences accessible to other systems [@rozin1976evolution] states the
 idea as an evolutionary hypothesis. [Marr:C] The strongest restriction is the
-task-boundness of signs and causal knowledge; the weakest is by stimulus category. No line
-shows an individual composing the outputs of different core systems into one structured
-representation, the pattern Chapter 07 attributes to a combinatorial medium that
-non-humans lack.
+task-boundness of causal knowledge, replicated across primates and corvids; task-bound
+signs rest on one contested insect study and on a token-training effect that symbol-naive
+baboons and crows partly undercut; the weakest is by stimulus category. [Marr:C/A]
+Magnitude systems do interact: number and duration may share an accumulator
+[@meck1983mode] and are combined arithmetically, for example in a foraging patch's expected
+income [@gallistel2000nonverbal], and number maps
+onto space (section 3.5). These are arithmetic combinations and mappings of magnitudes.
+No line shows an individual composing the outputs of different core systems into one
+structured representation in which they fill distinct roles, the pattern Chapter 07
+attributes to a combinatorial medium that non-humans lack. [Marr:A]
 
 **Table 4.** Claim-by-claim assessment.
 
@@ -826,7 +865,7 @@ non-humans lack.
 | Rule neurons | Operation held apart from operands | Reuse outside the trained task family | A/I |
 | Same/different | Relational concepts with transfer | Immunity to perceptual-variability strategies | A |
 | Relational matching | Relations between relations in apes, corvids, parrots, trained baboons | Spontaneous use in monkeys; cross-domain reuse | A |
-| Transitive inference | Ordered-list representation defeating value transfer | Within-individual cross-format transfer | A |
+| Transitive inference | Ordered-list representation defeating value transfer in monkeys; rank inference from observation in birds and fish | Within-individual cross-format transfer; immunity to very large value manipulations | A |
 | Exclusion and disjunction | Exclusion with causal content | Exclusive "or" with its converse in primates | C/A |
 | Causal and counterfactual | Crow sub-goal structure; foregone-outcome coding | Cross-apparatus transfer; structured counterfactuals | A |
 | Social role structure | Role–filler independence in a natural domain | Sentence-like format; cross-domain reuse | A |
@@ -841,34 +880,38 @@ studies, not measured within subjects.
 
 - Number is an abstract variable that generalises across modality, format and low-level
   features and enters ordering and approximate arithmetic on untrained values; in the
-  dominant magnitude system it meets discreteness of variables, not of values. [Marr:A]
-- A small-set index system with a ratio-independent limit near three or four is well
-  supported in birds and fish but task-dependent and narrowly supported in primates; no
-  animal induces a successor function, and bidirectional reference fails in the one
+  dominant magnitude system it is discrete in its variables, not its values. [Marr:A]
+- A small-set index system with a ratio-independent limit near three or four is supported
+  in birds and fish but is task-dependent, and in primates rests mainly on one laboratory;
+  no animal induces a successor function, and bidirectional reference fails in the one
   insect test. [Marr:A]
-- Number and rule neurons in primate cortex and in the convergently evolved corvid and
-  chick pallium are the strongest implementational evidence for invariant, variable-like
-  states; by linking inference they implement a category variable with analog precision
-  and an operation separate from its operands, leaving storage and role binding
-  unexplained. [Marr:I]
-- Transitive inference in monkeys rests on an ordered-list representation and refutes
-  associative value transfer; exclusion is widespread, but exclusive disjunction is
-  contested because primates largely fail the converse inference. [Marr:A]
-- Relations between relations in apes, corvids, parrots and trained baboons, and
+- Number and rule neurons in primate cortex and in convergently evolved bird pallium are
+  the strongest implementational evidence for invariant, variable-like states; by linking
+  inference they implement a category variable with analog precision and an operation
+  held apart from its operands, leaving storage and role binding unexplained. Number-tuned
+  units in untrained networks show that tuning alone does not diagnose an inborn symbolic
+  code. [Marr:A/I]
+- Transitive inference in monkeys rests on an ordered-list representation that defeats
+  value transfer as a general account, though very large value manipulations control some
+  pairings; exclusion is widespread, but exclusive disjunction is contested because
+  primates largely fail the converse inference. [Marr:A]
+- First-order same/different is widespread but often tracks display variability;
+  relations between relations in apes, corvids, parrots and trained baboons, and
   role–filler binding in primate and raven social cognition, erode a categorical version
   of the relational reinterpretation hypothesis. [Marr:A]
-- Cross-domain reuse of role-governed structure, cross-apparatus transfer of causal
-  knowledge and structured counterfactual inference are undemonstrated in animals, whose
-  symbol-like computation is general within a domain and restricted across domains.
-  [Marr:C/A]
+- New Caledonian crows represent sub-goal structure within the tool domain, but
+  cross-domain reuse of role-governed structure, cross-apparatus transfer of causal
+  knowledge and structured counterfactual inference are undemonstrated. On present,
+  between-study evidence, animal symbol-like computation is general within a domain and
+  restricted across domains. [Marr:C/A]
 - The geometric regularity effect survives as a robust, amodal human effect and a graded
-  human advantage, not a categorical marker; the crow claim is unsupported by the only
-  model fit. [Marr:A]
+  human advantage, not a categorical marker; the crow claim fails the only model fit.
+  [Marr:A]
 
 ## Open questions
 
-- Taught count labels one to n, will a parrot or ape produce untrained labels n+1 and n+2
-  for sets controlled for area and density, with ratio-independent errors?
+- Taught count labels one to *n*, will a parrot or ape produce untrained labels *n*+1 and
+  *n*+2 for sets controlled for area and density, with ratio-independent errors?
 - Will animals that fail sign–numerosity reversal pass it after training on several sign
   systems, showing that bidirectional reference can be acquired?
 - Do bees' numerical and zero judgments survive, in an independent laboratory, full control
@@ -888,6 +931,58 @@ studies, not measured within subjects.
   matrilineal rank?
 - Can any animal compute the value of a never-experienced action from a learned causal
   structure that changes between training and test?
-- Does a symbolic geometric model explain crow or monkey performance beyond a
-  rotation-invariant visual model with the full shape set, and does any non-human species
+- Does rats' discounting of self-produced cues survive a design in which the intervention
+  does not use a response that competes with food-well approach?
+- Tested within subjects, do individuals' scores on relational matching, transitive
+  inference and four-cup disjunction covary, as one relational mechanism predicts, or
+  dissociate, as domain-specific mechanisms predict?
+- Do crow nidopallium or monkey prefrontal neurons signal same versus different between
+  stimuli in a code that abstracts over number, colour and shape?
+- With the full shape set, does a symbolic geometric model explain crow or monkey
+  performance beyond a rotation-invariant visual model, and does any non-human species
   show the effect in a non-visual modality?
+- Do Clark's nutcrackers apply the halfway rule to landmark separations outside the range
+  used in training, in both directions?
+
+## Review log
+
+### Evidence and honesty review
+
+- Section 2: said that Zanon and colleagues' re-analysis comes from a group including the original bee authors.
+- Section 3.2: qualified the hemifield linking inference: discrete indexes with graded per-item content (Buschman's hybrid; shared divisive normalization in crows and monkeys, checked against the Hahn et al. abstract); pointed to the continuous-resource challenge.
+- Section 3.3: replaced citing two re-analyses for "no independent replication" with a statement that the bee-zero debate proceeds through re-analyses.
+- Section 3.5: said the chick lateral-bias control study is by the original group; added sample sizes (16 humans, two monkeys) to the space–time result, checked against PubMed.
+- Section 4: Gallistel's molecular code restated as the verification record has it ("easier to imagine" at the cell-intrinsic level than at the circuit level, not "than in synapses"); untangled the run-on sentence on network number units.
+- Section 5.3: removed "the literature does not settle" interpolation versus extrapolation, which the kamil1997seedstoring verification record contradicts; now states that note 14 records the authors' later statement that the 1997 test separations lay within the trained range (the reply has no bibliography key, so it is not cited); added an open question.
+- Section 6.3: Leahy and Carey restated from the abstract (modal versus minimal representations of possibility), not "modal concepts emerge late in childhood"; "probably with language" softened to "perhaps", matching the abstract.
+- Table 2: hippocampal row corrected (disconnection preceded premise training, per the Dusek and Eichenbaum abstract); reversed-controls row corrected to Experiment 2's sample (9 passers plus 9 naive chimpanzees), not 24 apes, per the jones2025contrasting verification record.
+- Section 7: restored the renewal alternative for Waldmann et al. and the across- versus within-condition limit of Dwyer et al.'s response-competition evidence (verification record).
+- Section 8: restored Schusterman and Gisiner's conditional-discrimination challenge to the dolphin and sea-lion role-binding evidence, Herman's anomalous-string and Gisiner's hierarchical-relation responses, the fixed-arity limit and the absence of post-2010 replication (note 17).
+- Section 9: Dehaene et al.'s many-LoTs claim stated as a hypothesis (verification record); identified the crow re-analysis authors as the baboon study's authors; corrected the garbled Rey and Fagot sentence; noted that no crow-author reply was found.
+- Section 10: removed penn2007causal as support for the LISA/DORA mechanism (its record does not support it); marked gentner2010bootstrapping as a separate paper, not a commentary.
+- Table 3 and following text: task-bound signs downgraded from Strong to Moderate (one contested bee study; symbol-naive baboons and crows undercut the token-training line); space–time line marked as two monkeys.
+- Table 4 and Summary: transitive-inference claim limited to monkeys, with Gazes et al.'s concession on large value manipulations; added the untrained-network caveat to the number-neuron summary point.
+- Spot-checked against abstracts (OpenAlex, Crossref, PubMed): brannon1998ordering, cantlon2006shared, hauser2000spontaneous, gazes2012cognitive, jensen2019reward, agrillo2012evidence, meck1983mode, engelmann2023chimpanzees, fagot2011generalized, katz2002mechanisms, katz2006same, sablemeyer2026comparing, bengochea2023numerical, hahn2021working, dusek1997hippocampus, ferrigno2017universal, livingstone2014symbol, leahy2020acquisition, ferrigno2021reasoning, gautam2021monkeys, jones2024chimpanzees, pepperberg2019logical, liao2024crows, howard2019numerical, schmidbauer2025crows, adriano2025sensitivity, pajot2026neural, cheney1995responses, bergman2003hierarchical, gillan1981reasoning, thompson1997languagenaive, ditz2020formatdependent, nieder2012supramodal, hanus2007discrete, merritt2010monkeys, barner2008evidence, rugani2015number. No framing violations found; network and associative models appear only as targets followed by responses.
+
+### Argument, levels and coverage review
+
+- Front matter: status set to reviewed.
+- Section 1: defined the successor function at first use; trimmed the provenance aside and the roadmap; the roadmap now says the relational reinterpretation hypothesis is unrefuted on cross-domain reuse, not partly "confirmed".
+- Section 2: retagged the fly LC11-silencing and zebrafish pallium results [Marr:A/I] (they were [Marr:A]) and stated the linking inference.
+- Section 3.1: defined the Generality Constraint; tagged compressed neural tuning [Marr:I] within the algorithmic scale dispute.
+- Section 3.2: moved the object-file definition to first use; defined divisive normalization; said the index result supports exact small cardinalities but not discrete featural content (removes a clash with the section 3 thesis); compressed the salamander evidence and marked it weak; rewrote the unclear "third distinction" sentence to state the monkey–toddler contrast that needs explaining.
+- Section 3.3: the "limiting magnitude" verdict was extended to all zero evidence; now limited to the neural data, with Ai's incomplete transfer of zero (biro2001use record) and no animal shown to use zero as an exact operand; removed a replication remark that repeated section 2.
+- Section 3.4: "discrete values ... appear only after training" contradicted section 3.2; now "discrete labels for values beyond the object-tracking range"; glossed parallel individuation.
+- Section 4: thesis retagged [Marr:A/I] with a statement that each step to the algorithmic level is a linking inference; expanded LIP; tagged the convergence inference [Marr:A/I]; tightened the network-units paragraph; glossed Weber-law discrimination.
+- Section 5: the open problem said no "same"/"different" single-neuron recordings exist in birds, contradicting section 4's crow rule neurons (veit2013abstract; PubMed abstract checked); it now separates rule-state coding from coding of the stimulus relation. Removed a third restatement of the two-item relational-matching point; "no independent replication exists" hedged to "was found".
+- Section 5.3: compressed the rat-rule dispute and the nutcracker paragraph, keeping the interpolation point and all citations.
+- Section 6.1: hippocampal lesion result retagged [Marr:A/I] with its linking inference; social-ecology "Domain" claim retagged [Marr:C/A].
+- Section 6.2: defined inference by exclusion.
+- Section 6.3: "Primates fail the converse" changed to "largely fail" (matches the Summary and jones2025contrasting); the claim that the evidence "supports" logical operators for exclusion contradicted the section's own two-cup analysis, so it now says that exclusion is consistent with the claim but need not involve disjunction.
+- Section 7: Engelmann et al. 2023 stated as in note 19 (protected both pieces more when a competitor could target either); compressed the trap-tube paragraph.
+- Section 8: glossed the equivalence-class target (symmetric, unordered substitutability); shortened the provenance statement; compressed the dolphin and sea-lion exchange, keeping challenge and responses.
+- Section 9: glossed minimum description length; stated why the baboon geometry-training preprint matters (features learned but not composed: structural, not featural, account; note 17 inference); compressed the crow paragraph.
+- Section 10: "confirmed" by an absence changed to "unrefuted", noting that the restriction is inferred between studies, not measured within subjects; separated the Marr tags for Penn et al. [A], LISA/DORA [A/I] and Premack [C]; graded geometry no longer counted as higher-order relational structure but as weak erosion of a separate geometric-LoT claim; "the discontinuity lies in" hedged; added that magnitude systems do interact (shared number–time accumulator, arithmetic combination, number–space mapping), so the no-composition conclusion is restricted to structured representations whose roles are filled by different systems' outputs.
+- Summary: number-neuron bullet retagged [Marr:A/I]; added first-order same/different and crow sub-goal structure; domain-restriction bullet qualified as between-study evidence.
+- Open questions: added the rat response-competition test, the within-subject battery (relational matching, transitive inference, four-cup disjunction) and a same/different neural-code test, each settleable by experiment.
+- Coverage checked clause by clause against the brief (number format, ordinality, arithmetic, zero, number–space; neural number codes in monkeys, crows and other species; same/different, relational matching, rule neurons; transitive inference, exclusion, disjunctive syllogism with associative targets; Penn, Holyoak and Povinelli; claim-by-claim table; domain restriction; gap-note material on set-size limits, primate social knowledge, crow geometry, causal-counterfactual inference): all present. Cross-references to Chapters 00, 03, 05, 06, 07, 08 and 13 checked against docs/03_search_plan.md and the target chapters.

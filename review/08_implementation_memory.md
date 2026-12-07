@@ -1,0 +1,881 @@
+---
+title: "Implementation: symbols, binding and memory in the brain"
+chapter: "08"
+status: draft
+date: 2026-12-07
+sources: ["08", "14", "16"]
+method: LLM-assisted synthesis, see workflows/chapters.js
+---
+
+# Implementation: symbols, binding and memory in the brain
+
+This chapter asks what physical facts would show that brains store and manipulate symbols, and
+what the evidence now shows. It works at Marr's implementational level and at its junction with
+the algorithmic level. The classical theory of mind (Chapter 01) makes two demands on any
+implementation: symbols must be carried forward in time in a memory from which later
+computations can read them, and symbols must be bound to roles or variables so that the same
+filler can occupy different roles and the same role different fillers (role–filler
+independence). A third demand lies between them: if memory is read by computations not
+anticipated when it was written, records must be findable by something other than their
+content, that is, by an address.
+
+The chapter argues that C. R. Gallistel's case for an addressable read/write memory has three
+parts with declining support; that the best evidence for its positive part is an interval
+stored inside cerebellar Purkinje cells, whose storing state is unidentified; that the engram
+programme's pivotal causal experiment dissociates memory retrieval from synaptic potentiation,
+but the programme has tested mostly categorical content; that variable-like neural codes are converging but correlational; that implementational
+binding theories divide on role–filler independence and none has a specific neural signature;
+that the hippocampal-entorhinal path integrator and content-independent indexes (chickadee
+barcodes, object-file pointers) are the nearest neural approximations to registers and
+addresses, each meeting only part of Gallistel's demand; and that decisive evidence would join
+read, write and rewrite of quantitative or bound content to causal tests of independence.
+
+## 8.1 What implementational evidence can show
+
+**Thesis.** Implementational findings bear on the symbolic theory only through stated linking
+hypotheses. The theory's commitments are algorithmic (discrete, form-sensitive types; operations
+over variables; role–filler binding), and none of them entails a particular physical vehicle.
+[Marr:A/I]
+
+Marr's distinction between levels [@marr1982vision] implies that one algorithm can be realised
+in many media, and Fodor and Pylyshyn accepted neural networks as possible implementations of a
+classical architecture, not as replacements for it [@fodor1988connectionism] [Marr:A/I]. The
+symbolic tradition is committed to *some* physical realisation of discrete symbols, variables and
+binding, not to digital hardware. This matters for the most general challenge in the area. Piccinini
+and Bahar argue on empirical grounds that neural computation is *sui generis*: spike trains are
+graded like continuous signals but made of discrete functional elements, so they are neither
+continuous signals nor strings of digits, and computational theories of cognition that rely on
+non-neural notions of computation ought to be replaced or reinterpreted in terms of neural
+computation [@piccinini2013neural] [Marr:I]. The symbolic reply is that discrete types are
+required at the algorithmic level, where a representation's causal role depends on its form,
+not in the hardware [@fodor1988connectionism; @marr1982vision] [Marr:A]. Gallistel's further
+claim that the *memory medium* is digital and molecular [@gallistel2018finding] is a stronger,
+separate hypothesis [Marr:I].
+
+| Question | Algorithmic commitment | Signature sought | Linking hypothesis | Sections |
+|---|---|---|---|---|
+| Storage | Values written once, read many times | A physical state encoding a learned quantity, read on demand | Physical constraints (stability, density, cost, readability) select the medium | 8.2–8.4 |
+| Binding | Role–filler independence | Separable role and filler codes that recombine without loss of identity | A code is a variable if it generalises across fillers and downstream computation reads it | 8.5–8.6 |
+| Addressing | Retrieval by address, with indirection | Tokens that individuate records independently of content | Content-independent indexes are addresses if retrieval can be keyed by them | 8.7–8.8 |
+
+*Open problem.* None of these links has yet been secured by an intervention that changes stored
+or bound content in a predicted way (section 8.10).
+
+## 8.2 Gallistel's argument for an addressable read/write memory
+
+**Thesis.** Gallistel's case is first a computational and engineering argument: a system that
+computes with remembered quantities needs a write-once, read-many, addressable store of symbols,
+and the plastic synapse, read as an associative bond, is the wrong device for it. Its three parts
+must be judged separately, because the evidence for them differs sharply. [Marr:C/I]
+
+**The architecture.** Gallistel and King argue that the computational theory of mind requires
+symbols that carry information forward in time and an addressable read/write memory that stores
+them indefinitely and makes them available to later computation; they contrast finite-state
+architectures with register-memory architectures and argue that neuroscience has largely ignored
+the mechanism the latter require [@gallistel2009memory] [Marr:C/I]. The linking inference runs
+from a computational requirement (remembered quantities enter computations not fixed when they
+were learned), through an algorithmic architecture (values written and later read), to an
+implementational necessity (a medium that supports writing and reading). The last step is an
+engineering argument about which devices make the architecture cheap and robust, not a
+deduction about which are possible.
+
+**The premises.** The behavioural premises come from the animal-calculator literature
+(Chapter 03). Gallistel and Balsam argue that much learning is rapid and independent of temporal
+contiguity: temporal relations are learned over long delays, and the speed with which
+anticipatory responses emerge depends on the information cues carry about reward timing. They
+ask for memory mechanisms "that can encode quantities such as time" from even a single
+experience [@gallistel2014time] [Marr:C]. Information here is a measure, not a framing of
+cognition (charter §4.1). Gallistel and Matzel conclude that the properties of long-term
+potentiation (LTP), the activity-dependent strengthening of synaptic transmission, do not
+explain those of associative learning, which they attribute to computations by domain-specific
+mechanisms [@gallistel2013neuroscience] [Marr:C/I].
+
+**The coding question.** On Gallistel's reading of Shannon, one cannot ask how neural tissue
+processes numbers without first asking how it encodes them [@gallistel2019understanding]
+[Marr:A]. He argues that rate codes are "energetically inefficient and computationally awkward",
+that "a combinatorial code is more plausible", and that a coding hypothesis is much easier to
+formulate if the engram is a cell-intrinsic molecular mechanism than if it is a set of altered
+synaptic conductances [@gallistel2017coding] [Marr:A/I]. Using two's-complement fixed-point
+representation as a worked example, he concludes that implementation is easier to imagine at the
+cell-intrinsic molecular level, "with thermodynamically stable, volumetrically minimal
+polynucleotides encoding the remembered numbers", than in plastic synapses
+[@gallistel2018finding] [Marr:A/I]. Defining the engram as the medium that carries information
+from past experience to the computations that inform future behaviour, he infers from the fact
+that symbols are "rapidly generated in the course of computations" that they are molecules
+[@gallistel2021physical] [Marr:C/I]. Trettenbrein summarises the objection that synapses are
+"practically unfit to implement symbols" [@trettenbrein2016demise] [Marr:I].
+
+**A formal strengthening.** Piantadosi and Gallistel show how to prove that certain neural
+representations must exist given behaviour: under stated conditions an ant's knowledge of its
+distance from the nest implies neural structures isomorphic to the natural numbers, path
+integration implies structures isomorphic to two-dimensional coordinates under addition, and the
+analysis extends to processing strings of the form aⁿbⁿ [@piantadosi2024formalising] [Marr:C/I]. Behaviour
+fixes an algebraic structure that any implementing state space must have, and physical
+constraints then narrow the candidates. This constrains the vehicle's structure without
+identifying the vehicle.
+
+**The targets.** Two associationist models are the argument's targets (charter §4.1). Hebbian
+associative strength is a scalar bond strengthened by co-activation; Gallistel and colleagues
+argue that it is refuted by evidence that learned quantities (intervals, rates, informativeness)
+govern acquisition, which a scalar strength does not represent [@gallistel2014time; @gallistel2013neuroscience] [Marr:C]. The
+attractor network retrieves a stored pattern from a partial cue [@hopfield1982neural]; Gallistel
+argues that retrieval by similarity supplies neither arbitrary addresses nor readable values
+[@gallistel2009memory] [Marr:A].
+
+**Table 8.1.** The three parts of Gallistel's argument.
+
+| Part | Claim | Marr | Main support | Status |
+|---|---|---|---|---|
+| (a) | Learned quantities are stored as symbols that later computations read | C | Timing, navigation and conditioning behaviour [@gallistel2014time] (Chapter 03); formal isomorphism [@piantadosi2024formalising] | Well supported behaviourally |
+| (b) | Associative synaptic weights cannot be those symbols | I, from C and A premises | Coding arguments [@gallistel2017coding]; dissociations of memory from synaptic change (8.3, 8.4) | Argument and dissociation, not proof |
+| (c) | The symbols are intracellular molecules | I | Cell-intrinsic interval memory; proofs of possibility (8.3) | Least supported; no molecular code identified |
+
+**Challenges and responses.** Dayan's review says the book "coyly forswears a solution of its
+own, bar the Conradian possibility that something close to the molecular heart of neurons might
+be involved" [@dayan2009neurocomputational] [Marr:I]. The response is that Gallistel offers
+molecular storage as the most plausible place to look, given coding constraints, not as a
+finding [@gallistel2017coding; @gallistel2018finding]. A second challenge, that synapses
+demonstrably control memory, is met by distinguishing *what* is stored (a readable quantity) from
+*whether* synapses are needed to express it (section 8.4).
+
+*Open problem.* Part (b) would become a result if a learned quantity were written into and read
+from a non-synaptic medium, or if a synaptic or connectivity code for a quantity were exhibited
+with operations that write and read it.
+
+## 8.3 Molecular and intracellular evidence
+
+**Thesis.** The strongest support for Gallistel's positive claim is one well-characterised case,
+an interval stored inside cerebellar Purkinje cells and read on demand. The storing state is
+unidentified, and the RNA and single-cell evidence is suggestive, small-scale and largely
+confined to single laboratories. [Marr:I]
+
+**The Purkinje interval engram.** In eyeblink conditioning a conditioned stimulus (CS) comes to
+elicit a blink timed to an unconditioned stimulus (US). Johansson and colleagues trained single
+Purkinje cells in decerebrate ferrets, stimulating parallel fibres as the CS and climbing fibres
+as the US, with GABAergic interneurons blocked. The cells learned a pause in firing timed to the
+CS–US interval, over hundreds of milliseconds, although the CS input was not temporally
+patterned; the timing mechanism is "intrinsic to the cell itself" [@johansson2014memory]
+[Marr:I]. The inference is by elimination: with inhibitory interneurons blocked and the input
+unpatterned, neither network delay lines nor patterned afferents can supply the interval. The
+pause is abolished by antagonists of the metabotropic glutamate receptor mGluR7 but not by other
+glutamate antagonists, which the group reads as "a distinct learning mechanism, different from
+changes in synaptic strength" [@johansson2015activation], and one cell can learn two differently
+timed pauses, one per interstimulus interval [@jirenhed2017learned] [Marr:I].
+
+A reanalysis co-authored by Gallistel and the Lund group finds that the pause is one unusually
+long interspike interval; that its onset and offset latencies scale with the CS–US interval;
+that they are uncorrelated from trial to trial, interpreted as "two stochastically independent
+readings of the engram"; and that one presynaptic volley triggers a reading
+[@gallistel2022quantitative] [Marr:A/I]. This is the most direct attempt to treat an engram as a
+value read on demand. Reading uncorrelated latencies as two accesses to one stored value is an
+algorithmic interpretation of implementational data; two independent noise sources acting on
+onset and offset would also produce it, so the result is consistent with read-on-demand rather
+than diagnostic of it. A cell-internal "passage-of-time" model reproduces the response's
+invariance to probe structure, which network-timing models do not [@ricci2023computational]
+[Marr:A/I]; it comes from the same network and is not an independent test.
+
+**Memory without the synapses that grew.** In *Aplysia*, after serotonin-induced long-term
+facilitation, reconsolidation blockade or protein kinase M inhibition returned the number of
+presynaptic varicosities to baseline by an "apparently arbitrary" retraction of new and original
+synapses, while memory persisted covertly; the authors conclude that the results "challenge the
+idea that stable synapses store long-term memories" [@chen2014reinstatement] [Marr:I]. RNA from
+the nervous system of sensitization-trained *Aplysia* induced sensitization when injected into
+untrained animals; the effect required DNA methylation, and the RNA raised the excitability of
+sensory but not motor neurons in culture [@bedecarrats2018rna] [Marr:I]. Glanzman's group
+proposes that memories held temporarily in synaptic plasticity undergo "nuclear encoding" if
+important [@gold2021central], and a review finds "no conclusive proof that memories reside at
+synapses" [@abraham2019plasticity] [Marr:I]. Outside neurons, non-neural human cell lines show a
+massed-spaced effect in CREB-driven reporter expression, so canonical features of memory can be
+"embedded in the dynamics of signaling cascades" [@kukushkin2024massedspaced]; Gershman,
+Balbi, Gallistel and Gunawardena argue that the criticisms of Gelber's contested reports of
+conditioning in *Paramecium* can be reinterpreted [@gershman2021reconsidering]; and planarian
+familiarization memory survives decapitation and head regeneration [@shomrat2013automated]
+[Marr:I]. These suggest that cells can carry learned information without circuits (the
+*Paramecium* case remains disputed), not that neurons store quantities that way.
+
+**Proofs of possibility.** A small set of RNA editing rules, implementable by cleavage and
+ligation at fixed positions relative to motifs, can compute any computable function with the
+algorithmic complexity of a Turing machine, whereas generic finite-dimensional dynamical systems,
+a class covering most neural-network models, "fall short of universal computation"
+[@akhlaghpour2022rnabased] [Marr:A/I]. Engineered cells can write discrete barcode "symbols" in
+sequence into a genomic recording unit [@chen2024symbolic] [Marr:I]. Neither has been shown to
+operate in neurons.
+
+**Challenges and responses.** The honesty clause (charter §4.2) requires four qualifications.
+No replication of the Purkinje result from outside the Lund network was found. No
+independent-laboratory replication of the *Aplysia* RNA transfer was found in the peer-reviewed
+literature, and the memory transferred is a nonassociative sensitization, not a quantity. The
+memory-transfer claims of the 1960s failed replication across laboratories
+[@byrne1966memory]. And because the learned pause is activated through mGluR7
+[@johansson2015activation], the stored value could sit downstream of that receptor, in
+ion-channel or receptor states rather than nucleic acids: "cell-intrinsic" is not
+"polynucleotide", so the Purkinje result supports part (c) of Table 8.1 only in its weaker form
+[Marr:I]. The molecular side replies that these are reasons to look inside the cell, guided by
+coding constraints [@gallistel2017coding; @gallistel2021physical], and that cells demonstrably
+compute and record [@akhlaghpour2022rnabased; @chen2024symbolic]. These are proofs of
+possibility, not of actuality; the molecular hypothesis is unconfirmed but not refuted
+(Chapter 13).
+
+*Open problem.* Does manipulating the mGluR7-triggered cascade in a trained Purkinje cell
+*shift* the stored interval predictably, rather than abolish the pause?
+
+## 8.4 The engram-circuit response and the synaptic answer to turnover
+
+**Thesis.** The engram programme has the strongest causal evidence in the area, and its own
+pivotal experiment dissociates memory retrieval from increased synaptic *strength*, a reading
+that Ryan and Gallistel state jointly but that synaptic-plasticity theorists do not share. It has
+not shown how a quantity is written into or read from an ensemble. [Marr:I]
+
+**Capturing engrams.** Optogenetic reactivation of dentate gyrus cells tagged during fear
+conditioning elicited context-specific freezing, establishing the "capture" method
+[@liu2012optogenetic], and reactivating a tagged engram during conditioning in another context
+created a false memory [@ramirez2013creating] [Marr:I]. Josselyn, Köhler and Frankland set out
+four defining criteria for an engram and argue that capture studies allow engrams to be observed,
+erased and expressed [@josselyn2015finding]; a later review concludes that the findings "are
+beginning to define an engram as the basic unit of memory" [@josselyn2020memory; see also
+@tonegawa2015memory; @poo2016memory] [Marr:I].
+
+**The pivotal experiment.** After contextual fear conditioning in mice, engram cells showed
+increased synaptic strength and spine density. Under retrograde amnesia induced by a
+protein-synthesis inhibitor these increases were absent, yet optogenetic activation of the same
+cells still produced retrieval, which correlated with retained "engram cell-specific
+connectivity". The authors propose that connectivity "may be crucial for memory information
+storage" and that strengthened synapses "critically contribute to the memory retrieval process"
+[@ryan2015engram] [Marr:I]. In mouse models of early Alzheimer's disease, engram activation
+retrieves memories that natural cues cannot, pointing to a retrieval deficit [@roy2016memory]
+[Marr:I].
+
+**How the camps read it.** Queenan, Ryan, Gazzaniga and Gallistel jointly state that
+"permanently enhanced synaptic transmission does not and cannot store the memory information
+itself", treat synaptic strength as a determinant of "memory accessibility or retrievability",
+argue that protein turnover counts against storage in synaptic weights, and present connectivity
+and intracellular proposals as possibly complementary [@queenan2017research] [Marr:I]. Ryan's
+group then showed at a ventral CA1 to amygdala connection that learning alters connectivity among
+engram cells, that manipulating its presynaptic and postsynaptic components alters memory, and
+that PSD-95 shapes connectivity and contributes to stability [@ortegadesanluis2023engram]; its
+programmatic statement holds that memories may be "isomorphic topological structures within the
+brain's microanatomical circuitry" [@ryan2021engram] [Marr:I].
+
+**Table 8.2.** Readings of the engram-under-amnesia result.
+
+| Position | Where the information is | Role of synaptic strength | Sources |
+|---|---|---|---|
+| Engram connectivity | Pattern of connections among engram cells | Retrieval | [@ryan2015engram; @ortegadesanluis2023engram] |
+| Intracellular molecular | Inside cells | Accessibility, in the joint review | [@gallistel2021physical; @queenan2017research] |
+| Complementary | Both | Accessibility | [@queenan2017research] |
+| Synaptic plus intrinsic | Synaptically modified assemblies with intrinsic plasticity | Storage and expression | [@langille2018synaptic; @lisman2018memory; @titley2017neurocentric] |
+
+**The synaptic case.** Optogenetic long-term depression (LTD) of auditory inputs to the amygdala
+inactivated a conditioned fear memory in rats, and optogenetic LTP reactivated it
+[@nabavi2014engineering]; shrinking recently potentiated spines disrupted a new motor skill in
+mice but not another task learned in the same region [@hayashitakagi2015labelling] [Marr:I].
+Langille and Brown answer Trettenbrein's critiques: memories form in synaptically modified cell
+assemblies, the synaptic theory "has not met its demise", and memory has synaptic and intrinsic
+components [@langille2018synaptic; cf. @martin2000synaptic] [Marr:I]; others argue that intrinsic
+excitability helps decide which cells join an engram [@titley2017neurocentric;
+@lisman2018memory]. On turnover, Crick posed the problem of how memories outlast their molecules
+and himself suggested that continual interaction among synaptic proteins could preserve a
+modified state [@crick1984memory]; Lisman formalised a bistable kinase switch
+[@lisman1985mechanism]; and the continual interaction of PKMζ with its anchor KIBRA maintains
+late-phase LTP and spatial memory, including one-month-old memory, "despite PKMζ turnover"
+[@tsokas2024kibra] [Marr:I]. The same study reports that in PKMζ-knockout mice, LTP and memory
+are maintained by compensating protein kinase C isoforms that the antagonists do not affect
+[@tsokas2024kibra], so other kinases can take over maintenance when PKMζ is absent [Marr:I]. This
+study, which builds on a long PKMζ literature, is the synaptic camp's strongest answer to the
+turnover argument. Its own difficulty is volatility: synaptic connections are "highly volatile" even
+without learning, which "poses a fundamental challenge to the synaptic trace theory"
+[@mongillo2017intrinsic] [Marr:I]. A network reply stores memories in a global component of
+connectivity while synapses fluctuate [@susman2019stable] [Marr:A/I], but it stores attractor
+patterns, not addressable values, so it answers volatility without answering Gallistel.
+
+**Where the debate stands.** Langille and Gallistel set out the two conceptions: on the
+associative view, synaptic change is "not symbolic" but provides "a blueprint for reinstating
+symbolic patterns of neural activity"; on the computational view, memory resides in
+intracellular molecular structures consistent with a read/write memory "functionally similar to
+that in a computer". New research "has energized both sides" [@langille2020locating] [Marr:I].
+Philosophers of science find "a real sense" in which the two models are rivals and "equally a
+real sense" in which they can integrate, at epistemic cost [@colaco2023memory]. Gershman
+proposes that synapses and intracellular molecules store different kinds of learned parameters
+[@gershman2023molecular] [Marr:A/I]; his model is framed as probabilistic inference, a framing
+outside this review's scope, and only the structural proposal is reported. The assessment is
+symmetric. Engram studies have mostly tested binary or categorical content (fear or no fear, this context or
+that), so none shows a physical variable whose value encodes a learned magnitude read by
+downstream computation; Gallistel's position, for its part, has not met the engram programme's
+standard of causal manipulation of a specific code [Marr:I].
+
+*Open problem.* Can an engram be written with a *graded quantitative* content, such as a specific
+CS–US interval, and is the written value carried by connectivity or by intracellular state?
+
+## 8.5 Neural codes for roles, variables and concept tokens
+
+**Thesis.** Human fMRI, human single neurons, monkey prefrontal recordings and human
+magnetoencephalography (MEG) converge on variable-like codes that generalise across fillers,
+formats or contexts, in several cases carried by separable populations or subspaces. The evidence
+is correlational, conjunctive codes coexist with it, and causal tests of role–filler
+independence are lacking. [Marr:A/I]
+
+A neural code implements a variable if its role code generalises across fillers, its filler code
+generalises across roles, and downstream computation reads it. Decoding studies establish the
+first and sometimes the second; that an experimenter's classifier recovers a variable does not
+show that the brain uses it [@jonas2017neuroscientist] [Marr:A/I].
+
+**Thematic roles.** In two fMRI experiments using multivoxel pattern analysis, left mid-superior
+temporal cortex (lmSTC) encoded "who did what to whom" in sentences, with neighbouring subregions
+carrying the current agent and the current patient; the authors suggest these "may function like
+topographically defined data registers, encoding the fluctuating values of abstract semantic
+variables" [@frankland2015architecture] [Marr:A/I]. Encoding models later separated broad roles
+shared across verbs in lmSTC, narrow noun–verb conjunctions in anterior-medial prefrontal cortex,
+and pattern-separated events in a hippocampal subregion [@frankland2020two] [Marr:A/I]; the
+authors frame the programme as a search for the brain's language of thought
+[@frankland2020concepts]. A preprint reanalysis with superposition models derived from
+tensor-product representations found role-binding encodings "non-orthogonal, and therefore
+spatially overlapping", favouring distributed over register-like codes, though
+the authors call the evidence on role selectivity "equivocal" [@lalisse2021distributed]
+[Marr:A/I].
+
+**Ranks and structural position.** In monkey lateral prefrontal cortex, cells coded object
+identity (23%), rank order (44%) or both (30%), with identity and rank cells segregated ventrally
+and dorsally [@ninokura2004integration]. Two-photon imaging showed that the prefrontal delay
+state during sequence memory decomposes into subspaces "each storing the spatial location at a
+given ordinal rank", generalising to novel sequences, with integration "at the collective level
+rather than within single neurons" [@xie2022geometry] [Marr:A/I]: rank (role) bound to location
+(filler) in population geometry. Human MEG replay after learning followed an abstract rule rather
+than experienced order, and a code factorized into position and sequence identity preceded the
+object code by about 50 ms [@liu2019human; cf. @kurthnelson2023replay] [Marr:A/I].
+
+**Concept tokens and dynamic binding.** Some human medial temporal lobe (MTL) neurons respond to
+strikingly different pictures of the same person or landmark, and sometimes to their written
+names [@quiroga2005invariant], with invariance across modalities [@quianquiroga2009explicit]:
+"concept cells" [@quianquiroga2012concept] [Marr:A/I]. They bind: MTL neurons expand their
+selectivity to encode a newly learned person–place association within a few trials
+[@ison2015rapid], and in a comparison task 33 of 61 concept neurons responded to non-preferred
+stimuli whenever comparison with their preferred concept was required [@bausch2021concept]
+[Marr:A/I]. The closest single-neuron analogue of role–filler independence comes from 3,109
+neurons in 16 patients: largely separate stimulus (content) and context (comparison-question)
+populations combined through co-firing, each generalising across the other's dimension, with
+only 50 conjunctive neurons [@bausch2026distinct] [Marr:A/I]; reading this as role–filler
+independence is this review's interpretation. Against invariance, "episode-specific" hippocampal neurons
+in 30 participants coded the conjunction of an episode's elements rather than any one element
+[@kolibius2023hippocampal]. The proposal that context-invariant concept cells are uniquely human
+[@quianquiroga2026years] is a hypothesis, not a comparative finding (Chapter 07) [Marr:A].
+
+**Number, rules and abstraction.** Distinct MTL neurons represented nonsymbolic or symbolic
+number, not both [@kutter2018single], but arithmetic *rules* were coded notation-independently
+[@kutter2022neuronal] [Marr:A/I]. In monkeys trained to associate shapes with numerosities, many
+prefrontal but few parietal neurons responded after training to the shapes according to their
+associated numerical value [@diester2007semantic] (Chapter 04). Prefrontal activity in monkeys most often encoded an abstract
+same/different rule applied to novel pictures [@wallis2001single], earliest and most strongly in
+premotor cortex, then prefrontal cortex and striatum, rarely in inferotemporal cortex
+[@muhammad2006comparison] [Marr:A/I]. Monkey prefrontal and hippocampal ensembles represent task
+variables in a geometry that supports generalisation to untrained conditions
+[@bernardi2020geometry], and of four human regions recorded only the hippocampus encoded several
+task variables in a "disentangled" format, and only after inference was learned
+[@courellis2024abstract] [Marr:A/I].
+
+**Table 8.3.** Neural evidence for variable-like codes.
+
+| Code | Population | Role | Filler | Separable? | Status |
+|---|---|---|---|---|---|
+| Thematic role [@frankland2015architecture; @frankland2020two] | Adults, fMRI | Agent, patient | Noun | Regionally, with conjunctions; overlap on reanalysis | Internal replication only; contested |
+| Ordinal rank [@ninokura2004integration; @xie2022geometry] | Macaques | Rank | Object or location | Subspaces; conjunctive cells too | Single studies |
+| Comparison context [@bausch2026distinct] | 16 patients | Question | Picture | Largely separate populations | Single study |
+| Episode [@kolibius2023hippocampal] | 30 patients | None | Whole episode | No (conjunctive) | Single study |
+| Arithmetic rule [@kutter2022neuronal] | Patients | Operation | Operands | Notation-independent | Single study |
+| Abstract rule [@wallis2001single; @muhammad2006comparison] | Macaques | Same or different | Novel pictures | Rule independent of stimuli | Replicated within one laboratory |
+
+**Challenges and responses.** First, the codes may be conjunctive rather than compositional
+[@kolibius2023hippocampal; @frankland2020two; @lalisse2021distributed; @kutter2018single]. The
+response is that conjunctive and independent codes may serve different functions (episodic
+pattern separation as against generalisable roles) [@frankland2020two], that independent
+populations binding by co-firing are documented [@bausch2026distinct], and that voxel overlap
+does not rule out functional independence among populations [Marr:A/I]. Second, the
+best-supported codes are geometric properties of populations [@bernardi2020geometry;
+@courellis2024abstract; @xie2022geometry], which could be read as abstraction without symbols.
+The symbolic response, that factorized subspaces *implement* variables, is permitted by the
+evidence but not compelled by it. Kazanina and Poeppel's own proposal rests on single cell types
+and remapping, not population geometry [@kazanina2023neural], and Frankland and Greene treat
+map-like and sentence-like representations as distinct but complementary
+[@frankland2020concepts]. Whether such codes are discrete is unsettled: rank subspaces index
+discrete positions and disentangled variables range over discrete task states, but the vehicle is
+continuous population activity (section 8.7). The symbolic theory is neutral between localist
+tokens, such as sparse concept cells and Bowers's grandmother-like codes [@bowers2009biological],
+and distributed ones [Marr:A/I].
+
+*Open problem.* Does focal perturbation of the lmSTC agent subregion, or of a rank-specific
+prefrontal subspace, change which filler is assigned to which role while leaving the filler
+representation intact?
+
+## 8.6 Implementational theories of binding and indirection
+
+**Thesis.** At least six families of theory show how neural hardware could bind variables to
+values. They divide on role–filler independence, the property the charter treats as
+definitional, and none has been confirmed by a neural signature specific to it. Within the
+charter's scope these are implementational theories of symbols, not alternatives to them
+(charter §4.1). [Marr:A/I]
+
+**Multiplicative binding.** In tensor-product representations (TPR), a binding is the outer
+product of role and filler vectors, structures are sums of bindings, and exact unbinding is
+possible when role vectors are linearly independent, at the cost of multiplicative growth in
+dimension [@smolensky1990tensor] [Marr:A]; Smolensky and colleagues develop this into
+"neurocompositional computing" [@smolensky2022neurocompositional]. Holographic reduced
+representations (HRR) compress bindings by circular convolution into fixed-width vectors decoded
+approximately with a clean-up memory [@plate1995holographic], and vector-symbolic architectures
+(VSA) generalise this to algebras of binding, bundling and permutation [@kanerva2009hyperdimensional;
+@kleyko2022vector], which Gayler argued answer Jackendoff's challenges to cognitive neuroscience
+[@gayler2006vector; @jackendoff2002foundations] [Marr:A]. The Neural Engineering Framework
+implements convolution binding in spiking neurons [@stewart2011neural; @eliasmith2013build]: Spaun,
+a 2.5-million-neuron model, performs eight tasks from visual input to arm output
+[@eliasmith2012large], and a network of similar size encodes the main lexical relations of WordNet
+(over 100,000 terms) and builds recursively structured sentences, which its authors offer as an
+answer to the objection that synchrony, "mesh" and conjunctive binding cannot scale to an adult
+lexicon [@crawford2016biologically] [Marr:A/I].
+
+**Binding in time.** LISA binds roles to fillers by synchrony of firing, with distributed units
+for meaning and localist units for structure, and performs analogical access, mapping, inference
+and schema induction; its capacity limits, the authors argue, also arise in human reasoning
+[@hummel1997distributed; @hummel2003symbolic] [Marr:A/I]. DORA learns explicit predicates from
+unstructured examples, using time to keep roles and fillers independent [@doumas2008theory], and
+its extension generalises relational representations zero-shot between the video games Breakout
+and Pong [@doumas2022theory] [Marr:A]. Run on sentences, the mechanism produces oscillatory
+activation resembling cortical responses, offered as a link between structure-building and
+cortical rhythms [@martin2017mechanism; @martin2020compositional] [Marr:A/I] (Chapter 02). The
+proposed neural mapping for LISA involves prefrontal–posterior gamma and theta coherence and
+inferior frontal inhibitory control [@knowlton2012neurocomputational] [Marr:I]. SHRUTI also binds
+by synchrony [@shastri1993simple; cf. @vondermalsburg1999binding], and theta–gamma coupling is
+hypothesised to code several items in order, one per gamma subcycle, most clearly for spatial
+information in the hippocampus [@lisman2013theta] [Marr:I].
+
+**Indirection, assemblies and blackboards.** In a prefrontal–basal ganglia model, one prefrontal
+"stripe" holds a pointer that gates the contents of another, approximating variable binding and
+generalising "substantially beyond its direct experience" [@kriete2013indirection; building on
+@oreilly2006making; @rougier2005prefrontal] [Marr:A/I]. A recurrent network with an external
+key–value memory, the emergent symbols binding network (ESBN), shows "nearly perfect
+generalization of learned rules to novel entities" [@webb2021emergent], a principle its authors
+call a "relational bottleneck" [@webb2024relational]; the differentiable neural computer, with
+external addressable memory, solves graph and algorithmic tasks [@graves2016hybrid] [Marr:A].
+In the assembly calculus, neural assemblies support project, associate and merge operations
+realisable with random connectivity, Hebbian plasticity and inhibition, and are "in principle,
+capable of carrying out arbitrary computations" [@papadimitriou2020brain]; a parser for English
+has been built in it [@mitropolsky2021biologically] [Marr:A/I]. Neural blackboards bind by
+temporarily linking word and structure assemblies through gating circuits, proposed as answers
+to Jackendoff's "problem of 2" and related challenges and debated in open peer commentary
+[@vandervelde2006neural; cf.
+@hayworth2012dynamically] [Marr:A/I]. Marcus's algorithmic statement of the requirement is a set
+of registers storing variable–instance bindings, implementable within or between cells, with
+"instructions" defined over all register values [@marcus2001algebraic] [Marr:A].
+
+**Table 8.4.** Families of implementational binding theory.
+
+| Family | Binding operation | Role–filler independence | Demonstrated in models | Key sources |
+|---|---|---|---|---|
+| Tensor products | Outer product, superposed | Violated, on Martin and Doumas's argument | Exact unbinding with independent role vectors; dimension grows multiplicatively | [@smolensky1990tensor; @martin2020tensors] |
+| HRR, VSA, semantic pointers | Circular convolution, fixed width | Multiplicative, so open to the same objection | Spiking implementation; WordNet-scale lexicon; Spaun | [@plate1995holographic; @crawford2016biologically; @eliasmith2012large] |
+| Synchrony (LISA, DORA, SHRUTI) | Co-firing in time | Preserved: role and filler units unchanged | Analogy, schema induction, predicate learning; inherent capacity limits | [@hummel1997distributed; @doumas2008theory; @shastri1993simple] |
+| Indirection and gating | Pointer gates a separate store | Preserved: fillers held separately, bound by address | Generalisation to novel entities | [@kriete2013indirection; @webb2021emergent] |
+| Assembly calculus | Project, associate, merge | Not addressed in the sources | Universal computation in principle; English parser | [@papadimitriou2020brain; @mitropolsky2021biologically] |
+| Neural blackboards | Gated links between word and structure assemblies | Not addressed in the sources | Argued answers to Jackendoff's binding challenges | [@vandervelde2006neural] |
+
+**The independence dispute.** Synchrony and indirection keep role and filler representations
+unchanged when bound; multiplicative binding creates a vector whose similarity is inherited from
+the filler. Martin and Doumas show by simulation and two behavioural experiments that tensor
+products violate variable-value independence while human judgments of pairs sharing a predicate
+(*fuzzy cactus*, *fuzzy penguin*) do not [@martin2020tensors] [Marr:A], and Hummel argues that
+dynamic role–filler binding, not conjunctive coding, "is necessary to get symbolic processing out
+of a neural computing architecture" [@hummel2011getting] [Marr:A]. On the other side, the preprint tensor
+reanalysis of section 8.5, which does not engage Martin and Doumas, decodes the fMRI role data
+better than a localist model [@lalisse2021distributed]. Indirection and key–value schemes are
+closest to Gallistel's architecture and to the separate-population result of
+[@bausch2026distinct] [Marr:A/I]. Against synchrony, Shadlen and Movshon argued that the evidence
+for binding by synchrony is weak and the hypothesis faces computational problems
+[@shadlen1999synchrony] [Marr:I]; proponents point to oscillatory signatures and theta–gamma
+coupling [@martin2017mechanism; @lisman2013theta], but no direct test of phase-coded role–filler
+binding in neurons has been reported.
+
+**A capacity signature.** Halford, Wilson and Phillips define processing capacity by relational
+complexity, the number of arguments processed in parallel, with a soft adult limit of one
+quaternary relation [@halford1998processing] [Marr:C/A]; adults' interpretation of statistical
+interactions declined from three-way to four-way and was at chance for five-way
+[@halford2005variables] [Marr:A]; item limits and relational limits may share a basis in the
+limited ability to form bindings [@halford2007separating]; and prefrontal patients show a
+selective deficit in integrating relations [@waltz1999system], whose complexity parametrically
+recruits anterior left prefrontal cortex [@kroger2002recruitment] [Marr:I]. A small limit on
+parallel bindings is what phase-slot binding predicts, but it is equally consistent with
+indirection through a few pointer stores; the link is this review's inference, not a
+demonstrated mechanism.
+
+*Open problem.* Do separate content and context populations in human MTL show, at the neural
+level, the variable-value independence that synchrony predicts and tensor products violate?
+
+## 8.7 The hippocampal-entorhinal path integrator as an implemented calculator
+
+**Thesis.** The mammalian hippocampal-entorhinal system is the clearest case in which neural
+populations coding the variables of a known computation have been identified, and those for
+heading and position causally tested. It is a register-like *state* code updated online, not the long-term addressable store
+Gallistel requires, and its grid component is the closest known neural magnitude code to digit
+structure. [Marr:A/I]
+
+**Registers.** Path integration maintains a position estimate by integrating heading and
+distance (Chapter 03) [Marr:C]. About 26% of rat postsubicular neurons are head-direction cells,
+firing by head azimuth independently of location [@taube1990head] [Marr:I], and head-direction
+population activity lies on a one-dimensional ring invariant across waking and REM sleep, the
+signature of an internally organised ring attractor [@peyrache2015internally;
+@chaudhuri2019intrinsic] [Marr:A/I]. Medial entorhinal grid cells fire at the vertices of a
+triangular lattice, persisting when landmarks are removed, "suggesting that grid cells may be
+part of a generalized, path-integration-based map" [@hafting2005microstructure] [Marr:I];
+continuous attractor models driven by velocity and heading integrate accurately over roughly
+10 to 100 m and so need periodic resetting [@mcnaughton2006path; @burak2009accurate] [Marr:A];
+and each module's population activity lies on a torus preserved across environments and sleep
+[@yoon2013specific; @gardner2022toroidal] [Marr:A/I]. Objects and goals are vectors: mouse medial
+entorhinal cells fire at a fixed distance and direction from any object, whatever its identity
+[@hoydal2019objectvector], an object-vector cell being a relation with the object as a variable
+filler; bat CA1 cells encode goal direction and distance [@sarel2017vectorial]; and in rats the
+population vector field of directionally polarised CA1 place fields converged on the goal
+[@ormond2022hippocampal] [Marr:A/I]. An algorithm
+for computing goal vectors from grid codes exists [@bush2015using] [Marr:A], but no such read-out
+during navigation has been shown.
+
+**Causal tests.** Removing NMDA receptors from the retrohippocampal region disrupted grid firing
+and impaired path integration in mice while sparing other spatial cells [@gil2018impaired]
+[Marr:I/C], a single study convergent with lesion data. The step from this implementational manipulation to a computational conclusion rests
+on double selectivity: one code removed, one computation impaired, other codes intact, which
+licenses the inference that the grid code carries a variable of path integration. Medial but not
+lateral entorhinal lesions impaired rat path integration [@vancauter2013distinct], entorhinal or
+parietal lesions made homing on a circular platform inaccurate [@parron2004evidence], anterior
+thalamic inactivation disrupted both head-direction and grid signals [@winter2015disruption], and grid cells in bats lack continuous theta, counting against
+oscillatory-interference algorithms [@yartsev2011grid] [Marr:I].
+
+**Challenges and responses.** In complete darkness, mouse grid cells lose periodicity even with
+head-direction signals largely preserved [@chen2016absence], and grid scale rescales with the
+environment [@barry2007experiencedependent] [Marr:I]. The response is that the integrator is
+expected to need resetting [@burak2009accurate] and that cell-pair relations and toroidal
+structure survive field deformation and sleep [@yoon2013specific; @gardner2022toroidal], so
+integrator and calibration are separable; species differences remain unresolved [Marr:A/I]. The
+necessity of the hippocampus proper is contested: hippocampectomised rats homed by path
+integration in one study [@alyan1999hippocampectomized] and were impaired in another
+[@maaswinkel1999hippocampectomized]; patients with hippocampal or entorhinal lesions integrated
+blindfolded paths of up to 15 m normally [@shrager2008neural], although in parallel studies
+patients matched controls only on direct paths completed within 20 s, which the authors
+attribute to working memory, while hippocampal rats were impaired even on paths shorter than
+1 m [@kim2013contrasting] [Marr:I]. Birds have hippocampal place cells, strongly in food-caching
+species [@payne2021neural], head-direction cells [@benyishay2021directional], and an
+entorhinal-like region with grid-like cells in chickadees [@applegate2023entorhinallike], but no
+avian recording or causal test during path integration exists [Marr:I]. Finally, Kazanina and
+Poeppel argue that critical ingredients for a predicate-calculus-style language of thought are
+demonstrated in the rodent navigation system: border, object and boundary-vector cells implement
+one-place predicates such as BOUNDARY(X) with role–filler independence, place-by-direction cells
+show dynamic conjunction, and remapping reuses cells across contexts, leaving variables,
+quantifiers, multiplace predicates and the type–token distinction outstanding
+[@kazanina2023neural] [Marr:A/I]. A commentary gives four arguments that spatial cells are the
+wrong kind of ingredient [@vanbree2024neural]; the dispute concerns the link from tuned cells to
+predicates, and is open.
+
+**An associationist target.** Networks trained on simulated path integration developed grid-like
+units [@banino2018vectorbased; @cueva2018emergence], read as showing that grids follow from the
+task. Large architectural and hyperparameter sweeps challenge this reading: the results "may be
+more strongly driven by particular, non-fundamental, and post-hoc implementation choices" than by
+properties of the circuit or the loss function, so such models need substantial added inductive
+bias [@schaeffer2022free]
+[Marr:A]. Sorscher and colleagues maintain that grids arise under simple, biologically plausible
+constraints [@sorscher2023unified]; it is not a reply (their earlier model is among those
+re-examined), and on either view grids need constraints beyond the task.
+
+**Format, value and vehicle.** Claims about format are algorithmic and claims about cells and
+modules implementational; what links them is which state differences downstream operations are
+sensitive to [Marr:A/I]. Three things can be discrete:
+*variables* (a finite set of registers with distinct roles), *values* (each register takes one of
+finitely many differentiated values, Goodman's syntactic disjointness and finite differentiation
+for notational schemes [@goodman1968languages]) and *vehicles* (countable cells, columns,
+modules). Lewis distinguishes analog representation by primitive magnitudes from digital
+representation by differentiated multi-digit magnitudes [@lewis1971analog], and Maley argues that
+analog/digital is not continuous/discrete [@maley2011analog] [Marr:A]. The head-direction ring is
+a discrete variable with an analog value. Grid cells, by contrast, form a few modules with
+distinct scales that can respond independently to environmental change, a "discrete topography"
+unlike graded sensory maps [@stensola2012entorhinal] [Marr:I]; coding economy predicts module
+scale ratios of 1.4 to 1.7 for realistic neurons, matching measurement [@wei2015principle]
+[Marr:I/A]; and the multi-module population is "fully combinatorial in capacity"
+[@fiete2008grid] and an "error-correcting code for analog variables" [@sreenivasan2011grid]
+[Marr:A]. In Lewis's terms it is multi-digit, each digit a continuous phase: an analog-valued,
+digit-structured code, of the combinatorial kind Gallistel prefers to a rate code
+[@gallistel2017coding]. Because it achieves error correction, the usual reason for wanting
+discrete values, without discrete values, it weakens the case for making discrete values
+necessary for symbolhood (Chapter 13) [Marr:C/A]. This format analysis is this review's synthesis
+from the cited sources, and whether downstream readers decode the grid code module by module is
+untested. Two limits matter for Gallistel's argument: the grid code holds the animal's *current*
+state, not remembered quantities, and its vehicle is continuous attractor activity, not the medium
+he predicts for long-term storage.
+
+**Table 8.5.** Variables of vector navigation and their candidate registers.
+
+| Variable [Marr:C] | Register [Marr:I] | Format [Marr:A] | Causal evidence |
+|---|---|---|---|
+| Heading | Head-direction cells [@taube1990head] | Ring attractor [@chaudhuri2019intrinsic] | Anterior thalamic lesions [@winter2015disruption] |
+| Position | Grid modules [@stensola2012entorhinal] | Phase on a torus per module [@gardner2022toroidal] | Grid disruption [@gil2018impaired]; entorhinal lesions [@vancauter2013distinct] |
+| Object relation | Object-vector cells [@hoydal2019objectvector] | Distance and direction from any object | None |
+| Goal | Goal-vector cells [@sarel2017vectorial] | Vector to goal | None |
+
+*Open problem.* Does a module-specific optogenetic phase shift move decoded position, and homing
+error, by the amount a module-by-module read-out predicts?
+
+## 8.8 Content-independent indexes: barcodes and object files as candidate addresses
+
+**Thesis.** An address is a token that identifies a stored record independently of its content.
+The two best neural candidates, chickadee cache barcodes and object-file pointers, meet the first
+of Gallistel's three demands, unique content-independent identifiers; neither has been shown to
+support retrieval keyed by the identifier, or indirection. [Marr:A/I]
+
+**Three demands.** Gallistel's addressable memory requires unique addresses, retrieval of content
+given an address, and read/write operations including indirection, storing an address as the
+content of another record [@gallistel2009memory] [Marr:A]. The neural tradition has architectures
+of the same shape. Hippocampal indexing theory treats the hippocampus as storing an index to the
+neocortical patterns of an episode [@teyler1986hippocampal; @teyler2007hippocampal] [Marr:A/I].
+Key–value memory separates retrieval keys from stored values, optimised respectively for
+discriminability and fidelity, and has candidate biological implementations
+[@gershman2025keyvalue] [Marr:A/I]; this is related to Gallistel's move, though not presented as a
+response to him. Chaudhuri and Fiete evaluate candidate biological substrates against the
+requirements a memory system must satisfy [@chaudhuri2016computational].
+
+**Chickadee barcodes.** During caching, black-capped chickadee hippocampal neurons fired in very
+sparse, transient, barcode-like population patterns, each uniquely representing one caching
+event and reactivated when that cache was retrieved; barcodes co-occurred with place-cell
+activity but were uncorrelated even for nearby caches with similar place codes, and the authors
+compare them to hash codes [@chettih2024barcoding] [Marr:A/I]. Chickadee place cells also fire
+when the bird gazes at a distant location [@payne2025remote], so a location's code can be
+active while the bird is elsewhere. Clark's nutcrackers recover caches above chance after intervals of 11 to 285 days
+[@balda1992longterm] (Chapter 03), the timescale an index for caches would have to survive.
+Against the three demands, barcodes supply the first: a unique identifier created at write time,
+independent of content similarity, which is what a similarity-based associative store lacks and
+which answers the interference problem Gallistel raises [Marr:A]. The second is only partly met,
+because reactivation at the cache site appears cued by place, that is by content, not by the
+barcode used as a key. The third, indirection, is untested, as is persistence over the timescale
+of cache memory. The substrate, sparse population activity, says nothing directly about where the
+record is stored, so barcodes support the algorithmic demand and leave the implementational
+dispute of sections 8.2 to 8.4 open [Marr:A/I]. This assessment is this review's inference. The
+authors propose that recall reactivates barcodes and liken them to hash codes that assign unique
+identifiers to events, but they do not test retrieval keyed by a barcode.
+
+**Object files as variables.** Object files and FINSTs ("fingers of instantiation") are discrete
+indexes that track individuals by spatiotemporal continuity, with features bound to each file
+[@kahneman1992reviewing; @pylyshyn1989role; @pylyshyn2001visual; @scholl2001objects] [Marr:A]
+(Chapter 05). In infants, in studies from one research group, the index survives the loss of its features. Six-month-olds who saw a
+disc and a triangle hidden behind separate screens did not notice when the first-hidden object
+changed shape but were surprised when it vanished; at this age infants track up to three hidden
+objects but remember the features of one [@kibbe2011infants; cf. @kaldy2005memory] [Marr:A].
+Nine-month-olds' shape memory fails for one of three hidden objects but not one of two, and Kibbe
+and Leslie conclude that infant working memory "supports a small number of featureless object
+representations that index the current locations of objects" [@kibbe2013object]; six-month-olds
+can keep an object's categorical identity while losing its perceptual identity
+[@kibbe2019conceptually] [Marr:A]. An object file is thus a variable: a token that persists while
+its values are bound, changed or lost, with indexing cheap and binding costly.
+
+**Load signals.** In adults, inferior intraparietal sulcus (IPS) activity is fixed at about four
+objects regardless of complexity, while superior IPS and lateral occipital complex track a number
+that falls with complexity [@xu2006dissociable], the basis of a "neural object-file theory"
+[@xu2009selecting] [Marr:I]. The contralateral delay activity (CDA), a lateralised event-related
+potential, rises with the number of objects held to an asymptote that predicts individual
+capacity [@vogel2004neural; cf. @todd2004capacity] [Marr:I]. Multivariate EEG tracks the number
+of individuated items, predicts capacity, and generalises across the type and number of features
+per item, which Thyer and colleagues take as a capacity-limited, content-independent pointer
+system [@thyer2022storage] [Marr:A/I]. The linking inference is that a load signal invariant to
+content but sensitive to the number of individuals is what bare pointers predict. Splitting
+objects into independently moving parts invalidates stored pointers even when the relevant
+feature is untouched [@balaban2019neural], and CDA indexes storage distinct from spatial
+attention [@hakim2019dissecting]. Comparatively, monkey prefrontal and parietal recordings show
+independent hemifield capacities with shared resources within a hemifield, "discrete, slot-like
+resources, each containing limited pools of neural information" [@buschman2011neural]; two crows
+tested behaviourally had a capacity of about four with largely independent hemifields
+[@balakhonov2017crows], and crow nidopallium caudolaterale shows load effects "virtually identical" to monkey prefrontal
+cortex [@hahn2021working] [Marr:A/I]. Infant temporal gamma-band EEG rises during occlusion
+[@kaufman2003representing], only for disappearances consistent with continued existence
+[@kaufman2005oscillatory], and more for two objects than one [@leung2016oscillatory] [Marr:I].
+
+**Is the index discrete?** Observers shown more than a few objects stored a subset at high
+resolution and "no information about the others" [@zhang2008discrete]; memories "terminate
+suddenly and completely" [@zhang2009sudden]; change-detection receiver-operating characteristics
+have slope 1, the mark of all-or-none representation [@rouder2008assessment]; whole-report errors
+for about three of six items fit a guessing model and match self-reported guesses
+[@adam2017clear]; a stimulus for which guesses form a banded pattern that low-precision memories
+cannot produce confirmed guessing [@ngiam2023distinguishing]; capacity is constant across
+object complexity once sample–test similarity is controlled [@awh2007visual]; a discrete-capacity
+model fits better than a variable-precision model once stimulus-specific precision is modelled
+[@pratte2017accounting]; and CDA tracks object number regardless of feature number
+[@luria2011shape], although behaviourally both feature load and object number constrain capacity
+[@hardman2015remembering] [Marr:A/I]. The honesty clause requires the challenge. Continuous-resource theorists hold that
+precision falls with load across all items [@bays2008dynamic; @ma2014changing], that apparent
+guesses are very-low-precision memories [@vandenberg2012variability], or that memory strength is
+unitary once similarity is scaled [@schurgin2020psychophysical]; capacity estimates confound
+criterion with memory [@williams2022count]; monkey change-detection data led Elmore and
+colleagues to a continuous-resource view [@elmore2011visual]; multiple-object tracking capacity
+varies with speed from one to eight targets [@alvarez2007objects]; and independent colour and orientation errors in
+six-item arrays are, for Bays and colleagues, inconsistent with an object limit
+[@bays2011storage] [Marr:A]. The slot reply rests on guessing signatures low precision cannot
+mimic [@adam2017clear; @ngiam2023distinguishing] and on neural data supporting a hybrid of
+discrete slots with divisible resources [@buschman2011neural] and a content-independent pointer
+count [@thyer2022storage]. The strong slot claim that an object's features are stored at no
+extra cost [@luck1997capacity] did not replicate for features from the same dimension
+[@wheeler2002binding; @olson2002visual], and the slot camp now separates the number of objects
+indexed from the features stored per object [@luria2011shape; @awh2007visual]. For this chapter
+the hybrid is the important reading: symbols require
+discrete *indexes*, not slot-based storage of *content*, and the evidence favours the former more
+strongly [Marr:A]. Two cautions remain: the infant index-without-features paradigm has not been
+replicated outside the Leslie and Kibbe laboratories, and transient induced gamma in adult scalp
+EEG tracks miniature saccades [@yuvalgreenberg2008transient], which counsels caution about the
+one-group infant gamma results though it does not refute their occlusion-specific pattern
+[Marr:I].
+
+**Table 8.6.** Candidate addressable-memory mechanisms against Gallistel's demands.
+
+| Candidate | Unique content-independent identifier | Retrieval keyed by identifier | Indirection | Durable | Status |
+|---|---|---|---|---|---|
+| Cache barcodes [@chettih2024barcoding] | Yes | Partial: reactivated at retrieval, apparently place-cued | Untested | Untested | Single study |
+| Object-file pointers [@thyer2022storage; @kibbe2013object] | Yes | Proposed: features bound to and updated within the file [@kahneman1992reviewing] | Untested | No (working memory) | Replicated signals; infant paradigm from one research group |
+| Hippocampal index [@teyler2007hippocampal] | Proposed | Proposed | Not proposed | Proposed (episodic memory) | Theory |
+| Key–value memory [@gershman2025keyvalue] | Keys distinct from values | By key | Not addressed | Not addressed | Review and models |
+| Purkinje engram [@gallistel2022quantitative] | Not applicable | Read by input volley | No | Not reported | One research network |
+
+*Open problem.* Do cache barcodes persist across days, and does reactivating one bias search to
+its cache? Do content-independent pointer signals appear in infants, monkeys and crows and
+saturate at their behavioural capacity limits?
+
+## 8.9 Linking hypotheses and the granularity mismatch
+
+**Thesis.** The units of symbolic theory and of neurobiology do not yet align. The symbolic
+camp's behaviour-first stance is defensible and cuts both ways: it licenses computational demands
+such as readable stored quantities, but implementational findings cannot confirm algorithmic
+claims without a linking hypothesis at matched grain. [Marr:C/A/I]
+
+Poeppel and Embick name the *granularity mismatch problem*, that linguistics and neuroscience
+work with objects of different grain, and the *ontological incommensurability problem*, that
+linguistic primitives do not reduce to neuroscience's units [@poeppel2005defining] [Marr:A/I].
+Embick and Poeppel distinguish *correlational* connections (neural computation correlated with a
+computational/representational theory), *integrated* ones (neural data decide between such
+theories) and *explanatory* ones (neural properties explain why the theory is as it is)
+[@embick2015computationalist]; Poeppel separates the "maps problem" of where things happen from
+the "mapping problem" of aligning primitives [@poeppel2012maps] [Marr:A/I]. Krakauer and
+colleagues argue that behavioural analysis "is best suited for discovering component processes
+and their underlying algorithms" and that "in most cases" implementation "is best investigated
+after such behavioral work" [@krakauer2017neuroscience] [Marr:C/A/I]. Standard analyses applied to
+a microprocessor whose algorithm is known did not recover the algorithm
+[@jonas2017neuroscientist] [Marr:A/I].
+
+By these standards most evidence in this chapter is correlational. The role, rank and concept
+codes of section 8.5 correlate neural states with algorithmic variables; the engram experiments
+are causal but at the grain of whole memories; the Purkinje engram is causal at the grain of a
+single value, but its storing state is unknown. The binding dispute of section 8.6 is where neural
+data could become *integrated*, choosing between synchrony, multiplicative and indirection
+binding. The grid code offers the tightest two-way link, since coding theory explains its module ratios,
+capacity and error correction [@wei2015principle; @fiete2008grid; @sreenivasan2011grid]; but the
+explanation runs from computation to mechanism, the reverse of Embick and Poeppel's *explanatory*
+direction, in which neural properties explain why a computational theory is as it is
+[Marr:A/I]. The formal-isomorphism method [@piantadosi2024formalising] is the strongest bridge
+from the computational level, because it derives the structure a vehicle must have from behaviour
+alone. Marcus, Marblestone and Dean argue against one canonical cortical computation and for
+heterogeneous elementary computations, with variable binding in particular circuits
+[@marcus2014atoms]; large unified models instead seek one architecture for many tasks
+[@eliasmith2012large] [Marr:A/I]. How far neural data constrain symbolic theory is taken up as an
+internal debate in Chapter 13.
+
+*Open problem.* For path integration and aⁿbⁿ processing, which candidate substrates satisfy
+the formal-isomorphism conditions together with the constraints of stability, density and
+energetic cost?
+
+## 8.10 What decisive implementational evidence would look like
+
+**Thesis.** No experiment has yet met the bar. Decisive evidence would need a physical variable
+whose state encodes a learned magnitude or bound filler and is read by more than one downstream
+computation; causal write and rewrite tests that change the content expressed, not merely whether
+a memory is expressed; and, for binding, causal evidence that role and filler codes are
+independent and recombinable, all anchored in a behavioural decomposition at matched grain.
+[Marr:A/I]
+
+**Table 8.7.** Tests for decisive implementational evidence.
+
+| Test | Requirement | Closest evidence | Missing | Marr |
+|---|---|---|---|---|
+| Read/write | Show how a number is written into and read from an engram [@gallistel2017coding] | Cell-intrinsic interval triggered by one volley and, on the authors' interpretation, read twice per trial [@johansson2014memory; @gallistel2022quantitative] | Identify the storing state; alter it to shift the interval | I |
+| Content-specific write | Write a graded quantity artificially and recover it in behaviour | False memories and LTD/LTP switching for associative content [@ramirez2013creating; @nabavi2014engineering] | A quantitative value, to discriminate connectivity from intracellular storage [@queenan2017research] | I |
+| Role–filler independence | Perturbing a role code reassigns fillers without degrading them | Codes generalising across fillers and roles [@frankland2020two; @bausch2026distinct; @xie2022geometry] | Any intervention; the variable-value signature tensor binding violates [@martin2020tensors] | A/I |
+| Addressing | Retrieval keyed by a content-independent token; tokens stored as content | Barcodes and pointers [@chettih2024barcoding; @thyer2022storage] | Key-driven retrieval, persistence, indirection | A/I |
+| Formal isomorphism | Derive the vehicle's algebraic structure from behaviour; find a stable, dense, cheap substrate [@piantadosi2024formalising] | Combinatorial grid codes [@fiete2008grid]; polynucleotide proposals [@gallistel2018finding] | A long-term store with that structure | C/I |
+| Matched grain | Behavioural decomposition and matched primitives [@krakauer2017neuroscience; @embick2015computationalist] | Path integration with grid disruption [@gil2018impaired] | Equivalent decompositions for binding and storage | C/A/I |
+
+Every test must resist the failure mode shown by the microprocessor study
+[@jonas2017neuroscientist]. Interventions that test whether a hypothesised high-level variable
+mediates behaviour are the methodological bridge to causal abstraction, which applies the same
+logic to artificial networks (Chapter 12) [Marr:A/I]. The Purkinje cell (storage), the rodent grid
+system (registers) and the chickadee hippocampus (indexes) each offer one test; no preparation yet
+offers a stored quantity, a bound role and an address together.
+
+## Summary
+
+- Gallistel's argument has three separable parts: that learned quantities are stored as readable
+  symbols is well supported [Marr:C]; that associative synaptic weights cannot be those symbols
+  rests on coding arguments and dissociations, not proof [Marr:I]; that the symbols are
+  intracellular molecules is the least supported [Marr:I].
+- The best evidence for a stored, readable quantity is the cell-intrinsic Purkinje interval
+  engram; it is unreplicated outside one network, and its storing state, possibly receptor or
+  channel state rather than nucleic acid, is unidentified [Marr:I].
+- Engram studies causally establish that specific ensembles are necessary and sufficient for
+  expressing specific memories, and that synaptic potentiation and depression can switch such
+  memories off and on; one pivotal experiment dissociates retrieval from synaptic potentiation,
+  but the programme has mostly tested categorical content, so connectivity and molecular storage
+  remain undiscriminated [Marr:I].
+- Neural codes for roles, ranks, contexts, rules and invariant concepts generalise across fillers,
+  sometimes in separable populations or subspaces; conjunctive codes coexist, and the evidence is
+  correlational [Marr:A/I].
+- Binding theories divide on role–filler independence: synchrony and indirection preserve it, tensor binding violates it on Martin and Doumas's argument, and no family has a
+  specific neural signature [Marr:A/I].
+- The hippocampal-entorhinal system holds causally tested registers for path integration; its grid
+  code is an analog-valued, digit-structured, error-correcting code for current state, not a
+  long-term addressable store [Marr:A/I].
+- Chickadee barcodes and object-file pointers are candidate content-independent indexes that, on
+  this review's analysis, meet the first of Gallistel's demands; keyed retrieval, indirection and (for barcodes) persistence are untested
+  [Marr:A/I].
+- Decisive evidence would join read, write and rewrite of quantitative or bound content to causal
+  tests of independence and addressing, at matched grain; no experiment has met that standard
+  [Marr:C/A/I].
+
+## Open questions
+
+- Does manipulating the mGluR7-triggered cascade in a trained Purkinje cell shift the stored
+  interval by a predictable amount, rather than abolish the pause?
+- Can two different downstream computations or behavioural readouts be shown to read the same
+  cell-intrinsic interval engram, confirming read-many access?
+- Can an engram be written with a specific CS–US interval by optogenetic or chemogenetic means,
+  and does disrupting engram connectivity or intracellular state alter the written value?
+- Does RNA transfer of an associative memory with quantitative content succeed in an independent
+  laboratory under blind, preregistered conditions?
+- Does focal perturbation of the lmSTC agent subregion selectively swap or degrade agent
+  assignment in reversible sentences while leaving lexical identity intact?
+- Does perturbing a rank-specific prefrontal subspace disrupt recall of the item at that rank only?
+- Do separate content and context populations in human MTL show, at the neural level, the
+  variable-value independence that synchrony models predict and tensor products violate?
+- Does a module-specific optogenetic phase shift move decoded grid position, and homing error, as a
+  module-by-module read-out predicts?
+- Do avian grid-like cells keep their phase relations in darkness and during passive transport?
+- Do chickadee cache barcodes persist across days, and does reactivating one bias search toward its
+  cache?
+- Do content-independent pointer signals appear in infants, monkeys and crows, and saturate at each
+  population's behavioural capacity limit?
+- Are context-invariant concept cells absent in non-human primates tested with comparable stimuli
+  and tasks?
+- What neural mechanism implements negation, quantification and multiplace predicates?
+
+## Review log
+
+### Evidence and honesty review
+
+Adversarial review for citation fidelity, honesty (charter §4.2) and framing (charter §4.1), LLM-assisted. Every key resolves to a `verified` or `corrected` entry. Twenty-six landmark claims were spot-checked against abstracts from OpenAlex and PubMed. Changes:
+
+- Introduction, 8.4 thesis and Summary: "the engram programme's causal evidence decouples memory from synaptic strength, which both camps accept" narrowed. One pivotal experiment [@ryan2015engram] dissociates retrieval from synaptic potentiation. That reading is Ryan and Gallistel's joint one [@queenan2017research], and synaptic-plasticity theorists do not share it. "Tests only categorical content" changed to "mostly", as in note 08.
+- 8.4: added from the source abstract that, in PKMζ-knockout mice, compensating kinases maintain LTP and memory [@tsokas2024kibra]. Marked the KIBRA result as one study building on a longer literature.
+- 8.3: the *Paramecium* reassessment is now attributed to its authors, Gallistel among them, as an argument that criticisms "can be reinterpreted" [@gershman2021reconsidering]. "These show" changed to "These suggest", with the case marked as disputed.
+- 8.2: the refutation of Hebbian associative strength is now attributed to Gallistel and colleagues, not stated in the review's own voice. Table 8.1 part (a) status changed to "Well supported behaviourally".
+- 8.5: added the Lalisse–Smolensky preprint's own description of the role-selectivity evidence as "equivocal" (verification record 08_p3). Table 8.3 abstract-rule status changed from "Replicated" to "Replicated within one laboratory": both studies come from the Miller laboratory.
+- 8.6: Crawford et al. and the neural-blackboard proposal are now presented as the authors' offered answers, not settled answers. The objection is restated as the abstract gives it (synchrony, mesh and conjunctive binding). The tensor reanalysis is marked as a preprint where it is set against Martin and Doumas.
+- 8.7 thesis: "each variable ... causally tested" narrowed to heading and position. Table 8.5 lists no causal evidence for the object and goal variables.
+- 8.7: object-vector cells now say "mouse". The Ormond et al. claim was rewritten at population level, as the verifier corrected it (the population vector field converged on the goal; individual fields converged on sinks spread through the environment). Gil et al. is marked as a single study that agrees with lesion data. "Modules respond independently" changed to "can respond", as in the source.
+- 8.7 associationist target: "Large sweeps refute this ... units depend on" rewritten to Schaeffer et al.'s hedged abstract wording ("may be more strongly driven by").
+- 8.8: nutcracker recovery narrowed from "accurately after ... up to 285 days" to "above chance after 11 to 285 days" (verifier record 14_p1). The remote-gaze place code is restated as "active while the bird is elsewhere"; the code is not decoupled from current input. "The authors make no addressability claim" replaced by what Chettih et al. do say: recall reactivates barcodes, which they liken to hash codes that assign unique identifiers. They do not test keyed retrieval.
+- 8.8: added the honesty material that note 16 reports. The infant index-without-features evidence comes from one research group (stated in the text, and in Table 8.6, which had said "two labs"). Behavioural capacity depends on feature load as well as object number [@hardman2015remembering]. Elmore et al.'s continuous-resource reading of monkey data [@elmore2011visual] and the speed-dependence of tracking capacity [@alvarez2007objects] are added to the challenges. The strong object-based storage claim [@luck1997capacity] failed to replicate [@wheeler2002binding; @olson2002visual], with the slot camp's response.
+- Table 8.7: "read twice per trial" is now marked as the authors' interpretation, matching the caveat in 8.3.
+- Framing check (charter §4.1): no sentence uses an excluded explanatory framing. Gershman's inference framing was already excluded. The writer's two dropped findings (Dayan's colocation point; the press criticism of RNA transfer) stay dropped, because neither has a checked source.

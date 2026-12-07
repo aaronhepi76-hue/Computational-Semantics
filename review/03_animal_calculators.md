@@ -1,7 +1,7 @@
 ---
 title: "Animal symbolic calculators: navigation, timing and geometry"
 chapter: "03"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["03", "14", "17"]
 method: LLM-assisted synthesis, see workflows/chapters.js
@@ -18,19 +18,20 @@ algorithm and identified cells; that the vertebrate evidence repeats the computa
 description with a different algorithm and, in birds, must be stated at its true strength; that
 the anti-associationist argument from timing is quantitative and mostly holds; and that these
 systems are "specialised calculators" in a precise, domain-restricted sense. The read/write
-memory that the account requires remains unlocated. The chapter draws on the first-round notes on
+memory that the account requires remains unlocated. The chapter draws on the first-round note on
 animal calculators (note 03), the gap-research note on vertebrate and avian navigation (note 14),
-which qualifies several first-round claims, and the section of note 17 on geometric regularity;
-where note 14 corrects note 03, the chapter follows note 14 and says so.
+which qualifies note 03 in places, and the section of note 17 on geometric regularity; where note
+14 corrects note 03, the chapter follows note 14 and says so.
 
 ## 1. The thesis and the tests it must pass
 
-Gallistel holds that the capacity for abstract representations supporting complex inference is
-ancient and widespread, present "even in insects", and that what is uniquely human is the
-translation of these private representations into a communicable symbol system
+Gallistel holds that abstract representations supporting complex inference are widespread,
+present "even in insects", that the symbol processing behind them "appears to be evolutionarily
+ancient", and that what is uniquely human is the ability to translate these private
+representations "into a communicable symbol system of comparable representational power"
 [@gallistel2011prelinguistic; @gallistel1998symbolic] [Marr:C]. If so, symbolic computation is
 not a late human addition to an associative substrate, and human singularity (Chapter 07)
-becomes a question about which variables and operations humans add.
+becomes a question about what humans add to an ancient symbolic substrate.
 
 The thesis rests on a structural definition. A representation is a *functioning homomorphism*:
 symbols and operations formally parallel to processes in the represented domain, with the
@@ -44,7 +45,8 @@ a read/write memory is the keystone of the account and why Gallistel argues that
 has not yet found it [@gallistel2009memory; @gallistel2021physical] [Marr:I]. He calls this "the
 coding question": how distances, directions, durations and numbers are written into enduring
 memory, given the specifications that behavioural work imposes on any such code
-[@gallistel2017coding; see also @gallistel1989animal].
+[@gallistel2017coding] [Marr:A/I]. An earlier review surveyed the behavioural evidence that animals
+represent space, time and number [@gallistel1989animal].
 
 The chapter operationalises the criterion as four tests; the fourth adds the charter's stronger
 properties.
@@ -57,8 +59,8 @@ properties.
 | T4 Charter properties | Discreteness; operations over variables extending to unencountered values; role–filler independence; compositionality | C/A |
 
 Most quantities here are magnitudes, and Gallistel's criterion does not require discrete
-tokens. The chapter therefore separates three senses of "discrete", following the analysis of
-the gap-research round. *Discreteness of variables* (D1) is a finite set of distinct registers,
+tokens. The chapter therefore separates three senses of "discrete", following note 14.
+*Discreteness of variables* (D1) is a finite set of distinct registers,
 each with its own role. *Discreteness of values* (D2) is each register taking one of finitely
 many differentiated values, Goodman's finite differentiation for notational schemes as against
 schemes dense throughout [@goodman1968languages]. *Discreteness of the vehicle* (D3) is a
@@ -112,7 +114,10 @@ the dance transmits direction and experienced image motion, and error is avoided
 and recruits fly the same routes [@esch2001honeybee] [Marr:C/A]. Radar-tracked recruits
 translate the dance's coded direction and distance into flights to the indicated region, the
 reading of the dance as a code displaced in space and time from the dancer's experience
-[@riley2005flight; @vonfrisch1967dance] [Marr:C].
+[@riley2005flight; @vonfrisch1967dance] [Marr:C]. On this review's reading the dance does not
+contradict Gallistel's view of human uniqueness, which concerns a communicable system "of
+comparable representational power" [@gallistel2011prelinguistic]: the dance carries one content
+type, a flight vector, through a fixed analog mapping and recombines nothing [Marr:C].
 
 **Operations on the stored vector.** Only cues associated with the nest interior reset the
 integrator: ants captured at a feeder and placed in the nest set off again toward the feeder,
@@ -120,7 +125,9 @@ reloading a stored food vector, whereas ants released at the entrance ran off th
 home vector [@knaden2006ant] [Marr:A]. Captured ants kept home-vector direction with a decay
 time constant of about 4.5 days and distance with one of about 2.5 days
 [@ziegler1997timecourses] [Marr:A/I]; the persistence is behavioural but constrains the
-implementation, since any store must hold the value for days without reinforcement. Ants store
+implementation, since any store must hold the value for days without reinforcement. The authors
+present this as a short time course by comparison with landmark memory, which was intact after
+10 days and which they say lasts a forager's lifetime [@ziegler1997timecourses]. Ants store
 *local vectors* tied to landmarks, recalled at many states of the global integrator, which is
 suppressed while the local vector is in use [@collett1998local] [Marr:A]. Walking bumblebees
 transfer path-integration vectors to long-term memory, store several in parallel and recall them
@@ -129,15 +136,16 @@ cognitive map" [@patel2024parallel; @patel2022vector] [Marr:A]. Path integration
 *Drosophila* use it to search around food and re-zero it at the centre of a fictive food patch
 [@kim2017idiothetic; @behbahani2021drosophila] [Marr:C].
 
-**Challenges and responses.** That ants do not sum vectors exactly [@muller1988path] leaves the
-computational description intact: an error signature identifies the algorithm and is no evidence
-against a stored vector [@vickerstaff2010coordinate] [Marr:C/A]. That the dance does not encode
-absolute distance [@esch2001honeybee] is answered by noting that a code need only be homomorphic
+**Challenges and responses.** Inexact summation [@muller1988path] is no evidence against a stored
+vector, since, as argued above, the error signature identifies the algorithm
+[@vickerstaff2010coordinate] [Marr:C/A]. That the dance does not encode absolute distance
+[@esch2001honeybee] is answered by noting that a code need only be homomorphic
 to the quantity it is used to reproduce, and shared routes make it function
 [@esch2001honeybee; @gallistel2017learning] [Marr:C].
 
-**Assessment and open problem.** The integrator passes T1, T2 and T3. Its signature is a stored
-quantity, operations suited to it and context-indexed storage, not discreteness of values. Where
+**Assessment and open problem.** The integrator passes T1, T2 and T3 [Marr:A]. Its signature is
+a stored quantity, operations suited to it and context-indexed storage, not discreteness of
+values. Where
 long-term vectors are stored, and whether in the format of the running integrator, is unknown.
 
 ## 3. The insect central complex: a vector calculator assessed level by level
@@ -157,8 +165,9 @@ Covariation with heading under both inputs, plus persistence without either, is 
 activity to a stored heading variable. The network is a *ring attractor*, a recurrent circuit
 whose stable states form a ring: an optogenetically written bump is maintained "with naturalistic
 dynamics", and local excitation with global inhibition enforces a single heading
-[@kim2017ring] [Marr:I]. Shifting neurons (P-EN) rotate the bump in proportion to angular
-velocity, are required for tracking heading in darkness, and resemble mechanisms long proposed
+[@kim2017ring] [Marr:A/I]; persistence of an artificially written bump and uniqueness of the bump
+are the dynamical signatures that identify the attractor algorithm in these neurons. Shifting
+neurons (P-EN) rotate the bump in proportion to angular velocity, are required for tracking heading in darkness, and resemble mechanisms long proposed
 for rodent head-direction cells [@green2017neural; @turnerevans2017angular] [Marr:A/I]. Compass
 neurons are required for straight flight relative to a sun stimulus [@giraldo2018sun] [Marr:I].
 
@@ -177,11 +186,12 @@ tuned to heading and goal, turn their comparison into an egocentric steering sig
 PFL2 neurons receive heading copies whose reference frames are offset about 120 degrees from one
 another, each compared with a common goal vector, jointly setting turning direction and steering
 speed [@westeinde2024transforming] [Marr:A/I]. An anatomically constrained bee model places the
-home vector in putative integrator cells (CPU4) [@stone2017anatomically]; the fly connectome
-contains motifs suited to vector computation; fly and locust head-direction circuits have been
-compared; a bumblebee projectome maps the homologous neuropils; and theory shows that a handful
-of neurons can maintain accurate continuous variables [@hulse2021connectome; @pisokas2020head;
-@sayre2021projectome; @noorman2024maintaining] [Marr:I]. Models of vector recall and shortcuts
+home vector, as ongoing activity, in putative integrator cells (CPU4), a hypothesis
+[@stone2017anatomically] [Marr:A/I]. The fly connectome contains motifs suited to vector
+computation, fly and locust head-direction circuits have been compared, and a bumblebee
+projectome maps the homologous neuropils [@hulse2021connectome; @pisokas2020head;
+@sayre2021projectome] [Marr:I]; theory shows that a handful of neurons can maintain accurate
+continuous variables [@noorman2024maintaining] [Marr:A/I]. Models of vector recall and shortcuts
 in this circuit remain hypotheses [@lemoel2019central; @goulard2023emergent;
 @honkanen2019insect] [Marr:A/I].
 
@@ -206,20 +216,22 @@ consistent with ongoing activity [@yilmaz2022cold] [Marr:I]. But ant vectors per
 [@patel2024parallel], which requires a store written, retained and addressed independently of
 the running integrator [Marr:A/I]: a value retained for days alongside other selectively
 retrieved values cannot be the instantaneous state of one attractor that the next run
-overwrites. Gallistel's claim that such a store exists fits these data; its substrate is
+overwrites. This inference is the review's; the ant study itself stresses how short-lived vector
+memory is compared with landmark memory [@ziegler1997timecourses], so the bumblebee data carry most
+of the weight. Gallistel's claim that such a store exists fits these data; its substrate is
 unidentified [@gallistel2009memory; @gallistel2021physical] (Chapter 08). On generality, the
 circuit applies a small, fixed repertoire of operations to a fixed set of variables, as the
 adaptive-specialisation thesis predicts [@gallistel2000replacement] [Marr:A].
 
-**Is the code discrete?** The first-round note called the bump and phasor analog magnitude codes
-that fail the charter's discreteness criterion; the gap-research note qualifies this, and the
-chapter follows it. The bump is laid over a fixed set of columns [@seelig2015neural;
+**Is the code discrete?** Note 03 classed the bump and phasor as analog magnitude codes failing
+the charter's discreteness criterion; following note 14, that verdict holds for values, not
+variables. The bump is laid over a fixed set of columns [@seelig2015neural;
 @hulse2021connectome], but columns are D3 [Marr:I]. A continuous quantity can be carried by a
 few channels, as a Fourier basis carries a continuous function, and the operations that read the
 bump (phasor summation, comparison through offset copies) are sensitive to continuous phase
 [@lyu2022building; @westeinde2024transforming]. The heading *value* is analog in format and fails
 D2; the heading *variable* is a distinct register read by type-specific operations and meets D1
-[Marr:A]. The first-round verdict holds for values, not variables. Nor does the analog running
+[Marr:A]. Nor does the analog running
 integrator settle the format of the durable store: Gallistel argues that rate codes for
 quantities are "energetically inefficient and computationally awkward" and that "a combinatorial
 code is more plausible" [@gallistel2017coding] [Marr:A/I]. Whether attractor dynamics implement a
@@ -253,7 +265,7 @@ rather than an enduring allocentric map [@wang2002human] [Marr:A] (Chapter 05).
 **The codes.** Eight of 76 rat hippocampal units responded solely or maximally when the animal
 was in a particular place facing a particular direction, the first place cells
 [@okeefe1971hippocampus] [Marr:I], from which O'Keefe and Nadel proposed the hippocampus as an
-allocentric metric cognitive map [@okeefe1978hippocampus]. About 26% of postsubicular neurons are
+allocentric metric cognitive map [@okeefe1978hippocampus] [Marr:C/I]. About 26% of postsubicular neurons are
 head-direction cells, firing as a function of head azimuth regardless of location
 [@taube1990head] [Marr:I]. Head-direction population activity lies on a one-dimensional ring
 invariant across waking and REM sleep [@peyrache2015internally; @chaudhuri2019intrinsic]
@@ -267,9 +279,10 @@ models driven only by velocity and heading integrate accurately over roughly 10 
 10 minutes, so they need periodic resetting [@burak2009accurate] [Marr:A]. Each grid module's
 activity lies on a torus, preserved across environments and from waking to sleep, as these models
 predict [@yoon2013specific; @gardner2022toroidal] [Marr:A/I]. Grid cells in bats lack continuous
-theta [@yartsev2011grid] [Marr:A/I], an implementational fact that counts against
+theta oscillations [@yartsev2011grid] [Marr:A/I], an implementational fact that counts against
 oscillatory-interference algorithms, which require theta. Objects and goals are vectors: medial
-entorhinal cells fire at a fixed distance and direction from any object [@hoydal2019objectvector];
+entorhinal cells fire at a given distance and direction from objects, irrespective of the object's
+identity or location [@hoydal2019objectvector];
 bat CA1 cells encode goal direction, including occluded goals, and goal distance
 [@sarel2017vectorial]; rat place fields are directionally polarised into vector fields whose
 population-level field converges on the goal and shifts when the goal moves
@@ -296,9 +309,9 @@ not be needed: hippocampectomised rats homed by path integration in one study
 [@alyan1999hippocampectomized] and failed in another [@maaswinkel1999hippocampectomized];
 patients with medial temporal lesions matched controls after blindfolded paths of up to 15 m
 [@shrager2008neural], but in parallel human and rat studies patients succeeded only on direct
-paths with the target reached within 20 seconds, while hippocampal rats failed even on paths
-under 1 m [@kim2013contrasting] [Marr:I]. Medial entorhinal involvement in rodents is well
-supported; the necessity of the hippocampus proper is contested. A third challenge is a target
+paths with the target reached within 20 seconds, which the authors attribute to working memory,
+while hippocampal rats failed even on paths under 1 m [@kim2013contrasting] [Marr:I]. Medial
+entorhinal involvement in rodents is well supported; the necessity of the hippocampus proper is contested. A third challenge is a target
 of refutation: networks trained on path integration developed grid-like units
 [@banino2018vectorbased; @cueva2018emergence], read as showing that grids follow from the task;
 sweeps show that such units depend on "particular, non-fundamental, and post-hoc implementation
@@ -307,8 +320,8 @@ their constraints as biologically plausible [@sorscher2023unified], but that pap
 (an earlier version was among the targets), and on either view grids need constraints beyond the
 task.
 
-**An analog-valued, digit-structured code.** The grid code fits neither verdict of the
-first-round notes. It has a few anatomically overlapping modules, each with its own scale and
+**An analog-valued, digit-structured code.** The grid code is neither a simple analog magnitude
+nor a digital numeral. It has a few anatomically overlapping modules, each with its own scale and
 orientation, that can respond independently to environmental geometry, a "discrete topography"
 unlike graded sensory maps [@stensola2012entorhinal] [Marr:I]. Coding economy predicts module
 scales in a geometric progression with ratio √e for idealised neurons, or 1.4 to 1.7 for
@@ -328,9 +341,11 @@ role of the hippocampus proper.
 ## 5. Celestial compasses and the learned ephemeris
 
 **Thesis.** A sun compass requires a learned function from time of day to solar azimuth, the
-*ephemeris*. The bee case separates an innate function form, experience-set parameters and a
-store integrating observations across hours; the bird star compass solves the same problem with
-a time-independent reference learned from celestial rotation.
+*ephemeris*. On Gallistel's reading the bee case separates an innate function form,
+experience-set parameters and a store integrating observations across hours; the innate form and
+landscape-anchored storage are shown, while the parametric component awaits a direct test (see
+the challenge below). The bird star compass solves the same problem with a time-independent
+reference learned from celestial rotation.
 
 **The ephemeris.** Honeybees reared to see the sun only in the late afternoon were tested on an
 overcast morning. Their dances indicated a sun about 180 degrees from the average evening azimuth
@@ -343,7 +358,7 @@ the west in the afternoon, with learning adjusting the parameters of this a prio
 the horizon at different times, so each must be carried forward in memory and combined with
 later ones; the result feeds both dead reckoning and the dance [@gallistel2017learning;
 @gallistel1990organization] [Marr:C/A]. Alternative models of the learning have been compared
-[@dickinson1996insects]. Bees moved into a differently oriented twin landscape danced as if the
+[@dickinson1996insects] [Marr:A]. Bees moved into a differently oriented twin landscape danced as if the
 sun's course were fixed to the natal panorama, so the ephemeris is stored relative to the
 landscape [@towne2008connection] [Marr:A].
 
@@ -355,8 +370,8 @@ clocks, the antennae are necessary, and antennal clocks likely supply the primar
 monarch orientation as compass-based [@mouritsen2002virtual] [Marr:A]. The antennal finding
 locates an input to the compensation without saying how it is computed.
 
-**Star compasses.** Emlen's planetarium work concerns the star compass, not the sun compass (the
-first-round note corrected a seed that conflated them). Indigo buntings hand-raised without the
+**Star compasses.** Emlen's planetarium work concerns the star compass, not the sun compass.
+Indigo buntings hand-raised without the
 night sky could not select the migratory direction, and birds raised under a sky rotating about
 a fictitious axis oriented relative to that axis: stellar cues are learned relative to the centre
 of rotation, not given by an inherited star map [@emlen1970celestial; @emlen1967migratory]
@@ -367,16 +382,17 @@ on learned star configurations that locate the rotational point [@mouritsen2001m
 **Challenge and open problem.** The bee morning estimate is a step, a constant azimuth and then a
 switch [@dyer1994development], not yet evidence that experience sets continuous parameters by
 interpolation. A template plus landscape-anchored storage [@towne2008connection] already meets T1
-and T2; the parametric claim awaits a test. No neural store of the ephemeris has been found.
+and T2; the parametric claim awaits a test [Marr:A]. No neural store of the ephemeris has been found.
 
 ## 6. Birds at their true strength: dead reckoning, inherited vectors and learned maps
 
 **Thesis.** The claim that path integration is shown "in insects and birds" must be qualified. In
-birds it is shown at short range (walking geese) and early in development (young pigeons);
-long-distance homing in experienced birds relies on a map calculator reading site-specific
-gradients, and first-time migrants run an inherited vector programme. The first-round note listed
-bird compasses without weighing the avian dead-reckoning evidence; this section follows the
-gap-research note, which does.
+birds it has been reported only at short range (walking geese, from one laboratory) and early in
+development (young pigeons, from one laboratory's series, without established independent
+replication). Long-distance homing in experienced birds relies on a map calculator reading
+site-specific gradients, and first-time migrants typically run an inherited vector programme,
+though juveniles of some species compensate for displacement. This section follows note 14,
+which weighs the avian dead-reckoning evidence that note 03 did not.
 
 **Avian dead reckoning.** Goslings and adult domestic geese walked straight home whatever the
 shape of the outward route, with no difference between active and passive journeys; in two-leg
@@ -392,10 +408,11 @@ conclude that compass-referenced path integration "is used only by very young, i
 pigeons" [@wiltschko1999orientierungssystem; @wiltschko2017homing] [Marr:C]. Its independent
 replication was not established.
 
-**Against long-range dead reckoning.** Displacing pigeons under full anaesthesia, to test whether they
-need information gathered en route, gave negative results, as earlier anaesthesia experiments
-had [@walcott1973effect] [Marr:C]. Wallraff concludes
-that birds beyond familiar landmarks locate themselves "neither by path integration nor by
+**Against long-range dead reckoning.** Displacing pigeons under full anaesthesia, to test
+whether they need information gathered en route, gave negative results (no sign that such
+information is needed), as earlier anaesthesia experiments had; only the paper's opening
+paragraph could be checked, so the details of orientation and homing are unconfirmed
+[@walcott1973effect] [Marr:C]. Wallraff concludes that birds beyond familiar landmarks locate themselves "neither by path integration nor by
 deducing it from location-specific solar, stellar, magnetic or infrasonic signals", but need
 olfactory contact with local air, experience of home winds and a compass [@wallraff2005beyond;
 @wallraff2005avian] [Marr:C]. In 707 GPS-tracked foraging trips, Manx shearwaters oriented home
@@ -439,11 +456,12 @@ a later study found compensation when inclination and declination were changed t
 survives; a declination solution to longitude is contested. Sea turtles have a partly geomagnetic
 map, and turtles, salmon and some birds appear to imprint on the natal field
 [@lohmann2004geomagnetic; @lohmann2022magnetic]; shearwaters' breeding recruitment tracks changes
-in natal inclination [@wynn2020natal] [Marr:C/A]. Gulls displaced 1,000 km west compensated
-unless the olfactory nerve was cut, with 3 to 8 birds per group and the hedged conclusion that
-olfactory information "seems to be important ... in some circumstances" [@wikelski2015true]
-[Marr:C]. Comparative reviews divide global navigation into true navigation (map plus compass)
-and vector navigation (a compass course held for a distance or time), probably used at
+in natal inclination [@wynn2020natal] [Marr:C/A]. Gulls displaced about 1,000 km west oriented
+toward their migratory corridor unless the olfactory nerve was cut; after an eastward displacement
+that turned out to lie within the corridor the groups did not differ. Samples were 3 to 8 birds
+per group, and the authors conclude only that olfactory information "seems to be important ... in
+some circumstances" [@wikelski2015true] [Marr:C]. Comparative reviews divide global navigation
+into true navigation (map plus compass) and vector navigation (a compass course held for a distance or time), probably used at
 different stages of a migration [@bingman2005mechanisms; @mouritsen2018long], and Holland calls
 true navigation "a controversial field, with many conflicting and confusing results"
 [@holland2014true] [Marr:C].
@@ -474,8 +492,9 @@ have an entorhinal-like region with border and grid-like cells [@applegate2023en
 [Marr:I]. In streaked-shearwater chicks, 22 of 95 medial-pallium cells were head-direction cells
 whose population preferred north; the authors speculate about a magnetic compass for the first
 migration, list alternatives, and do not address inheritance [@takahashi2022head] [Marr:A/I].
-Hippocampal lesions in young pigeons before settling impaired later homing from distant
-unfamiliar sites, though alternative interpretations are not excluded [@bingman1990avian]; the
+Hippocampal lesions in young pigeons before settling impaired later homeward orientation from
+distant unfamiliar sites, though alternative interpretations are not excluded [@bingman1990avian];
+the
 hippocampal formation is needed for landmark-based pilotage but not for recalling a sun-compass
 direction [@gagliardo1999homing] [Marr:I/C]. No avian recording during path integration, and no
 causal test of avian grid-like cells, exists.
@@ -483,11 +502,14 @@ causal test of avian grid-like cells, exists.
 | Marr level | Insect central complex | Mammalian hippocampal-entorhinal system | Birds |
 |------------|------------------------|------------------------------------------|-------|
 | C | Home vector; goal vectors; heading–goal steering | Position by integrating self-motion; object and goal vectors; novel routes in bats | Inherited vector; learned gradient map; short-range path integration |
-| A | Bump (phasor) over columns; phasor addition; offset heading copies [@lyu2022building] | Ring attractor [@chaudhuri2019intrinsic]; phase on each module's torus [@gardner2022toroidal]; vector-tuned cells [@sarel2017vectorial] | Head-direction and place cells; grid-like cells in one species; algorithm unknown |
+| A | Bump (phasor) over columns; phasor addition; offset heading copies [@lyu2022building] | Ring attractor [@chaudhuri2019intrinsic]; phase on each module's torus [@gardner2022toroidal]; vector-tuned cells [@sarel2017vectorial] | Heading and place codes (head-direction, place cells); grid-like cells in one species; path-integration algorithm unknown |
 | I | Identified cell types; connectome [@hulse2021connectome] | Discrete modules [@stensola2012entorhinal]; causal disruption [@gil2018impaired] | No layered cortex; entorhinal-like region [@applegate2023entorhinallike]; no causal test |
 
-Insects integrate the home vector and mammals integrate position; both hold the integrated
-quantity in continuous attractor states [Marr:C/A/I]. The avian column is thinnest at every
+Insects integrate the home vector and mammals integrate position [Marr:C/A]. Both hold heading
+in a ring attractor, and mammals hold position in toroidal attractor states; the insect home
+vector is held, on the leading model, as ongoing activity in putative integrator cells,
+consistent with its cold sensitivity, but no recording has shown it [@stone2017anatomically;
+@yilmaz2022cold] [Marr:A/I]. The avian column is thinnest at every
 level. **Open problem:** no bird study manipulates the odometer and predicts a specific over- or
 undershoot, as the stilts-and-stumps test does.
 
@@ -495,9 +517,10 @@ undershoot, as the stilts-and-stumps test does.
 
 **Thesis.** The cognitive-map dispute is not between symbols and associations. Both camps posit
 stored vectors, stored views and path integration; they divide over whether vectors and places
-are integrated in one metric frame supporting arbitrary vector subtraction. Bees show a
-decentralised vector-based map, wild bats map-like navigation, and laboratory rats do not
-reliably meet the shortcut criterion.
+are integrated in one metric frame supporting arbitrary vector subtraction. Bumblebees show what
+their authors call the foundational elements of a decentralised vector-based map, while a unified
+metric map in bees remains contested; wild bats show map-like navigation; and laboratory rats do
+not reliably meet the shortcut criterion.
 
 **The criterion.** Tolman's "cognitive map", a "comprehensive" rather than "strip" map inferred
 from rats choosing new paths toward a former food direction, was not described as metric or
@@ -530,11 +553,12 @@ that it finds metric maps unnecessary, not cognition absent [@wehner2023cognitiv
 Parallel long-term vectors in bumblebees [@patel2024parallel] supply ingredients for vector
 subtraction without settling whether a unified frame exists [@lemoel2019central] [Marr:A].
 
-**Vertebrates.** The first-round note presented Tolman's criterion as the standard later work
-tests; the gap-research note shows that laboratory rats do not reliably meet it, and the chapter
-follows that correction. Rats given 110 training trials on a route did not take a novel shortcut
-when it was blocked; naive rats did so only after unrewarded pre-exposure [@grieves2013cognitive]
-[Marr:C]. Other designs are positive: rats chose correct novel routes above chance on some tests
+**Vertebrates.** Tolman's criterion states a test; laboratory rats do not reliably pass it
+(note 14, correcting note 03). Rats given 110 training trials on a route did not take a novel shortcut
+when that route was blocked, even after further training; naive rats did so only after
+unrewarded pre-exposure to the shortcut, and the authors conclude that rats lack the capacity for
+this novel spatial inference despite their dedicated codes for location and direction
+[@grieves2013cognitive] [Marr:C]. Other designs are positive: rats chose correct novel routes above chance on some tests
 in an enclosed maze [@roberts2007rats], and hamsters that had explored a linking path preferred a
 novel shortcut [@chapuis1987role] [Marr:C]. The clearest mammalian case is in the field: 172 wild
 fruit bats flew straight, goal-directed routes with frequent shortcuts that non-map strategies
@@ -548,15 +572,17 @@ bearings to find the line and a separate computation of the place along it
 [@kamil1997seedstoring] [Marr:C/A]. Half, quarter, constant-bearing and constant-distance groups
 all transferred to new distances, the last least well, and followed small but not large array
 rotations [@kamil2000geometric] [Marr:C/A]. Nutcrackers, pigeons and jackdaws all learned the
-task, differing quantitatively in ways that track natural history [@jones2002comparative]
-[Marr:C]. The rule is goal = L1 + *k*·*d*, with *d* the inter-landmark vector and *k* fixed by
-training, so transfer to untrained *d* is the T4 signature. It falls short of a strict test: in
+task, differing quantitatively in ways that track natural history; nutcrackers and pigeons
+transferred well to novel inter-landmark distances, while the jackdaw transfer results were
+inconclusive [@jones2002comparative] [Marr:C]. The rule is goal = L1 + *k*·*d*, with *d* the
+inter-landmark vector and *k* fixed by training, so transfer to untrained *d* is the T4
+signature. It falls short of a strict test: in
 the 1997 design the novel distances lay within the trained range, which shows interpolation
 rather than extrapolation [@kamil1997seedstoring], and the rule is relational in distance but
 anchored to an absolute frame in direction [@kamil2000geometric] [Marr:C/A]. Encoding bearings to
 several landmarks [@kamil2001wayfinding; @gould2010scatterhoarding] could mimic halfway search;
 that contrast is this review's inference, and bearings alone do not fix a point along the line, so
-a distance-ratio computation is still needed. On a touch screen pigeons kept distance and
+a distance-ratio computation is still needed [Marr:A]. On a touch screen pigeons kept distance and
 direction to one landmark where humans searched in the middle [@spetch1996learning] [Marr:A].
 **Open problem:** whether bees can subtract two vectors acquired in separate sessions, with views
 controlled, would decide between a unified frame and a toolkit.
@@ -592,7 +618,7 @@ input a boundary-geometry heading computation needs, and the trial-by-trial matc
 behaviour [Marr:A/I]. In human virtual reality, landmark-relative learning shows overshadowing,
 blocking and learned irrelevance, whereas boundary-relative learning is incidental and shows none,
 "fundamentally different learning rules" supporting a geometric module "albeit for location
-rather than orientation" [@doeller2008distinct] [Marr:A/I].
+rather than orientation" [@doeller2008distinct] [Marr:A].
 
 **Challenges and responses.** The first challenge is associative and stated only as a target:
 Miller and Shettleworth let features and geometry compete for associative strength under a
@@ -608,10 +634,12 @@ separate the three-dimensional layout of extended surfaces from surface features
 beacons [@lee2010modular; @lee2010two; @lee2017boundary]; and hippocampal maps align to geometry
 [@keinath2017environmental] [Marr:A]. The second challenge is view matching: panoramic
 image-difference functions reproduce rotational errors [@sturzl2008information], a view-based
-model mimics rats in non-rectangular pools [@cheung2008information], and ants' rotational errors
+model mimics many aspects of rats' search in non-rectangular pools [@cheung2008information], and
+ants' rotational errors
 are "parsimoniously explained" by view matching [@wystrach2009ants; @wystrach2011geometry]
 [Marr:A]. The chick-relief and mouse-alignment results answer it for vertebrates, and Cheng and
-colleagues note that view matching may hold for insects only [@cheng2013years]; bumblebees confuse
+colleagues note possible cross-species differences, so view matching may suit insects but not
+vertebrates [@cheng2013years]; bumblebees confuse
 equivalent corners but combine geometry with colour [@sovrano2012spatial]. The third challenge is
 experience: fish reared in circular tanks weighted geometry less against features
 [@brown2007growing], and experience effects are among five reasons to doubt the module
@@ -629,13 +657,20 @@ Reorientation concerns the first. The comparative evidence on the second is the 
 regularity effect*: humans in all groups tested detect intruders far more easily among regular
 quadrilaterals, whereas baboons did not, and a symbolic model of exact Euclidean properties fitted
 humans while a convolutional model of vision fitted baboons [@sablemeyer2021sensitivity]
-[Marr:A]. The effect was reported in two crows [@schmidbauer2025crows], but a re-analysis
-(preprint, not peer reviewed) found only the perceptual model to be a significant predictor
-[@sablemeyer2025response];
-baboons show a small symbolic contribution at slow presentation [@sablemeyer2026comparing], and
+[Marr:A]. The effect was reported in two crows, with larger deviants than in the baboon study and
+no model fitted [@schmidbauer2025crows], but a re-analysis (preprint, not peer reviewed) found
+only the perceptual model to be a significant predictor [@sablemeyer2025response]; baboons show
+a small symbolic contribution at slow presentation [@sablemeyer2026comparing], and
 monkeys show graded "symbolic" weights that may largely reflect rotation-invariant encoding
-[@li2026continuity] [Marr:A]. The human difference in form geometry is, on current evidence, a
-graded advantage rather than a categorical marker (Chapter 07). By contrast, reorientation
+[@li2026continuity] [Marr:A]. The model-comparison diagnostic itself is under strain: neural
+networks trained on very large image sets now predict human performance on two shape tasks better
+than the symbolic model, though they still fall short on geometric drawings [@pajot2026neural],
+so "fitted by a network" no longer marks a non-symbolic code on its own. The response from the
+symbolic side rests on evidence that does not depend on that comparison: congenitally blind adults
+show the regularity effect in a tactile task, where the symbolic model predicts their performance
+better than a visual network [@adriano2025sensitivity] [Marr:A]. The human difference in form
+geometry is, on current evidence, a graded advantage rather than a categorical marker (Chapter
+07). By contrast, reorientation
 geometry is shared widely and early. **Open problem:** whether lesions of boundary-vector
 populations abolish geometric reorientation while sparing feature-based place recognition.
 
@@ -728,8 +763,9 @@ performance [@gallistel2019contingency] [Marr:C]. Results from inside associativ
 converge: equal CS-shock pairings produce no fear conditioning when shock is equally likely
 without the CS, and Rescorla argued that conditioning is learning relations among events
 [@rescorla1968probability; @rescorla1988pavlovian] [Marr:C]; backward blocking, a change in
-responding to a cue after training on another in its absence, cannot be produced by the original
-Rescorla-Wagner rule [@shanks1985forward; @miller1995assessment] [Marr:A]; and boundary learning
+responding to a cue after training on another in its absence, shown in human contingency
+judgement, cannot be produced by the original Rescorla-Wagner rule [@shanks1985forward;
+@miller1995assessment] [Marr:A]; and boundary learning
 resists blocking and overshadowing [@doeller2008distinct; @hayward2004failure] [Marr:A].
 
 **The implementational consequence.** Gallistel and colleagues conclude that the properties of
@@ -756,8 +792,11 @@ over two orders of magnitude at a fixed ratio, analysed curve by curve.
 
 **Thesis.** "Specialised calculator" has three components: (i) domain-specific inputs and
 variables; (ii) innately specified function forms whose free parameters experience sets; (iii)
-limited access by other systems. The first two are well supported; the third holds only
-partially. None of the systems composes its variables across domains or recursively.
+limited access by other systems. The first is well supported; the second is shown for innate
+forms and, in the star compass, for experience-set values, but parameter fitting in Gallistel's
+paradigm case, the ephemeris, is untested (Section 5); the third holds only partially. No study
+known to this review shows any of these systems composing its variables across domains or
+recursively.
 
 **The position.** Gallistel argues for "the replacement of general-purpose learning models with
 adaptively specialized learning modules", each embodying the structure of its domain, such as
@@ -785,27 +824,41 @@ combining core systems through maps and language [@spelke2012core] [Marr:C].
 operations have nothing to apply to elsewhere [@gallistel2000replacement] [Marr:C]. Second, inputs
 are fixed by dedicated sensors and pathways: polarised skylight, optic flow, stride, vestibular
 rotation, boundary distance [@heinze2007maplike; @pfeffer2016optic; @mittelstaedt1980homing;
-@lever2009boundary] [Marr:A/I]. Third, relational rules behave as properties of a spatial
-calculator: the halfway rule is shared by corvids and pigeons in the open field
-[@jones2002comparative] but pigeons do not apply it on a touch screen [@spetch1996learning]
-[Marr:A]. Fourth, no study known to this review shows an animal applying a calculator's operation
-to a variable from another domain. Gallistel's two theses, specialised learning and ancient,
+@lever2009boundary] [Marr:A/I]. Third, relational rules behave as properties of a navigation
+calculator rather than of spatial relations in general: pigeons transfer the halfway rule in
+open-field search [@jones2002comparative] but keep distance and direction to a single landmark on
+a touch screen [@spetch1996learning], though the procedures differ [Marr:A]. Fourth, no study
+known to this review shows an animal applying a navigation calculator's operation to a variable
+from another domain. The nearest case is the evidence that
+rats count and time with one accumulator switched between modes [@meck1983mode]: one mechanism
+serving two magnitude domains. On this review's reading it qualifies rather than refutes the
+claim, because the operation (accumulation) and the format (magnitude) are the same in both
+modes, but it shows that the boundaries of a "domain" are themselves an empirical question
+[Marr:A]. Gallistel's two theses, specialised learning and ancient,
 widespread symbol processing [@gallistel2011prelinguistic], are reconciled if specialisation lies
 in which functions are computed rather than whether computation is symbolic, an inference of this
-review, not of the source [Marr:C]. On the D1/D2 analysis, the navigation codes are symbolic in the
-sense of discrete variables with operations (D1) but carry analog values (not D2), and the grid
-code comes closest to digital structure [Marr:A]; the recommendation for Chapter 13 is to treat
-D1 as required and D2 as optional, a mark of notational formats.
+review, not of the source [Marr:C].
+
+**Against the four tests.** Taken together, and on this review's tally [Marr:A], each calculator
+in the table below meets T1 and T2; T3 is met most clearly by insect vector memory, time-place
+learning and cache memory; T4 only in restricted form. The magnitude codes have distinct
+registers (D1) and none has differentiated values (D2), the grid code coming closest to digital
+structure (Section 4). Operations extend to unencountered values in path integration, where each
+outbound path is new, in the avian map calculator (extrapolation in one species) and in the
+halfway rule (interpolation only). Role–filler structure appears only in fixed forms: module and
+phase in the grid code, and one vector code applied whatever object anchors it in object-vector
+cells [@hoydal2019objectvector]. The recommendation for Chapter 13 is therefore to treat D1 as
+required and D2 as optional, a mark of notational formats.
 
 | Calculator | Variables | Innate component / set by experience | Strongest evidence | Status |
 |------------|-----------|--------------------------------------|--------------------|--------|
 | Insect path integrator | Heading, distance, home, food and local vectors | Integration architecture / vector values, landmark-indexed recall | @wittlinger2006ant; @knaden2006ant; @lyu2022building | Replicated; long-term store unknown |
-| Solar ephemeris | Time of day, solar azimuth | Pattern of solar movement / landscape-referenced parameters | @dyer1994development; @towne2008connection | Single studies |
-| Star compass | Celestial rotation centre | Learning from rotation / star configuration | @emlen1970celestial; @mouritsen2001migrating | Replicated |
-| Vertebrate path integrator | Heading, grid position, object and goal vectors | Attractor architecture / calibration | @gil2018impaired; @gardner2022toroidal | Convergent, not unanimous |
+| Solar ephemeris | Time of day, solar azimuth | Pattern of solar movement / landscape-referenced course (parametric fitting untested) | @dyer1994development; @towne2008connection | Single studies |
+| Star compass | Celestial rotation centre | Learning from rotation / star configuration | @emlen1970celestial; @mouritsen2001migrating | Rotation learning a single study; consistent second species |
+| Vertebrate path integrator | Heading, grid position, object and goal vectors | Innateness not tested in studies reviewed / landmark calibration, grid rescaling | @gil2018impaired; @gardner2022toroidal | Convergent, not unanimous |
 | Inherited migratory vector | Direction; duration or distance | Heritable direction / none (open loop) | @helbig1991inheritance; @thorup2007evidence | Scope contested |
 | Avian map calculator | Gradient coordinates, goal values | Unknown / gradient values, natal imprinting | @kishkinev2021navigation; @wynn2020natal | Contested in detail |
-| Geometric reorientation | Boundary distances and directions | Use of geometry / weighting against features | @cheng1986purely; @chiandetti2008innate; @keinath2017environmental | Core replicated; encapsulation refuted |
+| Geometric reorientation | Boundary distances and directions | Use of geometry / weighting against features | @cheng1986purely; @chiandetti2008innate; @keinath2017environmental | Core replicated; strict encapsulation refuted |
 | Interval timer | Durations, rates, times of day | Clock architecture / interval and rate values | @gibbon1977scalar; @harris2026information | Replicated, with violations |
 | Episodic cache memory | What, where, when; episode index | Unknown / each episode | @clayton1998episodic; @chettih2024barcoding | Behaviour replicated; barcodes single study |
 
@@ -820,22 +873,32 @@ D1 as required and D2 as optional, a mark of notational formats.
   for long-term vectors is unidentified [Marr:I].
 - Mammals path integrate with a dedicated code for each variable; grid cells are causally
   implicated, not unanimously, and the hippocampus proper is not clearly necessary; position,
-  not the home vector, is integrated, in a multi-module code [Marr:A/I].
-- In birds, path integration is shown only at short range and early in development; experienced
-  birds home by a map calculator that can extrapolate beyond experienced values, and first-time
-  migrants run an inherited, parametric, open-loop vector [Marr:C].
+  not the home vector, is integrated, in a multi-module code that is analog-valued but
+  digit-structured [Marr:A/I].
+- A sun compass rests on an innate ephemeris template that generates solar azimuths never seen
+  and is stored relative to the landscape; parameter fitting from experience awaits a test, and
+  bird star compasses are learned from celestial rotation [Marr:C/A].
+- In birds, path integration has been reported only at short range and early in development,
+  each by a single laboratory; experienced birds home by a map calculator, shown in one species to
+  extrapolate beyond experienced magnetic values, and first-time migrants typically run an
+  inherited, parametric, open-loop vector, though juveniles of some species compensate [Marr:C].
 - The cognitive-map dispute concerns integration of stored vectors into one metric frame, not
   whether animals store representations; laboratory rats fail the novel-shortcut criterion in
   some designs, while wild bats show map-like navigation [Marr:C/A].
-- Geometric reorientation is a widely shared, early-available, partly innate computation over
-  extended boundaries, implemented in mammals by geometry-aligned hippocampal maps; strict
+- Geometric reorientation is a widely shared, early-available computation over extended
+  boundaries; controlled rearing supports innateness in chicks, but it is contested across
+  species; in mice, geometry-aligned hippocampal maps predict search (one study); strict
   encapsulation is refuted [Marr:A/I].
+- Durations are stored as magnitudes with scalar variability and bound with place and content
+  into durable records; chickadee barcodes give each cache a content-independent identifier, but
+  retrieval by address and indirection are not shown [Marr:A/I].
 - Acquisition in conditioning tracks the informativeness of the CS about US timing across a wide
   range of ratios, with unresolved exceptions; stored intervals and rates compared by ratio are
   the quantitative core of the anti-associationist argument [Marr:C/A].
 - These systems are specialised calculators: discrete variables (D1) holding analog values (not
-  D2), innate function forms with experience-set parameters, partial insulation, and no
-  cross-domain composition [Marr:C/A].
+  D2), innate function forms (with experience-set values shown in the star compass but untested
+  in the ephemeris), partial insulation, operations reaching unencountered values only in
+  restricted cases, and no known cross-domain composition [Marr:C/A].
 
 ## Open questions
 
@@ -867,5 +930,52 @@ D1 as required and D2 as optional, a mark of notational formats.
   its cache?
 - Does the C/T law of acquisition hold when absolute durations vary over two orders of magnitude
   at a fixed ratio, analysed curve by curve?
-- Does any animal apply a navigation calculator's operation to a non-spatial magnitude? A
-  positive result would refute the domain-restriction claim.
+- Does any animal apply a navigation calculator's operation to a non-spatial magnitude? For
+  example, do pigeons trained on the open-field halfway rule learn to choose the midpoint of two
+  trained durations faster than pigeons trained on a fixed landmark vector? Savings would refute
+  the domain-restriction claim; equal learning would support it.
+
+## Review log
+
+### Evidence and honesty review
+
+- §1: restored Gallistel's own hedge that symbol processing "appears to be evolutionarily ancient" (gallistel2011prelinguistic).
+- §1: detached gallistel1989animal from the 2017 "coding question" framing, as its verification record requires; it is now cited only for the earlier survey.
+- §2: added Ziegler and Wehner's own framing of vector memory as short-lived compared with landmark memory, from the verification record.
+- §3: marked the durable-store inference as the review's; the ant source stresses short vector memory, so the bumblebee data carry most of the weight.
+- §4: added Kim et al.'s attribution of the patients' success to working memory; narrowed "any object" to the object-vector abstract's wording.
+- §5: recast the thesis so the parametric ephemeris is Gallistel's reading awaiting a test, consistent with the section's own challenge.
+- §6 and Summary: avian path integration is now "reported" by single laboratories without established independent replication; some juveniles compensate.
+- §6: clarified Walcott and Schmidt-Koenig's "negative results" and stated that only the opening paragraph could be checked (verification record).
+- §6: Wikelski gulls now "oriented toward the corridor", with the null eastward displacement restored; Bingman narrowed from "homing" to "homeward orientation".
+- §7: the thesis no longer says bees "show a decentralised vector-based map"; "foundational elements" attributed to the authors; a unified bee map marked contested.
+- §7: Grieves and Dudchenko: fixed the ambiguous "when it was blocked"; added the failure after further training and the authors' conclusion.
+- §7 and §11: jones2002comparative: jackdaw transfer was inconclusive, so halfway-rule transfer is attributed to nutcrackers and pigeons, not "corvids".
+- §8: Cheung 2008 model "mimics many aspects" of rat search; Cheng 2013 notes possible cross-species differences rather than "insects only".
+- §8: restored note 17's subsymbolic success (pajot2026neural) that strains the network-versus-symbolic diagnostic, with the symbolic-side response (adriano2025sensitivity).
+- §8: added that the crow study used larger deviants and fitted no model (schmidbauer2025crows).
+- §11 and Summary: domain restriction stated as "no known" cross-domain composition; added the counting-and-timing accumulator (meck1983mode) as a qualifying case.
+- Summary: geometric-reorientation innateness marked supported in chicks and contested across species; hippocampal alignment marked single study; avian extrapolation marked one species.
+- §11 table: star compass status changed from "Replicated" to a single rotation-learning study plus a consistent second species, following note 03.
+- Spot-checked against OpenAlex or PubMed abstracts, all supported: padget2019shearwaters, toledo2020cognitive, harris2026information, gallistel2004learning, burak2009accurate, wei2015principle, chen2016absence, gil2018impaired, lattal1999trial, ward2012conditioned, gallistel2019contingency, wohlgemuth2001ant, benyishay2021directional, hayward2004failure, julian2015place, sarel2017vectorial, schaeffer2022free, yartsev2011grid, hoydal2019objectvector, stensola2012entorhinal, cheeseman2014wayfinding.
+- Framing (charter §4.1): associative, view-matching and trained-network models appear only as targets with their refutations; no exclusion-framing or scaling language found.
+
+### Argument, levels and coverage review
+
+- §1: restored Gallistel's qualifier "of comparable representational power" (gallistel2011prelinguistic, per its verification records and note 17), and recast the human-singularity sentence to match it.
+- §2: added the review's reconciliation of the waggle dance, a communicable code, with Gallistel's uniqueness claim; without the restored qualifier the chapter contradicted itself.
+- §2: removed the challenge paragraph's restatement of the error-signature argument; tagged the assessment [Marr:A].
+- §3: kim2017ring retagged [Marr:I] to [Marr:A/I] with its linking argument (persistence and uniqueness of the bump identify the attractor), matching the chapter's own table and §4.
+- §3: split a lumped [Marr:I] tag: stone2017anatomically is a model hypothesis [Marr:A/I], holding the home vector as ongoing activity; noorman2024maintaining is theory [Marr:A/I]; connectome and projectome stay [Marr:I].
+- §6: corrected "both hold the integrated quantity in continuous attractor states"; the insect home-vector store is a model hypothesis, which §3 already says, so only heading (both taxa) and mammalian position are attractor states.
+- §8: doeller2008distinct retagged [Marr:A/I] to [Marr:A]; the verified content and the chapter's description are behavioural only.
+- §10: backward blocking marked as shown in human contingency judgement (shanks1985forward), since this is an animal chapter.
+- §11: thesis no longer calls innate forms with experience-set parameters "well supported" when §5 says ephemeris parameter fitting is untested; Summary and table aligned.
+- §11: added "Against the four tests", tallying T1–T4 across sections (previously never aggregated), including object-vector cells as a fixed role–filler case; it replaces the bare D1/D2 sentence.
+- §11: the touch-screen contrast now says the halfway rule tracks a navigation calculator, not spatial relations in general, with the procedural difference noted.
+- §11 table: "encapsulation refuted" made "strict encapsulation refuted"; vertebrate innate component marked untested rather than asserted.
+- Added Marr tags where missing: gallistel2017coding, okeefe1978hippocampus (with its place-cell link), dickinson1996insects, the §5 challenge, the §7 bearings inference.
+- §4: defined theta as oscillations; replaced repo-process wording ("first-round", "gap-research round") in §1, §3, §4, §6 and §7 with note numbers or plain statements.
+- Summary: added bullets for §5 (ephemeris and star compass) and §9 (timing, bound records, barcodes), previously missing; added the grid code's digit structure and the restricted T4 result.
+- Open questions: the domain-restriction question now gives a transfer design in which both outcomes are informative.
+- Coverage checked clause by clause against the brief and notes 03, 14 and 17 (KQ5): all brief items present; no landmark paradigm missing. Prose length 9,700 words, plus about 580 in tables.

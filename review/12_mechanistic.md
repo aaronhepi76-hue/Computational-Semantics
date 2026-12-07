@@ -1,7 +1,7 @@
 ---
 title: "Mechanistic tests: causal abstraction and compiled symbolic circuits"
 chapter: "12"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["12", "19", "20", "05", "08"]
 method: LLM-assisted synthesis, see workflows/chapters.js
@@ -13,7 +13,7 @@ method: LLM-assisted synthesis, see workflows/chapters.js
 
 Research question RQ5 asks under what conditions mechanistic evidence shows that
 continuous hardware implements a discrete symbolic algorithm, and what limits such evidence
-has. This chapter defends three theses. First, causal abstraction gives a precise, testable
+has. The chapter defends three theses. First, causal abstraction gives a precise, testable
 sense to "network N implements algorithm H", and so formalises the relation between Marr's
 algorithmic and implementational levels [@marr1982vision; @geiger2025causala], a relation
 that, on this chapter's reading, Marr left informal. Second, compiled programs and discovered circuits
@@ -23,7 +23,7 @@ such finding is approximate, model-dependent, mixed with heuristic pathways or b
 depth. Third, the formal limits of the method make an implementation claim informative only
 relative to a stated class of alignment maps, so the claim that continuous hardware
 *demonstrably* compiles a discrete symbolic circuit requires a conjunction of criteria
-(Section 12.9) that no mechanism in a pretrained language model has yet met.
+(Section 12.9) that no mechanism in a pretrained language model has yet been shown to meet.
 
 **Level mapping.** Following Geiger et al. [@geiger2025causala], the chapter treats the
 input–output function of a task as the computational level [Marr:C], a high-level causal
@@ -33,8 +33,8 @@ level [Marr:I]. Causal abstraction is the bridge between A and I, so claims of t
 "N implements H" are tagged [Marr:A/I]; the linking inference is always the alignment map
 together with an interventional test. The mapping is a modelling choice. Activation
 geometry can also be read as representational format, which is an algorithmic-level
-property [@davies2024cognitive; @engels2025language], and Section 12.10 shows that this
-choice changes what some findings mean.
+property [@davies2024cognitive; @engels2025language] (the first is a preprint), and
+Section 12.10 shows that this choice changes what some findings mean.
 
 **Behaviour underdetermines the algorithm.** A transformer with far fewer layers than the
 sequence length can exactly simulate any finite-state automaton through "shortcut"
@@ -44,7 +44,7 @@ training finds these shortcuts, and they are brittle out of distribution
 transition behaviour) thus has at least two algorithmic realisations, a step-by-step
 recurrence and a parallel shortcut, and they differ in exactly the out-of-distribution
 behaviour on which the symbolic camp's arguments turn. Zhou et al.'s RASP-Generalisation
-Conjecture makes the converse point. A decoder-only transformer is *likely* to generalise
+Conjecture makes a complementary point. A decoder-only transformer is *likely* to generalise
 in length when the task's output function has a short program in RASP-L (a restricted
 language whose operations map onto transformer components) and the training data rule out
 shorter programs that fail out of distribution; reformatting addition and parity to admit
@@ -55,7 +55,7 @@ of Chapters 09 and 10 therefore cannot by itself decide which algorithm a networ
 inference from C to A needs a test that reaches inside.
 
 **Decodability underdetermines use.** The first such tests were probes, classifiers trained
-to read a property from activations. A probe shows that information is decodable, not that
+to read a property from activations, which show that information is decodable, not that
 the network uses it. Expressive probes reach high accuracy on control tasks with random
 labels [@hewitt2019designing]; removing a decodable property may leave behaviour unchanged
 [@elazar2021amnesic]; and Belinkov's review presents interventions as the advance that tests
@@ -70,30 +70,33 @@ representations intact [@fodor1988connectionism]; the label "implementational
 connectionism" is not theirs. Marcus held that whether a given network implements symbol
 manipulation is an empirical question, to be tested one symbol-manipulation hypothesis at a
 time rather than through an implementational/eliminative dichotomy
-[@marcus2001algebraic]. Gallistel and King argued that computation requires symbols carried
-forward in time by an addressable read/write memory [@gallistel2009memory], a claim linking
-computational requirements to implementation that can be checked in an artificial substrate
-(Chapter 08). [Marr:C/I] Mechanistic interpretability thus tests hypotheses the classical
-tradition stated. Networks are treated here as physical systems whose causal organisation
+[@marcus2001algebraic]. [Marr:A/I] Gallistel and King argued that computation requires
+symbols carried forward in time by an addressable read/write memory [@gallistel2009memory].
+[Marr:C/A] Linking inference: the argument runs from a computational requirement
+(remembered values enter computations not fixed when they were learned) to an algorithmic
+architecture (values written to and later read from addresses); that architectural claim,
+unlike their further claim about its neural medium, can be checked in an artificial
+substrate (Section 12.5; Chapter 08). Mechanistic interpretability thus tests hypotheses
+the classical tradition stated. Networks are treated here as physical systems whose causal organisation
 is tested against explicit symbolic programs; no account of their behaviour in terms of
 learned statistics is offered (charter §4.1).
 
 ## 12.2 Causal abstraction: from structural equations to implementation
 
-**Thesis.** Causal abstraction gives "N implements H" a precise meaning. Two causal models
-of one system agree on the effects of a specified set of interventions under maps between
-their states and between their interventions. Because the definition is parameterised by
+**Thesis.** Causal abstraction gives "N implements H" a precise meaning: a high-level causal
+model of the algorithm and a low-level causal model of the network agree on the effects of
+a specified set of interventions, under maps between their states and between their
+interventions. Because the definition is parameterised by
 those maps, it turns Marr's informal realisation relation into a *family* of relations
 indexed by the class of admissible maps. [Marr:A/I]
 
 The theory began with structural equation models. Rubenstein et al. defined an *exact
 transformation* between two causal models: under a map between their variables and a
 surjective, order-preserving map between *specified sets* of interventions, the models agree
-on the effect of every intervention in those sets. They stressed that exactness depends on
-which interventions are modelled, since enlarging the set can break it. They proved exact
-transformations for marginalising out variables, for aggregating micro-variables into
-macro-variables (a linear case), and for passing from dynamical models to their equilibria
-[@rubenstein2017causal]. [Marr:A/I] Beckers and Halpern ordered stricter notions
+on the effect of every intervention in those sets. Exactness depends on which
+interventions are modelled, since enlarging the set can break it; exact transformations
+were proved for marginalisation, for aggregating micro- into macro-variables (a linear
+case) and for passing from dynamical models to their equilibria [@rubenstein2017causal]. [Marr:A/I] Beckers and Halpern ordered stricter notions
 (uniform transformation, abstraction, strong abstraction) and identified *constructive
 abstraction*, in which each high-level variable corresponds to a cell of a partition of
 the low-level variables, the case later carried over to neural networks
@@ -104,15 +107,15 @@ which, as later sections show, is the only kind of claim the data support for pr
 models.
 
 Geiger et al. (JMLR 2025) generalised the theory for neural networks
-[@geiger2025causala]. They replaced hard and soft interventions with *interventionals*
+[@geiger2025causala]. They generalised hard and soft interventions to *interventionals*
 (functionals from old mechanisms to new ones), defined bijective *translations* of the
 low-level state space and recursive and distributed interchange interventions, and defined
 *interchange intervention accuracy* (IIA), the share of interchange interventions on which
 the network's output matches the high-level model's counterfactual output, as a special
-case of approximate abstraction. They showed that activation and path patching, causal
-mediation, causal tracing, circuit analysis, concept erasure, sparse autoencoders,
-distributed alignment search, steering and related methods are all special cases of causal
-abstraction analysis. They formalised the linear representation hypothesis as the
+case of approximate abstraction. They showed that the main interpretability methods, from
+activation and path patching, causal mediation and causal tracing to concept erasure,
+sparse autoencoders, distributed alignment search and steering, are special cases of
+causal abstraction analysis. They formalised the linear representation hypothesis as the
 restriction of translations to rotations, but deliberately did not build linearity into the
 theory, citing non-linear "onion" representations in recurrent networks
 [@csordas2024recurrent]. They state that mechanistic interpretability targets what Marr
@@ -192,8 +195,8 @@ sets of neurons. It found structure that neuron-aligned search missed
 instruction-tuned model (Alpaca). On a simple numerical reasoning task the model was found
 to implement a causal model with two interpretable Boolean variables, and the alignment was
 robust to changes in inputs and instructions [@wu2023interpretability]. [Marr:A/I]
-Benchmarks now compare methods. DAS gave the best disentangling of entity attributes on
-RAVEL [@huang2024ravel] and outperformed linear probing on CausalGym, where the mechanisms
+Benchmarks now compare methods. Multi-task DAS gave the best disentangling of entity
+attributes on RAVEL (Llama2-7B) [@huang2024ravel] and outperformed linear probing on CausalGym, where the mechanisms
 for negative polarity item licensing and filler–gap dependencies were learned in discrete
 stages [@arora2024causalgym]. On MIB, supervised DAS was best at localising causal
 variables, and sparse-autoencoder features were no better than raw neurons
@@ -204,15 +207,16 @@ analysis [@vig2020investigating], causal tracing [@meng2022locating] and causal 
 *Challenge and open problem.* The power of DAS is also its weakness. A learned rotation is
 a learned alignment map, and Section 12.8 shows that the expressiveness of the map class
 decides whether success is informative. The natural-logic results remain single studies on
-fine-tuned encoders. Whether a modern pretrained model realises a natural-logic causal model
-with negation and quantification, under generalisation tests, is untested.
+fine-tuned encoders. No study in the sources reviewed here tests whether a modern
+pretrained model realises a natural-logic causal model with negation and quantification
+under generalisation tests.
 
 ## 12.4 Compiled programs: existence proofs and calibrated instruments
 
 **Thesis.** Discrete symbolic programs can be compiled exactly into transformer weights.
 Compilation settles a computability question (the architecture can host discrete variables,
 production rules and variable binding) but not a learnability question (whether training
-finds such solutions). Its second value is methodological: compiled models are the only
+finds such solutions). Its second value is methodological: compiled models supply known
 ground truth against which discovery methods can be calibrated. [Marr:A/I]
 
 RASP (Restricted Access Sequence Processing) maps attention and feed-forward computation
@@ -237,10 +241,9 @@ RASP, a single-author preprint wrote flat, non-tree-structured rules that reache
 near-perfect accuracy on the structural generalisation splits of COGS and ReCOGS_pos
 [@bruns2025exploring]. A transformer-expressible procedure therefore exists for these
 splits without recursive tree rules, though it does not follow that training finds it.
-[Marr:A] The gap note on counter-evidence (note 20) uses this result to qualify the earlier
-notes: structural failures of trained transformers on compositional benchmarks (Chapter 09)
-are evidence about what training finds without structural priors, not proof that no
-transformer can compute the mapping.
+[Marr:A] Structural failures of trained transformers on compositional benchmarks (Chapter
+09) are therefore evidence about what training finds without structural priors, not proof
+that no transformer can compute the mapping (the qualification note 20 draws).
 
 Formal expressivity results bound what a transformer can compute with a given number of
 serial steps. Under standard complexity conjectures, a linear number of intermediate generated
@@ -259,9 +262,7 @@ varying degrees [@shi2024hypothesis]. [Marr:A/I] Neuroscience lacks such a calib
 instrument: standard analysis methods applied to a microprocessor whose algorithm is fully
 known failed to recover it [@jonas2017neuroscientist]. [Marr:A/I]
 
-*Challenge and open problem.* Compilation defeats any in-principle claim that the
-transformer architecture cannot implement discrete variable binding or production rules,
-and leaves the empirical claim untouched. Few studies test whether discovery methods recover
+*Challenge and open problem.* Few studies test whether discovery methods recover
 the exact algorithm of a compiled model after compression or fine-tuning, so the
 calibration of the instruments used in Sections 12.5 to 12.7 is partial.
 
@@ -289,8 +290,8 @@ engineering of networks trained on the permutation groups S5 and S6 found a cose
 algorithm and explicitly disputes the earlier description of the same problem
 [@stander2024grokking]. [Marr:A/I] Mechanistic understanding can become proof. For small
 transformers trained on Max-of-K, computer-assisted proofs of accuracy lower bounds
-transferred across 151 random seeds; shorter proofs needed more mechanistic understanding,
-and more faithful understanding gave tighter bounds [@gross2024compact]. [Marr:A/I]
+transferred across 151 random seeds; shorter proofs seemed to require more mechanistic
+understanding, and more faithful understanding gave tighter bounds [@gross2024compact]. [Marr:A/I]
 
 Closer to classical symbol processing, a transformer trained to dereference variables
 through assignment chains up to four deep passed through three phases: random constants,
@@ -300,9 +301,9 @@ memory, with attention heads routing information across token positions
 [@wu2025transformers]. [Marr:A/I] Linking inference: interventions on residual-stream
 positions (I) behave as reads and writes at addresses (A), the organisation Gallistel and
 King hold to be required for computation [@gallistel2009memory], here realised by a circuit
-in an artificial substrate (Chapter 08). A
-transformer trained on tree path-finding implements a depth-bounded recurrent mechanism
-that runs in parallel and stores intermediate results in selected token positions
+in an artificial substrate (Chapter 08). For a
+transformer trained on tree path-finding, the analysis suggests a depth-bounded recurrent
+mechanism that runs in parallel and stores intermediate results in selected token positions
 [@brinkmann2024mechanistic]. Transformers learn implicit two-hop composition and comparison
 over stored facts only through grokking, and then generalise systematically out of
 distribution for comparison but not for composition, which the authors trace to the
@@ -320,16 +321,17 @@ the best depth [@murty2023grokking]. [Marr:A/I]
 
 *Challenge and open problem.* Algorithmic-task networks are small, trained on one task and
 analysed exhaustively, which is why they yield exact algorithms and why their lessons
-transfer only partly to pretrained language models. Seed dependence is the deeper problem:
-if a task is solved by Clock in one run and Pizza in another, the classical claim that a
-mind runs a determinate algorithm has no analogue in these networks without further
-constraints on training (Section 12.10).
+transfer only partly to pretrained language models. Seed dependence is the deeper problem.
+Each network runs a determinate algorithm, but if a task is solved by Clock in one run and
+Pizza in another, no claim of the form "this architecture solves this task with algorithm
+H" holds without further constraints on training (Section 12.10).
 
 ## 12.6 Variables, binding and retrieval in pretrained language models
 
-**Thesis.** Pretrained language models contain mechanisms that meet, in the interventionist
-sense, two classical criteria for symbolic computation: operations over filler-invariant
-variables, and role–filler binding with pointer-like retrieval. Their format is continuous,
+**Thesis.** Pretrained language models contain mechanisms for which there is
+interventional evidence bearing on two classical criteria for symbolic computation:
+operations over filler-invariant variables, and role–filler binding with pointer-like
+retrieval. Their format is continuous,
 their reliability graded and they are often mixed with other pathways: symbol-like in
 function before they are symbolic in the classical sense. [Marr:A/I]
 
@@ -339,8 +341,9 @@ evidence in small attention-only models and correlational evidence in larger one
 (non-peer-reviewed) [@olsson2022incontext; for the circuit framework see
 @elhage2021mathematical]. [Marr:A/I] The
 indirect-object-identification (IOI) circuit in
-GPT-2 small comprises 26 attention heads in 7 functional classes, assessed for
-faithfulness, completeness and minimality [@wang2023interpretability]. It reproduces in a
+GPT-2 small comprises 26 attention heads in 7 functional classes; its authors report that
+faithfulness, completeness and minimality support the explanation but leave gaps
+[@wang2023interpretability]. It reproduces in a
 larger GPT-2, and about 78% of its in-circuit heads are reused for a different task
 (Colored Objects), where adjusting four heads raised accuracy from 49.6% to 93.7%
 [@merullo2024circuit]. Automated circuit discovery recovered all five component types of a
@@ -362,8 +365,8 @@ causal model mixing all three matched the models' output distributions with 95% 
 across nine models and ten tasks [@gurarieh2026mixing]. [Marr:A/I] Binding in these models
 is a mixture of index schemes, not a single symbolic index.
 
-**Belief tracking.** The binding machinery extends to mental-state attribution, and the
-gap note on mentalising (note 19) sets its scope. In CausalToM stories (two characters, two
+**Belief tracking.** The binding machinery extends to mental-state attribution. In
+CausalToM stories (two characters, two
 opaque containers, explicit instructions on how beliefs form), Llama-3-70B-Instruct and
 other high-performing models bind each character–object–state triple by co-locating
 ordering IDs in low-rank subspaces. Binding and answer "lookbacks" then retrieve the answer
@@ -374,28 +377,40 @@ preliminary, and most smaller models did not solve the task reliably
 [@prakash2026language]. [Marr:A/I] Linking inference: interchange interventions on residual
 streams (I) align with a pointer-dereference causal model (A). Belief status is also
 linearly decodable, and manipulating it changes theory-of-mind performance
-[@zhu2024language], although such representations are brittle to prompt variation
-[@bortoletto2025brittle]. [Marr:A/I]
+[@zhu2024language], although such representations are brittle to prompt variation, and
+targeted activation edits correct some wrong inferences [@bortoletto2025brittle].
+[Marr:A/I]
 
-Note 19 qualifies how note 12 reads this result, and this chapter follows note 19. The
-lookback is a genuine role–filler binding with retrieval by reference, but it operates on
+The lookback should be read narrowly (the qualification is note 19's). It is a genuine
+role–filler binding with retrieval by reference, but it operates on
 stories in which visibility is *stated* and belief-formation rules are *given*. The
 behavioural failures on perturbed false-belief vignettes involve *inferring* perceptual
 access from world knowledge (for example, that a transparent container can be seen into);
 in the original study, on GPT-3.5, answers ignored the altered premise (preprint)
-[@ullman2023large]. The mechanism and the failures are compatible: binding and retrieval
-are present, the inference that fixes what an agent can perceive is not shown, and whether
-higher-order beliefs reuse the lookback recursively is untested (Chapter 07). [Marr:A] An
-explicit decoding-time tracker of graph-structured belief states, including nested ones,
-gave large zero-shot gains and was robust on out-of-distribution story structures
-[@sclar2023minding]. [Marr:A] Robustness appears when the structured state is supplied
-from outside (Chapter 11).
+[@ullman2023large]. Reasoning-trained models are more robust to new modifications of this
+kind than that GPT-3.5 model and than one model run with its reasoning switched off, but no
+model fully solved the transparent-container and "in"-to-"on" transfer variants, and the
+authors read the gains as robustness rather than a new theory-of-mind ability
+[@dehaan2026evaluating]. [Marr:C/A] Linking inference: an input–output failure under a
+premise-relevant change (C) is evidence that the procedure (A) does not compute perceptual
+access. The mechanism and the failures are therefore compatible: binding and retrieval are
+present, the inference that fixes what an agent can perceive is not shown, and whether
+higher-order beliefs reuse the lookback recursively is untested (Chapter 07). [Marr:A]
+Robustness appears when the structured state is supplied from outside: an explicit
+decoding-time tracker of graph-structured belief states, including nested ones, gave large
+zero-shot gains and was robust on out-of-distribution story structures
+[@sclar2023minding] (Chapter 11). [Marr:A]
 
 **Abstract variables.** The strongest emergent-symbol finding concerns algebraic rule
 induction. The task is to continue ABA or ABB sequences built from arbitrary tokens, a
 paradigm first used to argue for rule learning over variables in seven-month-old infants
-[@marcus1999rule]. (The infant effect itself has failed close and multi-laboratory
-replications [@geambasu2023robustness; @visser2026manybabies]; see Chapter 05.) In 13 open
+[@marcus1999rule]. (The infant looking-time effect itself has failed close and
+multi-laboratory replications [@geambasu2023robustness; @visser2026manybabies] [Marr:C].
+The available symbolic-camp response cites newborn neural sensitivity to repetition
+structure [@gervain2008neonate] [Marr:I], but a neural response to repetition does not by
+itself identify a variable-based rule rather than an identity detector at the algorithmic
+level; no reply by the original authors to the multi-laboratory null was found; see
+Chapter 05.) In 13 open
 models (GPT-2, Gemma-2, Qwen2.5, Llama-3.1), Yang et al. found a three-stage mechanism
 [@yang2025emergent]:
 
@@ -433,12 +448,14 @@ predicted [@mccoy2026emergent]. [Marr:A/I]
 **World states and arithmetic: the counter-cases.** A sequence model trained on legal
 Othello moves acquired a board-state representation that interventions could edit to change
 its predictions [@li2023emergent], linear once squares are coded as "mine/theirs"
-[@nanda2023emergent]. Metrics based on the Myhill–Nerode theorem (are sequences leading to
-the same state treated alike, and those leading to different states distinguished?) give a
-mixed verdict: models in navigation and logic puzzles have far less coherent world models
-than standard diagnostics suggest, and in Othello the model trained on synthetic games
-recovered the true world model while the model trained on championship games did not
-[@vafa2024evaluating]. [Marr:A/I] Arithmetic in pretrained
+[@nanda2023emergent]. [Marr:A/I] Metrics based on the Myhill–Nerode theorem (are sequences
+leading to the same state treated alike, and those leading to different states
+distinguished?) give a mixed verdict: models in navigation and logic puzzles have far less
+coherent world models than standard diagnostics suggest, and in Othello the model trained
+on synthetic games recovered the true world model while the model trained on championship
+games did not [@vafa2024evaluating]. [Marr:C/A] Linking inference: the metrics are computed
+from the model's outputs (C), and they test whether the state the model implicitly tracks
+(A) matches the true automaton. Arithmetic in pretrained
 models has received three conflicting descriptions: a helix-based "Clock" algorithm
 verified with causal interventions (preprint) [@kantamneni2025language]; an unordered "bag
 of heuristics" of sparse neurons, each keyed to a numerical input pattern
@@ -454,7 +471,7 @@ reading of the reported evidence.
 |---|---|---|---|
 | Modular-addition Fourier circuit [@nanda2023progress] | Exact discrete procedure | Algorithm varies with run [@zhong2023clock] | Replicated in some runs |
 | Variable dereferencing [@wu2025transformers] | Addressable read/write memory | One synthetic task, trained from scratch | Single study |
-| IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion and triviality shown on IOI [@makelov2024subspace; @sutter2025nonlinear] | Replicated; reused |
+| IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion shown on IOI (alongside a success case guided by the prior circuit analysis) [@makelov2024subspace]; random-network triviality on IOI [@sutter2025nonlinear] | Replicated; reused |
 | Binding IDs [@feng2024language] | Content-independent role–filler indices | Continuous; mixed schemes [@gurarieh2026mixing] | Replicated, refined |
 | Lookbacks [@prakash2026language] | Pointer-like retrieval of beliefs | Stated visibility only; higher orders untested | Single study |
 | Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables | Token leakage; no IIA under DAS; one laboratory | Single study |
@@ -462,11 +479,11 @@ reading of the reported evidence.
 | Othello board state [@li2023emergent] | Structured state variables | Coherence depends on training data [@vafa2024evaluating] | Replicated |
 | Arithmetic [@nikankin2025arithmetic] | (counter-case) | Heuristic mixture, not one algorithm | Contested |
 
-*Challenge and open problem.* No group outside the original laboratory has replicated
-symbol abstraction heads, and no study reports IIA for their full three-stage architecture
-under a DAS-style alignment with generalisation tests; the evidence is patching-based
-causal mediation plus representational analyses. Whether any of these mechanisms passes the
-criteria of Section 12.9 is open.
+*Challenge and open problem.* For the strongest finding, symbol abstraction heads, no
+replication outside the original laboratory and no IIA for the full three-stage
+architecture under a DAS-style alignment with generalisation tests were found; the evidence
+is patching-based mediation plus representational analyses. Section 12.9 asks which of
+these mechanisms pass explicit criteria.
 
 ## 12.7 Syntactic agreement and number units: candidate compiled circuits for grammar
 
@@ -475,9 +492,7 @@ show that language models *use* hierarchical information rather than merely enco
 mechanisms found are candidates for compiled grammatical circuits: sparse, gated and partly
 localisable. They are also construction-specific and capacity-limited, and no recursive
 mechanism has been shown, one that keeps two or more nested long-range dependencies apart.
-[Marr:A/I] This section draws on the gap note on counter-evidence (note 20), which adds the
-causal studies of agreement that note 12 mentioned only in passing and states the gap on
-nested dependencies explicitly.
+[Marr:A/I] The causal studies and the gap on nesting are documented in note 20.
 
 **The computational-level profile, briefly.** Chapter 10 reviews the behavioural record.
 LSTMs tracked subject–verb agreement across intervening material when trained with explicit
@@ -494,13 +509,13 @@ work.
 **Probing evidence and its limits.** A linear transformation of ELMo and BERT embeddings
 makes squared distance approximate parse-tree distance [@hewitt2019structural], and
 individual attention heads track specific syntactic relations [@manning2020emergent].
-[Marr:A] The critiques of Section 12.1 apply with full force. On Jabberwocky sentences,
+[Marr:A/I] The critiques of Section 12.1 apply with full force. On Jabberwocky sentences,
 syntactically well formed but meaningless, two syntactic probes did worse in every setting;
 for one probe, unlabelled attachment fell by 15.4 points on average, and although the
 probes mostly still beat baselines, their lead shrank substantially (by 53% for BERT with
 one probe) [@maudslay2021syntactic]. Models pretrained on shuffled word order did
 surprisingly well on some parametric syntactic probes, though non-parametric minimal-pair
-tests showed them markedly worse [@sinha2021masked]. [Marr:A] Probe success can arise
+tests showed them markedly worse [@sinha2021masked]. [Marr:A/I] Probe success can arise
 without word-order-sensitive syntax, so the evidential weight must rest on interventions.
 
 **Causal evidence: number units, syntax units and mediation.** In a trained LSTM language
@@ -529,48 +544,54 @@ additional factors (frequency, filler type, context) that standard theory does n
 pair of long-range number units can hold one open dependency at a time, so it should fail
 when a second long-range dependency is embedded inside the first. It does. LSTM language
 models scored below chance on the embedded long-range dependency, where human participants
-stayed above chance, though only marginally (Italian materials) [@lakretz2021mechanisms].
-Transformer language models were near-perfect on short embedded dependencies but fell below
-chance when three words lengthened the embedded dependency [@lakretz2022transformers].
-[Marr:A] The gap note records that no published causal-intervention study has found a
-recursive mechanism, one that keeps two or more nested long-range dependencies separate, in
-any trained language model; this chapter found none either. The contrast with humans
-matters for Chapter 02. On this chapter's reading, above-chance degradation with depth is
-what a recursive procedure under a performance limit should produce, whereas below-chance
-performance is what a non-recursive mechanism that systematically writes the wrong value
-should produce.
+stayed above chance, though only marginally (Italian materials); elsewhere, human and model
+error patterns were remarkably similar [@lakretz2021mechanisms]. Transformer language models
+were near-perfect on short embedded dependencies, significantly better than the earlier
+recurrent-network and human results, but fell below chance when three words lengthened the
+embedded dependency [@lakretz2022transformers]. [Marr:C/A] Linking inference: for the
+LSTM, the failure was predicted from the unit-level mechanism, so the behavioural result
+(C) corroborates the algorithmic account (A) of a single-slot store; the transformer result
+is behavioural evidence only, since no transformer mechanism in the sources reviewed here
+was shown to predict it. No published causal-intervention study has found a recursive
+mechanism, one that keeps two or more nested long-range dependencies separate, in any
+trained language model (note 20 records the gap; this chapter found none either).
+[Marr:A/I] The contrast with humans matters for Chapter 02. On this chapter's reading,
+above-chance degradation with depth is what a recursive procedure under a performance
+limit should produce, whereas below-chance performance is what a non-recursive mechanism
+that systematically writes the wrong value should produce. [Marr:C/A] Because the human
+margin above chance was small, this contrast is suggestive rather than decisive.
 
-**The circuit as a candidate, scored.** Against the criteria of Section 12.9, the
-agreement mechanism has a prior discrete high-level model (a number feature and a
-dependency span); its causal evidence uses naturally occurring units, so the worry about
-dormant pathways (Section 12.8) is smaller than for learned subspaces; and its predicted
-failure on nesting was confirmed. It fails on generalisation across depth, and different
-constructions are handled by different mechanisms [@finlayson2021causal], so it is not one
-rule. Linear DAS can also "find" a feature in syntactic agreement through one direction
-that discriminates the input and another that steers the output, a *parasite feature*
-[@sutter2026parasite], so learned-subspace claims about agreement need on-manifold checks
-(criterion K5); unit ablations do not.
+**Why a candidate, and why only a candidate.** Three features make the LSTM mechanism a
+strong candidate. Its high-level model (a number feature and a dependency span) comes from
+grammar, not from the analysis. Its causal evidence uses naturally occurring units, so the
+worry about dormant pathways (Section 12.8) is smaller than for learned subspaces, where
+linear alignment search can "find" an agreement feature through one direction that
+discriminates the input and another that steers the output, a *parasite feature*
+[@sutter2026parasite]. And its predicted failure on nesting was confirmed. Two features
+limit it: it does not generalise across depth, and in transformer language models
+different constructions are handled by different mechanisms [@finlayson2021causal], so no
+single rule has been shown. [Marr:A/I] Section 12.9 scores it against explicit criteria.
 
-*Two readings and the open problem.* The gap note states the two readings that remain
-open: these mechanisms are a bounded approximation to a symbolic grammar, as a performance
+*Two readings and the open problem.* Two readings remain open (note 20 states both):
+these mechanisms are a bounded approximation to a symbolic grammar, as a performance
 system would be, or a different, non-recursive solution that coincides with grammar on
 common constructions. [Marr:A] The expressivity results of Section 12.4 leave open that a
 transformer's serial budget, rather than its training, limits recursion in a single pass
-[@merrill2024expressive]. But LSTMs, which process serially without a fixed depth, fail in
-the same below-chance way [@lakretz2021mechanisms], so the serial budget cannot be the
-whole explanation; on the reading of chance-level performance given above, the
-below-chance profile favours the second reading for the trained models. Deciding requires interventions that look for separate, or recursively reused,
-components for each of two nested dependencies (Open questions).
+[@merrill2024expressive]; but LSTMs, which take one serial step per word, fail in the same
+below-chance way [@lakretz2021mechanisms], so the serial budget cannot be the whole
+explanation. [Marr:C/A] On the reading of below-chance performance given above, the
+profile tilts toward the second reading without settling the question. Deciding requires
+interventions that look for separate, or recursively reused, components for each of two
+nested dependencies (Open questions).
 
 ## 12.8 The limits of mechanistic evidence
 
-**Thesis.** Every positive mechanistic claim inherits weaknesses that make it informative
-only relative to a stated hypothesis class. The alignment map can do the explanatory work
-(triviality). Interventions can recruit pathways the network does not use on natural inputs
-(illusions and parasite features). Several algorithms and circuits can fit equally well
-(non-identifiability). The real mechanism may be a mixture or a shortcut that passes the
-standard tests. None of these limits refutes causal abstraction. Together they show what an
-implementation claim must include to be informative. [Marr:A/I]
+**Thesis.** Every positive mechanistic claim is informative only relative to a stated
+hypothesis class: the alignment map can do the explanatory work, interventions can recruit
+pathways unused on natural inputs, several algorithms can fit equally well, and the real
+mechanism may be a mixture or a shortcut that passes the standard tests. None of these
+limits refutes causal abstraction; together they fix what an implementation claim must
+include. [Marr:A/I]
 
 **Triviality: the non-linear representation dilemma.** Sutter et al. proved that if
 alignment maps are unconstrained, any network can be mapped to any algorithm with perfect
@@ -579,7 +600,7 @@ partial orders and a network that solves the task. Empirically, non-linear maps 
 over 80% IIA on *randomly initialised* multilayer perceptrons for hierarchical equality and
 near-perfect IIA on randomly initialised Pythia models for IOI; patterns seen with linear
 DAS disappeared with more powerful maps, and linear maps tracked task competence more
-closely. The theorem is an existence proof and does not guarantee learnability. When
+closely. The theorem is an existence proof, not a guarantee of learnability: when
 training and test used disjoint sets of names, no alignment could be found for the
 randomly initialised Pythia model, whereas the trained model still aligned, perfectly with
 non-linear maps and reasonably well with linear ones [@sutter2025nonlinear]. [Marr:A/I] The
@@ -596,13 +617,15 @@ represent position by magnitude rather than direction ("onion" representations),
 larger ones have linear representations [@csordas2024recurrent], and some language-model
 features are irreducibly multi-dimensional, such as circular codes for days and months
 [@engels2025language]. [Marr:A/I] Format assumptions therefore cut both ways: failure to
-find a linear alignment is weak evidence that a symbolic variable is absent, just as success
-with an unconstrained map is weak evidence that it is present.
+find a linear alignment is weak evidence that a variable is absent, as success with an
+unconstrained map is weak evidence that it is present.
 
 **Illusions and parasites.** A subspace intervention can make a model behave as if a
 feature had been changed by activating a dormant parallel pathway, through a direction
 causally disconnected from outputs on natural inputs, as shown in a worked example, IOI and
-factual recall [@makelov2024subspace]. The DAS authors reply that the criterion
+factual recall [@makelov2024subspace]. The same authors add that this does not make
+subspace patching intrinsically unfit for interpretability, and show a success case on IOI,
+where prior manual circuit analysis guides the intervention. The DAS authors reply that the criterion
 would also class intuitive, desirable explanations as illusions, and that the reported cases
 are artefacts of training and evaluation choices (preprint) [@wu2024reply]. No agreed test
 has resolved the dispute. Even with linear maps, DAS can find *parasite features*: one
@@ -616,20 +639,22 @@ that one algorithm aligns with different subspaces. This held whether the search
 from circuits ("where-then-what") or from algorithms ("what-then-where")
 [@meloux2025everything]. This differs from the multiplicity of Section 12.5, where
 different *networks* learned different algorithms [@zhong2023clock] and independent
-analyses of one group-composition problem disagreed [@stander2024grokking]. [Marr:A/I] Both
-confirm the multiple-realisability thesis the symbolic camp itself holds, that one
-computational-level function has many algorithmic realisations [@liu2023transformers]; both
-also mean that a single successful alignment does not show that *the* algorithm has been
-found. The identifiability authors suggest that predictive and manipulability standards
+analyses of one group-composition problem disagreed [@stander2024grokking]. [Marr:A/I]
+Multiplicity across networks is the familiar point, which the classical view accepts, that
+one computational-level function has many algorithmic realisations [@liu2023transformers].
+Non-identifiability within one network is a different problem: the implementation
+underdetermines which algorithm is ascribed to it. Both mean that a single successful
+alignment does not show that *the* algorithm has been found. The identifiability authors suggest that predictive and manipulability standards
 may suffice for some purposes, with multi-criterion frameworks for stronger claims
 [@meloux2025everything; @vilas2024position].
 
 **Shortcuts that pass the tests.** For the ABA/ABB task, training data in which tokens keep
 fixed roles cannot distinguish reading the role from the pattern from memorising each
-token's role. A small transformer trained from scratch switched to the memorised-role
-solution while standard interventions on the variable still succeeded, although pretrained
-Gemma 2 and Llama 3.1 kept reading the pattern after fine-tuning with fixed roles
-(preprint) [@zhang2026emergent]. [Marr:A/I] Interventional success on an abstract variable
+token's role. A 6-layer transformer trained from scratch switched to the memorised-role
+solution while standard interventions on the variable still succeeded; with the same
+amount of training, 12-layer transformers mostly kept reading the pattern, and pretrained
+Gemma 2 and Llama 3.1 kept reading it after fine-tuning with fixed roles (preprint)
+[@zhang2026emergent]. [Marr:A/I] Interventional success on an abstract variable
 is thus compatible with a non-abstract mechanism unless the design separates the two.
 
 **Simplification, metric fragility and intractability.** Simplified proxies of
@@ -642,10 +667,10 @@ predict where editing works best [@hase2023localization]; and many circuit-disco
 queries are NP-hard and inapproximable, though more modest ones are tractable
 [@adolfi2025computational]. [Marr:A/I]
 
-**Mixtures and incoherence.** Arithmetic receives "one algorithm", "heuristic bag" and
-"mixed pathways" descriptions for the same models and task (Section 12.6), binding is a
-mixture of three schemes [@gurarieh2026mixing], world-model coherence depends on training
-data [@vafa2024evaluating], and grokked composition fails out of distribution
+**Mixtures and incoherence.** Addition in pretrained models receives "one algorithm",
+"heuristic bag" and "mixed pathways" descriptions (Section 12.6), binding mixes three
+schemes [@gurarieh2026mixing], world-model coherence depends on training data
+[@vafa2024evaluating], and grokked composition fails out of distribution
 [@wang2024grokking]. These results support the claim of Chapter 09 that local symbol-like
 mechanisms do not amount to truth-preserving inference over a structured world model.
 [Marr:A/I]
@@ -701,10 +726,12 @@ source states them jointly. [Marr:A/I]
 *Criteria that exclude the trivialising alternatives.*
 
 - **K4. Generalisation of the alignment.** An alignment fitted on one set of fillers
-  transfers to disjoint fillers, lengths and distributions: the mechanistic counterpart of
-  Marcus's test outside the training space (Chapter 09), and what separated trained from
-  random networks in the dilemma [@marcus2001algebraic; @sutter2025nonlinear;
-  @yang2025emergent; @friedman2024interpretability].
+  transfers to disjoint fillers, lengths and distributions, on splits that are *fair* in
+  that the training data suffice to support the required generalisation
+  [@geiger2019posing]: the mechanistic counterpart of Marcus's test outside the training
+  space (Chapter 09), and what separated trained from random networks in the dilemma
+  [@marcus2001algebraic; @sutter2025nonlinear; @yang2025emergent;
+  @friedman2024interpretability].
 - **K5. On-manifold use.** The aligned component carries the variable on natural inputs,
   and intervention effects do not route through dormant or parasite pathways
   [@makelov2024subspace; @sutter2026parasite].
@@ -725,12 +752,13 @@ source states them jointly. [Marr:A/I]
   distances within it.
 - **K8. Recursion where recursion is claimed.** The alignment holds at depth two or more,
   with separate components for each embedded instance or one component reused under
-  recursive interchange interventions. Failure with depth is *capacity-shaped* (graceful,
-  above chance, improved by resources such as serial steps, as in human performance on
-  nested agreement), not *item-shaped* or below chance [@geiger2025causala;
-  @lakretz2021mechanisms; @lakretz2022transformers; @merrill2024expressive]. The gap note
-  on mentalising uses the same capacity-versus-item distinction to separate structured
-  inference from retrieval (note 19).
+  recursive interchange interventions. Failure with depth is *capacity-shaped* (graceful
+  and above chance, as human performance on nested agreement was, if narrowly; and
+  improved by added resources such as serial steps), not *item-shaped* or below chance
+  [@geiger2025causala;
+  @lakretz2021mechanisms; @lakretz2022transformers; @merrill2024expressive]. Note 19 uses
+  the same capacity-versus-item distinction to separate structured inference from
+  retrieval in mentalising.
 
 *Criteria that make the evidence demonstrative.*
 
@@ -756,72 +784,90 @@ the symbolic camp applies to behaviour.
 construction within their compiled domain and are the reference for K10. The
 modular-addition circuit was reverse-engineered rather than specified in advance, so it
 meets K1 only after the fact; Fourier-space ablations give a form of K3, and weights,
-activations and ablations converge within a run, but K9 fails across runs. Symbol
-abstraction heads meet K1 and partly K4 (disjoint-token decoding in one model); K2 with
-random controls, K3 as IIA under DAS and K5 are untested, and K6 is under challenge
-[@zhang2026emergent]. Binding IDs meet K1 and, through swap interventions, a form of K3, but
-fall short of K6 and K7. The agreement mechanism meets K1 and a form of K3 (necessity shown
-by unit ablation), plausibly K5, and fails K8. [Marr:A/I] The verdict: continuous hardware
+activations and ablations converge within a run, but K9 fails across runs, where the
+variation is documented rather than explained [@zhong2023clock]. Symbol abstraction heads
+come with an explicit discrete model and partly meet K4 (disjoint-token decoding in one
+model); K2 with random controls, K3 as IIA under DAS and K5 were not found reported; and
+K6, with the rivals clause of K1, is open: standard interventions cannot by themselves
+exclude memorised roles, although in a later preprint pretrained Gemma 2 and Llama 3.1 kept
+reading the pattern under fixed-role fine-tuning [@zhang2026emergent]. Binding IDs meet K1
+and, through swap interventions, a form of K3, but fall short of K6 and K7. The LSTM
+agreement mechanism meets K1, a form of K3 (necessity shown by unit ablation) and plausibly
+K5, and fails K8; in transformer language models agreement is split across
+construction-specific mechanisms [@finlayson2021causal], against the single-program clause
+of K6. [Marr:A/I] The verdict: continuous hardware
 *can* compile a discrete symbolic circuit, as compiled models show; trained networks have
 been shown to satisfy subsets of the criteria; no mechanism in a pretrained language model
 has been shown to satisfy all ten.
 
 ## 12.10 What positive findings mean for the symbolic camp
 
-**Thesis.** Positive mechanistic findings bear on two different theses and so support two
-readings that are compatible with each other. The *vindication* reading concerns the
-algorithmic level: networks reach abstract reasoning only by building variables, binding
-and indirection, so symbol processing of some form is necessary. The *challenge* reading
-concerns origins: such mechanisms emerge from training without being built in, which
-weakens strong nativist claims about symbolic machinery. A third, *deflationary* reading
-holds that what emerges is approximate, mixed and brittle, so it is neither a full symbolic
-system nor evidence against the need for one. [Marr:A/I]
+**Thesis.** Positive mechanistic findings support three readings. The *vindication*
+reading concerns the algorithmic level: networks reach abstract reasoning only by building
+variables, binding and indirection, so symbol processing of some form is necessary. The
+*challenge* reading concerns origins: such mechanisms emerge from training without being
+built in, which weakens strong nativist claims. The *deflationary* reading holds that what
+emerges is approximate, mixed and brittle: neither a full symbolic system nor evidence
+against the need for one. The first two answer different questions and are compatible.
+[Marr:A/I]
 
-Yang et al. state both of the first two readings: their emergent architecture is at odds
-with claims that networks need innately configured symbol-processing mechanisms, yet can be
-read as vindicating the claim that symbol processing of some form is necessary for
-human-like reasoning, since the network developed its own symbolic machinery
-[@yang2025emergent]. [Marr:A/I]
+Yang et al. state the first two readings themselves: their emergent architecture is at
+odds with claims that networks need innately configured symbol-processing mechanisms, yet
+can be read as vindicating the claim that symbol processing of some form is necessary for
+human-like reasoning [@yang2025emergent]. [Marr:A/I]
 
 **The vindication reading.** On the classical view, a network that learns to implement
 variables, binding and rules has become a symbolic system at the algorithmic level, the
-case anticipated by Fodor and Pylyshyn's allowance of connectionism as a theory of
-implementation [@fodor1988connectionism] and by Marcus's insistence that implementation is
-an empirical question [@marcus2001algebraic]. The trained networks that solve abstract-rule
-and binding tasks do so with mechanisms that have the functional signature of variables:
+case Fodor and Pylyshyn and Marcus anticipated (Section 12.1). The trained networks that
+solve abstract-rule and binding tasks do so with mechanisms that have the functional signature of variables:
 filler-invariant representations [@yang2025emergent], content-independent indices
-[@feng2024language] and pointer-like retrieval [@prakash2026language]. Variable
-dereferencing is learned only when a heuristic phase gives way to an addressable-memory
-mechanism [@wu2025transformers]. Where such mechanisms are missing or partial, networks
-fail where the symbolic camp predicts: below chance on nested agreement
-[@lakretz2021mechanisms; @lakretz2022transformers], without coherent world models
-[@vafa2024evaluating], and with heuristic arithmetic [@nikankin2025arithmetic]. [Marr:A]
-The "not built in" premise of the challenge reading is also weaker than it looks. The
-built-in features Yang et al. themselves list (discrete token slots, key–query similarity,
-and indirection through keys separate from retrieved values) [@yang2025emergent] resemble
-the addressable read/write memory classical theorists require [@gallistel2009memory]
-(Chapter 08). [Marr:A/I]
+[@feng2024language] and pointer-like retrieval [@prakash2026language]. In variable
+dereferencing, systematic performance arrives when a shallow heuristic phase gives way to
+an addressable-memory mechanism [@wu2025transformers]. Where such mechanisms are missing or
+partial, networks fail where the symbolic camp predicts: below chance on nested agreement
+[@lakretz2021mechanisms; @lakretz2022transformers], without coherent world models in
+navigation, logic puzzles and championship-trained Othello (though the synthetic-data
+Othello model recovered the true one) [@vafa2024evaluating], and with heuristic arithmetic
+[@nikankin2025arithmetic]. [Marr:C/A] Linking inference: where the mechanism (A) is absent
+or partial, the behavioural failure (C) it predicts is observed.
 
 **The challenge reading.** Networks without built-in symbols learned equality, ABA-type
 sequential equality from positive examples only, and hierarchical equality zero-shot, which
 the authors take to show that essential aspects of symbolic reasoning can emerge from
-non-symbolic learning [@geiger2023relational]. Pruning results are read as obviating the
+non-symbolic learning [@geiger2023relational]. [Marr:C/A] Linking inference: success
+outside the training distribution (C) is read as evidence that the networks' procedure (A)
+computes the relation without built-in symbols. Pruning results are read as obviating the
 need for specialised symbolic mechanisms [@lepori2023break]. Pavlick argues that such
 internal evidence undermines the objection that language models lack symbolic structure,
 and that whether they can model adult human language understanding is first an empirical
-question [@pavlick2023symbols]. The strongest counter to the built-in-bias reply is the
-from-scratch result, in which symbolic signatures appear even in multilayer perceptrons
-and grow with data diversity; it is still a preprint [@li2026drives]. [Marr:A/I] No
-peer-reviewed reply from the nativist side addressing symbol abstraction heads or binding
-IDs was found; the classical positions above are inferred from earlier texts.
+question [@pavlick2023symbols]. [Marr:A/I] The premise that nothing symbolic was built in
+is weaker than it looks (this inference is the chapter's own). The built-in features Yang
+et al. themselves list (discrete token slots, key–query similarity, and indirection through
+keys separate from retrieved values) [@yang2025emergent] resemble the addressable
+read/write memory classical theorists require [@gallistel2009memory] (Chapter 08).
+[Marr:A] The strongest counter to this reply is the from-scratch result, in which symbolic
+signatures appear even in multilayer perceptrons and grow with data diversity; it is still
+a preprint [@li2026drives]. [Marr:A/I] No peer-reviewed reply from the nativist side
+addressing symbol abstraction heads or binding IDs was found; the classical positions
+above are inferred from earlier texts.
+
+**The deflationary reading.** What emerges is approximate, mixed and brittle. Abstract
+variables carry token-specific information and weaken on error trials [@yang2025emergent];
+binding mixes three schemes [@gurarieh2026mixing]; memorised-role shortcuts pass standard
+interventions (preprint) [@zhang2026emergent]; and arithmetic and world models receive the
+mixed verdicts of Sections 12.6 and 12.8. A philosophical synthesis of mechanistic findings
+argues that they make the picture of language models as mere imitators untenable, yet finds that
+the internal organisations they reveal diverge from human cognition in their "parallel
+exploitation of heterogeneous mechanisms" [@beckmann2025mechanistic]. [Marr:A/I] On this
+reading the mechanisms are neither a full symbolic system nor evidence against the need for
+one.
 
 **Why the readings do not conflict.** The vindication reading asks whether a symbolic
 algorithm is needed and present; the challenge reading asks whether it must be built in.
-Evidence can vindicate the representational thesis and challenge strong nativism about the
-algorithm's origin at once. [Marr:A] Chapter 13 keeps the two theses apart in the
-debate over nativism and bootstrapping. The nativist side cannot lean on the original
+Evidence can support the first and the second at once. [Marr:A] Chapter 13 keeps the two
+theses apart in the debate over nativism and bootstrapping. The nativist side cannot lean on the original
 infant paradigm alone, since its behavioural effect is contested
-[@geambasu2023robustness; @visser2026manybabies] (Chapter 05).
+[@geambasu2023robustness; @visser2026manybabies] (Chapter 05). [Marr:C]
 
 **The systematicity objection, now testable.** Smolensky held that symbolic descriptions
 are approximate higher-level descriptions of subsymbolic processing [@smolensky1988proper],
@@ -865,11 +911,15 @@ reported mechanistic evidence against them.
 **Which level do activations belong to?** If activations are implementation
 [@geiger2025causala], "binding IDs form a continuous subspace" [@feng2024language] is a fact
 about how a discrete variable is realised. If activation geometry is representational format
-[@davies2024cognitive; @engels2025language], the same finding is evidence for a graded format
-at the algorithmic level, bearing on the analog-versus-discrete debate of Chapter 13.
+[@davies2024cognitive; @engels2025language] (the first a preprint), the same finding is
+evidence for a graded format at the algorithmic level, bearing on the analog-versus-discrete debate of Chapter 13.
 [Marr:A/I] Criterion K7 decides between them: if behaviour depends only on value class, the
 continuous subspace is implementation; if it depends on graded distance, the format is
-graded.
+graded. The reported evidence on binding leans toward the second, since discernibility
+tracks distance in the binding subspace [@feng2024language] and positional indices become
+noisy in middle positions [@gurarieh2026mixing]. Measuring the departure from an exact
+discrete abstraction [@beckers2019approximate] would show whether this is a graded format
+or noise around discrete values. [Marr:A/I]
 
 *Open problem.* None of the three readings has been tested on a mechanism that meets the
 criteria of Section 12.9. Until one is, the vindication reading rests on partial
@@ -882,24 +932,30 @@ documented failures that a better-trained network might not show.
   algorithm H" (agreement on the effects of specified interventions under maps between
   states and interventions), and so formalises Marr's algorithmic–implementational relation
   as a family of relations indexed by the class of admissible alignment maps.
-- [Marr:A/I] Compiled programs (RASP, Tracr, Transformer Programs, PSL) and
-  interchange-intervention training prove that transformer hardware can implement discrete
-  variables, production rules and variable binding exactly; this is a computability result,
-  not evidence that training finds such solutions.
+- [Marr:A/I] Compiled programs (RASP, Tracr, PSL) prove that transformer hardware can
+  implement discrete variables, production rules and variable binding exactly; Transformer
+  Programs and interchange-intervention training show that constrained or supervised
+  training can yield such structure. Compilation is a computability result, not evidence
+  that standard training finds such solutions.
 - [Marr:A/I] Trained networks contain mechanisms with the functional signature of symbols
   (exact algorithms in small networks, addressable-memory dereferencing, binding IDs,
   pointer-like lookbacks, filler-invariant abstract variables), but these are approximate,
   mixed with other pathways and dependent on seed, model and training data.
-- [Marr:A] Causal interventions show that language models use hierarchical information for
-  agreement through sparse, gated, construction-specific mechanisms that fail below chance
-  on nested long-range dependencies; no recursive mechanism has been shown in any trained
-  language model.
+- [Marr:A/I] Causal interventions show that language models use hierarchical information
+  for agreement through sparse, gated, construction-specific mechanisms. [Marr:C] LSTM and
+  transformer language models fall below chance on nested long-range dependencies (for the
+  LSTM, as its mechanism predicts), where humans stayed narrowly above chance; no recursive
+  mechanism has been shown in any trained language model.
 - [Marr:A/I] The non-linear representation dilemma, interpretability illusions, parasite
   features, non-identifiability and role-memorising shortcuts make implementation claims
   informative only relative to a stated map class, with controls and generalisation tests.
 - [Marr:A/I] Ten criteria (K1–K10) jointly license the claim that continuous hardware
   demonstrably compiles a discrete symbolic circuit; compiled models meet them by
   construction, and no mechanism in a pretrained language model has been shown to meet all.
+- [Marr:A/I] Whether a continuous activation subspace implements a discrete variable or is
+  a graded algorithmic-level format is settled by criterion K7 (dependence on value class
+  versus graded distance), not by convention; the reported evidence on binding leans
+  toward a graded format.
 - [Marr:A] Positive findings support a vindication reading (symbolic machinery is needed and
   present) and a challenge reading (it can be acquired rather than innate), which answer
   different questions and are compatible; a deflationary reading follows from the
@@ -920,13 +976,18 @@ documented failures that a better-trained network might not show.
   IIA with random-network controls and on-manifold checks against parasite pathways?
 - **Roles versus relations.** When training data hold token roles fixed, which conditions
   make models read roles from relations rather than memorise them, and can an
-  interventional test separate the two without a behavioural out-of-distribution test? The
-  shortcut preprint's design supplies the setup.
+  interventional test separate the two without a behavioural out-of-distribution test
+  (the shortcut preprint's design supplies the setup)?
 - **Nested agreement and serial budget.** Can causal intervention find, in any trained
   language model, a mechanism that keeps two nested long-range agreement dependencies
   separate, with both predicted above chance and ablation of separate components (or
   recursive interchange on a reused one) breaking each selectively? Does allowing
   intermediate generated steps turn below-chance failure into capacity-shaped degradation?
+- **Value class or graded distance.** For binding IDs and abstract-variable subspaces, does
+  moving the aligned representation along the subspace switch the retrieved filler
+  categorically, or produce confusion graded by distance? Measuring the departure from an
+  exact discrete abstraction under such interventions would decide whether these are
+  discrete variables in continuous hardware or a graded format (criterion K7).
 - **Logical operators and promiscuity.** Do interchange interventions on natural-logic
   tasks (negation, quantification) in modern pretrained models find aligned variables that
   meet K4–K6, and does the same aligned operator serve inferences across unrelated tasks?
@@ -934,6 +995,51 @@ documented failures that a better-trained network might not show.
   third-order beliefs, so that interventions on a first-order belief ID change higher-order
   answers as a recursive pointer model predicts?
 - **A common standard for minds and machines.** Can causal abstraction be applied with the
-  same criteria to neural recordings in animals performing an abstract-rule task matched to
-  a network task? A paired study would test whether the A-to-I standard transfers across
-  substrates.
+  same criteria to neural recordings from animals and networks performing a matched
+  abstract-rule task? A paired study would test whether the A-to-I standard transfers
+  across substrates.
+
+## Review log
+
+### Evidence and honesty review
+
+- Spot-checked 26 landmark claims against abstracts (arXiv, OpenAlex, PubMed, ACL Anthology), among them Lakretz 2019/2021/2022, Sutter 2025, Yang 2025, Feng, Gur-Arieh, Prakash 2026, Merullo, Conmy, Wang IOI, Gross, Bruns, Wu 2025, Zhang 2026, Makelov, Meloux, Li and Webb, Lepori, Csordás, Stander, Liu, Nikankin, Vafa, Geiger 2020/2023 and Finlayson; all keys verified or corrected.
+- 12.1: thesis now says no pretrained-model mechanism "has yet been shown to meet" the criteria; Davies and Khakzar marked as a preprint (also in 12.10).
+- 12.2: Geiger et al. "generalised" (not "replaced") hard and soft interventions to interventionals, per note 12 finding 4.
+- 12.3: RAVEL winner corrected to multi-task DAS on Llama2-7B (verification record); "untested" for natural-logic tests in modern models restated as not found in the sources reviewed.
+- 12.4: compiled models described as supplying known ground truth, not "the only" ground truth.
+- 12.5: Gross et al.'s proof-length claim hedged ("seemed to require"), per the abstract; Brinkmann et al. restated as what the analysis "suggests", per the abstract.
+- 12.6: thesis softened from "meet" two criteria to interventional evidence "bearing on" them; added the IOI authors' own statement that their criteria leave gaps; restored Bortoletto et al.'s finding that activation edits correct errors.
+- 12.6: restored the subsymbolic success from note 19 (de Haan et al.: reasoning models more robust to Ullman-style modifications), with its limits and the authors' robustness-not-ability reading.
+- 12.6: added the symbolic camp's available response to the failed infant rule-learning replications (newborn neural evidence, which does not decide variable versus identity detector; no author reply found), per note 05.
+- 12.6: Table 12.2 IOI row now records Makelov et al.'s IOI success case alongside the illusion; "no group has replicated" restated as "no replication was found".
+- 12.7: restored that human and LSTM error patterns were otherwise remarkably similar (Lakretz 2021 abstract) and that transformers beat earlier recurrent-network and human results on short embedded dependencies (Lakretz 2022 abstract); the below-chance contrast and the "favours the second reading" conclusion are now stated as suggestive, not decisive, given the narrow human margin.
+- 12.7: Finlayson et al.'s construction-specific mechanisms attributed to transformer language models.
+- 12.8: added Makelov et al.'s own caveat that subspace patching is not intrinsically unfit; Zhang and Sheng restated with the 6-layer model and the 12-layer models that mostly kept reading the pattern (abstract).
+- 12.9: K8 no longer attributes resource-driven improvement to human nested-agreement data; symbol-abstraction-head K6 status restated as open, with the pretrained-model result that cuts against the shortcut worry.
+- 12.10: Wu et al.'s three phases no longer read as "learned only when"; Vafa et al.'s incoherence claim qualified by the synthetic-data Othello model that recovered the true world model.
+- Summary: compilation proofs separated from Transformer Programs and IIT (trained, not compiled); nested-agreement bullet notes the narrow human margin.
+- Framing check against charter §4.1: no excluded framing found in the evidential text; no change needed.
+
+### Argument, levels and coverage review
+
+- Front matter: status set to reviewed.
+- 12.1: Fodor–Pylyshyn and Marcus claims tagged [Marr:A/I]; Gallistel and King retagged from [Marr:C/I] to [Marr:C/A] with the C-to-A linking inference, since only the architectural claim is testable in networks.
+- 12.1: "converse point" (Zhou et al.) corrected to "complementary point"; preprint marker for Davies and Khakzar made grammatical (also in 12.10).
+- 12.2: thesis restated as a definition of "N implements H"; Rubenstein et al. sentence tightened.
+- 12.4: process language about note 20 recast as the substantive inference; open-problem sentence that repeated the thesis removed.
+- 12.5: "the classical claim that a mind runs a determinate algorithm has no analogue" corrected: each network runs a determinate algorithm; what fails is any architecture-level claim.
+- 12.6: added the missing linking inference for the [Marr:C/A] perturbation evidence (Ullman; de Haan et al.); infant replication evidence tagged [Marr:C] and newborn neural evidence [Marr:I], with the I-to-A gap stated.
+- 12.6: Othello interventions kept [Marr:A/I]; Vafa et al.'s output-based Myhill–Nerode metrics retagged [Marr:C/A] with linking inference.
+- 12.7: probing claims retagged [Marr:A] to [Marr:A/I] for consistency with the chapter's level mapping; nested-agreement results retagged [Marr:C/A] with linking inference (LSTM failure predicted by the unit mechanism; transformer result behavioural only).
+- 12.7: "scored" paragraph no longer applies criteria K5 and others before Section 12.9 defines them; restated as reasons the LSTM mechanism is a candidate and its limits; duplicated narrow-human-margin caveat removed from the two-readings paragraph; LSTM serial processing stated accurately.
+- 12.8: corrected the conflation of non-identifiability with multiple realisability: multiplicity across networks is one function with many algorithms; non-identifiability is underdetermination within one network.
+- 12.8: "same models and task" for the three arithmetic descriptions corrected to the same task across pretrained models; thesis condensed.
+- 12.9: K4 now requires fair generalisation splits (added Geiger et al. 2019, verified, from note 12); modular-addition K9 failure qualified (variation documented, not explained); symbol-abstraction-head K1 restated (rival shortcut models tested only in a later preprint); agreement scoring separates the LSTM mechanism from construction-specific transformer mechanisms (K6).
+- 12.10: vindication paragraph no longer repeats 12.1; the built-in-features reply moved after the challenge reading it answers and marked as the chapter's inference; challenge-reading behavioural evidence tagged [Marr:C/A] with linking inference; vindication failures tagged [Marr:C/A].
+- 12.10: added the deflationary-reading paragraph the thesis promised but the section lacked, with Beckmann and Queloz (corrected; note 12), reported with both halves of their verdict.
+- 12.10: drew the conclusion criterion K7 licenses for binding IDs (discernibility tracks distance, so the evidence leans to a graded format), consistent with 12.9's "fall short of K7".
+- Summary: nested-agreement bullet split into [Marr:A/I] mechanism and [Marr:C] behaviour, LSTM and transformer results distinguished; added a bullet on K7 and the level of activations.
+- Open questions: added a K7 question (categorical switch versus graded confusion); two questions tightened.
+- Coverage: brief checked clause by clause (causal abstraction, intervention methods, RASP, Tracr, Transformer Programs, the six named circuit families, the six named limits, criteria, both readings, agreement and number units with the nesting limit, notes 19 and 20); no gap found beyond the additions above.
+- Length: tightened several passages; prose remains near the upper end of the 6,000–9,000-word target.

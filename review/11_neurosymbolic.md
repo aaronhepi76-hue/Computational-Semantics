@@ -94,10 +94,11 @@ survive when contamination is excluded by construction.
 
 ## 2. Autonomous planning: name-dependence as an algorithmic diagnostic
 
-**Thesis.** Run autonomously, GPT-4-generation LLMs produce valid plans only a minority of
-the time, and their success collapses when names are obfuscated with the logical
-structure fixed. Because the manipulation preserves the domain model, the collapse is
-evidence about the procedure, not merely about difficulty. [Marr:A]
+**Thesis.** Run autonomously with standard prompts, GPT-4-generation LLMs produce valid
+plans only a minority of the time, and their success collapses when names are obfuscated
+with the logical structure fixed. Because the manipulation preserves the domain model, the
+collapse is evidence about the procedure, not merely about difficulty. [Marr:C/A] (link:
+the invariance argument below)
 
 GPT-4 averaged about 12% valid plans across the domains of the "critical investigation";
 on 600 Blocksworld instances it solved 210 zero-shot, 206 one-shot and 214 with
@@ -106,7 +107,6 @@ and predicates ("pickup" becomes "attack", "ontable" becomes "planet"), leaving 
 identical for a classical planner. GPT-4 then solved 1 of 600 zero-shot and 26 of 600
 one-shot, and none zero-shot with random alphanumeric names; with PDDL-style prompts it
 solved 106 Blocksworld and 3 Mystery instances [@valmeekam2023planning]. [Marr:C]
-
 
 The linking inference is the core of the argument. A procedure over the domain model
 applies its operations to variables bound to whatever names the domain uses; renaming is a
@@ -123,7 +123,9 @@ automation-bias risk without measured benefit. [Marr:C] CogEval,
 which adapted planning tasks from human and animal cognitive-map experiments for eight
 LLMs, converges: apparent competence only on simple graph structures, invalid trajectories
 and loops elsewhere, and no support for emergent planning ability
-[@momennejad2023evaluating]. [Marr:A]
+[@momennejad2023evaluating]. [Marr:C/A] (link: trajectories through edges the graph does
+not contain cannot be produced by search over the given graph, the same invariance logic
+as renaming)
 
 **Challenges and responses.** (i) *Obfuscation is unfair to LLMs.* Only a human baseline
 on Mystery Blocksworld could test this, and none exists. (ii) *Better prompting plans
@@ -135,8 +137,9 @@ from the Kambhampati group, was found. (iii) *Fine-tuning on optimal plans works
 improves planning, but a model fine-tuned on 3–7-block Blocksworld solved 96.3% in
 distribution and 34.2% of 8–20-block instances, and one trained on 1–2-package Logistics
 99.8% against 10.8% on 3–5 packages (preprint) [@bohnet2024exploring]: the drop expected of
-a procedure tied to its training sizes rather than one iterating over a variable. (iv) *Transformers can learn
-to search.* Searchformer, trained on A* search dynamics, solved 93.7% of unseen Sokoban
+a procedure tied to its training sizes rather than one iterating over a variable. [Marr:C/A]
+(link: a loop over a variable extends to any bound, so a size-specific drop rules it out)
+(iv) *Transformers can learn to search.* Searchformer, trained on A* search dynamics, solved 93.7% of unseen Sokoban
 puzzles optimally with up to 26.8% fewer search steps than the A* it was trained on
 [@lehnert2024beyond], a real challenge to any claim that networks cannot learn search
 behaviour. The response is that the point concerns guarantees: Searchformer's outputs carry
@@ -146,7 +149,8 @@ Most of the PlanBench evidence comes from the benchmark's authors. Of the indepe
 studies above, CogEval and Bohnet and colleagues agree that performance drops on harder or
 out-of-distribution structures, whereas AoT+ reports that prompting alone reaches the human
 baseline on standard Blocksworld; the dispute over autonomous planning is therefore open
-for unobfuscated, in-distribution instances. [Marr:A]
+for unobfuscated, in-distribution instances, and the evidence against autonomous planning
+is strongest where names or sizes depart from the familiar. [Marr:C]
 
 **Open problem.** Would humans given Mystery Blocksworld with its PDDL description show
 the same name-dependence, or would their success track the domain model?

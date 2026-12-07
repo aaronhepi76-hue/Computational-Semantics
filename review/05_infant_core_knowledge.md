@@ -45,9 +45,9 @@ influence on gaze strengthens gradually [@liu2023evidence], and that multiple pa
 support continuity [@aslin2023multiple]; Blumberg and Adolph answer that neither reply
 rebuts the protracted development of cortical motor outflow [@blumberg2023infant]. The
 challenge targets an [Marr:I] premise, that looking and reaching are cortically
-controlled, on which inferences to the [Marr:C] content attributed to infants rest. It
-does not show that the content is absent, but until it is answered it raises the bar for
-content claims about newborns and young infants.
+controlled, on which inferences to the [Marr:C] content attributed to infants rest; it
+does not show the content absent, but until answered it raises the bar for content claims
+about young infants.
 
 **Framing.** Several infant results below have also been modelled in inference frameworks
 that charter section 4.1 excludes; only their representational and behavioural results are
@@ -748,8 +748,8 @@ year. [Marr:C]
 | Covering both exits only from 4 years | Requires a performance account | Predicted (needs modal marking) |
 | Success in scenes where the two accounts make different looking predictions | Predicted | Not predicted |
 
-The table shows why the debate is live. The first-year looking and pupil observations in
-the table are predicted by both accounts; Feiman and colleagues make this argument for the
+The debate is live because the first-year looking and pupil observations are predicted
+by both accounts; Feiman and colleagues make this argument for the
 12-month-old results of Cesana-Arlotti et al. [@feiman2022development], and no analysis
 was found of the 10-month voice–face result under the minimal account, although its
 authors ran three control experiments for alternative explanations
@@ -920,9 +920,9 @@ between them (Chapter 13).
 ## Summary
 
 - Core knowledge comprises domain-specific systems for objects, places, number, forms,
-  agents and social partners; where format diagnostics have been applied (objects,
-  number) their limits mark the format, and whether the systems are perceptual or
-  conceptual is unresolved. [Marr:C]
+  agents and social partners; their limits mark format where diagnostics have been
+  applied (objects, number), and whether they are perceptual or conceptual is unresolved.
+  [Marr:C]
 - Object files are discrete in both senses: about three pointers that fail catastrophically
   and ratio-independently above that limit (D2) and persist when their features are lost
   (D1), the clearest infant case of a variable with separately bound values; the
@@ -935,9 +935,8 @@ between them (Chapter 13).
   dissociations match the two signatures, if the components index the representations.
   [Marr:A/I]
 - Reorientation uses a specialised code for surface distance and sense, analog by
-  inference rather than diagnosis; strict encapsulation is contested, and language as the
-  online combiner has failed in adults with aphasia and under matched secondary tasks.
-  [Marr:A]
+  inference rather than diagnosis; strict encapsulation is contested, and language as
+  online combiner fails in adults with aphasia and under matched secondary tasks. [Marr:A]
 - Infants encode goals and expect efficient action, but goal encoding is contested,
   helper preference failed a 37-laboratory test, and abstract agent and patient roles rest
   on one study. [Marr:C/A]
@@ -951,17 +950,15 @@ between them (Chapter 13).
 - Words act on categories from 3 to 4 months, pictures are referential by 15 to 24 months
   and scale models are symbols at about 3 years, an order that fits dual representation.
   [Marr:A]
-- The best-replicated infant effects are the signature limits of core systems; several
-  social and rule-learning claims failed multi-laboratory tests, and most claims bearing
-  directly on symbols are single-laboratory. [Marr:C]
+- The signature limits of core systems are the best-replicated infant effects; several
+  social and rule-learning claims failed multi-laboratory tests. [Marr:C]
 
 ## Open questions
 
 - Does a preregistered multi-laboratory replication show 6-month-olds surprised at an
   object's vanishing but not at its change of shape, and do features from different
   dimensions fail independently in infants?
-- Does a content-independent multivariate EEG load signal appear in infants and saturate at
-  three?
+- Does a content-independent EEG load signal appear in infants and saturate at three?
 - Do infants or monkeys keep an individual's identity across a change of kind, under the
   controls used in infant individuation work?
 - Can a core representation enter an inference outside its input domain while keeping its
@@ -971,13 +968,12 @@ between them (Chapter 13).
 - Does children's reorientation by surface distance show a ratio signature, as an analog
   code predicts, and does a task for pre-walking infants show selective use of distance
   and sense?
-- Does a multi-laboratory replication of the rational-action and goal-encoding paradigms,
-  with path and goal manipulated orthogonally, reproduce goal encoding, and does the
-  7-month agent/patient structure extend to non-social events?
-- Does a preregistered multi-laboratory EEG study of new-token ABA/ABB items find
-  generalisation where ManyBabies 3's looking-time measures did not, and do infants learn
-  a non-identity rule (AB followed by BA, new tokens) that an identity detector cannot
-  represent?
+- Does goal encoding survive a multi-laboratory replication with path and goal
+  manipulated orthogonally, and does the 7-month agent/patient structure extend to
+  non-social events?
+- Does a multi-laboratory EEG study of new-token ABA/ABB items find generalisation where
+  ManyBabies 3's looking times did not, and do infants learn a non-identity rule (AB then
+  BA, new tokens) that an identity detector cannot represent?
 - In scenes where the 1-to-1 mapping and disjunctive-syllogism accounts predict different
   looking outcomes, which outcome surprises 12-month-olds, and does first success with
   *different* coincide with exclusion by negation at 17 to 20 months?

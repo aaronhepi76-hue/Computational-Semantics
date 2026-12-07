@@ -4,6 +4,20 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-07
 
+### Marked relation sections and full citation grammar (ADR-0006)
+- `docs/decisions/ADR-0006-marked-relation-sections.md` amends point 2 of ADR-0005 (free cross-referencing):
+  - Evidential stages are blind to `semantics/` and `src/fable_harness/`.
+  - CFS and harness material in `review/`, `reports/` and `agenda/` goes only in one section headed `## Relation to the semantics and harness (non-evidential)`. A separate stage writes it last and an independent checker reviews it.
+  - The evidence matrix, digests and glossary never refer to CFS or the harness.
+  - The project lead approved the design. `CLAUDE.md`, `README.md` and ADR-0005 now point to it.
+- `scripts/validate_repo.py` changes:
+  - New containment check (ADR-0006).
+  - The citation gate now covers every citation pandoc renders: bare `@key`, `@{key}` and YAML `nocite`. It refuses `nocite: @*` and ignores code, comments, autolinks and link targets. This fixes Audit 05, finding L2-04.
+  - The tests are in `tests/fable_harness/test_validate_cfs_containment.py` (26 tests).
+- Workflow changes:
+  - `workflows/evidence.js`, `chapters.js` and `report.js` now run blind.
+  - New `workflows/relation.js` writes and checks the relation sections after the report.
+
 ### Audit 05 of the owner commits e47735c to 610d6a1 (`semantics/audit/`)
 - Added `semantics/audit/05_owner_additions_audit.md`. The audit had nine read-only lanes: governance and CI; the validator rewrite; semantics research; audits and specs; CFS-IR; the Z3 compiler and role engine; the M2 kernel; tests and SLAs; and the interaction with the review pipeline. An independent adversarial verifier re-checked each lane. The audit reports 112 findings: 77 confirmed and 35 partly confirmed, none refuted. One is critical (L7-01: the finite NC++ path certifies a joint factor that the Z3 path refutes) and 28 are major. The verifiers found 22 further issues. Each finding has a proposed fix.
 - Added the auditors' reproduction scripts in `semantics/audit/05_repro/` with a README.

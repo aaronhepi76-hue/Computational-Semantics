@@ -1,6 +1,6 @@
 export const meta = {
   name: 'symbolic-cognition-report',
-  description: 'Write the integrated synthesis, research agenda and glossary; review the synthesis through three independent lenses and revise',
+  description: 'Write the integrated synthesis, research agenda and glossary (blind to the semantics and harness, ADR-0006); review the synthesis through three independent lenses and revise',
   whenToUse: 'Layer-4 synthesis for the symbolic-cognition review; args = {root, title, skill}',
   phases: [
     { title: 'Write', detail: 'integrated report, research agenda, glossary' },
@@ -51,7 +51,9 @@ const REVISE_SCHEMA = {
   required: ['applied', 'not_applied', 'word_count'],
 }
 
-const READ_FIRST = `Read first, and follow: ${ROOT}/CLAUDE.md; ${ROOT}/docs/00_research_charter.md; ${ROOT}/docs/01_protocol.md; ${ROOT}/docs/03_search_plan.md; and the project lead's original request, verbatim, in ${ROOT}/docs/04_original_brief.md.`
+const READ_FIRST = `Read first, and follow: ${ROOT}/CLAUDE.md; ${ROOT}/docs/00_research_charter.md; ${ROOT}/docs/01_protocol.md; ${ROOT}/docs/03_search_plan.md; and the project lead's original request, verbatim, in ${ROOT}/docs/04_original_brief.md.
+
+BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This stage writes or reviews evidential content, so it is blind to the repository's semantics and harness projects: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and do not let those projects influence what evidence you include, how you weigh it or how you phrase it. Never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths; python3 ${ROOT}/scripts/validate_repo.py reports any such reference outside a marked relation section as an ERROR. If a file you read has a section headed "## Relation to the semantics and harness (non-evidential)", skip that section and do not edit it; a later stage writes it.`
 
 const CITE_RULES = `Cite with pandoc keys ([@key]) and ONLY keys present in ${ROOT}/bibliography/references.bib with verification {verified} or {corrected}. Tag substantive claims [Marr:C], [Marr:A] or [Marr:I] (combined with the linking inference stated). Framing rules (charter 4.1) and the honesty clause (charter 4.2) are binding.`
 
@@ -62,7 +64,7 @@ ${READ_FIRST}
 
 Sources: the "## Open questions" and "## Summary" sections of every chapter in ${ROOT}/review/, chapter 13 (internal debates) in full, the "Open questions" sections of the notes in "${NOTES}/" (quote the path), and ${ROOT}/bibliography/evidence_matrix.md.
 
-Write ${ROOT}/agenda/research_agenda.md with front matter (title, status: draft, date: 2026-12-05, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Content:
+Write ${ROOT}/agenda/research_agenda.md with front matter (title, status: draft, date: 2026-12-07, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Content:
 1. How to use and extend the agenda (statuses: open, in progress, partly answered, answered; how to add a question; link every question to evidence).
 2. Open questions grouped by research question RQ1 to RQ6 of the charter. Each question gets an id (Q-01, Q-02, ...), a one-sentence statement phrased so that an experiment, proof or formal analysis could settle it, the Marr level, why it matters (which claim or debate it would decide), the most promising paradigm or method, the key citations, and the chapter that discusses it. Deduplicate across chapters; aim for 30 to 50 questions.
 3. A short priority list: the ten questions whose answers would most change the overall picture, with one sentence each on why.
@@ -75,7 +77,7 @@ ${READ_FIRST}
 
 Sources: the chapters in ${ROOT}/review/ and the notes in "${NOTES}/" (quote the path).
 
-Write ${ROOT}/docs/02_glossary.md with front matter (title, status: draft, date: 2026-12-05, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Define, alphabetically, every technical term the review relies on (aim for 60 to 100), for example: algebraic rule, approximate number system, assembly calculus, bootstrapping (Quinian), causal abstraction, central complex, core knowledge, discrete infinity, distributed alignment search, ephemeris function, externalisation, FLN/FLB, formal vs functional competence, I-language, impossible language, inferential promiscuity, interchange intervention, language of thought, LLM-Modulo, Marr's levels, Merge (external, internal), object file, path integration, poverty of the stimulus, productivity, read/write memory, role-filler independence, structure dependence, systematicity, tensor-product representation, variable binding. Each entry: a precise one- to three-sentence definition as used in this review, the Marr level(s) it concerns where relevant, a key citation, and the chapter(s) where it matters. ${CITE_RULES}
+Write ${ROOT}/docs/02_glossary.md with front matter (title, status: draft, date: 2026-12-07, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Define, alphabetically, every technical term the review relies on (aim for 60 to 100), for example: algebraic rule, approximate number system, assembly calculus, bootstrapping (Quinian), causal abstraction, central complex, core knowledge, discrete infinity, distributed alignment search, ephemeris function, externalisation, FLN/FLB, formal vs functional competence, I-language, impossible language, inferential promiscuity, interchange intervention, language of thought, LLM-Modulo, Marr's levels, Merge (external, internal), object file, path integration, poverty of the stimulus, productivity, read/write memory, role-filler independence, structure dependence, systematicity, tensor-product representation, variable binding. Each entry: a precise one- to three-sentence definition as used in this review, the Marr level(s) it concerns where relevant, a key citation, and the chapter(s) where it matters. ${CITE_RULES}
 Return the structured object.`, { label: 'glossary', phase: 'Write', schema: DOC_SCHEMA })
 
 const report = await agent(`You are writing the integrated theoretical synthesis of an exhaustive academic literature review in the git repository at ${ROOT}.
@@ -90,7 +92,7 @@ Sources: (1) the fourteen chapter digests in ${ROOT}/review/digests/ (read all i
 Save the report to exactly: ${REPORT}
 
 The report synthesises across chapters; it does not repeat them. Whatever structure report-writer.md asks for, the report must contain:
-- YAML front matter: title, status: draft, date: 2026-12-05, sources: [chapter ids and note ids], method: LLM-assisted synthesis, see workflows/report.js.
+- YAML front matter: title, status: draft, date: 2026-12-07, sources: [chapter ids and note ids], method: LLM-assisted synthesis, see workflows/report.js.
 - An executive summary that answers the question directly.
 - The criteria for symbolhood (brief; refer to Chapter 00) and how they map onto Marr's levels.
 - The strongest empirical proofs for discrete symbolic representation, graded by strength and organised by Marr level, with exact papers, authors and paradigms (draw on the evidence matrix).
@@ -108,7 +110,7 @@ Return the structured object.`, { label: 'report', phase: 'Write', schema: DOC_S
 
 phase('Review')
 const LENSES = [
-  { key: 'framing-honesty', text: `FRAMING AND HONESTY. Find (a) any sentence that frames human, animal or machine intelligence as Bayesian inference, predictive processing, free-energy minimisation, connectionist pattern matching or next-token prediction other than as a refuted target, any scaling narrative, any autocomplete deflationism; (b) any place where the report hides or understates a notable challenge, failed replication or contested status that the chapters report, or states a contested claim as settled; (c) any overclaiming beyond what the cited evidence shows; (d) any sign that the downstream semantics project biased emphasis.` },
+  { key: 'framing-honesty', text: `FRAMING AND HONESTY. Find (a) any sentence that frames human, animal or machine intelligence as Bayesian inference, predictive processing, free-energy minimisation, connectionist pattern matching or next-token prediction other than as a refuted target, any scaling narrative, any autocomplete deflationism; (b) any place where the report hides or understates a notable challenge, failed replication or contested status that the chapters report, or states a contested claim as settled; (c) any overclaiming beyond what the cited evidence shows; (d) any sign that a downstream application biased emphasis, and any reference to CFS, the Claude Fable Semantics, the harness or semantics/ paths (ADR-0006: none may appear in the report at this stage).` },
   { key: 'citation-fidelity', text: `CITATION AND CLAIM FIDELITY. For every citation: the key exists in references.bib with verification {verified} or {corrected}; the claim matches what the chapters, the evidence matrix and the verification records say the source shows (authors, year, species, paradigm, effect, level). Spot-check at least 15 landmark claims against the sources online (Crossref or OpenAlex with curl; WebSearch via ToolSearch). Report every mismatch with the exact fix.` },
   { key: 'argument-completeness', text: `ARGUMENT, LEVELS AND COMPLETENESS. Check the report against every element of the original request in docs/04_original_brief.md and every research question RQ1-RQ6 in the charter: list anything missing or thin (for example: Marr levels distinguished throughout; strongest empirical proofs identified; the named theorists' frameworks each represented; path integration in insects AND birds; geometric sensitivity; core number and object systems; conceptual bootstrapping; counterfactual inference; recursive mentalising; exact architectural boundary; Mahowald/Fedorenko formal-functional dissociation; Moro's impossible languages; Kambhampati's LLM-Modulo; causal abstraction with its limits; massive modularity vs domain-general workspace; molecular memory vs circuit abstraction; exact landmark papers, authors and paradigms). Also check Marr tags (correct level; linking inferences stated), the logic of the argument, internal consistency with the chapters, and the comparison table.` },
 ]

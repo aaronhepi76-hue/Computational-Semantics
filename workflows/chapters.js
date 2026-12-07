@@ -1,6 +1,6 @@
 export const meta = {
   name: 'symbolic-cognition-chapters',
-  description: 'Draft literature-review chapters from verified notes, then review and fix each one through two independent adversarial lenses',
+  description: 'Draft literature-review chapters from verified notes (blind to the semantics and harness, ADR-0006), then review and fix each one through two independent adversarial lenses',
   whenToUse: 'Layer-3 synthesis for the symbolic-cognition review; args = {root, title, chapters: [chapter ids from workflows/chapters.json]}',
   phases: [
     { title: 'Draft', detail: 'one writer per chapter, citing only verified bibliography keys' },
@@ -53,7 +53,9 @@ const REVIEW_SCHEMA = {
 
 function common() {
   return `Read first, and follow: ${ROOT}/CLAUDE.md; ${ROOT}/docs/00_research_charter.md; ${ROOT}/docs/01_protocol.md (sections 1, 3.1, 3.2 and 5); ${ROOT}/docs/03_search_plan.md.
-Notes live in "${NOTES}/" (the path has spaces; quote it). A note's file name starts with its two-digit id. Verification records are in ${ROOT}/bibliography/verification/ and the merged bibliography is ${ROOT}/bibliography/references.bib.`
+Notes live in "${NOTES}/" (the path has spaces; quote it). A note's file name starts with its two-digit id. Verification records are in ${ROOT}/bibliography/verification/ and the merged bibliography is ${ROOT}/bibliography/references.bib.
+
+BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This stage writes or reviews evidential content, so it is blind to the repository's semantics and harness projects: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and do not let those projects influence what evidence you include, how you weigh it or how you phrase it. Never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths; python3 ${ROOT}/scripts/validate_repo.py reports any such reference outside a marked relation section as an ERROR. If a file you read has a section headed "## Relation to the semantics and harness (non-evidential)", skip that section and do not edit it; a later stage writes it.`
 }
 
 function draftPrompt(id) {
@@ -66,7 +68,7 @@ YOUR CHAPTER is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json:
 CITATIONS. Use pandoc citations ([@key], several as [@key1; @key2]). Cite ONLY keys that exist in references.bib with verification = {verified} or {corrected}; check each key there (grep) before using it. If a finding in the notes rests only on a key that is missing, unverifiable or not_found, leave the finding out (and list it in dropped_findings) unless another verified key supports it. Respect every correction recorded in the verification records and every [corrected by verifier] note.
 
 WRITING.
-- Front matter: title; chapter: "${id}"; status: draft; date: 2026-12-05; sources: [list of note ids used]; method: LLM-assisted synthesis, see workflows/chapters.js.
+- Front matter: title; chapter: "${id}"; status: draft; date: 2026-12-07; sources: [list of note ids used]; method: LLM-assisted synthesis, see workflows/chapters.js.
 - Argue, do not list. Each section states a thesis, gives the strongest evidence (paradigm, species or population, manipulation, result), names the Marr level, presents challenges and the symbolic camp's responses, and ends with the open problem.
 - Tag substantive claims inline with [Marr:C], [Marr:A] or [Marr:I] (combined as [Marr:A/I] with the linking inference stated). Never infer a computational-level conclusion from implementational facts, or the reverse, without stating the linking argument.
 - Framing (charter section 4.1): never frame any intelligence as Bayesian inference, predictive processing, free-energy minimisation, connectionist pattern matching or next-token prediction; no scaling narratives; no autocomplete deflationism. Associationist or statistical models appear only as targets of symbolic-camp refutations, briefly. Honesty clause (4.2): report notable challenges and failed replications with the response.
@@ -111,7 +113,9 @@ function digestPrompt(id) {
 
 The chapter is the entry with "id": "${id}" in ${ROOT}/workflows/chapters.json; read the chapter file in full (ignore its Review log).
 
-Write ${ROOT}/review/digests/${id}_digest.md (create the directory if needed) with YAML front matter (title: "Digest of Chapter ${id}", status: reviewed, date: 2026-12-05, sources: ["${id}"], method: LLM-assisted digest of a reviewed chapter, see workflows/chapters.js). Content, 1,200 to 2,000 words, using only claims and citation keys that appear in the chapter, with their Marr tags as in the chapter:
+BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This stage writes or reviews evidential content, so it is blind to the repository's semantics and harness projects: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and do not let those projects influence what evidence you include, how you weigh it or how you phrase it. Never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths; python3 ${ROOT}/scripts/validate_repo.py reports any such reference outside a marked relation section as an ERROR. If a file you read has a section headed "## Relation to the semantics and harness (non-evidential)", skip that section and do not edit it; a later stage writes it.
+
+Write ${ROOT}/review/digests/${id}_digest.md (create the directory if needed) with YAML front matter (title: "Digest of Chapter ${id}", status: reviewed, date: 2026-12-07, sources: ["${id}"], method: LLM-assisted digest of a reviewed chapter, see workflows/chapters.js). Content, 1,200 to 2,000 words, using only claims and citation keys that appear in the chapter, with their Marr tags as in the chapter:
 1. "## Thesis": the chapter's main conclusions in 3 to 6 sentences.
 2. "## Key claims": numbered, one or two sentences each, with [@keys] and [Marr:X] tags, marking each claim's strength (established, replicated with caveats, single study, contested).
 3. "## Strongest evidence": the 3 to 6 strongest paradigms (paradigm, population or system, manipulation, result, keys, Marr level).

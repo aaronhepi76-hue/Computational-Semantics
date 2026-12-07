@@ -6,9 +6,12 @@ Checks
      semantics/ baseline + verification artifacts exist and are non-empty.
   2. Front matter: every notes file, synthesis file, and non-README semantics Markdown
      file starts with YAML front matter containing the fields the protocol requires.
-  3. Citation keys: every [@key] in review/, reports/, agenda/, the evidence matrix and
-     the glossary exists in bibliography/references.bib and has verification = verified
-     or corrected. Synthesis files cannot exist without bibliography/references.bib.
+  3. Citation keys: every citation that pandoc would render in review/, reports/,
+     agenda/, the evidence matrix and the glossary ([@key], [-@key], bare @key, @{key},
+     and keys in YAML metadata such as nocite) exists in bibliography/references.bib and
+     has verification = verified or corrected; nocite @* is refused. Code spans, fenced
+     code, HTML comments, autolinks and link targets are skipped. Synthesis files cannot
+     exist without bibliography/references.bib.
   4. Marr tags: every notes file (warning) and every review chapter under review/
      (error) uses at least one [Marr:C|A|I] tag.
   5. Framing report (warnings only): occurrences of excluded framing terms in
@@ -16,6 +19,12 @@ Checks
   6. Verification records: every JSON file in bibliography/verification/ and
      semantics/research/verification/ parses as a JSON array of dicts and each record
      has the protocol's required fields.
+  7. Semantics containment (ADR-0006): in review/, reports/ and agenda/, references to
+     the Claude Fable Semantics and the harness (CFS, Claude Fable, fable_harness, the
+     harness mode names, semantics/ paths) appear only inside the one section headed
+     "## Relation to the semantics and harness (non-evidential)" or in "## Review log".
+     The evidence matrix, chapter digests (review/digests/) and the glossary are blind:
+     no such references and no such section.
 
 Exit status is 1 if any error-level check fails, 0 otherwise. Warnings never fail.
 Usage: python3 scripts/validate_repo.py [--strict-notes] [--require-bib] [--require-synthesis]
@@ -152,13 +161,42 @@ CHAPTER_FIELDS = {"title", "status", "sources"}
 VERIF_FIELDS = {"key", "authors", "year", "title", "status"}
 OK_STATUSES = {"verified", "corrected"}
 
-CITE_RE = re.compile(r"(?<![\w.])@([A-Za-z][\w:-]*[A-Za-z0-9])")
-BRACKET_RE = re.compile(r"\[[^\]]*@[^\]]*\]")
+# Pandoc citation syntax: a key starts with a letter, digit or underscore and may contain
+# internal punctuation from :.#$%&-+?<>~/ (trailing punctuation is not part of the key);
+# @{...} allows any characters but braces. @ preceded by a word character (an e-mail
+# address), a backslash (an escaped @) or another @ is not a citation.
+_PANDOC_KEY = r"\w(?:\w|[:.#$%&\-+?<>~/](?=\w))*"
+CITE_RE = re.compile(r"(?<![\w\\@])@(?:\{([^{}]*)\}|(" + _PANDOC_KEY + r"))")
+NOCITE_ALL_RE = re.compile(r"(?<![\w\\@])@\*")
+_FENCE_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+_MASK_RES = [
+    re.compile(r"<!--.*?-->", re.DOTALL),          # HTML comments
+    re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)"),       # inline code spans
+    re.compile(r"<[A-Za-z][A-Za-z0-9+.-]*:[^>\s]*>"),  # autolinks
+    re.compile(r"<[^>\s@]+@[^>\s]+>"),              # e-mail autolinks
+    re.compile(r"\]\([^)\s]*(?:\s+\"[^\"]*\")?\)"),    # link and image targets
+]
 MARR_RE = re.compile(r"\[Marr:(?:C|A|I)(?:/(?:C|A|I))*\]")
 FRAMING_TERMS = [
     "bayesian", "predictive processing", "predictive coding", "free energy",
     "free-energy", "next-token", "next token", "autocomplete",
 ]
+
+# ADR-0006: material about the Claude Fable Semantics and the harness is confined to one
+# marked, non-evidential section in review/, reports/ and agenda/.
+RELATION_HEADING = "## Relation to the semantics and harness (non-evidential)"
+RELATION_HEADING_RE = re.compile(
+    r"^##[ \t]+Relation to the semantics and harness \(non-evidential\)[ \t]*#*[ \t]*$"
+)
+REVIEW_LOG_HEADING_RE = re.compile(r"^##[ \t]+Review log\b")
+SECTION_BREAK_RE = re.compile(r"^#{1,2}[ \t]+\S")
+SEMANTICS_TOKEN_RE = re.compile(
+    r"\bCFS\b"
+    r"|(?i:\bClaude[ \t]+Fable\b)"
+    r"|(?i:\bfable[_ \t]harness\b)"
+    r"|\bstrengthened_v1\b|\bstrict_baseline\b"
+    r"|(?<![\w.-])(?:\.\./)*semantics/(?:claude_fable|research\b|audit\b|spec\b|README|(?=[\s`)\]'\"]|$))"
+)
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -381,11 +419,81 @@ def parse_bib(path: Path, errors_out: list[str] | None = None) -> dict[str, dict
     return entries
 
 
+def _mask_non_citation_text(text: str) -> str:
+    """Blank out text in which pandoc does not parse citations."""
+    out: list[str] = []
+    fence: str | None = None
+    for line in text.split("\n"):
+        m = _FENCE_RE.match(line)
+        if fence is None and m:
+            fence = m.group(1)[0] * len(m.group(1))
+            out.append("")
+            continue
+        if fence is not None:
+            if m and m.group(1).startswith(fence):
+                fence = None
+            out.append("")
+            continue
+        out.append(line)
+    masked = "\n".join(out)
+    for rx in _MASK_RES:
+        masked = rx.sub(lambda mm: re.sub(r"[^\n]", " ", mm.group(0)), masked)
+    return masked
+
+
 def cited_keys(text: str) -> set[str]:
+    """Citation keys pandoc would render, including bare @key, @{key} and YAML nocite.
+
+    Returns "*" as a key when the text contains nocite-style @* (all entries).
+    """
+    masked = _mask_non_citation_text(text)
     keys: set[str] = set()
-    for block in BRACKET_RE.findall(text):
-        keys.update(CITE_RE.findall(block))
+    for braced, plain in CITE_RE.findall(masked):
+        key = (braced if braced else plain).strip()
+        if key:
+            keys.add(key)
+    if NOCITE_ALL_RE.search(masked):
+        keys.add("*")
     return keys
+
+
+def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[list[str], int]:
+    """Semantics/harness references outside the permitted sections (ADR-0006).
+
+    Returns (problems, n_relation_sections). Each problem is "line N: 'token'".
+    Front matter counts as outside every section. Headings inside fenced code are ignored.
+    """
+    lines = text.split("\n")
+    start = 0
+    if lines and lines[0].strip() == "---":
+        for j in range(1, len(lines)):
+            if lines[j].strip() in ("---", "..."):
+                start = j + 1
+                break
+    problems: list[str] = []
+    n_relation = 0
+    region = "body"
+    fence: str | None = None
+    for i, line in enumerate(lines):
+        if i >= start:
+            m = _FENCE_RE.match(line)
+            if fence is None and m:
+                fence = m.group(1)[0] * len(m.group(1))
+            elif fence is not None and m and m.group(1).startswith(fence):
+                fence = None
+            elif fence is None and SECTION_BREAK_RE.match(line):
+                if RELATION_HEADING_RE.match(line):
+                    region = "relation"
+                    n_relation += 1
+                elif REVIEW_LOG_HEADING_RE.match(line):
+                    region = "log"
+                else:
+                    region = "body"
+        permitted = region == "log" or (region == "relation" and allow_relation_section)
+        if not permitted:
+            for tok in SEMANTICS_TOKEN_RE.finditer(line):
+                problems.append(f"line {i + 1}: {tok.group(0)!r}")
+    return problems, n_relation
 
 
 def check_notes(
@@ -509,7 +617,11 @@ def check_synthesis(
             if missing:
                 errors.append(f"{rel}: front matter missing {sorted(missing)}")
         text = p.read_text(encoding="utf-8")
-        for key in sorted(cited_keys(text)):
+        keys = cited_keys(text)
+        if "*" in keys:
+            errors.append(f"{rel}: nocite @* would cite every bibliography entry, including unverified ones")
+            keys.discard("*")
+        for key in sorted(keys):
             if key not in bib:
                 errors.append(f"{rel}: cites @{key}, not in references.bib")
             else:
@@ -518,6 +630,20 @@ def check_synthesis(
                     errors.append(f"{rel}: cites @{key} with verification={status or 'missing'}")
         if p.is_relative_to(p_info.review_dir) and not MARR_RE.search(text):
             errors.append(f"{rel}: no [Marr:...] tags")
+        blind = p in evidence_files or p in glossary_files or p.is_relative_to(p_info.review_dir / "digests")
+        problems, n_relation = semantics_references(text, allow_relation_section=not blind)
+        if blind and n_relation:
+            errors.append(
+                f"{rel}: has a '{RELATION_HEADING}' section, but the evidence matrix, digests and "
+                "glossary must not refer to the semantics or the harness (ADR-0006)"
+            )
+        elif n_relation > 1:
+            errors.append(f"{rel}: {n_relation} '{RELATION_HEADING}' sections; at most one is allowed (ADR-0006)")
+        for prob in problems:
+            where = "in a layer that must not refer to the semantics or the harness" if blind else (
+                f"outside the '{RELATION_HEADING}' section"
+            )
+            errors.append(f"{rel}: {prob} refers to the semantics or the harness {where} (ADR-0006)")
         lower = text.lower()
         for term in FRAMING_TERMS:
             n = lower.count(term)

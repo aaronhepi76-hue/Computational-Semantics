@@ -52,6 +52,13 @@ LLM agents under human direction. These rules apply to every agent session.
   `semantics/audit/`, or `semantics/spec/` for author approval rather than editing the
   baseline in place. Audit formal specs in `semantics/spec/` before writing production
   harness code.
+- **Marked relation sections (`ADR-0006`).** In `review/`, `reports/`, and `agenda/`,
+  material about CFS or the harness goes only in one section headed
+  `## Relation to the semantics and harness (non-evidential)`, written after the
+  evidential content is final and covering counter-evidence as fully as support. The
+  evidence matrix, digests, and glossary never refer to CFS or the harness. Agents writing
+  or reviewing evidential content do not read `semantics/` or `src/fable_harness/`.
+  `make validate` enforces the placement.
 - **Methodological objectivity (no cherry-picking).** Literature searches and notes
   (`research_notes/`) must preserve scientific objectivity and the honesty clause
   (charter §4.2): do not cherry-pick or omit counter-evidence to flatter CFS or the

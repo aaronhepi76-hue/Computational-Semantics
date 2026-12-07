@@ -1,10 +1,14 @@
 ---
 title: "ADR-0005: Semantics strengthening and symbolic harness mission"
-status: accepted
+status: "accepted; point 2 amended by ADR-0006"
 date: 2026-12-05
 ---
 
 # ADR-0005: Semantics strengthening and symbolic harness mission
+
+> Point 2 (free cross-referencing) is amended by
+> [ADR-0006](ADR-0006-marked-relation-sections.md): CFS and harness material in
+> `review/`, `reports/` and `agenda/` is confined to one marked, non-evidential section.
 
 ## Context
 

@@ -34,6 +34,8 @@ const RUBRIC = `RUBRIC. Criterion codes (which property of symbolic representati
 
 const CITE = `Cite with pandoc keys ([@key]) and ONLY keys present in ${ROOT}/bibliography/references.bib with verification = {verified} or {corrected} (grep each one). Respect every correction in the notes marked [corrected by verifier] and every partial-fidelity correction recorded in ${ROOT}/bibliography/verification/. Framing (charter 4.1): associationist, statistical or network alternatives appear only as the alternative a manipulation rules out, or as targets of refutation; but the Strength and Status columns must honestly record contested, failed-replication and counter-evidence rows (charter 4.2), including rows where a subsymbolic system succeeds on a test the symbolic camp proposed.`
 
+const BLIND = `BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). The evidence matrix is a blind layer: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and do not let the repository's semantics or harness projects influence which evidence you include, how you rate it or how you phrase it. Never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths in these files; python3 ${ROOT}/scripts/validate_repo.py reports any such reference as an ERROR.`
+
 const SECTION_SCHEMA = {
   type: 'object',
   properties: {
@@ -67,7 +69,9 @@ Primary notes (read the "Key findings", "Landmark papers and paradigms" and "Cha
 
 ${RUBRIC}
 
-Write ${SECT}/${d.id}_${d.slug}.md (create the directory if needed) with YAML front matter (title: "Evidence matrix, ${d.id}: ${d.title}", status: draft, date: 2026-12-05, sources: [note ids], method: LLM-assisted, see workflows/evidence.js). Content:
+${BLIND}
+
+Write ${SECT}/${d.id}_${d.slug}.md (create the directory if needed) with YAML front matter (title: "Evidence matrix, ${d.id}: ${d.title}", status: draft, date: 2026-12-07, sources: [note ids], method: LLM-assisted, see workflows/evidence.js). Content:
 1. A heading "## ${d.id}. ${d.title}" and two or three sentences on what this domain contributes to the question of discrete symbolic representation.
 2. One Markdown table, one row per landmark paradigm or decisive study (aim for 15 to 35 rows; group closely related replications into one row with several keys). Columns: Paradigm | Citation(s) | Population or system | Manipulation | Result | What it shows about symbols | Criteria | Marr | Strength | Status. Be exact: species, ages, sample sizes or model families where the notes give them; the manipulation that excludes the non-symbolic alternative; effect direction.
 3. "### Contested and counter-evidence rows": a short list explaining each C-rated row and each row recording counter-evidence, with the camp's response.
@@ -82,6 +86,8 @@ function auditPrompt(d, draft) {
 Read first: ${ROOT}/docs/00_research_charter.md (sections 4 and 5). File: ${SECT}/${d.id}_${d.slug}.md. Its sources are notes ${[...d.notes, ...d.also].join(', ')} in "${NOTES}/" (quote the path) and the verification records in ${ROOT}/bibliography/verification/. The drafter reported: ${JSON.stringify(draft)}
 
 ${RUBRIC}
+
+${BLIND}
 
 For EVERY row:
 1. Rating. Argue against the rating. An A needs independent replication (different labs or species) AND a manipulation that excludes the main non-symbolic alternative; downgrade any A that lacks either. A row whose replication failed, is mixed, or comes from a misconduct-affected lab or paradigm is C whatever its fame. Upgrade only with cited evidence of replication.
@@ -102,7 +108,9 @@ Read first: ${ROOT}/docs/00_research_charter.md, ${ROOT}/docs/01_protocol.md and
 
 Inputs: the reviewed domain sections ${SECT}/E01_*.md to E12_*.md (read all in full).
 
-Write ${ROOT}/bibliography/evidence_matrix.md with YAML front matter (title: Evidence matrix, status: reviewed, date: 2026-12-05, sources: [all note ids 01-21], method: LLM-assisted; domain sections drafted and adversarially audited, see workflows/evidence.js). Content:
+${BLIND}
+
+Write ${ROOT}/bibliography/evidence_matrix.md with YAML front matter (title: Evidence matrix, status: reviewed, date: 2026-12-07, sources: [all note ids 01-21], method: LLM-assisted; domain sections drafted and adversarially audited, see workflows/evidence.js). Content:
 1. "## How to read this matrix": the rubric below, verbatim in substance, and a note that each domain section has its own audit log in bibliography/evidence_matrix/.
 2. "## Summary counts": a table of rows by domain and strength (A, B, C).
 3. The twelve domain tables, in order, each under its heading, copied from the sections (drop the sections' front matter and audit logs; keep the contested lists in shortened form).

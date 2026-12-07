@@ -52,7 +52,7 @@ specification agenda so that every claim stays traceable, checkable and open to 
 │   ├── 01_protocol.md            pipeline, notes format, tags, citation verification
 │   ├── 02_glossary.md            key terms (pending)
 │   ├── 03_search_plan.md         subtopic decomposition and chapter map
-│   └── decisions/                architecture decision records (ADR-0001..ADR-0005)
+│   └── decisions/                architecture decision records (ADR-0001..ADR-0006)
 ├── workflows/                    orchestration scripts and topic briefs (topics.json)
 ├── research_notes/<title>/       layer 1: one notes file per subtopic (21 files)
 ├── bibliography/
@@ -112,6 +112,11 @@ specification agenda so that every claim stays traceable, checkable and open to 
     `semantics/claude_fable_semantics.md` stays a versioned baseline refined through
     explicit proposals, and formal specifications in `semantics/spec/` are audited
     before production harness code is built.
+12. **Blind evidence, marked relations (ADR-0006).** Agents that write or review
+    evidential content do not read `semantics/` or the harness code. Afterwards, a
+    separate, independently checked stage adds one section to each chapter, the report
+    and the agenda, headed `## Relation to the semantics and harness (non-evidential)`.
+    `make validate` checks that references to CFS and the harness stay inside it.
 
 ## Working with the repository
 

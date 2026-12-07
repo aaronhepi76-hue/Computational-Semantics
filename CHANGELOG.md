@@ -12,8 +12,13 @@ All notable changes to the research corpus and its method. Newest first.
   - The project lead approved the design. `CLAUDE.md`, `README.md` and ADR-0005 now point to it.
 - `scripts/validate_repo.py` changes:
   - New containment check (ADR-0006).
-  - The citation gate now covers every citation pandoc renders: bare `@key`, `@{key}` and YAML `nocite`. It refuses `nocite: @*` and ignores code, comments, autolinks and link targets. This fixes Audit 05, finding L2-04.
-  - The tests are in `tests/fable_harness/test_validate_cfs_containment.py` (26 tests).
+  - The citation gate now covers every citation pandoc renders: bare `@key`, `@{key}` and YAML `nocite`. It refuses `nocite: @*` and empty keys. This fixes Audit 05, finding L2-04.
+  - Both checks use pandoc's parse (`pandoc -t json`) when pandoc is installed. Otherwise they fall back to an approximate scanner and print a warning; the new `--require-pandoc` flag turns that warning into an error. CI installs pandoc and uses the flag.
+  - Two independent adversarial probes of a first, regex-only version found 16 bypasses and 11 false positives.
+    - Bypasses included wrapped code spans, unclosed fences, YAML escapes, commented-out or setext headings, footnote definitions and tokens split across lines.
+    - False positives included example lists, indented code, math, link titles and `pass@k`.
+    - The pandoc-based version closes all of them except one false positive: "CFS" used for another term, such as continuous flash suppression. A writing convention in ADR-0006 and the prompts handles that one.
+  - The tests are in `tests/fable_harness/test_validate_cfs_containment.py` (113 tests, including regressions for every probe finding).
 - Workflow changes:
   - `workflows/evidence.js`, `chapters.js` and `report.js` now run blind.
   - New `workflows/relation.js` writes and checks the relation sections after the report.

@@ -6,12 +6,14 @@ Checks
      semantics/ baseline + verification artifacts exist and are non-empty.
   2. Front matter: every notes file, synthesis file, and non-README semantics Markdown
      file starts with YAML front matter containing the fields the protocol requires.
-  3. Citation keys: every citation that pandoc would render in review/, reports/,
-     agenda/, the evidence matrix and the glossary ([@key], [-@key], bare @key, @{key},
-     and keys in YAML metadata such as nocite) exists in bibliography/references.bib and
-     has verification = verified or corrected; nocite @* is refused. Code spans, fenced
-     code, HTML comments, autolinks and link targets are skipped. Synthesis files cannot
-     exist without bibliography/references.bib.
+  3. Citation keys: every citation that pandoc renders in review/, reports/, agenda/,
+     the evidence matrix and the glossary ([@key], [-@key], bare @key, @{key}, and keys in
+     YAML metadata such as nocite) exists in bibliography/references.bib and has
+     verification = verified or corrected; nocite @* and empty keys are refused. With
+     pandoc on PATH the keys come from pandoc's own parse (pandoc -t json), the reader
+     `make pdf` uses; without it an approximate scanner is used and a warning is printed
+     (--require-pandoc makes that an error). Synthesis files cannot exist without
+     bibliography/references.bib.
   4. Marr tags: every notes file (warning) and every review chapter under review/
      (error) uses at least one [Marr:C|A|I] tag.
   5. Framing report (warnings only): occurrences of excluded framing terms in
@@ -21,13 +23,16 @@ Checks
      has the protocol's required fields.
   7. Semantics containment (ADR-0006): in review/, reports/ and agenda/, references to
      the Claude Fable Semantics and the harness (CFS, Claude Fable, fable_harness, the
-     harness mode names, semantics/ paths) appear only inside the one section headed
-     "## Relation to the semantics and harness (non-evidential)" or in "## Review log".
-     The evidence matrix, chapter digests (review/digests/) and the glossary are blind:
-     no such references and no such section.
+     harness mode names, paths into semantics/) appear only inside the one section
+     headed "## Relation to the semantics and harness (non-evidential)" or in
+     "## Review log", and only the Review log, the report's "Method and review note" or
+     a references heading may follow that section. Sections are pandoc's level-1 and
+     level-2 headings; footnotes and reference links count where they are used; text
+     is NFKC-normalised. The evidence matrix, chapter digests (review/digests/) and the
+     glossary are blind: no such references and no such section.
 
 Exit status is 1 if any error-level check fails, 0 otherwise. Warnings never fail.
-Usage: python3 scripts/validate_repo.py [--strict-notes] [--require-bib] [--require-synthesis]
+Usage: python3 scripts/validate_repo.py [--strict-notes] [--require-bib] [--require-synthesis] [--require-pandoc]
 """
 from __future__ import annotations
 
@@ -36,8 +41,11 @@ from collections.abc import Sequence
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
 from typing import NamedTuple
+import unicodedata
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = "Symbolic cognition across minds and machines"
@@ -184,19 +192,33 @@ FRAMING_TERMS = [
 
 # ADR-0006: material about the Claude Fable Semantics and the harness is confined to one
 # marked, non-evidential section in review/, reports/ and agenda/.
-RELATION_HEADING = "## Relation to the semantics and harness (non-evidential)"
+RELATION_TITLE = "Relation to the semantics and harness (non-evidential)"
+RELATION_HEADING = f"## {RELATION_TITLE}"
+REVIEW_LOG_TITLE = "Review log"
+# Level-1/2 headings that may follow the relation section.
+AFTER_RELATION_TITLES = {"review log", "method and review note", "references", "bibliography"}
 RELATION_HEADING_RE = re.compile(
-    r"^##[ \t]+Relation to the semantics and harness \(non-evidential\)[ \t]*#*[ \t]*$"
+    r"^##[ \t]+Relation to the semantics and harness \(non-evidential\)[ \t]*#*[ \t]*(?:\{[^{}]*\})?[ \t]*$",
+    re.IGNORECASE,
 )
-REVIEW_LOG_HEADING_RE = re.compile(r"^##[ \t]+Review log\b")
+REVIEW_LOG_HEADING_RE = re.compile(r"^##[ \t]+Review log[ \t]*#*[ \t]*(?:\{[^{}]*\})?[ \t]*$", re.IGNORECASE)
 SECTION_BREAK_RE = re.compile(r"^#{1,2}[ \t]+\S")
 SEMANTICS_TOKEN_RE = re.compile(
-    r"\bCFS\b"
-    r"|(?i:\bClaude[ \t]+Fable\b)"
-    r"|(?i:\bfable[_ \t]harness\b)"
-    r"|\bstrengthened_v1\b|\bstrict_baseline\b"
-    r"|(?<![\w.-])(?:\.\./)*semantics/(?:claude_fable|research\b|audit\b|spec\b|README|(?=[\s`)\]'\"]|$))"
+    r"(?<![A-Za-z0-9])CFS(?![A-Za-z])"
+    r"|(?i:\bclaude[\s_-]+fable\b)"
+    r"|(?i:\bfable[\s_-]+harness\b)"
+    r"|(?i:\bstrengthened[_-]v1\b)|(?i:\bstrict[_-]baseline\b)"
+    r"|(?<![\w./:-])(?:\.{1,2}/)*semantics/"
+    r"(?:claude_fable|research\b|audit\b|spec\b|(?i:readme)\b|[\w*.-]*(?:/|\.(?:md|json|py|txt)\b)|(?=[\s`)\]'\",;]|$))"
+    r"|(?i:computational-semantics/(?:blob|tree|raw)/[^/\s]+/semantics/)"
 )
+
+# pandoc is used when present; tests may set PANDOC to None to force the fallback.
+PANDOC: str | None = shutil.which("pandoc")
+_BLOCK_TYPES = {
+    "Para", "Plain", "Header", "BlockQuote", "OrderedList", "BulletList", "DefinitionList",
+    "HorizontalRule", "Table", "Div", "LineBlock", "Figure",
+}
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -457,12 +479,29 @@ def cited_keys(text: str) -> set[str]:
     return keys
 
 
-def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[list[str], int]:
-    """Semantics/harness references outside the permitted sections (ADR-0006).
+def _normalize(text: str) -> str:
+    """NFKC-normalise and drop format characters (soft hyphen, zero-width joiners...)."""
+    text = unicodedata.normalize("NFKC", text)
+    return "".join(ch for ch in text if unicodedata.category(ch) != "Cf")
 
-    Returns (problems, n_relation_sections). Each problem is "line N: 'token'".
-    Front matter counts as outside every section. Headings inside fenced code are ignored.
+
+def _token_problems(where: str, text: str) -> list[str]:
+    out: list[str] = []
+    for m in SEMANTICS_TOKEN_RE.finditer(text):
+        ctx = " ".join(text[max(0, m.start() - 40): m.end() + 40].split())
+        out.append(f"{where}: {m.group(0)!r} (\u2026{ctx}\u2026)")
+    return out
+
+
+def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[list[str], int]:
+    """Approximate, line-based containment scan used only when pandoc is unavailable.
+
+    Returns (problems, n_relation_sections). Paragraphs are joined before matching so that
+    multi-word tokens split by a line break are found; problems name the line where the
+    paragraph starts. Front matter counts as outside every section.
     """
+    import html as _html
+
     lines = text.split("\n")
     start = 0
     if lines and lines[0].strip() == "---":
@@ -474,6 +513,19 @@ def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[li
     n_relation = 0
     region = "body"
     fence: str | None = None
+    para: list[str] = []
+    para_start = 0
+    para_region = "body"
+
+    def flush() -> None:
+        if not para:
+            return
+        permitted = para_region == "log" or (para_region == "relation" and allow_relation_section)
+        if not permitted:
+            joined = _normalize(_html.unescape(" ".join(para)))
+            problems.extend(_token_problems(f"line {para_start + 1}", joined))
+        para.clear()
+
     for i, line in enumerate(lines):
         if i >= start:
             m = _FENCE_RE.match(line)
@@ -482,6 +534,7 @@ def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[li
             elif fence is not None and m and m.group(1).startswith(fence):
                 fence = None
             elif fence is None and SECTION_BREAK_RE.match(line):
+                flush()
                 if RELATION_HEADING_RE.match(line):
                     region = "relation"
                     n_relation += 1
@@ -489,11 +542,130 @@ def semantics_references(text: str, *, allow_relation_section: bool) -> tuple[li
                     region = "log"
                 else:
                     region = "body"
+        if not line.strip() or i == start:
+            flush()
+        if not para:
+            para_start, para_region = i, region
+        para.append(line)
+    flush()
+    return problems, n_relation
+
+
+class PandocError(RuntimeError):
+    pass
+
+
+def _ast_text(node: object, out: list[str]) -> None:
+    """Visible and hidden text of a pandoc JSON node: strings, code, math, raw HTML/TeX,
+    link and image targets; footnotes and reference links appear where they are used."""
+    if isinstance(node, list):
+        for x in node:
+            _ast_text(x, out)
+        return
+    if not isinstance(node, dict):
+        return
+    t = node.get("t")
+    if t is None:  # a metadata map
+        for v in node.values():
+            _ast_text(v, out)
+            out.append("\n")
+        return
+    c = node.get("c")
+    if t in ("Str", "MetaString"):
+        out.append(c)
+    elif t in ("MetaInlines", "MetaBlocks", "MetaList", "MetaMap"):
+        _ast_text(c, out)
+        out.append("\n")
+    elif t in ("Space", "SoftBreak", "LineBreak"):
+        out.append(" ")
+    elif t in ("Code", "CodeBlock", "Math", "RawInline", "RawBlock"):
+        out.append(f" {c[1]} \n" if t in ("CodeBlock", "RawBlock") else f" {c[1]} ")
+    elif t in ("Link", "Image"):
+        _ast_text(c[1], out)
+        out.append(f" {c[2][0]} {c[2][1]} ")
+    elif t == "Cite":
+        _ast_text(c[1], out)
+    elif c is not None:
+        _ast_text(c, out)
+        if t in _BLOCK_TYPES:
+            out.append("\n")
+
+
+def _ast_cites(node: object, keys: set[str]) -> None:
+    if isinstance(node, list):
+        for x in node:
+            _ast_cites(x, keys)
+    elif isinstance(node, dict):
+        if node.get("t") == "Cite":
+            for cit in node["c"][0]:
+                keys.add(cit.get("citationId", ""))
+        for v in node.values():
+            if isinstance(v, (list, dict)):
+                _ast_cites(v, keys)
+
+
+def pandoc_parse(path: Path) -> dict:
+    """pandoc's JSON parse of a Markdown file, with the reader `make pdf` uses."""
+    assert PANDOC is not None
+    try:
+        proc = subprocess.run(
+            [PANDOC, "-f", "markdown", "-t", "json", str(path)],
+            capture_output=True, text=True, timeout=300, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise PandocError(str(exc)) from exc
+    if proc.returncode != 0:
+        msg = " ".join(proc.stderr.split())[:400] or f"exit status {proc.returncode}"
+        raise PandocError(msg)
+    return json.loads(proc.stdout)
+
+
+def ast_cited_keys(doc: dict) -> set[str]:
+    """Every citation id in a pandoc document, metadata included ("*" for nocite @*)."""
+    keys: set[str] = set()
+    _ast_cites(doc.get("meta", {}), keys)
+    _ast_cites(doc.get("blocks", []), keys)
+    return keys
+
+
+def ast_semantics_references(doc: dict, *, allow_relation_section: bool) -> tuple[list[str], int, list[str]]:
+    """ADR-0006 containment on pandoc's parse.
+
+    Returns (problems, n_relation_sections, order_problems). Sections are top-level
+    level-1 and level-2 headings (ATX or setext); a heading inside a comment, code, a
+    div or a quote is not a section break. Metadata counts as outside every section.
+    """
+    problems: list[str] = []
+    order: list[str] = []
+    meta_out: list[str] = []
+    _ast_text(doc.get("meta", {}), meta_out)
+    problems.extend(_token_problems("front matter", _normalize("".join(meta_out))))
+    region, title, n_relation, seen_relation = "body", "(before the first heading)", 0, False
+    for block in doc.get("blocks", []):
+        if block.get("t") == "Header" and block["c"][0] <= 2:
+            h: list[str] = []
+            _ast_text(block["c"][2], h)
+            title = " ".join(_normalize("".join(h)).split())
+            folded = title.casefold()
+            is_relation = folded == RELATION_TITLE.casefold()
+            if seen_relation and not is_relation and folded not in AFTER_RELATION_TITLES:
+                order.append(
+                    f"section {title!r} follows the '{RELATION_HEADING}' section; only "
+                    "'Review log', 'Method and review note' or a references heading may follow it"
+                )
+            if is_relation:
+                region, seen_relation = "relation", True
+                n_relation += 1
+            elif folded == REVIEW_LOG_TITLE.casefold():
+                region = "log"
+            else:
+                region = "body"
         permitted = region == "log" or (region == "relation" and allow_relation_section)
         if not permitted:
-            for tok in SEMANTICS_TOKEN_RE.finditer(line):
-                problems.append(f"line {i + 1}: {tok.group(0)!r}")
-    return problems, n_relation
+            out: list[str] = []
+            _ast_text(block, out)
+            problems.extend(_token_problems(f"section {title!r}", _normalize("".join(out))))
+    return problems, n_relation, order
 
 
 def check_notes(
@@ -617,10 +789,26 @@ def check_synthesis(
             if missing:
                 errors.append(f"{rel}: front matter missing {sorted(missing)}")
         text = p.read_text(encoding="utf-8")
-        keys = cited_keys(text)
+        blind = p in evidence_files or p in glossary_files or p.is_relative_to(p_info.review_dir / "digests")
+        doc = None
+        if PANDOC is not None:
+            try:
+                doc = pandoc_parse(p)
+            except PandocError as exc:
+                errors.append(f"{rel}: pandoc could not parse the file ({exc}); `make pdf` would fail too")
+        if doc is not None:
+            keys = ast_cited_keys(doc)
+            problems, n_relation, order = ast_semantics_references(doc, allow_relation_section=not blind)
+        else:
+            keys = cited_keys(text)
+            problems, n_relation = semantics_references(text, allow_relation_section=not blind)
+            order = []
         if "*" in keys:
             errors.append(f"{rel}: nocite @* would cite every bibliography entry, including unverified ones")
             keys.discard("*")
+        if "" in keys:
+            errors.append(f"{rel}: has an empty citation key (@{{}})")
+            keys.discard("")
         for key in sorted(keys):
             if key not in bib:
                 errors.append(f"{rel}: cites @{key}, not in references.bib")
@@ -630,8 +818,6 @@ def check_synthesis(
                     errors.append(f"{rel}: cites @{key} with verification={status or 'missing'}")
         if p.is_relative_to(p_info.review_dir) and not MARR_RE.search(text):
             errors.append(f"{rel}: no [Marr:...] tags")
-        blind = p in evidence_files or p in glossary_files or p.is_relative_to(p_info.review_dir / "digests")
-        problems, n_relation = semantics_references(text, allow_relation_section=not blind)
         if blind and n_relation:
             errors.append(
                 f"{rel}: has a '{RELATION_HEADING}' section, but the evidence matrix, digests and "
@@ -639,6 +825,9 @@ def check_synthesis(
             )
         elif n_relation > 1:
             errors.append(f"{rel}: {n_relation} '{RELATION_HEADING}' sections; at most one is allowed (ADR-0006)")
+        if not blind:
+            for o in order:
+                errors.append(f"{rel}: {o} (ADR-0006)")
         for prob in problems:
             where = "in a layer that must not refer to the semantics or the harness" if blind else (
                 f"outside the '{RELATION_HEADING}' section"
@@ -759,6 +948,11 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Fail if bibliography/references.bib is missing or contains 0 entries.",
     )
     parser.add_argument(
+        "--require-pandoc",
+        action="store_true",
+        help="Fail if pandoc is not on PATH (without it, citation and ADR-0006 checks are approximate).",
+    )
+    parser.add_argument(
         "--require-synthesis",
         action="store_true",
         help="Fail unless bibliography/references.bib and all synthesis layers exist and are non-empty.",
@@ -777,6 +971,12 @@ def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
 
     paths = _resolve_paths(root)
     bib = parse_bib(paths.bib)
+    if PANDOC is None:
+        msg = (
+            "pandoc not found on PATH: citation and ADR-0006 containment checks use an "
+            "approximate scanner; install pandoc for exact checks"
+        )
+        (errors if args.require_pandoc else warnings).append(msg)
 
     check_notes(strict, root=paths.root, notes_dir=paths.notes_dir)
     check_verification(root=paths.root, verif_dir=paths.verif_dir)

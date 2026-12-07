@@ -75,14 +75,27 @@ lead chose "marked sections" on 2026-12-07.
    - paths into `semantics/`.
 
    It also reports an error for any such token or any relation section in a blind
-   layer, and for more than one relation section in a file. Front matter counts as
-   outside every section. The words "semantics" and "harness" on their own are not
-   flagged.
+   layer, for more than one relation section in a file, and for any level-1 or level-2
+   section after the relation section other than "Review log", "Method and review note"
+   or a references heading. Front matter counts as outside every section. The words
+   "semantics" and "harness" on their own are not flagged. Because "CFS" is reserved for
+   the semantics, evidential prose spells out other expansions, such as continuous flash
+   suppression.
+
+   The check works on pandoc's parse of the file (`pandoc -f markdown -t json`, the
+   reader `make pdf` uses). Sections are top-level headings, whether ATX or setext.
+   Footnotes and reference links count where they are used. Text is NFKC-normalised
+   and format characters are removed. Without pandoc an approximate line scanner is used
+   with a warning. CI installs pandoc and runs `--require-pandoc`. A first regex-only
+   version was probed adversarially on 2026-12-07. The probes found 16 bypasses and 11
+   false positives. The pandoc-based check closes all of them except one false positive,
+   "CFS" used for another term, which the writing convention above handles. The
+   regression tests are in the test file named below.
 5. **Full citation grammar.** The citation gate checks every citation that pandoc
    renders: `[@key]`, `[-@key]`, bare `@key`, `@{key}`, and keys in YAML metadata such as
-   `nocite`. It refuses `nocite: @*`. Citations in code spans, fenced code, HTML
-   comments, autolinks and link targets are ignored, because pandoc does not render them
-   (Audit 05, L2-04).
+   `nocite`, including YAML-escaped forms. It refuses `nocite: @*` and empty keys. The
+   keys come from pandoc's parse, so code, comments, math, raw HTML, links and example
+   lists are handled as pandoc handles them (Audit 05, L2-04).
 
 ## Consequences
 

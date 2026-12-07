@@ -1027,7 +1027,8 @@ re-tests show about the inference from number tuning.
     population level [@cho2026learning] (preprint). Two reviews of numerosity coding
     by Nieder (*Cerebral Cortex* 2025; *Trends in Cognitive Sciences* 2026) cite
     Chapalain et al. (OpenAlex reference lists). Their full texts could not be opened
-    here, so whether they reply was not checked. No other reply by the original authors,
+    here, so whether they reply was not checked (Round 2, item S04, below reports what
+    was found and identifies the two reviews). No other reply by the original authors,
     and no symbolic-camp reply to these works, was found.
     [Marr:A] [Evidence:computational]
   - *Bearing on this note.* Challenges 5(a) used number units in untrained networks
@@ -1044,6 +1045,96 @@ re-tests show about the inference from number tuning.
     ANS (note 04), not on the ratio-independent object-file system. KQ7 inference (ii)
     stands: tuning alone does not diagnose a symbolic code. [Marr:A/C]
     [Evidence:theoretical]
+
+### Round 2
+
+Item S04 of `workflows/residuals2_triage_2026-12-07.json` (round 2 of the honesty and
+verification pass, 7 December 2026). New works are recorded in
+`bibliography/verification/16_object_files_discrete_indexes_p91.json`. The R12 reply
+entry above now points here; three Sources entries were added. As in section H and R12,
+the networks are reported only as targets (charter §4.1).
+
+- **S04 (source): do Nieder's 2025-2026 reviews reply to the reassessments of
+  number-tuned network units?** Outcome: three works verified, and the triage's
+  identification of the Cerebral Cortex review corrected. Neither of the two works whose
+  text was read replies to the reassessments. One cites Chapalain et al. in passing and in
+  agreement; the other does not cite them. The third, the Trends in Cognitive Sciences
+  review, cites Chapalain et al. and Kim et al., but its full text could not be opened,
+  so whether it replies is not established.
+  - *Which papers.* The Cerebral Cortex 2025 paper named in the triage
+    (doi:10.1093/cercor/bhaf019) is Nieder's commentary on a feature article by Lorenzi
+    et al. [@nieder2025neuronal]. It does not cite Chapalain et al. or any network study.
+    Its 20 references (Crossref and OpenAlex agree) are single-neuron, perceptual-learning
+    and categorisation studies, and its text, read on the publisher page, does not mention
+    networks. The Cerebral Cortex 2025 review by Nieder that does cite Chapalain et al.,
+    and that OpenAlex lists among the works citing [@chapalain2025encoding], is a
+    different paper (doi:10.1093/cercor/bhaf180) [@nieder2025numerosity]. The "Cerebral
+    Cortex 2025" in the R12 reply entry is this one. Nieder is the senior author of the
+    trained-network result [@nasr2019number], so these reviews are where a reply from
+    the number-neuron camp would be expected.
+  - *The 2025 commentary* [@nieder2025neuronal]. It argues that the number sense is
+    innate and sharpened by learning, using single-neuron recordings in monkeys. Before
+    any numerosity training, numerosity-selective neurons were found in the ventral
+    intraparietal area (VIP), which Nieder calls "initial evidence that learning is not
+    required for numerosity-selective neurons to exist in the brain". After
+    discrimination training, prefrontal cortex (PFC) had more numerosity-selective
+    neurons with sharper tuning, while VIP neurons did not sharpen. [Marr:I]
+    [Evidence:review] The commentary bears on note 04's inference from tuning in naive
+    animals to an innate number sense. It says nothing about networks.
+  - *The 2025 review* [@nieder2025numerosity]. It cites the 2024 preprint of
+    [@chapalain2025encoding] once, as support. After an fMRI result that aggregate
+    spatial frequency predicts early visual (V1) responses to numerosity, it says: "In
+    line with this observation, untrained neural networks (networks not trained for
+    object discrimination) indeed respond to such simple image statistics". It then
+    argues that "numerosity-tuned responses appear to emerge only later in the visual
+    processing hierarchy, beyond the lateral occipital cortex, where they are no longer
+    tied to retinotopic location"; its abstract places the abstract, location-independent
+    representations in the intraparietal sulcus (IPS) and PFC. It also criticises the
+    network models, including [@nasr2019number]: "current computational models of
+    numerosity estimation fail to capture" spatiotopic organisation and independence
+    from receptive fields, because their layers "have spatial access to the entire
+    stimulus layout". It does not cite
+    [@kim2021visual], [@zhang2020numerosity], [@mistry2023learning] or
+    [@brandes2025cnns], and does not discuss number-tuned units in untrained networks or
+    the unit-selection test. [Marr:A/I] [Evidence:review] So it accepts the reassessment's
+    untrained-network result, which fits the review's own account that abstract tuning
+    arises late in the cortical hierarchy, and does not defend network number units
+    against it. It appeared online in July 2025, before the published version of
+    [@chapalain2025encoding] and before [@truong2026reassessing] and [@cho2026learning].
+  - *The 2026 review* [@nieder2026making]. Its abstract separates numerical content,
+    to which "both humans and many animals show an innate sensitivity", from
+    representational format: number may be "encoded nonsymbolically by an innate
+    estimation system or symbolically through culturally developed formats, such as
+    numeral notations and number words", and is "dynamically coconstructed by
+    biological predispositions and cultural practices". [Marr:C] [Evidence:review] Its
+    reference list (127 references, Crossref) cites [@kim2021visual] and
+    [@chapalain2025encoding] one after the other. In citation order they follow studies
+    of numerically naive crows, young chicks [@kobylkov2022number] and zebrafish, and a
+    review of convolutional networks as models of the visual system. It also
+    cites [@mistry2023learning] and [@nasr2019number]. It does not cite
+    [@zhang2020numerosity], [@brandes2025cnns] or [@karami2025investigation];
+    [@truong2026reassessing] and [@cho2026learning] appeared after its online
+    publication in February 2026. The full text (open access, CC BY) could not be opened
+    here. The publisher pages refused automated access and the publisher's text-mining
+    link was rate-limited. So what it says about these works was not checked. A lead
+    for a later pass, recorded in the verification record, is not verified and is not to
+    be cited: web-search summaries of the publisher page say the review calls it
+    "debated" whether untrained networks' numerosity representations are abstract or
+    reflect correlated visual statistics.
+  - *Bearing on this note.* The statement that no reply from the number-neuron camp
+    was found stands, with a narrower scope: of the two Nieder reviews that cite
+    Chapalain et al., the 2025 one does not reply, and the 2026 one has been read only as
+    abstract and reference list. The one reply found remains the preprint by a group that includes a co-author
+    of [@kim2021visual] [@cho2026learning]. Nor does the 2025 review defend the network
+    analogy: its author treats untrained-network responses as low-level image statistics
+    and places abstract numerosity tuning late in the cortical hierarchy.
+    Linking inference (network representation [Marr:A] to neural implementation
+    [Marr:I]): this agrees with the R12 reading that, in untrained networks, number
+    units do not carry numerosity abstracted from other visual properties. The case for
+    an innate number sense in the commentary [@nieder2025neuronal] rests on recordings
+    from naive animals, not on networks. So the weaker network challenge leaves that
+    inference where note 04 put it. KQ7 inference (ii) is unchanged: tuning alone does
+    not diagnose a symbolic code. [Marr:A/C] [Evidence:theoretical]
 
 ## Sources
 
@@ -1144,6 +1235,9 @@ re-tests show about the inference from number tuning.
 - [@mistry2023learning] Mistry, P. K., Strock, A., Liu, R., Young, G., & Menon, V. (2023). Learning-induced reorganization of number neurons and emergence of numerical representations in a biologically inspired neural network. *Nature Communications*, 14, 3843. https://doi.org/10.1038/s41467-023-39548-5 — verified (Crossref, PubMed 37386013; full text PMC10310708 read; added in pass p90, R12)
 - [@nasr2019number] Nasr, K., Viswanathan, P., & Nieder, A. (2019). Number detectors spontaneously emerge in a deep neural network designed for visual object recognition. *Science Advances*, 5(5), eaav7903. https://doi.org/10.1126/sciadv.aav7903 — verified (Crossref, PubMed 31086820; abstract checked)
 - [@ngiam2023distinguishing] Ngiam, W. X. Q., Foster, J. J., Adam, K. C. S., & Awh, E. (2023). Distinguishing guesses from fuzzy memories: Further evidence for item limits in visual working memory. *Attention, Perception, & Psychophysics*, 85(5), 1695-1709 (online 2022). https://doi.org/10.3758/s13414-022-02631-y — verified (Crossref, PubMed 36539572; abstract checked)
+- [@nieder2025neuronal] Nieder, A. (2025). Neuronal mechanisms enhancing selectivity of the innate number sense via learning. *Cerebral Cortex*, 35(2), bhaf019. https://doi.org/10.1093/cercor/bhaf019 — verified (Crossref, PubMed 39932131, OpenAlex; commentary on Lorenzi et al. 2025; text read on the publisher page; does not cite network studies; added in pass p91, S04)
+- [@nieder2025numerosity] Nieder, A. (2025). Numerosity coding in the brain: From early visual processing to abstract representations. *Cerebral Cortex*, 35(7), bhaf180. https://doi.org/10.1093/cercor/bhaf180 — verified (Crossref, PubMed 40635267, OpenAlex; text read on the publisher page; added in pass p91, S04)
+- [@nieder2026making] Nieder, A. (2026). The making of number: From content to representation. *Trends in Cognitive Sciences*, 30(10), 933-945. https://doi.org/10.1016/j.tics.2025.12.011 — verified (Crossref, PubMed 41688296, OpenAlex; abstract and Crossref reference list read; full text not opened; added in pass p91, S04)
 - [@oakes2006rapid] Oakes, L. M., Ross-Sheehy, S., & Luck, S. J. (2006). Rapid development of feature binding in visual short-term memory. *Psychological Science*, 17(9), 781-787. https://doi.org/10.1111/j.1467-9280.2006.01782.x — verified (Crossref, PubMed 16984295; abstract checked; N = 144)
 - [@olson2002visual] Olson, I. R., & Jiang, Y. (2002). Is visual short-term memory object based? Rejection of the "strong-object" hypothesis. *Perception & Psychophysics*, 64(7), 1055-1067. https://doi.org/10.3758/BF03194756 — verified (Crossref, PubMed 12489661; abstract checked; weak-object qualification added to finding 46)
 - [@ori2012findings] Office of Research Integrity, US Department of Health and Human Services. (2012). Findings of research misconduct [Marc Hauser]. *Federal Register*, 77(173), 54917-54919 (6 September 2012; document 2012-21992). https://www.federalregister.gov/documents/2012/09/06/2012-21992/findings-of-research-misconduct — verified (non-peer-reviewed government record; federalregister.gov API metadata and full text checked; govinfo confirms volume 77, issue 173)

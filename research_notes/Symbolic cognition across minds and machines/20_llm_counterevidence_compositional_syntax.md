@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, ACL Anthology, PLOS site]
-queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints", "Pass p90 (2026-12-07): Lakretz et al. 2022 full text (ACL Anthology PDF); OpenAlex works citing arXiv 2110.07240 and Lampinen 2024; transformer nested subject-verb agreement mechanism; Lampinen 2024 (ACL Anthology 2024.cl-4.8); Dentella et al. 2025 (PLOS XML)"]
+queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints", "Pass p90 (2026-12-07): Lakretz et al. 2022 full text (ACL Anthology PDF); OpenAlex works citing arXiv 2110.07240 and Lampinen 2024; transformer nested subject-verb agreement mechanism; Lampinen 2024 (ACL Anthology 2024.cl-4.8); Dentella et al. 2025 (PLOS XML)", "Pass p91 (2026-12-07): Mueller & Linzen 2023 full text (ACL Anthology 2023.acl-long.629; arXiv 2305.19905 v1); Yedetore et al. 2023 full text (ACL Anthology 2023.acl-long.521); Lakretz et al. 2022 and Lampinen 2024 full texts re-read; OpenAlex works citing Lampinen 2024; Zhang et al. 2026 (arXiv 2612.01176 v2)"]
 related_topics: ["09", "10", "11", "12", "13", "02", "15", "19", "21"]
 ---
 
@@ -496,8 +496,16 @@ The symbolic camp's further reply concerns data quantity and failure profiles (n
     structure perform better.
 36. **What induces hierarchical inductive biases.** Model depth matters more than width,
     and pretraining on child-directed speech induces a hierarchical bias with about an
-    order of magnitude less data than typical corpora [@mueller2023plant]. Related work is
-    in note 09. [Marr:C] [Evidence:computational]
+    order of magnitude less data than typical corpora [@mueller2023plant]. The models were
+    T5-style encoder–decoder Transformers pretrained on 5 million words of English
+    child-directed speech (CHILDES) and then fine-tuned on ambiguous examples. On question
+    formation the best (8-layer) model chose the main auxiliary in 0.73 of generalisation
+    items (2-layer: 0.49), a majority rather than a consistent preference; web text and
+    Simple Wikipedia needed 100 million words, and Wikipedia 1 billion, to reach "well over
+    50%". On passivisation (0.99) every pretraining corpus was at or near ceiling from 10
+    million words, so the data advantage rests on question formation (see the addendum,
+    S14). [corrected by verifier] Related work is in note 09. [Marr:C]
+    [Evidence:computational]
 37. **Structural probe.** A linear transformation of ELMo and BERT embeddings makes
     squared L2 distance approximate parse-tree distance, and squared norm approximate tree
     depth; baselines did not show this [@hewitt2019structural]. [Marr:A]
@@ -1144,6 +1152,145 @@ failure reported by Lakretz et al. (2022)?**
   question, whether causal intervention can find a mechanism that keeps two nested
   long-range dependencies separate, remains open in both directions. [Marr:C]
 
+### Round 2
+
+Pass p91 (LLM-assisted), round 2 of the honesty and verification pass (2026-12-07),
+covering items S14 and S15 of `workflows/residuals2_triage_2026-12-07.json`. One new work
+is recorded in `bibliography/verification/20_llm_counterevidence_compositional_syntax_p91.json`.
+The full-text check of Mueller & Linzen (2023) is appended to its record in `_p2`, whose
+claim fidelity changes from supported to partially, and finding 36 is qualified in place.
+The re-check of Lakretz et al. (2022) is appended to its `_p2` record with no change.
+Sources read on 2026-12-07: the ACL Anthology full texts of Mueller & Linzen (2023),
+Yedetore et al. (2023), Lakretz et al. (2022) and Lampinen (2024); arXiv 2305.19905 v1;
+the OpenAlex list of works citing Lampinen (2024), which led to one new preprint (D6).
+
+**S14 (consistency). Mueller and Linzen (2023): how much child-directed input, and how
+strong a bias.**
+
+- D1. *Outcome: the statement every chapter should make.* Mueller and Linzen pretrained
+  T5-style encoder–decoder Transformers (span-denoising objective) from scratch on 5
+  million words of English child-directed speech from CHILDES, all of that corpus they had,
+  and call this "a developmentally plausible amount of data"; they give no age equivalent.
+  The models were then fine-tuned on 100,000 examples consistent with both a linear and a
+  hierarchical rule and tested on 10,000 items on which the rules diverge. On question
+  formation the best model (8 encoder and 8 decoder layers) moved the main auxiliary in
+  0.73 of generalisation items, against 0.49 for a 2-layer model (means over checkpoints
+  and five fine-tuning seeds; one pretraining run per configuration). That is a majority
+  preference, not consistent hierarchical generalisation. Simple Wikipedia and web text
+  (C4) needed 100 million words, and Wikipedia 1 billion, to reach "well over 50%"; at 100
+  million words C4 reached 0.67, and in the authors' plot it matched the 5-million-word
+  result only at about 1 billion words. On passivisation the child-directed model moved
+  the object in 0.99 of items, but models pretrained on every corpus were at or near
+  ceiling from 10 million words (0.98–1.00 at 100 million), so that task shows little
+  advantage for child-directed data. Only English, two transformations and T5-like models
+  were tested [@mueller2023plant]. [Marr:C] [Evidence:computational] Linking inference: the
+  rule a pretrained model adopts on ambiguous fine-tuning data (C) is taken as evidence of
+  the inductive bias pretraining induced (A); no representation was examined.
+- D2. *Is the amount child-sized?* Yes, on the estimate used by Yedetore et al., whose
+  authors include Linzen. They trained their LSTMs and Transformers on 8.5 million words
+  of CHILDES and place that "near the lower end" of the 10 to 33 million words American
+  children receive by age 3 (their citation of Hart and Risley); at that scale their
+  models generalised yes/no questions "in a way more consistent with an incorrect linear
+  rule" [@yedetore2023poor]. [Marr:C] Mueller and Linzen's 5 million words is below that range.
+  What separates both set-ups from a child's experience is the task training children do
+  not receive (Mueller and Linzen's synthetic fine-tuning set; declarative–question pairs
+  in Yedetore et al.'s second experiment). One further caveat: the pretraining length on
+  child-directed speech was the checkpoint at which "the best performance on our syntactic
+  transformations tasks is achieved", and Wikipedia models were trained for the same number
+  of steps [@mueller2023plant]. *Response.* No symbolic-camp reply specific to this study
+  was found. The comparison the camp draws is with children, whom Crain and Nakayama found
+  to "unerringly hypothesize structure-dependent rules" between ages 3 and 5
+  [@crain1987structure]; on this note's inference, a 0.73 majority preference falls short of
+  that near-categorical profile, and the two child-scale studies from overlapping authors
+  point in opposite directions [@yedetore2023poor; @mueller2023plant]. [Marr:C]
+- D3. *Which chapters are wrong.* Chapter 00 §3.5 (around line 502) and digest 00 (around
+  line 210) say the amount was "not shown to be child-sized", and Chapter 02 §3 (around
+  line 262) and digest 02 (around line 176) say "whether that amount is child-sized was not
+  established". Both understate what is known: the size is reported (5 million words), the
+  authors call it developmentally plausible, and it is below the estimate in D2. All four
+  passages also omit the 0.73 majority and the passivisation ceiling, and Chapter 02 tags
+  the behavioural result [Marr:A] where it should be [Marr:C] with the linking inference
+  of D1. Chapter 10 §6 (around lines 690 and 779–786, and the table rows around lines 766
+  and 1035) and digest 10 give no size and state "induced a hierarchical bias" without the
+  two qualifications. Chapter 09 §7 (lines 523–529) matches D1 except for one phrase: "web
+  text needed about 100 million words to exceed 50%" should read "to reach 'well over 50%'
+  (0.67 at 100 million words)", since in the authors' plot the 10-million-word web-text
+  model is already at about 0.54. Its figures, which Chapter 09 checked against the arXiv
+  version, are now recorded in the mueller2023plant record (the ACL version gives the same
+  numbers). The evidence-matrix rows that cite this study (E05-03, E08-14, E09-20, E09-21,
+  E12-09), and note 10's restatements in its Challenges section, carry the abstract-level
+  wording only; finding 36 here is now qualified. [Marr:C]
+
+**S15 (consistency). Lakretz et al. (2022): the scope of the below-chance transformer
+result, and the zero-shot challenge.**
+
+- D4. *Outcome: the statement every chapter should make.* Lakretz et al. tested English
+  causal transformers (GPT-2 in four sizes) and masked ones (RoBERTa, RoBERTa-Large)
+  zero-shot on number agreement in sentences with one centre-embedded clause, scoring which
+  verb form a model assigned the higher probability. With a short embedded dependency
+  (Short-Nested) error was close to zero. When a three-word prepositional phrase lengthened
+  the embedded dependency (Long-Nested), error on the embedded verb was worse than chance in
+  one incongruent condition (PSP, a singular inner noun between plural nouns) for the GPT-2
+  models and in both incongruent conditions (SPS and PSP) for the masked models, while every
+  model stayed above chance on the main dependency. Two Italian transformers were set aside
+  as under-trained. The study is behavioural, and its authors call the mechanisms of
+  syntactic processing in transformers "poorly understood" [@lakretz2022transformers].
+  [Marr:C] [Evidence:computational] *Challenge (as in C3).* On the same stimuli and scoring,
+  Chinchilla (70B) was also worse than chance zero-shot in two difficult conditions, but
+  with a two-shot prompt of short nested sentences it beat the human error rates in every
+  condition, and a reanalysis put first-encounter human performance on the hardest
+  structures not clearly above chance [@lampinen2024can]. [Marr:C] *Response.* No reply by
+  Lakretz and colleagues was found; critics of human-like grammatical competence in
+  language models reply that trying several prompts need not make the comparison with
+  humans fair [@dentella2025language]. The below-chance result holds for zero-shot
+  evaluation of the models tested, not for transformers as such. [Marr:C]
+- D5. *Which chapters are wrong.* Chapter 00 §3.5 (around line 492) says transformer models
+  "fall below chance once an embedded dependency is lengthened by three words", and digest
+  00 (around line 207) lists "failure on lengthened embeddings". Both drop the zero-shot
+  condition, the condition-specific scope and the above-chance main dependency, and neither
+  reports the challenge or the reply in D4. Chapter 02 and digest 02 do not restate this
+  result (no citation of the study in either), so nothing there needs correcting. Chapters
+  09 §7, 10 §8 and 12 §12.7 and digests 10 and 12 match D4; Chapter 09 §7 could add that
+  all models stayed above chance on the main dependency. Digest 09 (around line 163) says
+  the zero-shot result "reverses with a two-shot prompt"; Lampinen did not re-test the
+  GPT-2 or RoBERTa models, so it should say that in a larger model the zero-shot pattern
+  recurs and a two-shot prompt removes it. [Marr:C]
+- D6. *New evidence (charter §4.2): zero-shot failure at greater depths in more models, and
+  prompted parity rather than superiority.* A preprint posted on 2026-12-01 tested 12
+  open-weight language models (GPT-2 in four sizes, Llama 2 and Llama 3 in two sizes each,
+  OLMo, Qwen 3.5, GPT OSS and Gemma 3) and 42 online participants on subject–verb
+  agreement in centre-embedded sentences of total depth 1 to 10, scoring models by which
+  verb form they assigned the higher probability and humans by a forced choice between the
+  two forms. Where the nouns' numbers varied at random, humans were above chance at 56 of
+  65 positions (mean accuracy 0.67), whereas "most LMs performed below chance for most
+  intermediate depths, especially when the total depth exceeded three"; the best model,
+  Gemma 3, reached 0.59, significantly below humans. With Lampinen's eight-shot prompt,
+  accuracy rose in every model but one, "but the sharp drop in accuracy rates at
+  intermediate depths persisted", and the two best models became statistically
+  indistinguishable from humans. GPT-2 small fine-tuned on 10,000 synthetic
+  centre-embeddings of depth 1 to 5 rose from 0.49 to 0.73 mean accuracy, with "only some
+  limited capacity to generalize this improvement to untrained depths (Depths 6-7)"
+  [@zhang2026humanlike]. [Marr:C] [Evidence:computational] The authors argue that human
+  centre-embedding difficulty is better explained by exposure statistics than by
+  working-memory limits; that interpretation is reported as their claim, not adopted
+  (charter §4.1), and they state that their results are "largely neutral" on whether human
+  linguistic representations are recursive or hierarchical. *Bearing.* The zero-shot
+  below-chance profile recurs in more models, including post-trained ones, and at
+  greater depths than Lakretz et al. tested, and humans were above chance in this English
+  paradigm, which differs from the Italian first-encounter reanalysis [@lampinen2024can].
+  With a prompt, the best models reached human parity at these depths rather than
+  exceeding humans. So neither "transformers fail where humans succeed" nor "prompted
+  transformers outperform humans" holds without naming the model, the prompt and the depth.
+  On this note's linking inference, the fine-tuned model's weak transfer beyond its trained
+  depths (C) gives no evidence of a depth-unbounded procedure (A). [Marr:C/A] *Response.*
+  The preprint is six days old and no reply was found. On this note's reading it does not
+  target the competence–performance distinction as such [@chomsky1965aspects]: the authors
+  argue that working-memory limits are "neither necessary nor sufficient" to explain
+  centre-embedding difficulty, and say they are not denying that human linguistic
+  representations are recursive. No mechanism was examined, so the *Nested dependencies*
+  open question stands. [Marr:C] It is a preprint, not peer reviewed; the chapters may cite
+  it only with that status.
+
 ## Sources
 
 - [@lake2018generalization] Lake, B. M., & Baroni, M. (2018). Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks. Proceedings of the 35th International Conference on Machine Learning (ICML 2018), PMLR 80, 2873–2882. https://proceedings.mlr.press/v80/lake18a.html. verified (also verified in note 09)
@@ -1186,7 +1333,7 @@ failure reported by Lakretz et al. (2022)?**
 - [@warstadt2020blimp] Warstadt, A., Parrish, A., Liu, H., Mohananey, A., Peng, W., Wang, S.-F., & Bowman, S. R. (2020). BLiMP: The benchmark of linguistic minimal pairs for English. Transactions of the Association for Computational Linguistics, 8, 377–392. doi:10.1162/tacl_a_00321. verified
 - [@hu2020systematic] Hu, J., Gauthier, J., Qian, P., Wilcox, E., & Levy, R. (2020). A systematic assessment of syntactic generalization in neural language models. Proceedings of ACL 2020, 1725–1744. doi:10.18653/v1/2020.acl-main.158. verified
 - [@wilcox2019structural] Wilcox, E., Qian, P., Futrell, R., Ballesteros, M., & Levy, R. (2019). Structural supervision improves learning of non-local grammatical dependencies. Proceedings of NAACL-HLT 2019, 3302–3312. doi:10.18653/v1/N19-1334. verified
-- [@mueller2023plant] Mueller, A., & Linzen, T. (2023). How to plant trees in language models: Data and architectural effects on the emergence of syntactic inductive biases. Proceedings of ACL 2023 (Long Papers), 11237–11252. doi:10.18653/v1/2023.acl-long.629. verified
+- [@mueller2023plant] Mueller, A., & Linzen, T. (2023). How to plant trees in language models: Data and architectural effects on the emergence of syntactic inductive biases. Proceedings of ACL 2023 (Long Papers), 11237–11252. doi:10.18653/v1/2023.acl-long.629. verified (full text checked in pass p91; claim qualified)
 - [@hewitt2019structural] Hewitt, J., & Manning, C. D. (2019). A structural probe for finding syntax in word representations. Proceedings of NAACL-HLT 2019, 4129–4138. doi:10.18653/v1/N19-1419. verified
 - [@manning2020emergent] Manning, C. D., Clark, K., Hewitt, J., Khandelwal, U., & Levy, O. (2020). Emergent linguistic structure in artificial neural networks trained by self-supervision. Proceedings of the National Academy of Sciences, 117(48), 30046–30054. doi:10.1073/pnas.1907367117. verified
 - [@tenney2019bert] Tenney, I., Das, D., & Pavlick, E. (2019). BERT rediscovers the classical NLP pipeline. Proceedings of ACL 2019, 4593–4601. doi:10.18653/v1/P19-1452. verified
@@ -1241,3 +1388,7 @@ failure reported by Lakretz et al. (2022)?**
 - [@chen2025reasoning] Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., Wagner, M., Roger, F., Mikulik, V., Bowman, S. R., Leike, J., Kaplan, J., & Perez, E. (2025). Reasoning models don't always say what they think. arXiv:2505.05410. preprint. verified (arXiv API: 15 authors, title and year match; no peer-reviewed version found)
 - [@pfau2024lets] Pfau, J., Merrill, W., & Bowman, S. R. (2024). Let's think dot by dot: Hidden computation in transformer language models. First Conference on Language Modeling (COLM 2024). https://openreview.net/forum?id=NikbrdtYvG. arXiv:2404.15758. corrected (published at COLM 2024 per OpenReview; was cited as a preprint with conference status not confirmed)
 - [@merrill2024expressive] Merrill, W., & Sabharwal, A. (2024). The expressive power of transformers with chain of thought. International Conference on Learning Representations (ICLR 2024). arXiv:2310.07923. verified (OpenReview, ICLR 2024 poster; also verified in note 09)
+- [@yedetore2023poor] Yedetore, A., Linzen, T., Frank, R., & McCoy, R. T. (2023). How poor is the stimulus? Evaluating hierarchical generalization in neural networks trained on child-directed speech. Proceedings of ACL 2023 (Long Papers), 9370–9393. doi:10.18653/v1/2023.acl-long.521. verified (also verified in notes 02, 09, 10; full text read in pass p91, section 6.4)
+- [@crain1987structure] Crain, S., & Nakayama, M. (1987). Structure dependence in grammar formation. Language, 63(3), 522–543. doi:10.2307/415004. verified (also verified in note 02; cited here from pass p91)
+- [@chomsky1965aspects] Chomsky, N. (1965). Aspects of the Theory of Syntax. MIT Press. verified (also verified in notes 02, 10; cited here from pass p91)
+- [@zhang2026humanlike] Zhang, Y., Aravind, A., Lampinen, A., Fang, C., Gibson, E., & Shain, C. (2026). Human-like recursion difficulty without human-like memory constraints. arXiv:2612.01176 (v2). doi:10.48550/arXiv.2612.01176. preprint, not peer reviewed. verified (pass p91; arXiv API)

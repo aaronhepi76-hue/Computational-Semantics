@@ -1,0 +1,28 @@
+[
+  {
+    "key": "zhang2026humanlike",
+    "entry_type": "misc",
+    "authors": [
+      "Zhang, Yuhan",
+      "Aravind, Advay",
+      "Lampinen, Andrew",
+      "Fang, Cyn",
+      "Gibson, Edward",
+      "Shain, Cory"
+    ],
+    "year": 2026,
+    "title": "Human-like recursion difficulty without human-like memory constraints",
+    "venue": "arXiv preprint arXiv:2612.01176",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "arXiv",
+    "doi": "10.48550/arXiv.2612.01176",
+    "url": "https://arxiv.org/abs/2612.01176",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://arxiv.org/abs/2612.01176v2",
+    "note": "Pass p91 (2026-12-07), residual S15. arXiv API: six authors as listed, v1 posted 2026-12-01, v2 2026-12-02 (comment: 'Main: 26 pages, 6 figures; Supplemental: 36 pages, 9 figures'); not peer reviewed; OpenAlex lists it (W7242253395) among works citing Lampinen (2024). Abstract: 'two competing explanations of this effect: a memory account (center-embeddings tax working memory resources) and a statistical account (center-embeddings are rare and unexpected)'; 'LMs struggled to incrementally complete or parse deeply recursive sentences in ways that qualitatively mirrored human errors. By contrast, even small LMs such as GPT 2 (small) could be directly trained with limited data to show super-human center-embedding abilities. We conclude that human center-embedding difficulty is best explained by statistical exposure, not memory limits.' Full text v2 read for the subject-verb agreement experiment: 19,500 items, total depth 1-10, verb-form likelihood scoring; 42 Prolific participants made a binary forced choice; in the critical random-plurality condition 'human participants had an above-chance accuracy at most positions across embedding depths (56 out of 65 positions were above chance; mean accuracy across all positions = 0.67, +-0.13). Most LMs performed below chance for most intermediate depths, especially when the total depth exceeded three (the average number of evaluation positions below chance across LMs was 23 out of 65)'; best of 12 open-weight LMs (GPT 2 in four sizes, Llama 2 and Llama 3 in two sizes each, OLMo, Qwen 3.5, GPT OSS, Gemma 3) was Gemma 3, mean 0.59 versus humans 0.67 (beta = -0.29, z = -5.86). With the eight-shot prompt taken from Lampinen (2024) (S5.4), accuracy rose for all models but GPT OSS, 'but the sharp drop in accuracy rates at intermediate depths persisted, with the best-performing LMs statistically indistinguishable from humans' (Gemma 3, Llama 3 70B). GPT 2 (small) fine-tuned on 10,000 synthetic centre-embeddings of depth 1-5: mean agreement accuracy rose from 0.49 to 0.73; 'the model only showed some limited capacity to generalize this improvement to untrained depths (Depths 6-7)'. Post-trained models with reasoning enabled judged deep centre-embeddings accurately offline. Discussion: 'we are not denying that human linguistic representations are recursive or hierarchical. Our results are largely neutral with respect to this question.' Behavioural only; no mechanism examined. Claim as stated in note 20's addendum (S15 entry): supported."
+  }
+]

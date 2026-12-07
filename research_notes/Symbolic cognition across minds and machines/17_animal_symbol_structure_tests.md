@@ -1036,7 +1036,7 @@ herman1989procrustean, bauer2020relevance). No existing record or finding was ch
   - *Challenge (charter 4.2), as reported.* The sea-lion researchers argued that the
     sea lions' language-like performance "could potentially be explained not via specific
     language- or meaning-related adaptations, but through complex associative learning"
-    [@schusterman1997pinnipeds, as reported by @cook2021mind]. Schusterman's own later
+    [@schusterman1997pinnipeds; as reported by @cook2021mind]. Schusterman's own later
     chapter, which cites the 1997 chapter among the team's language papers, states the
     position. Positive results "with animals that were smaller brained, shorter lived, and
     less social than apes and dolphins" led them "to speculate that we were dealing with
@@ -1054,8 +1054,9 @@ herman1989procrustean, bauer2020relevance). No existing record or finding was ch
     sequentially presented signs". It concludes that "analyses based on experimentally
     demonstrated cognitive skills are preferable to analyses based on language metaphors"
     [@schusterman1989please; @schusterman1988artificial]. [Marr:A] [Evidence:theoretical]
-  - *Scope of the challenge.* The deflationary reading is about how the rules were
-    acquired. It does not deny that the signs were organised into classes. The 2002
+  - *Scope of the challenge.* The deflationary reading is about mechanism: learned
+    conditional rules rather than linguistic processes. It does not deny that the signs
+    were organised into classes, which is item (b) of the 1989 account. The 2002
     chapter credits only "part of the performance" to *if ... then* and exclusion rules. It
     still calls Rocky's grouping of signs into classes by their position in the sequence
     "evidence of syntactic comprehension" (citing [@gisiner1992sequence]), and it describes
@@ -1078,7 +1079,8 @@ herman1989procrustean, bauer2020relevance). No existing record or finding was ch
     'words' and sequences of words". And symmetry, which Schusterman and Gisiner proposed as
     the major test of reference, is "an inadequate if not an inappropriate test of
     reference" [@herman1989procrustean]. Ake's extraction of non-adjacent grammatical
-    units is the empirical form of the remote-association point [@herman1993responses].
+    units from anomalous strings bears on the remote-association point
+    [@herman1993responses]. That link is drawn here, not in the 1989 abstract.
     herman1999dolphin answers Kako, not Schusterman and Gisiner [@herman1999dolphin].
     [Marr:A] [Evidence:theoretical]
   - *Limit of the response (charter 4.2).* Herman's reply defends the dolphin, not the

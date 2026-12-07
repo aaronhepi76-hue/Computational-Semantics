@@ -2,6 +2,18 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-07
+
+### Audit 05 of the owner commits e47735c to 610d6a1 (`semantics/audit/`)
+- Added `semantics/audit/05_owner_additions_audit.md`. The audit had nine read-only lanes: governance and CI; the validator rewrite; semantics research; audits and specs; CFS-IR; the Z3 compiler and role engine; the M2 kernel; tests and SLAs; and the interaction with the review pipeline. An independent adversarial verifier re-checked each lane. The audit reports 112 findings: 77 confirmed and 35 partly confirmed, none refuted. One is critical (L7-01: the finite NC++ path certifies a joint factor that the Z3 path refutes) and 28 are major. The verifiers found 22 further issues. Each finding has a proposed fix.
+- Added the auditors' reproduction scripts in `semantics/audit/05_repro/` with a README.
+- Sandbox paths quoted from the audited documents are shortened in the audit.
+
+### Verified bibliography (`bibliography/`, `scripts/build_bib.py`)
+- Built `bibliography/references.bib` with `scripts/build_bib.py` from 2,578 verification records (2,078 entries; not_found records excluded). It was re-checked against Crossref with `scripts/verify_bib.py`, then audited independently. See `bibliography/README.md`.
+- `scripts/build_bib.py` now refuses to write the bibliography when a record has an unknown verification status (found by the Audit 05 L2 verifier).
+- The bibliography commit broke two live-repository assertions in `tests/fable_harness/test_validate_repo.py` (Audit 05 L1-06, L2-02). The fix is on branch `claude/fix-validator-live-repo-tests` (draft PR #1).
+
 ## 2026-12-06
 
 ### Track 1 Hardening: Kernel, Solver, Query, CI, Telemetry & Normative Coverage Gate (`src/fable_harness/`, `tests/fable_harness/`, `scripts/validate_repo.py`, CI & docs)

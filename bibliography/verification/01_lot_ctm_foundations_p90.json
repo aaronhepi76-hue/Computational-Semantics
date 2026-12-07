@@ -1,0 +1,177 @@
+[
+  {
+    "key": "aizawa1997explaining",
+    "entry_type": "article",
+    "authors": [
+      "Aizawa, Kenneth"
+    ],
+    "year": 1997,
+    "title": "Explaining systematicity",
+    "venue": "Mind & Language",
+    "volume": "12",
+    "issue": "2",
+    "pages": "115-136",
+    "publisher": "Blackwell Publishers",
+    "doi": "10.1111/j.1468-0017.1997.tb00065.x",
+    "url": "https://doi.org/10.1111/j.1468-0017.1997.tb00065.x",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.crossref.org/works/10.1111/j.1468-0017.1997.tb00065.x",
+    "note": "Pass p90 (2026-12-07), residual R14. Crossref holds two DOIs for this article, both Wiley (member 311), same author, title, volume 12, issue 2, pages 115-136, June 1997: 10.1111/j.1468-0017.1997.tb00065.x (resolves to the Wiley Online Library landing page, online 4 May 2007, abstract and PDF link deposited) and 10.1111/1468-0017.00039 (legacy deposit of 2016, resolves via doi.wiley.com, no abstract). The tb00065.x DOI is treated as canonical: it is Wiley Online Library's own landing DOI, OpenAlex (W4239514895) lists it as primary and the other as an alternate location, and the SEP 'Connectionism' bibliography and the Rutgers repository record use it. Abstract (Crossref): 'Despite the considerable attention that the systematicity argument has enjoyed, it is worthwhile examining the argument within the context of similar explanatory arguments from the history of science. This kind of analysis helps show that Connectionism, qua Connectionism, really does not have an explanation of systematicity. Second, and more surprisingly, one finds that the systematicity argument sets such a high explanatory standard that not even Classicism can explain the systematicity of thought.' The SEP 'Connectionism' entry (section 7) lists Aizawa 1997b (this article), Matthews 1997 and Hadley 1997b ('Cognition, systematicity and nomic necessity') for the rebuttal that 'classical architectures do no better at explaining systematicity'. The claim recorded in note 01 (both halves of the abstract) is supported. The wording 'without auxiliary hypotheses' used in note 01 finding 67 and the triage could not be checked: the full text is paywalled (Wiley returned 403), and only search summaries of secondary sources mention ad hoc auxiliary hypotheses, so the addendum states the thesis in the abstract's terms."
+  },
+  {
+    "key": "aizawa1997exhibiting",
+    "entry_type": "article",
+    "authors": [
+      "Aizawa, Kenneth"
+    ],
+    "year": 1997,
+    "title": "Exhibiting versus explaining systematicity: A reply to Hadley and Hayward",
+    "venue": "Minds and Machines",
+    "volume": "7",
+    "issue": "1",
+    "pages": "39-55",
+    "publisher": "Kluwer Academic Publishers",
+    "doi": "10.1023/A:1008203312152",
+    "url": "https://doi.org/10.1023/A:1008203312152",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "not_checked",
+    "evidence_url": "https://api.crossref.org/works/10.1023/A:1008203312152",
+    "note": "Pass p90 (2026-12-07), residual R14. Crossref matches: single author, Minds and Machines 7(1), 39-55, February 1997 (the Crossref title carries a stray footnote digit, 'Hayward1', dropped here). The Springer page confirms author, volume, pages, date and that it replies to Hadley and Hayward's 'Strong semantic systematicity from Hebbian connectionist learning' (same journal, 1997). No abstract is deposited (Crossref, OpenAlex) and the Springer page shows none. Added only because Hadley's 1997 reply (hadley1997explaining) answers this paper; it is cited in note 01 only as the target of that reply, so claim fidelity is not_checked."
+  },
+  {
+    "key": "hadley1997explaining",
+    "entry_type": "article",
+    "authors": [
+      "Hadley, Robert F."
+    ],
+    "year": 1997,
+    "title": "Explaining systematicity: A reply to Kenneth Aizawa",
+    "venue": "Minds and Machines",
+    "volume": "7",
+    "issue": "4",
+    "pages": "571-579",
+    "publisher": "Kluwer Academic Publishers",
+    "doi": "10.1023/A:1008252322227",
+    "url": "https://doi.org/10.1023/A:1008252322227",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://link.springer.com/article/10.1023/A:1008252322227",
+    "note": "Pass p90 (2026-12-07), residual R14. Crossref and OpenAlex (W1602895710) match: single author, Minds and Machines 7(4), 571-579, November 1997. No abstract in Crossref or OpenAlex; the Springer article page shows the abstract and reference list (full text paywalled). Abstract (quoted in parts): 'In his discussion of results which I (with Michael Hayward) recently reported in this journal, Kenneth Aizawa takes issue with two of our conclusions, which are: (a) that our connectionist model provides a basis for explaining systematicity within the realm of sentence comprehension, and subject to a limited range of syntax, (b) that the model does not employ structure-sensitive processing, and that this is clearly true in the early stages of the network's training. Ultimately, Aizawa rejects both (a) and (b) for reasons which I think are ill-founded. In what follows, I offer a defense of our position', arguing 'that Aizawa adopts a standard of explanation that many accepted scientific explanations could not meet' and 'that Aizawa misconstrues the relevant meaning of \"structure-sensitive process\"'. Correction to the triage description: the reply's direct target is Aizawa's Minds and Machines paper 'Exhibiting versus explaining systematicity: A reply to Hadley and Hayward' (1997, 7(1), 39-55; aizawa1997exhibiting); its reference list also cites 'Explaining systematicity' (Mind and Language, then forthcoming) and Hadley's 'Cognition, systematicity and nomic necessity'. It is therefore a published reply to Aizawa's explanatory standard, not a reply addressed specifically to the Mind & Language article. Claim as stated in the note 01 addendum is supported by the abstract."
+  },
+  {
+    "key": "cummins2012precis",
+    "entry_type": "article",
+    "authors": [
+      "Cummins, Robert"
+    ],
+    "year": 2012,
+    "title": "Précis of \"The World in the Head\"",
+    "venue": "ProtoSociology",
+    "volume": "29",
+    "issue": "",
+    "pages": "207-222",
+    "publisher": "Philosophy Documentation Center",
+    "doi": "10.5840/protosociology20122911",
+    "url": "https://doi.org/10.5840/protosociology20122911",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://www.protosociology.de/Download/Cummins-World.pdf",
+    "note": "Pass p90 (2026-12-07), residual R10. Crossref and OpenAlex (W2738439305) match: Robert Cummins, ProtoSociology 29 (2012), 207-222 (Crossref also lists 'ProtoSociology Project' as an additional corporate contributor). Full text read in the publisher's open online edition ('ProtoSociology - Essays on Philosophy', pp. 5-18 of that edition); its opening text matches the text OpenAlex indexes for the DOI. Marked not peer reviewed because it is an author's précis of his own collection. Section 'Systematicity' summarises chapters 3 ('Systematicity', the reprint of Cummins 1996) and 4 of The World in the Head (2010): premise (i) 'Thought is systematic' 'actually assumes what the argument is supposed to prove, namely that thoughts have propositional contents with a language-like syntax'; 'What is patently systematic is language'; 'There is something to be said for the idea that cognizing systematic domains should be explained by appeal to representations that share structure with representational targets in those domains (Cummins, 1996). But humans and other animals cognize many systematic domains that are not isomorphic to language, so arguments exactly parallel to one that moves from (i') to (ii) will also give us reason to think that human cognitive architecture requires representations that share structure with music, space, color'. Used in note 01 only as Cummins's own statement of the 1996 argument; supported."
+  },
+  {
+    "key": "groen2026elife",
+    "entry_type": "misc",
+    "authors": [
+      "Groen, Iris I. A."
+    ],
+    "year": 2026,
+    "title": "eLife Assessment: A geometric shape regularity effect in the human brain",
+    "venue": "eLife (peer-review material for Sablé-Meyer et al., eLife 14, RP106464, version of record)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "eLife Sciences Publications",
+    "doi": "10.7554/eLife.106464.3.sa0",
+    "url": "https://doi.org/10.7554/eLife.106464.3.sa0",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.elifesciences.org/articles/106464",
+    "note": "Pass p90 (2026-12-07), residual R11. Crossref peer-review record (type editor-report, stage pre-publication, is-review-of 10.7554/eLife.106464.3, issued 12 January 2026) names Iris I. A. Groen (Reviewing Editor, University of Amsterdam; Senior Editor Michael J. Frank) as author. Text read in the eLife API record of the version of record (significance 'important', strength 'solid'): 'This important series of studies provides converging results from complementary neuroimaging and behavioral experiments to identify human brain regions involved in representing regular geometric shapes and their core features. ... The evidence supporting the presence of representation of geometric shape regularity in dorsal parietal and prefrontal cortex is solid, but does not directly demonstrate that these circuits overlap with those involved in mathematical reasoning. Furthermore, the links to defining features of geometric objects and with mathematical and symbolic reasoning would benefit from stronger evidence from more fine-tuned experimental tasks varying the stimuli and experience.' Identical text in the version-2 assessment (10.7554/eLife.106464.2.sa4, 25 November 2025); the version-1 assessment (10.7554/eLife.106464.1.sa3, May 2025) said the 'claimed link with mathematical reasoning, the influence of experimental tasks, and the role of experience ... require further elucidation'. The assessment does NOT mention the 'language of thought' label: note 01 (section F, Gaps) attributed that doubt to the assessment, which is a misattribution; the doubt is in Reviewer #3's public review (anonymous2026reviewer). Claim as restated in the note 01 addendum is supported."
+  },
+  {
+    "key": "anonymous2026reviewer",
+    "entry_type": "misc",
+    "authors": [
+      "Anonymous"
+    ],
+    "year": 2026,
+    "title": "Reviewer #3 (Public review): A geometric shape regularity effect in the human brain",
+    "venue": "eLife (peer-review material for Sablé-Meyer et al., eLife 14, RP106464, version of record)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "eLife Sciences Publications",
+    "doi": "10.7554/eLife.106464.3.sa3",
+    "url": "https://doi.org/10.7554/eLife.106464.3.sa3",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.elifesciences.org/articles/106464",
+    "note": "Pass p90 (2026-12-07), residual R11. Crossref peer-review record (type referee-report, is-review-of 10.7554/eLife.106464.3, issued 12 January 2026; no author: the reviewer is anonymous). Text read in the eLife API record of the version of record; identical to Reviewer #3's revised public review of version 2 (10.7554/eLife.106464.2.sa1, 25 November 2025, read via the eLife enhanced-preprint API). Weaknesses: 'I have reservations of the authors' use of \"symbolic.\" They seem to interpret \"symbolic\" as relying on \"discrete, exact, rule-based features.\" Words are generally considered to symbolic (that is their major function), yet words do not meet those criteria. ... Relatedly, calling abstract or generalized representations of forms a distinct \"language of thought\" doesn't seem supportable by the current findings. Minimally, a language has elements that are combined more or less according to rules. The authors present evidence for geometric forms as elements but nowhere is there evidence for combining them into meaningful strings.' Also: 'Finding overlapping brain areas for geometric forms and number is intriguing but doesn't show how they are related.' The version-1 review (10.7554/eLife.106464.1.sa0, May 2025) only asked that the use of 'symbolic' be expanded. Reviewer #2 (VoR, 10.7554/eLife.106464.3.sa2) separately found 'only weak and indirect evidence ... that geometric reasoning ... draws on the same circuits as math'. Supported."
+  },
+  {
+    "key": "sablemeyer2026author",
+    "entry_type": "misc",
+    "authors": [
+      "Sablé-Meyer, Mathias",
+      "Benjamin, Lucas",
+      "Potier Watkins, Cassandra",
+      "He, Chenxi",
+      "Pajot, Maxence",
+      "Morfoisse, Théo",
+      "Al Roumi, Fosca",
+      "Dehaene, Stanislas"
+    ],
+    "year": 2026,
+    "title": "Author response: A geometric shape regularity effect in the human brain",
+    "venue": "eLife (peer-review material for Sablé-Meyer et al., eLife 14, RP106464, version of record)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "eLife Sciences Publications",
+    "doi": "10.7554/eLife.106464.3.sa4",
+    "url": "https://doi.org/10.7554/eLife.106464.3.sa4",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.elifesciences.org/articles/106464",
+    "note": "Pass p90 (2026-12-07), residual R11. Crossref peer-review record (type author-comment, is-review-of 10.7554/eLife.106464.3, issued 12 January 2026) lists the eight article authors. Text read in the eLife API record of the version of record. It is headed 'The following is the authors' response to the original reviews' and is textually identical (difflib ratio 0.9995) to the version-2 author response (10.7554/eLife.106464.2.sa0, 25 November 2025): it answers the version-1 reviews, not Reviewer #3's revised 'language of thought' objection, to which no published author reply was located. To Reviewer #3's request to expand 'symbolic' the authors added a definition ('we sometimes refer to this model as \"symbolic\" because it relies on discrete, exact, rule-based features rather than continuous representations ... geometric shapes are postulated to be represented by symbolic expressions in a \"language-of-thought\"'), then conceded: 'Here, however, the present experiments do not directly probe this format of a representation. We have therefore simplified our wording and removed many of our use of the word \"symbolic\" in favor of the more specific \"geometric features\".' They add that 'our hypothesis, which isn't tested in the present article, is that the emergence of a pervasive ability to represent aspects of the world as compact expressions in a mental \"language-of-thought\" is what underlies many domains of specific human competence'. On the mathematics overlap (Reviewer #2) they added overlap analyses and the caveat that 'overlap in brain activation does not suffice to conclude that the same computational processes are involved'. The VoR still proposes that the human shape code 'would involve a distinct \"language of thought\"' and that the findings point 'to a system for symbolic geometric representation in humans' (impact statement). Supported."
+  },
+  {
+    "key": "quiltydunn2026visual",
+    "entry_type": "article",
+    "authors": [
+      "Quilty-Dunn, Jake"
+    ],
+    "year": 2026,
+    "title": "Visual icons",
+    "venue": "Philosophy and Phenomenological Research",
+    "volume": "113",
+    "issue": "2",
+    "pages": "327-345",
+    "publisher": "Wiley",
+    "doi": "10.1111/phpr.70141",
+    "url": "https://doi.org/10.1111/phpr.70141",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.crossref.org/works/10.1111/phpr.70141",
+    "note": "Pass p90 (2026-12-07), residual R26. Crossref matches: single author, Philosophy and Phenomenological Research 113(2), 327-345, 2026 (issue date 30 June 2026). Found while screening the 312 works that OpenAlex lists as citing quiltydunn2023best, mcgrath2023properties or quiltydunn2023language. Abstract (OpenAlex): the article 'identifies five signature properties of iconic representations ... item-richness, feature-richness, spatiotemporal composition, holistic composition, and analog primitives', identifies 'scene-based early vision' as a candidate class of processes 'and argues that the signature properties of icons cluster together in those processes'. A philosophical cluster argument for the iconic format, not a statistical co-occurrence test of the six LoT properties. Full text not read. Supported as stated in the note 01 addendum."
+  }
+]

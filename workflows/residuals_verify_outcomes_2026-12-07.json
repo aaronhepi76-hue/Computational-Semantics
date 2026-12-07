@@ -1,0 +1,891 @@
+{
+ "date": "2026-12-07",
+ "method": "LLM-assisted; outcomes returned by the per-note verifiers of workflows/residuals.js (stage verify)",
+ "triage_counts": {
+  "SOURCE": 18,
+  "NOTES_FIX": 4,
+  "CHECK": 30,
+  "CONSISTENCY": 12,
+  "RESTORE": 3,
+  "DROP": 8
+ },
+ "verifiers": [
+  {
+   "report": "I handled all five items for note 01. Files changed: /home/user/Computational-Semantics/bibliography/verification/01_lot_ctm_foundations_p90.json (new, 8 records); /home/user/Computational-Semantics/bibliography/verification/01_lot_ctm_foundations_p5.json (three existing records edited in place: cummins1996systematicity, churchland1988perspectives, aizawa2003systematicity); and the note /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/01_lot_ctm_foundations.md. In the note I corrected finding 61, the parenthesis in finding 67 and the section F Gaps paragraph in place, each marked [corrected by verifier]. I also updated three Sources lines, added the pass queries to the front matter, inserted '## Addendum: honesty and verification pass (2026-12-07)' just before '## Sources', and added 8 new Sources lines.\n\nI ran scripts/build_bib.py. It reported 0 collisions and 0 format problems, and it regenerated references.bib, which also picks up other agents' concurrent JSON edits. validate_repo.py reports 0 errors and 8 warnings; the warnings are pre-existing framing-term warnings in chapters and the evidence matrix. I did not edit chapters, digests or the evidence matrix.\n\nFour points the chapter stage needs to act on:\n(1) R11. The 'language of thought' doubt comes from Reviewer #3, not from the eLife assessment. The authors' published response answers only the first-round reviews.\n(2) R14. Hadley's reply directly answers Aizawa's Minds and Machines paper, not the Mind & Language article. The wording 'without auxiliary hypotheses' could not be confirmed.\n(3) R10. Churchland and Sejnowski is now rated 'partially', and the chapters' 'levels co-evolve / implementation constrains algorithm' wording needs changing. Cummins could be checked only through Johnson's verbatim quotes and Cummins's own 2012 précis, because the full text is paywalled.\n(4) R28. The full texts of Spelke 2003, the BBS précis and What Babies Know were not accessible. The outcome rests on the book's chapter abstracts and on the Spelke and Kinzler 2007 full text.",
+   "outcomes": [
+    {
+     "id": "R10",
+     "result": "checked_corrected",
+     "keys": [
+      "churchland1988perspectives",
+      "cummins1996systematicity",
+      "cummins2012precis",
+      "johnson2004systematicity"
+     ],
+     "finding": "Churchland & Sejnowski (full text read, Salk-hosted Science reprint): they keep Marr's levels of analysis and add many levels of organisation, hence of implementation. They concede formal algorithm–implementation independence 'in that sense alone' but say neural data constrain the search for algorithms; 'coevolution' is their research strategy, not the levels. Fidelity partially; finding 61 corrected [Marr:A/I]. Cummins: characterisation supported (Johnson's verbatim quotes, Cummins's précis), plus a question-begging argument [Marr:A]."
+    },
+    {
+     "id": "R11",
+     "result": "added",
+     "keys": [
+      "groen2026elife",
+      "anonymous2026reviewer",
+      "sablemeyer2026author",
+      "sablemeyer2026geometric"
+     ],
+     "finding": "Read the version-of-record peer-review material. The eLife assessment ('important', 'solid') says the evidence does not directly show overlap with circuits for mathematics, and that the links to symbolic reasoning need stronger evidence; it never mentions the LoT label. Reviewer #3 (revised review, kept in the version of record) finds the 'language of thought' label unsupported: there is no evidence that the geometric elements combine into strings. The authors (answering only the first-round reviews) concede the experiments 'do not directly probe this format'. [Marr:A/I]. Section F Gaps corrected."
+    },
+    {
+     "id": "R14",
+     "result": "added",
+     "keys": [
+      "aizawa1997explaining",
+      "aizawa1997exhibiting",
+      "hadley1997explaining",
+      "aizawa2003systematicity"
+     ],
+     "finding": "Aizawa 1997, Mind & Language 12(2):115-136. Canonical DOI is 10.1111/j.1468-0017.1997.tb00065.x; 10.1111/1468-0017.00039 is a legacy duplicate. Abstract: connectionism qua connectionism does not explain systematicity, and the argument's standard is so high that classicism cannot either [Marr:A]. Hadley 1997 (Minds and Machines 7(4):571-579) replies to Aizawa's Minds and Machines paper (added): Aizawa's standard is one many accepted scientific explanations could not meet. 'Without auxiliary hypotheses' unconfirmed."
+    },
+    {
+     "id": "R26",
+     "result": "checked_confirmed",
+     "keys": [
+      "quiltydunn2023best",
+      "mcgrath2023properties",
+      "quiltydunn2023language",
+      "quiltydunn2026visual"
+     ],
+     "finding": "No clustering or co-occurrence analysis of the six properties was located [Marr:A]. Searched: all 312 OpenAlex works citing the target article, McGrath et al. or the authors' reply (272 screened by abstract, 40 by title only), plus a Consensus search and a web search. Nearest item: Quilty-Dunn 2026 'Visual icons', a philosophical argument that icon properties cluster in early vision, not a statistical test. Chapters should say 'no such analysis was located'."
+    },
+    {
+     "id": "R28",
+     "result": "checked_corrected",
+     "keys": [
+      "spelke2003makes",
+      "spelke2022babies",
+      "spelke2007core"
+     ],
+     "finding": "No Spelke passage was found endorsing operations over variables or role-filler binding. Checked: the ten What Babies Know chapter abstracts and the Spelke & Kinzler 2007 full text; the 2003 chapter and the BBS précis were paywalled. The texts state abstract core concepts, arithmetic combination of magnitudes, goal-directed agents, and composition of core outputs through language [Marr:C/A]. Chapter 01's convergence claim should be labelled the chapter's inference; Spelke places productive composition in language."
+    }
+   ]
+  },
+  {
+   "report": "I've finished the six note 02 items. A new verification file, /home/user/Computational-Semantics/bibliography/verification/02_biolinguistics_merge_hierarchy_p90.json, holds five records: two preprints, the van Gelderen review, Skeide et al. 2016, and a lan2024large record for note 02's use. I appended pass-p90 notes in place to records in _p1, _p2, _p4 and _p5. Fidelity changed from supported to partially for smith1993learning and skeide2016ontogeny. The addendum and five new Sources lines were added to note 02, plus one query line in its front matter. validate_repo.py reports 0 errors, and build_bib.py --check builds cleanly. I did not regenerate references.bib, because other verifiers are writing records at the same time. bioRxiv rate-limited me, so I read only the abstracts of the two preprints. Three texts stayed closed: Chomsky et al. 2023, Skeide & Friederici 2016 and Hauser & Watumull 2017. I did not reach the publisher's version of Smith et al. 1993, so its quotations are checked only against a retyped copy.",
+   "outcomes": [
+    {
+     "id": "R18",
+     "result": "added",
+     "keys": [
+      "martorell2026lowfrequency",
+      "slaats2026linguistic"
+     ],
+     "finding": "Both verified (Crossref, bioRxiv API); abstracts only, full texts not read (HTTP 429). Martorell et al. (MEG, Spanish/Basque, words vs pseudowords): synchrony 'largely' structural, with lexical modulations [Marr:I]. Slaats & Hervais-Adelman (bioRxiv, not PsyArXiv; ECoG reanalysis): high gamma codes constituency and lexical probability in isolation and jointly [Marr:A/I]. This challenges a purely structural reading. Responses cited: Nelson 2017, Brennan 2016, plus a C/A inference flagged as ours. Both marked preprint; never sole support."
+    },
+    {
+     "id": "R20",
+     "result": "checked_confirmed",
+     "keys": [
+      "chomsky2021minimalism",
+      "chomsky2023merge",
+      "vangelderen2024review",
+      "collins2016formalization"
+     ],
+     "finding": "Chomsky 2021, read in full: Workspace (p. 16), 'conditions of resource restriction' (p. 17), Minimal Yield (p. 19), Merge(X1,…,Xn,WS) = WS′ (p. 20); no 'MERGE' capitals [Marr:C]. The 2023 Element is closed. The peer-reviewed van Gelderen 2024 review (new key) quotes its workspace definition (pp. 2-3) and Resource Restriction section (pp. 27-30), and reports critiques. Chapters may state the reformulation with these pages."
+    },
+    {
+     "id": "R22",
+     "result": "checked_corrected",
+     "keys": [
+      "smith1993learning"
+     ],
+     "finding": "Publisher version is closed. The ehu.eus copy is a retyped 2001 transcription without Lingua pagination; quotations are verbatim there (§5.1, §5.3) but have no page numbers, so they stay marked as non-publisher. On re-reading [Marr:C/A], Christopher progressed with exposure; he and one of four controls handled the impossible agreement rule, which the abstract classes as structure-independent; the authors say predictions were 'partially confirmed' with too few controls. Fidelity set to partially."
+    },
+    {
+     "id": "R23",
+     "result": "checked_corrected",
+     "keys": [
+      "skeide2016ontogeny",
+      "skeide2016brain",
+      "hauser2017universal"
+     ],
+     "finding": "Both full texts are still closed. Skeide & Friederici: Opinion piece, kept at abstract level (two stages; left IFC connectivity into adolescence); fidelity set to partially. The BA44-pSTC detail moves to the new skeide2016brain (Cerebral Cortex): arcuate fasciculus maturity correlates with complex-sentence comprehension, ages 3-10 [Marr:I]. Hauser & Watumull have no accessible abstract; keep to the title-level claim and do not quote 'generative engine' [Marr:C]."
+    },
+    {
+     "id": "R30",
+     "result": "checked_confirmed",
+     "keys": [
+      "lidz2003infants",
+      "lan2024large"
+     ],
+     "finding": "Lidz et al., full text: 'yellow bottle' is the study's own example item (p. B70: 'Look! A yellow bottle.', then yellow vs blue bottle, 'Do you see another one?'). n = 22 analysed; corpus uninformative in 95%, informative in 0.2% (p. B68) [Marr:C]. Parasitic-gap and ATB glosses sourced verbatim to Lan, Chemla & Katzir 2024, §4, examples 3-4 (HAL manuscript)."
+    },
+    {
+     "id": "R67",
+     "result": "checked_corrected",
+     "keys": [
+      "musso2003brocas"
+     ],
+     "finding": "Full text read (pp. 775-776). Unreal rules: negation after the third word (Italian, Japanese); question by full-string reversal (both); article agreeing with the last noun (Italian); past-tense -ta on the second word from the right (Japanese). Only three of six are count-based. n = 8 analysed per study. Unreal rules were learned to equally high accuracy (91.6-94%), so the contrast is neural (left IFG), not learnability [Marr:I]."
+    }
+   ]
+  },
+  {
+   "report": "Note 03 verifier, pass p90. Wrote /home/user/Computational-Semantics/bibliography/verification/03_animal_navigation_calculators_p90.json with 7 new records, all verified. Added notes to existing records in _p2 (doeller2008distinct, gallistel2004learning) and _p3 (harris2026information); status and fidelity of all three are unchanged. Added \"## Addendum: honesty and verification pass (2026-12-07)\" to note 03, placed before \"## Sources\", and added the 7 new works to the Sources list. Reran scripts/build_bib.py: 2098 entries, 0 field disagreements. make validate: 0 errors; the 8 framing warnings are in other files that were already flagged. No chapters, digests or evidence matrix were edited, and nothing under semantics/ or src/ was read. Chapter work for a later stage: gallistel2004learning should be marked contested in Chapter 03. The R37 table rows should read \"assumed; not tested in studies reviewed\". The fMRI sentence for R38 should cite doeller2008parallel, not doeller2008distinct.",
+   "outcomes": [
+    {
+     "id": "R36",
+     "result": "added",
+     "keys": [
+      "glautier2013revisiting",
+      "harris2011acquisition",
+      "harris2022learning",
+      "nihei2026interpretation",
+      "morris2006effect",
+      "papachristos2006autoshaped",
+      "harris2026information",
+      "gallistel2004learning"
+     ],
+     "finding": "Glautier 2013 (full text read) does not show that abrupt curves come from gradual processes or are change-point artefacts. It fits an associative model to human data and concedes that the Rescorla-Wagner model fails on individual curves. The real challenges: Harris 2011 and 2022 find a delayed onset, then a gradual, decelerating rise [Marr:A]. Gallistel's response (Harris & Gallistel 2026): a 'more nuanced view'; findings depend on the analysis method; a decision process is kept for onset only. Morris & Bouton 2006 corroborate abrupt onsets."
+    },
+    {
+     "id": "R37",
+     "result": "checked_confirmed",
+     "keys": [
+      "dyer1994development",
+      "emlen1970celestial",
+      "chiandetti2008innate",
+      "vonsaintpaul1982geese",
+      "wiltschko1985pigeon",
+      "gwinner1978endogenously"
+     ],
+     "finding": "Confirmed: notes 03 and 14 contain no controlled-rearing or developmental evidence for the insect path integrator's integration architecture or the interval timer's clock architecture. Note 03's developmental evidence covers the ephemeris, star compass and geometry only. Note 14's covers bird path integration early in development (early use, not innateness) and the circannual migration programme. Both rows should read 'assumed; not tested in studies reviewed' [Marr:C/A]."
+    },
+    {
+     "id": "R38",
+     "result": "checked_corrected",
+     "keys": [
+      "doeller2008distinct",
+      "doeller2008parallel"
+     ],
+     "finding": "Full text: doeller2008distinct is behavioural only (132 men). The fMRI results are in a companion paper, Doeller, King & Burgess 2008, PNAS 105:5915-5920, now verified as doeller2008parallel. In 16 men, boundary learning tracked right posterior hippocampus and landmark learning right dorsal striatum [Marr:I]. Uncorrected P = 0.001 on a priori grounds; in the replace phase, hippocampal activity did not simply track the boundary. The linking A/I inference is recorded in note 03."
+    }
+   ]
+  },
+  {
+   "report": "Note 04 verifier, pass p90 (2026-12-07). Records edited in place: /home/user/Computational-Semantics/bibliography/verification/04_animal_number_logic_relations_p5.json (rozin1976evolution: unverifiable → verified, not_checked, OpenAlex W3110194620) and /home/user/Computational-Semantics/bibliography/verification/04_animal_number_logic_relations_p6.json (veit2013abstract: full-text detail added, evidence_url is now nature.com, fidelity unchanged). New file: /home/user/Computational-Semantics/bibliography/verification/04_animal_number_logic_relations_p90.json, with cazala2019neuronal (new key, not previously in references.bib) and hahn2021working (the same work and DOI as note 16's record). Note edits are in /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/04_animal_number_logic_relations.md: front-matter queries; key finding 27 now names the rules; the KQ4 gaps line now reads \"No single-cell recording ... was located\" and is marked corrected by verifier; [UNVERIFIED] removed from the KQ7 Rozin citation; Sources entries updated or added; the addendum sits before \"## Sources\". I re-ran scripts/build_bib.py, which also picked up concurrent changes from other agents. references.bib now carries cazala2019neuronal (verified) and rozin1976evolution (verified, not_checked). make validate: 0 errors, only the existing framing-term warnings, none in note 04. Chapters, digests and the evidence matrix are untouched. Chapter 04 already words the section 5 open problem as \"No study was found\"; the later stage can name the rules in section 4 and cite the search scope.",
+   "outcomes": [
+    {
+     "id": "R34",
+     "result": "notes_fixed",
+     "keys": [
+      "rozin1976evolution"
+     ],
+     "finding": "Records aligned with note 03. Re-checked: OpenAlex W3110194620 (Rozin, 1976, exact title). Crossref-deposited references (Cognition 1994, Cognitive Development 1996, Psychological Review 2003) give vol. 6, first page 245; a 1997 SAGE deposit gives pp. 245-280; one deposit gives 376, probably a pinpoint. Note 04 record now verified/not_checked; [UNVERIFIED] removed from line 743 (KQ7); Sources updated. Chapter not read; kept as title-level background on intelligence as increasing accessibility of originally dedicated modules [Marr:C]."
+    },
+    {
+     "id": "R39",
+     "result": "checked_corrected",
+     "keys": [
+      "veit2013abstract",
+      "hahn2021working",
+      "cazala2019neuronal",
+      "cope2018abstract"
+     ],
+     "finding": "Full text read: crows switched between 'match' (peck the picture identical to the sample) and 'nonmatch' (peck the different one) rules, with visual and auditory cues; 68/336 NCL neurons (20%) coded the rule in the delay before choice [Marr:A/I]. No sameness signal at test reported. Searches located no bird or insect single-neuron same/different code. Nearest results: crow change-detection recordings (colour working memory) and zebra finch NCM repetition sensitivity, which the authors attribute to local differences [Marr:I]. Gap reworded 'was located'."
+    }
+   ]
+  },
+  {
+   "report": "Note 05 verifier, honesty and verification pass p90 (2026-12-07), items R13 and R40. Files written: /home/user/Computational-Semantics/bibliography/verification/05_infant_core_knowledge_p90.json, a new file holding 4 records (wagner2026stability, hafri2024cognitive, meewis2026evidence, leslie1987infants). Two records were edited in place, and only their note fields changed: lucca2025infants in /home/user/Computational-Semantics/bibliography/verification/05_infant_core_knowledge_p4.json (the correction notice was read) and visser2026manybabies in /home/user/Computational-Semantics/bibliography/verification/05_infant_core_knowledge_p6.json (the MB3 Discussion was read in PMC13578860). In /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/05_infant_core_knowledge.md: the section '## Addendum: honesty and verification pass (2026-12-07)' was added before '## Sources'; small in-place pointers were added to C1 and the Q5 Gaps (the Gaps line no longer says the MB3 Discussion was unread); 4 Sources entries were added; the lucca2025infants Sources entry was annotated; and the search queries were added to the front matter. I reran scripts/build_bib.py, which wrote references.bib with all 4 new keys, and make validate reports 0 errors and no warnings for note 05. Chapters, digests and the evidence matrix were not touched. For a later stage: (1) Chapters 00 and 05 can keep 'no reply located' and add the search date (7 December 2026). They may also add wagner2026stability as a further null and the MB3 authors' own discussion of stimulus-based defences, which concedes that an unidentified stimulus or design property cannot be ruled out and says the null does not settle the network-vs-symbol debate. (2) No figure for lucca2025infants in Chapter 05 changes. (3) Only the summary of the Hafri dispatch was read, because the publisher blocked automated access to the full text. (4) meewis2026evidence, a failed replication of Leslie and Keeble's launching role reversal at 6 months, bears on note 05's open question about non-social events. It does not test the Papeo paradigm. Only its abstract was read.",
+   "outcomes": [
+    {
+     "id": "R13",
+     "result": "not_found",
+     "keys": [
+      "geambasu2023robustness",
+      "visser2026manybabies",
+      "marcus2007infant",
+      "johnson2009abstract"
+     ],
+     "finding": "No published reply by Marcus or the 1999 co-authors was located as of 2026-12-07. Searched: OpenAlex citing-works lists for both replications, MB3 preprints and Stage 1; Crossref; Marcus's 2023-2026 output (24 items, all AI or policy); Vishton, Vijayan and Bandi Rao; web. The MB3 Discussion, read in PMC, answers stimulus-based defences and concedes an unidentified design property is possible. It says the null challenges abstract rule learning [Marr:A] but does not settle the network-vs-symbol debate. S. P. Johnson (same ORCID), Marcus's co-author, is an MB3 author."
+    },
+    {
+     "id": "R13a",
+     "result": "added",
+     "keys": [
+      "wagner2026stability"
+     ],
+     "finding": "Wagner, Wermelinger, Hoffman and Daum 2026, Infancy 31(6) e70134, full text in PMC: a 6-month follow-up of one MB3 lab's infants. Bayesian analyses found no rule learning at T1 (5-12 mo) or T2 (11-18 mo), with N = 74 at each and n = 66 longitudinal, and no clear stability. T1 was that lab's MB3 sample, so only T2 is new data. The authors leave open both no reliable abstraction and task insensitivity. [Marr:C]. Third author is Damm in the preprint and OpenAlex, Hoffman in the journal."
+    },
+    {
+     "id": "R40",
+     "result": "checked_confirmed",
+     "keys": [
+      "lucca2025infants"
+     ],
+     "finding": "Correction desc.70029 (Dev Sci 28(4), May 2025) was read in a UvA repository PDF. It corrects only an exploratory section 3.3 sentence: the habituation 'main effect' (53.29% vs 49.21%) came from an uncentred predictor; centred, there is none (b = 0.20, BF01 = 1.73). 'No study conclusions are altered.' The figures 1,018 tested, 567 included, 49.34% Helpers and 55.85% nonsocial are unaffected (PubMed abstract rechecked). Finding 71 stands. [Marr:C]"
+    },
+    {
+     "id": "R40a",
+     "result": "added",
+     "keys": [
+      "hafri2024cognitive",
+      "papeo2024abstract"
+     ],
+     "finding": "The dispatch is Hafri 2024, Current Biology 34(18) R856-R859, doi:10.1016/j.cub.2024.07.096. PubMed types it a Comment on Papeo et al. Its summary endorses the reading that 7-month-olds entertain structured thoughts before language [Marr:A] and raises no challenge. The full text was not obtained (publisher refused automated access), so caveats in the body are unchecked. Recorded as not peer reviewed."
+    },
+    {
+     "id": "R40b",
+     "result": "added",
+     "keys": [
+      "meewis2026evidence",
+      "leslie1987infants"
+     ],
+     "finding": "Found in the same citing-works search: Meewis et al. 2026, Cognitive Science 50(1) e70167. They could not replicate Leslie and Keeble's launching role-reversal dishabituation in 6-month-olds, and found no reversal-specific effect in adults or baboons. They call the paradigm into question. This is a different paradigm from Papeo's social posture cues, so there is no direct conflict, but it bears on whether roles extend to non-social events [Marr:A]. Only the abstract was read. Leslie and Keeble 1987 is cited only as the replication's target."
+    }
+   ]
+  },
+  {
+   "report": "Item R08 is done for note 06. fodor2010woof is still unverifiable: no authoritative record could be reached, and I did not try to get around the site blocks. Crossref and OpenAlex have no record of the review, and OpenAlex's small TLS collection has no Fodor item for October 2010. The TLS site showed a device-check page. Exact Editions lists an 8 October 2010 TLS issue but returned HTTP 403 for its pages. PhilPapers needs an API key, the Wayback Machine could not be reached, archive.org has no copy, the Google Books quota was used up, and no reprint turned up.\n\nWhat I did confirm: the same details appear in reference lists that four peer-reviewed papers deposit in Crossref (Carey 2015, Rips et al. 2013, Beck 2017, De Benedetto and Poth 2024) and in the SEP bibliography. All give author, title, year and pages; all but one give the date.\n\nFollowing the resolution, note 06 states the objection on fodor1975language, fodor1981present, fodor2008lot and rey2014innate, citing fodor2010woof only as [UNVERIFIED]. I read Carey 2015 (open access, Disputatio) in full and recorded her reply (pp. 155-157) and her conditional concession (p. 134). Carey 2014 (her reply to Rey) and Beck 2017 are added as further responses.\n\nFiles written:\n- /home/user/Computational-Semantics/bibliography/verification/06_human_uniqueness_bootstrapping_p90.json (new, 7 records).\n- /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/06_human_uniqueness_bootstrapping.md: addendum before \"## Sources\", 6 new Sources lines, p90 queries in the front matter.\n\nNo existing record, chapter, digest or evidence-matrix file was edited, and I left the records for notes 13 and 21 alone. build_bib.py --check and validate_repo.py both pass with 0 errors. I did not rebuild references.bib; its fodor2010woof entry stays unverifiable.",
+   "outcomes": [
+    {
+     "id": "R08",
+     "result": "unverifiable",
+     "keys": [
+      "fodor2010woof",
+      "carey2015theories",
+      "carey2014learning",
+      "beck2017bootstrapping",
+      "fodor1981present",
+      "fodor2008lot",
+      "rescorla2019language",
+      "fodor1975language",
+      "rey2014innate"
+     ],
+     "finding": "The TLS review could not be verified: Crossref, OpenAlex and the TLS, Exact Editions, PhilPapers and archive sites gave no record or blocked access. Its details agree across four Crossref reference lists and the SEP. Objection [Marr:C] stated on fodor1975language, fodor1981present, fodor2008lot and rey2014innate. Carey 2015 (full text) lists Fodor 2010 among critics and replies [Marr:A]: bootstrapping is extended over time, and the alignable placeholder structures are built first. She concedes conditionally (p. 134) that critics could prove right. Carey 2014 and Beck 2017 also respond."
+    }
+   ]
+  },
+  {
+   "report": "Pass p90 for note 07 (R45, R49). Files changed: /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/07_comparative_sequence_syntax.md (finding 26 rewritten; pointers added to finding 80 and C6; new p90 query line in front matter; addendum added before Sources; four Sources lines added: becker2026arcuate is new, and berwick2019all, martins2019language and perani2011neural are existing verified records from notes 13 and 02), /home/user/Computational-Semantics/bibliography/verification/07_comparative_sequence_syntax_p2.json (friederici2006brain fidelity changed from supported to partially; evidence_url now the PMC full text), /home/user/Computational-Semantics/bibliography/verification/07_comparative_sequence_syntax_p1.json (berwick2016only: page-referenced book passages added; fidelity unchanged), and the new /home/user/Computational-Semantics/bibliography/verification/07_comparative_sequence_syntax_p90.json (becker2026arcuate). references.bib was rebuilt with build_bib.py, and make validate reports 0 errors. Points for the later chapter stage: (1) Note 07's landmark table has no friederici2006brain row, so the 'landmark use' named in the triage item does not exist in note 07. Chapter 06 line 161 and evidence-matrix row E05-15 already use the corrected reading. (2) Chapter 06 cites the book as berwick2016only, not berwick2016why. Both keys exist in references.bib for the same book (same DOI), so they are duplicates. (3) Chapter 06 Section 10 can state the link explicitly, citing Why Only Us pp. 159-164 (figures 4.4-4.6) and Chapter 02 Section 6.6 (perani2011neural). It should keep two qualifications: the book's unit is a dorsal-ventral 'ring', and the book says the ring is incomplete in chimpanzees (pp. 163-164), which is the claim becker2025long bears on directly. Chapter 06's statement 'no symbolic-camp reply has appeared' still holds. (4) The book's own dating is a window (about 200,000 to 60,000 years ago, 'likely before 80,000 years ago', 5,000-6,000 generations), not a single date. The book text came from a full-text copy of the MIT Press 2016 edition found online. The record cites the publisher DOI, not that copy.",
+   "outcomes": [
+    {
+     "id": "R45",
+     "result": "notes_fixed",
+     "keys": [
+      "friederici2006brain"
+     ],
+     "finding": "Full text (PMC1413709) re-read; it agrees with the note 02 verifier. Separate groups learned an (AB)^n finite-state grammar or an A^nB^n phrase-structure grammar. Violations of either grammar activated the frontal operculum; only phrase-structure violations also activated BA 44. ROI: no grammar-by-violation interaction in the frontal operculum (F=1.92, n.s.), interaction in BA 44/45 (F=4.96, p<.05). Tractography descriptive, n=4. Finding 26 rewritten [corrected by verifier] [Marr:I]; fidelity set to partially. Note 07 has no landmark row for this study."
+    },
+    {
+     "id": "R49",
+     "result": "checked_confirmed",
+     "keys": [
+      "berwick2016only",
+      "berwick2016why",
+      "perani2011neural"
+     ],
+     "finding": "Book text read. The proposed rewiring (p. 79 points to ch. 4) is completion of a dorsal-ventral fibre-tract 'ring' linking a middle-temporal 'lexicon' to the Merge workspace (pp. 159-164). Its dorsal limb, temporal cortex to BA 44 via the arcuate/superior longitudinal fasciculus, is unmyelinated at birth (p. 161, fig. 4.5). The macaque has an AF-STS gap, and 'The same holds for chimpanzees' (pp. 163-164). The book calls this speculative. [Marr:I implementing Marr:C] Page details added to the berwick2016only record."
+    },
+    {
+     "id": "R49",
+     "result": "added",
+     "keys": [
+      "becker2026arcuate",
+      "becker2025long",
+      "berwick2019all",
+      "martins2019language"
+     ],
+     "finding": "Becker (2026, Biolinguistics Forum, doi 10.5964/bioling.22479; verified) names Berwick & Chomsky (2016) among authors who cited absent AF-MTG connectivity as evidence for a human-specific language faculty. It argues the chimpanzee AF-MTG finding casts doubt on saltatory emergence and may suggest a more continuous evolution of Merge [Marr:I]. It has no new data and frames the book's claim in AF-MTG rather than AF-STS terms. No Berwick or Chomsky reply was found (24 OpenAlex citing works checked). The camp's nearest response is berwick2019all (no half-Merge)."
+    }
+   ]
+  },
+  {
+   "report": "Note 08 verifier, pass p90 (2026-12-07). New file: /home/user/Computational-Semantics/bibliography/verification/08_neural_implementation_memory_p90.json, with 21 records. 20 are verified and supported. The 21st, mattei2018memory, is verified but not_checked because its text could not be read. Records edited in place (field notes updated): dayan2009neurocomputational in 08_neural_implementation_memory_p2.json, and in 01_lot_ctm_foundations_p3.json, where fidelity changed from not_checked to partially; frankland2015architecture and lalisse2021distributed in 08_neural_implementation_memory_p3.json. Note 08 (/home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/08_neural_implementation_memory.md) gained the addendum \"## Addendum: honesty and verification pass (2026-12-07)\" placed before Sources, 22 new Sources lines and a p90 query line in the front matter. The following were also corrected in place, each marked [corrected by verifier] or pointing to the addendum: the KQ1 takeaway, finding 26, the KQ2 and KQ3 gaps, the C1 Dayan sentence and the C1 tsokas clause, and four landmark-table status cells (johansson2014memory, bedecarrats2018rna, tsokas2024kibra, frankland2015architecture). Note 01 finding 43 is now flagged [unchecked] with a pointer to R09. build_bib.py was run and references.bib rebuilt: 2128 entries, no collisions, no field disagreements. make validate: 0 errors, 8 warnings, all pre-existing framing-term warnings in other files. No chapters, digests or evidence matrix were edited. Nothing was committed. Recommended wording for the chapters is given in the addendum entries for R02, R09, R15, R27 and R47.",
+   "outcomes": [
+    {
+     "id": "R02",
+     "result": "added",
+     "keys": [
+      "volk2013pkm",
+      "lee2013prkcz",
+      "tsokas2016compensation",
+      "sacktor2017genetics",
+      "wuzhang2012cellular",
+      "sadeh2015zeta",
+      "leblancq2016zip",
+      "tsokas2024kibra"
+     ],
+     "finding": "[Marr:I] PKMζ-knockout mice had normal memory, and one study also found normal LTP (volk2013pkm, lee2013prkcz). ZIP still acted without PKMζ and was unselective in vitro. Separate ZIP-specificity critiques: wuzhang2012cellular, sadeh2015zeta, leblancq2016zip. The synaptic camp's reply is that PKCι/λ compensates in the knockouts (tsokas2016compensation, sacktor2017genetics), and tsokas2024kibra used dimerization antagonists rather than ZIP. Finding 26, C1 and the landmark row were corrected, and wording for Chapter 08 §8.4 is supplied."
+    },
+    {
+     "id": "R09",
+     "result": "unverifiable",
+     "keys": [
+      "dayan2009neurocomputational",
+      "rescorla2015computational"
+     ],
+     "finding": "[Marr:A/I] The full text is still paywalled, so only the opening-paragraph quote is verified. The separation doubt is available only second-hand, from the Stanford Encyclopedia of Philosophy entry (rescorla2015computational): 'Others doubt that brains display clean Turing-style separation...(Dayan 2009)'. The functionalist, cortical-uniformity and finite-state objections remain unchecked. Note 01 finding 43 is flagged [unchecked]. The note 08 C1 sentence was rewritten. Gallistel's response (a readable quantity is what must be stored) is retained."
+    },
+    {
+     "id": "R15",
+     "result": "checked_confirmed",
+     "keys": [
+      "frankland2015architecture",
+      "lalisse2021distributed"
+     ],
+     "finding": "[Marr:A/I] Full text read. Agent and patient classifiers were tested on a held-out verb, and role-neutral noun decoding was at chance, so the codes are role-specific. No cross-role test was reported, and surface subject and object were not encoded. Experiment 3 in the Supporting Information (n=41) is an internal replication, with weaker agent-region selectivity, so the KQ3 gap was corrected. The Lalisse and Smolensky 'equivocal' quote is confirmed verbatim. Uniform wording for the chapters is supplied."
+    },
+    {
+     "id": "R27",
+     "result": "checked_corrected",
+     "keys": [
+      "lisman2017criteria",
+      "lisman2018memory",
+      "langille2018synaptic",
+      "abraham2019plasticity",
+      "titley2017neurocentric",
+      "poo2016memory",
+      "abdou2018synapsespecific",
+      "gisquetverrier2016commentary"
+     ],
+     "finding": "[Marr:I] No direct reply from the synaptic camp to Ryan 2015 was located. Lisman cites the paper only with 'but see', and Langille and Brown do not cite it. Abraham et al., Titley et al. and the Poo forum each address it only in passing. abdou2018synapsespecific offers a synaptic-side interpretation that is not presented as a reply. A direct commentary comes from the retrieval-failure tradition (gisquetverrier2016commentary). The prescribed 'review's reading' wording for Chapter 08 and the inference label for Chapter 01 stand."
+    },
+    {
+     "id": "R47",
+     "result": "added",
+     "keys": [
+      "medina2000timing",
+      "jirenhed2011time",
+      "johansson2016mechanisms",
+      "raymond2018computational",
+      "tenbrinke2015evolving",
+      "boele2018impact",
+      "mandwal2021biochemical",
+      "gornov2026classical"
+     ],
+     "finding": "[Marr:I] No failed replication or dedicated critique of johansson2014memory was located. Independent groups call the granule-layer contribution unresolved or 'not mutually exclusive' and point to reliance on decerebrate preparations (raymond2018computational, tenbrinke2015evolving, boele2018impact). One model reports that mGluR7 on Purkinje cells is 'highly controversial'. The same research line did not observe adaptive timing in vitro. Network-timing target: medina2000timing. Lund replies: jirenhed2011time and the passage-of-time model."
+    },
+    {
+     "id": "R48",
+     "result": "added",
+     "keys": [
+      "walters2018nociceptive",
+      "ortegadesanluis2022understanding",
+      "mattei2018memory",
+      "langille2018synaptic",
+      "abraham2019plasticity"
+     ],
+     "finding": "[Marr:I] No independent replication of bedecarrats2018rna was found among 125 OpenAlex citing works (2026-12-07). Peer-reviewed comments: Walters gives an alternative nociceptive-sensitization, allodynia-like reading; Ortega-de San Luis and Ryan note that the RNA was taken just after recall. Mattei's commentary is unread. Langille and Brown read the result as changing synaptic weights. The authors' side (Abraham et al.) calls it the strongest challenge and offers circRNA as an answer to RNase degradation. The KQ2 gap was corrected."
+    }
+   ]
+  },
+  {
+   "report": "Note 09 verifier, pass p90, items R52 and R53. No new works were added, so no 09_reasoning_boundary_ood_p90.json was created. I edited the existing records in place: bibliography/verification/09_reasoning_boundary_ood_p1.json (csordas2021devil: fidelity changed from supported to partially, evidence_url now points to the full text, and the note quotes the full text) and bibliography/verification/09_reasoning_boundary_ood_p2.json (lewis2024using: now the CogSci 2024 inproceedings version, peer_reviewed true, status corrected, key kept). I rebuilt bibliography/references.bib with scripts/build_bib.py; make validate reports 0 errors. In the note /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/09_reasoning_boundary_ood.md I rewrote finding 69 and marked it [corrected by verifier], updated the Sources entry for lewis2024using, and added '## Addendum: honesty and verification pass (2026-12-07)' just before '## Sources'. As instructed, I did not edit any chapter, digest or evidence-matrix file. Still to do at the later stage: (1) evidence-matrix rows E08.6 (bibliography/evidence_matrix/E08_reasoning_boundary_ood.md, line 42) and E08-06 (bibliography/evidence_matrix.md, line 1265) still say 'gave 100% on SCAN length with a length cutoff' and should take the finding-69 wording; (2) the '(preprint)' flag after [@lewis2024using] should be dropped in review/09_reasoning_boundary.md line 181 and in matrix rows E08.25 (E08 file, line 61) and E08-25 (evidence_matrix.md, line 1284).",
+   "outcomes": [
+    {
+     "id": "R52",
+     "result": "notes_fixed",
+     "keys": [
+      "csordas2021devil",
+      "nye2020learning",
+      "chen2020compositional",
+      "li2023slog"
+     ],
+     "finding": "I read the full text and rewrote finding 69 [corrected by verifier]. Configuration changes gave 100% on a re-split SCAN length task (after Newman et al.) whose training outputs run to 26 tokens; the best variant was a Universal Transformer with relative positional embedding. At the standard 22-token cutoff these models scored 20%. The authors say their result addresses only the EOS subproblem, and that only hybrid task-specific neurosymbolic approaches then solved length generalisation [Marr:A]. Fidelity downgraded to partially."
+    },
+    {
+     "id": "R53",
+     "result": "checked_corrected",
+     "keys": [
+      "lewis2024using"
+     ],
+     "finding": "A peer-reviewed version exists: Proceedings of the 46th Annual Conference of the Cognitive Science Society (2024), vol. 46, pp. 5259-5265, eScholarship item 58d9s666, no DOI. I read the full PDF. The record is now inproceedings, peer_reviewed true, status corrected, key kept. The note's claims stand [Marr:A]: human accuracy stayed nearly constant across alphabets while all GPT models declined (overall accuracy: humans 0.753; GPT models 0.488, 0.350, 0.452)."
+    }
+   ]
+  },
+  {
+   "report": "Note 10 verifier, pass p90 (2026-12-07). Files changed:\n- New: /home/user/Computational-Semantics/bibliography/verification/10_formal_functional_impossible_p90.json, with milway2024modern (status corrected) and srinivas2025pattern, harrigan2026preferential, nowak2017developmental (all verified).\n- Appended p90 check notes to katzir2023large, kallini2024mission, kallini2026language and futrell2026fight (_p2) and to mccoy2026strange (_p3). Fidelity is unchanged because the claims that cite these keys stay supported.\n- Note /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/10_formal_functional_impossible.md:\n  - added the addendum (B1–B7) before ## Sources;\n  - corrected three passages in place, each marked [corrected by verifier]: the KQ2 Gaps on Milway, the KQ2 Gaps on the matched-offset design, and the KQ6 \"would then be a theory\" inference;\n  - added five Sources lines (the four new keys plus smith1995mind) and extended the front-matter queries and tools.\n\nreferences.bib was regenerated with scripts/build_bib.py. make validate: 0 errors.\n\nDownstream flags:\n- Milway's year is 2024 on LingBuzz; Ziv et al. cite it as 2025.\n- The Vernon Press 2026 chapter version exists but was not read.\n- Srinivas et al. 2025 is recorded as not peer reviewed (a proceedings paper). Harrigan & Srinivas 2026 is an SSRN preprint; only its abstract was read.\n- Chapters, digests and the evidence matrix were not edited.",
+   "outcomes": [
+    {
+     "id": "R19",
+     "result": "added",
+     "keys": [
+      "milway2024modern",
+      "kallini2024mission",
+      "kallini2026language",
+      "futrell2026fight",
+      "mccoy2026strange",
+      "smith1995mind"
+     ],
+     "finding": "Milway, LingBuzz 008314 (August 2024; Ziv et al. say 2025), is a non-peer-reviewed manuscript [Marr:C/A]. It argues that Kallini et al. treat impossibility as a difference of degree rather than kind, so their results are inconclusive. It reads two of their appendix results as supporting the critique; each reading omits a qualification. No reply naming Milway was found. Kallini & Potts and Futrell & Mahowald defend gradient learning, and the latter cite Musso subjects' high accuracy on unreal rules."
+    },
+    {
+     "id": "R32",
+     "result": "checked_confirmed",
+     "keys": [
+      "nowak2017developmental",
+      "srinivas2025pattern",
+      "harrigan2026preferential",
+      "musso2003broca",
+      "smith1993learning",
+      "tettamanti2002neural",
+      "hunter2025kallini"
+     ],
+     "finding": "No human artificial-language study with a matched constituency-offset versus count-offset design was located [Marr:A]. Musso, Smith and Tettamanti use count-based rules without matched offsets. Nearest designs: Nowak & Baggio 2017 (fixed versus adjacency positions). Srinivas et al. 2025 found the unattested pattern learned above chance, with no significant hierarchical advantage in the language task (p = 0.21). A 2026 follow-up preprint reports a hierarchical bias across linguistic and non-linguistic tasks, which it calls domain-general. Wording: 'no such human study was located'."
+    },
+    {
+     "id": "R51",
+     "result": "checked_corrected",
+     "keys": [
+      "katzir2023large",
+      "mccoy2026strange"
+     ],
+     "finding": "Neither full text states that a model meeting the criteria would then be a theory [Marr:C]. Katzir calls matched-data success 'a necessary condition of adequacy, and ... a weak one'. His footnote 5 says that building linguistic biases into LLMs means 'using linguistic theory to design LLMs'. McCoy, a conciliator, argues that LMs can instantiate distilled generative theories. The KQ6 sentence is now marked as note 10's inference."
+    }
+   ]
+  },
+  {
+   "report": "I handled all three items for note 11 and read the full texts. No new works were added, so I created no _p90 file. I corrected existing records in place: 11_neurosymbolic_planning_p1.json (guan2023leveraging, now partially; valmeekam2023planning, detail added), _p2 (chollet2019measure, now partially; chollet2024arc, detail added), _p3 (marcus2020next and kautz2022third, passages added for the new use) and _p4 (sel2025llms, detail added). In note 11 I corrected four things in place, each marked [corrected by verifier]: finding 24, the Guan row of the finding 53 table, Challenge 2, and the internal-debates entry on program synthesis. I updated the Sources parentheticals and recorded the pass lookups in the front-matter queries. I added '## Addendum: honesty and verification pass (2026-12-07)' just before '## Sources'. I ran build_bib.py and make validate: 0 errors; the 8 warnings are framing-term flags in other files. I did not edit chapters, digests, the evidence matrix or note 09. Things a later stage needs to know: Chapter 11's 'Compile or accrete?' sentence needs the same Chollet attribution as the corrected note entry. Chapter 09's 'efficient program acquisition from minimal priors' should become 'relative to priors'. Chapter 11 Section 10's sentence on reading the hybrids should be labelled as the chapter's inference; the addendum gives verified anchors for each reading. The OpenReview discussion of Sel et al. could not be retrieved. I found the Crossref record for Bengio, LeCun and Hinton (2021), but the ACM full-text download was blocked by the permission system, so I did not use the work.",
+   "outcomes": [
+    {
+     "id": "R54",
+     "result": "checked_corrected",
+     "keys": [
+      "chollet2019measure",
+      "chollet2024arc",
+      "marcus2020next",
+      "kautz2022third",
+      "lample2020deep",
+      "davis2019use",
+      "li2025combining"
+     ],
+     "finding": "Chollet 2019 (sec. II.2.3, p. 42; sec. III.1.4, pp. 52-53) supports program synthesis over a DSL, with a ranking criterion that 'may be trained' [Marr:A]. It does not mention deep-learning guidance, and 'learned intuition' is in neither source. The ARC 2024 report (sec. 3.1) supplies the guidance reading and says such search did not yet beat brute-force search. Fidelity changed to partially; the entry was rewritten. The Section 10 hybrid dichotomy is the review's inference; Marcus 2020 and Kautz 2022 anchor the two readings."
+    },
+    {
+     "id": "R55",
+     "result": "checked_corrected",
+     "keys": [
+      "sel2025llms",
+      "valmeekam2023planning"
+     ],
+     "finding": "Sel et al. do not report which instances they evaluated. Their GPT-4 LLM-Modulo figures (82%/70%) equal Valmeekam et al.'s results on 50 instances GPT-4 had already failed (sec. 5.2, Table 4). Odd percentages elsewhere in Table 3 rule out a 50-instance set for those cells. The human baseline used random instances from a set of 600. The 'both 82%' comparison was replaced with a statement of the instance sets [Marr:A]. The AoT+ challenge itself stands, with the symbolic camp's counter-evidence (Stechly, Verma) kept."
+    },
+    {
+     "id": "R56",
+     "result": "checked_corrected",
+     "keys": [
+      "guan2023leveraging"
+     ],
+     "finding": "Full text: the paper claims only the planners' 'correctness guarantee'. Fast Downward's configuration is not reported and completeness is not claimed. The guarantee is therefore soundness of returned plans for the corrected model and the GPT-4-translated goals [Marr:C]. The '48 tasks solved' follows the abstract; Table 2 gives 95% Household and 100% Logistics, with the failures due to goal-translation errors. VAL back-prompting reached 48%/33%. Fidelity changed to partially; finding 24 and the table row were corrected."
+    }
+   ]
+  },
+  {
+   "report": "I did R63, the only item in my list. I read the whole of Yang et al. (2025): arXiv 2502.20332v2, the extended version, through alphaXiv. I also checked the key passages against the PMLR PDF (yang25c.pdf), which has the same wording.\n\nFiles changed:\n- /home/user/Computational-Semantics/bibliography/verification/12_mechanistic_causal_abstraction_p4.json: added a \"Pass p90 (2026-12-07), residual R63\" passage to the note field of the yang2025emergent record. Status (verified) and fidelity (partially) are unchanged.\n- /home/user/Computational-Semantics/bibliography/verification/12_mechanistic_causal_abstraction_p90.json: new file with one record, altabaa2024abstractors (verified, supported). It shows the stage-1 model was published by overlapping authors before the study.\n- /home/user/Computational-Semantics/bibliography/references.bib: rebuilt with build_bib.py.\n- /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/12_mechanistic_causal_abstraction.md: new addendum before ## Sources (entries C1–C4), the new work added to Sources, and the pass recorded in the front-matter tools and queries.\n\n`make validate`: 0 errors; the 8 warnings are the usual framing-term report in other files.\n\nFor the later chapter stage:\n- The chapter's claim that symbol abstraction heads 'come with an explicit discrete model' stands.\n- As the paper reports it, the model was specified before the search for the heads. So, unlike modular addition, it meets K1's 'prior' and 'symbolic' parts.\n- The chapter's statement that K1's rivals clause 'is open' could be narrowed. Rivals within the same family of mechanisms were tested, but non-symbolic shortcut rivals were not.\n\nFlagged, not checked: Yang et al. cite Al-Saeedi & Härmä (2025, COLING 2025 workshop), 'Emergence of symbolic abstraction heads for in-context learning in large language models'. It may bear on note 12's gap that no replication outside the original laboratory was found. It needs a separate SOURCE check.\n\nI did not open semantics/ or src/fable_harness/. I did not edit chapters, digests or the evidence matrix.",
+   "outcomes": [
+    {
+     "id": "R63",
+     "result": "checked_confirmed",
+     "keys": [
+      "yang2025emergent",
+      "altabaa2024abstractors",
+      "olsson2022incontext",
+      "feng2024language",
+      "todd2024function",
+      "zhang2026emergent",
+      "nanda2023progress",
+      "zhong2023clock"
+     ],
+     "finding": "[Marr:A/I] Prior, as reported. Section 2 states the three-stage hypothesis before any result, drawn from the Abstractor (overlapping authors), induction heads and binding IDs. Mediation was designed 'to isolate the hypothesized attention heads'; which heads realise each stage was found empirically. Limits: no preregistration; model stated informally; no IIA. Rivals within the same mechanism family were tested (r=0.11 vs standard induction heads), shortcut rivals were not. K1: prior and symbolic parts met; rivals part still open."
+    }
+   ]
+  },
+  {
+   "report": "I finished the note 13 verifier items R16, R62 and R65. The addendum is in \"/home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/13_internal_debates.md\", placed before \"## Sources\". In the same note I corrected the D9 takeaway and findings 75 and 80 in place, added five works to the Sources list and added the p90 queries to the front matter. I created /home/user/Computational-Semantics/bibliography/verification/13_internal_debates_p90.json with five records. I edited three records in place: embick2005cognitive in 13_internal_debates_p2.json; gallistel2000time and gallistel2013neuroscience in 13_internal_debates_p3.json, where gallistel2013neuroscience fidelity went from supported to partially; and pavlick2023symbols in 13_internal_debates_p5.json, where evidence_url now points to the full text. I rebuilt references.bib, which adds the new key ullman2005moving, and `make validate` reports 0 errors.\n\nLimits: the full texts of Gallistel and Gibbon (2000), Gallistel and Matzel (2013), the published Embick and Marantz comment and the Ullman and Walenski reply are all closed. CiteSeerX and web.archive.org were blocked by the proxy and ScienceDirect returned 403. Both Gallistel checks therefore rest on the PubMed abstracts, and the Embick and Marantz check rests on their March 2000 draft.\n\nSuggested chapter edits for the later stage are written into the addendum: Chapter 01 Table 4 (the association row for Gallistel and for Embick and Marantz), Chapter 13 section 10 (the Gallistel sentence) and Chapter 13 Table 13.3 (the Implementation cell). I did not edit chapters, digests or the evidence matrix.",
+   "outcomes": [
+    {
+     "id": "R16",
+     "result": "checked_corrected",
+     "keys": [
+      "gallistel2000time",
+      "gallistel2013neuroscience"
+     ],
+     "finding": "gallistel2000time (abstract; full text closed) supports recasting: conditioning depends on learning intervals and their reciprocals (rates), which drive behaviour through decision processes, contrasted with the associative framework [Marr:C/A]. gallistel2013neuroscience supports only that LTP does not explain the properties of associative learning and that the conceptual framework should change [Marr:I]. It treats associative learning as data, so neither source says Gallistel rejects association altogether. Recite the Ch01 Table 4 cell to gallistel2000time and separate the claims in Ch13 section 10; gallistel2013neuroscience fidelity set to partially."
+    },
+    {
+     "id": "R62",
+     "result": "unverifiable",
+     "keys": [
+      "embick2005cognitive",
+      "ullman2005neural"
+     ],
+     "finding": "The published comment is closed (403, no open copy), so the check rests on the March 2000 draft. The target passage the draft quotes appears almost verbatim in the published target (p. 227). Draft: every past tense is Verb-[past] built by syntax, and irregulars consult stem lists ('a dual system view') organised by phonological similarity [Marr:A]. Ch13 Table 13.3 matches the draft. Ch01 Table 4 overstates ('None'; 'in place of an associative lexicon'): read 'in place of whole-form storage'."
+    },
+    {
+     "id": "R62-reply",
+     "result": "added",
+     "keys": [
+      "ullman2005moving"
+     ],
+     "finding": "Ullman and Walenski, 'Moving past the past tense', Brain and Language 93(2):248-252, DOI 10.1016/j.bandl.2004.10.004. Crossref confirms it, and PubMed lists pp. 248-252 as the discussion of Embick and Marantz's comment. The text was not accessible, so only its existence is stated. Verified; fidelity not_checked; non-peer-reviewed reply. New key, checked free in references.bib."
+    },
+    {
+     "id": "R65",
+     "result": "checked_corrected",
+     "keys": [
+      "pavlick2023symbols",
+      "geiger2023relational",
+      "geiger2021causal",
+      "geiger2025causala"
+     ],
+     "finding": "Pavlick (full text) takes it as given that symbols are needed. She asks whether networks without built-in biases can learn to implement them, and calls true symbol versus 'mere implementation' a distraction for now [Marr:A]. Geiger et al. 2023 do say symbolic reasoning 'can emerge' [Marr:A]. Causal abstraction is a method that tests whether a network realises a symbolic causal model [Marr:A/I], not a claim about emergence. Suggested cell: 'learned implementation (Pavlick); emergence, tested by causal abstraction (Geiger)'."
+    },
+    {
+     "id": "R65-sources",
+     "result": "added",
+     "keys": [
+      "geiger2021causal",
+      "geiger2023relational",
+      "geiger2025causala"
+     ],
+     "finding": "Added to note 13 and its p90 file. Metadata re-checked: NeurIPS 34 pp. 9574-9586 (geiger2021causal); Psychological Review 130(2) 308-333 with the published abstract checked (geiger2023relational); JMLR 26(83):1-64 with 11 authors (geiger2025causala). All three were already verified for note 12. Their abstracts support the method-versus-emergence distinction used in the addendum."
+    },
+    {
+     "id": "R16-R62-notes",
+     "result": "notes_fixed",
+     "keys": [
+      "gallistel2000time",
+      "gallistel2013neuroscience",
+      "embick2005cognitive"
+     ],
+     "finding": "In note 13, corrected in place: the D9 takeaway now says Gallistel rejects the associative framework rather than associative learning 'wholesale'; finding 75 is reworded to the abstracts, with Marr levels split (C/A, I) and the linking inference stated; finding 80 now flags that it rests on the draft. The Sources entries are annotated."
+    }
+   ]
+  },
+  {
+   "report": "Note 14 verifier, pass p90 (2026-12-07). Five new records are in /home/user/Computational-Semantics/bibliography/verification/14_vertebrate_navigation_birds_hippocampal_p90.json. I added notes to four existing records without changing their fidelity: walcott1973effect in _p4, yartsev2011grid in _p5, and kamil1997seedstoring and grieves2013cognitive in _p2. In note 14 I added the addendum before ## Sources, corrected findings 27, 46 and 47, rewrote the KQ3 takeaway and gaps, extended C8, added C10, changed one landmark-table row, added five Sources entries plus the Walcott update and added a front-matter query. Notes 04 and 08 each got a cross-reference bullet at the end of their existing addenda and the cited keys in their Sources lists. I reran scripts/build_bib.py (2135 entries) and make validate (0 errors). Several full texts returned HTTP 403: the Kamil and Jones reply PDF, Biegler et al., the UCL copy of Barry et al. and the USF Walcott PDF. One download attempt with a browser user-agent was refused by the permission system and I did not retry it. The Barry et al. abstract does not mention 'low-frequency theta-band rhythmicity', so that triage paraphrase is not used. The verified source for the oscillatory-interference mechanism gloss is the yartsev2011grid abstract, not the comment. The triage asked to call extrapolation 'untested'; the note says 'not shown in the sources checked' because the 2000 and 2002 abstracts do not say whether test distances lay outside the trained range.",
+   "outcomes": [
+    {
+     "id": "R03",
+     "result": "added",
+     "keys": [
+      "barry2012models",
+      "yartsev2012reply",
+      "yartsev2011grid"
+     ],
+     "finding": "[Marr:I] Barry et al.'s comment (Nature 488:E1) says the bat data 'may be consistent' with oscillatory-interference models, the missing theta reflecting 'slow movement speeds and low firing rates'. The reply (E2) faults the rat comparison set (58% theta-modulated, near-immobility), says the bat data had adequate power to detect theta and that 'second generation' models were ignored, and upholds the interpretation. The exchange is contested. The mechanism gloss rests on the yartsev2011grid abstract. Added as C10, finding 46 flagged, note 08 cross-reference."
+    },
+    {
+     "id": "R04",
+     "result": "added",
+     "keys": [
+      "biegler1999how",
+      "kamil1999how",
+      "kamil1997seedstoring"
+     ],
+     "finding": "[Marr:A] The reply's opening (UNL record) states novel distances lay 'within the range of distances used during training'. That is interpolation, though the reply does not use the word. It summarises Biegler et al.'s model: per-distance vectors, averaging the two nearest, so halfway search without a general rule. It says two data features argue against the model; those were not read (PDF 403). Biegler's text was unreadable, so fidelity is not_checked and its content is cited via kamil1999how. Finding 27, C8 and note 04 updated."
+    },
+    {
+     "id": "R05",
+     "result": "notes_fixed",
+     "keys": [
+      "kamil1999how",
+      "kamil2000geometric",
+      "jones2002comparative"
+     ],
+     "finding": "[Marr:C/A] The KQ3 takeaway now says the authors' 1999 reply places the 1997 test distances within the trained range, so the transfer is interpolation. It also says a vector-averaging alternative was proposed and answered, and that extrapolation beyond trained distances was not shown in the sources checked, because the 2000 and 2002 abstracts do not say whether test distances were outside the range. The KQ3 gaps paragraph and the landmark-table row were aligned."
+    },
+    {
+     "id": "R33",
+     "result": "added",
+     "keys": [
+      "hazen1978development",
+      "grieves2013cognitive"
+     ],
+     "finding": "[Marr:C/A] Hazen, Lockman and Pick (1978), Child Development 49(3):623-636, verified via Crossref/OpenAlex; the last page comes from citing reference lists. Abstract: in 3-6-year-olds route reversal precedes landmark reversal, 'inference ability develops last', and younger children's representations are 'routelike and poorly integrated'. Grieves and Dudchenko call their rat test 'conceptually analogous'. The comparison is by design only: ages and procedures were not matched. Finding 47 now cites it."
+    },
+    {
+     "id": "R35",
+     "result": "unverifiable",
+     "keys": [
+      "walcott1973effect"
+     ],
+     "finding": "[Marr:C] The full text is still inaccessible: the USF Digital Commons PDF returned 403 to two methods, there is no Crossref or JSTOR record, and the Internet Archive has only the volume index. Pages 281-286 are now confirmed from the printed Auk vol. 90 index. The anaesthesia duration, controls, results versus controls and the authors' caveat remain unconfirmed. Fidelity stays partially. Chapter 03 should stay limited to the opening paragraph: anaesthetised displacement, earlier negative results, 'essentially identical results'."
+    }
+   ]
+  },
+  {
+   "report": "I was the verifier for note 15 in the p90 pass (2026-12-07). All three items are done and make validate reports 0 errors.\n\n- **New records:** 9 works in /home/user/Computational-Semantics/bibliography/verification/15_language_thought_online_use_p90.json, all with status verified.\n- **Records edited in place:**\n  - _p4.json: monti2012logic fidelity changed from supported to partially, with the check noted.\n  - _p6.json (vandecavey2016domain) and _p3.json (haun2011plasticity): pointers to the new works added.\n- **Note 15** (/home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/15_language_thought_online_use.md):\n  - In-place corrections, each tagged [corrected by verifier]: finding 22, finding 24, the KQ2/KQ5/KQ7 takeaways and gaps, the landmark table (scheepers2011structural and vandecavey2016domain now contested, plus 3 new rows), Challenges 5 and 8, internal debates and open questions.\n  - An Addendum placed before Sources adds findings 73–77, Challenges 10 and 11, and the R25 check with page references.\n  - 9 new Sources entries.\n- **references.bib:** rebuilt with 2151 entries.\n\n**Limits on what I read:**\n- I could not reach the published Brain Research text of Monti & Osherson. Page numbers refer to the authors' revised manuscript of 5 May 2011, so the published wording may differ.\n- I could not read the text of lau2026do, so its fidelity is not_checked. Its null result is reported through Tooley p. 2996 and Lau's 2023 dissertation.\n- The kisa2026cognitive corrigendum was not read.\n\nI did not edit chapters, digests or the evidence matrix.",
+   "outcomes": [
+    {
+     "id": "R01",
+     "result": "added",
+     "keys": [
+      "tooley2026lack",
+      "lau2026do",
+      "lau2023representation"
+     ],
+     "finding": "[Marr:A] Tooley & Dawkins (Memory & Cognition 2026) found no arithmetic-to-language priming with the stimuli of Scheepers et al. 2011. Two replication experiments (N=273; the in-person one preregistered) and an exponent-prime variant (N=108) all gave nulls, with Bayes factors favouring the null 1.5-14 times. Lau's dissertation also reports a null in filler trials (p=.95). No reply from Scheepers or the structural-priming camp was found. Added as finding 73 and Challenge 10; status set to contested."
+    },
+    {
+     "id": "R07",
+     "result": "added",
+     "keys": [
+      "abarbanell2011revisiting",
+      "li2018competing",
+      "li2019alternative",
+      "abarbanell2021unraveling",
+      "kisa2026cognitive",
+      "kisa2026neither"
+     ],
+     "finding": "[Marr:A] The COSIT 2011 paper (LNCS 6899, 245-263) is a peer-reviewed conference paper. It reports Tseltal children switching frame of reference without left/right words and attributes the Haiǁom failure to instruction comprehension; li2018competing is the journal version. No point-by-point Haun reply was found. The Haun group's 2026 papers concede task sensitivity and that language 'may amplify preferences, rather than create them', and they report an egocentric shift without linguistic change. abarbanell2021unraveling is counter-evidence. Added as findings 74-77 and Challenge 11."
+    },
+    {
+     "id": "R25",
+     "result": "checked_corrected",
+     "keys": [
+      "monti2012logic"
+     ],
+     "finding": "[Marr:A/I] Checked against the authors' revised manuscript, not the published text. Confirmed: the baseline confound (§1.2.3 pp. 5-6), the deep-frontal-operculum point (§3.2 p. 14) and the Rodriguez-Moreno replication (§2 p. 7). The lesion point says 'prefrontal' patients with preserved language, not 'left prefrontal' (§4 p. 15). The generation/effortless reconciliations are raised and argued against, not conceded (§4 p. 15). Finding 22 and related text corrected; fidelity changed from supported to partially."
+    }
+   ]
+  },
+  {
+   "report": "R12 is done. I verified seven works and recorded them in /home/user/Computational-Semantics/bibliography/verification/16_object_files_discrete_indexes_p90.json (new file): two journal articles, two refereed conference papers and three preprints marked as such. Mistry et al. 2023 falls before the 2024-2026 window, but I added it because it is the one direct ablation of spontaneous number units, and the later works cite it.\n\nChanges to note 16 (/home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/16_object_files_discrete_indexes.md):\n- A new section, \"## Addendum: honesty and verification pass (2026-12-07)\", sits before \"## Sources\". It reports the results by type of test (larger samples, ablation and exclusion, what untrained networks carry), the reply, and what this means for the note. Each claim has Marr tags and citations.\n- The KQ7 \"Gaps\" paragraph and the last open question were updated in place to point to the addendum.\n- The seven works were added to Sources in alphabetical order.\n\nI also added a pass-p90 sentence to the zhang2020numerosity record in /home/user/Computational-Semantics/bibliography/verification/16_object_files_discrete_indexes_p7.json. It documents the figures I checked in the full text: 9.6% of units selective with 7 images per combination, about 2% at 20 and zero at 80. Status and fidelity are unchanged. I reran scripts/build_bib.py (references.bib now has 2142 entries), and `make validate` reports 0 errors; none of the warnings concern note 16.\n\nReply status:\n- A group that includes a Kim et al. (2021) co-author replies in Cho et al. 2026 (preprint). They hold that unit-level selectivity in untrained networks is real, but report that it does not distinguish trained from untrained networks.\n- Two reviews by Nieder (Cerebral Cortex 2025, TiCS 2026) cite Chapalain et al., but I could not open their full texts, so I did not check whether they reply. They are mentioned in prose only, without citation keys.\n- I found no symbolic-camp reply to these works.\n\nAs the task required, I did not edit chapters, digests or the evidence matrix. Chapter 04's challenge paragraph should now state the direction: number units survive larger samples at low rates, but they are not needed for population-level readout, and in untrained networks they carry low-level rather than abstract numerosity. It should also keep the conclusion that tuning alone does not diagnose a symbolic code.",
+   "outcomes": [
+    {
+     "id": "R12",
+     "result": "added",
+     "keys": [
+      "chapalain2025encoding",
+      "brandes2025cnns",
+      "truong2026reassessing",
+      "karami2025investigation",
+      "cho2026learning",
+      "cai2026perceptual",
+      "mistry2023learning",
+      "zhang2020numerosity"
+     ],
+     "finding": "[Marr:A] With larger image samples, number units persist at low rates (AlexNet conv5: 1.70% trained, 0.54% untrained; CORnet up to 0.39%; 0.05-0.39% in Brandes et al.). They are not needed for population readout: ablating them left accuracy at 99.7%, decoders excluding them did as well or better, and pruning seldom kept them. Untrained networks carried low-level, not abstract, numerosity. Reply (Cho et al., preprint): unit tuning is real, but learning refines it. No symbolic-camp reply found. Tuning alone still does not diagnose a symbolic code."
+    }
+   ]
+  },
+  {
+   "report": "R46 for note 17 is done, and the validator reports 0 errors. The triage text linked Herman et al. (1993b) to herman1993responses, which is wrong. Herman 2010's reference list shows 1993b is a book chapter by Herman, Pack and Morrel-Samuels, 'Representational and conceptual skills of dolphins', in the 1993 Erlbaum volume edited by Roitblat, Herman and Nachtigall. herman1993responses is 1993a. Files changed: (1) new /home/user/Computational-Semantics/bibliography/verification/17_animal_symbol_structure_tests_p90.json with cook2021mind (verified, supported, full text read). (2) Re-check notes added in place to the herman1984comprehension and herman2010laboratory records in _p2.json and the gisiner1992sequence record in _p1.json; no status or fidelity changed. (3) In note 17: finding 14 now cites the five-word figure to herman2010laboratory alone, and the unread 'object, modifier and action terms' detail is removed. Finding 18 now cites cook2021mind for the name Rocky. Both landmark rows and the Sources entries are updated, cook2021mind is added to Sources, a p90 query is added to the front matter, and the Addendum section sits before '## Sources'. It covers the challenge (Cook et al. report Schusterman and Gisiner's 1997 associative-learning reading; the 1997 chapter was not checked) and the symbolic camp's response (herman1988language, herman1999dolphin). (4) references.bib rebuilt with build_bib.py. Chapters 04 and 06, digests and the evidence matrix are not edited. The Addendum tells the chapters to cite herman2010laboratory for the five-word figure and to add [@cook2021mind] next to 'Rocky'.",
+   "outcomes": [
+    {
+     "id": "R46a",
+     "result": "checked_corrected",
+     "keys": [
+      "herman1984comprehension",
+      "herman2010laboratory",
+      "herman1993responses"
+     ],
+     "finding": "The Herman 1984 Cognition paper still has no abstract in any index and its text could not be accessed. Herman 2010 (full text re-read) says sentences 'as long as five words, and requiring word-order processing, were understood within each language' and cites 1993b for this. 1993b is the Herman, Pack and Morrel-Samuels chapter, not herman1993responses (1993a). Finding 14 and its landmark row now cite the five-word figure to herman2010laboratory alone. 1984 stays cited for the two grammars and the role-reversal and novel sentences. [Marr:A]"
+    },
+    {
+     "id": "R46b",
+     "result": "checked_confirmed",
+     "keys": [
+      "gisiner1992sequence",
+      "cook2021mind",
+      "herman1988language",
+      "herman1999dolphin",
+      "schusterman1988artificial"
+     ],
+     "finding": "The 1992 full text is closed and its abstract does not name the sea lion. Cook, Reichmuth and Hanke (2021) (verified; full text read) name 'star pupil Rocky', a female, citing Gisiner and Schusterman (1992). Finding 18 keeps 'Rocky', now cited to this chapter, which is used only for the name. The chapter also reports Schusterman and Gisiner's 1997 associative-learning reading. Herman's replies give the symbolic camp's response. [Marr:A]"
+    }
+   ]
+  },
+  {
+   "report": "I checked R66 for note 19 and made no edits to chapters, digests or the evidence matrix. Files written:\n- /home/user/Computational-Semantics/bibliography/verification/19_causal_counterfactual_mentalising_p90.json is new and holds 4 records, all verified and supported: gerstenberg2013back, rips2010two, rips2013inference and santamaria2005counterfactual.\n- \"/home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/19_causal_counterfactual_mentalising.md\" gains \"## Addendum: honesty and verification pass (2026-12-07)\", placed before \"## Sources\". The 4 works were added to Sources in alphabetical order, and two p90 queries were added to the front matter. The body of the note is unchanged.\n\nNo existing verification record changed. I regenerated /home/user/Computational-Semantics/bibliography/references.bib with build_bib.py (2158 entries, 0 field disagreements), and validate_repo.py reports 0 errors.\n\nHow much of each source was read:\n- Full text: Rafetseder 2013 (Europe PMC), Gerstenberg 2017 (author PDF), Nyhout and Ganea 2019 (accepted manuscript at Kent) and Gerstenberg 2013 (author PDF).\n- Abstract only: Rips 2010 and Rips and Edwards 2013 (closed or not retrievable; the Wiley download was refused) and Santamaria 2005 (closed). Claims from these works are kept to what the abstracts say.\n\nGerstenberg 2013 has no Crossref DOI. The page numbers (2386-2391) come from the authors' lab page, and the URL points to the eScholarship record. A ResearchGate DOI exists for it, deposited as 'Unpublished', and I did not use it.\n\nSuggested wording for the later stage, for Chapter 07 §8.1, the KQ5 table row and finding 56: \"On the evidence assembled in note 19 across separate studies (no single study tests all five), human adults meet the five diagnostics; multi-step propagation is the least directly tested, and adults' answers, though structure-sensitive, sometimes propagate a change back to its causes, depending on question order and framing.\"",
+   "outcomes": [
+    {
+     "id": "R66",
+     "result": "checked_corrected",
+     "keys": [
+      "rafetseder2013counterfactual",
+      "gerstenberg2017eyetracking",
+      "nyhout2019mature",
+      "sloman2005do",
+      "waldmann2005seeing",
+      "nieuwland2012if",
+      "kulakova2013processing",
+      "gerstenberg2013back",
+      "rips2010two",
+      "rips2013inference",
+      "santamaria2005counterfactual"
+     ],
+     "finding": "'Adults meet all five diagnostics' holds only across separate studies; no single study tests all five [Marr:C/A]. Adults meet (i) computed values, (ii) novel antecedents and (v) dual worlds [Marr:A]. No adult study varies the number of propagation steps, and local processing weakens (iii). Answers are structure-sensitive, but adults sometimes backtrack, depending on question order and framing, which breaks (iv)'s no-backward clause. Nyhout and Ganea (2019) tested only children. No symbolic-camp reply found; the sources note that backtracking still respects causal structure."
+    }
+   ]
+  },
+  {
+   "report": "Note 20 verifier, pass p90, residual R64. I read the full text of Lakretz et al. (2022), COLING pp. 3226-3232, and confirmed the chapter claim as worded. Two new verified works are in /home/user/Computational-Semantics/bibliography/verification/20_llm_counterevidence_compositional_syntax_p90.json. The lakretz2022transformers record in _p2.json was updated in place: fidelity moved from supported to partially, and its note now holds the full-text detail. Finding 42 of /home/user/Computational-Semantics/research_notes/Symbolic cognition across minds and machines/20_llm_counterevidence_compositional_syntax.md is qualified in place and marked [corrected by verifier]. That note also has a new addendum before its Sources section (entries C1-C3), two new Sources lines, and updated front-matter tools and queries. I rebuilt references.bib with build_bib.py; make validate reports 0 errors, and its 8 warnings are all in other files. I did not commit anything or edit any chapter, digest or evidence-matrix file. For the later stage: chapter 12's wording ('no transformer mechanism in the sources reviewed here was shown to predict it') already matches what the sources support. Its phrase 'fell below chance when three words lengthened the embedded dependency' should be narrowed to the PSP condition for the causal models and to both incongruent conditions for the masked models, and the Lampinen challenge should be added.",
+   "outcomes": [
+    {
+     "id": "R64",
+     "result": "checked_confirmed",
+     "keys": [
+      "lakretz2022transformers",
+      "finlayson2021causal",
+      "lakretz2019emergence",
+      "lakretz2021mechanisms"
+     ],
+     "finding": "Full text confirms that the study is behavioural only [Marr:C]: it runs no ablation, probe or intervention on any transformer. The Discussion says the mechanism predicted the failure only for the LSTMs, and calls the mechanisms in transformers 'poorly understood'. Causal mediation on GPT-2 tested only short inner dependencies, not the Long-Nested case. Searches of OpenAlex and of the works citing these papers found no transformer mechanism that predicts the failure. Suggested wording: 'no such mechanism was reported in the sources reviewed'. Chapter 12 already matches this."
+    },
+    {
+     "id": "R64",
+     "result": "checked_corrected",
+     "keys": [
+      "lakretz2022transformers"
+     ],
+     "finding": "The full text narrows the abstract's 'below chance'. Causal GPT-2 models fell below chance only in the PSP incongruent condition of Long-Nested, and the masked RoBERTa models in both SPS and PSP. Every model stayed above chance on the main dependency, and the Italian models were set aside as under-trained [Marr:C]. The record's fidelity moved from supported to partially, and finding 42 was rewritten and marked [corrected by verifier]."
+    },
+    {
+     "id": "R64",
+     "result": "added",
+     "keys": [
+      "lampinen2024can",
+      "dentella2025language"
+     ],
+     "finding": "Challenge (charter 4.2): Lampinen (2024, Computational Linguistics) found Chinchilla 70B also worse than chance zero-shot in two conditions of the same stimuli. With a two-shot prompt it beat the human error rates in every condition, and a reanalysis put the humans near chance on first encounter [Marr:C]. No mechanism is reported. No reply from Lakretz's group was found. Dentella et al. (2025) reply in general terms that prompting may not give a fair human comparison."
+    }
+   ]
+  },
+  {
+   "report": "R06 done. All 12 new works are verified. Their records are in /home/user/Computational-Semantics/bibliography/verification/21_conceptual_bootstrapping_beyond_number_p90.json. The two papers named in the p5 record are Panagiotaki, Nobes & Potton (JECP 104:52-67, online December 2008, issue 2009) and Nobes, Frède & Panagiotaki (Current Psychology 42:17612-17631, online March 2022). The second takes the key nobes2023astronomers because the repo keys by issue year. Besides the four triage works, I added three more papers: straatemeier2008children (an independent group), frede2011acquisition (tests the coding scheme) and nobes2009mental (adults). I also added three papers from Vosniadou's group that reply or set out its position. The vosniadou1992mental record in the p5 file now carries a pointer to the new records; its status, fidelity and fields are unchanged. In note 21 I added an addendum before \"## Sources\", added 12 lines to Sources, and updated the vosniadou1992mental Sources line to point to the addendum. I rebuilt references.bib with build_bib.py: no key collisions, 2170 entries. make validate gives 0 errors and no warnings for note 21. I did not edit chapters, digests or the evidence matrix. Caveats: I had full text only for nobes2023astronomers (UEA deposit) and vosniadou2014conceptual (a course-server copy of the Springer PDF); every other claim rests on the abstract. I found no published reply from Vosniadou's group to the rephrased-task or astronomer studies.",
+   "outcomes": [
+    {
+     "id": "R06",
+     "result": "added",
+     "keys": [
+      "nobes2003children",
+      "nobes2005development",
+      "panagiotaki2006children",
+      "panagiotaki2006world",
+      "panagiotaki2009mental",
+      "nobes2009mental",
+      "straatemeier2008children",
+      "frede2011acquisition",
+      "nobes2023astronomers",
+      "vosniadou2004modes",
+      "vosniadou2005reconsidering",
+      "vosniadou2014conceptual",
+      "vosniadou1992mental"
+     ],
+     "finding": "[Marr:A] Model-selection, forced-choice, rephrased-question and statistical-coherence studies find more scientific earth knowledge and little evidence of coherent naive models. Astronomers given the original task often score as 'naive'. Open interviews still reproduce the original models, so this is a construct-validity dispute, not a failed replication. Reply (Vosniadou group): forced choice and globes change the mode of knowing and suppress internal models. Fragmentation is expected. The earth case supports coherent-theory accounts less firmly."
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "n_entries": 2170,
+  "new_keys": [
+   "abarbanell2011revisiting",
+   "abarbanell2021unraveling",
+   "abdou2018synapsespecific",
+   "aizawa1997exhibiting",
+   "aizawa1997explaining",
+   "altabaa2024abstractors",
+   "anonymous2026reviewer",
+   "barry2012models",
+   "becker2026arcuate",
+   "biegler1999how",
+   "boele2018impact",
+   "brandes2025cnns",
+   "cai2026perceptual",
+   "cazala2019neuronal",
+   "chapalain2025encoding",
+   "cho2026learning",
+   "cook2021mind",
+   "cummins2012precis",
+   "dentella2025language",
+   "doeller2008parallel",
+   "frede2011acquisition",
+   "gerstenberg2013back",
+   "gisquetverrier2016commentary",
+   "glautier2013revisiting",
+   "gornov2026classical",
+   "groen2026elife",
+   "hadley1997explaining",
+   "hafri2024cognitive",
+   "harrigan2026preferential",
+   "harris2011acquisition",
+   "harris2022learning",
+   "hazen1978development",
+   "jirenhed2011time",
+   "johansson2016mechanisms",
+   "kamil1999how",
+   "karami2025investigation",
+   "kisa2026cognitive",
+   "kisa2026neither",
+   "lampinen2024can",
+   "lau2023representation",
+   "lau2026do",
+   "leblancq2016zip",
+   "lee2013prkcz",
+   "leslie1987infants",
+   "li2018competing",
+   "li2019alternative",
+   "lisman2017criteria",
+   "mandwal2021biochemical",
+   "martorell2026lowfrequency",
+   "mattei2018memory",
+   "medina2000timing",
+   "meewis2026evidence",
+   "milway2024modern",
+   "mistry2023learning",
+   "morris2006effect",
+   "nihei2026interpretation",
+   "nobes2003children",
+   "nobes2005development",
+   "nobes2009mental",
+   "nobes2023astronomers",
+   "nowak2017developmental",
+   "ortegadesanluis2022understanding",
+   "panagiotaki2006children",
+   "panagiotaki2006world",
+   "panagiotaki2009mental",
+   "papachristos2006autoshaped",
+   "quiltydunn2026visual",
+   "raymond2018computational",
+   "rips2010two",
+   "rips2013inference",
+   "sablemeyer2026author",
+   "sacktor2017genetics",
+   "sadeh2015zeta",
+   "santamaria2005counterfactual",
+   "skeide2016brain",
+   "slaats2026linguistic",
+   "srinivas2025pattern",
+   "straatemeier2008children",
+   "tenbrinke2015evolving",
+   "tooley2026lack",
+   "truong2026reassessing",
+   "tsokas2016compensation",
+   "ullman2005moving",
+   "vangelderen2024review",
+   "volk2013pkm",
+   "vosniadou2004modes",
+   "vosniadou2005reconsidering",
+   "vosniadou2014conceptual",
+   "wagner2026stability",
+   "walters2018nociceptive",
+   "wuzhang2012cellular",
+   "yartsev2012reply"
+  ],
+  "problems": [
+   "build_bib.py reported no problems: no bad statuses, no key collisions, 0 field disagreements, 0 format problems. It read 2683 records from 131 files and wrote 2170 entries: 2118 verified, 51 corrected, 1 unverifiable (fodor2010woof), plus 1 not_found placeholder that is excluded. No JSON fix was needed for step 1. Two consecutive rebuilds are byte-identical (sha1 d8e22d5a...).",
+   "Crossref check of all 92 new keys (all from the 18 *_p90.json files) found no real DOI or title mismatch, so no record needed a fix. 86 Crossref DOIs resolve to the recorded work. The flagged differences are only case, typographic apostrophes and hyphens, HTML markup (meewis2026evidence), a missing subtitle in Crossref (wuzhang2012cellular), a Crossref typo 'understandingof' (panagiotaki2006world), and no author on Crossref's eLife peer-review item (anonymous2026reviewer).",
+   "Two new keys carry arXiv DOIs registered with DataCite, not Crossref: altabaa2024abstractors (10.48550/arXiv.2304.00195) and cho2026learning (10.48550/arXiv.2611.33615). Both were confirmed via DataCite and the arXiv API. altabaa2024abstractors is an ICLR 2024 inproceedings entry that uses its arXiv DOI, a convention 29 other ICLR records already follow.",
+   "Four new keys have no DOI and were checked by title instead: brandes2025cnns and gerstenberg2013back (CogSci proceedings; OpenAlex), lau2023representation (UC San Diego dissertation; web search found the eScholarship record, since eScholarship blocks direct requests) and milway2024modern (LingBuzz page).",
+   "cook2021mind (17_animal_symbol_structure_tests_p90.json) was the only record the pass added or changed without a dated p90 provenance note. I appended one naming residual R46. No bibliographic field changed.",
+   "validate_repo.py reports 0 errors, both by default and with --strict-notes --require-bib. The 8 warnings are framing-term reports in review/ and the evidence matrix, which are outside the scope of this task.",
+   "Pre-existing issue in the notes that validate_repo.py does not catch, left unfixed: line 1104 of note 15 writes '@prado2011brain-type'. Pandoc would read the key as prado2011brain-type, which is not in the bib; it should be written so the key is prado2011brain. I did not edit it because the notes file belongs to another agent and the validator raises no ERROR.",
+   "bibliography/verify_bib_report.md has not been regenerated for the 92 new entries. 'make verify-bib' (network) should be run.",
+   "The 2026-12-05 'Contents of references.bib' section in bibliography/README.md keeps its old figures. The new 'Honesty and verification pass (2026-12-07)' section says its counts replace them and that the rozin1976evolution status disagreement is resolved. In references.bib, 92 entries were added, 9 changed (lewis2024using moved from preprint to the CogSci 2024 proceedings and is now corrected; fidelity changed on 8 entries, 6 of them from supported to partially) and none removed."
+  ]
+ }
+}

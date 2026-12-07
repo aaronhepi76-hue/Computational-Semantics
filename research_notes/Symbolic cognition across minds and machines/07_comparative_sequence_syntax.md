@@ -18,6 +18,7 @@ queries:
   - "Berwick Okanoya Beckers Bolhuis 2011 k-reversible finite-state Bengalese finch (full text, MIT repository)"
   - "Why Only Us Berwick Chomsky review birdsong externalization rewiring"
   - "PMC full-text checks: Gentner 2006, Ferrigno 2020, Liao 2022, Jiang 2018, Suzuki & Matsumoto 2022, Bolhuis 2018"
+  - "Pass p90 (2026-12-07): PMC full text of Friederici et al. 2006; Crossref and OpenAlex chapter records of Why Only Us and the book text (chapters 2-4); OpenAlex works citing Becker et al. 2025; Crossref, OpenAlex and open-access full text of Becker 2026 (Biolinguistics)"
 related_topics: ["01", "02", "04", "05", "06", "08", "10", "13"]
 ---
 
@@ -210,10 +211,15 @@ tasks without building hierarchy.
     the limited stimuli, tasks and species tested, the evidence is also "insufficient to
     arrive at firm conclusions concerning the limitations of animal grammatical
     abilities". [Marr:A] [Evidence:review] [@tencate2017assessing]
-26. On the human side, fMRI shows that local-transition (finite-state) sequences engage the
-    left frontal operculum, while hierarchical dependencies engage Broca's area. The two
-    regions have different structural connectivity. [Marr:I] [Evidence:neuroimaging]
-    [@friederici2006brain] (cross-ref 02)
+26. On the human side, separate groups of adults learned either a finite-state grammar of
+    local transitions or a phrase-structure grammar with hierarchical dependencies (fMRI).
+    Violations of either grammar activated the left frontal operculum, and only violations
+    of the phrase-structure grammar also activated Broca's area (BA 44). The dissociation is
+    therefore one-way, not double: the frontal operculum responded to both grammars, and
+    only Broca's area separated them. Descriptive tractography (four participants, no
+    statistics) showed different structural connectivity for the two regions.
+    [corrected by verifier] [Marr:I] [Evidence:neuroimaging] [@friederici2006brain]
+    (cross-ref 02; see Addendum, R45)
 27. A later fMRI study argued that A^nB^n is a "nested associating grammar" that does not
     capture syntactic hierarchy. It compared A^nB^n with a novel grammar that builds
     hierarchy from category relations. The hierarchical grammar engaged BA 44 and the
@@ -663,7 +669,8 @@ supra-regular sequence patterns, and the neural "uniqueness" evidence has soften
     ascribes the syntactic computational system to a recent, slight rewiring of the brain
     (reviewers report a date of about 80,000 years ago). It treats birdsong as relevant
     to externalisation, not to Merge. [Marr:C] [Evidence:theoretical]
-    [@berwick2016only; @studdertkennedy2017beginning]
+    [@berwick2016only; @studdertkennedy2017beginning] (see Addendum, R49, for the book's
+    own dating window and the fibre-tract "ring" it proposes as the rewiring)
 81. Under the "Strong Minimalist Thesis", the key distinguishing feature of language, and
     what evolutionary theory must explain, is hierarchical syntactic structure; at the
     thesis's core is a single repeatable operation that assembles two syntactic elements
@@ -819,7 +826,9 @@ weaker arcuate connection to the middle temporal gyrus [@becker2025long], so the
 difference is quantitative. *Response.* This is consistent with the symbolic claim if the
 relevant innovation is computational (Merge) rather than tract presence, but it removes
 a supporting argument for a saltational origin. I found no published symbolic-camp
-reply to Becker et al. (2025).
+reply to Becker et al. (2025). (See Addendum, R49: Berwick and Chomsky's book states that
+the fibre-tract "ring" is incomplete in chimpanzees, and Becker (2026) now names the book
+as a target.)
 
 **C7. New claims of supra-regular structure in natural call sequences.** A 2026 preprint
 claims that parts of bonobo, olive colobus and marmoset call sequences are "most likely
@@ -902,6 +911,124 @@ as an empirical question of formal semantics and pragmatics, decided case by cas
   an already composed expression ("not (red and square)"), which is the minimal test of
   recursive semantic composition?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R45 and R49 of
+`workflows/residuals_triage_2026-12-07.json`. The one new work is recorded in
+`bibliography/verification/07_comparative_sequence_syntax_p90.json`. Checks of existing
+works are recorded in place in `_p2` (Friederici et al. 2006) and `_p1` (Berwick & Chomsky
+2016). Where these entries qualify findings 26, 80 and 83 and challenge C6, the addendum
+governs.
+
+**R45 (notes fix). Friederici et al. (2006) show a one-way dissociation, not a double one.**
+Finding 26 and its verification record (`_p2`, fidelity "supported" from the abstract)
+stated a clean double dissociation: local transitions in the frontal operculum,
+hierarchical dependencies in Broca's area. The note 02 verifier read the full text
+(PMC1413709; record in `02_biolinguistics_merge_hierarchy_p3.json`) and corrected the
+claim there. The full text was re-read here and agrees with that correction. Note 07's
+landmark table has no row for this study, so finding 26 (now rewritten) is its only use
+in the note.
+
+- Separate groups of German adults (40 recruited, 3 excluded for poor performance)
+  learned either a finite-state grammar, (AB)^n, or a phrase-structure grammar, A^nB^n,
+  built from the same syllables, with categories A and B defined by vowel. Violations of
+  either grammar activated the left frontal operculum. Only violations of the
+  phrase-structure grammar also activated Broca's area (left inferior frontal gyrus,
+  BA 44). In the region-of-interest analysis, the frontal operculum showed no grammar type
+  by violation interaction, and BA 44/45 did. The authors read the frontal operculum as
+  phylogenetically older cortex that serves both grammars, and Broca's area as younger
+  cortex that the phrase-structure grammar "additionally recruits". The tractography was
+  descriptive, in four participants (two per group), with no statistical test. It traced
+  the frontal operculum to the anterior temporal lobe via the uncinate fasciculus, and
+  BA 44 to posterior and middle superior temporal cortex via the superior longitudinal
+  fasciculus. [corrected by verifier] [Marr:I] [Evidence:neuroimaging]
+  [@friederici2006brain]
+- *Qualification (cross-ref C1).* The hierarchical grammar here is A^nB^n with
+  vowel-defined categories. That is the stimulus type whose human baseline was
+  reinterpreted: adults can solve A^nB^n by counting or by detecting repetition rather than
+  by centre-embedding [@perruchet2005mastery; @devries2008syntactic]. So the BA 44 effect
+  shows that BA 44 separates the two grammars. It does not by itself show that BA 44
+  builds hierarchy. *Response.* The same group later called A^nB^n a "nested associating
+  grammar". With a grammar that builds hierarchy from category relations, they again
+  found stronger BA 44 and posterior superior temporal gyrus activity (finding 27)
+  [@chen2021hierarchical]. [Marr:I, read as evidence for a Marr:A distinction only if the
+  contrasting grammar requires structure building] [Evidence:behavioural]
+  [Evidence:neuroimaging]
+
+**R49 (check). Does *Why Only Us* identify its "rewiring" with the dorsal pathway?**
+Outcome: yes, with qualifications. The book text (MIT Press, 2016) was read, and page
+numbers are taken from its running heads. The book is the work cited in this note as
+`berwick2016only`. The bibliography also holds `berwick2016why`, a duplicate key for the
+same book (same DOI).
+
+- The book says that unbounded Merge "may have arisen from something as straightforward
+  as a slight rewiring of the brain, perhaps only a slight extension of existing cortical
+  'wiring,' as pictured further in chapter 4" (p. 79; see also pp. 107–108, 110). It calls
+  the "How" question "necessarily speculative" (p. 157). In the "How?" section of chapter 4
+  ("Triangles in the Brain", pp. 157–164) it follows Friederici and colleagues and Perani et al. (2011). It
+  posits that word-like elements are stored in middle temporal cortex as a "lexicon"
+  (p. 159), and that dorsal and ventral fibre tracts "together form a complete 'ring' that
+  moves information from the lexicon to the areas on the dorsal side where it is used by
+  Merge" (p. 161). Figure 4.4 (p. 160) shows two dorsal pathways. One links posterior
+  superior temporal cortex to premotor cortex, and the other links it to BA 44.
+  - Developmental evidence: at birth the dorsal connections to Broca's area (arcuate and
+    superior longitudinal fasciculus, figure 4.5, p. 162) are "not yet myelinated"
+    (p. 161).
+  - Comparative evidence: in the macaque, the "complete ring" between the fibre labelled
+    AF and the fibre labelled STS is missing (figure 4.6, after Frey, Mackey and Petrides
+    2014). The text then adds: "The same holds for chimpanzees" (pp. 163–164).
+  - Conclusion: "if it is indeed the case that human syntax requires a fully wired 'ring,'
+    then the notion that some 'small rewiring of the brain' resulted in a fully working
+    syntactic system with Merge might not be so far off the mark. A small genomic change
+    in a growth factor for one of the fibers, along with proper fiber tract guidance,
+    might suffice" (p. 164).
+
+  [Marr:I, offered as the implementation of a Marr:C claim; the link is the authors'
+  speculative mapping of Merge's components (operation, word-like elements, workspace)
+  onto regions and tracts] [Evidence:theoretical] [@berwick2016only; @perani2011neural]
+- *Qualifications.* (i) The book's unit is a dorsal–ventral "ring", not the dorsal pathway
+  alone. Its developmental evidence picks out the dorsal limb from temporal cortex to
+  BA 44. Its macaque figure places the gap between the arcuate fasciculus and a ventral
+  STS fibre, not specifically at the middle temporal gyrus. (ii) In the passage, the
+  chimpanzee clause comes with no data or citation of its own. (iii) The book dates the
+  change to a window "between the appearance of the first anatomically modern humans in
+  southern Africa, about 200,000 years ago, up until sometime before the last exodus from
+  Africa, about 60,000 years ago ... but likely before 80,000 years ago". It counts this as
+  "approximately 5,000–6,000 generations" and says it is not "overnight in one generation"
+  (pp. 156–157). Finding 80's "(reviewers report a date of about 80,000 years ago)"
+  reports the reviewers correctly, but the book's own dating is this window.
+  [Marr:C] [Evidence:theoretical] [@berwick2016only; @studdertkennedy2017beginning]
+- *Challenge (honesty clause).* Becker et al. (2025) found a direct but weaker arcuate
+  connection into the middle temporal gyrus in wild and captive chimpanzees (finding 83).
+  This bears directly on the book's chimpanzee clause. In a 2026 Forum opinion article,
+  Becker, the study's first author, makes the link explicit. He writes that "Numerous
+  authors have cited the lack of AF-MTG connectivity in nonhuman primates as evidence that
+  such a connection is linked to the human-specific FLN/core language faculty", citing
+  Berwick and Chomsky (2016) among them. He argues that the chimpanzee finding casts "into
+  doubt the idea of a saltatory, human-specific emergence" and "may also suggest a more
+  continuous evolution of MERGE". The article reports no new data, and it puts the
+  book's claim in AF–MTG terms where the book's own figure shows an AF–STS gap.
+  [Marr:I] [Evidence:neuroimaging] [Evidence:theoretical]
+  [@becker2025long; @becker2026arcuate]
+- *Response.* No published reply by Berwick or Chomsky to either paper was found. Of the
+  24 works OpenAlex lists as citing Becker et al. (2025), checked 2026-12-07, none is by
+  Berwick, Chomsky or Bolhuis. Two existing points bear on the challenge.
+  - The book's own mechanism is a small quantitative change, "a small genomic change in a
+    growth factor for one of the fibers" over 5,000–6,000 generations. Strengthening a
+    pre-existing weak fibre fits that mechanism, though not the book's statement that the
+    ring is incomplete in chimpanzees. This is an inference drawn here, not the authors'
+    reply.
+  - Becker (2026) himself adds "but see Berwick & Chomsky, 2019". There, Berwick and
+    Chomsky reject Martins and Boeckx's (2019) decomposition of Merge into steps ("no
+    half-Merge"). Martins and Boeckx had argued that Merge's atomicity at the computational
+    level does not carry over to its implementation. That exchange concerns the operation,
+    not tract anatomy. It therefore addresses the inference from a graded substrate to a
+    graded Merge, not the anatomical finding itself.
+
+  This sharpens C6: the challenge is now stated against the book by name, and it still
+  has no published reply. [Marr:C/I; the link is whether a graded substrate implies a
+  graded computation] [Evidence:theoretical] [@berwick2019all; @martins2019language]
+
 ## Sources
 
 Status for each entry is the citation verifier's (verified or corrected), with its evidence in
@@ -916,13 +1043,15 @@ means I checked specific numbers against PMC or repository full text.
 - [@arnold2006semantic] Arnold, K., & Zuberbühler, K. (2006). Semantic combinations in primate calls. *Nature* 441(7091), 303. doi:10.1038/441303a. verified (verifier: Crossref, PubMed abstract; Nature brief communication)
 - [@arnold2008meaningful] Arnold, K., & Zuberbühler, K. (2008). Meaningful call combinations in a non-human primate. *Current Biology* 18(5), R202–R203. doi:10.1016/j.cub.2008.01.040. verified (verifier: Crossref, PubMed; correspondence, no abstract; content judged from Semantic Scholar summary)
 - [@becker2025long] Becker, Y., Eichner, C., Paquette, M., Bock, C., Girard-Buttoz, C., Jäger, C., Gräßle, T., Deschner, T., EBC Consortium, Gunz, P., Wittig, R. M., Crockford, C., Friederici, A. D., & Anwander, A. (2025). Long arcuate fascicle in wild and captive chimpanzees as a potential structural precursor of the language network. *Nature Communications* 16, 4485. doi:10.1038/s41467-025-59254-8. corrected (verifier: PubMed, Crossref; byline completed, the collective author EBC Consortium had been omitted; Crossref also lists the consortium members individually)
+- [@becker2026arcuate] Becker, Y. (2026). The arcuate fascicle middle temporal gyrus connection in chimpanzees: a missing link in language evolution? *Biolinguistics* 20, e22479. doi:10.5964/bioling.22479. verified (verifier, pass p90: Crossref, OpenAlex, open-access full text; Forum opinion article by the first author of becker2025long, no new data)
 - [@beckers2012birdsong] Beckers, G. J. L., Bolhuis, J. J., Okanoya, K., & Berwick, R. C. (2012). Birdsong neurolinguistics: songbird context-free grammar claim is premature. *NeuroReport* 23(3), 139–145. doi:10.1097/WNR.0b013e32834f1765. verified (verifier: Crossref, PubMed abstract)
 - [@beckers2017animals] Beckers, G. J. L., Berwick, R. C., Okanoya, K., & Bolhuis, J. J. (2017). What do animals learn in artificial grammar studies? *Neuroscience & Biobehavioral Reviews* 81(Pt B), 238–246. doi:10.1016/j.neubiorev.2016.12.021. verified (verifier: Crossref, PubMed abstract; online December 2016)
 - [@beckers2024evidence] Beckers, G. J. L., Huybregts, M. A. C., Everaert, M. B. H., & Bolhuis, J. J. (2024). No evidence for language syntax in songbird vocalizations. *Frontiers in Psychology* 15, 1393895. doi:10.3389/fpsyg.2024.1393895. verified (verifier: Crossref, PubMed; PMC full text checked)
 - [@berthet2025extensive] Berthet, M., Surbeck, M., & Townsend, S. W. (2025). Extensive compositionality in the vocal system of bonobos. *Science* 388(6742), 104–108. doi:10.1126/science.adv1170. verified (verifier: Crossref, PubMed abstract)
 - [@berwick2011songs] Berwick, R. C., Okanoya, K., Beckers, G. J. L., & Bolhuis, J. J. (2011). Songs to syntax: the linguistics of birdsong. *Trends in Cognitive Sciences* 15(3), 113–121. doi:10.1016/j.tics.2011.01.002. verified (verifier: Crossref, PubMed abstract; the quoted k-reversible passage could not be re-checked behind the paywall, its substance matches berwick2012bird)
 - [@berwick2012bird] Berwick, R. C., Beckers, G. J. L., Okanoya, K., & Bolhuis, J. J. (2012). A bird's eye view of human language evolution. *Frontiers in Evolutionary Neuroscience* 4, 5. doi:10.3389/fnevo.2012.00005. verified (verifier: Crossref, PubMed; PMC full text checked)
-- [@berwick2016only] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. Cambridge, MA: MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref monograph record; content checked against the PMC text of studdertkennedy2017beginning; D1 summary corrected)
+- [@berwick2016only] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. Cambridge, MA: MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref monograph record; content checked against the PMC text of studdertkennedy2017beginning; D1 summary corrected; book text read in pass p90 for the "rewiring" passages, pp. 79, 107–108, 110, 156–164)
+- [@berwick2019all] Berwick, R. C., & Chomsky, N. (2019). All or nothing: no half-Merge and the evolution of syntax. *PLOS Biology* 17(11), e3000539. doi:10.1371/journal.pbio.3000539. verified (record in note 13, `13_internal_debates_p1.json`; cited here in the p90 addendum)
 - [@bolhuis2014language] Bolhuis, J. J., Tattersall, I., Chomsky, N., & Berwick, R. C. (2014). How could language have evolved? *PLoS Biology* 12(8), e1001934. doi:10.1371/journal.pbio.1001934. verified (verifier: Crossref, PubMed abstract; finding 81 and D1 qualified)
 - [@bolhuis2018meaningful] Bolhuis, J. J., Beckers, G. J. L., Huybregts, M. A. C., Berwick, R. C., & Everaert, M. B. H. (2018). Meaningful syntactic structure in songbird vocalizations? *PLoS Biology* 16(6), e2005157. doi:10.1371/journal.pbio.2005157. verified (verifier: Crossref, PubMed; PMC full text checked; D1 summary corrected)
 - [@bolhuis2018slings] Bolhuis, J. J., Beckers, G. J. L., Huybregts, M. A. C., Berwick, R. C., & Everaert, M. B. H. (2018). The slings and arrows of comparative linguistics. *PLoS Biology* 16(9), e3000019. doi:10.1371/journal.pbio.3000019. verified (verifier: Crossref, PubMed; PMC full text checked, answers both Suzuki et al. and Townsend et al.)
@@ -944,7 +1073,7 @@ means I checked specific numbers against PMC or repository full text.
 - [@fitch2012artificial] Fitch, W. T., & Friederici, A. D. (2012). Artificial grammar learning meets formal language theory: an overview. *Philosophical Transactions of the Royal Society B* 367(1598), 1933–1955. doi:10.1098/rstb.2012.0103. verified (verifier: Crossref, PubMed, OpenAlex abstract)
 - [@fitch2014computational] Fitch, W. T. (2014). Toward a computational framework for cognitive biology: unifying approaches from cognitive neuroscience and comparative cognition. *Physics of Life Reviews* 11(3), 329–364. doi:10.1016/j.plrev.2014.04.005. verified (verifier: Crossref, OpenAlex abstract; quotations in finding 32 match; predictive-coding portions out of scope and not used)
 - [@fitch2018biolinguistics] Fitch, W. T. (2018). Bio-linguistics: monkeys break through the syntax barrier. *Current Biology* 28(12), R695–R697. doi:10.1016/j.cub.2018.04.087. verified (verifier: Crossref, PubMed; dispatch, cited for its framing only)
-- [@friederici2006brain] Friederici, A. D., Bahlmann, J., Heim, S., Schubotz, R. I., & Anwander, A. (2006). The brain differentiates human and non-human grammars: functional localization and structural connectivity. *PNAS* 103(7), 2458–2463. doi:10.1073/pnas.0509389103. verified (verifier: Crossref, PubMed, OpenAlex abstract)
+- [@friederici2006brain] Friederici, A. D., Bahlmann, J., Heim, S., Schubotz, R. I., & Anwander, A. (2006). The brain differentiates human and non-human grammars: functional localization and structural connectivity. *PNAS* 103(7), 2458–2463. doi:10.1073/pnas.0509389103. verified (verifier: Crossref, PubMed, OpenAlex abstract; full text (PMC1413709) read in pass p90 following the note 02 verifier's check: the frontal operculum responded to violations of both grammars, so finding 26 was corrected and its fidelity set to partially)
 - [@fujita2009prospect] Fujita, K. (2009). A prospect for evolutionary adequacy: Merge and the evolution and development of human language. *Biolinguistics* 3(2–3), 128–153. doi:10.5964/bioling.8721. verified (verifier: Crossref; full text checked: "core Merge" is introduced there as Merge in the narrow sense, set formation without labeling)
 - [@girardbuttoz2025versatile] Girard-Buttoz, C., Neumann, C., Bortolato, T., Zaccarella, E., Friederici, A. D., Wittig, R. M., & Crockford, C. (2025). Versatile use of chimpanzee call combinations promotes meaning expansion. *Science Advances* 11(19), eadq2879. doi:10.1126/sciadv.adq2879. verified (verifier: Crossref, PubMed, OpenAlex abstract)
 - [@gentner2006recursive] Gentner, T. Q., Fenn, K. M., Margoliash, D., & Nusbaum, H. C. (2006). Recursive syntactic pattern learning by songbirds. *Nature* 440(7088), 1204–1207. doi:10.1038/nature04675. verified (verifier: Crossref, PubMed; PMC2653278 full text checked: 9 of 11 birds, 303.44 ± 57.11 blocks to criterion, range 94–562, 100 trials per block)
@@ -963,12 +1092,14 @@ means I checked specific numbers against PMC or repository full text.
 - [@liao2022recursive] Liao, D. A., Brecht, K. F., Johnston, M., & Nieder, A. (2022). Recursive sequence generation in crows. *Science Advances* 8(44), eabq3356. doi:10.1126/sciadv.abq3356. verified (verifier: Crossref, PubMed; PMC9629703 full text checked: two male carrion crows, 'on par with' 3- to 4-year-old children; three-pair lists were trained before testing, and transfer beyond the trained depth was not tested; finding 42, C4 and KQ3 Gaps qualified)
 - [@lobina2011recursion] Lobina, D. J. (2011). Recursion and the competence/performance distinction in AGL tasks. *Language and Cognitive Processes* 26(10), 1563–1586. doi:10.1080/01690965.2011.560006. verified (verifier: Crossref, OpenAlex abstract; abstract says only 'some' of the four senses relate to Marr levels: finding 5 qualified)
 - [@malassis2020baboons] Malassis, R., Dehaene, S., & Fagot, J. (2020). Baboons (*Papio papio*) process a context-free but not a context-sensitive grammar. *Scientific Reports* 10, 7381. doi:10.1038/s41598-020-64244-5. verified (verifier: Crossref, PubMed, OpenAlex abstract)
+- [@martins2019language] Martins, P. T., & Boeckx, C. (2019). Language evolution and complexity considerations: the no half-Merge fallacy. *PLOS Biology* 17(11), e3000389. doi:10.1371/journal.pbio.3000389. verified (record in note 13, `13_internal_debates_p4.json`; cited here in the p90 addendum)
 - [@miyagawa2013emergence] Miyagawa, S., Berwick, R. C., & Okanoya, K. (2013). The emergence of hierarchical structure in human language. *Frontiers in Psychology* 4, 71. doi:10.3389/fpsyg.2013.00071. verified (verifier: Crossref, OpenAlex abstract; PMC3577014 full text checked for the 'Integration Hypothesis' label)
 - [@nitschke2026supraregular] Nitschke, R., Krapp, L. S., Cathcart, C., Gallot, Q., Bosshard, A. B., Burkart, J. M., Berthet, M., Townsend, S. W., Surbeck, M., Zuberbühler, K., & Bickel, B. (2026). Supra-regular recursion in primate vocal sequences. bioRxiv. doi:10.64898/2026.09.19.752870. **preprint**; verified (verifier: Crossref posted-content record, bioRxiv API: posted 21 September 2026, version 1, no published version; abstract checked; C7 qualified)
 - [@ojima2014nonhierarchical] Ojima, S., & Okanoya, K. (2014). The non-hierarchical nature of the Chomsky hierarchy-driven artificial-grammar learning. *Biolinguistics* 8, 163–180. doi:10.5964/bioling.8997. verified (verifier: Crossref, OpenAlex abstract)
 - [@ouattara2009campbellsa] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys concatenate vocalizations into context-specific call sequences. *PNAS* 106(51), 22026–22031. doi:10.1073/pnas.0908118106. verified (verifier: Crossref, OpenAlex abstract)
 - [@ouattara2009campbellsb] Ouattara, K., Lemasson, A., & Zuberbühler, K. (2009). Campbell's monkeys use affixation to alter call meaning. *PLoS ONE* 4(11), e7808. doi:10.1371/journal.pone.0007808. verified (verifier: Crossref, OpenAlex abstract)
 - [@palazzolo2025bounded] Palazzolo, G. (2025). A bounded hierarchy framework for the evolution of syntax. *Biology & Philosophy* 40(5), 26. doi:10.1007/s10539-025-09998-w. verified (verifier: Crossref, OpenAlex abstract)
+- [@perani2011neural] Perani, D., Saccuman, M. C., Scifo, P., Anwander, A., Spada, D., Baldoli, C., Poloniato, A., Lohmann, G., & Friederici, A. D. (2011). Neural language networks at birth. *PNAS* 108(38), 16056–16061. doi:10.1073/pnas.1102991108. verified (record in note 02, `02_biolinguistics_merge_hierarchy_p4.json`; cited here in the p90 addendum)
 - [@perruchet2005mastery] Perruchet, P., & Rey, A. (2005). Does the mastery of center-embedded linguistic structures distinguish humans from nonhuman primates? *Psychonomic Bulletin & Review* 12(2), 307–313. doi:10.3758/BF03196377. verified (verifier: Crossref, PubMed abstract)
 - [@pinker2005faculty] Pinker, S., & Jackendoff, R. (2005). The faculty of language: what's special about it? *Cognition* 95(2), 201–236. doi:10.1016/j.cognition.2004.08.004. verified (verifier: Crossref, PubMed abstract)
 - [@planton2021theory] Planton, S., van Kerkoerle, T., Abbih, L., Maheu, M., Meyniel, F., Sigman, M., Wang, L., Figueira, S., Romano, S., & Dehaene, S. (2021). A theory of memory for binary sequences: evidence for a mental compression algorithm in humans. *PLoS Computational Biology* 17(1), e1008598. doi:10.1371/journal.pcbi.1008598. verified (verifier: Crossref, OpenAlex abstract)

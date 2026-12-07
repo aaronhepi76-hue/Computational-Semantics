@@ -930,6 +930,160 @@ and 06 attribute to humans.
   or through a discretised (columnar) code, and does that matter for the discreteness
   criterion (13)?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R36, R37 and R38 of
+`workflows/residuals_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/03_animal_navigation_calculators_p90.json`. Checks of existing
+works are appended to their records in `_p2` (Gallistel, Fairhurst & Balsam 2004; Doeller &
+Burgess 2008) and `_p3` (Harris & Gallistel 2026). Where these entries qualify finding 82,
+the KQ7 takeaway, finding 61 and the landmark-table rows for gallistel2004learning and
+doeller2008distinct, the addendum governs.
+
+**R36 (source). The step-like reading of individual learning curves is contested.**
+Finding 82, the KQ7 takeaway ("learning curves are step-like rather than gradual") and the
+landmark table (status "single study (multi-dataset)") present the claim of Gallistel,
+Fairhurst & Balsam (2004) without challenge. Their abstract says that individual curves
+"show an abrupt, often step-like increase" and that the gradual group curve is "an artifact
+of group averaging" [@gallistel2004learning]. The later record is mixed, and Gallistel has
+himself revised the claim. The table status should read `contested`.
+
+- A1. *Corroboration.* In four rat experiments from a laboratory independent of Gallistel's
+  (two appetitive, two with footshock), all "identified a trial at which responding
+  increased abruptly in individual subjects", and that trial came earlier with a larger US
+  [@morris2006effect]. In Gallistel's laboratory, an algorithm that finds changes in the
+  slope of a cumulative record showed that in most mice upward changes in anticipatory head
+  poking "were abrupt, and tended to occur at session boundaries"; "asymptotic" performance
+  was unstable, with large bidirectional changes [@papachristos2006autoshaped]. Abstracts
+  only. [Marr:A] [Evidence:behavioural]
+- A2. *Challenge: a delayed onset followed by a gradual rise.* Harris fitted Weibull
+  functions to individual rats' trial-by-trial magazine-approach rates, as Gallistel et al.
+  had proposed. "The emergence of responding was often delayed, after which the response
+  rate would increase relatively gradually across trials", and a cumulative exponential with
+  a response threshold fitted each rat as well as the Weibull did. He concludes that the
+  data are consistent with associative strength incremented on each trial by error
+  correction [@harris2011acquisition]. A later analysis of the rate of change in individual
+  rats, from a large sample, "confirms that responses are acquired and extinguish gradually"
+  along a decelerating curve. Responding grew with the log of the number of trials, not with
+  the exact shape an error-correction rule predicts [@harris2022learning]. Abstracts only.
+  On this note's reading, a threshold on a gradually growing quantity leaves the post-onset
+  rise behaviourally visible, which bears directly on finding 82's claim that only "a
+  negligible portion" of a strength function would be visible. [Marr:A]
+  [Evidence:behavioural]
+- A3. *Challenge to the inference from model fits.* Two of the three parameters of the
+  Weibull model "can be interpreted in the same manner as those in the error-correction
+  model"; the third had no settled interpretation in four fear-conditioning datasets from
+  humans and animals [@nihei2026interpretation]. Abstract only. That a good Weibull fit
+  therefore does not by itself favour a decision threshold over error correction is this
+  note's inference, not the paper's stated conclusion. [Marr:A] [Evidence:theoretical]
+  [Evidence:behavioural]
+- A4. *The triage candidate, read in full: not a challenge of the kind supposed.* Glautier
+  (2013) does not reanalyse Gallistel et al.'s data, does not argue that abrupt individual
+  curves arise from gradual processes, and does not discuss change-point methods. In two
+  human predictive-learning experiments (N = 61 and N = 144) he reports individual curves
+  with "the same features described by Gallistel et al. (2004)": some participants appear
+  to hit on the solution at once, others learn slowly, and responding is unstable. The
+  Rescorla-Wagner model fitted the fast learners worst. An extension with memory buffers
+  for the previous trial's cues (the MECA model) lowered the root-mean-square error by about
+  6% (2.82 to 2.65 and 2.60 to 2.43 units on an 11-point scale; both p < .001), with nine
+  free parameters against seven. The author concedes that "the gains are small" and that
+  models such as the Rescorla-Wagner model "are unable to provide accurate quantitative
+  approximations to the observed learning curves" [@glautier2013revisiting]. The paper is an
+  associative attempt to accommodate individual variability that concedes the failure
+  Gallistel et al. report. It should not be cited as evidence against step-like curves.
+  [Marr:A] [Evidence:behavioural] [Evidence:computational]
+- A5. *The camp's response: a partial revision co-authored by Gallistel.* In the 14-group
+  rat study of finding 81, trials to each decile of the peak response rate were fitted for
+  each rat with four functions. A straight line, a steady rise to the peak, had the most
+  support (summed BIC 9588, against 9974 for an exponential). A stepwise function, "as would
+  be observed if responding were governed by a decision process when evidence for the CS-US
+  relationship exceeded some threshold (Gallistel et al., 2004)", and a log function
+  derived from an error-correction rule had less support still; strong evidence (Bayes
+  factor of at least 10) favoured the line over the stepwise function in 69% of rats and the
+  reverse in none. The authors caution that the linear trend "should not be taken to
+  indicate that a steady increase is routinely seen in the individual subjects". A
+  change-point parsing of the same records (a Kullback-Leibler divergence criterion of six
+  nats) gave a different picture: a large first step, often after the first trial when the
+  CS was highly informative, then smaller steps up and down, many of them when it was not.
+  The authors write: "One of us has previously argued that responding appears abruptly ...
+  (Gallistel et al., 2004). The new, more extensive data require a more nuanced view", and
+  the evidence "is to some extent dependent on the analytic method used". Their reply keeps
+  a decision process for the onset only: "the initial large increment reflects an
+  underlying decision process whose latency is controlled by diminishing uncertainty about
+  the two reinforcement rates", with later increments, "stepwise or gradual", left open
+  [@harris2026information]. Full text read. [Marr:A] [Evidence:behavioural]
+- Assessment. A distinct, often abrupt onset of responding in individual animals is
+  reported by several laboratories, and its timing tracks informativeness (finding 81) and
+  US magnitude [@morris2006effect; @papachristos2006autoshaped; @harris2026information].
+  The stronger claim of finding 82, that the whole individual curve is a step so that the
+  gradual group curve is only an averaging artefact, is contested. Harris's analyses find
+  a delayed onset followed by a relatively gradual rise [@harris2011acquisition] and, in a
+  larger sample, a gradual, decelerating curve [@harris2022learning]. The
+  joint Harris and Gallistel study finds that the description depends on the method:
+  decile fits favour a steady rise, while change-point parsing finds steps
+  [@harris2026information]. On this note's reading, the argument from curve shape is
+  weaker than finding 82 states. The argument from informativeness and timescale invariance
+  (findings 77-81, with challenge 6) does not depend on curve shape. [Marr:A]
+- Open question. Do decile fits, Weibull fits and change-point parsing classify the same
+  individual records differently? A test: apply all three to one dataset, and to records
+  simulated from a step generator (a decision threshold) and from a threshold followed by
+  gradual growth, to measure each method's bias towards steps or ramps.
+
+**R37 (check). Innate components of the insect path integrator and the interval timer.**
+Chapter 03's section 11 table lists "Integration architecture" for the insect path
+integrator and "Clock architecture" for the interval timer as innate components.
+Outcome: notes 03 and 14 contain no controlled-rearing or developmental evidence for
+either, so both should be marked, as the vertebrate row is, "assumed; not tested in studies
+reviewed". [Marr:C/A] (the innateness claim concerns the function form, C, as realised in
+an integration or clock architecture, A)
+
+- Note 03's developmental and controlled-rearing evidence covers only the solar ephemeris
+  (finding 36) [@dyer1994development], the star compass [@emlen1970celestial] and
+  geometric reorientation (finding 58) [@chiandetti2008innate; @vallortigara2009doing].
+  None of the path-integration or central-complex findings (6-35) tests animals reared
+  without the relevant experience or asks when the integrator becomes functional. The
+  interval-timing findings (66-71) come from trained adult animals.
+- Note 14's developmental evidence on path integration concerns birds, not insects:
+  goslings walked straight home after displacement [@vonsaintpaul1982geese], and young
+  pigeons rely on route-based, compass-referenced integration before a site-based map
+  [@wiltschko1985pigeon; @wiltschko1999orientierungssystem]. These show early use in
+  ontogeny, not independence from experience. Note 14's hand-raising evidence for an
+  endogenous timekeeper concerns the circannual migration programme
+  [@gwinner1978endogenously; @gwinner1996circadian], which belongs to the inherited
+  migratory vector, not to the interval timer's timing of durations and rates.
+
+**R38 (check). Doeller & Burgess (2008): the fMRI evidence is in a companion paper.**
+Full text read. doeller2008distinct is behavioural only: 132 male participants in
+virtual-reality overshadowing, blocking and learned-irrelevance experiments. It has no fMRI
+component of its own and cites the neural dissociation to a companion paper in the same
+issue. Its record in `_p2` keeps status and fidelity, with this scope noted. The companion
+paper is verified in `_p90`, and Chapter 03 should cite it, not doeller2008distinct, for
+the neural result.
+
+- In a virtual arena with a circular boundary, one landmark and distant orientation cues,
+  16 men learned object locations, two objects tied to the boundary and two to the
+  landmark, while landmark and boundary were moved relative to each other between blocks.
+  Learning rates did not differ between the two kinds of object. During feedback, learning
+  of boundary-related locations corresponded to activation of the right posterior
+  hippocampus and learning of landmark-related locations to the right dorsal striatum (peak
+  in the caudate head). Higher activation went with greater improvement on the next trial
+  with the same object. The two systems appeared to combine "bottom-up", without direct
+  interaction, with ventromedial prefrontal involvement when both were similarly active
+  [@doeller2008parallel]. [Marr:I] [Evidence:neuroimaging]
+- Linking inference. The behavioural dissociation of learning rules, incidental and
+  competition-immune for boundaries and error-correcting for landmarks (finding 61)
+  [@doeller2008distinct], is an algorithm-level claim. The fMRI result assigns the two
+  rules to distinct substrates through the covariation of trial-by-trial learning with
+  regional activity. It supports, but does not by itself show, that each region implements
+  its rule. [Marr:A/I]
+- Qualifications. The hypothesised regions were thresholded at P = 0.001 uncorrected, on a
+  priori grounds. In the replace phase, hippocampal activity did not simply track the
+  boundary's influence; it reflected that influence jointly with a trial-within-block
+  effect, whereas striatal activity tracked the landmark's influence. The evidence is
+  correlational, from a single study of 16 men. Finding 61's [Marr:A/I] tag should be read
+  as [Marr:A] for doeller2008distinct's own evidence, with the implementational part carried
+  by doeller2008parallel.
+
 ## Sources
 
 Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`). The researcher located a matching
@@ -968,6 +1122,7 @@ through published reviews.
 - [@dhein2023cognitive] Dhein, K. (2023). The cognitive map debate in insects: A historical perspective on what is at stake. *Studies in History and Philosophy of Science*, 98, 62-79. doi:10.1016/j.shpsa.2022.12.008. verified
 - [@dickinson1996insects] Dickinson, J. A., & Dyer, F. C. (1996). How insects learn about the sun's course: Alternative modeling approaches. In P. Maes et al. (Eds.), *From Animals to Animats 4* (pp. 193-203). MIT Press. doi:10.7551/mitpress/3118.003.0025. verified (conference proceedings; pages 193-203 confirmed in Crossref)
 - [@doeller2008distinct] Doeller, C. F., & Burgess, N. (2008). Distinct error-correcting and incidental learning of location relative to landmarks and boundaries. *PNAS*, 105(15), 5909-5914. doi:10.1073/pnas.0711433105. verified
+- [@doeller2008parallel] Doeller, C. F., King, J. A., & Burgess, N. (2008). Parallel striatal and hippocampal systems for landmarks and boundaries in spatial memory. *PNAS*, 105(15), 5915-5920. doi:10.1073/pnas.0801489105. verified (p90; PubMed 18408152; full text read, PMC2311337; companion fMRI paper to doeller2008distinct)
 - [@dyer1991bees] Dyer, F. C. (1991). Bees acquire route-based memories but not cognitive maps in a familiar landscape. *Animal Behaviour*, 41(2), 239-246. doi:10.1016/S0003-3472(05)80475-0. verified
 - [@dyer1994development] Dyer, F. C., & Dickinson, J. A. (1994). Development of sun compensation by honeybees: How partially experienced bees estimate the sun's course. *PNAS*, 91(10), 4471-4474. doi:10.1073/pnas.91.10.4471. verified
 - [@dyer1996suncompass] Dyer, F. C., & Dickinson, J. A. (1996). Sun-compass learning in insects: Representation in a simple mind. *Current Directions in Psychological Science*, 5(3), 67-72. doi:10.1111/1467-8721.ep10772759. verified
@@ -995,11 +1150,14 @@ through published reviews.
 - [@gibbon1977trial] Gibbon, J., Baldock, M. D., Locurto, C., Gold, L., & Terrace, H. S. (1977). Trial and intertrial durations in autoshaping. *Journal of Experimental Psychology: Animal Behavior Processes*, 3(3), 264-284. doi:10.1037/0097-7403.3.3.264. verified
 - [@gibbon1984scalar] Gibbon, J., Church, R. M., & Meck, W. H. (1984). Scalar timing in memory. *Annals of the New York Academy of Sciences*, 423, 52-77. doi:10.1111/j.1749-6632.1984.tb23417.x. verified
 - [@giraldo2018sun] Giraldo, Y. M., Leitch, K. J., Ros, I. G., Warren, T. L., Weir, P. T., & Dickinson, M. H. (2018). Sun navigation requires compass neurons in Drosophila. *Current Biology*, 28(17), 2845-2852.e4. doi:10.1016/j.cub.2018.07.002. verified
+- [@glautier2013revisiting] Glautier, S. (2013). Revisiting the learning curve (once again). *Frontiers in Psychology*, 4, 982. doi:10.3389/fpsyg.2013.00982. verified (p90; PubMed 24421774; full text read, PMC3872722)
 - [@goulard2023emergent] Goulard, R., Heinze, S., & Webb, B. (2023). Emergent spatial goals in an integrative model of the insect central complex. *PLOS Computational Biology*, 19(12), e1011480. doi:10.1371/journal.pcbi.1011480. verified
 - [@gould1986locale] Gould, J. L. (1986). The locale map of honey bees: Do insects have cognitive maps? *Science*, 232(4752), 861-863. doi:10.1126/science.232.4752.861. verified
 - [@gould1987learning] Gould, J. L., & Marler, P. (1987). Learning by instinct. *Scientific American*, 256(1), 74-85. doi:10.1038/scientificamerican0187-74. verified; non-peer-reviewed (popular science magazine), used only for the position, not for empirical claims
 - [@gouteux2001rhesus] Gouteux, S., Thinus-Blanc, C., & Vauclair, J. (2001). Rhesus monkeys use geometric and nongeometric information during a reorientation task. *Journal of Experimental Psychology: General*, 130(3), 505-519. doi:10.1037/0096-3445.130.3.505. verified
 - [@green2017neural] Green, J., Adachi, A., Shah, K. K., Hirokawa, J. D., Magani, P. S., & Maimon, G. (2017). A neural circuit architecture for angular integration in Drosophila. *Nature*, 546(7656), 101-106. doi:10.1038/nature22343. verified
+- [@harris2011acquisition] Harris, J. A. (2011). The acquisition of conditioned responding. *Journal of Experimental Psychology: Animal Behavior Processes*, 37(2), 151-164. doi:10.1037/a0021883. verified (p90; PubMed 21381859; abstract only)
+- [@harris2022learning] Harris, J. A. (2022). The learning curve, revisited. *Journal of Experimental Psychology: Animal Learning and Cognition*, 48(4), 265-280. doi:10.1037/xan0000331. verified (p90; PubMed 35771547; abstract only)
 - [@harris2026information] Harris, J. A., & Gallistel, C. R. (2026). Information, certainty, and learning. *eLife*, 13, RP102155. doi:10.7554/eLife.102155. Version of record 2 Feb 2026; first posted as an eLife reviewed preprint in 2024 (bioRxiv doi:10.1101/2024.07.31.606111). verified
 - [@hayward2004failure] Hayward, A. J., Good, M. A., & Pearce, J. M. (2004). Failure of a landmark to restrict spatial learning based on the shape of the environment. *Quarterly Journal of Experimental Psychology Section B*, 57(4b), 289-314. doi:10.1080/02724990344000150. verified
 - [@heinze2007maplike] Heinze, S., & Homberg, U. (2007). Maplike representation of celestial E-vector orientations in the brain of an insect. *Science*, 315(5814), 995-997. doi:10.1126/science.1135531. verified
@@ -1035,12 +1193,15 @@ through published reviews.
 - [@miller2007learning] Miller, N. Y., & Shettleworth, S. J. (2007). Learning about environmental geometry: An associative model. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(3), 191-212. doi:10.1037/0097-7403.33.3.191. verified
 - [@miller2008associative] Miller, N. Y., & Shettleworth, S. J. (2008). An associative model of geometry learning: A modified choice rule. *Journal of Experimental Psychology: Animal Behavior Processes*, 34(3), 419-422. doi:10.1037/0097-7403.34.3.419. verified
 - [@mittelstaedt1980homing] Mittelstaedt, M.-L., & Mittelstaedt, H. (1980). Homing by path integration in a mammal. *Naturwissenschaften*, 67(11), 566-567. doi:10.1007/BF00450672. verified
+- [@morris2006effect] Morris, R. W., & Bouton, M. E. (2006). Effect of unconditioned stimulus magnitude on the emergence of conditioned responding. *Journal of Experimental Psychology: Animal Behavior Processes*, 32(4), 371-385. doi:10.1037/0097-7403.32.4.371. verified (p90; PubMed 17044740; abstract only)
 - [@mouritsen2001migrating] Mouritsen, H., & Larsen, O. N. (2001). Migrating songbirds tested in computer-controlled Emlen funnels use stellar cues for a time-independent compass. *Journal of Experimental Biology*, 204(22), 3855-3865. doi:10.1242/jeb.204.22.3855. verified
 - [@mouritsen2002virtual] Mouritsen, H., & Frost, B. J. (2002). Virtual migration in tethered flying monarch butterflies reveals their orientation mechanisms. *PNAS*, 99(15), 10162-10166. doi:10.1073/pnas.152137299. verified
 - [@muller1988path] Müller, M., & Wehner, R. (1988). Path integration in desert ants, *Cataglyphis fortis*. *PNAS*, 85(14), 5287-5290. doi:10.1073/pnas.85.14.5287. verified
 - [@mussellspires2024converting] Mussells Pires, P., Zhang, L., Parache, V., Abbott, L. F., & Maimon, G. (2024). Converting an allocentric goal into an egocentric steering signal. *Nature*, 626(8000), 808-818. doi:10.1038/s41586-023-07006-3. verified
+- [@nihei2026interpretation] Nihei, M., Matsumoto, N., Hojo, D., & Sawa, K. (2026). Interpretation of Weibull model for individual learning curves in Pavlovian conditioning. *Learning & Behavior*. doi:10.3758/s13420-026-00721-7 (online 20 Jul 2026, ahead of print). verified (p90; PubMed 42477274; abstract only)
 - [@noorman2024maintaining] Noorman, M., Hulse, B. K., Jayaraman, V., Romani, S., & Hermundstad, A. M. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons. *Nature Neuroscience*, 27(11), 2207-2217. doi:10.1038/s41593-024-01766-5. verified (pages 2207-2217 from PubMed PMID 39363052; not in the Crossref record)
 - [@okeefe1978hippocampus] O'Keefe, J., & Nadel, L. (1978). *The Hippocampus as a Cognitive Map*. Clarendon Press/Oxford University Press. No DOI (OpenAlex record; BBS précis doi:10.1017/S0140525X00063949). verified (Open Library catalogue: John O'Keefe and Lynn Nadel, Oxford: Clarendon Press, 1978, 570 pp.)
+- [@papachristos2006autoshaped] Papachristos, E. B., & Gallistel, C. R. (2006). Autoshaped head poking in the mouse: A quantitative analysis of the learning curve. *Journal of the Experimental Analysis of Behavior*, 85(3), 293-308. doi:10.1901/jeab.2006.71-05. verified (p90; PubMed 16776053; abstract only)
 - [@patel2022vector] Patel, R. N., Kempenaers, J., & Heinze, S. (2022). Vector navigation in walking bumblebees. *Current Biology*, 32(13), 2871-2883.e4. doi:10.1016/j.cub.2022.05.010. verified
 - [@patel2024parallel] Patel, R. N., Roberts, N. S., Kempenaers, J., Zadel, A., & Heinze, S. (2024). Parallel vector memories in the brain of a bee as foundation for flexible navigation. *PNAS*, 121(30), e2402509121. doi:10.1073/pnas.2402509121. verified
 - [@pearce2001influence] Pearce, J. M., Ward-Robinson, J., Good, M., Fussell, C., & Aydin, A. (2001). Influence of a beacon on spatial learning based on the shape of the test environment. *Journal of Experimental Psychology: Animal Behavior Processes*, 27(4), 329-344. doi:10.1037/0097-7403.27.4.329. verified

@@ -197,7 +197,7 @@
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://api.crossref.org/works/10.1017/S0140525X26105123",
-    "note": "Crossref matches (authors' response, e224, online 1 Jul 2026). Abstract names the 'String Statistics Strawman' and the 'As Good As It Gets Assumption'."
+    "note": "Crossref matches (authors' response, e224, online 1 Jul 2026). Abstract names the 'String Statistics Strawman' and the 'As Good As It Gets Assumption'. Pass p90 (2026-12-07), residual R19: full text read (arXiv 2604.09501, accepted response dated 1 Apr 2026). No citation of Milway. Section on impossible languages: the authors disclose co-authorship of Kallini et al. (2024); 'learning only possible languages is not a prerequisite for a model and its inductive biases to be informative. It is not even clear that humans have this property; subjects in Musso et al. (2003) learn the impossible variant of Italian to a similar level of accuracy and at a similar rate as the real language'; they 'favor the characterization in Kallini and Potts' that the question is 'what the pattern of their successes and failures reveals about which inductive biases support language learning', and say LMs argue 'against the view that the biases required for language learning must be narrowly linguistic and categorically hard'. Note 02's p90 check of Musso et al. (R67) found equally high final accuracy but faster reaction times for real than for unreal rule tasks (P < 0.03), so 'at a similar rate' holds for accuracy, not for reaction times."
   },
   {
     "key": "gulordava2018colorless",
@@ -418,7 +418,7 @@
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://api.crossref.org/works/10.18653/v1/2024.acl-long.787",
-    "note": "Crossref matches. Abstract and text (arXiv 2401.06416): GPT-2 small on ~100M-word BabyLM; shuffles, reversals, 4-token/4-word hops; perplexity, surprisal and interchange-intervention experiments; quoted core finding is verbatim."
+    "note": "Crossref matches. Abstract and text (arXiv 2401.06416): GPT-2 small on ~100M-word BabyLM; shuffles, reversals, 4-token/4-word hops; perplexity, surprisal and interchange-intervention experiments; quoted core finding is verbatim. Pass p90 (2026-12-07), residual R19: appendices D and E (ACL Anthology PDF) checked against Milway's reading. App. D (constituency probing): with positional encodings 'there are not any clear trends indicating that certain models have better representations of constituents than others'; without positional encodings PartialReverse had significantly lower probe accuracy up to 2K training steps; the authors suggest the *Hop perturbations 'were too weak to fundamentally affect the models' representations of latent linguistic structure'. Section 4.2 and App. E: GPT-2 'is better at learning shuffling patterns when they are deterministic, invertible functions', and each DeterministicShuffle model has lower perplexity on its own shuffle than on the others."
   },
   {
     "key": "kallini2026language",
@@ -440,7 +440,7 @@
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://api.crossref.org/works/10.1017/S0140525X26104737",
-    "note": "Crossref matches (commentary, e211; article number added to Sources). Quoted 'phased research program in which LM architectures are iteratively refined...' is verbatim from the abstract."
+    "note": "Crossref matches (commentary, e211; article number added to Sources). Quoted 'phased research program in which LM architectures are iteratively refined...' is verbatim from the abstract. Pass p90 (2026-12-07), residual R19: full text read (arXiv 2512.09394v1, dated 5 Dec 2025). It cites Hunter (2025) ('argues for the importance of linguistic constituent structure in any discussion of locality effects, and he describes new candidate possible/impossible language pairs'), but not Milway (LingBuzz 008314). On gradience: 'LMs do not inherently define a binary notion of \"learning a language\". To address this, we could (1) posit such a distinction for them, (2) change them in fundamental ways, or (3) change our conception of what it means to learn a language, to allow for more gradient notions of learning. Our own view is that human language learning is itself gradient and fluid, so we would likely opt for (3)'. Recorded in note 10 as the nearest statement by Kallini and a co-author on the degree-versus-kind issue, not as a reply to Milway."
   },
   {
     "key": "katzir2023large",
@@ -461,7 +461,7 @@
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://bioling.psychopen.eu/index.php/bioling/article/view/13153",
-    "note": "Crossref matches. Full text checked: ATB example with GPT-4 exchanges of 2023-04-19 and four LLMs failing in Lan et al.; typology (conjunct gaps, adjunct questions, regular phonology, conservativity); competence/performance; likely vs grammatical; a^m b^n c^m d^n; MDL contrast."
+    "note": "Crossref matches. Full text checked: ATB example with GPT-4 exchanges of 2023-04-19 and four LLMs failing in Lan et al.; typology (conjunct gaps, adjunct questions, regular phonology, conservativity); competence/performance; likely vs grammatical; a^m b^n c^m d^n; MDL contrast. Pass p90 (2026-12-07), residual R51: full text (Biolinguistics PDF and HTML) re-read for the KQ6 claim that Katzir had 'already stated' the response that an LLM meeting the I-language criteria would then itself be a (perhaps novel) theory to be stated and evaluated. No passage states it; the attribution is withdrawn and the sentence is marked as note 10's inference. Related passages, quoted for the record: matched-data adequacy 'is just a necessary condition of adequacy, and it is a weak one: a model could be very different from us and still make the same distinctions that we make after similar training' (section 2); footnote 5: 'if one is so inclined one can try to make LLMs closer to humans by designing them in advance with representations and biases that arise from research in theoretical linguistics. But doing so would amount to reversing Piantadosi's idea: Rather than using LLMs as a linguistic theory one would be using linguistic theory to design LLMs'; section 7: 'Nor do I see any reason to doubt that more human-like AI could in principle be built in the future'. Fidelity of the claims that cite this key with [@katzir2023large] is unchanged (supported); the misattribution was in uncited prose of the KQ6 inferences."
   },
   {
     "key": "kean2026evidence",

@@ -21,6 +21,7 @@ const NOTES = `${ROOT}/research_notes/${TITLE}`
 const RESIDUALS = `${ROOT}/workflows/residuals_2026-12-07.json`
 const TRIAGE = `${ROOT}/workflows/residuals_triage_2026-12-07.json`
 const DATE = '2026-12-07'
+const OUTCOMES = `${ROOT}/workflows/residuals_verify_outcomes_2026-12-07.json`
 
 const BLIND = `BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This is evidential work: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths. Because CFS names the semantics, never abbreviate any other term as CFS.`
 
@@ -168,7 +169,7 @@ TASK: apply the outcomes of the ${DATE} honesty and verification pass to ${t.kin
     ? `chapter ${t.id} (the file named by "id": "${t.id}" in ${ROOT}/workflows/chapters.json) and its digest ${ROOT}/review/digests/${t.id}_digest.md`
     : `the evidence matrix: its domain sections in ${ROOT}/bibliography/evidence_matrix/ and the assembled ${ROOT}/bibliography/evidence_matrix.md`}.
 
-Inputs: the triage in ${TRIAGE} (items whose "chapters" list ${t.kind === 'chapter' ? `contains "${t.id}"` : 'is non-empty and that bear on a matrix row'}); the "## Addendum: honesty and verification pass (${DATE})" sections at the end of the notes in "${NOTES}/" (grep for them); the new and corrected records in ${ROOT}/bibliography/verification/*_p90.json and the rebuilt references.bib.
+Inputs: the triage in ${TRIAGE} (items whose "chapters" list ${t.kind === 'chapter' ? `contains "${t.id}"` : 'is non-empty and that bear on a matrix row'}); the verifiers' outcomes in ${OUTCOMES} (per item id: result, keys and finding; each verifier's "report" also lists points the chapters must act on, read those that name your items); the "## Addendum: honesty and verification pass (${DATE})" sections at the end of the notes in "${NOTES}/" (grep for them); the new and corrected records in ${ROOT}/bibliography/verification/*_p90.json and the rebuilt references.bib.
 
 For each relevant item:
 - SOURCE with result added: integrate the finding where the matter is discussed, as a challenge, failed replication, critique or reply, with the response where one exists, and adjust strength language (and, in the matrix, the Strength and Status cells) to match. Cite only keys now in references.bib with verification {verified} or {corrected}.
@@ -184,7 +185,7 @@ TASK: you are an independent adversarial checker of the ${DATE} honesty and veri
 
 Check with git diff and by reading the changed passages:
 1. Every new or changed claim matches the note addendum and the verification record it cites (no inflation of sample, effect, species, generality or level); every key is verified or corrected in references.bib.
-2. Every item in ${TRIAGE} that lists ${t.kind === 'chapter' ? `chapter "${t.id}"` : 'a matrix row'} and that the verifiers resolved has been applied, or the patcher said why not; apply any that were missed.
+2. Every item in ${TRIAGE} that lists ${t.kind === 'chapter' ? `chapter "${t.id}"` : 'a matrix row'} (CONSISTENCY and RESTORE items included) and every relevant outcome in ${OUTCOMES} has been applied, or the patcher said why not; apply any that were missed.
 3. Honesty: challenges are stated with the response; nothing contested is stated as settled; strength language and Summary bullets follow the new evidence.
 4. Nothing outside the pass's items was changed; the argument still reads coherently; Marr tags are correct.
 Fix problems in place, then run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming the files. Return the structured object.`

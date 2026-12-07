@@ -294,7 +294,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/22051680/",
-  "note": "Crossref and PubMed match (PMID 22051680). Abstract: grid cells in Egyptian fruit bat MEC without continuous theta oscillations and with almost no theta modulation; 'direct demonstration of grid cells in a non-rodent species'; 'strongly argue against' oscillatory interference models. Finding 46 and the landmark-table replication note supported."
+  "note": "Crossref and PubMed match (PMID 22051680). Abstract: grid cells in Egyptian fruit bat MEC without continuous theta oscillations and with almost no theta modulation; 'direct demonstration of grid cells in a non-rodent species'; 'strongly argue against' oscillatory interference models. Finding 46 and the landmark-table replication note supported. Pass p90 (2026-12-07), residual R03: the abstract (PubMed) also states the mechanism of the targeted models: 'oscillatory interference models, which propose that interference between somatic and dendritic theta-band oscillations (4-10 Hz) in single neurons transforms a temporal oscillation into a spatially periodic grid', against 'network models, based on attractor dynamics'. This supports a one-sentence background gloss of how oscillatory-interference models generate grid periodicity. The published exchange is now recorded in 14_..._p90.json: Barry et al. argued the bat data may be consistent with these models (barry2012models), and Yartsev et al. replied and upheld their interpretation (yartsev2012reply). Finding 46 now marks the conclusion as contested (C10). Fidelity unchanged: the abstract does say the results 'strongly argue against' the models."
  },
  {
   "key": "yoon2013specific",

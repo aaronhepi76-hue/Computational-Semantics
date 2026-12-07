@@ -41,6 +41,10 @@ queries:
   - "Gallistel coding question; physical basis of memory; Langille Gallistel locating the engram"
   - "Albright Hayes rules vs analogy past tense; Embick Marantz past tense comment; Ullman neural dissociation"
   - "Fodor McLaughlin systematicity Smolensky; Smolensky neurocompositional computing; Lake Baroni meta-learning systematicity"
+  - "p90 (2026-12-07): PubMed abstracts 10789198, 22804775, 15781308; OpenAlex and Semantic Scholar open-access status for gallistel2000time, gallistel2013neuroscience, embick2005cognitive"
+  - "p90: Embick Marantz Cognitive neuroscience and the English past tense published text; Ullman Walenski Moving past the past tense (Crossref)"
+  - "p90: Ullman et al. 2005 Brain and Language target article PDF (Distributed Morphology passage, p. 227)"
+  - "p90: Pavlick 2023 full text (Europe PMC PMC10239679); arXiv API abstracts 2106.02997, 2301.04709, 2006.07968; OpenAlex abstract 10.1037/rev0000371"
 related_topics: ["01", "02", "05", "06", "07", "08", "09", "10", "11", "12"]
 ---
 
@@ -762,18 +766,28 @@ store. No molecular read/write code for a specific learned quantity has been dem
 
 ### D9. The role of association inside symbolic architectures
 
-**Takeaway.** Gallistel rejects associative learning wholesale in favour of computation over
-symbols in read/write memory. Pinker's Words and Rules model keeps an associative memory for
+**Takeaway.** Gallistel rejects the associative conceptual framework, and doubts that the
+Hebbian synapse is the mechanism of learning, in favour of computation over remembered
+quantities (intervals, rates) held in read/write memory; the cited sources treat
+associative-learning phenomena as data to be explained in that framework, not as non-existent
+[corrected by verifier]. Pinker's Words and Rules model keeps an associative memory for
 irregular forms alongside a symbolic default rule. Marcus endorses hybrid systems in which
 algebraic rules over variables coexist with learned statistics. Inside the rule camp, Yang
 and Albright and Hayes reject the associative half of the dual route in favour of more
 rules, and Embick and Marantz derive irregulars by grammatical rules that consult stored
 stem lists rather than by retrieving whole stored forms [corrected by verifier].
 
-75. Gallistel and Gibbon recast conditioning as the computation of rates and time
-    intervals; Gallistel and Matzel argue that the properties of long-term potentiation do
-    not explain the fundamental properties of associative learning and call for a change of
-    conceptual framework toward domain-specific computations. [Marr:C/I]
+75. Gallistel and Gibbon recast conditioning as the learning of temporal intervals and
+    their reciprocals, rates, which drive behaviour through decision processes, and
+    contrast this framework with the associative one [Marr:C/A]; Gallistel and Matzel
+    conclude that the properties of long-term potentiation do not explain the fundamental
+    properties of associative learning and, from an information-processing perspective in
+    which learning is mediated by computations committed to the principles of the domains
+    where domain-specific mechanisms operate, argue for a change in the conceptual
+    framework within which neuroscientists study learning mechanisms [Marr:I]
+    [corrected by verifier]. Linking inference (this note's): if conditioning consists in
+    storing intervals and rates for later decisions, the learning mechanism must store
+    those quantities, which is the property Gallistel and Matzel find LTP lacks.
     [Evidence:review] [@gallistel2000time; @gallistel2013neuroscience]
 76. Pinker and Prince's analysis of a pattern-associator model of the English past tense
     (the target) identified failures that a symbolic rule plus a memorised lexicon avoids;
@@ -801,7 +815,10 @@ stem lists rather than by retrieving whole stored forms [corrected by verifier].
     from Distributed Morphology that irregular pasts are not stored as unanalysed wholes:
     every past tense is built by the grammar as Verb plus [past], irregulars additionally
     consulting stored lists of the stems that take a given affix or stem change, so the
-    aphasic dissociations do not decide against a single grammar [corrected by verifier];
+    aphasic dissociations do not decide against a single grammar [corrected by verifier]
+    (checked against the authors' March 2000 draft only; the published comment could not
+    be accessed, and the draft calls the stem lists, which it takes to be organised by
+    phonological similarity, part of "a dual system view"; see the addendum, R62);
     and Yang's Tolerance Principle treats productivity of all rules, including minor ones,
     as determined by the number of exceptions they tolerate, rather than by a rule versus
     associative memory division. [Marr:A] [Evidence:theoretical]
@@ -1011,6 +1028,133 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - In networks that generalise systematically, does ablating a putative role or filler
   subspace selectively abolish generalisation to novel role-filler combinations? (D10; 12)
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R16, R62 and R65 of `workflows/residuals_triage_2026-12-07.json`. Works new to this
+note are recorded in `bibliography/verification/13_internal_debates_p90.json`; changed
+fidelity and details for existing works are recorded in place in
+`13_internal_debates_p2.json` (embick2005cognitive), `13_internal_debates_p3.json`
+(gallistel2000time, gallistel2013neuroscience) and `13_internal_debates_p5.json`
+(pavlick2023symbols). The D9 takeaway and findings 75 and 80 were corrected in place.
+
+- **R16 (check): what Gallistel and Gibbon (2000) and Gallistel and Matzel (2013)
+  support.** Outcome: confirmed for gallistel2000time, which is the source for
+  "learning recast as computation"; corrected for the uses that rest on
+  gallistel2013neuroscience alone or that say Gallistel rejects association
+  "altogether" (fidelity of gallistel2013neuroscience in this note's record set to
+  partially). Both full texts are closed (OpenAlex and Semantic Scholar list no open
+  copy); the check used the PubMed abstracts. Gallistel and Gibbon draw earlier timing
+  models of conditioning together on common foundations: conditioning "depends on the
+  learning of the temporal intervals between events and the reciprocals of these
+  intervals, the rates of event occurrence"; "remembered intervals and rates translate
+  into observed behavior through decision processes whose structure is adapted to noise
+  in the decision variables"; the models are timescale invariant; and the authors liken
+  the framework to the psychophysical one and "contrast it with the associative
+  conceptual framework". [Marr:C/A] [Evidence:review] [@gallistel2000time] Gallistel and
+  Matzel write that the hypothesis linking synaptic modification to learning is
+  plausible from the perspective of associative learning theory but "less so from an
+  information-processing perspective", conclude that the properties of long-term
+  potentiation "do not explain the fundamental properties" of associative learning, and
+  "argue for a change in the conceptual framework within which neuroscientists approach
+  the study of learning mechanisms in the brain". [Marr:I] [Evidence:review]
+  [@gallistel2013neuroscience] Linking inference (this note's): the computational claim
+  about what is learned (intervals and rates) [Marr:C/A] constrains the mechanism
+  [Marr:I], because a store of quantities is then required, and LTP is argued not to have
+  the properties of such a store. Neither abstract says that Gallistel rejects
+  association altogether: Gallistel and Matzel compare "the properties of associative
+  learning and memory" with those of LTP, so they treat associative-learning phenomena as
+  data, reject the associative framework as their explanation, and find the Hebbian
+  synapse hypothesis less plausible than an information-processing account. For Chapter 01 Table 4: cite the "learning recast as computation" cell to
+  gallistel2000time ("conditioning recast as the learning of intervals and rates that
+  drive decisions, set against the associative framework"), use gallistel2013neuroscience
+  only for "LTP does not explain the fundamental properties of associative learning; a
+  change of conceptual framework is needed", and read "None" as "none as explanatory
+  framework". For Chapter 13 §10: replace "Gallistel rejects association altogether,
+  recasting conditioning as computation of rates and intervals" with these two separately
+  cited claims. Challenges to the timing account (timescale invariance is not exact in
+  rats) and the reply are recorded in note 03 (Challenges and responses, item 6); they do
+  not bear on the citation question here.
+- **R62 (check): Embick and Marantz (2005) against the published comment.** Outcome:
+  unverifiable against the published text; the characterisation is retained as checked
+  against the authors' March 2000 draft, with one correction for Chapter 01. The
+  published comment (*Brain and Language* 93(2), 243–247; PubMed 15781308, no abstract)
+  is closed: the publisher's site refused access, OpenAlex and Semantic Scholar list no
+  repository copy other than the 2000 draft, and no secondary source quoting the
+  published wording was found. The draft engages the target's argument as published: the
+  passage it quotes from the target manuscript (if affixation were impaired in agrammatic
+  non-fluent aphasia it should affect irregulars as well as regulars, so that *keep*
+  should come out as *kep*) appears almost verbatim in the published target article, p.
+  227 [@ullman2005neural]. In the draft, every past tense has the structure Verb-[past],
+  built by syntactic computation; *-ed* is the default exponent of [past]; the *-Ø* and
+  *-t* affixes "are each specified for a list of the verbs on which they will appear",
+  and Readjustment Rules change the stem; deriving an irregular therefore requires "both
+  computation (generation of V-[past]) and memory (consultation of a list)", which the
+  authors call "a dual system view"; the lists are "organized at least according to
+  similarity in phonological structure", and activating a stem activates its lists to a
+  degree related to stem–affix frequency, so that generalisation of irregulars in wug
+  tests and frequency effects for irregulars "should be accounted for in much the way
+  that Ullman and Pinker suggest"; storing irregular pasts as unanalysable wholes is
+  "simply an unworkable option"; and the aphasia data do "not contradict" Distributed
+  Morphology, which reads the non-fluent aphasics' deficit as a problem with the affixes
+  that need no list (*-ed*, *-ing*, *-s*, present *-Ø*). [Marr:A] [Evidence:theoretical]
+  [@embick2005cognitive] (draft text). Chapter 13 Table 13.3 ("grammar plus stored stem
+  lists") matches the draft. Chapter 01 Table 4 places Embick and Marantz under "None"
+  for association, "in place of an associative lexicon", which overstates: the draft
+  keeps a memorised, similarity-organised, frequency-sensitive list memory and rejects
+  only whole-form storage of irregulars. The cell should read "grammar plus memorised stem
+  lists in place of whole-form storage of irregulars", flagged as checked against the
+  2000 draft. The exchange inside the rule camp: the target reports that no non-fluent
+  aphasic produced *kep*-type forms, and that two produced *lend*–*len*-type errors on a
+  stem-reading task where affix omission could not be the cause, and takes these results
+  to "pose a challenge for the view that irregulars undergo morpho-phonological
+  affixation" [Marr:A/I] [Evidence:lesion] [@ullman2005neural]; the draft reads the
+  absence of *kep* as a prediction of Distributed Morphology, since readjustment
+  accompanies an overt affix and does not apply without it [@embick2005cognitive].
+  Ullman and Walenski's reply, "Moving past the past tense", follows the comment in the
+  same issue (pp. 248–252) [@ullman2005moving]; its text could not be accessed, so its
+  content is not reported.
+- **R65 (check): "emergence (Pavlick, Geiger)" in Chapter 13 Table 13.3.** Outcome:
+  partially accurate; the sources characterise their positions differently, and the
+  cell should use their terms. Pavlick (full text, Europe PMC PMC10239679) "take[s] for
+  granted" that symbolic structures in some form are necessary to explain human
+  cognition; the open question is "whether a neural network, with no inherent inductive
+  biases, can learn to implement representations that match the explanatory power of
+  traditional symbolic components". She holds that the in-principle potential of networks
+  to implement symbolic structures "is not up for debate", citing Fodor and Pylyshyn's
+  concession and quoting Quilty-Dunn, Porot and Mandelbaum, so the primary debate is
+  whether networks "*do*, or more precisely, whether they can *learn to* implement them";
+  whether learned implementations "truly constitute symbols, as opposed to being
+  approximations or 'mere implementations'" she calls "a distraction at the present
+  moment" that becomes an empirical question; she argues that networks "can encode
+  compositional symbolic structure without inductive biases" towards it, while stating
+  that her goal is "not to argue per se in favour of one side" and that the debate is
+  still "anybody's game". [Marr:A] [Evidence:theoretical] [@pavlick2023symbols] Geiger,
+  Carstensen, Frank and Potts find that networks learn identity, ABA sequences from
+  positive instances only, and a hierarchical equality task zero-shot, and conclude that
+  "essential aspects of symbolic reasoning can emerge from data-driven, nonsymbolic
+  learning processes". [Marr:A] [Evidence:computational] [@geiger2023relational] The
+  causal-abstraction papers propose a method, not an emergence thesis: neural
+  representations are aligned with variables in interpretable causal models, and
+  interchange interventions test whether they "have the causal properties of their
+  aligned variables"; a BERT-based model "successfully realizes parts of" a natural-logic
+  model's causal structure, whereas a simpler baseline shows none [@geiger2021causal]; the
+  later theory presents causal abstraction as the foundation for "intelligible algorithms
+  that are faithful simplifications" of opaque models [@geiger2025causala].
+  [Marr:A/I] [Evidence:formal] [Evidence:computational] Linking inference (the authors'
+  method): interventions on internal vectors [Marr:I] test their alignment with the
+  variables of a high-level algorithm [Marr:A]. Suggested cell: "learned implementation
+  (Pavlick); emergence from non-symbolic learning, with causal abstraction as the test of
+  whether a network realises a symbolic causal model (Geiger and colleagues)". Symbolic
+  camp's response: Fodor and Pylyshyn grant that a network may implement a classical
+  architecture, and Fodor and McLaughlin require that constituents be tokened and causally
+  efficacious (findings 82, 84) [@fodor1988connectionism; @fodor1990connectionism]; on
+  that criterion a demonstrated, learned implementation of discrete, causally used
+  constituents would implement the classical architecture rather than refute it.
+  Pavlick's own framing grants this, so her position concerns where the symbols come
+  from, not a rival architecture; causal abstraction supplies the kind of intervention
+  test the criterion asks for, and how far its alignment maps must be constrained is
+  discussed in note 12.
+
 ## Sources
 
 - [@albright2003rules] Albright, A., & Hayes, B. (2003). Rules vs. analogy in English past tenses: A computational/experimental study. *Cognition*, 90(2), 119–161. https://doi.org/10.1016/S0010-0277(03)00146-X — verified (Crossref; PubMed 14599751; abstract checked)
@@ -1045,7 +1189,7 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@dehaene2022symbols] Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., & Sablé-Meyer, M. (2022). Symbols and mental programs: A hypothesis about human singularity. *Trends in Cognitive Sciences*, 26(9), 751–766. https://doi.org/10.1016/j.tics.2022.06.010 — verified (Crossref; PubMed 35933289; abstract checked)
 - [@dehaene2025origins] Dehaene, S., Sablé-Meyer, M., & Ciccione, L. (2025). Origins of numbers: A shared language-of-thought for arithmetic and geometry? *Trends in Cognitive Sciences*, 29(6), 526–540. https://doi.org/10.1016/j.tics.2025.03.001 — verified (Crossref; PubMed 40234140; online April 2025; abstract checked)
 - [@duncan2010multiple] Duncan, J. (2010). The multiple-demand (MD) system of the primate brain: Mental programs for intelligent behaviour. *Trends in Cognitive Sciences*, 14(4), 172–179. https://doi.org/10.1016/j.tics.2010.01.004 — verified (Crossref; PubMed 20171926; abstract checked)
-- [@embick2005cognitive] Embick, D., & Marantz, A. (2005). Cognitive neuroscience and the English past tense: Comments on the paper by Ullman et al. *Brain and Language*, 93(2), 243–247. https://doi.org/10.1016/j.bandl.2004.10.003 — verified (Crossref; PubMed 15781308, no abstract; content checked against the authors' 2000 draft, the open copy linked by Semantic Scholar)
+- [@embick2005cognitive] Embick, D., & Marantz, A. (2005). Cognitive neuroscience and the English past tense: Comments on the paper by Ullman et al. *Brain and Language*, 93(2), 243–247. https://doi.org/10.1016/j.bandl.2004.10.003 — verified (Crossref; PubMed 15781308, no abstract; content checked against the authors' 2000 draft, the open copy linked by Semantic Scholar; pass p90, R62: the published text is still not accessible, so the characterisation rests on the draft)
 - [@everaert2015structures] Everaert, M. B. H., Huybregts, M. A. C., Chomsky, N., Berwick, R. C., & Bolhuis, J. J. (2015). Structures, not strings: Linguistics as part of the cognitive sciences. *Trends in Cognitive Sciences*, 19(12), 729–743. https://doi.org/10.1016/j.tics.2015.09.008 — verified (Crossref; PubMed 26564247; abstract checked)
 - [@everett2005cultural] Everett, D. L. (2005). Cultural constraints on grammar and cognition in Pirahã: Another look at the design features of human language. *Current Anthropology*, 46(4), 621–646. https://doi.org/10.1086/431525 — verified (Crossref; OpenAlex; abstract checked)
 - [@everett2009piraha] Everett, D. L. (2009). Pirahã culture and grammar: A response to some criticisms. *Language*, 85(2), 405–442. https://doi.org/10.1353/lan.0.0104 — verified (Crossref, which misprints the middle initial as "E."; OpenAlex; abstract checked)
@@ -1069,13 +1213,16 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@frankland2020concepts] Frankland, S. M., & Greene, J. D. (2020). Concepts and compositionality: In search of the brain's language of thought. *Annual Review of Psychology*, 71, 273–303. https://doi.org/10.1146/annurev-psych-122216-011829 — verified (Crossref; PubMed 31550985; abstract checked)
 - [@futrell2016corpus] Futrell, R., Stearns, L., Everett, D. L., Piantadosi, S. T., & Gibson, E. (2016). A corpus investigation of syntactic embedding in Pirahã. *PLOS ONE*, 11(3), e0145289. https://doi.org/10.1371/journal.pone.0145289 — verified (Crossref; PubMed 26934636; abstract checked)
 - [@gallistel2000nonverbal] Gallistel, C. R., & Gelman, R. (2000). Non-verbal numerical cognition: From reals to integers. *Trends in Cognitive Sciences*, 4(2), 59–65. https://doi.org/10.1016/S1364-6613(99)01424-2 — verified (Crossref; PubMed 10652523, which misrenders Gelman's forename; abstract checked)
-- [@gallistel2000time] Gallistel, C. R., & Gibbon, J. (2000). Time, rate, and conditioning. *Psychological Review*, 107(2), 289–344. https://doi.org/10.1037/0033-295X.107.2.289 — verified (Crossref; PubMed 10789198; abstract checked)
+- [@gallistel2000time] Gallistel, C. R., & Gibbon, J. (2000). Time, rate, and conditioning. *Psychological Review*, 107(2), 289–344. https://doi.org/10.1037/0033-295X.107.2.289 — verified (Crossref; PubMed 10789198; abstract checked; pass p90, R16: source for conditioning recast as the learning of intervals and rates; full text closed)
 - [@gallistel2009memory] Gallistel, C. R., & King, A. P. (2009). *Memory and the Computational Brain: Why Cognitive Science Will Transform Neuroscience*. Wiley-Blackwell. https://doi.org/10.1002/9781444310498 — verified (Crossref monograph record; Library of Congress record LCCN 2008044683, Chichester and Malden: Wiley-Blackwell, 2009; OpenAlex table of contents; full text not read)
 - [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — verified (Crossref; OpenAlex; abstract checked)
-- [@gallistel2013neuroscience] Gallistel, C. R., & Matzel, L. D. (2013). The neuroscience of learning: Beyond the Hebbian synapse. *Annual Review of Psychology*, 64, 169–200. https://doi.org/10.1146/annurev-psych-113011-143807 — verified (Crossref; PubMed 22804775; abstract checked)
+- [@gallistel2013neuroscience] Gallistel, C. R., & Matzel, L. D. (2013). The neuroscience of learning: Beyond the Hebbian synapse. *Annual Review of Psychology*, 64, 169–200. https://doi.org/10.1146/annurev-psych-113011-143807 — verified (Crossref; PubMed 22804775; abstract checked; pass p90, R16: supports only the LTP and change-of-framework claims, not "learning recast as computation" or rejection of association altogether; finding 75 and the D9 takeaway tightened)
 - [@gallistel2017coding] Gallistel, C. R. (2017). The coding question. *Trends in Cognitive Sciences*, 21(7), 498–508. https://doi.org/10.1016/j.tics.2017.04.012 — verified (Crossref; PubMed 28522379; abstract checked; claim corrected: the source says a coding hypothesis is much easier to formulate for a cell-intrinsic molecular engram, not that quantities are better encoded there)
 - [@gallistel2018finding] Gallistel, C. R. (2018). Finding numbers in the brain. *Philosophical Transactions of the Royal Society B*, 373(1740), 20170119. https://doi.org/10.1098/rstb.2017.0119 — verified (Crossref; PMC5784051; online January 2018; abstract checked; claim corrected: the two's-complement code is said to be easier to imagine implemented in polynucleotides than in plastic synapses, not shown to be so realised)
 - [@gallistel2021physical] Gallistel, C. R. (2021). The physical basis of memory. *Cognition*, 213, 104533. https://doi.org/10.1016/j.cognition.2020.104533 — verified (Crossref; PubMed 33375954; online December 2020; abstract checked)
+- [@geiger2021causal] Geiger, A., Lu, H., Icard, T., & Potts, C. (2021). Causal abstractions of neural networks. In *Advances in Neural Information Processing Systems 34 (NeurIPS 2021)* (pp. 9574–9586). Curran Associates. https://papers.nips.cc/paper_files/paper/2021/hash/4f5c422f4d49a5a807eda27434231040-Abstract.html — verified (NeurIPS proceedings citation metadata; arXiv:2106.02997 abstract checked; added in pass p90, R65)
+- [@geiger2023relational] Geiger, A., Carstensen, A., Frank, M. C., & Potts, C. (2023). Relational reasoning and generalization using nonsymbolic neural networks. *Psychological Review*, 130(2), 308–333. https://doi.org/10.1037/rev0000371 — verified (Crossref; published abstract checked via OpenAlex; added in pass p90, R65)
+- [@geiger2025causala] Geiger, A., Ibeling, D., Zur, A., Chaudhary, M., Chauhan, S., Huang, J., Arora, A., Wu, Z., Goodman, N., Potts, C., & Icard, T. (2025). Causal abstraction: A theoretical foundation for mechanistic interpretability. *Journal of Machine Learning Research*, 26(83), 1–64. https://jmlr.org/papers/v26/23-0058.html — verified (JMLR citation metadata, 11 authors; no DOI; arXiv:2301.04709 abstract checked; added in pass p90, R65)
 - [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? *British Journal for the Philosophy of Science*, 72(3), 665–699. https://doi.org/10.1093/bjps/axx055 — verified (Crossref; OpenAlex; advance access 2017; abstract checked)
 - [@hauser2002faculty] Hauser, M. D., Chomsky, N., & Fitch, W. T. (2002). The faculty of language: What is it, who has it, and how did it evolve? *Science*, 298(5598), 1569–1579. https://doi.org/10.1126/science.298.5598.1569 — verified (Crossref; PubMed 12446899; abstract checked)
 - [@hauser2014mystery] Hauser, M. D., Yang, C., Berwick, R. C., Tattersall, I., Ryan, M. J., Watumull, J., Chomsky, N., & Lewontin, R. C. (2014). The mystery of language evolution. *Frontiers in Psychology*, 5, 401. https://doi.org/10.3389/fpsyg.2014.00401 — verified (Crossref and PubMed 24847300 list all eight authors; abstract checked)
@@ -1114,7 +1261,7 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@naccache2025gnw] Naccache, L., Sergent, C., Dehaene, S., Wang, X.-J., Farisco, M., & Changeux, J.-P. (2025). GNW theoretical framework and the "adversarial testing of global neuronal workspace and integrated information theories of consciousness". *Neuroscience of Consciousness*, 2025(1), niaf037. https://doi.org/10.1093/nc/niaf037 — verified (Crossref; PubMed 41080705; abstract checked; correction 2026, 10.1093/nc/niag020)
 - [@nevins2009evidence] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Evidence and argumentation: A reply to Everett (2009). *Language*, 85(3), 671–681. https://doi.org/10.1353/lan.0.0140 — verified (Crossref; Project MUSE record; not read beyond title and exchange context)
 - [@nevins2009piraha] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Pirahã exceptionality: A reassessment. *Language*, 85(2), 355–404. https://doi.org/10.1353/lan.0.0107 — verified (Crossref; OpenAlex abstract checked; claim 26 narrowed to "most" of the other properties, per abstract)
-- [@pavlick2023symbols] Pavlick, E. (2023). Symbols and grounding in large language models. *Philosophical Transactions of the Royal Society A*, 381(2251), 20220041. https://doi.org/10.1098/rsta.2022.0041 — verified (Crossref; OpenAlex abstract checked; claim 87 rewritten to match abstract)
+- [@pavlick2023symbols] Pavlick, E. (2023). Symbols and grounding in large language models. *Philosophical Transactions of the Royal Society A*, 381(2251), 20220041. https://doi.org/10.1098/rsta.2022.0041 — verified (Crossref; OpenAlex abstract checked; claim 87 rewritten to match abstract; pass p90, R65: full text checked via Europe PMC PMC10239679)
 - [@pearson2015heterogeneity] Pearson, J., & Kosslyn, S. M. (2015). The heterogeneity of mental representation: Ending the imagery debate. *PNAS*, 112(33), 10089–10092. https://doi.org/10.1073/pnas.1504933112 — verified (Crossref; OpenAlex abstract checked; D5 Status use re-attributed: the authors argue from the depictive side, not inside the symbolic camp)
 - [@piantadosi2012bootstrapping] Piantadosi, S. T., Tenenbaum, J. B., & Goodman, N. D. (2012). Bootstrapping in a language of thought: A formal model of numerical concept learning. *Cognition*, 123(2), 199–217. https://doi.org/10.1016/j.cognition.2011.11.005 — verified (Crossref; PubMed abstract and author PDF checked; claim 43 now states the authors' own claim and their answer to Rips et al.; inference framing out of scope)
 - [@pietraszewski2022why] Pietraszewski, D., & Wertz, A. E. (2022). Why evolutionary psychology should abandon modularity. *Perspectives on Psychological Science*, 17(2), 465–490. https://doi.org/10.1177/1745691621997113 — verified (Crossref; PubMed; full text checked via Europe PMC PMC8902029; online 2021)
@@ -1152,6 +1299,8 @@ acceptable as implementation, which is the position of the charter (§4.1).
 - [@tooby1992psychological] Tooby, J., & Cosmides, L. (1992). The psychological foundations of culture. In J. H. Barkow, L. Cosmides, & J. Tooby (Eds.), *The Adapted Mind* (pp. 19–136). Oxford University Press. https://doi.org/10.1093/oso/9780195060232.003.0002 — verified (Crossref chapter and book records, editors confirmed; content checked against SEP "Evolutionary Psychology")
 - [@trettenbrein2016demise] Trettenbrein, P. C. (2016). The demise of the synapse as the locus of memory: A looming paradigm shift? *Frontiers in Systems Neuroscience*, 10, 88. https://doi.org/10.3389/fnsys.2016.00088 — verified (Crossref; OpenAlex abstract checked)
 - [@ullman1997neural] Ullman, M. T., Corkin, S., Coppola, M., Hickok, G., Growdon, J. H., Koroshetz, W. J., & Pinker, S. (1997). A neural dissociation within language: Evidence that the mental dictionary is part of declarative memory, and that grammatical rules are processed by the procedural system. *Journal of Cognitive Neuroscience*, 9(2), 266–276. https://doi.org/10.1162/jocn.1997.9.2.266 — verified (Crossref, 7 authors; abstract checked)
+- [@ullman2005moving] Ullman, M. T., & Walenski, M. (2005). Moving past the past tense. *Brain and Language*, 93(2), 248–252. https://doi.org/10.1016/j.bandl.2004.10.004 — verified (Crossref; PubMed 15781308 lists pp. 248–252 as the discussion of embick2005cognitive; text not accessible, content not checked; non-peer-reviewed reply; added in pass p90, R62)
+- [@ullman2005neural] Ullman, M. T., Pancheva, R., Love, T., Yee, E., Swinney, D., & Hickok, G. (2005). Neural correlates of lexicon and grammar: Evidence from the production, reading, and judgment of inflection in aphasia. *Brain and Language*, 93(2), 185–238. https://doi.org/10.1016/j.bandl.2004.10.001 — verified (Crossref, 6 authors; PubMed 15781306; full text read for the Distributed Morphology passage, p. 227; added in pass p90, R62)
 - [@varley2005agrammatic] Varley, R. A., Klessinger, N. J. C., Romanowski, C. A. J., & Siegal, M. (2005). Agrammatic but numerate. *PNAS*, 102(9), 3519–3524. https://doi.org/10.1073/pnas.0407470102 — verified (Crossref; PubMed; abstract checked)
 - [@watumull2014recursion] Watumull, J., Hauser, M. D., Roberts, I. G., & Hornstein, N. (2014). On recursion. *Frontiers in Psychology*, 4, 1017. https://doi.org/10.3389/fpsyg.2013.01017 — verified (Crossref; OpenAlex abstract checked; published January 2014 in volume 4)
 - [@watumull2024language] Watumull, J. (2024). Language is a "quite useless" tool: A rejoinder to Fedorenko, Piantadosi, and Gibson's "Language is primarily a tool for communication rather than thought". *Biolinguistics*, 18, e15229. https://doi.org/10.5964/bioling.15229 — verified (Crossref; abstract checked; article number e15229 added)

@@ -30,6 +30,9 @@ queries:
   - "Mody Carey disjunctive syllogism; Pepperberg Griffin 4-cup; Engelmann chimpanzees reason logically; Jones Call 4-cup"
   - "Penn Holyoak Povinelli Darwin's mistake commentaries"
   - "Dehaene symbols mental programs; Sable-Meyer geometric regularity baboons"
+  - "p90 (2026-12-07): OpenAlex W3110194620 and Crossref-deposited references citing Rozin 1976"
+  - "p90: Veit and Nieder 2013 full text (nature.com/articles/ncomms3878)"
+  - "p90: PubMed, Consensus and web searches for single-neuron same/different, match/nonmatch or sameness coding in birds (NCL, pigeon, crow, chick, songbird) and insects (honeybee, Drosophila, mushroom body)"
 related_topics: ["01", "03", "05", "06", "07", "08", "13"]
 ---
 
@@ -220,9 +223,11 @@ published methodological challenge, failed replication or retraction is flagged.
     "less than" for numerosities generalised to new set sizes, and the numerical rule was
     the most prevalent selectivity among randomly sampled prefrontal neurons (90 of 484,
     about 19%), with purely sensory and memory activity almost absent [corrected by
-    verifier]. Crow NCL neurons encode abstract
-    behavioural rules while abstracting over sample images and the modality of the rule
-    cue. [Marr:A/I] [Evidence:neurophysiological]
+    verifier]. Crows switching between "match" and "nonmatch" rules in a delayed
+    match/nonmatch-to-sample task generalised to trial-unique pictures, and crow NCL
+    neurons encode the active rule while abstracting over sample images and the modality
+    of the rule cue [rules named by verifier, 2026-12-07]. [Marr:A/I]
+    [Evidence:neurophysiological]
     [@wallis2001single; @bongard2010basic; @veit2013abstract]
 28. Honeybees learned delayed matching- and non-matching-to-sample in a Y-maze and
     transferred the rule to novel stimuli and to a different sensory modality (odour to
@@ -600,9 +605,11 @@ strategies in insects, and simple edge or repetition cues in sequence tasks.
 - No independent replication of the duckling result by another laboratory was found
   (web search, December 2026). The published challenges are re-analyses of the original
   data, not new experiments.
-- The neural basis of same/different in birds and insects has not been recorded at the
-  single-cell level. The mushroom-body model [@cope2018abstract] is untested
-  physiologically.
+- No single-cell recording in birds or insects of neurons signalling whether two stimuli
+  are the same or different was located (PubMed, Consensus and web searches, December
+  2026; see the addendum, R39). The crow rule neurons code which rule is in force, not
+  the relation between stimuli [@veit2013abstract] [corrected by verifier, 2026-12-07].
+  The mushroom-body model [@cope2018abstract] is untested physiologically.
 
 ### KQ5. Logical inference: transitive inference, exclusion and the disjunctive syllogism
 
@@ -740,7 +747,7 @@ neurons, and rule neurons that abstract over stimuli.
    [@merritt2010monkeys].
 7. **General frameworks.** Shettleworth's "mosaic" of modular and domain-general
    processes [@shettleworth2012modularity]; Rozin's account of intelligence as increasing
-   accessibility of originally dedicated modules [@rozin1976evolution] [UNVERIFIED];
+   accessibility of originally dedicated modules [@rozin1976evolution];
    Penn et al.'s cross-domain discontinuity [@penn2008darwinsa].
 - **Counter-evidence (within-domain generality):** amodal and format-independent number
   neurons [@nieder2012supramodal; @ditz2020formatdependent]; rule neurons abstracting
@@ -959,6 +966,92 @@ neurons, and rule neurons that abstract over stimuli.
   over number, colour and shape at once? That would be neural evidence for a
   cross-domain relational primitive.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R34 and R39 of `workflows/residuals_triage_2026-12-07.json`. New works are recorded
+in `bibliography/verification/04_animal_number_logic_relations_p90.json`; changed records
+are edited in place in `04_animal_number_logic_relations_p5.json` (rozin1976evolution)
+and `04_animal_number_logic_relations_p6.json` (veit2013abstract). Key finding 27, the
+KQ4 gaps paragraph, the KQ7 cited-findings list and the Sources entries were corrected in
+place.
+
+- **R34 (notes fix): Rozin (1976).** Outcome: the two records are aligned. Note 04's
+  record said "unverifiable" because no chapter-level record had been found in Crossref
+  or OpenAlex; note 03's record found the OpenAlex chapter record W3110194620 (exact
+  title, author, 1976) and Crossref-deposited references giving the series, volume 6,
+  editors Sprague and Epstein and pp. 245–280. Re-checked on 7 December 2026: the OpenAlex
+  record exists; references deposited by citing works (for example *Cognition* 1994,
+  *Cognitive Development* 1996, *Psychological Review* 2003) give volume 6 and first page
+  245, and a 1997 SAGE article deposits the full reference with pp. 245–280 (one
+  deposit, in *Cognition* 1996, gives first page 376, probably a pinpoint page). Note
+  04's record now reads status verified (bibliographic), claim fidelity not checked, and
+  "[UNVERIFIED]" is removed from the KQ7 cited-findings list. The chapter was not read, so
+  the citation stays title-level background in both notes: Rozin's account of
+  intelligence as increasing accessibility of originally dedicated modules
+  [@rozin1976evolution]. [Marr:C] [Evidence:theoretical]
+- **R39 (check): Veit and Nieder (2013) and single-neuron sameness coding.** Outcome:
+  the rule-neuron finding is confirmed with the rules now named; the gap is reworded as a
+  search result.
+  - *Task rules (full text read on the publisher page).* Two carrion crows switched
+    between a "match" rule (peck the test picture identical to the sample) and a
+    "nonmatch" rule (peck the test picture different from the sample) in a delayed
+    match/nonmatch-to-sample task. Each rule was cued in the delay after the sample by
+    one visual and one auditory cue (blue circle or upward sweep for "match"; red circle
+    or white noise for "nonmatch"). The crows were 90.8% and 91.1% correct, and a
+    420-trial transfer session with trial-unique pictures was indistinguishable from
+    baseline. Of 336 NCL neurons, 50 (15%) encoded only the rule and 18 (5%) the rule
+    together with other factors (68 "rule neurons", 20%), measured in the delay before
+    the choice; rule coding was weaker on error trials. [Marr:A/I]
+    [Evidence:neurophysiological] [@veit2013abstract] Linking inference: a delay-period
+    state that separates the two rules whatever the cue modality and the sample picture
+    is an abstract rule variable. It codes which relation the bird is to act on, not
+    whether two stimuli stand in that relation. The authors say the rule activity "alone
+    does not contain sufficient information to solve the task because it needs to be
+    combined with working memory for the sample picture" [@veit2013abstract]. In the
+    choice period the match and nonmatch pictures appeared side by side; the
+    response-period analysis used sample picture, cue modality, rule and target location
+    as factors, and the paper reports no neuron signalling whether a picture matched the
+    sample.
+  - *Search for single-neuron sameness coding in birds and insects* (PubMed, Consensus
+    and web searches, 7 December 2026; terms in the front matter). No recording was
+    located of single neurons in a bird or an insect that signal whether two stimuli are
+    the same or different, and none testing such a code across stimulus dimensions. The
+    nearest results do not fill the gap. Crows in a change-localisation task (find the
+    square whose colour changed) yielded NCL neurons whose colour information in the
+    sample and delay periods depended on item load; no change-versus-no-change signal
+    at test is reported [@hahn2021working]. In the zebra finch auditory forebrain
+    (caudomedial nidopallium), single units responded differently to ABAB and AABB
+    syllable sequences after habituation, but the authors conclude that "detection was
+    based on local differences rather than encoding of the global song structure as a
+    whole", through stimulus-specific adaptation [@cazala2019neuronal]. That is
+    sensitivity to repetition, not a tested abstract sameness code. [Marr:I]
+    [Evidence:neurophysiological] For insects, the mushroom-body account of sameness and
+    difference learning remains a model [@cope2018abstract]; no electrophysiological or
+    imaging study of bee or fly neurons during a same/different task was found. The open
+    problem should therefore read "no such recording was located", not "none exists",
+    and the gaps paragraph of KQ4 now says so.
+  - *Scope of the outcome (charter 4.2).* Not locating a recording is a fact about the
+    literature, not evidence that birds or insects lack a neural code for sameness. The
+    behavioural evidence for transferable same/different rules in crows and bees
+    [@veit2013abstract; @giurfa2001concepts] does not depend on this check, and neither
+    do the challenges to a relational reading: the mushroom-body model in which sameness
+    and difference learning needs no top-down control [@cope2018abstract] and the
+    entropy account of pigeon same/different responding [@young1997entropy] (Challenges
+    3 and 7, with their responses).
+
+- **Cross-reference (residual R04, recorded in note 14): the nutcracker halfway rule.**
+  Clark's nutcrackers trained to search halfway between two landmarks transferred to new
+  inter-landmark distances [@kamil1997seedstoring]. Biegler and colleagues published a
+  critique [@biegler1999how]; as the authors' reply summarises it, a model that stores a
+  vector for each training distance and averages the two nearest at a novel distance
+  would give halfway search without a general halfway rule. The reply states that the
+  novel distances lay "within the range of distances used during training", so the
+  transfer is interpolation, not extrapolation, and that at least two features of the
+  original data argue against the averaging model [@kamil1999how]. Whether the rule
+  extends beyond the trained range was not shown in the sources checked. Details and the
+  verification records are in note 14's addendum (R04, R05) and its challenge C8.
+  [Marr:C/A] [Evidence:behavioural]
+
 ## Sources
 
 Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`) and,
@@ -972,6 +1065,7 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@beck2015analogue] Beck, J. (2015). Analogue magnitude representations: A philosophical introduction. *British Journal for the Philosophy of Science*, 66(4), 829–855. https://doi.org/10.1093/bjps/axu014 — verified
 - [@bengochea2023numerical] Bengochea, M., Sitt, J. D., Izard, V., Preat, T., Cohen, L., & Hassan, B. A. (2023). Numerical discrimination in *Drosophila melanogaster*. *Cell Reports*, 42(7), 112772. https://doi.org/10.1016/j.celrep.2023.112772 — verified
 - [@bermudez2008reinterpretation] Bermúdez, J. L. (2008). The reinterpretation hypothesis: Explanation or redescription? *Behavioral and Brain Sciences*, 31(2), 131–132. https://doi.org/10.1017/S0140525X08003567 — verified
+- [@biegler1999how] Biegler, R., McGregor, A., & Healy, S. D. (1999). How do animals 'do' geometry? *Animal Behaviour*, 57(3), F4–F8. https://doi.org/10.1006/anbe.1998.1003 — verified (in note 14, pass p90, residual R04; bibliographic only, text not read; content reported through kamil1999how)
 - [@biro2001use] Biro, D., & Matsuzawa, T. (2001). Use of numerical symbols by the chimpanzee (*Pan troglodytes*): Cardinals, ordinals, and the introduction of zero. *Animal Cognition*, 4, 193–199. https://doi.org/10.1007/s100710100086 — verified
 - [@bond2003social] Bond, A. B., Kamil, A. C., & Balda, R. P. (2003). Social complexity and transitive inference in corvids. *Animal Behaviour*, 65(3), 479–487. https://doi.org/10.1006/anbe.2003.2101 — verified
 - [@bongard2010basic] Bongard, S., & Nieder, A. (2010). Basic mathematical rules are encoded by primate prefrontal cortex neurons. *PNAS*, 107(5), 2277–2282. https://doi.org/10.1073/pnas.0909180107 — verified
@@ -984,6 +1078,7 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@cantlon2006shared] Cantlon, J. F., & Brannon, E. M. (2006). Shared system for ordering small and large numbers in monkeys and humans. *Psychological Science*, 17(5), 401–406. https://doi.org/10.1111/j.1467-9280.2006.01719.x — verified
 - [@cantlon2007basic] Cantlon, J. F., & Brannon, E. M. (2007). Basic math in monkeys and college students. *PLoS Biology*, 5(12), e328. https://doi.org/10.1371/journal.pbio.0050328 — verified
 - [@carey2009origin] Carey, S. (2009). *The Origin of Concepts*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780195367638.001.0001 — verified
+- [@cazala2019neuronal] Cazala, A., Giret, N., Edeline, J.-M., & Del Negro, C. (2019). Neuronal encoding in a high-level auditory area: From sequential order of elements to grammatical structure. *Journal of Neuroscience*, 39(31), 6150–6161. https://doi.org/10.1523/JNEUROSCI.2767-18.2019 — verified (Crossref, PubMed abstract, PMC6668201; added in pass p90)
 - [@cesanaarlotti2018precursors] Cesana-Arlotti, N., Martín, A., Téglás, E., Vorobyova, L., Cetnarski, R., & Bonatti, L. L. (2018). Precursors of logical reasoning in preverbal human infants. *Science*, 359(6381), 1263–1266. https://doi.org/10.1126/science.aao3539 — verified (an erratum exists: https://doi.org/10.1126/science.aav4136)
 - [@christie2016sensitivity] Christie, S., Gentner, D., Call, J., & Haun, D. B. M. (2016). Sensitivity to relational similarity and object similarity in apes and children. *Current Biology*, 26(4), 531–535. https://doi.org/10.1016/j.cub.2015.12.054 — verified
 - [@clarke2021number] Clarke, S., & Beck, J. (2021). The number sense represents (rational) numbers. *Behavioral and Brain Sciences*, 44, e178. https://doi.org/10.1017/S0140525X21000571 — verified
@@ -1019,6 +1114,7 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@giurfa2021learning] Giurfa, M. (2021). Learning of sameness/difference relationships by honey bees: Performance, strategies and ecological context. *Current Opinion in Behavioral Sciences*, 37, 1–6. https://doi.org/10.1016/j.cobeha.2020.05.008 — verified
 - [@grosenick2007fish] Grosenick, L., Clement, T. S., & Fernald, R. D. (2007). Fish can infer social rank by observation alone. *Nature*, 445(7126), 429–432. https://doi.org/10.1038/nature05511 — verified (an erratum exists: https://doi.org/10.1038/nature05646)
 - [@guiraud2018highspeed] Guiraud, M., Roper, M., & Chittka, L. (2018). High-speed videography reveals how honeybees can turn a spatial concept learning task into a simple discrimination task by stereotyped flight movements and sequential inspection of pattern elements. *Frontiers in Psychology*, 9, 1347. https://doi.org/10.3389/fpsyg.2018.01347 — verified
+- [@hahn2021working] Hahn, L. A., Balakhonov, D., Fongaro, E., Nieder, A., & Rose, J. (2021). Working memory capacity of crows and monkeys arises from similar neuronal computations. *eLife*, 10, e72783. https://doi.org/10.7554/eLife.72783 — verified (Crossref, PubMed abstract, full text PMC8660017; added in pass p90)
 - [@hallinan2008ontogeny] Hallinan, E. V., & Kuhlmeier, V. A. (2008). Ontogeny, phylogeny, and the relational reinterpretation hypothesis. *Behavioral and Brain Sciences*, 31(2), 138–139. https://doi.org/10.1017/S0140525X08003646 — verified
 - [@harshaw2015comment] Harshaw, C. (2015). Comment on "Number-space mapping in the newborn chick resembles humans' mental number line". *Science*, 348(6242), 1438. https://doi.org/10.1126/science.aaa9565 — verified
 - [@hauser2002rule] Hauser, M. D., Weiss, D., & Marcus, G. (2002). Rule learning by cotton-top tamarins. *Cognition*, 86(1), B15–B22. https://doi.org/10.1016/S0010-0277(02)00139-7 — verified; **RETRACTED** (Crossref title carries "RETRACTED"; retraction notice: *Cognition*, 117(1), 106, 2010, https://doi.org/10.1016/j.cognition.2010.08.013); cited only to flag the retraction
@@ -1032,6 +1128,8 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@jensen2019reward] Jensen, G., Alkan, Y., Ferrera, V. P., & Terrace, H. S. (2019). Reward associations do not explain transitive inference performance in monkeys. *Science Advances*, 5(7), eaaw2089. https://doi.org/10.1126/sciadv.aaw2089 — verified
 - [@jones2024chimpanzees] Jones, B., & Call, J. (2024). Chimpanzees (*Pan troglodytes*) recognize that their guesses could be wrong and can pass a two-cup disjunctive syllogism task. *Biology Letters*, 20(6), 20240051. https://doi.org/10.1098/rsbl.2024.0051 — verified
 - [@jones2025contrasting] Jones, B., & Call, J. (2025). Contrasting two versions of the 4-cup 2-item disjunctive syllogism task in great apes. *Animal Cognition*, 28, 3. https://doi.org/10.1007/s10071-024-01927-w — verified (correction: *Animal Cognition*, 28, 72, 2025, https://doi.org/10.1007/s10071-025-01996-5; it only adds a missing conflict-of-interest statement)
+- [@kamil1997seedstoring] Kamil, A. C., & Jones, J. E. (1997). The seed-storing corvid Clark's nutcracker learns geometric relationships among landmarks. *Nature*, 390(6657), 276–279. https://doi.org/10.1038/36840 — verified (in note 14; cited here only in the addendum cross-reference, residual R04)
+- [@kamil1999how] Kamil, A. C., & Jones, J. E. (1999). How do they, indeed? A reply to Biegler et al. *Animal Behaviour*, 57(3), F9–F10. https://doi.org/10.1006/anbe.1998.1004 — verified (in note 14, pass p90, residual R04; opening paragraphs read)
 - [@katz2002mechanisms] Katz, J. S., Wright, A. A., & Bachevalier, J. (2002). Mechanisms of same–different abstract-concept learning by rhesus monkeys (*Macaca mulatta*). *Journal of Experimental Psychology: Animal Behavior Processes*, 28(4), 358–368. https://doi.org/10.1037/0097-7403.28.4.358 — verified
 - [@katz2006same] Katz, J. S., & Wright, A. A. (2006). Same/different abstract-concept learning by pigeons. *Journal of Experimental Psychology: Animal Behavior Processes*, 32(1), 80–86. https://doi.org/10.1037/0097-7403.32.1.80 — verified
 - [@kirschhock2021behavioral] Kirschhock, M. E., Ditz, H. M., & Nieder, A. (2021). Behavioral and neuronal representation of numerosity zero in the crow. *Journal of Neuroscience*, 41(22), 4889–4896. https://doi.org/10.1523/JNEUROSCI.0090-21.2021 — verified
@@ -1088,7 +1186,7 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@quiltydunn2023best] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The best game in town: The reemergence of the language-of-thought hypothesis across the cognitive sciences. *Behavioral and Brain Sciences*, 46, e261. https://doi.org/10.1017/S0140525X22002849 — verified (online 2022; Crossref abstract)
 - [@ramirezcardenas2016neuronal] Ramirez-Cardenas, A., Moskaleva, M., & Nieder, A. (2016). Neuronal representation of numerosity zero in the primate parieto-frontal number network. *Current Biology*, 26(10), 1285–1294. https://doi.org/10.1016/j.cub.2016.03.052 — verified (Crossref, PubMed abstract)
 - [@roitman2007monotonic] Roitman, J. D., Brannon, E. M., & Platt, M. L. (2007). Monotonic coding of numerosity in macaque lateral intraparietal area. *PLoS Biology*, 5(8), e208. https://doi.org/10.1371/journal.pbio.0050208 — verified (Crossref, abstract checked)
-- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245–280). Academic Press. — unverifiable (no chapter-level record in Crossref or OpenAlex; Open Library confirms the series volume, Academic Press, 1976, eds. Sprague and Epstein, but not the chapter; title and pages from secondary citations; content not checked against the text) [UNVERIFIED]
+- [@rozin1976evolution] Rozin, P. (1976). The evolution of intelligence and access to the cognitive unconscious. In J. M. Sprague & A. N. Epstein (Eds.), *Progress in Psychobiology and Physiological Psychology* (Vol. 6, pp. 245–280). Academic Press. No DOI (OpenAlex record W3110194620, without venue). — verified (bibliographic, aligned with note 03 in pass p90: OpenAlex chapter record with exact title, author and year; series volume 6, Academic Press, 1976, confirmed in the Open Library catalogue; volume 6, first page 245, editors and pages 245–280 confirmed by citing references deposited in Crossref; chapter not read, cited as title-level background)
 - [@rugani2015number] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Number-space mapping in the newborn chick resembles humans' mental number line. *Science*, 347(6221), 534–536. https://doi.org/10.1126/science.aaa1379 — verified (Crossref abstract)
 - [@rugani2015response] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2015). Response to Comments on "Number-space mapping in the newborn chick resembles humans' mental number line". *Science*, 348(6242), 1438. https://doi.org/10.1126/science.aab0002 — verified (Crossref, OpenAlex abstract)
 - [@rugani2020numerical] Rugani, R., Vallortigara, G., Priftis, K., & Regolin, L. (2020). Numerical magnitude, rather than individual bias, explains spatial numerical association in newborn chicks. *eLife*, 9, e54662. https://doi.org/10.7554/eLife.54662 — verified (Crossref, OpenAlex abstract)
@@ -1105,7 +1203,7 @@ Crossref, PubMed or OpenAlex unless stated otherwise.
 - [@thompson2000categorical] Thompson, R. K. R., & Oden, D. L. (2000). Categorical perception and conceptual judgments by nonhuman primates: The paleological monkey and the analogical ape. *Cognitive Science*, 24(3), 363–396. https://doi.org/10.1207/s15516709cog2403_2 — verified (Crossref, OpenAlex abstract)
 - [@tibbetts2019transitive] Tibbetts, E. A., Agudelo, J., Pandit, S., & Riojas, J. (2019). Transitive inference in *Polistes* paper wasps. *Biology Letters*, 15(5), 20190015. https://doi.org/10.1098/rsbl.2019.0015 — verified (Crossref, PMC6548734; KQ7 claim corrected by verifier)
 - [@vasconcelos2008transitive] Vasconcelos, M. (2008). Transitive inference in non-human animals: An empirical and theoretical analysis. *Behavioural Processes*, 78(3), 313–334. https://doi.org/10.1016/j.beproc.2008.02.017 — verified (Crossref, PubMed abstract; Challenge 10 claim corrected by verifier)
-- [@veit2013abstract] Veit, L., & Nieder, A. (2013). Abstract rule neurons in the endbrain support intelligent behaviour in corvid songbirds. *Nature Communications*, 4, 2878. https://doi.org/10.1038/ncomms3878 — verified (Crossref, PubMed abstract)
+- [@veit2013abstract] Veit, L., & Nieder, A. (2013). Abstract rule neurons in the endbrain support intelligent behaviour in corvid songbirds. *Nature Communications*, 4, 2878. https://doi.org/10.1038/ncomms3878 — verified (Crossref, PubMed abstract; full text read on the publisher page in pass p90: 'match' versus 'nonmatch' rules)
 - [@versace2017spontaneous] Versace, E., Spierings, M. J., Caffini, M., ten Cate, C., & Vallortigara, G. (2017). Spontaneous generalization of abstract multimodal patterns in young domestic chicks. *Animal Cognition*, 20(3), 521–529. https://doi.org/10.1007/s10071-017-1079-5 — verified (Crossref, PubMed abstract)
 - [@viswanathan2013neuronal] Viswanathan, P., & Nieder, A. (2013). Neuronal correlates of a visual "sense of number" in primate parietal and prefrontal cortices. *PNAS*, 110(27), 11187–11192. https://doi.org/10.1073/pnas.1308141110 — verified (Crossref abstract, PMC3704030: monkeys performed a colour-matching task)
 - [@vonfersen1991transitive] von Fersen, L., Wynne, C. D. L., Delius, J. D., & Staddon, J. E. R. (1991). Transitive inference formation in pigeons. *Journal of Experimental Psychology: Animal Behavior Processes*, 17(3), 334–341. https://doi.org/10.1037/0097-7403.17.3.334 — verified (Crossref, OpenAlex abstract; evidence-table entry corrected by verifier)

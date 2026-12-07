@@ -160,7 +160,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/21238953/",
-  "note": "Crossref and PubMed match. Abstract: Dutch and Namibian (Hai||om) schoolchildren; non-linguistic spatial memory correlates with the dominant linguistic frame; instructed to use the non-habitual strategy they could not easily switch, indicating a difference in competence as well as preference. A critique exists: Abarbanell, Montana and Li (2011), 'Revisiting the plasticity of human spatial cognition' (not cited in the note)."
+  "note": "Crossref and PubMed match. Abstract: Dutch and Namibian (Hai||om) schoolchildren; non-linguistic spatial memory correlates with the dominant linguistic frame; instructed to use the non-habitual strategy they could not easily switch, indicating a difference in competence as well as preference. A critique exists: Abarbanell, Montana and Li (2011), 'Revisiting the plasticity of human spatial cognition' (not cited in the note). Pass p90 (2026-12-07), residual R07: the critique is now in note 15 as abarbanell2011revisiting (COSIT 2011, LNCS 6899, pp. 245-263, peer-reviewed conference paper) with its journal version li2018competing, and the Haun group's later re-test kisa2026cognitive (findings 74 to 77, Challenge 11); records in 15_language_thought_online_use_p90.json."
  },
  {
   "key": "heit2015brain",

@@ -898,7 +898,10 @@ object-centric slots is consistent with the view that discrete individuation is 
 precondition of learning intuitive physics, which is the core-knowledge claim.
 
 **Gaps.** The 2024-2026 literature reassessing number units (one conference abstract and
-one preprint were seen) could not be verified and is not used.
+one preprint had been seen) is now verified and reported in the Addendum (item R12): number
+units survive larger image samples at low rates, but are not needed for population-level
+readout, and in untrained networks they carry low-level rather than abstract numerosity
+[@chapalain2025encoding; @truong2026reassessing; @mistry2023learning] [Marr:A].
 
 ## Seed verification log
 
@@ -943,6 +946,104 @@ All seed items were found. Corrections and clarifications:
   vs ternary items, segmentation blocked), and where does each species' limit fall?
 - Do number-selective units in untrained networks survive corrected statistical tests and
   large stimulus sets, and do such networks show a ratio-independent small-number regime?
+  (Partly answered in the Addendum, item R12: they survive larger samples at low rates; no
+  re-test of a ratio-independent small-number regime was found.)
+
+## Addendum: honesty and verification pass (2026-12-07)
+
+Item R12 of `workflows/residuals_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/16_object_files_discrete_indexes_p90.json`. The record for
+zhang2020numerosity in `16_object_files_discrete_indexes_p7.json` gained a note on the
+sample-size figures cited below (status and fidelity unchanged). The KQ7 gaps paragraph
+and the last open question were updated in place to point here. As in section H, the
+networks are reported only as targets (charter §4.1). What matters here is what the
+re-tests show about the inference from number tuning.
+
+- **R12 (source): re-tests of number-selective units in trained and untrained networks,
+  2023-2026.** Outcome: seven works verified (two journal articles, two refereed
+  conference papers, three preprints). The "one conference abstract and one preprint"
+  mentioned in the KQ7 gaps are Karami, Truong and Piazza (2025) and Truong, Noei and
+  Karami (2026). Direction of the results: with larger image samples, units that pass
+  the Nasr-Kim selection test are still found in trained and in untrained networks, but
+  at low rates. They are not needed for population-level numerosity readout, and in
+  untrained networks they do not carry numerosity abstracted from other visual
+  properties.
+  - *Larger image samples.* Zhang and Wu reported that the selective fraction in Nasr et
+    al.'s network fell from 9.6% with 7 images per numerosity-by-set combination to about
+    2% with 20 images and to zero with 80 [@zhang2020numerosity]. Later re-tests with
+    larger samples find small fractions that are not zero. With 900 dot images per
+    combination (43,200 images), the same two-way ANOVA criterion labelled 735 conv5
+    units of ImageNet-trained AlexNet (1.70%) and 233 units of a randomly initialised
+    AlexNet (0.54%) as number-selective [@chapalain2025encoding]. With 100 images per
+    condition, number detectors made up 0 to 0.39% of a layer's units in untrained,
+    ImageNet-trained and numerosity-trained CORnet-Z and CORnet-S
+    [@truong2026reassessing] (preprint). With 16,000 test images of everyday objects,
+    selective units made up 0.39% of final-layer units in a network trained to recognise
+    those objects, 0.19% in a multitask network and 0.05% in a network trained on
+    numerosity; in the first two, most were tuned to 1 [@brandes2025cnns]. A group that
+    includes a co-author of Kim et al. used the original uncorrected criterion (p < 0.01)
+    and again found number units in untrained and in ImageNet-trained AlexNet (7.7% and
+    5.7% of conv5 units) [@cho2026learning] (preprint). The networks, stimuli and
+    training sets differ across these studies, so none of them directly replicates Zhang
+    and Wu. [Marr:A] [Evidence:computational]
+  - *Ablation and exclusion.* One network, based on CORnet-S, was pretrained on objects
+    and then trained to classify displays of 1-9 dots. Cutting the output connections of
+    the units that were number-selective before numerosity training, and stayed so, left
+    accuracy at 99.7%. Keeping only those units dropped it to 25% [@mistry2023learning].
+    This study is from 2023, before the search window, but it is the one direct ablation
+    found. Decoders trained on dot-selected number units failed to generalise numerosity
+    across object and scene changes in photorealistic images: they performed at chance or
+    worse. The rest of the trained network's population, with the number units excluded,
+    succeeded [@chapalain2025encoding]. In a third study, CORnet layers were pruned to
+    the units that best fit a log-numerical-distance dissimilarity model. The retained
+    units overlapped little with the ANOVA-selected detectors (overlap below 0.05 in most
+    cases). The detectors fit the model worse than the retained units in most layers,
+    and worse than the whole layer in 8 of 22 cases [@truong2026reassessing] (preprint).
+    Pruning selects units for representational fit; it is not an ablation of behaviour.
+    Networks trained on numerosity classified numerosity with very few selective units
+    and, by the authors' account, generalised to unseen objects [@brandes2025cnns].
+    [Marr:A] [Evidence:computational]
+  - *What untrained networks carry.* On photorealistic stimuli, untrained networks
+    "failed to represent numerosity with abstractness to other visual properties", and
+    their decoding tracked low-level image statistics. The authors conclude that the
+    capacity of untrained networks to account for early-life numerical abilities "should
+    be reassessed" [@chapalain2025encoding]. In another study, untrained and trained
+    AlexNet compared numerosity about equally well (84.5% and 85.4%). But when white-dot
+    count and proportion conflicted, untrained AlexNet judged proportion near chance
+    (49.9%), against 60.6% after ImageNet training [@cho2026learning] (preprint). For
+    connected-dot displays, human numerosity-tuned populations shifted their preferred
+    numerosity in fMRI. Units of ImageNet-trained VGG19 and VGG16 shifted in the same way;
+    units of untrained VGG19 did not. Unit selection in untrained networks was unstable
+    across random initialisations, and AlexNet showed no clear shift
+    [@cai2026perceptual] (preprint). At the population level, a numerosity signal
+    appeared in the IT layer of untrained CORnet-Z, and in V4 and IT after training. But
+    no layer showed the curved representational geometry of human intraparietal
+    responses [@karami2025investigation]. [Marr:A] [Evidence:computational]
+  - *Reply.* A group that includes a co-author of the untrained-network result
+    [@kim2021visual] replies that unit-level selectivity in untrained networks is real,
+    while reporting that it does not separate trained from untrained networks. They
+    argue that natural-image learning "can refine spontaneously emerging number sense
+    into robust and functionally independent quantity representations" at the
+    population level [@cho2026learning] (preprint). Two reviews of numerosity coding
+    by Nieder (*Cerebral Cortex* 2025; *Trends in Cognitive Sciences* 2026) cite
+    Chapalain et al. (OpenAlex reference lists). Their full texts could not be opened
+    here, so whether they reply was not checked. No other reply by the original authors,
+    and no symbolic-camp reply to these works, was found.
+    [Marr:A] [Evidence:computational]
+  - *Bearing on this note.* Challenges 5(a) used number units in untrained networks
+    against the inference from number tuning in numerically naive animals
+    [@kobylkov2022number] to an innate numerical code. Linking inference (network
+    representation [Marr:A] to the animal's computational capacity [Marr:C]): that use
+    requires the network units to share the relevant properties of the animal neurons.
+    The re-tests show that, in untrained networks, such units are rare, can be unstable
+    across initialisations, and carry low-level rather than abstract numerosity. So the
+    analogy is weaker than finding 59 suggested. Nor do the re-tests make number tuning
+    a diagnostic of a symbolic code. In trained networks, numerosity is read out from
+    distributed populations from which the tuned units can be removed. Where tuned units
+    are found, they are analog magnitude detectors (KQ7 inference (i)) that bear on the
+    ANS (note 04), not on the ratio-independent object-file system. KQ7 inference (ii)
+    stands: tuning alone does not diagnose a symbolic code. [Marr:A/C]
+    [Evidence:theoretical]
 
 ## Sources
 
@@ -964,14 +1065,18 @@ All seed items were found. Corrections and clarifications:
 - [@block2023border] Block, N. (2023). *The Border Between Seeing and Thinking*. Oxford University Press. https://doi.org/10.1093/oso/9780197622223.001.0001 — verified (Crossref book record; chapter 5 abstract checked)
 - [@brady2011review] Brady, T. F., Konkle, T., & Alvarez, G. A. (2011). A review of visual memory capacity: Beyond individual items and toward structured representations. *Journal of Vision*, 11(5), 4. https://doi.org/10.1167/11.5.4 — verified (Crossref; abstract checked)
 - [@brady2013realworld] Brady, T. F., Konkle, T., Alvarez, G. A., & Oliva, A. (2013). Real-world objects are not represented as bound units: Independent forgetting of different object details from visual memory. *Journal of Experimental Psychology: General*, 142(3), 791-808. https://doi.org/10.1037/a0029649 — verified (Crossref; abstract checked)
+- [@brandes2025cnns] Brandes, T. N. H. R., Groot, J. J., & Alhama, R. G. (2025). CNNs generalize numerosity across naturalistic stimuli without single-unit selectivity. In D. Barner, N. R. Bramley, A. Ruggeri, & C. M. Walker (Eds.), *Proceedings of the 47th Annual Conference of the Cognitive Science Society* (pp. 4934–4940). Cognitive Science Society. https://escholarship.org/uc/item/8791m5qc — verified (UvA-DARE and eScholarship records; full text read; added in pass p90, R12)
 - [@buschman2011neural] Buschman, T. J., Siegel, M., Roy, J. E., & Miller, E. K. (2011). Neural substrates of cognitive capacity limitations. *PNAS*, 108(27), 11252-11255. https://doi.org/10.1073/pnas.1104666108 — verified (Crossref; abstract checked)
 - [@cacchione2014phylogenetic] Cacchione, T., Hrubesch, C., & Call, J. (2014). Phylogenetic roots of quantity processing: Apes do not rely on object indexing to process quantities. *Cognitive Development*, 31, 79-95. https://doi.org/10.1016/j.cogdev.2014.04.002 — verified (Crossref; St Andrews research-portal abstract checked)
+- [@cai2026perceptual] Cai, Y., Yu, S., Su, G., Harvey, B. M., Dumoulin, S. O., Liu, M., & Zhang, D. (2026). Perceptual rather than physical numerosity is encoded in human and learned neural networks. *Research Square* (preprint, not peer reviewed). https://doi.org/10.21203/rs.3.rs-9629021/v1 — verified (Crossref posted-content record; full text read; the manuscript's title page lists Yu first and Cai last; added in pass p90, R12)
 - [@call2001object] Call, J. (2001). Object permanence in orangutans (*Pongo pygmaeus*), chimpanzees (*Pan troglodytes*), and children (*Homo sapiens*). *Journal of Comparative Psychology*, 115(2), 159-171. https://doi.org/10.1037/0735-7036.115.2.159 — verified (Crossref; abstract checked)
 - [@cantlon2006shared] Cantlon, J. F., & Brannon, E. M. (2006). Shared system for ordering small and large numbers in monkeys and humans. *Psychological Science*, 17(5), 401-406. https://doi.org/10.1111/j.1467-9280.2006.01719.x — verified (Crossref; abstract checked)
 - [@carey2001infants] Carey, S., & Xu, F. (2001). Infants' knowledge of objects: Beyond object files and object tracking. *Cognition*, 80(1-2), 179-213. https://doi.org/10.1016/S0010-0277(00)00154-2 — verified (Crossref; PubMed 11245844; full text checked)
 - [@carey2009origin] Carey, S. (2009). *The Origin of Concepts*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780195367638.001.0001 — verified (Crossref monograph record)
+- [@chapalain2025encoding] Chapalain, T., Thirion, B., & Eger, E. (2025). Encoding of numerosity with robustness to object and scene identity in biologically inspired object recognition networks. *Neural Computation*, 37(11), 1975–2010. https://doi.org/10.1162/neco.a.30 — verified (Crossref, PubMed 40811795; full text read in bioRxiv v2, 10.1101/2024.09.05.611433; added in pass p90, R12)
 - [@cheries2006units] Cheries, E. W., Newman, G. E., Santos, L. R., & Scholl, B. J. (2006). Units of visual individuation in rhesus macaques: Objects or unbound features? *Perception*, 35(8), 1057-1071. https://doi.org/10.1068/p5551 — verified (Crossref; abstract checked)
 - [@chiandetti2011intuitive] Chiandetti, C., & Vallortigara, G. (2011). Intuitive physical reasoning about occluded objects by inexperienced chicks. *Proceedings of the Royal Society B*, 278(1718), 2621-2627. https://doi.org/10.1098/rspb.2010.2381 — verified (Crossref, PubMed 21270036; abstract and methods checked; online January 2011; chicks were familiarised with the object disappearing behind identical screens, so learning-history wording narrowed)
+- [@cho2026learning] Cho, Y., Lee, H., Deneuville, E., & Jang, J. (2026). Learning from natural images untangles number sense. arXiv:2611.33615 (preprint, not peer reviewed). https://arxiv.org/abs/2611.33615 — verified (arXiv API; full text read; added in pass p90, R12)
 - [@collierbaker2004dogs] Collier-Baker, E., Davis, J. M., & Suddendorf, T. (2004). Do dogs (*Canis familiaris*) understand invisible displacement? *Journal of Comparative Psychology*, 118(4), 421-433. https://doi.org/10.1037/0735-7036.118.4.421 — verified (Crossref, PubMed 15584779; abstract checked)
 - [@cornero2024object] Cornero, F. M., & Clayton, N. S. (2024). Object permanence in rooks (*Corvus frugilegus*): Individual differences and behavioral considerations. *Learning & Behavior*, 53(1), 93-113 (online 2024). https://doi.org/10.3758/s13420-024-00637-0 — verified (Crossref; abstract checked: one rook reached Stage 6b, the others Stages 5a-6a)
 - [@cowan2001magical] Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. *Behavioral and Brain Sciences*, 24(1), 87-114. https://doi.org/10.1017/S0140525X01003922 — verified (Crossref; abstract checked)
@@ -1012,6 +1117,7 @@ All seed items were found. Corrections and clarifications:
 - [@kahneman1992reviewing] Kahneman, D., Treisman, A., & Gibbs, B. J. (1992). The reviewing of object files: Object-specific integration of information. *Cognitive Psychology*, 24(2), 175-219. https://doi.org/10.1016/0010-0285(92)90007-O — verified (Crossref; PubMed 1582172 abstract checked)
 - [@kaldy2003identification] Káldy, Z., & Leslie, A. M. (2003). Identification of objects in 9-month-old infants: Integrating 'what' and 'where' information. *Developmental Science*, 6(3), 360-373. https://doi.org/10.1111/1467-7687.00290 — verified (Crossref; abstract checked; online May 2003)
 - [@kaldy2005memory] Káldy, Z., & Leslie, A. M. (2005). A memory span of one? Object identification in 6.5-month-old infants. *Cognition*, 97(2), 153-177. https://doi.org/10.1016/j.cognition.2004.09.009 — verified (Crossref; PubMed 16226561 abstract checked)
+- [@karami2025investigation] Karami, A., Truong, N., & Piazza, M. (2025). Investigation of numerosity representation in convolution neural networks. In *Proceedings of Cognitive Computational Neuroscience 2025* (CCN 2025, Amsterdam). https://doi.org/10.32470/4j01408 — verified (Crossref; University of Trento IRIS record and open-access PDF; full text read; added in pass p90, R12)
 - [@kaufman2003representing] Kaufman, J., Csibra, G., & Johnson, M. H. (2003). Representing occluded objects in the human infant brain. *Proceedings of the Royal Society of London B*, 270(Suppl. 2), S140-S143. https://doi.org/10.1098/rsbl.2003.0067 — verified (Crossref; PubMed 14667363 abstract checked; Biology Letters supplement)
 - [@kaufman2005oscillatory] Kaufman, J., Csibra, G., & Johnson, M. H. (2005). Oscillatory activity in the infant brain reflects object maintenance. *PNAS*, 102(42), 15271-15274. https://doi.org/10.1073/pnas.0507626102 — verified (Crossref; abstract checked)
 - [@kibbe2011infants] Kibbe, M. M., & Leslie, A. M. (2011). What do infants remember when they forget? Location and identity in 6-month-olds' memory for objects. *Psychological Science*, 22(12), 1500-1505. https://doi.org/10.1177/0956797611420165 — verified (Crossref; abstract checked)
@@ -1035,6 +1141,7 @@ All seed items were found. Corrections and clarifications:
 - [@mascalzoni2010innate] Mascalzoni, E., Regolin, L., & Vallortigara, G. (2010). Innate sensitivity for self-propelled causal agency in newly hatched chicks. *PNAS*, 107(9), 4483-4485. https://doi.org/10.1073/pnas.0908792107 — verified (Crossref, PubMed 20160095; abstract checked)
 - [@mendes2008ape] Mendes, N., Rakoczy, H., & Call, J. (2008). Ape metaphysics: Object individuation without language. *Cognition*, 106(2), 730-749. https://doi.org/10.1016/j.cognition.2007.04.007 — verified (Crossref, PubMed 17537418; abstract checked; MeSH lists chimpanzees, bonobos and gorillas)
 - [@mendes2011primates] Mendes, N., Rakoczy, H., & Call, J. (2011). Primates do not spontaneously use shape properties for object individuation: A competence or a performance problem? *Animal Cognition*, 14(3), 407-414. https://doi.org/10.1007/s10071-010-0375-0 — verified (Crossref, PubMed 21221692; abstract checked; 25 great apes; online January 2011)
+- [@mistry2023learning] Mistry, P. K., Strock, A., Liu, R., Young, G., & Menon, V. (2023). Learning-induced reorganization of number neurons and emergence of numerical representations in a biologically inspired neural network. *Nature Communications*, 14, 3843. https://doi.org/10.1038/s41467-023-39548-5 — verified (Crossref, PubMed 37386013; full text PMC10310708 read; added in pass p90, R12)
 - [@nasr2019number] Nasr, K., Viswanathan, P., & Nieder, A. (2019). Number detectors spontaneously emerge in a deep neural network designed for visual object recognition. *Science Advances*, 5(5), eaav7903. https://doi.org/10.1126/sciadv.aav7903 — verified (Crossref, PubMed 31086820; abstract checked)
 - [@ngiam2023distinguishing] Ngiam, W. X. Q., Foster, J. J., Adam, K. C. S., & Awh, E. (2023). Distinguishing guesses from fuzzy memories: Further evidence for item limits in visual working memory. *Attention, Perception, & Psychophysics*, 85(5), 1695-1709 (online 2022). https://doi.org/10.3758/s13414-022-02631-y — verified (Crossref, PubMed 36539572; abstract checked)
 - [@oakes2006rapid] Oakes, L. M., Ross-Sheehy, S., & Luck, S. J. (2006). Rapid development of feature binding in visual short-term memory. *Psychological Science*, 17(9), 781-787. https://doi.org/10.1111/j.1467-9280.2006.01782.x — verified (Crossref, PubMed 16984295; abstract checked; N = 144)
@@ -1076,6 +1183,7 @@ All seed items were found. Corrections and clarifications:
 - [@thompson1997languagenaive] Thompson, R. K. R., Oden, D. L., & Boysen, S. T. (1997). Language-naive chimpanzees (*Pan troglodytes*) judge relations between relations in a conceptual matching-to-sample task. *Journal of Experimental Psychology: Animal Behavior Processes*, 23(1), 31-43. https://doi.org/10.1037/0097-7403.23.1.31 — verified (Crossref, PubMed 9008861; abstract checked: the chimpanzees had conditional and numeric token training)
 - [@thyer2022storage] Thyer, W., Adam, K. C. S., Diaz, G. K., Velázquez Sánchez, I. N., Vogel, E. K., & Awh, E. (2022). Storage in visual working memory recruits a content-independent pointer system. *Psychological Science*, 33(10), 1680-1694. https://doi.org/10.1177/09567976221090923 — verified (Crossref, PubMed 36006809; abstract checked; online August 2022)
 - [@todd2004capacity] Todd, J. J., & Marois, R. (2004). Capacity limit of visual short-term memory in human posterior parietal cortex. *Nature*, 428(6984), 751-754. https://doi.org/10.1038/nature02466 — verified (Crossref, PubMed 15085133; abstract checked)
+- [@truong2026reassessing] Truong, N., Noei, S., & Karami, A. (2026). Reassessing number-detector units in convolutional neural networks. *bioRxiv* (preprint, not peer reviewed; presented at the NeurIPS 2024 Workshop on Behavioral Machine Learning). https://doi.org/10.64898/2026.03.07.710304 — verified (Crossref posted-content record, bioRxiv API; full text read; added in pass p90, R12)
 - [@uller2001spontaneous] Uller, C., Hauser, M., & Carey, S. (2001). Spontaneous representation of number in cotton-top tamarins (*Saguinus oedipus*). *Journal of Comparative Psychology*, 115(3), 248-257. https://doi.org/10.1037/0735-7036.115.3.248 — verified (Crossref, PubMed 11594494; abstract checked: inconsistent outcomes were 1, 3, or one object of double mass; Hauser co-author, not named in ORI notice)
 - [@uller2003salamanders] Uller, C., Jaeger, R., Guidry, G., & Martin, C. (2003). Salamanders (*Plethodon cinereus*) go for more: Rudiments of number in an amphibian. *Animal Cognition*, 6(2), 105-112. https://doi.org/10.1007/s10071-003-0167-x — verified (Crossref, PubMed 12709845; abstract checked; set sizes taken from Krusche, Uller & Dicke 2010; finding 19 corrected)
 - [@utochkin2020independent] Utochkin, I. S., & Brady, T. F. (2020). Independent storage of different features of real-world objects in long-term memory. *Journal of Experimental Psychology: General*, 149(3), 530-549. https://doi.org/10.1037/xge0000664 — verified (Crossref, PubMed 31414858; abstract checked; online August 2019)

@@ -1,0 +1,91 @@
+[
+  {
+    "key": "gerstenberg2013back",
+    "entry_type": "inproceedings",
+    "authors": [
+      "Gerstenberg, Tobias",
+      "Bechlivanidis, Christos",
+      "Lagnado, David A."
+    ],
+    "year": 2013,
+    "title": "Back on track: Backtracking in counterfactual reasoning",
+    "venue": "Proceedings of the 35th Annual Conference of the Cognitive Science Society",
+    "volume": "35",
+    "issue": "",
+    "pages": "2386-2391",
+    "publisher": "Cognitive Science Society",
+    "doi": "",
+    "url": "https://escholarship.org/uc/item/95w6b2bn",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://cicl.stanford.edu/papers/gerstenberg2013back.pdf",
+    "note": "Pass p90 (2026-12-07), residual R66 (check of 'human adults meet all five diagnostics'). OpenAlex W2401316330 lists the paper in Proceedings of the Annual Meeting of the Cognitive Science Society vol. 35 (eScholarship item 95w6b2bn, diamond OA); no Crossref DOI (the DOI 10.13140/2.1.1473.1209 is a ResearchGate DataCite deposit marked 'Unpublished' and is not used). The authors' laboratory page gives 'Proceedings of the 35th Annual Conference of the Cognitive Science Society ... (pp. 2386-2391). Cognitive Science Society.' Full text read (author PDF, 6 pp.). Abstract: 'sometimes people appear to backtrack and reevaluate the causes of a counterfactual state (e.g. Rips, 2010). At other times, people appear to treat counterfactuals like interventions that leave the past unchanged (Sloman & Lagnado, 2005) ... participants are more likely to backtrack when explicitly asked to consider a counterfactual's causes. However, when directly asked about the effects of a counterfactual state, most people don't backtrack.' Text: devices with A causing B and C, and B and C causing D (disjunctive or conjunctive). Experiment 1 (N = 40, MTurk, 72 questions) replicated Rips and Edwards: 'a majority of participants answered the counterfactual questions negatively'; e.g. for 'if B had not operated' on the conjunctive device, '24 participants showed backtracking whereas only 8 participants responded in line with pruning theory'. Experiment 2 (N = 320, 40 per cell; question order A-C-D vs D-C-A, disjunctive vs conjunctive, all vs none operating): main effect of structure (operating devices F(1,156) = 44.13, p < .001) and a structure x order interaction (F(1,156) = 9.59, p = .002); in the A-C-D order 36 of 160 answered as minimal-network (backtracking) theory predicts and 42 as pruning theory predicts; in the D-C-A order 15 and 68. Answers about upstream A were less certain than about C and D, which the authors take as 'evidence that people process counterfactual questions in a more local fashion rather than simultaneously considering the states of all variables in the system'; 'the overall pattern of results was not predicted by either theory'. The text also summarises Sloman and Lagnado (2005): in an abstract diamond structure, 80% answered that D would still have occurred and 79% that A would still have occurred if B had not. Claim in the note 19 addendum (R66) matches."
+  },
+  {
+    "key": "rips2010two",
+    "entry_type": "article",
+    "authors": [
+      "Rips, Lance J."
+    ],
+    "year": 2010,
+    "title": "Two causal theories of counterfactual conditionals",
+    "venue": "Cognitive Science",
+    "volume": "34",
+    "issue": "2",
+    "pages": "175-221",
+    "publisher": "Wiley",
+    "doi": "10.1111/j.1551-6709.2009.01080.x",
+    "url": "https://doi.org/10.1111/j.1551-6709.2009.01080.x",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.openalex.org/works/doi:10.1111/j.1551-6709.2009.01080.x",
+    "note": "Pass p90 (2026-12-07), residual R66. Crossref matches: single author, Cognitive Science 34(2):175-221 (online 9 Feb 2010, print March 2010); PubMed PMID 21564210. Full text not read (publisher PDF not retrievable from this environment); the claim is held to the abstract. Abstract: the article 'compares two proposed Bayes net theories as models of people's understanding of counterfactuals. Experiments 1-3 show that neither theory makes correct predictions about backtracking counterfactuals (in which the event of the if-clause occurs after the event of the then-clause), and Experiment 4 shows the same is true of forward counterfactuals. An amended version of one of the approaches, however, can provide a more accurate account of these data.' Gerstenberg, Bechlivanidis and Lagnado (2013) cite it as finding that people sometimes backtrack and that their backtracking judgments were sensitive to base rates of the antecedent's causes, how those causes combine, and whether links are deterministic or probabilistic; that secondary detail is not used in the note. Claim in the note 19 addendum (R66) matches the abstract."
+  },
+  {
+    "key": "rips2013inference",
+    "entry_type": "article",
+    "authors": [
+      "Rips, Lance J.",
+      "Edwards, Brian J."
+    ],
+    "year": 2013,
+    "title": "Inference and explanation in counterfactual reasoning",
+    "venue": "Cognitive Science",
+    "volume": "37",
+    "issue": "6",
+    "pages": "1107-1135",
+    "publisher": "Wiley",
+    "doi": "10.1111/cogs.12024",
+    "url": "https://doi.org/10.1111/cogs.12024",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.openalex.org/works/doi:10.1111/cogs.12024",
+    "note": "Pass p90 (2026-12-07), residual R66. Crossref matches: two authors, Cognitive Science 37(6):1107-1135 (online 31 Jan 2013, issue Aug 2013); PubMed PMID 23368422. Closed access; claim held to the abstract plus the description in Gerstenberg et al. (2013, full text read). Abstract: two studies of counterfactual questions about simple machines ('If component X had not operated [failed], would component Y have operated?'); 'participants were sensitive to the way in which the antecedent state is described-whether component X \"had not operated\" or \"had failed.\" Answers also depended on whether the device is deterministic or probabilistic ... Participants' explanations of their answers often invoked non-operation of causally prior components or unreliability of prior connections. They less often mentioned independence from these causal elements.' Gerstenberg et al. (2013) report that in the 'not operated' condition 'almost all participants answered negatively' for the deterministic disjunctive device (backtracking), with less backtracking in the 'failed' condition and for probabilistic devices. Claim in the note 19 addendum (R66) matches."
+  },
+  {
+    "key": "santamaria2005counterfactual",
+    "entry_type": "article",
+    "authors": [
+      "Santamaría, Carlos",
+      "Espino, Orlando",
+      "Byrne, Ruth M. J."
+    ],
+    "year": 2005,
+    "title": "Counterfactual and semifactual conditionals prime alternative possibilities",
+    "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+    "volume": "31",
+    "issue": "5",
+    "pages": "1149-1154",
+    "publisher": "American Psychological Association",
+    "doi": "10.1037/0278-7393.31.5.1149",
+    "url": "https://doi.org/10.1037/0278-7393.31.5.1149",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.openalex.org/works/doi:10.1037/0278-7393.31.5.1149",
+    "note": "Pass p90 (2026-12-07), residual R66. Crossref matches: three authors, JEP:LMC 31(5):1149-1154 (2005); PubMed PMID 16248757. Closed access; claim held to the abstract. Abstract: in 3 experiments on counterfactuals ('If it had rained, the plants would have bloomed'), semifactuals and indicative conditionals, 'people read the negative conjunction, \"not p and not q\" faster when it was primed by a counterfactual than when it was primed by an indicative conditional. They read the affirmative conjunction, \"p and q\" equally quickly when it was primed by either conditional'; semifactuals primed 'not p and q'. Used in the note 19 addendum (R66) as behavioural evidence that a counterfactual makes both the factual and the supposed possibility available (diagnostic v); the dual-possibility reading is the authors' interpretation of the priming pattern."
+  }
+]

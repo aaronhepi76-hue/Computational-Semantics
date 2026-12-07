@@ -228,7 +228,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12963265/",
-  "note": "PubMed gives B65-73 (print Brief Article pagination, also cited by Regier & Gahl 2004); Crossref gives 295-303 (continuous pagination). Abstract: input insufficient for unaided learning; 18-month-olds command the syntax of anaphoric one."
+  "note": "PubMed gives B65-73 (print Brief Article pagination, also cited by Regier & Gahl 2004); Crossref gives 295-303 (continuous pagination). Abstract: input insufficient for unaided learning; 18-month-olds command the syntax of anaphoric one. Pass p90 (2026-12-07), residual R30: full text read (publisher-typeset PDF on a UC Irvine course-reading page; Cognition pagination B65-B73). Stimulus confirmed (p. B70): familiarization 'Look! A yellow bottle.'; test images 'a yellow bottle and a blue bottle'; control phrase 'Now look. What do you see now?'; anaphoric phrase 'Now look. Do you see another one?'. 'Yellow bottle' is the paper's own example item (introduced with 'e.g.'; the object categories were a bottle, a car, a shoe, a bear). 24 children tested (16m23d to 18m15d), 2 excluded, 11 per condition. Corpus (p. B68): of 792 anaphoric uses of one in the parental speech to Adam and Nina, 750 (about 95%) were uninformative and 2 (0.2%) unambiguously indicated anaphora to N-bar. A control experiment (p. B71) found no familiar-object preference for 'another bottle' and a preference for 'another yellow bottle'. claim_fidelity unchanged (supported)."
  },
  {
   "key": "regier2004learning",

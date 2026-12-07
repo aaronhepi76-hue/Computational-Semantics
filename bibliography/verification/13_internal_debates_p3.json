@@ -151,7 +151,7 @@
     "status": "verified",
     "claim_fidelity": "supported",
     "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/10789198/",
-    "note": "Crossref and PubMed (PMID 10789198) match. Abstract: conditioning depends on learning temporal intervals and their reciprocals (rates), with decision processes adapted to noise; contrasted with the associative framework. Finding 75 supported."
+    "note": "Crossref and PubMed (PMID 10789198) match. Abstract: conditioning depends on learning temporal intervals and their reciprocals (rates), with decision processes adapted to noise; contrasted with the associative framework. Finding 75 supported. Pass p90 (2026-12-07), residual R16: re-checked against the PubMed abstract (full text closed; OpenAlex and Semantic Scholar list no open copy). Abstract: the authors draw timing models of conditioning together on common foundations: conditioning 'depends on the learning of the temporal intervals between events and the reciprocals of these intervals, the rates of event occurrence'; 'remembered intervals and rates translate into observed behavior through decision processes whose structure is adapted to noise in the decision variables'; timescale invariance; the framework is likened to the psychophysical one and the authors 'contrast it with the associative conceptual framework'. This work, not gallistel2013neuroscience, supports the chapters' 'learning recast as computation'. It does not say that Gallistel rejects association 'altogether'. Finding 75 reworded to the abstract (learning of intervals and rates driving decision processes); fidelity unchanged (supported)."
   },
   {
     "key": "gallistel2009memory",
@@ -214,9 +214,9 @@
     "url": "https://doi.org/10.1146/annurev-psych-113011-143807",
     "peer_reviewed": true,
     "status": "verified",
-    "claim_fidelity": "supported",
+    "claim_fidelity": "partially",
     "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/22804775/",
-    "note": "Crossref and PubMed (PMID 22804775) match. Abstract: the properties of LTP 'do not explain the fundamental properties' of associative learning; learning is mediated by computations tied to domain-specific mechanisms; 'We argue for a change in the conceptual framework'. Finding 75 supported."
+    "note": "Crossref and PubMed (PMID 22804775) match. Abstract: the properties of LTP 'do not explain the fundamental properties' of associative learning; learning is mediated by computations tied to domain-specific mechanisms; 'We argue for a change in the conceptual framework'. Finding 75 supported. Pass p90 (2026-12-07), residual R16: fidelity changed from supported to partially. Abstract re-read (PubMed 22804775; full text closed): the synaptic hypothesis is plausible from associative learning theory but 'less so from an information-processing perspective'; the authors 'compare the properties of associative learning and memory to the properties of long-term potentiation', conclude that the latter 'do not explain the fundamental properties of the former', and 'argue for a change in the conceptual framework within which neuroscientists approach the study of learning mechanisms in the brain'. It supports only the LTP and change-of-framework claims. The D9 takeaway ('rejects associative learning wholesale') and finding 75's 'toward domain-specific computations' went beyond it, and Chapter 01 cited it alone for 'learning recast as computation' (that is gallistel2000time). The abstract treats associative-learning phenomena as data, rejects the associative framework as their explanation, and finds the synaptic (Hebbian) hypothesis less plausible from an information-processing perspective. D9 takeaway and finding 75 rewritten [corrected by verifier]."
   },
   {
     "key": "gallistel2017coding",

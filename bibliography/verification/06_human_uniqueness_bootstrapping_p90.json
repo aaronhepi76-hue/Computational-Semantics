@@ -1,0 +1,149 @@
+[
+  {
+    "key": "fodor2010woof",
+    "entry_type": "article",
+    "authors": [
+      "Fodor, Jerry A."
+    ],
+    "year": 2010,
+    "title": "Woof, woof [Review of The Origin of Concepts, by S. Carey]",
+    "venue": "Times Literary Supplement",
+    "volume": "",
+    "issue": "",
+    "pages": "7-8",
+    "publisher": "",
+    "doi": "",
+    "url": "",
+    "peer_reviewed": false,
+    "status": "unverifiable",
+    "claim_fidelity": "not_checked",
+    "evidence_url": "https://api.crossref.org/works/10.2478/disp-2015-0008",
+    "note": "Pass p90 (2026-12-07), residual R08. Still unverifiable: no authoritative record could be reached. Searched: Crossref (bibliographic and date-filtered queries) and OpenAlex (title search; the OpenAlex TLS source S2764457167 holds 13 records for 2010, none by Fodor except a 30 April item with Piattelli-Palmarini, 'The theory of natural selection', issue 5587); TLS website (returned a device-verification page, not bypassed); Exact Editions digital TLS archive (web search lists an issue titled 'The Times Literary Supplement - 8 October 2010', but page access returned HTTP 403); PhilPapers (API key required); Wayback Machine (unreachable); archive.org (no copy); Google Books API (quota exhausted); no reprint found. The OpenAlex TLS source dates issue 5609 to 1 October 2010, consistent with a Wikipedia reference giving issue 5610 for 8 October 2010; the issue number is not recorded because the review's place in it is unconfirmed. Identical details (Fodor, 'Woof, woof', review of The Origin of Concepts, TLS, 8 October 2010, pp. 7-8) are deposited in Crossref by four peer-reviewed papers: Carey 2015 (Disputatio, the reviewed author: 'Fodor, J. A. 2010, October 8. Woof, woof [Review of the book The Origin of Concepts, by S. Carey]. Times Literary Supplement, 7-8.'), Rips, Asmuth & Bloomfield 2013 (Cognition, doi:10.1016/j.cognition.2013.04.001), Beck 2017 (Cognition, doi:10.1016/j.cognition.2016.10.017) and De Benedetto & Poth 2024 (Review of Philosophy and Psychology, doi:10.1007/s13164-024-00752-x, without the date); the SEP 'Language of Thought Hypothesis' bibliography gives the same. Review text not read, so claim fidelity is not checked. Content is attested only by summaries: SEP (Rescorla) 'Fodor (2010) and Rey (2014) object that Carey's bootstrapping theory is circular: it surreptitiously presupposes that children already possess the very concepts whose acquisition it purports to explain'; Carey 2015, p. 154, lists Rey (2014), Fodor (2010) and Rips et al. (2013) as denying that bootstrapping can increase expressive power by creating new primitives, without assigning her three 'specific versions' of the challenge to individual critics. Note 06 attributes the content to those summaries and appends [UNVERIFIED] to the citation."
+  },
+  {
+    "key": "carey2015theories",
+    "entry_type": "article",
+    "authors": [
+      "Carey, Susan"
+    ],
+    "year": 2015,
+    "title": "Why theories of concepts should not ignore the problem of acquisition",
+    "venue": "Disputatio",
+    "volume": "7",
+    "issue": "41",
+    "pages": "113-163",
+    "publisher": "Walter de Gruyter (Sciendo)",
+    "doi": "10.2478/disp-2015-0008",
+    "url": "https://doi.org/10.2478/disp-2015-0008",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://content.sciendo.com/downloadpdf/journals/disp/7/41/article-p113.pdf",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the records in 21_conceptual_bootstrapping_beyond_number_p1.json and 13_internal_debates_p1.json; recorded here because note 06 now cites it. Crossref: Carey, Disputatio 7(41), 113-163, 1 November 2015. Full text read (open-access PDF). p. 154 (section 16): 'Rey (2014), Fodor (2010), and Rips et al. (2013) deny Quinian Bootstrapping is a learning mechanism that can increase expressive power by creating new primitives not laying in wait ... It may create new concepts, but they are not primitives; they must be constructible by logical combination from others. Specific versions of the challenges include (1) analogy cannot create new representational resources, as analogies require alignable structures antecedently, (2) the induction the child makes requires an antecedent appreciation of the successor function, and (3) the bootstrapping proposal fails to confront Goodman's grue problem'. Replies, pp. 155-157: 'With respect to the challenge that analogy requires already available representations to be aligned, I agree. The bootstrapping process is an extended one'; by the time of the induction the child has created the alignable structures (the count list and enriched parallel-individuation representations of 'one' through 'four'), beginning with 'the creation of the meaningless placeholder structure'; the induction needs only subtraction of one or two individuals from small sets and 'is not yet the successor function, and certainly doesn't presuppose the successor function'; constraints on induction are 'everybody's problem' and here come from 'the structures being aligned'. Conditional concession, p. 134: 'I acknowledge that Fodor (2010), Leslie et al. (2007), Rey (2014), Rips et al. (2008), and others could turn out to be right (not that they provide a shred of evidence) that a full characterization of the manifest initial state will reveal expressive power sufficient to express arithmetic. If so, I would certainly back away from my claims about this bootstrapping episode increasing expressive power'; also 'We do not yet have answers concerning the form innate support for logic takes'. Supports the R08 addendum entry in note 06."
+  },
+  {
+    "key": "carey2014learning",
+    "entry_type": "article",
+    "authors": [
+      "Carey, Susan"
+    ],
+    "year": 2014,
+    "title": "On learning new primitives in the language of thought: Reply to Rey",
+    "venue": "Mind & Language",
+    "volume": "29",
+    "issue": "2",
+    "pages": "133-166",
+    "publisher": "Wiley",
+    "doi": "10.1111/mila.12045",
+    "url": "https://doi.org/10.1111/mila.12045",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.openalex.org/works/doi:10.1111/mila.12045",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the records in 13_internal_debates_p1.json and 21_conceptual_bootstrapping_beyond_number_p1.json; recorded here because note 06 now cites it. Crossref and OpenAlex match (29(2), 133-166, 2014). Abstract: Rey 'argues that my responses to Fodor's challenges fail, because, he says, I fail to distinguish concept possession from manifestation and I do not confront Goodman's new riddle of induction. My response is to show that, and how, new primitives in a language of thought can be learned, that there are easy routes and hard ones to doing so, and that characterizing the learning mechanisms involved is the key to understanding both concept possession and constraints on induction.' Full text paywalled; claim limited to the abstract. Its Crossref reference list does not include Fodor 2010."
+  },
+  {
+    "key": "beck2017bootstrapping",
+    "entry_type": "article",
+    "authors": [
+      "Beck, Jacob"
+    ],
+    "year": 2017,
+    "title": "Can bootstrapping explain concept learning?",
+    "venue": "Cognition",
+    "volume": "158",
+    "issue": "",
+    "pages": "110-121",
+    "publisher": "Elsevier",
+    "doi": "10.1016/j.cognition.2016.10.017",
+    "url": "https://doi.org/10.1016/j.cognition.2016.10.017",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/27816843/",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the records in 13_internal_debates_p1.json and 21_conceptual_bootstrapping_beyond_number_p1.json; recorded here because note 06 now cites it. Crossref and PubMed PMID 27816843 match (January 2017; online 4 November 2016). Abstract: 'Others allege that bootstrapping falls prey to the circularity challenge: it cannot explain how new concepts are learned without presupposing that learners already have those very concepts ... this article develops a detailed interpretation of bootstrapping that can answer the circularity challenge. The key to this interpretation is the recognition of computational constraints, both internal and external to the mind, which can endow empty symbols with new conceptual roles and thus new contents.' Its Crossref reference list includes Fodor 2010 (TLS, October 8, 7-8). Full text paywalled; claim limited to the abstract."
+  },
+  {
+    "key": "fodor1981present",
+    "entry_type": "incollection",
+    "authors": [
+      "Fodor, Jerry A."
+    ],
+    "year": 1981,
+    "title": "The present status of the innateness controversy",
+    "venue": "RePresentations: Philosophical Essays on the Foundations of Cognitive Science",
+    "volume": "",
+    "issue": "",
+    "pages": "257-316",
+    "publisher": "MIT Press (Cambridge, MA) / Harvester Press (Brighton)",
+    "doi": "",
+    "url": "https://lccn.loc.gov/81081008",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://plato.stanford.edu/entries/concepts/",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the records in 13_internal_debates_p2.json and 21_conceptual_bootstrapping_beyond_number_p2.json; recorded here because note 06 now cites it. Library of Congress MODS record LCCN 81081008 re-checked: 'Representations: philosophical essays on the foundations of cognitive science', Fodor, Jerry A., MIT Press, 1981, ix + 343 p. Chapter title and pp. 257-316 also in the Crossref-deposited reference list of Rips, Asmuth & Bloomfield 2013 (Cognition). Chapter not read; content checked against the SEP 'Concepts' entry (Margolis & Laurence), which says that for Fodor (1981) 'lexical concepts lack semantic structure' and so 'virtually all lexical concepts must be innate'."
+  },
+  {
+    "key": "fodor2008lot",
+    "entry_type": "book",
+    "authors": [
+      "Fodor, Jerry A."
+    ],
+    "year": 2008,
+    "title": "LOT 2: The Language of Thought Revisited",
+    "venue": "",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "Oxford University Press",
+    "doi": "10.1093/acprof:oso/9780199548774.001.0001",
+    "url": "https://doi.org/10.1093/acprof:oso/9780199548774.001.0001",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://plato.stanford.edu/entries/concepts/",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the records in 01_lot_ctm_foundations_p1.json, 13_internal_debates_p3.json and 21_conceptual_bootstrapping_beyond_number_p2.json; recorded here because note 06 now cites it. Crossref re-checked (typed edited-book, sole author Fodor, Rutgers; 28 August 2008). Book not read; content checked against the SEP 'Concepts' entry, which says that in Fodor (2008) 'no concepts can be learned, not even complex concepts' and that concepts are acquired by 'processes that are merely biological'."
+  },
+  {
+    "key": "rescorla2019language",
+    "entry_type": "misc",
+    "authors": [
+      "Rescorla, Michael"
+    ],
+    "year": 2019,
+    "title": "The Language of Thought Hypothesis",
+    "venue": "Stanford Encyclopedia of Philosophy",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "Metaphysics Research Lab, Stanford University",
+    "doi": "",
+    "url": "https://plato.stanford.edu/entries/language-thought/",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://plato.stanford.edu/entries/language-thought/",
+    "note": "Pass p90 (2026-12-07), residual R08. Same work as the record in 01_lot_ctm_foundations_p2.json; recorded here because note 06 now cites it. Entry read on the SEP site (section 6.1, 'Learning a Language'): 'Carey (2009) maintains that children can \"bootstrap\" their way to new concepts using induction, analogical reasoning, and other techniques ... Fodor (2010) and Rey (2014) object that Carey's bootstrapping theory is circular: it surreptitiously presupposes that children already possess the very concepts whose acquisition it purports to explain. Beck (2017) and Carey (2014) respond to the circularity objection.' Bibliography: 'Fodor, Jerry A., 2010, \"Woof, Woof. Review of The Origin of Concepts by Susan Carey\", The Times Literary Supplement, October 8: pp. 7-8.' Reference work; used only for its characterisation of the debate."
+  }
+]

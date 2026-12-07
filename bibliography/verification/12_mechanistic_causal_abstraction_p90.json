@@ -1,0 +1,26 @@
+[
+  {
+    "key": "altabaa2024abstractors",
+    "entry_type": "inproceedings",
+    "authors": [
+      "Altabaa, Awni",
+      "Webb, Taylor W.",
+      "Cohen, Jonathan D.",
+      "Lafferty, John"
+    ],
+    "year": 2024,
+    "title": "Abstractors and relational cross-attention: An inductive bias for explicit relational reasoning in transformers",
+    "venue": "International Conference on Learning Representations (ICLR 2024)",
+    "volume": "",
+    "issue": "",
+    "pages": "24597-24613",
+    "publisher": "",
+    "doi": "10.48550/arXiv.2304.00195",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/6b070264f20d25fbd1488de8ea51575f-Abstract-Conference.html",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://arxiv.org/abs/2304.00195",
+    "note": "Pass p90 (2026-12-07), residual R63. ICLR 2024 proceedings page (citation metadata): title as above; authors Altabaa, Awni; Webb, Taylor; Cohen, Jonathan; Lafferty, John; pages 24597-24613; publication date 2024-05-31. OpenAlex W4362598068 lists the same four authors (Taylor W. Webb, Jonathan D. Cohen), DOI 10.48550/arXiv.2304.00195, with the ICLR proceedings as published version. arXiv 2304.00195 first posted 2023-04-01 (v4 2024-04-12), comment 'Published at ICLR 2024'. Abstract: 'An extension of Transformers is proposed that enables explicit relational reasoning through a novel module called the Abstractor. At the core of the Abstractor is a variant of attention called relational cross-attention. The approach is motivated by an architectural inductive bias for relational learning that disentangles relational information from object-level features.' Claim as stated in note 12's addendum: an architecture proposed before Yang et al. (2025) by authors including two of theirs (Webb, Cohen), whose relational cross-attention Yang et al. name as the source of their hypothesised first stage (their Sec. 2.1: 'The inspiration for this hypothesis comes from the abstractor architecture (Altabaa et al., 2024)'). Only the abstract and metadata were read; the description of relational cross-attention as using learned value embeddings independent of the input tokens is Yang et al.'s, and is attributed to them in the note."
+  }
+]

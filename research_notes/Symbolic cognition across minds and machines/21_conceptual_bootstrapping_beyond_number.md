@@ -829,6 +829,131 @@ through language. Deacon's symbolic reference and the cultural-niche account are
 - Can non-human animals that pass scale-model tests (chimpanzees) also use a model to update
   a representation of an absent object, as 22-month-olds do with words?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Item R06 of `workflows/residuals_triage_2026-12-07.json`. Twelve new works are recorded in
+`bibliography/verification/21_conceptual_bootstrapping_beyond_number_p90.json`. The
+vosniadou1992mental record in `21_conceptual_bootstrapping_beyond_number_p5.json` gains only
+a pointer to this entry; its status, fidelity and fields are unchanged. Challenge 3 above
+stands as a report of what Vosniadou and Brewer found with their own method. This entry adds
+the published methodological challenges, the mental-models camp's replies, and what follows
+for Challenge 3. The Sources entry for vosniadou1992mental now points here.
+
+- **R06 (source): methodological challenges to the mental models of the earth.** Outcome:
+  the four works named in the triage are verified and added. So are the two further papers
+  named in the p5 record: "Panagiotaki et al. 2008" is the *Journal of Experimental Child
+  Psychology* paper published online in December 2008, issue 2009 [@panagiotaki2009mental];
+  "Nobes et al. 2022" is the *Current Psychology* paper published online in March 2022,
+  issue 2023 [@nobes2023astronomers]. Also added: one test by an independent group
+  [@straatemeier2008children], one test of coding methods [@frede2011acquisition], one adult
+  study [@nobes2009mental], and three papers from Vosniadou's group that reply or state its
+  position [@vosniadou2004modes; @vosniadou2005reconsidering; @vosniadou2014conceptual].
+  - *The challenge, part 1: selection and forced-choice methods.* British children aged 4
+    to 8 (N = 167) who chose among plastic models and answered forced-choice questions
+    showed emerging knowledge of some properties of the earth. The combinations of their
+    answers gave no evidence of mental models and closely resembled the distributions
+    expected if their knowledge were fragmented [@nobes2003children]. Children aged 5 to 10
+    (N = 62) who ranked 16 pictures by how well each represents the earth showed scientific
+    knowledge of its shape, with "little or no evidence of naïve mental models"
+    [@nobes2005development]. With multiple-choice questions and a 3-D model selection task,
+    only 10% of 59 children aged 6 to 8 showed any evidence of naive models. The other
+    children who gave non-scientific answers were "inconsistent and unsystematic"
+    [@panagiotaki2006world]. An independent group gave a new paper-and-pencil test to two
+    large samples (N = 328 and N = 381) and ran latent class analyses. Vosniadou and Brewer's
+    naive models "were not supported", and children's knowledge became more consistent with
+    age [@straatemeier2008children]. [Marr:A] [Evidence:developmental]
+  - *The challenge, part 2: method comparisons.* With 6-year-olds (N = 59), drawings and
+    open questions (Vosniadou and Brewer's methods) both raised the apparent incidence of
+    naive models. 3-D models with forced-choice questions gave more scientifically correct
+    answers [@panagiotaki2006children]. With French children aged 5 to 11 (N = 178),
+    forced-choice questions gave more scientific answers than open ones. Children appeared to
+    hold naive models "only when the mental model theorists' coding scheme was used", and
+    not when coherence was tested statistically [@frede2011acquisition]. [Marr:A]
+    [Evidence:developmental]
+  - *The challenge, part 3: the validity of the original task.* To get past the dispute
+    over forced choice, the critics then used Vosniadou and colleagues' own drawing and
+    open-question task [@nobes2023astronomers]. Adults (N = 484) given the original task
+    often produced the same "naive" drawings and answers as children. A version with the
+    same questions rephrased to remove ambiguity produced substantially fewer non-scientific
+    responses [@nobes2009mental]. Among 6- and 7-year-olds (N = 127), the rephrased version
+    gave substantially more scientific answers and less indication of naive models than the
+    original [@panagiotaki2009mental]. Forty-four astronomers (27 professionals, 17
+    postgraduates and postdoctoral researchers) completed a written French version of the
+    original questions. Even on their most scientific answers, only 42.86% were classified
+    as holding the coherent scientific model of the earth (26.19% on their least scientific
+    answers). Many gave contradictory answers to the same question and said the questions
+    were ambiguous. Children who answered the rephrased version gave more scientific answers
+    about the earth than the astronomers gave to the original [@nobes2023astronomers]. The
+    authors conclude that the misconceptions the mental-model theorists reported are
+    "largely methodological artifacts" [@panagiotaki2009mental]. [Marr:A]
+    [Evidence:developmental] [Evidence:behavioural]
+  - *Limits of the challenge.* The open-interview pattern itself replicates with the
+    original method. Vosniadou's group replicated it with Greek children
+    [@vosniadou2004modes], and Frède et al. obtained similar findings with the original
+    coding scheme (as reported in [@nobes2023astronomers]). This is therefore a dispute
+    about construct validity and interpretation, not a failed replication of the original
+    procedure. Most challenge studies come from one group (Nobes, Panagiotaki and
+    colleagues). Straatemeier et al. are the main independent test. Both 2006 papers report
+    59 children, and their abstracts do not say whether the samples overlap. The step from
+    adults' and astronomers' responses to children's is the authors' inference. Nobes et al.
+    state that their expert findings "on their own ... do not prove that the same problems
+    apply to, and account for, children's apparent naïve mental models". They also note
+    that their written multiple-choice format and the French translation differ from the
+    original oral interviews, and that two Bayes factors were only anecdotal
+    [@nobes2023astronomers]. Panagiotaki et al. found differences between their original-task
+    responses and Vosniadou and Brewer's, which they attribute in part to cohort and cultural
+    effects [@panagiotaki2009mental].
+  - *The mental-models camp's response.* With open questions, most Greek first and third
+    graders answered consistently with a few internally consistent models. Forced-choice
+    questions raised correct answers but lowered internal consistency. On the authors'
+    reading, the two methods "tap different forms of knowing", and forced choice "together
+    with the presentation of the spherical model of the earth, can inhibit the generation of
+    internal models" [@vosniadou2004modes]. When a globe was presented after children had
+    drawn and modelled the earth, correct answers rose but consistency fell. Only some older
+    children used the globe to build a consistent scientific model. The authors' account is
+    that, without an external cultural model, children form internal representations
+    distorted to fit prior knowledge. With the artefact present, "such distortions are not
+    possible", and the result is inconsistent answers [@vosniadou2005reconsidering]. In a
+    later statement of the framework theory, Vosniadou and Skopeliti deny that the theory
+    claims students "always form internally consistent" conceptions. On their account,
+    fragmentation arises from the looseness of a skeletal framework theory and, "most
+    important", from initial instruction, and the line between synthetic models and
+    fragmented responses is a continuum. That continuum is "one of the reasons" researchers
+    disagree on how many students hold consistent earth models. "Differences in methodology,
+    data collection and scoring criteria" are another [@vosniadou2014conceptual]. That paper
+    does not cite Nobes, Panagiotaki or their colleagues by name. I found no published reply
+    from Vosniadou's group to the rephrased-task studies or the astronomer study (Crossref
+    author searches for Vosniadou on earth, astronomy, artefacts and framework theory, and
+    web searches, 7 December 2026). [Marr:A] [Evidence:developmental] [Evidence:theoretical]
+  - *Consequence for Challenge 3.* The earth case is contested evidence on whether
+    children's naive knowledge is organised into coherent models. Open interviews scored
+    with the original scheme yield a few consistent models. Selection, forced-choice,
+    rephrased-question and statistical-coherence methods yield more scientific knowledge and
+    little evidence of naive coherent models. The synthetic models may therefore be partly
+    methodological artefacts. The earth case supports coherent-theory accounts less firmly
+    than Challenge 3's contrast with knowledge in pieces suggests [@nobes2005development;
+    @panagiotaki2006children; @straatemeier2008children; @panagiotaki2009mental;
+    @nobes2023astronomers], although the camp's reply that forced choice and artefacts
+    change the mode of knowing remains on record [@vosniadou2004modes;
+    @vosniadou2005reconsidering]. [Marr:A] Two qualifications. (i) The critics' alternative
+    is not diSessa's picture of primitives abstracted from everyday experience. They propose
+    that young children at first have no views about the earth's shape. Children then
+    acquire fragments of the scientific model from cultural sources, with little influence
+    from observation or intuition. The fragments become coherent only when the scientific
+    model is understood [@nobes2023astronomers]. The challenge thus weakens the
+    case for coherent naive models without supporting diSessa's account specifically.
+    (ii) The earth case is not the evidence on which the bootstrapping claims of this note
+    rest. These studies do not test the matter, density and biology findings given as the
+    response to Challenge 3 [@smith2007bootstrapping; @johnson1998knowledge]. This is my
+    inference from the scope of the studies, not a claim any of them makes. [Marr:A]
+  - *For Chapter 07, section 3.6.* Do not cite vosniadou1992mental alone for children's
+    consistent mental models of the earth. Report that later forced-choice, model-selection
+    and rephrased-question studies found many children's earth knowledge more scientific and
+    less model-like than open interviews suggested [@nobes2005development;
+    @panagiotaki2006children; @panagiotaki2009mental]. Report the camp's reply
+    [@vosniadou2004modes; @vosniadou2005reconsidering], and that the earth case therefore
+    supports coherent-theory accounts less firmly.
+
 ## Sources
 
 Verification status for every source is `unverified` until the verifier runs; the parenthesis
@@ -871,6 +996,7 @@ records what the author of these notes checked.
 - [@fodor1981present] Fodor, J. A. (1981). The present status of the innateness controversy. In *RePresentations: Philosophical Essays on the Foundations of Cognitive Science* (pp. 257–316). Cambridge, MA: MIT Press. No DOI — verified (Open Library record of the MIT Press volume; PhilArchive record FODTPS gives pp. 257–316; also verified in 13)
 - [@fodor2008lot] Fodor, J. A. (2008). *LOT 2: The Language of Thought Revisited*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199548774.001.0001 — verified (Crossref; also verified in 01 and 13)
 - [@fodor2010woof] Fodor, J. (2010, October 8). Woof, woof [Review of *The Origin of Concepts*, by S. Carey]. *Times Literary Supplement*, pp. 7–8. — non-peer-reviewed; unverifiable (no Crossref, OpenAlex, TLS-archive or catalogue record found; cited as "Woof, woof. Times Literary Supplement, 7–8" in the Crossref-deposited reference list of debenedetto2025bootstrapping; not read) [UNVERIFIED]
+- [@frede2011acquisition] Frède, V., Nobes, G., Frappart, S., Panagiotaki, G., Troadec, B., & Martin, A. (2011). The acquisition of scientific knowledge: The influence of methods of questioning and analysis on the interpretation of children's conceptions of the earth. *Infant and Child Development*, 20(6), 432–448. https://doi.org/10.1002/icd.730 — verified (Crossref; OpenAlex abstract checked; added in pass p90, R06)
 - [@fulkerson2007words] Fulkerson, A. L., & Waxman, S. R. (2007). Words (but not tones) facilitate object categorization: Evidence from 6- and 12-month-olds. *Cognition*, 105(1), 218–228. https://doi.org/10.1016/j.cognition.2006.09.005 — verified (Crossref; PubMed 17064677 abstract checked)
 - [@gallistel2000nonverbal] Gallistel, C. R., & Gelman, R. (2000). Non-verbal numerical cognition: From reals to integers. *Trends in Cognitive Sciences*, 4(2), 59–65. https://doi.org/10.1016/S1364-6613(99)01424-2 — verified (Crossref; PubMed PMID 10652523; abstract checked)
 - [@ganea2007thinking] Ganea, P. A., Shutts, K., Spelke, E. S., & DeLoache, J. S. (2007). Thinking of things unseen: Infants' use of language to update mental representations. *Psychological Science*, 18(8), 734–739. https://doi.org/10.1111/j.1467-9280.2007.01968.x — verified (Crossref; OpenAlex abstract checked)
@@ -898,8 +1024,15 @@ records what the author of these notes checked.
 - [@nersessian1992scientists] Nersessian, N. J. (1992). How do scientists think? Capturing the dynamics of conceptual change in science. In R. N. Giere (Ed.), *Cognitive Models of Science* (Minnesota Studies in the Philosophy of Science, Vol. 15, pp. 3–44). University of Minnesota Press. https://doi.org/10.5749/9780816683963-003 — verified (Crossref record of the 2010 online edition, pp. 3–44; content checked against a secondary chapter summary: conceptual change as problem solving, analogy, imagery, thought experiment, limiting-case analysis, Faraday and Maxwell cases; claim that the method was "first set out" here corrected, since Nersessian's "A cognitive-historical approach to meaning in scientific theories" appeared in 1987, Crossref 10.1007/978-94-009-3519-8_9)
 - [@nersessian2008creating] Nersessian, N. J. (2008). *Creating Scientific Concepts*. Cambridge, MA: MIT Press. https://doi.org/10.7551/mitpress/7967.001.0001 — verified (Crossref monograph record; publisher description checked via OpenAlex)
 - [@ni2005teaching] Ni, Y., & Zhou, Y.-D. (2005). Teaching and learning fraction and rational numbers: The origins and implications of whole number bias. *Educational Psychologist*, 40(1), 27–52. https://doi.org/10.1207/s15326985ep4001_3 — verified (Crossref and OpenAlex match; abstract checked)
+- [@nobes2003children] Nobes, G., Moore, D. G., Martin, A. E., Clifford, B. R., Butterworth, G., Panagiotaki, G., & Siegal, M. (2003). Children's understanding of the earth in a multicultural community: Mental models or fragments of knowledge? *Developmental Science*, 6(1), 72–85. https://doi.org/10.1111/1467-7687.00257 — verified (Crossref; abstract checked; added in pass p90, R06)
+- [@nobes2005development] Nobes, G., Martin, A. E., & Panagiotaki, G. (2005). The development of scientific knowledge of the Earth. *British Journal of Developmental Psychology*, 23(1), 47–64. https://doi.org/10.1348/026151004X20649 — verified (Crossref; abstract checked; added in pass p90, R06)
+- [@nobes2009mental] Nobes, G., & Panagiotaki, G. (2009). Mental models or methodological artefacts? Adults' 'naïve' responses to a test of children's conceptions of the earth. *British Journal of Psychology*, 100(2), 347–363. https://doi.org/10.1348/000712608X332909 — verified (Crossref; PubMed 18680639 abstract checked; added in pass p90, R06)
+- [@nobes2023astronomers] Nobes, G., Frède, V., & Panagiotaki, G. (2023). Astronomers' representations of the earth and day / night cycle: Implications for children's acquisition of scientific concepts. *Current Psychology*, 42(21), 17612–17631. https://doi.org/10.1007/s12144-021-02676-6 — verified (Crossref; published online 11 March 2022, issue 2023; open-access full text read in the UEA ePrints deposit; added in pass p90, R06)
 - [@novack2021sign] Novack, M. A., Brentari, D., Goldin-Meadow, S., & Waxman, S. (2021). Sign language, like spoken language, promotes object categorization in young hearing infants. *Cognition*, 215, 104845. https://doi.org/10.1016/j.cognition.2021.104845 — verified (Crossref; PubMed 34273677 abstract checked)
 - [@obersteiner2013natural] Obersteiner, A., Van Dooren, W., Van Hoof, J., & Verschaffel, L. (2013). The natural number bias and magnitude representation in fraction comparison by expert mathematicians. *Learning and Instruction*, 28, 64–72. https://doi.org/10.1016/j.learninstruc.2013.05.003 — verified (Crossref; abstract checked via Consensus: bias and no holistic representation on pairs with common numerators or denominators, no bias and more likely holistic representation on pairs without common components; claims refined accordingly)
+- [@panagiotaki2006children] Panagiotaki, G., Nobes, G., & Banerjee, R. (2006). Children's representations of the earth: A methodological comparison. *British Journal of Developmental Psychology*, 24(2), 353–372. https://doi.org/10.1348/026151005X39116 — verified (Crossref; abstract checked; added in pass p90, R06)
+- [@panagiotaki2006world] Panagiotaki, G., Nobes, G., & Banerjee, R. (2006). Is the world round or flat? Children's understanding of the earth. *European Journal of Developmental Psychology*, 3(2), 124–141. https://doi.org/10.1080/17405620500397732 — verified (Crossref; OpenAlex abstract checked; added in pass p90, R06)
+- [@panagiotaki2009mental] Panagiotaki, G., Nobes, G., & Potton, A. (2009). Mental models and other misconceptions in children's understanding of the earth. *Journal of Experimental Child Psychology*, 104(1), 52–67. https://doi.org/10.1016/j.jecp.2008.10.003 — verified (Crossref; PubMed 19100995 abstract checked; published online December 2008; added in pass p90, R06)
 - [@penn2008darwinsa] Penn, D. C., Holyoak, K. J., & Povinelli, D. J. (2008). Darwin's mistake: Explaining the discontinuity between human and nonhuman minds. *Behavioral and Brain Sciences*, 31(2), 109–130. https://doi.org/10.1017/S0140525X08003543 — verified (Crossref; OpenAlex abstract checked; also verified in 06)
 - [@perszyk2016listening] Perszyk, D. R., & Waxman, S. R. (2016). Listening to the calls of the wild: The role of experience in linking language and cognition in young infants. *Cognition*, 153, 175–181. https://doi.org/10.1016/j.cognition.2016.05.004 — verified (Crossref; PubMed 27209387 abstract checked)
 - [@perszyk2018linking] Perszyk, D. R., & Waxman, S. R. (2018). Linking language and cognition in infancy. *Annual Review of Psychology*, 69, 231–250. https://doi.org/10.1146/annurev-psych-122216-011701 — verified (Crossref; PubMed 28877000; full text PMC9060430 checked for the cascade, the social-communicative route and second-year word-kind links; "reference, not association" rests on the co-cited sources)
@@ -933,11 +1066,15 @@ records what the author of these notes checked.
 - [@spelke2022babies] Spelke, E. S. (2022). *What Babies Know: Core Knowledge and Composition, Volume 1*. Oxford University Press. https://doi.org/10.1093/oso/9780190618247.001.0001 — verified (Crossref; OpenAlex book description checked; ISBN 9780190618247)
 - [@spelke2024precis] Spelke, E. S. (2024). Précis of *What Babies Know*. *Behavioral and Brain Sciences*, 47, e120. https://doi.org/10.1017/S0140525X23002443 — verified (Crossref, online 2023; article number e120 added; OpenAlex abstract checked)
 - [@stafylidou2004development] Stafylidou, S., & Vosniadou, S. (2004). The development of students' understanding of the numerical value of fractions. *Learning and Instruction*, 14(5), 503–518. https://doi.org/10.1016/j.learninstruc.2004.06.015 — verified (Crossref; abstract checked via Consensus: 200 students aged 10 to 16, three explanatory frameworks)
+- [@straatemeier2008children] Straatemeier, M., van der Maas, H. L. J., & Jansen, B. R. J. (2008). Children's knowledge of the earth: A new methodological and statistical approach. *Journal of Experimental Child Psychology*, 100(4), 276–296. https://doi.org/10.1016/j.jecp.2008.03.004 — verified (Crossref; PubMed 18485357 abstract checked; added in pass p90, R06)
 - [@suddendorf2003early] Suddendorf, T. (2003). Early representational insight: Twenty-four-month-olds can use a photo to find an object in the world. *Child Development*, 74(3), 896–904. https://doi.org/10.1111/1467-8624.00574 — verified (Crossref; PubMed 12795396; OpenAlex abstract checked; KQ4 claim 68 qualified to match the abstract)
 - [@tardiff2020specifying] Tardiff, N., Bascandziev, I., Carey, S., & Zaitchik, D. (2020). Specifying the domain-general resources that contribute to conceptual construction: Evidence from the child's acquisition of vitalist biology. *Cognition*, 195, 104090. https://doi.org/10.1016/j.cognition.2019.104090 — verified (Crossref; PubMed 31751816 abstract checked: 83 five- and six-year-olds; shifting and inhibition predict, working memory and fluid IQ do not; online 2019)
 - [@tincoff1999beginnings] Tincoff, R., & Jusczyk, P. W. (1999). Some beginnings of word comprehension in 6-month-olds. *Psychological Science*, 10(2), 172–175. https://doi.org/10.1111/1467-9280.00127 — verified (Crossref; OpenAlex abstract checked: 6-month-olds looked more at the named own parent, not at unfamiliar parents)
 - [@vamvakoussi2004understanding] Vamvakoussi, X., & Vosniadou, S. (2004). Understanding the structure of the set of rational numbers: A conceptual change approach. *Learning and Instruction*, 14(5), 453–467. https://doi.org/10.1016/j.learninstruc.2004.06.013 — verified (Crossref; Flinders University record; full abstract and method read in the HAL deposit hal-00190233: 16 ninth graders individually interviewed)
-- [@vosniadou1992mental] Vosniadou, S., & Brewer, W. F. (1992). Mental models of the earth: A study of conceptual change in childhood. *Cognitive Psychology*, 24(4), 535–585. https://doi.org/10.1016/0010-0285(92)90018-W — verified (Crossref; abstract checked via Consensus: five alternative models in 1st-, 3rd- and 5th-graders, synthetic models from gradual reinterpretation of presuppositions; challenge claim reworded. The mental-model findings have themselves been challenged as partly methodological artefacts by Nobes, Panagiotaki and colleagues, not cited here)
+- [@vosniadou1992mental] Vosniadou, S., & Brewer, W. F. (1992). Mental models of the earth: A study of conceptual change in childhood. *Cognitive Psychology*, 24(4), 535–585. https://doi.org/10.1016/0010-0285(92)90018-W — verified (Crossref; abstract checked via Consensus: five alternative models in 1st-, 3rd- and 5th-graders, synthetic models from gradual reinterpretation of presuppositions; challenge claim reworded. The mental-model findings have themselves been challenged as partly methodological artefacts by Nobes, Panagiotaki and colleagues; these challenges and the camp's replies are cited in the Addendum, item R06)
+- [@vosniadou2004modes] Vosniadou, S., Skopeliti, I., & Ikospentaki, K. (2004). Modes of knowing and ways of reasoning in elementary astronomy. *Cognitive Development*, 19(2), 203–222. https://doi.org/10.1016/j.cogdev.2003.12.002 — verified (Crossref; abstract checked via Consensus; added in pass p90, R06)
+- [@vosniadou2005reconsidering] Vosniadou, S., Skopeliti, I., & Ikospentaki, K. (2005). Reconsidering the role of artifacts in reasoning: Children's understanding of the globe as a model of the earth. *Learning and Instruction*, 15(4), 333–351. https://doi.org/10.1016/j.learninstruc.2005.07.004 — verified (Crossref; abstract checked via Consensus; added in pass p90, R06)
+- [@vosniadou2014conceptual] Vosniadou, S., & Skopeliti, I. (2014). Conceptual change from the framework theory side of the fence. *Science & Education*, 23(7), 1427–1445. https://doi.org/10.1007/s11191-013-9640-3 — verified (Crossref; published online 2013, issue 2014; full text read; added in pass p90, R06)
 - [@waxman1995words] Waxman, S. R., & Markow, D. B. (1995). Words as invitations to form categories: Evidence from 12- to 13-month-old infants. *Cognitive Psychology*, 29(3), 257–302. https://doi.org/10.1006/cogp.1995.1016 — verified (Crossref; PubMed 8556847 abstract checked)
 - [@waxman2009early] Waxman, S. R., & Gelman, S. A. (2009). Early word-learning entails reference, not merely associations. *Trends in Cognitive Sciences*, 13(6), 258–263. https://doi.org/10.1016/j.tics.2009.03.006 — verified (Crossref; PubMed 19447670 abstract checked)
 - [@weiskopf2008origins] Weiskopf, D. A. (2008). The origins of concepts. *Philosophical Studies*, 140(3), 359–384. https://doi.org/10.1007/s11098-007-9150-8 — verified (Crossref, online 2007, issue 2008; author preprint abstract and introduction read)

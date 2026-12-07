@@ -6,8 +6,8 @@ cluster: C
 status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
-tools: [web search, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, LingBuzz]
-queries: ["Dissociating language and thought in large language models Mahowald", "Functional specificity for high-level linguistic processing Fedorenko Behr Kanwisher", "Broad domain generality frontal parietal Fedorenko Duncan Kanwisher", "computer code comprehension domain-general executive Ivanova", "Large languages impossible languages human brains Moro Greco Cappa", "Broca's area and the language instinct Musso", "Neural correlates acquisition natural language syntax Tettamanti", "Three reasons why AI doesn't model human language Bolhuis", "Priorless recurrent networks learn curiously", "Mission: Impossible Language Models", "Kallini do not compare impossible languages constituency Hunter", "Biasless language models learn unnaturally Ziv Lan Chemla", "Anything goes crosslinguistic impossible language learning", "Can language models learn typologically implausible languages", "LLM probabilities possible impossible language Leivada", "How linguistics learned to stop worrying and love the language models (BBS commentaries)", "Why large language models are poor theories Katzir", "Why linguistics will thrive Kodner Payne Heinz", "Rawski Baumont lingbuzz", "Large language models poverty of the stimulus Lan Chemla Katzir", "Large language models and theoretical linguistics Fox Katzir", "Systematic testing three language models Dentella", "Language models align with human judgments Hu Mahowald", "Testing AI language comprehension insensitivity meaning", "DALL-E 2 syntactic processes Leivada", "Fundamental principles of linguistic structure ChatGPT Murphy", "Climbing towards NLU Bender Koller", "Provable limitations meaning ungrounded form", "How poor is the stimulus Yedetore", "transformers recursive nested constructions Lakretz", "Evidence from formal logical reasoning language of thought Kean"]
+tools: [web search, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, LingBuzz, Consensus]
+queries: ["Dissociating language and thought in large language models Mahowald", "Functional specificity for high-level linguistic processing Fedorenko Behr Kanwisher", "Broad domain generality frontal parietal Fedorenko Duncan Kanwisher", "computer code comprehension domain-general executive Ivanova", "Large languages impossible languages human brains Moro Greco Cappa", "Broca's area and the language instinct Musso", "Neural correlates acquisition natural language syntax Tettamanti", "Three reasons why AI doesn't model human language Bolhuis", "Priorless recurrent networks learn curiously", "Mission: Impossible Language Models", "Kallini do not compare impossible languages constituency Hunter", "Biasless language models learn unnaturally Ziv Lan Chemla", "Anything goes crosslinguistic impossible language learning", "Can language models learn typologically implausible languages", "LLM probabilities possible impossible language Leivada", "How linguistics learned to stop worrying and love the language models (BBS commentaries)", "Why large language models are poor theories Katzir", "Why linguistics will thrive Kodner Payne Heinz", "Rawski Baumont lingbuzz", "Large language models poverty of the stimulus Lan Chemla Katzir", "Large language models and theoretical linguistics Fox Katzir", "Systematic testing three language models Dentella", "Language models align with human judgments Hu Mahowald", "Testing AI language comprehension insensitivity meaning", "DALL-E 2 syntactic processes Leivada", "Fundamental principles of linguistic structure ChatGPT Murphy", "Climbing towards NLU Bender Koller", "Provable limitations meaning ungrounded form", "How poor is the stimulus Yedetore", "transformers recursive nested constructions Lakretz", "Evidence from formal logical reasoning language of thought Kean", "Pass p90 (2026-12-07): LingBuzz 008314 Milway record and PDF; Crossref and Vernon Press record of Artificial Knowledge of Language (Mendivil-Giro); Ziv Lan Chemla EACL 2026 full text (Milway citation); Kallini Potts commentary arXiv 2512.09394; Futrell Mahowald response arXiv 2604.09501; Kallini et al. 2024 appendices D and E; OpenAlex and Consensus: structure-dependent vs linear or counting rules in artificial language learning, agreement and marker placement, impossible-language learning in humans; Srinivas et al. 2025 PLSA full text; Harrigan Srinivas 2026 SSRN; Nowak Baggio 2017; Hunter 2025 arXiv full text; Katzir 2023 full text; McCoy BBS commentary arXiv 2605.10061"]
 related_topics: ["01", "02", "06", "07", "09", "11", "12", "13"]
 ---
 
@@ -385,12 +385,14 @@ constituency-based and count-based dependencies.
 
 **Gaps.**
 - No study has implemented Hunter's matched constituency-offset versus count-offset
-  contrast in an LM.
+  contrast in an LM. No human artificial-language study with this matched design was
+  located either (see the addendum, R32). [corrected by verifier]
 - The human impossible-language fMRI studies are few, adult, small-sample (e.g., n = 14)
   and from a small set of laboratories. I found no independent large-sample replication
   of Musso et al. (2003) with modern individual-subject localisers.
-- Milway (2025, LingBuzz 008314), cited by Ziv et al. as a conceptual critique of Kallini
-  et al., was not checked.
+- Milway (LingBuzz 008314, dated August 2024; cited by Ziv et al. as 2025), a conceptual
+  critique of Kallini et al., is now checked and recorded as a non-peer-reviewed
+  manuscript (see the addendum, R19). [corrected by verifier]
 
 ### KQ3. LLMs as theories of linguistic cognition: the symbolic-camp replies
 
@@ -743,11 +745,13 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
   match an I-language's weak generative capacity without sharing its strong generative
   capacity (the structures assigned). Only an internal analysis can show strong
   equivalence.
-- If an LLM met C1–C6, the symbolic camp's principled response, already stated by Katzir
-  and McCoy, would be that the model's inductive biases and representations *are* a
-  (perhaps novel) theory of the language faculty. It would then have to be stated and
-  evaluated as such. That would vindicate, not refute, the claim that competence is a
-  structured, biased, mind-internal system.
+- If an LLM met C1–C6, a principled response open to the symbolic camp would be that the
+  model's inductive biases and representations *are* a (perhaps novel) theory of the
+  language faculty. It would then have to be stated and evaluated as such. That would
+  vindicate, not refute, the claim that competence is a structured, biased, mind-internal
+  system. This response is this note's inference: no passage in Katzir (2023) or McCoy
+  (2026) states it, and Katzir treats matched-data success as only a weak necessary
+  condition (see the addendum, R51). [corrected by verifier]
 
 **Gaps.**
 - No paper states these criteria as a single checklist. The list is this note's
@@ -895,6 +899,174 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
   position and static embeddings when tested on contiguous splits, and does it predict the
   *selective* response to structure (e.g., possible > impossible rules)?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R19, R32 and R51 of
+`workflows/residuals_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/10_formal_functional_impossible_p90.json`. Checks of existing
+works are appended to their records in `_p2` (Katzir 2023; Kallini et al. 2024; Kallini &
+Potts 2026; Futrell & Mahowald 2026) and `_p3` (McCoy 2026). These entries supersede the
+KQ2 *Gaps* remark on Milway and the KQ6 attribution of the "would then be a theory"
+response; both are also corrected in place.
+
+**R19 (source). Milway's conceptual critique of Kallini et al. (2024).**
+
+- B1. *Record.* The work is Daniel (Dan) Milway, "On modern language models, impossible
+  languages, and anti-science", LingBuzz 008314. LingBuzz lists one version, dated August
+  2024; the PDF is headed 2 August 2024. It is a **non-peer-reviewed manuscript**. Ziv,
+  Lan & Chemla cite it as "Milway, 2025" and group it with Hunter (2025) as work
+  contesting the Kallini et al. approach "conceptually", alongside Leivada et al. (2025)
+  "empirically" [@ziv2026biasless]. The LingBuzz date is 2024, so this note's earlier
+  "2025" is corrected [corrected by verifier]. LingBuzz gives it as a chapter for a volume
+  edited by J.-L. Mendívil-Giró. That volume has appeared (*Artificial Knowledge of
+  Language*, Vernon Press, 2026), with Milway's chapter 4 under the same title. The
+  published chapter was not read and is not what is cited here. [@milway2024modern]
+- B2. *Challenge to Kallini et al., from the symbolic side.* Milway argues that the
+  generative notion of an impossible language marks a difference of *kind*: such a
+  language "could not be acquired as actual languages are acquired". He reads the human
+  studies as showing that possible and impossible languages "are learned by different
+  parts of the brain"; he cites Smith & Tsimpli's monograph on the savant rather than the
+  1993 Epun paper [@smith1995mind; @musso2003broca; @tettamanti2002neural]. The
+  test he derives is that a model that "can learn both possible and impossible languages
+  in the same way" cannot be "an accurate model of the human language faculty". Kallini
+  et al.'s impossibility continuum, he argues, "takes (im)possibility to be a difference
+  in degree rather than kind", so its results "are inconclusive". He adds that two of
+  their appendix results "support the impossible languages critique". Constituency probes
+  did not separate the *Reverse and *Hop models, wherever their languages lay on the
+  continuum. Each deterministic-shuffle model also recognised its own shuffle better than
+  the others, so GPT-2 "was able to learn" languages that generativists and
+  non-generativists "might agree" are impossible. He grants that "to the extent that
+  impossible languages are learnable, they are learnable, not by UG, but by some other
+  component". He traces the degree reading to an empiricist conception of learning.
+  [Marr:C/A; the link is that a computational-level boundary on the class of acquirable
+  grammars is tested through algorithmic-level learning measures] [Evidence:theoretical]
+  [@milway2024modern; @kallini2024mission]
+- B3. *Fidelity of Milway's appendix readings, checked against Kallini et al.'s appendices
+  D and E.* Both readings rest on reported results, but each leaves out a qualification.
+  On constituency probes, Kallini et al. report no clear trend with positional encodings.
+  Without positional encodings, however, PartialReverse had significantly lower probe
+  accuracy up to 2K training steps. The authors suggest that the *Hop perturbations "were
+  too weak to fundamentally affect the models' representations of latent linguistic
+  structure". On the deterministic shuffles, Kallini et al. state themselves that GPT-2
+  "is better at learning shuffling patterns when they are deterministic, invertible
+  functions". Milway's point is a reinterpretation of that reported result, not a new
+  finding. [Marr:A] [Evidence:computational] [@kallini2024mission]
+- B4. *Response from the Kallini group, not addressed to Milway by name.* No reply citing
+  Milway was found. Kallini & Potts cite Hunter's constituency critique as an open question
+  but do not cite Milway [@kallini2026language]. On degree versus kind they grant that
+  "LMs do not inherently define a binary notion of 'learning a language'". They list
+  three options: posit such a distinction for them, change them in fundamental ways, or
+  "change our conception of what it means to learn a language, to allow for more gradient
+  notions of learning". They state: "Our own view is that human language learning is
+  itself gradient and fluid, so we would likely opt for (3)" [@kallini2026language].
+  Futrell & Mahowald, co-authors of Kallini et al., hold that "learning only possible
+  languages is not a prerequisite for a model and its inductive biases to be
+  informative". They add: "It is not even clear that humans have this property; subjects
+  in Musso et al. (2003) learn the impossible variant of Italian to a similar level of
+  accuracy and at a similar rate as the real language". On their view LMs argue "against
+  the view that the biases required for language learning must be narrowly linguistic and
+  categorically hard" [@futrell2026fight]. McCoy, writing as a conciliator, reports that
+  when a generative theory was distilled into a network, "the notion of impossibility in
+  the generative theory became improbability inside its neural instantiation". He reads
+  this as two Marr levels: discrete at the computational level, gradient at the
+  algorithmic level [@mccoy2026strange]. [Marr:C/A; the link is McCoy's mapping of the
+  generative theory to the computational level and the network to the algorithmic level]
+  [Evidence:theoretical]
+  - *Check on the Musso point.* Note 02's full-text check of Musso et al. (R67) found
+    equally high final accuracy for real and unreal rules, but faster reaction times for
+    the real-rule tasks (P < 0.03). The dissociation reported is neural (Broca's-area
+    increase for real rules only), not one of learnability [@musso2003broca]. "A similar
+    level of accuracy" is therefore correct; "at a similar rate" was not checked and does
+    not hold for reaction times. [Marr:I] [Evidence:neuroimaging]
+  - *Internal debate.* Hunter, on the symbolic side, does not require a categorical
+    learnability gap. In the arXiv version he writes that "given a simple enough
+    artificial grammar-learning experiment, a human may well show some success at
+    learning and applying a count-based rule, perhaps by recruiting other mental
+    faculties". For him, "the critical issue is an asymmetry between count-based and
+    constituency-based rules" [@hunter2025kallini]. Milway's kind criterion (a component
+    other than the language faculty does the learning) and Hunter's matched asymmetry are
+    therefore two different tests, and neither requires that count-based rules be
+    unlearnable [@milway2024modern; @hunter2025kallini]. On this note's reading (an
+    inference, not the authors' claim), the human "difference in kind" is attested as a
+    difference in neural recruitment and processing rather than in attainable accuracy.
+    A model test of "kind" therefore needs a linking hypothesis beyond learning curves,
+    which is what criterion C2 (finding 60) asks for. [Marr:C/A] [Evidence:theoretical]
+
+**R32 (check). Has a human artificial-language study used a matched constituency-offset
+versus count-offset design?**
+
+- B5. *Outcome: no such human study was located.* Searches: OpenAlex and Consensus
+  queries on structure-dependent versus linear or counting rules in artificial language
+  learning, on agreement and marker placement, and on impossible-language learning; a web
+  search for human tests of Kallini-style Hop languages; and the human studies cited by
+  Hunter (2025), Mitchell & Bowers (2020) and Kallini & Potts (2026). The human studies
+  usually cited for the possible/impossible boundary use count-based rules: a negation
+  word after the third word, a past-tense suffix on the second word from the right, and
+  an emphatic suffix on the third word. In the published descriptions consulted (note 02,
+  R22 and R67), none sets a count-defined placement against the same marker at a matched,
+  non-adjacent, constituency-defined offset. That is the contrast Hunter proposes for
+  language models [@musso2003broca; @smith1993learning; @tettamanti2002neural;
+  @hunter2025kallini]. Kallini & Potts add that artificial-language experiments "happen
+  in highly limited settings and cannot avoid influences from participants' own
+  languages" [@kallini2026language]. The open question in Chapter 02 should therefore
+  read "no such human study was located". [Marr:A] [Evidence:behavioural]
+- B6. *Nearest human designs, none matched in Hunter's sense.*
+  - Nowak & Baggio (2017) used finite-state artificial grammars in which function words
+    occupied fixed string positions, always followed a content word ("flexible"), or were
+    free. Adults (N = 84) recognised the fixed and flexible grammars better. Kindergarten
+    children (N = 100) recognised the flexible and free grammars better, "consistent with
+    the attested distribution of function and content words in natural languages". The
+    design contrasts a position-defined rule with an adjacency-defined one, not with a
+    constituency-defined offset. [Marr:A] [Evidence:developmental]
+    [@nowak2017developmental]
+  - Srinivas et al. (2025) is a proceedings paper whose peer review was not established.
+    In it, 120 adults learned either a hierarchical grammar, with contiguous, embedded
+    constituents, or a "linear" grammar whose "constituents" were alternating,
+    non-consecutive positions. Both grammars had deletion and movement, and transitional
+    probabilities were controlled. Learning took place in a language task or in a
+    shape-sequence task. Both patterns were learned above chance. The hierarchical
+    advantage was significant for shapes (81.0% vs 66.0%) but not for language (69.6% vs
+    63.5%, p = 0.21). The authors call this "puzzling" and attribute the language-task
+    null mainly to task set-up. [Marr:A] [Evidence:behavioural] [@srinivas2025pattern]
+    - *Challenge.* In this single study, a linguistically unattested pattern was learned
+      above chance in a language task, with no reliable hierarchical advantage. This
+      counts against the claim that learners exclude non-hierarchical hypotheses from
+      the outset.
+    - *Later evidence from the same group (preprint, abstract only).* Across three
+      experiments, one linguistic and two non-linguistic, hierarchical structures "were
+      learned more successfully than the alternative, non-hierarchical structures to a
+      comparable degree across all three tasks". The authors conclude that the bias is
+      "domain-general" [@harrigan2026preferential]. This supports a hierarchical learning
+      bias but cuts against its language-specificity, in line with the domain-general
+      BA44 result [@tettamanti2009syntax] (Internal debates 1).
+    - *Symbolic-camp response.* The standing reply to above-chance learning of unattested
+      patterns is that adults can learn them with faculties outside the language system.
+      Hunter grants this for count-based rules in simple artificial-grammar experiments
+      [@hunter2025kallini], and Smith et al. attribute their controls' success on
+      structure-dependent impossible rules to central problem solving
+      [@smith1993learning]. On that reply, the decisive human evidence is the neural and
+      processing signature, not accuracy (B4). [Marr:A] [Evidence:behavioural]
+
+**R51 (check). Did Katzir or McCoy state that a model meeting the criteria "would then be
+a theory"?**
+
+- B7. *Outcome: no. The response is this note's inference and is now marked as such in
+  the KQ6 inferences* [corrected by verifier]. Katzir's full text contains no such
+  passage. Two related passages point elsewhere. First, matched-data adequacy "is just a
+  necessary condition of adequacy, and it is a weak one: a model could be very different
+  from us and still make the same distinctions that we make after similar training".
+  Second, footnote 5 says that building linguistic biases into LLMs "would amount to
+  reversing Piantadosi's idea: Rather than using LLMs as a linguistic theory one would be
+  using linguistic theory to design LLMs" [@katzir2023large]. The first passage cuts
+  against treating success on criterion C1 as sufficient. The second places the theory in
+  the linguistics that designs the model, not in the trained model. McCoy's full text has
+  no such statement either. He argues that LMs "can also instantiate theories based on
+  formal structures" when a generative theory is distilled into them by meta-learning. He
+  leaves open "whether existing LMs indeed have formal structural influences, and whether
+  the relevant structures align with existing generative theories"
+  [@mccoy2026strange]. He writes as a conciliator, not for the symbolic camp. [Marr:C]
+  [Evidence:theoretical]
+
 ## Sources
 
 - [@ambridge2024large] Ambridge, B., & Blything, L. (2024). Large language models are better than theoretical linguists at theoretical linguistics. *Theoretical Linguistics*, 50(1–2), 33–48. https://doi.org/10.1515/tl-2024-2002 — verified
@@ -932,6 +1104,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 - [@futrell2025linguistics] Futrell, R., & Mahowald, K. (2025). How linguistics learned to stop worrying and love the language models. *Behavioral and Brain Sciences*, 49, e198 (target article, online 24 July 2025). https://doi.org/10.1017/S0140525X2510112X ; arXiv:2501.17047 — verified
 - [@futrell2026fight] Futrell, R., & Mahowald, K. (2026). You can't fight in here! This is BBS! *Behavioral and Brain Sciences*, 49, e224. (Authors' response.) https://doi.org/10.1017/S0140525X26105123 — verified
 - [@gulordava2018colorless] Gulordava, K., Bojanowski, P., Grave, E., Linzen, T., & Baroni, M. (2018). Colorless green recurrent networks dream hierarchically. *Proceedings of NAACL-HLT 2018*, 1195–1205. https://doi.org/10.18653/v1/N18-1108 — verified
+- [@harrigan2026preferential] Harrigan, K., & Srinivas, S. (2026). Preferential learning of language-attested over unattested structures across learning domains. SSRN preprint. https://doi.org/10.2139/ssrn.6818321 — preprint; verified (abstract only)
 - [@heinz2026neutral] Heinz, J., & Rawski, J. (2026). You can't be neutral on a moving train. *Behavioral and Brain Sciences*, 49, e209. (Commentary.) https://doi.org/10.1017/S0140525X26104798 ; LingBuzz 009922 — verified
 - [@hu2024language] Hu, J., Mahowald, K., Lupyan, G., Ivanova, A., & Levy, R. (2024). Language models align with human judgments on key grammatical constructions. *PNAS*, 121(36), e2400917121. https://doi.org/10.1073/pnas.2400917121 — verified
 - [@hunter2025kallini] Hunter, T. (2025). Kallini et al. (2024) do not compare impossible languages with constituency-based ones. *Computational Linguistics*, 51(2), 641–650. https://doi.org/10.1162/coli_a_00554 (preprint arXiv:2410.12271) — verified
@@ -964,6 +1137,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 - [@merrill2021provable] Merrill, W., Goldberg, Y., Schwartz, R., & Smith, N. A. (2021). Provable limitations of acquiring meaning from ungrounded form: What will future language models understand? *Transactions of the ACL*, 9, 1047–1060. https://doi.org/10.1162/tacl_a_00412 — verified
 - [@milliere2024language] Millière, R. (2026). Language models as models of language. In R. M. Nefdt, G. Dupre, & K. H. Stanton (Eds.), *The Oxford Handbook of Philosophy of Linguistics* (pp. 496–544). Oxford University Press. https://doi.org/10.1093/oso/9780198879640.003.0025 (preprint arXiv:2408.07144, 2024) — corrected (cited as a 2024 preprint; the chapter was published in 2026, details added; key kept)
 - [@milliere2026keeping] Millière, R. (2026). Keeping it real: Language models implement algorithms to solve linguistic tasks. *Behavioral and Brain Sciences*, 49, e216. (Commentary.) https://doi.org/10.1017/S0140525X26104749 — verified
+- [@milway2024modern] Milway, D. (2024). On modern language models, impossible languages, and anti-science. LingBuzz 008314 (manuscript dated August 2024; chapter version in J.-L. Mendívil-Giró (Ed.), *Artificial Knowledge of Language*, Vernon Press, 2026, not read). https://ling.auf.net/lingbuzz/008314 — non-peer-reviewed; corrected (year 2025 in Ziv et al. and in this note's earlier gap remark; LingBuzz gives August 2024)
 - [@mitchell2020priorless] Mitchell, J., & Bowers, J. (2020). Priorless recurrent networks learn curiously. *Proceedings of COLING 2020*, 5147–5158. https://doi.org/10.18653/v1/2020.coling-main.451 — verified
 - [@monti2009boundaries] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2009). The boundaries of language and thought in deductive inference. *PNAS*, 106(30), 12554–12559. https://doi.org/10.1073/pnas.0902422106 — verified
 - [@monti2012thought] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2012). Thought beyond language: Neural dissociation of algebra and natural language. *Psychological Science*, 23(8), 914–922. https://doi.org/10.1177/0956797612437427 — verified
@@ -974,6 +1148,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 - [@murphy2025fundamental] Murphy, E., Leivada, E., Dentella, V., Montero, R., Günther, F., & Marcus, G. (2025). Fundamental principles of linguistic structure are not represented by ChatGPT. *Biolinguistics*, 19, e19021. https://doi.org/10.5964/bioling.19021 — corrected (R. Montero added as fourth author, per Crossref)
 - [@murphy2026machine] Murphy, E., Morosi, P., Leivada, E., & Nevins, A. (2026). Machine yearning: LLMs do not capture formal linguistic structure and obscure neuroscientific inquiry. *Behavioral and Brain Sciences*, 49, e217. (Commentary.) https://doi.org/10.1017/S0140525X26104634 — verified (article number e217 added)
 - [@musso2003broca] Musso, M., Moro, A., Glauche, V., Rijntjes, M., Reichenbach, J., Büchel, C., & Weiller, C. (2003). Broca's area and the language instinct. *Nature Neuroscience*, 6(7), 774–781. https://doi.org/10.1038/nn1077 — verified
+- [@nowak2017developmental] Nowak, I., & Baggio, G. (2017). Developmental constraints on learning artificial grammars with fixed, flexible and free word order. *Frontiers in Psychology*, 8, 1816. https://doi.org/10.3389/fpsyg.2017.01816 — verified (abstract only)
 - [@pater2019generative] Pater, J. (2019). Generative linguistics and neural networks at 60: Foundation, friction, and fusion. *Language*, 95(1), e41–e74. https://doi.org/10.1353/lan.2019.0009 — verified
 - [@piantadosi2022meaning] Piantadosi, S. T., & Hill, F. (2022). Meaning without reference in large language models. arXiv:2208.02957. https://arxiv.org/abs/2208.02957 — preprint; verified
 - [@piantadosi2024modern] Piantadosi, S. T. (2024). Modern language models refute Chomsky's approach to language. In E. Gibson & M. Poliak (Eds.), *From fieldwork to linguistic theory: A tribute to Dan Everett* (pp. 353–414). Language Science Press. https://doi.org/10.5281/zenodo.12665933 (earlier LingBuzz 007180, 2023) — target only; verified
@@ -981,7 +1156,9 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 - [@rawski2023modern] Rawski, J., & Baumont, L. (2023). Modern language models refute nothing. LingBuzz 007203. https://lingbuzz.net/lingbuzz/007203 — non-peer-reviewed; verified (title corrected from the brief)
 - [@schrimpf2021neural] Schrimpf, M., Blank, I. A., Tuckute, G., Kauf, C., Hosseini, E. A., Kanwisher, N., Tenenbaum, J. B., & Fedorenko, E. (2021). The neural architecture of language: Integrative modeling converges on predictive processing. *PNAS*, 118(45), e2105646118. https://doi.org/10.1073/pnas.2105646118 — target only; verified
 - [@smith1993learning] Smith, N., Tsimpli, I.-M., & Ouhalla, J. (1993). Learning the impossible: The acquisition of possible and impossible languages by a polyglot savant. *Lingua*, 91(4), 279–347. https://doi.org/10.1016/0024-3841(93)90002-E — verified
+- [@smith1995mind] Smith, N., & Tsimpli, I.-M. (1995). *The Mind of a Savant: Language Learning and Modularity*. Oxford: Blackwell. — verified (record in note 02's verification files; cited here only as the work Milway cites)
 - [@sogaard2023grounding] Søgaard, A. (2023). Grounding the vector space of an octopus: Word meaning from raw text. *Minds and Machines*, 33(1), 33–54. https://doi.org/10.1007/s11023-023-09622-4 — verified
+- [@srinivas2025pattern] Srinivas, S., Harrigan, K., Burnham, A., Voivoda, N., & Wilkins, B. (2025). Pattern deduction in linguistically attested and unattested grammars. *Proceedings of the Linguistic Society of America*, 10(1), 5955. https://doi.org/10.3765/plsa.v10i1.5955 — verified (proceedings paper; peer review not established)
 - [@tettamanti2002neural] Tettamanti, M., Alkadhi, H., Moro, A., Perani, D., Kollias, S., & Weniger, D. (2002). Neural correlates for the acquisition of natural language syntax. *NeuroImage*, 17(2), 700–709. https://doi.org/10.1006/nimg.2002.1201 — verified
 - [@tettamanti2009syntax] Tettamanti, M., Rotondi, I., Perani, D., Scotti, G., Fazio, F., Cappa, S. F., & Moro, A. (2009). Syntax without language: Neurobiological evidence for cross-domain syntactic computations. *Cortex*, 45(7), 825–838. https://doi.org/10.1016/j.cortex.2008.11.014 — verified
 - [@varley2000evidence] Varley, R., & Siegal, M. (2000). Evidence for cognition without grammar from causal reasoning and 'theory of mind' in an agrammatic aphasic patient. *Current Biology*, 10(12), 723–726. https://doi.org/10.1016/S0960-9822(00)00538-8 — verified

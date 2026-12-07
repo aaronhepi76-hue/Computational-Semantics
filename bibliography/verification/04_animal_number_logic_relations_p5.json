@@ -526,12 +526,12 @@
   "pages": "245-280",
   "publisher": "Academic Press",
   "doi": "",
-  "url": "",
+  "url": "https://openalex.org/W3110194620",
   "peer_reviewed": false,
-  "status": "unverifiable",
+  "status": "verified",
   "claim_fidelity": "not_checked",
-  "evidence_url": "https://openlibrary.org/works/OL26208788W",
-  "note": "No chapter-level record in Crossref or OpenAlex; Open Library confirms the 1976 Academic Press series volume (eds. Sprague and Epstein) but not the chapter. Web search budget exhausted. Kept [UNVERIFIED]."
+  "evidence_url": "https://openalex.org/W3110194620",
+  "note": "Pass p90 (2026-12-07), residual R34: record aligned with note 03's record (03_animal_navigation_calculators_p5.json); status changed from unverifiable to verified (bibliographic), claim_fidelity stays not_checked. Evidence: OpenAlex work W3110194620 (author Paul N. Rozin, 1976, exact title, no venue or pages; re-checked 2026-12-07). Open Library (OL26208788W) confirms the series Progress in Psychobiology and Physiological Psychology, Academic Press, 1976, eds. Sprague and Epstein. Crossref-deposited references in works citing it (re-checked 2026-12-07) give the series and volume 6 with first page 245, e.g. Cognition 10.1016/0010-0277(94)90039-6, Cognitive Development 10.1016/s0885-2014(96)90027-1, Psychological Review 10.1037/0033-295x.110.2.316, BBS 10.1017/s0140525x0001921x; a 1997 SAGE article (10.1177/097133369700900105) deposits the full reference with eds. Sprague & Epstein and pp. 245-280. One deposit (Cognition 10.1016/s0010-0277(96)00714-7) gives first page 376, probably a pinpoint page. The chapter itself was not read: the note cites it only as title-level background (intelligence as increasing accessibility of originally dedicated modules). Previous note: 'No chapter-level record in Crossref or OpenAlex; Open Library confirms the 1976 Academic Press series volume (eds. Sprague and Epstein) but not the chapter. Web search budget exhausted. Kept [UNVERIFIED].' That search missed the OpenAlex record."
  },
  {
   "key": "rugani2015number",

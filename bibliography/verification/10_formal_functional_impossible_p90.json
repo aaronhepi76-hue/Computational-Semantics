@@ -1,0 +1,92 @@
+[
+  {
+    "key": "milway2024modern",
+    "entry_type": "misc",
+    "authors": [
+      "Milway, Daniel"
+    ],
+    "year": 2024,
+    "title": "On modern language models, impossible languages, and anti-science",
+    "venue": "LingBuzz 008314",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "LingBuzz",
+    "doi": "",
+    "url": "https://ling.auf.net/lingbuzz/008314",
+    "peer_reviewed": false,
+    "status": "corrected",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://ling.auf.net/lingbuzz/008314",
+    "note": "Pass p90 (2026-12-07), residual R19. Note 10 had 'Milway (2025, LingBuzz 008314)' with no title; the year follows Ziv, Lan & Chemla (2026, EACL), whose reference list reads 'Daniel Milway. 2025. On modern language models, impossible languages and anti-science. LingBuzz preprint' and whose footnote 4 says 'A similar stance contesting the Kallini et al. (2024) approach has been taken in recent work, both conceptually (Milway, 2025, Hunter, 2025) and empirically (Leivada et al., 2025)'. Corrected: the LingBuzz record (one version listed, no earlier versions) gives author 'Daniel Milway', date 'August 2024', title 'On Modern Language Models, Impossible Languages, and Anti-science'; the PDF (current.pdf, 11 pages, PDF creation date 2 Aug 2024, read in full) is headed 'Dan Milway, August 2, 2024'. LingBuzz 'Published in' field: chapter in the forthcoming volume Artificial Knowledge of Language, ed. Jose-Luis Mendivil-Giro. That volume exists: Vernon Press, 2026 (publication date 7 April 2026 on the publisher page), ISBN 9798261600459, book DOI 10.54094/b-02d32ebc0f (Crossref edited-book record lists Dan Milway among contributors); the publisher's table of contents lists 'Chapter 4 On modern language models, impossible languages, and anti-science, Dan Milway, University of Toronto'. The published chapter was not read and has no chapter DOI or page range in Crossref; this record covers the LingBuzz manuscript only. Not peer reviewed (LingBuzz); peer review of the Vernon Press volume not established. Content: abstract critiques Piantadosi (2023), 'paying particular attention to the problem of impossible languages', and argues that rationalist theories and MLMs have orthogonal goals (explanation vs engineering). Section 1.2 on Kallini et al. (2024), verbatim: their result 'is based on a misrepresentation of the the critique it takes (im)possibility to be a difference in degree rather than kind. The results, then, are inconclusive'; two appendix results 'support the impossible languages critique': constituency-probe accuracies for *Reverse and *Hop models 'were indistinguishable from each other regardless of where the languages lay on the impossibility continuum', and each DeterministicShuffle model recognised its own shuffle better than the others, so 'GPT2 was able to learn these languages'. Section 1.1 test: 'if a language model can learn both possible and impossible languages in the same way ... then it cannot be an accurate model of the human language faculty'; Smith & Tsimpli, Musso et al. and Tettamanti et al. are read as showing that possible and impossible languages 'are learned by different parts of the brain'. Section 1.3 traces the degree reading to an empiricist construal of learning and grants that 'to the extent that impossible languages are learnable, they are learnable, not by UG, but by some other component' (citing Musso et al. 2003, Smith & Tsimpli 1995, Tettamanti et al. 2002; Milway cites the 1995 monograph, not the 1993 Lingua paper). Milway's appendix readings checked against Kallini et al. (ACL 2024, appendices D and E): App. D reports no clear trend across *Reverse and *Hop models trained with positional encodings, but also that PartialReverse without positional encodings had significantly lower probe accuracy up to 2K steps (not mentioned by Milway), and Kallini et al. read the null as possibly showing that the *Hop perturbations 'were too weak to fundamentally affect the models' representations'; App. E and section 4.2 report that each DeterministicShuffle model has lower perplexity on its own shuffle and that GPT-2 'is better at learning shuffling patterns when they are deterministic, invertible functions'. No reply by Kallini and colleagues that names Milway was found (searched: Kallini & Potts 2026 BBS commentary, arXiv 2512.09394, which cites Hunter 2025 but not Milway; Futrell & Mahowald 2026 BBS response, arXiv 2604.09501, which does not cite Milway; web search)."
+  },
+  {
+    "key": "srinivas2025pattern",
+    "entry_type": "article",
+    "authors": [
+      "Srinivas, Sadhwi",
+      "Harrigan, Kaitlyn",
+      "Burnham, Aidan",
+      "Voivoda, Nicholas",
+      "Wilkins, Berit"
+    ],
+    "year": 2025,
+    "title": "Pattern deduction in linguistically attested and unattested grammars",
+    "venue": "Proceedings of the Linguistic Society of America",
+    "volume": "10",
+    "issue": "1",
+    "pages": "5955",
+    "publisher": "Linguistic Society of America",
+    "doi": "10.3765/plsa.v10i1.5955",
+    "url": "https://doi.org/10.3765/plsa.v10i1.5955",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://journals.linguisticsociety.org/proceedings/index.php/PLSA/article/view/5955",
+    "note": "Pass p90 (2026-12-07), residual R32 (search for a human matched-offset study). Crossref (journal-article, PLSA 10(1), article 5955, published 4 Jun 2025) and the LSA journal page match; CC BY 4.0; full text read (11 pp.). Peer-review status of the proceedings paper not established: the acknowledgement thanks 'the reviewers and audiences at LSA 2025' (conference abstract review); recorded as not peer reviewed to be conservative. Design: 125 undergraduates (5 excluded, n = 30 per cell), 2 x 2: context (artificial language 'Nog' vs shape sequences) x pattern (hierarchical grammar whose constituents are contiguous and embedded vs a 'linear' grammar whose 'constituents' are alternating, non-consecutive positions A-C-E and B-D); deletion and movement of constituents; foils delete or move a non-constituent consecutive string; transitional probabilities controlled. Mean test accuracy: language hierarchical 69.6%, language linear 63.5%, shapes hierarchical 81.0%, shapes linear 66.0%; main effect of context (chi2(1) = 6.16, p = 0.01), no main effect of pattern (p = 0.21), no interaction (p = 0.17); pairwise hierarchical > linear in shapes (p < 0.05) but not in language (p = 0.21). Authors: the result 'does not receive a straightforward theoretical explanation'; they attribute the null in the language task most likely to task set-up (no form-meaning mapping in a nominally communicative task; English-like vocabulary; less engaging display) and report follow-ups under way. The design contrasts contiguous vs alternating constituency, not a marker placed at a constituency-defined vs a count-defined offset."
+  },
+  {
+    "key": "harrigan2026preferential",
+    "entry_type": "misc",
+    "authors": [
+      "Harrigan, Kaitlyn",
+      "Srinivas, Sadhwi"
+    ],
+    "year": 2026,
+    "title": "Preferential learning of language-attested over unattested structures across learning domains",
+    "venue": "SSRN (preprint)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "Elsevier BV (SSRN)",
+    "doi": "10.2139/ssrn.6818321",
+    "url": "https://doi.org/10.2139/ssrn.6818321",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.crossref.org/works/10.2139/ssrn.6818321",
+    "note": "Pass p90 (2026-12-07), residual R32. Crossref posted-content record (subtype preprint, SSRN, 2026; first author ORCID-authenticated) and OpenAlex match. Abstract read; full text not read. Abstract: 'Across a series of three experiments' testing a 'hierarchical bias' within 'three types of analogous learning tasks (one linguistic task, two non-linguistic tasks)'; 'the hierarchical structures were learned more successfully than the alternative, non-hierarchical structures to a comparable degree across all three tasks, indicating that the hierarhical bias is truly domain-general' (sic). Appears to be the follow-up announced in Srinivas et al. (2025); that link is an inference from shared authors and design description, not stated in the abstract. Sample sizes, effect sizes and the exact grammars not checked. Not peer reviewed; not to be used as sole support."
+  },
+  {
+    "key": "nowak2017developmental",
+    "entry_type": "article",
+    "authors": [
+      "Nowak, Iga",
+      "Baggio, Giosuè"
+    ],
+    "year": 2017,
+    "title": "Developmental constraints on learning artificial grammars with fixed, flexible and free word order",
+    "venue": "Frontiers in Psychology",
+    "volume": "8",
+    "issue": "",
+    "pages": "1816",
+    "publisher": "Frontiers Media SA",
+    "doi": "10.3389/fpsyg.2017.01816",
+    "url": "https://doi.org/10.3389/fpsyg.2017.01816",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.crossref.org/works/10.3389/fpsyg.2017.01816",
+    "note": "Pass p90 (2026-12-07), residual R32. Crossref (Frontiers in Psychology 8, article 1816, 17 Oct 2017) and OpenAlex match. Abstract read; full text not read. Abstract: four finite-state grammars in which function words (F-words) relative to content words (C-words) were 'fixed (F-words always occupied the same positions in a string), flexible (every F-word always followed a C-word), or free'; adults (N = 84) and kindergarten children (N = 100); 'Adults were better at recognizing strings when regularities were available (i.e., fixed and flexible order grammars), while children were better at recognizing strings from the grammars consistent with the attested distribution of function and content words in natural languages (i.e., flexible and free order grammars)'. A position-defined rule is contrasted with an adjacency-defined one, not with a constituency-defined offset. A commentary by A. De Santo (2018, Frontiers in Psychology), seen only in a search-engine listing and not verified here, reinterprets the contrasts in terms of formal-language complexity classes."
+  }
+]

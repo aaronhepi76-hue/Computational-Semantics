@@ -19,6 +19,7 @@ queries:
   - "Chomsky 2021 Minimalism where are we now Gengo Kenkyu; Merge and the Strong Minimalist Thesis 2023"
   - "Poeppel Embick 2005 Defining the relation between linguistics and neuroscience"
   - "sign language syntax supramodal Broca's area meta-analysis"
+  - "Pass p90 (2026-12-07): Crossref author queries Martorell and Slaats (2025-2026 posted content); bioRxiv API details; J-STAGE full text of Chomsky 2021; review of Merge and the Strong Minimalist Thesis; Smith Tsimpli Ouhalla 1993 full text; Musso et al. 2003 full text; Lidz Waxman Freedman 2003 full text; Skeide Brauer Friederici Cerebral Cortex; Lan Chemla Katzir HAL manuscript"
 related_topics: ["01", "05", "06", "07", "08", "10", "12", "13"]
 ---
 
@@ -863,6 +864,206 @@ embedding in outputs (Watumull et al., 2014). Detailed treatment is in subtopic 
   hierarchies) survive selective BA44 lesions? A positive answer would separate a
   domain-general generative engine from the language network.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R18, R20, R22, R23, R30 and R67 of
+`workflows/residuals_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/02_biolinguistics_merge_hierarchy_p90.json`. Checks of existing
+works are appended to their records in `_p1` (Chomsky 2021; Chomsky et al. 2023), `_p2`
+(Lidz et al. 2003), `_p4` (Skeide & Friederici 2016; Musso et al. 2003) and `_p5` (Smith et
+al. 1993; Hauser & Watumull 2017). These entries supersede the *Gaps* remarks in KQ1, KQ3
+and KQ4 and the fidelity markers on findings 39 and 42. Where they qualify findings 44–45
+and the landmark table, the addendum governs.
+
+**R18 (source). Two 2026 preprints on the lexical challenge to frequency tagging (C3).**
+Both are verified against Crossref posted-content records and the bioRxiv API. Both are
+bioRxiv preprints, version 1, not peer reviewed, and must not be used as sole support.
+Abstracts were read. Full texts were not read because bioRxiv refused the requests (HTTP
+429, rate limit), so sample sizes and condition-by-condition results are unchecked.
+
+- A1. Martorell, Mancini, Paz-Alonso, Carreiras & Molinaro (2026, **preprint**) ran MEG
+  frequency tagging with written words. They crossed internal structure (reversed word
+  orders between verb-initial Spanish and verb-final Basque sentences) with lexical
+  content (real words vs pseudowords). They report "converging evidence that neural
+  responses largely synchronize to structural rather than lexical features". They found
+  "robust phase synchronization strength to the frequency of sentences containing reversed
+  structures, with certain lexical modulations depending on language-specific structural
+  features". Phase angle differed between the Spanish and Basque structures "independently
+  of word-level lexical characteristics". This adds to Lo et al. (2022) and Lu et al.
+  (2023) as evidence against a purely lexical account of the low-frequency peaks (C3).
+  Lexical content still modulated the response, so the result is "largely", not purely,
+  structural. It does not touch the caveat that frequency tagging alone cannot separate
+  syntactic constituency from rule-based chunking (Jin et al., 2020). [Marr:I]
+  [Evidence:neurophysiological] [@martorell2026lowfrequency; @lo2022hierarchy;
+  @lu2023deltaband; @jin2020lowfrequency]
+- A2. Slaats & Hervais-Adelman (2026, **preprint**) appeared on bioRxiv, not PsyArXiv. It
+  differs from Slaats, Meyer & Martin's 2024 OSF preprint on lexical surprisal. The authors
+  re-analysed an open ECoG dataset with multivariate temporal response functions and model
+  comparison. High-gamma power (70–150 Hz) was "sensitive to multi-word estimates of
+  constituency structure and lexical probability estimates, both in isolation and
+  jointly". Bottom-up syntactic information was "less likely to be encoded by neural
+  populations that strongly code for lexical probability measures", while top-down syntactic
+  information "shares neural resources with lexical uncertainty".
+  - *Challenge.* The result counts against any claim that the high-gamma signal of
+    structure building is purely structural. Structure and lexical probability are coded
+    jointly, and partly in the same populations. The abstract frames comprehension as
+    inference; that framing is out of scope (charter §4.1), and only the encoding results
+    are recorded. [Marr:A/I; the link is model comparison of structural and
+    probability predictors against site-wise high gamma] [Evidence:neurophysiological]
+    [@slaats2026linguistic]
+  - *Response.* No published reply was found. Two existing points bear on the result.
+    First, the same study finds constituency structure coded "in isolation". This agrees
+    with earlier head-to-head comparisons. Phrase-structure predictors beat
+    transition-probability predictors at most intracranial sites except pMTG (Nelson et al.,
+    2017). Hierarchical metrics predicted left temporal activity beyond Markov metrics,
+    although linear effects were widespread (Brennan et al., 2016). Second, a parser that
+    builds structure may use lexical probability as a cue without the grammar it computes
+    being probabilistic: cue weighting belongs to the parsing algorithm (Marr:A), the
+    grammar to the computational level (Marr:C). This level-separation reply is an inference
+    drawn here, not a claim of the cited authors. [Marr:C/A; the link is that a
+    computational-level grammar does not fix how a parser weights cues]
+    [Evidence:neurophysiological] [@nelson2017neurophysiological; @brennan2016abstract]
+
+**R20 (check). Workspace formulation of Merge in Chomsky (2021) and Chomsky et al. (2023).**
+
+- A3. *Outcome: confirmed for Chomsky (2021), read in full; attested at second hand for
+  Chomsky et al. (2023).* Chomsky (2021) calls the set of items already generated at a
+  stage of a derivation "the Workspace (WS)", and "WS determines the current state of the
+  derivation" (p. 16). The SMT "holds for organic systems, which face conditions of
+  resource restriction that are not relevant for normal recursion" (p. 17). Under Minimal
+  Yield, Merge "should construct the fewest possible new items that are accessible to
+  further operations" (p. 19). Merge is defined over the workspace as "Merge(X1, … , Xn,
+  WS) = WS′ = {{X1, … , Xn}, W, Y}", with n = 2 and Y null by Minimal Yield (p. 20).
+  Minimal Yield removes the need to stipulate an operation Remove. It excludes parallel,
+  multidimensional, sidewards and late Merge, and it makes derivations "strictly Markovian
+  in a strong sense" (p. 20). The text writes "Merge", not "MERGE". In note 22 (p. 16),
+  Chomsky credits Collins & Stabler (2016) with the clarified standard definition, which
+  exposed "an explicit operation that removes the merged elements from the workspace" as
+  an illegitimate assumption. The Cambridge Element (Chomsky et al., 2023) is closed
+  access and was not read. A peer-reviewed review quotes its definitions of the workspace
+  (p. 2) and of Merge as modifying the workspace (p. 3). It also quotes its Resource
+  Restriction section (pp. 27–30): the targets of Merge do not stay in the workspace,
+  because the "computational system seeks to minimize resources" (p. 28) (van Gelderen,
+  2024). The reviewer reports open problems. The uses of Search, Least Search and Minimal
+  Search look arbitrary in places. Form Copy depends on Theta Theory in a way the reviewer
+  finds unclear. The status of Merge as a first-factor principle is "less clear than
+  before". [Marr:C] [Evidence:theoretical] [@chomsky2021minimalism; @chomsky2023merge;
+  @vangelderen2024review; @collins2016formalization]
+- A3a. *Level crossing.* Chomsky (2021, p. 19) calls Minimal Yield "a plausible candidate
+  for dependence of basic language design on properties of the brain". This links a
+  computational-level condition to an implementational property. Chomsky supports it with
+  an argument (discarding information as a basic neural process; note 31), not with neural
+  data. [Marr:C/I; the linking inference is the author's conjecture that resource limits of
+  brains shape the form of Merge] [Evidence:theoretical] [@chomsky2021minimalism]
+
+**R22 (check). Smith, Tsimpli & Ouhalla (1993) quotations.**
+
+- A4. *Outcome: verbatim in the copy used, but that copy is not the publisher's version;
+  no page numbers; quotations stay marked as checked against a non-publisher transcription.*
+  The publisher version is still closed (ScienceDirect refused access; OpenAlex lists no
+  open copy). The ehu.eus copy behind findings 44–45 was re-read. It is a PDF generated
+  from a Word document in 2001, a retyped transcription with typing errors and no Lingua
+  page breaks. In it, the quotations are word for word: "Structure-independent operations
+  proved impossible for everyone" (§5.1) and the controls "all admitted to being baffled by
+  the distribution of the emphatic marker" (§5.3). Re-reading adds qualifications
+  [corrected by verifier].
+  - (i) The §5.1 sentence continues: Christopher "made some progress after prolonged
+    exposure" on the structure-dependent impossible rules.
+  - (ii) The abstract classes "a form of agreement which again violated putatively
+    universal generalisations" with the word-counting rule as structure-independent. On that
+    agreement rule, Christopher translated the impossible pattern correctly and generalised
+    it, and one of the four controls "got the agreement (impossibly) correct" (§5.3). The
+    authors attribute Christopher's result to his unusual sensitivity to morphology: his L2
+    acquisition is "closely based on" morphological properties, "with overt evidence of a
+    morphological nature being essentially unignorable" (§5.3). The summary
+    "structure-independent rules defeated all" (landmark table) therefore holds clearly
+    only for the word-counting emphatic rule.
+  - (iii) The authors call their predictions "partially confirmed" (§3). They state that
+    "the paucity of controls makes it impossible to provide statistically significant
+    comparisons" (Appendix B; the controls were four first-year linguistics
+    undergraduates).
+
+  [Marr:C/A] [Evidence:behavioural] [@smith1993learning]
+
+**R23 (check). Skeide & Friederici (2016) and Hauser & Watumull (2017).**
+
+- A5. *Outcome for Skeide & Friederici (2016): full text still closed. Statements are
+  restricted to the abstract, and the BA44–pSTC detail is reattributed* [corrected by
+  verifier]. The article is an Opinion piece. Only its abstract and figure titles are
+  public, among them "The ontogenetic emergence of complex syntax". It supports only the
+  following: a first stage over the first 3 years (bottom-up processing, "primarily
+  implemented bilaterally in the temporal cortices"); a second stage continuing into
+  adolescence, in which top-down processes emerge "with the increasing functional
+  selectivity and structural connectivity of the left inferior frontal cortex"; and
+  grammatical complexity not fully mastered until at least age 7. Finding 39's specific
+  dorsal-pathway claim rests instead on a primary study. In three groups of children aged
+  3 to 10 and in young adults, accuracy on complex sentences correlated with activation in
+  Broca's area and posterior STG. Accuracy and speed correlated with "the maturational
+  status of the arcuate fasciculus, that is, the dorsal white matter fiber bundle
+  connecting these 2 regions" (Skeide, Brauer & Friederici, 2016). The design is
+  cross-sectional and correlational, and the abstract names Broca's area, not BA44.
+  [Marr:I] [Evidence:neuroimaging] [@skeide2016ontogeny; @skeide2016brain]
+- A6. *Outcome for Hauser & Watumull (2017): full text and abstract still inaccessible.
+  Claims stay at title level.* The authors propose a Universal Generative Faculty as "the
+  source of our expressive power in language, mathematics, morality, and music". Do not
+  quote descriptions of it as a "generative engine" or as "contentless" generative
+  procedures as the authors' wording. The first comes from a machine-generated summary; the
+  second was seen only in a search-engine snippet. Finding 57 and the internal-debate
+  bullet ("a Universal Generative Faculty shared by language, mathematics, morality and
+  music") stay within this title-level claim. [Marr:C] [Evidence:theoretical]
+  [@hauser2017universal]
+
+**R30 (check). Lidz et al. (2003) stimuli; parasitic gaps and across-the-board movement.**
+
+- A7. *Outcome: confirmed; "yellow bottle" is the study's own example item.* In each of four
+  trials, infants were familiarised with one object named by determiner + adjective + noun
+  ("Look! A yellow bottle."). They then saw "a yellow bottle and a blue bottle" and heard
+  either "Now look. What do you see now?" (control) or "Now look. Do you see another one?"
+  (anaphoric) (p. B70). The object categories were a bottle, a car, a shoe and a bear.
+  Twenty-four children aged 16–18 months were tested, two were excluded, and 11 remained
+  per condition. Control-condition infants preferred the novel image; anaphoric-condition
+  infants preferred the familiar one (pp. B70–B71). A control experiment found no preference
+  for "another bottle" and a familiar-object preference for "another yellow bottle"
+  (p. B71). In the corpus, 750 of 792 anaphoric uses of *one* (about 95%) were uninformative
+  and 2 (0.2%) unambiguously indicated anaphora to N-bar (p. B68). The challenge and reply
+  (Regier & Gahl, 2004; Pearl & Lidz, 2009) stand as in C1. [Marr:C]
+  [Evidence:developmental] [@lidz2003infants; @regier2004learning; @pearl2009domaingeneral]
+- A8. *Glosses, sourced.* A parasitic gap is a case in which "an otherwise impossible gap
+  inside an island is made possible by a separate gap elsewhere". An example is a
+  subject-internal gap that is bad alone but good once a gap is added in the main-clause
+  object position. Across-the-board movement is the case in which a gap inside one conjunct
+  is bad, but good "where there is a gap in the other conjunct as well" (Lan, Chemla &
+  Katzir, 2024, §4, examples 3–4, author manuscript). Not every island gap can be rescued
+  this way (their note 17). [Marr:C] [Evidence:theoretical] [@lan2024large]
+
+**R67 (check). Musso et al. (2003) "unreal" rules.**
+
+- A9. *Outcome: inventory extracted from the full text. Only half the rules are count-based*
+  [corrected by verifier]. The unreal Italian rules (pp. 775–776) were:
+  - negation by "putting the negation word no always after the third word of the phrase";
+  - questions by "inverting the linear sequence of the words of a sentence";
+  - indefinite articles that "always agree with the last noun of the phrase".
+
+  The unreal Japanese rules were:
+  - negation *nai* "always after the third word in the linear sequence of words";
+  - questions by inverting the order of the words;
+  - past tense by adding *-ta* "on the second word, counting from right to left".
+
+  The authors say the unreal rules "defined a mere linear order of the single words"
+  (p. 775). Three of the six rules count word positions: both negation rules and the
+  Japanese past tense. Two are full-string reversals, and one is agreement with the
+  linearly last noun. Comparisons with count-based impossible languages for language
+  models therefore hold for half the set; the reversals and the last-noun rule need
+  separate comparison. Twelve and eleven participants were tested, and eight were analysed
+  in each study (p. 779). Accuracy at the end was "equally high" for real and unreal
+  rules: real Italian 97 ± 4.1%, unreal Italian 91.6 ± 10%, real Japanese 97 ± 3.2%,
+  unreal Japanese 94 ± 4.68% (p. 776). Reaction times were faster for the real than for
+  the unreal rule tasks (P < 0.03; p. 776). The dissociation is therefore neural, not one
+  of learnability. Left IFG activity rose with accuracy for real rules only, and a right
+  inferior frontal region was active for both (pp. 777–778). This sharpens the KQ4
+  takeaway: adults learned the unreal rules to high accuracy, but without the
+  Broca's-area increase. [Marr:I] [Evidence:neuroimaging] [@musso2003brocas]
+
 ## Sources
 
 Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`) and
@@ -995,3 +1196,8 @@ against Crossref and/or PubMed.
 - [@everett2005cultural] Everett, D. L. (2005). Cultural constraints on grammar and cognition in Pirahã: another look at the design features of human language. *Current Anthropology* 46(4), 621–646. doi:10.1086/431525. verified (verifier: Crossref, abstract via OpenAlex)
 - [@nevins2009piraha] Nevins, A., Pesetsky, D., & Rodrigues, C. (2009). Pirahã exceptionality: a reassessment. *Language* 85(2), 355–404. doi:10.1353/lan.0.0107. verified (verifier: Crossref abstract; quotation verbatim)
 - [@futrell2016corpus] Futrell, R., Stearns, L., Everett, D. L., Piantadosi, S. T., & Gibson, E. (2016). A corpus investigation of syntactic embedding in Pirahã. *PLoS ONE* 11(3), e0145289. doi:10.1371/journal.pone.0145289. verified (verifier: Crossref; abstract via OpenAlex; quotation verbatim)
+- [@martorell2026lowfrequency] Martorell, J., Mancini, S., Paz-Alonso, P. M., Carreiras, M., & Molinaro, N. (2026). Low-frequency neural responses synchronize to distinct structural rather than lexical features during sentence comprehension. bioRxiv. doi:10.64898/2026.08.10.743974. **preprint**; verified (verifier, pass p90: Crossref posted-content record, bioRxiv API; posted 16 August 2026, version 1, not peer reviewed; abstract checked, full text not read)
+- [@slaats2026linguistic] Slaats, S., & Hervais-Adelman, A. (2026). Linguistic structure and probability are jointly encoded in high gamma power. bioRxiv. doi:10.64898/2026.07.21.739808. **preprint**; verified (verifier, pass p90: Crossref posted-content record, bioRxiv API; posted 22 July 2026, version 1, not peer reviewed; abstract checked, full text not read)
+- [@vangelderen2024review] van Gelderen, E. (2024). Review of *Merge and the Strong Minimalist Thesis*. *Biolinguistics* 18, e14525. doi:10.5964/bioling.14525. verified (verifier, pass p90: Crossref; open-access full text read; quotations of the Element with the Element's page numbers)
+- [@skeide2016brain] Skeide, M. A., Brauer, J., & Friederici, A. D. (2016). Brain functional and structural predictors of language performance. *Cerebral Cortex* 26(5), 2127–2139 (online 2015). doi:10.1093/cercor/bhv042. verified (verifier, pass p90: Crossref, PubMed abstract; quotation verbatim)
+- [@lan2024large] Lan, N., Chemla, E., & Katzir, R. (2024). Large language models and the argument from the poverty of the stimulus. *Linguistic Inquiry*, advance online publication, 1–28. doi:10.1162/ling_a_00533. verified (verifier, pass p90: record from the note 10 verification; glosses checked against the HAL author manuscript hal-04840975, section 4)

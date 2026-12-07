@@ -6,8 +6,8 @@ cluster: D
 status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
-tools: [web search, Consensus, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API]
-queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints"]
+tools: [web search, Consensus, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, ACL Anthology, PLOS site]
+queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints", "Pass p90 (2026-12-07): Lakretz et al. 2022 full text (ACL Anthology PDF); OpenAlex works citing arXiv 2110.07240 and Lampinen 2024; transformer nested subject-verb agreement mechanism; Lampinen 2024 (ACL Anthology 2024.cl-4.8); Dentella et al. 2025 (PLOS XML)"]
 related_topics: ["09", "10", "11", "12", "13", "02", "15", "19", "21"]
 ---
 
@@ -526,7 +526,11 @@ The symbolic camp's further reply concerns data quantity and failure profiles (n
       where humans scored above chance [@lakretz2021mechanisms].
     - Transformer language models were near-perfect on short embedded dependencies but
       fell below chance when only three words lengthened the embedded dependency
-      [@lakretz2022transformers].
+      [@lakretz2022transformers]. The drop was below chance in one incongruent condition
+      (PSP) for the causal models and in both incongruent conditions for the masked
+      models; all models stayed above chance on the main dependency. This is a
+      behavioural result: the study reports no transformer mechanism that predicts it
+      (see the addendum, R64). [corrected by verifier]
 
     [Marr:A] [Evidence:computational] (cross-reference 10, 02)
 43. **Causal mediation.** Causal-mediation analysis of transformer language models found
@@ -1055,6 +1059,91 @@ Each challenge is stated with the finding numbers above; the reply follows.
   IMO 2025 proofs, once formalised in Lean, pass the kernel? This tests whether learned
   self-verification has reached soundness on that set.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual item R64 of
+`workflows/residuals_triage_2026-12-07.json`. Two new works are recorded in
+`bibliography/verification/20_llm_counterevidence_compositional_syntax_p90.json`. The
+full-text check of Lakretz et al. (2022) is appended to its record in `_p2`, and that
+record's claim fidelity changes from supported to partially. Finding 42 is qualified in
+place. Challenge 4 and the *Nested dependencies* open question stand.
+
+**R64 (check). Has any transformer mechanism been shown to predict the nested-agreement
+failure reported by Lakretz et al. (2022)?**
+
+- C1. *Outcome: confirmed for this source. The study is behavioural and reports no
+  transformer mechanism.* The full text (COLING 2022, pp. 3226–3232) was read. The study
+  tested English causal transformers (GPT-2 in four sizes), two masked models (RoBERTa,
+  RoBERTa-Large) and two Italian transformers on two number-agreement tasks. In
+  Short-Nested the embedded dependency is short; in Long-Nested a three-word prepositional
+  phrase lengthens it. An English LSTM was the baseline. Agreement was scored by
+  comparing the probabilities a model assigns to the correct and incorrect verb forms.
+  Short-Nested error rates were close to zero. In Long-Nested, error on the embedded
+  dependency was "worse than chance-level for one of the incongruent conditions ...
+  consistently across all models" (PSP, with the singular inner noun between plural
+  nouns) for the causal models, and in both incongruent conditions (SPS and PSP) for the
+  masked models. "All models performed above chance on the main, longer, dependency."
+  The Italian transformers were judged under-trained and set aside. No ablation, probing
+  or intervention was run on any transformer. The Discussion says the LSTM failure "was
+  predicted by the underlying neural mechanism for grammatical agreement identified in
+  the models". It asks "Do transformers use syntactic-processing strategies akin to those
+  emerged in RNN-LMs?" and states that "currently, the neural mechanisms underlying
+  syntactic processing in transformers are poorly understood". [Marr:C]
+  [Evidence:computational] [@lakretz2022transformers] Linking inference: the single-slot
+  algorithm (A) rests on unit ablations in LSTMs [@lakretz2019emergence;
+  @lakretz2021mechanisms]. Carrying it over to transformers is the authors' open question,
+  not a result, so the transformer failure is evidence only at the computational level.
+- C2. *Wording.* A universal claim ("no transformer mechanism has been shown") cannot be
+  confirmed from one paper. Causal mediation analysis of GPT-2 did cover agreement within
+  and across object relative clauses, but only with a short inner dependency (the
+  Short-Nested type); it found structure-dependent mechanisms (finding 43) and did not test
+  the Long-Nested case [@finlayson2021causal]. Searches on 2026-12-07 found no
+  causal-intervention study of the Long-Nested failure. They covered OpenAlex keyword
+  searches and the works citing the study's 2021 preprint (arXiv:2110.07240) and citing
+  Lampinen (2024). That is a search result, not proof of absence. The supported statement is: *no transformer
+  mechanism that predicts this failure was reported in the sources reviewed; the authors
+  themselves call transformer syntactic mechanisms "poorly understood"*. Chapter 12's
+  current wording ("no transformer mechanism in the sources reviewed here was shown to
+  predict it") already matches this. The condition-specific scope of "below chance" in C1
+  applies wherever the result is restated. [Marr:C]
+- C3. *Challenge (charter §4.2): the zero-shot comparison.* Lampinen re-tested the
+  Long-Nested stimuli that Lakretz et al. (2022) released in BIG-bench, with the same
+  likelihood scoring. The models were two decoder-only transformers, Chinchilla (70B) and
+  a 7B model. With no prompt, Chinchilla "exhibits worse than chance error rates in two
+  difficult conditions", which reproduces the original pattern in a larger model. With a
+  two-shot prompt of short nested sentences, whose lexicon did not overlap the test items,
+  it beat the human error rates of Lakretz et al. (2021) "in every condition", and the
+  7B model also outperformed humans. Adding a further plural prefix, a deeper nesting not
+  tested in humans, "more dramatically increases model error rates in the PPSP
+  condition". Error there stayed below the human error rate in the easier PSP condition.
+  A reanalysis of the human data (55 participants, Italian) found that, on first
+  encounter after training, humans were not clearly above chance on the hardest
+  structures. The learning effect over repeated PSP trials was only marginal (β = −0.23,
+  p = 0.063), which the author calls inconclusive. He concludes that large language
+  models "may indeed process recursively nested grammatical structures as reliably as
+  humans, when evaluated comparably". He also lists the limits: humans were tested in
+  Italian and models in English; humans flagged violations while models chose a verb
+  form; and "it remains to be seen" whether such models could learn these structures "from
+  a human-like amount of language experience". This study is also behavioural and reports
+  no mechanism. [Marr:C] [Evidence:computational] [@lampinen2024can]
+  *Response.* No reply by Lakretz and colleagues was found in the citing-work searches.
+  Critics of human-like grammatical competence in language models reply in general
+  terms. Different prompt wordings "can contribute substantial differences" to results,
+  and "while it is true that attempting several prompting styles can aid the LLMs in
+  providing correct answers, it is not clear that such practice would contribute to establishing a
+  fair comparison with humans", citing Lampinen. In the same study, on grammaticality
+  judgments that included centre embedding, the best model (ChatGPT-4) was overall more
+  accurate than 80 human participants (80% vs 76%), but only because it outperformed them
+  on grammatical sentences, and its answers oscillated more [@dentella2025language].
+  Lampinen's own caveat about human-like amounts of experience points to the
+  acquisition-data argument recorded in note 10. *Bearing.* The below-chance transformer
+  result holds for zero-shot evaluation of the models tested. With a short prompt, a
+  larger decoder-only transformer outperforms the human results, and the human side of
+  the contrast is itself marginal [@lakretz2021mechanisms; @lampinen2024can]. Neither
+  study identifies a mechanism, recursive or otherwise. So the *Nested dependencies* open
+  question, whether causal intervention can find a mechanism that keeps two nested
+  long-range dependencies separate, remains open in both directions. [Marr:C]
+
 ## Sources
 
 - [@lake2018generalization] Lake, B. M., & Baroni, M. (2018). Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks. Proceedings of the 35th International Conference on Machine Learning (ICML 2018), PMLR 80, 2873–2882. https://proceedings.mlr.press/v80/lake18a.html. verified (also verified in note 09)
@@ -1104,7 +1193,9 @@ Each challenge is stated with the finding numbers above; the reply follows.
 - [@diegosimon2024polar] Diego-Simón, P., d'Ascoli, S., Chemla, E., Lakretz, Y., & King, J.-R. (2024). A polar coordinate system represents syntax in large language models. Advances in Neural Information Processing Systems 37, 105375–105396. doi:10.52202/079017-3344. verified
 - [@lakretz2019emergence] Lakretz, Y., Kruszewski, G., Desbordes, T., Hupkes, D., Dehaene, S., & Baroni, M. (2019). The emergence of number and syntax units in LSTM language models. Proceedings of NAACL-HLT 2019, 11–20. doi:10.18653/v1/N19-1002. verified
 - [@lakretz2021mechanisms] Lakretz, Y., Hupkes, D., Vergallito, A., Marelli, M., Baroni, M., & Dehaene, S. (2021). Mechanisms for handling nested dependencies in neural-network language models and humans. Cognition, 213, 104699. doi:10.1016/j.cognition.2021.104699. verified (also verified in note 10)
-- [@lakretz2022transformers] Lakretz, Y., Desbordes, T., Hupkes, D., & Dehaene, S. (2022). Can transformers process recursive nested constructions, like humans? Proceedings of COLING 2022, 3226–3232. https://aclanthology.org/2022.coling-1.285 (no DOI issued). verified (also verified in note 10)
+- [@lakretz2022transformers] Lakretz, Y., Desbordes, T., Hupkes, D., & Dehaene, S. (2022). Can transformers process recursive nested constructions, like humans? Proceedings of COLING 2022, 3226–3232. https://aclanthology.org/2022.coling-1.285 (no DOI issued). verified (also verified in note 10) (full text checked in pass p90; claim qualified)
+- [@lampinen2024can] Lampinen, A. K. (2024). Can language models handle recursively nested grammatical structures? A case study on comparing models and humans. Computational Linguistics, 50(4), 1441–1476. doi:10.1162/coli_a_00525. Preprint: arXiv:2210.15303. verified (pass p90)
+- [@dentella2025language] Dentella, V., Günther, F., & Leivada, E. (2025). Language in vivo vs. in silico: Size matters but larger language models still do not comprehend language on a par with humans due to impenetrable semantic reference. PLoS ONE, 20(7), e0327794. doi:10.1371/journal.pone.0327794. verified (pass p90)
 - [@finlayson2021causal] Finlayson, M., Mueller, A., Gehrmann, S., Shieber, S. M., Linzen, T., & Belinkov, Y. (2021). Causal analysis of syntactic agreement mechanisms in neural language models. Proceedings of ACL-IJCNLP 2021 (Long Papers), 1828–1843. doi:10.18653/v1/2021.acl-long.144. verified
 - [@ravfogel2021counterfactual] Ravfogel, S., Prasad, G., Linzen, T., & Goldberg, Y. (2021). Counterfactual interventions reveal the causal effect of relative clause representations on agreement prediction. Proceedings of CoNLL 2021, 194–209. doi:10.18653/v1/2021.conll-1.15. verified
 - [@elazar2021amnesic] Elazar, Y., Ravfogel, S., Jacovi, A., & Goldberg, Y. (2021). Amnesic probing: Behavioral explanation with amnesic counterfactuals. Transactions of the Association for Computational Linguistics, 9, 160–175. doi:10.1162/tacl_a_00359. verified (Crossref; also verified in note 12)

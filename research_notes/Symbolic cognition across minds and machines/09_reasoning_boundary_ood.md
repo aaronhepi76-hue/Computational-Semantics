@@ -774,9 +774,12 @@ measured correctly once confounds are removed.
 69. Architecture and training details matter on benchmarks: relative positional encodings,
     embedding scaling, early stopping on proper validation sets and Universal Transformer
     variants raised COGS from 35% to 81% and PCFG productivity from 50% to 85%, and gave
-    100% on SCAN length with a length cutoff; the differences were invisible on IID splits.
-    Other architectural changes also improved compositional splits. [Marr:A]
-    [Evidence:computational] [@csordas2021devil; @ontanon2022making]
+    100% on a re-split SCAN length task whose training outputs run to 26 tokens (20% at
+    the standard 22-token cutoff); the differences were invisible on IID splits. The
+    authors state that length generalisation was then solved only by hybrid neurosymbolic
+    approaches [corrected by verifier]. Other architectural changes also improved
+    compositional splits. [Marr:A] [Evidence:computational] [@csordas2021devil;
+    @ontanon2022making]
 
 70. Benchmark confounds: some of COGS's apparently impossible generalisation splits were
     traced to incidental details of its logical forms; after semantically equivalent
@@ -1064,6 +1067,70 @@ inductive biases [@lake2019human; @lampinen2024language]. The answer determines 
   coherence? Varying coverage of the state space systematically (as Vafa et al. began)
   would give a learnability curve for structured world models.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R52 and R53 of
+`workflows/residuals_triage_2026-12-07.json`. No new works were added, so no `_p90`
+verification file was created. The checks are recorded in place in the existing records:
+`bibliography/verification/09_reasoning_boundary_ood_p1.json` (Csordás, Irie & Schmidhuber
+2021; fidelity changed from supported to partially for the claim as first stated) and
+`09_reasoning_boundary_ood_p2.json` (Lewis & Mitchell 2024; status changed from verified
+to corrected). Finding 69 and the Sources entry for Lewis and Mitchell (2024) were
+corrected in place.
+
+- **R52 (notes fix): Csordás et al. (2021), finding 69.** Outcome: corrected in place
+  [corrected by verifier]; full text (ACL Anthology) read. The standard SCAN length split
+  trains on outputs of up to 22 tokens. Following Newman et al. (2020), the authors re-split
+  SCAN at several length cutoffs. Configuration changes gave 100% on a re-split SCAN length
+  task whose training outputs run to 26 tokens: the best variant was a Universal
+  Transformer with relative positional embedding, and the standard Transformer with
+  relative positional embedding reached 100% from a 27-token cutoff. At the standard
+  22-token cutoff both relative-embedding variants scored 20% (median of five runs), and
+  models with absolute positional embedding were near zero at every cutoff. The
+  configuration differences were invisible on IID splits. [Marr:A]
+  [Evidence:computational] [@csordas2021devil]
+  On this note's reading, the challenge to the symbolic camp is real but narrow: a
+  Transformer without symbolic components, configured differently, largely mitigates the
+  end-of-sequence decision problem that had blocked length extrapolation. The authors
+  limit their own result. They say it addresses "a subproblem required for length
+  generalization". They say the scores at short cutoffs
+  (22–25 tokens) indicate "that the model finds it hard to zero-shot generalize to unseen
+  compositions of specific rules", and that "models which assume analogies between rules
+  and compositions are necessary" to improve further. They also state that "currently only
+  hybrid task-specific neuro-symbolic approaches" solve length generalisation; the hybrids
+  they cite include a neural program-synthesis model and a neural-symbolic stack machine
+  [@csordas2021devil; @nye2020learning; @chen2020compositional]. Symbolic camp's response:
+  the residual failure falls on unseen compositions, which is the systematicity target, and
+  the structural cases remain hard after engineering (SLOG, ≤40.6% for Transformers)
+  [@li2023slog]. Chapter 09 already carries the corrected wording. The evidence-matrix rows
+  E08.6 (`bibliography/evidence_matrix/E08_reasoning_boundary_ood.md`) and E08-06
+  (`bibliography/evidence_matrix.md`) still read "gave 100% on SCAN length with a length
+  cutoff". They should take the wording of finding 69 at the later matrix stage.
+- **R53 (check): Lewis and Mitchell (2024).** Outcome: a peer-reviewed version exists, and
+  the record is corrected (status corrected, peer_reviewed true, key kept). OpenAlex gives
+  the published location as the Proceedings of the Annual Meeting of the Cognitive Science
+  Society, vol. 46. The eScholarship PDF, read in full, is the CogSci 2024 paper in the
+  Proceedings of the 46th Annual Conference of the Cognitive Science Society, pp.
+  5259–5265. It is marked "Peer reviewed" and has no DOI [@lewis2024using]. The findings
+  that cite it stand as stated. In the paper, 136 human participants and GPT-3, GPT-3.5 and
+  GPT-4 solved letter-string analogies over the standard alphabet, partly permuted
+  alphabets and non-letter symbol alphabets. Human accuracy stayed relatively constant
+  across alphabets. Every GPT model declined on permuted alphabets and dropped sharply again
+  on symbol sequences. Overall accuracy was 0.753 for humans, 0.488 for GPT-3, 0.350 for
+  GPT-3.5 and 0.452 for GPT-4. Error profiles also differed: 38.59% of human errors applied
+  a defensible alternative rule, against 22.00% for GPT-4 and 5.81% for GPT-3. Contra Webb
+  et al., the GPT models also scored below these human participants, on average, on the
+  unpermuted problems. [Marr:A] [Evidence:behavioural; Evidence:computational]
+  [@lewis2024using; @webb2023emergent]
+  Two caveats, stated by the authors, go the other way. Their participants scored higher
+  than Webb et al.'s on the original problems, which they attribute to possible differences
+  in protocol or participant pool. They also cite Webb, Holyoak and Lu's code-executing
+  GPT-4 as improving on some permuted-alphabet problems, particularly those involving
+  counting [@lewis2024using; @webb2025evidence]. The symbolic-camp reading of that reply
+  is in C6. Chapter 09 (the sentence on counterfactual letter-string alphabets) and the
+  evidence-matrix rows E08.25 and E08-25 still flag this work "(preprint)". The flag
+  should be dropped at the later stage.
+
 ## Sources
 
 - [@abbe2023generalization] Abbe, E., Bengio, S., Lotfi, A., & Rizk, K. (2023). Generalization on the unseen, logic reasoning and degree curriculum. Proceedings of the 40th International Conference on Machine Learning (ICML 2023); extended version in JMLR. arXiv:2301.13105. verified
@@ -1114,7 +1181,7 @@ inductive biases [@lake2019human; @lampinen2024language]. The answer determines 
 - [@lampinen2024language] Lampinen, A. K., Dasgupta, I., Chan, S. C. Y., Sheahan, H. R., Creswell, A., Kumaran, D., McClelland, J. L., & Hill, F. (2024). Language models, like humans, show content effects on reasoning tasks. PNAS Nexus, 3(7), pgae233. doi:10.1093/pnasnexus/pgae233. verified
 - [@lawsen2025comment] Lawsen, A. (2025). Comment on The Illusion of Thinking: Understanding the strengths and limitations of reasoning models via the lens of problem complexity. arXiv:2506.09250. preprint, non-peer-reviewed comment (v1 listed an AI system as co-author; removed in later version). verified
 - [@leivada2023dalle] Leivada, E., Murphy, E., & Marcus, G. (2023). DALL·E 2 fails to reliably capture common syntactic processes. Social Sciences & Humanities Open, 8(1), 100648. doi:10.1016/j.ssaho.2023.100648. verified
-- [@lewis2024using] Lewis, M., & Mitchell, M. (2024). Using counterfactual tasks to evaluate the generality of analogical reasoning in large language models. arXiv:2402.08955. preprint. verified
+- [@lewis2024using] Lewis, M., & Mitchell, M. (2024). Using counterfactual tasks to evaluate the generality of analogical reasoning in large language models. In L. K. Samuelson, S. L. Frank, M. Toneva, A. Mackey, & E. Hazeltine (Eds.), Proceedings of the 46th Annual Conference of the Cognitive Science Society (Vol. 46, pp. 5259–5265). https://escholarship.org/uc/item/58d9s666. arXiv:2402.08955. corrected (peer-reviewed CogSci 2024 version of record located in pass p90; previously listed as an arXiv preprint only; key kept)
 - [@lewis2025evaluating] Lewis, M., & Mitchell, M. (2025). Evaluating the robustness of analogical reasoning in large language models. Transactions on Machine Learning Research (accepted, per OpenReview). arXiv:2411.14215. verified (TMLR 2025, OpenReview id t5cy5v9wph)
 - [@li2023emergent] Li, K., Hopkins, A. K., Bau, D., Viégas, F., Pfister, H., & Wattenberg, M. (2023). Emergent world representations: Exploring a sequence model trained on a synthetic task. International Conference on Learning Representations (ICLR 2023). arXiv:2210.13382. verified (OpenReview: ICLR 2023 oral)
 - [@li2023slog] Li, B., Donatelli, L., Koller, A., Linzen, T., Yao, Y., & Kim, N. (2023). SLOG: A structural generalization benchmark for semantic parsing. Proceedings of EMNLP 2023, 3213–3232. doi:10.18653/v1/2023.emnlp-main.194. verified

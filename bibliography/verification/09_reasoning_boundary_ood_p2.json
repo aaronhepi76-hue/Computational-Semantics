@@ -551,25 +551,25 @@
  },
  {
   "key": "lewis2024using",
-  "entry_type": "misc",
+  "entry_type": "inproceedings",
   "authors": [
    "Lewis, Martha",
    "Mitchell, Melanie"
   ],
   "year": 2024,
   "title": "Using Counterfactual Tasks to Evaluate the Generality of Analogical Reasoning in Large Language Models",
-  "venue": "arXiv preprint arXiv:2402.08955",
-  "volume": "",
+  "venue": "Proceedings of the 46th Annual Conference of the Cognitive Science Society",
+  "volume": "46",
   "issue": "",
-  "pages": "",
-  "publisher": "arXiv",
-  "doi": "10.48550/arXiv.2402.08955",
-  "url": "https://arxiv.org/abs/2402.08955",
-  "peer_reviewed": false,
-  "status": "verified",
+  "pages": "5259-5265",
+  "publisher": "Cognitive Science Society",
+  "doi": "",
+  "url": "https://escholarship.org/uc/item/58d9s666",
+  "peer_reviewed": true,
+  "status": "corrected",
   "claim_fidelity": "supported",
-  "evidence_url": "https://arxiv.org/abs/2402.08955",
-  "note": "arXiv record matches. Abstract: human performance stays high on all problems while GPT models' performance declines sharply on counterfactual variants; the paper uses permuted and non-letter symbol alphabets and tests GPT-3, GPT-3.5 and GPT-4."
+  "evidence_url": "https://api.openalex.org/works/W7062717217",
+  "note": "arXiv record matches. Abstract: human performance stays high on all problems while GPT models' performance declines sharply on counterfactual variants; the paper uses permuted and non-letter symbol alphabets and tests GPT-3, GPT-3.5 and GPT-4. Pass p90 (2026-12-07), residual R53: a peer-reviewed version of record exists; record changed from an arXiv preprint (entry_type misc, venue 'arXiv preprint arXiv:2402.08955', doi 10.48550/arXiv.2402.08955, peer_reviewed false) to the CogSci 2024 proceedings paper (inproceedings, vol. 46, pp. 5259-5265, Cognitive Science Society, eScholarship ark:/13030/qt58d9s666, no DOI); status verified -> corrected; key kept. OpenAlex W7062717217 (DOI 10.48550/arxiv.2402.08955) gives the primary, published location as 'Proceedings of the Annual Meeting of the Cognitive Science Society', volume 46, https://escholarship.org/uc/item/58d9s666; no Crossref record for the proceedings paper. eScholarship PDF read in full: cover page 'Proceedings of the Annual Meeting of the Cognitive Science Society, 46(0)', authors Lewis, Martha and Mitchell, Melanie, publication date 2024, CC BY 4.0, 'Peer reviewed'; first-page footer 'In L. K. Samuelson, S. L. Frank, M. Toneva, A. Mackey, & E. Hazeltine (Eds.), Proceedings of the 46th Annual Conference of the Cognitive Science Society'; pages 5259-5265. Abstract unchanged in substance: 'while the performance of humans remains high for all the problems, the GPT models' performance declines sharply on the counterfactual set'. Text: 136 Prolific participants; GPT-3 (text-davinci-003), GPT-3.5 (gpt-3.5-turbo-0613), GPT-4; permuted alphabets (2, 5, 10, 20 letters) and symbol alphabets; Table 2 overall accuracy humans 0.753, GPT-3 0.488, GPT-3.5 0.350, GPT-4 0.452; GPT models' accuracy drops from the standard to permuted alphabets and drops sharply again for symbol sequences, while human accuracy 'stays relatively constant'; error types differ (humans 38.59% alternative-rule errors vs GPT-4 22.00%, GPT-3 5.81%). Caveats stated by the authors: their participants scored higher than Webb et al.'s on the original problems ('may be due to differences in experimental protocols or in the participant pools'); they cite Webb, Holyoak and Lu's code-executing GPT-4 reply as showing improved performance on some permuted-alphabet problems and leave its robustness to future research. Claims in note 09 (findings 36, 62, 65; C6; C11; landmark table) remain supported."
  },
  {
   "key": "lewis2025evaluating",

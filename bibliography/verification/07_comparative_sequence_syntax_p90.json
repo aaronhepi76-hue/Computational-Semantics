@@ -1,0 +1,23 @@
+[
+ {
+  "key": "becker2026arcuate",
+  "entry_type": "article",
+  "authors": [
+   "Becker, Yannick"
+  ],
+  "year": 2026,
+  "title": "The arcuate fascicle middle temporal gyrus connection in chimpanzees: A missing link in language evolution?",
+  "venue": "Biolinguistics",
+  "volume": "20",
+  "issue": "",
+  "pages": "e22479",
+  "publisher": "Leibniz Institute for Psychology (ZPID)",
+  "doi": "10.5964/bioling.22479",
+  "url": "https://doi.org/10.5964/bioling.22479",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://bioling.psychopen.eu/index.php/bioling/article/download/22479/22479.pdf/",
+  "note": "Pass p90 (2026-12-07), residual R49. Crossref (journal-article, Biolinguistics vol. 20, article number e22479, published 2026-08-05, publisher Leibniz Institute for Psychology (ZPID), single author Becker, Yannick) and OpenAlex match. Open-access full text (CC BY 4.0) read. Article type 'Forum' (received 2026-02-25, accepted 2026-06-30, handling editor named); the journal's article-types page describes Forum pieces as 'Opinion pieces of varying length' and says submissions 'are reviewed by the Editorial Team' and 'may be sent for external review at the discretion of the Editor-in-Chief', so peer_reviewed is set true with that caveat. No new data: it summarises Becker et al. 2025 (becker2025long), whose first author it is. Abstract: a 'weak, left-lateralised connection between the inferior frontal gyrus and the middle temporal gyrus (MTG)' in wild and captive chimpanzees; this 'proposed white matter substrate for the Faculty of Language in the Narrow sense (FLN) was previously thought to be unique to humans'; the finding suggests the last common ancestor 'already possessed this neural architecture, casting into doubt the idea of a saltatory, human-specific emergence'. Text, p. 6: 'Numerous authors have cited the lack of AF-MTG connectivity in nonhuman primates as evidence that such a connection is linked to the human-specific FLN/core language faculty (Becker, 2025; Berwick & Chomsky, 2016; Dehaene, 2026; Fitch, 2018; Friederici 2017; Pulvermüller 2018)'; 'This neurophysiology is seen as a confirming basis for the conceptual view of a discontinuous and sudden human-unique FLN evolution in the last 100 000 years (e.g., Berwick & Chomsky, 2016; Friederici, 2017)'. Pp. 8-9: AF-STG connection 14.3 (left) and 45.3 (right) times stronger than AF-MTG in chimpanzees, whereas in humans MTG connectivity is 6.32 and 2.5 times stronger than STG; weak support for left lateralisation of AF-MTG, carried mostly by zoo-housed individuals (8 of 9 left-lateralised vs 2 of 6 wild). Pp. 11-12: human AF morphology 'likely evolved by strengthening an existing brain connection, rather than appearing de novo'; 'the findings may also suggest a more continuous evolution of MERGE (Martins & Boeckx, 2019; but see Berwick & Chomsky, 2019)'. Verifier's caveat: the article attributes to Berwick and Chomsky (2016) reliance on absent AF-MTG connectivity; the book's own comparative figure (Why Only Us, p. 163, figure 4.6) shows a macaque gap between the AF and an STS fibre and adds that 'The same holds for chimpanzees'. Used in note 07 addendum R49 as the explicit statement linking the chimpanzee tract finding to Berwick and Chomsky's rewiring proposal."
+ }
+]

@@ -37,6 +37,10 @@ queries:
   - "disjunctive syllogism infants toddlers modal concepts"
   - "Hauser possibility of impossible cultures humaniqueness"
   - "Penn Holyoak Povinelli Darwin's mistake"
+  - "p90 (2026-12-07): Crossref and OpenAlex (including the OpenAlex TLS source) for Fodor 'Woof, woof' Times Literary Supplement 2010"
+  - "p90: web searches for the TLS 8 October 2010 issue, the TLS site, Exact Editions, PhilPapers and archive.org"
+  - "p90: Crossref-deposited reference lists of Carey 2015, Rips et al. 2013, Beck 2017 and De Benedetto and Poth 2024"
+  - "p90: Carey 2015 Disputatio full text; SEP 'Language of Thought Hypothesis' and 'Concepts' entries"
 related_topics: ["01", "02", "04", "05", "07", "08", "10", "13"]
 ---
 
@@ -955,6 +959,96 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
   (for example centre-embedded spatial sequences) within individuals, as a shared
   bottleneck predicts?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Item R08 of `workflows/residuals_triage_2026-12-07.json`. Records are in
+`bibliography/verification/06_human_uniqueness_bootstrapping_p90.json`: fodor2010woof
+(still unverifiable) and six works this note now cites (carey2015theories,
+carey2014learning, beck2017bootstrapping, fodor1981present, fodor2008lot,
+rescorla2019language), all already verified for other notes and re-checked here. No
+existing record, finding or challenge was changed; Challenge 1 above stands, and this
+entry adds Fodor's later statements of the objection and Carey's reply.
+
+- **R08 (source): Fodor's review of *The Origin of Concepts* and the circularity
+  objection to Quinian bootstrapping.** Outcome: the review still cannot be verified, so
+  the objection rests on Fodor's verified works and on Rey, and Carey's published reply
+  is added.
+  - *Verification.* Fodor, J. A. (2010). Woof, woof [Review of *The Origin of Concepts*,
+    by S. Carey]. *Times Literary Supplement*, 8 October 2010, pp. 7–8
+    [@fodor2010woof] [UNVERIFIED]. No authoritative record could be reached on
+    7 December 2026. Crossref and OpenAlex have no record of it; OpenAlex's
+    small TLS collection has no Fodor item for October 2010. The TLS website returned a
+    device-verification page. The Exact Editions digital TLS archive lists an issue
+    dated 8 October 2010 but refused access to its pages. PhilPapers needs an API key,
+    the Wayback Machine was unreachable, archive.org has no copy, and no reprint was
+    found. Every secondary record consulted agrees on author, title, year and pages, and
+    all but one give the date: the reference lists that four peer-reviewed papers
+    deposit in Crossref, among them those of Carey herself [@carey2015theories] and Beck
+    [@beck2017bootstrapping], and the SEP bibliography [@rescorla2019language]. The review is plausibly real but unread, so
+    what it says is known only from others' summaries, and it stays out of synthesis.
+  - *The objection, stated on verified sources.* Fodor's general argument is that
+    concept learning is hypothesis testing and that the correct hypothesis must already
+    employ the concept to be learned [@fodor1975language]. Lexical concepts lack
+    semantic structure, so virtually all of them must be innate [@fodor1981present]. In
+    *LOT 2* no concepts, not even complex ones, can be learned; they are acquired by
+    "merely biological" processes [@fodor2008lot]. Applied to Carey's proposal, analogy
+    and bootstrapping presuppose the expressive powers they are meant to explain. An
+    analogy must be understood, and bootstrapping confirms hypotheses that are already
+    expressible; otherwise neither could select among the infinitely many hypotheses
+    that fit the child's finite data (Goodman's "grue", poverty of the stimulus). Rey
+    grants that learning can raise the child's "functioning psychological expressive
+    power", but not its semantic expressive power [@rey2014innate]. [Marr:C]
+    [Evidence:theoretical]
+  - *What the review is reported to say.* The SEP entry reports that Fodor's review
+    and Rey object that bootstrapping "surreptitiously presupposes that children already
+    possess the very concepts whose acquisition it purports to explain"
+    [@rescorla2019language]. Carey lists the review, with Rey (2014) and Rips et al.
+    (2013), among critics who deny that bootstrapping can raise expressive power by
+    creating new primitives: "It may create new concepts, but they are not primitives;
+    they must be constructible by logical combination from others". She gives three
+    "specific versions" of their challenge. (1) Analogy cannot create new
+    representational resources, because the structures to be aligned must already
+    exist. (2) The child's induction requires prior grasp of the successor function.
+    (3) The proposal does not face Goodman's grue problem [@carey2015theories, p. 154].
+    She does not say which critic raised which version. Attributing the analogy and
+    placeholder form of the objection to Fodor's review therefore rests on these
+    summaries, not on its text. [Marr:C] [Evidence:theoretical]
+  - *Carey's response.* On (1), Carey agrees that analogy needs structures that
+    already exist, but holds that bootstrapping is extended in time. By the time of the
+    induction the child has built both structures: the memorised count list, at first a
+    "meaningless placeholder structure", and enriched parallel-individuation
+    representations of "one" to "four". What is new arises from aligning them. On (2),
+    the induction needs only the ability to subtract one or two individuals from small
+    sets, which parallel individuation and analog magnitudes support. The induction
+    itself "is not yet the successor function, and certainly doesn't presuppose" it. On
+    (3), constraints on induction are "everybody's problem", and here they come from
+    the structures being aligned [@carey2015theories, pp. 155–157]. In her direct reply
+    to Rey she argues that new primitives in a language of thought can be learned, by
+    easy and by hard routes [@carey2014learning]. Beck reconstructs bootstrapping so
+    that computational constraints inside and outside the mind give empty symbols new
+    conceptual roles, and so new contents, which he argues answers the circularity
+    challenge [@beck2017bootstrapping]. [Marr:A] [Evidence:theoretical]. Linking
+    inference: the replies move the dispute from the computational-level question of
+    which contents the system can express to the algorithmic question of which
+    representations and processes exist at each step of learning.
+  - *Honesty note (concession).* Carey concedes that Fodor (2010), Rey and others
+    "could turn out to be right (not that they provide a shred of evidence) that a full
+    characterization of the manifest initial state will reveal expressive power
+    sufficient to express arithmetic". If so, she "would certainly back away" from the
+    claim that this bootstrapping episode increases expressive power, and would say
+    only that her studies concern how arithmetic capacities "actually become manifest
+    in ontogenesis". She also states: "We do not yet have answers concerning the form
+    innate support for logic takes" [@carey2015theories, p. 134]. On number, then, the circularity
+    dispute partly depends on an open empirical question: which logical and numerical
+    resources are present before the count list is learned. [Marr:C/A]
+    [Evidence:theoretical]
+  - *For Chapters 01, 07 and 13.* Keep citing the objection to fodor1975language,
+    fodor1981present, fodor2008lot and rey2014innate. The chapters may say in prose
+    that Fodor also reviewed *The Origin of Concepts* in the TLS in 2010 and that the
+    review could not be verified, but they must not cite fodor2010woof. Give Carey's
+    reply from carey2015theories and carey2014learning, with beck2017bootstrapping as
+    a further defence, and report Carey's conditional concession.
+
 ## Sources
 
 - [@almoammer2013grammatical] Almoammer, A., Sullivan, J., Donlan, C., Marušič, F., Žaucer, R., O'Donnell, T., & Barner, D. (2013). Grammatical morphology as a source of early number word meanings. *PNAS*, 110(46), 18448–18453. https://doi.org/10.1073/pnas.1313652110 — verified
@@ -968,6 +1062,7 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
 - [@baldo2005problem] Baldo, J. V., Dronkers, N. F., Wilkins, D., Ludy, C., Raskin, P., & Kim, J. (2005). Is problem solving dependent on language? *Brain and Language*, 92(3), 240–250. https://doi.org/10.1016/j.bandl.2004.06.103 — verified
 - [@baldo2010relational] Baldo, J. V., Bunge, S. A., Wilson, S. M., & Dronkers, N. F. (2010). Is relational reasoning dependent on language? A voxel-based lesion symptom mapping study. *Brain and Language*, 113(2), 59–64. https://doi.org/10.1016/j.bandl.2010.01.004 — verified
 - [@beck2006children] Beck, S. R., Robinson, E. J., Carroll, D. J., & Apperly, I. A. (2006). Children's thinking about counterfactuals and future hypotheticals as possibilities. *Child Development*, 77(2), 413–426. https://doi.org/10.1111/j.1467-8624.2006.00879.x — verified
+- [@beck2017bootstrapping] Beck, J. (2017). Can bootstrapping explain concept learning? *Cognition*, 158, 110–121. https://doi.org/10.1016/j.cognition.2016.10.017 — verified (Crossref, PubMed PMID 27816843; online 2016; abstract checked; added in pass p90)
 - [@benn2023language] Benn, Y., Ivanova, A. A., Clark, O., Mineroff, Z., Seikus, C., Silva, J. S., Varley, R., & Fedorenko, E. (2023). The language network is not engaged in object categorization. *Cerebral Cortex*, 33(19), 10380–10400. https://doi.org/10.1093/cercor/bhad289 — verified
 - [@berwick2016why] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. MIT Press. https://doi.org/10.7551/mitpress/9780262034241.001.0001 — verified
 - [@braine1998mental] Braine, M. D. S., & O'Brien, D. P. (Eds.). (1998). *Mental Logic*. Lawrence Erlbaum. https://doi.org/10.4324/9781410603005 — verified (edited volume; the DOI resolves to the Psychology Press digital edition of the 1998 Erlbaum book)
@@ -977,6 +1072,8 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
 - [@carey2004bootstrapping] Carey, S. (2004). Bootstrapping & the origin of concepts. *Daedalus*, 133(1), 59–68. https://doi.org/10.1162/001152604772746701 — verified
 - [@carey2009origin] Carey, S. (2009). *The Origin of Concepts*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780195367638.001.0001 — verified
 - [@carey2011precis] Carey, S. (2011). Précis of *The Origin of Concepts*. *Behavioral and Brain Sciences*, 34(3), 113–124. https://doi.org/10.1017/S0140525X10000919 — verified
+- [@carey2014learning] Carey, S. (2014). On learning new primitives in the language of thought: Reply to Rey. *Mind & Language*, 29(2), 133–166. https://doi.org/10.1111/mila.12045 — verified (Crossref, OpenAlex; abstract checked; added in pass p90)
+- [@carey2015theories] Carey, S. (2015). Why theories of concepts should not ignore the problem of acquisition. *Disputatio*, 7(41), 113–163. https://doi.org/10.2478/disp-2015-0008 — verified (Crossref; open-access full text read, pp. 134 and 154–157; added in pass p90)
 - [@carey2019ontogenetic] Carey, S., & Barner, D. (2019). Ontogenetic origins of human integer representations. *Trends in Cognitive Sciences*, 23(10), 823–835. https://doi.org/10.1016/j.tics.2019.07.004 — verified
 - [@carruthers2002cognitive] Carruthers, P. (2002). The cognitive functions of language. *Behavioral and Brain Sciences*, 25(6), 657–674. https://doi.org/10.1017/S0140525X02000122 — verified
 - [@cesanaarlotti2018precursors] Cesana-Arlotti, N., Martín, A., Téglás, E., Vorobyova, L., Cetnarski, R., & Bonatti, L. L. (2018). Precursors of logical reasoning in preverbal human infants. *Science*, 359(6381), 1263–1266. https://doi.org/10.1126/science.aao3539 — verified (erratum: *Science*, 361(6408), 2018, https://doi.org/10.1126/science.aav4136)
@@ -1003,6 +1100,9 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
 - [@feiman2022development] Feiman, R., Mody, S., & Carey, S. (2022). The development of reasoning by exclusion in infancy. *Cognitive Psychology*, 135, 101473. https://doi.org/10.1016/j.cogpsych.2022.101473 — verified
 - [@ferrigno2020recursive] Ferrigno, S., Cheyette, S. J., Piantadosi, S. T., & Cantlon, J. F. (2020). Recursive sequence generation in monkeys, children, U.S. adults, and native Amazonians. *Science Advances*, 6(26), eaaz1002. https://doi.org/10.1126/sciadv.aaz1002 — verified
 - [@fodor1975language] Fodor, J. A. (1975). *The Language of Thought*. Thomas Y. Crowell (Harvard University Press edition 1979). — verified (Open Library: New York, Crowell, 1975, ISBN 0690008023)
+- [@fodor1981present] Fodor, J. A. (1981). The present status of the innateness controversy. In *RePresentations: Philosophical Essays on the Foundations of Cognitive Science* (pp. 257–316). MIT Press / Harvester Press. — verified (Library of Congress LCCN 81081008; chapter pages from a Crossref-deposited reference list; content checked against the SEP 'Concepts' entry; added in pass p90)
+- [@fodor2008lot] Fodor, J. A. (2008). *LOT 2: The Language of Thought Revisited*. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199548774.001.0001 — verified (Crossref; content checked against the SEP 'Concepts' entry; added in pass p90)
+- [@fodor2010woof] Fodor, J. A. (2010). Woof, woof [Review of *The Origin of Concepts*, by S. Carey]. *Times Literary Supplement*, 8 October 2010, pp. 7–8. — unverifiable (no TLS, catalogue or index record reachable; details agree across four Crossref-deposited reference lists and the SEP bibliography; text not read; added in pass p90) [UNVERIFIED]
 - [@frank2008number] Frank, M. C., Everett, D. L., Fedorenko, E., & Gibson, E. (2008). Number as a cognitive technology: Evidence from Pirahã language and cognition. *Cognition*, 108(3), 819–824. https://doi.org/10.1016/j.cognition.2008.04.007 — verified
 - [@frank2012verbal] Frank, M. C., Fedorenko, E., Lai, P., Saxe, R., & Gibson, E. (2012). Verbal interference suppresses exact numerical representation. *Cognitive Psychology*, 64(1–2), 74–92. https://doi.org/10.1016/j.cogpsych.2011.10.004 — verified
 - [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — verified
@@ -1068,6 +1168,7 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
 - [@rafetseder2013counterfactual] Rafetseder, E., Schwitalla, M., & Perner, J. (2013). Counterfactual reasoning: From childhood to adulthood. *Journal of Experimental Child Psychology*, 114(3), 389–404. https://doi.org/10.1016/j.jecp.2012.10.010 — verified (Crossref, OpenAlex; abstract checked)
 - [@ratliff2008language] Ratliff, K. R., & Newcombe, N. S. (2008). Is language necessary for human spatial reorientation? Reconsidering evidence from dual task paradigms. *Cognitive Psychology*, 56(2), 142–163. https://doi.org/10.1016/j.cogpsych.2007.06.002 — verified (Crossref, PubMed; online July 2007; abstract checked; claim corrected)
 - [@redshaw2016children] Redshaw, J., & Suddendorf, T. (2016). Children's and apes' preparatory responses to two mutually exclusive possibilities. *Current Biology*, 26(13), 1758–1762. https://doi.org/10.1016/j.cub.2016.04.062 — verified (Crossref, PubMed; abstract checked)
+- [@rescorla2019language] Rescorla, M. (2019). The language of thought hypothesis. *Stanford Encyclopedia of Philosophy*. Metaphysics Research Lab, Stanford University (first published 28 May 2019; substantive revision 16 October 2023). https://plato.stanford.edu/entries/language-thought/ — verified (SEP page; section 6.1 and bibliography read; added in pass p90)
 - [@rey2014innate] Rey, G. (2014). Innate and learned: Carey, mad dog nativism, and the poverty of stimuli and analogies (yet again). *Mind & Language*, 29(2), 109–132. https://doi.org/10.1111/mila.12044 — verified (Crossref, OpenAlex; abstract checked; claim corrected)
 - [@riggs1998errors] Riggs, K. J., Peterson, D. M., Robinson, E. J., & Mitchell, P. (1998). Are errors in false belief tasks symptomatic of a broader difficulty with counterfactuality? *Cognitive Development*, 13(1), 73–90. https://doi.org/10.1016/S0885-2014(98)90021-1 — verified (Crossref, Semantic Scholar; abstract not available; hedged claim matches title)
 - [@rips1994psychology] Rips, L. J. (1994). *The Psychology of Proof: Deductive Reasoning in Human Thinking*. MIT Press. https://doi.org/10.7551/mitpress/5680.001.0001 — verified (Crossref monograph record and chapter list; Open Library)

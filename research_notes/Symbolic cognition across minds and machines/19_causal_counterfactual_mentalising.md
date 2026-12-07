@@ -37,6 +37,8 @@ queries:
   - "counterfactual sentences N400 truth value; inferior frontal"
   - "counterfactual hypothetical conditionals fMRI"
   - "chimpanzees prepare for alternative possible outcomes"
+  - "backtracking counterfactual reasoning; Rips two causal theories of counterfactual conditionals (pass p90)"
+  - "counterfactual and semifactual conditionals prime alternative possibilities (pass p90)"
 related_topics: ["04", "06", "09", "10", "12", "17", "18", "20", "21"]
 ---
 
@@ -996,6 +998,105 @@ format from depth in any system.
   the response modality changes, in a within-subject design that also includes a
   social version of the same structure?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Item R66 of `workflows/residuals_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/19_causal_counterfactual_mentalising_p90.json`; no existing
+record changed fidelity. The body of the note was not edited.
+
+- **R66 (check): do human adults meet all five diagnostics of structured counterfactual
+  inference?** The claim checked is that human adults meet diagnostics (i)-(v) of KQ5
+  (Chapter 07, section 8.1; in this note the KQ5 table row "(i)-(v) in humans" and
+  finding 56). Outcome: confirmed only as a synthesis across separate studies, with two
+  qualifications, on (iii) and on (iv). No single study located tests all five
+  diagnostics, and none was designed against them. Primary sources re-read for this
+  check: Rafetseder et al. (2013; full text, PubMed Central), Gerstenberg et al. (2017;
+  full text), Nyhout and Ganea (2019; accepted manuscript), and Gerstenberg,
+  Bechlivanidis and Lagnado (2013; full text); the other works were checked against
+  their abstracts. The adult evidence,
+  diagnostic by diagnostic:
+  - (i) *Computed, not displayed.* All adults, against 24 % of 6-year-olds, answered
+    that the candy would have stayed on the top shelf had the girl come instead of the
+    boy (reported from the 2010 study). In Study 2 of the 2013 paper (a task after Harris
+    and colleagues), 21 adults answered every subjunctive question correctly when
+    ordinary conditional reasoning gave the same answer, and 95 % when only
+    counterfactual reasoning gave the right one [@rafetseder2013counterfactual].
+    People judging billiard-ball causation looked to where the ball would have gone, a
+    path never shown (n = 10 per condition) [@gerstenberg2017eyetracking]. [Marr:A]
+    [Evidence:behavioural]
+  - (ii) *Novel antecedents.* Abstract variables [@sloman2005do], new video clips
+    [@gerstenberg2017eyetracking] and new acted-out stories
+    [@rafetseder2013counterfactual]. The novel-causal-structure result
+    [@nyhout2019mature] tested only children aged 3 to 5; it has no adult group, and its
+    "adult-like" means the pattern of answers. Nieuwland and Martin's counterfactuals
+    rely on world knowledge, so they do not test (ii) [@nieuwland2012if]. [Marr:A]
+    [Evidence:behavioural] [Evidence:developmental]
+  - (iii) *Multi-step propagation.* This is the weakest. No adult study located varies
+    the number of steps between antecedent and consequence (see the open question on
+    right inferior frontal and caudate activity). The nearest evidence is diamond
+    structures, in which A causes B and C and both cause D. In Sloman and Lagnado's
+    abstract version, as Gerstenberg et al. summarise it, 80 % answered that D would
+    still have occurred had B not occurred, which is consistent with propagation through
+    the untouched path from A through C [@gerstenberg2013back; @sloman2005do]. On the
+    same structure, answers about the upstream component were less certain than answers
+    about downstream ones. The authors read this as "local" processing "rather than
+    simultaneously considering the states of all variables in the system"
+    [@gerstenberg2013back]. [Marr:A] [Evidence:behavioural]
+  - (iv) *Dependence on causal structure.* Adults are sensitive to structure: they
+    "undo" the link from an intervened-on effect to its cause [@sloman2005do], predict
+    differently for observed and manipulated variables [@waldmann2005seeing], carry over
+    facts that do not depend causally on the antecedent
+    [@rafetseder2013counterfactual], and answer differently for disjunctive and
+    conjunctive devices [@gerstenberg2013back]. The clause "a change to an effect does
+    not propagate to its cause" does not hold consistently (challenge below). [Marr:A]
+    [Evidence:behavioural]
+  - (v) *Factual and supposed worlds held together.* After a counterfactual, people
+    read "not p and not q" (the facts) faster than after an indicative conditional, and
+    read "p and q" (the supposition) equally fast after either. The authors take this
+    to mean that the counterfactual brings both possibilities to mind
+    [@santamaria2005counterfactual]. Truth-value N400 effects for counterfactual
+    sentences, shown only in constraining contexts [@nieuwland2012if], and right cuneus
+    (with right caudate only marginal) activity in fMRI [@kulakova2013processing] are
+    consistent with (v) only on the authors' interpretations. [Marr:A/I]
+    [Evidence:behavioural] [Evidence:neurophysiological] [Evidence:neuroimaging]
+
+  By this pass's reading, no study covers all five and none tests (iii) directly.
+  Rafetseder et al. bear on (i), (ii) and (iv) (carrying unaffected facts over), and on
+  (v) only indirectly; Gerstenberg et al. (2017) on (i) and (ii); Sloman and Lagnado on
+  (ii) and (iv); Gerstenberg, Bechlivanidis and Lagnado on (ii), (iv) and, partly,
+  (iii); Santamaría et al. on (v). [Marr:C/A] [Evidence:theoretical]
+
+  *Challenge (honesty clause): adults sometimes backtrack.* Two causal-network theories
+  of counterfactuals, one of which rules out backtracking, failed to predict people's
+  judgments of backtracking counterfactuals (Experiments 1-3) and of forward
+  counterfactuals (Experiment 4) [@rips2010two]. Answers about simple machines depended
+  on whether the antecedent component "had not operated" or "had failed", and on whether
+  the device was deterministic or probabilistic. Participants' explanations "often
+  invoked non-operation of causally prior components" [@rips2013inference]. In a
+  replication (N = 40), for "if B had not operated" on a conjunctive device, 24
+  participants backtracked and 8 answered as non-backtracking theory predicts. When
+  question order was manipulated (N = 320), 36 of the 160 participants asked about the
+  upstream component first answered as the backtracking theory predicts and 42 as the
+  non-backtracking theory predicts (the rest fitted neither), against 15 and 68 of the
+  160 asked about the downstream effect first [@gerstenberg2013back]. [Marr:A]
+  [Evidence:behavioural] Response: no reply from the symbolic camp addressed to these
+  results was located. The sources themselves show that backtracking does not ignore
+  causal structure: answers still differed between disjunctive and conjunctive devices
+  (F(1, 156) = 44.13), explanations cite causally prior components, and backtracking is
+  what a theory that keeps every causal law intact predicts for deterministic devices
+  [@gerstenberg2013back; @rips2013inference]. The results therefore count against the
+  non-backtracking clause of (iv) and against whole-model propagation (iii), not against
+  structure sensitivity as such. Linking inference: order effects on which variables
+  change (A-level behaviour) bear on how much of a structured model is updated per query.
+  They do not decide whether the model is structured. [Marr:A]
+
+  Suggested wording for Chapter 07, section 8.1 (for the later stage): "On the evidence
+  assembled in note 19 across separate studies (no single study tests all five), human
+  adults meet the five diagnostics; multi-step propagation is the least directly tested,
+  and adults' answers, though structure-sensitive, sometimes propagate a change back to
+  its causes, depending on question order and framing." The KQ5 table row "(i)-(v) in
+  humans" and finding 56 should carry the same qualification.
+
 ## Sources
 
 - [@abe2011distributed] Abe, H., & Lee, D. (2011). Distributed coding of actual and hypothetical outcomes in the orbital and dorsolateral prefrontal cortex. *Neuron*, 70(4), 731–741. https://doi.org/10.1016/j.neuron.2011.03.026 — verified
@@ -1021,6 +1122,7 @@ format from depth in any system.
 - [@frohberg2022crass] Frohberg, J., & Binder, F. (2022). CRASS: A novel data set and benchmark to test counterfactual reasoning of large language models. *Proceedings of LREC 2022*, 2126–2140. https://aclanthology.org/2022.lrec-1.229 — verified
 - [@gandhi2023understanding] Gandhi, K., Fränken, J.-P., Gerstenberg, T., & Goodman, N. D. (2023). Understanding social reasoning in language models with language models. *Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks)*, 13518–13529. https://doi.org/10.52202/075280-0595 — verified
 - [@gao2023chatgpt] Gao, J., Ding, X., Qin, B., & Liu, T. (2023). Is ChatGPT a good causal reasoner? A comprehensive evaluation. *Findings of EMNLP 2023*, 11111–11126. https://doi.org/10.18653/v1/2023.findings-emnlp.743 — verified
+- [@gerstenberg2013back] Gerstenberg, T., Bechlivanidis, C., & Lagnado, D. A. (2013). Back on track: Backtracking in counterfactual reasoning. In *Proceedings of the 35th Annual Conference of the Cognitive Science Society* (pp. 2386–2391). Cognitive Science Society. https://escholarship.org/uc/item/95w6b2bn — verified (pass p90)
 - [@gerstenberg2017eyetracking] Gerstenberg, T., Peterson, M. F., Goodman, N. D., Lagnado, D. A., & Tenenbaum, J. B. (2017). Eye-tracking causality. *Psychological Science*, 28(12), 1731–1744. https://doi.org/10.1177/0956797617713053 — verified
 - [@ghirlanda2017aesops] Ghirlanda, S., & Lind, J. (2017). 'Aesop's fable' experiments demonstrate trial-and-error learning in birds, but no causal understanding. *Animal Behaviour*, 123, 239–247. https://doi.org/10.1016/j.anbehav.2016.10.029 — verified
 - [@gomezbeldarrain2005only] Gomez Beldarrain, M., Garcia-Monco, J. C., Astigarraga, E., Gonzalez, A., & Grafman, J. (2005). Only spontaneous counterfactual thinking is impaired in patients with prefrontal cortex lesions. *Cognitive Brain Research*, 24(3), 723–726. https://doi.org/10.1016/j.cogbrainres.2005.03.013 — verified
@@ -1076,8 +1178,11 @@ format from depth in any system.
 - [@redshaw2024can] Redshaw, J., & Suddendorf, T. (2024). Can chimpanzees conceive of mutually exclusive future possibilities? A comment on: 'Chimpanzees prepare for alternative possible outcomes' (2023), by Engelmann et al. *Biology Letters*, 20(6), 20230409. https://doi.org/10.1098/rsbl.2023.0409 — corrected (title completed: the published title ends "(2023), by Engelmann et al.")
 - [@riemer2025position] Riemer, M., Ashktorab, Z., Bouneffouf, D., Das, P., Liu, M., Weisz, J. D., & Campbell, M. (2025). Position: Theory of mind benchmarks are broken for large language models. *ICML 2025* (position track). arXiv:2412.19726. https://arxiv.org/abs/2412.19726 — verified
 - [@riggs1998errors] Riggs, K. J., Peterson, D. M., Robinson, E. J., & Mitchell, P. (1998). Are errors in false belief tasks symptomatic of a broader difficulty with counterfactuality? *Cognitive Development*, 13(1), 73–90. https://doi.org/10.1016/S0885-2014(98)90021-1 — verified
+- [@rips2010two] Rips, L. J. (2010). Two causal theories of counterfactual conditionals. *Cognitive Science*, 34(2), 175–221. https://doi.org/10.1111/j.1551-6709.2009.01080.x — verified (pass p90)
+- [@rips2013inference] Rips, L. J., & Edwards, B. J. (2013). Inference and explanation in counterfactual reasoning. *Cognitive Science*, 37(6), 1107–1135. https://doi.org/10.1111/cogs.12024 — verified (pass p90)
 - [@rutz2016tool] Rutz, C., Sugasawa, S., van der Wal, J. E. M., Klump, B. C., & St Clair, J. J. H. (2016). Tool bending in New Caledonian crows. *Royal Society Open Science*, 3(8), 160439. https://doi.org/10.1098/rsos.160439 — verified
 - [@samson2004left] Samson, D., Apperly, I. A., Chiavarino, C., & Humphreys, G. W. (2004). Left temporoparietal junction is necessary for representing someone else's belief. *Nature Neuroscience*, 7(5), 499–500. https://doi.org/10.1038/nn1223 — verified
+- [@santamaria2005counterfactual] Santamaría, C., Espino, O., & Byrne, R. M. J. (2005). Counterfactual and semifactual conditionals prime alternative possibilities. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 31(5), 1149–1154. https://doi.org/10.1037/0278-7393.31.5.1149 — verified (pass p90)
 - [@sap2022neural] Sap, M., Le Bras, R., Fried, D., & Choi, Y. (2022). Neural theory-of-mind? On the limits of social intelligence in large LMs. *Proceedings of EMNLP 2022*, 3762–3780. https://doi.org/10.18653/v1/2022.emnlp-main.248 — verified
 - [@sclar2023minding] Sclar, M., Kumar, S., West, P., Suhr, A., Choi, Y., & Tsvetkov, Y. (2023). Minding language models' (lack of) theory of mind: A plug-and-play multi-character belief tracker. *Proceedings of ACL 2023 (Vol. 1: Long Papers)*, 13960–13980. https://doi.org/10.18653/v1/2023.acl-long.780 — verified
 - [@seed2006investigating] Seed, A. M., Tebbich, S., Emery, N. J., & Clayton, N. S. (2006). Investigating physical cognition in rooks, *Corvus frugilegus*. *Current Biology*, 16(7), 697–701. https://doi.org/10.1016/j.cub.2006.02.066 — verified

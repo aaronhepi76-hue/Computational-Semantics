@@ -1,0 +1,1387 @@
+{
+ "items": [
+  {
+   "id": "R01",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "15"
+   ],
+   "description": "Failed large-sample replication of Scheepers et al. (2011) arithmetic-to-language structural priming: Tooley, K. M., & Dawkins, B. (2026). A lack of robust cross-domain structural priming effects. Memory & Cognition, 54, 2984-2999. doi:10.3758/s13421-026-01901-6 (confirmed on Crossref in this triage). It is recorded only inside the vandecavey2016domain verification note (note 15 record p6) and is absent from note 15 and references.bib, so Chapter 07 §6.2, Chapter 10 §2.3 and Chapter 13 §7 and §8.5 can only hedge cross-domain priming. Verify the record (abstract or full text: sample sizes, which prime-target domain pairs failed, whether any cross-domain effect survived), add a numbered finding and a Challenges entry to note 15 with any reply from Scheepers and colleagues or from the structural-priming camp, add a verification record and rebuild references.bib.",
+   "resolution": "Once verified, every chapter that leans on cross-domain priming (Scheepers et al. 2011; van de Cavey and Hartsuiker 2016) should report that a large-sample replication failed to find robust cross-domain structural priming [@tooley2026lack], state the camp's response if one exists (or that none was located), and lower the status of cross-domain priming from supportive evidence to contested.",
+   "from": [
+    94,
+    123,
+    166
+   ]
+  },
+  {
+   "id": "R02",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "08"
+   ],
+   "notes": [
+    "08"
+   ],
+   "description": "The PKMzeta-knockout challenge studies are in neither note 08 nor references.bib; Chapter 08 §8.4 reports only the compensation account. Verify and add: Volk, L. J., Bachman, J. L., Johnson, R., Yu, Y., & Huganir, R. L. (2013). PKM-zeta is not required for hippocampal synaptic plasticity, learning and memory. Nature, 493, 420-423. doi:10.1038/nature11802; and Lee, A. M., Kanter, B. R., Wang, D., Lim, J. P., Zou, M. E., et al. (2013). Prkcz null mice show normal learning and memory. Nature, 493, 416-419. doi:10.1038/nature11803 (both confirmed on Crossref in this triage). Also look for the synaptic camp's reply that compensating kinases (PKCiota/lambda) take over in the knockouts (Tsokas et al., 2016, eLife, 'Compensation for PKMzeta in long-term potentiation and spatial long-term memory in mutant mice'; confirm details) and for the ZIP-specificity critiques that the knockout studies raised.",
+   "resolution": "Chapter 08 §8.4 should state that constitutive and conditional PKMzeta knockouts showed normal LTP and memory [@volk2013pkm; @lee2013prkcz], which challenged PKMzeta as the maintenance molecule, and then give the synaptic camp's response (compensation by other atypical PKCs, Tsokas et al. 2016 and 2024) so the KIBRA-PKMzeta result is presented as the answer to a published challenge rather than as uncontested.",
+   "from": [
+    100
+   ]
+  },
+  {
+   "id": "R03",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "03",
+    "08"
+   ],
+   "notes": [
+    "14",
+    "08"
+   ],
+   "description": "yartsev2011grid is used as evidence against oscillatory-interference models of grid cells, but the published exchange is missing: Barry, C., Bush, D., O'Keefe, J., & Burgess, N. (2012). Models of grid cells and theta oscillations. Nature, 488, E1. doi:10.1038/nature11276; and the reply, Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2012). Yartsev et al. reply. Nature, 488, E2. doi:10.1038/nature11277 (both confirmed on Crossref in this triage). Verify both (abstracts or text), add them to note 14 (the note that holds the yartsev2011grid record) as a Challenge with response, and add a cross-reference in note 08. Chapter 08's background gloss of how oscillatory-interference models generate grid periodicity rests on no record; the Barry et al. comment can support it if its text does.",
+   "resolution": "Chapters 03 and 08 should say that the bat result was presented as strong evidence against oscillatory-interference models [@yartsev2011grid], that Barry et al. argued in a published comment that the bat data (low-frequency theta-band rhythmicity, slow bat movement) do not rule such models out [@barry2012models; content to confirm], and that Yartsev et al. replied [@yartsev2012reply]; the issue is contested, not settled. Any gloss of the models' mechanism should cite a verified source.",
+   "from": [
+    55,
+    102,
+    114
+   ]
+  },
+  {
+   "id": "R04",
+   "type": "SOURCE",
+   "priority": "fidelity",
+   "chapters": [
+    "03",
+    "04"
+   ],
+   "notes": [
+    "14",
+    "04"
+   ],
+   "description": "The interpolation-versus-extrapolation point about nutcracker halfway-rule transfer comes from the authors' reply, which has no bibliography key, and the critique it answered is also missing. Verify and add both: Biegler, R., McGregor, A., & Healy, S. D. (1999). How do animals 'do' geometry? Animal Behaviour, 57, F4-F8. doi:10.1006/anbe.1998.1003; and Kamil, A. C., & Jones, J. E. (1999). How do they, indeed? A reply to Biegler et al. Animal Behaviour, 57, F9-F10. doi:10.1006/anbe.1998.1004 (first confirmed on Crossref in this triage; the reply is cited by the kamil1997seedstoring record via UNL DigitalCommons). Record the critique and the reply in note 14 (finding 27 and Challenges), with a cross-reference in note 04.",
+   "resolution": "Chapters 03 and 04 should cite the reply directly: in their 1999 reply to Biegler et al., Kamil and Jones state that the novel inter-landmark distances lay within the range used in training, so the 1997 transfer shows interpolation, not extrapolation [@kamil1999how]; Biegler et al.'s critique [@biegler1999how] should be stated with what it argued (confirm content).",
+   "from": [
+    47,
+    48,
+    50,
+    56,
+    71
+   ]
+  },
+  {
+   "id": "R05",
+   "type": "NOTES_FIX",
+   "priority": "consistency",
+   "chapters": [],
+   "notes": [
+    "14"
+   ],
+   "description": "Note 14's KQ3 takeaway (around line 328) still says 'The literature does not settle whether test distances fell outside the training range (extrapolation) or only between trained values (interpolation)', contradicting its own verifier note on finding 27 and the kamil1997seedstoring record (the 1999 reply says the test distances lay within the trained range). Chapters 03 and 04 have already been corrected.",
+   "resolution": "Rewrite the KQ3 takeaway to say that the authors' 1999 reply places the 1997 test distances within the trained range, so the transfer is interpolation; whether nutcrackers extrapolate the halfway rule beyond trained distances is untested.",
+   "from": [
+    52
+   ]
+  },
+  {
+   "id": "R06",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "07"
+   ],
+   "notes": [
+    "21"
+   ],
+   "description": "Chapter 07 §3.6 uses Vosniadou and Brewer (1992) mental models of the earth against knowledge-in-pieces without the published methodological challenges, which the vosniadou1992mental verifier recorded (note 21 record p5) but did not add. Verify and add, with Vosniadou's replies: Nobes, G., Martin, A. E., & Panagiotaki, G. (2005). The development of scientific knowledge of the Earth. British Journal of Developmental Psychology, 23, 47-64. doi:10.1348/026151004x20649; Panagiotaki, G., Nobes, G., & Banerjee, R. (2006). Children's representations of the earth: A methodological comparison. British Journal of Developmental Psychology, 24, 353-372. doi:10.1348/026151005x39116; Panagiotaki, Nobes & Banerjee (2006), 'Is the world round or flat? Children's understanding of the earth', European Journal of Developmental Psychology, 3, 124-141, doi:10.1080/17405620500397732; also Nobes et al. (2003), Developmental Science, 6, 72-85, doi:10.1111/1467-7687.00257 (all four confirmed on Crossref in this triage). Locate the 2008 Panagiotaki et al. and the 2022 Nobes et al. papers named in the record, and the mental-models camp's responses (e.g. Vosniadou and colleagues' later papers on the role of artefacts such as globes and forced-choice questions).",
+   "resolution": "Chapter 07 §3.6 should report that later studies using forced-choice and artefact-based methods found many children's earth knowledge more scientific and less model-like than open interviews suggested, so the synthetic models may be partly methodological artefacts [@nobes2005development; @panagiotaki2006children], with the mental-models camp's reply; the earth case then supports coherent-theory accounts less firmly.",
+   "from": [
+    95
+   ]
+  },
+  {
+   "id": "R07",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "07",
+    "13"
+   ],
+   "notes": [
+    "15"
+   ],
+   "description": "haun2011plasticity (spatial language and spatial cognition covary across cultures) is used without its published critique, which the verifier recorded but did not add (note 15 record p3): Abarbanell, L., Montana, R., & Li, P. (2011). Revisiting the plasticity of human spatial cognition. In Spatial Information Theory (COSIT 2011), Lecture Notes in Computer Science, pp. 245-263. Springer. doi:10.1007/978-3-642-23196-4_14 (confirmed on Crossref in this triage). Verify (content and whether it was peer reviewed as a conference paper), add it to note 15 as a Challenge, and look for any reply by Haun and colleagues; related exchanges by Li, Abarbanell and colleagues (e.g. Li et al. 2011, Cognition 120, 33-53, doi:10.1016/j.cognition.2011.02.012) may also bear on the relativity case.",
+   "resolution": "Chapters 07 and 13 should state that Abarbanell, Montana and Li report results that challenge Haun et al.'s inference from covariation to a difference in competence [@abarbanell2011revisiting; content to confirm], give any reply, and treat the linguistic-relativity evidence on frames of reference as contested.",
+   "from": [
+    178
+   ]
+  },
+  {
+   "id": "R08",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "01",
+    "07",
+    "13"
+   ],
+   "notes": [
+    "06",
+    "13",
+    "21"
+   ],
+   "description": "Fodor's direct review of Carey (2009), the classic statement of the circularity objection to Quinian bootstrapping, is unverifiable and so dropped by Chapters 01, 07 and 13: Fodor, J. A. (2010). Woof, woof [Review of The Origin of Concepts, by S. Carey]. Times Literary Supplement, 8 October 2010, pp. 7-8 (key fodor2010woof; status unverifiable in note 13 record p3 and note 21 record p2; known from secondary reference lists in the SEP 'Language of Thought Hypothesis' entry, Beck 2017 Cognition doi:10.1016/j.cognition.2016.10.017, and Carey 2015 Disputatio doi:10.2478/disp-2015-0008). Try to verify against an authoritative source (TLS Historical Archive or library catalogue holdings of the 8 Oct 2010 issue; a reprint). Carey's published replies to Fodor (e.g. Carey 2015, Disputatio) should be recorded as the response.",
+   "resolution": "If verified, cite it where the circularity objection is stated: Fodor argued in his review of The Origin of Concepts that Quinian bootstrapping cannot create new primitives or increase expressive power, because the analogies and placeholder structures it relies on presuppose the concepts to be acquired [@fodor2010woof], with Carey's reply. If it remains unverifiable, keep the objection on fodor1975language, fodor1981present, fodor2008lot and rey2014innate and note that Fodor's review exists but could not be verified.",
+   "from": [
+    0,
+    85,
+    98,
+    158
+   ]
+  },
+  {
+   "id": "R09",
+   "type": "CHECK",
+   "priority": "honesty",
+   "chapters": [
+    "00",
+    "01",
+    "08"
+   ],
+   "notes": [
+    "08",
+    "01"
+   ],
+   "description": "Dayan, P. (2009). A neurocomputational jeremiad. Nature Neuroscience, 12(10), 1207. doi:10.1038/nn1009-1207 (key dayan2009neurocomputational). Only the opening paragraph was read (note 08 record p2: 'partially'; note 01 record p3: 'not_checked'). Its specific objections to Gallistel and King (the functionalist concession, cortical uniformity, storage and computation colocated and broadly distributed rather than separated as in a von Neumann machine, the finite-state versus Turing-machine contrast) rest on search-engine excerpts and a Semantic Scholar summary, so Chapters 00, 01 and 08 use only the opening-paragraph quotation. Obtain the full text (institutional access or library copy) and check each objection. Note 01 finding 43 still states the unchecked objections as findings and should be flagged [unchecked] or corrected after the check.",
+   "resolution": "If the full text confirms them, Chapters 00, 01 and 08 should state Dayan's colocation objection (in the brain storage and computation appear colocated and broadly distributed) and any other confirmed objection, with Gallistel's response (the argument concerns what is stored, a readable quantity, not whether synapses are necessary). Until then, keep only the verified opening-paragraph point and say that the review's further objections could not be checked.",
+   "from": [
+    1,
+    5,
+    12,
+    23,
+    86,
+    101
+   ]
+  },
+  {
+   "id": "R10",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "00",
+    "01"
+   ],
+   "notes": [
+    "01"
+   ],
+   "description": "Cummins, R. (1996). Systematicity. Journal of Philosophy, 93(12) (key cummins1996systematicity) and Churchland, P. S., & Sejnowski, T. J. (1988). Perspectives on cognitive neuroscience. Science (key churchland1988perspectives) are both 'not_checked' (note 01 record p5): no abstract and paywalled. Chapters 00 and 01 hedge their characterisations (systematicity not peculiar to language-like schemes; levels co-evolve and implementation constrains algorithm). Check both against the full texts (JSTOR; Science archive).",
+   "resolution": "After the check, either remove the hedge ('rests on secondary report') or correct the characterisation; until then keep the hedge in both chapters.",
+   "from": [
+    3,
+    12
+   ]
+  },
+  {
+   "id": "R11",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "01",
+    "07"
+   ],
+   "notes": [
+    "01",
+    "06"
+   ],
+   "description": "Note 01 (Gaps, section F) reports that the eLife assessment of Sablé-Meyer et al. (2026) 'A geometric shape regularity effect in the human brain', eLife 14, RP106464, doi:10.7554/eLife.106464, expresses reviewer doubt that the shape findings warrant the label 'language of thought', seen only through search summaries. eLife assessments and public reviews are published with their own DOIs on the article page (sub-article DOIs of the form 10.7554/eLife.106464.N.sa0, sa1, ...). Retrieve the eLife assessment, the public reviews and the authors' response for the version of record, verify them, and record the critique and response in note 01 (cross-reference note 06).",
+   "resolution": "If confirmed, Chapters 01 and 07 should add that the eLife reviewers questioned whether the brain-level shape-regularity findings warrant the 'language of thought' label [@sablemeyer2026geometric eLife assessment; key to be assigned], with the authors' response.",
+   "from": [
+    4
+   ]
+  },
+  {
+   "id": "R12",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "04"
+   ],
+   "notes": [
+    "16"
+   ],
+   "description": "Note 16 (Gaps, KQ7 takeaway) records that 2024-2026 literature reassessing number-selective units in deep networks (one conference abstract and one preprint were seen) could not be verified and is not used. Chapter 04 reports Nasr et al. 2019, Kim et al. 2021 and Zhang and Wu 2020 only. Search (OpenAlex, arXiv via alphaXiv, Crossref) for 2024-2026 work that re-tests number units in trained and untrained networks with corrected statistical tests, larger image samples or causal ablations, whichever way it comes out; verify what is found and add it to note 16 with any reply.",
+   "resolution": "Chapter 04's challenge paragraph should add any verified reassessment with its direction (whether number units survive corrected tests) and keep the conclusion that tuning alone does not diagnose a symbolic code.",
+   "from": [
+    6
+   ]
+  },
+  {
+   "id": "R13",
+   "type": "SOURCE",
+   "priority": "minor",
+   "chapters": [
+    "00",
+    "05"
+   ],
+   "notes": [
+    "05",
+    "01"
+   ],
+   "description": "Chapters 00 and 05 state that no reply by Marcus (or co-authors) to the failed replications of Marcus et al. (1999) (Geambasu et al. 2023; ManyBabies 3, visser2026manybabies) has been located. Run one targeted search (Crossref/OpenAlex for commentaries citing visser2026manybabies and geambasu2023robustness; Marcus's own publications 2023-2026) for a published response by the rule-learning camp.",
+   "resolution": "If a reply exists, add it to note 05 and give it in both chapters as the camp's response; if not, keep 'no reply located' with the date of the search.",
+   "from": [
+    7
+   ]
+  },
+  {
+   "id": "R14",
+   "type": "SOURCE",
+   "priority": "fidelity",
+   "chapters": [
+    "00",
+    "01"
+   ],
+   "notes": [
+    "01"
+   ],
+   "description": "The thesis that classical architectures explain systematicity no better than connectionist ones without auxiliary hypotheses is credited by the SEP 'Connectionism' entry to Aizawa (1997b), not to the 2003 monograph (aizawa2003systematicity record, note 01 p5, 'corrected', 'partially'). Verify and add the article and its published reply: Aizawa, K. (1997). Explaining systematicity. Mind & Language, 12(2), 115-136. doi:10.1111/1468-0017.00039 (Crossref also lists doi:10.1111/j.1468-0017.1997.tb00065.x; resolve which is canonical); and Hadley, R. F. (1997). Explaining systematicity: A reply to Kenneth Aizawa. Minds and Machines, 7, 571-579. doi:10.1023/a:1008252322227 (both confirmed on Crossref in this triage).",
+   "resolution": "Once verified, Chapters 00 and 01 can attribute the thesis to Aizawa (1997) with Hadley's reply, keeping aizawa2003systematicity for the explanatory-standard point only.",
+   "from": [
+    9
+   ]
+  },
+  {
+   "id": "R15",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "00",
+    "01",
+    "02",
+    "08",
+    "13"
+   ],
+   "notes": [
+    "08",
+    "01"
+   ],
+   "description": "Frankland and Greene (2015) is cited for role-specific (agent/patient) encoding in left mid-superior temporal cortex. The check that the paper reports no cross-role analysis and that role-neutral noun decoding failed rested on a WebFetch page summary, and the reanalysis lalisse2021distributed (arXiv preprint, 'partially', note 08 record p3; the authors call the role-selectivity evidence 'equivocal') is drawn from note 08. Read the full text of frankland2015architecture (PNAS) and confirm what was and was not tested; confirm the quoted phrase from Lalisse and Smolensky.",
+   "resolution": "Every chapter citing frankland2015architecture should use the same wording: role-specific patterns were reported for agent and patient in left mid-superior temporal cortex; the paper did not report a test of whether one code generalises across roles (the conservative wording Chapter 01 uses), and a preprint reanalysis argues the bindings are distributed and non-orthogonal [@lalisse2021distributed] (preprint).",
+   "from": [
+    11,
+    37
+   ]
+  },
+  {
+   "id": "R16",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "01",
+    "13"
+   ],
+   "notes": [
+    "13",
+    "01"
+   ],
+   "description": "Chapter 01 Table 4 ('How much association? None: learning recast as computation [@gallistel2013neuroscience]') and Chapter 13 ('Gallistel rejects association altogether ... [@gallistel2000time; @gallistel2013neuroscience]') compress Gallistel's position. The gallistel2013neuroscience records (notes 01, 03, 08, 13) support only that LTP properties 'do not explain the fundamental properties' of associative learning, that learning is mediated by domain-specific computations, and a call for 'a change in the conceptual framework'; note 01's record says 'cannot be the mechanism' was not confirmed. Check whether gallistel2000time (Time, rate, and conditioning) supports the recasting of conditioning as computation of rates and intervals.",
+   "resolution": "Cite the 'learning recast as computation' cell to gallistel2000time (if its record supports it) and use gallistel2013neuroscience only for 'LTP does not explain the properties of associative learning; a change of conceptual framework is needed'.",
+   "from": [
+    14
+   ]
+  },
+  {
+   "id": "R17",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "01",
+    "02",
+    "13"
+   ],
+   "notes": [
+    "18"
+   ],
+   "description": "FOXP2: Chapters 02 and 13 give the narrowed status from note 18 (Krause et al. questioned by Coop et al. 2008; Maricic et al. 2013 intron-8 regulatory candidate for a later sweep; ancient selection neither established nor excluded), but Chapter 01 Section 6 says only that Neanderthals carry both changes and that no recent selection was found, omitting Coop et al.'s reply and the Maricic candidate; Chapter 13's Summary bullet says the premise 'has collapsed'. All keys (coop2008timing, maricic2013recent, krause2007derived, atkinson2018evidence) are verified.",
+   "resolution": "Every chapter should say: the premise of recent selection on FOXP2 in modern humans is unsupported, because both derived changes are shared with Neanderthals [@krause2007derived] (questioned on gene-flow and contamination grounds by @coop2008timing) and a re-analysis of global genomes found no evidence of recent selection, the original signal 'appears to have been due to sample composition' [@atkinson2018evidence]; a human-derived regulatory change remains a candidate for a later sweep [@maricic2013recent]; ancient selection on the human lineage is neither established nor excluded; the genetic argument therefore no longer discriminates between piecemeal adaptation and the recursion-only view. 'Collapsed' should be limited to the recent-sweep premise.",
+   "from": [
+    16,
+    171
+   ]
+  },
+  {
+   "id": "R18",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "02"
+   ],
+   "notes": [
+    "02"
+   ],
+   "description": "Two preprints bearing on the lexical challenge to frequency tagging were seen only as titles or abstracts in note 02 and have no keys: Martorell et al. (2026, bioRxiv), reporting structure-driven rather than lexically driven low-frequency synchrony; and Slaats et al. (2026 preprint), reporting joint coding of structure and probability in high-gamma activity. Find the bioRxiv/PsyArXiv records (DOIs, full author lists), verify, and add them to note 02 with the non-peer-reviewed flag.",
+   "resolution": "If verified, Chapter 02 §6.2 should report Martorell et al. as further evidence against a purely lexical account and Slaats et al. as evidence that structure and probability are coded jointly, which constrains claims that the signal is purely structural; both marked as preprints and not used as sole support.",
+   "from": [
+    17,
+    18
+   ]
+  },
+  {
+   "id": "R19",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "02",
+    "10"
+   ],
+   "notes": [
+    "10"
+   ],
+   "description": "Milway (2025), LingBuzz 008314, a conceptual critique of Kallini et al. (2024) 'Mission: Impossible Language Models', cited by Ziv et al.; listed as unchecked in note 10 (around line 392), no key. Retrieve the LingBuzz record (author full name, title, date, version), verify and add it to note 10 as non-peer-reviewed, with its argument and any reply by Kallini and colleagues.",
+   "resolution": "If verified, Chapters 02 and 10 should state Milway's conceptual critique of the impossible-language experiments alongside Hunter's (hunter2025kallini), marked as a non-peer-reviewed manuscript, with any reply.",
+   "from": [
+    19,
+    122,
+    130
+   ]
+  },
+  {
+   "id": "R20",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "02",
+    "10"
+   ],
+   "notes": [
+    "02"
+   ],
+   "description": "The claim that Chomsky (2021) and Chomsky et al. (2023) reformulate Merge over workspaces rests on the note 02 author's background knowledge; the verifiers did not read those texts, and Chapter 02 says the reformulation is 'not assessed here'. Check the keyed texts (chomsky2021* and chomsky2023* in references.bib) for the workspace formulation (MERGE operating on a workspace; resource restriction) and record what they say.",
+   "resolution": "After the check, Chapters 02 and 10 should either state the workspace reformulation with the checked wording and page reference, or drop the attribution.",
+   "from": [
+    26
+   ]
+  },
+  {
+   "id": "R21",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "02",
+    "09",
+    "10"
+   ],
+   "notes": [
+    "10",
+    "20",
+    "09"
+   ],
+   "description": "Chapters state the child-scale learnability evidence differently. Chapter 02 says 'no learner tested without hierarchy built into its representations has generalised structure-dependently across constructions from child-like input', with filler-gap and islands (wilcox2024using) as the contested exception, but whether Wilcox, Futrell and Levy's models saw child-sized input was not checked. Chapter 09's thesis says hierarchical generalisation emerges in vanilla architectures 'only with pretraining far beyond child input', while its own text and Chapters 00 and 10 report that pretraining on child-directed speech induced a hierarchical bias with about an order of magnitude less data than typical corpora (mueller2023plant, record p2 note 20, 'supported'). Check the training-data sizes in wilcox2024using and mueller2023plant against child input estimates.",
+   "resolution": "Common statement: LSTMs and Transformers trained on child-directed speech of about a child's input favoured a linear rule for English yes/no questions [@yedetore2023poor]; networks trained on child-sized corpora did not acquire parasitic gaps or ATB extraction [@lan2024large]; but pretraining on child-directed speech induced a hierarchical bias in deeper encoder-decoder Transformers with about an order of magnitude less data than web text or Wikipedia [@mueller2023plant], and language models acquired filler-gap dependencies and islands [@wilcox2024using] (input size to be stated after the check). Chapter 09's thesis should read 'mostly only with pretraining beyond child input, very long training or particular objectives', and Chapter 02's 'no learner' claim should name these exceptions.",
+   "from": [
+    27,
+    134
+   ]
+  },
+  {
+   "id": "R22",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "02",
+    "10"
+   ],
+   "notes": [
+    "02",
+    "10",
+    "18"
+   ],
+   "description": "Smith, Tsimpli and Ouhalla (1993), 'Learning the impossible: The acquisition of possible and impossible languages by a polyglot savant' (key smith1993learning): the verbatim quotations used in Chapters 02 and 10 ('proved impossible for everyone'; controls 'baffled' by the word-counting rule) come from note 02's reading of a full-text PDF hosted on a university course site (ehu.eus), not from the publisher; the note 10 and note 18 verifiers could not re-check them (paywalled). Check the quotations against the publisher version (Lingua, Elsevier) or a library copy.",
+   "resolution": "After the check, keep the quotations with page numbers if they match, or replace them with paraphrase; until then mark them as checked against a non-publisher copy.",
+   "from": [
+    28,
+    125,
+    147
+   ]
+  },
+  {
+   "id": "R23",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "02",
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "02"
+   ],
+   "description": "Skeide and Friederici (2016), 'The ontogeny of the cortical language network' (skeide2016ontogeny: abstract only; the BA44-pSTC pathway detail not confirmed) and Hauser and Watumull (2017), 'The Universal Generative Faculty' (hauser2017universal: verified from title and a Semantic Scholar summary, no abstract) carry specific claims in Chapter 02 (development of the BA44-posterior temporal pathway) and in Chapters 02, 07, 10 and 13 (a generative engine shared across language, mathematics, morality and music). Read the full texts.",
+   "resolution": "After the check, restrict each chapter's statement to what the text says; until then keep Hauser and Watumull to the title-level claim (a domain-general Universal Generative Faculty is proposed) and Skeide and Friederici to the abstract-level claims.",
+   "from": [
+    29,
+    127
+   ]
+  },
+  {
+   "id": "R24",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "15",
+    "13",
+    "06"
+   ],
+   "description": "The deduction-without-language dispute is stated with different strengths. Chapter 00 says lesion and stimulation data 'favour' a deduction network independent of language, citing monti2012logic (a review) for lesion data; Chapter 10 says lesion and localiser evidence 'favours the reply'; Chapter 13 §8.2 corrects the debates note's 'replicated' to the inferential core only; note 13's landmark table still lists monti2009boundaries as 'replicated (kean2026evidence)'.",
+   "resolution": "Common statement: imaging is contested. Monti and colleagues find connective-based inference in frontal 'core' regions outside the language network [@monti2007functional; @monti2009boundaries], whereas a meta-analysis of 28 studies (382 participants) finds left inferior frontal gyrus consistently recruited and Monti's core regions not, while conceding no 'definitive evidence' of syntactic processing [@prado2011brain]. Lesion [@reverberi2009cortical], stimulation [@coetzee2022dissociating] and aphasia [@kean2026evidence] data support a necessity claim: the inferential core of deduction does not require the language network. Language regions may serve verbal encoding, content-laden reasoning and conclusion generation [@goel2000dissociation; @reverberi2007neural]. 'Replicated' applies only to that inferential core, and this is an inference across two literatures, not a single study's result. Cite lesion data to reverberi2009cortical, not monti2012logic. Note 13's landmark row should carry the same qualification.",
+   "from": [
+    33,
+    181
+   ]
+  },
+  {
+   "id": "R25",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "15",
+    "13"
+   ],
+   "description": "Monti and Osherson (2012), 'Logic, language and the brain' (monti2012logic, note 15 record p4): the abstract confirms only that language's role is confined to an initial encoding of verbal information. The deep-frontal-operculum point, the frontal-lesion point and the concession that generating conclusions may draw on comprehension while evaluation does not rest on the researcher's reading of an author manuscript; the verifier could not access a full text. Chapters 07 §5.3, 10 and 13 §8.2 flag them, and an open question depends on them. Read the published version (Brain Research 1428) and check each point.",
+   "resolution": "After the check, state each confirmed point plainly with a page reference in Chapters 07, 10 and 13 and remove any unconfirmed point; until then keep the flags.",
+   "from": [
+    96,
+    119,
+    126
+   ]
+  },
+  {
+   "id": "R26",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "00",
+    "01"
+   ],
+   "notes": [
+    "01"
+   ],
+   "description": "Chapters 00 and 01 state as an open problem that no study has tested whether the six Quilty-Dunn, Porot and Mandelbaum properties co-occur more often than chance; this comes from the writer and the notes, not a search. Run a targeted search (citing works of quiltydunn2023best and mcgrath2023properties, 2023-2026) for any clustering or co-occurrence analysis.",
+   "resolution": "If such an analysis exists, report it in both chapters; otherwise keep the statement, worded as 'no such analysis was located'.",
+   "from": [
+    35
+   ]
+  },
+  {
+   "id": "R27",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "08",
+    "01"
+   ],
+   "notes": [
+    "08"
+   ],
+   "description": "Chapter 08 §8.4 thesis states that synaptic-plasticity theorists 'do not share' Ryan and Gallistel's reading of the Ryan et al. (2015) amnesia result; this is the review's synthesis from Langille and Brown, Lisman et al. and Titley et al. (Table 8.2), not a quoted reply. Chapter 01 Section 6's two-sided reading of the same result is the chapter's own analysis and no Gallistel response to it was located. Search for a published reply to Ryan et al. (2015) from the synaptic camp.",
+   "resolution": "Unless a direct reply is found, Chapter 08 should say 'on the review's reading of the synaptic-plasticity sources (Table 8.2), these theorists do not share that reading', and Chapter 01 should label its two-sided reading as the chapter's inference.",
+   "from": [
+    38,
+    103
+   ]
+  },
+  {
+   "id": "R28",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "01"
+   ],
+   "notes": [
+    "01",
+    "05"
+   ],
+   "description": "Chapter 01's convergence claim (Section 11, Summary) infers that the Spelke strand endorses operations over variables and role-filler binding; Spelke's texts may not state this. Check the cited Spelke works (e.g. spelke2003makes, spelke2022babies) for explicit statements.",
+   "resolution": "Either cite a passage that states it or label the claim as the chapter's inference from core-knowledge commitments.",
+   "from": [
+    39
+   ]
+  },
+  {
+   "id": "R29",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "01",
+    "02",
+    "06",
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "02",
+    "10",
+    "06",
+    "07",
+    "13",
+    "18",
+    "01",
+    "11",
+    "20"
+   ],
+   "description": "references.bib holds duplicate verified keys for the same works, so chapters cite them under different keys and the reference list will duplicate entries: musso2003brocas (note 02; Chapter 02) and musso2003broca (note 10; Chapters 00, 10) for Musso et al. 2003, 'Broca's area and the language instinct'; berwick2016only (notes 02, 07; Chapters 02, 06) and berwick2016why (notes 06, 13, 18; Chapters 01, 07, 13) for Berwick and Chomsky 2016, Why Only Us; sablemeyer2026geometric (note 01; Chapter 01) and sablemeyer2025geometric (note 06; Chapter 07) for Sablé-Meyer et al. 2026, eLife RP106464; kambhampati2025stop (note 11, arXiv) and kambhampati2025stopa (note 20, ICML position paper; Chapters 09, 11).",
+   "resolution": "Use one canonical key per work in every chapter and note: musso2003broca, berwick2016why, sablemeyer2026geometric (the version of record year) and kambhampati2025stopa (the peer-reviewed version); merge the verification records so each work has one record (keeping the most complete content checks), and rebuild references.bib.",
+   "from": [
+    42,
+    140
+   ]
+  },
+  {
+   "id": "R30",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "02"
+   ],
+   "notes": [
+    "02"
+   ],
+   "description": "Chapter 02's glosses of parasitic gaps and across-the-board extraction, and the N-bar example 'yellow bottle', are textbook illustrations not checked against sources; the example is not confirmed as Lidz et al.'s (2003) stimulus. Check lidz2003infants (Cognition) for its stimuli and cite the glosses to a verified source (e.g. lan2024large for the constructions).",
+   "resolution": "If the stimulus is confirmed, attribute it; otherwise present 'yellow bottle' as an illustration, not as the study's item.",
+   "from": [
+    44
+   ]
+  },
+  {
+   "id": "R31",
+   "type": "CONSISTENCY",
+   "priority": "minor",
+   "chapters": [
+    "02"
+   ],
+   "notes": [
+    "09",
+    "20"
+   ],
+   "description": "Chapter 02 Table 2 gives McCoy et al. 2020 the status 'replicated across architectures', which is not one of the protocol's four status values (protocol: replicated, single study, contested, failed replication).",
+   "resolution": "Use a protocol value: 'single study' (one paper testing nine sequential and tree-structured architectures), or 'replicated' only if an independent replication is cited in the row; move 'across architectures' into the Result column.",
+   "from": [
+    45
+   ]
+  },
+  {
+   "id": "R32",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "02",
+    "10"
+   ],
+   "notes": [
+    "10",
+    "02"
+   ],
+   "description": "Chapter 02's open question on a human artificial-language test with agreement markers at a constituency-defined versus a count-defined offset assumes that no such human study exists; note 10 records only that none has been run on language models (Hunter's proposal, hunter2025kallini). Search the artificial-grammar literature (e.g. studies following Musso et al. 2003 and Smith and Tsimpli) for a matched-offset human study.",
+   "resolution": "If one exists, report it in Chapters 02 and 10; otherwise word the open question as 'no such human study was located'.",
+   "from": [
+    46
+   ]
+  },
+  {
+   "id": "R33",
+   "type": "SOURCE",
+   "priority": "minor",
+   "chapters": [
+    "03"
+   ],
+   "notes": [
+    "14"
+   ],
+   "description": "Chapter 03 omits that Grieves and Dudchenko (2013) adapted the novel-shortcut task from a child study because the child study has no key: Hazen, N. L., Lockman, J. J., & Pick, H. L. (1978). The development of children's representations of large-scale environments. Child Development, 49, 623-636. doi:10.2307/1128229 (confirmed on Crossref in this triage). Note 14 (around line 490) records that the grieves2013cognitive abstract attributes the task to Hazen et al.",
+   "resolution": "Once verified, Chapter 03 can state that the rat test adapted Hazen, Lockman and Pick's (1978) child paradigm [@hazen1978development], so the human and rat results are comparable.",
+   "from": [
+    49
+   ]
+  },
+  {
+   "id": "R34",
+   "type": "NOTES_FIX",
+   "priority": "minor",
+   "chapters": [
+    "03",
+    "04"
+   ],
+   "notes": [
+    "04",
+    "03"
+   ],
+   "description": "rozin1976evolution has conflicting records: 'unverifiable' in note 04 (record p5; note 04 keeps it [UNVERIFIED]) and 'verified', 'not_checked' in note 03 (record p5, from an OpenAlex chapter record and Crossref-deposited references giving series, vol. 6, eds Sprague and Epstein, pp. 245-280). references.bib takes the 'verified' status, and Chapters 03 and 04 cite it once as background.",
+   "resolution": "Align the records: update note 04's record and bibliography line to the bibliographic verification established in note 03 (status verified, content not_checked) and remove [UNVERIFIED] from note 04 line 743, keeping the citation as title-level background in both chapters.",
+   "from": [
+    51,
+    70
+   ]
+  },
+  {
+   "id": "R35",
+   "type": "CHECK",
+   "priority": "fidelity",
+   "chapters": [
+    "03"
+   ],
+   "notes": [
+    "14"
+   ],
+   "description": "Walcott and Schmidt-Koenig (1973), 'The effect on pigeon homing of anesthesia during displacement', The Auk 90(2) (walcott1973effect, note 14 record p4, 'partially'): only the opening paragraph was read; pages, the anaesthesia duration, controls and the authors' caveat were not confirmed, yet Chapter 03 uses the anaesthesia result. Read the full text from the SORA archive (USF Digital Commons).",
+   "resolution": "After the check, state the result with its design details and caveat; until then limit Chapter 03 to the verified opening-paragraph content.",
+   "from": [
+    57
+   ]
+  },
+  {
+   "id": "R36",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "03"
+   ],
+   "notes": [
+    "03"
+   ],
+   "description": "Chapter 03 presents Gallistel, Fairhurst and Balsam's (2004) claim that individual learning curves are step-like (gallistel2004learning) without challenge. Search for reanalyses; one candidate is Glautier, S. (2013). Revisiting the learning curve (once again). Frontiers in Psychology, 4, 982. doi:10.3389/fpsyg.2013.00982 (confirmed on Crossref in this triage; content to be checked: whether it shows that abrupt individual curves can arise from gradual processes or are an artefact of change-point methods). Record any challenge and Gallistel's response in note 03.",
+   "resolution": "If verified, Chapter 03 should report that the step-like reading of individual curves has been challenged [@glautier2013revisiting; content to confirm] and give the camp's reply, rather than presenting it as uncontested.",
+   "from": [
+    58
+   ]
+  },
+  {
+   "id": "R37",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "03"
+   ],
+   "notes": [
+    "03",
+    "14"
+   ],
+   "description": "Chapter 03 §11 table lists innate components ('Integration architecture' for the insect path integrator; 'Clock architecture' for the interval timer) for which the chapter cites no developmental or controlled-rearing evidence, unlike the vertebrate row ('Innateness not tested in studies reviewed').",
+   "resolution": "Either cite controlled-rearing or developmental evidence from notes 03 and 14 for those rows or mark them, as the vertebrate row is marked, 'assumed; not tested in studies reviewed'.",
+   "from": [
+    64
+   ]
+  },
+  {
+   "id": "R38",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "03"
+   ],
+   "notes": [
+    "03"
+   ],
+   "description": "doeller2008distinct (Doeller and Burgess 2008, PNAS) is verified from its abstract only (note 03 record p2), which covers the behavioural learning-rule dissociation; the fMRI component (hippocampal versus striatal correlates of boundary and landmark learning) is absent from the record, so Chapter 03 lacks this human implementational evidence for boundary geometry. Check the full text for the fMRI results.",
+   "resolution": "If confirmed, add one sentence to Chapter 03 on the hippocampal (boundary) versus dorsal striatal (landmark) dissociation, tagged [Marr:I] with the linking inference.",
+   "from": [
+    66
+   ]
+  },
+  {
+   "id": "R39",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "04"
+   ],
+   "notes": [
+    "04"
+   ],
+   "description": "veit2013abstract (Veit and Nieder 2013): the PubMed abstract confirms abstract-rule coding in crow NCL but does not name the rules (match versus non-match), and Chapter 04's section 5 open problem says no bird or insect single-neuron recording codes stimulus sameness itself, which follows note 04's wording without a source. Check the full text for the task rules and search for single-neuron sameness coding in birds or insects.",
+   "resolution": "State the rules as the paper gives them; word the open problem as 'no such recording was located'.",
+   "from": [
+    69
+   ]
+  },
+  {
+   "id": "R40",
+   "type": "SOURCE",
+   "priority": "fidelity",
+   "chapters": [
+    "05"
+   ],
+   "notes": [
+    "05"
+   ],
+   "description": "Lucca et al. (2025), the ManyBabies 4 helper/hinderer replication (lucca2025infants), has a correction notice whose content was not checked: 'Correction to Infants' Social Evaluation of Helpers and Hinderers: A Large-Scale, Multi-Lab, Coordinated Replication Study', Developmental Science 28(4), 2025, doi:10.1111/desc.70029 (Crossref marks it as a correction to doi:10.1111/desc.13581). Also, a Current Biology dispatch commenting on Papeo et al. (2024), 'Abstract thematic roles in infants' representation of social events' (doi:10.1016/j.cub.2024.07.081), was not consulted; locate it (Crossref search of Current Biology dispatches citing the paper).",
+   "resolution": "Check whether the correction changes any figure Chapter 05 reports (1,018 tested, 567 included, 49.34% chose Helpers, 55.85% non-social) and update if so; if the dispatch raises a challenge, add it with the authors' position.",
+   "from": [
+    76
+   ]
+  },
+  {
+   "id": "R41",
+   "type": "CONSISTENCY",
+   "priority": "honesty",
+   "chapters": [
+    "01",
+    "05",
+    "07",
+    "10",
+    "13"
+   ],
+   "notes": [
+    "15",
+    "06"
+   ],
+   "description": "Aphasia evidence on language and thought is stated unevenly. Chapter 05 reports only that severe aphasics reorient normally (bek2010language), without the small-series caveat or the lesion counter-evidence for relational reasoning that note 15 flags; Chapter 10 sets Kean et al.'s 'logic intact in severe aphasia' beside Baldo's relational-reasoning deficits and asserts a task difference without analysis.",
+   "resolution": "Common statement: people with severe aphasia reorient using landmark and geometry like controls, even under verbal load [@bek2010language] (a small lesion series), and perform formal logic tasks normally [@kean2026evidence]; but aphasic patients are disproportionately impaired on relational items of Raven's matrices (n = 107; left temporal and inferior parietal lesions) [@baldo2010relational] and on card sorting [@baldo2005problem]. The necessity claim therefore holds for reorientation, formal deduction and arithmetic, not for reasoning in general; that the difference lies in verbal working memory or inner speech is the authors' suggestion [@baldo2015impaired], not a tested account, and the LoT-first reply is that fluid-intelligence loss tracks MD rather than language damage [@woolgar2018fluid]. Chapter 05 should add one sentence with the caveat and cross-reference Chapter 07.",
+   "from": [
+    77,
+    152
+   ]
+  },
+  {
+   "id": "R42",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "05",
+    "08"
+   ],
+   "notes": [
+    "16"
+   ],
+   "description": "Object-file discreteness is classified differently. Chapter 00 (section 3.1) says only that object files 'split in the same way' as magnitude codes, i.e. a discrete index whose features may be graded; Chapter 05 classifies the object-tracking pointer set as D1 and D2 (a few all-or-none states with catastrophic failure above them); Chapter 08 §8.8 presents the slot evidence and the continuous-resource challenge without the D-labels.",
+   "resolution": "Common statement: persistence of an index after its features are lost is D1 evidence (a discrete variable); a ratio-independent limit of about three items with all-or-none loss is D2 evidence for the set of indexes, contested by continuous-resource accounts (bays2008dynamic, vandenberg2012variability, schurgin2020psychophysical) with the slot reply (adam2017clear, ngiam2023distinguishing); the features bound to an index may be graded; no D3 (vehicle) claim is made. Chapter 00 should state the D1 and D2 readings explicitly, and Chapter 05 should mark its D2 reading of the pointer set as its linking inference.",
+   "from": [
+    79
+   ]
+  },
+  {
+   "id": "R43",
+   "type": "RESTORE",
+   "priority": "minor",
+   "chapters": [
+    "05"
+   ],
+   "notes": [
+    "16"
+   ],
+   "description": "Gap note 16 (section A, KQ1) covers object permanence and individuation in non-human animals, including corvids, parrots and dogs, but Chapter 04 does not cover animal object permanence and Chapter 05 covers only apes and Jaakkola's associative control; the corvid, parrot and dog results appear in no chapter. The omission was on scope and length grounds; Chapter 05's brief (the object core system, its format and replication status) needs the comparative evidence at its true strength.",
+   "resolution": "Chapter 05 should add a short comparative paragraph from note 16 (section A): hand-raised Eurasian jays and carrion crows reach Stage 6 (invisible displacement) [@zucca2007piagetian; @hoffmann2011ontogeny], magpies and rooks less clearly [@pollok2000development; @cornero2024object], psittacines were reported to reach Stage 6 with Pepperberg's reply to cueing charges [@pepperberg1990object; @pepperberg2015reply], and dogs pass only when the device ends adjacent to the target, suggesting an associative rule [@collierbaker2004dogs]; Jaakkola's review concludes that, once blinding and associative controls are applied, evidence for understanding invisible displacement remains only for great apes [@jaakkola2014animals]. Length can be recovered by trimming comparative asides in sections 2 and 3.3.",
+   "from": [
+    82
+   ]
+  },
+  {
+   "id": "R44",
+   "type": "CONSISTENCY",
+   "priority": "fidelity",
+   "chapters": [
+    "00",
+    "01",
+    "06",
+    "07"
+   ],
+   "notes": [
+    "07",
+    "01",
+    "06"
+   ],
+   "description": "Jiang et al. (2018) macaque mirror-sequence results are stated inconsistently. Chapter 06 says the macaques transferred 'from trained mirror lengths 2 and 3 to untrained lengths 4 and 5', a detail taken from the PMC full text by WebFetch and absent from note 07; the verification records (note 01 p5, note 07 p2) say length-4 transfer was tested in both monkeys but length 5 and the two-rule embedding in one monkey (G) only, and that the full six-item ABC|CBA sequence was trained, not generalised. Chapter 00 already says length five was tested in one monkey.",
+   "resolution": "Common statement: two macaques trained over 10,000-25,000 trials on mirror sequences transferred above chance to untrained length 4; length 5 and the two-rule embedding were tested in one monkey only; children learned within a few demonstrations by chunking, and the authors locate the human difference in 'speed and learning strategy' [@jiang2018production]. Chapter 06 should add 'length 5 in one monkey'; note 07 finding 38 and its verification record should add the trained lengths (2 and 3) with the PMC full-text source (PMC6606444).",
+   "from": [
+    88
+   ]
+  },
+  {
+   "id": "R45",
+   "type": "NOTES_FIX",
+   "priority": "consistency",
+   "chapters": [],
+   "notes": [
+    "07"
+   ],
+   "description": "Note 07 finding 26 (around line 216) and its landmark use still state a clean double dissociation for Friederici et al. (2006) (local transitions in frontal operculum, hierarchy in Broca's area), and its record (note 07 p2) marks the claim 'supported' from the abstract; the note 02 verifier read the full text and corrected it (record p3: the frontal operculum responded to violations of both grammars; only phrase-structure-grammar violations additionally activated BA44). Chapters 02 and 06 already use the corrected reading.",
+   "resolution": "Rewrite note 07 finding 26 and its landmark row: violations of either grammar activated the frontal operculum, and only violations of the hierarchical grammar also activated Broca's area (BA44); add [corrected by verifier] and set the note 07 record's claim_fidelity to 'partially' with a pointer to the note 02 full-text check.",
+   "from": [
+    89
+   ]
+  },
+  {
+   "id": "R46",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "04",
+    "06"
+   ],
+   "notes": [
+    "17"
+   ],
+   "description": "Herman et al. (1984), 'Comprehension of sentences by bottlenosed dolphins' (herman1984comprehension): no abstract or text was accessible; the five-word sentence figure rests partly on Herman (2010) and Herman et al. (1993b) (herman1993responses). The sea lion in Gisiner and Schusterman (1992) is named 'Rocky' in Chapter 06 on the note's authority; the 1992 abstract does not name her.",
+   "resolution": "Cite the five-word figure to herman2010laboratory (full text read) and confirm the sea lion's name from the 1992 full text or another verified source; otherwise refer to 'the sea lion'.",
+   "from": [
+    90,
+    91
+   ]
+  },
+  {
+   "id": "R47",
+   "type": "SOURCE",
+   "priority": "honesty",
+   "chapters": [
+    "01",
+    "03",
+    "08",
+    "13"
+   ],
+   "notes": [
+    "08",
+    "01",
+    "13"
+   ],
+   "description": "Note 08 records no independent critique of the Purkinje-cell intrinsic-timing result (Johansson et al. 2014, johansson2014memory), which several chapters use as evidence for cell-intrinsic storage of a learned interval, and network-timing accounts of eyeblink conditioning get little coverage. Search for published critiques and alternative interpretations of Johansson et al. (2014) (e.g. dependence on granule-cell or interneuron input, mGluR7 mechanism scope), and for the network-timing models of conditioned-response timing as targets, with the authors' replies (e.g. later work by Hesslow, Jirenhed and colleagues).",
+   "resolution": "Add any verified critique to note 08 and to each chapter citing johansson2014memory, with the camp's response; if none is found, say 'no independent critique or replication was located' rather than leaving the result unqualified.",
+   "from": [
+    102
+   ]
+  },
+  {
+   "id": "R48",
+   "type": "SOURCE",
+   "priority": "minor",
+   "chapters": [
+    "08"
+   ],
+   "notes": [
+    "08"
+   ],
+   "description": "Critical comments on the Aplysia RNA-transfer result (Bédécarrats et al. 2018, bedecarrats2018rna) were found only in non-peer-reviewed press coverage, so Chapter 08 reports only that no independent peer-reviewed replication was found. Search Crossref/OpenAlex for peer-reviewed comments, replication attempts or follow-ups (2018-2026) citing bedecarrats2018rna.",
+   "resolution": "If a peer-reviewed critique or replication exists, add it with the authors' response; otherwise keep the current statement with the search date.",
+   "from": [
+    87
+   ]
+  },
+  {
+   "id": "R49",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "06",
+    "02"
+   ],
+   "notes": [
+    "07",
+    "02"
+   ],
+   "description": "Chapter 06 Section 10 does not say whether Berwick and Chomsky's proposed 'rewiring' is the dorsal arcuate-fasciculus pathway linking BA44 and posterior temporal cortex, so the link to Becker et al.'s (2025) tract finding is implicit. Check Why Only Us (berwick2016why) for the passage identifying the pathway.",
+   "resolution": "If the book identifies the dorsal pathway, Chapter 06 should state the link explicitly with a page reference (cross-referencing Chapter 02); otherwise say the link is the chapter's inference.",
+   "from": [
+    108
+   ]
+  },
+  {
+   "id": "R50",
+   "type": "RESTORE",
+   "priority": "honesty",
+   "chapters": [
+    "10",
+    "02"
+   ],
+   "notes": [
+    "10"
+   ],
+   "description": "The Mahowald et al. full text (mahowald2024dissociating, verified) states that LLMs 'have already overturned claims about the fundamental impossibility of acquiring certain linguistic knowledge—including hierarchical structure and abstract categories', a direct challenge to the argument from the poverty of the stimulus. It is not in note 10 and not reported in Chapter 10 §6 or Chapter 02's poverty-of-stimulus section. The charter (4.1, 4.2) permits and requires reporting it as counter-evidence with the camp's response.",
+   "resolution": "Add the quotation to note 10 (Challenges) and report it in Chapter 10 §6 and Chapter 02: Mahowald et al. hold that language models have overturned impossibility claims about acquiring hierarchical structure and abstract categories [@mahowald2024dissociating]; the camp's response is that the relevant test is matched-data learning, where models trained on child-sized input fail on structure dependence, parasitic gaps and ATB extraction [@yedetore2023poor; @lan2024large], and that impossibility was never the argument's claim (cite the APS formulation used in Chapter 02).",
+   "from": [
+    124
+   ]
+  },
+  {
+   "id": "R51",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "10"
+   ],
+   "notes": [
+    "10"
+   ],
+   "description": "Chapter 10 §10 says Katzir and McCoy already stated the response 'a model that did this would then be a theory'; this is note 10's inference, and Katzir's abstract (katzir2023large) does not state it. Check the full texts of the Katzir and McCoy works cited.",
+   "resolution": "Attribute the response only if a passage states it; otherwise mark it as note 10's inference.",
+   "from": [
+    128
+   ]
+  },
+  {
+   "id": "R52",
+   "type": "NOTES_FIX",
+   "priority": "fidelity",
+   "chapters": [],
+   "notes": [
+    "09"
+   ],
+   "description": "Note 09 finding 69 (line 777) and the evidence matrix (bibliography/evidence_matrix/E08_reasoning_boundary_ood.md row E08.6 and bibliography/evidence_matrix.md row E08-06) still report Csordás et al.'s (2021) '100% on SCAN length with a length cutoff' without saying it is a re-split task; Chapter 09 has been corrected from the full text.",
+   "resolution": "Rewrite to: configuration changes gave 100% on a re-split SCAN length task whose training outputs run to 26 tokens (20% at the standard 22-token cutoff), and the authors state that length generalisation was then solved only by hybrid neurosymbolic approaches [@csordas2021devil]; mark [corrected by verifier] in note 09 and update both evidence-matrix rows.",
+   "from": [
+    131
+   ]
+  },
+  {
+   "id": "R53",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "09"
+   ],
+   "notes": [
+    "09"
+   ],
+   "description": "lewis2024using (Lewis and Mitchell, 'Using counterfactual tasks to evaluate the generality of analogical reasoning in large language models') is recorded as an arXiv preprint only; a peer-reviewed version (e.g. Proceedings of the Annual Meeting of the Cognitive Science Society, 2024) may exist. Check and update the record.",
+   "resolution": "If a peer-reviewed version exists, update the verification record and bibliography entry (peer_reviewed true) and drop any preprint flag in Chapter 09.",
+   "from": [
+    132
+   ]
+  },
+  {
+   "id": "R54",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "09",
+    "11"
+   ],
+   "notes": [
+    "11",
+    "20"
+   ],
+   "description": "Two interpretive claims in Chapter 11 follow uncited internal-debates entries in notes 11 and 20: the Section 10 sentence on how to read the hybrids (symbols needed versus learned components may absorb them) carries no citation; and Chollet (2019) is cited (Chapters 09 and 11) as favouring discrete program search guided by learned intuition, while the chollet2019measure records cover the abstract only (intelligence as skill-acquisition efficiency; ARC).",
+   "resolution": "Check chollet2019measure's text for the program-synthesis passage and cite it with a section reference, or limit the citation to the abstract's claims; label the Section 10 sentence as the chapter's inference or cite a verified source.",
+   "from": [
+    137,
+    157
+   ]
+  },
+  {
+   "id": "R55",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "11"
+   ],
+   "notes": [
+    "11"
+   ],
+   "description": "Chapter 11 compares AoT+ and LLM-Modulo, both at 82% on Blocksworld, but LLM-Modulo may have used 50 previously failed instances, so the instance sets may differ. Check the AoT+ paper's Table 3 and the LLM-Modulo evaluation.",
+   "resolution": "State the instance sets with each figure, or drop the direct comparison if they differ.",
+   "from": [
+    138
+   ]
+  },
+  {
+   "id": "R56",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "11"
+   ],
+   "notes": [
+    "11"
+   ],
+   "description": "Chapter 11 Table 4 gives the guarantee for LLM-built PDDL models as 'the planner's guarantees for the corrected model' because note 11 says only that the planners are sound (guan2023leveraging abstract: 'sound domain-independent planners'); whether Guan et al. ran them in complete configurations was not checked.",
+   "resolution": "Write 'soundness of plans for the corrected model' unless completeness is confirmed in the full text.",
+   "from": [
+    156
+   ]
+  },
+  {
+   "id": "R57",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "09",
+    "10",
+    "11",
+    "12"
+   ],
+   "notes": [
+    "09"
+   ],
+   "description": "Marr tags for behavioural benchmark results differ: Chapter 09 tags benchmark results used as evidence about procedures [Marr:A] as a chapter convention, while notes 09, 19 and 20 and other chapters tag several of the same results [Marr:C] (e.g. Chapter 00 tags the agreement and BLiMP results [Marr:C]; Chapter 10 writes '[Marr:A, by the link stated in the thesis]').",
+   "resolution": "Follow charter 5.2 and protocol 3.1 in every chapter: a benchmark result that reports which input-output function a system computes is [Marr:C]; when it is used as evidence about representations or procedures, tag it [Marr:C/A] (or [Marr:A]) and state the linking inference in the sentence. Chapter 09 should add the linking inference where it tags a behavioural result [Marr:A].",
+   "from": [
+    142
+   ]
+  },
+  {
+   "id": "R58",
+   "type": "RESTORE",
+   "priority": "honesty",
+   "chapters": [
+    "13",
+    "01"
+   ],
+   "notes": [
+    "18"
+   ],
+   "description": "Chapter 13's writer omitted kwisthout2011bayesian (verified; Kwisthout, Wareham and van Rooij 2011, 'Bayesian intractability is not an ailment that approximation can cure', Cognitive Science 35, 779-784) and the resource-rational part of Rich et al.'s result 'for framing reasons'. Both are permitted under charter 4.1 as results that limit rival models (refutation targets), and note 18 findings 42-43 record them; Chapter 01 states the Kwisthout result but its Rich et al. sentence names only adaptive-toolbox proposals.",
+   "resolution": "Chapter 13 §1.2 should add, as Chapter 01 does: the central computations of probabilistic rival models are also intractable and are not rescued by approximation [@kwisthout2011bayesian], stated only as a limit on those rivals; and both Chapters 01 and 13 should say that Rich et al. prove that massive modularity, like adaptive-toolbox and resource-rational proposals, only relocates intractability from the cognitive to the evolutionary level [@rich2020how].",
+   "from": [
+    159,
+    160,
+    180
+   ]
+  },
+  {
+   "id": "R59",
+   "type": "CONSISTENCY",
+   "priority": "minor",
+   "chapters": [
+    "12"
+   ],
+   "notes": [
+    "12",
+    "20"
+   ],
+   "description": "Chapter 12 (12.7 and 12.9) says the LSTM agreement mechanism meets K1 (a discrete high-level model specified in advance), but Lakretz et al. found the number and syntax units by post hoc single-unit ablation; the chapter treats the modular-addition circuit, also reverse-engineered, as meeting K1 'only after the fact'.",
+   "resolution": "Treat the two alike: the LSTM agreement mechanism was identified post hoc [@lakretz2019emergence], so it meets K1 only after the fact; Lakretz et al. (2021) then used it to predict, and confirmed, failure on nested long-range agreement [@lakretz2021mechanisms], which is a prediction test, not prior specification (confirm the 2019 method from its record).",
+   "from": [
+    163
+   ]
+  },
+  {
+   "id": "R60",
+   "type": "CONSISTENCY",
+   "priority": "minor",
+   "chapters": [
+    "09",
+    "10",
+    "12"
+   ],
+   "notes": [
+    "20"
+   ],
+   "description": "Bruns (2025), RASP programs for COGS/ReCOGS_pos (bruns2025exploring, single-author preprint): Chapters 09 and 12 say 'near-perfect' on the structural splits; the record (note 20 p1) gives near-perfect scores on most splits but 92.2 on ReCOGS_pos obj_pp_to_subj_pp.",
+   "resolution": "Common statement: hand-written flat RASP programs (19 rules plus masking), run in the RASP interpreter, reached near-perfect scores on most COGS and ReCOGS_pos structural splits (e.g. pp_recursion 98.4, cp 99.9; obj_pp_to_subj_pp 100 on COGS, 92.2 on ReCOGS_pos) [@bruns2025exploring] (preprint); this shows that a transformer-expressible procedure exists, not that training finds it.",
+   "from": [
+    165
+   ]
+  },
+  {
+   "id": "R61",
+   "type": "CONSISTENCY",
+   "priority": "consistency",
+   "chapters": [
+    "00",
+    "05",
+    "13"
+   ],
+   "notes": [
+    "05",
+    "21"
+   ],
+   "description": "kabdebon2019symbolic is read differently. Chapter 13 corrected an earlier misrepresentation and now reports the authors' claim of a bidirectional mapping over abstract variables 'beyond conditioned associations', awaiting replication; Chapter 05 says the infant evidence fits 'an identity primitive better than a general algebra, though an identity primitive whose output can be bound to an arbitrary label is already more than a perceptual detector'; Chapter 00 says that, by note 05's assessment, neural sensitivity to identity relations does not decide between a variable-based rule and an identity detector.",
+   "resolution": "Common statement: in high-density EEG with 150 five-month-olds, labels predicted by syllable-repetition structure generalised to novel words and to the reversed order; the authors read this as a bidirectional symbol-referent mapping over abstract variables 'beyond conditioned associations' [@kabdebon2019symbolic]; note 05 treats it as the strongest remaining infant evidence for abstract variables, from a single study awaiting independent replication; whether the structure side needs a variable-based rule rather than an identity detector is not settled by these data.",
+   "from": [
+    168
+   ]
+  },
+  {
+   "id": "R62",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "01",
+    "13"
+   ],
+   "notes": [
+    "13",
+    "18"
+   ],
+   "description": "Embick and Marantz (2005), 'Cognitive neuroscience and the English past tense: Comments on the paper by Ullman et al.' (embick2005cognitive): the notes' characterisation (Distributed Morphology: every past built by the grammar; memorised stem lists; 'a dual system view') was checked against the authors' March 2000 draft, not the published 2005 comment. Check the published text (Brain and Language 93).",
+   "resolution": "Confirm or correct the characterisation in Chapters 01 (Table 4) and 13 (Table 13.3) against the published comment.",
+   "from": [
+    169
+   ]
+  },
+  {
+   "id": "R63",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "12"
+   ],
+   "notes": [
+    "12"
+   ],
+   "description": "Chapter 12.9 says symbol abstraction heads 'come with an explicit discrete model' (yang2025emergent, 'partially'); whether Yang et al. specified the three-stage model before searching for the heads, which decides K1, was not checked against the full text.",
+   "resolution": "After the check, state whether the model was prior or post hoc and apply K1 accordingly (as for modular addition).",
+   "from": [
+    173
+   ]
+  },
+  {
+   "id": "R64",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "12"
+   ],
+   "notes": [
+    "20"
+   ],
+   "description": "Chapter 12's statement that no transformer mechanism has been shown to predict the Lakretz et al. (2022) nested-agreement failure rests on note 20 and the abstracts; the full text of lakretz2022transformers was not checked.",
+   "resolution": "Check the full text; word the statement as 'no such mechanism was reported in the sources reviewed' unless confirmed.",
+   "from": [
+    175
+   ]
+  },
+  {
+   "id": "R65",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "13"
+   ],
+   "notes": [
+    "13"
+   ],
+   "description": "Chapter 13 Table 13.3 lists Pavlick and Geiger under 'emergence' in the Implementation row, from the debates note, not rechecked against pavlick2023symbols or the Geiger causal-abstraction papers.",
+   "resolution": "Check the sources and use their own characterisation (e.g. Pavlick: networks may implement symbolic structure learned from data; Geiger et al.: a method for testing whether they do), and adjust the cell.",
+   "from": [
+    179
+   ]
+  },
+  {
+   "id": "R66",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "07"
+   ],
+   "notes": [
+    "19"
+   ],
+   "description": "Chapter 07 §8.1 says human adults 'meet all five diagnostics' for counterfactual inference; this rests on note 19's synthesis across studies, and no single study tests all five.",
+   "resolution": "Add 'on the evidence assembled in note 19 across separate studies (no single study tests all five)' or equivalent wording.",
+   "from": [
+    120
+   ]
+  },
+  {
+   "id": "R67",
+   "type": "CHECK",
+   "priority": "minor",
+   "chapters": [
+    "00",
+    "02",
+    "10"
+   ],
+   "notes": [
+    "02",
+    "10"
+   ],
+   "description": "The inventory of Musso et al.'s (2003) 'unreal' rules was not checked against the paper (musso2003broca), so how well they match Moro-style count-based rules, which Chapters 02 and 10 assume when comparing them with the language-model impossible languages, is unconfirmed.",
+   "resolution": "List the unreal rules as the paper gives them (e.g. negation after a fixed word position) and state the match to count-based rules only to the extent the text supports.",
+   "from": [
+    148
+   ]
+  },
+  {
+   "id": "R68",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Length and word-count notes from writers and reviewers (chapters over or at the edge of target lengths).",
+   "resolution": "Length is a style/editing matter outside this evidential pass; later trims must keep the challenges and replies restored under charter 4.2.",
+   "from": [
+    21,
+    30,
+    32,
+    36,
+    43,
+    63,
+    68,
+    73,
+    78,
+    97,
+    106,
+    111,
+    116,
+    129,
+    143,
+    153,
+    155,
+    167,
+    172,
+    177
+   ]
+  },
+  {
+   "id": "R69",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Line wrapping, prose style, references to 'note NN' or 'the research notes' in chapter prose, duplicated in-section 'Open problem' lines (required by protocol §5), a stale table number in an old review-log line, cross-reference wording (Chapter 00 as target of the resource-model cross-reference), a Marr tag on a meta-claim, and reflow making diffs large.",
+   "resolution": "Cosmetic, cross-reference or structural matters with no evidential content; pandoc reflows lines and the protocol requires both in-section open problems and the final list.",
+   "from": [
+    13,
+    15,
+    53,
+    62,
+    67,
+    80,
+    84,
+    93,
+    104,
+    107,
+    117,
+    144,
+    151,
+    164
+   ]
+  },
+  {
+   "id": "R70",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Working-tree and process notes: uncommitted changes by other agents, an untracked chapter file, a WIP commit, the relation section deferred to a later ADR-0006 stage, Marr discipline not re-audited by one reviewer, a cross-reference not rechecked against Chapter 02's final text.",
+   "resolution": "Process matters, not evidential concerns; the relation sections belong to a later, non-blind stage.",
+   "from": [
+    25,
+    31,
+    105,
+    110,
+    115,
+    121,
+    136,
+    141,
+    146,
+    176
+   ]
+  },
+  {
+   "id": "R71",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Concerns already resolved in the current files (checked by grep): Shusterman et al. 2011 is now reported per the corrected record in Chapters 05, 07 and 13 (note 05 corrected); frequency-tagging critiques are now cited in Chapter 00 (frank2018lexical, kalenkovich2022frequency, lo2022hierarchy); the Rabagliati wording matches its full-text record; network number units (Nasr, Kim, Zhang and Wu) are now in Chapter 04; CLadder is now 'at or only modestly above chance'; Logic-LM's 39.2%/18.4% are confirmed as mean relative gains by the pan2023logiclm record; hermer1994geometric replication challenges (Learmonth, Newcombe, Twyman) are in Chapter 05; Landau, Gleitman and Spelke (1981) is cited in Chapter 03; Chapter 02's writer reported no further drops; Chapter 05's scope omissions (PLATO in Chapter 05, Halford in Chapters 04, 07, 08, guppy and salamander in Chapter 04, Wilcox 2009 removed because it cannot support a parietal claim).",
+   "resolution": "Already handled in the current chapter text or verification records; no action.",
+   "from": [
+    2,
+    8,
+    10,
+    20,
+    59,
+    61,
+    74,
+    83,
+    133,
+    154
+   ]
+  },
+  {
+   "id": "R72",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Claims flagged by reviewers as the chapter's own, labelled inferences or judgements: D1/D2 reading of navigation codes and the index/content split (Chapter 00), the four-test tally (Chapter 03), minimal-account table cells (Chapter 05), the 'candidate D1 register' paragraph (Chapter 05), the C1-C8 checklist (Chapter 10), the K7 graded-format conclusion (Chapter 12), behavioural paragraphs in the implementational chapter and the overlap with Chapter 03 (Chapter 08), the Cheng and Newcombe sentence (Chapter 07), and leroux2020call left uncited as minor (Chapter 06).",
+   "resolution": "Each is already marked in the text as the chapter's or note's inference, or is a structural choice; no evidential correction is needed.",
+   "from": [
+    22,
+    65,
+    75,
+    81,
+    112,
+    113,
+    118,
+    109,
+    150,
+    174
+   ]
+  },
+  {
+   "id": "R73",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Figures taken from verification records rather than fresh full-text checks: Planton et al. modality and Sablé-Meyer et al. 2022 experiments, CLadder step F1s and ToM percentages, Lakretz 2021 p = 0.028 (record read the text), de Haan et al. 2026 details (record read the full text), OpenAlex lacking abstracts for woolgar2018fluid, bird2003deficits, krause2007derived, ullman2005neural and snedeker2004developing (their records checked PubMed or publisher abstracts), and USAMO figures from the petrov2025proof v6 abstract.",
+   "resolution": "Verification records are the protocol's authority (ADR-0002) and these records report abstract or full-text checks that support the figures used; no action.",
+   "from": [
+    40,
+    135,
+    139,
+    161,
+    162,
+    170
+   ]
+  },
+  {
+   "id": "R74",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "Fragile or recent evidence already flagged in the chapters: single-laboratory Hauser-lab rhesus paradigms (Chapters 00, 04 and 05 flag no independent replication and the 2012 ORI notice), bee zero and arithmetic (re-analyses reported, unreplicated), duckling relational imprinting (Hupé and Langbein and Puppe comments with Martinho and Kacelnik's response are in Chapter 04), Kanzi and Truswell's re-analysis, the single language-deprived case, 2025-2026 preprints and unreplicated comparative results, the sablemeyer2025response crow model fit, and Jia et al. (2026) with its size/pretraining confound stated in Chapter 10.",
+   "resolution": "The chapters already state the replication status, preprint status or confound; revisit only if new replications or peer-reviewed replies appear.",
+   "from": [
+    34,
+    41,
+    54,
+    60,
+    72,
+    92,
+    99,
+    145,
+    149
+   ]
+  },
+  {
+   "id": "R75",
+   "type": "DROP",
+   "priority": "minor",
+   "chapters": [],
+   "notes": [],
+   "description": "The IMO 2025 natural-language result rests partly on a non-peer-reviewed DeepMind blog (luong2025advanced) in Chapter 00.",
+   "resolution": "Charter 5.1 is met: the blog is marked non-peer-reviewed and is not the sole support (dekoninck2025open is peer reviewed); moving it to Chapter 11 is an editorial choice.",
+   "from": [
+    24
+   ]
+  }
+ ]
+}

@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, PMLR proceedings pages, PubMed Central full text]
-queries: ["PlanBench extensible benchmark planning reasoning about change", "On the planning abilities of large language models critical investigation", "Mystery Blocksworld obfuscation", "chain of thoughtlessness CoT planning", "self-verification limitations LLM reasoning planning", "GPT-4 doesn't know it's wrong iterative prompting", "self-critiquing plans LLM", "LLMs still can't plan can LRMs o1 PlanBench", "systematic evaluation planning scheduling reasoning model o1 TMLR", "stop anthropomorphizing intermediate tokens", "(How) do reasoning models reason Annals", "beyond semantics reasonless intermediate tokens", "LLM-Modulo frameworks position ICML", "LLM-Modulo travel planning", "compound LLM architectures LLM-modulo scheduling", "VAL plan validation PDDL", "LLM+P optimal planning proficiency", "LLM construct PDDL world models human correction", "TravelPlanner benchmark", "formal verification tools real-world planning SMT", "thought of search soundness completeness", "automating thought of search", "generalized planning PDDL pretrained LLM", "LLM-generated heuristics classical planning", "Planetarium text to PDDL", "LLMs as planning formalizers survey", "AlphaGeometry olympiad geometry", "AlphaGeometry2", "Wu's method IMO-AG-30", "AlphaProof Nature olympiad formal reasoning", "FunSearch program search", "Logic-LM symbolic solvers", "LINC first-order logic provers", "SatLM", "PAL program-aided", "faithful chain-of-thought", "neuro-symbolic concept learner", "neural-symbolic VQA", "DreamCoder wake-sleep library learning", "ARC Prize 2024 technical report", "ARC Prize 2025 technical report", "combining induction and transduction ARC", "Kautz third AI summer neurosymbolic taxonomy", "Neurosymbolic AI 3rd wave Garcez Lamb", "next decade in AI Marcus", "neurocompositional computing", "Searchformer beyond A*", "LLMs can plan only if we tell them", "exploring and benchmarking planning capabilities LLMs", "CogEval cognitive maps planning LLMs", "LLMs cannot self-correct reasoning yet", "autoformalization large language models", "Lample Charton symbolic mathematics critique Davis"]
+queries: ["PlanBench extensible benchmark planning reasoning about change", "On the planning abilities of large language models critical investigation", "Mystery Blocksworld obfuscation", "chain of thoughtlessness CoT planning", "self-verification limitations LLM reasoning planning", "GPT-4 doesn't know it's wrong iterative prompting", "self-critiquing plans LLM", "LLMs still can't plan can LRMs o1 PlanBench", "systematic evaluation planning scheduling reasoning model o1 TMLR", "stop anthropomorphizing intermediate tokens", "(How) do reasoning models reason Annals", "beyond semantics reasonless intermediate tokens", "LLM-Modulo frameworks position ICML", "LLM-Modulo travel planning", "compound LLM architectures LLM-modulo scheduling", "VAL plan validation PDDL", "LLM+P optimal planning proficiency", "LLM construct PDDL world models human correction", "TravelPlanner benchmark", "formal verification tools real-world planning SMT", "thought of search soundness completeness", "automating thought of search", "generalized planning PDDL pretrained LLM", "LLM-generated heuristics classical planning", "Planetarium text to PDDL", "LLMs as planning formalizers survey", "AlphaGeometry olympiad geometry", "AlphaGeometry2", "Wu's method IMO-AG-30", "AlphaProof Nature olympiad formal reasoning", "FunSearch program search", "Logic-LM symbolic solvers", "LINC first-order logic provers", "SatLM", "PAL program-aided", "faithful chain-of-thought", "neuro-symbolic concept learner", "neural-symbolic VQA", "DreamCoder wake-sleep library learning", "ARC Prize 2024 technical report", "ARC Prize 2025 technical report", "combining induction and transduction ARC", "Kautz third AI summer neurosymbolic taxonomy", "Neurosymbolic AI 3rd wave Garcez Lamb", "next decade in AI Marcus", "neurocompositional computing", "Searchformer beyond A*", "LLMs can plan only if we tell them", "exploring and benchmarking planning capabilities LLMs", "CogEval cognitive maps planning LLMs", "LLMs cannot self-correct reasoning yet", "autoformalization large language models", "Lample Charton symbolic mathematics critique Davis", "Pass p90 (2026-12-07): Chollet 2019 arXiv v2 full text (secs. II.2, III.1.4); ARC Prize 2024 report arXiv v2 full text (secs. 3.1, 3.3, 4.2); Sel et al. 2025 arXiv full text (sec. 5.1, Tables 3 and 5); Valmeekam et al. 2023 arXiv v2 full text (secs. 4, 5.2, Tables 1 and 4); Guan et al. 2023 arXiv v2 full text (secs. 4.3, 5.1-5.3, Tables 1 and 2); Marcus 2020 arXiv v3 secs. 2.1.2-2.1.4; Kautz 2022 author-hosted PDF pp. 119-120; Crossref: Bengio LeCun Hinton Deep learning for AI (record found, full text not retrieved, not used); OpenReview forum K3KrOsR6y9 (not retrievable)"]
 related_topics: ["01", "08", "09", "10", "12", "13"]
 ---
 
@@ -274,8 +274,15 @@ or author of generalised-planner programs validated on training tasks [corrected
 24. Guan et al. use GPT-4 to write a PDDL domain model, translate it into natural language
     for non-expert users, and fold corrective feedback from PDDL validators and humans back
     into the model, after which sound domain-independent planners plan. GPT-4 produced
-    high-quality models for over 40 actions, and the corrected models solved 48 planning
-    tasks; human effort is spent once on the model rather than on every plan.
+    high-quality models for over 40 actions; human effort is spent once on the model rather
+    than on every plan. The abstract says the corrected models "successfully solve 48
+    challenging planning tasks". In the experiments (27 Household and 21 Logistics tasks, with
+    goals translated into PDDL by GPT-4), Fast Downward with the LLM-acquired model found
+    valid plans for 95% of Household and 100% of Logistics tasks, the failures being
+    goal-translation errors, against 15% and 0% for GPT-4 planning alone and 48% and 33% for
+    GPT-4 back-prompted by VAL with the same model (at most 8 feedback rounds). The paper
+    claims the planners' correctness guarantee (soundness); it does not report the Fast
+    Downward configuration and makes no completeness claim [corrected by verifier].
     [Marr:A] [Evidence:computational] [@guan2023leveraging]
 25. Translation is the unverified link. Planetarium checks generated PDDL problem files for
     semantic equivalence with ground truth: for GPT-4o, 96.1% were parseable and 94.4%
@@ -573,7 +580,7 @@ interface.
     |---|---|---|---|---|---|
     | LLM-Modulo (VAL critic) [@kambhampati2024position] | generate candidate plans; help write models and critics; reformulate | hard critics (VAL, constraint checkers); meta-controller | soundness of returned plans; no completeness | critics' domain models | LLM-built or human-built models and critics |
     | LLM+P [@liu2023llmp] | NL to PDDL problem file; plan to NL | Fast Downward search | correct, and optimal with optimal configuration; complete within time bound | human domain file plus LLM problem file | problem-file translation (finding 25) |
-    | Guan et al. [@guan2023leveraging] | write PDDL domain model; mediate feedback | PDDL validators; domain-independent planner | planner guarantees given corrected model | corrected model | residual model errors |
+    | Guan et al. [@guan2023leveraging] | write PDDL domain model; translate goals; mediate feedback | PDDL validators; Fast Downward (configuration not reported) | soundness of returned plans for the corrected model; completeness not claimed [corrected by verifier] | corrected model and LLM-translated goals | residual model errors; goal translation |
     | ToS / AutoToS [@katz2024thought; @cao2026automating] | write successor and goal-test code | BFS/DFS over code-defined space | sound and complete if code is correct | code, checked by unit tests | test coverage |
     | SMT travel planner [@hao2025large] | formalise query as constraints | SMT solver | sound and complete for satisfiability; unsat cores | formal encoding | query formalisation |
     | AlphaGeometry [@trinh2024solving] | propose auxiliary constructions | DD + AR deduction | each step is a rule application in the engine | translated statement; engine's rule set | manual translation |
@@ -655,9 +662,17 @@ interface.
    [@shojaee2025illusion] is covered in 09.
 2. **Prompting without verifiers.** AoT+ prompting reports state-of-the-art results on
    Blocksworld, Logistics and two inductive-reasoning benchmarks "all autonomously", matching
-   or outperforming prior methods including LLM-Modulo (on Blocksworld with GPT-4 both reach
-   82%) and exceeding the 78% human Blocksworld baseline only with GPT-4 or Claude (82%)
-   [corrected by verifier] [@sel2025llms]; a Google DeepMind study reports that many-shot
+   or outperforming prior methods including LLM-Modulo, and exceeding the 78% human
+   Blocksworld baseline only with GPT-4 or Claude (82%) [corrected by verifier]
+   [@sel2025llms]. The instance sets behind these comparisons differ or are not reported.
+   Sel et al. say their setups "closely follow" Valmeekam et al. and that they ran LLM-Modulo
+   with its code base, but they do not state how many or which instances they evaluated.
+   Their GPT-4 LLM-Modulo figures (82% Blocksworld, 70% Logistics) equal Valmeekam et al.'s
+   results on 50 instances per domain that GPT-4 had already failed in one-shot mode, and
+   the human baseline gave each of 50 participants one instance drawn from the
+   600-instance set [@sel2025llms; @valmeekam2023planning]. The equal 82% Blocksworld scores
+   of AoT+ and LLM-Modulo with GPT-4 are therefore not a like-for-like comparison
+   [corrected by verifier]. A Google DeepMind study reports that many-shot
    in-context learning and, more strongly, fine-tuning on optimal plans improve planning, but
    its out-of-distribution probes show steep drops on larger instances (a model fine-tuned on
    3-7-block Blocksworld solved 96.3% in distribution and 34.2% of 8-20-block instances;
@@ -728,11 +743,19 @@ interface.
 - **Soundness only, or soundness and completeness?** LLM-Modulo accepts incompleteness for
   flexibility and expressiveness beyond PDDL [@kambhampati2024position]; Katz et al. insist
   on both properties and on efficiency [@katz2024thought].
-- **Program synthesis as the core of intelligence.** Chollet's measure of intelligence and
-  the ARC results favour discrete program search guided by learned intuition
-  [@chollet2019measure; @chollet2024arc], although on ARC program induction and direct
-  neural transduction solve different problems and do best as an ensemble
-  [@li2025combining] [corrected by verifier]; Kautz instead favours a symbolic
+- **Program synthesis as the core of intelligence.** Chollet's formalism treats the
+  "intelligent system" as a program-synthesis engine whose output is a "skill program", and
+  he says it "encourages interest in program synthesis" [@chollet2019measure, sec. II.2.3,
+  p. 42]. He calls ARC "perhaps best understood as a program synthesis benchmark" and
+  sketches a hypothetical solver that searches a DSL hard-coding Core Knowledge priors and
+  ranks candidate programs by simplicity or likelihood, a criterion that "may be trained" on
+  earlier solutions [@chollet2019measure, sec. III.1.4, pp. 52-53]. The ARC Prize 2024
+  report recasts this as using "deep learning models to guide a discrete program search
+  process", attributing the detailed proposal to a 2020 talk, and reports that such
+  guided synthesis did not yet decisively beat brute-force DSL search (both in the 40%
+  range) [@chollet2024arc, sec. 3.1] [corrected by verifier]. On ARC, program induction and
+  direct neural transduction solve different problems and do best as an ensemble
+  [@li2025combining; @chollet2024arc, sec. 3.3] [corrected by verifier]; Kautz instead favours a symbolic
   engine embedded in a neural controller that learns to call it less often
   [@kautz2022third]. Both place discrete programs at the centre; they differ on whether
   expertise means compiling symbolic results into the network (Kautz's Neuro: Symbolic →
@@ -770,14 +793,162 @@ interface.
   behaviour? Training on solver outputs and testing on held-out structural compositions
   (cross-reference 09) would test it.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual items R54, R55 and R56 of
+`workflows/residuals_triage_2026-12-07.json`. No new works were added, so no `_p90`
+verification file was created. The checks are recorded in place in the existing records:
+`bibliography/verification/11_neurosymbolic_planning_p2.json` (Chollet 2019, fidelity
+changed from supported to partially for the internal-debates claim as first stated; ARC
+Prize 2024 report, full-text detail added), `_p3` (Marcus 2020 and Kautz 2022, passages for
+the new use below added), `_p1` (Guan et al. 2023, fidelity changed from supported to
+partially; Valmeekam et al. 2023, instance-set detail added) and `_p4` (Sel et al. 2025,
+instance-set detail added). Finding 24, the Guan et al. row of the table in finding 53,
+Challenge 2 and the internal-debates entry on program synthesis were corrected in place.
+
+**R54 (check). Chollet (2019) as a source for program search, and the reading of hybrids.**
+
+- *What Chollet (2019) says (full text, arXiv:1911.01547 v2).* Intelligence is "a measure of
+  its skill-acquisition efficiency over a scope of tasks, with respect to priors,
+  experience, and generalization difficulty" [@chollet2019measure, sec. II.2.1, p. 27].
+  [Marr:C] The formalism separates the "intelligent system", which Chollet identifies with
+  a program-synthesis engine, from the "skill program" it outputs, and he says it
+  "encourages interest in program synthesis" and proposes a metric that "penalises
+  excessive reliance on experience or priors" [@chollet2019measure, sec. II.2.3, p. 42].
+  He calls ARC "perhaps best understood as a program synthesis benchmark" and sketches a
+  "hypothetical ARC solver": a DSL that hard-codes the Core Knowledge priors, generation of
+  candidate programs that reuse earlier subprograms, and selection of the top three
+  candidates "based on a criterion such as program simplicity or program likelihood (such
+  a criterion may be trained on solution programs previously generated using the ARC
+  training set)"; he adds that selecting the simplest program that fits the training pairs
+  is not expected to generalise well [@chollet2019measure, sec. III.1.4, pp. 52-53].
+  [Marr:A] [Evidence:theoretical]
+- *What the 2024 report adds.* The ARC Prize 2024 report says that in 2019 Chollet
+  suggested ARC "could be solved by leveraging deep learning models to guide a discrete
+  program search process", and that this approach was described in detail in a 2020 talk.
+  It reports that "deep learning-guided program synthesis does not currently decisively
+  beat DSL-based brute-force program search", both scoring in the 40% range
+  [@chollet2024arc, sec. 3.1]. [Marr:A] [Evidence:computational]
+- *Outcome.* The earlier citation of both works for "discrete program search guided by
+  learned intuition" was partially supported. The 2019 text supports program synthesis
+  over a DSL with a candidate-ranking criterion that may be trained. In that passage it
+  does not mention deep learning. The guidance-by-deep-learning reading is the 2024
+  report's retrospective summary. The phrase "learned intuition" appears in neither source.
+  The internal-debates entry was rewritten with section references and the guidance claim
+  attributed to the 2024 report [corrected by verifier]. Chapter 11's "Compile or accrete?"
+  sentence carries the same wording. The chapter stage should apply the same
+  attribution. Chapter 09's "efficient program acquisition from minimal priors" is close to
+  the "penalises excessive reliance on ... priors" passage. But Chollet's definition is
+  stated relative to priors, and ARC deliberately assumes Core Knowledge priors
+  [@chollet2019measure, sec. III.1.2], so "relative to priors" is the safer wording. Note 09
+  is not edited here.
+- *Counter-evidence to the program-synthesis reading (charter section 4.2).* Chollet wrote
+  that ARC "does not appear to be approachable by any existing machine learning technique
+  (including Deep Learning)" [@chollet2019measure, sec. III.1.4, p. 52]. By 2024
+  transduction-only submissions (test-time-trained networks predicting outputs directly)
+  scored around 40%, as did induction-only ones, and "only an ensemble of both can compete
+  for the state of the art" [@chollet2024arc, sec. 3.3; @li2025combining]. The organisers
+  also report that 49% of the ARC-AGI-1 private set was solved by at least one 2020
+  brute-force program-search entry. They conclude that much of the dataset is "overly
+  susceptible" to brute-force search and "does not carry a useful signal towards AGI"
+  [@chollet2024arc, sec. 4.2]. Response from the program-synthesis side, in the same
+  report: deep-learning-guided search is expected "to pull away from brute-force search",
+  and ARC-AGI-2 was built in answer to these weaknesses [@chollet2024arc, secs. 3.1 and
+  4.2]. [Marr:A] [Evidence:computational]
+- *The Chapter 11 Section 10 sentence on reading the hybrids.* No verified source states
+  the dichotomy in the terms used by note 20's internal-debates entry and Chapter 11
+  ("symbols needed" versus "engineering conveniences that learned components may absorb").
+  The framing, and the chapter's verdict that the first reading holds for guarantees while
+  the second cannot be excluded for performance, are the review's inference and should be
+  labelled so. Verified sources anchor each reading. Vindication: Marcus cites AlphaGo,
+  where "Deep learning alone produces weaker play", Google Search with its Knowledge
+  Graph, and OpenAI's Rubik's-cube solver as hybrids. He writes that the continued use of the
+  Knowledge Graph "speaks both to the value of symbols and the value of hybrids"
+  [@marcus2020next, sec. 2.1.2, pp. 17-18]. Absorption: Kautz's Neuro: Symbolic → Neuro
+  design trains a network on a symbolic system's input-output pairs; of Lample and
+  Charton's integrator he writes that the network "so thoroughly absorbed its lessons that
+  it could simply guess the correct answer" [@kautz2022third, p. 119; @lample2020deep]. He
+  proposes that a System 1 network trained on a solver's input/output pairs could "learn to
+  invoke System 2 less frequently" [@kautz2022third, p. 120]. Marcus also reports the
+  opposing view at second hand. He reports that Hinton likened hybrid models to "obsolete
+  gasoline engines in the era of electric cars". He quotes Bengio's bet that "deep learning variants can
+  achieve the form of symbolic-like computation which humans may actually perform but using
+  a substrate very different from GOFAI" [@marcus2020next, secs. 2.1.3-2.1.4, pp. 20, 22].
+  Symbolic camp's response: Davis replies that Lample and Charton's system handles "only a
+  quite limited subset" of problems and that its test set has built-in biases
+  [@davis2019use]. Marcus replies that one "can't take it for granted that any given neural
+  network offers an alternative" to symbol manipulation. He says this can be settled only by
+  mapping the network's components onto symbolic operations [@marcus2020next, sec. 2.1.4,
+  p. 22]. Marcus (2020) and Davis (2019) are non-peer-reviewed. [Marr:A]
+  [Evidence:theoretical]
+
+**R55 (check). AoT+ and LLM-Modulo, both at 82% on Blocksworld with GPT-4.**
+
+- *Outcome: the instance sets differ or are unreported, so the direct comparison was
+  removed from Challenge 2 [corrected by verifier].* Valmeekam et al. tested VAL
+  back-prompting on "a subset of the failed instances in the one-shot natural language
+  prompt configuration using GPT-4": 50 failed instances per domain, at most 15 rounds,
+  giving 41/50 (82%) on Blocksworld, 35/50 (70%) on Logistics and 5/50 (10%) on Mystery
+  Blocksworld. Their human baseline gave each of 50 participants one Blocksworld instance
+  "picked at random, from the set of 600 instances", and 39 (78%) produced a valid plan
+  [@valmeekam2023planning, Sections 4 and 5.2, Table 4]. Sel et al. say their setups
+  "closely follow" Valmeekam et al. and that "For LLM-Modulo frameworks, we use their
+  code-base to evaluate their performance on various LLMs". Neither the main text nor
+  Appendix A states how many or which Blocksworld and Logistics instances were evaluated
+  [@sel2025llms, sec. 5.1]. In the GPT-4 column of their Table 3, LLM-Modulo scores 82%
+  (Blocksworld) and 70% (Logistics) and CoT 35% and 14%. These equal Valmeekam et al.'s
+  figures on the 50 previously failed instances (Table 4) and on 600 and 200 instances
+  (Table 1: 214/600, 35.6%; 28/200, 14%). The paper does not say whether these cells were
+  re-run or carried over. Several other cells (for example, LLM-Modulo with Claude at 19% on
+  Blocksworld, AoT+ with GPT-4o at 73%) are odd percentages, which a 50-instance set cannot
+  produce. So at least those cells come from a different, unreported set. The
+  AoT+ 82% and the LLM-Modulo 82% are therefore not shown to be on the same instances. If
+  the LLM-Modulo figure is Valmeekam et al.'s, it was obtained on instances GPT-4 had
+  already failed, a harder selection. [Marr:A] [Evidence:computational] [@sel2025llms;
+  @valmeekam2023planning]
+- *Honesty note.* The correction removes a like-for-like claim. It does not remove the
+  challenge: Sel et al. still report AoT+ matching or beating their own LLM-Modulo runs
+  across four benchmarks and several models without an external verifier [@sel2025llms].
+  The symbolic camp's response stands as stated in Challenge 2: no direct reply was found.
+  The relevant counter-evidence is that CoT-style gains depend on problem-specific
+  demonstrations and decay with problem size, and that AoT+ has not been tested on Mystery
+  Blocksworld or on 20-40-step instances [@stechly2024chain; @verma2024brittle].
+  The OpenReview discussion of Sel et al. could not be retrieved (access challenge), so any
+  clarification given there was not checked.
+
+**R56 (check). The guarantee for LLM-built PDDL models (Guan et al.).**
+
+- *Outcome: completeness is not confirmed; the guarantee is soundness of returned plans for
+  the corrected model [corrected by verifier].* Full text (arXiv:2305.14909 v2, the NeurIPS
+  2023 paper) read. The abstract says the framework "enjoys the correctness guarantee
+  offered by the external planners". Section 4.3 describes using "a standard
+  domain-independent planner to reliably find a satisficing or even optimal plan". The
+  experiments in Section 5.3 use Fast Downward, but the paper does not report its search
+  configuration or time limits and makes no completeness claim. So the planner's
+  guarantee, as reported, is that a returned plan is valid for the corrected domain model
+  and the GPT-4-translated goal. [Marr:C] [Evidence:formal] [@guan2023leveraging]
+- *Further correction from the full text.* Finding 24 had followed the abstract's
+  "successfully solve 48 challenging planning tasks". The 48 tasks are 27 Household and 21
+  Logistics tasks. Goals were translated into PDDL by GPT-4. Fast Downward with the
+  LLM-acquired model found valid plans in 95% of Household and 100% of Logistics tasks,
+  "the failures were only due to goal translation errors". GPT-4 planning alone reached 15%
+  and 0%, and GPT-4 back-prompted by VAL with the LLM-acquired model reached 48% and 33%
+  with at most 8 feedback rounds (Table 2). GPT-4's initial models for the three domains
+  (41 actions) contained 59 errors as annotated by PDDL-expert graduate students, 53 of them
+  in the 22-action Household model (Table 1). Correcting the 56 factual errors took 59
+  feedback messages (Sections 5.1 and 5.2). Finding 24 and the
+  finding 53 table row now give these figures and name goal translation as a second
+  unverified link [corrected by verifier]. [Marr:A] [Evidence:computational]
+  [@guan2023leveraging]
+
 ## Sources
 
 - [@bohnet2024exploring] Bohnet, B., Nova, A., Parisi, A. T., Swersky, K., Goshvadi, K., Dai, H., Schuurmans, D., Fiedel, N., & Sedghi, H. (2024). Exploring and benchmarking the planning capabilities of large language models. arXiv:2406.13094. preprint. verified (verifier: arXiv record matches, 9 authors, Google DeepMind; OpenReview shows the ICLR 2025 submission was rejected, no peer-reviewed version found; challenge claim qualified against Tables 2 and 4)
 - [@bylander1994computational] Bylander, T. (1994). The computational complexity of propositional STRIPS planning. Artificial Intelligence, 69(1-2), 165-204. doi:10.1016/0004-3702(94)90081-7. verified (verifier: Crossref match; PSPACE-completeness of plan existence restated with this citation in Helmert 2006, JAIR 26)
 - [@cao2026automating] Cao, D., Katz, M., Kokel, H., Srinivas, K., & Sohrabi, S. (2026). Automating Thought of Search: A journey towards soundness and completeness. Proceedings of the International Conference on Automated Planning and Scheduling, 36(1), 591-600. doi:10.1609/icaps.v36i1.42877 (preprint arXiv:2408.11326; student abstract at AAAI 2025, doi:10.1609/aaai.v39i28.35240). verified (verifier: Crossref match for the ICAPS and AAAI student-abstract DOIs)
 - [@chervonyi2025gold] Chervonyi, Y., Trinh, T. H., Olšák, M., Yang, X., Nguyen, H., Menegali, M., Jung, J., Kim, J., Verma, V., Le, Q. V., & Luong, T. (2025). Gold-medalist performance in solving olympiad geometry with AlphaGeometry2. arXiv:2502.03544. preprint. verified (verifier: arXiv record, v3 December 2025; no peer-reviewed version found; claim checked against abstract)
-- [@chollet2019measure] Chollet, F. (2019). On the measure of intelligence. arXiv:1911.01547. preprint. verified (verifier: arXiv record; claim checked against abstract)
-- [@chollet2024arc] Chollet, F., Knoop, M., Kamradt, G., & Landers, B. (2024). ARC Prize 2024: Technical report. arXiv:2412.04604. preprint, non-peer-reviewed technical report. verified (verifier: arXiv record; figures checked against abstract)
+- [@chollet2019measure] Chollet, F. (2019). On the measure of intelligence. arXiv:1911.01547. preprint. verified (verifier: arXiv record; claim checked against abstract; full text v2 read in the 2026-12-07 pass, secs. II.2.3 and III.1.4; internal-debates use corrected)
+- [@chollet2024arc] Chollet, F., Knoop, M., Kamradt, G., & Landers, B. (2024). ARC Prize 2024: Technical report. arXiv:2412.04604. preprint, non-peer-reviewed technical report. verified (verifier: arXiv record; figures checked against abstract; full text v2 read in the 2026-12-07 pass, secs. 3.1, 3.3 and 4.2)
 - [@chollet2026arc] Chollet, F., Knoop, M., Kamradt, G., & Landers, B. (2026). ARC Prize 2025: Technical report. arXiv:2601.10904. preprint, non-peer-reviewed technical report. verified (verifier: arXiv record, v1 15 January 2026; figures checked against abstract)
 - [@chou2000deductive] Chou, S.-C., Gao, X.-S., & Zhang, J.-Z. (2000). A deductive database approach to automated geometry theorem proving and discovering. Journal of Automated Reasoning, 25(3), 219-246. doi:10.1023/A:1006171315513. verified (verifier: Crossref match; AlphaGeometry cites it as the deductive-database engine, ref. 10)
 - [@correa2025classical] Corrêa, A. B., Pereira, A. G., & Seipp, J. (2025). Classical planning with LLM-generated heuristics: Challenging the state of the art with Python code. Advances in Neural Information Processing Systems 38 (NeurIPS 2025), 47040-47078. doi:10.52202/085713-1401 (preprint arXiv:2503.18809). verified (verifier: Crossref match; claim checked against abstract)
@@ -794,7 +965,7 @@ interface.
 - [@garcez2019neuralsymbolic] d'Avila Garcez, A., Gori, M., Lamb, L. C., Serafini, L., Spranger, M., & Tran, S. N. (2019). Neural-symbolic computing: An effective methodology for principled integration of machine learning and reasoning. Journal of Applied Logics (IfCoLog), 6(4), 611-631 (per OpenAlex). arXiv:1905.06088. verified (verifier: City Research Online record of the accepted version confirms Journal of Applied Logics 6(4), 611-631; arXiv record matches; finding 48 qualified against the text)
 - [@garcez2023neurosymbolic] d'Avila Garcez, A., & Lamb, L. C. (2023). Neurosymbolic AI: The 3rd wave. Artificial Intelligence Review, 56(11), 12387-12406. doi:10.1007/s10462-023-10448-w. verified (verifier: Crossref match; claim checked against abstract and introduction)
 - [@ghallab2004automated] Ghallab, M., Nau, D., & Traverso, P. (2004). Automated planning: Theory and practice. San Francisco: Morgan Kaufmann (Elsevier). ISBN 978-1-55860-856-6 (chapter DOIs under 10.1016/B978-155860856-6). verified (verifier: Library of Congress LCCN 2003064381 and Open Library match, Elsevier/Morgan Kaufmann 2004; background reference for the classical planning formalism)
-- [@guan2023leveraging] Guan, L., Valmeekam, K., Sreedharan, S., & Kambhampati, S. (2023). Leveraging pre-trained large language models to construct and utilize world models for model-based task planning. Advances in Neural Information Processing Systems 36, 79081-79094. doi:10.52202/075280-3459. verified (verifier: Crossref match; claim checked against abstract)
+- [@guan2023leveraging] Guan, L., Valmeekam, K., Sreedharan, S., & Kambhampati, S. (2023). Leveraging pre-trained large language models to construct and utilize world models for model-based task planning. Advances in Neural Information Processing Systems 36, 79081-79094. doi:10.52202/075280-3459 (arXiv:2305.14909). verified (verifier: Crossref match; claim checked against abstract; full text v2 read in the 2026-12-07 pass, secs. 4.3, 5.2, 5.3 and Table 2; finding 24 and the finding 53 table row corrected)
 - [@gundawar2024robusta] Gundawar, A., Verma, M., Guan, L., Valmeekam, K., Bhambri, S., & Kambhampati, S. (2024). Robust planning with LLM-Modulo framework: Case study in travel planning. arXiv:2405.20625. preprint (workshop paper, marked "under review"). verified (verifier: arXiv record; figures checked against Table 1 and Section 4.3)
 - [@gundawar2024robustb] Gundawar, A., Valmeekam, K., Verma, M., & Kambhampati, S. (2024). Robust planning with compound LLM architectures: An LLM-Modulo approach. arXiv:2411.14484. preprint. verified (verifier: arXiv record; no peer-reviewed version found)
 - [@hao2025large] Hao, Y., Chen, Y., Zhang, Y., & Fan, C. (2025). Large language models can solve real-world planning rigorously with formal verification tools. Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics (NAACL 2025), Volume 1, 3434-3483. doi:10.18653/v1/2025.naacl-long.176. verified (verifier: Crossref match; claim checked against abstract)
@@ -809,7 +980,7 @@ interface.
 - [@kambhampati2025reasoning] Kambhampati, S., Stechly, K., & Valmeekam, K. (2025). (How) do reasoning models reason? Annals of the New York Academy of Sciences, 1547(1), 33-40. doi:10.1111/nyas.15339 (preprint: arXiv:2504.09762 v1). verified (verifier: Crossref match)
 - [@kambhampati2025stop] Kambhampati, S., Stechly, K., Valmeekam, K., Saldyt, L., Bhambri, S., Palod, V., Gundawar, A., Samineni, S. R., Kalwar, D., & Biswas, U. (2025). Stop anthropomorphizing intermediate tokens as reasoning/thinking traces! arXiv:2504.09762 v2 (27 May 2025). preprint; a revised version (v3 onward; author order changed and Gundawar no longer an author) is labelled "Position" and appears in the ICML 2026 Position Paper Track, https://openreview.net/forum?id=nP7rL36vYj. verified (verifier: arXiv v2 author list matches; ICML 2026 record confirmed on OpenReview; note on revised author list amended)
 - [@katz2024thought] Katz, M., Kokel, H., Srinivas, K., & Sohrabi, S. (2024). Thought of Search: Planning with language models through the lens of efficiency. Advances in Neural Information Processing Systems 37, 138491-138568. doi:10.52202/079017-4395. verified (verifier: Crossref match; claim checked against abstract)
-- [@kautz2022third] Kautz, H. (2022). The third AI summer: AAAI Robert S. Engelmore Memorial Lecture. AI Magazine, 43(1), 105-125. doi:10.1002/aaai.12036 (a second record exists: 43(1), 93-104, doi:10.1609/aimag.v43i1.19122). verified (verifier: Crossref match for both DOIs; taxonomy and quotations checked against the author-hosted Wiley PDF, pp. 118-120)
+- [@kautz2022third] Kautz, H. (2022). The third AI summer: AAAI Robert S. Engelmore Memorial Lecture. AI Magazine, 43(1), 105-125. doi:10.1002/aaai.12036 (a second record exists: 43(1), 93-104, doi:10.1609/aimag.v43i1.19122). verified (verifier: Crossref match for both DOIs; taxonomy and quotations checked against the author-hosted Wiley PDF, pp. 118-120; type-4 and System 1 training passages re-read in the 2026-12-07 pass, pp. 119-120)
 - [@lample2020deep] Lample, G., & Charton, F. (2020). Deep learning for symbolic mathematics. International Conference on Learning Representations (ICLR 2020). arXiv:1912.01412. verified (verifier: OpenReview and dblp list it at ICLR 2020; arXiv record matches; claim checked against abstract and Kautz p. 119)
 - [@lehnert2024beyond] Lehnert, L., Sukhbaatar, S., Su, D., Zheng, Q., McVay, P., Rabbat, M., & Tian, Y. (2024). Beyond A*: Better planning with transformers via search dynamics bootstrapping. First Conference on Language Modeling (COLM 2024). https://openreview.net/forum?id=SGoVIC0u0f (preprint arXiv:2402.14083; an earlier five-author version was a poster at the ICLR 2024 LLMAgents workshop). corrected (verifier: was listed as an arXiv preprint; OpenReview shows the COLM 2024 paper with the same seven authors, surname spelled McVay; figures checked against the abstract)
 - [@li2025combining] Li, W.-D., Hu, K., Larsen, C., Wu, Y., Alford, S., Woo, C., Dunn, S. M., Tang, H., Zheng, W.-L., Pu, Y., & Ellis, K. (2025). Combining induction and transduction for abstract reasoning. International Conference on Learning Representations (ICLR 2025). https://proceedings.iclr.cc/paper_files/paper/2025/hash/35ee921eb17e9b4c3e73b6e2ae0d55ba-Abstract-Conference.html (arXiv:2411.02272; the updated arXiv version adds Naim, M., Nguyen, D., & Tavares, Z. for 14 authors). corrected (verifier: author list had been taken from the arXiv version; the ICLR 2025 paper has 11 authors; claim checked against abstract)
@@ -820,14 +991,14 @@ interface.
 - [@mao2019neurosymbolic] Mao, J., Gan, C., Kohli, P., Tenenbaum, J. B., & Wu, J. (2019). The neuro-symbolic concept learner: Interpreting scenes, words, and sentences from natural supervision. International Conference on Learning Representations (ICLR 2019, oral). arXiv:1904.12584. verified (verifier: OpenReview ICLR 2019 record rJgMlhRctm and arXiv record; claim checked against abstract)
 - [@marcus2001algebraic] Marcus, G. F. (2001). The algebraic mind: Integrating connectionism and cognitive science. Cambridge, MA: MIT Press. doi:10.7551/mitpress/1187.001.0001. verified (verifier: Crossref monograph record matches)
 - [@marcus2019rebooting] Marcus, G., & Davis, E. (2019). Rebooting AI: Building artificial intelligence we can trust. New York: Pantheon. non-peer-reviewed trade book. verified (verifier: Library of Congress LCCN 2019005842 and Open Library match, ISBN 9781524748258; claim checked via Kautz's summary, p. 118)
-- [@marcus2020next] Marcus, G. (2020). The next decade in AI: Four steps towards robust artificial intelligence. arXiv:2002.06177. preprint, non-peer-reviewed essay. verified (verifier: arXiv record matches; claim checked against abstract)
+- [@marcus2020next] Marcus, G. (2020). The next decade in AI: Four steps towards robust artificial intelligence. arXiv:2002.06177. preprint, non-peer-reviewed essay. verified (verifier: arXiv record matches; claim checked against abstract; secs. 2.1.2-2.1.4, pp. 17-22, read in the 2026-12-07 pass)
 - [@momennejad2023evaluating] Momennejad, I., Hasanbeig, H., Vieira Frujeri, F., Sharma, H., Jojic, N., Palangi, H., Ness, R., & Larson, J. (2023). Evaluating cognitive maps and planning in large language models with CogEval. Advances in Neural Information Processing Systems 36, 69736-69751. doi:10.52202/075280-3056. verified (verifier: Crossref match, eight authors in this order, Crossref lists "Frujeri, Felipe Vieira"; claim checked against abstract and discussion)
 - [@newell1976computer] Newell, A., & Simon, H. A. (1976). Computer science as empirical inquiry: Symbols and search. Communications of the ACM, 19(3), 113-126. doi:10.1145/360018.360022. verified (verifier: Crossref match)
 - [@nieuwenhuis2006solving] Nieuwenhuis, R., Oliveras, A., & Tinelli, C. (2006). Solving SAT and SAT Modulo Theories: From an abstract Davis-Putnam-Logemann-Loveland procedure to DPLL(T). Journal of the ACM, 53(6), 937-977. doi:10.1145/1217856.1217859. verified (verifier: Crossref match; the LLM-Modulo position paper itself cites Nieuwenhuis & Oliveras, SAT 2006, for the name)
 - [@olausson2023linc] Olausson, T. X., Gu, A., Lipkin, B., Zhang, C. E., Solar-Lezama, A., Tenenbaum, J. B., & Levy, R. (2023). LINC: A neurosymbolic approach for logical reasoning by combining language models with first-order logic provers. Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023), 5153-5176. doi:10.18653/v1/2023.emnlp-main.313. verified (verifier: Crossref match; figures checked against full text)
 - [@pan2023logiclm] Pan, L., Albalak, A., Wang, X., & Wang, W. Y. (2023). Logic-LM: Empowering large language models with symbolic solvers for faithful logical reasoning. Findings of the Association for Computational Linguistics: EMNLP 2023, 3806-3824. doi:10.18653/v1/2023.findings-emnlp.248. verified (verifier: Crossref match; figures checked against full text; 39.2% and 18.4% are average relative gains over the three base LLMs and five datasets)
 - [@romeraparedes2024mathematical] Romera-Paredes, B., Barekatain, M., Novikov, A., Balog, M., Kumar, M. P., Dupont, E., Ruiz, F. J. R., Ellenberg, J. S., Wang, P., Fawzi, O., Kohli, P., & Fawzi, A. (2024). Mathematical discoveries from program search with large language models. Nature, 625(7995), 468-475 (published online 14 December 2023; Crossref issue year 2023). doi:10.1038/s41586-023-06924-6. verified (verifier: Crossref match; claim checked against abstract)
-- [@sel2025llms] Sel, B., Jia, R., & Jin, M. (2025). LLMs can plan only if we tell them. International Conference on Learning Representations (ICLR 2025), 78024-78064. https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1e67cde895c3c91edb43569ad0df260-Abstract-Conference.html (arXiv:2501.13545). verified (verifier: ICLR 2025 proceedings metadata and OpenReview poster record K3KrOsR6y9 match; challenge claim qualified against Table 3)
+- [@sel2025llms] Sel, B., Jia, R., & Jin, M. (2025). LLMs can plan only if we tell them. International Conference on Learning Representations (ICLR 2025), 78024-78064. https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1e67cde895c3c91edb43569ad0df260-Abstract-Conference.html (arXiv:2501.13545). verified (verifier: ICLR 2025 proceedings metadata and OpenReview poster record K3KrOsR6y9 match; challenge claim qualified against Table 3; full text re-read in the 2026-12-07 pass: evaluated instance set not reported, LLM-Modulo comparison in Challenge 2 corrected)
 - [@shojaee2025illusion] Shojaee, P., Mirzadeh, I., Alizadeh, K., Horton, M., Bengio, S., & Farajtabar, M. (2025). The illusion of thinking: Understanding the strengths and limitations of reasoning models via the lens of problem complexity. Advances in Neural Information Processing Systems 38 (NeurIPS 2025), 119605-119646. doi:10.52202/085713-3603. verified (verifier: Crossref match, which lists "Alizadeh vahid, Keivan"; arXiv:2506.06941 comment "NeurIPS 2025"; claim checked against abstract; dispute covered in 09)
 - [@silver2016mastering] Silver, D., Huang, A., Maddison, C. J., Guez, A., Sifre, L., van den Driessche, G., et al. (2016). Mastering the game of Go with deep neural networks and tree search. Nature, 529(7587), 484-489. doi:10.1038/nature16961. verified (verifier: Crossref match, 20 authors; finding 34 reworded because the paper describes AlphaGo, not AlphaZero)
 - [@silver2024generalized] Silver, T., Dan, S., Srinivas, K., Tenenbaum, J. B., Kaelbling, L. P., & Katz, M. (2024). Generalized planning in PDDL domains with pretrained large language models. Proceedings of the AAAI Conference on Artificial Intelligence, 38(18), 20256-20264. doi:10.1609/aaai.v38i18.30006. verified (verifier: Crossref match; finding 28 qualified against Table 1)
@@ -840,7 +1011,7 @@ interface.
 - [@trinh2024solving] Trinh, T. H., Wu, Y., Le, Q. V., He, H., & Luong, T. (2024). Solving olympiad geometry without human demonstrations. Nature, 625(7995), 476-482. doi:10.1038/s41586-023-06747-5 (author correction: Nature 627, E8, doi:10.1038/s41586-024-07115-7). PMCID PMC10794143. verified (verifier: Crossref match, including the author correction; figures checked against PMC full text, Table 1)
 - [@valmeekam2023large] Valmeekam, K., Marquez, M., & Kambhampati, S. (2023). Can large language models really improve by self-critiquing their own plans? arXiv:2310.08118. preprint (NeurIPS 2023 workshop paper). verified (verifier: arXiv record; OpenReview lists it at the FMDM workshop, NeurIPS 2023)
 - [@valmeekam2023planbench] Valmeekam, K., Marquez, M., Olmo, A., Sreedharan, S., & Kambhampati, S. (2023). PlanBench: An extensible benchmark for evaluating large language models on planning and reasoning about change. Advances in Neural Information Processing Systems 36 (Datasets and Benchmarks), 38975-38987. doi:10.52202/075280-1693 (first released 2022 as arXiv:2206.10498 under the title "Large language models still can't plan"). verified (verifier: Crossref and arXiv records match; claim checked against full text)
-- [@valmeekam2023planning] Valmeekam, K., Marquez, M., Sreedharan, S., & Kambhampati, S. (2023). On the planning abilities of large language models: A critical investigation. Advances in Neural Information Processing Systems 36, 75993-76005. doi:10.52202/075280-3320 (arXiv:2305.15771). verified (verifier: Crossref and arXiv records match; figures checked against Tables 1, 2 and 4 and Section 5; LPG claim in finding 20 qualified)
+- [@valmeekam2023planning] Valmeekam, K., Marquez, M., Sreedharan, S., & Kambhampati, S. (2023). On the planning abilities of large language models: A critical investigation. Advances in Neural Information Processing Systems 36, 75993-76005. doi:10.52202/075280-3320 (arXiv:2305.15771). verified (verifier: Crossref and arXiv records match; figures checked against Tables 1, 2 and 4 and Section 5; LPG claim in finding 20 qualified; back-prompting instance set and human-baseline sampling re-checked in the 2026-12-07 pass, Sections 4 and 5.2)
 - [@valmeekam2024llms] Valmeekam, K., Stechly, K., & Kambhampati, S. (2024). LLMs still can't plan; can LRMs? A preliminary evaluation of OpenAI's o1 on PlanBench. arXiv:2409.13373. preprint. verified (verifier: arXiv record; figures checked against Tables 1-4)
 - [@valmeekam2025beyond] Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S. (2026). Beyond semantics: The unreasonable effectiveness of reasonless intermediate tokens. Transactions on Machine Learning Research. https://openreview.net/forum?id=gDE7YcRC3F (preprint arXiv:2505.13775, 2025). corrected (was listed as 2025 with venue taken from the arXiv comment; OpenReview shows TMLR acceptance published May 2026)
 - [@valmeekam2025systematic] Valmeekam, K., Stechly, K., Gundawar, A., & Kambhampati, S. (2025). A systematic evaluation of the planning and scheduling abilities of the reasoning model o1. Transactions on Machine Learning Research. https://openreview.net/forum?id=FkKBxp0FhR (published form of arXiv:2410.02162, "Planning in strawberry fields"). verified (verifier: OpenReview TMLR record, published April 2025; claim checked against abstract)

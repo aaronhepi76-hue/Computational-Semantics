@@ -228,7 +228,7 @@
   "status": "verified",
   "claim_fidelity": "partially",
   "evidence_url": "https://stir.ac.uk/research/hub/publication/749782",
-  "note": "Crossref and OpenAlex give Grieves first (the Stirling repository lists Dudchenko first). Abstract (Stirling record): task built to replicate a child study by Hazen, Lockman & Pick (1978); 110 training trials on a route through four square environments; route blocked, three novel routes offered; no shortcut, again none after extra training; naive rats chose the shortcut only after unrewarded pre-exposure; rats 'lack the capacity for a novel spatial inference'. Finding 47 had said the study was a rat analogue of the Landau blind-child task (finding 12), and C7 that rats fail a test 'that a blind child passes'; both corrected."
+  "note": "Crossref and OpenAlex give Grieves first (the Stirling repository lists Dudchenko first). Abstract (Stirling record): task built to replicate a child study by Hazen, Lockman & Pick (1978); 110 training trials on a route through four square environments; route blocked, three novel routes offered; no shortcut, again none after extra training; naive rats chose the shortcut only after unrewarded pre-exposure; rats 'lack the capacity for a novel spatial inference'. Finding 47 had said the study was a rat analogue of the Landau blind-child task (finding 12), and C7 that rats fail a test 'that a blind child passes'; both corrected. Pass p90 (2026-12-07), residual R33: the child study is now recorded as hazen1978development (14_..._p90.json) and finding 47 cites it."
  },
  {
   "key": "guilford2014route",
@@ -431,7 +431,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://www.nature.com/articles/36840",
-  "note": "Crossref match (Nov 1997). Nature abstract: nutcrackers learn to find 'the point halfway between two landmarks that vary in the distance that separates them' and find it with new inter-landmark distances; 'two distinct processes': directional bearings to the implied line and finding the place along it. Finding 27 matches. The authors' 1999 reply to Biegler et al. (Animal Behaviour 57, F9-F10; UNL DigitalCommons) says birds generalised to novel distances 'within the range of distances used during training', i.e. interpolation; a verifier note was added to finding 27. The KQ3 takeaway's statement that the literature does not settle this should be revisited by the researcher."
+  "note": "Crossref match (Nov 1997). Nature abstract: nutcrackers learn to find 'the point halfway between two landmarks that vary in the distance that separates them' and find it with new inter-landmark distances; 'two distinct processes': directional bearings to the implied line and finding the place along it. Finding 27 matches. The authors' 1999 reply to Biegler et al. (Animal Behaviour 57, F9-F10; UNL DigitalCommons) says birds generalised to novel distances 'within the range of distances used during training', i.e. interpolation; a verifier note was added to finding 27. The KQ3 takeaway's statement that the literature does not settle this should be revisited by the researcher. Pass p90 (2026-12-07), residuals R04 and R05: the 1999 reply now has its own verified record and key (kamil1999how) and the critique it answers is recorded as biegler1999how (both in 14_..._p90.json); finding 27 and C8 now cite them. The KQ3 takeaway was rewritten to say that the reply places the 1997 test distances within the trained range (interpolation)."
  },
  {
   "key": "kamil2000geometric",

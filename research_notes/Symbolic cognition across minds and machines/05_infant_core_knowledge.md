@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, PubMed, Crossref, OpenAlex]
-queries: ["Spelke Kinzler core knowledge", "What Babies Know core knowledge and composition", "object files indexing infants Leslie Xu Tremoulet Scholl", "Xu Carey numerical identity kind-based individuation", "catastrophic individuation failures infancy", "core systems of number object tracking approximate number", "newborn infants perceive abstract numbers", "Wynn addition subtraction replication meta-analysis", "geometric reorientation young children Hermer Spelke", "geometric module adaptive combination Newcombe", "Mundurucu geometry Dehaene Izard", "rule learning seven-month-old infants replication", "ManyBabies 3 algebraic rule learning", "profile of abstract rule learning meta-analysis", "neonate brain speech structure repetition", "symbolic labeling 5-month-old infants", "precursors of logical reasoning preverbal infants", "reasoning by exclusion in infancy Feiman Mody Carey", "disjunctive syllogism early childhood", "acquisition of modal concepts minimal representations possibility", "do nonlinguistic creatures deploy mental symbols for logical connectives", "abstract thematic roles infants", "combinatorial thought infants kind quantity", "Woodward goal object reach replication", "teleological stance rational action infants", "ManyBabies 4 helpers hinderers", "ManyBabies 2 action anticipation epistemic state", "implicit theory of mind systematic replication", "protracted development motor cortex rich interpretations infant cognition", "same different relation infants rule"]
+queries: ["Spelke Kinzler core knowledge", "What Babies Know core knowledge and composition", "object files indexing infants Leslie Xu Tremoulet Scholl", "Xu Carey numerical identity kind-based individuation", "catastrophic individuation failures infancy", "core systems of number object tracking approximate number", "newborn infants perceive abstract numbers", "Wynn addition subtraction replication meta-analysis", "geometric reorientation young children Hermer Spelke", "geometric module adaptive combination Newcombe", "Mundurucu geometry Dehaene Izard", "rule learning seven-month-old infants replication", "ManyBabies 3 algebraic rule learning", "profile of abstract rule learning meta-analysis", "neonate brain speech structure repetition", "symbolic labeling 5-month-old infants", "precursors of logical reasoning preverbal infants", "reasoning by exclusion in infancy Feiman Mody Carey", "disjunctive syllogism early childhood", "acquisition of modal concepts minimal representations possibility", "do nonlinguistic creatures deploy mental symbols for logical connectives", "abstract thematic roles infants", "combinatorial thought infants kind quantity", "Woodward goal object reach replication", "teleological stance rational action infants", "ManyBabies 4 helpers hinderers", "ManyBabies 2 action anticipation epistemic state", "implicit theory of mind systematic replication", "protracted development motor cortex rich interpretations infant cognition", "same different relation infants rule", "works citing Geambasu 2023 and ManyBabies 3 (OpenAlex cites filter)", "Gary Marcus publications 2023-2026", "Marcus reply ManyBabies 3 rule learning", "Correction to Infants' Social Evaluation of Helpers and Hinderers", "Current Biology dispatch Papeo 2024 abstract thematic roles", "works citing Papeo 2024 (OpenAlex cites filter)"]
 related_topics: ["01", "03", "04", "06", "07", "08", "13"]
 ---
 
@@ -487,7 +487,8 @@ available: (a) neural measures in newborns and 5-month-olds show repetition-stru
 sensitivity independent of looking-time preferences [@gervain2008neonate;
 @gervain2012binding; @kabdebon2019symbolic]; (b) the effect depends on stimulus meaning
 and communicative framing [@rabagliati2019profile; @ferguson2016communicative]. I found no
-published reply by Marcus or co-authors to ManyBabies 3 (see Gaps). Honest assessment: the
+published reply by Marcus or co-authors to ManyBabies 3 (see Gaps); a further search on
+7 December 2026 found none either (Addendum, R13). Honest assessment: the
 looking-time evidence that 7-month-olds generalise ABA/ABB rules to new syllables is not
 currently robust; the neural evidence shows that infants detect identity relations, which
 on its own does not decide between a variable-based rule and a perceptual identity
@@ -748,8 +749,9 @@ effect failed close and multi-lab replication (2023, 2026).
 (ii) hierarchical repetition patterns [@kovacs2014hierarchical], and (iii) abstract *same*
 [@hochmann2018infants]. Each needs independent replication.
 
-**Gaps.** No published response from the original authors to ManyBabies 3 was found; I did
-not obtain the ManyBabies 3 Discussion text.
+**Gaps.** No published response from the original authors to ManyBabies 3 was found
+(searched again on 7 December 2026); the ManyBabies 3 Discussion was read in the honesty and
+verification pass (Addendum, R13).
 
 ### Q6. Pre-verbal logic (debate)
 
@@ -843,6 +845,115 @@ All 22 seed items were found. Corrections and clarifications:
 - Can infants compose concepts from two core systems without any linguistic input (no
   labels), for example kind × number in a purely visual task?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R13 and R40 of `workflows/residuals_triage_2026-12-07.json`. New works are recorded
+in `bibliography/verification/05_infant_core_knowledge_p90.json`; two existing records were
+extended in place: `05_infant_core_knowledge_p4.json` (lucca2025infants, correction notice
+read) and `05_infant_core_knowledge_p6.json` (visser2026manybabies, Discussion read).
+Challenge C1 and the Q5 gaps paragraph now point here; four Sources entries were added and
+the lucca2025infants entry was annotated.
+
+- **R13 (source): a published reply by the rule-learning camp to the failed replications
+  of Marcus et al. (1999).** Outcome: no reply located; "no reply located" stands, dated
+  7 December 2026.
+  - *Search (7 December 2026).* OpenAlex lists of the works citing the four-lab
+    replication (12) and ManyBabies 3 (3 for the journal version, plus those citing its
+    PsyArXiv versions and its Stage 1 report); Crossref bibliographic searches from 2022
+    for replies, comments and responses on infant rule learning; Marcus's 2023-2026
+    publications in OpenAlex (24 items) and Crossref (on artificial intelligence, language
+    models and AI policy, plus essays and book chapters), none on infant rule learning;
+    the 2023-2026 publications indexed for the 1999 co-authors (P. M. Vishton,
+    S. Vijayan, S. Bandi Rao), none on the topic; and web searches, including Marcus's
+    blog. No published reply by Marcus or his co-authors to either replication was
+    located [@geambasu2023robustness; @visser2026manybabies], and the ManyBabies 3 report
+    cites none. One of Marcus's co-authors on the later rule-learning studies,
+    S. P. Johnson (the same ORCID in OpenAlex), is among the 84 ManyBabies 3 authors
+    [@marcus2007infant; @johnson2009abstract; @visser2026manybabies]; this is
+    co-authorship of the consortium report, not a separate statement of position.
+  - *What the replicating authors say about the defences open to the camp* (ManyBabies 3
+    Discussion, read in the PMC full text). They list five ways their stimuli differed
+    from the original (naturally spoken rather than synthesized syllables; sounds common
+    across languages rather than English-specific; amplitude, duration and pitch
+    controlled; A and B syllables differing in both consonant and vowel; possibly less
+    "meaningful" material) and argue that the null is unlikely to be due to these alone:
+    follow-up studies that did find the effect also controlled amplitude, duration and
+    pitch; a symbolic rule should generalise over any discriminable tokens and so "should
+    not be highly sensitive to small changes in stimulus characteristics"; and the
+    four-lab replication failed with the original stimuli. They concede that "some
+    unidentified property of our stimuli or design" cannot be ruled out, and report that
+    one participating laboratory found no effect even with a longer, 4-minute
+    familiarisation. They state that the null "challenges the claim that infants learn
+    abstract, grammatical rules, but it does not resolve the ongoing debate about whether
+    rule learning can be explained by neural network models that do not rely on symbolic
+    representations", and suggest that earlier positive results may reflect inflated
+    effect sizes or sensitivity to repetition or other surface features rather than the
+    intended rule. [Marr:A] [Evidence:developmental] [@visser2026manybabies;
+    @geambasu2023robustness] Linking inference: the looking-time preference is the
+    behavioural ([Marr:C]) index from which an operation over variables ([Marr:A]) was
+    inferred; without a reliable preference this paradigm no longer supplies evidence for
+    that operation, although a null in one paradigm does not by itself show that infants
+    lack it (compare Wagner et al.'s second reading, next item).
+  - *A further null result found by the search.* Wagner, Wermelinger, Hoffman and Daum
+    retested one ManyBabies 3 laboratory's infants (University of Zurich) about six months
+    later with the same gaze-contingent eye-tracking ABA/ABB task (preregistered).
+    Bayesian analyses gave no evidence of rule learning at either occasion (74 infants with
+    valid data at each; 5 to 12 months at the first, 11 to 18 months at the second) and no
+    clear evidence that individual novelty-preference scores were stable (66 infants with
+    both). The first occasion is that laboratory's ManyBabies 3 sample, so only the second
+    is new data; it extends the null to 11 to 18 months. The authors leave two readings
+    open: that infants do not reliably form and generalise repetition-based relations in
+    the canonical triplet task, or that infants may be capable of the abstraction but this
+    decontextualised task "does not provide a sensitive or reliable assay"; they add that
+    conclusions may differ for other task variants, stimulus sets or ages.
+    [Marr:C] [Evidence:developmental] [@wagner2026stability]
+  - *Responses left open to the camp.* No response by Marcus is on record. The positions
+    still available in these texts are the measure-insensitivity reading that Wagner et al.
+    leave open, the unidentified stimulus or design property that ManyBabies 3 concedes,
+    and the neural evidence already listed under C1 (which, as C1 notes, shows identity
+    detection without deciding between a variable-based rule and a perceptual identity
+    detector). None of these restores the behavioural effect. [Marr:A]
+    [@wagner2026stability; @visser2026manybabies]
+- **R40 (source): the ManyBabies 4 correction notice and the Current Biology dispatch on
+  Papeo et al. (2024).** Outcome: no figure reported in note 05 or Chapter 05 changes;
+  the dispatch's summary raises no challenge (its body was not obtained); a related
+  failed replication found by the same search is added.
+  - *Correction notice* (Developmental Science 28(4), e70029, May 2025,
+    https://doi.org/10.1111/desc.70029; read in the publisher PDF deposited in the
+    University of Amsterdam repository). It corrects one exploratory sentence in section
+    3.3. The reported main effect of habituation status on infants' choices (53.29% of
+    infants who habituated and 49.21% of those who did not chose the Helper/Push-Up
+    character) came from an uncentred condition predictor and was a simple effect within
+    the nonsocial condition; with condition centred there is no main effect of
+    habituation status (b = 0.20, 95% CI [-0.25, 0.63], BF01 = 1.73). The notice states:
+    "all reported analyses remain accurate. No study conclusions are altered." The figures
+    used in finding 71 and Chapter 05 (1,018 infants tested, 567 included, 49.34% chose the
+    Helper, 55.85% chose the pusher-up in the nonsocial condition, neither different from
+    chance or from each other) are unaffected; finding 71 stands. [Marr:C]
+    [Evidence:developmental] [@lucca2025infants]
+  - *Dispatch.* Hafri's dispatch (commissioned commentary, not peer reviewed; PubMed
+    types it a Comment on Papeo et al.) endorses the authors' reading in its summary: "New
+    work shows that seven-month-olds can entertain such structured thoughts even before
+    acquiring their native language, revealing the origins of this sophisticated ability."
+    The summary raises no challenge. The full text was not obtained (the publisher's pages
+    refused automated access), so any caveats in the body are unchecked.
+    [Marr:A] [Evidence:review] [@hafri2024cognitive; @papeo2024abstract]
+  - *A related challenge found by the same search.* Meewis et al. could not replicate,
+    in 6-month-olds (habituation-dishabituation), the finding of Leslie and Keeble that
+    reversing a Michottean launching event (one object setting another in motion) produces
+    dishabituation, which Leslie and Keeble read as a reversal of agent and patient roles;
+    adults and Guinea baboons (conditional match-to-sample) showed no effect specific to
+    reversed launches. The authors conclude that inconsistent results "call into question
+    the role reversal paradigm for Michottean launches to study event role attribution".
+    [Marr:A] [Evidence:developmental] [@meewis2026evidence; @leslie1987infants] Only the
+    abstract was read, so sample sizes and what the paper says about Papeo et al. (which it
+    cites) are unchecked. It does not test Papeo et al.'s paradigm, which used posture and
+    relative-position cues in interactions between two people [@papeo2024abstract], so the
+    two results do not conflict. It bears on the open question above whether infant
+    agent/patient structure extends to non-social causal events: for launching displays
+    at 6 months the evidence is now inconsistent across studies, while Papeo et al.'s
+    evidence for social events at 7 months remains a single study.
+
 ## Sources
 
 - [@alderete2025three] Alderete, S., & Xu, F. (2025). Three-year-old children can reason via disjunctive syllogism. PsyArXiv. https://doi.org/10.31234/osf.io/zxktm_v1 — preprint (not peer reviewed); verified
@@ -899,6 +1010,7 @@ All 22 seed items were found. Corrections and clarifications:
 - [@gervain2008neonate] Gervain, J., Macagno, F., Cogoi, S., Peña, M., & Mehler, J. (2008). The neonate brain detects speech structure. PNAS, 105(37), 14222-14227. https://doi.org/10.1073/pnas.0806530105 — verified
 - [@gervain2012binding] Gervain, J., Berent, I., & Werker, J. F. (2012). Binding at birth: The newborn brain detects identity relations and sequential position in speech. Journal of Cognitive Neuroscience, 24(3), 564-574. https://doi.org/10.1162/jocn_a_00157 — verified
 - [@green2021object] Green, E. J., & Quilty-Dunn, J. (2021). What is an object file? British Journal for the Philosophy of Science, 72(3), 665-699. https://doi.org/10.1093/bjps/axx055 — verified
+- [@hafri2024cognitive] Hafri, A. (2024). Cognitive development: The origins of structured thought in the mind. Current Biology, 34(18), R856-R859. https://doi.org/10.1016/j.cub.2024.07.096 — verified (dispatch on Papeo et al. 2024; commissioned commentary, not peer reviewed; summary read, full text not obtained)
 - [@haith1998put] Haith, M. M. (1998). Who put the cog in infant cognition? Is rich interpretation too costly? Infant Behavior and Development, 21(2), 167-179. https://doi.org/10.1016/s0163-6383(98)90001-7 — verified
 - [@halberda2003development] Halberda, J. (2003). The development of a word-learning strategy. Cognition, 87(1), B23-B34. https://doi.org/10.1016/s0010-0277(02)00186-5 — verified
 - [@halberda2006dax] Halberda, J. (2006). Is this a dax which I see before me? Use of the logical argument disjunctive syllogism supports word-learning in children and adults. Cognitive Psychology, 53(4), 310-344. https://doi.org/10.1016/j.cogpsych.2006.04.003 — verified
@@ -933,12 +1045,13 @@ All 22 seed items were found. Corrections and clarifications:
 - [@lee2011young] Lee, S. A., & Spelke, E. S. (2011). Young children reorient by computing layout geometry, not by matching images of the environment. Psychonomic Bulletin & Review, 18(1), 192-198. https://doi.org/10.3758/s13423-010-0035-z — verified (online 2010)
 - [@lee2012navigation] Lee, S. A., Sovrano, V. A., & Spelke, E. S. (2012). Navigation as a source of geometric knowledge: Young children's use of length, angle, distance, and direction in a reorientation task. Cognition, 123(1), 144-161. https://doi.org/10.1016/j.cognition.2011.12.015 — verified
 - [@leibovich2017sense] Leibovich, T., Katzin, N., Harel, M., & Henik, A. (2017). From "sense of number" to "sense of magnitude": The role of continuous magnitudes in numerical cognition. Behavioral and Brain Sciences, 40, e164. https://doi.org/10.1017/s0140525x16000960 — verified
+- [@leslie1987infants] Leslie, A. M., & Keeble, S. (1987). Do six-month-old infants perceive causality? Cognition, 25(3), 265-288. https://doi.org/10.1016/s0010-0277(87)80006-9 — verified (cited only as the target of Meewis et al. 2026; not read)
 - [@leslie1998indexing] Leslie, A. M., Xu, F., Tremoulet, P. D., & Scholl, B. J. (1998). Indexing and the object concept: Developing 'what' and 'where' systems. Trends in Cognitive Sciences, 2(1), 10-18. https://doi.org/10.1016/s1364-6613(97)01113-3 — verified
 - [@lipton2003origins] Lipton, J. S., & Spelke, E. S. (2003). Origins of number sense: Large-number discrimination in human infants. Psychological Science, 14(5), 396-401. https://doi.org/10.1111/1467-9280.01453 — verified
 - [@liu2017six] Liu, S., & Spelke, E. S. (2017). Six-month-old infants expect agents to minimize the cost of their actions. Cognition, 160, 35-42. https://doi.org/10.1016/j.cognition.2016.12.007 — verified
 - [@liu2017ten] Liu, S., Ullman, T. D., Tenenbaum, J. B., & Spelke, E. S. (2017). Ten-month-old infants infer the value of goals from the costs of actions. Science, 358(6366), 1038-1041. https://doi.org/10.1126/science.aag2132 — verified
 - [@liu2023evidence] Liu, S., Raz, G., Kamps, F. S., Grossmann, T., & Saxe, R. (2023). No evidence for discontinuity between infants and adults. Trends in Cognitive Sciences, 27(8), 694-695. https://doi.org/10.1016/j.tics.2023.04.003 — verified
-- [@lucca2025infants] Lucca, K., Yuen, F., Wang, Y., et al. (ManyBabies 4; 94 authors, last author Hamlin, J. K.) (2025). Infants' social evaluation of helpers and hinderers: A large-scale, multi-lab, coordinated replication study. Developmental Science, 28(1), e13581. https://doi.org/10.1111/desc.13581 — corrected (second author's name is "Yuen, Francis" with no middle initial in Crossref and PubMed; online 2024; correction: https://doi.org/10.1111/desc.70029)
+- [@lucca2025infants] Lucca, K., Yuen, F., Wang, Y., et al. (ManyBabies 4; 94 authors, last author Hamlin, J. K.) (2025). Infants' social evaluation of helpers and hinderers: A large-scale, multi-lab, coordinated replication study. Developmental Science, 28(1), e13581. https://doi.org/10.1111/desc.13581 — corrected (second author's name is "Yuen, Francis" with no middle initial in Crossref and PubMed; online 2024; correction: https://doi.org/10.1111/desc.70029, read 2026-12-07: it corrects only an exploratory habituation-status sentence and changes no figure cited here)
 - [@luo2005selfpropelled] Luo, Y., & Baillargeon, R. (2005). Can a self-propelled box have a goal? Psychological reasoning in 5-month-old infants. Psychological Science, 16(8), 601-608. https://doi.org/10.1111/j.1467-9280.2005.01582.x — verified
 - [@marcus1999reply] Marcus, G. F. (1999). Reply to Seidenberg and Elman. Trends in Cognitive Sciences, 3(8), 289. https://doi.org/10.1016/s1364-6613(99)01357-1 — verified
 - [@marcus1999rule] Marcus, G. F., Vijayan, S., Bandi Rao, S., & Vishton, P. M. (1999). Rule learning by seven-month-old infants. Science, 283(5398), 77-80. https://doi.org/10.1126/science.283.5398.77 — verified
@@ -946,6 +1059,7 @@ All 22 seed items were found. Corrections and clarifications:
 - [@marcus2007infant] Marcus, G. F., Fernandes, K. J., & Johnson, S. P. (2007). Infant rule learning facilitated by speech. Psychological Science, 18(5), 387-391. https://doi.org/10.1111/j.1467-9280.2007.01910.x — verified
 - [@margoni2024violation] Margoni, F., Surian, L., & Baillargeon, R. (2024). The violation-of-expectation paradigm: A conceptual overview. Psychological Review, 131(3), 716-748. https://doi.org/10.1037/rev0000450 — verified
 - [@mccrink2004large] McCrink, K., & Wynn, K. (2004). Large-number addition and subtraction by 9-month-old infants. Psychological Science, 15(11), 776-781. https://doi.org/10.1111/j.0956-7976.2004.00755.x — verified
+- [@meewis2026evidence] Meewis, F., Barezzi, I., Hababou-Bernson, M., Fagot, J., Claidière, N., & Dautriche, I. (2026). No evidence for agent-patient role attribution in human infants, human adults, and Guinea baboons (Papio papio). Cognitive Science, 50(1), e70167. https://doi.org/10.1111/cogs.70167 — verified (online 27 January 2026; abstract read)
 - [@mody2016emergence] Mody, S., & Carey, S. (2016). The emergence of reasoning by the disjunctive syllogism in early childhood. Cognition, 154, 40-48. https://doi.org/10.1016/j.cognition.2016.05.012 — verified
 - [@nallet2023neonate] Nallet, C., Berent, I., Werker, J. F., & Gervain, J. (2023). The neonate brain's sensitivity to repetition-based structure: Specific to speech? Developmental Science, 26(6), e13408. https://doi.org/10.1111/desc.13408 — verified
 - [@newcombe2010young] Newcombe, N. S., Ratliff, K. R., Shallcross, W. L., & Twyman, A. D. (2010). Young children's use of features to reorient is more than just associative: Further evidence against a modular view of spatial processing. Developmental Science, 13(1), 213-220. https://doi.org/10.1111/j.1467-7687.2009.00877.x — verified (online 2009)
@@ -989,6 +1103,7 @@ All 22 seed items were found. Corrections and clarifications:
 - [@twyman2010five] Twyman, A. D., & Newcombe, N. S. (2010). Five reasons to doubt the existence of a geometric module. Cognitive Science, 34(7), 1315-1356. https://doi.org/10.1111/j.1551-6709.2009.01081.x — verified
 - [@uller1999representations] Uller, C., Carey, S., Huntley-Fenner, G., & Klatt, L. (1999). What representations might underlie infant numerical knowledge? Cognitive Development, 14(1), 1-36. https://doi.org/10.1016/s0885-2014(99)80016-1 — verified
 - [@visser2026manybabies] Visser, I., Geambaşu, A., Kachergis, G., Oliveira, C. M., Rocha-Hidalgo, J., Zettersten, M., et al. (ManyBabies 3) (2026). ManyBabies 3: A multi-lab study of infant algebraic rule learning. Developmental Science, 29(6), e70259. https://doi.org/10.1111/desc.70259 — verified (84 authors, last author Levelt, C. C.; online 15 September 2026)
+- [@wagner2026stability] Wagner, L., Wermelinger, S., Hoffman, V., & Daum, M. M. (2026). Stability in infant rule-learning? Infancy, 31(6), e70134. https://doi.org/10.1111/infa.70134 — verified (online 4 November 2026; full text read in PMC; the PsyArXiv preprint and OpenAlex give the third author as Damm, V. M.)
 - [@wakeley2000young] Wakeley, A., Rivera, S., & Langer, J. (2000). Can young infants add and subtract? Child Development, 71(6), 1525-1534. https://doi.org/10.1111/1467-8624.00244 — verified
 - [@wilcox1998object] Wilcox, T., & Baillargeon, R. (1998). Object individuation in infancy: The use of featural information in reasoning about occlusion events. Cognitive Psychology, 37(2), 97-155. https://doi.org/10.1006/cogp.1998.0690 — verified
 - [@woodward1998infants] Woodward, A. L. (1998). Infants selectively encode the goal object of an actor's reach. Cognition, 69(1), 1-34. https://doi.org/10.1016/s0010-0277(98)00058-4 — verified

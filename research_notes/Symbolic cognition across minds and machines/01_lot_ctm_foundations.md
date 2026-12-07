@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, Crossref, OpenAlex, arXiv API, publisher pages]
-queries: ["language of thought hypothesis symbolic compositional representation 2024 2025", "best game in town language of thought BBS commentaries (Crossref, ISSN 0140-525X, 2023)", "Gallistel King Memory and the Computational Brain critique addressable read-write memory", "Lake Baroni 2023 meta-learning compositionality Fodor Pylyshyn systematicity critique", "Marr Poggio 1976 From understanding computation to understanding neural circuitry AI Memo 357", "Dehaene symbols and mental programs human singularity criticism baboons", "Sable-Meyer geometric shape regularity effect human brain fMRI MEG", "Crossref bibliographic lookups for every seed and added source", "PubMed E-utilities abstracts for Dehaene-lab, comparative and infant papers"]
+queries: ["language of thought hypothesis symbolic compositional representation 2024 2025", "best game in town language of thought BBS commentaries (Crossref, ISSN 0140-525X, 2023)", "Gallistel King Memory and the Computational Brain critique addressable read-write memory", "Lake Baroni 2023 meta-learning compositionality Fodor Pylyshyn systematicity critique", "Marr Poggio 1976 From understanding computation to understanding neural circuitry AI Memo 357", "Dehaene symbols and mental programs human singularity criticism baboons", "Sable-Meyer geometric shape regularity effect human brain fMRI MEG", "Crossref bibliographic lookups for every seed and added source", "PubMed E-utilities abstracts for Dehaene-lab, comparative and infant papers", "p90 (2026-12-07): Crossref sub-article DOIs 10.7554/eLife.106464.N.saK and eLife API peer-review records", "p90: Crossref and Springer pages for Aizawa 1997 and Hadley 1997", "p90: OpenAlex works citing quiltydunn2023best, mcgrath2023properties and quiltydunn2023language, screened for co-occurrence or clustering analyses", "p90: Churchland and Sejnowski 1988 reprint; Cummins 2012 precis; What Babies Know chapter abstracts"]
 related_topics: ["02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]
 ---
 
@@ -499,10 +499,13 @@ contested at the implementational level.
     jeremiad") argued that the thesis partly unravels once the authors accept a
     functionalist point. He also argued that cortical uniformity suggests storage and
     computation are co-located and distributed, so there is no reason to expect
-    information to be shipped to a central processor (summary partially checked). Piccinini
-    and Bahar argue that neural computation is neither digital nor analog but *sui
-    generis*: spike trains are graded yet built of discrete spikes. This blocks direct
-    inferences from digital Turing architecture to neural mechanism. Piccinini (2025,
+    information to be shipped to a central processor [unchecked] (the review's full text
+    could not be obtained and only its opening paragraph is verified; a doubt about a
+    clean processor-memory separation is reported at second hand in
+    [@rescorla2015computational]; see note 08 Addendum, R09). Piccinini and Bahar argue
+    that neural computation is neither digital nor analog but *sui generis*: spike trains
+    are graded yet built of discrete spikes. This blocks direct inferences from digital
+    Turing architecture to neural mechanism. Piccinini (2025,
     preprint) goes further: the classical LoT is "ruled out" at the hardware level, and
     what is supported is a nonclassical LoT encoded nondigitally. [Marr:I]
     [Evidence:theoretical] [Evidence:review]
@@ -599,8 +602,10 @@ depends on which non-human species and how much training, and the 2026 eLife res
 leaves room for large vision networks to capture the late signals.
 
 **Gaps.** I found no formal published critique of Dehaene et al. (2022) as such. The
-eLife assessment notes reviewer doubt that the shape findings warrant the label
-"language of thought"; I saw this only through search summaries of the review pages.
+doubt that the shape findings warrant the label "language of thought" is in Reviewer
+#3's public review of the eLife paper, not in the eLife assessment, which instead finds
+the evidence for overlap with mathematical reasoning indirect; the reviews and the
+authors' response are now recorded in the addendum below. [corrected by verifier]
 
 ### G. Levels of analysis: Marr, Pylyshyn, Newell, and the pitfalls
 
@@ -666,10 +671,17 @@ a network that implements symbols as evidence against symbols.
     primitives, which blocks naive linking (cross-ref 02). [Marr:I→A]
     [Evidence:computational] [Evidence:theoretical]
     [@jonas2017could; @krakauer2017neuroscience; @poeppel2005defining]
-61. *Challenge to level autonomy.* Churchland and Sejnowski argue that there are many
-    levels of organisation, not three, and that the levels co-evolve, so that
-    implementation constrains algorithm. Piccinini and Bahar's *sui generis* neural
-    computation (finding 43) presses the same point. [Marr:A/I] [Evidence:theoretical]
+61. *Challenge to level autonomy.* Churchland and Sejnowski keep Marr's three levels of
+    analysis but argue that the nervous system has many levels of organisation (molecules
+    to systems), hence many levels of implementation, each with its own task description,
+    so that a single algorithmic level is "as oversimplified" as a single implementation
+    level. They grant that an algorithm is formally independent of its implementation
+    "in that sense, and that sense alone", but deny that this independence guides
+    discovery: neurobiological data constrain computational theories by narrowing the
+    search space, and research should proceed by a "coevolutionary" strategy in which
+    work at each level constrains and corrects the others. [corrected by verifier]
+    Piccinini and Bahar's *sui generis* neural computation (finding 43) presses on level
+    autonomy more strongly. [Marr:A/I] [Evidence:theoretical]
     [@churchland1988perspectives; @piccinini2013neural]
 
 **Inferences (operating rules for this review).**
@@ -740,10 +752,14 @@ stands. [corrected by verifier]
     systematicity is not peculiar to language-like schemes, so it does not uniquely
     favour a LoT. Aizawa's book-length treatment holds each systematicity and
     productivity argument to an explicit explanatory standard and assesses how far
-    classical, connectionist and tensor-product architectures meet it. (The objection that
-    classical architectures explain systematicity no better than connectionist ones
-    without auxiliary hypotheses is Aizawa's, but it was first made in a 1997 article not
-    cited here, and how the book states it was not checked.) [corrected by verifier] Johnson
+    classical, connectionist and tensor-product architectures meet it. The objection that
+    classical architectures do no better than connectionist ones was made in Aizawa's
+    1997 article: judged by explanatory arguments from the history of science,
+    connectionism "qua Connectionism" has no explanation of systematicity, and the
+    argument sets "such a high explanatory standard that not even Classicism can explain
+    the systematicity of thought" [@aizawa1997explaining]. Hadley replied that Aizawa
+    adopts a standard of explanation that many accepted scientific explanations could not
+    meet [@hadley1997explaining]. [corrected by verifier] Johnson
     argues that the systematicity of language, on which the argument for thought leans,
     is unclear or false on any non-trivial reading. QDPM themselves no longer rest the
     case on systematicity (finding 15). [Marr:A] [Evidence:theoretical]
@@ -935,6 +951,166 @@ species for ferrigno2021reasoning (baboons) against the full texts.
   implementation from a non-classical approximation in the same network?
   [@pylyshyn1984computation; @griffiths2026whither] (cross-ref 12)
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R10, R11, R14, R26 and R28 of `workflows/residuals_triage_2026-12-07.json`. New
+works are recorded in `bibliography/verification/01_lot_ctm_foundations_p90.json`;
+changed fidelity for existing works is recorded in place in
+`01_lot_ctm_foundations_p5.json`. Findings 61 and 67 and the section F gaps paragraph
+were corrected in place.
+
+- **R10a (check): Cummins (1996).** Outcome: the characterisation in finding 67 is
+  confirmed, and a second argument is added. The full text is still paywalled; the check
+  used Johnson's verbatim quotations of the 1996 text (pp. 594, 596, 604) and Cummins's
+  own later précis of the collection that reprints it. Cummins argues, first, that the
+  systematicity of thought cannot serve as a datum for the LoT: stated as "anyone who can
+  think that John loves Mary can think that Mary loves John", it already assumes that
+  thoughts have language-like propositional structure, so what is "patently systematic"
+  is language understanding. Second, systematic capacities "abound in human psychology"
+  outside language (whoever can see or imagine two objects can see or imagine them with
+  their locations switched), and systematic domains are best explained by
+  representations that share the domain's structure; arguments parallel to the
+  systematicity argument would then require structure-sharing representations for music,
+  space and colour, not a single LoT. [Marr:A] [Evidence:theoretical]
+  [@cummins1996systematicity; @cummins2012precis; @johnson2004systematicity]
+  Johnson, himself a critic of the argument, doubts Cummins's spatial example: one can
+  imagine a small black box inside a large glass sphere but not the reverse
+  [@johnson2004systematicity]. Symbolic camp's response: properly explicated, thought is
+  systematic and any non-classical alternative must still meet the challenge
+  [@mclaughlin2009systematicity]; Quilty-Dunn, Porot and Mandelbaum grant that maps can be
+  systematic and rest the case on six clustered properties instead
+  [@quiltydunn2023best; @camp2007thinking]. For Chapters 00 and 01: the hedge "rests on
+  secondary report" can become "checked against Cummins's own later précis and verbatim
+  quotations of the 1996 text; the full text was not accessible".
+- **R10b (check): Churchland and Sejnowski (1988).** Outcome: characterisation
+  corrected (fidelity partially); full text read in the Science reprint on the Sejnowski
+  laboratory site. They distinguish levels of analysis, of organisation and of
+  processing, and keep Marr's three levels of analysis. Because the nervous system is
+  organised at many scales (molecules, synapses, neurons, networks, layers, maps,
+  systems), there are many levels of implementation, each with its own task description,
+  and "the notion of the algorithmic level is as oversimplified as the notion of the
+  implementation level". They concede that an algorithm is formally independent of its
+  implementation "in that sense, and that sense alone", but deny that this independence
+  guides discovery: "Neurobiological data provide essential constraints on computational
+  theories" by narrowing the search space. "Coevolution" names their research strategy
+  (work at each level "provides constraints, corrections, and inspiration" for the
+  others), not a property of the levels. They also judge symbol-processing models based on
+  the digital computer "unpromising" as a bridge to neuroscience, because those models did
+  not relate to signal processing in nervous systems, while expecting explanations to
+  "coexist at all levels". [Marr:A/I] [Evidence:theoretical]
+  [@churchland1988perspectives] Linking inference: the claim that implementation
+  constrains algorithm is epistemic (neural data narrow the search for algorithms); it
+  does not deny that an algorithm can be specified independently of its realisation.
+  Symbolic camp's response: arguments from neural plausibility bear on the implementation,
+  not on the cognitive architecture [@fodor1988connectionism]; functional architecture and
+  strong equivalence give algorithmic claims their own criteria [@pylyshyn1984computation];
+  and the algorithmic level is defended as the bridge through which behaviour and brain
+  constrain each other [@love2015algorithmic]. For Chapters 00 and 01: replace "many
+  levels of organisation, not three ... implementation constrains algorithm" and "levels
+  ... many and co-evolving" with the wording above, and drop "(checked only against a
+  generic abstract)".
+- **R11 (source): eLife review of Sablé-Meyer et al. (2026).** The eLife assessment of
+  the version of record rates the study "important" and the evidence for representation
+  of geometric shape regularity in dorsal parietal and prefrontal cortex "solid". It adds
+  that the evidence "does not directly demonstrate that these circuits overlap with those
+  involved in mathematical reasoning" and that the links "with mathematical and symbolic
+  reasoning would benefit from stronger evidence" [@groen2026elife]. The doubt about the
+  label "language of thought" comes from Reviewer #3, not from the assessment (the
+  section F gaps paragraph misattributed it; corrected). In a revised public review
+  (version 2, kept unchanged in the version of record), the reviewer judges that calling
+  these representations a distinct "language of thought" "doesn't seem supportable by the
+  current findings": "a language has elements that are combined more or less according
+  to rules", and the authors show geometric forms as elements but give no evidence "for
+  combining them into meaningful strings". The reviewer also questions their use of
+  "symbolic" for "discrete, exact, rule-based features" and notes that overlapping brain
+  areas for shapes and number do not "show how they are related"
+  [@anonymous2026reviewer]. [Marr:A/I] [Evidence:review] The linking inference
+  at issue runs from regional regularity effects and model fits [Marr:I] to a
+  compositional symbolic format [Marr:A]. On the reviewer's reading, the data show
+  discrete geometric features but not their rule-governed combination. Authors'
+  response: published with the version of record, it answers the original (version 1)
+  reviews; no reply to the revised "language of thought" objection was located. The
+  authors define "symbolic" as relying on "discrete, exact, rule-based features" and
+  concede that "the present experiments do not directly probe this format of a
+  representation". They replaced many uses of "symbolic" with "geometric features" and
+  call the LoT account their hypothesis, "which isn't tested in the present article". On
+  mathematics they added overlap analyses, with the caveat that overlap "does not suffice
+  to conclude that the same computational processes are involved"
+  [@sablemeyer2026author]. The published article still proposes that the human shape code
+  "would involve a distinct 'language of thought'" and points "to a system for symbolic
+  geometric representation in humans" [@sablemeyer2026geometric]. Within this research
+  programme, the evidence for composition comes from other studies: the shape-program
+  language and description-length effects in sequences (findings 46-50;
+  [@sablemeyer2022language; @planton2021theory; @alroumi2021mental]). Cross-ref 06
+  (finding 35, which cites the same paper). For Chapters 01 and 07: attribute the LoT
+  doubt to Reviewer #3 [@anonymous2026reviewer] and the mathematics caveat to the
+  assessment [@groen2026elife], with the authors' concession [@sablemeyer2026author].
+- **R14 (source): Aizawa (1997) and Hadley's reply.** Aizawa set the systematicity
+  argument beside explanatory arguments from the history of science. He concluded that
+  "Connectionism, qua Connectionism, really does not have an explanation of
+  systematicity", and that the argument "sets such a high explanatory standard that not
+  even Classicism can explain the systematicity of thought" [@aizawa1997explaining].
+  [Marr:A] [Evidence:theoretical] Its canonical DOI is
+  10.1111/j.1468-0017.1997.tb00065.x; Crossref also holds a legacy duplicate,
+  10.1111/1468-0017.00039. Hadley's published reply answers Aizawa's companion paper on
+  Hadley and Hayward's model [@aizawa1997exhibiting] and cites the Mind & Language
+  article as forthcoming. Hadley defends two claims: that their connectionist model
+  provides a basis for explaining systematicity in sentence comprehension, within a
+  limited syntax; and that the model does not use structure-sensitive processing. He
+  argues that Aizawa "adopts a standard of explanation that many accepted scientific
+  explanations could not meet" and misconstrues "structure-sensitive process"
+  [@hadley1997explaining]. If the standard is too strict, as Hadley argues, it defeats
+  neither connectionist nor classical explanations (this note's inference, not Hadley's
+  statement). The phrase "without auxiliary hypotheses" (finding 67
+  before this pass, and the triage) is not in the abstract and could not be checked
+  against the paywalled text, so the thesis is stated here in the abstract's terms.
+  Symbolic camp's response: Fodor and McLaughlin's criterion makes systematicity a
+  nomological consequence of constituent structure with structure-sensitive operations
+  [@fodor1990connectionism], and McLaughlin explicates systematicity so that the challenge
+  stands [@mclaughlin2009systematicity]. No classicist reply addressed to Aizawa (1997) was
+  located in this pass. For Chapters 00 and 01: attribute the classicism-does-no-better
+  thesis to [@aizawa1997explaining], with Hadley's reply [@hadley1997explaining], and keep
+  [@aizawa2003systematicity] for the explanatory-standard treatment only.
+- **R26 (check): do the six properties co-occur?** Outcome: no clustering or
+  co-occurrence analysis was located. Searches covered all 312 works that OpenAlex lists
+  as citing Quilty-Dunn, Porot and Mandelbaum's target article (306), McGrath et al.'s
+  commentary (6) or the authors' reply (10). Of these, 307 date from 2023 or later; 272
+  were screened by abstract and 40 by title only. The search terms were co-occurrence,
+  clustering, covariation, factor analysis and homeostatic cluster. Two more searches
+  were run: a Consensus semantic search (30 results) and a web search pairing
+  "homeostatic property cluster" with "language of thought". No work codes a set of
+  paradigms on the six properties and tests their clustering against a null of
+  independence. The nearest item uses the cluster method for the rival format: Quilty-Dunn
+  argues that five signature properties of icons cluster together in scene-based early
+  vision. That is a philosophical argument, not a statistical test
+  [@quiltydunn2026visual]. [Marr:A] [Evidence:review] The open question in this note
+  stands. Chapters 00 and 01 should word it "no such analysis was located". The limits:
+  coverage depends on OpenAlex's citation links, and screening was at title and abstract
+  level.
+- **R28 (check): does Spelke endorse operations over variables and role-filler
+  binding?** Outcome: no such statement was located, so Chapter 01's convergence claim
+  should label this as the chapter's inference. The 2003 chapter and the BBS précis were
+  not accessible; the full text of the 2022 book was not read. The check covered the
+  abstracts of all ten chapters of *What Babies Know* (Crossref) and the full text of
+  Spelke and Kinzler (2007). What these texts state: core systems "capture abstract,
+  interconnected concepts" and are "sharply limited". Infants "combine and divide arrays
+  in accord with the operations of elementary arithmetic", and number representations
+  "can be compared and combined by operations of addition and subtraction". Infants view
+  others' actions as "causal, costly, and goal-directed". They learn function words,
+  which "convey the relationships between things and events", partly by mapping them onto
+  core representations. Uniquely human learning comes from language and shared social
+  engagement. [Marr:C/A] [Evidence:review]
+  [@spelke2022babies; @spelke2007core] The 2003 chapter's thesis, as recorded in notes
+  05, 06, 13 and 15, is that language's combinatorial semantics composes the outputs of
+  separate core systems [@spelke2003makes]. The Spelke strand therefore supports
+  composition of core-system representations through language, and arithmetic operations
+  over magnitudes. Attributing operations over variables and role-filler binding to it is
+  an inference from these commitments. Spelke also places productive composition in
+  natural language, not in a language-independent LoT (Chapter 01, Table 4, language and
+  thought row). Convergence with Fodor, Marcus and Quilty-Dunn, Porot and Mandelbaum holds
+  for explicit, language-using adult thought, not for prelinguistic core knowledge
+  (cross-ref 05).
+
 ## Sources
 
 - [@turing1937computable] Turing, A. M. (1937). On computable numbers, with an application to the Entscheidungsproblem. *Proceedings of the London Mathematical Society*, s2-42(1), 230–265. doi:10.1112/plms/s2-42.1.230 — verified (Crossref issue date 1937; often cited as 1936)
@@ -1043,15 +1219,15 @@ species for ferrigno2021reasoning (baboons) against the full texts.
 - [@smolensky1990tensor] Smolensky, P. (1990). Tensor product variable binding and the representation of symbolic structures in connectionist systems. *Artificial Intelligence*, 46(1–2), 159–216. doi:10.1016/0004-3702(90)90007-M — verified (Crossref; claim wording corrected: the systematicity claim is not argued in this paper)
 - [@vangelder1990compositionality] van Gelder, T. (1990). Compositionality: A connectionist variation on a classical theme. *Cognitive Science*, 14(3), 355–384. doi:10.1016/0364-0213(90)90017-Q — verified (Crossref; claim checked against abstract)
 - [@hadley1994systematicity] Hadley, R. F. (1994). Systematicity in connectionist language learning. *Mind & Language*, 9(3), 247–272. doi:10.1111/j.1468-0017.1994.tb00225.x — verified (Crossref; abstract unavailable, definitions confirmed via Christiansen & Chater's reply in the same issue, which also notes Hadley's intermediate grade, quasi-systematicity)
-- [@cummins1996systematicity] Cummins, R. (1996). Systematicity. *Journal of Philosophy*, 93(12), 591–614. doi:10.2307/2941118 — verified (Crossref; characterisation not checked against text: no abstract or accessible copy)
-- [@aizawa2003systematicity] Aizawa, K. (2003). *The Systematicity Arguments* (Studies in Brain and Mind). Boston: Kluwer Academic. doi:10.1007/978-1-4615-0275-3 — corrected (place of publication was Dordrecht; Library of Congress LCCN 2002024549 and Crossref give Boston; DOI added; claim wording narrowed)
+- [@cummins1996systematicity] Cummins, R. (1996). Systematicity. *Journal of Philosophy*, 93(12), 591–614. doi:10.2307/2941118 — verified (Crossref; full text paywalled; characterisation checked in pass p90 against Johnson 2004's verbatim quotations of pp. 594, 596 and 604 and against Cummins's own précis [@cummins2012precis]: supported)
+- [@aizawa2003systematicity] Aizawa, K. (2003). *The Systematicity Arguments* (Studies in Brain and Mind). Boston: Kluwer Academic. doi:10.1007/978-1-4615-0275-3 — corrected (place of publication was Dordrecht; Library of Congress LCCN 2002024549 and Crossref give Boston; DOI added; claim wording narrowed; pass p90: the classicism-does-no-better thesis is cited to [@aizawa1997explaining])
 - [@johnson2004systematicity] Johnson, K. (2004). On the systematicity of language and thought. *Journal of Philosophy*, 101(3), 111–139. doi:10.5840/jphil2004101321 — verified (Crossref; claim checked against the author's PDF of the article)
 - [@mclaughlin2009systematicity] McLaughlin, B. P. (2009). Systematicity redux. *Synthese*, 170(2), 251–274. doi:10.1007/s11229-009-9582-0 — verified (Crossref; claim narrowed to what an abstract-derived summary supports; body not accessible)
 - [@hummel2011getting] Hummel, J. E. (2011). Getting symbols out of a neural architecture. *Connection Science*, 23(2), 109–118. doi:10.1080/09540091.2011.569880 — verified (Crossref; claim checked against abstract)
 - [@martin2020tensors] Martin, A. E., & Doumas, L. A. A. (2020). Tensors and compositionality in neural systems. *Philosophical Transactions of the Royal Society B*, 375(1791), 20190306. doi:10.1098/rstb.2019.0306 — verified (Crossref; PubMed PMID 31840579; online December 2019, issue February 2020; abstract confirms the tensor-product critique; the identification of the alternative mechanism with DORA-style binding in time was not confirmable from the abstract)
 - [@broadbent1985question] Broadbent, D. (1985). A question of levels: Comment on McClelland and Rumelhart. *Journal of Experimental Psychology: General*, 114(2), 189–192. doi:10.1037/0096-3445.114.2.189 — verified (Crossref; position confirmed via the abstract of the reply)
 - [@rumelhart1985levels] Rumelhart, D. E., & McClelland, J. L. (1985). Levels indeed! A response to Broadbent. *Journal of Experimental Psychology: General*, 114(2), 193–197. doi:10.1037/0096-3445.114.2.193 — verified (Crossref; claim checked against abstract)
-- [@churchland1988perspectives] Churchland, P. S., & Sejnowski, T. J. (1988). Perspectives on cognitive neuroscience. *Science*, 242(4879), 741–745. doi:10.1126/science.3055294 — verified (Crossref; PubMed PMID 3055294; characterisation not checked against text: abstract is generic and the article is paywalled)
+- [@churchland1988perspectives] Churchland, P. S., & Sejnowski, T. J. (1988). Perspectives on cognitive neuroscience. *Science*, 242(4879), 741–745. doi:10.1126/science.3055294 — verified (Crossref; PubMed PMID 3055294; pass p90: full text read in the Science reprint on the Sejnowski laboratory site; finding 61 overstated and was corrected: fidelity partially)
 - [@love2015algorithmic] Love, B. C. (2015). The algorithmic level is the bridge between computation and brain. *Topics in Cognitive Science*, 7(2), 230–242. doi:10.1111/tops.12131 — verified (Crossref; claim checked against abstract)
 - [@krakauer2017neuroscience] Krakauer, J. W., Ghazanfar, A. A., Gomez-Marin, A., MacIver, M. A., & Poeppel, D. (2017). Neuroscience needs behavior: Correcting a reductionist bias. *Neuron*, 93(3), 480–490. doi:10.1016/j.neuron.2016.12.041 — verified (Crossref; PubMed PMID 28182904; claim corrected against abstract, which hedges 'in most cases')
 - [@jonas2017could] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. doi:10.1371/journal.pcbi.1005268 — verified (Crossref; PubMed PMID 28081141; full text PMC5230747 confirms lesion, tuning-curve, correlation, Granger and dimensionality-reduction analyses on three games)
@@ -1059,3 +1235,11 @@ species for ferrigno2021reasoning (baboons) against the full texts.
 - [@camp2007thinking] Camp, E. (2007). Thinking with maps. *Philosophical Perspectives*, 21(1), 145–182. doi:10.1111/j.1520-8583.2007.00124.x — verified (Crossref; characterisation not checked against text: no abstract or accessible copy)
 - [@rescorla2009cognitive] Rescorla, M. (2009). Cognitive maps and the language of thought. *British Journal for the Philosophy of Science*, 60(2), 377–407. doi:10.1093/bjps/axp012 — verified (Crossref; claim wording corrected against abstract)
 - [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. doi:10.1038/s41586-024-07522-w — verified (Crossref; PubMed PMID 38898296; claim checked against abstract)
+- [@aizawa1997explaining] Aizawa, K. (1997). Explaining systematicity. *Mind & Language*, 12(2), 115–136. doi:10.1111/j.1468-0017.1997.tb00065.x — verified (pass p90; Crossref, two Wiley DOIs, tb00065.x canonical, legacy duplicate 10.1111/1468-0017.00039; claim checked against abstract)
+- [@aizawa1997exhibiting] Aizawa, K. (1997). Exhibiting versus explaining systematicity: A reply to Hadley and Hayward. *Minds and Machines*, 7(1), 39–55. doi:10.1023/A:1008203312152 — verified (pass p90; Crossref and Springer page; cited only as the target of Hadley's reply)
+- [@hadley1997explaining] Hadley, R. F. (1997). Explaining systematicity: A reply to Kenneth Aizawa. *Minds and Machines*, 7(4), 571–579. doi:10.1023/A:1008252322227 — verified (pass p90; Crossref; abstract and reference list read on the Springer page)
+- [@cummins2012precis] Cummins, R. (2012). Précis of "The World in the Head". *ProtoSociology*, 29, 207–222. doi:10.5840/protosociology20122911 — verified (pass p90; Crossref; full text read in the publisher's open online edition)
+- [@groen2026elife] Groen, I. I. A. (2026). eLife Assessment: A geometric shape regularity effect in the human brain. *eLife* (peer-review material, version of record). doi:10.7554/eLife.106464.3.sa0 — verified (pass p90; Crossref peer-review record; text read in the eLife API)
+- [@anonymous2026reviewer] Anonymous (2026). Reviewer #3 (Public review): A geometric shape regularity effect in the human brain. *eLife* (peer-review material, version of record). doi:10.7554/eLife.106464.3.sa3 — verified (pass p90; Crossref peer-review record; text read in the eLife API; identical to the version-2 review 10.7554/eLife.106464.2.sa1)
+- [@sablemeyer2026author] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). Author response: A geometric shape regularity effect in the human brain. *eLife* (peer-review material, version of record). doi:10.7554/eLife.106464.3.sa4 — verified (pass p90; Crossref peer-review record; text read in the eLife API; responds to the version-1 reviews)
+- [@quiltydunn2026visual] Quilty-Dunn, J. (2026). Visual icons. *Philosophy and Phenomenological Research*, 113(2), 327–345. doi:10.1111/phpr.70141 — verified (pass p90; Crossref; claim checked against abstract)

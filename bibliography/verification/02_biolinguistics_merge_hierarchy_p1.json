@@ -228,7 +228,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.japanlinkcenter.org/dois/10.11435%2Fgengo.160.0_1",
-  "note": "DOI registered with JaLC, not Crossref. Labelled a 'Special Contribution': revised version of an invited lecture (LSJ, Nov 2020), so not regular peer review. Full text discusses the Strong Minimalist Thesis and Merge (binary set formation) as the simplest operation."
+  "note": "DOI registered with JaLC, not Crossref. Labelled a 'Special Contribution': revised version of an invited lecture (LSJ, Nov 2020), so not regular peer review. Full text discusses the Strong Minimalist Thesis and Merge (binary set formation) as the simplest operation. Pass p90 (2026-12-07), residual R20: full text re-read (J-STAGE open PDF; journal pages equal PDF pages). Workspace formulation confirmed. The set of items already generated at a stage of a derivation is called 'the Workspace (WS)', and 'WS determines the current state of the derivation' (p. 16). 'SMT holds for organic systems, which face conditions of resource restriction that are not relevant for normal recursion' (p. 17). Minimal Yield (MY): Merge 'should construct the fewest possible new items that are accessible to further operations' (p. 19). Definition [D]: 'Merge(X1, … , Xn, WS) = WS′ = {{X1, … , Xn}, W, Y}, satisfying SMT and LSCs', with n = 2 and Y null by MY (p. 20). MY 'eliminates the need for stipulating Remove' and rules out parallel, multidimensional, sidewards and late Merge; it renders derivations 'strictly Markovian in a strong sense' (p. 20). The text writes 'Merge', not 'MERGE' (MERGE appears only in a cited title, Seely & Kitahara 2021). Note 22 (p. 16) credits Collins & Stabler (2016) for the standard definition and says the formulation follows Chomsky (2019b), Seely & Kitahara (2021) and Chomsky (forthcoming). claim_fidelity unchanged (supported)."
  },
  {
   "key": "chomsky2023merge",
@@ -256,7 +256,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.1017/9781009343244",
-  "note": "Online 17 Nov 2023. Cambridge Elements are peer reviewed. Abstract: examines Merge, its form, function, interaction with interfaces, laws of nature and language-specific conditions, and its development over time."
+  "note": "Online 17 Nov 2023. Cambridge Elements are peer reviewed. Abstract: examines Merge, its form, function, interaction with interfaces, laws of nature and language-specific conditions, and its development over time. Pass p90 (2026-12-07), residual R20: full text still not read (Cambridge Core lists it as not open access; Crossref licence is the Cambridge terms; a course-site copy returned HTTP 403). The workspace formulation is attested at second hand, through the open-access review vangelderen2024review (02_p90), which quotes the Element: the workspace is 'the set consisting of the material available for computation at a given derivational stage' (p. 2); Merge targets material within the WS and adds the new object to it, 'thereby modifying the WS' (p. 3); Section 4 (pp. 27-30) on Resource Restriction holds that the targets of Merge do not remain in the WS because the 'computational system seeks to minimize resources' (p. 28); Minimal Yield (p. 29). Page numbers are the reviewer's. claim_fidelity unchanged (supported)."
  },
  {
   "key": "collins2016formalization",

@@ -1,0 +1,156 @@
+[
+ {
+  "key": "glautier2013revisiting",
+  "entry_type": "article",
+  "authors": [
+   "Glautier, Steven"
+  ],
+  "year": 2013,
+  "title": "Revisiting the learning curve (once again)",
+  "venue": "Frontiers in Psychology",
+  "volume": "4",
+  "issue": "",
+  "pages": "982",
+  "publisher": "Frontiers Media",
+  "doi": "10.3389/fpsyg.2013.00982",
+  "url": "https://doi.org/10.3389/fpsyg.2013.00982",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3872722/",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (single author Steven Glautier; Frontiers in Psychology vol. 4; article number 982 per the JATS elocation-id; 2013), OpenAlex and PubMed 24421774 / PMC3872722 match; epub 26 Dec 2013, CC BY. Full text read (Europe PMC JATS). The triage's candidate content is NOT what the paper shows: it does not reanalyse Gallistel et al. (2004), does not argue that abrupt individual curves arise from gradual processes, and does not discuss change-point methods. It is a human predictive-learning study (Experiment 1, N = 61, 32 trials; Experiment 2, N = 144, 16 trials) that accepts that 'the RWM, and other modern associative models, only provide poor approximations to individual learning curves' and says its individual data contain 'the same features described by Gallistel et al. (2004)' (some participants appear to hit on a solution straight away, others learn slowly, responding is unstable). The Rescorla-Wagner fits were worst for the fast learners, whose responses 'reach asymptote within the first few trials while the model responses slowly approach their asymptotes'. An associative extension with memory buffers for the previous trial's cues (MECAM) gave significantly lower RMS error than the RWM (Stevens mapping: 2.65 vs 2.82 and 2.43 vs 2.60 units on an 11-point scale; t(60) = 5.68, t(143) = 5.88, p < .001), i.e. about 6% and 6.5%, with nine versus seven free parameters; the author concedes 'the gains are small' and that models such as the RWM 'are unable to provide accurate quantitative approximations to the observed learning curves'. Supports the note's statement as written in the p90 addendum (an associative accommodation of individual-curve variability, not evidence against step-like curves)."
+ },
+ {
+  "key": "harris2011acquisition",
+  "entry_type": "article",
+  "authors": [
+   "Harris, Justin A."
+  ],
+  "year": 2011,
+  "title": "The acquisition of conditioned responding",
+  "venue": "Journal of Experimental Psychology: Animal Behavior Processes",
+  "volume": "37",
+  "issue": "2",
+  "pages": "151-164",
+  "publisher": "American Psychological Association",
+  "doi": "10.1037/a0021883",
+  "url": "https://doi.org/10.1037/a0021883",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/21381859/",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (single author, vol. 37 issue 2, pp. 151-164, APA, 2011), OpenAlex and PubMed 21381859 match. Abstract read; full text not read (closed access). Abstract: rats in a magazine approach paradigm; 'Following the suggestion by Gallistel, Fairhurst, and Balsam (2004), Weibull functions were fitted to the trial-by-trial response rates of individual rats. These showed that the emergence of responding was often delayed, after which the response rate would increase relatively gradually across trials. The fit of the Weibull function to the behavioral data of each rat was equaled by that of a cumulative exponential function incorporating a response threshold'; comparison of continuously and partially reinforced CSs supported the difference (error-correction) term; 'the results are consistent with conventional models that describe learning as the growth of associative strength, incremented on each trial by an error-correction process'. Number of rats and fit statistics not checked."
+ },
+ {
+  "key": "harris2022learning",
+  "entry_type": "article",
+  "authors": [
+   "Harris, Justin A."
+  ],
+  "year": 2022,
+  "title": "The learning curve, revisited",
+  "venue": "Journal of Experimental Psychology: Animal Learning and Cognition",
+  "volume": "48",
+  "issue": "4",
+  "pages": "265-280",
+  "publisher": "American Psychological Association",
+  "doi": "10.1037/xan0000331",
+  "url": "https://doi.org/10.1037/xan0000331",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/35771547/",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (single author, vol. 48 issue 4, pp. 265-280, October 2022, APA), OpenAlex and PubMed 35771547 match. Found through Harris & Gallistel (2026), which cites it as the dataset in which an exponential function best captured trials-to-decile. Abstract read; full text not read (closed access). Abstract: group means 'may not accurately portray the response curves of individual subjects'; a new analysis of 'the rate of change in responding across the course of conditioning in individual animals', applied to 'the conditioning and extinction data from a large sample of rats', 'confirms that responses are acquired and extinguish gradually and, in both cases, follow a decelerating learning curve'; rather than the exact shape an error-correction process predicts, 'the amount learned increases according to a logarithmic function such that responding during conditioning and extinction is proportional to the log of the number of trials'. Sample size and paradigm details not checked."
+ },
+ {
+  "key": "morris2006effect",
+  "entry_type": "article",
+  "authors": [
+   "Morris, Richard W.",
+   "Bouton, Mark E."
+  ],
+  "year": 2006,
+  "title": "Effect of unconditioned stimulus magnitude on the emergence of conditioned responding",
+  "venue": "Journal of Experimental Psychology: Animal Behavior Processes",
+  "volume": "32",
+  "issue": "4",
+  "pages": "371-385",
+  "publisher": "American Psychological Association",
+  "doi": "10.1037/0097-7403.32.4.371",
+  "url": "https://doi.org/10.1037/0097-7403.32.4.371",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/17044740/",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (two authors, vol. 32 issue 4, pp. 371-385, 2006, APA), OpenAlex and PubMed 17044740 match. Abstract read; full text not read (closed access). Abstract: two appetitive (food-cup entry, head jerking) and two aversive (freezing) conditioning experiments in rats; onset of responding, 'measured by the number of reinforcers to a criterion or by a quantitatively identified change point', reflected US magnitude; 'All experiments identified a trial at which responding increased abruptly in individual subjects. However, the point where the increase occurred was earlier with larger USs.' Independent of the Gallistel laboratory (no shared authors). The abstract frames the test against Gallistel & Gibbon's decision point. Group sizes not checked."
+ },
+ {
+  "key": "papachristos2006autoshaped",
+  "entry_type": "article",
+  "authors": [
+   "Papachristos, Efstathios B.",
+   "Gallistel, C. R."
+  ],
+  "year": 2006,
+  "title": "Autoshaped head poking in the mouse: A quantitative analysis of the learning curve",
+  "venue": "Journal of the Experimental Analysis of Behavior",
+  "volume": "85",
+  "issue": "3",
+  "pages": "293-308",
+  "publisher": "Wiley",
+  "doi": "10.1901/jeab.2006.71-05",
+  "url": "https://doi.org/10.1901/jeab.2006.71-05",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1901/jeab.2006.71-05",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (two authors, vol. 85 issue 3, pp. 293-308, May 2006; Crossref title in capitals, sentence case used here), OpenAlex and PubMed 16776053 / PMC1459847 match. Abstract read; full text not read. Abstract: acquisition of anticipatory head poking quantified in individual mice 'using an algorithm that finds changes in the slope of a cumulative record. In most mice, upward changes in the amount of anticipatory poking per trial were abrupt, and tended to occur at session boundaries'; large individual differences in latency to onset; '\"Asymptotic\" performance was unstable; large, bidirectional, and relatively enduring changes were common'; group-average curves unlikely to yield 'physiologically meaningful estimates of rate of learning'. Same laboratory as Gallistel et al. (2004); the abruptness is identified by a change-point (slope-change) method."
+ },
+ {
+  "key": "nihei2026interpretation",
+  "entry_type": "article",
+  "authors": [
+   "Nihei, Masato",
+   "Matsumoto, Noboru",
+   "Hojo, Daiki",
+   "Sawa, Kosuke"
+  ],
+  "year": 2026,
+  "title": "Interpretation of Weibull model for individual learning curves in Pavlovian conditioning",
+  "venue": "Learning & Behavior",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "publisher": "Springer",
+  "doi": "10.3758/s13420-026-00721-7",
+  "url": "https://doi.org/10.3758/s13420-026-00721-7",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/42477274/",
+  "note": "Pass p90 (2026-12-07), residual R36. Crossref (four authors, Learning & Behavior, online 20 Jul 2026, no volume or pages yet) and PubMed 42477274 ('Online ahead of print') match; a PsyArXiv preprint (doi 10.31234/osf.io/bsx4j) exists, not read. Abstract read; full text not read. Abstract: 'we identified similarities in the mathematical representations of the Weibull and error-correction models and showed that two of the three parameters in the Weibull model can be interpreted in the same manner as those in the error-correction model'; the remaining parameter alpha was examined in 'four fear-conditioning datasets obtained from both humans and animals', but 'it was difficult to establish a definitive interpretation of alpha'. That this weakens the use of Weibull fits to discriminate decision-threshold from error-correction accounts is the note's inference, not the paper's stated conclusion."
+ },
+ {
+  "key": "doeller2008parallel",
+  "entry_type": "article",
+  "authors": [
+   "Doeller, Christian F.",
+   "King, John A.",
+   "Burgess, Neil"
+  ],
+  "year": 2008,
+  "title": "Parallel striatal and hippocampal systems for landmarks and boundaries in spatial memory",
+  "venue": "Proceedings of the National Academy of Sciences of the USA",
+  "volume": "105",
+  "issue": "15",
+  "pages": "5915-5920",
+  "publisher": "National Academy of Sciences",
+  "doi": "10.1073/pnas.0801489105",
+  "url": "https://doi.org/10.1073/pnas.0801489105",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2311337/",
+  "note": "Pass p90 (2026-12-07), residual R38. Crossref (three authors, vol. 105 issue 15, pp. 5915-5920, 15 Apr 2008), OpenAlex and PubMed 18408152 / PMC2311337 match. This is the companion fMRI paper to doeller2008distinct (same issue, pp. 5909-5914), which is behavioural only and cites this paper for the neural result. Full text read (PMC). Sixteen right-handed male participants; virtual arena with a circular boundary, one intramaze landmark and distal orientation cues; landmark and boundary moved relative to each other between blocks, two objects paired with each. Behaviour: learning rates and performance did not differ between boundary- and landmark-related objects. fMRI (feedback phase, blocks 2-4): 'learning of landmark-related locations corresponded to increased activation of the right dorsal striatum (peaked in the caudate head), whereas learning of boundary-related locations corresponded to activation of the right posterior hippocampus. Higher activation corresponded to greater performance increase in the next trial with the same object'. Abstract: 'Right posterior hippocampal activation reflected learning and remembering of boundary-related locations, whereas right dorsal striatal activation reflected learning and remembering of landmark-related locations'; the systems 'appear to combine \"bottom-up\" ... without direct interaction, with \"top-down\" ventromedial prefrontal involvement when both are similarly active'. Qualifications: hypothesised regions were thresholded at P = 0.001 uncorrected ('Based on our strong a priori hypotheses with respect to the hippocampus and striatum'); in the replace phase 'We did not observe a response in the hippocampus simply reflecting the influence of the boundary' (right hippocampal activity reflected boundary influence jointly with a trial-within-block effect), whereas the landmark's influence corresponded to right dorsal striatal activity. Correlational neuroimaging, single study, all-male sample."
+ }
+]

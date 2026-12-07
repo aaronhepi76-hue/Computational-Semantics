@@ -60,6 +60,11 @@ queries:
   - "recursive hierarchical embedding vision posterior middle temporal lesions"
   - "structural priming arithmetic relative clause attachment; replication"
   - "domain-general structuring system priming music math action"
+  - "p90 (2026-12-07): Crossref and Springer open-access full text for Tooley & Dawkins 2026 (doi 10.3758/s13421-026-01901-6); OpenAlex citing works"
+  - "p90: cross-domain structural priming mathematics language replication failure 2025 2026; Lau Wennberg Ferreira JML 2026 (Crossref, OpenAlex, Semantic Scholar); Lau 2023 dissertation (eScholarship 7jr8z2qv)"
+  - "p90: Abarbanell Montana Li Revisiting the plasticity of human spatial cognition COSIT 2011 (Crossref, Springer chapter and book pages)"
+  - "p90: OpenAlex works citing Li et al. 2011 and Abarbanell et al. 2011; Haun Levinson reply to Li Abarbanell; PubMed abstracts 28923462, 31254747, 33767577, 41825160, 43140344; Kisa et al. 2026 full texts (MPG repository; PMC13839272)"
+  - "p90: Monti Osherson Logic, language and the brain full text (OpenAlex, Europe PMC, Semantic Scholar, CiteSeerX, Princeton OAR, Monti lab revised manuscript); PubMed 21722878 history dates"
 related_topics: ["02", "05", "06", "07", "13", "18", "19", "20", "21"]
 ---
 
@@ -300,15 +305,23 @@ at least four linking premises, of which two are open.
     initial stage in which verbally presented information is encoded as non-verbal
     representations", which are then manipulated by operations not based on the neural
     mechanisms of NL. They argue that (i) Goel et al.'s baseline (a conclusion unrelated to
-    the premises) allows deduction before the conclusion appears and does not filter
-    reading, which explains BA 44 activation for both contentful and content-free
-    arguments; (ii) the LIFG site of @prado2010recomposing is deep frontal operculum,
-    linked to articulatory planning and subvocal rehearsal, not the lateral IFG of
-    syntactic tasks; (iii) left prefrontal patients with preserved language fail elementary
-    deduction, so linguistic resources are not sufficient. They concede an open
-    alternative: effortless inferences, or the *generation* of conclusions, may be
-    supported by language comprehension, while effortful *evaluation* is not.
-    [Marr:A/I] [Evidence:review] [@monti2012logic]
+    the premises) allows deduction before the conclusion appears and does not adequately
+    filter reading, which explains BA 44 activation for both contentful and content-free
+    arguments; (ii) the LIFG site of @prado2010recomposing lies in a medial region of the
+    IFG, the "deep frontal operculum", proposed to serve articulatory planning (and, for
+    rule maintenance, linked to subvocal rehearsal), not the lateral IFG of syntactic
+    tasks; (iii) prefrontal patients with preserved language skills are impaired on
+    elementary deduction [@reverberi2009cortical], which "seems to indicate that linguistic
+    resources are not sufficient for deductive inference" (in that study the impaired
+    groups were medial prefrontal patients and left lateral patients who also had
+    working-memory deficits; finding 23). To reconcile their results with Reverberi's, they
+    raise two possibilities, that effortless inferences may be "entirely supported by
+    linguistic comprehension" and that having to *generate* rather than *evaluate* a
+    conclusion engages linguistic mechanisms, and they argue against both: the first
+    "seems inconsistent" with the lesion data, and the second cannot explain why the
+    generation task of @prado2010recomposing did not activate Reverberi's IFG sections.
+    They leave open whether language contributes to the *development* of deductive
+    competence. [corrected by verifier] [Marr:A/I] [Evidence:review] [@monti2012logic]
 23. Patients with left lateral and medial frontal lesions were impaired on elementary
     deduction, right frontal patients were not; left lateral patients were impaired only
     if they also had working-memory deficits; medial patients lost both deductive and
@@ -319,8 +332,9 @@ at least four linking premises, of which two are open.
     caudate, active from the second premise until the conclusion was validated
     [@rodriguezmoreno2009dynamics]. The abstract does not name Monti's core regions;
     @monti2009boundaries cite the study as reporting "these same areas" for deduction
-    with quantifiers, and @monti2012logic reportedly treat it as a replication
-    [corrected by verifier]. The core regions track deductive but not
+    with quantifiers, and @monti2012logic describe it as an independent replication and
+    extension of their findings to categorical syllogisms, with different stimuli,
+    baseline, procedure and presentation modality [corrected by verifier]. The core regions track deductive but not
     non-deductive load [@coetzee2018core]; theta-burst inhibition of left BA 44 impaired
     linguistic reasoning but not deduction [@coetzee2022dissociating]. In fMRI the language
     network is not engaged during inductive or deductive logic and people with severe
@@ -393,7 +407,8 @@ NL-like constituent structure, or that it was not built with the help of languag
 **Gaps.** Monti and Osherson (2012) do not discuss the Prado et al. (2011) meta-analysis
 (it appeared in the same year); I found no direct exchange between the two. No study
 has tested conclusion *generation* (the Reverberi paradigm) in people with severe aphasia,
-which would separate the two readings left open in finding 22.
+which would test the generation-versus-evaluation reconciliation that Monti and Osherson
+raise and argue against (finding 22) [corrected by verifier].
 
 ### KQ3. Online verbal interference beyond reorientation and number
 
@@ -626,7 +641,10 @@ language on non-linguistic performance are online and task-dependent: they appea
 verbal encoding or speeded discrimination and vanish under verbal interference or when
 the task is not verbally coded. Several landmark Whorfian results failed to replicate.
 The spatial frame-of-reference case is the strongest claim of durable restructuring and
-remains contested; it does not separate the effect of language from that of culture.
+remains contested; it does not separate the effect of language from that of culture. Its
+competence claim has a published critique, and the Haun group's own re-test of the
+Hai||om found a shift in spatial cognition without a shift in spatial language (findings
+74 to 77) [corrected by verifier].
 These results bear more on the existence of a language-independent conceptual base, (b),
 than on (c).
 
@@ -702,8 +720,9 @@ than on (c).
   they depend on verbal encoding, vanish with verbal interference, or fail to replicate.
   The infant result (finding 56) shows a pre-linguistic conceptual base from which
   languages select. Only the spatial frame-of-reference data (finding 51) claim durable
-  differences in competence, and these are contested (findings 49, 50) and confounded
-  with culture, as @haun2006cognitive themselves say ("language and culture").
+  differences in competence, and these are contested (findings 49, 50, 74 to 77) and
+  confounded with culture, as @haun2006cognitive themselves say ("language and
+  culture") [corrected by verifier].
 - *Do they separate (b) from (c)?* Not directly. (c) concerns the *combination* of
   core-system outputs, while relativity concerns language-*specific* categories. They
   bear on (b): the online-only profile is what (b) plus optional verbal coding predicts
@@ -719,7 +738,9 @@ than on (c).
 @gleitman2005language or @gleitman2012new; their claims above are limited to existence
 and the authors' known general thesis. The page range of the 2005 chapter (cited in the
 literature as pp. 633 to 661) could not be confirmed in Crossref or OpenAlex. I found no
-published reply by Levinson's group specifically to @li2011spatial.
+published reply by Levinson's group specifically to @li2011spatial. The Haun group's
+later papers engage the Li-Abarbanell critiques without a point-by-point reply
+(findings 75, 76) [corrected by verifier].
 
 ### KQ6. Implementation of mentalising relative to language [Marr:I]
 
@@ -824,8 +845,11 @@ domain-general recursive code. Dual-task data show that representing visual recu
 needs neither verbal nor motor resources. Lesion data show that posterior temporal
 cortex, a hub for syntax, is needed to acquire recursive embedding in vision, and visual
 and linguistic two-level embedding accuracies correlate. Cross-domain structural priming
-shows that bracketing in arithmetic, music and action descriptions primes relative-clause
-attachment and the reverse. Agrammatic patients solve bracketed arithmetic. These results
+studies report that bracketing in arithmetic, music and action descriptions primes
+relative-clause attachment and the reverse, but a large-sample replication of the
+arithmetic-to-language effect, preregistered in its in-person experiment, found no effect,
+so this line is now contested (finding 73) [corrected by verifier]. Agrammatic patients
+solve bracketed arithmetic. These results
 favour a hierarchical structure-building code *shared* across domains and not owned by
 language. They do not support an online dependence on verbal resources.
 
@@ -872,9 +896,11 @@ language. They do not support an online dependence on verbal resources.
     [Evidence:lesion] [Evidence:neuroimaging]
 
 **Inferences.**
-- *Shared or independent?* At [Marr:A], priming (findings 69, 70) indicates shared
+- *Shared or independent?* At [Marr:A], priming (findings 69, 70) would indicate shared
   abstract structural representations, or shared procedures that build them, across
-  language, arithmetic, music and action. At [Marr:I], the picture is mixed: posterior
+  language, arithmetic, music and action, if the effect is robust; the arithmetic-to-
+  language effect failed a large-sample replication (finding 73), so this line now
+  counts as contested, not as support [corrected by verifier]. At [Marr:I], the picture is mixed: posterior
   temporal cortex is needed for visual recursion (finding 68), which overlaps
   language-syntax territory, while advanced mathematics avoids the language-selective
   network (finding 72). Visual recursion does not need verbal *resources* such as inner
@@ -895,9 +921,14 @@ language. They do not support an online dependence on verbal resources.
   from Vienna/Leipzig (Martins, Fitch), Glasgow (Scheepers), Ghent (Van de Cavey,
   Hartsuiker), Paris (Pozniak, Hemforth) and Sheffield (Varley).
 
-**Gaps.** I found no failed replication of cross-domain structural priming, but also no
-preregistered large-sample replication from an independent laboratory; most replications
-include Scheepers as an author. No study has tested visual recursion in people with
+**Gaps.** Most replications of cross-domain structural priming include Scheepers as an
+author. The first independent large-sample replication of the arithmetic-to-language
+effect (two replication experiments with 273 participants, the in-person one
+preregistered, plus an exponent-prime variant with 108) failed, and a second laboratory
+reports a null in filler trials (finding 73);
+no reply by the original group was found [corrected by verifier]. The music and
+action-description primes of @vandecavey2016domain have not been retested. No study has
+tested visual recursion in people with
 severe agrammatic aphasia whose lesions spare posterior temporal cortex, or in
 late-L1 signers.
 
@@ -923,6 +954,8 @@ late-L1 signers.
 | mayberry2018neurolinguistic | aMEG, signed words | Deaf adult with language from young adulthood | Onset of L1 | Limited perisylvian, dorsal parietal-occipital response | Language network organisation needs early input | I | replicated (ferjanramirez2014neural; case studies) |
 | li2002turning / levinson2002returning | Rotation tasks | English speakers; Tseltal and Dutch comparisons | Landmark cues; frame-of-reference coding | Frame choice manipulable in English speakers vs language-induced codings | Whether language restructures spatial concepts | A | contested |
 | li2011spatial | Unique-solution spatial tasks | Tseltal Mayan adults | Language-congruent vs incongruent frames | Egocentric problems solved easily | No language-imposed limit on available frames | A | contested (haun2011plasticity) |
+| haun2011plasticity | Array memory; instructed use of the non-habitual frame | Dutch and Namibian (Haiǁom) children | Frame of reference dominant in the language | Memory aligned with the linguistic frame; switching hard | Language-aligned difference in competence | A | contested: replication attempt and instruction critique (abarbanell2011revisiting; li2018competing); preference task re-run by the same group found an egocentric shift without linguistic change (kisa2026cognitive) [corrected by verifier] |
+| kisa2026cognitive | Re-test of frame-of-reference preference and spatial language two decades on | Haiǁom adults (30 and 31) and children (12), including 9 of the 12 children tested in 2005 | Adapted task (2023); direct replication of Haun et al. 2011 Exp 1 (2025); director-matcher language task | Egocentric shift in non-linguistic preference; spatial language still mainly geocentric | Spatial cognition can change without a change in spatial language | A | single study (not preregistered; small samples) |
 | papafragou2008language | Eye tracking, motion events | Greek and English adults | Verbal description vs memorisation | Language effects during viewing only when preparing speech; in memorisation, differences only after motion stopped [corrected by verifier] | Relativity effects are online and task-bound | A | replicated conceptually (gennari2002motion; papafragou2002shake) |
 | winawer2007russian | Speeded colour discrimination with dual task | Russian and English speakers | Verbal vs spatial interference | Category advantage abolished by verbal load | Online lexical effect on perception | A | contested (martinovic2020russian) |
 | gilbert2006whorf | Lateralised colour search | English speakers | Visual field; verbal vs spatial load | Category effect in RVF only | Lateralised online lexical effect | A/I | failed replication (witzel2011lateralized) |
@@ -932,8 +965,9 @@ late-L1 signers.
 | shain2023evidence | fMRI, individual localisers | 151 adults | Verbal and non-verbal ToM | No language-network ToM effect after linguistic confounds | ToM not computed in language network | I | replicated (paunov2022differential) |
 | martins2015representing | Visual recursion dual task | Adults | Verbal (two loads) and motor interference | No effect | Recursion not run in verbal resources | A | single study |
 | martins2019recursive | Lesion-behaviour, drift-diffusion analysis | 44 left-hemisphere patients | Recursion vs iteration in vision | Posterior temporal lesions slow drift rate | Shared posterior temporal resource for recursive embedding | I | single study |
-| scheepers2011structural | Cross-domain structural priming | English-speaking adults | Bracketed equations | RC attachment primed | Shared hierarchical representations across arithmetic and language | A | replicated (scheepers2014bidirectional; scheepers2019hierarchical; pozniak2018cross) |
-| vandecavey2016domain | Cross-domain structural priming | Dutch-speaking adults | Music, math, action, language primes; colour control | Priming within and across domains; none from colour | Domain-general structuring | A | single study (convergent with scheepers2011structural) |
+| scheepers2011structural | Cross-domain structural priming | English-speaking adults | Bracketed equations | RC attachment primed | Shared hierarchical representations across arithmetic and language | A | contested: replicated mainly by the original group (scheepers2014bidirectional; scheepers2019hierarchical; pozniak2018cross); failed large-sample replication (tooley2026lack; also lau2023representation) [corrected by verifier] |
+| vandecavey2016domain | Cross-domain structural priming | Dutch-speaking adults | Music, math, action, language primes; colour control | Priming within and across domains; none from colour | Domain-general structuring | A | single study (convergent with scheepers2011structural); its arithmetic-to-language component contested (tooley2026lack); music and action primes not retested [corrected by verifier] |
+| tooley2026lack | Replication of arithmetic-to-language priming (Scheepers et al. 2011 stimuli) | English-speaking calculus students (108, 119, 154) | Exponent primes online; original primes online; original primes in person (preregistered) | No priming in any experiment or in the combined 273; model comparison favoured the null | No support for a shared arithmetic-language structural code in this paradigm | A | single study (convergent null: lau2023representation) |
 
 ## Challenges and responses
 
@@ -968,8 +1002,10 @@ late-L1 signers.
    [@goel2000dissociation; @reverberi2007neural; @prado2011brain; @wang2020deductive].
    *Response:* @monti2012logic (baselines, deep frontal operculum, lesion insufficiency);
    individual-localiser and lesion data [@fedorenko2012language; @kean2026evidence;
-   @coetzee2022dissociating]. Open point: conclusion generation and effortless inference
-   may engage language comprehension (conceded by @monti2012logic).
+   @coetzee2022dissociating]. Open point: @monti2012logic raise, and argue against, two
+   reconciliations, that effortless inferences may be supported by language comprehension
+   and that generating (rather than evaluating) a conclusion may engage linguistic
+   mechanisms; no aphasia study has tested generation directly [corrected by verifier].
 6. **Double dissociations need not show separate systems.** @vanorden2001double argue
    that the inference presupposes modularity; a non-modular network can produce a
    double dissociation after damage [@plaut1995double] (a connectionist simulation,
@@ -988,7 +1024,9 @@ late-L1 signers.
    spatial effects are manipulable by task and cues [@li2002turning; @li2011spatial];
    infants have the conceptual distinctions before the language marks them
    [@hespos2004conceptual]. The Levinson group's rejoinders
-   [@levinson2002returning; @haun2011plasticity] keep the spatial case open.
+   [@levinson2002returning; @haun2011plasticity] keep the spatial case open. For the
+   critique of the competence claim in @haun2011plasticity and the Haun group's later
+   position, see Challenge 11 in the addendum [corrected by verifier].
 9. **Language builds ToM** [@gagne2017visible; @morgan2006nicaraguan;
    @richardson2020reduced; @hale2003influence]. This is a challenge to an unqualified (b),
    not to (b) as a claim about adult processing. *Response within the camp:* Pinker and
@@ -1020,7 +1058,7 @@ late-L1 signers.
 | (b) LoT independent of NL | Strong: aphasia and network non-overlap for arithmetic, deduction, ToM, event semantics, recursion (KQ1, 2, 3, 6, 7) | Partial: infant precursors, homesigner grammar and number gestures emerge without input (KQ4, 5); but some concepts are not reached without a symbol system | High for necessity in adults; moderate for priority | Supported for adult processing; incomplete as a developmental account |
 | (c) NL as online combinatorial medium | Weak: shadowing effects on reorientation and false belief fail under matched or varied conditions; lesion patients combine without language (KQ3) | Not applicable | Low; selective lexical-code effects only | Not supported in strong form; weak form (optional lexical codes for encoding and selection) supported |
 | (c-dev) Built by language | Not applicable | Strong for false belief (deprivation, cohort, training, meta-analysis), with sensitive period and rTPJ correlates; strong for exact number but the constructor is any learnable count list, without a critical period; moderate for spatial conjunction | Moderate to high; confounded with schooling and conversational access | Supported for specific concepts; the constructor is often a public symbol system rather than NL grammar |
-| (a) I-language as instrument of thought | Undecided: depends on whether I-language is identified with the language network | Undecided | Cross-domain structural priming and posterior temporal recursion evidence suggest a shared structure-building code (KQ7) | Not refuted; converges with (b) if the shared code is Merge |
+| (a) I-language as instrument of thought | Undecided: depends on whether I-language is identified with the language network | Undecided | Posterior temporal recursion evidence suggests a shared structure-building code; cross-domain structural priming, once cited for it, is now contested (KQ7, finding 73) [corrected by verifier] | Not refuted; converges with (b) if the shared code is Merge |
 
 Net verdict: the evidence supports a two-part view. Mature human thought is not run in
 NL: its inferential operations in arithmetic, deduction, belief attribution, spatial
@@ -1047,7 +1085,9 @@ accordingly (KQ3 inferences).
   [@richardson2020reduced]: rests on the assumption that selectivity indexes maturity.
 - Structural priming [Marr:A] to shared code; posterior temporal lesion [Marr:I] to shared
   substrate: the two levels point the same way for recursion but not for advanced
-  mathematics, which avoids the language network [@amalric2019distinct].
+  mathematics, which avoids the language network [@amalric2019distinct]. The [Marr:A]
+  premise is weakened by the failed replication of arithmetic-to-language priming
+  [@tooley2026lack] [corrected by verifier].
 
 ## Open questions
 
@@ -1057,11 +1097,11 @@ accordingly (KQ3 inferences).
   test battery would separate "built by language" from "run in language" domain by
   domain.
 - Does severe aphasia impair the *generation* of deductive conclusions (Reverberi
-  paradigm) while sparing their *evaluation* (Monti paradigm)? This would settle the
-  alternative left open by @monti2012logic.
+  paradigm) while sparing their *evaluation* (Monti paradigm)? This would test the
+  reconciliation that @monti2012logic raise and argue against [corrected by verifier].
 - In individual-localiser fMRI, are the left IFG voxels active in categorical-syllogism
   and conclusion-generation tasks language-selective or multiple-demand? A re-analysis of
-  @prado2011brain-type paradigms with individual functional regions would decide L3.
+  paradigms of the type used by @prado2011brain with individual functional regions would decide L3.
 - Does a preregistered, adequately powered replication with load-matched interference
   tasks find any selective effect of verbal shadowing on adult false belief, first- or
   second-order?
@@ -1070,14 +1110,244 @@ accordingly (KQ3 inferences).
   bracketed arithmetic? This would test whether the shared recursive resource of
   @martins2019recursive is the one used in arithmetic.
 - Does cross-domain structural priming manipulate depth of embedding, not only attachment
-  side, and does it replicate in a laboratory independent of the original group?
+  side? Arithmetic-to-language priming failed to replicate in an independent laboratory
+  [@tooley2026lack]: does a design with many more items per condition and a processing
+  measure, as the replicators recommend, find a reliable effect, and do the music and
+  action primes of @vandecavey2016domain replicate? [corrected by verifier]
 - Can late-L1 adult learners acquire explicit false belief with intensive mental-state
   language training after age 10, as late learners acquire exact number with a count
   list [@flaherty2011numerosity]? A positive result would undercut the sensitive-period
   reading of @morgan2006nicaraguan.
 - Do Tseltal and Hai||om speakers' frame-of-reference preferences persist in
   unique-solution tasks with matched instructions and no cultural cue differences, as in
-  @li2011spatial, when tested by the Levinson group's procedures?
+  @li2011spatial, when tested by the Levinson group's procedures? Is the Hai||om shift
+  toward egocentric preference [@kisa2026cognitive] found in the instructed-switching
+  (competence) task of @haun2011plasticity, and does it track exposure to schooling and
+  urban material culture person by person? [corrected by verifier]
+
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R01, R07 and R25 of `workflows/residuals_triage_2026-12-07.json`. Works new to this
+note are recorded in `bibliography/verification/15_language_thought_online_use_p90.json`:
+tooley2026lack, lau2026do, lau2023representation, abarbanell2011revisiting,
+li2018competing, li2019alternative, abarbanell2021unraveling, kisa2026cognitive and
+kisa2026neither. The monti2012logic record in `15_language_thought_online_use_p4.json`
+was changed in place (fidelity supported to partially; the check is described in its note
+field). The notes of the vandecavey2016domain (p6) and haun2011plasticity (p3) records
+now point to the new works. Corrected in place and marked [corrected by verifier]:
+findings 22 and 24; the KQ2 gap; the KQ5 takeaway, inferences and gap; the KQ7 takeaway,
+inferences and gap; the landmark rows for scheepers2011structural and vandecavey2016domain
+(with new rows for haun2011plasticity, kisa2026cognitive and tooley2026lack); Challenges
+5 and 8; the (a) row of the reconciled-status table; the last Marr-level crossing; and
+three open questions. Findings 73 to 77 and Challenges 10 and 11 below continue the
+numbering of the sections above.
+
+### R01 (source): failed large-sample replication of arithmetic-to-language priming
+
+Outcome: verified (Crossref; open-access full text read). Cross-domain structural priming
+moves from supportive evidence to contested in this note.
+
+73. A large-sample replication found no arithmetic-to-language structural priming. All
+    participants were English-speaking students in calculus courses at one US
+    university; Tooley and Dawkins report that the original effect had appeared in
+    mathematics and business students but not psychology students. Experiment 1 (108
+    participants, online) marked the grouping with an exponent instead of an overt
+    operator (80 − (1 + 2)³); Experiment 2 (119, online) used the stimuli and design of
+    @scheepers2011structural; Experiment 3 (154, in person with paper booklets as in the
+    original, preregistered) repeated Experiment 2. No experiment showed a reliable shift
+    in high- versus low-attachment completions after high- or low-attachment equations
+    (all p ≥ .20). In the combined replication data (273 participants) the shifts were
+    1–2 percentage points, against 5–15 in the original, and Bayes factors computed as a
+    statistical model comparison under three prior sets favoured the model without a
+    prime effect by 1.5 to 14.4 times. Only arithmetic-to-language priming of
+    relative-clause attachment was tested; the music, action and language-to-arithmetic
+    directions were not. The authors do not treat the eight published positive papers
+    (six languages, more than one laboratory) as false positives; they argue that
+    publication bias has probably inflated the published effects and recommend many more
+    items per condition and processing measures [@tooley2026lack]. In a second
+    laboratory, arithmetic primes taken from @scheepers2011structural and used as fillers
+    before relative-clause stems were followed by 42.4% versus 42.2% high-attachment
+    completions after high- versus low-attachment equations (p = .95)
+    [@lau2023representation]. The study was published as @lau2026do, whose text could not
+    be read; @tooley2026lack report the same null and that within-language attachment
+    priming appeared in it. [Marr:A] [Evidence:behavioural]
+
+**Challenge 10. Cross-domain structural priming fails a large-sample replication**
+[@tooley2026lack; @lau2023representation]. This challenges findings 69 and 70 as
+evidence for a structure-building code shared by arithmetic and language (KQ7), a
+code that symbolic accounts of a domain-general recursive capacity cite. Linking
+inference: priming licenses the [Marr:A] claim of a shared structural representation
+only if the behavioural effect is robust. *Response:* no reply by Scheepers and
+colleagues or by other structural-priming researchers was found (searched 7 December
+2026; OpenAlex listed no works citing the replication). The moderators reported
+earlier do not obviously account for the null. Scheepers et al. (2011) found no priming
+in psychology students [@tooley2026lack] or in participants explicitly reminded of the
+operator-precedence rules [@lau2023representation]; the replication sampled calculus
+students, its reported instructions contain no such reminder, and the null held both
+online and in person. The replicators' own
+position is that cross-domain priming may be real but smaller and more fragile than
+published. Status: contested. The other KQ7 lines (dual-task visual recursion,
+posterior temporal lesions, agrammatic arithmetic; findings 66, 68, 72) are not
+affected, so the case for a recursive code that language uses but does not own now
+rests on them; priming no longer supports the claim that arithmetic and language
+share one structural representation. [Marr:A]
+
+### R07 (source): the critique of Haun et al. (2011) and the Haun group's later position
+
+Outcome: verified. Abarbanell, Montana and Li (2011) is a peer-reviewed conference paper
+(10th International Conference on Spatial Information Theory, COSIT 2011, Lecture Notes in
+Computer Science 6899; the volume states that "the 23 revised full papers were carefully
+reviewed and selected from 55 submissions"). Its abstract was read on the publisher's
+page; the full text is paywalled, so sample sizes and ages were not checked. Its extended
+journal version and three later papers from the exchange were added. No point-by-point
+reply by Haun and colleagues to either critique was found, but the Haun group's later
+papers engage the critiques and revise the causal claim (findings 75 and 76).
+
+74. Attempting to replicate @haun2011plasticity, Abarbanell, Montana and Li found that
+    English-speaking but not Tseltal-speaking children could use their
+    language-incongruent frame, and that Tseltal children could use an egocentric frame
+    when instructed nonverbally, without left/right words. They argue that Haun et al.'s
+    result reflects the Hai||om children's "lack of understanding of left/right
+    instructions" and that "task constraints determine which system is easier to use"
+    [@abarbanell2011revisiting]. The journal version, with five experiments, adds that
+    perseveration due to task order may explain the Dutch children's difficulty, that
+    Tseltal-speaking children used an egocentric system when the instructions avoided
+    left/right language (Experiments 2 to 4), and that many of them did not know
+    left/right language (Experiment 5). It concludes that "task constraints, rather than
+    language, determine which system is easier to use" [@li2018competing]. This
+    challenges the step in finding 51 from covariation between language and spatial
+    memory to a language-linked difference in competence. [Marr:A]
+    [Evidence:behavioural] [Evidence:developmental]
+75. Li and Abarbanell report that the allocentric bias that @haun2006cognitive found in
+    4-year-olds and great apes "could be an artifact of specific task constraints": with
+    minor modifications, children of the same age "readily noticed egocentric relations"
+    [@li2019alternative]. The Haun group now writes that this result shows the 2006
+    allocentric preference to be "highly sensitive to task design". In German 4- to
+    6-year-olds, most of whom did not yet know left and right, the group found an
+    allocentric preference when children learned spatial rules but an egocentric one
+    when they reconstructed arrays and in gesture. Children who knew left-right terms
+    responded more egocentrically. The authors conclude that "language was not necessary
+    for egocentric thinking" and "may amplify preferences, rather than create them"
+    [@kisa2026neither]. [Marr:A] [Evidence:developmental] [Evidence:behavioural]
+76. Returning to the same Hai||om village about two decades after @haun2011plasticity,
+    the Haun group found in 2023 that adults (30 analysed) preferred an egocentric frame
+    on an adapted animals-in-a-row task, while their spatial language (31 adults,
+    director-matcher task) remained mainly geocentric. In a direct replication of Haun
+    et al.'s Experiment 1 in 2025, neither 12 age-matched children nor 9 of the 12
+    children tested in 2005, retested as adults, showed a clear preference, whereas no
+    egocentric response had been recorded in 2005. The authors conclude that "Whorfian
+    views are insufficient on their own", point to material culture (a school with books
+    and maps since 2002, roads and cars, screens), and state that their results "do not
+    rule out the possibility that language shapes cognition in spatial frames of
+    reference" [@kisa2026cognitive]. The study was not preregistered and its samples are
+    small. It re-tested the preference task, not the instructed-switching (competence)
+    test of @haun2011plasticity, and a corrigendum has been issued (not read). [Marr:A]
+    [Evidence:behavioural] [Evidence:comparative]
+77. Evidence on the other side: among 10- to 13-year-old Tseltal- and Spanish-speaking
+    children from one community, success at finding a coin hidden to the left or right of
+    a toy after the array was rotated out of view correlated with comprehension and use
+    of left-right language. Training Tseltal-speaking children to apply left-right labels
+    improved performance, although training them to use gestures improved it more
+    robustly [@abarbanell2021unraveling]. In the egocentric culture tested by
+    @kisa2026neither, knowing left-right terms also went with more egocentric responses.
+    Language may thus support or amplify the use of a frame of reference without being
+    necessary for it. [Marr:A] [Evidence:developmental] [Evidence:behavioural]
+
+**Challenge 11. Frame-of-reference covariation read as a language-caused difference in
+competence** [@haun2011plasticity; @haun2006cognitive; @majid2004language]. This is
+the strongest relativity challenge to the symbolic camp's anti-Whorfian position
+(finding 51; Challenge 8). *Response (Li, Abarbanell and colleagues):* the failure to
+switch frames reflects not understanding left/right instructions; Tseltal children
+switch when instructed without left/right words; task constraints, not language,
+decide which frame is easier [@abarbanell2011revisiting; @li2018competing]; and the
+inherited allocentric bias depends on the task [@li2019alternative]. *Later position
+of the Haun group:* no point-by-point reply was found. The group accepts that the
+2006 allocentric preference is task-sensitive and concludes that language "may
+amplify preferences, rather than create them" [@kisa2026neither]. Its re-test of the
+Hai||om found cognition changing without language and is offered as evidence
+"against a strong 'Whorfian' view in which language is the primary driver of
+cognitive diversity in spatial frames of reference" [@kisa2026cognitive].
+*Counter-evidence to the anti-Whorfian reading:* knowing left-right language
+predicts, and label training improves, left-right perspective taking
+[@abarbanell2021unraveling]. Status: contested. Cross-cultural differences in
+spatial preference are better documented than their cause, and the claim that a
+particular language causes a durable difference in spatial competence is weaker
+than when finding 51 was written. For D7 this supports (b), concepts available
+independently of the language that labels them, and weakens the (c-dev) reading of
+the frame-of-reference data in the KQ5 inferences; a weak (c-dev) role for left-right
+words and gestures as public tools stays open (finding 77). [Marr:A]
+
+### R25 (check): Monti and Osherson (2012), points (ii) and (iii) and the concession in finding 22
+
+Outcome: point (i), the baseline critique, and point (ii), the deep frontal operculum,
+are confirmed. Point (iii), the lesion point, is confirmed with a correction: the text
+says "prefrontal patients", not "left prefrontal patients". The "concession" is
+corrected: Monti and Osherson raise the effortless-inference and
+generation-versus-evaluation reconciliations and argue against both. The description of
+@rodriguezmoreno2009dynamics as a replication, hedged in finding 24, is confirmed.
+Finding 22, finding 24, Challenge 5, the KQ2 gap and the related open question were
+rewritten [corrected by verifier]; the fidelity of monti2012logic in record p4 is now
+partially.
+
+*Source used.* The published article (*Brain Research* 1428, 33–42) could not be
+reached: ScienceDirect is paywalled, the Princeton repository copy is behind a browser
+check, and the copies on Osherson's page and in CiteSeerX (archived) were unreachable.
+The check used the authors' revised manuscript posted by the Monti laboratory. Its header
+reads "Preprint submitted to Brain Research May 5, 2011", and the PDF was created on 6 May
+2011, the date PubMed gives for receipt of the revised version; the article was accepted
+on 26 May 2011. Page numbers below are the manuscript's and may differ from the journal's;
+section numbers are given so the passages can be found in the published version.
+
+- *Central claim (§4, pp. 14–16).* "With respect to deductive reasoning in a mature
+  healthy brain, we propose the role of language to be confined to initial encoding of
+  verbally presented materials; neither the mental representations formed as a result of
+  the initial encoding nor the deductive operations themselves appear to be supported by
+  the neural mechanisms of natural language." Whether those mechanisms "contribute to the
+  development of deductive competence remains to be investigated" (p. 16). Linking
+  inference (the authors'): from the absence of language-region activation and from
+  dissociations [Marr:I] to non-linguistic representations and operations [Marr:A];
+  the premises it needs are L1 to L4 in KQ2. [Marr:A/I] [@monti2012logic]
+- *(i) Baseline (§1.2.3, pp. 5–6).* In Goel et al. (2000) the baseline added a
+  conclusion unrelated to the premises, and sequential presentation "allows deduction to
+  take place upon display of the second premise prior to seeing the conclusion"; the
+  design "may thus subtract essential elements of deductive reasoning from deduction
+  trials, while not adequately filtering reading activations", so it is "not surprising"
+  that BA 44 appeared for "contentful" and "content-less" inferences. The authors also
+  note that their own load design was replicated with a non-deductive baseline (p. 7),
+  which confirms premise L2's statement in KQ2. [Marr:I] [@monti2012logic]
+- *(ii) Deep frontal operculum (§3.2, p. 14).* The connective-specific left IFG
+  activation of @prado2010recomposing "falls in a (medial) region of the inferior frontal
+  gyrus, very different from the (lateral) sections typically implicated in syntactic
+  tasks"; this region, "often referred to as the 'deep frontal operculum'", "has been
+  proposed to serve articulatory planning", and its role in maintaining abstract rules
+  "is believed to be in connection with subvocal rehearsing". The authors conclude that
+  "it is difficult to interpret the findings of Prado et al. (2010a) as supporting the
+  language-based view of deduction". [Marr:I] [@monti2012logic]
+- *(iii) Lesions (§4, p. 15; §2.4, p. 11).* The effortless-inference reconciliation
+  "seems inconsistent with the impaired performance, on elementary deductions, of
+  prefrontal patients with preserved language skills (Reverberi et al., 2009b). The
+  latter finding seems to indicate that linguistic resources are not sufficient for
+  deductive inference." In their summary of that study (p. 11), left prefrontal
+  patients with spared working memory "performed similarly to healthy volunteers",
+  while medial prefrontal lesions impaired validity judgements "even in the presence of
+  spared working memory" (finding 23; @reverberi2009cortical). [Marr:A/I]
+  [@monti2012logic]
+- *The two reconciliations (§4, p. 15).* "It is possible that effortless inferences may
+  be entirely supported by linguistic comprehension, while effortful deductions require
+  a qualitatively different set of processes"; and "it is possible that the crucial
+  feature engaging linguistic mechanisms is the necessity to generate a deductive
+  conclusion ... as compared to evaluating a conclusion that is provided". The first is
+  set against the lesion data above. Of the second they write: "this proposal cannot
+  explain the failure to activate, in the generation task employed in Prado et al.
+  (2010a), the sections of inferior frontal gyrus reported in Reverberi et al. (2007) and
+  Reverberi et al. (2010)." Neither is conceded. The empirical question, whether aphasia
+  spares the evaluation but not the generation of conclusions, remains untested (open
+  questions). [Marr:A/I] [@monti2012logic]
+- *Replication by Rodriguez-Moreno and Hirsch (§2, p. 7).* The authors' findings "have
+  been independently replicated and extended to other modes of logic (i.e., categorical
+  syllogisms) employing a different set of stimuli, baseline task, experimental procedure
+  and modality of presentation (i.e., visual versus auditory; Rodriguez-Moreno and Hirsch,
+  2009)". [Marr:I] [@monti2012logic; @rodriguezmoreno2009dynamics]
 
 ## Sources
 
@@ -1109,7 +1379,7 @@ records were checked against Crossref, PubMed or OpenAlex while writing):
 - [@prado2010recomposing] Prado, J., Van der Henst, J.-B., & Noveck, I. A. (2010). Recomposing a fragmented literature: How conditional and relational arguments engage different neural systems for deductive reasoning. *NeuroImage*, 51(3), 1213–1221. https://doi.org/10.1016/j.neuroimage.2010.03.026 — verified (Crossref; PubMed 20302951; abstract checked)
 - [@prado2011brain] Prado, J., Chadha, A., & Booth, J. R. (2011). The brain network for deductive reasoning: A quantitative meta-analysis of 28 neuroimaging studies. *Journal of Cognitive Neuroscience*, 23(11), 3483–3497. https://doi.org/10.1162/jocn_a_00063 — verified (Crossref; PubMed 21568632; PMC3188687 full text checked)
 - [@wang2020deductive] Wang, L., Zhang, M., Zou, F., Wu, X., & Wang, Y. (2020). Deductive-reasoning brain networks: A coordinate-based meta-analysis of the neural signatures in deductive reasoning. *Brain and Behavior*, 10(12), e01853. https://doi.org/10.1002/brb3.1853 — verified (Crossref; PubMed 32990371; abstract checked)
-- [@monti2012logic] Monti, M. M., & Osherson, D. N. (2012). Logic, language and the brain. *Brain Research*, 1428, 33–42. https://doi.org/10.1016/j.brainres.2011.05.061 — verified (Crossref; PubMed 21722878; abstract checked; baseline critique confirmed in citing literature; points (ii), (iii) and the concession in finding 22 rest on the researcher's reading of the author manuscript, which the verifier could not access)
+- [@monti2012logic] Monti, M. M., & Osherson, D. N. (2012). Logic, language and the brain. *Brain Research*, 1428, 33–42. https://doi.org/10.1016/j.brainres.2011.05.061 — verified (Crossref; PubMed 21722878; abstract checked; pass p90, R25: published text not reachable; checked against the authors' revised manuscript of 5 May 2011 (received 6 May, accepted 26 May 2011): baseline, deep-frontal-operculum and lesion points confirmed, 'left prefrontal' and the 'concession' in finding 22 corrected; fidelity partially)
 - [@rodriguezmoreno2009dynamics] Rodriguez-Moreno, D., & Hirsch, J. (2009). The dynamics of deductive reasoning: An fMRI investigation. *Neuropsychologia*, 47(4), 949–961. https://doi.org/10.1016/j.neuropsychologia.2008.08.030 — verified (Crossref; PubMed 18835284; abstract checked; finding 24 rewritten to the abstract, which does not name the core regions)
 - [@vanorden2001double] Van Orden, G. C., Pennington, B. F., & Stone, G. O. (2001). What do double dissociations prove? *Cognitive Science*, 25(1), 111–172. https://doi.org/10.1207/s15516709cog2501_5 — verified (Crossref; abstract checked via OpenAlex)
 - [@shallice1988neuropsychology] Shallice, T. (1988). *From Neuropsychology to Mental Structure*. Cambridge University Press. https://doi.org/10.1017/CBO9780511526817 — verified (Crossref monograph record; background citation, content not checked)
@@ -1228,3 +1498,12 @@ re-verified):
 - [@chomsky2017language] Chomsky, N. (2017). The language capacity: Architecture and evolution. *Psychonomic Bulletin & Review*, 24(1), 200–203. https://doi.org/10.3758/s13423-016-1078-6 — verified (note 06; re-checked here: Crossref, PubMed 27368638, abstract; online 2016)
 - [@watumull2024language] Watumull, J. (2024). Language is a "quite useless" tool: A rejoinder to Fedorenko, Piantadosi, and Gibson's "Language is primarily a tool for communication rather than thought". *Biolinguistics*, 18, e15229. https://doi.org/10.5964/bioling.15229 — verified (re-checked here: Crossref; note 06)
 - [@dehaene2022symbols] Dehaene, S., Al Roumi, F., Lakretz, Y., Planton, S., & Sablé-Meyer, M. (2022). Symbols and mental programs: A hypothesis about human singularity. *Trends in Cognitive Sciences*, 26(9), 751–766. https://doi.org/10.1016/j.tics.2022.06.010 — verified (note 07; re-checked here: Crossref, PubMed 35933289, abstract)
+- [@tooley2026lack] Tooley, K. M., & Dawkins, P. C. (2026). A lack of robust cross-domain structural priming effects. *Memory & Cognition*, 54(8), 2984–2999. https://doi.org/10.3758/s13421-026-01901-6 — verified (Crossref; open-access full text read; added in pass p90, R01)
+- [@lau2026do] Lau, S. H., Wennberg, J. W., & Ferreira, V. S. (2026). Do people structure words and sentences using shared mechanisms? *Journal of Memory and Language*, 146, 104708. https://doi.org/10.1016/j.jml.2025.104708 — verified (Crossref, OpenAlex, Semantic Scholar; abstract and text not accessible, so the claim rests on tooley2026lack and lau2023representation; fidelity not checked; added in pass p90, R01)
+- [@lau2023representation] Lau, S. H. (2023). *The representation of structure in language: When is there more than meets the eye?* [Doctoral dissertation, University of California San Diego]. https://escholarship.org/uc/item/7jr8z2qv — verified (eScholarship record; full text read; examined dissertation, not journal peer reviewed; added in pass p90, R01)
+- [@abarbanell2011revisiting] Abarbanell, L., Montana, R., & Li, P. (2011). Revisiting the plasticity of human spatial cognition. In M. Egenhofer, N. Giudice, R. Moratz, & M. Worboys (Eds.), *Spatial Information Theory (COSIT 2011)* (Lecture Notes in Computer Science, Vol. 6899, pp. 245–263). Springer. https://doi.org/10.1007/978-3-642-23196-4_14 — verified (Crossref; publisher abstract; peer-reviewed full paper; full text not read; added in pass p90, R07)
+- [@li2018competing] Li, P., & Abarbanell, L. (2018). Competing perspectives on frames of reference in language and thought. *Cognition*, 170, 9–24. https://doi.org/10.1016/j.cognition.2017.09.005 — verified (Crossref; PubMed 28923462; abstract checked; added in pass p90, R07)
+- [@li2019alternative] Li, P., & Abarbanell, L. (2019). Alternative spin on phylogenetically inherited spatial reference frames. *Cognition*, 191, 103983. https://doi.org/10.1016/j.cognition.2019.05.020 — verified (Crossref; PubMed 31254747; abstract checked; added in pass p90, R07)
+- [@abarbanell2021unraveling] Abarbanell, L., & Li, P. (2021). Unraveling the contribution of left-right language on spatial perspective taking. *Spatial Cognition & Computation*, 21(1), 1–38. https://doi.org/10.1080/13875868.2020.1825442 — verified (Crossref; PubMed 33767577; abstract checked; online October 2020; added in pass p90, R07)
+- [@kisa2026cognitive] Kısa, Y. D., Stengelin, R., Maurits, L., & Haun, D. B. M. (2026). Cognitive change without linguistic change: The rise of egocentric frames of reference in the Hai||om. *Cognition*, 273, 106522. https://doi.org/10.1016/j.cognition.2026.106522 — verified (Crossref; PubMed 41825160; open-access full text read; corrigendum doi 10.1016/j.cognition.2026.106595 not read; added in pass p90, R07)
+- [@kisa2026neither] Kısa, Y. D., Stengelin, R., & Haun, D. B. M. (2026). Neither uniformly egocentric nor allocentric: Early spatial preferences in an egocentric culture. *Developmental Science*, 30(1), e70323. https://doi.org/10.1111/desc.70323 — verified (Crossref; PubMed 43140344; PMC13839272 full text read; online 5 December 2026, January 2027 issue; added in pass p90, R07)

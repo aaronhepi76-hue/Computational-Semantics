@@ -6,7 +6,7 @@ cluster: C
 status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
-tools: [web search, alphaXiv, Crossref, OpenAlex, arXiv API, JMLR site]
+tools: [web search, alphaXiv, Crossref, OpenAlex, arXiv API, JMLR site, PMLR site, ICLR proceedings site]
 queries:
   - "causal abstraction interchange intervention distributed alignment search"
   - "non-linear representation dilemma causal abstraction follow-ups 2025 2026"
@@ -20,6 +20,7 @@ queries:
   - "triviality arguments computational implementation causal abstraction"
   - "bag of heuristics arithmetic language models helix clock"
   - "Othello world model emergent representation evaluation Myhill-Nerode"
+  - "Pass p90 (2026-12-07): Yang et al. 2025 full text (arXiv 2502.20332v2; PMLR v267 yang25c PDF); Altabaa et al. 2024 Abstractor (ICLR 2024 proceedings page, OpenAlex, arXiv API)"
 related_topics: ["01", "08", "09", "10", "11", "13"]
 ---
 
@@ -954,9 +955,82 @@ metrics [@mueller2025mib; @lindner2023tracr; @shi2024hypothesis] and formal proo
   evidence standard is common to minds and machines? A paired study with matched tasks
   would test whether the methods transfer.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Pass p90 (LLM-assisted), covering residual item R63 of
+`workflows/residuals_triage_2026-12-07.json`. One new work is recorded in
+`bibliography/verification/12_mechanistic_causal_abstraction_p90.json`; the check of Yang
+et al. (2025) is appended to its record in `_p4`. The entry adds detail to findings 34
+and 53, KQ4 and criterion 1 of KQ5. It does not change them.
+
+**R63 (check). Was the three-stage model of Yang et al. specified before the search for
+the heads?**
+
+- C1. *Outcome: prior, as reported; the claim of an explicit discrete model is
+  confirmed.* The full text (arXiv v2, the extended version, and the PMLR PDF) states the
+  three-stage architecture as a hypothesis before any result: "we describe a specific
+  mechanistic hypothesis for how symbol-processing might be carried out in this model ...
+  Our hypothesis consists of three stages". The first two stages are taken from earlier
+  mechanisms, and the third (retrieval) is described as the inverse of the first, a form
+  of indirection. The first stage comes from the relational cross-attention of the
+  Abstractor, an architecture proposed before the study by authors including two of Yang
+  et al.'s, which "disentangles relational information from object-level features"
+  [@altabaa2024abstractors]. In Yang et al.'s version, value embeddings are hypothesised
+  to be "invariant to the content of those tokens" and to encode only position within an
+  example. The second stage comes from induction heads [@olsson2022incontext], and the
+  binding assumption from binding IDs [@feng2024language]. The search for heads was
+  designed from the hypothesis. Abstract context pairs bind the same final token to
+  different variables, and token context pairs keep the rule and swap the tokens; together
+  they give "a double dissociation" between variables and tokens. Heads were isolated at
+  the positions where each hypothesised stage should act ("to isolate the hypothesized
+  attention heads"; positions "chosen because they most directly targeted the hypothesized
+  computations"). Attention patterns and representational-similarity matrices were
+  predicted for each head type and then reported as confirmed. Which heads realise each
+  stage was found empirically: head-level mediation scores were thresholded by
+  permutation tests. [Marr:A/I] [Evidence:computational] [@yang2025emergent]
+- C2. *Limits of "prior".* The paper reports no preregistration and does not say in what
+  order the exploratory work was done, so "prior" here means prior in design and in the
+  report. The model is given in words and a schematic (two abstract variables, three
+  operations), not as a formal high-level causal model with value sets and an alignment
+  map; no IIA under an alignment search is reported (see KQ4 *Gaps*). One detail of the
+  second stage was left open and settled by an added test. For the keys and queries of
+  symbolic induction heads, an encoding of the previous abstract variable and an encoding
+  of position within the example were dissociated with length-4 rules (AABA, ABCB,
+  ABCC). Position fitted better (representational-similarity correlations: queries 0.63
+  vs 0.33, keys 0.73 vs 0.29), which the authors take to allow induction beyond bigram
+  statistics. The length-4 rules were used only for this test; they do not extend the
+  mediation results to other rule types (see *Open questions*). [Marr:A/I]
+  [Evidence:computational] [@yang2025emergent]
+- C3. *Rivals.* Rivals within the same family of mechanisms were tested. Mediation
+  separated abstract variables from tokens. Symbolic induction heads were set against
+  standard induction heads: prefix-matching and mediation scores correlated at r = 0.11,
+  so the two are "disjoint sets of attention heads". Function-vector heads turned out to
+  be "essentially the same set" (r = 0.86), so they coincide rather than compete
+  [@yang2025emergent; @olsson2022incontext; @todd2024function]. No non-symbolic rival
+  algorithm (memorised token roles, positional heuristics, a heuristic mixture) was
+  specified or tested. The authors leave open "the extent to which language models
+  precisely implement symbolic processes, as opposed to merely approximating these
+  processes". The memorised-role rival was later formalised in a preprint. It showed
+  that a small transformer trained from scratch could switch to memorised roles while
+  standard interventions still succeeded. Pretrained Gemma 2 and Llama 3.1 kept reading
+  the pattern after fine-tuning with fixed roles (preprint) [@zhang2026emergent].
+  [Marr:A/I] [Evidence:computational]
+- C4. *Bearing on criterion 1 of KQ5.* The modular-addition circuit was reverse-engineered
+  and meets the requirement of a prior high-level model only after the fact
+  [@nanda2023progress; @zhong2023clock]. The symbol abstraction head model, by contrast,
+  was specified before the head search, as reported. Its operations are defined over
+  variables for arbitrary tokens and bind fillers to roles, so on the authors' report it
+  meets the "prior" and "discrete, symbolic" parts of criterion 1. The rivals part is met
+  only for alternatives within the same family of mechanisms and stays open for
+  non-symbolic shortcuts [@yang2025emergent; @zhang2026emergent]. [Marr:A/I] Linking
+  inference: specifying a model in advance protects against fitting a model to whatever
+  the components turn out to do. It does not show that the model is the only one the
+  interventions support, which is what testing rivals adds.
+
 ## Sources
 
 - [@adolfi2025computational] Adolfi, F., Vilas, M. G., & Wareham, T. (2025). The computational complexity of circuit discovery for inner interpretability. *International Conference on Learning Representations (ICLR 2025)*. https://doi.org/10.48550/arXiv.2410.08025 — verified
+- [@altabaa2024abstractors] Altabaa, A., Webb, T. W., Cohen, J. D., & Lafferty, J. (2024). Abstractors and relational cross-attention: An inductive bias for explicit relational reasoning in transformers. *International Conference on Learning Representations (ICLR 2024)*, 24597–24613. https://doi.org/10.48550/arXiv.2304.00195 — verified
 - [@arora2024causalgym] Arora, A., Jurafsky, D., & Potts, C. (2024). CausalGym: Benchmarking causal interpretability methods on linguistic tasks. *Proceedings of the 62nd Annual Meeting of the ACL (Volume 1: Long Papers)*, 14638–14663. https://doi.org/10.18653/v1/2024.acl-long.785 — verified
 - [@assouel2025visual] Assouel, R., Campbell, D., Bengio, Y., & Webb, T. (2026). Visual symbolic mechanisms: Emergent symbol processing in vision language models. *International Conference on Learning Representations (ICLR 2026)*. https://openreview.net/forum?id=3RQ863cRbx (arXiv:2506.15871, 2025) — corrected (was listed as a 2025 arXiv preprint; published at ICLR 2026)
 - [@beckers2019abstracting] Beckers, S., & Halpern, J. Y. (2019). Abstracting causal models. *Proceedings of the AAAI Conference on Artificial Intelligence*, 33(01), 2678–2685. https://doi.org/10.1609/aaai.v33i01.33012678 — verified

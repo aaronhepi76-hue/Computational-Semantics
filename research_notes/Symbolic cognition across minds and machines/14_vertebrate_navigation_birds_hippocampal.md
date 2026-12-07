@@ -21,6 +21,7 @@ queries:
   - "Consensus: homing pigeons outward journey magnetic information route-based navigation young pigeons"
   - "Web: von Saint Paul 1982 geese path integration; Walcott Schmidt-Koenig 1973 Auk anesthesia; Mittelstaedt 1982 homing by path integration; Kamil Jones 1997 halfway landmarks; Grieves Dudchenko 2013 abstract; Wiltschko 1985 ontogeny; Balda Kamil 1992 retention"
   - "arXiv API: 1803.07770"
+  - "Verifier pass p90 (2026-12-07): Crossref, OpenAlex and PubMed E-utilities for DOIs 10.1038/nature11276, 10.1038/nature11277, 10.1006/anbe.1998.1003, 10.1006/anbe.1998.1004, 10.2307/1128229; Nature article pages; UNL DigitalCommons and CORE records; Internet Archive (The Auk vol. 90 index); web search for Biegler et al. 1999, Hazen et al. 1978 and Walcott and Schmidt-Koenig 1973"
 related_topics: ["03", "04", "05", "06", "08", "13", "16", "17", "18", "20"]
 ---
 
@@ -325,19 +326,33 @@ inter-landmark distances they were not trained on. Pigeons do the same in the op
 though they did not in touch-screen tasks. Cache memories last up to 285 days. This
 partly meets the charter's algebraic-rule criterion. The birds apply a relational
 operation (a fraction of the inter-landmark distance, plus a bearing) to new values of a
-variable. The literature does not settle whether test distances fell outside the training
-range (extrapolation) or only between trained values (interpolation), and the
-multiple-bearings account offers a less rule-like alternative for some variants.
+variable. In their 1999 reply to Biegler and colleagues, the authors place the 1997 test
+distances within the range used in training, so the 1997 transfer is interpolation, not
+extrapolation [@kamil1999how]. A vector-averaging model proposed in the critique could
+produce such interpolated search without a general halfway rule; the authors reply that
+features of their data argue against it [@biegler1999how; @kamil1999how]. Whether
+nutcrackers extrapolate the halfway rule beyond the trained distances was not shown in
+the sources checked: the 2000 and 2002 abstracts report transfer to new inter-landmark
+distances without saying whether these lay outside the trained range
+[@kamil2000geometric; @jones2002comparative] [corrected by verifier]. The
+multiple-bearings account offers a less rule-like alternative for some
+variants.
 
 27. Nutcrackers learned to find a goal halfway between two landmarks whose separation
     varied across training. When tested with new separations, they searched at the new
     halfway point, so the search location was defined by a relation among landmarks, not
     by a fixed goal-to-landmark vector. Further tests indicated two processes: bearings
     to find the line joining the landmarks, and a separate computation of the place along
-    that line. The authors later stated, in a 1999 reply to Biegler and colleagues in
-    *Animal Behaviour*, that the novel distances lay within the range used in training,
-    so this test shows interpolation, not extrapolation [verifier note].
-    [Marr:C/A] [Evidence:behavioural] [@kamil1997seedstoring]
+    that line. Biegler and colleagues published a critique [@biegler1999how]. In their
+    1999 reply, Kamil and Jones state that the birds "generalized to novel interlandmark
+    distances within the range of distances used during training", so this test shows
+    interpolation, not extrapolation; the reply summarises the critique as a model in
+    which the birds stored a vector for each training distance and averaged the vectors
+    of the two closest training distances, which would give halfway search without a
+    general halfway principle, and says that at least two features of the original data
+    argue against that model (the two features were not read) [@kamil1999how]
+    [corrected by verifier]. [Marr:C/A] [Evidence:behavioural]
+    [@kamil1997seedstoring; @kamil1999how]
 28. Groups trained to search at the half or quarter point along the line, or at the third
     vertex of a triangle defined by a constant bearing or a constant distance, all
     learned and transferred to new inter-landmark distances. The constant-distance group
@@ -394,8 +409,10 @@ multiple-bearings account offers a less rule-like alternative for some variants.
 
 **Gaps.**
 - I did not access the full texts of Kamil and Jones (1997, 2000) or Balda and Kamil
-  (1992). Whether the novel test distances lay outside the trained range, and whether
-  the halfway rule survives novel landmark identities, could not be confirmed.
+  (1992). For the 1997 study the authors' reply places the novel test distances within
+  the trained range [@kamil1999how] [corrected by verifier]; whether any later test used
+  distances outside it, and whether the halfway rule survives novel landmark identities,
+  could not be confirmed.
 - Whether the bird also marks recovered caches, and how, is not covered here.
 
 ### KQ4. The mammalian hippocampal-entorhinal implementation
@@ -480,15 +497,19 @@ not be read as settling Tolman's shortcut criterion for rats.
     unvisited terrain computable. [Marr:A] [Evidence:computational; Evidence:theoretical]
     [@bush2015using]
 46. Grid cells exist in Egyptian fruit bats without continuous theta oscillations, which
-    argues against oscillatory-interference models and generalises the grid code beyond
-    rodents. [Marr:I] [Evidence:neurophysiological; Evidence:comparative]
-    [@yartsev2011grid]
+    the authors argue counts strongly against oscillatory-interference models and which
+    generalises the grid code beyond rodents. [Marr:I] [Evidence:neurophysiological;
+    Evidence:comparative] [@yartsev2011grid] The conclusion against the models is
+    contested: a published comment argued that the bat data may be consistent with them,
+    and the authors replied (C10) [@barry2012models; @yartsev2012reply] [corrected by
+    verifier].
 47. Rats given 110 training trials on a fixed route did not choose a novel direct
     shortcut when the route was blocked, even after extra training on platforms visible
     from one another. Naive rats took the shortcut only after unrewarded pre-exposure to
     it. The study was designed as a rat analogue of a children's spatial-inference task
-    that the abstract attributes to Hazen, Lockman and Pick (1978), not of the
-    blind-child study of finding 12 [corrected by verifier]. The authors conclude that
+    that the abstract attributes to Hazen, Lockman and Pick (1978)
+    [@hazen1978development], not of the blind-child study of finding 12 [corrected by
+    verifier]. The authors conclude that
     rats, despite their dedicated neural representations of location and direction,
     lack the capacity for this novel spatial inference. [Marr:C] [Evidence:behavioural] [@grieves2013cognitive]
 48. Against this: rats in an enclosed cross-maze, with intrinsic and extrinsic cues
@@ -788,7 +809,7 @@ show that grid structure follows from the task alone.
 | chernetsov2017migratory | Virtual magnetic displacement | Eurasian reed warbler | Declination changed alone | Adults reoriented; juveniles did not | Declination as a map coordinate | C | contested (chernetsov2020evidence; kishkinev2021navigation) |
 | kishkinev2021navigation | Virtual magnetic displacement beyond range | Eurasian reed warbler | Full set of extra-range magnetic values | Reoriented toward corridor; not with declination alone | Map calculator extrapolates gradients to unexperienced values | C | single study (related: packmor2024migratory) |
 | lohmann2004geomagnetic | Magnetic-field displacement in arena | Green sea turtle | Fields of sites north or south of capture site | Compensatory orientation | Geomagnetic map in a non-avian vertebrate | C | replicated (Lohmann laboratory series; lohmann2022magnetic) |
-| kamil1997seedstoring | Two-landmark search | Clark's nutcracker | Inter-landmark distance varied; novel distances in tests | Searched at new halfway point | Relational rule over a distance variable | C/A | replicated (kamil2000geometric; jones2002comparative) |
+| kamil1997seedstoring | Two-landmark search | Clark's nutcracker | Inter-landmark distance varied; novel distances, within the trained range (kamil1999how), in tests [corrected by verifier] | Searched at new halfway point | Relational rule over a distance variable | C/A | replicated (kamil2000geometric; jones2002comparative) |
 | balda1992longterm | Cache recovery after long intervals | Clark's nutcracker | Retention 11–285 days | Above-chance recovery at all intervals | Durable store of many place records | C | single study (consistent with field data) |
 | okeefe1971hippocampus | Single-unit recording | Rat | Free movement on platform | Location-specific hippocampal firing | Neural code for position | I | replicated |
 | taube1990head | Single-unit recording | Rat (postsubiculum) | Free movement in a cylinder with one cue card (cue-card rotation is in the companion paper II) [corrected by verifier] | Head-direction cells | Neural register for heading | I | replicated |
@@ -891,11 +912,47 @@ nutcrackers [@kamil1997seedstoring], and transfer to novel distances in nutcrack
 [@jones2002comparative] [corrected by verifier]. Bearings alone do
 not fix a point on the line joining two landmarks, so a distance-ratio computation is
 needed.
+*Published challenge (added by verifier):* Biegler and colleagues argued that the 1997
+transfer does not show a general halfway rule [@biegler1999how]. As Kamil and Jones
+summarise it, their model has the birds store a specific vector for each training
+inter-landmark distance and, at a novel distance, average the vectors of the two closest
+training distances; this uses inter-landmark distance but produces halfway search
+without any general principle of halfway. The model fits because the novel test
+distances lay within the trained range [@kamil1999how]. *Response:* Kamil and Jones
+accept that the model agrees with their first conclusion (the birds used the relation
+between the landmarks) and state that "at least two features of our original data ...
+argue against this model" [@kamil1999how]; those features were not read. A test at
+inter-landmark distances outside the trained range would separate the two accounts
+(Open questions). [Marr:A]
 
 C9. **Network emergence as an alternative to built-in structure.** Addressed in KQ7.
 Grid emergence in trained networks depends on implementation choices
 [@schaeffer2022free]; the published version of one of the targeted models defends the
 constraints as biologically plausible [@sorscher2023unified] [corrected by verifier].
+
+C10. **Do bat grid cells without theta refute oscillatory-interference models?** (added
+by verifier) Oscillatory-interference models propose that "interference between somatic
+and dendritic theta-band oscillations (4-10 Hz) in single neurons transforms a temporal
+oscillation into a spatially periodic grid"; network models instead rest on attractor
+dynamics [@yartsev2011grid]. Yartsev and colleagues found bat grid cells without
+continuous theta and with almost no theta modulation, and concluded that this strongly
+argues against the oscillatory class (finding 46) [@yartsev2011grid]. *Challenge:* in a
+published comment, Barry, Bush, O'Keefe and Burgess argued that the bat data "may be
+consistent with these models, with the apparent lack of theta rhythmicity reflecting
+slow movement speeds and low firing rates", so that the conclusion "is not supported by
+their data" [@barry2012models]. *Reply:* Yartsev and colleagues answered that the rat
+data set used for the comparison had only 58% theta-modulated cells and was restricted
+to near-immobility, when theta is absent; that even so the down-sampled rat cells were
+substantially more theta-modulated than bat grid cells; that the bat data had adequate
+statistical power to detect theta rhythmicity had it been present; and that the comment
+addressed only "first generation" oscillatory-interference models, not the "second
+generation" models they also argued against. They upheld their interpretation
+[@yartsev2012reply]. *Status:* contested in print; this note records no later
+resolution. The dispute is about which implementation produces the grid code [Marr:I].
+This note's inference, not a claim of either side: because both model classes are
+proposed mechanisms for the same spatially periodic firing, the dispute does not by
+itself bear on the algorithmic reading of the grid code as a periodic position variable
+[Marr:A].
 
 ## Internal debates
 
@@ -964,6 +1021,111 @@ constraints as biologically plausible [@sorscher2023unified] [corrected by verif
   integration together? Co-recovery would support the reading of grid cells as a
   calibrated integrator.
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Items R03, R04, R05, R33 and R35 of `workflows/residuals_triage_2026-12-07.json`. New
+works are recorded in
+`bibliography/verification/14_vertebrate_navigation_birds_hippocampal_p90.json`
+(barry2012models, yartsev2012reply, biegler1999how, kamil1999how, hazen1978development).
+Changed records are edited in place: walcott1973effect in
+`14_vertebrate_navigation_birds_hippocampal_p4.json`, yartsev2011grid in `..._p5.json`,
+kamil1997seedstoring and grieves2013cognitive in `..._p2.json`. Searches used Crossref,
+OpenAlex, PubMed E-utilities, the Nature article pages, the UNL DigitalCommons and CORE
+records, the Internet Archive and web search, all on 2026-12-07. Findings 27, 46 and 47,
+the KQ3 takeaway and gaps, challenge C8, one landmark-table row and the Sources list were
+corrected in place, and challenge C10 was added, to match this addendum.
+
+- **R03 (source): the published exchange on bat grid cells and theta.** Yartsev and
+  colleagues presented grid cells in crawling Egyptian fruit bats, without continuous
+  theta oscillations and with almost no theta modulation of spiking, as strong evidence
+  against oscillatory-interference models of grid cells [@yartsev2011grid]. Those models
+  propose that interference between somatic and dendritic theta-band oscillations
+  (4-10 Hz) in single neurons transforms a temporal oscillation into a spatially periodic
+  grid; the rival class is network models based on attractor dynamics [@yartsev2011grid]
+  (this abstract, not the comment, is the verified source for a gloss of the mechanism).
+  [Marr:I] [Evidence:neurophysiological; Evidence:comparative]
+  - *Challenge.* Barry, Bush, O'Keefe and Burgess argued in a Brief Communications Arising
+    that the bat data "may be consistent with these models, with the apparent lack of
+    theta rhythmicity reflecting slow movement speeds and low firing rates", so that the
+    conclusion "is not supported by their data" [@barry2012models]. Only the comment's
+    abstract was read; it does not mention low-frequency theta-band rhythmicity, so that
+    paraphrase is not used. [Marr:I] [Evidence:computational; Evidence:neurophysiological]
+  - *Reply.* Yartsev, Witter and Ulanovsky replied that the comment's rat comparison set
+    had only 58% theta-modulated grid cells and was restricted to near-immobility, when
+    theta is absent; that even so, down-sampled rat cells were "substantially more
+    theta-modulated than real grid cells from bats"; that the bat data "have adequate
+    statistical power to detect theta rhythmicity—if it was present"; and that the comment
+    addressed only "first generation" models and ignored their disproof of "second
+    generation" ones. They "uphold our original results and interpretation"
+    [@yartsev2012reply]. [Marr:I] [Evidence:neurophysiological]
+  - *Outcome.* The bat result is contested in print, not settled. Finding 46 and C10 now
+    say so. The symbolic camp has no stake of its own here: both model classes are
+    implementational proposals for the same periodic code (C10). Cross-reference note 08
+    (implementation of combinatorial grid codes), whose addendum points here. Later
+    rodent and bat evidence on theta and grid firing was not searched in this pass.
+
+- **R04 (source): the critique of the halfway-rule transfer and the authors' reply.** The
+  1997 halfway-rule transfer [@kamil1997seedstoring] drew a published critique
+  [@biegler1999how]. As Kamil and Jones summarise it, Biegler and colleagues proposed that
+  the nutcrackers stored a specific vector for each training inter-landmark distance and,
+  at a novel distance, averaged the vectors of the two closest training distances, which
+  "would produce search at the halfway point" and "account for the data we reported
+  without appeal to any general principle of halfway" [@kamil1999how]. Biegler and
+  colleagues' own text could not be read (no abstract; full text not accessible), so
+  their argument is reported only through this summary. [Marr:A] [Evidence:theoretical]
+  - *Response.* In their reply, Kamil and Jones state that the birds "generalized to novel
+    interlandmark distances within the range of distances used during training", with
+    digging concentrated within ±1-2 cm of the central location for both training and
+    test distances; they accept the model's agreement with their first conclusion (the
+    birds used the relation between the landmarks) and state that "at least two features
+    of our original data ... argue against this model" [@kamil1999how]. The two features
+    were not read (the PDF returned HTTP 403). [Marr:C/A] [Evidence:behavioural]
+  - *Consequence.* The 1997 transfer is interpolation within the trained range, which a
+    vector-averaging model can also produce; it is not evidence of extrapolation. Finding
+    27 and C8 now cite the critique and the reply. Cross-reference note 04 (relations and
+    rules in animals), whose addendum points here.
+
+- **R05 (notes fix): KQ3 takeaway.** The takeaway said that the literature does not settle
+  whether the test distances fell outside the trained range. It now says that the
+  authors' 1999 reply places the 1997 test distances within the trained range, so the
+  1997 transfer is interpolation [@kamil1999how], and that whether nutcrackers extrapolate
+  the halfway rule beyond the trained distances was not shown in the sources checked (the
+  abstracts of [@kamil2000geometric] and [@jones2002comparative] report transfer to new
+  distances without saying whether they lay outside the trained range). The KQ3 gaps
+  paragraph was aligned. [Marr:C/A]
+
+- **R33 (source): the child study behind the rat shortcut test.** Grieves and Dudchenko
+  built their rat test to replicate, "on a conceptually analogous task", the finding that
+  "children are able to make a spatial inference about adjacent locations that have only
+  been experienced indirectly" [@grieves2013cognitive; @hazen1978development]. In that
+  study, 3- to 6-year-olds learned a route through a large-scale environment and were
+  tested on route reversal, landmark-sequence reversal, inference about parts of the
+  environment not directly travelled between, and model construction; route-reversal
+  knowledge developed before landmark-reversal knowledge and "inference ability develops
+  last", and younger children's representations were "routelike and poorly integrated"
+  compared with older children's [@hazen1978development]. [Marr:C/A] [Evidence:developmental]
+  The linking inference (C to A) is the authors': performance on the inference test is
+  read as evidence of how integrated the stored spatial representation is. The rat and
+  child tasks are analogous by design, not identical, and the child abstract does not
+  give the ages at which children passed the inference test. The comparison therefore
+  supports only "rats failed a rat version of a child task whose inference component
+  was the last of the tested abilities to develop between 3 and 6 years", not a
+  matched-age or matched-procedure contrast. Finding 47 now cites the child study.
+
+- **R35 (check): Walcott and Schmidt-Koenig (1973).** Outcome: partly confirmed; the
+  substantive details remain unconfirmed. The full text could not be read: the USF
+  Digital Commons PDF returned HTTP 403 to two different fetch methods, the old SORA
+  address redirects to that archive, there is no Crossref or JSTOR record, and the
+  Internet Archive holds only the volume index. Confirmed: pages 281-286 in *The Auk*
+  90(2), from the printed volume 90 index [@walcott1973effect]. Still unconfirmed: the
+  anaesthesia duration, the control groups, the orientation and homing results and the
+  authors' caveat. Finding 5, C1 and the landmark-table row therefore stay limited to the
+  opening paragraph: the authors displaced pigeons under full anaesthesia to test whether
+  they gather navigational information en route, note that earlier anaesthesia
+  experiments gave negative results, and report that they independently obtained
+  "essentially identical results" [@walcott1973effect]. [Marr:C] [Evidence:behavioural]
+  Claim fidelity stays partially.
+
 ## Sources
 
 Verification status is `unverified` for every entry until the verifier runs. The
@@ -976,10 +1138,12 @@ parentheses.
 - [@balda1992longterm] Balda, R. P., & Kamil, A. C. (1992). Long-term spatial memory in Clark's nutcracker, *Nucifraga columbiana*. *Animal Behaviour*, 44(4), 761–769. https://doi.org/10.1016/S0003-3472(05)80302-1 — verified (Crossref; verifier: 285-day retention confirmed in the authors' later summary; gould2010scatterhoarding does not cite this paper; claim narrowed)
 - [@banino2018vectorbased] Banino, A., Barry, C., Uria, B., Blundell, C., Lillicrap, T., Mirowski, P., et al. (2018). Vector-based navigation using grid-like representations in artificial agents. *Nature*, 557(7705), 429–433. https://doi.org/10.1038/s41586-018-0102-6 — verified (Crossref; PubMed abstract checked)
 - [@barry2007experiencedependent] Barry, C., Hayman, R., Burgess, N., & Jeffery, K. J. (2007). Experience-dependent rescaling of entorhinal grids. *Nature Neuroscience*, 10(6), 682–684. https://doi.org/10.1038/nn1905 — verified (Crossref; PubMed abstract checked)
+- [@barry2012models] Barry, C., Bush, D., O'Keefe, J., & Burgess, N. (2012). Models of grid cells and theta oscillations. *Nature*, 488(7409), E1. https://doi.org/10.1038/nature11276 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref, OpenAlex, PubMed 22859210; abstract checked on the Nature page, full text not read)
 - [@bennett1996animals] Bennett, A. T. D. (1996). Do animals have cognitive maps? *Journal of Experimental Biology*, 199(1), 219–224. https://doi.org/10.1242/jeb.199.1.219 — verified (Crossref; abstract checked by verifier; also verified in note 03)
 - [@bentov2022spatial] Ben-Tov, M., & Gutfreund, Y. (2022). Spatial cognition in birds. *Current Biology*, 32(20), R1085–R1089. https://doi.org/10.1016/j.cub.2022.06.080 — verified (Crossref; PubMed record; verifier: primer predates and does not cite the owl study)
 - [@benyishay2021directional] Ben-Yishay, E., Krivoruchko, K., Ron, S., Ulanovsky, N., Derdikman, D., & Gutfreund, Y. (2021). Directional tuning in the hippocampal formation of birds. *Current Biology*, 31(12), 2592–2602.e4. https://doi.org/10.1016/j.cub.2021.04.029 — verified (Crossref; PubMed abstract checked)
 - [@berthold1992rapid] Berthold, P., Helbig, A. J., Mohr, G., & Querner, U. (1992). Rapid microevolution of migratory behaviour in a wild bird species. *Nature*, 360(6405), 668–670. https://doi.org/10.1038/360668a0 — verified (Crossref; content via Helbig 1994 *Ostrich* summary)
+- [@biegler1999how] Biegler, R., McGregor, A., & Healy, S. D. (1999). How do animals 'do' geometry? *Animal Behaviour*, 57(3), F4–F8. https://doi.org/10.1006/anbe.1998.1003 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref, OpenAlex, PubMed 10196068; no abstract and full text not accessible: content reported only through kamil1999how; claim fidelity not checked)
 - [@bingman1990avian] Bingman, V. P., Ioalè, P., Casini, G., & Bagnoli, P. (1990). The avian hippocampus: Evidence for a role in the development of the homing pigeon navigational map. *Behavioral Neuroscience*, 104(6), 906–911. https://doi.org/10.1037/0735-7044.104.6.906 — verified (Crossref; OpenAlex abstract checked)
 - [@bingman2005mechanisms] Bingman, V. P., & Cheng, K. (2005). Mechanisms of animal global navigation: Comparative perspectives and enduring challenges. *Ethology Ecology & Evolution*, 17(4), 295–318. https://doi.org/10.1080/08927014.2005.9522584 — verified (Crossref; OpenAlex abstract checked)
 - [@biro2004familiar] Biro, D., Meade, J., & Guilford, T. (2004). Familiar route loyalty implies visual pilotage in the homing pigeon. *Proceedings of the National Academy of Sciences*, 101(50), 17440–17443. https://doi.org/10.1073/pnas.0406984101 — verified (Crossref)
@@ -1009,11 +1173,13 @@ parentheses.
 - [@gwinner1978endogenously] Gwinner, E., & Wiltschko, W. (1978). Endogenously controlled changes in migratory direction of the garden warbler, *Sylvia borin*. *Journal of Comparative Physiology A*, 125(3), 267–273. https://doi.org/10.1007/BF00656605 — verified (Crossref; no abstract indexed; content via later reviews describing hand-raised birds tested in orientation cages)
 - [@gwinner1996circadian] Gwinner, E. (1996). Circadian and circannual programmes in avian migration. *Journal of Experimental Biology*, 199(1), 39–48. https://doi.org/10.1242/jeb.199.1.39 — verified (Crossref; verifier: OpenAlex abstract says it is unclear whether the time programme sets distance, with evidence against; finding 17 narrowed)
 - [@hafting2005microstructure] Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., & Moser, E. I. (2005). Microstructure of a spatial map in the entorhinal cortex. *Nature*, 436(7052), 801–806. https://doi.org/10.1038/nature03721 — verified (Crossref; verifier: PubMed 15965463 abstract checked)
+- [@hazen1978development] Hazen, N. L., Lockman, J. J., & Pick, H. L. (1978). The development of children's representations of large-scale environments. *Child Development*, 49(3), 623–636. https://doi.org/10.2307/1128229 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref and OpenAlex, abstract checked; last page from citing reference lists)
 - [@helbig1991inheritance] Helbig, A. J. (1991). Inheritance of migratory direction in a bird species: A cross-breeding experiment with SE- and SW-migrating blackcaps (*Sylvia atricapilla*). *Behavioral Ecology and Sociobiology*, 28(1), 9–12. https://doi.org/10.1007/BF00172133 — verified (Crossref; pages 9–12 from the Springer record; abstract via search: genetic basis and intermediate inheritance of direction)
 - [@holland2014true] Holland, R. A. (2014). True navigation in birds: From quantum physics to global migration. *Journal of Zoology*, 293(1), 1–15. https://doi.org/10.1111/jzo.12107 — verified (Crossref; verifier: OpenAlex abstract checked; quotation in finding 26 corrected to the exact wording)
 - [@hoydal2019objectvector] Høydal, Ø. A., Skytøen, E. R., Andersson, S. O., Moser, M.-B., & Moser, E. I. (2019). Object-vector coding in the medial entorhinal cortex. *Nature*, 568(7752), 400–404. https://doi.org/10.1038/s41586-019-1077-7 — verified (Crossref; verifier: PubMed 30944479 abstract checked)
 - [@jones2002comparative] Jones, J. E., Antoniadis, E., Shettleworth, S. J., & Kamil, A. C. (2002). A comparative study of geometric rule learning by nutcrackers (*Nucifraga columbiana*), pigeons (*Columba livia*), and jackdaws (*Corvus monedula*). *Journal of Comparative Psychology*, 116(4), 350–356. https://doi.org/10.1037/0735-7036.116.4.350 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@kamil1997seedstoring] Kamil, A. C., & Jones, J. E. (1997). The seed-storing corvid Clark's nutcracker learns geometric relationships among landmarks. *Nature*, 390(6657), 276–279. https://doi.org/10.1038/36840 — verified (Crossref; verifier: Nature abstract confirms transfer to new distances and two distinct processes; the authors' 1999 reply says novel distances lay within the trained range)
+- [@kamil1999how] Kamil, A. C., & Jones, J. E. (1999). How do they, indeed? A reply to Biegler et al. *Animal Behaviour*, 57(3), F9–F10. https://doi.org/10.1006/anbe.1998.1004 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref, OpenAlex, PubMed 10196069; opening two paragraphs read in the UNL DigitalCommons record; rest not read)
 - [@kamil2000geometric] Kamil, A. C., & Jones, J. E. (2000). Geometric rule learning by Clark's nutcrackers (*Nucifraga columbiana*). *Journal of Experimental Psychology: Animal Behavior Processes*, 26(4), 439–453. https://doi.org/10.1037/0097-7403.26.4.439 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@kamil2001wayfinding] Kamil, A. C., & Cheng, K. (2001). Way-finding and landmarks: The multiple-bearings hypothesis. *Journal of Experimental Biology*, 204(1), 103–113. https://doi.org/10.1242/jeb.204.1.103 — verified (Crossref; verifier: abstract checked; it does not set the hypothesis against a global rule, so finding 31 and C8 were reworded)
 - [@kim2013contrasting] Kim, S., Sapiurka, M., Clark, R. E., & Squire, L. R. (2013). Contrasting effects on path integration after hippocampal damage in humans and rats. *Proceedings of the National Academy of Sciences*, 110(12), 4732–4737. https://doi.org/10.1073/pnas.1300869110 — verified (Crossref; PubMed; verifier: patients' success limited to direct paths with the target found within 20 s; C5 and internal debate 3 qualified)
@@ -1066,7 +1232,7 @@ parentheses.
 - [@tsoar2011largescale] Tsoar, A., Nathan, R., Bartan, Y., Vyssotski, A., Dell'Omo, G., & Ulanovsky, N. (2011). Large-scale navigational map in a mammal. *Proceedings of the National Academy of Sciences*, 108(37), E718–E724. https://doi.org/10.1073/pnas.1107365108 — verified (Crossref; PubMed abstract checked; verifier: PubMed 21844350 confirms pages E718–E724)
 - [@vancauter2013distinct] Van Cauter, T., Camon, J., Alvernhe, A., Elduayen, C., Sargolini, F., & Save, E. (2013). Distinct roles of medial and lateral entorhinal cortex in spatial cognition. *Cerebral Cortex*, 23(2), 451–459. https://doi.org/10.1093/cercor/bhs033 — verified (Crossref, online 2012, issue February 2013; PubMed abstract checked)
 - [@vonsaintpaul1982geese] von Saint Paul, U. (1982). Do geese use path integration for walking home? In F. Papi & H. G. Wallraff (Eds.), *Avian Navigation* (Proceedings in Life Sciences, pp. 298–307). Springer. https://doi.org/10.1007/978-3-642-68616-0_30 — verified (Crossref; verifier: Springer chapter page confirms editors, pages and abstract; the abstract also reports that complete visual shielding en route prevented homeward orientation, so finding 1 and the table row were qualified)
-- [@walcott1973effect] Walcott, C., & Schmidt-Koenig, K. (1973). The effect on pigeon homing of anesthesia during displacement. *The Auk*, 90(2), 281–286. https://digitalcommons.usf.edu/auk/vol90/iss2/4 — verified (no DOI or Crossref record; verifier: USF Digital Commons SORA record confirms authors, title, The Auk 90(2), 1973; pages 281–286 not independently confirmed; only the opening paragraph was readable, so finding 5, C1 and the table row were narrowed)
+- [@walcott1973effect] Walcott, C., & Schmidt-Koenig, K. (1973). The effect on pigeon homing of anesthesia during displacement. *The Auk*, 90(2), 281–286. https://digitalcommons.usf.edu/auk/vol90/iss2/4 — verified (no DOI or Crossref record; verifier: USF Digital Commons SORA record confirms authors, title, The Auk 90(2), 1973; only the opening paragraph was readable, so finding 5, C1 and the table row were narrowed; pass p90, 2026-12-07: pages 281–286 confirmed from the printed volume 90 index; the full text was still inaccessible, so the other details remain unconfirmed)
 - [@wallraff2005avian] Wallraff, H. G. (2005). *Avian Navigation: Pigeon Homing as a Paradigm*. Springer. https://doi.org/10.1007/b137573 — verified (Crossref book record; verifier: Springer book page confirms Hans G. Wallraff, Springer 2005, XII + 229 pp., ISBN 978-3-540-22385-6; description: pigeons use an olfactory map in distant unfamiliar areas)
 - [@wallraff2005beyond] Wallraff, H. G. (2005). Beyond familiar landmarks and integrated routes: Goal-oriented navigation by birds. *Connection Science*, 17(1–2), 91–106. https://doi.org/10.1080/09540090500138218 — verified (Crossref; OpenAlex abstract checked; verifier: the abstract says the adequacy of the term 'map' is discussed for both mechanisms, so internal debate 1 was narrowed)
 - [@wang2002human] Wang, R. F., & Spelke, E. S. (2002). Human spatial representation: Insights from animals. *Trends in Cognitive Sciences*, 6(9), 376–382. https://doi.org/10.1016/S1364-6613(02)01961-7 — verified (Crossref; verifier: PubMed 12200179 abstract checked; the three systems, path integration, view-dependent place recognition and reorientation, confirmed via a 2025 review, PMC12116597)
@@ -1082,4 +1248,5 @@ parentheses.
 - [@winter2015disruption] Winter, S. S., Clark, B. J., & Taube, J. S. (2015). Disruption of the head direction cell network impairs the parahippocampal grid cell signal. *Science*, 347(6224), 870–874. https://doi.org/10.1126/science.1259591 — verified (Crossref; verifier read OpenAlex abstract)
 - [@wynn2020natal] Wynn, J., Padget, O., Mouritsen, H., Perrins, C., & Guilford, T. (2020). Natal imprinting to the Earth's magnetic field in a pelagic seabird. *Current Biology*, 30(14), 2869–2873.e2. https://doi.org/10.1016/j.cub.2020.05.039 — verified (Crossref; PubMed abstract checked, PMID 32559442)
 - [@yartsev2011grid] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2011). Grid cells without theta oscillations in the entorhinal cortex of bats. *Nature*, 479(7371), 103–107. https://doi.org/10.1038/nature10583 — verified (Crossref; PubMed abstract checked, PMID 22051680)
+- [@yartsev2012reply] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2012). Yartsev et al. reply. *Nature*, 488(7409), E2. https://doi.org/10.1038/nature11277 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref and OpenAlex; abstract checked on the Nature page, full text not read)
 - [@yoon2013specific] Yoon, K., Buice, M. A., Barry, C., Hayman, R., Burgess, N., & Fiete, I. R. (2013). Specific evidence of low-dimensional continuous attractor dynamics in grid cells. *Nature Neuroscience*, 16(8), 1077–1084. https://doi.org/10.1038/nn.3450 — verified (Crossref; PubMed abstract checked, PMID 23852111)

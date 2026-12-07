@@ -25,6 +25,7 @@ queries:
   - "OpenAlex forward citation chasing (cites:) of Schmidbauer 2025 and Pilley 2013"
   - "OSF API: Sablé-Meyer & Dehaene 2025 Response to Crows recognize geometric regularity (full text read)"
   - "Sablé-Meyer Fagot Dehaene baboons language of thought Topics; Li Cantlon continuity geometric intuition monkeys; Pajot neural networks geometric shapes; Dighiero-Brecht baboons geometrical knowledge; Adriano blind geometric regularity"
+  - "p90 (2026-12-07): Herman 2010 eScholarship PDF re-read; Crossref, PubMed, OpenAlex and Europe PMC for a Herman 1984 abstract; OpenAlex and Europe PMC full-text search 'Rocky' sea lion Schusterman Gisiner; Cook, Reichmuth and Hanke 2021 chapter PDF (Reichmuth laboratory site)"
 related_topics: ["01", "03", "04", "06", "07", "13", "16", "19", "20"]
 ---
 
@@ -245,12 +246,14 @@ independence *within hierarchical, embeddable structure*.
 14. Herman, Richards and Wolz trained two bottlenose dolphins on artificial languages. Akeakamai
     (Ake) learned a gestural language with an inverse grammar: she takes the second-named
     object to the first-named object. Phoenix learned an acoustic language of computer-generated
-    sounds with a linear, left-to-right grammar. Sentences of up to five words combined object,
-    modifier and action terms. The dolphins distinguished "take the ball to the hoop" from
-    "take the hoop to the ball" and responded correctly to novel sentences. Herman later
-    summarised that interpretation "required processing of both the semantic and syntactic
-    features of the languages". [Marr:A] [Evidence:behavioural]
-    [@herman1984comprehension; @herman2010laboratory]
+    sounds with a linear, left-to-right grammar. The dolphins distinguished "take the ball to
+    the hoop" from "take the hoop to the ball" and responded correctly to novel sentences
+    [@herman1984comprehension; @herman2010laboratory]. Herman's later review reports that
+    "sentences" as long as five words, requiring word-order processing, were understood within
+    each language, and that their interpretation "required processing of both the semantic
+    and syntactic features of the languages"; it attributes the five-word figure to a 1993
+    chapter, not to the 1984 paper, whose text was not accessible [corrected by verifier,
+    2026-12-07]. [Marr:A] [Evidence:behavioural] [@herman2010laboratory]
 15. Given anomalous gesture sequences, Ake rejected some anomalous sequences but never
     rejected normal ones. Rejections were rare when the anomalous sequence contained a subset
     of gestures that would form a normal unit if joined, even when those gestures were not
@@ -270,9 +273,11 @@ independence *within hierarchical, embeddable structure*.
     categorisation of objects and relations, and conditional sequential discrimination
     [corrected by verifier]. Herman replied in the same issue. [Marr:A]
     [Evidence:theoretical] [@schusterman1988artificial; @herman1988language]
-18. Gisiner and Schusterman tested the sea lion (Rocky) on anomalous combinations made by
-    reordering, deleting or adding signs. The responses showed that she had learned several
-    syntactic relations from a limited set of standard forms. These included sequential
+18. Gisiner and Schusterman tested the sea lion (Rocky, a female; the 1992 abstract does not
+    name her, but a later review from the same laboratory does [@cook2021mind]) on anomalous
+    combinations made by reordering, deleting or adding signs. The responses showed that she
+    had learned several syntactic relations from a limited set of standard forms. These
+    included sequential
     conditional relations between sign classes and *hierarchical* conditional relations
     between subsets of signs within a combination. [Marr:A] [Evidence:behavioural]
     [@gisiner1992sequence]
@@ -791,9 +796,9 @@ must be restated as a graded human advantage, not a categorical marker.
 | yang2013ontogeny | Statistical productivity test (diversity vs Zipf-based expectation) | Children's corpora; Nim's corpus | Observed vs predicted combinatorial diversity | Children match grammar (ρc = 0.977); Nim far below (P < 0.004) | Child combinations rule-governed; ape combinations rote | C/A | single study (formal re-analysis) |
 | savagerumbaugh1993language | Comprehension of 660 novel spoken requests | Bonobo (Kanzi, 8 y); child (Alia, 2 y) | Novel requests incl. word-order reversals and conjunctions | Both comprehend novel requests; equal on reversals; bonobo better on "word recursion", child better on conjunctions [corrected by verifier] | Reference and linear role assignment in an ape | A | contested (seidenberg1987communication on earlier lexigram data; reanalysed by truswell2017dendrophobia); reviewed in tomasello1994ape, content not checked [corrected by verifier] |
 | truswell2017dendrophobia | Re-analysis by construction type | Same corpus | Coordinated NPs vs other requests | Kanzi uses a non-hierarchical strategy and never acquires constituency; infants do | Flat role assignment without hierarchy ("dendrophobia") | A | single study (re-analysis; on the original authors' scoring the Kanzi–Alia difference on coordinated NPs is not significant) [corrected by verifier] |
-| herman1984comprehension | Artificial-language relational sentences | Bottlenose dolphins (Ake: gestural, inverse grammar; Phoenix: acoustic, linear grammar) | Reversible object roles (transported vs destination); novel sentences up to five words | Correct role assignment by word order; novel sentences understood | Role–filler independence over a fixed-arity template | A | replicated across two dolphins and two grammars; extended by herman1993responses; contested (schusterman1988artificial) |
+| herman1984comprehension | Artificial-language relational sentences | Bottlenose dolphins (Ake: gestural, inverse grammar; Phoenix: acoustic, linear grammar) | Reversible object roles (transported vs destination); novel sentences (up to five words per herman2010laboratory) | Correct role assignment by word order; novel sentences understood | Role–filler independence over a fixed-arity template | A | replicated across two dolphins and two grammars; extended by herman1993responses; contested (schusterman1988artificial) |
 | herman1993responses | Anomalous-string probes | Dolphin (Ake) | Semantic and syntactic violations; embedded grammatical subsets | Rejects some anomalies; extracts non-adjacent grammatical units | Parsing, not whole-string matching | A | single study |
-| gisiner1992sequence | Anomalous sign combinations | California sea lion (Rocky) | Reordered, deleted, added signs | Sequential and hierarchical conditional relations learned from limited forms | Role- and class-sensitive structure in a pinniped | A | single study |
+| gisiner1992sequence | Anomalous sign combinations | California sea lion (Rocky; named in cook2021mind) | Reordered, deleted, added signs | Sequential and hierarchical conditional relations learned from limited forms | Role- and class-sensitive structure in a pinniped | A | single study |
 | kaminski2004word | Exclusion-based label learning | Dog (Rico, border collie) | Novel name among familiar toys; 4-week retention | >200 labels; selection by exclusion; retention | Arbitrary reference (contested as fast mapping) | A | contested (markman2004word; bloom2004dog; griebel2012vocabulary failed true-mapping test in another dog) |
 | pilley2011border | Large-vocabulary and name × command tests | Dog (Chaser) | 1,022 names; random command–name pairings; common nouns; exclusion | Independent meanings of names and commands; category nouns | Reference and discrete combinatorics, not role binding | A | partly replicated in other gifted dogs (fugazza2021rapid; dror2026dogs) |
 | pepperberg1992proficient | Conjunctive vocal query | Grey parrot (Alex) | "What colour is the [shape + material] object?" among 7 items | 76.5% correct | Attribute–value (dimension–value) binding in comprehension | A | single subject |
@@ -939,6 +944,71 @@ camp needs a diagnostic that does not reduce to model comparison (KQ5 Inferences
 - Is there a tactile or auditory analogue of the geometric regularity effect in any
   non-human species?
 
+## Addendum: honesty and verification pass (2026-12-07)
+
+Item R46 of `workflows/residuals_triage_2026-12-07.json`. The new work is recorded in
+`bibliography/verification/17_animal_symbol_structure_tests_p90.json`. Re-check notes
+were appended in place to the records for herman1984comprehension and
+herman2010laboratory (`17_animal_symbol_structure_tests_p2.json`) and
+gisiner1992sequence (`17_animal_symbol_structure_tests_p1.json`); no fidelity changed.
+Findings 14 and 18, their two landmark rows and their Sources entries were corrected in
+place.
+
+- **R46a (check): the five-word sentence figure (Herman, Richards and Wolz 1984).**
+  Outcome: attribution corrected. The 1984 *Cognition* paper still has no abstract in
+  Crossref, PubMed, OpenAlex or Europe PMC, and the publisher's page was not accessible.
+  Herman's 2010 review (full text re-read) says in its abstract that the dolphins
+  "understood novel instructions conveyed within artificial gestural or acoustic language
+  systems using 'sentences' as long as five words whose interpretation required
+  processing of both the semantic and syntactic features of the languages", and in its
+  body (p. 315) that "Sentences as long as five words, and requiring word-order
+  processing, were understood within each language", citing "Herman et al., 1993b". Its
+  reference list identifies 1993b as a book chapter by Herman, Pack and Morrel-Samuels
+  ("Representational and conceptual skills of dolphins", 1993), not the anomalous-sequence
+  paper [@herman1993responses], which it lists as 1993a. The review cites the 1984 paper,
+  with others, for the two languages, and on its own for the grammars: linear
+  (left-to-right) for Phoenix's acoustic language and inverse for Ake's gestural language.
+  Finding 14 now cites the five-word figure to the review alone and keeps the 1984 paper
+  for the languages, the grammars, the role-reversal sentences and the novel sentences.
+  The earlier detail that the five-word sentences "combined object, modifier and action
+  terms" was not in any text read and was removed. [Marr:A] [Evidence:behavioural]
+  [@herman2010laboratory; @herman1984comprehension]
+- **R46b (check): the name of the sea lion in Gisiner and Schusterman (1992).** Outcome:
+  confirmed from a verified secondary source, not from the 1992 text. The 1992 full text
+  is closed, and its abstract refers only to "a sea lion" and "she". A 2021 review chapter
+  from the Long Marine Laboratory at Santa Cruz, where the work was done, names her:
+  Schusterman "trained several sea lions, including star pupil Rocky", who "could respond
+  appropriately to even novel assemblies of these cues (e.g., large white cone, black
+  small ball fetch—meaning 'bring the small black ball to the large white cone'), alter
+  her behavior in response to changes in cue order, and even answer questions about the
+  presence or absence of specific items in her environment", citing Gisiner and
+  Schusterman (1992). Finding 18 and its landmark row keep "Rocky", now cited to the
+  chapter. The chapter is used only for the name, because its single citation also covers
+  presence/absence reports that are not in the 1992 abstract. It names Rocky and Rio as
+  different animals, consistent with finding 29. A 1993 government technical report that a
+  search snippet quotes as naming Rocky as the subject could not be retrieved and is not
+  relied on. [Marr:A] [Evidence:behavioural] [@cook2021mind; @gisiner1992sequence]
+  - *Challenge (charter 4.2).* The same chapter reports that Schusterman and Gisiner later
+    (1997) "argued that these impressive capabilities could potentially be explained not
+    via specific language- or meaning-related adaptations, but through complex associative
+    learning", and it summarises "a general consensus" that non-human animals "have not
+    demonstrated an ability to use grammar or syntax in a systematic way", although some
+    respond to the order of symbols. This continues the sea lion researchers' own
+    deflationary reading of 1988 (finding 17) [@schusterman1988artificial]. The 1997
+    chapter itself was not checked; the report rests on Cook and colleagues. [Marr:A]
+    [Evidence:theoretical] [@cook2021mind]
+  - *Symbolic camp's response.* Herman replied to the 1988 version of the argument,
+    defending a syntactic and referential reading of the relational sentences
+    [@herman1988language], and later defended the dolphin's competence with argument
+    structure against Kako [@herman1999dolphin]. Cook and colleagues leave the associative
+    question open but conclude that "the ability of sea lions to respond appropriately to
+    meaning carried by novel combinations of 'word' order suggests that syntax-relevant
+    abilities are spread very widely in the animal kingdom" [@cook2021mind]. [Marr:A]
+    [Evidence:theoretical]
+  - *For Chapters 04 and 06:* cite the five-word figure to herman2010laboratory; keep
+    "Rocky" with [@cook2021mind] added; do not cite herman1993responses for the five-word
+    figure.
+
 ## Sources
 
 - [@adriano2025sensitivity] Adriano, A., Sablé-Meyer, M., Ciccione, L., Zhan, M., & Dehaene, S. (2025). Sensitivity to geometric shape regularity emerges independently of vision. *Open Mind*, 9, 1711–1727. https://doi.org/10.1162/opmi.a.39 — verified (Crossref, PubMed 41246216 and OpenAlex match; abstract supports finding 63)
@@ -948,6 +1018,7 @@ camp needs a diagnostic that does not reduce to model comparison (KQ5 Inferences
 - [@brocard2024universal] Brocard, S., Wilson, V. A. D., Berton, C., Zuberbühler, K., & Bickel, B. (2024). A universal preference for animate agents in hominids. *iScience*, 27(6), 109996. https://doi.org/10.1016/j.isci.2024.109996 — verified (Crossref, PubMed 38883826 and OpenAlex match; abstract supports finding 39, effect attenuated when patients were also animate; mixed source, representational result only)
 - [@camp2007thinking] Camp, E. (2007). Thinking with maps. *Philosophical Perspectives*, 21(1), 145–182. https://doi.org/10.1111/j.1520-8583.2007.00124.x — verified (Crossref match; no abstract or open text reachable, so the maps characterisation was not checked against the text)
 - [@camp2009language] Camp, E. (2009). A language of baboon thought? In R. W. Lurz (Ed.), *The Philosophy of Animal Minds* (pp. 108–127). Cambridge University Press. https://doi.org/10.1017/CBO9780511819001.007 — verified (Crossref and Cambridge Core match, editor Lurz confirmed; chapter abstract via OpenAlex; finding 38 corrected by verifier)
+- [@cook2021mind] Cook, P., Reichmuth, C., & Hanke, F. D. (2021). The mind of a sea lion. In C. Campagna & R. Harcourt (Eds.), *Ethology and Behavioral Ecology of Otariids and the Odobenid* (pp. 323–345). Springer. https://doi.org/10.1007/978-3-030-59184-7_17 — verified (Crossref and OpenAlex match; full text read in the PDF on the Reichmuth laboratory site; names 'star pupil Rocky' as the sea lion of Gisiner and Schusterman 1992 and reports Schusterman and Gisiner's later associative-learning reading; supports finding 18 and the 2026-12-07 addendum)
 - [@cheney1988assessment] Cheney, D. L., & Seyfarth, R. M. (1988). Assessment of meaning and the detection of unreliable signals by vervet monkeys. *Animal Behaviour*, 36(2), 477–486. https://doi.org/10.1016/S0003-3472(88)80018-6 — verified (Crossref and OpenAlex match; abstract supports finding 43)
 - [@cheney1995responses] Cheney, D. L., Seyfarth, R. M., & Silk, J. B. (1995). The responses of female baboons (*Papio cynocephalus ursinus*) to anomalous social interactions: Evidence for causal reasoning? *Journal of Comparative Psychology*, 109(2), 134–141. https://doi.org/10.1037/0735-7036.109.2.134 — verified (Crossref and PubMed 7758289 match; abstract supports finding 30)
 - [@cheney2005constraints] Cheney, D. L., & Seyfarth, R. M. (2005). Constraints and preadaptations in the earliest stages of language evolution. *The Linguistic Review*, 22(2–4), 135–159. https://doi.org/10.1515/tlir.2005.22.2-4.135 — verified (Crossref and OpenAlex match; pages from the De Gruyter listing; abstract supports finding 36)
@@ -963,10 +1034,10 @@ camp needs a diagnostic that does not reduce to model comparison (KQ5 Inferences
 - [@fugazza2025dogs] Fugazza, C., Sommese, A., & Miklósi, Á. (2025). Dogs extend verbal labels for functional classification of objects. *Current Biology*, 35(19), 4820–4826.e3. https://doi.org/10.1016/j.cub.2025.08.013 — verified (Crossref and PubMed 40972564 match; abstract supports finding 26)
 - [@gallistel2011prelinguistic] Gallistel, C. R. (2011). Prelinguistic thought. *Language Learning and Development*, 7(4), 253–262. https://doi.org/10.1080/15475441.2011.578548 — verified (Crossref and OpenAlex match; abstract supports findings 40 and 54, quotation exact)
 - [@gardner1969teaching] Gardner, R. A., & Gardner, B. T. (1969). Teaching sign language to a chimpanzee. *Science*, 165(3894), 664–672. https://doi.org/10.1126/science.165.3894.664 — verified (Crossref and PubMed 5793972 match; no abstract; scanned full text reports Washoe using signs in strings of two or more)
-- [@gisiner1992sequence] Gisiner, R., & Schusterman, R. J. (1992). Sequence, syntax, and semantics: Responses of a language-trained sea lion (*Zalophus californianus*) to novel sign combinations. *Journal of Comparative Psychology*, 106(1), 78–91. https://doi.org/10.1037/0735-7036.106.1.78 — verified (Crossref and OpenAlex match; abstract supports finding 18)
+- [@gisiner1992sequence] Gisiner, R., & Schusterman, R. J. (1992). Sequence, syntax, and semantics: Responses of a language-trained sea lion (*Zalophus californianus*) to novel sign combinations. *Journal of Comparative Psychology*, 106(1), 78–91. https://doi.org/10.1037/0735-7036.106.1.78 — verified (Crossref and OpenAlex match; abstract supports finding 18; the abstract does not name the sea lion and the full text is closed, so the name Rocky rests on cook2021mind, checked 2026-12-07)
 - [@greenfield1990grammatical] Greenfield, P. M., & Savage-Rumbaugh, E. S. (1990). Grammatical combination in *Pan paniscus*: Processes of learning and invention in the evolution and development of language. In S. T. Parker & K. R. Gibson (Eds.), *"Language" and Intelligence in Monkeys and Apes: Comparative Developmental Perspectives* (pp. 540–578). Cambridge University Press. https://doi.org/10.1017/CBO9780511665486.022 — verified (Crossref chapter and book records match, editors Parker and Gibson confirmed; opening and concluding text checked, including Kanzi's invented gesture-last rule for lexigram-gesture combinations)
 - [@griebel2012vocabulary] Griebel, U., & Oller, D. K. (2012). Vocabulary learning in a Yorkshire terrier: Slow mapping of spoken words. *PLoS ONE*, 7(2), e30182. https://doi.org/10.1371/journal.pone.0030182 — verified (Crossref, PubMed 22363421 and OpenAlex match; abstract supports finding 21)
-- [@herman1984comprehension] Herman, L. M., Richards, D. G., & Wolz, J. P. (1984). Comprehension of sentences by bottlenosed dolphins. *Cognition*, 16(2), 129–219. https://doi.org/10.1016/0010-0277(84)90003-9 — verified (Crossref, PubMed 6540652 and OpenAlex match; no abstract and the Cognition text was not accessible, so content rests on herman2010laboratory, which credits the linear and inverse grammars to this paper, and on secondary descriptions of two- to five-word sentences)
+- [@herman1984comprehension] Herman, L. M., Richards, D. G., & Wolz, J. P. (1984). Comprehension of sentences by bottlenosed dolphins. *Cognition*, 16(2), 129–219. https://doi.org/10.1016/0010-0277(84)90003-9 — verified (Crossref, PubMed 6540652 and OpenAlex match; no abstract and the Cognition text was not accessible, so content rests on herman2010laboratory, which credits the linear and inverse grammars to this paper; re-checked 2026-12-07: herman2010laboratory attributes the five-word figure to a 1993 chapter by Herman, Pack and Morrel-Samuels, so finding 14 now cites that figure to herman2010laboratory alone)
 - [@herman1988language] Herman, L. M. (1988). The language of animal language research: Reply to Schusterman and Gisiner. *The Psychological Record*, 38(3), 349–362. https://doi.org/10.1007/BF03395028 — verified (Crossref and OpenAlex match; Springer abstract: reply defending the dolphin work against Schusterman and Gisiner's stimulus-response reading, covering relational sentences, syntactic processing and reference)
 - [@herman1993responses] Herman, L. M., Kuczaj, S. A., & Holder, M. D. (1993). Responses to anomalous gestural sequences by a language-trained dolphin: Evidence for processing of semantic relations and syntactic information. *Journal of Experimental Psychology: General*, 122(2), 184–194. https://doi.org/10.1037/0096-3445.122.2.184 — verified (Crossref, PubMed 8315399 and OpenAlex match; abstract supports finding 15; one dolphin tested, so C3 corrected by verifier)
 - [@herman1999dolphin] Herman, L. M., & Uyeyama, R. K. (1999). The dolphin's grammatical competency: Comments on Kako (1999). *Animal Learning & Behavior*, 27(1), 18–23. https://doi.org/10.3758/BF03199426 — verified (Crossref and OpenAlex match; Springer abstract: defends the dolphin's competence with closed-class items and argument structure against Kako)

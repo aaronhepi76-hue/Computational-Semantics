@@ -528,7 +528,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1037/0735-7036.106.1.78",
-  "note": "Crossref and OpenAlex match. Abstract: responses to anomalous combinations made by reordering, deleting or adding signs show learned syntactic relations including '(a) sequential conditional relations between sign classes and (b) hierarchical conditional relations between subsets of signs within a combination'. Finding 18, C3 and the landmark-table row match."
+  "note": "Crossref and OpenAlex match. Abstract: responses to anomalous combinations made by reordering, deleting or adding signs show learned syntactic relations including '(a) sequential conditional relations between sign classes and (b) hierarchical conditional relations between subsets of signs within a combination'. Finding 18, C3 and the landmark-table row match. Re-checked 2026-12-07 (p90, item R46): the full text is closed (OpenAlex: no open copy) and the abstract does not name the sea lion. Cook, Reichmuth and Hanke (2021; cook2021mind, full text read) name her: 'star pupil Rocky' ... 'alter her behavior in response to changes in cue order' ... '(Gisiner and Schusterman 1992...)'. The identification of the 1992 subject as Rocky, a female, in finding 18 and the landmark row is therefore confirmed from a verified secondary source, not from the 1992 text itself. Fidelity unchanged."
  },
  {
   "key": "greenfield1990grammatical",

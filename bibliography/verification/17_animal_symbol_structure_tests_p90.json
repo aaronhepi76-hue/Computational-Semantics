@@ -1,0 +1,25 @@
+[
+ {
+  "key": "cook2021mind",
+  "entry_type": "incollection",
+  "authors": [
+   "Cook, Peter",
+   "Reichmuth, Colleen",
+   "Hanke, Frederike D."
+  ],
+  "year": 2021,
+  "title": "The mind of a sea lion",
+  "venue": "Ethology and Behavioral Ecology of Otariids and the Odobenid (eds C. Campagna, R. Harcourt)",
+  "volume": "",
+  "issue": "",
+  "pages": "323-345",
+  "publisher": "Springer International Publishing",
+  "doi": "10.1007/978-3-030-59184-7_17",
+  "url": "https://doi.org/10.1007/978-3-030-59184-7_17",
+  "peer_reviewed": false,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pinnipedlab.ucsc.edu/files/2020/03/2021-Cook-Mind-of-a-Sea-Lion.pdf",
+  "note": "Crossref and OpenAlex match (book chapter, Chapter 17, pp. 323-345, series Ethology and Behavioral Ecology of Marine Mammals; online 3 Jun 2021; OpenAlex lists it as open access). Full text read in the PDF on the Reichmuth laboratory site (UC Santa Cruz), which prints the chapter number, pages and DOI. It names the language-trained sea lion of Gisiner and Schusterman (1992): Schusterman 'trained several sea lions, including star pupil Rocky, to learn gestural cues for objects, their descriptive characteristics, and actions that could be performed with them. Rocky could respond appropriately to even novel assemblies of these cues (e.g., large white cone, black small ball fetch - meaning \"bring the small black ball to the large white cone\"), alter her behavior in response to changes in cue order, and even answer questions about the presence or absence of specific items in her environment (Gisiner and Schusterman 1992; see Supplementary Video 17.1)'. It also reports that 'Schusterman and Gisiner (1997) eventually argued that these impressive capabilities could potentially be explained not via specific language- or meaning-related adaptations, but through complex associative learning', and that a 'general consensus' holds that non-human animals 'have not demonstrated an ability to use grammar or syntax in a systematic way', though some respond to the order of symbols. Elsewhere Rocky and Rio appear as two distinct sea lions ('Sea lions Rocky and Rio immediately selected the novel object'). Caveat: the single citation covers several capabilities, and the presence/absence reports are not in the 1992 abstract, so the chapter is relied on here only to identify the 1992 subject as Rocky, a female, not for the content of the 1992 paper. A 1993 DTIC report by the same authors, which a search snippet quotes as 'The subject of this study was Rocky, an adult female California sea lion', returned HTTP 403 and was not read. Peer-review status of the edited volume not established, so peer_reviewed is false. [Pass p90 (2026-12-07), residual R46: added to note 17 as the verified source naming the sea lion of gisiner1992sequence (see that record in 17_animal_symbol_structure_tests_p1.json). Provenance line added at the bibliography rebuild of 2026-12-07; DOI 10.1007/978-3-030-59184-7_17 and title re-checked against Crossref then, no change.]"
+ }
+]

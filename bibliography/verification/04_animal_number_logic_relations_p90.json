@@ -1,0 +1,51 @@
+[
+ {
+  "key": "cazala2019neuronal",
+  "entry_type": "article",
+  "authors": [
+   "Cazala, Aurore",
+   "Giret, Nicolas",
+   "Edeline, Jean-Marc",
+   "Del Negro, Catherine"
+  ],
+  "year": 2019,
+  "title": "Neuronal encoding in a high-level auditory area: From sequential order of elements to grammatical structure",
+  "venue": "The Journal of Neuroscience",
+  "volume": "39",
+  "issue": "31",
+  "pages": "6150-6161",
+  "publisher": "Society for Neuroscience",
+  "doi": "10.1523/JNEUROSCI.2767-18.2019",
+  "url": "https://doi.org/10.1523/JNEUROSCI.2767-18.2019",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/31147525/",
+  "note": "Pass p90 (2026-12-07), residual R39 (search for single-neuron sameness coding in birds or insects). Crossref: authors, title, J Neurosci 39(31):6150-6161, online 30 May 2019, Society for Neuroscience; PubMed 31147525, PMC6668201 (XML full text withheld by the publisher; PMC page read via web fetch). Abstract: zebra finch single units in a 'secondary auditory cortex-like region' (NCM; Methods: 'Extracellular recordings from the NCM were performed in eight isoflurane-anesthetized adult males', plus awake birds); 'repetitions of songs that were ordered according to a specific grammatical structure (i.e., ABAB or AABB structures; A and B denoting song syllables) led to different responses in both anesthetized and awake birds'; 'Our results suggest that detection was based on local differences rather than encoding of the global song structure as a whole'; the paradigm exploits 'the stimulus-specific adaptation phenomenon'. Results: 'lower responses were elicited by AABB compared with ABAB songs'. The paper does not test or claim an abstract identity (sameness) code. Claim as stated in note 04 (nearest single-unit evidence; repetition-structure sensitivity attributed by the authors to local transitions and adaptation, not an abstract same/different signal) is supported."
+ },
+ {
+  "key": "hahn2021working",
+  "entry_type": "article",
+  "authors": [
+   "Hahn, Lukas Alexander",
+   "Balakhonov, Dmitry",
+   "Fongaro, Erica",
+   "Nieder, Andreas",
+   "Rose, Jonas"
+  ],
+  "year": 2021,
+  "title": "Working memory capacity of crows and monkeys arises from similar neuronal computations",
+  "venue": "eLife",
+  "volume": "10",
+  "issue": "",
+  "pages": "e72783",
+  "publisher": "eLife Sciences Publications",
+  "doi": "10.7554/eLife.72783",
+  "url": "https://doi.org/10.7554/eLife.72783",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8660017/",
+  "note": "Pass p90 (2026-12-07), residual R39. Same work as the record in 16_object_files_discrete_indexes_p2.json (Crossref and PubMed match); recorded here because note 04 now cites it. Full text read (PMC8660017 XML). Abstract: crows were probed 'in a change detection task, developed for monkeys', with 'extracellular recordings of the prefrontal-like area nidopallium caudolaterale'; 'neuronal encoding and maintenance of information were affected by item load'. Full text: crows had to 'indicate which square had changed' (delayed change localization; 362 NCL neurons); the reported single-neuron analyses concern colour information in the sample and delay periods and its dependence on ipsilateral and contralateral load ('sample neurons' and 'delay neurons'); no neuron signalling change versus no change, or same versus different, at test is reported. Supports note 04's statement that this crow task with a same/different decision structure was analysed for working-memory content, not for a sameness signal."
+ }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "key": "martorell2026lowfrequency",
+    "entry_type": "misc",
+    "authors": [
+      "Martorell, Jordi",
+      "Mancini, S.",
+      "Paz-Alonso, P. M.",
+      "Carreiras, M.",
+      "Molinaro, N."
+    ],
+    "year": 2026,
+    "title": "Low-frequency neural responses synchronize to distinct structural rather than lexical features during sentence comprehension",
+    "venue": "bioRxiv (preprint)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "openRxiv (Cold Spring Harbor Laboratory)",
+    "doi": "10.64898/2026.08.10.743974",
+    "url": "https://doi.org/10.64898/2026.08.10.743974",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.biorxiv.org/details/biorxiv/10.64898/2026.08.10.743974",
+    "note": "Pass p90 (2026-12-07), residual R18. Crossref posted-content record (posted 16 Aug 2026, subtype preprint, publisher openRxiv, group Neuroscience) and bioRxiv API (version 1 dated 19 Aug 2026, new results, licence CC BY-NC, published = NA) match. Five authors in this order: J. Martorell (corresponding author Jordi Martorell, Aix-Marseille University; also BCBL), S. Mancini, P. M. Paz-Alonso, M. Carreiras, N. Molinaro; the records give initials only for the last four, so given names are not expanded. Abstract read; full text not read (bioRxiv returned HTTP 429, rate limit). Abstract: MEG frequency tagging in the visual modality with written words; sentences 'varying in internal structure (reversed word orders between verb-initial Spanish and verb-final Basque sentences) and in lexical content (real words and pseudo words)'; 'We find converging evidence that neural responses largely synchronize to structural rather than lexical features'; 'robust phase synchronization strength to the frequency of sentences containing reversed structures, with certain lexical modulations depending on language-specific structural features'; 'shifted phase angle dynamics between the reversed structures of Spanish and Basque sentences independently of word-level lexical characteristics'. Participant numbers and peak-by-peak results not checked (full text not read). Not peer reviewed; not to be used as sole support."
+  },
+  {
+    "key": "slaats2026linguistic",
+    "entry_type": "misc",
+    "authors": [
+      "Slaats, Sophie",
+      "Hervais-Adelman, Alexis"
+    ],
+    "year": 2026,
+    "title": "Linguistic structure and probability are jointly encoded in high gamma power",
+    "venue": "bioRxiv (preprint)",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "publisher": "openRxiv (Cold Spring Harbor Laboratory)",
+    "doi": "10.64898/2026.07.21.739808",
+    "url": "https://doi.org/10.64898/2026.07.21.739808",
+    "peer_reviewed": false,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://api.biorxiv.org/details/biorxiv/10.64898/2026.07.21.739808",
+    "note": "Pass p90 (2026-12-07), residual R18. Posted on bioRxiv, not PsyArXiv: Crossref posted-content record (posted 22 Jul 2026, subtype preprint, publisher openRxiv) and bioRxiv API (version 1, 22 Jul 2026, new results, CC BY-NC, published = NA) match. Two authors, both University of Geneva. Not the same work as Slaats, Meyer & Martin, 'Lexical surprisal shapes the time course of syntactic structure building' (OSF preprint 2024, doi:10.31219/osf.io/fd8mh). Abstract read; full text not read (bioRxiv rate limit). Abstract: re-analysis of 'an open dataset of electrocorticography recordings' with multivariate temporal response functions and model comparison; 'high gamma power is sensitive to multi-word estimates of constituency structure and lexical probability estimates, both in isolation and jointly'; 'bottom-up syntactic information is less likely to be encoded by neural populations that strongly code for lexical probability measures, while top-down syntactic information shares neural resources with lexical uncertainty'; structure building 'depends on interregional communication between regions connected through dorsal- and ventral streams'. The abstract frames comprehension as inference; that framing is out of scope (charter 4.1) and only the encoding results are recorded. Dataset identity, number of patients and electrode counts not checked. Not peer reviewed; not to be used as sole support."
+  },
+  {
+    "key": "vangelderen2024review",
+    "entry_type": "article",
+    "authors": [
+      "van Gelderen, Elly"
+    ],
+    "year": 2024,
+    "title": "Review of Merge and the Strong Minimalist Thesis",
+    "venue": "Biolinguistics",
+    "volume": "18",
+    "issue": "",
+    "pages": "e14525",
+    "publisher": "Leibniz Institute for Psychology (ZPID)",
+    "doi": "10.5964/bioling.14525",
+    "url": "https://doi.org/10.5964/bioling.14525",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://bioling.psychopen.eu/index.php/bioling/article/download/14525/14525.pdf",
+    "note": "Pass p90 (2026-12-07), residual R20. Crossref matches (journal-article, Biolinguistics 18, article e14525, published 21 Jun 2024, CC BY 4.0). Open-access full text read. A reviewed book review (received 30 Apr 2024, accepted 14 May 2024; acknowledges two anonymous reviewers). Added because the Cambridge Element it reviews (chomsky2023merge) is closed access. Quotes the Element (page numbers are the Element's): the workspace is 'the set consisting of the material available for computation at a given derivational stage' (p. 2); Merge 'looks inside' the WS, targets material within it, builds a new object that is 'a new object within the WS, thereby modifying the WS' (p. 3); Section 4 (pp. 27-30) discusses Resource Restriction, whose answer is that the targets of Merge do not remain in the WS because the 'computational system seeks to minimize resources' (p. 28); Minimal Yield: 'Merge yields the fewest possible new terms that are accessible to further operations' (p. 29). The reviewer says the book is 'largely based on Chomsky (2021)'. Critical points (honesty): the reviewer finds the uses of Search, Least Search and Minimal Search hard to tell apart ('it seems arbitrary which kind of Search is used where'), asks why Form Copy is needed if it depends on Theta Theory, and notes that the status of Merge as a first-factor (genetic) principle is 'less clear than before'."
+  },
+  {
+    "key": "skeide2016brain",
+    "entry_type": "article",
+    "authors": [
+      "Skeide, Michael A.",
+      "Brauer, Jens",
+      "Friederici, Angela D."
+    ],
+    "year": 2016,
+    "title": "Brain functional and structural predictors of language performance",
+    "venue": "Cerebral Cortex",
+    "volume": "26",
+    "issue": "5",
+    "pages": "2127-2139",
+    "publisher": "Oxford University Press",
+    "doi": "10.1093/cercor/bhv042",
+    "url": "https://doi.org/10.1093/cercor/bhv042",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/25770126/",
+    "note": "Pass p90 (2026-12-07), residual R23. Crossref and PubMed (PMID 25770126) match: Cerebral Cortex 26(5), 2127-2139, issue May 2016, online 13 Mar 2015. Abstract read (full text not read). Added as the primary source for the developmental link between the dorsal pathway and complex syntax that note 02 had attributed to the closed-access review skeide2016ontogeny. Abstract: four age groups (three groups of children between 3 and 10 years, and young adults); 'the increasing accuracy of processing complex sentences throughout development is correlated with the blood-oxygen-level-dependent activation of 2 core language processing regions in Broca's area and the posterior portion of the superior temporal gyrus'; 'both accuracy and speed of processing are correlated with the maturational status of the arcuate fasciculus, that is, the dorsal white matter fiber bundle connecting these 2 regions'. Correlational and cross-sectional; the abstract names Broca's area, not BA44 specifically."
+  },
+  {
+    "key": "lan2024large",
+    "entry_type": "article",
+    "authors": [
+      "Lan, Nur",
+      "Chemla, Emmanuel",
+      "Katzir, Roni"
+    ],
+    "year": 2024,
+    "title": "Large language models and the argument from the poverty of the stimulus",
+    "venue": "Linguistic Inquiry",
+    "volume": "",
+    "issue": "",
+    "pages": "1-28",
+    "publisher": "MIT Press",
+    "doi": "10.1162/ling_a_00533",
+    "url": "https://doi.org/10.1162/ling_a_00533",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://cnrs.hal.science/hal-04840975v1/document",
+    "note": "Pass p90 (2026-12-07), residual R30; record added for note 02's use of this work (the note 10 record is unchanged). Bibliographic fields copied from the note 10 verification (Crossref, OpenAlex). Author manuscript on HAL (hal-04840975, dated January 2024) read; section numbers refer to it, not to the journal pagination. Glosses used in note 02, from section 4, examples (3)-(4): a parasitic gap is a case in which 'an otherwise impossible gap inside an island is made possible by a separate gap elsewhere', e.g. a subject-internal gap that is bad alone but good when a gap is added in the main-clause direct-object position; across-the-board movement is the case in which a gap inside one conjunct is bad, but good 'where there is a gap in the other conjunct as well'. Footnote 17: not every island gap can be rescued in this way."
+  }
+]

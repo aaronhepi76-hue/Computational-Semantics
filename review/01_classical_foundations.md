@@ -3,7 +3,7 @@ title: "Classical foundations: the computational theory of mind, the Language of
 chapter: "01"
 status: reviewed
 date: 2026-12-07
-sources: ["01", "13", "18", "05", "08", "15", "17", "20", "21"]
+sources: ["01", "13", "18", "05", "06", "07", "08", "15", "17", "20", "21"]
 method: "LLM-assisted synthesis, see workflows/chapters.js"
 ---
 
@@ -17,10 +17,13 @@ processes sensitive to the tokens' form; operations over variables that apply to
 instance of a type; roles bound to fillers without loss of identity; and complex
 representations built hierarchically from parts. It is not claimed for every system: the
 Language of Thought revival allows non-recursive languages of thought, and Carey gives
-core cognition an iconic format (Sections 7 and 9). The strands diverge on seven
-questions (Table 4), most sharply on how many languages of thought there are, whether
-classical computation reaches central cognition, what physically stores a symbol and how
-much associative machinery a symbolic mind contains (Chapter 13).
+core cognition an iconic format (Sections 7 and 9). For the core-knowledge strand the
+convergence is the chapter's inference, not Spelke's statement: her texts commit her to
+abstract core concepts and to composition of core outputs through language, and she
+places productive composition in natural language (Section 7). The strands diverge on
+seven questions (Table 4), most sharply on how many languages of thought there are,
+whether classical computation reaches central cognition, what physically stores a symbol
+and how much associative machinery a symbolic mind contains (Chapter 13).
 
 The chapter uses Marr's levels throughout [@marr1982vision]. A *computational-level*
 claim [Marr:C] says what function is computed and why; an *algorithmic-level* claim
@@ -157,15 +160,29 @@ sit at different levels and are not strictly incompatible (Chapter 02). Pietrasz
 and Wertz diagnose the modularity debate as confusing a "module" at the level of
 mechanism with a faculty at the intentional level [@pietraszewski2022why] [Marr:C/A].
 
-**Challenge.** Churchland and Sejnowski argue that there are many levels of
-organisation, not three, and that implementation constrains algorithm
-[@churchland1988perspectives] [Marr:A/I] (checked only against a generic abstract).
-Piccinini and Bahar argue that neural computation is *sui generis*, neither digital nor
-analog, and that theories relying on non-neural notions of computation should be
-replaced or reinterpreted [@piccinini2013neural] [Marr:I]. Both press on level autonomy.
-The classical response, from Pylyshyn's criteria, is that strong equivalence is defined
-over behavioural complexity profiles, so algorithmic claims stay testable without
-settling the hardware question [@pylyshyn1984computation].
+**Challenge.** Churchland and Sejnowski keep Marr's three levels of analysis but add
+many levels of organisation, from molecules and synapses to maps and systems, and hence
+many levels of implementation, each with its own task description, so that "the notion
+of the algorithmic level is as oversimplified as the notion of the implementation
+level". They grant that an algorithm is formally independent of its implementation "in
+that sense, and that sense alone", but hold that neural data constrain theories by
+narrowing the search for algorithms, and recommend a "coevolutionary" research strategy
+in which work at each level constrains and corrects the others. They also judge
+symbol-processing models based on the digital computer "unpromising" as a bridge to
+neuroscience, because those models did not relate to what was known of signal
+processing in nervous systems [@churchland1988perspectives] [Marr:A/I]. Their linking
+claim is epistemic: neural data narrow the search for algorithms, not that an algorithm
+cannot be specified apart from its realisation. Piccinini and Bahar argue that neural
+computation is *sui generis*, neither digital nor analog, and that theories relying on
+non-neural notions of computation should be replaced or reinterpreted
+[@piccinini2013neural] [Marr:I], which presses on level autonomy more strongly. The classical response, from Pylyshyn's
+criteria, is that strong equivalence is defined over behavioural complexity profiles, so
+algorithmic claims stay testable without settling the hardware question
+[@pylyshyn1984computation], and that appeals to neural plausibility bear on the
+implementation, not the cognitive architecture [@fodor1988connectionism]. Love's
+proposal that the algorithmic level is the bridge between behaviour and brain data
+(pitfall 2) [@love2015algorithmic] grants, on the chapter's reading, the epistemic point
+while keeping the algorithmic level.
 
 **Operating rules.** Behavioural signatures count as algorithmic evidence when they
 discriminate between candidate representations or procedures, as strong equivalence
@@ -232,18 +249,41 @@ pattern: sequence-to-sequence networks failed when a primitive seen only in isol
 (such as "jump") had to be used in new compositional contexts [@lake2018generalization]
 [Marr:A] (Chapter 09).
 
-**Challenges to the argument itself.** Cummins argued that systematicity is not peculiar
-to language-like schemes, so it does not uniquely favour a LoT
-[@cummins1996systematicity] [Marr:A]; this characterisation rests on secondary report,
-since the text could not be checked. Aizawa's monograph holds each systematicity and
-productivity argument to an explicit explanatory standard and asks how far classical,
-connectionist and tensor-product theories meet it [@aizawa2003systematicity]. Johnson
-argues that the systematicity of language, on which the argument for thought leans, is
-unclear or false on any non-trivial reading [@johnson2004systematicity] [Marr:A]. The
-symbolic camp answers in two ways. McLaughlin explicates systematicity so as to show
-that thought is systematic, so that any non-classical alternative must meet the
-challenge [@mclaughlin2009systematicity] [Marr:A]; and Quilty-Dunn, Porot and Mandelbaum
-move the evidential weight onto a cluster of other properties (Section 9).
+**Challenges to the argument itself.** Cummins made two arguments
+[@cummins1996systematicity; @cummins2012precis] [Marr:A]. First, the systematicity of
+thought cannot serve as a datum for the LoT: stated as "anyone who can think that John
+loves Mary can think that Mary loves John", it already assumes that thoughts have
+language-like structure, and what is patently systematic is language. Second,
+systematic capacities abound outside language (whoever can imagine two objects can
+imagine them with their locations switched), and since there is, he says, "something to
+be said for" explaining a systematic domain by representations that share its
+structure, parallel arguments would equally call for structure-sharing representations
+of music, space and colour, not only a language-like one.
+This characterisation was checked against Johnson's verbatim quotations of the 1996 text
+and Cummins's own later précis; the full text was not accessible. Johnson, himself a
+critic of the argument, doubts the spatial example: one can imagine a small box inside a
+large sphere but not the reverse [@johnson2004systematicity]. Aizawa set the argument
+beside explanatory arguments from the history of science and concluded that
+connectionism "qua Connectionism" has no explanation of systematicity, but that the
+argument "sets such a high explanatory standard that not even Classicism can explain the
+systematicity of thought" [@aizawa1997explaining] [Marr:A]; his monograph holds each
+systematicity and productivity argument to an explicit explanatory standard and asks how
+far classical, connectionist and tensor-product theories meet it
+[@aizawa2003systematicity]. Hadley, answering Aizawa's companion critique of Hadley and
+Hayward's network [@aizawa1997exhibiting], replied that Aizawa "adopts a standard of
+explanation that many accepted scientific explanations could not meet"
+[@hadley1997explaining]; if so, the standard defeats neither connectionist nor classical
+explanations (the chapter's inference). Johnson argues that the systematicity of
+language, on which the argument for thought leans, is unclear or false on any
+non-trivial reading [@johnson2004systematicity] [Marr:A]. The symbolic camp answers in
+two ways. McLaughlin explicates systematicity so as to show that thought is systematic,
+so that any non-classical alternative must meet the challenge
+[@mclaughlin2009systematicity] [Marr:A], and Fodor and McLaughlin's criterion makes
+systematicity a nomological consequence of constituent structure with
+structure-sensitive operations, which on their account a classical architecture meets
+[@fodor1990connectionism]; Quilty-Dunn, Porot and Mandelbaum instead move the evidential
+weight onto a cluster of other properties and grant that maps can be systematic
+(Section 9). No classicist reply addressed to Aizawa's 1997 article was located.
 
 **The modern challenge.** Lake and Baroni reported that a standard transformer trained
 by "meta-learning for compositionality" on a stream of generated compositional tasks
@@ -283,15 +323,19 @@ role–filler binding, which conjunctive codes such as tensor products violate
 and Doumas found that tensor products violate variable–value independence while human
 judgements do not [@martin2020tensors] [Marr:A/I]: a binding scheme proposed for neural
 implementation is excluded at the algorithmic level when its predictions diverge from
-human judgements. Positively, neighbouring subregions of left mid-superior temporal
-cortex carried information about the agent and the patient of described events, with
-codes that generalised across sentences, and "may function like topographically defined
-data registers" [@frankland2015architecture] [Marr:A/I], on the linking hypothesis that
-role-specific spatial codes realise role variables. This single fMRI study did not
-report a test of whether the *same* filler carries a common code across roles, as
-role–filler independence requires, and a preprint reanalysis found the role encodings
-"non-orthogonal, and therefore spatially overlapping" [@lalisse2021distributed], which
-sits uneasily with separate registers.
+human judgements. Positively, role-specific patterns were reported for the agent and the
+patient of described events in neighbouring subregions of left mid-superior temporal
+cortex: classifiers trained on sentences with four verbs identified agent and patient in
+sentences with a withheld verb, role-neutral classifiers for noun identity were at
+chance, and the authors suggest the subregions "may function like topographically
+defined data registers" [@frankland2015architecture] [Marr:A/I], on the linking
+hypothesis that role-specific spatial codes realise role variables. A supplementary
+experiment in the same paper replicated the pattern, with weaker selectivity in the agent
+region; no replication by another laboratory was located. The paper did not report a
+test of whether one filler code generalises across roles, as role–filler independence
+requires, and a preprint reanalysis argues that the bindings are distributed and
+non-orthogonal, calling the role-selectivity evidence "equivocal"
+[@lalisse2021distributed] (preprint), which sits uneasily with separate registers.
 
 **Open problem.** Can any trained network show strong systematicity that survives
 arbitrary changes to its training distribution? And is human systematicity itself
@@ -360,13 +404,24 @@ touching the algorithmic claim. Albright and Hayes found that ratings of novel r
 pasts, not only irregulars, depend on the stem's phonological shape; a model with
 multiple stochastic rules and no analogical route fit best [@albright2003rules]
 [Marr:A]. Embick and Marantz argue that every past tense is built by the grammar as Verb
-plus [past], irregulars additionally consulting stored lists of stems, and reject
-storage of irregulars as unanalysed wholes [@embick2005cognitive] [Marr:A]. Yang's
-Tolerance Principle fixes each rule's productivity by the number of exceptions it
-tolerates [@yang2016price] [Marr:A]. The most direct challenge to the neuropsychological
-evidence thus came from single-mechanism researchers and met partial replies, while
-challenges from inside the rule camp target the associative half and the neural mapping
-(gap note 18 corrects an earlier note here).
+plus [past], irregulars additionally consulting memorised lists of stems, which they
+call "a dual system view"; the lists are organised by phonological similarity and
+sensitive to frequency, and what they reject is storage of irregular pasts as unanalysed
+wholes [@embick2005cognitive] [Marr:A] (checked against the authors' 2000 draft; the
+published comment was not accessible). The exchange runs both ways: the target article
+reports that no non-fluent aphasic produced *kep* for *keep* and that two made
+stem-reading errors that affix omission cannot explain, results that "pose a challenge
+for the view that irregulars undergo morpho-phonological affixation"
+[@ullman2005neural] [Marr:A/I], while the draft reads that absence as a prediction of
+Distributed Morphology, since readjustment accompanies an overt affix
+[@embick2005cognitive]. Ullman and Walenski replied in the same issue
+[@ullman2005moving], but the reply's text could not be read and its content is not
+reported. Yang's Tolerance Principle fixes each rule's productivity by the number of
+exceptions it tolerates [@yang2016price] [Marr:A]. The most direct challenge to the
+neuropsychological evidence thus came from single-mechanism researchers and met partial
+replies, while challenges from inside the rule camp target the associative half
+(whole-form storage of irregulars, in Embick and Marantz's case, rather than memory for
+irregulars as such) and the neural mapping (gap note 18 corrects an earlier note here).
 
 **The developmental and genetic arguments.** The 1990s case for a grammar module ran
 from a selective behavioural dissociation [Marr:A] to a genetically specified module
@@ -382,10 +437,15 @@ least one subgroup of children with specific language impairment is impaired
 specifically in grammar [@vanderlely2005domain] [Marr:A]; no independent large
 replication of the subgroup criteria was located, and it is not a clean double
 dissociation. Pinker and Jackendoff cited selection on *FOXP2* against the
-recursion-only view of the language faculty [@pinker2005faculty; @enard2002molecular],
-but Neanderthals carry both derived changes [@krause2007derived] and a reanalysis of
-global genomes found no evidence of recent selection [@atkinson2018evidence] [Marr:I],
-so the genetic argument no longer discriminates between piecemeal adaptation and the
+recursion-only view of the language faculty [@pinker2005faculty; @enard2002molecular].
+The premise of recent selection on *FOXP2* in modern humans is now unsupported. Both
+derived changes are shared with Neanderthals [@krause2007derived], a reading questioned
+on gene-flow and contamination grounds [@coop2008timing], and a reanalysis of global
+genomes found no evidence of recent selection, the original signal "appears to have been
+due to sample composition" [@atkinson2018evidence] [Marr:I]. A human-derived regulatory
+change in intron 8 remains a candidate for a later sweep [@maricic2013recent] [Marr:I],
+and ancient selection on the human lineage is neither established nor excluded. The
+genetic argument therefore no longer discriminates between piecemeal adaptation and the
 recursion-only view (Chapter 02).
 
 **Open problem.** In aphasic patients selected without regard to their inflectional
@@ -467,44 +527,83 @@ imposed on the hardware.
 
 Scrub jays recover caches according to what was cached, where and when, avoiding
 perishable food after long delays [@clayton1998episodic] [Marr:A], which Gallistel and
-King read as bound records written and later read. Gallistel and Matzel conclude that
-the properties of long-term potentiation do not explain the fundamental properties of
-associative learning [@gallistel2013neuroscience] [Marr:I]. Gallistel's "coding
-question" asks how spikes carry quantities and write them into engrams; he argues that
-rate codes are energetically inefficient and that a coding hypothesis is much easier to
-formulate for a cell-intrinsic engram [@gallistel2017coding] [Marr:I]. The empirical
-anchor is a study in which ferret cerebellar Purkinje cells, trained by direct
+King read as bound records written and later read. Gallistel and Gibbon recast
+conditioning as the learning of intervals between events and of their reciprocals,
+rates, which drive behaviour through decision processes, and set this against the
+associative conceptual framework [@gallistel2000time] [Marr:C/A]. Gallistel and Matzel
+conclude that the properties of long-term potentiation do not explain the fundamental
+properties of associative learning, and argue for a change in the conceptual framework
+of research on learning mechanisms [@gallistel2013neuroscience] [Marr:I]. The linking
+inference is that if what is learned is a quantity [Marr:C/A], the mechanism must store
+quantities [Marr:I]; neither work rejects associative-learning phenomena as data, only
+the associative framework as their explanation. Gallistel's "coding question" asks how
+spikes carry quantities and write them into engrams; he argues that rate codes are
+energetically inefficient and that a coding hypothesis is much easier to formulate for a
+cell-intrinsic engram [@gallistel2017coding] [Marr:I]. The empirical anchor is a study
+in which cerebellar Purkinje cells of decerebrate ferrets, trained by direct
 parallel-fibre stimulation with interneurons blocked, learned an adaptively timed
-response without temporally patterned input [@johansson2014memory] [Marr:I]. His sketch
-of a number code in polynucleotides rather than plastic synapses is a feasibility
-conjecture, not a demonstration [@gallistel2018finding; @gallistel2021physical].
+response without temporally patterned input [@johansson2014memory] [Marr:I]. It has been
+extended only within the same group [@johansson2015activation; @jirenhed2017learned]; no
+independent replication or dedicated critique was located. Its target is the
+network-timing account, in which different granule cells are active at different times
+during the conditioned stimulus [@medina2000timing] [Marr:A/I]. Independent laboratories
+treat the relative contribution of the two as unresolved [@raymond2018computational],
+noting the field's reliance on decerebrate preparations and reporting interneuron
+activity in awake mice that "may seem at odds" with the Purkinje result but is "not
+mutually exclusive" with it [@tenbrinke2015evolving] [Marr:I]. A model that places the
+interval memory in parallel-fibre synapses calls the presence on Purkinje cells of
+mGluR7, the receptor the group links to read-out, "highly controversial"
+[@mandwal2021biochemical] [Marr:A/I], and an in vitro study from the same line did not observe adaptive timing, which its
+authors suggest recording duration may explain [@gornov2026classical] [Marr:I]. On the
+group's side stand an earlier finding that one or two mossy-fibre impulses suffice for a
+normally timed response [@jirenhed2011time] and, as its reply to network timing, a
+passage-of-time model that reproduces the response's invariance to probe structure
+[@ricci2023computational] [Marr:I]. Gallistel's sketch of a number code in
+polynucleotides rather than plastic synapses is a feasibility conjecture, not a
+demonstration [@gallistel2018finding; @gallistel2021physical].
 
-**Challenges.** Dayan's review was critical of the book's architectural argument
-[@dayan2009neurocomputational]; its detailed objections could not be checked against the
-text and are not relied on here. Piccinini and Bahar's *sui generis* view of neural
-computation blocks direct inference from digital Turing architecture to neural mechanism
-[@piccinini2013neural] [Marr:I], and a recent preprint by Piccinini argues that the
-evidence supports only a non-classical LoT encoded non-digitally [@piccinini2025neural].
-Engram research offers a rival reading. In mice under protein-synthesis-inhibitor
-amnesia, engram cells lacked synaptic strengthening, yet optogenetic activation still
-retrieved the memory; retrieval correlated with retained engram-specific connectivity,
-and the authors propose that this connectivity "may be crucial for memory information
-storage" while strengthened synapses contribute to retrieval [@ryan2015engram] [Marr:I].
-Josselyn and Tonegawa say such findings "are beginning to define an engram as the basic
-unit of memory" [@josselyn2020memory] [Marr:I]. Langille and Gallistel contrast memory
-as reinstated activity with memory in intracellular structures [@langille2020locating].
+**Challenges.** Dayan's review is verified only in its opening paragraph, which says the
+book "coyly forswears a solution of its own, bar the Conradian possibility that
+something close to the molecular heart of neurons might be involved"
+[@dayan2009neurocomputational]; its further objections could not be checked and are not
+relied on here, and its reported doubt that brains display a clean Turing-style
+separation of central processor and read/write memory is cited only as an encyclopedia's
+characterisation [@rescorla2015computational] [Marr:A/I]. The reply from Gallistel's
+side is that the argument concerns what must be stored, a readable quantity, not whether
+synapses take part in expressing it; with colleagues he grants that synaptic strength
+may govern a memory's "accessibility or retrievability" [@queenan2017research]
+[Marr:C/I]. Piccinini and Bahar's *sui generis* view of neural computation blocks direct
+inference from digital Turing architecture to neural mechanism [@piccinini2013neural]
+[Marr:I], and a recent preprint by Piccinini argues that the evidence supports only a
+non-classical LoT encoded non-digitally [@piccinini2025neural]. Engram research offers a
+rival reading. In mice under protein-synthesis-inhibitor amnesia, engram cells lacked
+synaptic strengthening, yet optogenetic activation still retrieved the memory; retrieval
+correlated with retained engram-specific connectivity, and the authors propose that this
+connectivity "may be crucial for memory information storage" while strengthened synapses
+contribute to retrieval [@ryan2015engram] [Marr:I]. Josselyn and Tonegawa say such
+findings "are beginning to define an engram as the basic unit of memory"
+[@josselyn2020memory] [Marr:I]. Langille and Gallistel contrast memory as reinstated
+activity with memory in intracellular structures [@langille2020locating].
 
-**Responses and convergence.** The amnesia result cuts both ways for Gallistel: it
-supports his negative premise, that synaptic strength is not the store, but Ryan and
-colleagues locate the retained information in connectivity, not inside cells. A second
-answer from the symbolic camp is that the needed ingredients already exist in neural
-circuits: Kazanina and Poeppel propose single cell types in the rodent hippocampal
-navigation system (border, object and head-direction cells) as candidate primitives and
-binding operations for a neural LoT [@kazanina2023neural] [Marr:A/I], and Frankland and
-Greene review "distinct, but complementary" map-like and sentence-like neural
-representations [@frankland2020concepts]. The critics reviewed here contest the
-inference to *digital, addressable, molecular* storage, not the premise that cognition
-needs unbounded, unanticipated access to stored quantities (Chapter 08).
+**Responses and convergence.** On the chapter's own reading, for which no response from
+Gallistel was located, the amnesia result cuts both ways for him: it supports his
+negative premise, that synaptic strength is not the store, but Ryan and colleagues
+locate the retained information in connectivity, not inside cells. No direct reply to
+the result from the synaptic-plasticity camp was located either; reviews engage it only
+in passing, one noting that whether other synapses in the circuit escaped the
+protein-synthesis inhibitor "is not yet known" and that believers in synaptic storage
+could read the connectivity result as keeping synapses somewhere in the circuit as the
+storage units [@abraham2019plasticity] [Marr:I], and a commentary from the
+retrieval-failure tradition reads the amnesia as a state-dependent retrieval deficit
+[@gisquetverrier2016commentary]. A second answer from the symbolic
+camp is that the needed ingredients already exist in neural circuits: Kazanina and
+Poeppel propose single cell types in the rodent hippocampal navigation system (border,
+object and head-direction cells) as candidate primitives and binding operations for a
+neural LoT [@kazanina2023neural] [Marr:A/I], and Frankland and Greene review "distinct,
+but complementary" map-like and sentence-like neural representations
+[@frankland2020concepts]. The critics reviewed here contest the inference to *digital,
+addressable, molecular* storage, not the premise that cognition needs unbounded,
+unanticipated access to stored quantities (Chapter 08).
 
 **Open problem.** Is a learned quantity, such as an interval, stored cell-intrinsically
 in a readable code? A write–read experiment that alters a putative intracellular
@@ -515,39 +614,65 @@ substrate and measures the quantity read back in behaviour would settle it.
 **Thesis.** The developmental wing of the tradition adds a claim about origins:
 cognition starts from a few innate, domain-specific core systems with characteristic
 limits. Whether new primitives can be learned from them divides Fodor from Carey, and
-the dispute is stalled on a definition rather than on data (evidence in Chapters 05 and
-07).
+the dispute is stalled chiefly on a definition rather than on data, although Carey
+grants that on number it partly turns on what the initial state can express (evidence in
+Chapters 05 and 07).
 
 Spelke and Kinzler propose four core systems (objects, actions, number and space), with
 a possible fifth for social partners, each domain- and task-specific, shared with other
 animals, present in infancy, persistent into adulthood and marked by characteristic
 limits [@spelke2007core] [Marr:C/A]. Spelke's monograph lists six domains and holds that
 uniquely human knowledge arises by *composing* the outputs of separate core systems
-[@spelke2022babies]. Carey distinguishes core cognition, innate input analysers with
-conceptual content and, she conjectures, an iconic format, from explicit conceptual
-systems, and argues that genuinely new primitives such as the integer concept are built
-by Quinian bootstrapping: placeholder symbols such as the memorised count list acquire
-meaning from their interrelations and then by analogy and induction [@carey2009origin]
-[Marr:A].
+[@spelke2022babies], through the combinatorial semantics of natural language
+[@spelke2003makes]. These texts state that core systems capture abstract concepts, that
+infants combine numerical magnitudes by operations of addition and subtraction, and that
+they see others' actions as goal-directed [@spelke2007core; @spelke2022babies]
+[Marr:C/A]; no passage endorsing operations over variables or role–filler binding as
+such was located (the 2003 chapter and the monograph's full text were not read).
+Counting the core-knowledge strand in the convergence of Section 11 is therefore the
+chapter's inference from these commitments, and Spelke places productive composition in
+language rather than in a language-independent LoT. Carey distinguishes core cognition,
+innate input analysers with conceptual content and, she conjectures, an iconic format,
+from explicit conceptual systems, and argues that genuinely new primitives such as the
+integer concept are built by Quinian bootstrapping: placeholder symbols such as the
+memorised count list acquire meaning from their interrelations and then by analogy and
+induction [@carey2009origin] [Marr:A].
 
 Fodor's argument runs the other way. If concept learning is hypothesis formation and
 confirmation, the hypothesis must already be expressible, so no learning process can
-increase expressive power; *LOT 2* extends this to complex concepts and makes
-acquisition a non-cognitive biological process [@fodor1975language; @fodor1998concepts;
-@fodor2008lot] [Marr:C]. Rips and colleagues argue that bootstrapping's inductive step
-cannot pick out the natural numbers over deviant sequences [@rips2006giving] [Marr:C].
-Margolis and Laurence reply that, given a suitable initial representational system, the
-induction can yield larger integer concepts without further principles
+increase expressive power [@fodor1975language]; lexical concepts lack semantic
+structure, so virtually all of them must be innate [@fodor1981present]; and *LOT 2*
+extends this to complex concepts and makes acquisition a non-cognitive biological
+process [@fodor1998concepts; @fodor2008lot] [Marr:C]. Applied to bootstrapping, the
+circularity objection holds that the analogies and placeholder structures it relies on
+presuppose the expressive power they are meant to create [@rey2014innate] [Marr:C].
+Fodor's 2010 review of *The Origin of Concepts* in the *Times Literary Supplement* could
+not be verified, so the objection rests here on his verified works and on Rey. Rips and colleagues argue that bootstrapping's inductive
+step cannot pick out the natural numbers over deviant sequences [@rips2006giving]
+[Marr:C]. Margolis and Laurence reply that, given a suitable initial representational
+system, the induction can yield larger integer concepts without further principles
 [@margolis2008learn]. Rey presses the circularity objection but ends ecumenically:
 learning can raise the child's psychological, though not semantic, expressive power
-[@rey2014innate]. Carey replies that new primitives in a LoT can be learned
+[@rey2014innate]. Carey answers three versions of the challenge [@carey2015theories]
+[Marr:A]. Analogy needs pre-existing structures, but bootstrapping is extended in time,
+so the count list (a placeholder) and enriched representations of one to four are both
+built before they are aligned; the induction needs only the ability to subtract one or
+two individuals from small sets, not the successor function; and constraints on
+induction (Goodman's problem) are everybody's problem, here supplied by the aligned
+structures. She also argues that new primitives in a LoT can be learned
 [@carey2014learning], Beck that computational constraints can endow initially empty
 symbols with new conceptual roles and contents [@beck2017bootstrapping] [Marr:A], and
 Weiskopf and Shea change what counts as learning [@weiskopf2008origins;
-@shea2011acquiring]. The objections concern what a hypothesis space can contain
-[Marr:C], Carey's evidence which representations children use and in what order
-[Marr:A], so developmental data cannot settle the issue until both sides share a formal
-definition of expressive power, which neither has supplied (Chapter 13).
+@shea2011acquiring]. Carey concedes conditionally that her critics could turn out to be
+right that the initial state already has expressive power sufficient for arithmetic, in
+which case she would no longer claim that this episode increases expressive power,
+while adding that they have offered no evidence for it [@carey2015theories]
+[Marr:C/A]. The objections concern what a hypothesis space can contain [Marr:C], Carey's
+evidence which representations children use and in what order [Marr:A], so
+developmental data cannot by themselves settle the issue until both sides share a formal
+definition of expressive power, which neither has supplied (Chapter 13); on number, the
+dispute also turns on an open empirical question, which logical and numerical resources
+are present before the count list is learned.
 
 **Open problem.** Can bootstrapping be stated as an algorithm whose output language
 provably has greater expressive power than its input, under a definition that both
@@ -611,23 +736,44 @@ regularity effect in two crows [@schmidbauer2025crows] is contested by a preprin
 re-analysis from the group whose uniqueness claim it challenged, which favours a
 perceptual model [@sablemeyer2025response]; no reply from the crow authors was located.
 
-Diagnostics independent of model comparison therefore weigh more, and two
-still favour a structural reading of the human effect. Congenitally blind adults show it
-in touch, which a visual model cannot explain (a symbolic model also outperformed a
-visual network on their data) [@adriano2025sensitivity]; and baboons trained to
-categorise perpendicularity and parallelism did not thereby acquire it (a preprint)
-[@dighierobrecht2026testing] [Marr:A]. In sequence production, macaques learned
-mirror-symmetric spatial sequences only after 10,000 to 25,000 trials, whereas
-preschoolers learned faster by chunking, so "human uniqueness may lie in the speed and
-learning strategy" [@jiang2018production] [Marr:A]; monkeys generalised centre-embedded
-sequences only with additional exposure [@ferrigno2020recursive] (Chapter 06).
+Diagnostics independent of model comparison therefore weigh more, and two still favour a
+structural reading of the human effect. Congenitally blind adults show it in touch,
+which a visual model cannot explain (a symbolic model also outperformed a visual network
+on their data) [@adriano2025sensitivity]; and baboons trained to categorise
+perpendicularity and parallelism did not thereby acquire it (a preprint)
+[@dighierobrecht2026testing] [Marr:A]. In sequence production, two macaques trained on
+mirror-symmetric spatial sequences over 10,000 to 25,000 trials transferred above chance
+to an untrained length of four items; length five and a two-rule embedding were tested
+in one monkey only. Preschoolers learned within a few demonstrations by chunking, and
+the authors conclude that "human uniqueness may lie in the speed and learning strategy"
+[@jiang2018production] [Marr:A]; monkeys generalised centre-embedded sequences only with
+additional exposure [@ferrigno2020recursive] (Chapter 06).
+
+*The language-of-thought label for the imaging result.* The study's peer review
+questions the step from its late parietal and prefrontal signals to a language of
+thought. The eLife assessment rates the evidence for shape-regularity representation in
+dorsal parietal and prefrontal cortex "solid" but notes that it "does not directly
+demonstrate that these circuits overlap with those involved in mathematical reasoning"
+[@groen2026elife]. Reviewer #3 judged that calling these representations a distinct
+"language of thought" "doesn't seem supportable by the current findings", because a
+language combines elements by rule and the study shows geometric elements without
+evidence "for combining them into meaningful strings" [@anonymous2026reviewer]
+[Marr:A/I]. The authors, answering the first-round reviews, define "symbolic" as relying
+on discrete, exact, rule-based features, concede that "the present experiments do not
+directly probe this format of a representation" and call the LoT account their
+hypothesis [@sablemeyer2026author]; no reply to the revised objection was located, and
+the published article still proposes a distinct "language of thought" for shape
+[@sablemeyer2026geometric]. The evidence for composition in this programme therefore
+comes from the behavioural and MEG studies above, not from this imaging result.
 
 The upshot divides the hypothesis. Its *format* component, that human representations of
 geometry and sequence are compressed programs in a recursive language, survives on MDL
 fits, additive composition and amodality, though large vision networks now rival the
-symbolic model on some human shape data. Its *uniqueness* component is best stated as a
-difference in degree, spontaneity and use of time; the categorical version is retired
-pending better non-human tests.
+symbolic model on some human shape data, and on one reviewer's reading the brain-level
+shape result gives evidence of discrete geometric features but not of their
+rule-governed combination, a format its authors concede they did not probe. Its
+*uniqueness* component is best stated as a difference in degree, spontaneity
+and use of time; the categorical version is retired pending better non-human tests.
 
 **Open problem.** Is the human advantage in recursive mental programs categorical or a
 matter of acquisition rate? Matched training curves for humans and several primate
@@ -715,8 +861,14 @@ and species [@mandelbaum2022problems] [Marr:A]. Logical operators are the least 
 property in non-linguistic minds, object files the best studied (Chapters 04 and 05).
 
 **Open problem.** Do the six properties co-occur more often than chance across
-independently defined systems? Coding a fixed set of paradigms on all six and testing
-against a null of independence would answer the abductive argument directly; probing
+independently defined systems? No such analysis was located: a search of the 312 works
+that OpenAlex lists as citing the target article, McGrath and colleagues' commentary or
+the authors' reply (screened by abstract or title in December 2026), with a semantic and
+a web search, found none, and the nearest item, an
+argument that the signature properties of icons cluster in early vision, is
+philosophical rather than a statistical test [@quiltydunn2026visual] [Marr:A]. Coding a
+fixed set of paradigms on all six and testing against a null of independence would
+answer the abductive argument directly; probing
 feature loss and swaps at durations and masks that exclude working-memory encoding would
 answer Block.
 
@@ -792,8 +944,10 @@ to classical models are also intractable and not rescued by approximation
 Massive modularity does not escape either. Samuels argues that tractability gives no
 reason to prefer it over a rationalist architecture with a general processor
 [@samuels2005complexity], and Rich and colleagues prove that it, like adaptive-toolbox
-proposals, relocates intractability from cognition to evolution: finding a tractable
-modular architecture is itself intractable [@rich2020how] [Marr:C]. Van Rooij and
+and resource-rational proposals, only relocates intractability from the cognitive to
+the evolutionary level: finding a tractable modular architecture is itself intractable
+[@rich2020how] [Marr:C]; the resource-rational part is reported only as a limit on
+that rival framework. Van Rooij and
 colleagues prove that learning from data a bounded program that behaves in a human-like
 way non-negligibly better than chance is intractable unless NP ⊆ BPP, even under
 idealised conditions and for polynomial-time programs; the limit binds acquisition, not
@@ -842,7 +996,11 @@ parameter?
 **Thesis.** The strands converge on one algorithmic picture of explicit, central human
 thought (discrete constituents, operations over variables, role–filler binding,
 hierarchical composition) and diverge, inside the camp, on its scope, plurality and
-realisation (Table 4).
+realisation (Table 4). For the core-knowledge strand the convergence is the chapter's
+inference: Spelke's texts state abstract core concepts, arithmetic combination of
+magnitudes and composition of core outputs through language, not operations over
+variables or role–filler binding as such, so the convergence holds for explicit,
+language-using adult thought rather than for prelinguistic core knowledge (Section 7).
 
 **Table 4.** Where the classical strands diverge, with the chapter that develops each
 debate.
@@ -852,7 +1010,7 @@ debate.
 | One LoT or many? | A single amodal Mentalese [@fodor1975language; @fodor2008lot] | Many domain LoTs or a typology [@dehaene2022symbols; @mandelbaum2022problems]; maps as a distinct systematic format [@camp2007thinking] | Open research programme; "many" is ambiguous between many vocabularies over one syntax and genuinely different syntaxes (Chapter 13) |
 | Does classical computation reach central cognition? | No: central processes are global [@fodor2000mind] | Yes, with qualifications [@pinker2005mind; @ludwig2008fodor; @samuels2010classical] | General problems intractable for every architecture; parameterisation open (Section 10) |
 | What stores a symbol? | Molecular, addressable read/write memory [@gallistel2009memory; @gallistel2017coding] | Engram connectivity or neural-circuit codes [@ryan2015engram; @kazanina2023neural] | Unresolved; no molecular code for a learned quantity demonstrated (Chapter 08) |
-| How much association? | None: learning recast as computation [@gallistel2013neuroscience]; more rules, or grammar plus stem lists, in place of an associative lexicon [@albright2003rules; @embick2005cognitive] | An associative memory for irregulars beside a default rule [@pinker1999words]; rules combined with learned statistics [@marcus2001algebraic] | Unresolved (Section 4) |
+| How much association? | Gallistel: none as explanatory framework, conditioning being recast as the learning of intervals and rates that drive decisions, set against the associative framework [@gallistel2000time], and LTP not explaining the properties of associative learning [@gallistel2013neuroscience]; Albright and Hayes: more rules in place of an associative lexicon [@albright2003rules]; Embick and Marantz: grammar plus memorised, similarity-organised, frequency-sensitive stem lists in place of whole-form storage of irregulars [@embick2005cognitive] (checked against the 2000 draft) | An associative memory for irregulars beside a default rule [@pinker1999words]; rules combined with learned statistics [@marcus2001algebraic] | Unresolved (Sections 4 and 6) |
 | Analog or discrete formats? | Magnitudes as symbols for reals [@gallistel2000nonverbal] | Analog, iconic or rational-number content [@carey2009origin; @clarke2021number]; perception wholly iconic [@block2023border] | Pluralism widely accepted; the border is disputed [@quiltydunn2020perceptual; @fodor2007revenge] (Chapter 13) |
 | Language and thought | A LoT prior to language [@fodor1975language; @gallistel2011prelinguistic] | Language as instrument of thought [@berwick2016why; @watumull2024language]; language as combinatorial glue [@spelke2003makes; @carruthers2002cognitive] | Adult dissociations favour a LoT independent of the language network, with qualifications (below; Chapter 07) |
 | Networks: rival or implementation? | Implementation at best [@fodor1988connectionism; @fodor1990connectionism] | Integrated levels [@smolensky1988proper; @smolensky2022neurocompositional] | Turns on whether constituents are causally tokened (Chapter 12) |
@@ -863,28 +1021,36 @@ logic, theory of mind, music and navigation, with little or no engagement of the
 language network in non-linguistic tasks [@fedorenko2016language] [Marr:A/I]; logical
 inference alone recruited frontal "core" regions, though it shared frontoparietal
 support areas with linguistic inference [@monti2009boundaries] [Marr:I]; and the
-language network is not engaged during formal logical reasoning [@kean2026evidence]
-[Marr:I]. The verbal-shadowing result for language as glue [@hermervazquez1999sources]
-appeared with incidental learning but not explicit instructions, and not in a larger
-room [@ratliff2008language; @hupbach2007spatial]; people with severe aphasia integrated
-geometric and landmark cues normally [@bek2010language]; and verbal interference with
-adult false-belief reasoning was matched by an equally demanding non-verbal load
-[@dungan2012matched] and had no specific effect in a non-verbal cartoon paradigm
-[@forgeotdarc2011belief] [Marr:A]. This evidence is replicated across methods and
-laboratories for arithmetic, deduction and belief attribution (gap note 15 withdraws an
-earlier note's "robust" and "most of the camp"), but most lesion series are small, all
-concern adults who had language before injury, and there is lesion counter-evidence for
-relational reasoning and single-dimension categorisation [@baldo2010relational;
-@lupyan2013linking]. The LoT-first reply is that fluid-intelligence loss tracks
-multiple-demand rather than language damage [@woolgar2018fluid], that the
-relational-reasoning deficits fit a role for inner speech in maintaining task goals
-rather than thought formatted in natural language [@jackendoff1996language], and that
-the categorisation effect concerns selecting a dimension, which a label can cue; the
-lesion overlap between left temporal cortex and relational reasoning remains
-unexplained. The inference from network non-overlap [Marr:I] to format [Marr:A] licenses
-only the conclusion that thought does not use the language network's computations, not
-that it lacks language-like constituent structure. The Chomskyan reply adds that
-dissociation studies test performance, not competence [@watumull2024language].
+language network is not engaged during formal logical reasoning, while patients with
+severe aphasia perform logic tasks normally [@kean2026evidence] [Marr:I]. The
+verbal-shadowing result for language as glue [@hermervazquez1999sources] appeared with
+incidental learning but not explicit instructions, and not in a larger room
+[@ratliff2008language; @hupbach2007spatial]; people with severe aphasia reoriented using
+landmark and geometric cues like controls, even under a concurrent verbal task, in a
+small lesion series [@bek2010language]; and verbal interference with adult false-belief
+reasoning was matched by an equally demanding non-verbal load [@dungan2012matched] and
+had no specific effect in a non-verbal cartoon paradigm [@forgeotdarc2011belief]
+[Marr:A]. This evidence is replicated across methods and laboratories for reorientation,
+arithmetic, formal deduction and belief attribution (gap note 15 withdraws an earlier
+note's "robust" and "most of the camp"), but most lesion series are small, all concern
+adults who had language before injury, and it does not extend to reasoning in general.
+In 107 left-hemisphere stroke patients, those with aphasia were disproportionately
+impaired on the relational items of Raven's matrices, with left temporal and inferior
+parietal lesions [@baldo2010relational]; card-sorting performance tracked language
+comprehension and naming [@baldo2005problem]; and people with aphasia are selectively
+impaired on single-dimension categorisation, in a series of twelve [@lupyan2013linking]
+[Marr:A/I]. That the relational and card-sorting deficits lie in verbal working memory
+or inner speech is the Baldo group's suggestion [@baldo2015impaired], not a tested
+account; on it, the deficits fit a role for inner speech in maintaining task goals
+rather than thought formatted in natural language [@jackendoff1996language]. The
+LoT-first reply is that fluid-intelligence loss tracks multiple-demand rather than
+language damage [@woolgar2018fluid], and that the categorisation effect concerns
+selecting a dimension, which a label can cue; the lesion overlap between left temporal
+cortex and relational reasoning remains unexplained. The inference from network
+non-overlap [Marr:I] to format [Marr:A] licenses only the conclusion that thought does
+not use the language network's computations, not that it lacks language-like constituent
+structure. The Chomskyan reply adds that dissociation studies test performance, not
+competence [@watumull2024language].
 
 **Open problem.** Does the association between left temporal lesions and
 relational-reasoning deficits survive when task goals are cued non-verbally throughout?
@@ -896,35 +1062,48 @@ without this exception.
 - [Marr:A] The classical strands converge on one algorithmic picture of explicit,
   central human thought (discrete constituents, structure-sensitive processes,
   operations over variables, role–filler binding, hierarchical composition), argued from
-  different premises at different levels.
+  different premises at different levels; for the core-knowledge strand this is the
+  chapter's inference, since Spelke places productive composition in language.
 - [Marr:A] On Fodor and McLaughlin's nomological-necessity criterion the systematicity
   challenge is unmet: learned systematicity depends on training regimes, and the one
   peer-reviewed re-test of the leading claim found failures slightly out of
-  distribution. Marcus's training-space argument stands apart from the infant
-  rule-learning effect, which failed a close multi-laboratory replication.
+  distribution. Aizawa argues that the argument's explanatory standard is so high that
+  classicism fails it too, and Hadley that it is a standard many accepted scientific
+  explanations could not meet. Marcus's training-space argument stands apart from the
+  infant rule-learning effect, which failed a close multi-laboratory replication.
 - [Marr:A/I] The default rule over a variable at the core of words and rules has
   outlasted its associative half (contested inside the rule camp), its procedural-memory
   mapping and the developmental and genetic case for a grammar module; single-mechanism
   researchers contest the dissociation evidence, which has met partial replies.
 - [Marr:C→I] Gallistel and King's premise, that cognition needs unbounded access to
   stored quantities, is largely untouched by the critics reviewed here; their conclusion
-  of digital, addressable, molecular storage is undemonstrated and contested.
+  of digital, addressable, molecular storage is undemonstrated and contested, and its
+  empirical anchor, cell-intrinsic interval timing in Purkinje cells, comes from one
+  research group, with no independent replication located and the contribution of
+  network timing treated as unresolved by independent laboratories.
 - [Marr:A] LoT formats are best supported for human geometry and sequence
   (description-length fits, additive composition, amodality), though large vision
-  networks rival the symbolic model on some shape data and human uniqueness is graded.
-  The revival stands or falls on whether its six properties cluster across independently
-  identified systems; logical operators are the least secure.
+  networks rival the symbolic model on some shape data, an eLife reviewer judges the
+  "language of thought" label for the brain-level shape result unsupported because it
+  gives no evidence of rule-governed combination (the authors concede the format was not
+  probed), and human uniqueness is graded. The revival stands
+  or falls on whether its six properties cluster across independently identified
+  systems, which no located study has tested; logical operators are the least secure.
 - [Marr:C] Complexity theory formalises the globality half of Fodor's problem, not the
   isotropy half, for abduction, coherence and belief revision, and its limits bind every
   architecture. Nativism versus bootstrapping is stalled at this level for want of a
-  shared definition of expressive power.
-- [Marr:A/I] Adult dissociations show that arithmetic, deduction and belief attribution
-  do not use the language network's computations, not that thought lacks language-like
-  constituent structure; lesion counter-evidence on relational reasoning is unexplained.
+  shared definition of expressive power and, on number, on what the initial state can
+  express, which Carey concedes is open.
+- [Marr:A/I] Adult dissociations show that reorientation, arithmetic, formal deduction
+  and belief attribution do not use the language network's computations, not that
+  thought lacks language-like constituent structure or that language is unnecessary for
+  reasoning in general; lesion counter-evidence on relational reasoning and card sorting
+  is unexplained, and the inner-speech account of it is untested.
 - [Marr:C/A/I] Several of the tradition's weakest inferences cross levels without a
   stated link: from a computational premise to molecular memory (Section 6), from
   behavioural dissociations to a genetic grammar module (Section 4), from model fit to
-  algorithm (Sections 2, 8, 9) and from network non-overlap to format (Section 11).
+  algorithm (Sections 2, 8, 9), from regional shape signals to a language of thought
+  (Section 8) and from network non-overlap to format (Section 11).
 
 ## Open questions
 
@@ -940,8 +1119,10 @@ without this exception.
   preregistered multi-laboratory study?
 - Can a learned interval be read out from a cell-intrinsic store, independently of
   synaptic connectivity, in a write–read experiment?
+- Does adaptively timed Purkinje-cell learning without patterned input replicate in an
+  independent laboratory, in awake animals, with granule-cell timing controlled?
 - Do the six LoT properties co-occur across independently defined systems more often
-  than a null of independence predicts?
+  than a null of independence predicts? (No such analysis was located.)
 - Under matched training on description-length-graded tasks, is the human advantage over
   other primates in spontaneous transfer categorical or one of acquisition rate?
 - How many active incoherence constraints does naturalistic belief revision involve, and
@@ -949,6 +1130,11 @@ without this exception.
   intractable or fixed-parameter tractable?
 - Can bootstrapping be specified as an algorithm whose output provably exceeds its input
   in expressive power, under a definition both sides accept?
+- Which logical and numerical resources do children have before they learn the count
+  list, and do they suffice to express the integers?
+- Does any measure of shape-regularity coding show geometric primitives combined by rule
+  into larger expressions, as a language of thought requires, rather than discrete
+  features alone?
 - Does the lesion association between left temporal cortex and relational reasoning
   survive non-verbal cueing of task goals?
 
@@ -997,3 +1183,38 @@ without this exception.
 - Open questions: eleven items, each settleable by an experiment or proof; one added on language and thought.
 - Style: prose cut from about 9,750 to about 9,000 words (excluding citation keys and tags) without removing evidence, honesty caveats or any original citation key; Table 1 compressed; prior reviewer's softened phrasings retained.
 - Front matter: status set to reviewed.
+
+### Honesty and verification pass (2026-12-07)
+
+- Introduction, Section 7, Section 11 thesis and Summary (R28 check, corrected): the core-knowledge strand's place in the convergence labelled as the chapter's inference; Spelke's verified commitments stated (abstract core concepts, arithmetic combination of magnitudes, composition through language) [@spelke2007core; @spelke2022babies; @spelke2003makes]; convergence limited to explicit, language-using adult thought.
+- Section 2 (R10 check, corrected): Churchland and Sejnowski restated from the full text (Marr's levels kept, many levels of organisation and implementation, formal independence conceded "in that sense alone", coevolution as research strategy, epistemic linking claim); hedge "checked only against a generic abstract" removed; classical replies from Fodor and Pylyshyn and Love added.
+- Section 3 (R10 check, confirmed): Cummins's two arguments stated (question-begging datum; systematicity outside language calls for structure-sharing representations) with Johnson's doubt about the spatial example and the précis [@cummins2012precis]; hedge "rests on secondary report" replaced by the actual basis of the check.
+- Section 3 and Summary (R14 source, added): Aizawa's 1997 thesis that the argument's standard defeats classicism too [@aizawa1997explaining], with Hadley's reply to Aizawa's companion paper [@hadley1997explaining; @aizawa1997exhibiting]; monograph kept for the explanatory-standard treatment; "without auxiliary hypotheses" not used; Fodor and McLaughlin's criterion added as the classical answer; no classicist reply to Aizawa located.
+- Section 3 (R15 check, confirmed): Frankland and Greene restated in the common wording (role-specific patterns, held-out-verb generalisation, role-neutral decoding at chance, internal supplementary replication only, no cross-role test reported) and the reanalysis as a preprint calling the evidence "equivocal".
+- Section 4 (R62 check, unverifiable): Embick and Marantz restated from the 2000 draft ("a dual system view"; similarity-organised, frequency-sensitive stem lists; rejection of whole-form storage), flagged as draft-based; Ullman and Walenski's reply cited for existence only [@ullman2005moving]; rule-camp challenge narrowed accordingly.
+- Section 4 (R17 consistency): FOXP2 stated in the common form (recent-sweep premise unsupported; Coop et al.'s gene-flow and contamination reply; Maricic et al.'s intron-8 candidate; ancient selection neither established nor excluded) [@coop2008timing; @maricic2013recent].
+- Section 6 and Table 4 (R16 check, corrected): "learning recast as computation" now cited to Gallistel and Gibbon [@gallistel2000time]; Gallistel and Matzel used only for LTP not explaining associative learning and the call for a new framework; "None" read as "none as explanatory framework"; linking inference stated.
+- Section 6 (R09 check, unverifiable): Dayan limited to the verified opening-paragraph quotation; the separation doubt cited only as the encyclopedia's characterisation [@rescorla2015computational]; further objections stated as unchecked; Gallistel-side response added [@queenan2017research].
+- Section 6 and Summary (R47 source, added): Purkinje intrinsic-timing result qualified (same-group extensions only; no independent replication or dedicated critique located; network-timing target; independent laboratories treat the granule-cell contribution as unresolved; mGluR7 localisation disputed; in vitro timing not observed) with the Lund group's replies [@medina2000timing; @raymond2018computational; @tenbrinke2015evolving; @mandwal2021biochemical; @gornov2026classical; @jirenhed2011time; @ricci2023computational]; open question added.
+- Section 6 (R27 check, corrected): the two-sided reading of the amnesia result labelled as the chapter's inference; no direct synaptic-camp reply or Gallistel response located; passing engagements added [@abraham2019plasticity; @gisquetverrier2016commentary].
+- Section 7, thesis and Summary (R08 source, unverifiable): circularity objection kept on Fodor's verified works and Rey, adding [@fodor1981present]; Fodor's 2010 review mentioned in prose as unverifiable and not cited; Carey's three-part reply and conditional concession added [@carey2015theories]; thesis and Summary now note the open empirical question about the initial state; open question added.
+- Section 8, Summary and Open questions (R11 source, added): new paragraph with the eLife assessment (mathematics overlap not directly shown) [@groen2026elife], Reviewer #3's objection to the "language of thought" label [@anonymous2026reviewer] and the authors' concession [@sablemeyer2026author]; format component qualified; regional signals to LoT added to the cross-level Summary bullet; open question on rule-governed combination added.
+- Section 8 (R44 consistency): Jiang et al. stated in the common form (two macaques, transfer to untrained length 4; length 5 and two-rule embedding in one monkey; children within a few demonstrations).
+- Section 9, Summary and Open questions (R26 check, confirmed): "no such analysis was located" stated with the search scope; nearest item [@quiltydunn2026visual] identified as philosophical.
+- Section 10 (R58 restore): Rich et al. now include resource-rational proposals, reported only as a limit on that rival framework; the Kwisthout result was already stated.
+- Section 11 and Summary (R41 consistency): aphasia evidence restated in the common form (reorientation under verbal load in a small series; normal formal logic; relational Raven's items in 107 patients; card sorting [@baldo2005problem]); inner-speech account attributed to the Baldo group as untested [@baldo2015impaired]; necessity claim limited to reorientation, arithmetic, formal deduction and belief attribution.
+- Front matter: notes 06 and 07 added to sources (Carey's reply; Jiang et al. full-text details).
+- Length: the additions bring the prose to about 11,200 words (excluding citation keys and tags), above the 9,000-word target; the new challenges, replies and hedges were compressed but not cut.
+
+### Adversarial check of the honesty pass (2026-12-07)
+
+- Section 2 (R10): Churchland and Sejnowski's judgement that digital-computer symbol-processing models are "unpromising" as a bridge to neuroscience restored from the note 01 addendum, so the challenge is stated in full; the repeated Love sentence shortened to a cross-reference to pitfall 2.
+- Section 3 (R10): Cummins's structure-sharing premise restored to his own hedge ("something to be said for") instead of "best explained", and "rather than a single LoT" softened to "not only a language-like one", as in the précis.
+- Section 4 (R62): the exchange inside the rule camp added from the note 13 addendum: the target's no-*kep* result as a challenge to affixation of irregulars [@ullman2005neural], with Embick and Marantz's draft reading of it as predicted.
+- Section 6 (R47, R27): ten Brinke et al.'s "may seem at odds" restored beside "not mutually exclusive"; Gornov et al.'s own explanation (recording duration) added; the Lund side's 2011 finding no longer called a reply to later critiques; Abraham, Jones and Glanzman no longer presented as a synaptic-camp review, and their note that synaptic believers can read the connectivity result as compatible added.
+- Section 7 (R08): the circularity objection applied to bootstrapping now carries its source [@rey2014innate] and a tag; Carey's conditional concession reported with her remark that the critics offer no evidence for it.
+- Section 8 and Summary (R11): the brain-level shape result attributed to Reviewer #3's reading and the authors' concession, not stated as what the study shows.
+- Section 9 (R26): search scope stated as OpenAlex citation links plus a semantic and a web search.
+- Table 4 (R16, R62): the "How much association?" cell split by author, so "none as explanatory framework" applies to Gallistel only and Embick and Marantz keep their frequency-sensitive list memory.
+- Digest: claim 17 and the recursion verdict attribute the shape-result reading to Reviewer #3 with the authors' concession; the rule-camp entry adds the no-*kep* exchange; the Purkinje entry adds "may seem at odds" and the in vitro authors' explanation; "no independent replication" reworded to "none located".
+- Length: these corrections add about 250 words (prose now about 11,450 words excluding citation keys and tags), still above the 9,000-word target.

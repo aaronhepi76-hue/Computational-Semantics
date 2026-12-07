@@ -19,8 +19,12 @@ the second is unsupported, because the evidence offered for it measures the dist
 strings, not the generative procedure that the classical tradition takes linguistic
 competence to be (Sections 6 to 9); and that the impossible-languages argument is false in
 its popular form, while its narrower form, an asymmetry between matched structure-based and
-count-based rules, is unrefuted because no study of language models has tested it (Sections
-4 and 5). Section 10 states what an LLM would have to show to model linguistic competence.
+count-based rules, is unrefuted because no study has tested it, in language models or, as
+far as a search could find, in human learners (Sections 4 and 5). The human evidence is
+itself weaker as a boundary on learnability than it is usually reported to be: adults
+learned most of the count-based rules tested to high accuracy, and the clearest human contrast lies in
+neural recruitment and processing (Section 4). Section 10 states what an LLM would have to
+show to model linguistic competence.
 
 Four constructs must be kept apart.
 
@@ -63,8 +67,9 @@ usually set human neural selectivity (implementational) against LLM ease of lear
 
 **Thesis.** In adults, a left fronto-temporal network selective for language is separable
 from the domain-general multiple-demand (MD) network and from the ToM network, and the core
-of arithmetic, deduction and belief reasoning survives acquired aphasia, although relational
-reasoning and some categorisation do not [Marr:I]. With stated linking premises this
+of arithmetic, formal deduction, belief reasoning and spatial reorientation survives
+acquired aphasia, although relational matrix reasoning and some categorisation do not
+[Marr:I]. With stated linking premises this
 supports only a necessity claim: the inferential core of these capacities does not require
 the language network's computations [Marr:A]. It does not show that thought lacks
 language-like constituent structure.
@@ -136,42 +141,76 @@ string-level fit, is the standard a model of formal competence must meet.
 
 ### 2.3 Challenges and responses
 
-*Language regions in deduction.* Competing imaging work finds language regions active in
-deduction. Content-based syllogistic reasoning recruited a left temporal system
-[@goel2000dissociation], and a meta-analysis of 28 studies found consistent left inferior
-frontal activation, which its authors judged to fit Goel's account better than Monti's while
-conceding that the data cannot give "definitive evidence" of syntactic processing
-[@prado2011brain] [Marr:I]. Monti and Osherson reply that language's role "is confined to an
-initial stage in which verbally presented information is encoded as non-verbal
-representations", that the competing baselines did not remove reading, and that left
-prefrontal patients with preserved language fail elementary deduction [@monti2012logic;
-@reverberi2009cortical] [Marr:A/I]. Theta-burst inhibition of left BA44 impaired linguistic
-reasoning but not deduction [@coetzee2022dissociating]; group-averaged imaging can blur
-adjacent language-selective and MD regions [@fedorenko2012language]; and reverse inference
-from activation to process is weak where selectivity is low [@poldrack2006cognitive]
-[Marr:I]. Lesion and individual-localiser evidence thus favours the reply for deduction's
-inferential core. One alternative stays open, as Monti and Osherson concede:
-the *generation* of conclusions, as opposed to their evaluation, may draw on language
-comprehension [@monti2012logic]. Generating conclusions from conditional and disjunctive
-premises produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
-[@reverberi2007neural] [Marr:I], and conclusion generation has not been tested in severe
-aphasia. The dispute over whether "language is widely distributed throughout the brain" or
+*Language regions in deduction.* The imaging evidence is contested. Monti and colleagues
+found deductive load engaging "core" regions in left rostral and medial frontal cortex
+outside the language areas, and inference with sentential connectives recruiting those
+regions while matched linguistic inference recruited perisylvian cortex
+[@monti2007functional; @monti2009boundaries] [Marr:I]. Content-based syllogistic reasoning,
+by contrast, recruited a left temporal system [@goel2000dissociation], and a meta-analysis
+of 28 studies (382 participants) found the left inferior frontal gyrus consistently
+recruited and Monti's core regions (left rostrolateral prefrontal cortex and medial BA 8)
+not; its authors judged this to fit Goel's account better than Monti's, while conceding
+that the data cannot give "definitive evidence" of syntactic processing [@prado2011brain]
+[Marr:I]. Monti and Osherson reply that language's role "is confined to an initial stage in
+which verbally presented information is encoded as non-verbal representations"
+[@monti2012logic] [Marr:A/I]. In their revised manuscript (the published text was not
+reachable, so the page numbers are the manuscript's), they argue that Goel et al.'s
+baseline allowed deduction before the conclusion appeared and did not filter out reading
+(§1.2.3, pp. 5–6); that the left inferior frontal site Prado et al. found for conditional
+(modus tollens) arguments lies in a medial "deep frontal operculum" proposed to serve
+articulatory planning and subvocal rehearsal, not in the lateral sections implicated in
+syntax (§3.2, p. 14; [@prado2010recomposing]); and that "prefrontal patients with preserved
+language skills" are impaired on elementary deductions, which "seems to indicate that
+linguistic resources are not sufficient for deductive inference" (§4, p. 15)
+[@monti2012logic]. In the lesion study
+they cite, medial prefrontal patients were impaired whatever their working memory, and left
+lateral patients only when working memory was also impaired [@reverberi2009cortical]
+[Marr:A/I]. Theta-burst inhibition of left BA44 impaired linguistic reasoning but not
+deduction [@coetzee2022dissociating]; people with severe aphasia performed formal logic
+tasks normally [@kean2026evidence]; group-averaged imaging can blur adjacent
+language-selective and MD regions [@fedorenko2012language]; and reverse inference from
+activation to process is weak where selectivity is low [@poldrack2006cognitive] [Marr:I].
+Lesion, stimulation and aphasia data thus support a necessity claim: the inferential core
+of deduction does not require the language network [Marr:A/I; the link runs from a
+dissociation (I) to inferential procedures that do not use the network's computations
+(A)]. Calling that claim replicated is an inference across two literatures, imaging on one
+side and lesion, stimulation and aphasia on the other, not one study's result, and it
+covers only the inferential core: language regions may still serve verbal encoding,
+content-laden reasoning and the generation of conclusions [@goel2000dissociation;
+@reverberi2007neural]. Generating conclusions from conditional and disjunctive premises
+produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
+[@reverberi2007neural] [Marr:I]. Monti and Osherson raise the possibility that having to
+*generate* rather than evaluate a conclusion engages linguistic mechanisms, and argue
+against it: it "cannot explain" why the generation task of Prado et al. did not activate the
+inferior frontal sections reported by Reverberi and colleagues (§4, p. 15)
+[@monti2012logic]. They do not concede it, but the empirical question stays open, because
+conclusion generation has not been tested in severe aphasia. The dispute over whether
+"language is widely distributed throughout the brain" or
 a core, selective network [@drijvers2025language; @fedorenko2025reply] [Marr:I] bears on how
 cleanly formal competence can be localised, not on the lesion evidence for necessity.
 
-*Lesion counter-evidence.* Not every form of reasoning survives aphasia. Among 107
+*Lesion counter-evidence.* Not every form of reasoning survives aphasia. People with severe
+agrammatic or global aphasia reoriented using landmark and geometric cues like healthy
+controls, even during a concurrent verbal task [@bek2010language] (a small lesion series),
+and performed formal logic tasks normally [@kean2026evidence] [Marr:A/I]. But among 107
 left-hemisphere stroke patients, those with aphasia were disproportionately impaired on the
 relational items of Raven's matrices, with deficits mapped to left middle and superior
 temporal gyri and inferior parietal lobule [@baldo2010relational]; card-sorting and Raven's
 scores tracked language comprehension and naming, and articulatory suppression impaired
 healthy adults on card sorting [@baldo2005problem]; and people with aphasia were selectively
 impaired at categorising along a single dimension, in proportion to their naming deficit
-[@lupyan2013linking] [Marr:A/I]. Baldo and colleagues suggest a facilitative role for verbal
-working memory and inner speech [@baldo2015impaired]. These results fit lexical codes as
-optional memory and selection aids rather than language as the medium of inference, but
-they bar extending the necessity claim to reasoning in general: it holds for arithmetic,
-deduction, belief attribution and Kean et al.'s logic tasks, not for relational matrix
-reasoning or single-dimension categorisation [Marr:A].
+[@lupyan2013linking] [Marr:A/I]. The necessity claim therefore holds for reorientation,
+formal deduction, arithmetic and belief attribution, not for reasoning in general [Marr:A].
+Why formal logic survives aphasia when relational matrix reasoning does not has not been
+established; the studies differ in tasks and patients, and no analysis compares them. That
+the difference lies in verbal working memory or inner speech is Baldo and colleagues'
+suggestion [@baldo2015impaired], not a tested account. The reply from those who hold that a
+non-linguistic code comes first is that fluid-intelligence loss tracks damage to the MD
+network rather than to the language network: in 80 patients, lesion volume weighted by MD
+maps, but not by language maps, predicted the fluid-intelligence deficit, with the opposite
+pattern for verbal fluency [@woolgar2018fluid] [Marr:I]. That result concerns a
+fluid-intelligence score and network-weighted lesion volume, whereas Baldo et al. analysed
+relational items and lesion sites, so the two have not been reconciled.
 
 *From network to format.* Kean et al. conclude that "the language of thought is not natural
 language" [@kean2026evidence], and note 10 read the dissociation as support for a language
@@ -201,20 +240,42 @@ oneself, and that dissociation studies test the use of linguistic competence, no
 competence itself, so they do not refute the identification of thought with language
 [@watumull2024language] [Marr:C]. Recursion outside language narrows the dispute: visual
 recursion survived low- and high-load verbal interference [@martins2015representing], and
-bracketing in arithmetic, structure in music and structured action descriptions primed
-relative-clause attachment [@scheepers2011structural; @vandecavey2016domain] [Marr:A],
-although most priming replications include Scheepers and no preregistered, large-sample,
-independent replication is recorded. The parsimonious reading is a domain-general
-hierarchical structure-building code that language uses but does not own [Marr:A]. That
-divides the symbolic camp: Fodorian theorists can accept the dissociation outright, whereas
-Merge-based accounts must locate the generative procedure outside the perisylvian network;
-Hauser and Watumull's Universal Generative Faculty, a generative engine shared across
-language, mathematics, morality and music, is one candidate [@hauser2017universal] (Chapter
-13).
+recursive, structure-dependent arithmetic survives agrammatism [@varley2005agrammatic]
+[Marr:A/I]. Bracketing in arithmetic, structure in music and structured action descriptions
+were reported to prime relative-clause attachment [@scheepers2011structural;
+@vandecavey2016domain] [Marr:A], but the arithmetic effect failed a large-sample
+replication. Two replication experiments with Scheepers et al.'s stimuli and design (273
+calculus students; the in-person one preregistered) and an exponent-prime variant (108)
+found no arithmetic-to-language priming: in the combined replication data shifts were 1–2
+percentage points against 5–15 in the original, and Bayes factors favoured the model without
+priming by 1.5 to 14.4 times [@tooley2026lack]. In a second laboratory, arithmetic fillers
+taken from Scheepers et al. were followed by 42.4% versus 42.2% high-attachment completions
+after high- versus low-attachment equations (p = .95) [@lau2023representation] [Marr:A].
+Only the arithmetic-to-language direction was retested; the music, action and
+language-to-arithmetic effects were not. No reply by Scheepers and colleagues or by other
+structural-priming researchers was found (searched 7 December 2026). On note 15's reading,
+the moderators reported for the original effect (none in psychology students, none after a
+reminder of operator precedence) do not obviously explain the null, since the replication
+sampled calculus students without such a reminder, online and in person [@tooley2026lack;
+@lau2023representation]. The replicators do not treat the published effects as false
+positives; they hold that cross-domain priming may be real but smaller and more fragile than published, its size
+probably inflated by publication bias [@tooley2026lack]. Cross-domain priming is therefore
+contested, and the case for a shared hierarchical code now rests on the dual-task and
+agrammatic-arithmetic results above and on BA44's response to non-rigid visuo-spatial rules
+(Section 4) [@tettamanti2009syntax]. The parsimonious reading remains a domain-general
+hierarchical structure-building code that language uses but does not own [Marr:A], on
+thinner evidence than before. That divides the symbolic camp: Fodorian theorists can accept
+the dissociation outright, whereas Merge-based accounts must locate the generative procedure
+outside the perisylvian network. One candidate is the Universal Generative Faculty that
+Hauser and Watumull propose as "the source of our expressive power in language,
+mathematics, morality, and music" [@hauser2017universal] (Chapter 13); only this title-level
+claim is used, because the paper's text and abstract were not accessible.
 
 **Open problem.** Whether conclusion generation, as opposed to evaluation, survives severe
-aphasia; and whether the hierarchical code shared across language, arithmetic and music is
-one operation or several isomorphic ones.
+aphasia; whether cross-domain structural priming survives preregistered, large-sample tests
+in the music, action and language-to-arithmetic directions; and whether the hierarchical
+code shared across language, arithmetic and music is one operation or several isomorphic
+ones.
 
 ## 3. What the dissociation does and does not show about language models
 
@@ -293,25 +354,70 @@ bears on the learner's hypothesis space [Marr:A; linking inference: which rules 
 acquires from given input, and how readily, is evidence about how its learning procedure
 ranks hypotheses; the same link licenses the algorithmic tags on model learnability in
 Section 5], and selective neural recruitment, an implementational correlate [Marr:I]. Both
-support the boundary, on few studies.
+favour structure-based rules, on few, small studies, but unequally. Behaviourally, only a
+word-counting rule defeated every learner tested; adults learned other count-based and
+linear rules to high accuracy, and no human study has set a constituency-defined against a
+count-defined offset. The clearest human contrast is neural and in processing speed.
 
 *Behavioural evidence.* Smith, Tsimpli and Ouhalla taught the invented language Epun to
 Christopher, a polyglot savant with impaired general ("central") cognition, and to four
-controls. Epun mixed possible rules, structure-dependent but linguistically impossible
-rules, and structure-independent rules, such as an emphatic suffix on "the third
-orthographic word" of the clause. All learned the possible rules; "Structure-independent
-operations proved impossible for everyone", and the controls "all admitted to being baffled"
-by the word-counting rule. The structure-dependent impossible rules "were within the
-abilities of the control group but proved beyond Christopher in the initial stages", which
-the authors attribute to central problem solving [@smith1993learning] [Marr:C/A]. (The
-retelling that the controls solved the word-counting rule as a puzzle is not supported by
-the text; the quotations rest on note 02's reading of the full text, which the verifier
-could not re-check against the paywalled article.) Adults given noun-phrase patterns
-consistent with an order-preserving and a structure-preserving grammar "overwhelmingly
-favor[ed] structural similarity over preservation of superficial order"
+controls, first-year linguistics undergraduates. Epun mixed possible rules,
+structure-dependent but linguistically impossible rules, and structure-independent rules,
+such as an emphatic suffix on "the third orthographic word of the sentence". All learned the
+possible rules; "Structure-independent operations proved impossible for everyone", and the
+controls "all admitted to being baffled" by the emphatic marker (§5.1, §5.3). The
+structure-dependent impossible rules "were within the abilities of the control group but
+proved beyond Christopher in the initial stages", though he "made some progress after
+prolonged exposure"; the authors attribute the controls' success to central problem solving
+[@smith1993learning] [Marr:C/A]. Two qualifications limit the summary that
+structure-independent rules defeated every learner. The abstract groups with the counting
+rule an agreement rule that "again violated putatively universal generalisations";
+Christopher translated that impossible pattern correctly and generalised it, and one of the
+four controls "got the agreement (impossibly) correct" (§5.3); the authors attribute
+Christopher's success to his unusual sensitivity to morphology. And the authors call their
+predictions "partially confirmed", adding that "the paucity of controls makes it impossible
+to provide statistically significant comparisons" (§3; Appendix B). The clear human failure
+is therefore on the word-counting rule [@smith1993learning] [Marr:C/A]. (The quotations were
+checked against a retyped 2001 transcription of the article on a university course site,
+not against the typeset *Lingua* version, which was not reachable; the transcription has no
+*Lingua* page breaks, so section numbers are given instead of pages.) Adults given
+noun-phrase patterns consistent with an order-preserving and a structure-preserving grammar
+"overwhelmingly favor[ed] structural similarity over preservation of superficial order"
 [@culbertson2014language], and children aged 3 to 5 "unerringly hypothesize
 structure-dependent rules" for yes/no questions [@crain1987structure] [Marr:C/A] (Chapter
 02).
+
+*The matched contrast in humans.* No human artificial-language study was located that sets
+the same marker at a constituency-defined versus a count-defined non-adjacent offset, the
+contrast Hunter proposes for language models (Section 5.2); the rules of Smith et al.,
+Musso et al. and Tettamanti et al. are stated over counts, positions or linear order, without
+matched offsets
+[@smith1993learning; @musso2003broca; @tettamanti2002neural; @hunter2025kallini] [Marr:A].
+The nearest designs complicate the boundary. Adults recognised finite-state strings better
+when function words held fixed positions or always followed a content word, whereas
+kindergarten children did better on the flexible and free grammars that match the attested
+distribution in natural languages [@nowak2017developmental]; the contrast is position
+against adjacency, not constituency [Marr:A]. In a proceedings paper whose peer review was
+not established, 120 adults learned a hierarchical grammar with contiguous, embedded
+constituents or a "linear" grammar whose units were alternating, non-consecutive positions,
+in a language task or a shape-sequence task. Both were learned above chance; the
+hierarchical advantage was significant for shapes (81.0% versus 66.0%) but not for language
+(69.6% versus 63.5%, p = 0.21), which the authors call "puzzling" and attribute mainly to
+task set-up [@srinivas2025pattern] [Marr:A]. A preprint from the same group, read only in
+abstract, reports hierarchical structures learned better than non-hierarchical ones "to a
+comparable degree" across one linguistic and two non-linguistic tasks, a bias its authors
+call domain-general [@harrigan2026preferential] (preprint) [Marr:A]. The Srinivas et al.
+result, a single study, counts against the claim that learners exclude non-hierarchical
+hypotheses from the outset; the preprint supports a hierarchical learning bias but not its
+specificity to language [Marr:A; the link, as in the thesis, is that which rules learners
+acquire, and how readily, is evidence about how their learning procedure ranks
+hypotheses]. The symbolic camp's standing
+reply is that adults can learn unattested patterns with faculties outside the language
+system: Hunter grants that "a human may well show some success at learning and applying a
+count-based rule, perhaps by recruiting other mental faculties" (preprint wording)
+[@hunter2025kallini], and Smith et al. credit their controls' success to central problem
+solving [@smith1993learning]. On that reply the decisive human evidence is the neural and
+processing signature, not accuracy.
 
 *Neural evidence.* Fourteen adults learning novel rules showed selective activation of a
 left network including Broca's area for hierarchical but not rigid-position rules
@@ -319,17 +425,29 @@ left network including Broca's area for hierarchical but not rigid-position rule
 Japanese and "unreal" rules built from the same lexicon but violating principles of
 Universal Grammar (UG), "Increase of activation over time in Broca's area was specific for
 'real' language acquisition only, independent of the kind of language" [@musso2003broca]
-[Marr:I]. When the rigid versus non-rigid contrast was moved to visuo-spatial sequences,
+[Marr:I]. The unreal rules were negation after the third word (Italian and Japanese),
+questions formed by reversing the whole word string (both), an article agreeing with the
+last noun of the phrase (Italian) and a past-tense suffix on the second word from the right
+(Japanese) (pp. 775–776). Only three of the six count word positions; two are reversals and
+one is agreement with the linearly last noun, so comparisons with count-based impossible
+languages for models hold for half the set. Behaviourally the unreal rules were learned to
+"equally high" accuracy (91.6% and 94%, against 97% for the real rules), though responses
+were slower than on the real rules (p. 776), and eight participants were analysed per
+language (p. 779). The dissociation is in neural recruitment and response speed, not in
+attained accuracy [@musso2003broca] [Marr:I]. When the rigid versus non-rigid contrast was moved to visuo-spatial sequences,
 non-rigid rules again activated left BA44 and rigid rules did not; the authors conclude that
 "one single 'grammar without words' serves different higher cognitive functions"
 [@tettamanti2009syntax] [Marr:I].
 
 **Challenges and responses.** The fMRI studies are few, adult, small (n = 14 in Tettamanti
-et al. 2002; 16 in Tettamanti et al. 2009) and from one research circle; no independent
-large-sample replication with individual-subject localisers has been found
-[@tettamanti2002neural; @musso2003broca] [Marr:I]. The Epun study rests on one savant and
-four controls. "Unreal" rules may also simply be harder to learn; that they are handled by
-non-linguistic systems, by contrast, is Smith et al.'s own prediction, not a confound.
+et al. 2002; 16 in Tettamanti et al. 2009; 8 analysed per language in Musso et al. 2003)
+and from one research circle; no independent large-sample replication with
+individual-subject localisers has been found [@tettamanti2002neural; @musso2003broca]
+[Marr:I]. The Epun study rests on one savant and four controls, and its authors call their
+predictions only partially confirmed. "Unreal" rules may also simply be harder: in Musso et
+al. they reached slightly lower accuracy and were answered more slowly, so difficulty is not
+excluded as a source of the neural difference; that they are handled by non-linguistic
+systems, by contrast, is Smith et al.'s own prediction, not a confound.
 Two elicited-production studies found that children occasionally make canonical
 structure-dependence errors and that their auxiliary-doubling errors track surface
 co-occurrences in the input, and concluded that the data do not support structure
@@ -340,12 +458,15 @@ poverty of the stimulus, is taken up in Section 6. The main complication is inte
 visuo-spatial sequences [@tettamanti2009syntax], which weakens the claim that the boundary
 is specific to language; no work reconciling it with Musso et al. (2003) was found. The
 result fits the suggestion that the core recursive computation may be domain-general in use
-while still human-specific [@hauser2002faculty], and it matches the cross-domain priming of
-Section 2.3.
+while still human-specific [@hauser2002faculty], and the domain-general hierarchical
+learning bias reported above [@harrigan2026preferential] (preprint); the cross-domain
+priming of Section 2.3, once offered as convergent evidence, is now contested.
 
 **Open problem.** Whether the Broca's-area signature for possible versus impossible rules
 replicates with preregistered rule sets, individual-subject localisers and samples above
-40, and whether it is confined to the language network or shared with MD regions.
+40, and whether it is confined to the language network or shared with MD regions; and
+whether a human study with matched constituency-offset and count-offset markers shows an
+asymmetry in accuracy, response time or neural recruitment.
 
 ## 5. Impossible languages and language models
 
@@ -355,7 +476,9 @@ replicates with preregistered rule sets, individual-subject localisers and sampl
 strong form, equal facility for possible and impossible languages, which is false as
 stated. The narrower form the theory needs, a human-like asymmetry between matched
 constituency-based and count-based dependencies, has been neither shown nor tested in any
-language model, so the studies offered against the argument do not refute it [Marr:A].
+language model, so the studies offered against the argument do not refute it [Marr:A]. Nor
+has the matched contrast been run in humans (Section 4), so the human side of the
+comparison is itself inferred from unmatched rules.
 
 Moro, Greco and Cappa argue that "the existence of impossible languages for humans does not
 have any equivalent for LLM", "making them unsuitable models of the human language faculty"
@@ -381,7 +504,9 @@ how poorly a model predicts held-out text, separated the shuffles most clearly; 
 languages its differences were small, but targeted surprisal tests (surprisal is a word's
 negative log probability in context) and interchange interventions showed the natural
 (NoHop) rule learned earlier and more robustly than the count-based rules
-[@kallini2024mission] [Marr:A]. It is the strongest challenge to the argument; four lines of work qualify it.
+[@kallini2024mission] [Marr:A; linking inference as in Section 4: which rules a learner
+acquires, and how readily, is evidence about how its procedure ranks hypotheses]. It is the
+strongest challenge to the argument; five lines of work qualify it.
 
 *Does the comparison test structure dependence?* Hunter argues that the decisive comparison,
 WordHop (marker four words after the verb) versus NoHop (marker adjacent to it), confounds
@@ -390,6 +515,43 @@ The relevant asymmetry is between count-based and constituency-based *non-adjace
 dependencies, as in auxiliary inversion, so the comparison "leave[s] the issue untouched";
 he proposes a marker at a constituency-defined offset versus one at a count-defined offset
 [@hunter2025kallini] [Marr:C].
+
+*Is impossibility a difference of degree?* In a manuscript posted to LingBuzz in August
+2024 and not peer reviewed (a chapter version, not read here, has since appeared in an
+edited volume), Milway argues that the generative notion marks a difference of
+kind, a language that "could not be acquired as actual languages are acquired", whereas
+Kallini et al.'s continuum "takes (im)possibility to be a difference in degree rather than
+kind", so their results are "inconclusive"; a model that "can learn both possible and
+impossible languages in the same way" cannot be "an accurate model of the human language
+faculty" [@milway2024modern] [Marr:C/A; the link is that a computational-level boundary on
+acquirable grammars is tested through algorithmic-level learning measures]. He reads two of
+Kallini et al.'s appendix results as supporting the critique: constituency probes did not
+separate the reversal and hop models, and each deterministic-shuffle model recognised its
+own shuffle best. Each reading omits a qualification: without positional encodings one
+partial-reversal model had significantly lower probe accuracy early in training, Kallini et
+al. suggest the hop perturbations were too weak to affect latent structure, and they
+themselves report that GPT-2 learns deterministic, invertible shuffles better
+[@kallini2024mission] [Marr:A]. No reply naming Milway was found. Kallini and Potts grant
+that language models "do not inherently define a binary notion of 'learning a language'";
+holding that "human language learning is itself gradient and fluid", they would likely
+change "our conception of what it means to learn a language" [@kallini2026language]. Futrell and
+Mahowald, co-authors of Kallini et al., argue that "learning only possible languages is not
+a prerequisite" for a model to be informative, and that it "is not even clear that humans
+have this property", since Musso et al.'s participants learned the impossible variant of
+Italian "to a similar level of accuracy" [@futrell2026fight] [Marr:C/A; the same link as
+for Milway]; Musso et al.'s text
+confirms the accuracy but reports slower responses on unreal rules (Section 4). McCoy, a
+conciliator, reports that when a generative theory was distilled into a network, "the
+notion of impossibility in the generative theory became improbability inside its neural
+instantiation", which he reads as discreteness at the computational level and gradience at
+the algorithmic level [@mccoy2026strange] [Marr:C/A]. On the symbolic side, Hunter does not
+require a categorical gap either: "the critical issue is an asymmetry" (preprint wording)
+[@hunter2025kallini]. Milway's test of kind (a component other than the language faculty
+does the learning) and Hunter's matched asymmetry are thus different tests, and neither
+requires count-based rules to be unlearnable. On this chapter's reading, not the authors',
+the human difference in kind is attested as a difference in neural recruitment and
+processing rather than in attainable accuracy (Section 4), so a model test of kind needs a
+linking hypothesis beyond learning curves.
 
 *Does it generalise across languages?* Across nine languages and six perturbations, Ziv, Lan
 and Chemla found only 28 of 54 language–perturbation pairs in the expected direction
@@ -437,9 +599,9 @@ reason the debate has not converged (Table 2).
 
 | Measure | Humans | Language models | Level | Comparable as reported? |
 |---|---|---|---|---|
-| Whether count-based rules are acquired as grammar at all | Epun: structure-independent rules defeated every learner; structure-dependent impossible rules learned only by controls with intact central cognition [@smith1993learning] | Count-based hop rules are learned, more slowly [@kallini2024mission] | A | Partly: the human result is acquisition versus non-acquisition, the model result a difference in speed |
-| Preference for structure over surface order | Strong preference when two grammars fit the same input [@culbertson2014language] | Weak, language-dependent biases [@yang2025anything; @ziv2026biasless] | A | Partly: the closest model test (Universal 20 orders) separated attested orders by generalisation but not by perplexity [@yang2025anything]; no study has used Hunter's matched contrast |
-| Selective internal recruitment for possible rules | Broca's area rises for possible rules only [@musso2003broca; @tettamanti2002neural] | Untested: would require showing a distinct mechanism for possible rules | I in humans; A/I in models | No: ease of learning is not the analogue of selective recruitment |
+| Whether count-based rules are acquired as grammar at all | Epun: the word-counting rule defeated every learner, but Christopher and one of four controls mastered an impossible agreement rule [@smith1993learning]; adults learned Musso et al.'s unreal rules to 92–94% accuracy, more slowly than real ones [@musso2003broca] | Count-based hop rules are learned, more slowly [@kallini2024mission] | A | Partly: in both, most count-based rules are learned; the human failure is clear for one rule, and the symbolic reply credits human success to faculties outside language |
+| Preference for structure over surface order | Strong preference when two grammars fit the same input [@culbertson2014language]; no significant hierarchical advantage in one language task [@srinivas2025pattern]; a domain-general hierarchical bias [@harrigan2026preferential] (preprint) | Weak, language-dependent biases [@yang2025anything; @ziv2026biasless] | A | Partly: the closest model test (Universal 20 orders) separated attested orders by generalisation but not by perplexity [@yang2025anything]; no study, human or model, has used Hunter's matched contrast |
+| Selective internal recruitment for possible rules | Broca's area rises for possible rules only [@musso2003broca; @tettamanti2002neural], at similar accuracy in Musso et al. | Untested: would require showing a distinct mechanism for possible rules | I in humans; A/I in models | No: ease of learning is not the analogue of selective recruitment |
 | Population-level non-attestation | Typology [@moro2016impossible] | Generation and transmission failure [@janarthan2026transformers] | C | A proposed linking hypothesis, not a test |
 | Robustness to learner capacity | Not applicable | Reverse/hop gap narrows with size; shuffle gap persists [@jia2026scaling] (preprint) | A | No human analogue; size confounded with pretraining |
 
@@ -453,13 +615,20 @@ rules, which interchange interventions [@kallini2024mission] and causal abstract
 (Chapter 12) could supply but have not for a matched contrast [Marr:A/I; the link is an
 abstraction map from network states to rule-specific variables].
 
-Second, even a robust ease-of-learning asymmetry in a model would not by itself show a
-human-like boundary. In the human data the boundary separates rule types, not learning
-rates: structure-independent rules defeated every learner of Epun, structure-dependent but
-impossible rules were mastered only by learners with intact general problem solving
-[@smith1993learning], and Broca's recruitment distinguished rule types [@musso2003broca]. A
-model that learns all rules, some faster, has a gradient where the human faculty has a
-boundary [Marr:C/A].
+Second, ease of learning is a weak place to look for the human boundary, so even a robust
+ease-of-learning asymmetry in a model would not by itself show a human-like one. Human
+learners also learned most impossible rules: Musso et al.'s adults reached high accuracy on
+unreal rules, more slowly [@musso2003broca]; Christopher and one control mastered Epun's
+impossible agreement rule, controls mastered its structure-dependent impossible rules, and
+only the word-counting rule defeated everyone [@smith1993learning]. Where the human data
+separate rule types, they do so mainly in neural recruitment, with Broca's area rising for
+real rules only [@musso2003broca; @tettamanti2002neural], and in processing speed. On the
+symbolic reply, impossible rules that humans learn are learned by faculties outside the
+language faculty [@smith1993learning; @hunter2025kallini; @milway2024modern], so a boundary
+on what that faculty attains can coexist with graded learnability across the whole mind. A
+model that learns all rules, some faster, therefore resembles human behaviour more closely
+than the strong argument allowed; what it has not been shown to have is a distinct
+mechanism for possible rules [Marr:C/A; the chapter's inference from the human pattern].
 
 Third, on note 10's inference, the size result cuts against reading model ease of learning
 as a grammar-specific bias: a human-like boundary predicts sharper discrimination in a
@@ -471,10 +640,13 @@ random shuffles [@kallini2024mission]. A human-like boundary would show as an as
 between matched constituency-based and count-based non-adjacent dependencies
 [@hunter2025kallini], across many languages [@ziv2026biasless; @yang2025anything], with
 randomness, complexity and locality controlled [@bowers2026studies;
-@janarthan2026transformers]. No published study meets all three conditions [Marr:A].
+@janarthan2026transformers]. No published study meets all three conditions, and no human
+study with the matched contrast was located to calibrate what a human-like asymmetry looks
+like [Marr:A]. Whether impossibility is a difference of kind or of degree is itself
+disputed [@milway2024modern; @kallini2026language; @futrell2026fight].
 
 **Open problem.** No study has implemented Hunter's matched constituency-offset versus
-count-offset contrast in a language model, in any language.
+count-offset contrast in a language model, in any language, or in human learners.
 
 ## 6. Language models are not theories of I-language
 
@@ -486,13 +658,36 @@ theory [Marr:C]. Bolhuis et al.'s three reasons (Section 5.1) restate the first,
 I-language/E-language contrast behind the fourth, and the impossible-language argument. The
 strongest is the empirical, data-matched form of the argument from the poverty of the
 stimulus (APS) [Marr:A; linking inference: what a learner generalises from fixed input is
-evidence about its inductive bias].
+evidence about its inductive bias], although the child-scale evidence is mixed: models fail
+on yes/no questions, ATB and parasitic gaps, but some acquire filler–gap dependencies and
+islands, and child-directed pretraining can induce a hierarchical bias.
 
 *The target.* Piantadosi claimed that language models are better linguistic theories than
 generative proposals and "refute" Chomsky's approach [@piantadosi2024modern] (target only);
 Ambridge and Blything reported acceptability predictions for verb argument-structure
 alternations at r ≈ 0.9 and claimed that LLMs "themselves constitute theories of language
 acquisition and representation" [@ambridge2024large] (target).
+
+*The learnability challenge.* Mahowald et al. state that LLMs "have already overturned
+claims about the fundamental impossibility of acquiring certain linguistic
+knowledge—including hierarchical structure and abstract categories—from the statistics of
+linguistic input alone", and add that improved models, "including learning from more
+realistic kinds and amounts of data", would allow tests of "more general versions" of the
+APS [@mahowald2024dissociating] (challenge) [Marr:C/A; the link is that what a learner
+without built-in structure attains is evidence about which biases acquisition needs]. The
+symbolic reply has two parts. On the formulation used in Chapter 02, the argument does not
+claim that the knowledge cannot be acquired from any input; it rests on premises about
+children's input, in which the decisive evidence is present but far too rare to suffice, and
+about what a learner without the relevant bias would do with it [@chomsky1980rules;
+@legate2002empirical], so success from corpora far larger than a child's does not bear on
+it. The relevant test is therefore matched-data learning, which Mahowald et al.'s own
+proviso about realistic amounts of data anticipates and which Katzir defends below
+[@katzir2023large]; there, models trained on child-sized input fail on structure
+dependence, parasitic gaps and ATB extraction [@yedetore2023poor; @lan2024large] (below)
+[Marr:A]. The reply does not settle the matter, because the matched-data results are
+themselves mixed: filler–gap dependencies and islands were acquired from about a late
+childhood's quantity of adult-directed text, and child-directed pretraining induced a
+hierarchical bias [@wilcox2024using; @mueller2023plant] (*Challenges and responses* below).
 
 *Matched-data generalisation.* Katzir argues that a model of human linguistic cognition must
 at least reach human-like generalisations from comparable data, a "low bar" that LLMs fail:
@@ -502,7 +697,14 @@ children acquire it reliably, so they are "suitably biased" and the models are n
 [@katzir2023large] [Marr:C/A]. Wilcox, Futrell and Levy reported that language models
 acquire filler–gap dependencies (between a fronted phrase and its gap), their unboundedness
 and island constraints (bans on gaps inside constituents such as relative clauses), against
-the APS "for this particular structure" [@wilcox2024using]. Lan, Chemla and Katzir reply with
+the APS "for this particular structure" [@wilcox2024using]. Their input was adult-directed:
+in the authors' manuscript (LingBuzz 006327), the smallest of four models, which performed
+like the largest, was trained on 90 million tokens of English Wikipedia, which the authors
+equate with an eight-year-old's input at about 11 million words a year, and the other three
+on roughly one billion to hundreds of billions of tokens; they also report some acquisition
+failures, and all four models were weakest on subject and sentential-subject islands
+[@wilcox2024using] [Marr:C/A; linking inference: which generalisations a learner reaches
+from given input is evidence about its inductive bias]. Lan, Chemla and Katzir reply with
 parasitic gaps (a gap licensed only by another gap, as in *Which paper did you file __
 without reading __?*) and ATB movement: networks "do not succeed in acquiring or even
 adequately approximating wh-movement" from child-sized corpora, and one model improved
@@ -561,21 +763,30 @@ it targets [@lan2024large; @yedetore2023poor].
 
 | Argument | Proponents | Strongest evidence | Reply | Marr |
 |---|---|---|---|---|
-| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired [@wilcox2024using] | A |
+| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired, smallest model on 90 million tokens of adult-directed text [@wilcox2024using]; hierarchical bias from child-directed pretraining [@mueller2023plant]; impossibility claims "overturned" [@mahowald2024dissociating] | A |
 | Typology | @katzir2023large; @lidz2026llms | No account of conjunct-gap, adjunct-island or conservativity universals | Models as proofs of concept [@futrell2025linguistics] | C |
 | Competence vs performance | @katzir2023large; @fox2024large | Failures are not resource-sensitive | Dismissal "may be premature" [@milliere2024language] | C/A |
 | Grammaticality vs likelihood | @katzir2023large; @leivada2025large (preprint) | Frequent ungrammatical strings preferred; no distinctive surprisal signature of ungrammaticality | "String Statistics Strawman" [@futrell2026fight] | C |
 | Interpretable theory | @kodner2023linguistics; @rawski2019free | A predictive artefact states no principle | Models can instantiate formal theories [@mccoy2026strange] | C |
 
 *Challenges and responses.* Wilcox et al.'s filler–gap results are a real challenge for
-islands, and no reply by them to Lan et al. was found. In encoder–decoder Transformers pretrained and
-then fine-tuned on question formation and passivisation, pretraining on child-directed
-speech induced a hierarchical bias with about an order of magnitude less data than web text
-or Wikipedia, and depth mattered more than width; the authors suggest that in cognitively
+islands, at an input size comparable to late childhood though not child-directed, and no
+reply by them to Lan et al. was found. In encoder–decoder Transformers pretrained and then
+fine-tuned on question formation and passivisation, pretraining on child-directed speech
+induced a hierarchical bias with about an order of magnitude less data than web text or
+Wikipedia, and depth mattered more than width; the authors suggest that in cognitively
 plausible settings such models may be more data-efficient than previously thought
-[@mueller2023plant] [Marr:A, by the link stated in the thesis]. This sits in tension with Yedetore et al.'s result, and no symbolic-camp reply
-specific to it is recorded; the test that matters is whether such a bias extends to ATB and
-parasitic gaps at child-sized input. The broader question of what networks can contribute to
+[@mueller2023plant] [Marr:C/A; linking inference: the generalisation a pretrained model
+adopts on ambiguous fine-tuning data is evidence about the bias pretraining induced]. This
+sits in tension with Yedetore et al.'s result, and no symbolic-camp reply specific to it is
+recorded; the test that matters is whether such a bias extends to ATB and parasitic gaps at
+child-sized input. The child-scale evidence thus points both ways: linear generalisation of
+yes/no questions from about a child's input of child-directed speech [@yedetore2023poor] and
+failure on parasitic gaps and ATB extraction from child-sized corpora [@lan2024large], but a
+hierarchical bias after child-directed pretraining [@mueller2023plant] and filler–gap
+dependencies and islands from 90 million tokens of adult-directed text [@wilcox2024using]
+[Marr:C/A; linking inference as in the thesis: what a learner generalises from fixed input
+is evidence about its inductive bias]. The broader question of what networks can contribute to
 linguistic theory was debated earlier [@pater2019generative; @linzen2019linguistics;
 @rawski2019free; @baroni2022proper]. The most defensible symbolic-camp role for LLMs is that
 of **proxy**, a stand-in for a relatively linguistically neutral learner that could help
@@ -619,10 +830,22 @@ some tests that rely on surface statistics but failed to generalise basic phrase
 rules, failed on comparatives with illegal cardinality comparisons ("Escher sentences"), and
 appeared "incapable of representing multiple parses" [@murphy2025fundamental] [Marr:C]. On
 nested agreement, LSTM language models were below chance on the embedded long-range
-dependency where humans were above chance [@lakretz2021mechanisms], and Transformers fell
-below chance when three words were added to an embedded dependency
+dependency where humans were above chance [@lakretz2021mechanisms], and when three words
+lengthened an embedded dependency, causal Transformers fell below chance in one incongruent
+condition and masked ones in both, while all stayed above chance on the main dependency
 [@lakretz2022transformers] [Marr:C]. The LSTM failure was predicted from an identified
-single-dependency mechanism (Section 8.4).
+single-dependency mechanism (Section 8.4); the Transformer study is behavioural and reports
+no mechanism. Lampinen challenges the comparison. Zero-shot, a 70-billion-parameter model
+was also below chance in two conditions, but with a two-shot prompt of short nested
+sentences it beat the human error rates in every condition, and a reanalysis of the human
+data (55 participants) found humans not clearly above chance on the hardest structures on
+first encounter. He notes that humans were tested in Italian and the models in English, and
+that whether such models could learn these structures from a human-like amount of language
+experience "remains to be seen" [@lampinen2024can] [Marr:C]. No reply by Lakretz and
+colleagues was found; critics reply in general terms that it is not clear that trying
+several prompts makes the comparison with humans fair [@dentella2025language]. The
+below-chance Transformer result therefore holds for zero-shot evaluation of the models
+tested.
 
 **Interpretation.** The Dentella–Hu exchange shows that a model's "judgements" depend on the
 read-out, and neither read-out measures a grammar [Marr:C]: probability comparisons measure
@@ -704,13 +927,16 @@ on some parametric syntactic probes, though markedly worse on minimal pairs
 
 The response has four parts. First, the best causal evidence shows sparse,
 construction-dependent mechanisms, and the documented one has a capacity of one long-range
-dependency: it predicted, and testing confirmed, failure on nested constructions
-[@lakretz2019emergence; @lakretz2021mechanisms; @lakretz2022transformers] [Marr:A]. No
+dependency: it predicted, and testing confirmed, failure on nested constructions in LSTMs
+[@lakretz2019emergence; @lakretz2021mechanisms] [Marr:A]. Transformers also failed
+zero-shot, with no mechanism identified, but not under a short prompt
+[@lakretz2022transformers; @lampinen2024can] (Section 7) [Marr:C]. No
 intervention study shows a mechanism that keeps two or more nested long-range dependencies
 separate. Second, in the 2020 BLiMP evaluation the largest gaps were on islands, with polarity
 licensing and quantifiers also hard [@warstadt2020blimp], but later
-factorial tests found filler–gap dependencies and islands acquired [@wilcox2024using], so
-this part of the reply rests on the data-matched failures of Section 6. Third, networks
+factorial tests found filler–gap dependencies and islands acquired, from 90 million tokens
+of adult-directed text upwards [@wilcox2024using], so this part of the reply rests on the
+data-matched failures of Section 6. Third, networks
 without priors learn agreement as readily in unnatural structures and lack a unified
 agreement representation [@mitchell2020priorless], and their errors are failures of
 knowledge rather than of resources [@katzir2023large] [Marr:A]. Fourth, structural
@@ -723,9 +949,12 @@ models scored 0–5.3% on the structural cases of a semantic-parsing benchmark
 [Marr:C]. Three qualifications apply: with variable-free logical forms pretrained models
 exceeded 70% overall, though deeper centre embedding stayed below 10%, and the parser scored
 0% on two other cases [@li2023slog]; some failures trace to incidental features of the
-logical forms [@wu2023recogs]; and a hand-written program compilable into a transformer
-solves the structural splits [@bruns2025exploring] (preprint), which shows that a
-transformer-expressible procedure exists, not that training finds it [Marr:A].
+logical forms [@wu2023recogs]; and hand-written flat programs (19 rules plus masking) in
+RASP, a programming language whose operations transformers can express, run in the RASP
+interpreter, reached near-perfect scores on most COGS and ReCOGS_pos structural splits (for
+example 98.4 on `pp_recursion` and 99.9 on `cp`; on `obj_pp_to_subj_pp`, 100 on COGS but 92.2
+on ReCOGS_pos) [@bruns2025exploring] (preprint), which shows that a transformer-expressible
+procedure exists, not that training finds it [Marr:A].
 
 The residual is real: interventions show causal use of hierarchical information
 [@ravfogel2021counterfactual; @finlayson2021causal], and two readings remain open [Marr:A].
@@ -803,8 +1032,8 @@ derivations].
 
 | Condition | Content | Sources | Level | Current status |
 |---|---|---|---|---|
-| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB and parasitic gaps; contested for islands [@wilcox2024using] |
-| C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality, and not shrinking with model size | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form |
+| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB, parasitic gaps or yes/no questions; contested for islands (adult-directed input of 90 million tokens or more) [@wilcox2024using] and by a hierarchical bias after child-directed pretraining [@mueller2023plant] |
+| C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality, and not shrinking with model size | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form, in models or in humans |
 | C3 Competence–performance separation | Errors on hard constructions recover with more resources, like performance errors | @katzir2023large; @fox2024large; @lakretz2021mechanisms | C/A | Untested |
 | C4 Grammaticality independent of likelihood | Well-formedness represented separately from string probability | @chomsky1957syntactic; @katzir2023large; @leivada2025large | C | Evidence against (preprint) |
 | C5 Mechanistically verified structure | Internal causal structure implements the grammar's categories and operations, with an abstraction map to derivations | @mitchell2020priorless; @milliere2026keeping; @mccoy2026strange; @kodner2023linguistics | A/I | Partial and bounded mechanisms only |
@@ -822,12 +1051,21 @@ point that a separate theory is required [@kodner2023linguistics] [Marr:A/I]; ca
 abstraction could supply the map [@milliere2026keeping] (Chapter 12), and current evidence
 meets C5 only for single, bounded constructions (Section 8).
 
-If a model met C1 to C6, the principled response, stated by Katzir and by McCoy, would be
-that its inductive biases and representations *are* a theory of the language faculty,
-perhaps a novel one, to be stated and evaluated as such [@katzir2023large;
-@mccoy2026strange] [Marr:C], which would vindicate the claim that competence is a structured,
-biased, mind-internal system. Pro-model authors hold that dismissing models via the
-competence–performance distinction "may be premature" [@milliere2024language], that deep
+If a model met C1 to C6, one principled response, on this chapter's inference rather than a
+position stated in the sources, would be that its inductive biases and representations
+*are* a theory of the language faculty, perhaps a novel one, to be stated and evaluated as
+such, which would vindicate the claim that competence is a structured, biased,
+mind-internal system [Marr:C]. The sources point elsewhere. Katzir calls matched-data
+adequacy "just a necessary condition of adequacy, and it is a weak one: a model could be
+very different from us and still make the same distinctions that we make after similar
+training", and says that building linguistic biases into language models would mean "using
+linguistic theory to design LLMs" rather than using them as a theory [@katzir2023large]
+[Marr:C]; read this way, the theory would lie in the linguistics that designed the model,
+not in the trained model. McCoy, a conciliator, argues that models "can also instantiate
+theories based on formal structures" when a generative theory is distilled into them, and
+leaves open whether existing models have such structure [@mccoy2026strange] [Marr:C/A].
+Pro-model authors hold that dismissing models via the competence–performance distinction
+"may be premature" [@milliere2024language], that deep
 networks should be treated as theories predicting acceptability [@baroni2022proper], and
 that the question is empirical [@pavlick2023symbols] [Marr:C]; the conditions specify what
 that empirical case must contain.
@@ -835,27 +1073,41 @@ that empirical case must contain.
 ## Summary
 
 - [Marr:I] In adults a language-selective network is separable from the multiple-demand
-  and theory-of-mind networks, and arithmetic, deduction and belief reasoning survive
-  acquired aphasia, though relational reasoning and dimension-selective categorisation do
-  not. With stated linking premises this licenses only a necessity claim at [Marr:A], not
-  that thought lacks language-like constituent structure.
+  and theory-of-mind networks, and arithmetic, formal deduction, belief reasoning and
+  reorientation survive acquired aphasia, though relational matrix reasoning and
+  dimension-selective categorisation do not, for reasons not yet tested. Imaging of
+  deduction is contested; lesion, stimulation and aphasia data support the necessity claim
+  for deduction's inferential core. With stated linking premises this licenses only a
+  necessity claim at [Marr:A], not that thought lacks language-like constituent structure.
+  Cross-domain structural priming, once evidence for a shared hierarchical code, failed a
+  large-sample replication and is contested.
 - [Marr:C] Fluent text is therefore no evidence of reasoning, and functional competence in
   language models is patchy: theory-of-mind successes on canonical vignettes often fail
   under premise-relevant perturbations. Because Mahowald et al.'s "formal competence"
   includes statistical regularities, string-level success does not establish an I-language.
-- [Marr:A/I] Human impossible-language evidence supports a boundary on attainable grammars,
-  in learnability (A) and Broca's-area recruitment (I), but rests on few, small studies, and
-  BA44's selectivity for non-rigid rules extends beyond language.
+- [Marr:A/I] Human impossible-language evidence favours structure-based rules, in
+  learnability (A) and Broca's-area recruitment (I), but rests on few, small studies. Only a
+  word-counting rule defeated every learner; adults learned other count-based and linear
+  rules to high accuracy, so the clearest human contrast is neural and in processing speed;
+  no human study has used a matched constituency- versus count-offset design; BA44's
+  selectivity for non-rigid rules extends beyond language, and a preprint reports the
+  hierarchical learning bias outside language too.
 - [Marr:A] "Equal facility" for possible and impossible languages is false as stated, but
   Kallini et al.'s graded differences do not isolate structure dependence, fail to
-  generalise across nine languages and track complexity and locality. The matched
-  constituency-versus-count contrast has not been tested in any model, and a learning-speed
-  difference is not the analogue of human neural selectivity [Marr:I].
+  generalise across nine languages and track complexity and locality. Whether
+  impossibility is a difference of kind or of degree is disputed. The matched
+  constituency-versus-count contrast has not been tested in any model or human, and a
+  learning-speed difference is not the analogue of human neural selectivity [Marr:I].
 - [Marr:A] The strongest case that language models are not theories of I-language is
   data-matched failure on ATB, parasitic gaps and auxiliary inversion from child-sized
   input, with no competence–performance or grammaticality–likelihood distinction [Marr:C].
+  The child-scale evidence is mixed (filler–gap dependencies and islands from 90 million
+  tokens of adult text; a hierarchical bias after child-directed pretraining), and the
+  claim that models have overturned impossibility claims is answered by the matched-data
+  formulation of the poverty-of-the-stimulus argument.
 - [Marr:C] Symbolic-side behavioural tests report instability, a yes-bias and failures on
-  nested dependencies and syntax-to-meaning mapping, but results depend on the read-out; the
+  nested dependencies and syntax-to-meaning mapping, but results depend on the read-out
+  and, for nested dependencies in Transformers, on prompting; the
   form–meaning argument about reference leaves the generative argument about structure
   building [Marr:A] untouched.
 - [Marr:A] Language models use hierarchical information causally, but the mechanisms found
@@ -873,6 +1125,9 @@ that empirical case must contain.
   and count-offset marker placement, matched as Hunter (2025) specifies, across at least
   eight typologically diverse languages, with complexity and information locality
   controlled?
+- In human artificial-language learning, does a marker at a constituency-defined offset
+  versus a count-defined offset produce an asymmetry in accuracy, response time or
+  Broca's-area recruitment? No such human study was located.
 - With preregistered rule sets, individual-subject localisers and n > 40, does the
   Broca's-area signature for possible versus impossible rules replicate in adults and
   school-age children, and is it confined to the language network?
@@ -888,7 +1143,10 @@ that empirical case must contain.
   and instability reported by Dentella et al. (2023) survive?
 - Do people with severe aphasia *generate* valid conclusions from verbal premises at control
   level, and do their relational-reasoning deficits disappear when verbal working-memory
-  demands are removed?
+  demands are removed, or track MD rather than language damage when lesions are weighted
+  by network maps?
+- Does cross-domain structural priming survive preregistered, large-sample replication in
+  the music-to-language, action-to-language and language-to-arithmetic directions?
 - Does a model's internal state predict the language network's *selective* response to
   structure (possible > impossible rules) beyond sentence length, position and static
   embeddings?
@@ -948,3 +1206,56 @@ that empirical case must contain.
 - Open questions: aphasia question extended to relational reasoning under reduced verbal working memory; form–meaning question added.
 - Length: body reduced from about 10,450 to under 9,000 words by compressing every section; no citation key and no honesty qualifier was removed.
 - Cross-references: "Chapter 01, 02, 07, 09, 11, 12, 13" checked against `docs/03_search_plan.md`; all match.
+
+### Honesty and verification pass (2026-12-07)
+
+Items R01, R19, R20, R21, R22, R23, R24, R25, R29, R32, R41, R50, R51, R57, R60 and R67 of `workflows/residuals_triage_2026-12-07.json`, applied from the verifiers' outcomes, the note addenda (notes 02, 10, 15) and the `*_p90.json` records.
+
+- §1: Thesis now says the matched constituency/count contrast is untested in humans as well as models, and that the human evidence is weaker as a learnability boundary than usually reported (R32, R22, R67).
+- §2: Thesis lists reorientation among capacities that survive aphasia and narrows "relational reasoning" to relational matrix reasoning (R41).
+- §2.3: Deduction imaging stated as contested: Monti et al.'s core regions outside the language areas set against Prado et al.'s meta-analysis (28 studies, 382 participants; Monti's core regions not consistently activated) (R24).
+- §2.3: Monti and Osherson's baseline, deep-frontal-operculum and lesion points stated with section and page references to their revised manuscript, marked as not the published text (R25).
+- §2.3: "Left prefrontal patients" corrected to "prefrontal patients"; lesion data now cited to Reverberi et al. (2009) with its medial versus left-lateral pattern, not to Monti and Osherson (R24, R25).
+- §2.3: "As Monti and Osherson concede" corrected: they raise the generation-versus-evaluation reconciliation and argue against it; the empirical question (generation in aphasia) stays open (R25).
+- §2.3: "Lesion and individual-localiser evidence favours the reply" replaced by a necessity claim for deduction's inferential core, supported by lesion, stimulation and aphasia data, called replicated only as an inference across two literatures (R24).
+- §2.3: Lesion paragraph: Bek et al. (2010) reorientation added as a small lesion series; necessity claim restated for reorientation, formal deduction, arithmetic and belief attribution; the unanalysed task-difference reading removed; verbal working memory marked as Baldo et al.'s untested suggestion; Woolgar et al. (2018) added as the reply from the non-linguistic-code side, with the unreconciled difference in method (R41).
+- §2.3: Cross-domain priming: Tooley and Dawkins (2026) failed large-sample replication (273 plus 108 participants; Bayes factors 1.5–14.4 for no priming) and Lau (2023) null added; no reply found; status lowered to contested; the shared-code case re-based on dual-task, agrammatic-arithmetic and BA44 results (R01).
+- §2.3: Hauser and Watumull restricted to the title-level claim; "generative engine" removed (R23).
+- §2 open problem: priming replication in the untested directions added (R01).
+- §4: Thesis distinguishes behavioural from neural evidence: only a word-counting rule defeated every learner; the clearest contrast is neural and in processing speed (R22, R67, R32).
+- §4: Smith et al. quotations marked as checked against a retyped non-publisher transcription, with section numbers; added Christopher's progress after prolonged exposure, the impossible agreement rule mastered by Christopher and one control, "partially confirmed" and the paucity of controls; "of the clause" corrected to "of the sentence" (R22).
+- §4: New paragraph: no human matched-offset study located; Nowak and Baggio (2017), Srinivas et al. (2025; peer review not established) as a challenge and Harrigan and Srinivas (2026, preprint) reported, with the symbolic reply (R32).
+- §4: Musso et al.'s unreal rules listed from the full text (three of six count-based); unreal rules learned to equally high accuracy with slower responses; eight analysed per language; dissociation stated as neural, not learnability (R67).
+- §4: Challenges: Musso et al.'s sample size and the difficulty confound updated; Epun's partial confirmation added; priming no longer called convergent (R67, R22, R01).
+- §4 open problem: a matched-offset human study added (R32).
+- §5.1: Thesis adds that the matched contrast has not been run in humans (R32).
+- §5.2: Milway's non-peer-reviewed critique (LingBuzz, August 2024) added with the omitted qualifications of his appendix readings and the responses of Kallini and Potts, Futrell and Mahowald (with the Musso accuracy check), McCoy and Hunter; "four lines of work" now five (R19).
+- §5.2: In-sentence linking inference added to the first algorithmic tag on model learnability (R57).
+- §5.3: Table 2 rows on acquisition, preference and recruitment corrected (R22, R67, R32).
+- §5.3: Second consequence rewritten: human learners also learned most impossible rules; the human contrast is neural and in processing speed; the symbolic reply locates such learning outside the language faculty (R22, R67, R19).
+- §5.3: Defensible claim and open problem extended to the missing human study and the degree-versus-kind dispute (R32, R19).
+- §6: Restored Mahowald et al.'s statement that LLMs "have already overturned" impossibility claims, as a challenge, with the symbolic reply (APS formulation of Chapter 02; matched-data failures) and the authors' own proviso about realistic data (R50).
+- §6: Wilcox et al.'s training data stated from the authors' manuscript (smallest model 90 million tokens of adult-directed Wikipedia text; weakest on subject islands) (R21).
+- §6: Thesis and Challenges give the common statement of child-scale evidence (Yedetore et al.; Lan et al.; Mueller and Linzen; Wilcox et al.) (R21).
+- §6: "[Marr:A, by the link stated in the thesis]" replaced by [Marr:C/A] with the linking inference in the sentence, for Mueller and Linzen and for Wilcox et al. (R57).
+- §6: Table 3 reply column extended (R21, R50).
+- §8.4: Bruns restated: flat RASP programs (19 rules plus masking) run in the RASP interpreter, near-perfect on most splits, 92.2 on ReCOGS_pos `obj_pp_to_subj_pp` (R60); Wilcox et al.'s input size added (R21).
+- §10: Table 4 C1 and C2 status updated (R21, R32).
+- §10: "Stated by Katzir and by McCoy" withdrawn; the "would then be a theory" response marked as the chapter's inference; Katzir's "weak" necessary condition and footnote 5 and McCoy's conciliatory position added (R51).
+- Summary: bullets on dissociation, human impossible-language evidence, model impossible languages and data-matched learning updated (R01, R19, R21, R22, R24, R32, R41, R50, R67).
+- Open questions: matched human study, priming replication and network-weighted lesion analysis added (R32, R01, R41).
+- Keys: only the canonical `musso2003broca` is cited; `musso2003brocas` is not (R29). No change needed.
+- R20: the chapter attributes no workspace formulation of Merge, so no change was needed.
+
+### Adversarial check of the honesty and verification pass (2026-12-07)
+
+- R01, §2.3: "With Scheepers et al.'s stimuli and design" now governs only the two replication experiments, not the exponent-prime variant; the 1–2 point shift is attributed to the combined replication data; Lau's 42.4% versus 42.2% now says "after high- versus low-attachment equations" (verification record); the note 15 point that the reported moderators (psychology students; a reminder of operator precedence) do not obviously explain the null is added.
+- R24/R25, §2.3 and digest: "connective-specific" site (the patcher's gloss) replaced by Prado et al.'s left inferior frontal site for conditional (modus tollens) arguments; Monti and Osherson's "linguistic resources are not sufficient" sentence (§4, p. 15, verification record) added to make the lesion point's logic explicit.
+- R32, §4: "These results challenge…" narrowed to the single Srinivas et al. study, with the preprint supporting the bias but not its language-specificity (note 10, B6); in-sentence linking inference added (R57). "Puzzling" confirmed in the Srinivas et al. abstract.
+- R19, §5.2: the published 2026 chapter version of Milway's manuscript (not read) is now mentioned (verification record); Kallini and Potts "would likely" change the conception of learning (their "would likely opt for (3)"); linking inference added to the Futrell and Mahowald tag (R57).
+- R50, §6: the symbolic reply now states that matched-data results are themselves mixed (Wilcox et al.; Mueller and Linzen), so the reply does not settle the challenge; digest status set to contested.
+- R21/R57, §6 Challenges: the closing child-scale sentence retagged [Marr:C/A] with its linking inference. Wilcox et al.'s sizes (GRNN 90 million Wikipedia tokens, about an 8-year-old at 11 million words a year; JRNN about one billion words; GPT-2 and GPT-3 billions to hundreds of billions of tokens; all models weakest on subject and sentential-subject islands) re-checked against the LingBuzz 006327 manuscript.
+- R64 (relevant outcome missed by the pass; note 20 addendum says the condition-specific scope applies wherever the result is restated), §7, §8.4, Summary, digest claim 13, strongest-evidence and verdict rows: Lakretz et al. (2022) narrowed to below chance in one (causal) or both (masked) incongruent conditions, above chance on the main dependency; Lampinen (2024) added as a challenge (two-shot prompt beats human error rates; human data not clearly above chance at first; his caveats), with the response (no reply by Lakretz and colleagues; Dentella et al. 2025 on fair comparison); the LSTM mechanism claim kept to LSTMs.
+- R60, §8.4: the "(19 rules plus masking)" parenthesis moved to qualify the programs, not RASP.
+- Summary: "the hierarchical learning bias extend[s] beyond language" hedged to a preprint report; §1 "most count-based rules" narrowed to "most of the count-based rules tested".
+- Digest: claim 7 marks Srinivas et al. as a single study and Harrigan and Srinivas as a preprint report; claim 9 attributes the degree-versus-kind objection to Milway instead of stating it as a reading of impossibility.

@@ -19,7 +19,11 @@ argument becomes conditional complexity theorems that bind every architecture [M
 empirical record supports a mixed architecture, format pluralism localised by three kinds of
 discreteness, a language of thought (LoT) prior to natural language (NL) as the vehicle of
 adult thought plus language-built concepts in development, and addressability as an
-algorithmic property separable from its substrate. Several research-note status lines are
+algorithmic property separable from its substrate. Several supports have weakened:
+arithmetic-to-language structural priming failed a large-sample replication, leaving
+cross-domain priming contested, the cell-intrinsic Purkinje timing
+result lacks independent replication, and a language-caused difference in spatial frames of
+reference is contested. Several research-note status lines are
 corrected against the evidence, and Table 13.3 marks each correction.
 
 ## Key claims
@@ -28,9 +32,13 @@ corrected against the evidence, and Table 13.3 marks each correction.
    abduction is complete for the second level of the polynomial hierarchy, belief revision is
    Π2P-complete and coherence is NP-hard but fixed-parameter tractable in negative constraints
    [@bylander1991computational; @eiter1995complexity; @eiter1992complexity;
-   @vanrooij2003tractable]; by the invariance thesis these bind networks too, and massive
-   modularity relocates intractability to evolution [@frixione2001tractable; @rich2020how].
-   [Marr:C] Established (conditional on P ≠ NP); isotropy remains unformalised.
+   @vanrooij2003tractable]; by the invariance thesis these bind networks too
+   [@frixione2001tractable]; the central computations of probabilistic rivals are also
+   intractable and not rescued by approximation [@kwisthout2011bayesian] (stated only as a
+   limit on those rivals); and massive modularity, like adaptive-toolbox and resource-rational
+   proposals, relocates intractability to evolution, whereas adapting a classically rational
+   architecture is tractable [@rich2020how]. [Marr:C] Established (conditional on P ≠ NP);
+   isotropy remains unformalised.
 2. **The developmental grammar-module dissociation fails.** The KE phenotype is broad and
    orofacial [@varghakhadem1995praxic; @watkins2002behavioural] [Marr:A]; FOXP2 is not a
    grammar gene [@lai2001forkhead; @marcus2003foxp2] [Marr:I]; the Williams syndrome irregular
@@ -59,15 +67,25 @@ corrected against the evidence, and Table 13.3 marks each correction.
    [@hauser2002faculty] faces Pinker and Jackendoff [@pinker2005faculty]; Pirahã is
    unsettled [@everett2005cultural; @nevins2009piraha; @futrell2016corpus] and, on the
    capacity reading, not decisive [@watumull2014recursion]. [Marr:C] Contested.
-8. **The FOXP2 recent-selection premise has collapsed** [@krause2007derived;
-   @atkinson2018evidence] [Marr:I]; earlier selection is neither established nor excluded,
-   and the genetic argument no longer discriminates. [Marr:C/I] Established by reanalysis.
+8. **The FOXP2 recent-selection premise is unsupported.** Both derived changes are shared
+   with Neanderthals [@krause2007derived] (questioned on gene-flow and contamination grounds
+   by @coop2008timing), and a reanalysis of global genomes found no recent selection
+   [@atkinson2018evidence] [Marr:I]; a human-derived regulatory change remains a candidate
+   for a later sweep [@maricic2013recent]; earlier selection is neither established nor
+   excluded, and the genetic argument no longer discriminates between piecemeal adaptation
+   and the recursion-only view. [Marr:C/I] Established by reanalysis for the recent-sweep
+   premise only.
 9. **Merge evolution.** Martins and Boeckx's two-step proposal and Berwick and Chomsky's
    indecomposability claim operate at different levels and can both be true
    [@martins2019language; @berwick2019all]. [Marr:C/I] Contested; chapter's inference.
 10. **Nativism versus bootstrapping** turns on a definition of expressive power not yet shared
-    [@carey2009origin; @rey2014innate; @rips2008numerical] [Marr:C]; non-integer cases widen
-    the base [@smith1985differentiation; @bascandziev2018role] [Marr:A]. Contested.
+    [@carey2009origin; @rey2014innate; @rips2008numerical] [Marr:C]; the circularity objection
+    is stated on Fodor's verified works [@fodor1975language; @fodor1981present;
+    @fodor2008lot] (his 2010 review of Carey could not be verified and is not cited); Carey
+    replies that bootstrapping is extended in time and concedes, conditionally, that the
+    number case depends on which resources precede the count list [@carey2015theories]
+    [Marr:A]; non-integer cases widen the base [@smith1985differentiation;
+    @bascandziev2018role] [Marr:A]. Contested.
 11. **Three kinds of discreteness.** Variable, value and vehicle discreteness separate:
     magnitude codes fail value but meet variable discreteness; vehicle discreteness settles
     nothing about format [@lewis1971analog; @goodman1968languages] [Marr:A]. Gap-note
@@ -77,28 +95,47 @@ corrected against the evidence, and Table 13.3 marks each correction.
     [@sablemeyer2026comparing; @li2026continuity] [Marr:A]; blind adults show a tactile
     regularity effect [@adriano2025sensitivity] [Marr:A]. Format claim supported, not
     decisively; categorical uniqueness corrected to a graded difference.
-13. **A shared structure-building code.** Bracketing primes across arithmetic, language and
-    music [@scheepers2011structural; @vandecavey2016domain] [Marr:A]. Replicated with caveats
-    (most replications share an author).
+13. **Cross-domain structural priming is contested.** Bracketing was reported to prime across
+    arithmetic, language and music [@scheepers2011structural; @vandecavey2016domain], but a
+    large-sample replication (273 participants, the in-person experiment preregistered, plus
+    an exponent-prime variant with 108) found no arithmetic-to-language priming
+    [@tooley2026lack], and a doctoral dissertation from a second laboratory found a null in
+    filler trials [@lau2023representation] [Marr:A]. Failed replication; no reply by the original group
+    located; music and action primes not retested. The shared-code reading now rests on
+    dual-task and lesion evidence [@martins2015representing; @martins2019recursive].
 14. **NL is not the online medium of mature thought.** Shadowing effects on cue conjunction
     and false belief fail under matched or varied conditions [@ratliff2008language;
     @bek2010language; @dungan2012matched] [Marr:A]; lexical codes are optional aids
-    [@frank2012verbal] [Marr:A]. Replicated failures; relational-reasoning lesion data dissent
-    [@baldo2015impaired] [Marr:A/I].
+    [@frank2012verbal] [Marr:A]. Replicated failures. Aphasic reorientation rests on a small
+    lesion series [@bek2010language]; aphasic patients are disproportionately impaired on
+    relational Raven's items (n = 107) [@baldo2010relational] [Marr:A/I], so the necessity
+    claim holds for reorientation, formal deduction and arithmetic, not reasoning in general;
+    the verbal-working-memory account is the authors' suggestion [@baldo2015impaired], and the
+    reply is that fluid-intelligence loss tracks MD damage [@woolgar2018fluid].
 15. **Built by language, run without it.** Homesigners fail false belief and exact large-set
     matching [@gagne2017visible; @spaepen2011number], while any count list suffices for number
     [@flaherty2011numerosity]. [Marr:A] Replicated with caveats (schooling confounds).
-16. **Addressability is algorithmic.** Purkinje timing memory is cell-intrinsic
-    [@johansson2014memory] [Marr:I]; barcodes and a dereferencing transformer show
-    content-independent indexing in circuits [@chettih2024barcoding; @wu2025transformers]
-    [Marr:A/I]. Single studies; no molecular code for a learned quantity shown.
+16. **Addressability is algorithmic.** Purkinje timing memory is reported to be
+    cell-intrinsic [@johansson2014memory] [Marr:I], replicated only within the Lund research
+    line; independent laboratories treat the granule-cell network's contribution as
+    unresolved [@raymond2018computational; @tenbrinke2015evolving] [Marr:I]. Barcodes and a
+    dereferencing transformer show content-independent indexing in circuits
+    [@chettih2024barcoding; @wu2025transformers] [Marr:A/I]. Single studies; no independent
+    Purkinje replication; no molecular code for a learned quantity shown.
 17. **Infant rule learning is not robust.** A meta-analysis found g = 0.25
     [@rabagliati2019profile], but close and 30-lab replications found no effect
     [@geambasu2023robustness; @visser2026manybabies] [Marr:A]. Failed replication; no reply
-    by Marcus or co-authors located.
+    by Marcus or co-authors located. The strongest remaining infant evidence is a single EEG
+    study of 150 five-month-olds read by its authors as a bidirectional mapping over abstract
+    variables [@kabdebon2019symbolic] [Marr:A/I]; it awaits replication and does not settle
+    rule versus identity detector.
 18. **Meta-learned systematicity has a peer-reviewed classical reply** [@lake2023human;
     @goodale2026fodor] [Marr:A]; emergent symbol heads [@yang2025emergent] [Marr:A/I] admit
-    vindicating and deflationary readings. Contested.
+    vindicating and deflationary readings. Pavlick takes symbols as needed and asks whether
+    networks can learn to implement them [@pavlick2023symbols]; Geiger and colleagues suggest
+    that essential aspects of symbolic reasoning can emerge from non-symbolic learning
+    [@geiger2023relational] and supply causal abstraction as the test [@geiger2021causal]
+    [Marr:A/I]. Contested.
 
 ## Strongest evidence
 
@@ -109,7 +146,8 @@ corrected against the evidence, and Table 13.3 marks each correction.
 | Genomic reanalysis | Hundreds of human genomes; Neanderthals | Selection scans | No recent FOXP2 sweep; derived changes predate split | [@krause2007derived; @atkinson2018evidence] | [Marr:I] |
 | KE family phenotype | Affected family members; aphasics | Broad test battery | Articulatory, praxic, intellectual deficits; no "grammar gene" | [@varghakhadem1995praxic; @watkins2002behavioural] | [Marr:A] |
 | MD lesion mapping | 80 patients | Lesion-weighted regression | MD, not language, damage predicts fluid-intelligence loss | [@woolgar2018fluid] | [Marr:I] |
-| Deduction dissociation | Adults; severe aphasia | fMRI, TMS of BA 44 | Inferential core spared without the language network | [@monti2007functional; @coetzee2022dissociating; @kean2026evidence] | [Marr:I] |
+| Deduction dissociation | Adults; prefrontal and aphasic patients | fMRI, TMS of BA 44, lesions | Inferential core spared without the language network; imaging contested | [@monti2007functional; @coetzee2022dissociating; @kean2026evidence; @reverberi2009cortical] | [Marr:I] |
+| Cross-domain priming replication | Calculus students (273, plus 108) | Arithmetic primes with the original stimuli; exponent primes | No arithmetic-to-language attachment priming | [@tooley2026lack] | [Marr:A] |
 
 ## Challenges and responses
 
@@ -125,26 +163,61 @@ corrected against the evidence, and Table 13.3 marks each correction.
   contested.
 - **Workspace test.** The adversarial test found little offset ignition
   [@cogitate2025adversarial]; proponents dispute the design [@naccache2025gnw] [Marr:I].
-- **Bootstrapping.** Replies reconceive learning [@margolis2008learn; @shea2011acquiring;
-  @carey2014learning] [Marr:A]; Rips and colleagues answer the integer model
-  [@piantadosi2012bootstrapping; @rips2013statistical] [Marr:C/A]. Unresolved.
+- **Bootstrapping.** The circularity objection [@fodor1975language; @fodor2008lot;
+  @rey2014innate] [Marr:C]; Carey replies that bootstrapping is extended in time, so the
+  aligned structures exist first, and concedes conditionally that the critics could prove
+  right [@carey2015theories]; other replies reconceive learning [@margolis2008learn;
+  @shea2011acquiring; @carey2014learning; @beck2017bootstrapping] [Marr:A]; Rips and
+  colleagues answer the integer model [@piantadosi2012bootstrapping; @rips2013statistical]
+  [Marr:C/A]. Unresolved.
 - **Primate LoT absence.** Baboons show a small LoT contribution and macaques "symbolic"
   weights correlated with a rotation-invariant visual model [@sablemeyer2026comparing;
   @li2026continuity]. Response: tests less exposed to the CNN diagnostic
   [@adriano2025sensitivity; @dighierobrecht2026testing] (the latter a preprint) [Marr:A].
   Neither decisive; a crow result is contested by a perceptual re-analysis (preprint)
   [@schmidbauer2025crows; @sablemeyer2025response].
+- **Cross-domain priming.** A large-sample replication found no arithmetic-to-language
+  priming [@tooley2026lack; @lau2023representation] [Marr:A]; no reply by Scheepers and
+  colleagues located; the replicators suggest a smaller, fragile effect inflated by
+  publication bias. Contested.
 - **Online-medium view.** Proponents recast it developmentally [@spelke2017core]; no reply to
   the room-size failures. Colour lateralisation [@witzel2011lateralized] and temporal
   reasoning [@january2007reevaluating] failed to replicate; spatial frames contested
   [@li2002turning; @levinson2002returning] [Marr:A].
+- **Frames of reference.** The switching failure [@haun2011plasticity] is attributed to
+  misunderstood left/right instructions and task constraints [@abarbanell2011revisiting;
+  @li2018competing; @li2019alternative]; the Haun group now says language "may amplify
+  preferences, rather than create them" and reports an egocentric shift without linguistic
+  change [@kisa2026neither; @kisa2026cognitive]; left-right language still predicts
+  perspective taking [@abarbanell2021unraveling] [Marr:A]. Contested.
+- **Relational reasoning.** Aphasic deficits on relational Raven's items
+  [@baldo2010relational] [Marr:A/I]; reply: fluid-intelligence loss tracks MD damage
+  [@woolgar2018fluid]. Open.
 - **Deduction imaging.** Language regions recruited [@goel2007anatomy; @prado2011brain]
-  [Marr:I]; Monti and Osherson reply [@monti2012logic] [Marr:A/I]. "Replicated" holds only
-  for the inferential core.
+  [Marr:I]; Monti and Osherson reply that language's role is confined to initial encoding of
+  verbally presented materials, that the opposing
+  baseline does not filter reading and that the frontal site is deep operculum, and they
+  argue against, rather than concede, the generation-versus-evaluation reconciliation
+  [@monti2012logic] (checked against the authors' revised manuscript) [Marr:A/I]; lesion data
+  [@reverberi2009cortical] support necessity. Imaging contested; "replicated" holds only for
+  the inferential core, as an inference across two literatures.
 - **Words and Rules.** Regular deficit vanished with matched items [@bird2003deficits];
   replies [@ullman2005neural; @tyler2002phonology]; partial survival
   [@meteyard2013lesions] [Marr:A/I]. Contested; the striatal mapping is weakened
-  [@longworth2005basal] [Marr:I].
+  [@longworth2005basal] [Marr:I]. Embick and Marantz (from their 2000 draft) read the absence
+  of *kep*-type errors as a prediction of their account [@embick2005cognitive]; Ullman and
+  Walenski replied [@ullman2005moving] (content not reported).
+- **Association.** Gallistel recasts conditioning as learning intervals and rates
+  [@gallistel2000time] [Marr:C/A] and argues that LTP does not explain associative learning
+  [@gallistel2013neuroscience] [Marr:I]: he rejects the associative framework, not
+  associative phenomena.
+- **Purkinje timing.** No independent replication or dedicated critique located; the
+  network-timing target [@medina2000timing]; independent groups call the granule-cell
+  contribution unresolved [@raymond2018computational; @tenbrinke2015evolving;
+  @boele2018impact]; mGluR7 on Purkinje cells is "highly controversial"
+  [@mandwal2021biochemical]; an in vitro study from the same line saw no adaptive timing,
+  possibly because of recording duration [@gornov2026classical]; the Lund reply is a passage-of-time model
+  [@ricci2023computational] [Marr:I]. Open.
 - **Interpretability methods.** Illusions disputed (preprint) [@makelov2024subspace;
   @wu2024reply]; non-identifiability [@meloux2025everything] [Marr:A/I]. Open.
 
@@ -157,7 +230,10 @@ concepts (definition unshared, *refined*); formats (pluralism, *refined*); one L
 versus mental models (*added*, not decidable by localisation [@khemlani2012theories]
 [Marr:A]); memory (*refined*); association (three challenges, *corrected*); implementation
 (*corrected*). Strongest challenges often come from inside the camp, but the aphasic dual-route
-and systematicity challenges came from single-mechanism researchers.
+and systematicity challenges came from single-mechanism researchers. The 2026-12-07 pass
+lowered cross-domain priming and the frame-of-reference relativity case to contested,
+qualified the Purkinje timing result, and corrected the characterisations of Gallistel,
+Monti and Osherson, Pavlick and Geiger.
 
 ## Verdicts on the criteria
 
@@ -172,7 +248,7 @@ and systematicity challenges came from single-mechanism researchers.
 | Role–filler binding | Human working memory | Features stored independently [@fougnie2011object] | [Marr:A] |
 | | Tensor-product models | Said to violate independence [@hummel2011getting; @martin2020tensors] | [Marr:A] |
 | | Language models | Continuous binding-ID subspace [@feng2024language] | [Marr:A/I] |
-| Hierarchical recursion | Humans | Shared code outside language [@varley2005agrammatic; @martins2019recursive] | [Marr:A/I] |
+| Hierarchical recursion | Humans | Shared code outside language [@varley2005agrammatic; @martins2019recursive]; priming support contested [@tooley2026lack] | [Marr:A/I] |
 | | Williams syndrome | Structure-dependent principles, delayed [@musolino2010uncovering] | [Marr:C/A] |
 | | Macaques, crows | Centre-embedding; crows contested [@ferrigno2020recursive; @rey2023associative] | [Marr:A] |
 | | Pirahã | Unsettled | [Marr:C] |
@@ -180,7 +256,7 @@ and systematicity challenges came from single-mechanism researchers.
 | Truth-preserving inference | Adults, aphasia | Inferential core spared | [Marr:A/I] |
 | | Infants, animals | Disjunctive inference contested [@carey2023nonlinguistic; @cesanaarlotti2018precursors] | [Marr:C]; [Marr:A] |
 | | Any architecture | Unrestricted revision intractable unless P = NP | [Marr:C] |
-| Addressable memory | Ferret Purkinje cells | Cell-intrinsic interval | [Marr:I] |
+| Addressable memory | Ferret Purkinje cells | Cell-intrinsic interval; Lund group only, network contribution unresolved [@johansson2014memory; @raymond2018computational] | [Marr:I] |
 | | Caching bird; transformer | Content-independent indexing | [Marr:A/I] |
 | | Mouse engrams | Retrieval without synaptic strengthening; storage locus open [@ryan2015engram] | [Marr:I] |
 
@@ -191,13 +267,17 @@ and systematicity challenges came from single-mechanism researchers.
 - A second R.M.-like patient off the selection task (§2).
 - A non-recursive human- and language-specific computation; Pirahã scope diagnostics (§3).
 - An operation weaker than set formation yielding nested-only dependencies (§4).
-- Bootstrapping as a provably expressive-power-increasing algorithm (§5).
+- Bootstrapping as a provably expressive-power-increasing algorithm; resources present before
+  the count list (§5).
 - ANS exact substitution; independent feature loss in perception (§6).
-- Recursive-primitive transfer; independent depth-priming replication (§7).
+- Recursive-primitive transfer; high-powered preregistered cross-domain priming, including
+  music, action and depth (§7).
 - Late-L1 and homesigning adults on aphasia-tested tasks; generation versus evaluation (§8).
+- Hai||om children on the original switching test without left/right instructions (§8.1).
 - Mental models versus schema counts as predictors (§8.3).
 - Visual recursion and bracketed arithmetic after posterior temporal lesions (§8.5).
-- Altering an intracellular state shifts a Purkinje interval (§9).
+- Independent replication of cell-intrinsic Purkinje timing; altering an intracellular state
+  shifts the interval (§9).
 - Preregistered multi-site matched-item aphasia study (§10).
 - Independent replication of 5-month-olds' bidirectional mapping (§10).
 - Ablating constrained role or filler subspaces abolishes novel-combination generalisation (§11).

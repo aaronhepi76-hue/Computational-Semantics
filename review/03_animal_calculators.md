@@ -3,7 +3,7 @@ title: "Animal symbolic calculators: navigation, timing and geometry"
 chapter: "03"
 status: reviewed
 date: 2026-12-07
-sources: ["03", "14", "17"]
+sources: ["03", "14", "17", "08"]
 method: LLM-assisted synthesis, see workflows/chapters.js
 ---
 
@@ -16,12 +16,13 @@ integration is the clearest behavioural case of a stored quantity with appropria
 and the insect central complex the clearest case of such a computation traced to an identified
 algorithm and identified cells; that the vertebrate evidence repeats the computational
 description with a different algorithm and, in birds, must be stated at its true strength; that
-the anti-associationist argument from timing is quantitative and mostly holds; and that these
-systems are "specialised calculators" in a precise, domain-restricted sense. The read/write
-memory that the account requires remains unlocated. The chapter draws on the first-round note on
-animal calculators (note 03), the gap-research note on vertebrate and avian navigation (note 14),
-which qualifies note 03 in places, and the section of note 17 on geometric regularity; where note
-14 corrects note 03, the chapter follows note 14 and says so.
+the anti-associationist argument from timing is quantitative and mostly holds, though its claim
+that individual learning curves are steps is contested; and that these systems are "specialised
+calculators" in a precise, domain-restricted sense. The read/write memory that the account
+requires remains unlocated. The chapter draws on the first-round note on animal calculators
+(note 03), the gap-research note on vertebrate and avian navigation (note 14), which qualifies
+note 03 in places, the section of note 17 on geometric regularity and, for the Purkinje-cell
+timing result, note 08; where note 14 corrects note 03, the chapter follows note 14 and says so.
 
 ## 1. The thesis and the tests it must pass
 
@@ -278,9 +279,23 @@ by a speed signal was proposed early [@mcnaughton2006path] [Marr:A/I], and conti
 models driven only by velocity and heading integrate accurately over roughly 10 to 100 m and 1 to
 10 minutes, so they need periodic resetting [@burak2009accurate] [Marr:A]. Each grid module's
 activity lies on a torus, preserved across environments and from waking to sleep, as these models
-predict [@yoon2013specific; @gardner2022toroidal] [Marr:A/I]. Grid cells in bats lack continuous
-theta oscillations [@yartsev2011grid] [Marr:A/I], an implementational fact that counts against
-oscillatory-interference algorithms, which require theta. Objects and goals are vectors: medial
+predict [@yoon2013specific; @gardner2022toroidal] [Marr:A/I]. Grid cells in crawling bats were
+recorded without continuous theta oscillations and with almost no theta modulation of spiking,
+which the authors presented as strong evidence against oscillatory-interference models, in which
+interference between somatic and dendritic theta-band oscillations in single neurons turns a
+temporal oscillation into a spatially periodic grid; the rival class is network models based on
+attractor dynamics [@yartsev2011grid] [Marr:A/I]. The conclusion is contested in print. Barry,
+Bush, O'Keefe and Burgess argued that the bat data "may be consistent with these models, with the
+apparent lack of theta rhythmicity reflecting slow movement speeds and low firing rates"
+[@barry2012models]; Yartsev, Witter and Ulanovsky replied that the comment's rat comparison set
+was biased (only 58% of its grid cells theta-modulated, analysed during near-immobility), that the
+bat data "have adequate statistical power to detect theta rhythmicity—if it was present", and that
+the comment ignored their disproof of "second generation" models, and upheld their interpretation
+[@yartsev2012reply] [Marr:I]. Later evidence on theta and grid firing is not reviewed here. On
+this review's reading, both model classes are implementational proposals for the same periodic
+code, so the exchange bears on how the code is generated, not on its format or on the symbolic
+reading of it [Marr:A/I].
+Objects and goals are vectors: medial
 entorhinal cells fire at a given distance and direction from objects, irrespective of the object's
 identity or location [@hoydal2019objectvector];
 bat CA1 cells encode goal direction, including occluded goals, and goal distance
@@ -311,7 +326,9 @@ patients with medial temporal lesions matched controls after blindfolded paths o
 [@shrager2008neural], but in parallel human and rat studies patients succeeded only on direct
 paths with the target reached within 20 seconds, which the authors attribute to working memory,
 while hippocampal rats failed even on paths under 1 m [@kim2013contrasting] [Marr:I]. Medial
-entorhinal involvement in rodents is well supported; the necessity of the hippocampus proper is contested. A third challenge is a target
+entorhinal involvement in rodents is well supported; the necessity of the hippocampus proper is
+contested. Whether the bat data exclude oscillatory-interference models is also contested, as set
+out above [@barry2012models; @yartsev2012reply] [Marr:I]. A further challenge is a target
 of refutation: networks trained on path integration developed grid-like units
 [@banino2018vectorbased; @cueva2018emergence], read as showing that grids follow from the task;
 sweeps show that such units depend on "particular, non-fundamental, and post-hoc implementation
@@ -408,13 +425,17 @@ conclude that compass-referenced path integration "is used only by very young, i
 pigeons" [@wiltschko1999orientierungssystem; @wiltschko2017homing] [Marr:C]. Its independent
 replication was not established.
 
-**Against long-range dead reckoning.** Displacing pigeons under full anaesthesia, to test
-whether they need information gathered en route, gave negative results (no sign that such
-information is needed), as earlier anaesthesia experiments had; only the paper's opening
-paragraph could be checked, so the details of orientation and homing are unconfirmed
-[@walcott1973effect] [Marr:C]. Wallraff concludes that birds beyond familiar landmarks locate themselves "neither by path integration nor by
-deducing it from location-specific solar, stellar, magnetic or infrasonic signals", but need
-olfactory contact with local air, experience of home winds and a compass [@wallraff2005beyond;
+**Against long-range dead reckoning.** Walcott and Schmidt-Koenig displaced pigeons under full
+anaesthesia to test whether they gather navigational information en route; they note that
+earlier anaesthesia experiments had given negative results (no sign that such information is
+needed) and report that they independently obtained "essentially identical results"
+[@walcott1973effect] [Marr:C]. Only this opening paragraph could be read: the anaesthesia
+duration, the controls, the orientation and homing data and any caveat the authors drew remain
+unconfirmed, so the study is cited for its stated outcome only, and the case below does not rest
+on its details. Wallraff concludes that birds beyond familiar landmarks locate themselves
+"neither by path integration nor by deducing it from location-specific solar, stellar, magnetic
+or infrasonic signals", but need olfactory contact with local air, experience of home winds and
+a compass [@wallraff2005beyond;
 @wallraff2005avian] [Marr:C]. In 707 GPS-tracked foraging trips, Manx shearwaters oriented home
 from hundreds of kilometres, timed departures to the distance home, and showed no loss of accuracy
 with trip length, duration or tortuosity; the authors conclude that path integration cannot account
@@ -558,7 +579,18 @@ subtraction without settling whether a unified frame exists [@lemoel2019central]
 when that route was blocked, even after further training; naive rats did so only after
 unrewarded pre-exposure to the shortcut, and the authors conclude that rats lack the capacity for
 this novel spatial inference despite their dedicated codes for location and direction
-[@grieves2013cognitive] [Marr:C]. Other designs are positive: rats chose correct novel routes above chance on some tests
+[@grieves2013cognitive] [Marr:C]. The test was built to replicate, "on a conceptually analogous
+task", a child study [@grieves2013cognitive]: Hazen, Lockman and Pick found that in 3- to
+6-year-olds who had learned a route through a large-scale environment, knowledge of the reversed
+route developed before knowledge of the reversed landmark sequence, "inference ability develops
+last", and younger children's representations were "routelike and poorly integrated"
+[@hazen1978development] [Marr:C/A]. The linking inference (C to A), drawn by Hazen and
+colleagues, is that success on the inference test indexes how integrated the stored spatial
+representation is. The
+rat and child tasks are analogous by design, not matched in age or procedure, and the child
+abstract does not give the ages at which children passed, so the comparison shows only that rats
+failed a rat version of the child ability that developed last, not a matched contrast [Marr:C].
+Other designs are positive: rats chose correct novel routes above chance on some tests
 in an enclosed maze [@roberts2007rats], and hamsters that had explored a linking path preferred a
 novel shortcut [@chapuis1987role] [Marr:C]. The clearest mammalian case is in the field: 172 wild
 fruit bats flew straight, goal-directed routes with frequent shortcuts that non-map strategies
@@ -576,9 +608,19 @@ task, differing quantitatively in ways that track natural history; nutcrackers a
 transferred well to novel inter-landmark distances, while the jackdaw transfer results were
 inconclusive [@jones2002comparative] [Marr:C]. The rule is goal = L1 + *k*·*d*, with *d* the
 inter-landmark vector and *k* fixed by training, so transfer to untrained *d* is the T4
-signature. It falls short of a strict test: in
-the 1997 design the novel distances lay within the trained range, which shows interpolation
-rather than extrapolation [@kamil1997seedstoring], and the rule is relational in distance but
+signature. It falls short of a strict test, and the inference drew a published critique
+[@biegler1999how]. As Kamil and Jones summarise it, Biegler, McGregor and Healy proposed that a
+bird storing a vector for each training separation and averaging the vectors of the two nearest
+at a novel separation would search at the halfway point without any general halfway rule
+[@kamil1999how] [Marr:A]. In their reply Kamil and Jones state that the birds generalised
+"to novel interlandmark distances within the range of distances used during training", accept
+that the model agrees with their conclusion that the birds used the relation between the
+landmarks, and state that "at least two features" of their data argue against it [@kamil1999how]
+[Marr:C/A]. The critique's own text and the two features were not read, so the exchange is
+reported through the reply. The 1997 transfer is therefore interpolation, which the averaging
+model also produces; the later abstracts report transfer to new separations without saying
+whether they lay outside the trained range [@kamil2000geometric; @jones2002comparative], so
+extrapolation was not shown in the sources checked. The rule is also relational in distance but
 anchored to an absolute frame in direction [@kamil2000geometric] [Marr:C/A]. Encoding bearings to
 several landmarks [@kamil2001wayfinding; @gould2010scatterhoarding] could mimic halfway search;
 that contrast is this review's inference, and bearings alone do not fix a point along the line, so
@@ -618,7 +660,18 @@ input a boundary-geometry heading computation needs, and the trial-by-trial matc
 behaviour [Marr:A/I]. In human virtual reality, landmark-relative learning shows overshadowing,
 blocking and learned irrelevance, whereas boundary-relative learning is incidental and shows none,
 "fundamentally different learning rules" supporting a geometric module "albeit for location
-rather than orientation" [@doeller2008distinct] [Marr:A].
+rather than orientation" [@doeller2008distinct] [Marr:A]. That paper is behavioural only; the
+neural result is in a companion fMRI study, in which 16 men learned object locations tied either
+to a circular boundary or to a single landmark, moved relative to each other between blocks:
+learning of boundary-related locations corresponded to activation of the right posterior
+hippocampus and learning of landmark-related locations to the right dorsal striatum, with higher
+activation going with greater improvement on the next trial with the same object
+[@doeller2008parallel] [Marr:I]. The linking inference (A to I) is that trial-by-trial covariation
+of learning with regional activity assigns the two learning rules to distinct substrates; it
+supports, but does not by itself show, that each region implements its rule. The hypothesised
+regions were thresholded at P = 0.001 uncorrected on a priori grounds, hippocampal activity in
+one phase did not simply track the boundary's influence, and the evidence is correlational, from
+one small all-male sample [@doeller2008parallel] [Marr:A/I].
 
 **Challenges and responses.** The first challenge is associative and stated only as a target:
 Miller and Shettleworth let features and geometry compete for associative strength under a
@@ -691,10 +744,25 @@ and comparator [@gibbon1984scalar], and rats appear to count and time with one a
 switched between modes [@meck1983mode] [Marr:A] (Chapter 04). Scalar properties show systematic
 violations at very short and very long durations and in some schedules, some reconcilable and
 some unexplained [@lejeune2006scalar] [Marr:A]. Timing implicates cortico-striatal circuits and
-dopamine [@buhusi2005makes]; Purkinje cells carry their own learned timing memory
-[@johansson2014memory], which Gallistel cites for a cell-intrinsic interval store
-[@gallistel2017coding], having earlier named intracellular signalling changes as candidate duration
-codes [@gallistel2014time] [Marr:I] (Chapter 08).
+dopamine [@buhusi2005makes]. The Lund group reports that cerebellar Purkinje cells carry their
+own learned timing memory [@johansson2014memory], which Gallistel cites for a cell-intrinsic
+interval store [@gallistel2017coding], having earlier named intracellular signalling changes as
+candidate duration codes [@gallistel2014time] [Marr:I] (Chapter 08). The result is replicated
+within the Lund network [@johansson2015activation; @jirenhed2017learned;
+@gallistel2022quantitative]; no independent replication or dedicated critique was located
+(searched 2026-12-07). The account it challenges is network timing, in which different sets of
+granule cells are active at different times during the conditioned stimulus [@medina2000timing],
+and the Lund group had argued that one or two mossy-fibre impulses suffice to elicit a
+conditioned Purkinje-cell response with a normal time course [@jirenhed2011time] [Marr:A/I].
+Independent laboratories nonetheless treat the relative contribution of cell-intrinsic and
+granule-cell network timing as unresolved [@raymond2018computational; @tenbrinke2015evolving]
+and note the reliance on decerebrate preparations [@tenbrinke2015evolving]; an in vitro study
+from the same research line reproduced the suppression of Purkinje-cell firing during the
+conditioned stimulus but did not observe its adaptive timing, which the authors suggest
+recording duration may explain [@gornov2026classical]; and the Lund group's response is a
+passage-of-time model, a proof of principle from the same network, that reproduces the learned
+response's invariance to the structure of the probe stimulus, which network-timing models do not
+[@ricci2023computational] [Marr:I].
 
 **Time, place and content.** Garden warblers learned which room provided food at each time of day
 and kept that pattern when food was everywhere, implicating a timing mechanism that binds place to
@@ -734,9 +802,10 @@ barcodes persist across days and whether reactivating one biases search toward i
 **Thesis.** Gallistel and colleagues argue quantitatively that conditioning is the learning of
 intervals and rates; that acquisition is governed by the information a conditioned stimulus (CS)
 carries about the timing of the unconditioned stimulus (US), a timescale-invariant quantity; that
-individual learning is abrupt; and that such quantities cannot be encoded as a connection
-strength. The target, in one sentence: contiguity-based associative models, exemplified by the
-Rescorla-Wagner rule, treat learning as the trial-by-trial growth of a connection strength driven
+individual learning is abrupt, a claim now contested and partly revised by Gallistel himself
+(below); and that such quantities cannot be encoded as a connection strength. The target, in one
+sentence: contiguity-based associative models, exemplified by the Rescorla-Wagner rule, treat
+learning as the trial-by-trial growth of a connection strength driven
 by CS-US pairing.
 
 **The claim and the evidence.** Conditioning "depends on the learning of the temporal intervals
@@ -755,10 +824,12 @@ fixing CS-US or US-US intervals had no effect [@ward2012conditioned] [Marr:C]. I
 with C/T from 1.5 to 300, trials to acquisition followed C/T with a scalar relation close to that
 in pigeons, terminal and intertrial responding tracked the corresponding rates, and the authors
 conclude "that animals encode rates of reinforcement" [@harris2026information] [Marr:C/A].
-Individual learning curves across pigeon autoshaping, rabbit and rat eyeblink, rat hopper entry,
-plus maze and mouse water maze are abrupt, often step-like; the gradual group curve is an
-averaging artefact [@gallistel2004learning] [Marr:A]. Contingency defined as normalised mutual
-information is timescale invariant, and degrading it below a critical value (0.25) degrades
+Gallistel, Fairhurst and Balsam reported that individual learning curves across pigeon
+autoshaping, rabbit and rat eyeblink, rat hopper entry, plus maze and mouse water maze show "an
+abrupt, often step-like increase", and that the gradual group curve is an averaging artefact
+[@gallistel2004learning] [Marr:A]; that claim is contested (see the challenges below).
+Contingency defined as normalised mutual information is timescale invariant, and degrading it
+below a critical value (0.25) degrades
 performance [@gallistel2019contingency] [Marr:C]. Results from inside associative learning
 converge: equal CS-shock pairings produce no fear conditioning when shock is equally likely
 without the CS, and Rescorla argued that conditioning is learning relations among events
@@ -785,32 +856,79 @@ and Gallistel concede that evidence outside pigeons "has been equivocal"
 [@harris2026information], and the mouse result [@ward2012conditioned] [Marr:C]. The scalar
 violations [@lejeune2006scalar] matter less than they seem, because the argument needs only that
 durations are stored as magnitudes compared by ratio [Marr:A]. The conflict between the rat
-datasets is unresolved. **Open problem:** whether the C/T law holds when absolute durations vary
-over two orders of magnitude at a fixed ratio, analysed curve by curve.
+datasets is unresolved.
+
+The step-like reading of individual curves [@gallistel2004learning] is the most contested
+behavioural premise. Abrupt onsets are corroborated: in four rat experiments from a laboratory
+independent of Gallistel's, all identified a trial at which responding rose abruptly in
+individual subjects, earlier with a larger US [@morris2006effect], and in Gallistel's laboratory
+most mice showed abrupt upward changes in head poking, often at session boundaries, with unstable
+"asymptotic" performance [@papachristos2006autoshaped] [Marr:A]. Both studies located onsets with
+a criterion or a change-point algorithm, the kind of analysis whose verdict the camp's later study
+found to depend on method (below). The challenge concerns what
+follows onset. Fitting Weibull functions to individual rats, as Gallistel and colleagues had
+proposed, Harris found that "the emergence of responding was often delayed, after which the
+response rate would increase relatively gradually across trials", fitted equally well by a
+cumulative exponential with a response threshold, and read the data as consistent with an
+associative strength incremented by error correction [@harris2011acquisition]; a later analysis
+of a large sample of rats "confirms that responses are acquired and extinguish gradually", on a
+decelerating curve proportional to the log of the number of trials rather than the exact shape an
+error-correction rule predicts [@harris2022learning] [Marr:A]. Two of the Weibull model's three
+parameters can be interpreted in the same way as those of the error-correction model
+[@nihei2026interpretation], so, on this review's reading, a good Weibull fit does not by itself
+favour a decision threshold [Marr:A]. Glautier's associative study of individual curves is not a
+challenge of this kind: he reports individual human curves with "the same features
+described by Gallistel et al. (2004)", and an associative model extended with memory buffers
+reduced error by only about 6%, the author conceding that models such as the Rescorla-Wagner
+model "are unable to provide accurate quantitative approximations to the observed learning
+curves" [@glautier2013revisiting] [Marr:A]. The camp's response is a partial revision co-authored
+by Gallistel. In the 14-group rat study, decile-by-decile fits for each rat favoured a steady
+linear rise over a stepwise function (strongly in 69% of rats, the reverse in none) and over a
+log function derived from an error-correction rule, though the authors caution that the linear
+trend "should not be taken to indicate that a steady increase is routinely seen in the individual
+subjects"; change-point parsing of the same records found a large first step followed by smaller
+steps up and down. The authors write that "the new, more extensive data require a more nuanced
+view", that the evidence "is to some extent dependent on the analytic method used", and that "the initial
+large increment reflects an underlying decision process" whose latency falls as uncertainty about
+the reinforcement rates diminishes, leaving later increments open [@harris2026information]
+[Marr:A]. An abrupt onset of individual responding is therefore reported by several
+laboratories, its timing tracking US magnitude and informativeness; the stronger claim that the
+whole individual curve is a step, so that the gradual group curve is
+only an averaging artefact, is contested. On this review's reading, the argument from
+informativeness and timescale invariance does not depend on curve shape [Marr:C/A]. **Open
+problems:** whether the C/T law holds
+when absolute durations vary over two orders of magnitude at a fixed ratio, analysed curve by
+curve; and whether decile fits, Weibull fits and change-point parsing classify the same
+individual records differently.
 
 ## 11. What "specialised calculator" means, and why these systems are domain-restricted
 
 **Thesis.** "Specialised calculator" has three components: (i) domain-specific inputs and
 variables; (ii) innately specified function forms whose free parameters experience sets; (iii)
-limited access by other systems. The first is well supported; the second is shown for innate
-forms and, in the star compass, for experience-set values, but parameter fitting in Gallistel's
-paradigm case, the ephemeris, is untested (Section 5); the third holds only partially. No study
-known to this review shows any of these systems composing its variables across domains or
-recursively.
+limited access by other systems. The first is well supported; the second is shown for some
+innate forms (the ephemeris template, geometry use in chicks reared in circular cages, heritable
+migratory direction) and, in the star compass, for experience-set values, but parameter fitting
+in Gallistel's paradigm case, the ephemeris, is untested (Section 5), and for the insect path
+integrator, the vertebrate path integrator and the interval timer an innate architecture is
+assumed, not tested in the studies reviewed; the third holds only partially. No study known to
+this review shows any of these systems composing its variables across domains or recursively.
 
 **The position.** Gallistel argues for "the replacement of general-purpose learning models with
 adaptively specialized learning modules", each embodying the structure of its domain, such as
 position as the integral of velocity or the sun's daily course, with learning adjusting
 parameters [@gallistel2000replacement; @gallistel1990organization] [Marr:C]. Allied positions hold
 that memory systems multiplied because their problems are functionally incompatible
-[@sherry1987evolution], that specialised adaptations become generally accessible only later in
-evolution [@rozin1976evolution], and, in a non-peer-reviewed statement, that species-specific
+[@sherry1987evolution], that the evolution of intelligence consists in making originally
+dedicated adaptations more widely accessible (Rozin's chapter, cited as background from its
+bibliographic record; its text was not checked) [@rozin1976evolution], and, in a non-peer-reviewed
+statement, that species-specific
 predispositions shape what is learned [@gould1987learning] [Marr:C].
 
 **Encapsulation and interaction.** Limited access is shown by the two ant odometers that do not
 share information [@pfeffer2016optic], by heading retrieval that ignores features used for place
 recognition [@julian2015place], and by distinct rules for boundary and landmark learning
-[@doeller2008distinct] [Marr:A]. Strict encapsulation fails: desert ants steer intermediate
+[@doeller2008distinct] [Marr:A], which in one fMRI study had distinct hippocampal and striatal
+correlates [@doeller2008parallel] [Marr:I]. Strict encapsulation fails: desert ants steer intermediate
 courses when path integration and views conflict, all systems running in parallel in a
 "heterarchical network" combined by weighted summation with no central executive
 [@wehner2016steering], and celestial and terrestrial cues are integrated with weights
@@ -852,14 +970,14 @@ required and D2 as optional, a mark of notational formats.
 
 | Calculator | Variables | Innate component / set by experience | Strongest evidence | Status |
 |------------|-----------|--------------------------------------|--------------------|--------|
-| Insect path integrator | Heading, distance, home, food and local vectors | Integration architecture / vector values, landmark-indexed recall | @wittlinger2006ant; @knaden2006ant; @lyu2022building | Replicated; long-term store unknown |
+| Insect path integrator | Heading, distance, home, food and local vectors | Integration architecture (assumed; not tested in studies reviewed) / vector values, landmark-indexed recall | @wittlinger2006ant; @knaden2006ant; @lyu2022building | Replicated; long-term store unknown |
 | Solar ephemeris | Time of day, solar azimuth | Pattern of solar movement / landscape-referenced course (parametric fitting untested) | @dyer1994development; @towne2008connection | Single studies |
 | Star compass | Celestial rotation centre | Learning from rotation / star configuration | @emlen1970celestial; @mouritsen2001migrating | Rotation learning a single study; consistent second species |
 | Vertebrate path integrator | Heading, grid position, object and goal vectors | Innateness not tested in studies reviewed / landmark calibration, grid rescaling | @gil2018impaired; @gardner2022toroidal | Convergent, not unanimous |
 | Inherited migratory vector | Direction; duration or distance | Heritable direction / none (open loop) | @helbig1991inheritance; @thorup2007evidence | Scope contested |
 | Avian map calculator | Gradient coordinates, goal values | Unknown / gradient values, natal imprinting | @kishkinev2021navigation; @wynn2020natal | Contested in detail |
 | Geometric reorientation | Boundary distances and directions | Use of geometry / weighting against features | @cheng1986purely; @chiandetti2008innate; @keinath2017environmental | Core replicated; strict encapsulation refuted |
-| Interval timer | Durations, rates, times of day | Clock architecture / interval and rate values | @gibbon1977scalar; @harris2026information | Replicated, with violations |
+| Interval timer | Durations, rates, times of day | Clock architecture (assumed; not tested in studies reviewed) / interval and rate values | @gibbon1977scalar; @harris2026information | Replicated, with violations |
 | Episodic cache memory | What, where, when; episode index | Unknown / each episode | @clayton1998episodic; @chettih2024barcoding | Behaviour replicated; barcodes single study |
 
 ## Summary
@@ -874,7 +992,8 @@ required and D2 as optional, a mark of notational formats.
 - Mammals path integrate with a dedicated code for each variable; grid cells are causally
   implicated, not unanimously, and the hippocampus proper is not clearly necessary; position,
   not the home vector, is integrated, in a multi-module code that is analog-valued but
-  digit-structured [Marr:A/I].
+  digit-structured [Marr:A/I]. Whether grid cells without theta in bats exclude
+  oscillatory-interference models of how the code is generated is contested in print [Marr:I].
 - A sun compass rests on an innate ephemeris template that generates solar azimuths never seen
   and is stored relative to the landscape; parameter fitting from experience awaits a test, and
   bird star compasses are learned from celestial rotation [Marr:C/A].
@@ -884,21 +1003,34 @@ required and D2 as optional, a mark of notational formats.
   inherited, parametric, open-loop vector, though juveniles of some species compensate [Marr:C].
 - The cognitive-map dispute concerns integration of stored vectors into one metric frame, not
   whether animals store representations; laboratory rats fail the novel-shortcut criterion in
-  some designs, while wild bats show map-like navigation [Marr:C/A].
+  some designs, including a rat version of a child inference task, while wild bats show map-like
+  navigation [Marr:C/A]. The nutcracker halfway rule transfers by interpolation within the
+  trained range, which, a published critique argued, averaging stored vectors could also
+  produce; the authors replied that two features of their data argue against that model, and
+  extrapolation was not shown in the sources checked [Marr:C/A].
 - Geometric reorientation is a widely shared, early-available computation over extended
   boundaries; controlled rearing supports innateness in chicks, but it is contested across
-  species; in mice, geometry-aligned hippocampal maps predict search (one study); strict
-  encapsulation is refuted [Marr:A/I].
+  species; in mice, geometry-aligned hippocampal maps predict search (one study); in humans,
+  boundary and landmark learning follow distinct rules with hippocampal and dorsal striatal
+  correlates (one fMRI study); strict encapsulation is refuted [Marr:A/I].
 - Durations are stored as magnitudes with scalar variability and bound with place and content
   into durable records; chickadee barcodes give each cache a content-independent identifier, but
-  retrieval by address and indirection are not shown [Marr:A/I].
+  retrieval by address and indirection are not shown [Marr:A/I]. A cell-intrinsic interval memory
+  in Purkinje cells is reported within one network of laboratories, without independent
+  replication, and its contribution relative to granule-cell network timing is unresolved
+  [Marr:I].
 - Acquisition in conditioning tracks the informativeness of the CS about US timing across a wide
   range of ratios, with unresolved exceptions; stored intervals and rates compared by ratio are
-  the quantitative core of the anti-associationist argument [Marr:C/A].
+  the quantitative core of the anti-associationist argument [Marr:C/A]. An abrupt onset of
+  individual responding, timed by US magnitude and informativeness, is reported by several
+  laboratories using criterion or change-point methods, but the claim that whole individual
+  curves are steps is contested, and Gallistel has co-authored a partial revision; on this
+  review's reading, the argument from informativeness does not depend on curve shape [Marr:A].
 - These systems are specialised calculators: discrete variables (D1) holding analog values (not
-  D2), innate function forms (with experience-set values shown in the star compass but untested
-  in the ephemeris), partial insulation, operations reaching unencountered values only in
-  restricted cases, and no known cross-domain composition [Marr:C/A].
+  D2), innate function forms (shown for some, assumed but not tested for the path integrators and
+  the interval timer; experience-set values shown in the star compass but untested in the
+  ephemeris), partial insulation, operations reaching unencountered values only in restricted
+  cases, and no known cross-domain composition [Marr:C/A].
 
 ## Open questions
 
@@ -921,7 +1053,9 @@ required and D2 as optional, a mark of notational formats.
 - Do juvenile cuckoos compensate for a virtual magnetic displacement in orientation cages, as an
   inherited map predicts?
 - Do nutcrackers trained on the halfway rule over 40 to 80 cm search at the midpoint of 20 cm and
-  160 cm arrays? Accurate extrapolation would meet the algebraic criterion strictly.
+  160 cm arrays? Accurate extrapolation would meet the algebraic criterion strictly, and would
+  also separate a halfway rule from averaging the vectors of the nearest trained separations,
+  which predicts search displaced toward distances typical of training.
 - Does a module-specific optogenetic phase shift move decoded grid position by the amount a
   module-by-module read-out predicts?
 - Do lesions of boundary-vector populations abolish geometric reorientation while sparing
@@ -930,6 +1064,15 @@ required and D2 as optional, a mark of notational formats.
   its cache?
 - Does the C/T law of acquisition hold when absolute durations vary over two orders of magnitude
   at a fixed ratio, analysed curve by curve?
+- Do decile fits, Weibull fits and change-point parsing classify the same individual acquisition
+  records differently? Applying all three to one dataset, and to records simulated from a step
+  generator and from a threshold followed by gradual growth, would measure each method's bias
+  towards steps or ramps.
+- Does an independent laboratory, in awake animals, reproduce adaptively timed Purkinje-cell
+  pauses to temporally unpatterned input, and does silencing granule-cell timing spare them?
+- Do naive ants or bees path integrate accurately on their first outbound trip, and is scalar
+  variability present at the earliest age at which interval timing can be trained? Either would
+  test whether the integration and clock architectures are innate rather than assumed.
 - Does any animal apply a navigation calculator's operation to a non-spatial magnitude? For
   example, do pigeons trained on the open-field halfway rule learn to choose the midpoint of two
   trained durations faster than pigeons trained on a fixed landmark vector? Savings would refute
@@ -979,3 +1122,35 @@ required and D2 as optional, a mark of notational formats.
 - Summary: added bullets for §5 (ephemeris and star compass) and §9 (timing, bound records, barcodes), previously missing; added the grid code's digit structure and the restricted T4 result.
 - Open questions: the domain-restriction question now gives a transfer design in which both outcomes are informative.
 - Coverage checked clause by clause against the brief and notes 03, 14 and 17 (KQ5): all brief items present; no landmark paradigm missing. Prose length 9,700 words, plus about 580 in tables.
+
+### Honesty and verification pass (2026-12-07)
+
+Applied the outcomes of `workflows/residuals_verify_outcomes_2026-12-07.json` for triage items R03, R04, R33, R34, R35, R36, R37, R38 and R47 (addenda of notes 03, 04, 08 and 14; records in `bibliography/verification/*_p90.json`), LLM-assisted. Changes:
+
+- §4 codes (R03, source added): the bat theta result is no longer stated as counting against oscillatory-interference models; it is reported as the authors' claim (yartsev2011grid, which also carries the mechanism gloss), with Barry et al.'s published comment (barry2012models) and Yartsev et al.'s reply (yartsev2012reply), as contested, not settled; added that both model classes concern how the code is generated, not its format.
+- §4 challenges (R03): added the bat theta exchange as a contested point; "A third challenge" renumbered as "A further challenge".
+- §6 (R35, unverifiable): Walcott and Schmidt-Koenig limited to the opening paragraph (design, earlier negative results, "essentially identical results"); stated that duration, controls, data and caveat are unconfirmed and that the case against long-range dead reckoning does not rest on them.
+- §7 vertebrates (R33, source added): added that Grieves and Dudchenko's rat test adapted Hazen, Lockman and Pick's child paradigm (hazen1978development), with the child findings, the C-to-A linking inference and the limit that the tasks are analogous by design, not matched in age or procedure.
+- §7 halfway rule (R04, source added): "novel distances lay within the trained range" now cited to the authors' 1999 reply (kamil1999how) rather than kamil1997seedstoring; added Biegler et al.'s vector-averaging critique (biegler1999how), reported through the reply, and the reply's response; stated that the 1997 transfer is interpolation, which averaging also produces, and that extrapolation was not shown in the sources checked.
+- §8 implementation (R38, check corrected): added the companion fMRI study (doeller2008parallel), boundary learning with right posterior hippocampus and landmark learning with right dorsal striatum [Marr:I], with the A-to-I linking inference and its qualifications (16 men, uncorrected a priori threshold, replace-phase result, correlational); doeller2008distinct stays behavioural [Marr:A].
+- §9 scalar timing (R47, source added): the Purkinje result is attributed to the Lund group and qualified: replicated within the Lund network, no independent replication or dedicated critique located (searched 2026-12-07); network-timing target (medina2000timing); independent readings treating the contribution as unresolved (raymond2018computational; tenbrinke2015evolving); in vitro study without adaptive timing (gornov2026classical); Lund response (jirenhed2011time; ricci2023computational).
+- §10 thesis and evidence (R36, source added): the step-like claim (gallistel2004learning) is now attributed to its authors and marked contested.
+- §10 challenges (R36): new paragraph reporting corroborated abrupt onsets (morris2006effect; papachristos2006autoshaped), Harris's delayed-onset-then-gradual findings (harris2011acquisition; harris2022learning), the Weibull-parameter reinterpretation with the review's inference marked (nihei2026interpretation), Glautier (glautier2013revisiting) reported accurately as an associative accommodation that concedes the Rescorla-Wagner model's failure on individual curves, not as a challenge, and the camp's partial revision (harris2026information); assessment: abrupt onset supported, whole-curve step contested, informativeness argument independent of curve shape; added a method-comparison open problem.
+- §11 thesis (R37, check confirmed): innate function forms are now stated as shown for some systems and assumed, not tested, for the insect and vertebrate path integrators and the interval timer.
+- §11 table (R37): insect path integrator and interval timer rows now read "(assumed; not tested in studies reviewed)" for their innate components.
+- §11 position (R34, notes fix): rozin1976evolution records are aligned (verified, content not checked); the citation is kept as title-level background and now says its text was not checked.
+- §11 encapsulation (R38): distinct boundary and landmark learning rules now noted to have distinct hippocampal and striatal correlates in one fMRI study.
+- Introduction: the timing argument now notes that the learning-curve claim is contested; note 08 named as the source of the Purkinje material, and added to the front-matter sources.
+- Summary: mammal bullet adds the contested bat theta exchange; cognitive-map bullet adds the child paradigm and the halfway-rule critique; geometry bullet adds the fMRI result; timing bullet adds the Purkinje qualification; acquisition bullet adds the contested curve shape and Gallistel's revision; final bullet qualifies innate forms.
+- Open questions: nutcracker question now names the averaging model it would separate; added questions on curve-classification methods, independent Purkinje replication with granule-cell timing silenced, and innateness tests for the integration and clock architectures.
+
+### Adversarial check of the honesty and verification pass (2026-12-07)
+
+LLM-assisted; checked against the addenda of notes 03, 08 and 14 and the `_p90` records.
+
+- §4 (R03): the claim that both grid-cell model classes concern how the code is generated, not its format, is now marked as this review's reading (note 14, C10).
+- §7 (R33): the C-to-A linking inference is attributed to Hazen and colleagues, whose abstract draws it, rather than to unspecified "authors".
+- §9 (R47): "replicated within the Lund network" now cites the Lund studies listed in note 08 (johansson2015activation, jirenhed2017learned, gallistel2022quantitative); the in vitro study is reported as reproducing the CS-period suppression but not its adaptive timing, with the authors' recording-duration explanation; the Lund response is described as note 08 records it (a same-network proof of principle reproducing invariance to probe structure).
+- §10 (R36): the corroborating onset studies are noted to use criterion or change-point methods, which the 2026 study found method-dependent; the decile fits are reported as also disfavouring the error-correction log curve, with the authors' caution that the linear trend is not a steady rise in each subject (note 03, A5); the independence of the informativeness argument from curve shape is marked as this review's reading.
+- Summary: the halfway-rule bullet says the critique "argued" (not "shows") that averaging could produce the result and gives the authors' reply; the acquisition bullet names the onset methods and marks the curve-shape independence as this review's reading.
+- Digest: claim 13 and the halfway-rule challenge cite biegler1999how for the critique's existence only, its content through kamil1999how, per its record, and give the reply; the thesis marks the curve-shape independence as the chapter's reading; the step-like-curves and Purkinje challenges carry the same qualifications as the chapter.

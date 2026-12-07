@@ -26,6 +26,7 @@ queries:
   - "OSF API: Sablé-Meyer & Dehaene 2025 Response to Crows recognize geometric regularity (full text read)"
   - "Sablé-Meyer Fagot Dehaene baboons language of thought Topics; Li Cantlon continuity geometric intuition monkeys; Pajot neural networks geometric shapes; Dighiero-Brecht baboons geometrical knowledge; Adriano blind geometric regularity"
   - "p90 (2026-12-07): Herman 2010 eScholarship PDF re-read; Crossref, PubMed, OpenAlex and Europe PMC for a Herman 1984 abstract; OpenAlex and Europe PMC full-text search 'Rocky' sea lion Schusterman Gisiner; Cook, Reichmuth and Hanke 2021 chapter PDF (Reichmuth laboratory site)"
+  - "p91 (2026-12-07, round 2, item S07): Crossref and OpenAlex for Schusterman & Gisiner 1997 Pinnipeds porpoises parsimony; SUNY Press table of contents for Anthropomorphism, Anecdotes, and Animals; H-Net review; Open Library; OpenAlex cites:W205216988 (citing works); Crossref and Springer abstracts for the 1989 Psychological Record exchange (Schusterman & Gisiner; Herman); Schusterman, Reichmuth Kastak & Kastak 2002 chapter scan (Reichmuth laboratory site); Bauer, Cook & Harley 2020 (Europe PMC full text); web search for a Herman reply to the 1997 chapter"
 related_topics: ["01", "03", "04", "06", "07", "13", "16", "19", "20"]
 ---
 
@@ -1009,9 +1010,130 @@ place.
     "Rocky" with [@cook2021mind] added; do not cite herman1993responses for the five-word
     figure.
 
+### Round 2
+
+Item S07 of `workflows/residuals2_triage_2026-12-07.json`. The new records are in
+`bibliography/verification/17_animal_symbol_structure_tests_p91.json`
+(schusterman1997pinnipeds, schusterman2002cognitive, schusterman1989please,
+herman1989procrustean, bauer2020relevance). No existing record or finding was changed.
+
+- **S07 (source): Schusterman and Gisiner (1997), the sea-lion researchers'
+  associative-learning reading.** Outcome: the work is verified (status `verified`), but
+  its text was not read (claim fidelity `not_checked`). Its content below is attributed to
+  the secondary sources that report it.
+  - *The work.* Schusterman, R. J., & Gisiner, R. C. (1997). Pinnipeds, porpoises, and
+    parsimony: Animal language research viewed from a bottom-up perspective. In R. W.
+    Mitchell, N. S. Thompson & H. L. Miles (Eds.), *Anthropomorphism, Anecdotes, and
+    Animals* (pp. 370–382). State University of New York Press. The publisher's table of
+    contents lists it as chapter 27, in Part VIII ("Language"). OpenAlex has a record
+    (W205216988) with no DOI, and Crossref has none. The page range comes from three
+    reference lists, one by the chapter's own first author [@schusterman2002cognitive;
+    @cook2021mind; @bauer2020relevance]. The pages were not seen in the book. The
+    paperback was released in November 1996, but the volume is dated 1997 everywhere it
+    is cited. The subtitle "the emperor's new clothes?" given in two reviews co-authored
+    by P. Cook is not in the publisher's record and is not used. No abstract exists, and no
+    open copy was reachable (OpenAlex: closed; Google Books: search blocked).
+  - *Challenge (charter 4.2), as reported.* The sea-lion researchers argued that the
+    sea lions' language-like performance "could potentially be explained not via specific
+    language- or meaning-related adaptations, but through complex associative learning"
+    [@schusterman1997pinnipeds, as reported by @cook2021mind]. Schusterman's own later
+    chapter, which cites the 1997 chapter among the team's language papers, states the
+    position. Positive results "with animals that were smaller brained, shorter lived, and
+    less social than apes and dolphins" led them "to speculate that we were dealing with
+    general learning processes rather than specialized cognitive abilities such as
+    language". The sea lions were "learning specific problem-solving rules via the
+    associative mechanisms", that is, "conditional discriminations or *if ... then*
+    rules, rather than ... linguistic processes", and the team moved from a "top-down" to
+    a "bottom-up" approach [@schusterman2002cognitive]. That chapter cites the 1997 chapter
+    for one such mechanism, learning by exclusion: given a novel gestural sign, Rocky went
+    at once to the only novel object in the pool [@schusterman2002cognitive;
+    @schusterman1997pinnipeds]. The argument continues the 1988–1989 exchange. Its
+    1989 abstract says the "most parsimonious explanation" requires only that the animals
+    "(a) form connections between signs and their referents, (b) place individual signs
+    into classes, and (c) make conditional discriminations about the relationships between
+    sequentially presented signs". It concludes that "analyses based on experimentally
+    demonstrated cognitive skills are preferable to analyses based on language metaphors"
+    [@schusterman1989please; @schusterman1988artificial]. [Marr:A] [Evidence:theoretical]
+  - *Scope of the challenge.* The deflationary reading is about how the rules were
+    acquired. It does not deny that the signs were organised into classes. The 2002
+    chapter credits only "part of the performance" to *if ... then* and exclusion rules. It
+    still calls Rocky's grouping of signs into classes by their position in the sequence
+    "evidence of syntactic comprehension" (citing [@gisiner1992sequence]), and it describes
+    her as "translating the gestural cue into a representation, or search image, of the
+    target object". On four- to five-sign relational instructions her accuracy was above
+    chance but below 50 per cent (n = 35, read from the figure)
+    [@schusterman2002cognitive]. A 2020 review instead cites the 1997 chapter as reviewing
+    the sea lions' correct responses to novel gesture combinations, and reads them as
+    "something akin to receptive syntax" [@bauer2020relevance]. [Marr:A]
+    [Evidence:behavioural]
+  - *Symbolic camp's response.* No reply by Herman to the 1997 chapter was found. None of
+    the 19 works that OpenAlex lists as citing it is by Herman, and his 2010 review does
+    not cite Schusterman and Gisiner [@herman2010laboratory]. His replies answer the 1988
+    and 1989 versions of the same argument [@herman1988language; @herman1989procrustean].
+    In 1989 he argued that "associative chains are limited in their ability to handle
+    serial-order behavior involving remote associations among links in the chain, as in
+    the words of a sentence". Sequential conditional associations may not yield
+    representations that let an animal "exceed the boundaries of the sequences explicitly
+    taught". Results with Ake "suggest the development of mental representations of
+    'words' and sequences of words". And symmetry, which Schusterman and Gisiner proposed as
+    the major test of reference, is "an inadequate if not an inappropriate test of
+    reference" [@herman1989procrustean]. Ake's extraction of non-adjacent grammatical
+    units is the empirical form of the remote-association point [@herman1993responses].
+    herman1999dolphin answers Kako, not Schusterman and Gisiner [@herman1999dolphin].
+    [Marr:A] [Evidence:theoretical]
+  - *Limit of the response (charter 4.2).* Herman's reply defends the dolphin, not the
+    sea lion. "Evidence for this level of representation is lacking or weak for the sea
+    lion Rocky", and "for the dolphin, but apparently not the sea lion, gestural signs were
+    attached to concepts rather than to entities" [@herman1989procrustean]. So both camps
+    rank the sea-lion case below the dolphin case. No experiment read here tests the
+    associative account against the representational one on the sea lion's data.
+    Schusterman's group turned instead to stimulus equivalence as their test of symbolic
+    meaning (Rio; finding 29 and C5) [@schusterman2002cognitive;
+    @schusterman1993california; @schusterman1998functional]. [Marr:A]
+    [Evidence:theoretical]
+  - *Side outcome for finding 18 (R46b).* Herman's 1989 abstract, a peer-reviewed primary
+    source, names "the sea lion Rocky" as the animal trained in the sea-lion language
+    [@herman1989procrustean]. The 2002 chapter ties Rocky's position-based sign classes to
+    Gisiner and Schusterman (1992) [@schusterman2002cognitive]. The name in finding 18 now
+    rests on these two sources as well as [@cook2021mind]. Finding 18 is unchanged.
+  - *For Chapters 04 and 06 (the statement both should make).* Schusterman and Gisiner,
+    who ran the sea-lion work, argued in 1988–1989 that the dolphins' and sea lions'
+    comprehension is most parsimoniously explained by sign–referent connections, sign
+    classes and conditional sequential discriminations [@schusterman1988artificial;
+    @schusterman1989please]. In 1997, from a "bottom-up perspective", they argued that
+    complex associative learning could explain the sea lions' performance
+    [@schusterman1997pinnipeds]. Flag that the 1997 text was not read: its content is
+    reported by [@cook2021mind] and in Schusterman's later chapter
+    [@schusterman2002cognitive], which credits part of the performance to *if ... then* and
+    exclusion rules but still calls Rocky's position-based sign classes evidence of
+    syntactic comprehension. Herman replied to the 1988 and 1989 versions: associative
+    chains cannot handle remote serial-order associations, and symmetry is not a test of
+    reference [@herman1988language; @herman1989procrustean]. No reply to the 1997 chapter
+    was found, and herman1999dolphin answers Kako. Herman's 1989 reply grants that the
+    evidence for word and sequence representations is "lacking or weak" for Rocky, so the
+    symbolic camp's defence covers the dolphin, not the sea lion. [Marr:A]
+    - Chapter 04, Section 8: it cites the 1997 argument to cook2021mind alone, with "(the
+      1997 chapter was not checked)". It should cite schusterman1997pinnipeds, flagged as
+      reported by cook2021mind and schusterman2002cognitive. "Herman defended a syntactic
+      and referential reading, in reply to the 1988 argument and later to other critics"
+      should add herman1989procrustean and its concession about the sea lion. Table 3's
+      counter-line can add schusterman1989please and schusterman1997pinnipeds.
+    - Chapter 06, Section 8: "Herman defended the syntactic reading [@herman1988language;
+      @herman1999dolphin]" implies that the 1999 paper answers Schusterman and Gisiner. It
+      answers Kako. "the 1997 chapter itself has not been checked, so the report rests on
+      the review" is out of date: the chapter is now verified as a work, though its text
+      is still known only from secondary sources. "The response remains Herman's defence"
+      should add herman1989procrustean and say that the defence does not cover the sea
+      lion. "whose syntactic interpretation its own investigators later questioned" should
+      add that they credited only part of the performance to simple rules and still
+      called Rocky's position-based sign classes syntactic comprehension. The thesis
+      sentence ("her investigators later suggested complex associative learning could
+      explain") can cite schusterman1997pinnipeds and schusterman2002cognitive.
+
 ## Sources
 
 - [@adriano2025sensitivity] Adriano, A., Sablé-Meyer, M., Ciccione, L., Zhan, M., & Dehaene, S. (2025). Sensitivity to geometric shape regularity emerges independently of vision. *Open Mind*, 9, 1711–1727. https://doi.org/10.1162/opmi.a.39 — verified (Crossref, PubMed 41246216 and OpenAlex match; abstract supports finding 63)
+- [@bauer2020relevance] Bauer, G. B., Cook, P. F., & Harley, H. E. (2020). The relevance of ecological transitions to intelligence in marine mammals. *Frontiers in Psychology*, 11, 2053. https://doi.org/10.3389/fpsyg.2020.02053 — verified (Crossref, PubMed 33013519 and PMC7505747 match; full text read; used only for how it cites Schusterman and Gisiner 1997, as a review of the sea lions' responses to novel gesture combinations read as 'something akin to receptive syntax', and the 1988–1989 exchange; added in round 2, item S07)
 - [@bergman2003hierarchical] Bergman, T. J., Beehner, J. C., Cheney, D. L., & Seyfarth, R. M. (2003). Hierarchical classification by rank and kinship in baboons. *Science*, 302(5648), 1234–1236. https://doi.org/10.1126/science.1087513 — verified (Crossref and PubMed 14615544 match; abstract supports finding 31)
 - [@bloom2004dog] Bloom, P. (2004). Can a dog learn a word? *Science*, 304(5677), 1605–1606. https://doi.org/10.1126/science.1099899 — verified (Crossref and PubMed 15192205 match; Perspective without abstract; the critique as described by griebel2012vocabulary, that Rico's learning was not shown beyond the single command type "fetch X", matches finding 20)
 - [@boros2024neural] Boros, M., Magyari, L., Morvai, B., Hernández-Pérez, R., Dror, S., & Andics, A. (2024). Neural evidence for referential understanding of object words in dogs. *Current Biology*, 34(8), 1750–1754.e4. https://doi.org/10.1016/j.cub.2024.02.029 — verified (Crossref and PubMed 38521063 match; abstract supports finding 27)
@@ -1039,6 +1161,7 @@ place.
 - [@griebel2012vocabulary] Griebel, U., & Oller, D. K. (2012). Vocabulary learning in a Yorkshire terrier: Slow mapping of spoken words. *PLoS ONE*, 7(2), e30182. https://doi.org/10.1371/journal.pone.0030182 — verified (Crossref, PubMed 22363421 and OpenAlex match; abstract supports finding 21)
 - [@herman1984comprehension] Herman, L. M., Richards, D. G., & Wolz, J. P. (1984). Comprehension of sentences by bottlenosed dolphins. *Cognition*, 16(2), 129–219. https://doi.org/10.1016/0010-0277(84)90003-9 — verified (Crossref, PubMed 6540652 and OpenAlex match; no abstract and the Cognition text was not accessible, so content rests on herman2010laboratory, which credits the linear and inverse grammars to this paper; re-checked 2026-12-07: herman2010laboratory attributes the five-word figure to a 1993 chapter by Herman, Pack and Morrel-Samuels, so finding 14 now cites that figure to herman2010laboratory alone)
 - [@herman1988language] Herman, L. M. (1988). The language of animal language research: Reply to Schusterman and Gisiner. *The Psychological Record*, 38(3), 349–362. https://doi.org/10.1007/BF03395028 — verified (Crossref and OpenAlex match; Springer abstract: reply defending the dolphin work against Schusterman and Gisiner's stimulus-response reading, covering relational sentences, syntactic processing and reference)
+- [@herman1989procrustean] Herman, L. M. (1989). In which Procrustean bed does the sea lion sleep tonight? *The Psychological Record*, 39(1), 19–49. https://doi.org/10.1007/BF03395052 — verified (Crossref and OpenAlex match; Springer abstract read: associative chains cannot handle remote serial-order associations; representations of words and sequences in the dolphin Ake but 'lacking or weak' for the sea lion Rocky; symmetry 'an inadequate if not an inappropriate test of reference'; added in round 2, item S07)
 - [@herman1993responses] Herman, L. M., Kuczaj, S. A., & Holder, M. D. (1993). Responses to anomalous gestural sequences by a language-trained dolphin: Evidence for processing of semantic relations and syntactic information. *Journal of Experimental Psychology: General*, 122(2), 184–194. https://doi.org/10.1037/0096-3445.122.2.184 — verified (Crossref, PubMed 8315399 and OpenAlex match; abstract supports finding 15; one dolphin tested, so C3 corrected by verifier)
 - [@herman1999dolphin] Herman, L. M., & Uyeyama, R. K. (1999). The dolphin's grammatical competency: Comments on Kako (1999). *Animal Learning & Behavior*, 27(1), 18–23. https://doi.org/10.3758/BF03199426 — verified (Crossref and OpenAlex match; Springer abstract: defends the dolphin's competence with closed-class items and argument structure against Kako)
 - [@herman2010laboratory] Herman, L. M. (2010). What laboratory research has told us about dolphin cognition. *International Journal of Comparative Psychology*, 23(3), 310–330. https://doi.org/10.46867/ijcp.2010.23.03.07 — verified (Crossref match; pages 310–330 from the eScholarship PDF; full text supports findings 14–16, including the untrained two-point sequences, and says of the dolphins that 'all are gone now')
@@ -1076,8 +1199,11 @@ place.
 - [@scarantino2015contextually] Scarantino, A., & Clay, Z. (2015). Contextually variable signals can be functionally referential. *Animal Behaviour*, 100, e1–e8. https://doi.org/10.1016/j.anbehav.2014.08.017 — verified (Crossref and OpenAlex match; online 2014, issue February 2015; summary: offers 'a new definition of functional reference that highlights the role of contextual cues'; wheeler2015blurred describes it as largely a response to wheeler2012functionally; supports finding 49 and C6)
 - [@schmidbauer2025crows] Schmidbauer, P., Hahn, M., & Nieder, A. (2025). Crows recognize geometric regularity. *Science Advances*, 11(15), eadt3718. https://doi.org/10.1126/sciadv.adt3718 — verified (Crossref and OpenAlex match; PMC11988402 full text checked: two male crows, chance 16.7%, 50% and 60% in the first 10 trials, 48.3% and 56.7% in the first 60, Friedman χ²(4) = 51.6 and 63.9, Page's trend test under both orderings, food reward for every correct response, 75% versus 33% displacement, no model fitted; supports findings 57–58 and correction (b))
 - [@schusterman1988artificial] Schusterman, R. J., & Gisiner, R. (1988). Artificial language comprehension in dolphins and sea lions: The essential cognitive skills. *The Psychological Record*, 38(3), 311–348. https://doi.org/10.1007/BF03395027 — verified (Crossref and OpenAlex match; Springer abstract: both species relied mainly on two phrase-structure rules, and comprehension rests on three learned skills; finding 17 corrected by verifier)
+- [@schusterman1989please] Schusterman, R. J., & Gisiner, R. C. (1989). Please parse the sentence: Animal cognition in the Procrustean bed of linguistics. *The Psychological Record*, 39(1), 3–18. https://doi.org/10.1007/BF03395051 — verified (Crossref and OpenAlex match; Springer abstract read: the 'most parsimonious explanation' needs sign–referent connections, sign classes and conditional discriminations between sequentially presented signs; analyses based on demonstrated cognitive skills preferred to 'language metaphors'; added in round 2, item S07)
 - [@schusterman1993california] Schusterman, R. J., & Kastak, D. (1993). A California sea lion (*Zalophus californianus*) is capable of forming equivalence relations. *The Psychological Record*, 43(4), 823–839. https://doi.org/10.1007/BF03395915 — verified (Crossref and OpenAlex match; Springer abstract: the sea lion Rio showed symmetry, transitivity and first-trial equivalence on 16 of 18 novel relations, and the authors conclude equivalence is not mediated by language; finding 29 corrected by verifier)
+- [@schusterman1997pinnipeds] Schusterman, R. J., & Gisiner, R. C. (1997). Pinnipeds, porpoises, and parsimony: Animal language research viewed from a bottom-up perspective. In R. W. Mitchell, N. S. Thompson & H. L. Miles (Eds.), *Anthropomorphism, Anecdotes, and Animals* (pp. 370–382). State University of New York Press. — verified as a work (publisher's table of contents, chapter 27; OpenAlex W205216988, no DOI; pages from three reference lists); text not read, no abstract or open copy, so its associative-learning argument is reported through cook2021mind and schusterman2002cognitive (claim fidelity not checked; added in round 2, item S07)
 - [@schusterman1998functional] Schusterman, R. J., & Kastak, D. (1998). Functional equivalence in a California sea lion: Relevance to animal social and communicative interactions. *Animal Behaviour*, 55(5), 1087–1095. https://doi.org/10.1006/anbe.1997.0654 — verified (Crossref and PubMed 9632496 match; abstract: transfer in 28 of 30 tests; substitutability 'is relevant to an analysis of referential communication'; finding 29 corrected by verifier)
+- [@schusterman2002cognitive] Schusterman, R. J., Reichmuth Kastak, C., & Kastak, D. (2002). The cognitive sea lion: Meaning and memory in the laboratory and in nature. In M. Bekoff, C. Allen & G. M. Burghardt (Eds.), *The Cognitive Animal: Empirical and Theoretical Perspectives on Animal Cognition* (pp. 217–228). MIT Press. https://doi.org/10.7551/mitpress/1885.003.0032 — verified (Crossref match; full text read in a scan on the Reichmuth laboratory site, pp. 217–225 and 228: the sea lions learned 'conditional discriminations or if ... then rules, rather than ... linguistic processes'; exclusion learning cited to Schusterman and Gisiner 1997; Rocky's position-based sign classes still called 'evidence of syntactic comprehension'; added in round 2, item S07)
 - [@seidenberg1979signing] Seidenberg, M. S., & Petitto, L. A. (1979). Signing behavior in apes: A critical review. *Cognition*, 7(2), 177–215. https://doi.org/10.1016/0010-0277(79)90019-2 — verified (Crossref and OpenAlex match; no abstract available; title-level claim)
 - [@seidenberg1987communication] Seidenberg, M. S., & Petitto, L. A. (1987). Communication, symbolic communication, and language: Comment on Savage-Rumbaugh, McDonald, Sevcik, Hopkins, and Rupert (1986). *Journal of Experimental Psychology: General*, 116(3), 279–287. https://doi.org/10.1037/0096-3445.116.3.279 — verified (Crossref and OpenAlex match; abstract supports finding 7 and C2: lexigram use consistent with learned instrumental functions, 'manding', which 'does not require knowledge of words or symbols at all')
 - [@seyfarth1980monkey] Seyfarth, R. M., Cheney, D. L., & Marler, P. (1980). Monkey responses to three different alarm calls: Evidence of predator classification and semantic communication. *Science*, 210(4471), 801–803. https://doi.org/10.1126/science.7433999 — verified (Crossref and PubMed 7433999 match; abstract supports finding 42)

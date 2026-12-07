@@ -16,14 +16,17 @@ and reuses a structured operation whatever its content [Marr:C/A]. A public symb
 helps build particular concepts in development (explicit false belief, exact large
 cardinalities, possibly flexible spatial conjunctions), but mature thought does not run on
 the machinery of natural language: arithmetic, deduction, belief attribution, spatial
-conjunction and visual recursion survive the loss or blocking of language [Marr:A]. For
+conjunction and visual recursion survive the loss or blocking of language, though not all
+reasoning does (relational reasoning suffers in aphasia) [Marr:A]. For
 exact number the constructor is an ordered numeral notation, verbal or iconic and
 learnable in adulthood, and the successor function arrives years after the
 cardinal-principle transition [Marr:C/A]. Recursive mental programs whose difficulty
-tracks minimum description length (MDL) are well supported as a human format, but their
-uniqueness is graded [Marr:C/A]. The best candidates for uniquely human operations are an
-attitude-embedding format (not mentalising depth) and structured counterfactual
-inference, and for both the case rests partly on the absence of animal tests [Marr:A].
+tracks minimum description length (MDL) are well supported behaviourally as a human
+format, but their uniqueness is graded [Marr:C/A]. The best candidates for uniquely human
+operations are an attitude-embedding format (not mentalising depth) and structured
+counterfactual inference, and for both the case rests partly on the absence of animal tests
+[Marr:A]. Cross-domain structural priming, once cited for a shared structure-building code,
+failed a large-sample replication and is contested [Marr:A].
 
 ## Key claims
 
@@ -36,7 +39,12 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
    representations and linked to "one more" by analogy and induction
    [@carey2009origin; @carey2011precis] [Marr:C/A]; a formal model learns a recursive
    program over symbolic primitives [@piantadosi2012bootstrapping] [Marr:A], but
-   recombines preselected primitives [@rips2013statistical] [Marr:C]. *Contested*.
+   recombines preselected primitives [@rips2013statistical] [Marr:C]. Against the
+   circularity objection [@fodor1975language; @fodor1981present; @fodor2008lot;
+   @rey2014innate], Carey replies that both structures to be aligned are built before the
+   induction, and concedes that if the initial state proves expressive enough for
+   arithmetic she would drop the expressive-power claim [@carey2015theories] [Marr:C/A].
+   *Contested*.
 3. **Late successor function.** It is generalised only at about 5.5 to 6 years
    [@davidson2012learning; @cheung2017infinity] and predicted by mastery of productive
    count-list morphology [@schneider2020children] [Marr:A]; Carey and Barner now posit two
@@ -57,7 +65,11 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
    [@johnson1998knowledge; @bascandziev2018role] fit the placeholder pattern [Marr:C],
    but the mechanism is specified only computationally, the gap Beck's reconstruction
    targets [@beck2017bootstrapping] [Marr:C/A], and earlier theories persist
-   [@shtulman2012scientific] [Marr:A]. *Contested*.
+   [@shtulman2012scientific] [Marr:A]. Coherent naive models of the earth
+   [@vosniadou1992mental] are method-dependent: forced-choice, model-selection and
+   rephrased-question studies find more scientific and less model-like knowledge
+   [@nobes2005development; @panagiotaki2006children; @straatemeier2008children;
+   @panagiotaki2009mental] [Marr:A]. *Contested*.
 7. **Rational number.** A natural-number bias blocks density of the rationals
    [@vamvakoussi2004understanding; @obersteiner2013natural]; the rival primitive is a
    non-verbal ratio magnitude [@mccrink2007ratio; @matthews2016individual]
@@ -80,12 +92,20 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
 11. **Lexical codes as tools.** Verbal load abolishes Russian blue effects
     [@winawer2007russian]; lateralised and temporal-reasoning effects failed to replicate
     [@witzel2011lateralized; @january2007reevaluating] [Marr:A]. *Replicated with
-    caveats*.
+    caveats*. A language-caused difference in spatial frames of reference
+    [@haun2011plasticity] is *contested*: task constraints explain the failure to switch
+    frames [@abarbanell2011revisiting; @li2018competing], and the Haun group now holds that
+    language "may amplify preferences, rather than create them" [@kisa2026neither]
+    [Marr:A].
 12. **Thought without language.** Aphasic adults reason causally, attribute false belief
     and do algebra [@varley2000evidence; @apperly2006intact; @klessinger2007algebra]
-    [Marr:A/I]; deduction, mathematics and logic spare the language network
-    [@monti2012thought; @coetzee2022dissociating; @amalric2016origins;
-    @fedorenko2011functional; @kean2026evidence] [Marr:I]. *Replicated with caveats*;
+    [Marr:A/I]; mathematics and logic spare the language network
+    [@monti2012thought; @amalric2016origins; @fedorenko2011functional; @kean2026evidence]
+    [Marr:I]. Deduction imaging alone is contested [@prado2011brain]; the necessity claim
+    rests on lesion, stimulation and aphasia data [@reverberi2009cortical;
+    @coetzee2022dissociating; @kean2026evidence] [Marr:A/I]. *Replicated with caveats* for
+    the inferential core only, an inference across two literatures; not for reasoning in
+    general, since relational reasoning suffers in aphasia [@baldo2010relational];
     licenses a necessity claim, not a format claim [Marr:C].
 13. **Built by language: false belief.** Homesigners fail it [@gagne2017visible]; sign
     access by about age 10 predicts it [@morgan2006nicaraguan; @pyers2009language;
@@ -94,22 +114,31 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
 14. **Recursive mental programs.** Sequence and shape difficulty track MDL
     [@amalric2017language; @planton2021theory; @sablemeyer2021sensitivity], with
     additivity [@sablemeyer2022language] [Marr:A] and primitive-specific codes
-    [@alroumi2021mental] [Marr:A/I]. *Replicated* for format; uniqueness *contested*.
+    [@alroumi2021mental] [Marr:A/I]. Shape imaging [@sablemeyer2026geometric] shows
+    regularity features, not their composition, as one reviewer notes and its authors
+    concede [@anonymous2026reviewer; @sablemeyer2026author]; the eLife assessment adds that
+    overlap with mathematics circuits is not directly shown [@groen2026elife] [Marr:A/I].
+    *Replicated* for format (behavioural); uniqueness *contested*.
 15. **A shared structure-building code.** Visual recursion survives verbal interference
-    [@martins2015representing]; bracketed equations prime relative-clause attachment
-    [@scheepers2011structural; @vandecavey2016domain] [Marr:A]; posterior temporal lesions
-    slow visual recursion [@martins2019recursive] [Marr:I]. *Replicated with caveats*:
-    mostly one author, attachment side not depth.
+    [@martins2015representing] [Marr:A]; posterior temporal lesions slow visual recursion
+    [@martins2019recursive] [Marr:I]; agrammatic patients solve bracketed arithmetic
+    [@varley2005agrammatic] [Marr:A/I]. *Single studies*, convergent. Cross-domain priming
+    of relative-clause attachment [@scheepers2011structural; @vandecavey2016domain] failed
+    a large-sample replication [@tooley2026lack; @lau2023representation] [Marr:A]:
+    *contested*, with no reply found; the music and action primes have not been retested.
 16. **Recursive mentalising.** Adult depth is limited (level 5 at 17 and 15 per cent on
     strict tasks) [@wilson2023recursive; @kinderman1998theory] [Marr:A]; complement syntax
     predicts and trains false belief [@devilliers2002complements; @milligan2007language;
     @hale2003influence] [Marr:A] but load-matched interference shows no language-specific
     online role [@dungan2012matched] [Marr:A]. *Contested*.
 17. **Counterfactual inference.** Human adults meet five diagnostics separating structured
-    counterfactual inference from foregone-outcome representation
-    [@nyhout2019mature; @nieuwland2012if; @gerstenberg2017eyetracking] [Marr:A/I]; animals
-    show components only [@hayden2009fictive; @steiner2014behavioral] [Marr:A].
-    *Replicated* in humans; *untested* in animals.
+    counterfactual inference from foregone-outcome representation, but only across
+    separate studies [@rafetseder2013counterfactual; @gerstenberg2017eyetracking;
+    @santamaria2005counterfactual; @nieuwland2012if] [Marr:A/I]; children succeed with
+    novel causal structures by 4 to 5 [@nyhout2019mature]; multi-step propagation is the
+    least tested and adults sometimes backtrack [@rips2010two; @gerstenberg2013back]
+    [Marr:A]; animals show components only [@hayden2009fictive; @steiner2014behavioral]
+    [Marr:A]. *Replicated with caveats* in humans; *untested* in animals.
 18. **Deduction.** Rule and model accounts share a structured format
     [@rips1994psychology; @braine1998mental; @johnsonlaird2010mental] [Marr:A]; none of
     twelve syllogistic theories is adequate [@khemlani2012theories]; relational complexity
@@ -146,8 +175,13 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
   @spaepen2011number] [Marr:A]. Response stands. Núñez's "quantical" challenge
   [@nunez2017really] targets the core-knowledge input, not bootstrapping.
 - **Circularity, underdetermination, incommensurability** [@fodor1975language;
-  @rips2006giving; @rips2011rebooting]: replies [@margolis2008learn; @rey2014innate; @carey2009origin;
-  @weiskopf2008origins] [Marr:C]. Open; underdetermination is stronger outside number.
+  @fodor1981present; @fodor2008lot; @rips2006giving; @rips2011rebooting]: replies
+  [@margolis2008learn; @rey2014innate; @carey2009origin; @weiskopf2008origins;
+  @carey2014learning; @beck2017bootstrapping] [Marr:C]; Carey's reply that the aligned
+  structures are built first, with her concession that the expressive-power claim depends
+  on the initial state [@carey2015theories] [Marr:C/A]. Fodor's 2010 review of Carey could
+  not be verified and is not relied on. Open; underdetermination is stronger outside
+  number.
 - **Single-induction story** [@davidson2012learning]: conceded in the two-phase account
   [@carey2019ontogenetic].
 - **Pirahã memory refinement** [@frank2008number] versus [@everett2012quantity]: contested.
@@ -155,13 +189,33 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
   @disessa1993epistemology]: reply that quantitative density is late
   [@smith2007bootstrapping]; no direct reply to Kloos found, so "undifferentiated" is
   task-relative.
+- **Earth models as methodological artefacts** [@nobes2005development;
+  @panagiotaki2006children; @straatemeier2008children; @panagiotaki2009mental;
+  @nobes2023astronomers] [Marr:A]: reply that forced choice and globes change the mode of
+  knowing [@vosniadou2004modes; @vosniadou2005reconsidering]; no reply to the
+  rephrased-question or astronomer studies found. A construct-validity dispute, not a
+  failed replication, with most challenges from one group; the earth case supports
+  coherent-theory accounts less firmly.
+- **Frames of reference** [@haun2011plasticity]: instruction and task critique
+  [@abarbanell2011revisiting; @li2018competing; @li2019alternative]; the Haun group's later
+  position that language amplifies rather than creates preferences, and an egocentric
+  shift without linguistic change [@kisa2026neither; @kisa2026cognitive]; counter-evidence
+  from left-right label training [@abarbanell2021unraveling] [Marr:A]. Contested.
 - **Labelling as artefact** [@sloutsky2008role]: met by controls, but positive findings
   come mainly from one laboratory.
 - **Competing deduction imaging** [@goel2000dissociation; @reverberi2010conditional;
-  @prado2011brain] [Marr:I]: reply [@monti2012logic], individual localisers
-  [@fedorenko2012language], weak reverse inference [@poldrack2006cognitive]
-  [Marr:I]. Favoured for the core; Raven's deficits in aphasia [@baldo2010relational]
-  remain unresolved [Marr:A/I].
+  @prado2011brain] [Marr:I]: reply on baseline, deep frontal operculum (in
+  [@prado2010recomposing]) and lesion insufficiency, with the generation and effortless
+  reconciliations raised and argued against, not conceded [@monti2012logic]; individual
+  localisers [@fedorenko2012language], weak reverse inference [@poldrack2006cognitive]
+  [Marr:I]. Imaging alone contested; lesion, stimulation and aphasia data
+  [@reverberi2009cortical; @coetzee2022dissociating; @kean2026evidence] support necessity
+  for the inferential core only [Marr:A/I].
+- **Relational reasoning in aphasia** [@baldo2010relational; @baldo2005problem]
+  [Marr:A/I]: verbal working memory or inner speech is the authors' untested suggestion
+  [@baldo2015impaired]; reply that fluid-intelligence loss tracks multiple-demand rather
+  than language damage [@woolgar2018fluid] [Marr:I]. Unresolved; the necessity claim does
+  not cover reasoning in general.
 - **Double dissociations presuppose modularity** [@vanorden2001double]: inference to the
   best explanation [@davies2010double] [Marr:C].
 - **Infant false belief** [@onishi2005infants]: implicit measures replicate poorly
@@ -171,6 +225,18 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
   [@pajot2026neural]; rotation invariance [@li2026continuity] [Marr:A]. Response:
   model-independent diagnostics [@adriano2025sensitivity; @dighierobrecht2026testing], the
   latter a preprint.
+- **"Language of thought" label for shape imaging** [@anonymous2026reviewer;
+  @groen2026elife] [Marr:A/I]: the authors concede the experiments do not probe the format
+  and call the account an untested hypothesis [@sablemeyer2026author], while the article
+  keeps the proposal [@sablemeyer2026geometric]; composition evidence comes from
+  behavioural studies [@sablemeyer2022language; @planton2021theory].
+- **Cross-domain structural priming** [@tooley2026lack; @lau2023representation]
+  [Marr:A]: no reply by the original group found; replicators suggest a smaller, fragile
+  effect inflated by publication bias. Contested.
+- **Counterfactual backtracking** [@rips2010two; @rips2013inference;
+  @gerstenberg2013back] [Marr:A]: no symbolic-camp reply found; answers stay
+  structure-sensitive, so the challenge targets strict non-backtracking and whole-model
+  propagation.
 - **Complement specificity** [@perner2003want; @cheung2004relative] [Marr:A]: open.
 - **Ape false belief** [@krupenye2016great; @kano2019great]: weakened by the
   anticipatory-looking failures [Marr:A].
@@ -193,7 +259,8 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
   vehicle, (c-dev) and (e) supported, (c) not; (a) neither supported nor refuted
   [@watumull2024language] [Marr:C/A].
 - **One LoT versus many**: (d) is supported for format; whether the shared code is Merge
-  is undecided [Marr:A].
+  is undecided, and cross-domain priming no longer counts as evidence for a shared code
+  [Marr:A].
 - **Analog versus discrete**: ratio magnitudes versus the count list in rational number
   [Marr:A].
 - **Recursion and uniqueness**: recursion is not uniquely human; the comparative profile
@@ -221,17 +288,21 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
   role–filler independence over flat, fixed-arity relations [@bergman2003hierarchical;
   @massen2014ravens] [Marr:A].
 - **Hierarchical recursion**: humans induce centre-embedding spontaneously, macaques and
-  crows after training [@jiang2018production; @ferrigno2020recursive;
+  crows after training (two macaques, 10,000 to 25,000 trials, transfer to length 4;
+  length 5 in one monkey) [@jiang2018production; @ferrigno2020recursive;
   @liao2022recursive] [Marr:A]; human mentalising depth is capacity-limited [Marr:A];
   Kanzi parsed flatly [@truswell2017dendrophobia] [Marr:A]; no animal test of embedded
   attitudes [Marr:A].
 - **Systematic OOD generalisation**: crows transfer to novel bracket pairs [Marr:A]; no
   non-human shows spontaneous cross-domain reuse of an operation [Marr:A]; language
   models near chance on nonsense-variable counterfactuals [Marr:C/A].
-- **Truth-preserving inference**: human deduction survives aphasia [Marr:A/I];
+- **Truth-preserving inference**: the inferential core of human deduction survives
+  aphasia, relational reasoning less so [Marr:A/I];
   disjunctive syllogism by about 3, exclusion by 20 months, 12-month result contested
   [@mody2016emergence; @feiman2022development; @cesanaarlotti2018precursors] [Marr:A];
-  structured counterfactual inference met by adults, untested in animals [Marr:C/A].
+  structured counterfactual inference met by adults across separate studies, with
+  multi-step propagation least tested and some backtracking; untested in animals
+  [Marr:C/A].
 - **Addressable memory**: not assessed directly; number words may hold cardinality in
   memory (contested) [Marr:A], and homesigners' number gestures do not serve as cardinal
   summaries [@spaepen2013generating] [Marr:A].
@@ -241,12 +312,18 @@ inference, and for both the case rests partly on the absence of animal tests [Ma
 - Do late or non-signers, schooling matched, pass the deduction, bracketed arithmetic,
   algebra and second-order false-belief tasks that aphasic adults pass?
 - Does a transparent artificial count list accelerate successor knowledge?
+- Which logical and numerical resources exist before the count list is learned?
 - Does placeholder-notation training for density or fractions transfer better, and can
   bootstrapping be formally shown to gain expressive power?
 - Does load-matched verbal shadowing selectively disrupt adult reorientation in a
   preregistered multi-site study?
-- Does severe aphasia impair generating deductive conclusions but spare evaluating them?
+- Does severe aphasia impair generating deductive conclusions but spare evaluating them
+  (a reconciliation raised and argued against, but untested)?
+- Does arithmetic-to-language priming survive a design with many more items and a
+  processing measure, and do music and action primes replicate?
 - Are trained baboons or macaques graded by MDL; any non-human regularity effect by touch?
 - Does mindreading depth correlate with spatial centre-embedding depth?
+- Does adults' counterfactual accuracy fall with the number of propagation steps, and when
+  does question order make them backtrack?
 - Can any animal compute a never-experienced counterfactual outcome, or transfer a
   structured operation across core domains?

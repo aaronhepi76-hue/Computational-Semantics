@@ -21,8 +21,9 @@ content, that is, by an address.
 
 The chapter argues that C. R. Gallistel's case for an addressable read/write memory has three
 parts with declining support; that the best evidence for its positive part is an interval
-stored inside cerebellar Purkinje cells, whose storing state is unidentified; that the pivotal
-causal experiment of the engram programme, which tags and manipulates the cells active during
+stored inside cerebellar Purkinje cells, whose storing state is unidentified and for which
+independent laboratories treat the contribution of granule-cell network timing as unresolved;
+that the pivotal causal experiment of the engram programme, which tags and manipulates the cells active during
 learning, dissociates memory retrieval from synaptic potentiation, but the programme has tested
 mostly categorical content; that variable-like neural codes are converging but correlational; that implementational
 binding theories divide on role–filler independence and none has a specific neural signature;
@@ -139,10 +140,19 @@ argues that retrieval by similarity supplies neither arbitrary addresses nor rea
 own, bar the Conradian possibility that something close to the molecular heart of neurons might
 be involved" [@dayan2009neurocomputational] [Marr:I]. The response is that Gallistel offers
 molecular storage as the most plausible place to look, given coding constraints, not as a
-finding [@gallistel2017coding; @gallistel2018finding] [Marr:I]. Gallistel meets a second challenge, that
-synapses demonstrably control memory, by distinguishing *what* is stored (a readable quantity)
-from *whether* synapses are needed to express it, granting in a joint review that synaptic
-strength may govern accessibility [@queenan2017research] (section 8.4) [Marr:I].
+finding [@gallistel2017coding; @gallistel2018finding] [Marr:I]. A philosophical encyclopedia
+reports a second objection from the same review: Dayan doubts "that brains display clean
+Turing-style separation between central processor and read/write memory", and with others
+argues that biologically plausible network models can accommodate at least some of Gallistel's
+case studies [@rescorla2015computational] [Marr:A/I]. Only the review's opening paragraph could be
+read, so this objection is cited as the encyclopedia characterises it, and the review's further
+objections could not be checked. The response, drawn from Gallistel's writings rather than
+from a reply addressed to this review, applies to this challenge and to the related one that
+synapses demonstrably control memory: it distinguishes *what* is stored (a readable quantity) from
+*whether* synapses or distributed networks are needed to express it, granting in a joint
+review that synaptic strength may govern accessibility [@queenan2017research] (section 8.4),
+and arguing that no one has proposed how a number is written into synaptic conductances
+[@gallistel2017coding] [Marr:C/I].
 
 *Open problem.* Part (b) would become a result if a learned quantity were written into and read
 from a non-synaptic medium, or if a synaptic or connectivity code for a quantity were exhibited
@@ -152,8 +162,9 @@ with operations that write and read it.
 
 **Thesis.** The strongest support for Gallistel's positive claim is one well-characterised case,
 an interval stored inside cerebellar Purkinje cells and read on demand. The storing state is
-unidentified, and the RNA and single-cell evidence is suggestive, small-scale and largely
-confined to single laboratories. [Marr:I]
+unidentified, independent laboratories treat the contribution of granule-cell network timing
+as unresolved, and the RNA and single-cell evidence is suggestive, small-scale, largely
+confined to single laboratories and open to alternative readings. [Marr:I]
 
 **The Purkinje interval engram.** In eyeblink conditioning a conditioned stimulus (CS) comes to
 elicit a blink timed to an unconditioned stimulus (US). Johansson and colleagues trained single
@@ -207,14 +218,65 @@ a class covering most neural-network models, "fall short of universal computatio
 sequence into a genomic recording unit [@chen2024symbolic] [Marr:I]. Neither has been shown to
 operate in neurons.
 
-**Challenges and responses.** The honesty clause (charter §4.2) requires four qualifications.
-No replication of the Purkinje result from outside the Lund network was found. No
-independent-laboratory replication of the *Aplysia* RNA transfer was found in the peer-reviewed
-literature, and the memory transferred is a nonassociative sensitization, not a quantity. The
-memory-transfer claims of the 1960s failed replication across laboratories
-[@byrne1966memory]. And because the learned pause is activated through mGluR7
-[@johansson2015activation], the stored value could sit downstream of that receptor, in
-ion-channel or receptor states rather than nucleic acids: "cell-intrinsic" is not
+**Challenges and responses.** The honesty clause (charter §4.2) requires qualifications on three fronts.
+
+*The Purkinje result.* It is replicated within the Lund network
+[@johansson2015activation; @jirenhed2017learned], but no independent replication, failed
+replication or paper dedicated to criticising it was located (search of 2026-12-07). Its
+target is the network-timing account of eyeblink conditioning, in which different sets of
+granule cells are active at different times during the CS and responding is suppressed at
+unreinforced times; a lesion prediction of that simulation was confirmed in rabbits
+[@medina2000timing] [Marr:A/I]. Later readings, most from independent laboratories, qualify the
+result rather than reject it. A joint review by two Lund authors and a network-timing author
+answers the worry that direct parallel-fibre stimulation drives granule cells antidromically,
+but concludes that whether time-varying granule-cell input also contributes "remains an open question"
+[@johansson2016mechanisms]; another review calls the granule layer's contribution to learned
+timing "unresolved" [@raymond2018computational] [Marr:A/I]. In awake mice an independent
+laboratory, noting the field's reliance on decerebrate preparations, found molecular-layer
+interneuron activity correlated with conditioned responses, findings it calls "not mutually
+exclusive" with the intrinsic result [@tenbrinke2015evolving]; removing both parallel-fibre
+long-term depression and interneuron inhibition severely impaired but did not abolish
+conditioning, and the authors allow that an intrinsic mechanism "may still depend on optimized
+synaptic inputs" [@boele2018impact] [Marr:I]. An independent model places the interval memory
+in individual parallel-fibre synapses, reading the Lund data as a novel form of synaptic
+plasticity, and reports that the presence of mGluR7 on Purkinje cells is "highly
+controversial" because a later study with specific immunostaining found none on their spines or
+cell bodies [@mandwal2021biochemical] [Marr:A/I]. An in vitro mouse-slice study from the same research
+line reproduced suppression of simple spikes during the CS but did not observe adaptive timing,
+which its authors suggest may reflect recording duration [@gornov2026classical] [Marr:I]. The
+Lund group's case against network timing rests on its earlier finding, in decerebrate ferrets,
+that one or two mossy-fibre impulses can suffice to elicit a conditioned Purkinje-cell response
+with a normal time course, which "poses a serious challenge to the standard view of the role of
+parallel fiber impulses in response timing" [@jirenhed2011time], and on the passage-of-time
+model [@ricci2023computational] and the single-trial analysis [@gallistel2022quantitative]
+[Marr:I]. The result is therefore replicated within one network and qualified, not refuted,
+outside it.
+
+*The Aplysia RNA transfer.* No independent replication was found among the 125 citing works
+screened on 2026-12-07, and the memory transferred is a nonassociative sensitization, not a
+quantity. Peer-reviewed comments offer other readings. An independent *Aplysia* nociception
+researcher questions whether the transferred RNA belongs to the engram at all: it "might be
+produced within any neurons (or other cell types) strongly activated (directly or indirectly)
+by the noxious shock", the hyperexcitability of dissociated nociceptors is unlikely to explain
+enhanced responses to weak tactile stimuli, and the test reveals an "allodynia-like effect"; he
+proposes a test stimulus that activates the nociceptors as a further check
+[@walters2018nociceptive] [Marr:I]. A review from the engram-connectivity camp notes that the
+RNA was taken from animals immediately after recall, not in a steady state
+[@ortegadesanluis2022understanding], and Langille and Brown read the result as consistent with
+the synaptic theory, the altered gene expression likely serving to change synaptic weights, with
+the excitability increase as support [@langille2018synaptic] [Marr:I]. On the authors' side, a
+review co-authored by Glanzman, which weighs synaptic and non-synaptic accounts, calls the
+result "[t]he strongest challenge to date to the synaptic plasticity hypothesis of memory
+storage" and suggests nuclease-resistant circular RNAs as an
+answer to how donor RNA escapes degradation [@abraham2019plasticity] [Marr:I]; no reply to the
+nociceptive reading was located. A further commentary could not be read and is not
+characterised here [@mattei2018memory].
+
+*Earlier transfer claims and the storing state.* The memory-transfer claims of the 1960s failed
+replication across laboratories [@byrne1966memory]. And because the learned pause is activated
+through mGluR7 [@johansson2015activation], whose location on Purkinje cells is itself disputed
+[@mandwal2021biochemical], the stored value could sit downstream of that receptor, in
+ion-channel or receptor states rather than nucleic acids, or in synapses: "cell-intrinsic" is not
 "polynucleotide", so the Purkinje result supports part (c) of Table 8.1 only in its weaker form
 [Marr:I]. The molecular side replies that these are reasons to look inside the cell, guided by
 coding constraints [@gallistel2017coding; @gallistel2021physical], and that cells demonstrably
@@ -229,8 +291,11 @@ possibility, not of actuality; the molecular hypothesis is unconfirmed but not r
 
 **Thesis.** The engram programme has the strongest causal evidence in the area, and its own
 pivotal experiment dissociates optogenetic memory retrieval from increased synaptic *strength*.
-Ryan and Gallistel jointly read this as showing that strength does not store the information, a
-reading that synaptic-plasticity theorists do not share. The programme has not shown how a
+Ryan and Gallistel jointly read this as showing that strength does not store the information;
+on the review's reading of the synaptic-plasticity sources (Table 8.2), these theorists do not
+share that reading, though no direct published reply from them was located. The synaptic
+camp's answer to the turnover argument, PKMζ maintenance, faces a published knockout challenge,
+which its proponents answer with a compensation account. The programme has not shown how a
 quantity is written into or read from an ensemble. [Marr:I]
 
 **Capturing engrams.** Optogenetic reactivation of dentate gyrus cells tagged during fear
@@ -263,6 +328,29 @@ that PSD-95 shapes connectivity and contributes to stability [@ortegadesanluis20
 programmatic statement holds that memories may be "isomorphic topological structures within the
 brain's microanatomical circuitry" [@ryan2021engram] [Marr:I].
 
+No direct reply to the 2015 result from the synaptic camp was located (search of 2026-12-07);
+its sources engage it only in passing. Lisman's reviews cite it with "but see"
+[@lisman2017criteria; @lisman2018memory], and Langille and Brown's survey of opposition to the
+synaptic theory does not cite it [@langille2018synaptic]. Titley, Brunel and Hansel give the
+synaptic-learning interpretation that photostimulation "simply bypasses the need for
+sufficiently strong synaptic drive", before arguing that intrinsic excitability may suffice
+[@titley2017neurocentric]; Abraham, Jones and Glanzman note
+that whether other synapses in the circuit escaped the protein-synthesis inhibitor "is not yet
+known", and that believers in the synaptic hypothesis could read the connectivity model as
+keeping synapses somewhere in the circuit as the critical units of storage
+[@abraham2019plasticity]; and Pignatelli, Ryan and Tonegawa themselves, in a 2016 forum, call the idea that
+synapses active at encoding dictate engram-cell connectivity "compatible with the broad view
+that synapses are the basic units of information storage" [@poo2016memory] [Marr:I]. A
+synaptic-side interpretation not framed as a reply comes from amygdala engrams: after complete
+retrograde amnesia, optogenetic stimulation of auditory inputs to the lateral amygdala "failed to
+induce memory recall", and the authors conclude that "synapse-specific plasticity guarantees the
+identity and storage of individual memories" [@abdou2018synapsespecific] [Marr:I]; it stimulated
+input terminals, not tagged engram cell bodies as in the 2015 study, so it does not contradict
+that result directly. The one direct commentary located comes from the retrieval-failure
+tradition: it agrees that the amnesia is a retrieval deficit and offers a state-dependency
+account [@gisquetverrier2016commentary] [Marr:I]. The synaptic row of Table 8.2 is therefore
+this review's reading of those sources, not a reply its authors published.
+
 **Table 8.2.** Readings of the engram-under-amnesia result.
 
 | Position | Where the information is | Role of synaptic strength | Sources |
@@ -270,7 +358,8 @@ brain's microanatomical circuitry" [@ryan2021engram] [Marr:I].
 | Engram connectivity | Pattern of connections among engram cells | Retrieval | [@ryan2015engram; @ortegadesanluis2023engram] |
 | Intracellular molecular | Inside cells | Accessibility, in the joint review | [@gallistel2021physical; @queenan2017research] |
 | Complementary | Both | Accessibility | [@queenan2017research] |
-| Synaptic plus intrinsic | Synaptically modified assemblies with intrinsic plasticity | Storage and expression | [@langille2018synaptic; @lisman2018memory; @titley2017neurocentric] |
+| Synaptic plus intrinsic (the review's reading; passing engagements only) | Synaptically modified assemblies with intrinsic plasticity | Storage and expression | [@langille2018synaptic; @lisman2018memory; @titley2017neurocentric; @abraham2019plasticity] |
+| Retrieval failure | Not addressed; amnesia read as a state-dependent retrieval deficit | Not addressed | [@gisquetverrier2016commentary] |
 
 **The synaptic case.** Optogenetic long-term depression (LTD) of auditory inputs to the amygdala
 inactivated a conditioned fear memory in rats, and optogenetic LTP reactivated it
@@ -283,14 +372,34 @@ excitability helps decide which cells join an engram [@titley2017neurocentric;
 @lisman2018memory]. On turnover, Crick posed the problem of how memories outlast their molecules
 and himself suggested that continual interaction among synaptic proteins could preserve a
 modified state [@crick1984memory]; Lisman formalised a bistable kinase switch
-[@lisman1985mechanism]; and the continual interaction of the protein kinase PKMζ with its
-postsynaptic anchor KIBRA maintains
-late-phase LTP and spatial memory, including one-month-old memory, "despite PKMζ turnover"
-[@tsokas2024kibra] [Marr:I]. The same study reports that in PKMζ-knockout mice, LTP and memory
-are maintained by compensating protein kinase C isoforms that the antagonists do not affect
-[@tsokas2024kibra], so other kinases can take over maintenance when PKMζ is absent [Marr:I]. This
-study, which builds on a long PKMζ literature, is the synaptic camp's strongest answer to the
-turnover argument. Its own difficulty is volatility: synaptic connections are "highly volatile" even
+[@lisman1985mechanism]; and the protein kinase PKMζ has been proposed as the molecule that keeps
+potentiation going [@sacktor2017genetics]. That proposal met a published challenge. Two 2013 studies found normal
+learning and memory in mice lacking PKMζ, and one also found normal hippocampal LTP; in it, ZIP,
+the inhibitory peptide used in the earlier PKMζ erasure experiments, "still reverses LTP" in the
+knockouts, "indicating that the effects of ZIP are independent of PKM-ζ" [@volk2013pkm], and in
+the other, ZIP and a scrambled control inhibited PKMζ and two related isoforms with similar
+constants in vitro [@lee2013prkcz] [Marr:I]. Other laboratories questioned ZIP's specificity: it
+did not inhibit PKMζ in cultured cells or brain slices [@wuzhang2012cellular], it was
+excitotoxic to cultured hippocampal neurons [@sadeh2015zeta], and infused into the hippocampus of
+anaesthetised rats it reduced local field potentials about as much as lidocaine, "a serious confound in interpreting the
+behavioral effects of ZIP" [@leblancq2016zip] [Marr:I]. The PKMζ camp's response is
+compensation. In PKMζ-null mice the related atypical isoform PKCι/λ is persistently activated
+during LTP maintenance; PKMζ antisense blocks late LTP and spatial long-term memory in
+wild-type but not null mice, and a PKCι/λ antagonist does the reverse, so "persistent PKCι/λ activation
+compensates for PKMζ loss in PKMζ-null mice" [@tsokas2016compensation]; on this account PKMζ is
+"the principal PKC isoform that maintains LTP and long-term memory" under physiological
+conditions, with compensating kinases behind it [@sacktor2017genetics] [Marr:I]. The 2024 study
+belongs to this reply. It disrupted maintenance with two dimerization antagonists rather than
+ZIP, showed that the continual interaction of PKMζ with its postsynaptic anchor KIBRA maintains
+late-phase LTP and spatial memory, including one-month-old memory, "despite PKMζ turnover", and
+reports that in knockouts compensating protein kinase C isoforms, which the antagonists do not
+affect, maintain LTP and memory [@tsokas2024kibra] [Marr:I]. This review did not search for replies
+by the knockout authors to the compensation account. The linking inference matters here: these are
+implementational results about how synaptic potentiation is maintained, so they bear on the
+associative view's synaptic store, not on Gallistel's computational claim about what kind of
+quantity must be stored [Marr:C/I]. PKMζ–KIBRA maintenance is the synaptic camp's strongest answer to the turnover
+argument, but it is the answer to a published challenge, not an uncontested result. The
+synaptic side's own further difficulty is volatility: synaptic connections are "highly volatile" even
 without learning, which "poses a fundamental challenge to the synaptic trace theory"
 [@mongillo2017intrinsic] [Marr:I]. A network reply stores memories in a global component of
 connectivity while synapses fluctuate [@susman2019stable] [Marr:A/I], but it stores attractor
@@ -327,18 +436,34 @@ generalises across roles, and downstream computation reads it. Decoding studies 
 first and sometimes the second; that an experimenter's classifier recovers a variable does not
 show that the brain uses it [@jonas2017neuroscientist] [Marr:A/I].
 
-**Thematic roles.** In two fMRI experiments using multivoxel pattern analysis, left mid-superior
-temporal cortex (lmSTC) encoded "who did what to whom" in sentences, with neighbouring subregions
-carrying the current agent and the current patient; the authors suggest these "may function like
-topographically defined data registers, encoding the fluctuating values of abstract semantic
-variables" [@frankland2015architecture] [Marr:A/I]. Encoding models later separated broad roles
+**Thematic roles.** In fMRI experiments using multivoxel pattern analysis, left mid-superior
+temporal cortex (lmSTC) encoded "who did what to whom" in sentences, and role-specific patterns
+were reported for agent and patient in neighbouring subregions: classifiers for the identity of
+the agent and of the patient, trained on sentences with four verbs, generalised to sentences
+with a withheld verb; in a post hoc analysis, role-neutral classifiers for noun identity were at
+chance in those subregions, though only the patient subregion identified its role filler
+significantly better than nouns role-neutrally, the agent subregions trending that way; and
+surface subject and object were not encoded. The authors suggest these subregions
+"may function like topographically defined data registers, encoding the fluctuating values of
+abstract semantic variables" [@frankland2015architecture] [Marr:A/I]. The paper did not report a
+test of whether one code generalises across roles (training on agents and testing on patients,
+or the reverse), so it shows role-specific codes, not one filler code reused in different roles;
+reading the patterns as registers is the authors' algorithmic interpretation of voxel data. A
+third experiment in the supplementary material (41 participants) replicated the result within
+the laboratory, with a selective patient subregion but weaker evidence for selectivity in the
+agent subregion [@frankland2015architecture]; no replication by another laboratory was found
+[Marr:A/I]. Encoding models later separated broad roles
 shared across verbs in lmSTC, narrow noun–verb conjunctions in anterior-medial prefrontal cortex,
 and pattern-separated events in a hippocampal subregion [@frankland2020two] [Marr:A/I]; the
 authors frame the programme as a search for the brain's language of thought
-[@frankland2020concepts]. A preprint reanalysis with superposition models derived from
-tensor-product representations found role-binding encodings "non-orthogonal, and therefore
-spatially overlapping", favouring distributed over register-like codes, though
-the authors call the evidence on role selectivity "equivocal" [@lalisse2021distributed]
+[@frankland2020concepts]. A preprint reanalysis of the second experiment's data with
+superposition models derived from tensor-product representations argues that the bindings are
+distributed and non-orthogonal ("non-orthogonal, and therefore spatially overlapping"), unlike
+the data registers of a computer, though the authors call the evidence on role selectivity
+"equivocal" [@lalisse2021distributed] (preprint) [Marr:A/I]. It is exploratory and uncorrected,
+with effects of about 1–2%; in its own role-swap cross-decoding, patients decoded with agent
+patterns were not significant in any region, while agents decoded with patient patterns trended
+in the patient region and were significant over all voxels [@lalisse2021distributed]
 [Marr:A/I].
 
 **Ranks and structural position.** In monkey lateral prefrontal cortex, cells coded object
@@ -385,7 +510,7 @@ task variables in a "disentangled" format, and only after inference was learned
 
 | Code | Population | Role | Filler | Separable? | Status |
 |---|---|---|---|---|---|
-| Thematic role [@frankland2015architecture; @frankland2020two] | Adults, fMRI | Agent, patient | Noun | Regionally, with conjunctions; overlap on reanalysis | Internal replication only; contested |
+| Thematic role [@frankland2015architecture; @frankland2020two] | Adults, fMRI | Agent, patient | Noun | Role-specific regional codes, with conjunctions; no cross-role test reported; overlap on preprint reanalysis | Internal replication (supplementary experiment) only; contested |
 | Ordinal rank [@ninokura2004integration; @xie2022geometry] | Macaques | Rank | Object or location | Subspaces; conjunctive cells too | Single studies |
 | Comparison context [@bausch2026distinct] | 16 patients | Question | Picture | Largely separate populations | Single study |
 | Episode [@kolibius2023hippocampal] | 30 patients | None | Whole episode | No (conjunctive) | Single study |
@@ -492,7 +617,8 @@ products violate variable-value independence while human judgments of pairs shar
 dynamic role–filler binding, not conjunctive coding, "is necessary to get symbolic processing out
 of a neural computing architecture" [@hummel2011getting] [Marr:A]. On the other side, the preprint tensor
 reanalysis of section 8.5, which does not engage Martin and Doumas, decodes the fMRI role data
-better than a localist model [@lalisse2021distributed]. Indirection and key–value schemes are
+better than a localist model, in exploratory, uncorrected tests whose authors call the
+role-selectivity evidence "equivocal" [@lalisse2021distributed]. Indirection and key–value schemes are
 closest to Gallistel's architecture and to the separate-population result of
 [@bausch2026distinct] [Marr:A/I]. Against synchrony, Shadlen and Movshon argued that the evidence
 for binding by synchrony is weak and the hypothesis faces computational problems
@@ -561,9 +687,22 @@ or parietal lesions made homing on a circular platform inaccurate [@parron2004ev
 Anterior thalamic inactivation disrupted both head-direction and grid signals
 [@winter2015disruption] [Marr:I]: the heading input is necessary for the grid code, as
 path-integration models require, but this is a test at the neural level, not of homing
-behaviour. Grid cells in bats lack continuous theta oscillations [@yartsev2011grid], which counts
-against oscillatory-interference algorithms because those generate grid periodicity from
-theta-band interference [Marr:A/I].
+behaviour. Grid cells in crawling bats were recorded without continuous theta oscillations and
+with almost no theta modulation of spiking; the authors presented this as strong evidence
+against oscillatory-interference models, which propose that interference between somatic and
+dendritic theta-band oscillations in single neurons turns a temporal oscillation into a
+spatially periodic grid, the rival class being network models based on attractor dynamics
+[@yartsev2011grid] [Marr:I]. The conclusion was contested in print. Barry, Bush, O'Keefe and
+Burgess argued that the bat data "may be consistent with these models, with the apparent lack
+of theta rhythmicity reflecting slow movement speeds and low firing rates"
+[@barry2012models]; Yartsev, Witter and Ulanovsky replied that the comment's rat comparison set
+was biased (only 58% of its grid cells theta-modulated, analysed during near-immobility), that
+the bat data "have adequate statistical power to detect theta rhythmicity—if it was present",
+and that the comment ignored their disproof of "second generation" models, and upheld their
+interpretation [@yartsev2012reply] [Marr:I]. The question is contested, not settled, and later
+evidence on theta and grid firing is not reviewed here. On this review's inference, not a claim
+of either side, both model classes are implementational proposals for the same periodic code,
+so the dispute bears on the mechanism that generates the code, not on its format [Marr:A/I].
 
 **Challenges and responses.** In complete darkness, mouse grid cells lose periodicity even with
 head-direction signals largely preserved [@chen2016absence], and grid scale rescales with the
@@ -602,14 +741,15 @@ re-examined), and on either view grids need constraints beyond the task [Marr:A]
 
 **Format, value and vehicle.** Claims about format are algorithmic and claims about cells and
 modules implementational; what links them is which state differences downstream operations are
-sensitive to [Marr:A/I]. Three things can be discrete:
-*variables* (a finite set of registers with distinct roles), *values* (each register takes one of
-finitely many differentiated values, Goodman's syntactic disjointness and finite differentiation
-for notational schemes [@goodman1968languages]) and *vehicles* (countable cells, columns,
-modules). Lewis distinguishes analog representation by primitive magnitudes from digital
+sensitive to [Marr:A/I]. Three things can be discrete, labelled as in Chapters 00, 03 and 05:
+*variables* (D1: a finite set of registers with distinct roles), *values* (D2: each register
+takes one of finitely many differentiated values, Goodman's syntactic disjointness and finite
+differentiation for notational schemes [@goodman1968languages]) and *vehicles* (D3: countable
+cells, columns, modules). D1 and D2 concern format [Marr:A]; D3 concerns implementation [Marr:I]
+and by itself settles nothing about format. Lewis distinguishes analog representation by primitive magnitudes from digital
 representation by differentiated multi-digit magnitudes [@lewis1971analog], and Maley argues that
 analog/digital is not continuous/discrete [@maley2011analog] [Marr:A]. The head-direction ring is
-a discrete variable with an analog value. Grid cells, by contrast, form a few modules with
+a discrete variable with an analog value (D1 without D2). Grid cells, by contrast, form a few modules with
 distinct scales that can respond independently to environmental change, a "discrete topography"
 unlike graded sensory maps [@stensola2012entorhinal] [Marr:I]; coding economy predicts module
 scale ratios of 1.4 to 1.7 for realistic neurons, matching measurement [@wei2015principle]
@@ -619,7 +759,7 @@ scale ratios of 1.4 to 1.7 for realistic neurons, matching measurement [@wei2015
 analyses assume, it is multi-digit in Lewis's terms, each digit a continuous phase: an
 analog-valued, digit-structured code, of the combinatorial kind Gallistel prefers to a rate code
 [@gallistel2017coding]. Because it achieves error correction, the usual reason for wanting
-discrete values, without discrete values, it weakens the case for making discrete values
+discrete values, without discrete values, it weakens the case for making discrete values (D2)
 necessary for symbolhood (Chapter 13) [Marr:C/A]. This format analysis is this review's synthesis
 from the cited sources, and whether downstream readers decode the grid code module by module is
 untested. Two limits matter for Gallistel's argument: the grid code holds the animal's *current*
@@ -689,7 +829,8 @@ representations that index the current locations of objects" [@kibbe2013object];
 can keep an object's categorical identity while losing its perceptual identity
 [@kibbe2019conceptually] [Marr:A]. On this evidence an object file is a variable: a token that
 persists while its values are bound, changed or lost, with indexing cheap and binding costly
-[Marr:A].
+[Marr:A]. In the terms of section 8.7, persistence of an index after its features are lost is
+D1 evidence, a discrete variable [Marr:A].
 
 **Load signals.** In adults, inferior intraparietal sulcus (IPS) activity is fixed at about four
 objects regardless of complexity, while superior IPS and lateral occipital complex track a number
@@ -740,7 +881,17 @@ extra cost [@luck1997capacity] did not replicate for features from the same dime
 indexed from the features stored per object [@luria2011shape; @awh2007visual]. For this chapter
 the hybrid is the important reading: symbols require
 discrete *indexes*, not slot-based storage of *content*, and the evidence favours the former more
-strongly [Marr:A]. Two cautions remain: the infant index-without-features paradigm has not been
+strongly [Marr:A]. Stated with the labels of section 8.7: persistence of an index after its
+features are lost is D1 evidence (a discrete variable); a ratio-independent limit of about
+three items in infants (Chapter 05), and a limit of about four in adults, with all-or-none loss
+above it, is D2
+evidence for the *set* of indexes, which takes one of a few states, and it is this D2 reading
+that the continuous-resource accounts contest [@bays2008dynamic; @vandenberg2012variability;
+@schurgin2020psychophysical] and the slot reply defends [@adam2017clear;
+@ngiam2023distinguishing]; the features bound to an index may be graded; and no D3 (vehicle)
+claim is made, since the load signals do not identify countable physical carriers for the
+indexes. Reading the limit as D2 for the set of indexes is this review's linking inference
+[Marr:A]. Two cautions remain: the infant index-without-features paradigm has not been
 replicated outside the Leslie and Kibbe laboratories, and transient induced gamma in adult scalp
 EEG tracks miniature saccades [@yuvalgreenberg2008transient], which counsels caution about the
 one-group infant gamma results though it does not refute their occlusion-specific pattern
@@ -754,7 +905,7 @@ one-group infant gamma results though it does not refute their occlusion-specifi
 | Object-file pointers [@thyer2022storage; @kibbe2013object] | Yes | Proposed: features bound to and updated within the file [@kahneman1992reviewing] | Untested | No (working memory) | Replicated signals; infant paradigm from one research group |
 | Hippocampal index [@teyler2007hippocampal] | Proposed | Proposed | Not proposed | Proposed (episodic memory) | Theory |
 | Key–value memory [@gershman2025keyvalue] | Keys distinct from values | By key | Not addressed | Not addressed | Review and models |
-| Purkinje engram [@gallistel2022quantitative] | Not applicable | Read by input volley | No | Not reported | One research network |
+| Purkinje engram [@gallistel2022quantitative] | Not applicable | Read by input volley | No | Not reported | Replicated within one research network; granule-cell contribution unresolved [@raymond2018computational] |
 
 *Open problem.* Do cache barcodes persist across days, and does reactivating one bias search to
 its cache? Do content-independent pointer signals appear in infants, monkeys and crows and
@@ -841,28 +992,47 @@ offers a stored quantity, a bound role and an address together.
 - Gallistel's argument has three separable parts: that learned quantities are stored as readable
   symbols is well supported behaviourally [Marr:C]; that associative synaptic weights cannot be those symbols
   rests on coding arguments and dissociations, not proof [Marr:I]; that the symbols are
-  intracellular molecules is the least supported [Marr:I].
+  intracellular molecules is the least supported [Marr:I]. Of Dayan's critical review only the
+  opening paragraph could be checked; its separation objection is known through an encyclopedia's
+  report, and the response from Gallistel's writings is that the argument concerns what is
+  stored, not whether synapses or networks express it [Marr:A/I].
 - The best evidence for a stored, readable quantity is the cell-intrinsic Purkinje interval
-  engram; it is unreplicated outside one network, and its storing state, possibly receptor or
-  channel state rather than nucleic acid, is unidentified [Marr:I].
+  engram; it is replicated only within one network, no independent replication or dedicated
+  critique was located, independent laboratories treat the contribution of granule-cell network
+  timing as unresolved, the location of mGluR7 on Purkinje cells is disputed, and its storing
+  state, possibly receptor, channel or synaptic state rather than nucleic acid, is unidentified;
+  the Lund group's case against network timing rests on its own mossy-fibre and model results
+  [Marr:I]. The *Aplysia* RNA transfer is unreplicated, and peer-reviewed comments read it as
+  nociceptive sensitization or question when the RNA was taken; the authors' side offers
+  circular RNA as an answer to degradation, and no reply to the nociceptive reading was located
+  [Marr:I].
 - Engram studies causally establish that tagged ensembles suffice to express specific memories,
   and that synaptic potentiation and depression can switch such
   memories off and on; one pivotal experiment dissociates retrieval from synaptic potentiation,
-  but the programme has mostly tested categorical content, so connectivity and molecular storage
-  remain undiscriminated [Marr:I].
+  a result the synaptic camp has engaged only in passing, but the programme has mostly tested
+  categorical content, so connectivity and molecular storage remain undiscriminated [Marr:I].
+- The synaptic answer to protein turnover, PKMζ–KIBRA maintenance, replies to a published
+  challenge: PKMζ knockouts showed normal memory and the specificity of the inhibitor ZIP was
+  challenged, and the PKMζ camp answers that other atypical kinases compensate in the knockouts
+  [Marr:I]. The dispute bears on the synaptic store, not on what kind of quantity must be stored
+  [Marr:C/I].
 - Neural codes for roles, ranks, contexts, rules and invariant concepts generalise across fillers,
   sometimes in separable populations or subspaces; conjunctive codes coexist, and the evidence is
-  correlational [Marr:A/I].
+  correlational. The thematic-role codes are role-specific, with no reported test of one filler
+  code across roles, and a preprint reanalysis reads them as distributed [Marr:A/I].
 - Binding theories divide on role–filler independence: synchrony and indirection preserve it, tensor binding violates it on Martin and Doumas's argument, and no family has a
   specific neural signature [Marr:A/I].
 - The hippocampal-entorhinal system holds registers for path integration, with position causally
   tested against behaviour and heading as a necessary input to the position code; on the
   untested assumption of module-by-module read-out, its grid code is an analog-valued,
   digit-structured, error-correcting code for current state, not a long-term addressable store
-  [Marr:A/I].
+  [Marr:A/I]. Whether bat grid cells without theta rule out oscillatory-interference models of
+  how the code is generated is contested in print [Marr:I].
 - Chickadee barcodes and object-file pointers are candidate content-independent indexes that, on
   this review's analysis, meet the first of Gallistel's demands; keyed retrieval, indirection and (for barcodes) persistence are untested
-  [Marr:A/I].
+  [Marr:A/I]. Object files are D1 evidence (an index persists when its features are lost) and,
+  contested by continuous-resource accounts, D2 evidence for the set of indexes, on this review's
+  linking inference; their features may be graded, and no D3 claim is made [Marr:A].
 - Decisive evidence would join read, write and rewrite of quantitative or bound content to causal
   tests of independence and addressing, at matched grain; no experiment has met that standard
   [Marr:C/A/I].
@@ -873,10 +1043,15 @@ offers a stored quantity, a bound role and an address together.
   interval by a predictable amount, rather than abolish the pause?
 - Can two different downstream computations or behavioural readouts be shown to read the same
   cell-intrinsic interval engram, confirming read-many access?
+- Does a laboratory outside the Lund network reproduce the cell-intrinsic interval, including in
+  awake animals with interneurons intact, where granule-cell timing could also contribute?
 - Can an engram be written with a specific CS–US interval by optogenetic or chemogenetic means,
   and does disrupting engram connectivity or intracellular state alter the written value?
 - Does RNA transfer of an associative memory with quantitative content succeed in an independent
-  laboratory under blind, preregistered conditions?
+  laboratory under blind, preregistered conditions, and does a test stimulus that activates
+  nociceptors separate transferred memory from nociceptive sensitization?
+- Do independent laboratories confirm, without ZIP, that PKMζ maintains established memory in
+  wild-type animals and that PKCι/λ takes over maintenance in knockouts?
 - Does focal perturbation of the lmSTC agent subregion selectively swap or degrade agent
   assignment in reversible sentences while leaving lexical identity intact?
 - Does perturbing a rank-specific prefrontal subspace disrupt recall of the item at that rank only?
@@ -935,3 +1110,53 @@ Adversarial review for Marr discipline, coverage of the brief in `workflows/chap
 - Tagged seven further citation-bearing claims that lacked a Marr tag (8.2 twice, 8.3, 8.5, 8.7 twice, 8.8).
 - Summary: added a bullet for sections 8.1 and 8.9 (linking hypotheses). "Necessary and sufficient" narrowed to "suffice", the only claim the body supports. Gallistel part (a) now "well supported behaviourally", as in Table 8.1. The grid bullet now states the read-out assumption and the neural-level status of the heading test.
 - Open questions: replaced "What neural mechanism implements negation, quantification and multiplace predicates?", which no single experiment could settle, with a recording test for two-place relations and negation. Added the formal-isomorphism question from 8.9, settleable by formal analysis.
+
+### Honesty and verification pass (2026-12-07)
+
+Applied the outcomes of `workflows/residuals_verify_outcomes_2026-12-07.json` for triage items R02, R03, R09, R15, R27, R42, R47 and R48 (note 08 addendum; note 14 addendum, R03; records in `bibliography/verification/*_p90.json`), LLM-assisted. Changes:
+
+- Introduction and 8.3 thesis (R47): the Purkinje result is now described as one for which independent laboratories treat the contribution of granule-cell network timing as unresolved; the RNA and single-cell evidence is "open to alternative readings".
+- 8.2 challenges (R09, unverifiable): kept Dayan's verified opening-paragraph quotation; added his separation doubt only as the encyclopedia reports it [@rescorla2015computational]; stated that the review's further objections could not be checked; extended Gallistel's response (what is stored, not whether synapses or networks express it; no proposal for writing a number into conductances [@gallistel2017coding]). This restores, in a permitted form, the separation point the earlier evidence review had dropped.
+- 8.3 challenges (R47): "No replication ... outside the Lund network" replaced by the search outcome (replicated within the network; no independent replication or dedicated critique located), the network-timing target [@medina2000timing], the qualified independent readings [@johansson2016mechanisms; @raymond2018computational; @tenbrinke2015evolving; @boele2018impact], the mGluR7-location dispute and synaptic model [@mandwal2021biochemical], the in vitro study without adaptive timing [@gornov2026classical], and the Lund response [@jirenhed2011time; @ricci2023computational; @gallistel2022quantitative]. The storing-state caveat now includes synaptic state.
+- 8.3 challenges (R48): the RNA-transfer qualification now reports the citing-works screen (125 works, 2026-12-07), the peer-reviewed nociceptive-sensitization reading [@walters2018nociceptive], the timing-of-extraction caveat [@ortegadesanluis2022understanding], Langille and Brown's synaptic reading, and the authors' side [@abraham2019plasticity]; an unread commentary is named but not characterised [@mattei2018memory]. This replaces the earlier dropped press criticism with peer-reviewed sources.
+- 8.4 thesis (R27, checked and corrected): "a reading that synaptic-plasticity theorists do not share" now reads "on the review's reading of the synaptic-plasticity sources (Table 8.2) ... though no direct published reply ... was located".
+- 8.4 (R27): new paragraph on how synaptic-side sources engage Ryan et al. (2015) only in passing [@lisman2017criteria; @lisman2018memory; @titley2017neurocentric; @abraham2019plasticity; @poo2016memory], a synapse-specific interpretation not framed as a reply [@abdou2018synapsespecific], and the one direct commentary, from the retrieval-failure tradition [@gisquetverrier2016commentary]. Table 8.2: synaptic row labelled as the review's reading, with Abraham et al. added; new retrieval-failure row.
+- 8.4 (R02): the KIBRA–PKMζ result is now presented as the answer to a published challenge: the 2013 knockout studies [@volk2013pkm; @lee2013prkcz], the ZIP-specificity critiques [@wuzhang2012cellular; @sadeh2015zeta; @leblancq2016zip], the compensation reply [@tsokas2016compensation; @sacktor2017genetics], and the 2024 study's use of dimerization antagonists rather than ZIP. Added the linking inference (bears on the synaptic store, not on what kind of quantity must be stored); "strongest answer" now qualified as "not an uncontested result". 8.4 thesis notes the challenge.
+- 8.5 (R15, checked and confirmed): Frankland and Greene now use the common wording (role-specific patterns for agent and patient; no reported test of one code across roles; preprint reanalysis argues for distributed, non-orthogonal bindings), with the held-out-verb test, chance-level role-neutral decoding, absent surface subject and object coding, and the supplementary internal replication (41 participants; weaker agent-region selectivity). The reanalysis is marked exploratory and uncorrected, with its own mixed role-swap cross-decoding. Table 8.3 thematic-role row updated; 8.6 mention of the reanalysis qualified.
+- 8.7 (R03): the bat theta result is now reported with the published exchange [@barry2012models; @yartsev2012reply] as contested, not settled; the mechanism gloss rests on the abstract of Yartsev et al. (2011) [@yartsev2011grid]; added that both model classes concern how the code is generated, not its format.
+- 8.7 and 8.8 (R42, consistency): introduced the D1/D2/D3 labels used in Chapters 00, 03 and 05, and stated the common reading: index persistence after feature loss is D1 evidence; a ratio-independent limit with all-or-none loss is D2 evidence for the set of indexes, contested by continuous-resource accounts with the slot reply; bound features may be graded; no D3 claim. Marked as the review's linking inference.
+- Table 8.6: Purkinje status now "Replicated within one research network; granule-cell contribution unresolved".
+- Summary: Gallistel bullet notes the Dayan limitation; Purkinje bullet updated (R47) and RNA-transfer comments added (R48); engram bullet notes passing engagement only (R27); new PKMζ bullet (R02); codes bullet states the role-specific wording (R15); grid bullet notes the contested theta exchange (R03); index bullet gives the D-labels (R42).
+- Open questions: added an independent and awake-preparation test of the Purkinje interval (R47), a nociceptor-activating test for RNA transfer (R48) and an independent, ZIP-free test of PKMζ maintenance and compensation (R02).
+
+### Adversarial check of the honesty and verification pass (2026-12-07)
+
+Independent check of the pass above against the note 08 and note 14 addenda, the `_p90`
+verification records and the triage items listing Chapter 08, LLM-assisted. All eight items
+(R02, R03, R09, R15, R27, R42, R47, R48) were found applied. Corrections:
+
+- 8.2 (R09): Gallistel's response is now described as drawn from his writings, not as a reply
+  addressed to Dayan's review; Summary bullet gives the response with the challenge.
+- 8.3 (R47): "Independent readings" relabelled "later readings, most from independent
+  laboratories", since one is a joint review with Lund authors; the Lund mossy-fibre result is
+  stated as in the source (a conditioned Purkinje-cell response with a normal time course, in
+  decerebrate ferrets), not as a normally timed conditioned response; Summary bullet gives the
+  Lund group's case.
+- 8.3 (R48): Langille and Brown's reading restated as in the addendum (gene products likely
+  change synaptic weights, the excitability increase cited as support); Abraham, Jones and
+  Glanzman described as a review weighing synaptic and non-synaptic accounts, matching its
+  synaptic-row placement in Table 8.2; Summary bullet gives the authors' circular-RNA answer and
+  the absence of a reply to the nociceptive reading.
+- 8.4 (R02, R27): thesis no longer says PKMζ maintenance "is itself the reply" to the knockout
+  challenge (the proposal preceded it; the compensation account is the reply); the PKMζ
+  proposal now cites the PKMζ camp's review [@sacktor2017genetics]; LeBlancq et al.'s species
+  and preparation added; the linking inference retagged [Marr:C/I]; Titley et al.'s turn to
+  intrinsic excitability restored; Summary bullet gives the linking inference.
+- 8.5 (R15): added that only the patient subregion beat role-neutral decoding significantly,
+  the agent subregions trending, as the verification record reports.
+- 8.7 (R03): the yartsev2011grid sentence retagged [Marr:I], matching note 14; the closing
+  format point marked as this review's inference, as note 14 marks it.
+- 8.8 (R42): the adult limit is no longer called ratio-independent; the Summary index bullet
+  marks the D2 reading as the review's linking inference.
+- Digest: matching changes to key claims 8 and 14 and to the Dayan, molecular-evidence,
+  synaptic-theory and bat-theta challenges.

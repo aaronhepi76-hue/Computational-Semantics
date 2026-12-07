@@ -10,13 +10,15 @@ method: LLM-assisted digest of a reviewed chapter, see workflows/chapters.js
 
 ## Thesis
 
-Number is an abstract variable that generalises across modality, format and low-level
-features and enters ordering and approximate arithmetic on untrained values; in the dominant
-magnitude system it is discrete in its variables, not its values [Marr:A]. A small-set index
-system is supported in birds and fish but is task-dependent and in primates rests mainly on one
+Number is an abstract variable that generalises across modality, format and low-level features
+and enters ordering and approximate arithmetic on untrained values; in the dominant magnitude
+system it is discrete in its variables, not its values [Marr:A]. A small-set index system is
+supported in birds and fish but is task-dependent and in primates rests mainly on one
 laboratory; exact labels need training and no animal induces a successor function [Marr:A].
 Number and rule neurons are the strongest implementational evidence for variable-like states
-but leave storage and role binding open [Marr:A/I]. Transitive inference in monkeys defeats its
+but leave storage and role binding open; network re-tests weaken, without removing, the
+untrained-network challenge to an inborn code and support the conclusion that tuning alone does
+not diagnose a symbolic code [Marr:A/I]. Transitive inference in monkeys defeats its
 associative target, exclusion is widespread, the disjunctive syllogism is contested and
 structured counterfactual inference is undemonstrated [Marr:A]. Role binding is documented
 within the social domain but not across domains, so the relational reinterpretation hypothesis
@@ -59,10 +61,15 @@ within the social domain but not across domains, so the relational reinterpretat
    format [@nieder2012supramodal; @ditz2020formatdependent] [Marr:A/I], occur without training
    and in the convergently evolved crow pallium [@viswanathan2013neuronal;
    @wagener2018neurons; @ditz2015neurons] [Marr:I]. *Established*; the step to a category
-   variable is a linking inference.
+   variable is a linking inference, and tuning alone does not diagnose a symbolic code
+   (network re-tests below) [Marr:A/I].
 8. Rule neurons encode the active rule independently of operands and generalise to new
    stimuli in monkeys and crows [@wallis2001single; @bongard2010basic; @veit2013abstract]
-   [Marr:A/I]. *Replicated*; no reuse outside the trained task family.
+   [Marr:A/I]; in crows the rules are "match" and "nonmatch", coded by 68 of 336
+   nidopallium neurons in the delay, and no neuron signalling whether two stimuli match
+   is reported [@veit2013abstract] [Marr:A/I]. *Replicated*; no reuse outside the trained
+   task family. No single-neuron sameness code in birds or insects was located
+   [Marr:I].
 9. First-order same/different is learned from bees to apes [@giurfa2001concepts;
    @martinho2016ducklings] but often tracks display variability [@wasserman2010same;
    @katz2006same] [Marr:A]. *Replicated with caveats.*
@@ -129,8 +136,16 @@ within the social domain but not across domains, so the relational reinterpretat
 - **Bee sign reversal** [@shaki2020nothing]: reply [@howard2020reply] [Marr:A]. Open.
 - **Number units in untrained networks** [@nasr2019number; @kim2021visual]: the test is
   invalid when the image sample is small relative to the number of units
-  [@zhang2020numerosity]; no symbolic-camp reply found; tuning alone
-  does not diagnose a symbolic code [Marr:A/I]. Gallistel: tuned codes do not explain storage
+  [@zhang2020numerosity]. Re-tests (2023-2026; some preprints) find the units persist at low
+  rates, not zero, with larger samples [@chapalain2025encoding; @truong2026reassessing;
+  @brandes2025cnns], are not needed for numerosity readout in trained networks
+  [@mistry2023learning; @chapalain2025encoding], and in untrained networks track low-level
+  image statistics and are unstable across initialisations [@chapalain2025encoding;
+  @cai2026perceptual] [Marr:A]. Reply: with the original criterion such units are again
+  found (7.7% untrained, 5.7% trained), unit selectivity in untrained networks is real, and
+  learning refines it [@cho2026learning] (preprint). No symbolic-camp reply found. The
+  challenge to an inborn code is weakened, not removed; tuning alone does not diagnose a
+  symbolic code [Marr:A/I]. Gallistel: tuned codes do not explain storage
   [@gallistel2018finding] [Marr:I].
 - **Bee and duckling relations** [@guiraud2018highspeed; @cope2018abstract;
   @hupe2017comment; @langbein2017comment]: [@giurfa2021learning; @martinho2017response];
@@ -141,6 +156,12 @@ within the social domain but not across domains, so the relational reinterpretat
 - **Rat sequence rules** [@corballis2009rats]: which rule, not whether [@mondragon2009rats];
   perceptual-primitive accounts [@endress2009perceptual] are an internal dispute [Marr:A].
   The tamarin study [@hauser2002rule] is retracted.
+- **Nutcracker halfway rule** [@kamil1997seedstoring]: a critique [@biegler1999how], known
+  here only through the reply's summary, holds that averaging stored vectors for the two
+  nearest training separations would give halfway search without a rule; reply: test
+  separations lay within the trained range, and two data features (not read) argue against
+  the model [@kamil1999how] [Marr:A]. The transfer is interpolation; extrapolation not shown
+  in the sources checked.
 - **Value transfer** [@wynne1995reinforcement]: refuted in monkeys [@gazes2012cognitive;
   @jensen2015implicit], though very large value manipulations control some pairings
   [Marr:A].
@@ -187,12 +208,15 @@ within the social domain but not across domains, so the relational reinterpretat
   fish (primates narrower) [Marr:A/I]; neural tuning is graded [Marr:A/I].
 - **Operations over variables**: met for ordering and arithmetic on untrained values in
   monkeys, pigeons and chicks [Marr:A]; operation apart from operands in monkey and crow rule
-  neurons [Marr:A/I]; nutcracker halfway rule interpolation only [Marr:C/A]; zero no exact
-  operand [Marr:A].
+  neurons [Marr:A/I]; nutcracker halfway rule interpolation only [@kamil1999how]
+  [Marr:C/A]; zero no exact operand [Marr:A].
 - **Role–filler binding**: met within the social domain (baboons, chimpanzees, ravens)
   [Marr:A]; dolphins and a sea lion bind arbitrary symbols to a fixed-arity template
-  [@herman1984comprehension; @gisiner1992sequence] [Marr:A]; no neural numerosity-to-role
-  binding; no cross-domain reuse [Marr:A].
+  [@herman1984comprehension; @gisiner1992sequence], which the sea-lion researchers read as
+  learned conditional discriminations [@schusterman1988artificial] and later as complex
+  associative learning [@cook2021mind], while Herman defended a syntactic reading
+  [@herman1988language; @herman1999dolphin] [Marr:A]; no neural numerosity-to-role binding;
+  no cross-domain reuse [Marr:A].
 - **Hierarchical recursion**: two-level rank-and-kin hierarchy in baboons and crow means–ends
   hierarchy [Marr:A]; no embedding tested in dolphins [Marr:A]; baboons learned geometric
   features without composing them [@dighierobrecht2026testing], while humans show additive
@@ -225,4 +249,7 @@ within the social domain but not across domains, so the relational reinterpretat
 - Do crow or monkey neurons signal same/different abstracting over number, colour and shape?
 - Does a symbolic geometric model beat a rotation-invariant one in crows or monkeys, and does
   any non-human show the effect non-visually?
-- Do nutcrackers extrapolate the halfway rule outside the trained range?
+- Do nutcrackers extrapolate the halfway rule outside the trained range, separating a
+  rule from vector averaging?
+- Does silencing number-tuned neurons in naive crows or chicks impair numerosity
+  judgments?

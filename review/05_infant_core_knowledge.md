@@ -57,11 +57,12 @@ algebraic-rule design (section 7).
 **The argument.** Where a domain-specific system (sections 3 to 6) has a diagnosed limit,
 the limit marks its format. Discreteness in both senses is clearest in the object-index
 system: its pointers are distinct registers that persist when their features are lost
-(D1), and the set of pointers takes one of a few states and fails catastrophically above
-them (D2). Number and geometry are D1 registers with analog values. The domain-general
-claims (sections 7 and 8) are contested, rule learning empirically and pre-verbal logic
-representationally. Section 9 treats composition and external symbols; section 10 weighs
-the replication record.
+(D1), and, by the linking inference stated in section 3.2, the set of pointers takes one
+of a few states and fails catastrophically above them (D2), a reading that
+continuous-resource accounts contest. Number and geometry are D1 registers with analog
+values. The domain-general claims (sections 7 and 8) are contested, rule learning
+empirically and pre-verbal logic representationally. Section 9 treats composition and
+external symbols; section 10 weighs the replication record.
 
 **Table 1.** Signatures that diagnose format in the infant literature, each with the foil
 it excludes.
@@ -115,13 +116,28 @@ are found in animals reared with no or very reduced experience [@vallortigara201
 permanence developed without occlusion events but failed with temporally non-smooth
 objects, which Prasad and colleagues read as confirming a prediction of temporal learning
 models [@prasad2019using], whereas a later preprint from the same laboratory reports
-permanence surviving thousands of contrary "teleporting" events [@wood2024object]
-(preprint). Great apes and 19- to 30-month-old children solve visible and invisible
-displacement problems at comparable levels [@call2001object; @barth2006tracking], but a
-critical review concludes that once blinding and associative strategies are controlled,
-evidence for understanding invisible displacement "remains only for great apes"
-[@jaakkola2014animals]. [Marr:C] Chapter 04 treats the cross-species object-tracking
-signature.
+permanence surviving thousands of contrary "teleporting" events [@wood2024object].
+
+*Invisible displacement across species.* Great apes and 19- to 30-month-old children solve
+visible and invisible displacement problems at comparable levels [@call2001object;
+@barth2006tracking]. Hand-raised corvids reach Piaget's Stage 6 (search after invisible
+displacement): all nine Eurasian jays tested [@zucca2007piagetian] and six carrion crows,
+with one task exception [@hoffmann2011ontogeny]; magpies [@pollok2000development] and
+rooks [@cornero2024object] less clearly (ambiguous Stage 6 evidence in magpies, marked
+individual differences in rooks). Stage 6 was also reported in four psittacine species
+[@pepperberg1990object]. Dogs pass only when the displacement device ends next to the
+target box, suggesting an associative rule ("search near the device"), whereas 18- and
+24-month-old children show no such adjacency effect [@collierbaker2004dogs]. [Marr:C/A]
+**Challenge.** A critical review finds many such studies unblinded or without associative
+controls and concludes that, once these are applied, evidence for understanding invisible
+displacement "remains only for great apes" [@jaakkola2014animals]. **Response.**
+Pepperberg replies that newer grey-parrot data answer the cueing charge and that the line
+between associative and inferential mechanisms is hard to draw [@pepperberg2015reply];
+eye-tracking tests in dogs, which avoid the search confound, show that dogs expect an
+occluded object to persist, though they do not test an invisible displacement
+[@volter2023dogs]. [Marr:C] On the controlled evidence, persistence is shared across
+clades, but tracking an object through an invisible displacement is secure only in great
+apes. Chapter 04 treats the cross-species object-tracking signature.
 
 **Challenge and response.** Developmental-systems theorists argue that the
 nativist–empiricist debate distracts from developmental process, citing spatial
@@ -235,9 +251,7 @@ capacity rises from one item in the youngest infants to up to four by 13 months
 The index-plus-binding architecture is variable–value binding of the kind role–filler
 independence requires: the same index keeps its identity while its bound features change.
 The converse half, one feature value bound to different indexes without loss of either,
-has not been tested separately in infants. [Marr:A] Index and features thus dissociate in
-development and in memory, which supports reading the index as a variable rather than a
-stored percept, on feature-loss evidence from one research group.
+has not been tested separately in infants. [Marr:A]
 
 *Implementation and the adult bridge.* In adults, inferior intraparietal activity is fixed
 at about four objects whatever their complexity, while superior intraparietal and lateral
@@ -262,6 +276,15 @@ low-precision memories cannot produce [@ngiam2023distinguishing; @adam2017clear]
 00 and 13). The debate divides *discrete index* from *discrete content*: discrete pointers
 could index items whose features are stored with graded precision [@buschman2011neural].
 [Marr:A] Only the first three diagnostics have been applied fully to infants.
+
+*Linking inference.* The format reading of this section has two steps. Persistence of an
+index after its features are lost is evidence for a discrete variable rather than a stored
+percept (D1), so far from one research group. A ratio-independent limit of about three
+items with catastrophic failure above it is evidence that the set of indexes takes one of
+a few discrete states (D2); in infants this second step rests on the limit alone, because
+all-or-none loss has been tested only in adults, where continuous-resource accounts
+contest it and the slot reply defends it. The features bound to an index may be graded,
+and no claim is made about a discrete physical vehicle (D3). [Marr:A]
 
 **Table 2.** Discreteness diagnostics applied to the infant object system (after gap note
 16).
@@ -484,13 +507,24 @@ like children and rats, remembering geometric and landmark information but faili
 conjoin them [@hermervazquez1999sources]. The result has not generalised: it appeared only
 under incidental learning, a spatial secondary task impeded feature use at least as much,
 and there was no impairment in a larger room [@ratliff2008language; @hupbach2007spatial].
-Gap note 15 adds two results against the adult claim: people with severe agrammatic or
-global aphasia integrated landmark and geometry like controls, even under a concurrent
-verbal task [@bek2010language], and in healthy adults shadowing disrupted reorientation
-only when instructions were unclear and extraneous visual information was present, with
-prose and non-word syllables having similar effects [@bek2013dual]. [Marr:A] The strong
-claim, language as the online combiner in adults, is therefore not supported, and the
-original result is *contested*.
+Gap note 15 adds two results against the adult claim: in a small lesion series, people
+with severe agrammatic or global aphasia integrated landmark and geometry like controls,
+even under a concurrent verbal task [@bek2010language], and in healthy adults shadowing
+disrupted reorientation only when instructions were unclear and extraneous visual
+information was present, with prose and non-word syllables having similar effects
+[@bek2013dual]. [Marr:A] The strong claim, language as the online combiner in adults, is
+therefore not supported, and the original result is *contested*. The evidence that
+capacities survive aphasia does not extend to reasoning in general: people with severe
+aphasia also perform formal logic tasks normally [@kean2026evidence], but among 107
+left-hemisphere stroke patients those with aphasia were disproportionately impaired on the
+relational items of Raven's matrices, with left temporal and inferior parietal lesions
+[@baldo2010relational], and stroke patients' card-sorting scores track their language
+comprehension and naming, with those whose language deficits are most profound especially
+impaired [@baldo2005problem; @baldo2015impaired]. That these deficits reflect verbal
+working memory or inner speech is the authors' suggestion [@baldo2015impaired], not a
+tested account, and the reply from accounts that put a language of thought first is that,
+in 80 patients, loss of fluid intelligence tracked damage to the domain-general
+multiple-demand network rather than to language regions [@woolgar2018fluid] (Chapter 07, section 5). [Marr:A/I]
 
 A developmental version survives in weakened form. Four-year-olds who heard an expression
 making the red wall task-relevant ("The red wall can help you get the sticker"), with no
@@ -518,9 +552,11 @@ distance and sense?
 ## 6. Agents, event roles and social partners
 
 **Thesis.** Infants represent the goal of an agent's action and expect agents to act
-efficiently, and one study finds abstract agent and patient roles at 7 months; the
-replication record supports caution about the goal-encoding demonstrations, and
-multi-laboratory tests have failed to support some higher-level social claims. [Marr:C/A]
+efficiently, and one study finds abstract agent and patient roles in social events at 7
+months, while a role-reversal effect for non-social launching events has failed to
+replicate; the replication record supports caution about the goal-encoding demonstrations,
+and multi-laboratory tests have failed to support some higher-level social claims.
+[Marr:C/A]
 
 *Goals and efficiency.* Six- and 9-month-olds habituated to a hand reaching for one of two
 toys looked longer, after the toys swapped places, when the hand grasped the new toy than
@@ -541,11 +577,23 @@ take to implicate an abstract variable such as force, work or effort [@liu2017te
 B showed surprise in habituation and pupillometry when the roles reversed. The authors
 infer an abstract agent/patient structure that generalises across event types, the kind of
 thematic-role structure they say a propositional language of thought implies, and a
-combinatorial capacity [@papeo2024abstract]. A cross-population review finds strong
-support for abstract Agent and Patient categories; clear evidence that Goal and Recipient
-are abstract, but mixed evidence on whether they form one category or two; and no clear
-evidence of abstraction for Instrument [@rissman2019thematic]. [Marr:A] The 7-month result
-is a single study and was shown only for social interactions.
+combinatorial capacity [@papeo2024abstract]; a commissioned dispatch (not peer reviewed)
+endorses that reading in its summary, which raises no challenge (its full text was not
+checked) [@hafri2024cognitive].
+A cross-population review finds strong support for abstract Agent and Patient categories;
+clear evidence that Goal and Recipient are abstract, but mixed evidence on whether they
+form one category or two; and no clear evidence of abstraction for Instrument
+[@rissman2019thematic]. [Marr:A] The 7-month result is a single study and was shown only
+for social interactions. For non-social causal events the evidence is inconsistent.
+Leslie and Keeble reported that 6-month-olds dishabituated to a reversed launching event
+(one object setting another in motion), a result Meewis and colleagues describe as a
+proposal that infants attribute agent and patient roles [@leslie1987infants]; Meewis and
+colleagues could not replicate it in 6-month-olds, found no reversal-specific effect in
+adults or Guinea baboons, and conclude that inconsistent results call the role-reversal
+paradigm for launching events into question [@meewis2026evidence]. [Marr:A] Only that
+study's abstract was checked; it does not test Papeo et al.'s posture and position cues,
+so the two results do not conflict, but it leaves the extension of abstract roles to
+non-social events without consistent support.
 
 *Social partners.* Young infants prefer to look at native-language speakers, older infants
 accept toys from them and preschoolers choose them as friends, with accent sufficing
@@ -561,19 +609,21 @@ replication of goal-based anticipation (after Cannon and Woodward, 2012) found t
 infants anticipate paths, not goals [@ganglmayer2019infants]. ManyBabies 4 (37
 laboratories, 567 included infants aged 5.5 to 10.5 months) found no preference for
 helpers over hinderers, 49.34 percent choosing the helper [@lucca2025infants], contrary to
-the original report [@hamlin2007social]. For implicit false belief, a preregistered adult
-replication of four anticipatory-looking tasks reliably replicated only one, which failed
-once confounds were removed [@kulke2018implicit]; a two-laboratory direct replication with
-160 two-year-olds found no action anticipation even when belief was irrelevant, so the
-paradigm cannot assess false belief at that age, and the authors draw no conclusion about
-its presence or absence [@kampis2021twolab]; and ManyBabies 2 found knowledge-based
-anticipation in adults but not as predicted in toddlers [@schuwerk2025action] (preprint).
-[Marr:C] **Response.** Baillargeon, Buttelmann and Southgate give methodological and
-theoretical reasons why failed replications of early false-belief findings may not
-undercut the original claims [@baillargeon2018interpreting]; violation-of-expectation
-false-belief findings [@onishi2005infants] use a different measure, so the
-anticipatory-looking failures bear on them only indirectly. No multi-laboratory
-replication of the rational-action paradigm [@gergely1995taking] was found.
+the original report [@hamlin2007social]; the ManyBabies 4 report's later correction
+notice concerns only an exploratory analysis and alters no conclusion [@lucca2025infants]. For implicit false belief, a preregistered
+adult replication of four anticipatory-looking tasks reliably replicated only one, which
+failed once confounds were removed [@kulke2018implicit]; a two-laboratory direct
+replication with 160 two-year-olds found no action anticipation even when belief was
+irrelevant, so the paradigm cannot assess false belief at that age, and the authors draw
+no conclusion about its presence or absence [@kampis2021twolab]; and ManyBabies 2 found
+knowledge-based anticipation in adults but not as predicted in toddlers
+[@schuwerk2025action] (preprint). [Marr:C] **Response.** Baillargeon, Buttelmann and
+Southgate give methodological and theoretical reasons why failed replications of early
+false-belief findings may not undercut the original claims [@baillargeon2018interpreting];
+violation-of-expectation false-belief findings [@onishi2005infants] use a different
+measure, so the anticipatory-looking failures bear on them only indirectly. No
+multi-laboratory replication of the rational-action paradigm [@gergely1995taking] was
+found.
 
 **Format.** No Table 1 diagnostic has been applied to the agent system. The generalised
 cost variable is a candidate D1 register with a magnitude value, though one variable has
@@ -581,17 +631,19 @@ not been distinguished from three learned similarities; agent and patient, if th
 result holds, are distinct role registers whose fillers change across events. [Marr:A]
 
 *Open problem.* Does the 7-month agent/patient structure extend to non-social causal
-events, and does goal encoding survive a multi-laboratory replication with path and goal
-manipulated orthogonally?
+events in a paradigm other than launching reversal, whose effect has not replicated, and
+does goal encoding survive a multi-laboratory replication with path and goal manipulated
+orthogonally?
 
 ## 7. Algebraic rule learning: design, meta-analytic profile and replication failure
 
 **Thesis.** The 1999 rule-learning design was the strongest behavioural argument that
 pre-verbal infants compute operations over variables. Its logic stands and the published
-literature is positive, but the effect failed a close four-lab replication and a
-30-laboratory registered replication; what survives is neural evidence of identity
-detection from birth, which does not decide between a variable-based rule and an identity
-detector. [Marr:A]
+literature is positive, but the effect failed a close four-lab replication, a
+30-laboratory registered replication and a one-laboratory follow-up to 18 months, and no
+reply by the original authors has been located; what survives is neural evidence of identity detection
+from birth and one unreplicated EEG study of label–structure binding, neither of which
+decides between a variable-based rule and an identity detector. [Marr:A]
 
 *The design and its target.* Marcus and colleagues familiarised 7-month-olds for about two
 minutes with ABA or ABB syllable strings (*ga ti ga* versus *ga ti ti*); at test, infants
@@ -626,11 +678,14 @@ from ABC tracks the repetition relation, not particular tokens; that licenses an
 detector [Marr:A], not a rule over variables. High-density EEG in 150 five-month-olds
 showed that after brief pairing of ABA or AAB structures with arbitrary pictures (a fish,
 a lion), infants expected the structure-appropriate picture for new words and generalised
-to the reversed order, picture before structure, which the authors interpret as a
-bidirectional symbol–referent mapping rather than a conditioned association
-[@kabdebon2019symbolic]. [Marr:A/I] Linking inference: an expectation that generalises to
-new tokens and to the reversed direction is what a bidirectional mapping between a label
-and a structure predicts and a unidirectional association does not.
+to the reversed order, picture before structure, which the authors read as a
+bidirectional symbol–referent mapping over abstract variables, "beyond conditioned
+associations" [@kabdebon2019symbolic]. [Marr:A/I] Linking inference: an expectation that
+generalises to new tokens and to the reversed direction is what a bidirectional mapping
+between a label and a structure predicts and a unidirectional association does not. It is
+the strongest remaining infant evidence for abstract variables, but a single study awaiting
+independent replication, and it does not settle whether the structure side needs a
+variable-based rule rather than an identity detector.
 
 *Meta-analytic profile.* A meta-analysis of 20 reports (63 experiments, 1,318 infants)
 reported an overall effect of g = 0.25 (p = .002), with learning most likely from
@@ -643,16 +698,37 @@ difference in looking to consistent and inconsistent test items [@geambasu2023ro
 ManyBabies 3, a registered-report conceptual replication in 30 laboratories (31 samples;
 839 infants tested, 650 analysed; 5 to 12 months), found no rule-learning effect, strong
 statistical evidence for the null, no moderation by age, multilingualism or procedure, and
-no evidence of learning in 30 of 31 samples [@visser2026manybabies]. A different 2009
-Kovács–Mehler paper, on bilingual cognitive gains, also failed a close multi-centre
-replication [@spit2023robustness]. [Marr:C] No published reply by Marcus or co-authors to
-ManyBabies 3 was found.
+no evidence of learning in 30 of 31 samples [@visser2026manybabies]. A preregistered
+follow-up retested one ManyBabies 3 laboratory's infants about six months later with the
+same eye-tracking task: with 74 infants at each occasion (5 to 12, then 11 to 18 months),
+its analyses gave no evidence of rule learning at either occasion and no clear
+stability of individual scores; only the second occasion is new data, extending the null
+to 18 months [@wagner2026stability]. A different 2009 Kovács–Mehler paper, on bilingual
+cognitive gains, also failed a close multi-centre replication [@spit2023robustness].
+[Marr:C]
+
+The ManyBabies 3 authors answer stimulus-based defences: their syllables differed from the
+originals in five ways (natural rather than synthesised speech and acoustic controls among
+them), but a symbolic rule should generalise over any discriminable tokens, the four-lab
+replication failed with the original stimuli, and one participating laboratory found no
+effect even with four minutes of familiarisation. They concede that "some unidentified
+property of our stimuli or design" cannot be ruled out, and state that the null challenges
+the claim that infants learn abstract rules but does not resolve whether rule learning can
+be explained by network models without symbolic representations [@visser2026manybabies].
+[Marr:A] No published reply by Marcus or his co-authors to either replication was located
+in a search on 7 December 2026; S. P. Johnson, Marcus's co-author on later rule-learning
+studies [@marcus2007infant; @johnson2009abstract], is among the ManyBabies 3 authors; that is co-authorship
+of the consortium report, not a separate statement of position.
 
 **Responses available to the camp.** Neural sensitivity to repetition structure
 [@gervain2008neonate; @kabdebon2019symbolic] and dependence on communicative framing
 [@rabagliati2019profile] do not restore the behavioural effect: the meta-analysis pooled
 the literature the registered replications tested, and ManyBabies 3 found no moderation by
-procedure.
+procedure. The replicating authors leave two positions open, that infants can make the
+abstraction but this task is not a sensitive or reliable assay of it [@wagner2026stability]
+and that an unidentified stimulus or design property impeded infants' rule learning
+[@visser2026manybabies]; these are concessions by the replicating teams, not replies by
+the camp, and neither restores the effect.
 
 **Internal debate: variables or perceptual primitives?** Marcus holds that infant rule
 learning implements operations over variables [@marcus1999rule; @marcus2001algebraic].
@@ -666,13 +742,15 @@ performance suggested reliance on *same* only [@hochmann2018infants;
 same/different generalisation at 7 and 9 months but found it with four exemplars, with
 signatures of analogical comparison [@ferry2015prelinguistic]. [Marr:A] *Same* without
 *different*, the adjacent-over-non-adjacent asymmetry from birth and the speech advantage
-fit an identity primitive better than a general algebra, though an identity primitive
-whose output can be bound to an arbitrary label [@kabdebon2019symbolic] is already more
-than a perceptual detector.
+fit an identity primitive better than a general algebra. The 5-month EEG result adds a
+bidirectional mapping from the detected structure to an arbitrary label, which on its
+authors' reading goes beyond a conditioned association [@kabdebon2019symbolic], but it
+does not show whether the structure side is a rule over variables or an identity detector.
 
 *Open problem.* Would neural measures in a preregistered multi-laboratory study show
-generalisation where looking times failed, and would a non-identity rule (AB-then-BA with
-new tokens) dissociate an identity detector from a variable-based rule?
+generalisation where looking times failed, would the 5-month label–structure mapping
+replicate independently, and would a non-identity rule (AB-then-BA with new tokens)
+dissociate an identity detector from a variable-based rule?
 
 ## 8. Pre-verbal logic: disjunctive inference or minimal models?
 
@@ -878,39 +956,44 @@ preference (d = 0.35) than the prior meta-analytic mean (0.67); for this one phe
 the gap is consistent with, but does not by itself establish, inflation of published
 infant effects [@frank2020quantifying]. ManyBabies 3 found no rule learning
 [@visser2026manybabies], ManyBabies 4 no helper preference [@lucca2025infants], and
-anticipatory-looking false-belief effects did not replicate (sections 6 and 7). [Marr:C] No multi-laboratory study has yet tested the core systems' signature
-limits; their support comes from convergence across designs and species. The failures
-cluster in paradigms that infer abstract or social content from small looking-time
-differences, where the rich-interpretation challenge of section 1 also bites.
+anticipatory-looking false-belief effects and the launching role-reversal effect did not
+replicate (sections 6 and 7). [Marr:C] No multi-laboratory study has yet tested the core
+systems' signature limits; their support comes from convergence across designs and
+species. The failures cluster in paradigms that infer abstract or social content from
+small looking-time differences, where the rich-interpretation challenge of section 1 also
+bites.
 
 **Table 4.** Format, signature limits and replication status by system.
 
 | System | Format (D1 / D2) | Signature limits | Replication status | Key sources |
 |---|---|---|---|---|
-| Object indexes | Discrete pointers (D1, D2); features bound at cost, their format open | About 3; catastrophic failure above; chunking; index survives feature loss | Limit replicated across tasks; across species in birds and fish, task-dependent in primates; feature-loss signature one research group | [@feigenson2005limits; @kibbe2011infants] |
+| Object indexes | Discrete pointers (D1; D2 by inference, contested); features bound at cost, possibly graded; no D3 claim | About 3; catastrophic failure above; chunking; index survives feature loss | Limit replicated across tasks; across species in birds and fish, task-dependent in primates; feature-loss signature one research group | [@feigenson2005limits; @kibbe2011infants] |
 | Kind individuation | Sortal or property cluster (contested) | Spatiotemporal priority; kinds near 12 months, earlier in some tasks | Robust phenomenon; onset task-dependent | [@xu1996infants; @stavans2019catastrophic] |
 | Number: OTS | Discrete pointers, no cardinal symbol | Limit 3; fails 1 vs 4 and 3 vs 6 | Replicated | [@feigenson2002representations; @feigenson2003tracking] |
 | Number: ANS | D1 register, analog value | Ratio (3:1 at birth, 2:1 at 6 months); cross-modal | Replicated; newborn result one group, whose small–large split at birth admits a single-system reading | [@izard2009newborn; @xu2000large; @coubart2014dissociation] |
 | Places | D1 register, analog metric value (inferred, not diagnosed) | Distance and sense, not length or angle | Pattern replicated; encapsulation contested | [@hermer1994geometric; @lee2012navigation] |
 | Forms | Analog shape code | Blind to sense; not integrated with layout | Few studies | [@dillon2013core] |
-| Repetition rules | Variable or identity detector (contested) | Adjacent over non-adjacent; no *different* | Behavioural effect failed multi-lab replication | [@gervain2008neonate; @visser2026manybabies] |
+| Repetition rules | Variable or identity detector (contested) | Adjacent over non-adjacent; no *different* | Behavioural effect failed close and multi-lab replications and a one-laboratory follow-up to 18 months; label binding single study | [@gervain2008neonate; @visser2026manybabies; @wagner2026stability; @kabdebon2019symbolic] |
 | Logic | Logical symbols or minimal models (contested) | Exclusion at 17 to 20 months; exclusive "or" about 5 years | Infant looking single-group; search replicated | [@cesanaarlotti2018precursors; @feiman2022development] |
-| Agents and roles | Teleological structure; agent/patient roles (no format diagnostic applied) | Non-mentalistic in first year; roles shown for social events only | Goal encoding contested; helper preference failed; roles single study | [@gergely2003teleological; @papeo2024abstract; @lucca2025infants] |
+| Agents and roles | Teleological structure; agent/patient roles (no format diagnostic applied) | Non-mentalistic in first year; roles shown for social events only | Goal encoding contested; helper preference failed; social roles single study; launching role reversal failed to replicate | [@gergely2003teleological; @papeo2024abstract; @lucca2025infants; @meewis2026evidence] |
 | External symbols | Referential construal | Words 3 to 4 months; pictures 15 to 24 months; models about 3 years | Words-versus-tones one group; verbal update single study; others replicated within groups | [@ferry2010categorization; @deloache1987rapid; @ganea2007thinking] |
 
 **The format comparison.** Read through the D1/D2 distinction, the table resolves the
 apparent conflict between calling core systems analog and calling them symbolic. The
 object-index system is discrete in both senses: its pointers are distinct registers that
-survive the loss of their features (D1, shown so far by one research group), and the set
-of pointers takes one of a few states and fails catastrophically above them (D2); whether
-the bound features are D2 is open. [Marr:A] Number and geometry are D1-discrete registers
-with type-specific operations but analog values (for geometry, by inference), symbolic in the sense of variables and
-operations, not of a discrete vocabulary. [Marr:A] The domain-general claims, operations
-over variables and logical operators, are where the evidence is weakest: the behavioural
-rule-learning effect does not replicate, and a minimal model is argued to predict the
-first-year logic observations. [Marr:A] That pattern fits equally Carey's position that
-discrete, domain-general symbols are built later and the position that they are present
-but masked by task demands; the infant data alone do not decide (Chapter 13).
+survive the loss of their features (D1, shown so far by one research group), and, by the
+linking inference of section 3.2, the set of pointers takes one of a few states and fails
+catastrophically above them (D2), a reading contested by continuous-resource accounts and
+not yet tested for all-or-none loss in infants; the bound features may be graded, and no
+claim about a discrete vehicle (D3) is made. [Marr:A] Number and geometry are D1-discrete
+registers with type-specific operations but analog values (for geometry, by inference),
+symbolic in the sense of variables and operations, not of a discrete vocabulary. [Marr:A]
+The domain-general claims, operations over variables and logical operators, are where the
+evidence is weakest: the behavioural rule-learning effect does not replicate, and a
+minimal model is argued to predict the first-year logic observations. [Marr:A] That
+pattern fits equally Carey's position that discrete, domain-general symbols are built
+later and the position that they are present but masked by task demands; the infant data
+alone do not decide (Chapter 13).
 
 ## Summary
 
@@ -918,10 +1001,16 @@ but masked by task demands; the infant data alone do not decide (Chapter 13).
   agents and social partners; their limits mark format where diagnostics have been
   applied (objects, number), and whether they are perceptual or conceptual is unresolved.
   [Marr:C]
+- Across species, hand-raised Eurasian jays and carrion crows reach Stage 6 (magpies and
+  rooks less clearly), four parrot species are reported to, and dogs appear to pass by an
+  associative rule; on blinded, associatively controlled evidence, invisible displacement
+  is secure only in great apes, with Pepperberg's newer parrot data offered as a reply.
+  [Marr:C/A]
 - Object files are discrete in both senses, about three pointers that fail
-  catastrophically and ratio-independently above that limit (D2) and persist when their
-  features are lost (D1, shown by one research group): the clearest infant case of a
-  variable with separately bound values. [Marr:A]
+  catastrophically and ratio-independently above that limit (D2, by this chapter's linking
+  inference, contested by continuous-resource accounts) and persist when their features
+  are lost (D1, shown by one research group): the clearest infant case of a variable with
+  separately bound, possibly graded values. [Marr:A]
 - The 12-month shift to kind-based individuation changes which information infants
   recruit, not their representational type; language is one route to kinds, not a
   precondition, and whether infant kinds are sortals is open. [Marr:A]
@@ -931,13 +1020,19 @@ but masked by task demands; the infant data alone do not decide (Chapter 13).
   [Marr:A/I]
 - Reorientation uses a specialised code for surface distance and sense, analog by
   inference rather than diagnosis; strict encapsulation is contested, and language as
-  online combiner fails in adults with aphasia and under matched secondary tasks. [Marr:A]
+  online combiner fails in a small series of adults with severe aphasia and under matched
+  secondary tasks, although aphasic patients show relational-reasoning deficits (Chapter
+  07).
+  [Marr:A]
 - Infants encode goals and expect efficient action, but goal encoding is contested,
-  helper preference failed a 37-laboratory test, and abstract agent and patient roles rest
-  on one study. [Marr:C/A]
-- Algebraic rule learning failed close and 30-laboratory replications; neural data show
-  identity detection from birth and label–structure binding at 5 months, which do not
-  decide between a variable-based rule and an identity primitive. [Marr:A]
+  helper preference failed a 37-laboratory test, abstract agent and patient roles rest on
+  one study of social events, and a launching role-reversal effect failed to replicate.
+  [Marr:C/A]
+- Algebraic rule learning failed close and 30-laboratory replications and a
+  one-laboratory follow-up to 18 months, and no reply by the original authors was located (search of 7 December 2026);
+  neural data show identity detection from birth and, in one unreplicated study,
+  label–structure binding at 5 months, which do not decide between a variable-based rule
+  and an identity primitive. [Marr:A]
 - Pre-verbal disjunctive inference is a live debate: first-year looking and pupil data are
   argued to fit both logical operators and a minimal one-model account, while search tasks
   place exclusion at 17 to 20 months. [Marr:A]
@@ -958,6 +1053,8 @@ but masked by task demands; the infant data alone do not decide (Chapter 13).
   controls used in infant individuation work?
 - Can a core representation enter an inference outside its input domain while keeping its
   signature limit, as the conceptual reading allows and the perceptual reading forbids?
+- Under blinding and associative controls, do corvids or parrots track an object through
+  an invisible displacement, or is the capacity confined to great apes?
 - Is the newborn 3:1 number-matching effect replicated by an independent laboratory with
   rate and total duration dissociated?
 - Does children's reorientation by surface distance show a ratio signature, as an analog
@@ -965,10 +1062,11 @@ but masked by task demands; the infant data alone do not decide (Chapter 13).
   and sense?
 - Does goal encoding survive a multi-laboratory replication with path and goal
   manipulated orthogonally, and does the 7-month agent/patient structure extend to
-  non-social events?
+  non-social events in a paradigm other than launching reversal?
 - Does a multi-laboratory EEG study of new-token ABA/ABB items find generalisation where
-  ManyBabies 3's looking times did not, and do infants learn a non-identity rule (AB then
-  BA, new tokens) that an identity detector cannot represent?
+  ManyBabies 3's looking times and the follow-up's eye-tracking did not, does the 5-month
+  label–structure mapping replicate independently, and do infants learn a non-identity
+  rule (AB then BA, new tokens) that an identity detector cannot represent?
 - In scenes where the 1-to-1 mapping and disjunctive-syllogism accounts predict different
   looking outcomes, which outcome surprises 12-month-olds, and does first success with
   *different* coincide with exclusion by negation at 17 to 20 months?
@@ -1011,3 +1109,20 @@ but masked by task demands; the infant data alone do not decide (Chapter 13).
 - Summary: rewritten to cover every section, adding bullets for agents, composition and replication, with D1/D2 and inferred-format qualifications. Removed the overclaim that every core system has a format-diagnosing limit.
 - Open questions: merged duplicates. Added the sortal test, the perceptual-versus-conceptual test, a ratio-signature test of the child place system and a single-capacity test of symbolic construal. Shortened the in-section open problems that repeated them.
 - Style and length: ERP defined at first use; repetition trimmed so that prose (excluding tables, headings, citations and tags) is about 8,900 words; paragraphs reflowed.
+
+### Honesty and verification pass (2026-12-07)
+
+- R13 (source; no reply located), section 7: the absence of a reply by Marcus or his co-authors to either replication is now dated (search of 7 December 2026) and covers both geambasu2023robustness and visser2026manybabies; S. P. Johnson's co-authorship of the ManyBabies 3 report is stated as co-authorship, not a position.
+- R13 (source; ManyBabies 3 Discussion), section 7: added the ManyBabies 3 authors' answer to stimulus-based defences (five stimulus differences answered; a symbolic rule should generalise over discriminable tokens; original stimuli also failed; no effect with four-minute familiarisation in one laboratory), their concession that an unidentified stimulus or design property cannot be ruled out, and their statement that the null does not settle the network-versus-symbol question.
+- R13a (source added), section 7, thesis, Table 4, Summary, Open questions: added wagner2026stability, a preregistered six-month follow-up of one ManyBabies 3 laboratory (74 infants per occasion) with no rule learning at 5 to 12 or 11 to 18 months; "Responses available to the camp" now names the two positions the replicating authors leave open (insensitive assay; unidentified stimulus property), neither tested.
+- R40 (check confirmed), section 6: no figure changed (1,018 tested, 567 included, 49.34% and 55.85% stand); added that the lucca2025infants correction notice concerns only an exploratory analysis and alters no conclusion.
+- R40a (source added), section 6: the Current Biology dispatch on Papeo et al. (hafri2024cognitive) reported as commissioned, not peer reviewed, endorsing the authors' reading in its summary without raising a challenge there.
+- R40b (source added), section 6 thesis, event roles, Open problem, section 10, Table 4, Summary, Open questions: added meewis2026evidence, a failed replication of Leslie and Keeble's launching role-reversal effect at 6 months (leslie1987infants as its target) with no reversal-specific effect in adults or baboons; stated that it does not test Papeo et al.'s paradigm, that only its abstract was checked, and that role extension to non-social events is therefore without consistent support.
+- R41 (consistency), section 5 and Summary: bek2010language now marked as a small lesion series; added one passage with the lesion counter-evidence (baldo2010relational, baldo2005problem, baldo2015impaired), kean2026evidence on intact formal logic, the authors' untested inner-speech suggestion and the multiple-demand reply (woolgar2018fluid), with a cross-reference to Chapter 07, section 5.
+- R42 (consistency), sections 1, 3.2 and 10, Table 4, Summary: added an explicit linking inference in section 3.2 (index persistence after feature loss is D1 evidence; the ratio-independent limit is D2 evidence for the set of indexes, resting on the limit alone in infants and contested by continuous-resource accounts with the slot reply; bound features may be graded; no D3 claim); sections 1 and 10, Table 4 and the Summary now mark the D2 reading as this inference.
+- R43 (restore), section 2, Summary, Open questions: added a comparative paragraph on invisible displacement from gap note 16 (Eurasian jays and carrion crows at Stage 6; magpies and rooks less clearly; psittacines reported at Stage 6; dogs by an adjacency rule), with Jaakkola's challenge and Pepperberg's reply plus the dog eye-tracking evidence on persistence; summary bullet and open question added.
+- R61 (consistency), section 7, thesis, Table 4, Summary, Open questions: kabdebon2019symbolic now reported as the authors' bidirectional mapping over abstract variables "beyond conditioned associations" (quotation checked against the abstract), the strongest remaining infant evidence for abstract variables from a single study awaiting replication, and not settling rule versus identity detector; the earlier sentence that label binding makes the identity primitive "more than a perceptual detector" was replaced by this statement.
+- Evidence matrix: checked E04-14, E04-15, E04-22 and E04-24; no Strength or Status cell changes as a result of these items (rule learning already C, failed replication; neural measures B; composition B, single study, social roles only; invisible displacement B, secure only in great apes), so the matrix was not edited.
+- Length: prose grew by about 1,000 words to about 9,900 (excluding tables, citation keys and Marr tags), above the 6,000 to 9,000 target, because this pass adds challenges, failed replications and replies; a redundant sentence in section 3.2 and a duplicated preprint flag in section 2 were removed, and no evidential content was cut to compensate.
+- All new keys (wagner2026stability, hafri2024cognitive, meewis2026evidence, leslie1987infants, zucca2007piagetian, hoffmann2011ontogeny, pollok2000development, cornero2024object, pepperberg1990object, pepperberg2015reply, collierbaker2004dogs, volter2023dogs, kean2026evidence, baldo2005problem, baldo2010relational, baldo2015impaired, woolgar2018fluid) are `verified` or `corrected` in references.bib.
+- Adversarial check (2026-12-07): corrected wording that went beyond the notes and records. Wagner et al.'s follow-up is now called one-laboratory in the section 7 thesis, Table 4 and the Summary, and "Bayes-factor analyses" is now "its analyses" (the record does not say the analyses used Bayes factors); the claim that the replicating authors' two open positions "have not been tested" (not in note 05) is replaced by the note's statement that they are concessions, not replies, and do not restore the effect; the Meewis et al. result is attributed so that the agent/patient reading of Leslie and Keeble is given as Meewis et al.'s description (leslie1987infants is not_checked for fidelity), and "unsupported" is softened to "without consistent support" to match "inconsistent" in the note; the dog eye-tracking study is said not to test an invisible displacement rather than to show no inference from one; the ambiguous "its later correction notice" now names the ManyBabies 4 report and cites lucca2025infants; the dispatch sentence states that its full text was not checked; marcus2007infant added beside johnson2009abstract for Johnson's co-authorship; woolgar2018fluid given as one study of 80 patients in the past tense; the comparative Summary bullet names the species and says dogs appear to use an associative rule; "aphasia does impair relational reasoning" softened to "aphasic patients show relational-reasoning deficits"; Marr tags on the dog adjacency sentence and the comparative Summary bullet changed to [Marr:C/A].

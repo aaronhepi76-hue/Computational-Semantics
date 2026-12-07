@@ -337,29 +337,66 @@ discrimination have been reported in a deep network trained for object recogniti
 [@nasr2019number] and in untrained, randomly initialised networks [@kim2021visual], which
 challenges the inference from tuning in naive animals to an innate code. Zhang and Wu reply
 that the test used to find such units is invalid when the image sample is small relative to
-the number of units, since it finds "number neurons" even in untrained networks, and call
-their own results on numerosity-trained networks mixed [@zhang2020numerosity]. No reply
-from the symbolic camp itself was found. Following the gap research on object files, which
-flags this as weakening note 04's inference to an inborn code, the chapter holds that
-tuning alone does not diagnose a symbolic code: it establishes abstraction and a variable,
-not discrete values or role structure. [Marr:A/I] From inside the camp, Gallistel objects that tuned
-firing-rate codes do not explain how a number is written to memory and carried forward;
-he sketches a fixed-point code whose implementation he finds easier to imagine at the
-cell-intrinsic molecular level than at the circuit level [@gallistel2018finding;
-@gallistel2009memory] (Chapter 08). Labelled-line neurons describe a number held; an
-addressable store describes a number preserved and retrieved. [Marr:I]
+the number of units: in Nasr and colleagues' network the selective fraction fell from 9.6%
+with 7 images per condition to about 2% with 20 and to zero with 80. They call their own
+results on numerosity-trained networks mixed [@zhang2020numerosity]. [Marr:A] Re-tests
+from 2023 to 2026 used different networks and stimuli, so none replicates Zhang and Wu
+directly. With larger samples, units passing the selection test persist, at low rates
+rather than at zero: 1.70% of a late layer in an object-trained network and 0.54% in an
+untrained one with 900 images per condition [@chapalain2025encoding], 0 to 0.39% in
+trained and untrained networks of another architecture [@truong2026reassessing]
+(preprint), and 0.05 to 0.39% in networks tested on everyday objects [@brandes2025cnns].
+In trained networks the units are not needed for numerosity readout. Cutting the output
+connections of those that stayed number-selective through numerosity training left
+accuracy at 99.7%, and keeping only them dropped it to 25% [@mistry2023learning].
+Decoders restricted to them failed to generalise numerosity across object and scene
+changes, while the rest of a trained network's population succeeded
+[@chapalain2025encoding]. Units selected for fit to a numerical-distance model
+overlapped little with them [@truong2026reassessing]. On photorealistic images, decoding
+in untrained networks tracked low-level image statistics, not numerosity abstracted from
+other visual properties [@chapalain2025encoding], and unit selection in untrained
+networks was unstable across random initialisations [@cai2026perceptual] (preprint).
+[Marr:A] A group that includes a co-author of the untrained-network result, applying the
+original uncorrected criterion, again found such units in 7.7% of an untrained network's
+last convolutional layer and 5.7% of a trained one's. It replies that unit-level
+selectivity in untrained networks is real, while reporting that it does not separate
+trained from untrained networks, and argues that learning from natural images refines it
+into robust population-level representations [@cho2026learning] (preprint). No reply
+from the symbolic camp was found. [Marr:A] The re-tests cut both ways. They weaken,
+without removing, the network challenge to an inborn code. The linking inference from
+network units to animal neurons needs the units to share the properties on which the
+animal inference rests, and in the larger-sample re-tests untrained networks' units are
+rare and lack abstraction from other visual properties. They strengthen the chapter's
+conclusion, which follows the gap research on object files, that tuning alone does not
+diagnose a symbolic code: in trained networks numerosity is read from a population from
+which the tuned units can be removed, and tuning establishes abstraction and a variable,
+not discrete values or role structure. [Marr:A/I]
+
+From inside the camp, Gallistel objects that tuned firing-rate codes do not explain how a
+number is written to memory and carried forward; he sketches a fixed-point code whose
+implementation he finds easier to imagine at the cell-intrinsic molecular level than at
+the circuit level [@gallistel2018finding; @gallistel2009memory] (Chapter 08).
+Labelled-line neurons describe a number held; an addressable store describes a number
+preserved and retrieved. [Marr:I]
 
 **Rule neurons.** Monkeys switched between "match" and "non-match" rules cued
 independently of the pictures, generalised to new pictures, and the most common
 prefrontal activity encoded the active rule [@wallis2001single]. Monkeys switching between
 "greater than" and "less than" generalised to new set sizes, and the numerical rule was
 the most prevalent selectivity in prefrontal cortex, 90 of 484 neurons (about 19%), with
-purely sensory and memory activity almost absent [@bongard2010basic]. Crow nidopallium
-neurons encode abstract rules while abstracting over sample images and the modality of
-the rule cue [@veit2013abstract]. [Marr:A/I] The linking inference is that a state that
-selects the operation and is invariant to the operands implements the separation of an
-operation from its arguments, a minimal form of operations over variables. None of these
-studies shows the rule reused outside its trained task family.
+purely sensory and memory activity almost absent [@bongard2010basic]. Two carrion crows
+switched between a "match" rule (peck the test picture identical to the sample) and a
+"nonmatch" rule (peck the one that differs), each cued by a visual or an auditory signal,
+and transferred to trial-unique pictures; 68 of 336 nidopallium caudolaterale neurons
+(20%) encoded the active rule in the delay before the choice, abstracting over the sample
+picture and the modality of the rule cue [@veit2013abstract]. [Marr:A/I] The linking
+inference is that a state that selects the operation and is invariant to the operands
+implements the separation of an operation from its arguments, a minimal form of
+operations over variables. The crow rule state codes which relation the bird is to act
+on, not whether two stimuli stand in it: the authors note that it must be combined with
+working memory for the sample to solve the task, and they report no neuron signalling
+whether a test picture matched [@veit2013abstract]. None of these studies shows the rule
+reused outside its trained task family.
 
 **Open problem.** No recording shows a population that binds a numerosity to an arbitrary
 role ("the number of items in category Y") and carries the binding into a new task, the
@@ -441,19 +478,38 @@ Cate and Okanoya for animal artificial grammars, assign repetitions and edges to
 perceptual and memory primitives distinct from algebraic rules [@endress2009perceptual;
 @tencate2012revisiting], a dispute inside the camp (Chapter 06). The tamarin
 rule-learning study [@hauser2002rule] is retracted and cited only to flag this. [Marr:A]
+
 In a natural domain, Clark's nutcrackers trained to search halfway between two landmarks
 searched at the new halfway point when the separation changed [@kamil1997seedstoring;
-@kamil2000geometric], a function of a variable applied to untrained values. The transfer
-may be interpolation: the gap research on navigation records the authors' later statement
-that the 1997 test separations lay within the trained range, and no test outside it was
-found. Pigeons and jackdaws learned the task with "quantitative rather than qualitative"
-differences [@jones2002comparative], so the rule belongs to a spatial calculator shared by
-caching and non-caching birds, not to a domain-general one (Chapter 03). [Marr:C/A]
+@kamil2000geometric], which suggests a function of a variable applied to untrained
+values. Biegler, McGregor and Healy criticised the inference [@biegler1999how]. As Kamil
+and Jones summarise the critique, a bird that stored a vector for each training
+separation and averaged the vectors of the two nearest at a novel one would search at the
+halfway point without any general halfway rule. In their reply Kamil and Jones state that
+the novel separations lay "within the range of distances used during training", and that
+at least two features of their data argue against the averaging model [@kamil1999how].
+The critique's own text and the two features were not read, so the exchange is reported
+through the reply. The 1997 transfer is therefore interpolation, which the averaging
+model also produces. The later abstracts report transfer to new separations without
+saying whether they lay outside the trained range [@kamil2000geometric;
+@jones2002comparative], so extrapolation was not shown in the sources checked. [Marr:A]
+Pigeons and jackdaws learned the task with "quantitative rather than qualitative"
+differences [@jones2002comparative], so whatever computation supports it belongs to a
+spatial calculator shared by caching and non-caching birds, not to a domain-general one
+(Chapter 03). [Marr:C/A]
 
-**Open problem.** The rule neurons of section 4 encode which rule is in force. No study was
-found that records, in birds or insects, single neurons signalling whether two stimuli
-are the same or different, or that tests for a relational code abstracting over number,
-colour and shape at once.
+**Open problem.** The rule neurons of section 4 encode which rule is in force. A search of
+PubMed, Consensus and the web (December 2026) located no recording, in birds or insects,
+of single neurons signalling whether two stimuli are the same or different, and none
+testing a relational code that abstracts over number, colour and shape at once. The
+nearest results do not fill the gap: crow nidopallium neurons in a change-localisation
+task carried load-dependent colour information, with no change signal at test reported
+[@hahn2021working]; zebra finch auditory forebrain units responded differently to ABAB
+and AABB syllable sequences, which the authors attribute to local differences through
+stimulus-specific adaptation rather than to the global structure [@cazala2019neuronal];
+and the insect mushroom-body account of sameness learning remains a model
+[@cope2018abstract]. [Marr:I] Not locating such a recording is a fact about the
+literature, not evidence that birds or insects lack a neural sameness code.
 
 ## 6. Logical inference: transitivity, exclusion and the disjunctive syllogism
 
@@ -707,18 +763,28 @@ fixed-arity table (Chapter 13). [Marr:A]
 origin, and no study shows baboons applying the rank-and-kin schema to non-social stimuli.
 But in trained animals role binding operates over arbitrary symbols: dolphins
 distinguished "take the ball to the hoop" from "take the hoop to the ball" by word order
-and understood novel sentences [@herman1984comprehension; @herman1993responses], and a sea
-lion learned role-sensitive sign combinations [@gisiner1992sequence] (Chapter 06).
-Schusterman and Gisiner attributed such comprehension to a few learned conditional
-discriminations [@schusterman1988artificial]; against this, a dolphin extracted
-non-adjacent grammatical units from anomalous strings [@herman1993responses] and the sea
-lion showed hierarchical conditional relations between subsets of signs
-[@gisiner1992sequence]. The binding is to a fixed-arity template, no embedding was tested,
-and the dolphin paradigm, whose subjects have died, has no post-2010 replication
-[@herman2010laboratory]. [Marr:A] So role binding is not confined to social content across
-species, although no individual is shown to carry a schema across domains: domain
-restriction survives as a claim about individual organisation and spontaneous use, not
-about the availability of role binding. [Marr:A]
+and understood novel sentences [@herman1984comprehension], some as long as five words
+[@herman2010laboratory], and a sea lion learned role-sensitive sign combinations
+[@gisiner1992sequence] (Chapter 06). Schusterman and Gisiner attributed such comprehension
+to a few learned conditional discriminations [@schusterman1988artificial], and a 2021
+review from the laboratory where the sea-lion work was done reports that in 1997 they
+argued that complex associative learning could explain it [@cook2021mind] (the 1997
+chapter was not checked). Herman defended a syntactic and referential reading, in reply to
+the 1988 argument and later to other critics [@herman1988language; @herman1999dolphin].
+Against the deflationary reading, a dolphin extracted non-adjacent grammatical units from
+anomalous strings [@herman1993responses] and the sea lion showed hierarchical conditional
+relations between subsets of signs [@gisiner1992sequence]. The 2021 review leaves the
+associative question open: it summarises a general consensus that non-human animals have
+not shown systematic use of grammar or syntax, although some respond to symbol order, and
+concludes that the sea lions' appropriate responses to meaning carried by novel
+combinations of sign order suggest that syntax-relevant abilities are widespread
+[@cook2021mind]. No source read here tests an associative account against the sea lion's
+responses to novel combinations. The binding is to a fixed-arity template, no embedding
+was tested, and the dolphin paradigm, whose subjects have died, has no post-2010
+replication [@herman2010laboratory]. [Marr:A] So role binding is not confined to social
+content across species, although no individual is shown to carry a schema across domains:
+domain restriction survives as a claim about individual organisation and spontaneous use,
+not about the availability of role binding. [Marr:A]
 
 **Open problem.** Can baboons or ravens learn an arbitrary two-level ordering faster when
 it mirrors their rank-and-kin schema?
@@ -836,7 +902,7 @@ evidence by the sense of restriction. [Marr:A]
 | No cross-domain compression | Format, domain | Symmetric space–time interference in two monkeys [@merritt2010monkeys]; weak baboon geometry [@sablemeyer2026comparing] | Moderate |
 | Stimulus-category restriction | Domain | Duckling relations only for some stimuli [@langbein2017comment] | Weak |
 | Counter: within-domain generality | — | Supramodal number and rule neurons [@nieder2012supramodal; @ditz2020formatdependent; @veit2013abstract]; cross-modal rule transfer in bees [@giurfa2001concepts] | Strong |
-| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence] | Moderate |
+| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence]; associative reading by the sea-lion researchers [@schusterman1988artificial; @cook2021mind] | Moderate |
 | Counter: quantitative differences | — | Exemplar-dependent transfer [@katz2002mechanisms; @katz2006same]; graded geometry [@li2026continuity] | Moderate |
 
 Shettleworth's mosaic of modular and domain-general processes attempts a reconciliation
@@ -861,9 +927,9 @@ attributes to a combinatorial medium that non-humans lack. [Marr:A]
 | Number is abstract and arithmetic | A discrete variable; operations on untrained values | Discrete values; a successor function | A |
 | Object-tracking limits | Discrete indexes near three or four in birds and fish | A primate signature independent of one laboratory | A |
 | Trained numerals | Tokens as operands; one parrot's ordinal-to-cardinal inference | Bidirectional reference in insects; induction of integers | A |
-| Number neurons | Abstraction over modality and format; spontaneity; convergence | Role binding; storage; discrete values | I (A by linking inference) |
+| Number neurons | Abstraction over modality and format; spontaneity; convergence | Role binding; storage; discrete values; a symbolic code from tuning alone (tuned units are dispensable for readout in trained networks) | I (A by linking inference) |
 | Rule neurons | Operation held apart from operands | Reuse outside the trained task family | A/I |
-| Same/different | Relational concepts with transfer | Immunity to perceptual-variability strategies | A |
+| Same/different | Relational concepts with transfer | Immunity to perceptual-variability strategies; a neural sameness code in birds or insects (none located) | A |
 | Relational matching | Relations between relations in apes, corvids, parrots, trained baboons | Spontaneous use in monkeys; cross-domain reuse | A |
 | Transitive inference | Ordered-list representation defeating value transfer in monkeys; rank inference from observation in birds and fish | Within-individual cross-format transfer; immunity to very large value manipulations | A |
 | Exclusion and disjunction | Exclusion with causal content | Exclusive "or" with its converse in primates | C/A |
@@ -888,9 +954,13 @@ studies, not measured within subjects.
 - Number and rule neurons in primate cortex and in convergently evolved bird pallium are
   the strongest implementational evidence for invariant, variable-like states; by linking
   inference they implement a category variable with analog precision and an operation
-  held apart from its operands, leaving storage and role binding unexplained. Number-tuned
-  units in untrained networks show that tuning alone does not diagnose an inborn symbolic
-  code. [Marr:A/I]
+  held apart from its operands, leaving storage and role binding unexplained. Re-tests of
+  number-tuned units in networks, some of them preprints, find them rare in larger image
+  samples, dispensable for numerosity readout in trained networks and, in untrained
+  networks, tied to low-level image statistics, while a reply holds that untrained-network
+  selectivity is real; this weakens, without removing, the untrained-network challenge to
+  an inborn code and supports the conclusion that tuning alone does not diagnose a
+  symbolic code. [Marr:A/I]
 - Transitive inference in monkeys rests on an ordered-list representation that defeats
   value transfer as a general account, though very large value manipulations control some
   pairings; exclusion is widespread, but exclusive disjunction is contested because
@@ -942,7 +1012,10 @@ studies, not measured within subjects.
   performance beyond a rotation-invariant visual model, and does any non-human species
   show the effect in a non-visual modality?
 - Do Clark's nutcrackers apply the halfway rule to landmark separations outside the range
-  used in training, in both directions?
+  used in training, in both directions, the test that separates a halfway rule from
+  averaging stored training vectors?
+- Does silencing number-tuned neurons in numerically naive crows or chicks impair their
+  numerosity judgments, the causal test that network ablations apply to tuned units?
 
 ## Review log
 
@@ -986,3 +1059,20 @@ studies, not measured within subjects.
 - Summary: number-neuron bullet retagged [Marr:A/I]; added first-order same/different and crow sub-goal structure; domain-restriction bullet qualified as between-study evidence.
 - Open questions: added the rat response-competition test, the within-subject battery (relational matching, transitive inference, four-cup disjunction) and a same/different neural-code test, each settleable by experiment.
 - Coverage checked clause by clause against the brief (number format, ordinality, arithmetic, zero, number–space; neural number codes in monkeys, crows and other species; same/different, relational matching, rule neurons; transitive inference, exclusion, disjunctive syllogism with associative targets; Penn, Holyoak and Povinelli; claim-by-claim table; domain restriction; gap-note material on set-size limits, primate social knowledge, crow geometry, causal-counterfactual inference): all present. Cross-references to Chapters 00, 03, 05, 06, 07, 08 and 13 checked against docs/03_search_plan.md and the target chapters.
+
+### Honesty and verification pass (2026-12-07)
+
+- Section 4, challenges (R12, source added): reported the 2023-2026 re-tests of number-tuned network units by direction: they persist at low rates with larger image samples (chapalain2025encoding; truong2026reassessing; brandes2025cnns), are not needed for numerosity readout (ablation and exclusion: mistry2023learning; chapalain2025encoding; truong2026reassessing), and in untrained networks track low-level image statistics and are unstable across initialisations (chapalain2025encoding; cai2026perceptual); added the reply from a group including a Kim et al. co-author (cho2026learning) and that no symbolic-camp reply was found; added Zhang and Wu's sample-size figures; stated that the re-tests weaken the untrained-network challenge and support the conclusion that tuning alone does not diagnose a symbolic code; preprints marked.
+- Section 4, rule neurons (R39, check corrected): named the crow rules from the full text ("match" and "nonmatch", visual or auditory cues, transfer to trial-unique pictures, 68 of 336 NCL neurons) and added that the rule state codes which relation to act on and that no neuron signalling whether a test picture matched is reported.
+- Section 5.3, open problem (R39): worded as a search result ("located no recording", with search scope), added the nearest non-filling results (hahn2021working; cazala2019neuronal; cope2018abstract) and the scope caveat that not locating a recording is not evidence of absence.
+- Section 5.3, nutcracker halfway rule (R04, source added): replaced the indirect report via note 14 with the published exchange: Biegler et al.'s vector-averaging critique (biegler1999how) as summarised in the reply, and Kamil and Jones's reply that test separations lay within the trained range and that two data features argue against the model (kamil1999how); stated that the 1997 transfer is interpolation and that extrapolation was not shown in the sources checked.
+- Section 8 (R46, check corrected): the role-reversal and novel-sentence claim now cites herman1984comprehension alone (herman1993responses kept for anomalous strings); added the five-word figure cited to herman2010laboratory; added the sea-lion researchers' 1997 associative-learning reading as reported by Cook et al. (cook2021mind) and Herman's replies (herman1988language; herman1999dolphin). The sea lion is not named in this chapter, so no name change was needed.
+- Section 10 (R34, notes fix): rozin1976evolution records aligned (verified, content not checked); the citation stays title-level background and the text is unchanged.
+- Table 3: role-binding counter-line now lists the associative reading (schusterman1988artificial; cook2021mind); strength stays Moderate.
+- Table 4: number-neuron row adds "a symbolic code from tuning alone" to what is not shown; same/different row adds that no neural sameness code was located in birds or insects.
+- Summary: number-neuron bullet rewritten to state the direction of the network re-tests.
+- Digest: thesis, key claims 7 and 8, the network-units challenge, a new nutcracker challenge, the operations-over-variables and role-binding verdicts and two open questions updated to match.
+- Open questions: the nutcracker question now names the test that separates a halfway rule from vector averaging; added a neuron-silencing test in naive crows or chicks.
+- Adversarial check of this pass: section 4 no longer calls the re-tests' direction "consistent" with Zhang and Wu (they find low, non-zero rates where Zhang and Wu found zero at 80 images); readout dispensability is limited to trained networks, as in the chapalain2025encoding and mistry2023learning records; added the reply group's own counts with the original criterion (7.7% untrained, 5.7% trained; cho2026learning, preprint) and limited "rare" to the larger-sample re-tests. Summary bullet and Table 4 row aligned.
+- Adversarial check, section 8: added the 2021 review's summary of a consensus against systematic grammar or syntax use in non-humans and its own conclusion that responses to novel sign orders suggest widespread syntax-relevant abilities (cook2021mind, as recorded in note 17's addendum), so the associative challenge and the reply are both stated.
+- Adversarial check, digest: the nutcracker critique is attributed through the reply's summary (biegler1999how cited for the critique's existence only, per its record); the role-binding verdict no longer presents Herman's 1988 reply as answering the 1997 associative reading; the thesis states that the network re-tests cut both ways.

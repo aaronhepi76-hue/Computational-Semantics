@@ -1,13 +1,15 @@
 export const meta = {
   name: 'symbolic-cognition-residuals',
   description: 'Close the honesty, verification and consistency gaps that chapter reviewers left as residual concerns: triage, verify missing sources into notes and bibliography, rebuild; then patch and independently check each chapter, digest and evidence-matrix row',
-  whenToUse: 'After workflows/chapters.js and the evidence matrix; args = {root, title, round: 1|2, stage: "verify"} first, then {root, title, round, stage: "patch", chapters: [ids], matrix: true|false}. Round 2 takes what round 1 left open.',
+  whenToUse: 'After workflows/chapters.js and the evidence matrix; args = {root, title, round: 1|2, stage: "verify"} first, then {root, title, round, stage: "patch", chapters: [ids], matrix: true|false}. Round 2 takes what round 1 left open. Round 3 is {root, title, round: 3, stage: "final"}.',
   phases: [
     { title: 'Triage', detail: 'deduplicate and classify every residual concern' },
     { title: 'Verify', detail: 'one verifier per affected note: find, verify and record missing sources and full-text checks' },
     { title: 'Rebuild', detail: 'rebuild references.bib, re-check new DOIs, validate' },
     { title: 'Patch', detail: 'apply the verified outcomes to each chapter, its digest and the evidence matrix' },
     { title: 'Check', detail: 'an independent adversarial checker per patched file' },
+    { title: 'Fix', detail: 'round 3: one fixer per file-disjoint group of hand-triaged items' },
+    { title: 'Sync', detail: 'round 3: apply cross-group proposals; align the assembled evidence matrix' },
   ],
 }
 
@@ -15,6 +17,9 @@ export const meta = {
 // and dropped findings returned by the chapter writers and reviewers of workflows/chapters.js).
 // Round 2 input: workflows/residuals2_2026-12-07.json (what round 1's patchers did not apply
 // and its checkers left as residual concerns).
+// Round 3 (stage "final"): workflows/residuals3_items_2026-12-07.json, hand-triaged from round 2's
+// residual concerns into file-disjoint groups; each group is fixed and then adversarially checked,
+// and a sync stage applies cross-group proposals and aligns the assembled evidence matrix.
 
 const A = args || {}
 const ROOT = A.root
@@ -28,9 +33,9 @@ const DATE = '2026-12-07'
 const OUTCOMES = `${ROOT}/workflows/residuals${SUF}_verify_outcomes_2026-12-07.json`
 const TRIAGE1 = `${ROOT}/workflows/residuals_triage_2026-12-07.json`
 const OUTCOMES1 = `${ROOT}/workflows/residuals_verify_outcomes_2026-12-07.json`
-const PFILE = ROUND === 1 ? 'p90' : 'p91'
-const IDP = ROUND === 1 ? 'R' : 'S'
-const PASS = ROUND === 1 ? `honesty and verification pass (${DATE})` : `honesty and verification pass, round 2 (${DATE})`
+const PFILE = ['p90', 'p91', 'p92'][ROUND - 1]
+const IDP = ['R', 'S', 'T'][ROUND - 1]
+const PASS = ROUND === 1 ? `honesty and verification pass (${DATE})` : `honesty and verification pass, round ${ROUND} (${DATE})`
 
 const BLIND = `BLIND STAGE (ADR-0006, ${ROOT}/docs/decisions/ADR-0006-marked-relation-sections.md). This is evidential work: do not open, read or grep anything under ${ROOT}/semantics/ or ${ROOT}/src/fable_harness/, and never mention CFS, the Claude Fable Semantics, the harness, its modes or semantics/ paths. Because CFS names the semantics, never abbreviate any other term as CFS.`
 
@@ -215,4 +220,59 @@ Fix problems in place, then run python3 ${ROOT}/scripts/validate_repo.py and fix
   return out.filter(Boolean)
 }
 
-return { error: 'args.stage must be "verify" or "patch"' }
+// ---------------------------------------------------------------------------------------
+if (A.stage === 'final') {
+  const ITEMS = `${ROOT}/workflows/residuals3_items_${DATE}.json`
+  const GROUPS = A.groups || ['A', 'B', 'C']
+  const FINAL = `This is round 3, the FINAL round of the pass. Fix what the items name and anything wrong that you find while doing so; whatever you cannot settle, list in not_applied or residual_concerns: it will be recorded as a known limitation, not triaged again. Other groups edit other files at the same time: edit only the files your group names, and in git diff look only at those files.`
+  const LOGS = `Record each change: in a note, a "### Round 3" sub-section at the end of its "## Addendum: honesty and verification pass (${DATE})" section (create the addendum before "## Sources" if the note has none); in a chapter, a "### Honesty and verification pass, round 3 (${DATE})" sub-heading in its "## Review log", one line per change, and update its digest to match; in a matrix domain section, one line per change in its "### Audit log". A corrected or extended verification record is edited in place (say what changed in its note field); a new work gets a record in ${ROOT}/bibliography/verification/<note file stem>_${PFILE}.json, and after any record change run python3 ${ROOT}/scripts/build_bib.py and check new DOIs against Crossref with curl. Cite only keys in references.bib with verification {verified} or {corrected}. Do not edit the assembled ${ROOT}/bibliography/evidence_matrix.md (the sync stage does): list every domain-row change in "matrix_rows".`
+  const FIX_SCHEMA = {
+    type: 'object',
+    properties: {
+      group: { type: 'string' },
+      applied: { type: 'array', items: { type: 'string' }, description: 'one line per item id: what changed, in which files' },
+      not_applied: { type: 'array', items: { type: 'string' }, description: 'item id and why; for a change in another group\'s file, the file, location and exact proposed wording' },
+      matrix_rows: { type: 'array', items: { type: 'string' }, description: 'domain-section row ids changed, with the new Strength and Status cells' },
+    },
+    required: ['group', 'applied', 'not_applied', 'matrix_rows'],
+  }
+  const groupInfo = id => `group ${id} in ${ITEMS} (read the file: its "groups" entry with "id": "${id}" lists the files you may edit and the items)`
+
+  phase('Fix')
+  const fixed = await pipeline(
+    GROUPS,
+    g => agent(`${CONTEXT}
+
+TASK: you are the fixer for ${groupInfo(g)}. ${FINAL}
+
+For each item: read the chapters' current text, the notes (their addenda, including "### Round 2" entries), the verification records in ${ROOT}/bibliography/verification/ (grep the keys), round 2's triage ${ROOT}/workflows/residuals2_triage_${DATE}.json and outcomes ${ROOT}/workflows/residuals2_verify_outcomes_${DATE}.json where the item cites an S-number, and, where a record is thin and the text is open (PubMed Central, arXiv or alphaXiv, ACL Anthology, publisher page), the primary text. Then make the single correct statement, exact in scope, sample, species, level, Marr tag and status, with keys, and apply it to every place in your group's files that states the matter (find them with grep, not memory). Keep each chapter's Summary, tables, Open questions and digest coherent with the change. Report challenges with the response where one exists (charter 4.2); do not state anything contested as settled.
+
+${LOGS}
+
+Run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming your files. Return the structured object.`, { label: `fix:${g}`, phase: 'Fix', schema: FIX_SCHEMA }),
+    (f, g) => agent(`${CONTEXT}
+
+TASK: you are the independent adversarial checker of the round 3 fix to ${groupInfo(g)}. ${FINAL}
+The fixer reported: ${JSON.stringify(f || 'nothing')}
+
+Check with git diff on your group's files and by reading the changed passages:
+1. Each item was handled: the new statement matches the records and the texts they quote (no inflation of sample, effect, species, generality or level; no deflation either), and it was applied at every place in the group's files that states the matter (grep).
+2. Every key is verified or corrected in references.bib; Marr tags are right and any level crossing states its linking inference.
+3. Honesty: challenges come with the response; nothing contested is stated as settled; Summary bullets, tables, Open questions and digests follow the change.
+4. Nothing outside the items was changed, and the logs record each change.
+Fix problems in place (within the group's files), add a line for each fix to the same logs under "Adversarial check, round 3", then run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR naming the files. Return the structured object (file: the group id).`, { label: `check:${g}`, phase: 'Check', schema: CHECK_SCHEMA }).then(c => ({ group: g, fix: f, check: c })),
+  )
+
+  phase('Sync')
+  const sync = await agent(`${CONTEXT}
+
+TASK: the round 3 groups (${ITEMS}) have been fixed and checked. Their results: ${JSON.stringify(fixed.filter(Boolean))}
+
+1. Apply each proposal in a "not_applied" list that names another group's file with exact wording (for example chapter 00 or 10 sentences on lampinen2024can from group B): check the proposal against the records and the receiving chapter's current text, apply it if right (adjusting to fit the surrounding argument), update that chapter's digest to match, and log it under that chapter's "### Honesty and verification pass, round 3 (${DATE})" sub-heading.
+2. Align the assembled ${ROOT}/bibliography/evidence_matrix.md with the domain sections in ${ROOT}/bibliography/evidence_matrix/: for every row in "matrix_rows" (and every domain row changed since the last commit: git diff -- bibliography/evidence_matrix/), copy the row's current cells into the assembled file, and update the assembled file's Strength and Status counts, strongest-counter-evidence and criteria-coverage sections where the change affects them. Log the sync in the assembled file's audit or change log in the same style as earlier rounds.
+3. Run python3 ${ROOT}/scripts/build_bib.py (so references.bib reflects every record the groups changed), then python3 ${ROOT}/scripts/validate_repo.py --require-pandoc, and fix every ERROR. Return the structured object (file: "sync"; issues: one line per change; residual_concerns: what is still open).`, { label: 'sync', phase: 'Sync', schema: CHECK_SCHEMA })
+
+  return { fixed: fixed.filter(Boolean), sync }
+}
+
+return { error: 'args.stage must be "verify", "patch" or "final"' }

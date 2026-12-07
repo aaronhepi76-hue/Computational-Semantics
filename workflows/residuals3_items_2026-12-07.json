@@ -1,0 +1,86 @@
+{
+  "_provenance": "Round 3 (final) of the honesty and verification pass, 2026-12-07. Items hand-triaged by the coordinating agent (LLM-assisted) from the residual concerns that the round 2 patchers and checkers returned. After this round, anything left open is recorded as a known limitation in the CHANGELOG rather than triaged again.",
+  "groups": [
+    {
+      "id": "A",
+      "name": "deduction, arithmetic and the shared-code reading",
+      "files": "chapters 00, 01, 07, 10, 13 and their digests; note 15 (and note 18 if it states the matter); evidence-matrix domain sections E05, E06 and E09 only",
+      "items": [
+        {
+          "id": "T01",
+          "type": "CONSISTENCY",
+          "text": "The evidential basis for 'deductive reasoning does not require the language network' is still stated differently. Chapter 00 (after round 2) rests necessity only on BA 44 stimulation (coetzee2022dissociating) and the two-patient result (kean2026evidence), and cites reverberi2009cortical, with monti2012logic, only for non-sufficiency. Chapter 13 also counts the imaging non-response as support, now flagged as contested by group-level findings (prado2011brain and the work it meta-analyses, contested by Monti and Osherson). Chapter 07's checker corrected its own wording because note 15's round-2 S17 statement cites monti2009boundaries for 'does not respond to deductive difficulty', while the monti2009boundaries record (p4) says that design is not a load manipulation. Settle one statement from the records and, where open, the texts: what each line of evidence shows (stimulation, the two patients and what tasks they were given, the imaging dissociations and their group-level counter-evidence with the reply), which key supports which part, and the resulting status (replicated, convergent, single-study or contested). Correct note 15's statement in a '### Round 3' entry, and apply the statement to every chapter, digest and E05, E06 or E09 matrix row that states the matter (grep reverberi2009cortical, monti2009boundaries, coetzee2022dissociating, kean2026evidence, prado2011brain)."
+        },
+        {
+          "id": "T02",
+          "type": "CONSISTENCY",
+          "text": "Chapters 01 and 10 call structure-dependent arithmetic a 'replicated' part of the 'language not required' list, following note 15's S17 statement. The checkers object: the lesion evidence is one study of three patients (Varley et al. 2005) plus one algebra case (klessinger2007algebra), which the S17 verifier itself listed among single-study extensions; the imaging is of advanced mathematics rather than arithmetic as such. Likewise, reorientation is called 'replicated' although the dual-task evidence is mixed (the verbal-shadowing effect appeared in the original study and later only under some conditions), and matrix row E05-21 keeps Strength A on the narrowed claim. Use 'replicated' only for an independent replication of the same finding; otherwise state the actual basis (for example 'convergent lesion and imaging evidence, each line thin'). Settle the wording and the E05-21 Strength from the records, and apply it to every chapter, digest and E05 or E09 row that states it."
+        },
+        {
+          "id": "T03",
+          "type": "CONSISTENCY",
+          "text": "Round 2 item S12 (note 15) found that the dual-task design does not test whether visual recursion and language share a code. Chapter 10 §2.3 (the Watumull paragraph) still says the shared-code reading rests on the dual-task result, while calling it 'the parsimonious reading'. Chapter 07's patcher applied S12 to §6.2, §10 and digest key claim 15 although the triage scoped S12 to chapter 13: confirm that chapter 07's new wording matches the S12 record and finding, and align chapter 10 and any E05, E06 or E09 matrix row that cites the shared-code reading."
+        },
+        {
+          "id": "T04",
+          "type": "CHECK",
+          "text": "Chapter 07 §5.5 (about line 747) says adults with severe aphasia 'keep first-order false belief', which generalises from a few single cases. Name the cases and their number from the records (for example the patient PH and the other reported cases), state the tasks used, and give any reported counter-case; qualify the sentence and the digest if it repeats it."
+        },
+        {
+          "id": "T05",
+          "type": "MATRIX",
+          "text": "Round 2's matrix patcher downgraded E09-05 (the assembled matrix's E09.5) from Strength A to B without a triage request, on the grounds that no purely deductive task was given to the patients. Decide, on the statement settled in T01, whether B is right; keep or revert it, and record the reason in the E09 audit log. Do not edit the assembled matrix file; list the row changes in your return for the matrix-sync stage."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "language-model structure results",
+      "files": "chapters 02, 09 and 12 and their digests; note 20; the verification records of lampinen2024can, yedetore2023poor and zhang2026humanlike; evidence-matrix domain sections E08 and E12 only. Chapters 00 and 10 belong to group A: if T06 needs a change there, do not edit them; give the exact proposed wording in not_applied for the sync stage",
+      "items": [
+        {
+          "id": "T06",
+          "type": "CONSISTENCY",
+          "text": "Chapter 12 (lines about 628, 954, 1091 and 1137) and digest 12 (about 104, 173, 231 and 255) say a two-shot prompt lets a larger transformer 'beat the human error rates' (lampinen2024can) with no mention of the zhang2026humanlike preprint (not peer reviewed), which reports that an eight-shot prompt 'taken directly from Lampinen' gives parity with humans, not superiority, on nested agreement, and that prompting brought only the best two of 12 models to human parity. Chapter 09 describes both, and chapter 00 was aligned in round 2. Read Lampinen's paper (arXiv 2210.15303 or its published version) to settle what prompt its main result used and whether an eight-sentence prompt appears there, so that the two-shot and eight-shot descriptions are not inconsistent. Then state the Lampinen result with its scope and the preprint's qualification (marked not peer reviewed) and any reply, in chapters 12 and 09 and their digests wherever they state it (grep lampinen2024can); for chapters 00 and 10, propose wording in not_applied."
+        },
+        {
+          "id": "T07",
+          "type": "CONSISTENCY",
+          "text": "Chapter 02 tags Yedetore et al.'s behavioural result [Marr:A] in Table 2, in the Section 3 reply to Mahowald et al. and in the digest verdicts, while the analogous Mueller and Linzen result is now [Marr:C] with a linking inference and note 20 D2 tags Yedetore [Marr:C]. Align the tags, with the linking inference stated where the text draws an algorithmic conclusion, in every chapter and digest that tags yedetore2023poor (grep it)."
+        },
+        {
+          "id": "T08",
+          "type": "BIB",
+          "text": "Chapters 09 and 00 attribute to yedetore2023poor the 8.5-million-word figure and its placing at the low end of a three-year-old's input. The full-text check of Yedetore et al. section 6.4 is stored only in the mueller2023plant record and note 20 D2; the yedetore2023poor record holds the abstract only. Re-read section 6.4 (ACL Anthology or arXiv), add the check to the yedetore2023poor record's note field (quote the text and say where it was read; adjust claim_fidelity), run python3 scripts/build_bib.py, and record it in a '### Round 3' entry of note 20's addendum."
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "animal and infant chapters",
+      "files": "chapters 04, 05 and 06 and their digests; notes 07 and 17 (and note 05 or 16 if they state the T11 matters); evidence-matrix domain sections E02, E03 and E04 only",
+      "items": [
+        {
+          "id": "T09",
+          "type": "NOTES_FIX",
+          "text": "Note 17's Round 2 addendum (about line 1090) says 'So both camps rank the sea-lion case below the dolphin case'. Chapter 04's checker found this unsupported by the records (Herman 1989 is read from its abstract only; schusterman1997pinnipeds is unread; Schusterman's replies defend the sea lion's performance while reading it associatively). Correct the sentence to what the records support, in a '### Round 3' entry, and check that chapters 04 and 06 and their digests do not carry the same claim."
+        },
+        {
+          "id": "T10",
+          "type": "NOTES_FIX",
+          "text": "Note 07 (about line 966) still discusses berwick2016only and a duplicate key berwick2016why. Round 2 merged duplicate keys (item S21; see bibliography/README.md and the rebuilt references.bib). Update the note so that it names only the canonical key now in references.bib and no longer describes a duplicate that has been merged; record the change in a '### Round 3' entry."
+        },
+        {
+          "id": "T11",
+          "type": "CONSISTENCY",
+          "text": "Chapter 05's Summary (about line 1097), Table 4 and digest 05 (about lines 26 and 290) call the three infant identity-relation studies 'unreplicated', shorthand for 'no independent replication located (citing works checked by title on 7 December 2026)'. Kabdebon and Dehaene-Lambertz include a within-study replication (their experiment 2). Reword so the text says 'not independently replicated', with the within-study replication noted, wherever the chapters, digests and E04 rows use the shorthand for these studies (grep 'unreplicated' in review/ and the E04 section). Also in chapter 05: the baboon study reported as showing no reversal-specific deficit omits the event-by-test interaction (p = .002) and the borderline lower accuracy on the reversed launch than the reversed gap (z = -1.96, p = .050), with the mirrored gap event lowest. Check these numbers against the record or text and add them beside the authors' conclusion."
+        },
+        {
+          "id": "T12",
+          "type": "CHECK",
+          "text": "Chapter 06 §8 (about line 729) says 'the dolphins and Rocky discriminated exactly that' (theme versus goal) [Marr:A]. Herman's 1989 reply (herman1989procrustean, abstract only) judged the sea lion's signs to be attached to entities rather than concepts, and Schusterman's camp reads the performance associatively. Check from the records what Rocky's data show about theme versus goal, and qualify the sentence and its Marr tag with both readings. Where chapters 04 or 06 rest a claim on schusterman2002cognitive or cook2021mind, say that it is an edited-volume chapter (their records have peer_reviewed false)."
+        }
+      ]
+    }
+  ]
+}

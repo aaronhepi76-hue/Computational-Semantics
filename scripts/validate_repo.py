@@ -2,30 +2,33 @@
 """Offline consistency checks for the research repository.
 
 Checks
-  1. Front matter: every notes file, chapter and report starts with YAML front matter
-     containing the fields the protocol requires.
-  2. Citation keys: every [@key] in review/, reports/, agenda/, the evidence matrix and
+  1. Required Layer 1 (research_notes/), Layer 2a (bibliography/verification/), and
+     semantics/ baseline + verification artifacts exist and are non-empty.
+  2. Front matter: every notes file, synthesis file, and non-README semantics Markdown
+     file starts with YAML front matter containing the fields the protocol requires.
+  3. Citation keys: every [@key] in review/, reports/, agenda/, the evidence matrix and
      the glossary exists in bibliography/references.bib and has verification = verified
-     or corrected.
-  3. Marr tags: every chapter uses at least one [Marr:C|A|I] tag.
-  4. Framing report (warnings only): occurrences of excluded framing terms in
-     review/ and reports/, so a human can confirm each is a refutation context.
-  5. Verification records: every JSON file in bibliography/verification/ parses as a
-     JSON array of dicts and each record has the protocol's required fields.
-  6. Semantics area (ADR-0004 / ADR-0005): every Markdown file in semantics/ except
-     README.md has front matter with title and imported or created; every JSON file in
-     semantics/research/verification/ (if present) parses as a JSON array of dicts with
-     the required verification fields.
+     or corrected. Synthesis files cannot exist without bibliography/references.bib.
+  4. Marr tags: every notes file (warning) and every review chapter under review/
+     (error) uses at least one [Marr:C|A|I] tag.
+  5. Framing report (warnings only): occurrences of excluded framing terms in
+     synthesis layers, so a human can confirm each is a refutation context.
+  6. Verification records: every JSON file in bibliography/verification/ and
+     semantics/research/verification/ parses as a JSON array of dicts and each record
+     has the protocol's required fields.
 
 Exit status is 1 if any error-level check fails, 0 otherwise. Warnings never fail.
-Usage: python3 scripts/validate_repo.py [--strict-notes]
+Usage: python3 scripts/validate_repo.py [--strict-notes] [--require-bib] [--require-synthesis]
 """
 from __future__ import annotations
 
+import argparse
+from collections.abc import Sequence
 import json
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = "Symbolic cognition across minds and machines"
@@ -35,15 +38,114 @@ REPORTS_DIR = ROOT / "reports"
 AGENDA_DIR = ROOT / "agenda"
 SEMANTICS_DIR = ROOT / "semantics"
 SEMANTICS_VERIF_DIR = SEMANTICS_DIR / "research" / "verification"
-
-
-def EVIDENCE_FILES() -> list[Path]:
-    """The assembled evidence matrix and its domain sections, if present."""
-    out = [p for p in [ROOT / "bibliography" / "evidence_matrix.md"] if p.exists()]
-    sect = ROOT / "bibliography" / "evidence_matrix"
-    return out + (sorted(sect.glob("*.md")) if sect.is_dir() else [])
 BIB = ROOT / "bibliography" / "references.bib"
 VERIF_DIR = ROOT / "bibliography" / "verification"
+
+_DEFAULT_ROOT = ROOT
+_DEFAULT_NOTES_DIR = NOTES_DIR
+_DEFAULT_REVIEW_DIR = REVIEW_DIR
+_DEFAULT_REPORTS_DIR = REPORTS_DIR
+_DEFAULT_AGENDA_DIR = AGENDA_DIR
+_DEFAULT_SEMANTICS_DIR = SEMANTICS_DIR
+_DEFAULT_SEMANTICS_VERIF_DIR = SEMANTICS_VERIF_DIR
+_DEFAULT_BIB = BIB
+_DEFAULT_VERIF_DIR = VERIF_DIR
+
+
+class _RepoPaths(NamedTuple):
+    root: Path
+    notes_dir: Path
+    review_dir: Path
+    reports_dir: Path
+    agenda_dir: Path
+    semantics_dir: Path
+    semantics_verif_dir: Path
+    bib: Path
+    verif_dir: Path
+    glossary: Path
+    evidence_md: Path
+    evidence_dir: Path
+
+
+def _resolve_paths(root: Path | None = None) -> _RepoPaths:
+    if root is not None:
+        sem_dir = root / "semantics"
+        return _RepoPaths(
+            root=root,
+            notes_dir=root / "research_notes" / TITLE,
+            review_dir=root / "review",
+            reports_dir=root / "reports",
+            agenda_dir=root / "agenda",
+            semantics_dir=sem_dir,
+            semantics_verif_dir=sem_dir / "research" / "verification",
+            bib=root / "bibliography" / "references.bib",
+            verif_dir=root / "bibliography" / "verification",
+            glossary=root / "docs" / "02_glossary.md",
+            evidence_md=root / "bibliography" / "evidence_matrix.md",
+            evidence_dir=root / "bibliography" / "evidence_matrix",
+        )
+
+    base = ROOT
+    root_overridden = ROOT != _DEFAULT_ROOT
+    sem_dir = (
+        SEMANTICS_DIR
+        if (SEMANTICS_DIR != _DEFAULT_SEMANTICS_DIR or not root_overridden)
+        else base / "semantics"
+    )
+    return _RepoPaths(
+        root=base,
+        notes_dir=(
+            NOTES_DIR
+            if (NOTES_DIR != _DEFAULT_NOTES_DIR or not root_overridden)
+            else base / "research_notes" / TITLE
+        ),
+        review_dir=(
+            REVIEW_DIR
+            if (REVIEW_DIR != _DEFAULT_REVIEW_DIR or not root_overridden)
+            else base / "review"
+        ),
+        reports_dir=(
+            REPORTS_DIR
+            if (REPORTS_DIR != _DEFAULT_REPORTS_DIR or not root_overridden)
+            else base / "reports"
+        ),
+        agenda_dir=(
+            AGENDA_DIR
+            if (AGENDA_DIR != _DEFAULT_AGENDA_DIR or not root_overridden)
+            else base / "agenda"
+        ),
+        semantics_dir=sem_dir,
+        semantics_verif_dir=(
+            SEMANTICS_VERIF_DIR
+            if (SEMANTICS_VERIF_DIR != _DEFAULT_SEMANTICS_VERIF_DIR or not root_overridden)
+            else sem_dir / "research" / "verification"
+        ),
+        bib=BIB if (BIB != _DEFAULT_BIB or not root_overridden) else base / "bibliography" / "references.bib",
+        verif_dir=(
+            VERIF_DIR
+            if (VERIF_DIR != _DEFAULT_VERIF_DIR or not root_overridden)
+            else base / "bibliography" / "verification"
+        ),
+        glossary=base / "docs" / "02_glossary.md",
+        evidence_md=base / "bibliography" / "evidence_matrix.md",
+        evidence_dir=base / "bibliography" / "evidence_matrix",
+    )
+
+
+def _rel(path: Path, base_root: Path) -> Path:
+    try:
+        return path.relative_to(base_root)
+    except ValueError:
+        return path
+
+
+def EVIDENCE_FILES(root: Path | None = None) -> list[Path]:
+    """The assembled evidence matrix and its domain sections, if present."""
+    base = ROOT if root is None else root
+    out = [p for p in [base / "bibliography" / "evidence_matrix.md"] if p.exists()]
+    sect = base / "bibliography" / "evidence_matrix"
+    return out + (sorted(sect.rglob("*.md")) if sect.is_dir() else [])
+
 
 NOTE_FIELDS = {"id", "slug", "title", "status", "created"}
 CHAPTER_FIELDS = {"title", "status", "sources"}
@@ -77,30 +179,205 @@ def front_matter(path: Path) -> dict[str, str] | None:
     return fields
 
 
-def parse_bib(path: Path) -> dict[str, dict[str, str]]:
+def _parse_bib_fields(fields_text: str, key: str, err_list: list[str]) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    j = 0
+    m_len = len(fields_text)
+    field_name_re = re.compile(r"([A-Za-z_][\w-]*)\s*=\s*")
+
+    while j < m_len:
+        while j < m_len:
+            if fields_text[j].isspace() or fields_text[j] == ",":
+                j += 1
+            elif fields_text[j] == "%":
+                nl = fields_text.find("\n", j)
+                j = m_len if nl == -1 else nl + 1
+            else:
+                break
+        if j >= m_len:
+            break
+
+        fm_name = field_name_re.match(fields_text, j)
+        if not fm_name:
+            err_list.append(f"bib: malformed field in {key} near {fields_text[j:j + 24]!r}")
+            break
+        fname = fm_name.group(1).lower()
+        j = fm_name.end()
+
+        parts: list[str] = []
+        while True:
+            while j < m_len and fields_text[j].isspace():
+                j += 1
+            if j >= m_len:
+                break
+            ch = fields_text[j]
+            if ch == "{":
+                j += 1
+                v_start = j
+                depth = 1
+                escaped = False
+                while j < m_len and depth > 0:
+                    c = fields_text[j]
+                    if escaped:
+                        escaped = False
+                    elif c == "\\":
+                        escaped = True
+                    elif c == "{":
+                        depth += 1
+                    elif c == "}":
+                        depth -= 1
+                    j += 1
+                if depth != 0:
+                    err_list.append(f"bib: unterminated field '{fname}' in {key}")
+                    parts.append(fields_text[v_start:j])
+                    break
+                parts.append(fields_text[v_start : j - 1])
+            elif ch == '"':
+                j += 1
+                v_start = j
+                depth = 0
+                escaped = False
+                closed = False
+                while j < m_len:
+                    c = fields_text[j]
+                    if escaped:
+                        escaped = False
+                    elif c == "\\":
+                        escaped = True
+                    elif c == "{":
+                        depth += 1
+                    elif c == "}" and depth > 0:
+                        depth -= 1
+                    elif c == '"' and depth == 0:
+                        closed = True
+                        j += 1
+                        break
+                    j += 1
+                if not closed:
+                    err_list.append(f"bib: unterminated field '{fname}' in {key}")
+                    parts.append(fields_text[v_start:j])
+                    break
+                parts.append(fields_text[v_start : j - 1])
+            else:
+                v_start = j
+                while j < m_len and fields_text[j] not in ",#\n\r%":
+                    j += 1
+                parts.append(fields_text[v_start:j].strip())
+
+            while j < m_len and fields_text[j].isspace():
+                j += 1
+            if j < m_len and fields_text[j] == "#":
+                j += 1
+                continue
+            break
+
+        raw_val = "".join(parts)
+        fields[fname] = " ".join(raw_val.split())
+
+    return fields
+
+
+def parse_bib(path: Path, errors_out: list[str] | None = None) -> dict[str, dict[str, str]]:
+    err_list = errors if errors_out is None else errors_out
     entries: dict[str, dict[str, str]] = {}
     if not path.exists():
         return entries
+
     text = path.read_text(encoding="utf-8")
-    for m in re.finditer(r"@(\w+)\s*\{\s*([^,\s]+)\s*,", text):
-        key = m.group(2)
-        start = m.end()
-        depth, i = 1, start
-        while i < len(text) and depth:
-            if text[i] == "{":
-                depth += 1
-            elif text[i] == "}":
-                depth -= 1
-            i += 1
-        body = text[start:i - 1]
-        fields = {
-            f.group(1).lower(): f.group(2)
-            for f in re.finditer(r"(\w+)\s*=\s*[{\"](.*?)[}\"]\s*,?\s*$", body, re.M)
-        }
-        fields["_type"] = m.group(1).lower()
+    n = len(text)
+    pos = 0
+    entry_head_re = re.compile(r"@([A-Za-z_][\w-]*)\s*([{(])")
+    key_split_re = re.compile(r"^\s*([^,\s{}()]+)\s*(?:,(.*))?$", re.S)
+
+    while pos < n:
+        while pos < n and text[pos].isspace():
+            pos += 1
+        if pos >= n:
+            break
+        if text[pos] == "%":
+            nl = text.find("\n", pos)
+            pos = n if nl == -1 else nl + 1
+            continue
+        if text[pos] != "@":
+            pos += 1
+            continue
+
+        m = entry_head_re.match(text, pos)
+        if not m:
+            pos += 1
+            continue
+
+        entry_type = m.group(1).lower()
+        open_delim = m.group(2)
+        body_start = m.end()
+        i = body_start
+
+        if open_delim == "{":
+            brace_depth = 1
+            entry_brace_base = 1
+            in_quote = False
+            escaped = False
+            while i < n and brace_depth > 0:
+                ch = text[i]
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"' and brace_depth == entry_brace_base:
+                    in_quote = not in_quote
+                elif ch == "{":
+                    brace_depth += 1
+                elif ch == "}":
+                    brace_depth -= 1
+                i += 1
+            terminated = brace_depth == 0
+        else:
+            paren_depth = 1
+            brace_depth = 0
+            in_quote = False
+            escaped = False
+            while i < n and paren_depth > 0:
+                ch = text[i]
+                if escaped:
+                    escaped = False
+                elif ch == "\\":
+                    escaped = True
+                elif ch == '"' and brace_depth == 0:
+                    in_quote = not in_quote
+                elif ch == "{":
+                    brace_depth += 1
+                elif ch == "}" and brace_depth > 0:
+                    brace_depth -= 1
+                elif ch == "(" and brace_depth == 0 and not in_quote:
+                    paren_depth += 1
+                elif ch == ")" and brace_depth == 0 and not in_quote:
+                    paren_depth -= 1
+                i += 1
+            terminated = paren_depth == 0
+
+        if not terminated:
+            err_list.append(f"bib: unterminated @{entry_type} entry")
+            break
+
+        body = text[body_start : i - 1]
+        pos = i
+
+        if entry_type in {"comment", "preamble", "string"}:
+            continue
+
+        km = key_split_re.match(body)
+        if not km:
+            err_list.append(f"bib: missing key in @{entry_type} entry")
+            continue
+
+        key = km.group(1)
+        fields_text = km.group(2) or ""
+        fields = _parse_bib_fields(fields_text, key, err_list)
+        fields["_type"] = entry_type
         if key in entries:
-            errors.append(f"bib: duplicate key {key}")
+            err_list.append(f"bib: duplicate key {key}")
         entries[key] = fields
+
     return entries
 
 
@@ -111,13 +388,26 @@ def cited_keys(text: str) -> set[str]:
     return keys
 
 
-def check_notes(strict: bool) -> None:
-    if not NOTES_DIR.exists():
-        warnings.append("notes: directory missing")
+def check_notes(
+    strict: bool,
+    *,
+    root: Path | None = None,
+    notes_dir: Path | None = None,
+) -> None:
+    paths = _resolve_paths(root)
+    nd = paths.notes_dir if notes_dir is None else notes_dir
+    if not nd.is_dir():
+        errors.append(f"notes: required directory {_rel(nd, paths.root)} missing")
         return
-    for p in sorted(NOTES_DIR.glob("*.md")):
+
+    note_files = [p for p in sorted(nd.rglob("*.md")) if p.name.lower() != "readme.md"]
+    if not note_files:
+        errors.append(f"notes: required directory {_rel(nd, paths.root)} contains no markdown files")
+        return
+
+    for p in note_files:
         fm = front_matter(p)
-        rel = p.relative_to(ROOT)
+        rel = _rel(p, paths.root)
         if fm is None:
             errors.append(f"{rel}: no front matter")
             continue
@@ -131,13 +421,86 @@ def check_notes(strict: bool) -> None:
             warnings.append(f"{rel}: no [Marr:...] tags")
 
 
-def check_synthesis(bib: dict[str, dict[str, str]]) -> None:
-    files = (sorted(REVIEW_DIR.glob("*.md")) + sorted(REPORTS_DIR.glob("*.md")) + sorted(AGENDA_DIR.glob("*.md"))
-             + sorted(EVIDENCE_FILES()) + sorted(p for p in [ROOT / "docs" / "02_glossary.md"] if p.exists()))
-    for p in files:
-        rel = p.relative_to(ROOT)
-        if p.name.lower() == "readme.md":
-            continue
+def check_synthesis(
+    bib: dict[str, dict[str, str]],
+    *,
+    root: Path | None = None,
+    require_bib: bool = False,
+    require_synthesis: bool = False,
+    paths: _RepoPaths | None = None,
+) -> None:
+    p_info = _resolve_paths(root) if paths is None else paths
+    require_bib = require_bib or require_synthesis
+
+    synth_dirs = [
+        ("review/", p_info.review_dir),
+        ("reports/", p_info.reports_dir),
+        ("agenda/", p_info.agenda_dir),
+        ("bibliography/evidence_matrix/", p_info.evidence_dir),
+    ]
+    for label, d in synth_dirs:
+        if d.exists():
+            non_readme = (
+                [f for f in sorted(d.rglob("*.md")) if f.name.lower() != "readme.md"]
+                if d.is_dir()
+                else []
+            )
+            if not d.is_dir() or not non_readme:
+                errors.append(f"synthesis: {label} exists but contains no non-README markdown files")
+
+    review_files = (
+        [f for f in sorted(p_info.review_dir.rglob("*.md")) if f.name.lower() != "readme.md"]
+        if p_info.review_dir.is_dir()
+        else []
+    )
+    report_files = (
+        [f for f in sorted(p_info.reports_dir.rglob("*.md")) if f.name.lower() != "readme.md"]
+        if p_info.reports_dir.is_dir()
+        else []
+    )
+    agenda_files = (
+        [f for f in sorted(p_info.agenda_dir.rglob("*.md")) if f.name.lower() != "readme.md"]
+        if p_info.agenda_dir.is_dir()
+        else []
+    )
+    evidence_files = [
+        f for f in EVIDENCE_FILES(root=p_info.root) if f.name.lower() != "readme.md"
+    ]
+    glossary_files = [p_info.glossary] if p_info.glossary.is_file() else []
+
+    synth_files = review_files + report_files + agenda_files + evidence_files + glossary_files
+
+    if synth_files and not p_info.bib.exists():
+        errors.append("synthesis: synthesis files exist but bibliography/references.bib is missing")
+
+    if require_bib:
+        if not p_info.bib.exists():
+            errors.append("bib: bibliography/references.bib is required but missing")
+        elif len(bib) == 0:
+            errors.append("bib: bibliography/references.bib is required but contains 0 entries")
+
+    if require_synthesis:
+        if not review_files:
+            errors.append("synthesis: review/ is required but has no markdown chapters")
+        if not report_files:
+            errors.append("synthesis: reports/ is required but has no markdown reports")
+        if not agenda_files:
+            errors.append("synthesis: agenda/ is required but has no markdown agenda files")
+        if not evidence_files:
+            errors.append("synthesis: bibliography/evidence_matrix is required but missing/empty")
+        if not glossary_files:
+            errors.append("synthesis: docs/02_glossary.md is required but missing")
+
+    if not synth_files and not p_info.bib.exists() and not require_bib:
+        warnings.append(
+            "optional Layers 2b-4 synthesis artifacts and bibliography/references.bib not yet present; "
+            "citation checks skipped"
+        )
+    elif p_info.bib.exists() and len(bib) == 0 and not require_bib:
+        warnings.append("bibliography/references.bib exists but contains 0 entries")
+
+    for p in synth_files:
+        rel = _rel(p, p_info.root)
         fm = front_matter(p)
         if fm is None:
             errors.append(f"{rel}: no front matter")
@@ -153,7 +516,7 @@ def check_synthesis(bib: dict[str, dict[str, str]]) -> None:
                 status = bib[key].get("verification", "").strip().lower()
                 if status not in OK_STATUSES:
                     errors.append(f"{rel}: cites @{key} with verification={status or 'missing'}")
-        if p.parent == REVIEW_DIR and not MARR_RE.search(text):
+        if p.is_relative_to(p_info.review_dir) and not MARR_RE.search(text):
             errors.append(f"{rel}: no [Marr:...] tags")
         lower = text.lower()
         for term in FRAMING_TERMS:
@@ -162,11 +525,27 @@ def check_synthesis(bib: dict[str, dict[str, str]]) -> None:
                 warnings.append(f"{rel}: framing term '{term}' x{n} (confirm refutation/exclusion context)")
 
 
-def check_verification_dir(verif_dir: Path) -> None:
-    if not verif_dir.exists():
+def check_verification_dir(
+    verif_dir: Path,
+    *,
+    root: Path | None = None,
+    required: bool = False,
+    label: str = "verification",
+) -> None:
+    paths = _resolve_paths(root)
+    rel_dir = _rel(verif_dir, paths.root)
+    if not verif_dir.is_dir():
+        if required:
+            errors.append(f"{label}: required directory {rel_dir} missing")
         return
-    for p in sorted(verif_dir.glob("*.json")):
-        rel = p.relative_to(ROOT)
+
+    json_files = sorted(verif_dir.rglob("*.json"))
+    if required and not json_files:
+        errors.append(f"{label}: required directory {rel_dir} contains no JSON files")
+        return
+
+    for p in json_files:
+        rel = _rel(p, paths.root)
         try:
             data = json.loads(p.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
@@ -184,37 +563,110 @@ def check_verification_dir(verif_dir: Path) -> None:
                 errors.append(f"{rel}[{i}]: missing {sorted(missing)}")
 
 
-def check_verification() -> None:
-    check_verification_dir(VERIF_DIR)
+def check_verification(
+    *,
+    root: Path | None = None,
+    verif_dir: Path | None = None,
+) -> None:
+    paths = _resolve_paths(root)
+    vd = paths.verif_dir if verif_dir is None else verif_dir
+    check_verification_dir(vd, root=paths.root, required=True, label="verification")
 
 
-def check_semantics() -> None:
-    """ADR-0004 / ADR-0005: front matter in semantics/ and verification JSON in semantics/research/verification/."""
-    if SEMANTICS_DIR.exists():
-        for p in sorted(SEMANTICS_DIR.rglob("*.md")):
-            rel = p.relative_to(ROOT)
-            if p.name.lower() == "readme.md":
-                continue
+def check_semantics(
+    *,
+    root: Path | None = None,
+    semantics_dir: Path | None = None,
+    semantics_verif_dir: Path | None = None,
+) -> None:
+    """ADR-0004 / ADR-0005: baseline + front matter in semantics/ and verification JSON in semantics/research/verification/."""
+    paths = _resolve_paths(root)
+    sd = paths.semantics_dir if semantics_dir is None else semantics_dir
+    svd = paths.semantics_verif_dir if semantics_verif_dir is None else semantics_verif_dir
+
+    if not sd.is_dir():
+        errors.append(f"semantics: required directory {_rel(sd, paths.root)} missing")
+    else:
+        baseline = sd / "claude_fable_semantics.md"
+        if not baseline.is_file():
+            errors.append(f"semantics: required baseline {_rel(baseline, paths.root)} missing")
+
+        content_md = [
+            p for p in sorted(sd.rglob("*.md")) if p.name.lower() != "readme.md"
+        ]
+        if not content_md:
+            errors.append(
+                f"semantics: required directory {_rel(sd, paths.root)} contains no non-README markdown files"
+            )
+        for p in content_md:
+            rel = _rel(p, paths.root)
             fm = front_matter(p)
             if fm is None:
                 errors.append(f"{rel}: no front matter")
                 continue
-            if "title" not in fm:
-                errors.append(f"{rel}: front matter missing ['title']")
-            if not ({"imported", "created"} & fm.keys()):
-                errors.append(f"{rel}: front matter needs 'imported' or 'created'")
-    check_verification_dir(SEMANTICS_VERIF_DIR)
+            title_val = fm.get("title", "").strip().strip("\"'")
+            if "title" not in fm or not title_val:
+                errors.append(f"{rel}: front matter missing or empty 'title'")
+            has_prov_date = any(
+                fm.get(k, "").strip().strip("\"'") for k in ("imported", "created") if k in fm
+            )
+            if not has_prov_date:
+                errors.append(f"{rel}: front matter needs non-empty 'imported' or 'created'")
+
+    check_verification_dir(
+        svd, root=paths.root, required=True, label="semantics-verification"
+    )
 
 
-def main() -> int:
-    strict = "--strict-notes" in sys.argv
-    bib = parse_bib(BIB)
-    if not BIB.exists():
-        warnings.append("bibliography/references.bib not found; citation checks skipped")
-    check_notes(strict)
-    check_verification()
-    check_synthesis(bib)
-    check_semantics()
+def _build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Offline consistency checks for the research repository."
+    )
+    parser.add_argument(
+        "--strict-notes",
+        action="store_true",
+        help="Treat unverified notes files (status != 'verified') as errors.",
+    )
+    parser.add_argument(
+        "--require-bib",
+        action="store_true",
+        help="Fail if bibliography/references.bib is missing or contains 0 entries.",
+    )
+    parser.add_argument(
+        "--require-synthesis",
+        action="store_true",
+        help="Fail unless bibliography/references.bib and all synthesis layers exist and are non-empty.",
+    )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None, root: Path | None = None) -> int:
+    errors.clear()
+    warnings.clear()
+
+    args = _build_arg_parser().parse_args(list(argv) if argv is not None else None)
+    strict = bool(args.strict_notes)
+    require_synthesis = bool(args.require_synthesis)
+    require_bib = bool(args.require_bib or require_synthesis)
+
+    paths = _resolve_paths(root)
+    bib = parse_bib(paths.bib)
+
+    check_notes(strict, root=paths.root, notes_dir=paths.notes_dir)
+    check_verification(root=paths.root, verif_dir=paths.verif_dir)
+    check_synthesis(
+        bib,
+        root=paths.root,
+        require_bib=require_bib,
+        require_synthesis=require_synthesis,
+        paths=paths,
+    )
+    check_semantics(
+        root=paths.root,
+        semantics_dir=paths.semantics_dir,
+        semantics_verif_dir=paths.semantics_verif_dir,
+    )
+
     for w in warnings:
         print(f"WARNING  {w}")
     for e in errors:

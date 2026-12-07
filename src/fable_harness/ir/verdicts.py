@@ -3,14 +3,24 @@
 from __future__ import annotations
 
 from collections.abc import Iterable
+import math
 from typing import Annotated, Literal, Union
 
-from pydantic import Field, model_validator
+from pydantic import Field, ValidationInfo, field_validator, model_validator
 
 from fable_harness.ir.base import StrictModel, SemanticsMode, ensure_unique_keys
 from fable_harness.ir.errors import CFSIRError
 from fable_harness.ir.primitives import DeclaredIndices
 from fable_harness.ir.sorts import GroundVal
+
+
+def _require_finite_float(val: float, field_label: str) -> float:
+    if not math.isfinite(val):
+        raise CFSIRError(
+            f"{field_label} must be a finite float (got {val!r}).",
+            details={"field": field_label, "value": repr(val)},
+        )
+    return val
 
 
 class PairWeight(StrictModel):
@@ -19,6 +29,11 @@ class PairWeight(StrictModel):
     edit_id: str
     boundary_id: str
     weight: Annotated[float, Field(gt=0.0)]
+
+    @field_validator("weight", mode="after")
+    @classmethod
+    def _finite_weight(cls, val: float) -> float:
+        return _require_finite_float(val, "PairWeight.weight")
 
 
 class ContrastClass(StrictModel):
@@ -36,6 +51,11 @@ class GradedStandardFS(StrictModel):
     contrast_classes: Annotated[list[ContrastClass], Field(min_length=1)]
     epsilon: Annotated[float, Field(ge=0.0)]
     require_full_coverage: bool
+
+    @field_validator("epsilon", mode="after")
+    @classmethod
+    def _finite_epsilon(cls, val: float) -> float:
+        return _require_finite_float(val, "GradedStandardFS.epsilon")
 
     @model_validator(mode="after")
     def _validate_weights_and_classes(self) -> GradedStandardFS:
@@ -66,6 +86,11 @@ class ClassErrorEntry(StrictModel):
     error_fraction: Annotated[float, Field(ge=0.0, le=1.0)]
     passes: bool
 
+    @field_validator("class_weight", "error_fraction", mode="after")
+    @classmethod
+    def _finite_floats(cls, val: float, info: ValidationInfo) -> float:
+        return _require_finite_float(val, f"ClassErrorEntry.{info.field_name}")
+
 
 class FSAssessment(StrictModel):
     """Result of evaluating GradedStandardFS including uncovered measure telemetry."""
@@ -76,6 +101,11 @@ class FSAssessment(StrictModel):
     aggregate_error: Annotated[float, Field(ge=0.0, le=1.0)]
     uncovered_measure_fraction: Annotated[float, Field(ge=0.0, le=1.0)]
     uncovered_pairs: list[tuple[str, str]]
+
+    @field_validator("aggregate_error", "uncovered_measure_fraction", mode="after")
+    @classmethod
+    def _finite_floats(cls, val: float, info: ValidationInfo) -> float:
+        return _require_finite_float(val, f"FSAssessment.{info.field_name}")
 
 
 def evaluate_fs_standard(
@@ -95,8 +125,26 @@ def evaluate_fs_standard(
                 f"Contract pairs {missing_weights} lack weights in GradedStandardFS {std.standard_id!r}.",
                 details={"standard_id": std.standard_id, "missing_weights": missing_weights},
             )
+        all_pair_set = set(all_pairs)
+        for kc in std.contrast_classes:
+            out_of_contract = [p for p in dict.fromkeys(kc.pairs) if p not in all_pair_set]
+            if out_of_contract:
+                raise CFSIRError(
+                    f"ContrastClass {kc.class_id!r} references pair(s) {out_of_contract} "
+                    f"outside contract_pairs in GradedStandardFS {std.standard_id!r}.",
+                    details={
+                        "standard_id": std.standard_id,
+                        "class_id": kc.class_id,
+                        "out_of_contract_pairs": out_of_contract,
+                    },
+                )
 
     total_w = sum(w_map[p] for p in all_pairs)
+    if not math.isfinite(total_w):
+        raise CFSIRError(
+            f"Total contract pair weight overflowed to non-finite {total_w!r} in GradedStandardFS {std.standard_id!r}.",
+            details={"standard_id": std.standard_id, "total_weight": repr(total_w)},
+        )
     covered_set: set[tuple[str, str]] = set()
     per_class_errors: list[ClassErrorEntry] = []
     all_classes_pass = True
@@ -105,7 +153,22 @@ def evaluate_fs_standard(
         unique_kc_pairs = list(dict.fromkeys(kc.pairs))
         covered_set.update(unique_kc_pairs)
         wk = sum(w_map[p] for p in unique_kc_pairs)
-        err_raw = sum(w_map[p] for p in unique_kc_pairs if p not in fid_pairs) / wk
+        if not math.isfinite(wk):
+            raise CFSIRError(
+                f"ContrastClass {kc.class_id!r} weight overflowed to non-finite {wk!r} in GradedStandardFS {std.standard_id!r}.",
+                details={
+                    "standard_id": std.standard_id,
+                    "class_id": kc.class_id,
+                    "class_weight": repr(wk),
+                },
+            )
+        err_num = sum(w_map[p] for p in unique_kc_pairs if p not in fid_pairs)
+        if not math.isfinite(err_num):
+            raise CFSIRError(
+                f"ContrastClass {kc.class_id!r} error numerator overflowed to non-finite {err_num!r}.",
+                details={"standard_id": std.standard_id, "class_id": kc.class_id},
+            )
+        err_raw = err_num / wk
         err_k = min(1.0, max(0.0, err_raw))
         passes_k = err_raw <= std.epsilon
         if not passes_k:
@@ -152,6 +215,11 @@ class TrajectoryBoundT2(StrictModel):
     initial_error_e0: Annotated[float, Field(ge=0.0)]
     steps_n: Annotated[int, Field(ge=0)]
     reactive_step_index: int | None
+
+    @field_validator("lipschitz_lambda", "step_defect_eps", "initial_error_e0", mode="after")
+    @classmethod
+    def _finite_floats(cls, val: float, info: ValidationInfo) -> float:
+        return _require_finite_float(val, f"TrajectoryBoundT2.{info.field_name}")
 
     def compute_bound(self) -> float:
         """Compute Lambda^n * e0 + eps * sum_{k < n} Lambda^k with 0^0 := 1."""
@@ -261,6 +329,11 @@ class TimeoutDiagnostic(StrictModel):
     elapsed_ms: Annotated[float, Field(ge=0.0)]
     limit_ms: Annotated[float, Field(ge=0.0)]
     partial_subset_checked: list[str]
+
+    @field_validator("elapsed_ms", "limit_ms", mode="after")
+    @classmethod
+    def _finite_floats(cls, val: float, info: ValidationInfo) -> float:
+        return _require_finite_float(val, f"TimeoutDiagnostic.{info.field_name}")
 
 
 CounterexamplePayload = Union[

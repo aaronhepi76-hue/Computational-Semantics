@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any, Literal
 
 import z3
@@ -59,6 +60,28 @@ from fable_harness.ir.sorts import (
     validate_ground_val_against_sort,
 )
 from fable_harness.ir.verdicts import PortValueBinding
+
+
+def canonical_ground_val_key(gv: GroundVal) -> tuple[Any, ...]:
+    """Return a hashable, unambiguous canonical comparison key for any GroundVal."""
+    if isinstance(gv, GroundBool):
+        return ("bool", bool(gv.value))
+    if isinstance(gv, GroundEnum):
+        return ("enum", str(gv.value))
+    if isinstance(gv, GroundInt):
+        return ("int", int(gv.value))
+    if isinstance(gv, GroundReal):
+        if gv.den == 0:
+            raise FragmentViolationError(
+                f"GroundReal denominator cannot be zero ({gv.num}/{gv.den}).",
+                details={"num": gv.num, "den": gv.den},
+            )
+        return ("real", Fraction(int(gv.num), int(gv.den)))
+    if isinstance(gv, GroundBitSet):
+        return ("finite_set", tuple(sorted({int(el) for el in gv.elements})))
+    if isinstance(gv, GroundTuple):
+        return ("tuple", tuple(canonical_ground_val_key(item) for item in gv.items))
+    raise FragmentViolationError(f"Unsupported GroundVal {gv!r}.")
 
 
 def _z3_and(ctx: z3.Context, clauses: Iterable[z3.BoolRef]) -> z3.BoolRef:
@@ -126,14 +149,25 @@ class CompiledOrg:
         self.z3_sorts: dict[str, tuple[str, ScalarSortUnion, z3.SortRef | None]] = {}
         self.enum_constructors: dict[str, dict[str, z3.ExprRef]] = {}
         self.port_vars: dict[str, list[z3.ExprRef]] = {}
+        self.port_z3_names: dict[str, list[str]] = {}
         self._port_field_sorts: dict[str, list[ScalarSortUnion]] = {}
         self._rel_cache: dict[tuple[str, str, str], z3.BoolRef] = {}
         self._env_rel_cache: dict[
             tuple[int, str, str, str], tuple[dict[str, list[z3.ExprRef]], z3.BoolRef]
         ] = {}
 
+        reserved_ids: set[str] = {p.port_id for p in org.ports}
+        local_used: set[str] = set(reserved_ids)
+        ctx_used = self._get_ctx_used_var_names()
         for p in org.ports:
-            self._init_port(p)
+            self._init_port(p, local_used=local_used, ctx_used=ctx_used)
+
+    def _get_ctx_used_var_names(self) -> set[str]:
+        used: set[str] | None = getattr(self.ctx, "_fable_used_var_names", None)
+        if used is None:
+            used = set()
+            setattr(self.ctx, "_fable_used_var_names", used)
+        return used
 
     def _get_or_create_enum_sort(
         self, sort: EnumSort
@@ -172,23 +206,63 @@ class CompiledOrg:
         self._enum_sort_meta[z3_es.name()] = (key, ctor_map)
         return z3_es, ctor_map
 
-    def _init_port(self, p: PortDecl) -> None:
+    def _init_port(
+        self,
+        p: PortDecl,
+        local_used: set[str] | None = None,
+        ctx_used: set[str] | None = None,
+    ) -> None:
+        if local_used is None:
+            local_used = set(self.ports.keys())
+        if ctx_used is None:
+            ctx_used = self._get_ctx_used_var_names()
         s = p.sort
         if isinstance(s, TupleSort):
             vars_list: list[z3.ExprRef] = []
+            z3_names_list: list[str] = []
             field_sorts: list[ScalarSortUnion] = []
             for idx, fs in enumerate(s.field_sorts):
-                sub_name = f"{p.port_id}__f{idx}"
-                vars_list.append(self._make_scalar_var(sub_name, fs.sort))
+                cand_name = f"{p.port_id}__f{idx}"
+                cand_sym = f"{self._var_prefix}{cand_name}"
+                if cand_name in local_used or cand_sym in ctx_used:
+                    suffix = 1
+                    while True:
+                        alt_name = f"__tup_{p.port_id}__f{idx}_{suffix}"
+                        alt_sym = f"{self._var_prefix}{alt_name}"
+                        if alt_name not in local_used and alt_sym not in ctx_used:
+                            cand_name = alt_name
+                            cand_sym = alt_sym
+                            break
+                        suffix += 1
+                local_used.add(cand_name)
+                ctx_used.add(cand_sym)
+                vars_list.append(self._make_scalar_var(cand_name, fs.sort, sym_name_override=cand_sym))
+                z3_names_list.append(cand_sym)
                 field_sorts.append(fs.sort)
             self.port_vars[p.port_id] = vars_list
+            self.port_z3_names[p.port_id] = z3_names_list
             self._port_field_sorts[p.port_id] = field_sorts
         else:
-            self.port_vars[p.port_id] = [self._make_scalar_var(p.port_id, s)]
+            z3_name = p.port_id
+            base_sym = f"{self._var_prefix}{z3_name}"
+            sym_name = base_sym
+            if sym_name in ctx_used:
+                suffix = 1
+                while f"{base_sym}__c{suffix}" in ctx_used:
+                    suffix += 1
+                sym_name = f"{base_sym}__c{suffix}"
+            ctx_used.add(sym_name)
+            self.port_vars[p.port_id] = [self._make_scalar_var(z3_name, s, sym_name_override=sym_name)]
+            self.port_z3_names[p.port_id] = [sym_name]
             self._port_field_sorts[p.port_id] = [s]
 
-    def _make_scalar_var(self, z3_name: str, s: ScalarSortUnion) -> z3.ExprRef:
-        sym_name = f"{self._var_prefix}{z3_name}"
+    def _make_scalar_var(
+        self,
+        z3_name: str,
+        s: ScalarSortUnion,
+        sym_name_override: str | None = None,
+    ) -> z3.ExprRef:
+        sym_name = sym_name_override if sym_name_override is not None else f"{self._var_prefix}{z3_name}"
         if isinstance(s, BoolSort):
             self.z3_sorts[z3_name] = ("bool", s, None)
             return z3.Bool(sym_name, ctx=self.ctx)
@@ -295,13 +369,24 @@ class CompiledOrg:
         port_ids: Iterable[str] | None = None,
     ) -> tuple[dict[str, list[z3.ExprRef]], list[z3.ExprRef], z3.BoolRef]:
         """Allocate fresh isolated Z3 variables in self.ctx and return (env, vars_list, dom)."""
-        target_pids = self.port_order if port_ids is None else list(port_ids)
+        target_pids = self.port_order if port_ids is None else list(dict.fromkeys(port_ids))
+        ctx_used = self._get_ctx_used_var_names()
         seq = getattr(self.ctx, "_fable_env_seq", 0) + 1
         setattr(self.ctx, "_fable_env_seq", seq)
         eff_prefix = f"{prefix}_{seq}"
         env: dict[str, list[z3.ExprRef]] = {}
         vars_list: list[z3.ExprRef] = []
         dom_clauses: list[z3.BoolRef] = []
+
+        def _alloc_fresh_name(base_sym: str) -> str:
+            sym = base_sym
+            if sym in ctx_used:
+                suffix = 1
+                while f"{base_sym}_{suffix}" in ctx_used:
+                    suffix += 1
+                sym = f"{base_sym}_{suffix}"
+            ctx_used.add(sym)
+            return sym
 
         for pid in target_pids:
             if pid not in self.ports:
@@ -310,12 +395,14 @@ class CompiledOrg:
             if isinstance(p.sort, TupleSort):
                 vs: list[z3.ExprRef] = []
                 for idx, fs in enumerate(p.sort.field_sorts):
-                    v = self._fresh_scalar_var(f"{eff_prefix}__{pid}__f{idx}", fs.sort)
+                    sym = _alloc_fresh_name(f"{eff_prefix}__t__{pid}__f{idx}")
+                    v = self._fresh_scalar_var(sym, fs.sort)
                     vs.append(v)
                     vars_list.append(v)
                 env[pid] = vs
             else:
-                v = self._fresh_scalar_var(f"{eff_prefix}__{pid}", p.sort)
+                sym = _alloc_fresh_name(f"{eff_prefix}__s__{pid}")
+                v = self._fresh_scalar_var(sym, p.sort)
                 env[pid] = [v]
                 vars_list.append(v)
             dom_clauses.append(self.domain_constraint_for_port(pid, var_override=env[pid]))
@@ -939,7 +1026,7 @@ class CompiledOrg:
                             node_idx=node_idx,
                         )
                     c_int = (
-                        l.const_int % r.const_int
+                        l.const_int % abs(r.const_int)
                         if l.const_int is not None
                         else None
                     )
@@ -1404,4 +1491,5 @@ class CompiledOrg:
 
 __all__ = [
     "CompiledOrg",
+    "canonical_ground_val_key",
 ]

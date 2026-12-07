@@ -44,10 +44,10 @@ class PortMapEntry(StrictModel):
 
     @model_validator(mode="after")
     def _validate_port_map(self) -> PortMapEntry:
-        if self.value_map is None and self.expr_map is None:
+        if self.expr_map is None and (self.value_map is None or len(self.value_map) == 0):
             raise CFSIRError(
-                f"PortMapEntry for target_port {self.target_port!r} must supply at least one "
-                "of value_map or expr_map.",
+                f"PortMapEntry for target_port {self.target_port!r} must supply an expr_map "
+                "or a non-empty value_map.",
                 port_id=self.target_port,
             )
         src_set = set(self.source_ports)

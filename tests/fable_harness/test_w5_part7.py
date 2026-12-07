@@ -39,6 +39,7 @@ from tests.fable_harness.m2_witness_builders import (
     build_w5_04_skew3_formal,
     build_w5_05_constitutive_rule,
 )
+from tests.fable_harness.sla_telemetry import check_sla
 from tests.fable_harness.witness_builders import (
     build_mod5_or_mod3_qflia,
     build_shadow_discrete,
@@ -74,7 +75,7 @@ def test_w5_06_shadow_qfnra_sla_roles_and_respect() -> None:
     res_id = infer_respect(q_id, co_shadow, c_id)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-    assert elapsed_ms <= 100.0, f"W5-06 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W5-06", elapsed_ms, 100.0)
     assert roles.inputs == ["c", "h", "s"]
     assert roles.downstream == [("s", "c"), ("s", "h")]
     assert roles.outputs == [("s", "comp_shadow")]
@@ -248,7 +249,7 @@ def test_w5_01_two_balance_qflra_and_i4() -> None:
     assert s_cal.check() == z3.unsat
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W5-01 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W5-01", elapsed_ms, 100.0)
 
 
 def test_w5_02_mod3_23_token_obstruction_vs_divisible() -> None:
@@ -280,7 +281,7 @@ def test_w5_02_mod3_23_token_obstruction_vs_divisible() -> None:
     assert co_lra.decode_port_val(m_div, "r2") == real_val(23, 3)
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W5-02 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W5-02", elapsed_ms, 100.0)
 
 
 def test_w5_03_eliminative_zeroed_coupling_vs_component_deletion() -> None:
@@ -312,7 +313,7 @@ def test_w5_03_eliminative_zeroed_coupling_vs_component_deletion() -> None:
     assert det_del["NonCircular"] is False
     assert det_del["NonVacuous"] is True
     assert det_del["Account"] is False
-    assert elapsed_ms <= 100.0, f"W5-03 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W5-03", elapsed_ms, 100.0)
 
 
 def test_w5_04_skew3_leibniz_qfnra_and_formal_contract() -> None:
@@ -371,7 +372,7 @@ def test_w5_04_skew3_leibniz_qfnra_and_formal_contract() -> None:
     assert det_sk["NonCircular"] is True
     assert det_sk["NonVacuous"] is True
     assert det_sk["Account"] is True
-    assert elapsed_ms <= 150.0, f"W5-04 took {elapsed_ms:.2f} ms > 150.0 ms"
+    check_sla("W5-04", elapsed_ms, 150.0)
 
 
 def test_w5_05_constitutive_rule_invariance_and_qrule_fidelity() -> None:
@@ -398,4 +399,4 @@ def test_w5_05_constitutive_rule_invariance_and_qrule_fidelity() -> None:
     assert co_rule.decode_port_val(s_flip.model(), "sigma") == GroundEnum(kind="enum", value="invalid")
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 50.0, f"W5-05 took {elapsed_ms:.2f} ms > 50.0 ms"
+    check_sla("W5-05", elapsed_ms, 50.0)

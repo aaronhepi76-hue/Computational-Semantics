@@ -38,6 +38,7 @@ from tests.fable_harness.m2_witness_builders import (
     build_lra_coupled_pass,
     build_separator_injectivity_refutation,
 )
+from tests.fable_harness.sla_telemetry import check_sla
 
 
 def test_w4_01_derivation9_parallel_vs_priority_or_wiring() -> None:
@@ -79,7 +80,7 @@ def test_w4_01_derivation9_parallel_vs_priority_or_wiring() -> None:
     assert co_pri.decode_port_val(s_pri.model(), "y") == GroundBool(kind="bool", value=False)
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W4-01 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W4-01", elapsed_ms, 100.0)
 
 
 def test_w4_07_theorem_ca2_scm_separation() -> None:
@@ -103,7 +104,7 @@ def test_w4_07_theorem_ca2_scm_separation() -> None:
     assert isinstance(v_f1.counterexample, F1Counterexample)
     assert v_f1.counterexample.subset_U == ["k0", "k1"]
     assert v_f1.counterexample.direction == "backward"
-    assert elapsed_ms <= 200.0, f"W4-07 took {elapsed_ms:.2f} ms > 200.0 ms"
+    check_sla("W4-07", elapsed_ms, 200.0)
 
 
 def test_w4_08_background_empty_mask_separator_fs_and_t2() -> None:
@@ -174,7 +175,7 @@ def test_w4_08_background_empty_mask_separator_fs_and_t2() -> None:
     assert abs(t2.compute_bound() - 1.15) < 1e-9
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 500.0, f"W4-08 took {elapsed_ms:.2f} ms > 500.0 ms"
+    check_sla("W4-08", elapsed_ms, 500.0)
 
 
 def test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract() -> None:
@@ -186,7 +187,7 @@ def test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract() -> None:
     v_dec = verify_f1_portfolio(co_d_dec, co_e_dec, t_dec, g_dec, p_dec)
     dt_dec = (time.perf_counter() - t0) * 1000.0
     assert v_dec.status == "certified"
-    assert dt_dec <= 300.0, f"Decoupled |Gamma|=10 took {dt_dec:.2f} ms > 300.0 ms"
+    check_sla("W4-09[decoupled_10]", dt_dec, 300.0)
 
     # 2. QF_LRA coupled fail |Gamma|=10 <= 250 ms
     d_lf, e_lf, t_lf, g_lf, p_lf = build_lra_coupled_fail(10)
@@ -197,7 +198,7 @@ def test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract() -> None:
     assert v_lf.status == "refuted"
     assert isinstance(v_lf.counterexample, F1Counterexample)
     assert v_lf.counterexample.subset_U == ["k0", "k1"]
-    assert dt_lf <= 250.0, f"QF_LRA fail |Gamma|=10 took {dt_lf:.2f} ms > 250.0 ms"
+    check_sla("W4-09[qf_lra_fail_10]", dt_lf, 250.0)
 
     # 3. Coupled finite pass |Gamma|=8 <= 2,000 ms
     d_f8, e_f8, t_f8, g_f8, p_f8 = build_finite_coupled_pass(8)
@@ -206,7 +207,7 @@ def test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract() -> None:
     v_f8 = verify_f1_portfolio(co_d_f8, co_e_f8, t_f8, g_f8, p_f8)
     dt_f8 = (time.perf_counter() - t0) * 1000.0
     assert v_f8.status == "certified"
-    assert dt_f8 <= 2000.0, f"Coupled finite |Gamma|=8 took {dt_f8:.2f} ms > 2000.0 ms"
+    check_sla("W4-09[coupled_finite_8]", dt_f8, 2000.0)
 
     # 4. Coupled QF_LRA pass |Gamma|=6 <= 2,000 ms
     d_l6, e_l6, t_l6, g_l6, p_l6 = build_lra_coupled_pass(6)
@@ -215,7 +216,7 @@ def test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract() -> None:
     v_l6 = verify_f1_portfolio(co_d_l6, co_e_l6, t_l6, g_l6, p_l6)
     dt_l6 = (time.perf_counter() - t0) * 1000.0
     assert v_l6.status == "certified"
-    assert dt_l6 <= 2000.0, f"Coupled QF_LRA |Gamma|=6 took {dt_l6:.2f} ms > 2000.0 ms"
+    check_sla("W4-09[coupled_qf_lra_6]", dt_l6, 2000.0)
 
     # 5. Clean 'timeout' contract (never coerced to 'certified' or 'refuted')
     tight_caps = KernelResourceCaps(per_call_timeout_ms=1, per_loop_timeout_ms=1)

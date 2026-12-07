@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import itertools
 from typing import Literal
 
 import z3
@@ -39,6 +40,62 @@ class _FiniteRoleCaps:
 _FINITE_CAPS_3000 = _FiniteRoleCaps()
 
 
+def _clear_roles_proj_caches(co: CompiledOrg) -> None:
+    for attr in (
+        "_roles_proj_vals_cache",
+        "_roles_proj_slice_cache",
+        "_roles_proj_eq_cache",
+    ):
+        if hasattr(co, attr):
+            delattr(co, attr)
+
+
+def _invalidate_shared_solver_state(co: CompiledOrg) -> None:
+    for attr in ("_shared_qf_solver", "_shared_qf_solver_2"):
+        if hasattr(co, attr):
+            delattr(co, attr)
+    _clear_roles_proj_caches(co)
+
+
+def _sanitize_shared_solvers(co: CompiledOrg) -> None:
+    dirty = False
+    for attr in ("_shared_qf_solver", "_shared_qf_solver_2"):
+        sol = getattr(co, attr, None)
+        if sol is not None:
+            try:
+                if sol.num_scopes() != 0:
+                    dirty = True
+                    break
+            except Exception:
+                dirty = True
+                break
+    if dirty:
+        _invalidate_shared_solver_state(co)
+
+
+def _safe_pop_shared(co: CompiledOrg, sol: z3.Solver) -> None:
+    try:
+        sol.pop()
+    except BaseException:
+        _invalidate_shared_solver_state(co)
+        raise
+
+
+def _has_quantifier(expr: z3.ExprRef) -> bool:
+    if z3.is_quantifier(expr):
+        return True
+    return any(_has_quantifier(ch) for ch in expr.children())
+
+
+def _is_qe_scalar_var(v: z3.ExprRef) -> bool:
+    return (
+        z3.is_real(v)
+        or z3.is_int(v)
+        or z3.is_bool(v)
+        or (z3.is_bv(v) and v.size() <= 8)
+    )
+
+
 def _get_non_bv_qf_solver(co: CompiledOrg, timeout_ms: int, slot: int = 0) -> z3.Solver | None:
     """Return reusable Solver on non-BV CompiledOrg to avoid Z3_mk_solver overhead (push/pop)."""
     has_bv = getattr(co, "_roles_has_bv", None)
@@ -47,6 +104,7 @@ def _get_non_bv_qf_solver(co: CompiledOrg, timeout_ms: int, slot: int = 0) -> z3
         setattr(co, "_roles_has_bv", has_bv)
     if has_bv:
         return None
+    _sanitize_shared_solvers(co)
     attr = "_shared_qf_solver" if slot == 0 else "_shared_qf_solver_2"
     sol = getattr(co, attr, None)
     if sol is None:
@@ -83,6 +141,7 @@ def projections_equal(
     points, then falls back to Z3 Tactic('qe') symmetric difference on continuous/int
     projections (without BitVec) and ForAll + mbqi=True for mixed/BitVec formulas.
     """
+    eff_timeout = max(1, int(timeout_ms))
     unique_ports = list(dict.fromkeys(ports))
     for pid in unique_ports:
         if pid not in co.ports:
@@ -94,13 +153,13 @@ def projections_equal(
 
     if not proj_vars:
         s1 = z3.Solver(ctx=co.ctx)
-        s1.set("timeout", timeout_ms)
+        s1.set("timeout", eff_timeout)
         s1.add(p1_std)
         r1 = s1.check()
         if r1 == z3.unknown:
             raise TimeoutError("Z3 timeout/unknown checking empty projection phi1.")
         s2 = z3.Solver(ctx=co.ctx)
-        s2.set("timeout", timeout_ms)
+        s2.set("timeout", eff_timeout)
         s2.add(p2_std)
         r2 = s2.check()
         if r2 == z3.unknown:
@@ -109,35 +168,72 @@ def projections_equal(
 
     proj_port_set = set(unique_ports)
     all_port_vars = [v for pid in co.port_order for v in co.port_vars[pid]]
+    has_enum_or_bv = any(
+        z3.is_bv(v) or v.sort().kind() == z3.Z3_DATATYPE_SORT for v in all_port_vars
+    )
     other_vars = [
         v for pid in co.port_order if pid not in proj_port_set for v in co.port_vars[pid]
     ]
-    all_non_proj_real_int = all(
-        z3.is_real(v) or z3.is_int(v) for v in other_vars
-    ) and not any(z3.is_bv(v) for v in all_port_vars)
+    enum_other_vars = [
+        v for v in other_vars if v.sort().kind() == z3.Z3_DATATYPE_SORT
+    ]
+    rem_other_vars = [
+        v for v in other_vars if v.sort().kind() != z3.Z3_DATATYPE_SORT
+    ]
+    enum_ctor_lists: list[list[z3.ExprRef]] = []
+    enum_combo_ok = True
+    enum_combos = 1
+    if enum_other_vars:
+        ctx_meta = getattr(co.ctx, "_fable_enum_meta", {})
+        for ev in enum_other_vars:
+            sname = ev.sort().name()
+            meta = co._enum_sort_meta.get(sname) or ctx_meta.get(sname)
+            if meta is None:
+                enum_combo_ok = False
+                break
+            ctors = list(meta[1].values())
+            enum_combos *= len(ctors)
+            if enum_combos > 64:
+                enum_combo_ok = False
+                break
+            enum_ctor_lists.append(ctors)
+    all_non_proj_qe_ok = (
+        enum_combo_ok
+        and all(_is_qe_scalar_var(v) for v in rem_other_vars)
+    )
     effective_qf_cap = (
         min(max_qf_proj_enum, 2)
-        if (max_qf_proj_enum > 0 and all_non_proj_real_int and any(z3.is_real(v) for v in proj_vars))
+        if (max_qf_proj_enum > 0 and all_non_proj_qe_ok and any(z3.is_real(v) for v in proj_vars))
         else max_qf_proj_enum
     )
 
     exhausted_p1 = False
     if effective_qf_cap > 0:
-        s1_shared = _get_non_bv_qf_solver(co, timeout_ms, slot=0)
-        s2_shared = _get_non_bv_qf_solver(co, timeout_ms, slot=1)
-        if s1_shared is not None and s2_shared is not None:
+        s1_shared = _get_non_bv_qf_solver(co, eff_timeout, slot=0)
+        s2_shared = _get_non_bv_qf_solver(co, eff_timeout, slot=1)
+        use_push_pop = s1_shared is not None and s2_shared is not None
+        if use_push_pop:
+            assert s1_shared is not None and s2_shared is not None
             s_src, s_dst = s1_shared, s2_shared
-            s_src.push()
-            s_dst.push()
-            use_push_pop = True
         else:
             s_src = z3.Solver(ctx=co.ctx)
-            s_src.set("timeout", timeout_ms)
+            s_src.set("timeout", eff_timeout)
             s_dst = z3.Solver(ctx=co.ctx)
-            s_dst.set("timeout", timeout_ms)
-            use_push_pop = False
+            s_dst.set("timeout", eff_timeout)
 
+        pushed_src = False
+        pushed_dst = False
         try:
+            if use_push_pop:
+                try:
+                    s_src.push()
+                    pushed_src = True
+                    s_dst.push()
+                    pushed_dst = True
+                except BaseException:
+                    _invalidate_shared_solver_state(co)
+                    raise
+
             s_src.add(p1_std)
             s_dst.add(p2_std)
 
@@ -152,11 +248,35 @@ def projections_equal(
                 m = s_src.model()
                 vals = [m.eval(v, model_completion=True) for v in proj_vars]
                 eq_list = [v == val for v, val in zip(proj_vars, vals)]
-                res_dst = s_dst.check(*eq_list)
+                pushed_inner = False
+                try:
+                    try:
+                        s_dst.push()
+                        pushed_inner = True
+                    except BaseException:
+                        if use_push_pop:
+                            _invalidate_shared_solver_state(co)
+                        raise
+                    s_dst.add(*eq_list)
+                    res_dst = s_dst.check()
+                finally:
+                    if pushed_inner:
+                        if use_push_pop:
+                            try:
+                                _safe_pop_shared(co, s_dst)
+                            except BaseException:
+                                pushed_dst = False
+                                raise
+                        else:
+                            s_dst.pop()
                 if res_dst == z3.unknown:
+                    if has_enum_or_bv and any(isinstance(val, z3.AlgebraicNumRef) for val in vals):
+                        break
                     raise TimeoutError("Z3 timeout/unknown during QF AllSAT target check.")
                 if res_dst != z3.sat:
                     return False
+                if has_enum_or_bv and any(isinstance(val, z3.AlgebraicNumRef) for val in vals):
+                    break
                 eq_clause = _z3_and(co.ctx, eq_list)
                 seen_clauses.append(eq_clause)
                 s_src.add(z3.Not(eq_clause))
@@ -170,24 +290,28 @@ def projections_equal(
                 return res_bwd == z3.unsat
         finally:
             if use_push_pop:
-                s_dst.pop()
-                s_src.pop()
+                try:
+                    if pushed_dst:
+                        _safe_pop_shared(co, s_dst)
+                finally:
+                    if pushed_src:
+                        _safe_pop_shared(co, s_src)
 
     # Continuous or > max_qf_proj_enum fallback using isolated variables in co.ctx.
 
-    if all_non_proj_real_int:
-        def _qe_project(phi: z3.BoolRef, tag: str) -> z3.BoolRef | None:
-            if not other_vars:
-                return phi
+    if all_non_proj_qe_ok:
+        def _qe_single(phi_in: z3.BoolRef, tag: str) -> z3.BoolRef | None:
+            if not rem_other_vars:
+                return phi_in
             fresh_other = [
                 z3.Const(f"__qe_{tag}_{idx}", v.sort())
-                for idx, v in enumerate(other_vars)
+                for idx, v in enumerate(rem_other_vars)
             ]
-            phi_sub = z3.substitute(phi, list(zip(other_vars, fresh_other)))
+            phi_sub = z3.substitute(phi_in, list(zip(rem_other_vars, fresh_other)))
             g = z3.Goal(ctx=co.ctx)
             g.add(z3.Exists(fresh_other, phi_sub))
             try:
-                qe_tactic = z3.TryFor(z3.Tactic("qe", ctx=co.ctx), timeout_ms)
+                qe_tactic = z3.TryFor(z3.Tactic("qe", ctx=co.ctx), eff_timeout)
                 qe_res = qe_tactic(g)
             except z3.Z3Exception:
                 return None
@@ -197,22 +321,47 @@ def projections_equal(
                 _z3_and(co.ctx, list(sg)) if len(sg) > 0 else z3.BoolVal(True, ctx=co.ctx)
                 for sg in qe_res
             ]
-            return _z3_or(co.ctx, subgoals)
+            out_expr = _z3_or(co.ctx, subgoals)
+            if _has_quantifier(out_expr):
+                return None
+            return out_expr
+
+        def _qe_project(phi: z3.BoolRef, tag: str) -> z3.BoolRef | None:
+            if not other_vars:
+                return phi
+            if not enum_other_vars:
+                return _qe_single(phi, tag)
+            branch_exprs: list[z3.BoolRef] = []
+            for b_idx, combo in enumerate(itertools.product(*enum_ctor_lists)):
+                subs = list(zip(enum_other_vars, combo))
+                b_phi = z3.simplify(z3.substitute(phi, subs))
+                q_b = _qe_single(b_phi, f"{tag}_e{b_idx}")
+                if q_b is None:
+                    return None
+                branch_exprs.append(q_b)
+            return _z3_or(co.ctx, branch_exprs)
 
         q1 = _qe_project(p1_std, "p1")
         q2 = _qe_project(p2_std, "p2")
         if q1 is not None and q2 is not None:
-            sol_sym = _get_non_bv_qf_solver(co, timeout_ms, slot=0)
+            sol_sym = _get_non_bv_qf_solver(co, eff_timeout, slot=0)
             if sol_sym is not None:
-                sol_sym.push()
+                pushed_sym = False
                 try:
+                    try:
+                        sol_sym.push()
+                        pushed_sym = True
+                    except BaseException:
+                        _invalidate_shared_solver_state(co)
+                        raise
                     sol_sym.add(q1 != q2)
                     res_sym = sol_sym.check()
                 finally:
-                    sol_sym.pop()
+                    if pushed_sym:
+                        _safe_pop_shared(co, sol_sym)
             else:
                 sol_raw = z3.Solver(ctx=co.ctx)
-                sol_raw.set("timeout", timeout_ms)
+                sol_raw.set("timeout", eff_timeout)
                 sol_raw.add(q1 != q2)
                 res_sym = sol_raw.check()
             if res_sym == z3.unsat:
@@ -240,7 +389,7 @@ def projections_equal(
         [vo == vn for pid in unique_ports for vo, vn in zip(co.port_vars[pid], env2[pid])],
     )
     s1 = z3.Solver(ctx=co.ctx)
-    s1.set("timeout", timeout_ms)
+    s1.set("timeout", eff_timeout)
     s1.set("mbqi", True)
     s1.add(p1_std)
     s1.add(z3.ForAll(vars2, z3.Implies(p2_on_y, z3.Not(eq_proj_y))))
@@ -256,7 +405,7 @@ def projections_equal(
         [vo == vn for pid in unique_ports for vo, vn in zip(co.port_vars[pid], env1[pid])],
     )
     s2 = z3.Solver(ctx=co.ctx)
-    s2.set("timeout", timeout_ms)
+    s2.set("timeout", eff_timeout)
     s2.set("mbqi", True)
     s2.add(p2_std)
     s2.add(z3.ForAll(vars1, z3.Implies(p1_on_x, z3.Not(eq_proj_x))))
@@ -295,6 +444,8 @@ def derive_roles(
 ) -> DerivedRolesResult:
     """Compute Part II derived roles purely from OrganizationIR and contract C."""
     warnings = check_boundary_baseline_closure(co, contract_pairs, cfs_semantics_mode)
+    _sanitize_shared_solvers(co)
+    eff_timeout = max(1, int(timeout_ms))
 
     if masking_mode_override is not None:
         masking_mode: Literal["interventional", "slice", "none"] = masking_mode_override
@@ -310,26 +461,37 @@ def derive_roles(
     unique_pairs = list(dict.fromkeys(contract_pairs))
     pair_set = set(unique_pairs)
 
-    sol_cache: dict[tuple[str, str], z3.BoolRef] | None = getattr(co, "_roles_sol_cache", None)
-    if sol_cache is None:
-        sol_cache = {}
-        setattr(co, "_roles_sol_cache", sol_cache)
+    existing_sol_cache: dict[tuple[str, str], z3.BoolRef] | None = getattr(
+        co, "_roles_sol_cache", None
+    )
+    sol_cache: dict[tuple[str, str], z3.BoolRef] = (
+        dict(existing_sol_cache) if existing_sol_cache is not None else {}
+    )
     warm_solvers: dict[tuple[str, str], z3.Solver] = {}
     pair_checked: set[tuple[str, str]] = set()
-    proj_vals_cache: dict[
+    existing_proj_vals: dict[
         tuple[str, str, str], tuple[frozenset[tuple[object, ...]] | None, str]
     ] | None = getattr(co, "_roles_proj_vals_cache", None)
-    if proj_vals_cache is None:
-        proj_vals_cache = {}
-        setattr(co, "_roles_proj_vals_cache", proj_vals_cache)
-    proj_slice_cache: dict[tuple[str, str, str], list[z3.BoolRef]] | None = getattr(
+    proj_vals_cache: dict[
+        tuple[str, str, str], tuple[frozenset[tuple[object, ...]] | None, str]
+    ] = dict(existing_proj_vals) if existing_proj_vals is not None else {}
+    existing_proj_slice: dict[tuple[str, str, str], list[z3.BoolRef]] | None = getattr(
         co, "_roles_proj_slice_cache", None
     )
-    if proj_slice_cache is None:
-        proj_slice_cache = {}
-        setattr(co, "_roles_proj_slice_cache", proj_slice_cache)
+    proj_slice_cache: dict[tuple[str, str, str], list[z3.BoolRef]] = (
+        dict(existing_proj_slice) if existing_proj_slice is not None else {}
+    )
+    existing_proj_eq: dict[tuple[str, str, str, str, str], bool] | None = getattr(
+        co, "_roles_proj_eq_cache", None
+    )
+    proj_eq_cache: dict[tuple[str, str, str, str, str], bool] = (
+        dict(existing_proj_eq) if existing_proj_eq is not None else {}
+    )
     slice_pair_solvers: dict[tuple[str, str], z3.Solver] = {}
     all_vars_flat = [v for pid in co.port_order for v in co.port_vars[pid]]
+    has_enum_or_bv = any(
+        z3.is_bv(v) or v.sort().kind() == z3.Z3_DATATYPE_SORT for v in all_vars_flat
+    )
 
     def _get_sol(a: str, b: str) -> z3.BoolRef:
         key = (a, b)
@@ -341,7 +503,7 @@ def derive_roles(
         ab = (a, b)
         if ab not in slice_pair_solvers:
             sv = z3.Solver(ctx=co.ctx)
-            sv.set("timeout", timeout_ms)
+            sv.set("timeout", eff_timeout)
             sv.add(_get_sol(a, b))
             slice_pair_solvers[ab] = sv
         return slice_pair_solvers[ab]
@@ -350,11 +512,17 @@ def derive_roles(
         ab = (a, b)
         if ab in pair_checked:
             return
-        pair_checked.add(ab)
-        s_shared = _get_non_bv_qf_solver(co, timeout_ms, slot=0)
+        s_shared = _get_non_bv_qf_solver(co, eff_timeout, slot=0)
         if s_shared is not None:
-            s_shared.push()
+            need_warm = False
+            pushed_warm = False
             try:
+                try:
+                    s_shared.push()
+                    pushed_warm = True
+                except BaseException:
+                    _invalidate_shared_solver_state(co)
+                    raise
                 s_shared.add(_get_sol(a, b))
                 r1 = s_shared.check()
                 if r1 == z3.unknown:
@@ -364,40 +532,63 @@ def derive_roles(
                     for pid in co.port_order:
                         proj_vals_cache[(pid, a, b)] = (empty_fs, "exact")
                         proj_slice_cache[(pid, a, b)] = []
+                    pair_checked.add(ab)
                     return
                 m1 = s_shared.model()
-                not_m1 = z3.Not(
-                    _z3_and(
-                        co.ctx,
-                        [v == m1.eval(v, model_completion=True) for v in all_vars_flat],
-                    )
+                vals_by_port = {
+                    pid: [m1.eval(v, model_completion=True) for v in co.port_vars[pid]]
+                    for pid in co.port_order
+                }
+                has_alg_num = any(
+                    isinstance(mv, z3.AlgebraicNumRef)
+                    for mvs in vals_by_port.values()
+                    for mv in mvs
                 )
-                r2 = s_shared.check(not_m1)
-                if r2 == z3.unknown:
-                    raise TimeoutError(f"Z3 timeout/unknown checking uniqueness of Sol_D({a!r}, {b!r}).")
-                if r2 == z3.unsat:
-                    for pid in co.port_order:
-                        pvs = co.port_vars[pid]
-                        mvs = [m1.eval(v, model_completion=True) for v in pvs]
-                        keys = tuple(_canonical_scalar_key(mv) for mv in mvs)
-                        if None not in keys:
-                            proj_vals_cache[(pid, a, b)] = (frozenset({keys}), "exact")
-                            proj_slice_cache[(pid, a, b)] = [
-                                _z3_and(co.ctx, [v == mv for v, mv in zip(pvs, mvs)])
-                            ]
-                        else:
-                            proj_vals_cache[(pid, a, b)] = (None, "algebraic")
-                    return
+                if has_enum_or_bv and has_alg_num:
+                    need_warm = True
+                else:
+                    not_m1 = z3.Not(
+                        _z3_and(
+                            co.ctx,
+                            [
+                                v == mv
+                                for pid in co.port_order
+                                for v, mv in zip(co.port_vars[pid], vals_by_port[pid])
+                            ],
+                        )
+                    )
+                    s_shared.add(not_m1)
+                    r2 = s_shared.check()
+                    if r2 == z3.unknown:
+                        raise TimeoutError(f"Z3 timeout/unknown checking uniqueness of Sol_D({a!r}, {b!r}).")
+                    if r2 == z3.unsat:
+                        for pid in co.port_order:
+                            pvs = co.port_vars[pid]
+                            mvs = vals_by_port[pid]
+                            keys = tuple(_canonical_scalar_key(mv) for mv in mvs)
+                            if None not in keys:
+                                proj_vals_cache[(pid, a, b)] = (frozenset({keys}), "exact")
+                                proj_slice_cache[(pid, a, b)] = [
+                                    _z3_and(co.ctx, [v == mv for v, mv in zip(pvs, mvs)])
+                                ]
+                            else:
+                                proj_vals_cache[(pid, a, b)] = (None, "algebraic")
+                        pair_checked.add(ab)
+                        return
+                    need_warm = True
             finally:
-                s_shared.pop()
-            s = z3.Solver(ctx=co.ctx)
-            s.set("timeout", timeout_ms)
-            s.add(_get_sol(a, b))
-            warm_solvers[ab] = s
+                if pushed_warm:
+                    _safe_pop_shared(co, s_shared)
+            if need_warm:
+                s = z3.Solver(ctx=co.ctx)
+                s.set("timeout", eff_timeout)
+                s.add(_get_sol(a, b))
+                warm_solvers[ab] = s
+                pair_checked.add(ab)
             return
 
         s = z3.Solver(ctx=co.ctx)
-        s.set("timeout", timeout_ms)
+        s.set("timeout", eff_timeout)
         s.add(_get_sol(a, b))
         r1 = s.check()
         if r1 == z3.unknown:
@@ -407,21 +598,47 @@ def derive_roles(
             for pid in co.port_order:
                 proj_vals_cache[(pid, a, b)] = (empty_fs, "exact")
                 proj_slice_cache[(pid, a, b)] = []
+            pair_checked.add(ab)
             return
         m1 = s.model()
+        vals_by_port = {
+            pid: [m1.eval(v, model_completion=True) for v in co.port_vars[pid]]
+            for pid in co.port_order
+        }
+        has_alg_num = any(
+            isinstance(mv, z3.AlgebraicNumRef)
+            for mvs in vals_by_port.values()
+            for mv in mvs
+        )
+        if has_enum_or_bv and has_alg_num:
+            warm_solvers[ab] = s
+            pair_checked.add(ab)
+            return
         not_m1 = z3.Not(
             _z3_and(
                 co.ctx,
-                [v == m1.eval(v, model_completion=True) for v in all_vars_flat],
+                [
+                    v == mv
+                    for pid in co.port_order
+                    for v, mv in zip(co.port_vars[pid], vals_by_port[pid])
+                ],
             )
         )
-        r2 = s.check(not_m1)
+        pushed_bv = False
+        try:
+            s.push()
+            pushed_bv = True
+            s.add(not_m1)
+            r2 = s.check()
+        finally:
+            if pushed_bv:
+                s.pop()
         if r2 == z3.unknown:
             raise TimeoutError(f"Z3 timeout/unknown checking uniqueness of Sol_D({a!r}, {b!r}).")
         if r2 == z3.unsat:
             for pid in co.port_order:
                 pvs = co.port_vars[pid]
-                mvs = [m1.eval(v, model_completion=True) for v in pvs]
+                mvs = vals_by_port[pid]
                 keys = tuple(_canonical_scalar_key(mv) for mv in mvs)
                 if None not in keys:
                     proj_vals_cache[(pid, a, b)] = (frozenset({keys}), "exact")
@@ -430,8 +647,10 @@ def derive_roles(
                     ]
                 else:
                     proj_vals_cache[(pid, a, b)] = (None, "algebraic")
+            pair_checked.add(ab)
             return
         warm_solvers[ab] = s
+        pair_checked.add(ab)
 
     def _get_proj_set(
         port_id: str, a: str, b: str
@@ -449,43 +668,43 @@ def derive_roles(
             return res_entry
         pvs = co.port_vars[port_id]
         enum_cap = 2 if any(z3.is_real(v) for v in pvs) else 64
-        s.push()
         found: list[tuple[object, ...]] = []
         found_slices: list[z3.BoolRef] = []
         result: tuple[frozenset[tuple[object, ...]] | None, str] = (None, "capped")
-        while len(found) < enum_cap:
-            res = s.check()
-            if res == z3.unknown:
-                s.pop()
-                raise TimeoutError(
-                    f"Z3 timeout/unknown enumerating projection of {port_id!r} on ({a!r}, {b!r})."
-                )
-            if res != z3.sat:
-                result = (frozenset(found), "exact")
-                break
-            mod = s.model()
-            mvs = [mod.eval(v, model_completion=True) for v in pvs]
-            keys = tuple(_canonical_scalar_key(mv) for mv in mvs)
-            if None in keys:
-                result = (None, "algebraic")
-                break
-            slice_clause = _z3_and(co.ctx, [v == mv for v, mv in zip(pvs, mvs)])
-            found.append(keys)
-            if len(found_slices) < 8:
+        pushed_proj = False
+        try:
+            s.push()
+            pushed_proj = True
+            while len(found) < enum_cap:
+                res = s.check()
+                if res == z3.unknown:
+                    raise TimeoutError(
+                        f"Z3 timeout/unknown enumerating projection of {port_id!r} on ({a!r}, {b!r})."
+                    )
+                if res != z3.sat:
+                    result = (frozenset(found), "exact")
+                    break
+                mod = s.model()
+                mvs = [mod.eval(v, model_completion=True) for v in pvs]
+                keys = tuple(_canonical_scalar_key(mv) for mv in mvs)
+                if None in keys:
+                    result = (None, "algebraic")
+                    break
+                slice_clause = _z3_and(co.ctx, [v == mv for v, mv in zip(pvs, mvs)])
+                found.append(keys)
                 found_slices.append(slice_clause)
-            s.add(z3.Not(slice_clause))
-        s.pop()
+                s.add(z3.Not(slice_clause))
+        finally:
+            if pushed_proj:
+                try:
+                    s.pop()
+                except BaseException:
+                    warm_solvers.pop((a, b), None)
+                    raise
         proj_vals_cache[cache_key] = result
         if result[0] is not None:
             proj_slice_cache[cache_key] = found_slices
         return result
-
-    proj_eq_cache: dict[tuple[str, str, str, str, str], bool] | None = getattr(
-        co, "_roles_proj_eq_cache", None
-    )
-    if proj_eq_cache is None:
-        proj_eq_cache = {}
-        setattr(co, "_roles_proj_eq_cache", proj_eq_cache)
 
     def _proj_eq(port_id: str, a1: str, b1: str, a2: str, b2: str) -> bool:
         key = (port_id, a1, b1, a2, b2)
@@ -499,14 +718,14 @@ def derive_roles(
             ):
                 proj_eq_cache[key] = False
             else:
-                qf_cap = 0 if (ps1 is None and ps2 is None) else 64
+                qf_cap = 0 if (r1_kind == "capped" and r2_kind == "capped") else 64
                 proj_eq_cache[key] = projections_equal(
                     co,
                     [port_id],
                     _get_sol(a1, b1),
                     _get_sol(a2, b2),
                     max_qf_proj_enum=qf_cap,
-                    timeout_ms=timeout_ms,
+                    timeout_ms=eff_timeout,
                 )
         return proj_eq_cache[key]
 
@@ -612,13 +831,17 @@ def derive_roles(
                                 sol_au,
                                 sol_1b,
                                 extra_slice=slice_eq,
-                                timeout_ms=timeout_ms,
+                                timeout_ms=eff_timeout,
                             )
                         s_au = _ensure_slice_solver(au, b)
                         s_1b = _ensure_slice_solver(id_e, b)
-                        s_au.push()
-                        s_1b.push()
+                        pushed_au = False
+                        pushed_1b = False
                         try:
+                            s_au.push()
+                            pushed_au = True
+                            s_1b.push()
+                            pushed_1b = True
                             s_au.add(slice_eq)
                             s_1b.add(slice_eq)
                             seen_w: list[z3.BoolRef] = []
@@ -636,7 +859,20 @@ def derive_roles(
                                 eq_w = [
                                     v == mod_w.eval(v, model_completion=True) for v in w_vars
                                 ]
-                                r_1b = s_1b.check(*eq_w)
+                                pushed_eq = False
+                                try:
+                                    s_1b.push()
+                                    pushed_eq = True
+                                    s_1b.add(*eq_w)
+                                    r_1b = s_1b.check()
+                                finally:
+                                    if pushed_eq:
+                                        try:
+                                            s_1b.pop()
+                                        except BaseException:
+                                            slice_pair_solvers.pop((id_e, b), None)
+                                            pushed_1b = False
+                                            raise
                                 if r_1b == z3.unknown:
                                     raise TimeoutError(
                                         f"Z3 timeout/unknown checking sliced target of {w!r}."
@@ -656,15 +892,27 @@ def derive_roles(
                                     )
                                 return r_bwd == z3.unsat
                         finally:
-                            s_au.pop()
-                            s_1b.pop()
+                            try:
+                                if pushed_1b:
+                                    try:
+                                        s_1b.pop()
+                                    except BaseException:
+                                        slice_pair_solvers.pop((id_e, b), None)
+                                        raise
+                            finally:
+                                if pushed_au:
+                                    try:
+                                        s_au.pop()
+                                    except BaseException:
+                                        slice_pair_solvers.pop((au, b), None)
+                                        raise
                         return projections_equal(
                             co,
                             [w],
                             sol_au,
                             sol_1b,
                             extra_slice=slice_eq,
-                            timeout_ms=timeout_ms,
+                            timeout_ms=eff_timeout,
                         )
 
                     for m in sorted_all_ports:
@@ -675,36 +923,19 @@ def derive_roles(
                         ps_m, _ = _get_proj_set(m, id_e, b)
                         cached_slices = proj_slice_cache.get((m, id_e, b))
                         if ps_m is not None and cached_slices is not None:
-                            for slice_eq in cached_slices[:8]:
+                            for slice_eq in cached_slices:
                                 if not _slice_proj_eq(slice_eq):
                                     clause1_ok = True
                                     break
                         else:
-                            s_val = z3.Solver(ctx=co.ctx)
-                            s_val.set("timeout", timeout_ms)
-                            s_val.add(sol_1b)
-                            seen_slices = 0
-                            while seen_slices < 8:
-                                res_val = s_val.check()
-                                if res_val == z3.unknown:
-                                    raise TimeoutError(
-                                        f"Z3 timeout/unknown sampling slice for port {m!r}."
-                                    )
-                                if res_val != z3.sat:
-                                    break
-                                mod = s_val.model()
-                                slice_eq = _z3_and(
-                                    co.ctx,
-                                    [
-                                        v == mod.eval(v, model_completion=True)
-                                        for v in co.port_vars[m]
-                                    ],
-                                )
-                                if not _slice_proj_eq(slice_eq):
-                                    clause1_ok = True
-                                    break
-                                s_val.add(z3.Not(slice_eq))
-                                seen_slices += 1
+                            if not projections_equal(
+                                co,
+                                [w, m],
+                                sol_au,
+                                sol_1b,
+                                timeout_ms=eff_timeout,
+                            ):
+                                clause1_ok = True
                         if clause1_ok:
                             break
 
@@ -759,6 +990,10 @@ def derive_roles(
             if found_obs:
                 break
 
+    setattr(co, "_roles_sol_cache", sol_cache)
+    setattr(co, "_roles_proj_vals_cache", proj_vals_cache)
+    setattr(co, "_roles_proj_slice_cache", proj_slice_cache)
+    setattr(co, "_roles_proj_eq_cache", proj_eq_cache)
     return DerivedRolesResult(
         inputs=inputs,
         downstream=downstream_sorted,

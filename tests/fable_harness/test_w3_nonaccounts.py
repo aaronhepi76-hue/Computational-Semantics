@@ -29,6 +29,7 @@ from tests.fable_harness.m2_witness_builders import (
     build_w3_04a_silent_narrowing,
     build_w3_04b_relabelling_and_ledger,
 )
+from tests.fable_harness.sla_telemetry import check_sla
 
 
 def test_w3_01a_observed_answers_table() -> None:
@@ -53,7 +54,7 @@ def test_w3_01a_observed_answers_table() -> None:
     assert det["Account"] is False
     assert det_s["noncircular"] is True
     assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in det_s["warnings"]
-    assert elapsed_ms <= 100.0, f"W3-01a took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-01a", elapsed_ms, 100.0)
 
 
 def test_w3_01b_intervention_complete_response_table() -> None:
@@ -76,7 +77,7 @@ def test_w3_01b_intervention_complete_response_table() -> None:
     assert det["NonVacuous"] is True
     assert det["Account"] is True
     assert v_strict.status == "certified"
-    assert elapsed_ms <= 100.0, f"W3-01b took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-01b", elapsed_ms, 100.0)
 
 
 def test_w3_02a_reversed_shadow_on_production_contract() -> None:
@@ -106,7 +107,7 @@ def test_w3_02a_reversed_shadow_on_production_contract() -> None:
     assert det["NonVacuous"] is True
     assert det["Account"] is False
     assert v_strict.status == "refuted"
-    assert elapsed_ms <= 100.0, f"W3-02a took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-02a", elapsed_ms, 100.0)
 
 
 def test_w3_02b_reversed_shadow_on_identification_contract() -> None:
@@ -137,7 +138,7 @@ def test_w3_02b_reversed_shadow_on_identification_contract() -> None:
     assert det["NonVacuous"] is True
     assert det["Account"] is True
     assert v_strict.status == "certified"
-    assert elapsed_ms <= 100.0, f"W3-02b took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-02b", elapsed_ms, 100.0)
 
 
 def test_w3_03a_p_because_p_with_law_deletion() -> None:
@@ -168,7 +169,7 @@ def test_w3_03a_p_because_p_with_law_deletion() -> None:
         assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in det_s["warnings"]
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W3-03a took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-03a", elapsed_ms, 100.0)
 
 
 def test_w3_03a_prime_dummy_port_lump_blocked_by_nc_pp() -> None:
@@ -196,7 +197,7 @@ def test_w3_03a_prime_dummy_port_lump_blocked_by_nc_pp() -> None:
         assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in det_s["warnings"]
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W3-03a' took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-03a'", elapsed_ms, 100.0)
 
 
 def test_w3_03b_bell_beside_tide_single_and_joint() -> None:
@@ -225,7 +226,7 @@ def test_w3_03b_bell_beside_tide_single_and_joint() -> None:
         assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in det_s["warnings"]
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
-    assert elapsed_ms <= 100.0, f"W3-03b took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W3-03b", elapsed_ms, 100.0)
 
 
 def test_w3_03c_boundary_copy_tautology() -> None:
@@ -243,7 +244,7 @@ def test_w3_03c_boundary_copy_tautology() -> None:
         assert v.status == "refuted"
         assert isinstance(v.counterexample, NonCircularityDefect)
         assert v.counterexample.failed_clause == "NC-2a"
-    assert elapsed_ms <= 50.0, f"W3-03c took {elapsed_ms:.2f} ms > 50.0 ms"
+    check_sla("W3-03c", elapsed_ms, 50.0)
 
 
 def test_w3_04a_silently_narrowed_contract() -> None:
@@ -267,7 +268,7 @@ def test_w3_04a_silently_narrowed_contract() -> None:
     assert isinstance(v_nv.counterexample, NonVacuityDefect)
     assert v_nv.counterexample.defect_kind == "silent_exclusions"
     assert set(v_nv.counterexample.missing_edits) == {"set_x1", "break_law"}
-    assert elapsed_ms <= 50.0, f"W3-04a took {elapsed_ms:.2f} ms > 50.0 ms"
+    check_sla("W3-04a", elapsed_ms, 50.0)
 
 
 def test_w3_04b_relabelling_only_and_post_failure_narrowing() -> None:
@@ -298,4 +299,4 @@ def test_w3_04b_relabelling_only_and_post_failure_narrowing() -> None:
     assert isinstance(v_pf.counterexample, NonVacuityDefect)
     assert v_pf.counterexample.defect_kind == "post_failure_narrowing"
     assert "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING" in v_pf.counterexample.reason
-    assert elapsed_ms <= 50.0, f"W3-04b took {elapsed_ms:.2f} ms > 50.0 ms"
+    check_sla("W3-04b", elapsed_ms, 50.0)

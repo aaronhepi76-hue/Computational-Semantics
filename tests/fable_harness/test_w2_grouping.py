@@ -24,6 +24,7 @@ from tests.fable_harness.m2_witness_builders import (
     build_deriv11_faithful_fails_account,
     build_part_v_3comp_and_deriv11,
 )
+from tests.fable_harness.sla_telemetry import check_sla
 
 
 def test_w2_01_part_v_three_component_grouping_counterexample() -> None:
@@ -57,7 +58,7 @@ def test_w2_01_part_v_three_component_grouping_counterexample() -> None:
     assert v_f1.counterexample.kind == "f1_counterexample"
     assert v_f1.counterexample.subset_U == ["k1", "k2"]
     assert v_f1.counterexample.direction == "backward"
-    assert elapsed_ms <= 100.0, f"W2-01 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W2-01", elapsed_ms, 100.0)
 
 
 def test_w2_02_derivation11_composite_singleton_failure() -> None:
@@ -82,7 +83,7 @@ def test_w2_02_derivation11_composite_singleton_failure() -> None:
     assert v_comp_f1.counterexample.subset_U == ["m12"]
     assert v_comp_f1.counterexample.direction == "backward"
     assert len(v_comp_f1.counterexample.y_witness) == 1
-    assert elapsed_ms <= 100.0, f"W2-02 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W2-02", elapsed_ms, 100.0)
 
 
 def test_w2_03_faithful_composition_fails_account() -> None:
@@ -106,7 +107,7 @@ def test_w2_03_faithful_composition_fails_account() -> None:
     assert res.counterexample is not None
     assert res.counterexample.kind == "query_pushforward_cex"
     assert res.counterexample.defect_kind == "factorization_collapse"
-    assert elapsed_ms <= 100.0, f"W2-03 took {elapsed_ms:.2f} ms > 100.0 ms"
+    check_sla("W2-03", elapsed_ms, 100.0)
 
 
 def test_w2_04_b3_qrange_partition_lattice() -> None:
@@ -165,4 +166,4 @@ def test_w2_04_b3_qrange_partition_lattice() -> None:
     assert v_sep1_del.counterexample.defect_kind == "answer_mismatch"
     assert v_sep1_del.counterexample.edit_id == "del3"
     assert v_sep1_del.counterexample.boundary_id == "b0"
-    assert elapsed_ms <= 250.0, f"W2-04 took {elapsed_ms:.2f} ms > 250.0 ms"
+    check_sla("W2-04", elapsed_ms, 250.0)

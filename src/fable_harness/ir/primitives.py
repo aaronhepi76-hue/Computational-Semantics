@@ -32,6 +32,54 @@ class ActiveRouteRecord(StrictModel):
     operative_result_event: str
     nonconstant_under_contrasts: bool
 
+    @model_validator(mode="after")
+    def _validate_active_route(self) -> ActiveRouteRecord:
+        if not self.route_id.strip():
+            raise CFSIRError(
+                "ActiveRouteRecord route_id must be non-empty.",
+                details={"route_id": self.route_id},
+            )
+        if not self.input_port.strip():
+            raise CFSIRError(
+                f"ActiveRouteRecord {self.route_id!r} input_port must be non-empty.",
+                port_id=self.input_port,
+                details={"route_id": self.route_id, "input_port": self.input_port},
+            )
+        if not self.operative_result_event.strip():
+            raise CFSIRError(
+                f"ActiveRouteRecord {self.route_id!r} operative_result_event must be non-empty.",
+                details={
+                    "route_id": self.route_id,
+                    "operative_result_event": self.operative_result_event,
+                },
+            )
+        if not self.event_ids:
+            raise CFSIRError(
+                f"ActiveRouteRecord {self.route_id!r} event_ids must be non-empty.",
+                details={"route_id": self.route_id},
+            )
+        for ev in self.event_ids:
+            if not ev.strip():
+                raise CFSIRError(
+                    f"ActiveRouteRecord {self.route_id!r} event_ids entries must be non-empty.",
+                    details={"route_id": self.route_id, "event_id": ev},
+                )
+        ensure_unique_keys(
+            self.event_ids,
+            label=f"event_id in ActiveRouteRecord {self.route_id!r}",
+        )
+        if self.operative_result_event not in self.event_ids:
+            raise CFSIRError(
+                f"ActiveRouteRecord {self.route_id!r} operative_result_event "
+                f"{self.operative_result_event!r} must be in event_ids.",
+                details={
+                    "route_id": self.route_id,
+                    "operative_result_event": self.operative_result_event,
+                    "event_ids": list(self.event_ids),
+                },
+            )
+        return self
+
 
 class HistoryRecord(StrictModel):
     """Acyclic causal-precedence history (h, <_h) with active route declarations."""
@@ -76,6 +124,86 @@ class HistoryRecord(StrictModel):
         for ev in self.events:
             if color[ev] == 0:
                 dfs(ev)
+
+        ensure_unique_keys(
+            [r.route_id for r in self.active_routes],
+            label=f"route_id in HistoryRecord {self.history_id!r}",
+        )
+        event_set = set(self.events)
+        for route in self.active_routes:
+            if not route.route_id.strip():
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route must have non-empty route_id.",
+                    details={"history_id": self.history_id, "route_id": route.route_id},
+                )
+            if not route.input_port.strip():
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    "must have non-empty input_port.",
+                    port_id=route.input_port,
+                    details={"history_id": self.history_id, "route_id": route.route_id},
+                )
+            if not route.operative_result_event.strip():
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    "must have non-empty operative_result_event.",
+                    details={"history_id": self.history_id, "route_id": route.route_id},
+                )
+            if not route.event_ids:
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    "must have non-empty event_ids.",
+                    details={"history_id": self.history_id, "route_id": route.route_id},
+                )
+            for ev in route.event_ids:
+                if not ev.strip():
+                    raise CFSIRError(
+                        f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                        "event_ids entries must be non-empty.",
+                        details={"history_id": self.history_id, "route_id": route.route_id, "event_id": ev},
+                    )
+            ensure_unique_keys(
+                route.event_ids,
+                label=f"event_id in active_route {route.route_id!r}",
+            )
+            unknown_route_events = [ev for ev in route.event_ids if ev not in event_set]
+            if unknown_route_events:
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    f"references unknown events {unknown_route_events}.",
+                    details={
+                        "history_id": self.history_id,
+                        "route_id": route.route_id,
+                        "unknown_events": unknown_route_events,
+                    },
+                )
+            if route.operative_result_event not in route.event_ids:
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    f"operative_result_event {route.operative_result_event!r} must be in event_ids.",
+                    details={
+                        "history_id": self.history_id,
+                        "route_id": route.route_id,
+                        "operative_result_event": route.operative_result_event,
+                    },
+                )
+            preds = self.predecessors(route.operative_result_event)
+            non_preceding = [
+                ev for ev in route.event_ids
+                if ev != route.operative_result_event and ev not in preds
+            ]
+            if non_preceding:
+                raise CFSIRError(
+                    f"HistoryRecord {self.history_id!r} active_route {route.route_id!r} "
+                    f"has event(s) {non_preceding} that do not strictly precede "
+                    f"operative_result_event {route.operative_result_event!r}.",
+                    details={
+                        "history_id": self.history_id,
+                        "route_id": route.route_id,
+                        "operative_result_event": route.operative_result_event,
+                        "non_preceding_events": non_preceding,
+                    },
+                )
 
         return self
 

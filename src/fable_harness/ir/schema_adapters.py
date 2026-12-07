@@ -42,6 +42,7 @@ def canonical_json_bytes(model: StrictModel) -> bytes:
         sort_keys=True,
         separators=(",", ":"),
         ensure_ascii=True,
+        allow_nan=False,
     ).encode("utf-8")
 
 

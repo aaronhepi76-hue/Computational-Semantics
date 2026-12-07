@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 import itertools
 import json
+import time
 from typing import Any
 
 import z3
@@ -34,6 +36,22 @@ from fable_harness.ir.verdicts import ExposureDefect
 from fable_harness.kernel.z3_compiler import CompiledOrg, _z3_and, _z3_or
 
 
+def _invalidate_shared_solver_state(co: CompiledOrg) -> None:
+    for attr in ("_shared_qf_solver", "_shared_qf_solver_2"):
+        if hasattr(co, attr):
+            delattr(co, attr)
+
+
+def _safe_pop_shared(co: CompiledOrg, sol: z3.Solver) -> None:
+    try:
+        sol.pop()
+        if sol.num_scopes() != 0:
+            _invalidate_shared_solver_state(co)
+    except BaseException:
+        _invalidate_shared_solver_state(co)
+        raise
+
+
 def validate_static_and_algebra(
     org: OrganizationIR,
     reparameterizations: list[AlgebraicReparamDecl] | None = None,
@@ -41,6 +59,7 @@ def validate_static_and_algebra(
     timeout_ms: int = 3000,
 ) -> CompiledOrg:
     """Compile OrganizationIR and enforce domain, monoid, cylinder, and reporting invariants."""
+    eff_timeout_ms = max(1, int(timeout_ms))
     co = CompiledOrg(org, reparameterizations=reparameterizations)
 
     if baseline_boundary is not None and baseline_boundary not in org.boundaries:
@@ -71,23 +90,51 @@ def validate_static_and_algebra(
     s_shared: z3.Solver | None = None
     if not has_bv:
         s_shared = z3.Solver(ctx=co.ctx)
-        s_shared.set("timeout", timeout_ms)
+        s_shared.set("timeout", eff_timeout_ms)
         setattr(co, "_shared_qf_solver", s_shared)
+
+    def _solve_clauses(clauses: Sequence[z3.BoolRef]) -> z3.CheckSatResult:
+        nonlocal s_shared
+        if s_shared is not None:
+            dirty = False
+            try:
+                if s_shared.num_scopes() != 0:
+                    dirty = True
+            except Exception:
+                dirty = True
+            if dirty:
+                _invalidate_shared_solver_state(co)
+                s_shared = z3.Solver(ctx=co.ctx)
+                s_shared.set("timeout", eff_timeout_ms)
+                setattr(co, "_shared_qf_solver", s_shared)
+            pushed = False
+            try:
+                try:
+                    s_shared.push()
+                    pushed = True
+                except BaseException:
+                    _invalidate_shared_solver_state(co)
+                    s_shared = None
+                    raise
+                for clause in clauses:
+                    s_shared.add(clause)
+                return s_shared.check()
+            finally:
+                if pushed and s_shared is not None:
+                    _safe_pop_shared(co, s_shared)
+        s = z3.Solver(ctx=co.ctx)
+        s.set("timeout", eff_timeout_ms)
+        for clause in clauses:
+            s.add(clause)
+        return s.check()
 
     # 3. Per-port Z3 domain nonemptiness (X_v != empty).
     for p in org.ports:
-        if s_shared is not None:
-            s_shared.push()
-            try:
-                s_shared.add(co.domain_constraint_for_port(p.port_id))
-                res = s_shared.check()
-            finally:
-                s_shared.pop()
-        else:
-            s = z3.Solver(ctx=co.ctx)
-            s.set("timeout", timeout_ms)
-            s.add(co.domain_constraint_for_port(p.port_id))
-            res = s.check()
+        res = _solve_clauses([co.domain_constraint_for_port(p.port_id)])
+        if res == z3.unknown:
+            raise TimeoutError(
+                f"Z3 returned unknown checking domain nonemptiness for port {p.port_id!r}."
+            )
         if res != z3.sat:
             raise EmptyDomainError(
                 f"Domain for port {p.port_id!r} is empty or unsolvable (Z3 returned {res}).",
@@ -141,56 +188,66 @@ def validate_static_and_algebra(
                     },
                 )
 
-    # 5. Z3 pure-cylinder verification for EditPortSetTag (and single-component sub-tags).
+    # 5. Z3 pure-cylinder verification for EditPortSetTag (and single/multi-port component sub-tags).
     port_set_cylinders: list[tuple[str, str, bool]] = []
 
-    def _verify_cylinder(edit_id: str, tag: EditPortSetTag, b: str) -> None:
-        j = tag.assigned_comp_id
-        v = tag.port_id
-        if j not in co.comps:
+    def _verify_component_cylinders(
+        edit_id: str,
+        comp_id: str,
+        tags: Sequence[EditPortSetTag],
+        b: str,
+    ) -> None:
+        if comp_id not in co.comps:
             raise PortSetCylinderError(
-                f"PortSet edit {edit_id!r} references unknown component {j!r}.",
+                f"PortSet edit {edit_id!r} references unknown component {comp_id!r}.",
                 edit_id=edit_id,
-                comp_id=j,
-                port_id=v,
+                comp_id=comp_id,
+                port_id=tags[0].port_id,
                 boundary_id=b,
             )
-        fp = co.comps[j].footprint
-        if v not in fp:
-            raise PortSetCylinderError(
-                f"PortSet edit {edit_id!r} target port {v!r} not in footprint of {j!r} ({fp}).",
-                edit_id=edit_id,
-                comp_id=j,
-                port_id=v,
-                boundary_id=b,
-            )
-        rel_expr = co.compile_component_rel(j, edit_id, b)
-        target_disj = _z3_or(co.ctx, [co.eq_port_val(v, tv) for tv in tag.target_values])
+        fp = co.comps[comp_id].footprint
+        for tag in tags:
+            if tag.port_id not in fp:
+                raise PortSetCylinderError(
+                    f"PortSet edit {edit_id!r} target port {tag.port_id!r} not in footprint of {comp_id!r} ({fp}).",
+                    edit_id=edit_id,
+                    comp_id=comp_id,
+                    port_id=tag.port_id,
+                    boundary_id=b,
+                )
+        rel_expr = co.compile_component_rel(comp_id, edit_id, b)
+        target_conj = _z3_and(
+            co.ctx,
+            [
+                _z3_or(co.ctx, [co.eq_port_val(tag.port_id, tv) for tv in tag.target_values])
+                for tag in tags
+            ],
+        )
         fp_dom = _z3_and(co.ctx, [co.domain_constraint_for_port(pid) for pid in fp])
-        if s_shared is not None:
-            s_shared.push()
-            try:
-                s_shared.add(fp_dom)
-                s_shared.add(rel_expr != target_disj)
-                res = s_shared.check()
-            finally:
-                s_shared.pop()
-        else:
-            s = z3.Solver(ctx=co.ctx)
-            s.set("timeout", timeout_ms)
-            s.add(fp_dom)
-            s.add(rel_expr != target_disj)
-            res = s.check()
+        res = _solve_clauses([fp_dom, rel_expr != target_conj])
+        if res == z3.unknown:
+            raise TimeoutError(
+                f"Z3 returned unknown verifying PortSet cylinder for edit {edit_id!r} "
+                f"on component {comp_id!r} at boundary {b!r}."
+            )
         if res != z3.unsat:
-            other_ports = [op for op in fp if op != v]
+            tag_ports = {tag.port_id for tag in tags}
+            other_ports = [op for op in fp if op not in tag_ports]
+            target_ports_desc = (
+                f"{tags[0].port_id!r}" if len(tags) == 1 else repr(sorted(tag_ports))
+            )
             raise PortSetCylinderError(
-                f"PortSet edit {edit_id!r} on component {j!r} at boundary {b!r} is NOT a pure "
-                f"cylinder over {v!r} (conjoins/restricts {other_ports}; Z3={res}).",
+                f"PortSet edit {edit_id!r} on component {comp_id!r} at boundary {b!r} is NOT a pure "
+                f"cylinder over {target_ports_desc} (conjoins/restricts {other_ports}; Z3={res}).",
                 edit_id=edit_id,
-                comp_id=j,
-                port_id=v,
+                comp_id=comp_id,
+                port_id=tags[0].port_id,
                 boundary_id=b,
-                details={"other_ports": other_ports, "z3_result": str(res)},
+                details={
+                    "target_ports": sorted(tag_ports),
+                    "other_ports": other_ports,
+                    "z3_result": str(res),
+                },
             )
 
     for e in org.edits:
@@ -204,31 +261,36 @@ def validate_static_and_algebra(
                     port_id=tag.port_id,
                 )
             for b in org.boundaries:
-                _verify_cylinder(e.edit_id, tag, b)
+                _verify_component_cylinders(e.edit_id, tag.assigned_comp_id, [tag], b)
                 port_set_cylinders.append((e.edit_id, b, True))
         elif isinstance(e.edit_tag, EditCompositeTag):
-            comp_touch_counts: dict[str, int] = {}
+            ps_by_comp: dict[str, list[EditPortSetTag]] = {}
+            non_ps_comps: set[str] = set()
             for st in e.edit_tag.sub_tags:
                 if isinstance(st, EditPortSetTag):
-                    cid = st.assigned_comp_id
-                    comp_touch_counts[cid] = comp_touch_counts.get(cid, 0) + 1
+                    ps_by_comp.setdefault(st.assigned_comp_id, []).append(st)
                 elif isinstance(st, EditReportingTag):
-                    cid = st.reporting_comp_id
-                    comp_touch_counts[cid] = comp_touch_counts.get(cid, 0) + 1
+                    non_ps_comps.add(st.reporting_comp_id)
                 elif isinstance(st, EditCompDeleteTag):
-                    for cid in st.deleted_comp_ids:
-                        comp_touch_counts[cid] = comp_touch_counts.get(cid, 0) + 1
-            ps_sub_tags = [
-                st
-                for st in e.edit_tag.sub_tags
-                if isinstance(st, EditPortSetTag)
-                and comp_touch_counts.get(st.assigned_comp_id, 0) == 1
-                and st.assigned_comp_id in e.repl
+                    non_ps_comps.update(st.deleted_comp_ids)
+            for cid, ps_tags in ps_by_comp.items():
+                if cid not in e.repl:
+                    raise PortSetCylinderError(
+                        f"Composite edit {e.edit_id!r} port_set sub-tag component {cid!r} "
+                        f"missing from repl {e.repl}.",
+                        edit_id=e.edit_id,
+                        comp_id=cid,
+                        port_id=ps_tags[0].port_id,
+                    )
+            ps_comp_items = [
+                (cid, ps_tags)
+                for cid, ps_tags in ps_by_comp.items()
+                if cid not in non_ps_comps
             ]
-            if ps_sub_tags:
+            if ps_comp_items:
                 for b in org.boundaries:
-                    for st in ps_sub_tags:
-                        _verify_cylinder(e.edit_id, st, b)
+                    for cid, ps_tags in ps_comp_items:
+                        _verify_component_cylinders(e.edit_id, cid, ps_tags, b)
                     port_set_cylinders.append((e.edit_id, b, True))
 
     # 6. EditReportingTag invariance verification across boundaries.
@@ -252,18 +314,7 @@ def validate_static_and_algebra(
         for b in org.boundaries:
             sol_1b = co.sol_formula(id_e, b)
             sol_1b_cache[b] = sol_1b
-            if s_shared is not None:
-                s_shared.push()
-                try:
-                    s_shared.add(sol_1b)
-                    res_ne = s_shared.check()
-                finally:
-                    s_shared.pop()
-            else:
-                s_ne = z3.Solver(ctx=co.ctx)
-                s_ne.set("timeout", timeout_ms)
-                s_ne.add(sol_1b)
-                res_ne = s_ne.check()
+            res_ne = _solve_clauses([sol_1b])
             if res_ne == z3.unknown:
                 raise TimeoutError(
                     f"Z3 returned unknown checking baseline Sol_D({id_e!r}, {b!r}) nonemptiness."
@@ -288,7 +339,7 @@ def validate_static_and_algebra(
                 nonempty_seen += 1
                 sol_1b = sol_1b_cache[b]
                 sol_eb = co.sol_formula(edit_id, b)
-                if not projections_equal(co, [u], sol_eb, sol_1b, timeout_ms=timeout_ms):
+                if not projections_equal(co, [u], sol_eb, sol_1b, timeout_ms=eff_timeout_ms):
                     raise ReportingEditInvarianceError(
                         f"Reporting edit {edit_id!r} alters source port {u!r} at boundary {b!r}.",
                         edit_id=edit_id,
@@ -296,7 +347,7 @@ def validate_static_and_algebra(
                         port_id=u,
                         boundary_id=b,
                     )
-                if not projections_equal(co, [v], sol_eb, sol_1b, timeout_ms=timeout_ms):
+                if not projections_equal(co, [v], sol_eb, sol_1b, timeout_ms=eff_timeout_ms):
                     any_v_changed = True
             if nonempty_seen > 0 and not any_v_changed:
                 raise ReportingEditInvarianceError(
@@ -387,21 +438,9 @@ def check_exposure_completeness(
         anc_ports: set[str] = {
             pid for j in anc_set for pid in co_d.comps[j].footprint
         }
-        # Shared ports between lambda(k) and J_D \ lambda(k) belong to anc_ports by definition
-        # and form the mandatory core of partial-lambda(k) (CFS Part IV).
-        ext_ports: set[str] = {
-            pid for j in (all_d_comps - anc_set) for pid in co_d.comps[j].footprint
-        }
-        shared_ports = anc_ports & ext_ports
-        exposed_universe = anc_ports  # partial_lambda(k) subset of V_{lambda(k)} containing shared_ports
-        if not shared_ports.issubset(exposed_universe):
-            return ExposureDefect(
-                kind="exposure_defect",
-                model_comp=k,
-                target_port="",
-                offending_source_ports=sorted(shared_ports - exposed_universe),
-                reason=f"Shared ports {sorted(shared_ports - exposed_universe)} bypass exposed boundary of lambda({k!r}).",
-            )
+        # AnchorMapEntry in CFS-IR v1.0 exposes the full anchor footprint V_{lambda(k)},
+        # which necessarily includes all boundary ports shared with J_D \ lambda(k) (CFS Part IV).
+        exposed_universe = anc_ports
 
         for w in co_e.comps[k].footprint:
             if w not in pi_map:
@@ -435,13 +474,28 @@ def check_exposure_completeness(
 def validate_and_echo_organization(
     inp: DefineOrganizationInput,
     max_witnesses: int = 5,
+    timeout_ms: int = 3000,
 ) -> ToolHandleOutput:
     """Validate DefineOrganizationInput and echo up to max_witnesses Sol_D(1, b0) valuations."""
+    eff_timeout_ms = max(1, int(timeout_ms))
+    t0 = time.perf_counter()
     handle = compute_ir_handle("org", inp.organization)
     try:
         co = validate_static_and_algebra(
             inp.organization,
             reparameterizations=inp.reparameterizations,
+            timeout_ms=eff_timeout_ms,
+        )
+    except TimeoutError as exc:
+        return ToolHandleOutput(
+            handle="",
+            is_error=True,
+            summary=f"TimeoutError: {exc}",
+            echo_json=json.dumps(
+                {"error_type": "TimeoutError", "message": str(exc)},
+                sort_keys=True,
+                allow_nan=False,
+            ),
         )
     except CFSIRError as exc:
         err_payload = {
@@ -457,19 +511,31 @@ def validate_and_echo_organization(
             handle="",
             is_error=True,
             summary=f"{type(exc).__name__}: {exc}",
-            echo_json=json.dumps(err_payload, sort_keys=True),
+            echo_json=json.dumps(err_payload, sort_keys=True, allow_nan=False),
         )
 
     b0 = inp.organization.boundaries[0]
     sol_1b0 = co.sol_formula(inp.organization.identity_edit, b0)
     s = z3.Solver(ctx=co.ctx)
-    s.set("timeout", 3000)
     s.add(sol_1b0)
 
     witnesses: list[list[dict[str, Any]]] = []
     all_vars = [v for pid in co.port_order for v in co.port_vars[pid]]
 
     while len(witnesses) < max_witnesses:
+        rem_ms = eff_timeout_ms - (time.perf_counter() - t0) * 1000.0
+        if rem_ms <= 0.0:
+            return ToolHandleOutput(
+                handle="",
+                is_error=True,
+                summary=f"Timeout solving baseline Sol_D({inp.organization.identity_edit!r}, {b0!r}).",
+                echo_json=json.dumps(
+                    {"error_type": "TimeoutError", "boundary_id": b0},
+                    sort_keys=True,
+                    allow_nan=False,
+                ),
+            )
+        s.set("timeout", max(1, int(rem_ms)))
         res = s.check()
         if res == z3.unknown:
             return ToolHandleOutput(
@@ -479,6 +545,7 @@ def validate_and_echo_organization(
                 echo_json=json.dumps(
                     {"error_type": "TimeoutError", "boundary_id": b0},
                     sort_keys=True,
+                    allow_nan=False,
                 ),
             )
         if res != z3.sat:
@@ -510,7 +577,7 @@ def validate_and_echo_organization(
             f"Validated organization {inp.organization.org_id!r} "
             f"({len(witnesses)} baseline Sol_D(1, {b0}) witness(es))."
         ),
-        echo_json=json.dumps(echo_payload, sort_keys=True),
+        echo_json=json.dumps(echo_payload, sort_keys=True, allow_nan=False),
     )
 
 

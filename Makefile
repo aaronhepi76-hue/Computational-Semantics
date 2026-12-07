@@ -2,22 +2,43 @@ TITLE := Symbolic cognition across minds and machines
 REPORT := reports/$(TITLE).md
 BIB := bibliography/references.bib
 BUILD := build
-HARNESS_VENV_PYTHON := /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/79fb5d03-a2dc-43e4-9a87-f68793a8cda2/scratch/gaps_research/venv/bin/python
-HARNESS_PYTHON ?= $(shell [ -x "$(HARNESS_VENV_PYTHON)" ] && echo "$(HARNESS_VENV_PYTHON)" || echo python3)
+PYTHON_VALIDATE ?= python3
+HARNESS_PYTHON ?=
+HARNESS_IMPORTS := import pytest, hypothesis, z3, clingo, pydantic, jsonschema
 
 .PHONY: validate validate-strict verify-bib pdf html clean test-harness
 
 validate:            ## offline checks: front matter, citation keys, Marr tags, framing report
-	python3 scripts/validate_repo.py
+	$(PYTHON_VALIDATE) scripts/validate_repo.py
 
 validate-strict:     ## as validate, but unverified notes are errors
-	python3 scripts/validate_repo.py --strict-notes
+	$(PYTHON_VALIDATE) scripts/validate_repo.py --strict-notes
 
 verify-bib:          ## network: re-check DOIs and titles against Crossref
-	python3 scripts/verify_bib.py
+	$(PYTHON_VALIDATE) scripts/verify_bib.py
 
-test-harness:        ## run symbolic harness pytest suite
-	PYTHONPATH=src $(HARNESS_PYTHON) -m pytest tests/fable_harness -v
+test-harness:        ## run symbolic harness pytest suite (M1/M2 + Track-1 regressions + coverage gate)
+	@py="$(HARNESS_PYTHON)"; \
+	if [ -z "$$py" ]; then \
+	  for cand in ".venv/bin/python" "$(if $(VIRTUAL_ENV),$(VIRTUAL_ENV)/bin/python,)" "$$(command -v python3 2>/dev/null)"; do \
+	    if [ -n "$$cand" ] && [ -x "$$cand" ] && "$$cand" -c "$(HARNESS_IMPORTS)" >/dev/null 2>&1; then \
+	      py="$$cand"; break; \
+	    fi; \
+	  done; \
+	else \
+	  "$$py" -c "$(HARNESS_IMPORTS)" >/dev/null 2>&1 || { \
+	    echo "ERROR: HARNESS_PYTHON='$$py' is missing, not executable, or lacks required packages (pytest, hypothesis, z3, clingo, pydantic, jsonschema)." >&2; \
+	    exit 1; \
+	  }; \
+	fi; \
+	if [ -z "$$py" ]; then \
+	  echo "ERROR: No Python interpreter with pytest, hypothesis, z3, clingo, pydantic, jsonschema found." >&2; \
+	  echo "Install with: python3 -m venv .venv && .venv/bin/python -m pip install -c constraints-harness.txt -e '.[dev]'" >&2; \
+	  echo "Or pass HARNESS_PYTHON=/path/to/python or activate VIRTUAL_ENV." >&2; \
+	  exit 1; \
+	fi; \
+	echo "Using HARNESS_PYTHON=$$py"; \
+	PYTHONPATH=src "$$py" -m pytest tests/fable_harness -v
 
 html:                ## build HTML for the report and all chapters (pandoc + citeproc)
 	mkdir -p $(BUILD)

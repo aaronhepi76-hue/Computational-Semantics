@@ -8,7 +8,7 @@ from typing import Annotated, Literal, Union
 from pydantic import Field, model_validator
 
 from fable_harness.ir.base import StrictModel
-from fable_harness.ir.errors import TopologicalCycleError
+from fable_harness.ir.errors import CFSIRError, TopologicalCycleError
 from fable_harness.ir.sorts import GroundVal
 
 UnOpKind = Literal["not", "neg", "bv_not"]
@@ -41,6 +41,16 @@ class ExprVar(StrictModel):
 
     kind: Literal["var"]
     port_id: str
+
+    @model_validator(mode="after")
+    def _nonempty_port_id(self) -> ExprVar:
+        if not self.port_id.strip():
+            raise CFSIRError(
+                "ExprVar port_id must be non-empty.",
+                port_id=self.port_id,
+                details={"port_id": self.port_id},
+            )
+        return self
 
 
 class ExprConst(StrictModel):
@@ -144,6 +154,12 @@ class ExprFiniteForAll(StrictModel):
 
     @model_validator(mode="after")
     def _validate_bounded_body(self) -> ExprFiniteForAll:
+        if not self.bound_var.strip():
+            raise CFSIRError(
+                "ExprFiniteForAll bound_var must be non-empty.",
+                port_id=self.bound_var,
+                details={"bound_var": self.bound_var},
+            )
         span = self.hi - self.lo + 1
         if self.hi < self.lo or span > 64:
             raise TopologicalCycleError(

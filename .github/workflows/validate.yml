@@ -14,3 +14,34 @@ jobs:
           python-version: "3.12"
       - name: Repository consistency checks
         run: python3 scripts/validate_repo.py
+
+  test-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints-harness.txt
+      - name: Create .venv and install pinned harness environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install -c constraints-harness.txt -e ".[dev]"
+      - name: Repository consistency checks
+        run: make validate
+      - name: Symbolic harness tests, regressions, SLA check & coverage manifest gate
+        env:
+          FABLE_SLA_SCALE: "2.0"
+          FABLE_PERF_REPORT: "build/perf_telemetry.json"
+        run: make test-harness
+      - name: Upload B118 performance and environment telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harness-perf-telemetry
+          path: build/perf_telemetry.json
+          if-no-files-found: error

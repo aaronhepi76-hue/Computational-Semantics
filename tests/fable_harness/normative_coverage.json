@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "spec_source": "semantics/spec/03_verification_kernel_and_witness_spec.md#8",
+  "total_normative_rows": 63,
+  "entries": [
+    {
+      "normative_id": "W1-01",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_01_derivation10_bounded_vs_clamp_mod6",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 1000 ms (FABLE_SLA_SCALE); occ trajectories 1, occlude(2), occlude(2) o set_vel(1,1,0); 6 OOB edits unsat + physical_scope ScopeExclusion; clamp [5,5,5]/[0,0,0] vs mod6 [5,0,1]/[0,5,4]; validate_and_echo_organization witness & pure cylinders.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-02a",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_02a_derivation10_roles_variant_a",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms (FABLE_SLA_SCALE); Variant A derive_roles: 6 inputs, 2 downstream, 2 outputs (vel_step_1, vel_step_2), observations=[], 22 downstream_clause1_only pairs incl. ('occ_2','p1_0'), 0 warnings.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-02b",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_02b_derivation10_roles_variant_b",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms (FABLE_SLA_SCALE); Variant B (+set_occ): 7 inputs (+occ_2), 8 downstream, 2 outputs, 6 occ_2 observations, 0 warnings.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-03a",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms (FABLE_SLA_SCALE); S_0 g(occ_0, occ_1) -> occ_2 fits H0_const (sat); predicts (5,) != (3, 5) at occlude(2) surprise.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-03b",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms (FABLE_SLA_SCALE); pure T_occ and visible-cell T_occ predictors both Z3 unsat.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-03c",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_03c_explicit_k1_criticism_account",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms (FABLE_SLA_SCALE); check_account(D_delta, E_kappa, q_delta, cand_kappa) certified (F1=F2=A=NonCircular=NonVacuous=Account=True); enrich_population yields m_defect=0.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-04a",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_04a_s1_2comp_bg_account",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 5000 ms (FABLE_SLA_SCALE); S1_2comp_bg (assembly_background) certified, ExposureComplete=True, F1=F2=A=NonCircular=NonVacuous=Account=True; (F1) on C_sens certified.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-04b",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_04b_s1_3comp_account_with_bitvec6_sens",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 10000 ms (FABLE_SLA_SCALE); S1_3comp (k1, k2, k_sens_2, BitVec(6)) certified, ExposureComplete=True, F1=F2=A=NonCircular=NonVacuous=Account=True.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-05a",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms; (K) factored twin symmetry K_factored_twins=True (pending Milestone M3 kinds_equiv.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W1-05b",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms; (K) lumped 2comp_lumped K_lumped_twins_under_single_b0=False and K_persistence_vs_sens=False (pending Milestone M3 kinds_equiv.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W1-06a/b",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_06a_b_t1_vs_tswap_on_c_sens",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms (FABLE_SLA_SCALE); both t_1 and t_swap on C_sens: F1=F2=A=True, NonCircular=NonVacuous=Account=False, status='refuted'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-06c",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 10000 ms (FABLE_SLA_SCALE); t_swap on C_ext: F1=F2=A=Account=False, NonCircular=NonVacuous=True, status='refuted'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-06d",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 10000 ms (FABLE_SLA_SCALE); Derivation 8 recoded t_1' on C_ext: F1=F2=A=NonCircular=NonVacuous=Account=True, status='certified'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W1-07a",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms; conditional (G)/(P)/(EK) with full 7-flag ThetaInterface returns status='conditional_certified' (pending Milestone M3 provenance/witness integration).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W1-07b",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms; omitted ThetaInterface dependencies return status='unsettled' listing missing_theta (pending Milestone M3 provenance/witness integration).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W1-08",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 2000 ms hybrid / <= 25000 ms brute; capacity, tunnel grain l_0/l_1, (CT1) RepSet_{<e}, relay vs reconstruction (pending Milestone M3 kinds_equiv.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W2-01",
+      "implementing_test_node_id": "tests/fable_harness/test_w2_grouping.py::test_w2_01_part_v_three_component_grouping_counterexample",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); singletons & whole pass (F1), (F2)=certified, verify_f1_portfolio refutes with subset_U=['k1','k2'], direction='backward'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W2-02",
+      "implementing_test_node_id": "tests/fable_harness/test_w2_grouping.py::test_w2_02_derivation11_composite_singleton_failure",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); t' passes (F1)&(F2), composite t' o t refutes (F1) on subset_U=['m12'], direction='backward'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W2-03",
+      "implementing_test_node_id": "tests/fable_harness/test_w2_grouping.py::test_w2_03_faithful_composition_fails_account",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); F1=F2=NonVacuous=True, A=NonCircular=Account=False, defect_kind='factorization_collapse'.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W2-04",
+      "implementing_test_node_id": "tests/fable_harness/test_w2_grouping.py::test_w2_04_b3_qrange_partition_lattice",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms (FABLE_SLA_SCALE); |QRange(t_fine)|=5, |QRange(t_coarse)|=2 (sep1, trivial), 3 fine partitions fail factorization_collapse; on C_del sep1 factorizes=True, a_passed=False (answer_mismatch at del3).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-01a",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_01a_observed_answers_table",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); F1=F2=A=NonCircular(NC++)=Account=False, NonVacuous=True, nc_failed_clause='NC-2b', strict_baseline noncircular=True + warning.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-01b",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_01b_intervention_complete_response_table",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); certified (F1=F2=A=NonCircular=NonVacuous=Account=True) in both strengthened_v1 and strict_baseline.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-02a",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_02a_reversed_shadow_on_production_contract",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); QF_NRA unsat, F1=F2=A=NonCircular(both)=Account=False, NonVacuous=True.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-02b",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_02b_reversed_shadow_on_identification_contract",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); QF_NRA solves h=5, certified (F1=F2=A=NonCircular=NonVacuous=Account=True) in both modes.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-03a",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_03a_p_because_p_with_law_deletion",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); both variants F1=F2=A=NonVacuous=True, NC++ refutes (NC-2b, 'k_law'), strict_baseline certified + warning.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-03a'",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_03a_prime_dummy_port_lump_blocked_by_nc_pp",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); both dummy-port variants F1=F2=A=NonVacuous=True, NC++ blocks (NC-2b, Account=False), strict_baseline certified + warning.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-03b",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_03b_bell_beside_tide_single_and_joint",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); single & joint queries isolate factor_comps=['k_tide'] (NC-2b, Account=False), strict_baseline certified + warning.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-03c",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_03c_boundary_copy_tautology",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms (FABLE_SLA_SCALE); eval_noncircular refutes with failed_clause='NC-2a' in both strengthened_v1 and strict_baseline.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-04a",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_04a_silently_narrowed_contract",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms (FABLE_SLA_SCALE); F1=F2=A=True, NonCircular=NonVacuous=Account=False, silent_exclusions missing {'set_x1','break_law'}.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W3-04b",
+      "implementing_test_node_id": "tests/fable_harness/test_w3_nonaccounts.py::test_w3_04b_relabelling_only_and_post_failure_narrowing",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms (FABLE_SLA_SCALE); relabelling_only & post_failure_narrowing (NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING) refuted.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W4-01",
+      "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_01_derivation9_parallel_vs_priority_or_wiring",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); I/O difference unsat, projections_equal True, hold_u1_false separates par=True vs pri=False.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W4-02",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms; Clingo (S) monotone dualization on {k1,k2}/{k1,k2,k3} with assembly_background omitted from (F1) subsets (pending Milestone M3 clingo_support.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W4-03",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms; Clingo (H1)-(H3) interference guard on S={{k1}} blocking invalid hitting-set dualization (pending Milestone M3 clingo_support.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W4-04",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 150 ms; Clingo Boundary_{E,p} & Pres(F') <= Pres(F) inclusion check (pending Milestone M3 clingo_support.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W4-05",
+      "implementing_test_node_id": null,
+      "milestone": "M3",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms; Clingo 5.8.3 open-world 3-valued (K2)/(K3) receipts Tests A-D (pending Milestone M3 clingo_receipts.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W4-06",
+      "implementing_test_node_id": "tests/fable_harness/test_w1_deriv10.py::test_w4_06_xor_masker_and_collider_trap",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 250 ms (FABLE_SLA_SCALE); XOR & Collider Trap under none/slice/interventional (0 collider false positives under interventional).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W4-07",
+      "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_07_theorem_ca2_scm_separation",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 200 ms (FABLE_SLA_SCALE); (F2)=certified, all singletons pass, (F1)=refuted on subset_U=['k0','k1'] backward.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W4-08",
+      "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_08_background_empty_mask_separator_fs_and_t2",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 500 ms (FABLE_SLA_SCALE); bg_cex (['k1','k2'] fwd), empty_mask (['k2'] bwd), sep_inj (['k1','k2'] bwd), (FS) rare fail + uncovered=0.95, (T2)=1.15.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W4-09",
+      "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+      "milestone": "M2/M3",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "M2 present (FABLE_SLA_SCALE): decoupled10 <= 300 ms, qf_lra fail10 <= 250 ms, coupled finite8 <= 2000 ms, qf_lra pass6 <= 2000 ms, 1 ms TimeoutDiagnostic. M3 pending (sub_benchmarks): (S) cache >= 4.73x / >= 79.5% Z3 calls saved, (K) <= 25 ms, equiv_ell shift checks.",
+      "required_in_ci": true,
+      "sub_benchmarks": [
+        {
+          "sub_id": "W4-09[decoupled_10]",
+          "milestone": "M2",
+          "status": "present",
+          "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+          "required_assertions": "(F1) decoupled finite |Gamma|=10 <= 300 ms (FABLE_SLA_SCALE).",
+          "required_in_ci": true
+        },
+        {
+          "sub_id": "W4-09[qf_lra_fail_10]",
+          "milestone": "M2",
+          "status": "present",
+          "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+          "required_assertions": "(F1) QF_LRA coupled fail |Gamma|=10 <= 250 ms (FABLE_SLA_SCALE), subset_U=['k0','k1'].",
+          "required_in_ci": true
+        },
+        {
+          "sub_id": "W4-09[coupled_finite_8]",
+          "milestone": "M2",
+          "status": "present",
+          "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+          "required_assertions": "(F1) coupled finite pass |Gamma|=8 <= 2000 ms (FABLE_SLA_SCALE).",
+          "required_in_ci": true
+        },
+        {
+          "sub_id": "W4-09[coupled_qf_lra_6]",
+          "milestone": "M2",
+          "status": "present",
+          "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+          "required_assertions": "(F1) coupled QF_LRA pass |Gamma|=6 <= 2000 ms (FABLE_SLA_SCALE).",
+          "required_in_ci": true
+        },
+        {
+          "sub_id": "W4-09[timeout_contract]",
+          "milestone": "M2",
+          "status": "present",
+          "implementing_test_node_id": "tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract",
+          "required_assertions": "KernelResourceCaps(1, 1) returns status='timeout' and TimeoutDiagnostic without coercion.",
+          "required_in_ci": true
+        },
+        {
+          "sub_id": "W4-09[s_support_cache]",
+          "milestone": "M3",
+          "status": "pending",
+          "implementing_test_node_id": null,
+          "required_assertions": "(S) cache 79.5%-95.1% Z3 calls saved, 4.73x-19.61x speedup (pending Milestone M3 clingo_support.py).",
+          "required_in_ci": false
+        },
+        {
+          "sub_id": "W4-09[k_kind_scaling]",
+          "milestone": "M3",
+          "status": "pending",
+          "implementing_test_node_id": null,
+          "required_assertions": "(K) |J|=10, |C|=20 <= 25 ms (pending Milestone M3 kinds_equiv.py).",
+          "required_in_ci": false
+        },
+        {
+          "sub_id": "W4-09[equiv_ell_shifts]",
+          "milestone": "M3",
+          "status": "pending",
+          "implementing_test_node_id": null,
+          "required_assertions": "equiv_ell valid/coarsening/boundary/grain shift checks (pending Milestone M3 kinds_equiv.py).",
+          "required_in_ci": false
+        }
+      ]
+    },
+    {
+      "normative_id": "W5-01",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_01_two_balance_qflra_and_i4",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); QF_LRA: bB-bA identified (unsat), x not identified (sat), (I4) repeat (sat) vs independent cal (unsat).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W5-02",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_02_mod3_23_token_obstruction_vs_divisible",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); QF_LIA mod-3 invariant (unsat), 23-token split unreachable (unsat), QF_LRA 23/3 equal split (sat).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W5-03",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_03_eliminative_zeroed_coupling_vs_component_deletion",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); E_zero_coupling certified (F1..Account=True), E_deleted_comp refuted (F1=F2=A=NC=Account=False, NV=True).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W5-04",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_04_skew3_leibniz_qfnra_and_formal_contract",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 150 ms (FABLE_SLA_SCALE); QF_NRA det3 (unsat), I_3/2x2/nonzero witness (sat), D_skew_formal certified (F1..Account=True).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W5-05",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_05_constitutive_rule_invariance_and_qrule_fidelity",
+      "milestone": "M2",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms (FABLE_SLA_SCALE); world_1 invariant, rule_flip variable, QRule check_query_fidelity certified, sigma='invalid' on flip.",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W5-06",
+      "implementing_test_node_id": "tests/fable_harness/test_w5_part7.py::test_w5_06_shadow_qfnra_sla_roles_and_respect",
+      "milestone": "M1",
+      "status": "present",
+      "waiver_reason": null,
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); QF_NRA s=h*c roles: inputs=['c','h','s'], downstream=[('s','c'),('s','h')], outputs=[('s','comp_shadow')], infer_respect (misposed/production/identification).",
+      "required_in_ci": true
+    },
+    {
+      "normative_id": "W6-T01",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV finite monotone theorem + drop upward closure (critical_singletons=[1,2] != [0]); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T02",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV block theorem + drop upward closure (K=[1] misses min_S=[[0]]); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T03",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (I2) feature factorization across 729 maps + drop single-valued fibre (unsat for f_bar); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T04",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (I3) linear kernel criterion + drop kernel inclusion (sat) vs bounded Z={0,1}^2 (unsat); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T05",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (O1) step-invariant obstruction + drop invariance on edge 0->1 (sat); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T06",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (T2) trajectory Lipschitz induction n=0..4 + drop Lambda=1 (sat); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T07",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (CT2) retention fixed point across 300 systems + drop Exec != empty (Phi_deadlock); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T08",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV (FC) graded composition bound + drop pushforward w'_K (0.9 > 0.5); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T09",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV Derivation 1 + Corollary ((F1) -> translated sigs; drop Repl alignment F1=True, K=False); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T10",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV Derivation 2 ((F1),(F2),(A) agree on Ans & D; drop matched anchors (K)=False); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T11",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV Derivation 3 + Corollary (aspect-locked unsat; drop aspect/fixed-boundary sat); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-T12",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "Part XV Derivation 11 composition + drop {k1,k2}/assembly_background compatibility (t' o t fails (F1)); W6-T01..T12 <= 2000 ms total (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-AttA",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 300 ms; Attack A bounded 12-candidate enumerator (Cand_1port_1_1, Cand_dummy_port_lump blocked by NC++, Cand_decomp_padded_dup (E)) (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-AttB",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms; Attack B eliminative vs global parity (2 -> 8 relation size blowup, |Gamma|=1 global anchor) (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-AttC",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 150 ms; Attack C label-relabelling enumerator (9/9 (Account=True, K_iso=True)) (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-AttD",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms; Attack D selection-history ambiguity (T_all=4, T_aspect=1, non-representation) (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-AttE",
+      "implementing_test_node_id": null,
+      "milestone": "M5",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 50 ms; Attack E question-finding (D_C_sens -> D_C_ext, CFS-S07 New(D_C) & NonVacuous) (pending Milestone M5 test_w6_part15.py).",
+      "required_in_ci": false
+    },
+    {
+      "normative_id": "W6-Meta",
+      "implementing_test_node_id": null,
+      "milestone": "M4",
+      "status": "pending",
+      "waiver_reason": null,
+      "required_assertions": "<= 60000 ms; metamorphic random-relabelling gate (300/300 PASS, seed=42, 100 each on P, xor_masker, shadow_qfnra) — pending Slice-1 mcp/metamorphic.py.",
+      "required_in_ci": false
+    }
+  ]
+}

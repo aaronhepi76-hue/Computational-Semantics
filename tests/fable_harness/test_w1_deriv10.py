@@ -21,6 +21,7 @@ from tests.fable_harness.m2_witness_builders import (
     build_derivation10_S1_variant,
     build_derivation10_swap_and_recoded,
 )
+from tests.fable_harness.sla_telemetry import check_sla
 from tests.fable_harness.witness_builders import (
     build_collider_trap,
     build_derivation10_P,
@@ -66,7 +67,7 @@ def test_w1_01_derivation10_bounded_vs_clamp_mod6() -> None:
     occ_2_vel0 = _solve_occ_sequence(co, "occlude(2) o set_vel(1,1,0)")
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-    assert elapsed_ms <= 1000.0, f"W1-01 compile+validate+solve took {elapsed_ms:.2f} ms > 1000 ms"
+    check_sla("W1-01", elapsed_ms, 1000.0)
     assert occ_base == [[1, 5], [2, 5], [3, 5]]
     assert occ_2 == [[1, 5], [5], [3, 5]]
     assert occ_2_vel0 == [[1, 5], [5], [5]]
@@ -130,7 +131,7 @@ def test_w1_02a_derivation10_roles_variant_a() -> None:
     roles = derive_roles(co, var_a)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-    assert elapsed_ms <= 500.0, f"W1-02a derive_roles took {elapsed_ms:.2f} ms > 500 ms"
+    check_sla("W1-02a", elapsed_ms, 500.0)
     assert len(roles.inputs) == 6
     assert roles.inputs == ["p1_0", "p2_0", "v1_0", "v1_1", "v2_0", "v2_1"]
     assert roles.downstream == [("v1_1", "v1_0"), ("v2_1", "v2_0")]
@@ -149,7 +150,7 @@ def test_w1_02b_derivation10_roles_variant_b() -> None:
     roles = derive_roles(co, var_b)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
 
-    assert elapsed_ms <= 500.0, f"W1-02b derive_roles took {elapsed_ms:.2f} ms > 500 ms"
+    check_sla("W1-02b", elapsed_ms, 500.0)
     assert len(roles.inputs) == 7
     assert roles.inputs == ["occ_2", "p1_0", "p2_0", "v1_0", "v1_1", "v2_0", "v2_1"]
     assert len(roles.downstream) == 8
@@ -207,7 +208,7 @@ def test_w4_06_xor_masker_and_collider_trap() -> None:
     assert r_col_interv.downstream == []
     assert r_col_interv.warnings == []
 
-    assert elapsed_ms <= 250.0, f"W4-06 took {elapsed_ms:.2f} ms > 250.0 ms"
+    check_sla("W4-06", elapsed_ms, 250.0)
 
 
 def test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat() -> None:
@@ -253,7 +254,7 @@ def test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat() -> None:
     # S_0 visible-cell inertial prediction at occlude(2) carries (5,) != (3, 5).
     assert (5,) != occ_seqs["occlude(2)"][2]
     dt_a = (time.perf_counter() - t0_a) * 1000.0
-    assert dt_a <= 250.0, f"W1-03a took {dt_a:.2f} ms > 250.0 ms"
+    check_sla("W1-03a", dt_a, 250.0)
 
     # W1-03b: Pure and visible-cell-anchored T_occ predictors are both Z3 UNSAT.
     t0_b = time.perf_counter()
@@ -277,7 +278,7 @@ def test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat() -> None:
     s_vis.add(g_vis(z3.IntVal(occv0_masks[0]), z3.IntVal(occv0_masks[1]), z3.BoolVal(False)) == z3.IntVal(occv0_masks[2]))
     assert s_vis.check() == z3.unsat
     dt_b = (time.perf_counter() - t0_b) * 1000.0
-    assert dt_b <= 250.0, f"W1-03b took {dt_b:.2f} ms > 250.0 ms"
+    check_sla("W1-03b", dt_b, 250.0)
 
 
 def test_w1_03c_explicit_k1_criticism_account() -> None:
@@ -303,7 +304,7 @@ def test_w1_03c_explicit_k1_criticism_account() -> None:
     assert det["NonVacuous"] is True
     assert det["Account"] is True
     assert def_val.value == 0
-    assert elapsed_ms <= 500.0, f"W1-03c took {elapsed_ms:.2f} ms > 500.0 ms"
+    check_sla("W1-03c", elapsed_ms, 500.0)
 
 
 def test_w1_04a_s1_2comp_bg_account() -> None:
@@ -327,7 +328,7 @@ def test_w1_04a_s1_2comp_bg_account() -> None:
     assert det["NonVacuous"] is True
     assert det["Account"] is True
     assert v_sens_f1.status == "certified"
-    assert elapsed_ms <= 5000.0, f"W1-04a took {elapsed_ms:.2f} ms > 5000.0 ms"
+    check_sla("W1-04a", elapsed_ms, 5000.0)
 
 
 def test_w1_04b_s1_3comp_account_with_bitvec6_sens() -> None:
@@ -349,7 +350,7 @@ def test_w1_04b_s1_3comp_account_with_bitvec6_sens() -> None:
     assert det["NonCircular"] is True
     assert det["NonVacuous"] is True
     assert det["Account"] is True
-    assert elapsed_ms <= 10000.0, f"W1-04b took {elapsed_ms:.2f} ms > 10000.0 ms"
+    check_sla("W1-04b", elapsed_ms, 10000.0)
 
 
 def test_w1_06a_b_t1_vs_tswap_on_c_sens() -> None:
@@ -374,7 +375,7 @@ def test_w1_06a_b_t1_vs_tswap_on_c_sens() -> None:
         assert det["NonCircular"] is False, f"{label}: {det}"
         assert det["NonVacuous"] is False, f"{label}: {det}"
         assert det["Account"] is False, f"{label}: {det}"
-    assert elapsed_ms <= 500.0, f"W1-06a/b took {elapsed_ms:.2f} ms > 500.0 ms"
+    check_sla("W1-06a/b", elapsed_ms, 500.0)
 
 
 def test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext() -> None:
@@ -395,7 +396,7 @@ def test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext() -> None:
     assert det_sw["NonCircular"] is True
     assert det_sw["NonVacuous"] is True
     assert det_sw["Account"] is False
-    assert dt_c <= 10000.0, f"W1-06c took {dt_c:.2f} ms > 10000.0 ms"
+    check_sla("W1-06c", dt_c, 10000.0)
 
     t0_d = time.perf_counter()
     v_rec = check_account(co_p, co_sw, q_ext, cand_recoded)
@@ -409,4 +410,4 @@ def test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext() -> None:
     assert det_rec["NonCircular"] is True
     assert det_rec["NonVacuous"] is True
     assert det_rec["Account"] is True
-    assert dt_d <= 10000.0, f"W1-06d took {dt_d:.2f} ms > 10000.0 ms"
+    check_sla("W1-06d", dt_d, 10000.0)

@@ -11,3 +11,5 @@ src/*.egg-info/
 .hypothesis/
 .mypy_cache/
 .ruff_cache/
+.agents/
+uv.lock

@@ -17,16 +17,16 @@ specification agenda so that every claim stays traceable, checkable and open to 
 
 | If you want… | Read |
 |--------------|------|
-| The synthesis | [`reports/Symbolic cognition across minds and machines.md`](reports/) |
-| The full literature review, by theme | [`review/`](review/) (chapter map in [`docs/03_search_plan.md`](docs/03_search_plan.md)) |
-| The landmark experiments in one table | [`bibliography/evidence_matrix.md`](bibliography/) |
-| Open questions and next steps | [`agenda/research_agenda.md`](agenda/) |
+| The synthesis | `reports/Symbolic cognition across minds and machines.md` *(pending — Layer 4)* |
+| The full literature review, by theme | `review/` *(pending — Layer 3; chapter map in [`docs/03_search_plan.md`](docs/03_search_plan.md))* |
+| The landmark experiments in one table | `bibliography/evidence_matrix.md` *(pending — Layer 2b; Layer 2a records in [`bibliography/verification/`](bibliography/verification/))* |
+| Open questions and next steps | `agenda/research_agenda.md` *(pending — Layer 4)* |
 | Scope, questions, exclusions, evidence standards | [`docs/00_research_charter.md`](docs/00_research_charter.md) |
 | How the work was done and checked | [`docs/01_protocol.md`](docs/01_protocol.md), [`docs/decisions/`](docs/decisions/) |
-| Terms (variable binding, Merge, role–filler independence…) | [`docs/02_glossary.md`](docs/) |
+| Terms (variable binding, Merge, role–filler independence…) | `docs/02_glossary.md` *(pending)* |
 | Semantics & symbolic harness area (CFS baseline, R1–R3 research, audits, specs) | [`semantics/`](semantics/README.md) ([ADR-0005](docs/decisions/ADR-0005-semantics-and-harness-mission.md)) |
 | Slice 1 build proposal & spec suite (`00_–03_` + `CFS-S01..S12`) | [`semantics/spec/00_build_proposal_overview.md`](semantics/spec/00_build_proposal_overview.md), [`01_`](semantics/spec/01_cfs_strengthening_proposals.md), [`02_`](semantics/spec/02_cfs_ir_and_driver_protocol_spec.md), [`03_`](semantics/spec/03_verification_kernel_and_witness_spec.md), [`audit/04_`](semantics/audit/04_build_proposal_audit.md) |
-| Symbolic harness package (Milestones M1–M2 complete; M3–M5 pending) | [`src/fable_harness/`](src/fable_harness/), [`tests/fable_harness/`](tests/fable_harness/), [`pyproject.toml`](pyproject.toml) |
+| Symbolic harness package (M1/M2-scoped implementation + Track-1 hardening: `36/45` `W1–W5` rows + M2 `(F1)` `W4-09`; `9` M3 rows, M3 `W4-09`, & `18` `W6` rows pending) | [`src/fable_harness/`](src/fable_harness/), [`tests/fable_harness/`](tests/fable_harness/), [`tests/fable_harness/normative_coverage.json`](tests/fable_harness/normative_coverage.json), [`pyproject.toml`](pyproject.toml), [`constraints-harness.txt`](constraints-harness.txt) |
 
 ## Research questions
 
@@ -50,31 +50,32 @@ specification agenda so that every claim stays traceable, checkable and open to 
 ├── docs/
 │   ├── 00_research_charter.md    mission, questions, scope, exclusions, honesty clause, standards
 │   ├── 01_protocol.md            pipeline, notes format, tags, citation verification
-│   ├── 02_glossary.md            key terms
+│   ├── 02_glossary.md            key terms (pending)
 │   ├── 03_search_plan.md         subtopic decomposition and chapter map
 │   └── decisions/                architecture decision records (ADR-0001..ADR-0005)
 ├── workflows/                    orchestration scripts and topic briefs (topics.json)
-├── research_notes/<title>/       layer 1: one notes file per subtopic
+├── research_notes/<title>/       layer 1: one notes file per subtopic (21 files)
 ├── bibliography/
-│   ├── verification/             layer 2: per-citation verification records (JSON)
-│   ├── references.bib            layer 2: merged, verified bibliography
-│   └── evidence_matrix.md        layer 2: landmark paradigms
-├── review/                       layer 3: literature-review chapters
-├── reports/                      layer 4: integrated theoretical synthesis
-├── agenda/                       layer 4: research agenda and open questions
+│   ├── verification/             layer 2: per-citation verification records (113 JSON records)
+│   ├── references.bib            layer 2: merged, verified bibliography (pending — Layer 2b)
+│   └── evidence_matrix.md        layer 2: landmark paradigms (pending — Layer 2b)
+├── review/                       layer 3: literature-review chapters (pending — Layer 3)
+├── reports/                      layer 4: integrated theoretical synthesis (pending — Layer 4)
+├── agenda/                       layer 4: research agenda and open questions (pending — Layer 4)
 ├── semantics/                    semantics strengthening & symbolic harness area (ADR-0005)
 │   ├── claude_fable_semantics.md versioned Claude Fable Semantics baseline (changes via author approval)
 │   ├── research/                 00_–03_ Gaps 1, 2, 5 agenda & reports (+ verification/01_–03_.json)
 │   ├── audit/                    audits 00_–03_ (Google Doc) + 04_build_proposal_audit.md (spec suite)
 │   └── spec/                     00_–03_ Slice 1 build proposal, CFS-S01..S12, CFS-IR/MCP & kernel specs
-├── src/fable_harness/            symbolic harness (Milestones M1–M2 complete; M3–M5 pending)
+├── src/fable_harness/            symbolic harness (M1/M2-scoped kernel + Track-1 hardening; M3–M5 pending)
 │   ├── ir/                       CFS-IR v1.0 schemas, ExprDAG, 12-tool MCP schemas, adapters
 │   └── kernel/                   Z3 compiler, role engine, (F1) portfolio, (F2)/(A)/NC++/NV
-├── tests/fable_harness/          M1–M2 exit gates & Suites W1–W5 (65 passed)
+├── tests/fable_harness/          65 baseline M1/M2 tests + Track-1 regression & CI coverage suites (36/45 W1–W5 rows + M2 W4-09; W1-05a/b, W1-07a/b, W1-08, W4-02..05, M3 W4-09, 18 W6 rows pending; see normative_coverage.json)
 ├── pyproject.toml                fable-harness package & pytest configuration
+├── constraints-harness.txt       pinned Slice 1 Python 3.12 runtime & dev dependency constraints
 ├── scripts/                      validate_repo.py (offline), verify_bib.py (Crossref)
 ├── Makefile                      make validate | verify-bib | test-harness | html | pdf
-└── .github/workflows/validate.yml  CI: runs the offline checks on every push
+└── .github/workflows/validate.yml  CI: validate + test-harness jobs (FABLE_SLA_SCALE=2.0, B118 telemetry, coverage manifest gate)
 ```
 
 ## How this repository uses LLM agents (practices)
@@ -116,7 +117,7 @@ specification agenda so that every claim stays traceable, checkable and open to 
 
 ```bash
 make validate        # offline consistency checks (also run in CI)
-make test-harness    # run M1–M2 symbolic harness pytest suite (65 passed; M3–M5 pending)
+make test-harness    # run 65 baseline M1/M2 tests + Track-1 regression & CI coverage suites (FABLE_SLA_SCALE=1.0 default; M3-M5 pending)
 make verify-bib      # re-check DOIs and titles against Crossref (network)
 make html            # build HTML with pandoc + citeproc into build/
 ```

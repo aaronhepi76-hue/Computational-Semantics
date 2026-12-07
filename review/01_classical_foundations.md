@@ -10,17 +10,17 @@ method: "LLM-assisted synthesis, see workflows/chapters.js"
 # Classical foundations: the computational theory of mind, the Language of Thought, the algebraic mind and the computational brain
 
 This chapter reconstructs the classical symbolic tradition and asks how far its strands
-form one theory. The thesis is that they converge on a single *algorithmic-level* picture
-of explicit, central human thought but rest on distinct arguments pitched at different
+form one theory. Its thesis is that they converge on one *algorithmic-level* picture of
+explicit, central human thought but rest on distinct arguments pitched at different
 levels of analysis. The picture has five parts: discrete tokens of finitely many types;
 processes sensitive to the tokens' form; operations over variables that apply to any
 instance of a type; roles bound to fillers without loss of identity; and complex
 representations built hierarchically from parts. It is not claimed for every system: the
-revival of the Language of Thought allows non-recursive languages of thought, and Carey
-assigns core cognition an iconic format (Sections 7 and 9). The strands diverge on seven
+Language of Thought revival allows non-recursive languages of thought, and Carey gives
+core cognition an iconic format (Sections 7 and 9). The strands diverge on seven
 questions (Table 4), most sharply on how many languages of thought there are, whether
-classical computation reaches global, central cognition, what physically stores a symbol
-and how much associative machinery a symbolic mind contains (Chapter 13).
+classical computation reaches central cognition, what physically stores a symbol and how
+much associative machinery a symbolic mind contains (Chapter 13).
 
 The chapter uses Marr's levels throughout [@marr1982vision]. A *computational-level*
 claim [Marr:C] says what function is computed and why; an *algorithmic-level* claim
@@ -192,10 +192,9 @@ training regime.
 
 *The argument from computation.* Fodor argued that the only remotely plausible models of
 perception, concept learning and choice are computational, and that computation
-presupposes a medium of representation distinct from any natural language, which must
-therefore exist in preverbal infants and in animals [@fodor1975language] [Marr:C/A]. A
-corollary is concept nativism: if concept learning is hypothesis formation and
-confirmation, the learner must already be able to represent the hypothesis (Section 7).
+presupposes a medium of representation distinct from any natural language, which
+preverbal infants and animals must therefore have [@fodor1975language] [Marr:C/A]. Its
+corollary, concept nativism, is taken up in Section 7.
 
 *The argument from systematicity.* In *Psychosemantics* and with Pylyshyn, the LoT is the
 thesis that mental representations have combinatorial syntax and semantics and that
@@ -227,13 +226,13 @@ offered "functional compositionality", in which constituents are recoverable by 
 rather than literally present, as a non-classical alternative
 [@vangelder1990compositionality].
 
-Hadley made the point empirical. *Weak* systematicity is generalisation to novel
-combinations whose parts appeared in the same syntactic positions in training; *strong*
-systematicity is generalisation to parts in novel positions; existing networks showed
-only the weak kind [@hadley1994systematicity] [Marr:A]. Lake and Baroni's SCAN benchmark
-confirmed the pattern: sequence-to-sequence networks failed when a primitive seen only in
-isolation (such as "jump") had to be used in new compositional contexts
-[@lake2018generalization] [Marr:A] (Chapter 09).
+Hadley made the point empirical: networks showed *weak* systematicity, generalisation to
+novel combinations whose parts appeared in the same syntactic positions in training, but
+not *strong* systematicity, generalisation to parts in novel positions
+[@hadley1994systematicity] [Marr:A]. Lake and Baroni's SCAN benchmark confirmed the
+pattern: sequence-to-sequence networks failed when a primitive seen only in isolation
+(such as "jump") had to be used in new compositional contexts [@lake2018generalization]
+[Marr:A] (Chapter 09).
 
 **Challenges to the argument itself.** Cummins argued that systematicity is not peculiar
 to language-like schemes, so it does not uniquely favour a LoT
@@ -282,19 +281,19 @@ used.
 
 *Binding as the crux.* Hummel argues that symbolic processing needs explicit, dynamic
 role–filler binding, which conjunctive codes such as tensor products violate
-[@hummel2011getting]. Martin and Doumas report a simulation and two behavioural
-experiments in which tensor products violate variable–value independence while human
-judgements do not [@martin2020tensors] [Marr:A/I]: a binding scheme proposed for neural
-implementation is excluded at the algorithmic level when its predictions diverge from
-human judgements. On the positive side, neighbouring subregions of left mid-superior
-temporal cortex carried information about the agent and the patient of described events,
-with codes that generalised across sentences, and "may function like topographically
-defined data registers" [@frankland2015architecture] [Marr:A/I]; the linking hypothesis is
-that role-specific spatial codes realise role variables. This single fMRI study did not
-report a test of whether the *same* filler carries a common code across roles, as
-role–filler independence requires, and a preprint reanalysis concluded that the role
-encodings are "non-orthogonal, and therefore spatially overlapping"
-[@lalisse2021distributed], which sits uneasily with separate registers.
+[@hummel2011getting]. In a simulation and two behavioural experiments, Martin and Doumas
+found that tensor products violate variable–value independence while human judgements do
+not [@martin2020tensors] [Marr:A/I]: a binding scheme proposed for neural implementation
+is excluded at the algorithmic level when its predictions diverge from human judgements.
+Positively, neighbouring subregions of left mid-superior temporal cortex carried
+information about the agent and the patient of described events, with codes that
+generalised across sentences, and "may function like topographically defined data
+registers" [@frankland2015architecture] [Marr:A/I], on the linking hypothesis that
+role-specific spatial codes realise role variables. This single fMRI study did not
+report whether the *same* filler carries a common code across roles, as role–filler
+independence requires, and a preprint reanalysis found the role encodings
+"non-orthogonal, and therefore spatially overlapping" [@lalisse2021distributed], which
+sits uneasily with separate registers.
 
 **Open problem.** Can any trained network show strong systematicity that survives
 arbitrary changes to its training distribution? And is human systematicity itself
@@ -326,18 +325,18 @@ In *Words and Rules*, regular inflection concatenates *-ed* to the variable "ver
 irregular forms are memorised pairs; a retrieved irregular blocks the rule; and the rule
 applies by default whenever memory fails, as with novel or unusual-sounding verbs, verbs
 derived from nouns ("flied out") and names [@pinker1999words] [Marr:A]. Three bodies of
-evidence supported it. Adults' ratings of irregular past tenses of novel verbs depended on
-similarity to existing irregular families, but ratings of regular forms did not
+evidence supported it. Adults' ratings of irregular past tenses of novel verbs depended
+on similarity to existing irregular families, but ratings of regular forms did not
 [@prasada1993generalisation] [Marr:A]. Marcus and colleagues documented 21 circumstances
 in which the English regular suffix applies as the default, and showed that German
 participle *-t* and plural *-s* behave as defaults although they apply to a small
 minority of verbs and nouns, so default status does not depend on type frequency
 [@marcus1995german] [Marr:A]. Ullman and colleagues reported that posterior aphasia and
 Alzheimer's disease impair irregular forms more, and anterior aphasia and Parkinson's
-disease regular forms more, and mapped the lexicon to declarative and the rule to
-procedural memory [@ullman1997neural] [Marr:A/I]. The linking inference is that a double
-dissociation between two behavioural classes shows two separable computations, and
-lesion site locates them.
+disease regular forms more, mapping the lexicon to declarative and the rule to
+procedural memory [@ullman1997neural] [Marr:A/I], on the linking inference that a double
+dissociation between two behavioural classes shows two separable computations whose
+lesion sites locate them.
 
 **Challenges from single-mechanism researchers.** McClelland and Patterson argued that
 one integrated mechanism, sensitive jointly to phonology and semantics, explains the data
@@ -371,24 +370,25 @@ evidence thus came from single-mechanism researchers and met partial replies, wh
 challenges from inside the rule camp target the associative half and the neural mapping
 (gap note 18 corrects an earlier note here).
 
-**The developmental and genetic arguments.** The 1990s case for a grammar module ran from
-a selective behavioural dissociation [Marr:A] to a genetically specified module [Marr:I],
-and it fails at the first step. The KE family's inherited disorder includes a striking
-articulatory impairment and broad intellectual, linguistic and orofacial deficits, and
-"provides no support for the existence of 'grammar genes'" [@varghakhadem1995praxic]
-[Marr:A]. In Williams syndrome the reported regular–irregular split failed to replicate
-once verbal mental age was controlled [@thomas2001past], and syntax and morphology are no
-better than nonverbal ability predicts [@brock2007language] [Marr:A]; what survives is
-knowledge of scope, c-command and De Morgan's laws [@musolino2010uncovering] [Marr:C/A].
-The residual case is van der Lely's claim that specific language impairment is
-heterogeneous, with at least one subgroup impaired specifically in grammar
-[@vanderlely2005domain] [Marr:A]; no independent large replication of the subgroup
-criteria was located, and it is not a clean double dissociation. Pinker and Jackendoff
-cited selection on *FOXP2* against the recursion-only view of the language faculty
-[@pinker2005faculty; @enard2002molecular], but Neanderthals carry both derived changes
-[@krause2007derived] and a reanalysis of global genomes found no evidence of recent
-selection [@atkinson2018evidence] [Marr:I]. The genetic argument no longer discriminates
-between piecemeal adaptation and the recursion-only view (Chapter 02).
+**The developmental and genetic arguments.** The 1990s case for a grammar module ran
+from a selective behavioural dissociation [Marr:A] to a genetically specified module
+[Marr:I], and it fails at the first step. The KE family's inherited disorder includes a
+striking articulatory impairment and broad intellectual, linguistic and orofacial
+deficits, and "provides no support for the existence of 'grammar genes'"
+[@varghakhadem1995praxic] [Marr:A]. In Williams syndrome the reported regular–irregular
+split failed to replicate once verbal mental age was controlled [@thomas2001past], and
+syntax and morphology are no better than nonverbal ability predicts [@brock2007language]
+[Marr:A]; what survives is knowledge of scope, c-command and De Morgan's laws
+[@musolino2010uncovering] [Marr:C/A]. The residual case is van der Lely's claim that at
+least one subgroup of children with specific language impairment is impaired
+specifically in grammar [@vanderlely2005domain] [Marr:A]; no independent large
+replication of the subgroup criteria was located, and it is not a clean double
+dissociation. Pinker and Jackendoff cited selection on *FOXP2* against the
+recursion-only view of the language faculty [@pinker2005faculty; @enard2002molecular],
+but Neanderthals carry both derived changes [@krause2007derived] and a reanalysis of
+global genomes found no evidence of recent selection [@atkinson2018evidence] [Marr:I],
+so the genetic argument no longer discriminates between piecemeal adaptation and the
+recursion-only view (Chapter 02).
 
 **Open problem.** In aphasic patients selected without regard to their inflectional
 profile, does a regular deficit survive phonological matching, and how often? A
@@ -404,17 +404,16 @@ training space. The developmental evidence he offered has a mixed replication re
 including a failed close replication, but the architectural argument does not depend on
 it.
 
-*The Algebraic Mind* defends three hypotheses [@marcus2001algebraic] [Marr:A]. The mind
-represents abstract relationships between variables and applies operations over variables
-uniformly to all instances of a type, including novel ones; it has a mechanism for
-structured, hierarchical representation that keeps role and filler distinct; and it
-distinguishes representations of individuals from representations of kinds, so that a
-particular entity can be tracked independently of its category. Marcus allows that the
-machinery may be implemented in neural networks, proposing registers that store
-variable–instance bindings inside or between cells, and declines Pinker and Prince's
-distinction between eliminative and implementational connectionism
-[@marcus2001algebraic], although the earlier paper's title names its target as
-"eliminative connectionism", networks that dispense with variables
+*The Algebraic Mind* defends three hypotheses [@marcus2001algebraic] [Marr:A]: the mind
+represents abstract relationships between variables and applies operations over them
+uniformly to all instances of a type, including novel ones; it has structured,
+hierarchical representations that keep role and filler distinct; and it distinguishes
+individuals from kinds, so that a particular entity can be tracked independently of its
+category. Marcus allows that the machinery may be implemented in neural networks,
+proposing registers that store variable–instance bindings inside or between cells, and
+declines Pinker and Prince's distinction between eliminative and implementational
+connectionism [@marcus2001algebraic], although the earlier paper's title names its
+target as "eliminative connectionism", networks that dispense with variables
 [@marcus1998rethinking].
 
 The central argument distinguishes generalisation *inside* the training space from
@@ -523,36 +522,36 @@ Whether new primitives can be learned from them divides Fodor from Carey, and th
 dispute is stalled on a definition rather than on data. Chapters 05 and 07 develop the
 evidence.
 
-Spelke and Kinzler propose four core systems, for objects, actions, number and space,
-with a possible fifth for social partners; each is domain-specific and task-specific,
-shared with other animals, present in infancy, persistent into adulthood, and marked by
-characteristic limits [@spelke2007core] [Marr:C/A]. Spelke's monograph lists six domains
-and holds that uniquely human knowledge arises by *composing* the outputs of separate
-core systems [@spelke2022babies]. Carey distinguishes core cognition, innate input
-analysers whose representations have conceptual content and, she conjectures, an iconic
-format, from explicit conceptual systems. She argues that genuinely new primitives, such
-as the integer concept, are built by Quinian bootstrapping: placeholder symbols such as
-the memorised count list acquire meaning from their interrelations and then by analogy
-and induction [@carey2009origin] [Marr:A].
+Spelke and Kinzler propose four core systems (objects, actions, number and space), with
+a possible fifth for social partners, each domain- and task-specific, shared with other
+animals, present in infancy, persistent into adulthood and marked by characteristic
+limits [@spelke2007core] [Marr:C/A]. Spelke's monograph lists six domains and holds that
+uniquely human knowledge arises by *composing* the outputs of separate core systems
+[@spelke2022babies]. Carey distinguishes core cognition, innate input analysers with
+conceptual content and, she conjectures, an iconic format, from explicit conceptual
+systems, and argues that genuinely new primitives such as the integer concept are built
+by Quinian bootstrapping: placeholder symbols such as the memorised count list acquire
+meaning from their interrelations and then by analogy and induction [@carey2009origin]
+[Marr:A].
 
 Fodor's argument runs the other way. If concept learning is hypothesis formation and
 confirmation, the hypothesis must already be expressible, so no learning process can
-increase expressive power; *LOT 2* extends this to complex concepts and makes acquisition
-a non-cognitive biological process [@fodor1975language; @fodor1998concepts; @fodor2008lot]
-[Marr:C]. Rips and colleagues argue that bootstrapping's inductive step cannot pick out
-the natural numbers over deviant sequences [@rips2006giving] [Marr:C]. Margolis and
-Laurence reply that, given a suitable initial representational system, the induction can
-yield larger integer concepts without further principles [@margolis2008learn]. Rey
-presses the circularity objection but ends ecumenically: learning can raise the child's
-psychological, though not semantic, expressive power [@rey2014innate]. Carey replies that
-new primitives in a LoT can be learned [@carey2014learning], Beck that computational
-constraints can endow initially empty symbols with new conceptual roles and contents
-[@beck2017bootstrapping] [Marr:A], and Weiskopf and Shea offer replies that change what
-counts as learning [@weiskopf2008origins; @shea2011acquiring]. The objections are pitched
-at the computational level (what a hypothesis space can contain), Carey's evidence at the
-algorithmic level (which representations children use, in what order), so developmental
-data cannot settle the issue until both sides share a formal definition of expressive
-power, which neither has supplied (Chapter 13).
+increase expressive power; *LOT 2* extends this to complex concepts and makes
+acquisition a non-cognitive biological process [@fodor1975language; @fodor1998concepts;
+@fodor2008lot] [Marr:C]. Rips and colleagues argue that bootstrapping's inductive step
+cannot pick out the natural numbers over deviant sequences [@rips2006giving] [Marr:C].
+Margolis and Laurence reply that, given a suitable initial representational system, the
+induction can yield larger integer concepts without further principles
+[@margolis2008learn]. Rey presses the circularity objection but ends ecumenically:
+learning can raise the child's psychological, though not semantic, expressive power
+[@rey2014innate]. Carey replies that new primitives in a LoT can be learned
+[@carey2014learning], Beck that computational constraints can endow initially empty
+symbols with new conceptual roles and contents [@beck2017bootstrapping] [Marr:A], and
+Weiskopf and Shea change what counts as learning [@weiskopf2008origins;
+@shea2011acquiring]. The objections concern what a hypothesis space can contain
+[Marr:C], Carey's evidence which representations children use and in what order
+[Marr:A], so developmental data cannot settle the issue until both sides share a formal
+definition of expressive power, which neither has supplied (Chapter 13).
 
 **Open problem.** Can bootstrapping be stated as an algorithm whose output language
 provably has greater expressive power than its input, under a definition that both
@@ -577,44 +576,45 @@ candidate languages and on process signatures (error and anticipation profiles,
 decodable codes for the primitives).
 
 Adults, preschoolers and Munduruku adults, who have a restricted geometric lexicon and
-little schooling, predicted the next location in octagon sequences using primitives of
-symmetry and rotation combined hierarchically, with errors tracking the shortest
+little schooling, predicted the next location in octagon sequences using hierarchically
+combined primitives of symmetry and rotation, with errors tracking the shortest
 expression in the proposed language [@amalric2017language] [Marr:A]. Description length
 in a language of nested repetitions predicted subjective complexity and violation
 detection for auditory and visual binary sequences in five experiments
 [@planton2021theory] [Marr:A]. In magnetoencephalography, lower-MDL spatial sequences
-produced fewer errors and more anticipation, and codes specific to the language's
-primitives were decodable [@alroumi2021mental] [Marr:A/I]; the linking inference is that
-decodable primitive codes realise the language's primitives. In a Logo-like shape
-language the simplest programs generate the fundamental geometric shapes of human
-cultures, and two experiments confirmed its description-length predictions, with
-complexity adding across repetition, concatenation and embedding
-[@sablemeyer2022language] [Marr:A] (representational result only). Advanced mathematical
-reflection in professional mathematicians recruited regions separate from the language
-network [@amalric2016origins] [Marr:I], and the group now argues that exact number may
-originate in a language of thought shared by geometry and arithmetic
-[@dehaene2025origins] [Marr:C/A].
+produced fewer errors and more anticipation, and codes for the language's primitives
+were decodable [@alroumi2021mental] [Marr:A/I], on the linking inference that decodable
+primitive codes realise those primitives. In a Logo-like shape language the simplest
+programs generate the fundamental geometric shapes of human cultures, and two
+experiments confirmed its description-length predictions, with complexity adding across
+repetition, concatenation and embedding [@sablemeyer2022language] [Marr:A]
+(representational result only). Advanced mathematical reflection in professional
+mathematicians recruited regions separate from the language network
+[@amalric2016origins] [Marr:I], and the group now argues that exact number may originate
+in a language of thought shared by geometry and arithmetic [@dehaene2025origins]
+[Marr:C/A].
 
-**The uniqueness claim and its qualification.** In an intruder task among quadrilaterals,
-a geometric regularity effect appeared in every human group regardless of age, education
-and culture but not in baboons; ventral-visual-pathway network models predicted baboon
-performance and a symbolic model was needed for humans [@sablemeyer2021sensitivity]
-[Marr:A]. Gap note 17 qualifies its reading as a signature of human singularity. On
-slow-paced trials of a delayed match-to-sample task, baboons showed "a small contribution
-of the LoT representations ... though weaker than in humans" [@sablemeyer2026comparing]
-[Marr:A]. Four rhesus macaques and four olive baboons showed reliable symbolic feature
-weights, which roughly tripled with rotated shapes, exceeded those of preschoolers tested
-with unrotated shapes, and correlated with a rotation-invariant visual model; the authors
-conclude for graded continuity, suggesting that apparent symbolic representation "may
-largely emerge" from rotation-invariant encoding [@li2026continuity] [Marr:A]. Large
-vision networks predict human performance on two shape tasks better than the symbolic
-model, though not on geometric drawings [@pajot2026neural] [Marr:A], and late dorsal
-parietal and prefrontal signals were captured by discrete geometric features or by bigger
-vision networks [@sablemeyer2026geometric] [Marr:A/I], on the linking inference that a
-model whose features capture a region's signals describes its code. If large networks can
-fit human data, a network fit cannot by itself mark a non-symbolic code in baboons. A
-reported regularity effect in two crows [@schmidbauer2025crows] is contested by a
-preprint re-analysis from the group whose uniqueness claim it challenged, which favours a
+**The uniqueness claim and its qualification.** In an intruder task among
+quadrilaterals, a geometric regularity effect appeared in every human group regardless
+of age, education and culture but not in baboons, whose performance ventral-visual
+network models predicted; humans needed a symbolic model [@sablemeyer2021sensitivity]
+[Marr:A]. Gap note 17 qualifies this reading as a signature of human singularity. On
+slow-paced trials of a delayed match-to-sample task, baboons showed "a small
+contribution of the LoT representations ... though weaker than in humans"
+[@sablemeyer2026comparing] [Marr:A]. Four rhesus macaques and four olive baboons showed
+reliable symbolic feature weights, which roughly tripled with rotated shapes, exceeded
+those of preschoolers tested with unrotated shapes, and correlated with a
+rotation-invariant visual model; the authors conclude for graded continuity, suggesting
+that apparent symbolic representation "may largely emerge" from rotation-invariant
+encoding [@li2026continuity] [Marr:A]. Large vision networks predict human performance
+on two shape tasks better than the symbolic model, though not on geometric drawings
+[@pajot2026neural] [Marr:A], and late dorsal parietal and prefrontal signals were
+captured by discrete geometric features or by bigger vision networks
+[@sablemeyer2026geometric] [Marr:A/I], on the linking inference that a model whose
+features capture a region's signals describes its code. If large networks can fit human
+data, a network fit cannot by itself mark a non-symbolic code in baboons. A reported
+regularity effect in two crows [@schmidbauer2025crows] is contested by a preprint
+re-analysis from the group whose uniqueness claim it challenged, which favours a
 perceptual model [@sablemeyer2025response]; no reply from the crow authors was located.
 
 Diagnostics that do not rest on model comparison therefore carry more weight, and two
@@ -823,25 +823,25 @@ and a network alike. The frame problem is no special embarrassment for the LoT, 
 workspace proposal still needs a tractability proof for the function it computes.
 
 *Empirical bearings on architecture.* Highly selective regions coexist with a
-frontoparietal "multiple-demand" network whose voxels respond across arithmetic, working
-memory and inhibition [@fedorenko2013broad; @duncan2010multiple] [Marr:I]; in 80 patients
-with focal lesions, damage weighted by multiple-demand maps, but not language maps,
-predicted loss of fluid intelligence [@woolgar2018fluid] [Marr:I]. Reading these findings
-as architecture [Marr:A] assumes that selectivity reflects the function computed, which by
-pitfall 3 needs the behavioural decomposition that the lesion result partly supplies. The
-global neuronal workspace, the best-developed candidate for a domain-general broadcast
-medium [@dehaene2001towards; @mashour2020conscious], is under challenge: a preregistered
+frontoparietal "multiple-demand" network responsive across arithmetic, working memory
+and inhibition [@fedorenko2013broad; @duncan2010multiple] [Marr:I]; in 80 patients with
+focal lesions, damage weighted by multiple-demand maps, but not language maps, predicted
+loss of fluid intelligence [@woolgar2018fluid] [Marr:I]. Reading these findings as
+architecture [Marr:A] assumes that selectivity reflects the function computed, which by
+pitfall 3 needs the behavioural decomposition the lesion result partly supplies. The
+global neuronal workspace, the best-developed candidate broadcast medium
+[@dehaene2001towards; @mashour2020conscious], is under challenge: a preregistered
 adversarial collaboration confirmed some of its predictions but found a general absence
 of ignition at stimulus offset and limited prefrontal representation of some conscious
-content [@cogitate2025adversarial], and its proponents reply that other analyses validate
-key predictions and that the design could not test the central claim
-[@naccache2025gnw] [Marr:I]. The social-contract effect in the Wason selection task, the
-main experimental support for massive modularity, recurs across studies and cultures
-[@cosmides1989logic; @sugiyama2002cross]; the inference to a cheater-detection module is
-contested [@sperber1995relevance; @carlisle2005questioning] and defended
+content [@cogitate2025adversarial]; its proponents reply that other analyses validate
+key predictions and that the design could not test the central claim [@naccache2025gnw]
+[Marr:I]. The social-contract effect in the Wason selection task, the main experimental
+support for massive modularity, recurs across studies and cultures [@cosmides1989logic;
+@sugiyama2002cross]; the inference to a cheater-detection module is contested
+[@sperber1995relevance; @carlisle2005questioning] and defended
 [@fiddick2000interpretation; @stone2002selective] [Marr:A], with lesion evidence from a
-single patient. Specialised and general systems coexist; their origin and number are open
-(Chapter 13).
+single patient. Specialised and general systems coexist; their origin and number are
+open (Chapter 13).
 
 **Open problem.** How many active incoherence constraints does naturalistic belief
 revision involve? If few, fixed-parameter coherence algorithms make globality tractable
@@ -871,11 +871,11 @@ debate.
 
 The language–thought row needs qualification. Agrammatic patients solved recursive
 bracket equations [@varley2005agrammatic] [Marr:A]; global aphasics retain arithmetic,
-logic, theory of mind, music and navigation, with little or no engagement of the language
-network during non-linguistic tasks [@fedorenko2016language] [Marr:A/I]; logical
-inference alone recruited frontal "core" regions, though logical and linguistic inference
-shared frontoparietal support areas [@monti2009boundaries]; and the language network is
-not engaged during formal logical reasoning [@kean2026evidence] [Marr:I]. The
+logic, theory of mind, music and navigation, with little or no engagement of the
+language network in non-linguistic tasks [@fedorenko2016language] [Marr:A/I]; logical
+inference alone recruited frontal "core" regions, though it shared frontoparietal
+support areas with linguistic inference [@monti2009boundaries]; and the language network
+is not engaged during formal logical reasoning [@kean2026evidence] [Marr:I]. The
 verbal-shadowing result for language as glue [@hermervazquez1999sources] appeared with
 incidental learning but not explicit instructions, and not in a larger room
 [@ratliff2008language; @hupbach2007spatial]; people with severe aphasia integrated
@@ -884,19 +884,19 @@ adult false-belief reasoning was matched by an equally demanding non-verbal load
 [@dungan2012matched] and had no specific effect in a non-verbal cartoon paradigm
 [@forgeotdarc2011belief] [Marr:A]. This evidence is replicated across methods and
 laboratories for arithmetic, deduction and belief attribution (gap note 15 withdraws an
-earlier note's claims that it is "robust" and has moved "most of the camp"), but most
-lesion series are small, all concern adults who had language before injury, and there is
-lesion counter-evidence for relational reasoning and single-dimension categorisation
-[@baldo2010relational; @lupyan2013linking]. The LoT-first reply is that fluid-intelligence
-loss tracks multiple-demand rather than language damage [@woolgar2018fluid], that the
+earlier note's "robust" and "most of the camp"), but most lesion series are small, all
+concern adults who had language before injury, and there is lesion counter-evidence for
+relational reasoning and single-dimension categorisation [@baldo2010relational;
+@lupyan2013linking]. The LoT-first reply is that fluid-intelligence loss tracks
+multiple-demand rather than language damage [@woolgar2018fluid], that the
 relational-reasoning deficits fit a role for inner speech in maintaining task goals
-rather than thought formatted in natural language [@jackendoff1996language], and that the
-categorisation effect concerns selecting a dimension, which a label can cue; the lesion
-overlap between left temporal cortex and relational reasoning remains unexplained. The
-inference from network non-overlap [Marr:I] to format [Marr:A] is valid only for the
-conclusion that thought does not use the language network's computations, not that it
-lacks language-like constituent structure. The Chomskyan reply adds that dissociation
-studies test performance, not competence [@watumull2024language].
+rather than thought formatted in natural language [@jackendoff1996language], and that
+the categorisation effect concerns selecting a dimension, which a label can cue; the
+lesion overlap between left temporal cortex and relational reasoning remains
+unexplained. The inference from network non-overlap [Marr:I] to format [Marr:A] licenses
+only the conclusion that thought does not use the language network's computations, not
+that it lacks language-like constituent structure. The Chomskyan reply adds that
+dissociation studies test performance, not competence [@watumull2024language].
 
 **Open problem.** Does the association between left temporal lesions and
 relational-reasoning deficits survive when task goals are cued non-verbally throughout?

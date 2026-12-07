@@ -78,8 +78,10 @@ it excludes.
 ## 2. The architecture of core knowledge
 
 **Thesis.** Human cognition starts from a small number of domain-specific core systems,
-each defined by what it represents and by characteristic limits; they persist into
-adulthood, and later flexibility comes from combining them. [Marr:C]
+each defined by what it represents and by characteristic limits, that persist into
+adulthood; the camp disagrees on whether they are perceptual or conceptual and on whether
+later flexibility comes from combining them (Spelke) or from building new primitives
+(Carey). [Marr:C]
 
 Spelke and Kinzler propose four core systems, for objects, actions (agents), number and
 space, and possibly a fifth for social partners; each is domain-specific, task-specific,
@@ -88,8 +90,8 @@ characteristic limits [@spelke2007core; @kinzler2007core; @spelke2000core]. Spel
 monograph reorganises the inventory into six domains (objects, places, number, forms,
 agents and social beings) and argues that uniquely human knowledge arises by composing the
 outputs of separate systems [@spelke2022babies]; her précis places the systems between
-perception and explicit concepts [@spelke2024precis]. Core systems are elaborated but not revised: they persist
-even when learned theories such as classical and quantum mechanics contradict them
+perception and explicit concepts [@spelke2024precis]. Core systems are elaborated but not
+revised: they persist even when learned theories such as classical and quantum mechanics contradict them
 [@carey1996science]. [Marr:C]
 
 Carey distinguishes "core cognition", the output of innate, domain-specific input
@@ -107,19 +109,19 @@ the infant already has a fragment of a language of thought.
 best tested where experience can be controlled. Chicks complete partly occluded objects on
 day 3 without prior experience of occlusion [@regolin1995perception], choose the screen
 that could hide an imprinting object [@chiandetti2011intuitive], and bind colour and shape
-at the onset of visual experience [@wood2014newly]. Vallortigara argues
-that core systems for objects, number and geometry are found in animals reared with no or
-very reduced experience [@vallortigara2012core; @versace2018priors]. Great apes and 19- to
-26-month-old children solve visible and invisible displacement problems at comparable
-levels [@call2001object; @barth2006tracking], but a critical review concludes that once
-blinding and associative strategies are controlled, evidence for understanding invisible
-displacement "remains only for great apes" [@jaakkola2014animals]. [Marr:C] Even there
-the developmental question is open: chick object permanence developed without occlusion
+at the onset of visual experience [@wood2014newly]; Vallortigara argues that core systems
+for objects, number and geometry are found in animals reared with no or very reduced
+experience [@vallortigara2012core; @versace2018priors]. [Marr:C] Even there the
+developmental question is open: chick object permanence developed without occlusion
 events but failed with temporally non-smooth objects, which Prasad and colleagues read as
 confirming a prediction of temporal learning models [@prasad2019using], whereas a later
 preprint from the same laboratory reports permanence surviving thousands of contrary
-"teleporting" events [@wood2024object] (preprint). [Marr:C] Chapter 04 treats the
-cross-species object-tracking signature.
+"teleporting" events [@wood2024object] (preprint). Great apes and 19- to 26-month-old
+children solve visible and invisible displacement problems at comparable levels
+[@call2001object; @barth2006tracking], but a critical review concludes that once blinding
+and associative strategies are controlled, evidence for understanding invisible
+displacement "remains only for great apes" [@jaakkola2014animals]. [Marr:C] Chapter 04
+treats the cross-species object-tracking signature.
 
 **Challenge and response.** Developmental-systems theorists argue that the
 nativist–empiricist debate distracts from developmental process, citing spatial
@@ -161,7 +163,7 @@ perceptual account derives early object persistence from cue combination
 not adequately explain the findings they target [@margoni2024violation]; and infants who
 see a violation selectively explore and test the violating object, which is hard to
 reduce to familiarity [@stahl2015observing]. [Marr:C] A machine target bears on the
-same question. A deep-learning model trained on video showed violation-of-expectation
+same question: a video-trained deep-learning model showed violation-of-expectation
 effects for object persistence and related probes, but its own ablations showed that
 learning depended on object-level representations (object-agnostic baselines showed
 severely diminished or absent effects), and ground-truth segmentation masks supplied the
@@ -212,8 +214,8 @@ heterogeneity preventing catastrophic forgetting rather than expanding capacity
 24 months, when they begin producing plural nouns [@barner2007relation]; for the rhesus
 contrast [@barner2008evidence], see Chapter 04. [Marr:A]
 
-*The index without its features.* The gap research on object files supplies the most
-direct test of the variable reading. Six-month-olds who saw a disc and a triangle hidden
+*The index without its features.* Gap note 16 supplies the most direct test of the
+variable reading. Six-month-olds who saw a disc and a triangle hidden
 one at a time behind separate screens did not notice when the first-hidden object changed
 shape but were surprised when it vanished: they kept an object representation without its
 features, and Kibbe and Leslie state that at this age infants can track up to three hidden
@@ -422,13 +424,13 @@ partly conceded by the camp itself: the OTS is held not to represent number as s
 [@feigenson2002infants; @feigenson2002representations]. [Marr:A]
 
 **Comparative note.** The set-size signature appears in chicks and semi-free-ranging
-rhesus monkeys, but apes and trained rhesus show only ratio dependence (Chapter 04). The
-rhesus set-size evidence rests largely on one laboratory's paradigm
-[@hauser2000spontaneous], and chicks tested under another procedure discriminated pairs
-that straddle the small–large boundary (4 vs 6, 4 vs 8), which the authors attribute to a
-single analog system [@rugani2014small]. The two-system view replies that tasks select
-systems, the OTS when items are tracked one at a time, the ANS when attention goes to the
-collection [@feigenson2004core; @rugani2014small]. [Marr:A]
+rhesus monkeys, but apes and trained rhesus show only ratio dependence; the rhesus
+set-size evidence rests largely on one laboratory's paradigm [@hauser2000spontaneous], and
+chicks under another procedure discriminated pairs straddling the small–large boundary (4
+vs 6, 4 vs 8), which the authors attribute to a single analog system [@rugani2014small].
+The two-system reply is that tasks select systems, the OTS when items are tracked one at a
+time, the ANS when attention goes to the collection [@feigenson2004core; @rugani2014small]
+(Chapter 04). [Marr:A]
 
 **Format verdict.** The ANS is an analog magnitude code, ratio-limited, imprecise and
 cross-modal: it meets D1 (a distinct register with type-specific operations of comparison
@@ -462,10 +464,7 @@ discrete objects as beacons rather than as a geometric frame [@lee2006reorientat
 @lee2011young].
 Two-year-olds in fragmented rhombic and rectangular arenas reorient by surface distances
 and directions (sense) but not by surface lengths or corner angles: the navigation system
-encodes some, not all, Euclidean properties [@lee2012navigation]. A congenitally blind
-2.5-year-old took the appropriate new path between two objects after travelling to each
-from a third, which the authors read as use of the layout's Euclidean properties (a
-single-child case study) [@landau1981spatial]. [Marr:A]
+encodes some, not all, Euclidean properties [@lee2012navigation]. [Marr:A]
 
 *Forms.* A second core geometric system analyses visual forms by size-invariant shape
 (length ratios and angles) but is insensitive to sense (mirror images); preschoolers
@@ -496,9 +495,9 @@ much, and there was no impairment in a larger room [@ratliff2008language;
 people with severe agrammatic or global aphasia integrated landmark and geometry like controls, even under a concurrent
 verbal task [@bek2010language], and in healthy adults shadowing disrupted reorientation
 only when instructions were unclear and extraneous visual information was present, with
-prose and non-word syllables having similar effects [@bek2013dual]. [Marr:A] Following the
-gap note, this chapter treats the strong claim (language as the online combiner in adults)
-as not supported, and the original result as *contested*.
+prose and non-word syllables having similar effects [@bek2013dual]. [Marr:A] The strong claim,
+language as the online combiner in adults, is therefore not supported, and the original
+result is *contested*.
 
 A developmental version survives in weakened form. Four-year-olds who heard an expression
 making the red wall task-relevant ("The red wall can help you get the sticker"), with no
@@ -951,7 +950,8 @@ between them (Chapter 13).
   and scale models are symbols at about 3 years, an order that fits dual representation.
   [Marr:A]
 - The signature limits of core systems are the best-replicated infant effects; several
-  social and rule-learning claims failed multi-laboratory tests. [Marr:C]
+  social and rule-learning claims failed multi-laboratory tests, and most symbol-relevant
+  claims are single-laboratory. [Marr:C]
 
 ## Open questions
 

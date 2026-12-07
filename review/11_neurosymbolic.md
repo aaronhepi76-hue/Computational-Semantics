@@ -160,7 +160,8 @@ the same name-dependence, or would their success track the domain model?
 **Thesis.** Chain-of-thought demonstrations do not teach a general procedure in context,
 and self-critique lowered accuracy in most domains tested because the LLM does not verify.
 Most of the gain of iterative prompting comes from the verifier, and only when it is a
-sound external procedure. [Marr:A]
+sound external procedure. [Marr:C/A] (link: an LLM verifier whose accept/reject outputs
+diverge widely from the verification function is not executing a verification procedure)
 
 *Target:* demonstrations of intermediate steps let an LLM acquire a procedure in context
 [@wei2022chain]. *Refutation:* on 261 Blocksworld "table-to-stack" problems, GPT-4 rose
@@ -176,7 +177,8 @@ would extend beyond the examples as a loop over a variable extends to any bound;
 height shows that what was acquired is tied to the demonstrated instances. [Marr:A] A
 parallel test of ReAct prompting [@yao2023react] found performance insensitive to the
 content of the interleaved "reasoning traces" and driven by exemplar–query similarity
-(preprint) [@verma2024brittle]. [Marr:A]
+(preprint) [@verma2024brittle]. [Marr:A] (link: if varying the content of a trace leaves
+performance unchanged, that content is not an input the answer depends on)
 
 *Target:* LLMs improve by critiquing their own outputs [@madaan2023selfrefine].
 *Refutation:* with GPT-4 as generator, verifier and critic on Game of 24, graph colouring,
@@ -184,14 +186,14 @@ Blocksworld and Mystery Blocksworld, self-critique lowered accuracy in three of 
 domains (graph colouring from 16% to 2%); Blocksworld rose from 40% to 55%, still well
 below the sound-verifier conditions [@stechly2025self]. The LLM verifier rejected most
 correct answers (false-negative rates above 95% in graph colouring and Mystery Blocksworld)
-and reported violations that were not there. A sound verifier raised Blocksworld into the
+and reported violations that were not there. [Marr:C] A sound verifier raised Blocksworld into the
 mid-80s; the detail of its feedback mattered little except in Blocksworld (60% binary
 against 87% first-error); and simply resampling the original prompt until the sound
 verifier accepted (k = 15) kept most of the gain [@stechly2025self]; two earlier
 workshop papers from the same group report the same pattern (preprints)
 [@stechly2023gpt4; @valmeekam2023large]. [Marr:A] Independently, "intrinsic"
 self-correction without external feedback failed to improve, and sometimes degraded,
-answers across reasoning benchmarks [@huang2024large]. [Marr:A]
+answers across reasoning benchmarks [@huang2024large]. [Marr:C]
 
 The resampling ablation is the key control: a sound accept/reject test without
 informative feedback preserves most of the gain, so most of the gain comes from the test,
@@ -204,7 +206,7 @@ complexity asymmetry in the problem is exploited only by an algorithm that execu
 cheaper check)
 
 **Challenge.** These studies used GPT-4-generation models; the 2025 proof systems of
-Section 10 are the most direct challenge to generalising them.
+Section 10 are the most direct challenge to generalising them. [Marr:C]
 
 **Open problem.** How much of a verifier-loop gain survives reduction to accept/reject
 across verifiers of graded soundness (sound, LLM-based, learned against a sound checker)?
@@ -213,7 +215,8 @@ across verifiers of graded soundness (sound, LLM-based, learned against a sound 
 
 **Thesis.** The LRMs evaluated (o1-preview and o1-mini) jumped on PlanBench, obfuscated
 variants included. What persisted is the absence of a guarantee, collapse as plans lengthen
-and weak detection of unsolvability; intermediate tokens need not be derivations. [Marr:A]
+and weak detection of unsolvability [Marr:C]; intermediate tokens need not be derivations
+[Marr:A].
 
 o1-preview solved 97.8% of the 600 Blocksworld instances (best LLM, LLaMA 3.1 405B:
 62.6%), 52.8% of Mystery Blocksworld (no LLM above 5%) and 37.3% of a randomised-name
@@ -222,16 +225,17 @@ solved 23.63%, falling quickly beyond about 28 steps. It reported unsolvability 
 for 27% (Blocksworld) and 16% (randomised Mystery) of unsolvable instances, and declared
 some solvable instances unsolvable. Fast Downward solved every instance with a guarantee
 in about 0.27 s on average, whereas o1-preview averaged 40 to 111 s per instance, depending
-on the domain, at a reported $42.12 per 100 instances (preprint) [@valmeekam2024llms]. [Marr:C] The authors call this a "quantum improvement" that does not saturate the benchmark. The
-journal version adds scheduling and shows that pairing o1 with external verifiers
-("LRM-Modulo") guarantees the correctness of the combined system's outputs while raising
-performance [@valmeekam2025systematic]. An independent pilot on six IPC domains with about
-ten problems each found better constraint adherence than GPT-4 but redundant actions and
-weak generalisation in spatially complex domains (preprint; workshop poster)
-[@wang2024planning]. [Marr:A] No peer-reviewed PlanBench evaluation of reasoning models
-later than o1 was found; results for later models exist only in model cards or unverified
-preprints, so the persistent limits named in the thesis are established for o1 only.
-[Marr:A]
+on the domain, at a reported $42.12 per 100 instances (preprint) [@valmeekam2024llms].
+[Marr:C] The authors call this a "quantum improvement" that does not saturate the
+benchmark. The journal version adds scheduling and shows that pairing o1 with external
+verifiers ("LRM-Modulo") guarantees the correctness of the combined system's outputs while
+raising performance [@valmeekam2025systematic]. [Marr:A] An independent pilot on six IPC
+domains with about ten problems each found better constraint adherence than GPT-4 but
+redundant actions and weak generalisation in spatially complex domains (preprint; workshop
+poster) [@wang2024planning]. [Marr:C] No peer-reviewed PlanBench evaluation of reasoning
+models later than o1 was found; results for later models exist only in model cards or
+unverified preprints, so the persistent limits named in the thesis are established for o1
+only. [Marr:C]
 
 The jump shows that the boundary is not fixed by the label "LLM"; it does not show which
 procedure produced the gains. Transformers trained from scratch on formally verifiable A*
@@ -260,16 +264,18 @@ verification [@kambhampati2024large]. [Marr:C/A]
 conjectures, a linear number of intermediate steps (with projected pre-norm) lets a
 transformer recognise every regular language, which it cannot when answering immediately,
 while staying within the context-sensitive languages; a polynomial number (with
-generalised pre-norm) gives exactly the class P [@merrill2024expressive]. Meaningless
-filler tokens can replace chain-of-thought on some parallelisable 3SUM-like tasks, though
-learning to use them needs dense supervision [@pfau2024lets]. [Marr:A]
-The tokens can thus serve as external serial working memory, which in principle makes a
-reasoning model a sequential machine with a scratchpad (the results bound what the tokens
-can add, not what a trained model uses them for); the open question is whether what is written is a
-derivation the answer depends on, and the corrupted-trace and distillation results suggest
-that often it is not. The dispute over reasoning-model collapse on puzzles of growing size
-[@shojaee2025illusion] is reviewed in Chapter 09, and mechanistic tests of what the tokens
-do in Chapter 12.
+generalised pre-norm) gives exactly the class P [@merrill2024expressive]. [Marr:C/A]
+(link: the theorems relate classes of computable functions to what a fixed architecture
+can realise with a given budget of serial steps) Meaningless filler tokens can replace
+chain-of-thought on some parallelisable 3SUM-like tasks, though learning to use them needs
+dense supervision [@pfau2024lets]. [Marr:A] The tokens can thus serve as external serial
+working memory, which in principle makes a reasoning model a sequential machine with a
+scratchpad (the results bound what the tokens can add, not what a trained model uses them
+for); the open question is whether what is written is a derivation the answer depends on,
+and the corrupted-trace and distillation results suggest that often it is not. [Marr:A]
+The dispute over reasoning-model collapse on puzzles of growing size
+[@shojaee2025illusion] and the expressivity results are reviewed in Chapter 09; Chapter 12
+sets out the criteria that a mechanistic test of what the tokens do would have to meet.
 
 **Open problem.** Does an LRM trained on validator-filtered traces generalise to longer
 plans and new names at a classical planner's rate when contamination is excluded?
@@ -316,7 +322,7 @@ On TravelPlanner (1,225 queries over a sandbox of about four million records), G
 agents had reached a 0.6% final pass rate [@xie2024travelplanner]; in the LLM-Modulo study,
 chain-of-thought, ReAct and Reflexion prompting with GPT-3.5-Turbo gave 0%, 0.6% and 0%,
 and GPT-4-Turbo wrote most critic functions with minimal correction (workshop preprint)
-[@gundawar2024robusta]. [Marr:A]
+[@gundawar2024robusta]. [Marr:C]
 
 The results locate the contributions. In the VAL and LPG studies every returned plan is
 correct because VAL and LPG are sound; the LLM supplies a candidate or a starting point and
@@ -329,11 +335,14 @@ LLM-written (Section 6), they become the weakest point. [Marr:C]
 **Challenges and responses.** (i) *It is only generate-and-test.* Katz and colleagues
 argue that placing an LLM inside the search loop (they discuss Tree of Thoughts and
 related designs) gives up soundness and completeness and wastes computation, and that the
-LLM should write the search components once [@katz2024thought]. The two positions agree on
-where the guarantee must live and disagree on how much search the LLM should drive.
-(ii) *The evidence is thin.* The travel and scheduling studies are preprints or workshop
-papers, unreplicated by other groups, and most travel queries still fail; formalise-and-solve
-does far better on the same benchmark (Section 6). [Marr:A]
+LLM should write the search components once [@katz2024thought]. The LLM-Modulo authors
+accept incompleteness in exchange for flexibility and expressiveness beyond PDDL
+[@kambhampati2024position]. The two positions agree on where the guarantee must live and
+disagree on how much search the LLM should drive, and on whether completeness is worth
+that flexibility. [Marr:A] (ii) *The evidence is thin.* The travel and scheduling studies
+are preprints or workshop papers, unreplicated by other groups, and most travel queries
+still fail; formalise-and-solve does far better on the same benchmark (Section 6).
+[Marr:C]
 
 **Open problem.** For a fixed domain, how does the probability that the generator proposes
 no valid plan within k rounds grow with plan length, compared with a classical planner?
@@ -343,9 +352,8 @@ no valid plan within k rounds grow with plan length, compared with a classical p
 **Thesis.** Where the problem fits a representation with a complete solver, moving the LLM
 from generator to translator or author of a symbolic artefact buys completeness as well as
 soundness, and success rates rise far above generate-and-test (in comparisons across
-studies, not head to head). The guarantee then attaches
-to an LLM-written formal object that nothing checks against the original problem.
-[Marr:C/A]
+studies, not head to head). The guarantee then attaches to an LLM-written formal object
+that nothing checks against the original problem. [Marr:C/A]
 
 *Translator.* LLM+P has the LLM translate a natural-language problem into a PDDL problem
 file, given a human-written domain file and one example, calls Fast Downward, and
@@ -384,7 +392,10 @@ evaluation tasks in five of seven domains and few in Miconic and Spanner, and th
 for new tasks carry no guarantee [@silver2024generalized]. LLM-written domain-dependent
 heuristics, selected on training tasks and used in greedy best-first search, solved more
 unseen and larger tasks than state-of-the-art domain-independent heuristics, every plan
-being found by symbolic search [@correa2025classical]. [Marr:A]
+being found by symbolic search [@correa2025classical]. [Marr:A] The two contrast cases
+sharpen the thesis: where the LLM-written program replaces search, as in the generalised
+planners, the guarantee disappears; where it only guides search, as a heuristic does, its
+errors cost efficiency, never validity. [Marr:A]
 
 *Formaliser for a solver.* Encoding a travel-planning query as constraint satisfaction
 for sound and complete SMT solvers [@demoura2008z3] reached 93.9% on TravelPlanner, against
@@ -400,7 +411,7 @@ Newell and Simon's heuristic search over symbol structures [@newell1976computer]
 yields correct answers to the wrong question, and solver feedback cannot repair semantic
 errors. The response is to spend human effort once on model correction
 [@guan2023leveraging; @kambhampati2024position]. No controlled study measures how often
-LLM-written domain models are wrong in ways validators cannot detect.
+LLM-written domain models are wrong in ways validators cannot detect. [Marr:C]
 
 **Open problem.** What fraction of errors in LLM-written PDDL *domain* models are semantic
 and validator-invisible? Planetarium-style equivalence checking of domains would answer it.
@@ -408,24 +419,24 @@ and validator-invisible? Planetarium-style equivalence checking of domains would
 ## 7. Mathematics: AlphaGeometry, AlphaProof and FunSearch
 
 **Thesis.** In the mathematical systems every deduction or certification is performed by a
-symbolic engine or proof kernel, relative to a formal statement that, for the competition
-targets, humans wrote. The learned component addresses the step classical provers found
-hardest: generating new terms (constructions, tactics, programs) that create infinite
-branching. [Marr:A]
+symbolic engine, proof kernel or program evaluator, relative to a formal statement that,
+for the competition targets, humans wrote. The learned component addresses the step
+classical provers found hardest: generating new terms (constructions, tactics, programs)
+that create infinite branching. [Marr:A]
 
 *AlphaGeometry.* A language model trained from scratch on 100 million synthetic theorems
 and proofs is paired with a symbolic engine combining a deductive database
 [@chou2000deductive] and an algebraic-reasoning module. The model proposes auxiliary
 constructions, the "exogenous terms" that create infinite branching, while "all deduction
-proof steps" go to the engine. On IMO-AG-30 (30 olympiad geometry problems) it solved 25,
-against 10 reported for the previous best method (Wu's) and 18 for the engine with
-human-designed heuristics. The
-ablation locates the contributions: the deductive database alone solved 7, algebraic
-reasoning raised this to 14, and the model's constructions added 11. GPT-4 writing
-natural-language proofs solved none. Problems were hand-translated into a specialised
-geometry language, which cannot express inequality and combinatorial problems
-[@trinh2024solving]. [Marr:A] A re-examination shifts the credit
-further toward symbols: Wu's method alone solves 15; Wu's method with the deductive
+proof steps" go to the engine. On IMO-AG-30 (30 geometry problems from the International
+Mathematical Olympiad, IMO) it solved 25, against 10 reported for the previous best method
+(Wu's method, an algebraic procedure that reduces geometric statements to polynomial
+equations) and 18 for the engine with human-designed heuristics. The ablation locates the
+contributions: the deductive database alone solved 7, algebraic reasoning raised this to
+14, and the model's constructions added 11. GPT-4 writing natural-language proofs solved
+none. Problems were hand-translated into a specialised geometry language, which cannot
+express inequality and combinatorial problems [@trinh2024solving]. [Marr:A] A
+re-examination shifts the credit further toward symbols: Wu's method alone solves 15; Wu's method with the deductive
 database and algebraic reasoning solves 21 on a laptop CPU in five minutes per problem,
 with no learned component; and AlphaGeometry plus Wu's method solves 27 (preprint; workshop
 paper) [@sinha2024wus]. AlphaGeometry 2 extended the language (coverage of 2000–2024 IMO
@@ -451,8 +462,7 @@ they only affect what is practised. [Marr:C]
 
 *Autoformalisation*, which these systems avoid by hand-formalising targets, is a real
 bottleneck: an early study translated 25.3% of competition problems perfectly into
-Isabelle/HOL
-[@wu2022autoformalization]; Draft-Sketch-Prove showed that LLM-written proof sketches guide
+Isabelle/HOL [@wu2022autoformalization]; Draft-Sketch-Prove showed that LLM-written proof sketches guide
 an automated prover from 20.9% to 39.3% on competition problems, the prover certifying the
 proof [@jiang2023draft]. *FunSearch* pairs a pretrained LLM with a "systematic evaluator"
 in evolutionary program search, finding cap-set constructions larger than the best known
@@ -466,7 +476,7 @@ classical provers handled with hand-written heuristics. [Marr:A]
 
 **Challenges.** The geometry and AlphaProof evaluations used benchmarks the developers
 built or had experts formalise, and no independent replication of the IMO 2024 AlphaProof
-results on newly formalised problems was found.
+results on newly formalised problems was found. [Marr:C]
 
 **Open problem.** At matched compute on a fresh, independently translated problem set, how
 much of AlphaGeometry's learned constructor can Wu's method or Gröbner bases replace?
@@ -474,9 +484,10 @@ much of AlphaGeometry's learned constructor can Wu's method or Gröbner bases re
 ## 8. Logic, vision and program synthesis
 
 **Thesis.** In solver-backed logic, neurosymbolic vision and program synthesis, the answer
-is faithful to a formal parse or program, not to the problem as stated; semantic
-mistranslation is the main residual error, and solver feedback cannot detect it.
-[Marr:C/A]
+is faithful to a formal parse or program, not to the problem as stated. The residual error
+lies in the unverified step that produces the parse or program (semantic mistranslation in
+logic, perception and parsing in vision, generalisation beyond the demonstrations in
+program synthesis), and solver feedback cannot detect it. [Marr:C/A]
 
 Logic-LM translates a problem into one of four formal languages, each with a
 deterministic solver (Pyke for logic programming, Prover9 for first-order logic,
@@ -505,8 +516,9 @@ benefits from being symbolic; but it is faithful "with respect to the parsed
 specification", not to the problem. [Marr:C/A]
 
 *Vision.* NS-VQA recovers a structured scene representation from an image and a program
-from a question, then executes the program symbolically, reaching 99.8% on CLEVR
-[@johnson2017clevr] with high data efficiency and an inspectable execution trace
+from a question, then executes the program symbolically, reaching 99.8% on CLEVR, a
+synthetic benchmark of compositional questions about rendered scenes of simple objects
+[@johnson2017clevr], with high data efficiency and an inspectable execution trace
 [@yi2018neuralsymbolic]. The Neuro-Symbolic Concept Learner (NS-CL) learns visual
 concepts, word meanings and semantic parsing jointly by executing symbolic programs over an
 object-based scene representation, and generalises to new attributes, compositions, scenes
@@ -528,16 +540,16 @@ and that their ensemble approaches human-level performance [@li2025combining]. I
 top competition score on ARC-AGI-2 was 24%, with per-task "refinement loops" (iterative
 program optimisation guided by feedback) the defining theme (non-peer-reviewed report)
 [@chollet2026arc]. [Marr:A] A synthesised program is guaranteed only to fit the
-demonstration pairs. Program synthesis over a DSL is where this literature touches the
+demonstration pairs. [Marr:C] Program synthesis over a DSL is where this literature touches the
 "languages of thought" programme, in which human concept learning is modelled as finding
 short programs in a mental language [@dehaene2022symbols] (Chapters 01 and 07). [Marr:C/A]
 (link: that one program-description format underlies both; the engineering results do not
 test it)
 
 **Challenge.** That transduction solves problems induction does not [@li2025combining]
-qualifies any claim that discrete program search alone suffices on few-shot novelty; the
-same study limits it, since the methods divide problem types rather than one subsuming the
-other.
+qualifies any claim that discrete program search alone suffices on few-shot novelty. The
+same study also limits the challenge: neither method subsumes the other, so transduction
+does not replace program search either. [Marr:A]
 
 **Open problem.** What share of solver-backed reasoning errors is semantic
 mistranslation? Equivalence checking of FOLIO formalisations would measure it.
@@ -545,8 +557,9 @@ mistranslation? Equivalence checking of FOLIO formalisations would measure it.
 ## 9. Taxonomies: where the symbolic component sits
 
 **Thesis.** The taxonomies sort engineering architectures by where the symbolic component
-sits; they are not theories of human reasoning. Every system above puts an explicit
-symbolic module in charge of its guaranteed step. [Marr:A]
+sits; they are not theories of human reasoning. The programmatic statements divide on
+whether symbols belong in an explicit module or inside a network's representations, and
+every system above takes the first option for its guaranteed step. [Marr:A]
 
 Kautz distinguishes six designs [@kautz2022third]: (1) `Symbolic Neuro symbolic`, the
 standard pipeline from symbolic inputs to symbolic outputs; (2) `Symbolic[Neuro]`, a
@@ -557,8 +570,8 @@ that converts non-symbolic input into a structure for a symbolic reasoner, such 
 as Lample and Charton's symbolic integration [@lample2020deep]; (5) `Neuro_{Symbolic}`,
 symbolic rules as templates for network structure, such as tensor-product representations
 and logic tensor networks; and (6) `Neuro[Symbolic]`, a symbolic engine embedded in a
-neural one, which he judges most promising. [Marr:A] He limits the
-cognitive claim of type 6 explicitly: though inspired by dual-process models, "it
+neural one, which he judges most promising. [Marr:A] He limits the cognitive claim of
+type 6 explicitly: though inspired by dual-process models, "it
 certainly does not model the brain at what Marr called the implementation level" and "may
 even differ at the algorithmic level"; he also proposes that the fast neural system could
 be trained on the engine's input–output pairs and call it less often over time
@@ -574,7 +587,7 @@ algorithmic equivalence with human cognition)
 | NS-VQA, NS-CL | 3 | perception to symbolic scene, then symbolic execution |
 | LLM+P, Logic-LM, LINC, SatLM, PAL | 3 | language as input; LLM translates, solver infers |
 | LLM-Modulo | closest to 2 | symbolic test loop in charge; network generates rather than evaluates |
-| ToS, LLM-written heuristics | none cleanly | LLM writes artefacts once; search runs without it |
+| LLM-built PDDL models, ToS, LLM-written heuristics, generalised planners | none cleanly | LLM writes artefacts once; search or execution runs without it |
 
 [Marr:A]
 
@@ -587,7 +600,9 @@ neural-symbolic system, with representation of symbolic knowledge in networks it
 "cornerstone" [@garcez2019neuralsymbolic]. [Marr:A] Marcus calls for hybrid architectures
 with abstract knowledge and reasoning over it (non-peer-reviewed essay) [@marcus2020next],
 on the ground that operations over variables must be represented explicitly
-[@marcus2001algebraic]. [Marr:C/A] Smolensky and colleagues' "neurocompositional
+[@marcus2001algebraic]. [Marr:C/A] (link: the computational demand to generalise
+universally quantified functions beyond the training space is, on his argument, met only
+by explicit operations over variables) Smolensky and colleagues' "neurocompositional
 computing" instead represents compositional structure within neural vector spaces through
 tensor-product representations, placing symbols at the representational level of a
 network rather than in a separate module [@smolensky2022neurocompositional] (Chapters 08
@@ -595,9 +610,10 @@ and 12). [Marr:A/I] (link: that vector operations implement symbolic composition
 dissociation between formal linguistic and functional competence supplies a
 cognitive-science rationale for the modular division of labour: LLMs as interfaces to
 language, specialised modules for reasoning [@mahowald2024dissociating] (Chapter 10).
-[Marr:C]
+[Marr:C/A] (link: a dissociation between two competences, in human brains and in LLM
+behaviour, is taken to favour separate components for them)
 
-Two internal debates follow. *Explicit module or neural implementation?* Every system
+Three internal debates follow. *Explicit module or neural implementation?* Every system
 reviewed is of the explicit-module kind; none uses neurally implemented symbols for its
 guaranteed step. Fodor and Pylyshyn allowed connectionism only as an implementation of a
 classical architecture [@fodor1988connectionism], but in these systems the network is a
@@ -605,17 +621,25 @@ separate proposal generator, not an implementation of the symbolic component: a 
 relation from the one they discussed (Chapter 13). *What role for the LLM?* Generator of
 candidates, models and critics (LLM-Modulo), translator (LLM+P, LINC, Logic-LM) or one-off
 author of artefacts (ToS): the designs disagree about where approximate knowledge enters,
-not about where guarantees come from. [Marr:A]
+not about where guarantees come from. *Compile or accrete?* Chollet's measure of
+intelligence and the ARC results favour discrete program search guided by learned
+intuition [@chollet2019measure; @chollet2024arc], and DreamCoder grows a library of
+symbolic abstractions [@ellis2021dreamcoder]; Kautz instead proposes training the network
+on the engine's results so that it calls the engine less often [@kautz2022third]. All put
+discrete programs at the centre; they differ on whether expertise accrues as symbolic
+abstractions or as network weights trained on symbolic outputs, the type 4 regime whose
+transfer is untested (below). [Marr:A]
 
 **Challenge from the type 4 regime.** Lample and Charton reported a sequence model
 outperforming computer algebra systems on symbolic integration [@lample2020deep]. Davis
 replied that it handles only a limited subset of problems and that the test set has
 built-in biases, so the claim to outperform Mathematica "needs to be very much qualified"
 (non-peer-reviewed commentary) [@davis2019use]. Whether training on an engine's outputs
-transfers its systematic generalisation has not been tested directly.
+transfers its systematic generalisation has not been tested directly. [Marr:C]
 
-**Open problem.** No study compares Kautz's six types head to head on a fixed task with a
-formal ground truth and held-out structural compositions (Chapter 09).
+**Open problem.** On a fixed task with a formal ground truth and held-out structural
+compositions (Chapter 09), which of Kautz's six types generalises best when compared head
+to head?
 
 ## 10. The strongest challenges: verifiable-reward training and the 2025 olympiad proofs
 
@@ -628,8 +652,10 @@ non-peer-reviewed and unguaranteed. [Marr:C/A]
 
 *Reinforcement learning with verifiable rewards (RLVR).* DeepSeek-R1-Zero was trained with
 GRPO on a pretrained base using only rule-based accuracy and format rewards; learned reward
-models were avoided because the policy exploits their errors ("reward hacking"). AIME 2024
-pass@1 rose from 15.6% to 77.9%, and DeepSeek-R1 reached 79.8% [@guo2025deepseekr1]. The
+models were avoided because the policy exploits their errors ("reward hacking"). On the
+2024 American Invitational Mathematics Examination (AIME), pass@1 (the share of problems
+solved by a single sample; pass@k counts a problem solved if any of k samples is correct)
+rose from 15.6% to 77.9%, and DeepSeek-R1 reached 79.8% [@guo2025deepseekr1]. The
 authors credit the base model's "substantial potential" together with hard questions, a
 reliable verifier and sufficient compute; their supplement notes the base model's exposure
 to reasoning-trace data and reports a control on an earlier base model meant to show that

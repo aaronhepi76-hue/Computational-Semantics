@@ -160,14 +160,16 @@ def _add_full_synthesis(root: Path) -> None:
 
 
 def test_current_repo_passes_default_and_strict_notes() -> None:
+    # The live repository's warning count changes as the review pipeline adds
+    # layers (for example the "references.bib not found" warning disappears once
+    # the bibliography is built), so only the absence of errors is asserted here.
+    # Exact warning counts are tested on the tmp_path fixtures.
     vr = _load_validate_repo()
     assert vr.main([], root=REPO_ROOT) == 0
     assert vr.errors == []
-    assert len(vr.warnings) == 1
 
     assert vr.main(["--strict-notes"], root=REPO_ROOT) == 0
     assert vr.errors == []
-    assert len(vr.warnings) == 1
 
 
 def test_repeated_main_calls_reset_global_errors_and_warnings(
@@ -211,7 +213,10 @@ def test_cli_require_bib_and_require_synthesis_flags(tmp_path: Path) -> None:
     assert vr.main(["--require-synthesis"], root=repo) == 0
     assert vr.errors == []
 
-    # Subprocess CLI verification on real repo
+    # Subprocess CLI verification on the real repo. Only the exit code and the
+    # error count are asserted: the warning count and whether --require-bib or
+    # --require-synthesis pass depend on how far the review pipeline has got,
+    # and those flags are tested on the fixtures above.
     proc_ok = subprocess.run(
         [sys.executable, str(VALIDATE_REPO_PATH)],
         cwd=REPO_ROOT,
@@ -220,17 +225,7 @@ def test_cli_require_bib_and_require_synthesis_flags(tmp_path: Path) -> None:
         check=False,
     )
     assert proc_ok.returncode == 0
-    assert "0 errors; 1 warnings" in proc_ok.stdout
-
-    for flag in ("--require-bib", "--require-synthesis"):
-        proc_fail = subprocess.run(
-            [sys.executable, str(VALIDATE_REPO_PATH), flag],
-            cwd=REPO_ROOT,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert proc_fail.returncode == 1
+    assert " 0 errors; " in proc_ok.stdout
 
 
 def test_required_layer1_notes_missing_empty_nested_and_strict(tmp_path: Path) -> None:

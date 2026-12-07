@@ -65,6 +65,9 @@ queries:
   - "p90: Abarbanell Montana Li Revisiting the plasticity of human spatial cognition COSIT 2011 (Crossref, Springer chapter and book pages)"
   - "p90: OpenAlex works citing Li et al. 2011 and Abarbanell et al. 2011; Haun Levinson reply to Li Abarbanell; PubMed abstracts 28923462, 31254747, 33767577, 41825160, 43140344; Kisa et al. 2026 full texts (MPG repository; PMC13839272)"
   - "p90: Monti Osherson Logic, language and the brain full text (OpenAlex, Europe PMC, Semantic Scholar, CiteSeerX, Princeton OAR, Monti lab revised manuscript); PubMed 21722878 history dates"
+  - "p91 (2026-12-07): Kean et al. 2026 PNAS full text (PMC13367833 via E-utilities, Europe PMC, bioRxiv API 10.1101/2025.07.26.666979, OSF jm9rd, OpenAlex locations, EvLab papers page)"
+  - "p91: Martins Mursic Oh Fitch 2015 representing visual recursion full text (Europe PMC, OpenAlex, Unpaywall, Semantic Scholar, MPG.PuRe REST, web search); PMC6763734 (Martins et al. 2019) and PMC5348576 (Martins et al. 2017) full texts; Crossref and PubMed 28103526"
+  - "p91: Reverberi Shallice D'Agostini Skrap Bonatti 2009 full text (PubMed 19166867, IRIS Ca' Foscari, BOA Milano-Bicocca); Bek et al. 2010 PubMed 20438263"
 related_topics: ["02", "05", "06", "07", "13", "18", "19", "20", "21"]
 ---
 
@@ -336,9 +339,13 @@ at least four linking premises, of which two are open.
     extension of their findings to categorical syllogisms, with different stimuli,
     baseline, procedure and presentation modality [corrected by verifier]. The core regions track deductive but not
     non-deductive load [@coetzee2018core]; theta-burst inhibition of left BA 44 impaired
-    linguistic reasoning but not deduction [@coetzee2022dissociating]. In fMRI the language
-    network is not engaged during inductive or deductive logic and people with severe
-    aphasia perform logic tasks normally [@kean2026evidence] (all three verified in 06).
+    linguistic reasoning but not deduction [@coetzee2022dissociating]. In fMRI (29 adults,
+    at least 17 per task) the individually localised language network did not respond to
+    deductive (syllogism) or matrix-reasoning difficulty and responded only weakly to rule
+    induction; two men with severe agrammatic aphasia performed like controls on rule
+    induction and above age norms on matrix reasoning, but were not given a purely
+    deductive task [@kean2026evidence] (finding 78) [corrected by verifier] (all three
+    verified in 06).
     [Marr:I] [Evidence:neuroimaging] [Evidence:lesion]
 25. Group-averaged fMRI can blur functionally distinct neighbours: with individual
     functional localisers, language-selective and domain-general (multiple-demand) regions
@@ -376,7 +383,9 @@ at least four linking premises, of which two are open.
   can subtract a constant linguistic contribution; Monti and Osherson answer that the
   pattern replicated with a non-deductive baseline (finding 22). Lesion evidence
   [@kean2026evidence; @varley2005agrammatic] supports L2 more strongly because it tests
-  necessity.
+  necessity, but it comes from two and three patients, and Kean et al.'s patients were
+  tested on rule induction and matrix reasoning, not on a purely deductive task, so for
+  deduction the lesion test of necessity is indirect (finding 78) [corrected by verifier].
 - **L3 (selectivity).** Group-level LIFG activation in findings 15 to 21 can be assigned
   to language only if the activated voxels are language-selective. Finding 25 shows that
   this cannot be assumed; finding 26 shows that the inference is weak where selectivity is
@@ -392,6 +401,14 @@ What the dissociations license, then, is a *necessity* claim: the inferential co
 deduction, arithmetic and ToM in adults does not require the computations of the
 perisylvian language network. They do not license the stronger claims that the LoT lacks
 NL-like constituent structure, or that it was not built with the help of language.
+The claim is not equally strong for the three [corrected by verifier]: for
+structure-dependent arithmetic it rests on a lesion series [@varley2005agrammatic] plus
+imaging; for deduction on stimulation of one language region [@coetzee2022dissociating]
+and on two aphasic patients tested with non-verbal tasks that tax deduction
+[@kean2026evidence]; for ToM on two single cases (KQ6). The frontal-lesion data of
+finding 23 show that language is not *sufficient* for deduction, as Monti and Osherson
+read them [@monti2012logic], not that deduction proceeds without language, so they are
+not evidence for this necessity claim (Round 2, S16 and S17).
 
 - Double dissociations (finding 27): the language-thought case rests on a *single*
   dissociation (thought spared, language lost), replicated across patients, plus a
@@ -408,7 +425,10 @@ NL-like constituent structure, or that it was not built with the help of languag
 (it appeared in the same year); I found no direct exchange between the two. No study
 has tested conclusion *generation* (the Reverberi paradigm) in people with severe aphasia,
 which would test the generation-versus-evaluation reconciliation that Monti and Osherson
-raise and argue against (finding 22) [corrected by verifier].
+raise and argue against (finding 22) [corrected by verifier]. Nor has any purely
+deductive task (propositional or syllogistic, verbal or non-verbal) been given to people
+with severe aphasia: Kean et al. used their syllogisms only in fMRI and name non-verbal,
+purely deductive tasks as a needed extension (finding 78) [corrected by verifier].
 
 ### KQ3. Online verbal interference beyond reorientation and number
 
@@ -849,9 +869,14 @@ studies report that bracketing in arithmetic, music and action descriptions prim
 relative-clause attachment and the reverse, but a large-sample replication of the
 arithmetic-to-language effect, preregistered in its in-person experiment, found no effect,
 so this line is now contested (finding 73) [corrected by verifier]. Agrammatic patients
-solve bracketed arithmetic. These results
-favour a hierarchical structure-building code *shared* across domains and not owned by
-language. They do not support an online dependence on verbal resources.
+solve bracketed arithmetic. The dual-task and agrammatic-arithmetic results show recursion
+*without* language, a code that language does not own; they do not test whether that
+code is shared with language. Only the lesion study, through posterior temporal overlap
+and an exploratory correlation in a mildly impaired cohort, bears on sharing with
+language, and with the arithmetic priming line contested no verified evidence
+establishes one structural code shared by language and other domains; the shared-code
+reading is this note's inference (Round 2, S12) [corrected by verifier]. None of these
+results supports an online dependence on verbal resources.
 
 66. Adults acquired and used visual recursive representations equally well alone, with
     sequential finger tapping, and with low- and high-load verbal interference; the
@@ -904,8 +929,13 @@ language. They do not support an online dependence on verbal resources.
   temporal cortex is needed for visual recursion (finding 68), which overlaps
   language-syntax territory, while advanced mathematics avoids the language-selective
   network (finding 72). Visual recursion does not need verbal *resources* such as inner
-  speech (finding 66). The parsimonious reading is a domain-general hierarchical code
-  that language uses but does not own.
+  speech (finding 66). That shows independence from language, not sharing: the authors
+  of finding 66 later wrote that it remained open whether the same machinery implements
+  recursion in language and vision [@martins2017cognitive]. The reading of a
+  domain-general hierarchical code that language *uses* but does not own is this note's
+  inference; at [Marr:I] it rests only on the posterior temporal overlap and exploratory
+  correlation of finding 68, and across non-linguistic domains on exploratory correlations
+  (finding 79) [corrected by verifier].
 - *Relation to positions (a) and (b).* If the shared code is the structure-building
   operation that Chomsky calls Merge, then (a) and (b) converge on a language-independent
   recursive LoT, as note 13 suggested. If language-specific syntax is a separate
@@ -945,6 +975,7 @@ late-L1 signers.
 | reverberi2007neural | fMRI, conclusion generation | Healthy adults | Conditional and disjunctive premises | Left BA 44/6 and BA 40 | Language-region involvement in elementary deduction | I | contested (monti2012logic); extended (reverberi2010conditional) |
 | prado2011brain | Meta-analysis (MKDA) | 28 studies, 382 participants | Argument type | Left frontoparietal + BG; left IFG for categorical | Left IFG in the deductive network at group level | I | contested (monti2012logic; group-level selectivity: fedorenko2012language) |
 | monti2012logic | Review and reply | — | Baselines, IFG subregions, lesions | Language confined to encoding | Inferential core is non-linguistic | A/I | contested (prado2011brain; reverberi2007neural) |
+| kean2026evidence | fMRI with individual language localiser; single-case behavioural tests | 29 healthy adults (at least 17 per task); 2 men with severe agrammatic aphasia, 40 age-matched controls | Induction, syllogism and matrix-difficulty contrasts; patients: number-list rule induction and WASI-II matrices | No language-network response to deductive or matrix difficulty, weak response to induction; patients at control level (induction) and above age norms (matrices) | Logical reasoning not run in the language network; necessity shown for induction and matrix reasoning, not for a purely deductive task | I (to A) | single study (2 patients) [corrected by verifier] |
 | newton2007thinking | Dual-task false belief | 81 adults | Verbal shadowing vs tapping | Verbal shadowing disrupted false belief | Language as online ToM medium | A | contested: verbal impairment replicated but matched non-verbal load impaired equally (dungan2012matched); no belief-specific effect (forgeotdarc2011belief) [corrected by verifier] |
 | dungan2012matched | Dual-task false belief | 72 adults per experiment | Verbal vs non-verbal interference matched for working-memory load | Both impaired false belief equally relative to no interference [corrected by verifier] | Adult ToM not specifically dependent on language | A | replicated conceptually (forgeotdarc2011belief) |
 | bek2010language | Reorientation with concurrent verbal task | Severe agrammatic and global aphasia | Language loss plus verbal interference | Normal landmark-geometry integration | Spatial conjunction not run in language | A/I | replicated conceptually (ratliff2008language; bek2013dual) |
@@ -963,7 +994,8 @@ late-L1 signers.
 | saxe2003people | fMRI | Adults | Mental-state vs physical vs false-representation stories | TPJ-M specific to mental-state content | Dedicated substrate for belief content | I | replicated (deen2015functional; shain2023evidence) |
 | samson2004left | Lesion, false belief | Brain-damaged patients | Left TPJ damage | Belief reasoning impaired | TPJ necessary for belief representation | I | replicated (apperly2004frontal; same group) |
 | shain2023evidence | fMRI, individual localisers | 151 adults | Verbal and non-verbal ToM | No language-network ToM effect after linguistic confounds | ToM not computed in language network | I | replicated (paunov2022differential) |
-| martins2015representing | Visual recursion dual task | Adults | Verbal (two loads) and motor interference | No effect | Recursion not run in verbal resources | A | single study |
+| martins2015representing | Visual recursion dual task | Adults | Verbal (two loads) and motor interference | No effect | Recursion not run in verbal resources; does not test whether vision and language share a code [corrected by verifier] | A | single study |
+| martins2017cognitive | Auditory, visual and action recursion and iteration tasks; exploratory correlations | 40 adults (Experiment 2) | Recursive vs iterative generation of tone sequences; visual fractals; Tower of Hanoi | Auditory recursion correlated with visual recursion (as did auditory iteration); second principal component loaded on the recursive tasks | Recursion may be domain-general across non-linguistic domains; no linguistic task tested | A | single study (exploratory) |
 | martins2019recursive | Lesion-behaviour, drift-diffusion analysis | 44 left-hemisphere patients | Recursion vs iteration in vision | Posterior temporal lesions slow drift rate | Shared posterior temporal resource for recursive embedding | I | single study |
 | scheepers2011structural | Cross-domain structural priming | English-speaking adults | Bracketed equations | RC attachment primed | Shared hierarchical representations across arithmetic and language | A | contested: replicated mainly by the original group (scheepers2014bidirectional; scheepers2019hierarchical; pozniak2018cross); failed large-sample replication (tooley2026lack; also lau2023representation) [corrected by verifier] |
 | vandecavey2016domain | Cross-domain structural priming | Dutch-speaking adults | Music, math, action, language primes; colour control | Priming within and across domains; none from colour | Domain-general structuring | A | single study (convergent with scheepers2011structural); its arithmetic-to-language component contested (tooley2026lack); music and action primes not retested [corrected by verifier] |
@@ -976,8 +1008,15 @@ late-L1 signers.
    Task, and a language-deprived adult was impaired on Raven's and Picture Arrangement
    [@baldo2005problem; @baldo2010relational; @baldo2015impaired]. *Response:* fluid
    intelligence loss tracks multiple-demand, not language, damage [@woolgar2018fluid];
-   severe aphasics succeed on deduction, algebra and ToM [@kean2026evidence;
-   @klessinger2007algebra; @apperly2006intact]. The Baldo data are compatible with a
+   two men with severe agrammatic aphasia succeed on rule induction and matrix reasoning
+   [@kean2026evidence], one patient on algebra [@klessinger2007algebra] and one on first-
+   and second-order false belief [@apperly2006intact] [corrected by verifier]. Kean et
+   al.'s patients scored above age norms on WASI-II matrix reasoning, the task family on
+   whose relational items Baldo's aphasic group was impaired, so the contrast is between
+   two selected cases and a group of 107 patients, not between formal logic and matrix
+   reasoning; Kean et al. reply that lesion correlations can reflect the proximity of
+   language and other areas, since stroke damage "does not respect functional
+   boundaries" (finding 78) [corrected by verifier]. The Baldo data are compatible with a
    role for inner speech in maintaining task goals [@jackendoff1996language] rather than
    with thought formatted in NL. The disagreement is not resolved: lesion overlap between
    left temporal language cortex and relational reasoning is real.
@@ -1055,14 +1094,18 @@ late-L1 signers.
 
 | Position | Adult processing ("run in") | Development ("built by") | Weight of evidence | Status |
 |----------|-----------------------------|--------------------------|--------------------|--------|
-| (b) LoT independent of NL | Strong: aphasia and network non-overlap for arithmetic, deduction, ToM, event semantics, recursion (KQ1, 2, 3, 6, 7) | Partial: infant precursors, homesigner grammar and number gestures emerge without input (KQ4, 5); but some concepts are not reached without a symbol system | High for necessity in adults; moderate for priority | Supported for adult processing; incomplete as a developmental account |
+| (b) LoT independent of NL | Strong for structure-dependent arithmetic and reorientation (lesion and dual-task); moderate for deduction (network non-overlap, one stimulation study, two aphasic patients on non-verbal tasks); single cases or single studies for ToM, event semantics and visual recursion (KQ1, 2, 3, 6, 7) [corrected by verifier] | Partial: infant precursors, homesigner grammar and number gestures emerge without input (KQ4, 5); but some concepts are not reached without a symbol system | High for necessity in adults; moderate for priority | Supported for adult processing; incomplete as a developmental account |
 | (c) NL as online combinatorial medium | Weak: shadowing effects on reorientation and false belief fail under matched or varied conditions; lesion patients combine without language (KQ3) | Not applicable | Low; selective lexical-code effects only | Not supported in strong form; weak form (optional lexical codes for encoding and selection) supported |
 | (c-dev) Built by language | Not applicable | Strong for false belief (deprivation, cohort, training, meta-analysis), with sensitive period and rTPJ correlates; strong for exact number but the constructor is any learnable count list, without a critical period; moderate for spatial conjunction | Moderate to high; confounded with schooling and conversational access | Supported for specific concepts; the constructor is often a public symbol system rather than NL grammar |
-| (a) I-language as instrument of thought | Undecided: depends on whether I-language is identified with the language network | Undecided | Posterior temporal recursion evidence suggests a shared structure-building code; cross-domain structural priming, once cited for it, is now contested (KQ7, finding 73) [corrected by verifier] | Not refuted; converges with (b) if the shared code is Merge |
+| (a) I-language as instrument of thought | Undecided: depends on whether I-language is identified with the language network | Undecided | Posterior temporal recursion evidence (one exploratory lesion study) suggests an overlapping substrate for visual and linguistic embedding; cross-domain structural priming, once cited for a shared code, is now contested (KQ7, finding 73); the dual-task result shows recursion without language, not a shared code (Round 2, S12) [corrected by verifier] | Not refuted; converges with (b) if the shared code is Merge |
 
 Net verdict: the evidence supports a two-part view. Mature human thought is not run in
-NL: its inferential operations in arithmetic, deduction, belief attribution, spatial
-conjunction and visual recursion survive loss or blocking of language. But some human
+NL: its inferential operations in structure-dependent arithmetic and landmark-geometry
+reorientation survive loss or blocking of language in more than one study, deduction
+survives in one stimulation study and two aphasic patients tested on non-verbal tasks,
+and belief attribution and visual recursion survive in single cases or a single
+dual-task study; the claim does not extend to reasoning in general or to retrieval of
+exact arithmetic facts (Round 2, S17) [corrected by verifier]. But some human
 concepts (explicit false belief, exact large cardinalities, possibly flexible spatial
 conjunctions) are built with the help of a shared symbol system, and for false belief
 the help must arrive in childhood. The symbolic-camp version that best fits is (b) for
@@ -1188,9 +1231,16 @@ online and in person. The replicators' own
 position is that cross-domain priming may be real but smaller and more fragile than
 published. Status: contested. The other KQ7 lines (dual-task visual recursion,
 posterior temporal lesions, agrammatic arithmetic; findings 66, 68, 72) are not
-affected, so the case for a recursive code that language uses but does not own now
-rests on them; priming no longer supports the claim that arithmetic and language
-share one structural representation. [Marr:A]
+affected, but they do different work [corrected by verifier]. The dual-task result
+(finding 66) and agrammatic arithmetic (finding 72) show recursion without language,
+not a code shared with language; the authors of finding 66 later described the
+shared-machinery question as open [@martins2017cognitive]. Only the posterior temporal
+lesion study (finding 68: an overlapping substrate and an exploratory correlation with
+two-level centre-embedded sentences, in a cohort its authors call mildly impaired) and
+the unreplicated music and action primes of @vandecavey2016domain bear on sharing with
+language. With the arithmetic priming line contested, no verified evidence establishes
+one syntax shared by language and other domains; that reading is an inference (Round 2,
+S12). [Marr:A]
 
 ### R07 (source): the critique of Haun et al. (2011) and the Haun group's later position
 

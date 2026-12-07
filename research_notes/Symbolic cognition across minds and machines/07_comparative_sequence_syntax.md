@@ -19,6 +19,7 @@ queries:
   - "Why Only Us Berwick Chomsky review birdsong externalization rewiring"
   - "PMC full-text checks: Gentner 2006, Ferrigno 2020, Liao 2022, Jiang 2018, Suzuki & Matsumoto 2022, Bolhuis 2018"
   - "Pass p90 (2026-12-07): PMC full text of Friederici et al. 2006; Crossref and OpenAlex chapter records of Why Only Us and the book text (chapters 2-4); OpenAlex works citing Becker et al. 2025; Crossref, OpenAlex and open-access full text of Becker 2026 (Biolinguistics)"
+  - "Pass p91 (2026-12-07): PMC6606444 main text and STAR Methods of Jiang et al. 2018 re-read for trained lengths, length-4 transfer and training-trial counts (supplementary PDF not retrievable)"
 related_topics: ["01", "02", "04", "05", "06", "08", "10", "13"]
 ---
 
@@ -327,16 +328,19 @@ non-recursive sequence memory is contested.
     evolved human circuit that represents linguistic and non-linguistic sequences "in a
     unified manner". [Marr:I] [Evidence:neuroimaging] [@wang2015representation]
 38. Jiang et al. trained two macaques to reproduce spatial sequences on a hexagon in the
-    same order ("repeat") or in reverse ("mirror"). Mirror sequences require a
-    supra-regular grammar or push-down stack. The monkeys generalised the mirror grammar to
-    novel sequences, to longer sequences (length 4; length 5 in the one monkey tested) and to
-    new spatial layouts. They also learned to produce the full six-item sequence ABC|CBA from
-    a three-item sample, and one monkey learned to generate sequences that combine two
-    abstract rules ("next" and "mirror") and generalised them to untrained shapes. They
-    needed 10,000 to 25,000 training trials to reach about 60% correct on length-4
-    sequences. Most 5–6-year-old children learned the grammars after five demonstrations,
-    using a chunking strategy. [corrected by verifier] [Marr:A] [Evidence:comparative]
-    [@jiang2018production]
+    same order ("repeat") or in reverse ("mirror"), using sequences of lengths 2 and 3
+    only. Mirror sequences require a supra-regular grammar or push-down stack. The monkeys
+    generalised the mirror grammar to novel sequences, to untrained longer sequences
+    (length 4 in both; length 5 in the one monkey tested) and to new spatial layouts. They
+    also learned to produce the full six-item sequence ABC|CBA from a three-item sample,
+    and one monkey learned to generate sequences that combine two abstract rules ("next"
+    and "mirror") and generalised them to untrained shapes. Only after these tests were
+    the monkeys trained on length 4 (about 10,000 trials each, per the Methods); the
+    authors report "thousands (10,000 to 25,000) of training trials before their
+    performance ranged around 60% correct on length-4 sequences" (see the addendum,
+    Round 2, S13). Most 5–6-year-old children learned the grammars after five
+    demonstrations, using a chunking strategy. [corrected by verifier] [Marr:A]
+    [Evidence:comparative] [@jiang2018production]
 39. Jiang et al. conclude that "supra-regular grammars are accessible to nonhuman primates
     through extensive training", and that human uniqueness "may lie in the speed and
     learning strategy with which they are acquired". An accompanying dispatch presented the
@@ -724,7 +728,7 @@ depths and role–filler independence. The closest candidates combine meaning wi
 | stobbe2012visual | Visual AGL, simultaneous presentation | Kea, pigeons, humans | Patterns from rules of differing complexity; element-count violations | Birds generalise superficially but fail count-violation tests; humans succeed | No supra-regular rule in two bird species | A | single study |
 | spierings2016budgerigars | Go/no-go AGL, XYX vs XXY | Zebra finches, budgerigars | Novel combinations and novel element categories | Finches use element position; budgerigars generalise structure | Abstraction of identity relations varies across species | A | single study |
 | watson2020nonadjacent | AGL with non-adjacent dependencies | Common marmosets, chimpanzees, humans | Adjacent and non-adjacent dependency grammars; violations | All species generalise and detect violations | Ancestral non-adjacent dependency tracking | A | contested (rawski2021comment: consistent with phonological rather than syntactic dependencies) [corrected by verifier] |
-| jiang2018production | Sequence production on a hexagon touchscreen | 2 rhesus macaques; preschool children | Repeat vs mirror grammars; novel and longer sequences; two-level embedding (one monkey) | Monkeys generalise to novel and longer sequences but needed 10,000–25,000 training trials to reach ~60% correct on length 4; children learn after ~5 demonstrations [corrected by verifier] | Supra-regular production possible with training; human advantage in speed and strategy | A | single study (convergent with malassis2020baboons) |
+| jiang2018production | Sequence production on a hexagon touchscreen | 2 rhesus macaques; preschool children | Repeat vs mirror grammars; novel and longer sequences; two-level embedding (one monkey) | Monkeys trained on lengths 2 and 3 generalise to novel and untrained longer sequences (length 4; length 5 in one monkey); only later length-4 training brought them to ~60% correct on length 4 (authors: 10,000–25,000 training trials, scope unspecified; addendum S13); children learn after ~5 demonstrations [corrected by verifier] | Supra-regular production possible with training; human advantage in speed and strategy | A | single study (convergent with malassis2020baboons) |
 | malassis2020baboons | Target-tracking prediction (RT to violations) | 14 Guinea baboons; humans | Mirror (context-free) vs repeat (context-sensitive) location sequences | Baboons sensitive to mirror violations only; humans to both | Context-free but not context-sensitive sensitivity in baboons | A | single study |
 | ferrigno2020recursive | Bracket-sequence generation with transfer | 3 rhesus macaques; US adults; Tsimane' adults; US children 3–5 | Training lists ambiguous between recursive and other orders; novel bracket pairs | Humans induce centre-embedding spontaneously; 2/3 monkeys after extra exposure | Recursive sequencing robust in humans; claimed not unique | A | contested (lakretz2021recursive, preprint); partly replicated in crows (liao2022recursive) |
 | liao2022recursive | Same bracket protocol | 2 carrion crows | Novel pairings; deeper embedding | Crows on par with children, above macaques | Claimed recursive capacity outside primates | A | contested (rey2023associative) |
@@ -790,8 +794,9 @@ continuity claims).** Lakretz and Dehaene (preprint) argue that recurrent networ
 pass the bracket task with non-recursive internal mechanisms. Those networks fail when
 tested on deeper centre-embedding than in training, and a simple sequence-memory model
 offers a second non-recursive account of the monkey data [@lakretz2021recursive]. Jiang
-et al. stress that their macaques needed tens of thousands of trials, while children
-learned in a few demonstrations by chunking [@jiang2018production]. *Response from the
+et al. stress that their macaques received intensive training (10,000 to 25,000 trials
+before about 60% correct on length 4), while children learned in a few demonstrations by
+chunking [@jiang2018production] [corrected by verifier, round 2]. *Response from the
 continuity side.* Crows trained on longer, three-pair lists continued to produce
 centre-embedded sequences on novel combinations at that depth, although transfer beyond the
 trained depth was not tested [@liao2022recursive] [corrected by verifier]. A pooled reanalysis finds evidence of
@@ -1029,6 +1034,101 @@ same book (same DOI).
   has no published reply. [Marr:C/I; the link is whether a graded substrate implies a
   graded computation] [Evidence:theoretical] [@berwick2019all; @martins2019language]
 
+### Round 2
+
+Pass p91 (LLM-assisted), covering consistency item S13 of
+`workflows/residuals2_triage_2026-12-07.json`. No new works. The check of the existing
+record is written in place in `bibliography/verification/07_comparative_sequence_syntax_p2.json`
+(`jiang2018production`). Finding 38, its landmark row and challenge C4 were reworded to
+match. Where this entry and those passages differ, this entry governs.
+
+**S13 (consistency). Jiang et al. (2018): what was trained, what transferred, and what the
+10,000–25,000 trials count.** Outcome: the notes and chapters stated the trial count in two
+ways. The PubMed Central author manuscript (PMC6606444) was re-read, main text and STAR
+Methods. The supplementary PDF, which holds Figure S3, the figure the trial-count sentence
+cites, could not be retrieved.
+
+- *Statement for every chapter.* Two adult male rhesus macaques were trained on repeat
+  and mirror grammars with spatial sequences of lengths 2 and 3 only, on a subset of the
+  sequence patterns. Both then produced mirror sequences above chance on novel sequences,
+  on untrained length-4 sequences and on new spatial layouts. Only monkey G was tested on
+  length 5, and only monkey G was trained on a two-rule ("next" plus "mirror") program,
+  which it then generalised to untrained shapes. Length-4 training came only after these
+  tests. Per the Methods, each monkey then received about 10,000 length-4 training trials.
+  The Results add that the monkeys "received thousands (10,000 to 25,000) of training
+  trials before their performance ranged around 60% correct on length-4 sequences". The
+  paper does not say which trials that range counts. Most 5–6-year-old children learned
+  the grammars after only five demonstrations and chunked length-4 sequences into two
+  groups of two. The trained monkeys instead showed a linear decline in accuracy with
+  ordinal position, with primacy and recency effects. [Marr:A] [Evidence:comparative]
+  [@jiang2018production]
+- *Text support.*
+  - Training lengths: "Grammar training always began with length-2 sequences. Once these
+    had been learned, the length-3 sequences were introduced." The training set used 11
+    patterns for monkey G and 12 for monkey L. "The remaining patterns were used for the
+    generalization tests and were never shown to animals during training."
+  - Length-4 transfer: "To evaluate whether the monkeys generalized the 'mirror' concept
+    from AB|BA (length 2) and ABC|CBA (length 3) to longer sequences, we tested them with
+    sequences generated by the grammar ABCD|DCBA (length 4) and ABCDE|EDCBA (length 5).
+    The animals showed fast transfer to the longer sequences". The test was above chance
+    in all blocks for length 4 in both monkeys, and for length 5 in monkey G only.
+  - Length-4 training: "After all the generalization tests, both monkey G and L were
+    intensively trained around ~10,000 trials on the length-4 sequences. The behavioral
+    data were used for the comparison between the well-trained monkeys and untrained
+    preschool children."
+  - Result after training: "Even after intensive training on length-4 sequences,
+    behavioral analysis suggested that monkeys still relied on a simple ordinal memory
+    encoding, whereas preschoolers spontaneously used chunking and global geometric
+    structure to compress the information."
+- *Qualifications.*
+  - (i) Test conditions for the length-4 transfer. All test trials were rewarded,
+    "allowing behavioral improvement over successive blocks during generalization". The
+    length-4 test ran over six consecutive days, and Figure 2B shows the first day only.
+    Above chance was judged against 1/n! (1/24 for length 4), which assumes perfect
+    spatial memory; the authors call this conservative. The main text gives no accuracy
+    figure for first-day length-4 transfer.
+  - (ii) Depth. The transfer reached one item beyond the trained length in both monkeys,
+    and two items in one monkey. That is not the far-beyond-training depth test C4 asks
+    for.
+  - (iii) The authors' own scope limit. "we only tested two supra-regular grammars
+    (repeat and mirror). Both may be accommodated by a simple 'stack', i.e. a memory that
+    stores information in sequential order and can operate in two distinct retrieval
+    modes". Their "main contribution is to show that they can also flexibly produce it
+    in backward order", and whether monkeys can learn "more complex supra-regular
+    grammars remains to be tested".
+
+  [Marr:A; the authors' push-down stack reading is a Marr:A description of the task's
+  formal demands, not an implementational claim] [Evidence:comparative]
+  [@jiang2018production]
+- *Challenge and response (honesty clause).* The study counts against the claim that
+  supra-regular sequence production is uniquely human, and an accompanying dispatch
+  presented it as monkeys breaking "the syntax barrier" [@fitch2018biolinguistics]. The
+  authors, Dehaene among them, reply from inside the same paper. Supra-regular grammars
+  are "accessible to nonhuman primates through extensive training", and human uniqueness
+  "may lie in the speed and learning strategy with which they are acquired". The
+  trained-monkey ordinal pattern supports that reply. [Marr:A] [@jiang2018production]
+- *Which current wording is wrong.*
+  - Chapters 00 §3.5, 01 §8 and 07 §6.3 put the 10,000–25,000 trials before the length-4
+    transfer: "after 10,000 to 25,000 training trials ... transferred", "trained ... over
+    10,000 to 25,000 trials transferred", "trained over 10,000 to 25,000 trials ...
+    transferred". So do digests 00 (item 16), 01, 06 and 07, with "after" or "trained
+    over". That ordering is wrong. Transfer to untrained length 4 followed training on
+    lengths 2 and 3 only. The paper ties the 10,000–25,000 count to reaching about 60%
+    correct on length 4, which came after the later length-4 training. If the count is
+    cumulative, only an unknown part of it preceded the transfer test.
+  - Chapters 01, 06 and 07 mention only mirror training. Repeat sequences of lengths 2
+    and 3 were trained too. This omission does not change the mirror claim.
+  - Chapter 06 §4 is correct on the trained lengths and the untrained length 4, and its
+    sentence on the trials follows the paper. It should add that the about-60% length-4
+    performance came after length-4 training given once the transfer tests were over
+    (about 10,000 trials per monkey, per the Methods). It should also say that the paper
+    does not specify what the 10,000–25,000 range counts.
+  - Before this pass, note 07's finding 38, landmark row and `_p2` record were ambiguous.
+    They omitted the trained lengths and the order of events. The `_p5` record for note 01
+    and the `_p3` record for note 06 make no trial-count claim and need no change. C4's "tens of thousands of
+    trials" overstated the paper's "thousands (10,000 to 25,000)". All four are corrected
+    in place.
+
 ## Sources
 
 Status for each entry is the citation verifier's (verified or corrected), with its evidence in
@@ -1082,7 +1182,7 @@ means I checked specific numbers against PMC or repository full text.
 - [@hochmann2008humans] Hochmann, J.-R., Azadpour, M., & Mehler, J. (2008). Do humans really learn A^nB^n artificial grammars from exemplars? *Cognitive Science* 32(6), 1021–1036. doi:10.1080/03640210801897849. verified (verifier: Crossref, PubMed, OpenAlex abstract)
 - [@huybregts2024response] Huybregts, M. A. C., Beckers, G. J. L., Bolhuis, J. J., & Everaert, M. B. H. (2024). Response: Commentary: No evidence for language syntax in songbird vocalizations. *Frontiers in Ecology and Evolution* 12, 1474971. doi:10.3389/fevo.2024.1474971. verified (verifier: Crossref, OpenAlex; opening text checked, quotations match)
 - [@jager2012formal] Jäger, G., & Rogers, J. (2012). Formal language theory: refining the Chomsky hierarchy. *Philosophical Transactions of the Royal Society B* 367(1598), 1956–1970. doi:10.1098/rstb.2012.0077. verified (verifier: Crossref, PubMed; PMC full text checked; finding 2 qualified)
-- [@jiang2018production] Jiang, X., Long, T., Cao, W., Li, J., Dehaene, S., & Wang, L. (2018). Production of supra-regular spatial sequences by macaque monkeys. *Current Biology* 28(12), 1851–1859.e4. doi:10.1016/j.cub.2018.04.047. verified (verifier: Crossref, PubMed; PMC6606444 full text checked; finding 38 and the landmark row qualified). Seed author list corrected: the authors are Jiang, Long, Cao, Li, Dehaene and Wang, not "Jiang, Long, Zhou, Zhang, Wang, Dehaene & Wang"
+- [@jiang2018production] Jiang, X., Long, T., Cao, W., Li, J., Dehaene, S., & Wang, L. (2018). Production of supra-regular spatial sequences by macaque monkeys. *Current Biology* 28(12), 1851–1859.e4. doi:10.1016/j.cub.2018.04.047. verified (verifier: Crossref, PubMed; PMC6606444 full text checked; finding 38 and the landmark row qualified; round 2, pass p91: trained lengths 2 and 3, untrained first length-4 test and later length-4 training added, see addendum S13). Seed author list corrected: the authors are Jiang, Long, Cao, Li, Dehaene and Wang, not "Jiang, Long, Zhou, Zhang, Wang, Dehaene & Wang"
 - [@klinedinst2025compositionality] Klinedinst, N. (2025). Compositionality in human and animal communication. *Animal Cognition* 28, 90. doi:10.1007/s10071-025-02010-8. verified (verifier: Crossref, PubMed; PMC12589309 full text checked; finding 77 rewritten)
 - [@lakretz2021recursive] Lakretz, Y., & Dehaene, S. (2021). Recursive processing of nested structures in monkeys? Two alternative accounts. PsyArXiv. doi:10.31234/osf.io/k8vws. **preprint**; verified (verifier: Crossref posted-content record, 14 October 2021; abstract checked; no peer-reviewed version found in Crossref or OpenAlex)
 - [@lameira2024recursive] Lameira, A. R., Hardus, M. E., Ravignani, A., Raimondi, T., & Gamba, M. (2024). Recursive self-embedded vocal motifs in wild orangutans. *eLife* 12, RP88348. doi:10.7554/eLife.88348.3. verified (verifier: Crossref, OpenAlex abstract; full text checked: Tuanan, Central Kalimantan, Indonesian Borneo; version of record 22 January 2024)

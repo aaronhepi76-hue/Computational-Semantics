@@ -1,0 +1,715 @@
+{
+  "items": [
+    {
+      "id": "S01",
+      "type": "SOURCE",
+      "priority": "honesty",
+      "chapters": [
+        "08"
+      ],
+      "notes": [
+        "08"
+      ],
+      "description": "Reply by the PKMzeta-knockout authors to the compensation account. Round 1 (R02) added the knockout challenge (volk2013pkm; lee2013prkcz) and the synaptic camp's compensation reply (tsokas2016compensation; sacktor2017genetics), but no search was made for a rejoinder from the knockout side, and Chapter 08 §8.4 says so. Search OpenAlex/Crossref citing works of tsokas2016compensation, sacktor2017genetics and tsokas2024kibra (2016-2026) for papers by the Huganir/Volk group (Volk, Bachman, Johnson, Yu, Huganir) or the Messing/Lee group (Lee, Kanter, Wang, Lim, Zou, Messing) that answer the PKC iota/lambda compensation account, and for independent tests of compensation (e.g. conditional double knockouts or PKC iota/lambda manipulations in Prkcz-null mice). Verify what is found and record it in note 08 with the date of the search.",
+      "resolution": "If a rejoinder or independent test exists, Chapter 08 §8.4 states it after the compensation reply, with the synaptic camp's position; otherwise replace 'no search was made' by 'no reply by the knockout authors was located (search of <date>)'.",
+      "from": [
+        72,
+        77
+      ]
+    },
+    {
+      "id": "S02",
+      "type": "SOURCE",
+      "priority": "honesty",
+      "chapters": [
+        "03",
+        "08"
+      ],
+      "notes": [
+        "14",
+        "08"
+      ],
+      "description": "Later evidence on theta and grid firing in bats after the 2012 Barry et al./Yartsev et al. exchange was not searched (Chapters 03 and 08 say so), and only the abstracts of the comment (barry2012models, Nature 488:E1) and reply (yartsev2012reply, Nature 488:E2) were read. Candidate found in this triage: Eliav, T., Geva-Sagiv, M., Yartsev, M. M., Finkelstein, A., et al. (2018). Nonoscillatory phase coding and synchronization in the bat hippocampal formation. Cell, 175(4), 1119-1130.e15. doi:10.1016/j.cell.2018.09.017 (confirmed on Crossref in this triage; content to be checked: phase coding without continuous theta in bats). Also search 2012-2026 work on grid cells and theta in bats and other non-rodents (e.g. 3D grid/place coding in flying bats; hybrid oscillatory-interference/attractor models such as bush2015using, already in references.bib) and any reply from oscillatory-interference modellers (Burgess, Barry, Bush). Try the full texts of the two 2012 Brief Communications Arising (one page each).",
+      "resolution": "Record verified works in note 14 (cross-referenced in note 08) as evidence bearing on the exchange, whichever way they point, with the oscillatory-interference camp's response if any. Chapters 03 and 08 then replace 'later evidence was not searched' with the verified later results, keeping the exchange's status at contested unless the later work settles it.",
+      "from": [
+        59,
+        79
+      ]
+    },
+    {
+      "id": "S03",
+      "type": "SOURCE",
+      "priority": "minor",
+      "chapters": [
+        "03"
+      ],
+      "notes": [
+        "03",
+        "14"
+      ],
+      "description": "Chapter 03's open question 'Do naive ants or bees path integrate accurately on their first outbound trip?' (Open questions; digest 03) and its §11 table row marking the insect integration architecture 'assumed; not tested' were not checked against the literature on the ontogeny of foraging and learning walks. Candidates confirmed on Crossref in this triage: Wehner, R., Meier, C., & Zollikofer, C. (2004). The ontogeny of foraging behaviour in desert ants, Cataglyphis bicolor. Ecological Entomology, 29(2), 240-250. doi:10.1111/j.0307-6946.2004.00591.x; Müller, M., & Wehner, R. (2010). Path integration provides a scaffold for landmark learning in desert ants. Current Biology, 20(15), 1368-1371. doi:10.1016/j.cub.2010.06.035. Also look for the Fleischmann/Rössler learning-walk studies in Cataglyphis and for honeybee orientation-flight ontogeny (harmonic-radar studies). Check whether any study measures path-integration accuracy on a naive animal's first excursion.",
+      "resolution": "If such studies exist, Chapter 03 cites them in the open question and the §11 table (early use of path integration is not the same as innateness, so the row stays 'innateness not tested' unless a study controls experience); otherwise word the open question as 'no such study was located (search of <date>)'.",
+      "from": [
+        58
+      ]
+    },
+    {
+      "id": "S04",
+      "type": "SOURCE",
+      "priority": "honesty",
+      "chapters": [
+        "04"
+      ],
+      "notes": [
+        "16"
+      ],
+      "description": "Two reviews by Nieder cite Chapalain et al. but were not read and have no keys, which limits Chapter 04's statement that no reply from the number-neuron camp was found. Confirmed on Crossref in this triage: Nieder, A. (2025). Neuronal mechanisms enhancing selectivity of the innate number sense via learning. Cerebral Cortex, 35(2). doi:10.1093/cercor/bhaf019; Nieder, A. (2026). The making of number: from content to representation. Trends in Cognitive Sciences. doi:10.1016/j.tics.2025.12.011. Verify both, read what each says about number-tuned units in untrained deep networks (chapalain2025encoding, brandes2025cnns, nasr2019number, kim2021visual) and whether it answers the 2024-2026 reassessments.",
+      "resolution": "If either review replies to the reassessments, add it to note 16 and to Chapter 04's challenge paragraph as the number-neuron camp's response; otherwise state that the two reviews cite the reassessments without replying (or in passing), and keep the conclusion that tuning alone does not diagnose a symbolic code.",
+      "from": [
+        92,
+        95
+      ]
+    },
+    {
+      "id": "S05",
+      "type": "SOURCE",
+      "priority": "honesty",
+      "chapters": [
+        "12",
+        "00",
+        "13"
+      ],
+      "notes": [
+        "12"
+      ],
+      "description": "Al-Saeedi and Härmä (2025), 'Emergence of symbolic abstraction heads for in-context learning in large language models', a COLING 2025 workshop paper cited by Yang et al. (yang2025emergent), may be an independent report of symbol abstraction heads by another group. It has no key and had no SOURCE check; it was not found by Crossref or OpenAlex title search in this triage, so look in the ACL Anthology (COLING 2025 workshop proceedings) and on arXiv. Verify authors, venue, peer-review status, models, method and whether it predates or replicates Yang et al.",
+      "resolution": "If it reports symbol abstraction heads in other models from an independent group, Chapter 12 §12.6/§12.9 (Table, 'one laboratory'; 'no replication outside the original laboratory ... in the sources reviewed'), digest 12 claim 10, digest 00 ('single laboratory') and any Chapter 13 mention must say so, with its method limits; otherwise keep the statement and record the check in note 12.",
+      "from": [
+        129,
+        132
+      ]
+    },
+    {
+      "id": "S06",
+      "type": "SOURCE",
+      "priority": "honesty",
+      "chapters": [
+        "00",
+        "01",
+        "08"
+      ],
+      "notes": [
+        "08",
+        "01"
+      ],
+      "description": "The network-model critiques of Gallistel and King are missing. The SEP entry 'The computational theory of mind' (rescorla2015computational, verified) reports that Dayan (2009), Donahoe (2010) and Mole (2014) 'argue that biologically plausible neural network models can accommodate at least some of the case studies', Dayan and Donahoe arguing that such models 'can dispense with anything resembling read/write memory'; this is in the note 08 addendum and the dayan2009neurocomputational records but is used in no chapter (R09 limited the chapters to the separation doubt). Verify and add: Mole, C. (2014). Dead reckoning in the desert ant: A defence of connectionist models. Review of Philosophy and Psychology, 5(2), 277-290. doi:10.1007/s13164-014-0180-9 (confirmed on Crossref in this triage); and Donahoe, J. W. (2010), a review of Memory and the Computational Brain, reportedly in Behavior and Philosophy 38 (no Crossref record found in this triage; locate via the journal's site, OpenAlex or the SEP bibliography). Also search for any published reply by Gallistel (or Gallistel and King) to Dayan, Donahoe or Mole (none is on record; Chapter 08 notes this).",
+      "resolution": "Once verified, Chapters 00, 01 and 08 should state that critics argue network models without a read/write memory can accommodate some of Gallistel and King's case studies (path integration in particular) [@mole2014dead; Donahoe key to be assigned], with Gallistel's response if one is located (otherwise 'no direct reply located') and his existing what-is-stored argument. Until then the chapters may report the SEP's attribution as secondary report, marked as such. Dayan's unchecked further objections stay out.",
+      "from": [
+        6,
+        76
+      ]
+    },
+    {
+      "id": "S07",
+      "type": "SOURCE",
+      "priority": "fidelity",
+      "chapters": [
+        "04",
+        "06"
+      ],
+      "notes": [
+        "17"
+      ],
+      "description": "Schusterman and Gisiner's 1997 associative-learning reading of the sea-lion results is reported in Chapters 04 and 06 only through Cook, Reichmuth and Hanke (2021) (cook2021mind, a book chapter recorded as peer_reviewed false); the 1997 work itself is unchecked and has no key. As listed in the secondary literature it is probably Schusterman, R. J., & Gisiner, R. (1997). Pinnipeds, porpoises, and parsimony: Animal language research viewed from a bottom-up perspective. In R. W. Mitchell, N. S. Thompson & H. L. Miles (Eds.), Anthropomorphism, anecdotes, and animals (SUNY Press), pp. 370-382 (not found on Crossref in this triage; confirm from cook2021mind's reference list, OpenAlex or the publisher). Verify it, read what it argues, and look for Herman's response to it (herman1988language and herman1999dolphin answer the 1988 critique).",
+      "resolution": "If verified, Chapters 04 and 06 cite the 1997 chapter directly for the associative reading, with what it argues, and keep Herman's replies as the symbolic camp's response; otherwise keep the attribution through cook2021mind and the flag that the 1997 text was not checked.",
+      "from": [
+        107
+      ]
+    },
+    {
+      "id": "S08",
+      "type": "CHECK",
+      "priority": "fidelity",
+      "chapters": [
+        "01",
+        "03",
+        "08",
+        "13"
+      ],
+      "notes": [
+        "08"
+      ],
+      "description": "raymond2018computational (Raymond and Medina 2018, Annual Review of Neuroscience) is presented as an independent laboratory's reading of the Purkinje intrinsic-timing result (Chapter 01 §6, Chapter 03 §9, Chapter 08 §8.3, Chapter 13 §9, digests 01, 03, 08 and 13, and matrix row E07-02, whose checker note says only raymond2018computational is cited as independent). Its second author, J. F. Medina, is a network-timing modeller (medina2000timing) and co-authored johansson2016mechanisms with Johansson and Hesslow of the Lund group. The verification record (08 p90) calls it 'an independent review' without noting this.",
+      "resolution": "Check the authors' affiliations and co-authorship with the Lund group; reword every passage to 'a review by Raymond and Medina, the latter a network-timing modeller who has co-authored with the Lund group' (or equivalent), so that it is independent of the Lund laboratory but not neutral; add the point to the raymond2018computational record and note 08, and align matrix row E07-02.",
+      "from": [
+        8
+      ]
+    },
+    {
+      "id": "S09",
+      "type": "CHECK",
+      "priority": "fidelity",
+      "chapters": [
+        "00",
+        "01",
+        "02",
+        "05",
+        "07",
+        "10",
+        "13"
+      ],
+      "notes": [
+        "15",
+        "06",
+        "13",
+        "02",
+        "10"
+      ],
+      "description": "kean2026evidence (Kean et al. 2026, PNAS 123(28) e2520095123) is cited in seven chapters for 'people with severe aphasia performed (formal) logic tasks normally / intact', but every verification record (02 p5, 06 p3, 10 p2, 13 p4, 15 p3) rests on the abstract: the number of patients, their aphasia profiles, the logic tasks and whether performance was intact in every patient are not recorded. The full text is in PMC (PMC13367833).",
+      "resolution": "Read the full text; record n, patient profiles, tasks and results in the kean2026evidence records (one merged record if possible) and note 15; then state the patient count and any qualification wherever the chapters cite the aphasia result (it is part of the R41 common statement).",
+      "from": [
+        87
+      ]
+    },
+    {
+      "id": "S10",
+      "type": "CHECK",
+      "priority": "minor",
+      "chapters": [
+        "00",
+        "05"
+      ],
+      "notes": [
+        "05"
+      ],
+      "description": "ManyBabies 3 (visser2026manybabies): Chapter 00 §3.3 (and its review log), digest 00 and note 05 (around line 281) say 'a Bayes-factor analysis favouring the null'; the verification record says only 'Bayesian strong evidence for null', and Chapter 05's adversarial check replaced 'Bayes-factor analyses' with 'its analyses' because the record does not say Bayes factors were used. The PMC full text (PMC13578860) was read for the Discussion only.",
+      "resolution": "Check the Results of the PMC full text for the Bayesian method used (Bayes factors or another analysis) and record it in the visser2026manybabies record; then use the checked term in Chapters 00 and 05, digest 00 and note 05.",
+      "from": [
+        25
+      ]
+    },
+    {
+      "id": "S11",
+      "type": "CHECK",
+      "priority": "fidelity",
+      "chapters": [
+        "05"
+      ],
+      "notes": [
+        "05"
+      ],
+      "description": "Chapter 05 uses meewis2026evidence (failed replication of Leslie and Keeble's launching role reversal), hafri2024cognitive (Current Biology dispatch on papeo2024abstract) and leslie1987infants with abstract-level or no reading: sample sizes, statistics and any comment on Papeo et al. are unchecked, and Leslie and Keeble is described only in Meewis et al.'s words (claim_fidelity not_checked). New routes not tried in round 1: the HAL deposit of Meewis et al. (hal-05802917; the file link returned an HTML page, so try the HAL PDF/download endpoint or Europe PMC); Leslie and Keeble (1987), Cognition 25(3), 265-288, is old enough for Elsevier's open archive; the Hafri dispatch is bronze open access on the publisher site (try Europe PMC or an alternative full-text route).",
+      "resolution": "Record sample sizes, statistics and what Meewis et al. say about Papeo et al.; check the Leslie and Keeble description against their text; record any caveat in the dispatch body. Adjust Chapter 05 (event-roles passage, Table 4, Summary) only where the full texts differ from the current wording.",
+      "from": [
+        86
+      ]
+    },
+    {
+      "id": "S12",
+      "type": "CHECK",
+      "priority": "fidelity",
+      "chapters": [
+        "13"
+      ],
+      "notes": [
+        "15",
+        "13"
+      ],
+      "description": "Chapter 13 §7 ('One syntax or many?', around line 638) and §8.5 (around lines 659 and 665), its Summary and digest 13 say that the 'shared syntax' reading, having lost its priming support, now rests on the dual-task result that visual recursion is acquired as well under verbal interference [@martins2015representing]. The martins2015representing record (15 p4) supports only that 'recursion is available independently of language processing abilities', which bears on language-independence, not on one syntax shared across domains; the inference follows note 15's Challenge 10.",
+      "resolution": "Check whether martins2015representing or any other verified source supports a shared-syntax reading; if not, restate in Chapter 13 and digest 13 (and in note 15's Challenge 10) that the dual-task result shows recursion without language, and that with the priming line contested no verified evidence currently supports one syntax shared across domains (label any remaining shared-syntax reading as the chapter's inference).",
+      "from": [
+        14
+      ]
+    },
+    {
+      "id": "S13",
+      "type": "CONSISTENCY",
+      "priority": "fidelity",
+      "chapters": [
+        "00",
+        "01",
+        "06",
+        "07"
+      ],
+      "notes": [
+        "07",
+        "01",
+        "06"
+      ],
+      "description": "Jiang et al. (2018) macaque mirror sequences. Chapter 06 §4 says the monkeys were trained on mirror lengths 2 and 3, transferred above chance to 'untrained length-4 sequences', and also that they 'received 10,000 to 25,000 training trials before performing at about 60% correct on length 4'; Chapters 00 §3.5, 01 §8 and 07 §6.3 and digests 00, 01, 06 and 07 say they transferred above chance to untrained length 4 after (or 'trained over') 10,000-25,000 trials. Note 07 finding 38, its landmark row (line 727) and the jiang2018production record (07 p2) say only that the monkeys 'needed 10,000 to 25,000 training trials to reach about 60% correct on length-4 sequences', which implies training on length 4; none of the notes or records (01 p5, 06 p3, 07 p2) carries the trained lengths 2 and 3, which Chapters 06 and 00's patchers took from a WebFetch of PMC6606444. Whether length 4 was untrained at first test and later trained, and what the 10,000-25,000 trials count, is therefore stated two ways.",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        18,
+        24,
+        61,
+        100,
+        105
+      ]
+    },
+    {
+      "id": "S14",
+      "type": "CONSISTENCY",
+      "priority": "fidelity",
+      "chapters": [
+        "00",
+        "02",
+        "09",
+        "10"
+      ],
+      "notes": [
+        "20",
+        "10",
+        "09"
+      ],
+      "description": "Mueller and Linzen (2023) child-directed pretraining. Chapter 00 (§3.5, around line 502) says the amount was 'not shown to be child-sized'; Chapter 02 (§3, around line 262) says 'whether that amount is child-sized was not established'; Chapter 09 §7 (around lines 523-529) gives 5 million words of CHILDES, 'an amount the authors call developmentally plausible', with main-auxiliary accuracy 0.73 versus 0.49, about 100M words of web text needed to exceed 50%, and passivisation object accuracy 0.99 (with most larger-corpus models also near ceiling), checked against arXiv 2305.19905 v1; Chapter 10 §6 gives no size. The mueller2023plant record (20 p2) covers only the abstract ('an order-of-magnitude less data'). Chapters 00, 02 and 10 also describe the result without Chapter 09's passivisation qualification (entry 116).",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        40,
+        47,
+        116
+      ]
+    },
+    {
+      "id": "S15",
+      "type": "CONSISTENCY",
+      "priority": "fidelity",
+      "chapters": [
+        "00"
+      ],
+      "notes": [
+        "20",
+        "12"
+      ],
+      "description": "Lakretz et al. (2022) nested agreement in Transformers. Chapter 00 §3.5 (around line 492) and digest 00 (around line 207) say transformer models 'fall below chance once an embedded dependency is lengthened by three words' without qualification and without the Lampinen (2024) challenge. Chapters 09 §7, 10 §8 and 12 §12.7 and their digests narrow this per the full-text check (causal GPT-2 below chance only in one incongruent condition of Long-Nested, masked models in both; all above chance on the main dependency) and report Lampinen's two-shot result with Dentella et al.'s reply; the lakretz2022transformers record (20 p2) has fidelity 'partially' and note 20 finding 42 is corrected. Chapter 10's checker applied R64 beyond Chapter 12 and asked for other restatements to be checked (entry 34); Chapter 09's checker asked the same of Chapters 00, 02 and 10 (entry 116).",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        34,
+        116
+      ]
+    },
+    {
+      "id": "S16",
+      "type": "CONSISTENCY",
+      "priority": "fidelity",
+      "chapters": [
+        "00",
+        "07",
+        "10",
+        "13"
+      ],
+      "notes": [
+        "15",
+        "13"
+      ],
+      "description": "What Reverberi et al. (2009) show. Chapters 00 (§3.x, around lines 600-608 and 104-112), 07 (§5.3, around line 590), 10 (§2.3, around lines 162-174) and 13 (§8.2, around lines 804-815), digests 00, 07, 10 and 13, and matrix rows E05-21, E06-19 and E09 contested entries cite reverberi2009cortical as lesion support for the necessity claim that 'the inferential core of deduction does not require the language network'. The reverberi2009cortical record (15 p5) reports that left lateral and medial frontal lesions impaired elementary deduction and right frontal lesions did not; Monti and Osherson (monti2012logic, §4 p. 15, author manuscript), quoted in Chapters 07 and 10, read the lesion data as showing that 'linguistic resources are not sufficient for deductive inference' (patients with preserved language were impaired), which is non-sufficiency, not a direct test that deduction proceeds without language. Chapter 13's checker (entry 13) and Chapter 00's checker (entry 22) flag that the R24 common statement treats it as direct support.",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        13,
+        22
+      ]
+    },
+    {
+      "id": "S17",
+      "type": "CONSISTENCY",
+      "priority": "consistency",
+      "chapters": [
+        "01",
+        "07",
+        "10",
+        "13"
+      ],
+      "notes": [
+        "15",
+        "13"
+      ],
+      "description": "Scope of the necessity claim (language not required). Chapter 13 §8.1 (around line 725) and digest 13 (line 112): 'reorientation, formal deduction and arithmetic'; Chapter 13 §8 thesis (around line 674), Table 13.2 (around line 906) and Summary (around line 1245): arithmetic, deduction, belief attribution, spatial conjunction, visual recursion (and reorientation in the Summary); Chapter 10 §2.3 (around line 202): reorientation, formal deduction, arithmetic and belief attribution; Chapter 01 §11 (around line 1034): reorientation, arithmetic, formal deduction and belief attribution, 'replicated across methods and laboratories'; Chapter 07 §5.3 (around line 611): 'the operations tested, among them reorientation, formal deduction and arithmetic', while its thesis (around line 513), Table (around line 1203) and Summary (around line 1210) add algebra, belief attribution, event semantics, spatial conjunction and visual recursion; matrix E05 contested entries (lines 192, 394) and E06 (line 217): reorientation, formal deduction and arithmetic; matrix row E05-21: 'formal deduction and arithmetic (and for reorientation, E06)'. Belief attribution and visual recursion rest on single-case aphasia and dual-task evidence. The R41 common statement fixed only the first three.",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        12
+      ]
+    },
+    {
+      "id": "S18",
+      "type": "CONSISTENCY",
+      "priority": "consistency",
+      "chapters": [
+        "05",
+        "13",
+        "00"
+      ],
+      "notes": [
+        "05",
+        "21"
+      ],
+      "description": "Status of kabdebon2019symbolic. Note 05's Inferences (around line 747) name three strongest remaining infant results for operations over variables, each needing independent replication: kabdebon2019symbolic, kovacs2014hierarchical and hochmann2018infants. Chapter 00 §3.3 (around line 357), its Summary and digest 00 follow this ('three single studies'). Chapter 05 §7 (around line 686), Chapter 13 §10 (around line 1082), digest 13 (around line 128) and matrix E04-15/E04-17 contested entry (E04 file around line 454) call kabdebon2019symbolic alone 'the strongest remaining infant evidence for abstract variables', following round 1's R61 resolution wording, which Chapter 00's checker found overstated (entry 23).",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        23,
+        88
+      ]
+    },
+    {
+      "id": "S19",
+      "type": "CONSISTENCY",
+      "priority": "consistency",
+      "chapters": [
+        "10",
+        "02"
+      ],
+      "notes": [
+        "10",
+        "02"
+      ],
+      "description": "What a fair learnability test requires (Hunter 2025). Chapter 10 §5.2 (around line 548) says Hunter 'does not require a categorical gap either: \"the critical issue is an asymmetry\" (preprint wording)' [@hunter2025kallini]; Chapter 10's Open questions (around line 1124) and digest 10 (around line 273) ask whether any architecture shows 'a categorical learnability asymmetry ... matched as Hunter (2025) specifies'. Chapter 02 (around lines 927-931) says a fair test needs a matched asymmetry [@hunter2025kallini] measured across languages, with complexity controlled, 'and a categorical signature, not merely slower learning', and its Open questions (around line 1162) and digest 02 (around line 310) ask for a categorical asymmetry in human learners.",
+      "resolution": "to be settled by the verifier",
+      "from": [
+        39
+      ]
+    },
+    {
+      "id": "S20",
+      "type": "NOTES_FIX",
+      "priority": "honesty",
+      "chapters": [],
+      "notes": [
+        "10"
+      ],
+      "description": "R50's notes part was not applied: note 10's Challenges do not contain Mahowald et al.'s statement that LLMs 'have already overturned claims about the fundamental impossibility of acquiring certain linguistic knowledge—including hierarchical structure and abstract categories' (grep finds 'overturned' in no note), and the mahowald2024dissociating record (10 p3) does not quote it. Chapters 02 §3 and 10 §6, digests 02 and 10 and matrix E09.19/E09-19 already report it from a chapter-stage check of the PMC author manuscript (PMC11416727).",
+      "resolution": "Add the quotation (with its location in the PMC author manuscript) to note 10's Challenges, with the symbolic camp's response as the chapters give it (matched-data learning: yedetore2023poor, lan2024large; impossibility claims concern child-sized input), mark it as added in this pass, and append the quotation check to the mahowald2024dissociating record. No chapter change.",
+      "from": [
+        30,
+        37,
+        44,
+        152
+      ]
+    },
+    {
+      "id": "S21",
+      "type": "BIB",
+      "priority": "consistency",
+      "chapters": [],
+      "notes": [
+        "02",
+        "10",
+        "07",
+        "06",
+        "01",
+        "11",
+        "20",
+        "13",
+        "18",
+        "05",
+        "19",
+        "09",
+        "08",
+        "12",
+        "15"
+      ],
+      "description": "Duplicate keys and verification records for the same work are still in references.bib (R29 not done at the bibliography stage; chapters and matrix already use the canonical keys, and matrix E03 no longer cites berwick2016only). R29 pairs (canonical first): musso2003broca (10 p4) <- musso2003brocas (02 p4, which holds the R67 full-text check: unreal rules, n = 8, 91.6-94% accuracy); berwick2016why (06 p1, 13 p1, 18 p1) <- berwick2016only (02 p1; 07 p1, which holds the R49 page-referenced book passages pp. 79, 159-164 used by Chapter 06); sablemeyer2026geometric (01 p4, DOI 10.7554/eLife.106464) <- sablemeyer2025geometric (06 p5, version DOI 10.7554/eLife.106464.3); kambhampati2025stopa (20 p4, peer-reviewed position paper) <- kambhampati2025stop (11 p1, arXiv 2504.09762). Notes still using non-canonical keys: 02 (musso2003brocas, berwick2016only), 06 (sablemeyer2025geometric), 07 (berwick2016only), 11 (kambhampati2025stop). A DOI audit in this triage found further same-DOI duplicates (suggested canonical first, by protocol §3.2 and use): fedorenko2024language (01, 02, 06, 13, 15) <- fedorenko2024languagea (10 p1; Chapter 10, digest 10); embick2015towards (02 p5; Chapters 00, 02) <- embick2015computationalist (08 p5; Chapter 08, E07); jonas2017could (01 p5; Chapters 00, 01) <- jonas2017neuroscientist (08 p6, 12 p2; Chapters 08, 12, E07, E11); wang2024grokking (12 p4; Chapter 12, E11) <- wang2024grokked (09 p5; Chapter 09, E08, E12); leivada2023dalle (09 p2; Chapter 09, E08) <- leivada2023dall (10 p3; Chapter 10, E09); redshaw2016children (06 p5, 19 p5; Chapters 04, 07, E02, E06) <- redshaw2016childrens (05 p5; Chapter 05, E04); learmonth2002children (06 p3; Chapter 07, E06) <- learmonth2002childrens (05 p4; Chapter 05, E04). Note that some pairs differ in claim_fidelity (embick2015 supported/partially; redshaw2016 supported/partially; learmonth2002 supported/partially).",
+      "resolution": "Merge each pair into one key and one record per work, keeping every content check and the more cautious claim_fidelity where they differ (with the note explaining which claim it applies to); replace the duplicate key in notes, chapters, digests and matrix files (the extra pairs are cited under both keys in chapters 00, 01, 02, 04, 05, 07, 08, 09, 10, 12 and matrix files E02, E04, E06, E07, E08, E09, E11, E12); rebuild references.bib with build_bib.py and run make validate.",
+      "from": [
+        0,
+        9,
+        19,
+        29,
+        36,
+        41,
+        45,
+        60,
+        65,
+        99,
+        103,
+        104
+      ]
+    },
+    {
+      "id": "S22",
+      "type": "BIB",
+      "priority": "fidelity",
+      "chapters": [],
+      "notes": [
+        "10",
+        "20",
+        "09"
+      ],
+      "description": "Chapter-stage checks not stored in records or notes. Wilcox, Futrell and Levy's training sizes (smallest GRNN 90 million tokens of English Wikipedia, about an eight-year-old's input at about 11 million words a year; the JRNN and other models; some acquisition failures; LingBuzz 006327, pp. 13-14, the 2021 manuscript, not the closed Linguistic Inquiry text) are stated in Chapters 00, 02, 09 and 10, digests 00, 02, 09 and 10 and matrix E05/E09, but the wilcox2024using record (10 p4) and note 10 cover only the abstract. Mueller and Linzen's figures (5 million words of CHILDES, 'developmentally plausible'; main-auxiliary accuracy 0.73 vs 0.49; about 100 million words of C4 to exceed 50%; passivisation 0.99; arXiv 2305.19905 v1, Tables 2-3, sec. 7.2) are in Chapter 09 but the mueller2023plant record (20 p2) and note 20 cover only the abstract.",
+      "resolution": "Append both checks, with locators and the manuscript/version caveat, to the wilcox2024using record (10 p4) and the mueller2023plant record (20 p2), and add an addendum line to notes 10 and 20. No chapter change beyond what the Mueller consistency item settles.",
+      "from": [
+        21,
+        35,
+        40,
+        44,
+        110,
+        113,
+        151
+      ]
+    },
+    {
+      "id": "S23",
+      "type": "BIB",
+      "priority": "fidelity",
+      "chapters": [],
+      "notes": [
+        "08",
+        "01"
+      ],
+      "description": "Note 08 records lag the note 08 addendum. Chapter 08 (R27, R48 passages) and Chapter 01 quote titley2017neurocentric, poo2016memory, abraham2019plasticity ('is not yet known' and the compatibility point), langille2018synaptic and lisman2018memory from passages the R27/R48 verifier read, which are in the note 08 addendum only; the records in 08_neural_implementation_memory_p1.json and _p2.json still describe the abstracts, and poo2016memory's record still says 'Cited as see also only'.",
+      "resolution": "Append to each of these five records the passages read in pass p90 (as quoted in the note 08 addendum), update poo2016memory's use note, and leave status and fidelity unchanged unless the passages change them. No chapter change.",
+      "from": [
+        4,
+        74
+      ]
+    },
+    {
+      "id": "S24",
+      "type": "BIB",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [
+        "03"
+      ],
+      "description": "The authors' caution from Harris and Gallistel (2026) quoted in Chapter 03 §9 (around line 888: the linear trend 'should not be taken to indicate that a steady increase is routinely seen in the individual' subject) comes from note 03's addendum (A5); the harris2026information record (03 p3) quotes the R36 full-text check but not this sentence.",
+      "resolution": "Append the quotation with its location in PMC12863717 to the harris2026information record. No chapter change.",
+      "from": [
+        57
+      ]
+    },
+    {
+      "id": "S25",
+      "type": "BIB",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [
+        "11",
+        "09"
+      ],
+      "description": "Two ARC Prize 2024 quotations used in Chapter 11 §8 (around lines 605-607) and digest 11, 'does not carry a useful signal towards AGI' and 'to pull away from brute-force search', are in note 11's addendum but not in the chollet2024arc records (11 p2 holds secs. 3.1, 3.3 and 4.2 paraphrases and other quotations; 09 p1 holds the abstract only).",
+      "resolution": "Append both quotations with section locators (arXiv 2412.04604 v2) to the chollet2024arc record in 11 p2 (and point the 09 p1 record to it). No chapter change.",
+      "from": [
+        124
+      ]
+    },
+    {
+      "id": "S26",
+      "type": "BIB",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [
+        "17",
+        "04"
+      ],
+      "description": "Chapter 04 §8 describes cook2021mind as 'from the laboratory where the sea-lion work was done' and Chapter 06 as 'a later review from her laboratory'; this rests on note 17's addendum (Long Marine Laboratory, Santa Cruz, around line 979). The cook2021mind record (17 p90) says only that the PDF is on the Reichmuth laboratory site at UC Santa Cruz; it is also peer_reviewed false (edited volume), which Chapter 04 does not state.",
+      "resolution": "Add the laboratory link (authors' affiliation and the Long Marine Laboratory as the site of Schusterman's sea-lion work, from the chapter text) to the cook2021mind record; if the record cannot support it, Chapters 04 and 06 should describe the chapter as a review by researchers at UC Santa Cruz. Chapter 04 should mark cook2021mind as a book chapter where it is the only source for the associative reading (see also the Schusterman and Gisiner 1997 SOURCE item).",
+      "from": [
+        97
+      ]
+    },
+    {
+      "id": "S27",
+      "type": "MATRIX",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [
+        "08"
+      ],
+      "description": "Matrix row E07-08 (bibliography/evidence_matrix/E07_neural_implementation_memory.md line 44 and the aggregate bibliography/evidence_matrix.md line 1235) says the synaptic camp's 'reviews cite the result only in passing' without citing those reviews in the row; the E07 contested entry (line 141) cites them as [@lisman2017criteria; @lisman2018memory], both verified keys in references.bib.",
+      "resolution": "Add [@lisman2017criteria; @lisman2018memory] to that sentence in both the domain file and the aggregate (no Strength or Status change).",
+      "from": [
+        157
+      ]
+    },
+    {
+      "id": "S28",
+      "type": "MATRIX",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [
+        "11"
+      ],
+      "description": "Matrix E10-14 rationale (E10_neurosymbolic_planning.md line 204 and the aggregate row at line 1724) calls Guan et al. 'a feasibility demonstration that needed human correction' rather than a comparison, but the row itself now reports a same-task comparison from the full text (95% Household and 100% Logistics against 15%/0% for GPT-4 planning alone and 48%/33% with VAL back-prompting). The earlier E10-07 'both reached 82%' wording flagged in the aggregate (entry 122) is already gone.",
+      "resolution": "Revisit the B rating's rationale: describe Guan et al. as a human-corrected comparison on two domains (not a feasibility demonstration only) and decide whether B still holds on the other grounds given (LLM+P unrefereed; human correction; collapse where translation fails); keep domain file and aggregate in step.",
+      "from": [
+        123
+      ]
+    },
+    {
+      "id": "S29",
+      "type": "MATRIX",
+      "priority": "consistency",
+      "chapters": [],
+      "notes": [
+        "15"
+      ],
+      "description": "Aggregate matrix Summary counts paragraph ('Overlapping A rows', bibliography/evidence_matrix.md around line 91) says the six overlapping A rows show that 'deduction, algebra, code comprehension and belief attribution do not require the language network', whereas the E05-21 row and its rationale now say that for code the evidence is non-engagement in imaging only. Row E05-21 (E05 file line 52; aggregate line 862) says the necessity claim holds 'for formal deduction and arithmetic (and for reorientation, E06)' with no citation for reorientation (the E06 aphasic-reorientation row, bek2010language, a small lesion series).",
+      "resolution": "Reword the Summary paragraph so code comprehension is non-engagement, not necessity; give the reorientation clause its key [@bek2010language] or the E06 row id with the small-series caveat; then align both with the outcome of the necessity-scope CONSISTENCY item (S17).",
+      "from": [
+        153,
+        154
+      ]
+    },
+    {
+      "id": "S30",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Chapter length above the brief's target (Chapters 00, 01, 02, 05, 07, 08, 09, 10, 11, 13), including Chapter 05's untaken R43 suggestion to trim comparative asides.",
+      "resolution": "Accepted deviation: the pass does not cut honesty material; the overruns are recorded in the review logs.",
+      "from": [
+        2,
+        3,
+        11,
+        26,
+        32,
+        33,
+        49,
+        63,
+        67,
+        73,
+        80,
+        84,
+        85,
+        112,
+        114,
+        127
+      ]
+    },
+    {
+      "id": "S31",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Chapter tasks did not edit the evidence matrix (generic scope notes and row lists: E01-14, E01-20, E01-28, E01-30, E02-15, E02-36, E04-14/15/22/24, E03 berwick key, E06 cross-domain priming, frames of reference, earth models and deduction rows, E07-02/05/10/11, E08.6/E08-06 Csordas, E08.25/E08-25 Lewis preprint flag, E09 Smith and Musso rows, E10-07 aggregate wording, E11-08/E11-23 Lakretz, Lampinen and Yang rows).",
+      "resolution": "Already resolved by the concurrent matrix pass (checked in the current files): E01 rows cite doeller2008parallel, glautier/harris and the Barry-Yartsev exchange; E02-15 names the match/nonmatch rules and E02-36 the 2024-2026 reassessments; E04-22 says the non-social evidence is inconsistent, matching Chapter 05; E06-15 is 'failed replication ... contested', E06-38 and E06-19 contested, the earth-model challenge is in the row 6 contested entry; E07 statuses carry the search dates; E08 rows carry the re-split wording and no preprint flag; E09.8/E09.9 carry the retyped-copy caveat and the 91.6-94% accuracy; the aggregate has no 'both reached 82%'; E11-08 carries the condition-specific scope, the post hoc LSTM framing and Lampinen. Remaining matrix issues are S27-S29.",
+      "from": [
+        1,
+        7,
+        10,
+        16,
+        17,
+        31,
+        38,
+        42,
+        48,
+        50,
+        54,
+        62,
+        64,
+        69,
+        75,
+        81,
+        89,
+        90,
+        93,
+        99,
+        104,
+        109,
+        115,
+        118,
+        122,
+        128,
+        133
+      ]
+    },
+    {
+      "id": "S32",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Matrix-stage not_applied entries for R16, R20, R28, R31, R34, R37, R42, R43, R44, R45, R51, R57, R58 and R68-R75.",
+      "resolution": "No matrix row states the matter or the row already carries the corrected reading, as each entry says; no action.",
+      "from": [
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150
+      ]
+    },
+    {
+      "id": "S33",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Sources still unreadable after round 1 and already flagged in the text, with no new route named: published Embick and Marantz comment and Ullman and Walenski reply; Monti and Osherson's published Brain Research text (locators from the author manuscript); Dayan's further objections (functionalist concession, cortical uniformity, finite-state contrast); the Kamil and Jones reply PDF and Biegler et al.'s text; Walcott and Schmidt-Koenig 1973; lau2026do; mattei2018memory; Herman et al. 1984; the Sel et al. OpenReview discussion; abstract- or title-only preprints and texts in Chapter 02 (Martorell, Slaats, skeide2016brain, harrigan2026preferential, hauser2017universal) and the three R12 preprints in Chapter 04; matrix rows citing Dayan, Hafri, Meewis and Lau, which carry those limits.",
+      "resolution": "Each is flagged in the chapter text and record as unread or partly read and is not sole support; revisit only if a new route to the text appears (Meewis, Hafri and Leslie and Keeble have new routes and are a CHECK item, S11; Dayan's critics are a SOURCE item, S06).",
+      "from": [
+        5,
+        15,
+        20,
+        43,
+        46,
+        52,
+        53,
+        55,
+        56,
+        66,
+        68,
+        70,
+        71,
+        78,
+        91,
+        94,
+        96,
+        98,
+        106,
+        121,
+        126,
+        156
+      ]
+    },
+    {
+      "id": "S34",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Items reported as not applicable or already applied: R29 no change needed in Chapters 01 and 13 (bibliography part is S21); R20 and R23 not applicable to Chapter 10; R03 triage paraphrase correctly not used in Chapter 03; R45 already applied in Chapter 06; R13, R41, R42 and R61 parts for other chapters; R54 Chapter 09 'relative to priors' wording; R57 and R60 in Chapters 00, 09, 10, 11 and 12; no RESTORE or unverifiable SOURCE items for Chapter 12.",
+      "resolution": "Checked in the current files: Chapter 09 reads 'relative to priors'; the review logs of Chapters 00, 05, 07, 08, 10 and 13 record R13, R41, R42 and R61, and of Chapters 00, 09, 10, 11 and 12 record R57/R60; the remaining kabdebon wording difference is S18. No action.",
+      "from": [
+        27,
+        28,
+        51,
+        82,
+        83,
+        101,
+        111,
+        119,
+        130,
+        131,
+        134
+      ]
+    },
+    {
+      "id": "S35",
+      "type": "DROP",
+      "priority": "minor",
+      "chapters": [],
+      "notes": [],
+      "description": "Process, style and author-judgement notes: an overlong digest line; concurrent edits by other agents; Becker (2026) Forum piece recorded peer_reviewed true with the editorial-review caveat; hybrid [Marr:A] tags kept under Chapter 11's convention sentence; the K8 matched-comparison clause as the chapter's own extension; Pavlick's 12.10 characterisation not rechecked; working-tree changes not audited by the matrix checker.",
+      "resolution": "No evidential content: the Becker record already documents the caveat and Chapters 02 and 06 call it a Forum article without new data; Chapter 11's convention matches Chapter 09's; the K8 clause is labelled as the chapter's and left for author review; the Pavlick wording does not contradict the R65 finding.",
+      "from": [
+        102,
+        108,
+        117,
+        120,
+        125,
+        135,
+        136,
+        155
+      ]
+    }
+  ]
+}

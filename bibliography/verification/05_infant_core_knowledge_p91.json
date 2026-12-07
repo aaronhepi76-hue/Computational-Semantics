@@ -1,0 +1,67 @@
+[
+ {
+  "key": "meewis2024search",
+  "entry_type": "misc",
+  "authors": [
+   "Meewis, Floor"
+  ],
+  "year": 2024,
+  "title": "In search of linguistic features in event representations of non-human primates and preverbal infants",
+  "venue": "Doctoral dissertation, Cognitive sciences (École doctorale 356 Cognition, Langage, Éducation), Aix-Marseille Université",
+  "volume": "",
+  "issue": "",
+  "pages": "",
+  "publisher": "Aix-Marseille Université",
+  "doi": "",
+  "url": "https://hal.science/tel-04917151",
+  "peer_reviewed": false,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://theses.fr/2024AIXM0440/document",
+  "note": "Pass p91 (2026-12-07, honesty and verification pass round 2), item S11. HAL (tel-04917151; defence date 28 November 2024; institution Aix-Marseille Université; directors Nicolas Claidière and Isabelle Dautriche) and the title page (thèse de doctorat, discipline sciences cognitives, ED 356, CRPN; jury chaired by Liuba Papeo) agree on author, title and year; licence CC BY-NC-ND 4.0. Full text read (theses.fr PDF). Chapter 3 ('Article 2') is the submitted version of meewis2026evidence (same six authors and title; listed in the thesis as 'submitted'), so its figures may differ from the published Cognitive Science version, whose full text could not be obtained. Infants (habituation-dishabituation, replicating Leslie and Keeble): 'A total 68 infants were tested, but 15 infants were excluded' (4 preterm, 7 did not habituate within 18 trials, 4 fussy); 53 analysed (mean 28.0 weeks, range 24-34 weeks; 27 habituated to launching, 26 to temporal gap; each tested on a reversed and a mirror-control event; preregistered). Looking times: reversed launch 8.5 s, mirrored launch 12.2 s, reversed temporal gap 10.2 s, mirrored temporal gap 11.0 s; 'There was no interaction between event type and test type (chi2 = 2.08, p = .149), and no main effect of event type (chi2 = 0.54, p .461) nor of test type (chi2 = 1.79, p = .181)'; infants dishabituated to all four test events (recovery t-tests, p = .047 to < .001); a supplementary analysis of infants who saw the reversed event first ('exactly copying the method of Leslie and Keeble') 'shows the same pattern'. Baboons: 11 analysed of 23 given access (conditional match-to-sample on launch vs spatial-and-temporal-gap events); test type x event type interaction (chi2 = 9.72, p = .002), but reversed launch was not classified worse than reversed gap (60.7% vs 66.4%, z = -1.96, p = .050). Adults: 39 analysed (Prolific); no interaction (chi2 = 2.12, p = .145); mirrored events classified better than reversed (91.0% vs 73.9%, chi2 = 36.05, p < .001). On earlier work: Bélanger and Desrochers (2001) 'failed to demonstrate longer looking for the reversal of the launching event compared to the temporal gap event' but found a difference from a reversed spatial-gap event; Kominsky and Carey (2024) found no greater looking at 8 months with asymmetrical events; Leslie and Keeble's role-reversal reading 'was developed to explain the observed pattern of results, rather than being directly validated'. On Papeo et al. (2024), cited as positive evidence from another paradigm: 'Another recent study showed that 7-month-old infants are able to generalise agent and patient roles after seeing a sequence of different images depicting one person acting on another (Papeo et al., 2024). The possibility that the role-reversal paradigm is ill-suited for testing event role attribution is further supported by our results showing no effect of the role reversal in human adults.' Conclusion: 'Given the lack of effect of the role reversal across all our populations, including human adults, it seems more likely that there is an issue with the role reversal method itself'; 'From this study alone, we cannot draw definitive conclusions about the existence of cognitive representations of agent and patient in the absence of language.' The authors note that infant (looking time) and adult/baboon (accuracy) measures differ. Cited in note 05 only for what the submitted version reports."
+ },
+ {
+  "key": "belanger2001infants",
+  "entry_type": "article",
+  "authors": [
+   "Bélanger, Nancy Daigle",
+   "Desrochers, Stéphan"
+  ],
+  "year": 2001,
+  "title": "Can 6-month-old infants process causality in different types of causal events?",
+  "venue": "British Journal of Developmental Psychology",
+  "volume": "19",
+  "issue": "1",
+  "pages": "11-21",
+  "publisher": "Wiley",
+  "doi": "10.1348/026151001165930",
+  "url": "https://doi.org/10.1348/026151001165930",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.crossref.org/works/10.1348/026151001165930",
+  "note": "Pass p91 (2026-12-07), item S11; found as one of the two earlier studies that meewis2024search (the submitted version of meewis2026evidence) calls non-replications of leslie1987infants. Crossref matches authors (Nancy Daigle Bélanger, Stéphan Desrochers), title, British Journal of Developmental Psychology 19(1), 11-21, March 2001. Abstract (Crossref): 'Two experiments investigated 6-month-old infants' processing of causal and noncausal events with the habituation/dishabituation technique. Experiment 1 was carried out with the usual launching events. Results showed that 6-month-old infants can recognize the presence of causality embedded in a direct launching event. Experiment 2 was carried out with a previously univestigated [sic] type of causal event: the entraining event. Results showed that 6-month-old infants could not process causality through a direct entraining event.' Full text not read. Note 05 reports both readings: its own abstract reports recognition of causality in launching events, while Meewis et al. (thesis version) report that it did not reproduce the original launch-versus-temporal-gap reversal comparison and found a difference only against a reversed spatial-gap event; which conditions were compared is therefore taken from Meewis et al., not checked here."
+ },
+ {
+  "key": "kominsky2024infants",
+  "entry_type": "article",
+  "authors": [
+   "Kominsky, Jonathan F.",
+   "Carey, Susan"
+  ],
+  "year": 2024,
+  "title": "Infants' representations of Michottean triggering events",
+  "venue": "Cognition",
+  "volume": "250",
+  "issue": "",
+  "pages": "105844",
+  "publisher": "Elsevier",
+  "doi": "10.1016/j.cognition.2024.105844",
+  "url": "https://doi.org/10.1016/j.cognition.2024.105844",
+  "peer_reviewed": true,
+  "status": "verified",
+  "claim_fidelity": "supported",
+  "evidence_url": "https://api.openalex.org/works/doi:10.1016/j.cognition.2024.105844",
+  "note": "Pass p91 (2026-12-07), item S11; the second earlier study that meewis2024search calls a non-replication of leslie1987infants. Crossref, OpenAlex and PubMed (PMID 38850841) agree: Jonathan F. Kominsky and Susan Carey, Cognition 250, article 105844, September 2024 (online June 2024), CC BY-NC-ND. Abstract (OpenAlex): 'Experiment 1 shows that 7-8-month-old infants also distinguish canonical launching events from events in which the motion of the patient is rotated 90 degrees from the trajectory of the motion of the agent ... Violations of both the relative speed and the angle constraints create Michottean triggering events, in which adults describe the motion of the patient as autonomous but not spontaneous ... Experiments 2 and 3 begin to explore whether infants of this age construe Michottean triggering events as causal. We find that infants of this age are not sensitive to a reversal of the agent and patient in triggering events, thus failing to exhibit one of the signatures of representing an event as causal. We argue that there are likely several independent events schemas with causal content represented by young infants'. Full text not read. The authors read their reversal null as showing that infants do not construe triggering events as causal, not as a failure of the launching role-reversal effect; Meewis et al. (thesis version) count it as a failure with 'highly similar' events. Note 05 gives both readings."
+ }
+]

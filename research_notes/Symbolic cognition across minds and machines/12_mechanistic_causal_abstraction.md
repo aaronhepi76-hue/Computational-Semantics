@@ -6,7 +6,7 @@ cluster: C
 status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
-tools: [web search, alphaXiv, Crossref, OpenAlex, arXiv API, JMLR site, PMLR site, ICLR proceedings site]
+tools: [web search, alphaXiv, Crossref, OpenAlex, arXiv API, JMLR site, PMLR site, ICLR proceedings site, ACL Anthology]
 queries:
   - "causal abstraction interchange intervention distributed alignment search"
   - "non-linear representation dilemma causal abstraction follow-ups 2025 2026"
@@ -21,6 +21,7 @@ queries:
   - "bag of heuristics arithmetic language models helix clock"
   - "Othello world model emergent representation evaluation Myhill-Nerode"
   - "Pass p90 (2026-12-07): Yang et al. 2025 full text (arXiv 2502.20332v2; PMLR v267 yang25c PDF); Altabaa et al. 2024 Abstractor (ICLR 2024 proceedings page, OpenAlex, arXiv API)"
+  - "Pass p91 (2026-12-07): Al-Saeedi and Härmä 2025 symbolic abstraction heads (Crossref, OpenAlex and arXiv API title and author searches; ACL Anthology COLING 2025 event page and 2025.neusymbridge-1.9 full text); reference lists of Yang et al. 2025 arXiv v1, v2 and PMLR PDF"
 related_topics: ["01", "08", "09", "10", "11", "13"]
 ---
 
@@ -1027,9 +1028,86 @@ the heads?**
   the components turn out to do. It does not show that the model is the only one the
   interventions support, which is what testing rivals adds.
 
+### Round 2
+
+Pass p91 (LLM-assisted), round 2 of the honesty and verification pass, covering item S05
+of `workflows/residuals2_triage_2026-12-07.json`. One new work is recorded in
+`bibliography/verification/12_mechanistic_causal_abstraction_p91.json`. The entry adds
+detail to finding 34, the KQ4 *Gaps* and the *Open questions*. It does not change them.
+
+**S05 (source). Is Al-Saeedi and Härmä (2025) an independent report of symbol abstraction
+heads?**
+
+- S05.1 *The work.* Al-Saeedi and Härmä (Maastricht University) published "Emergence of
+  symbolic abstraction heads for in-context learning in large language models" in the
+  proceedings of the Bridging Neurons and Symbols workshop held at COLING 2025 on
+  20 January 2025 (pages 86–96; ACL Anthology 2025.neusymbridge-1.9; no DOI). It is a
+  workshop paper; the review procedure of this edition was not documented on the pages
+  consulted. Despite the title, the models are not pretrained language models. They are
+  transformers with one, two or three layers (hidden size 128, absolute positional
+  embeddings) trained from scratch on digit sequences. Each sequence holds four
+  instantiations of one length-8 template over three variables (for example ABCABCAB
+  written as 12312312), and testing uses held-out templates (20% of 1,806) written in the
+  same digits. Two- and three-layer models learned to complete new templates in context.
+  Three-layer runs scored perfectly (three of five) or about 98% (two) on the final token;
+  two-layer runs scored perfectly (two), 96–98% (two) or at most 60% (one); one-layer
+  models failed. [Marr:C] [Evidence:computational] [@alsaeedi2025emergence]
+- S05.2 *The "abstraction head" and its method limits.* The authors identify the head
+  from attention maps. Positions in the second to fourth instantiations attend to "the
+  corresponding next position in the first instantiation", and the authors liken this to
+  an induction head operating "at a more abstract level". The evidence is visualised
+  attention for selected heads in individual runs, plus accuracy and training loss. No
+  ablation, activation patching, causal mediation, decoding, representational-similarity
+  analysis or statistical test is reported, so the paper shows neither that the head is
+  needed nor what it encodes. In a second experiment, with the variables listed before the
+  instantiations, "some models were able to solve this task without developing similar
+  abstraction heads". The test digits are the training digits, so there is no
+  disjoint-token test. An attention map aimed at a template position does not by itself
+  show an abstract variable code: the token attended to is the first instantiation's
+  filler, and how the model maps it onto the current instantiation's filler was not
+  analysed (note's inference). The authors' own limits are "very simplified experiments
+  based on sequences of numbers" in "small transformer models with only 1-3 layers", and
+  the mechanism may not be primary "in reasoning tasks based on human language".
+  [Marr:A/I] [Evidence:computational] [@alsaeedi2025emergence] Linking inference: the
+  authors read an implementational observation (where one component attends) as an
+  algorithmic step (template matching), without an intervention to license the step
+  (criteria 3, 4 and 7 of KQ5 are not met).
+- S05.3 *Relation to Yang et al.* The two papers share no authors, so this is a different
+  group. It predates Yang et al. rather than replicating them: the workshop met before
+  their first arXiv version (27 February 2025), whose reference list does not include it.
+  Their extended arXiv version and ICML paper cite it among "complementary work" on "how
+  structured mechanisms emerge in smaller models trained on synthetic tasks"
+  [@yang2025emergent]. It does not test their three-stage mechanism. The models differ
+  (small and trained from scratch, against 13 pretrained open models), and so do the task
+  (length-8 digit templates, against ABA/ABB with arbitrary tokens) and the evidence
+  (attention maps, against causal mediation, ablations, representational similarity and
+  disjoint-token decoding). By its description, the "abstraction head" attends across
+  instantiations to the same template position. That resembles what Yang et al. report
+  for the queries and keys of their symbolic induction heads (position within the example;
+  Addendum C2) more than their symbol abstraction heads, which abstract over relations
+  between tokens within an example. Neither paper tests the correspondence (note's
+  inference). [Marr:A/I] [@alsaeedi2025emergence; @yang2025emergent]
+- S05.4 *Outcome: the replication statement stands, with a qualification.* No replication
+  of symbol abstraction heads outside the original laboratory has been found, and "single
+  study, one laboratory" remains accurate for the Yang et al. evidence. The Al-Saeedi and
+  Härmä paper is an earlier, independent and weaker report of a related, similarly named
+  attention head, in two- and three-layer transformers trained from scratch on digit
+  templates and identified without causal tests [@alsaeedi2025emergence]. Under charter
+  §4.2, a statement that no other group has reported such heads would be incomplete;
+  statements that the Yang et al. mechanism has not been replicated are accurate. The
+  paper is weak convergent evidence that template-matching attention heads can emerge in
+  small transformers trained on abstract patterns. It does not bear on whether pretrained
+  models implement filler-invariant variables. [Marr:A/I] Emergent heads of this kind
+  bear on the nativism challenge (*Challenges and responses*, item 5). The camp's general
+  response there applies: a network that learns variables has become a symbolic system at
+  the algorithmic level [@fodor1988connectionism; @marcus2001algebraic]. No reply to this
+  paper was found. The open question on heads "in models from other groups' training runs"
+  stays open; an independent test would still need the interventions listed there.
+
 ## Sources
 
 - [@adolfi2025computational] Adolfi, F., Vilas, M. G., & Wareham, T. (2025). The computational complexity of circuit discovery for inner interpretability. *International Conference on Learning Representations (ICLR 2025)*. https://doi.org/10.48550/arXiv.2410.08025 — verified
+- [@alsaeedi2025emergence] Al-Saeedi, A., & Härmä, A. (2025). Emergence of symbolic abstraction heads for in-context learning in large language models. In *Proceedings of Bridging Neurons and Symbols for Natural Language Processing and Knowledge Graphs Reasoning, COLING 2025 workshop* (pp. 86–96). ELRA and ICCL. https://aclanthology.org/2025.neusymbridge-1.9/ (no DOI; workshop paper) — verified
 - [@altabaa2024abstractors] Altabaa, A., Webb, T. W., Cohen, J. D., & Lafferty, J. (2024). Abstractors and relational cross-attention: An inductive bias for explicit relational reasoning in transformers. *International Conference on Learning Representations (ICLR 2024)*, 24597–24613. https://doi.org/10.48550/arXiv.2304.00195 — verified
 - [@arora2024causalgym] Arora, A., Jurafsky, D., & Potts, C. (2024). CausalGym: Benchmarking causal interpretability methods on linguistic tasks. *Proceedings of the 62nd Annual Meeting of the ACL (Volume 1: Long Papers)*, 14638–14663. https://doi.org/10.18653/v1/2024.acl-long.785 — verified
 - [@assouel2025visual] Assouel, R., Campbell, D., Bengio, Y., & Webb, T. (2026). Visual symbolic mechanisms: Emergent symbol processing in vision language models. *International Conference on Learning Representations (ICLR 2026)*. https://openreview.net/forum?id=3RQ863cRbx (arXiv:2506.15871, 2025) — corrected (was listed as a 2025 arXiv preprint; published at ICLR 2026)

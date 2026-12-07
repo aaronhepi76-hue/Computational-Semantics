@@ -24,6 +24,7 @@ queries:
   - "Web: Collett Bisch Wehner 1998 local and global vectors"
   - "Web: Gallistel King functioning homomorphism symbols"
   - "OpenAlex/PubMed E-utilities: abstracts for most landmark and challenge DOIs"
+  - "p91 (2026-12-07) Crossref/OpenAlex/PubMed/Europe PMC: ontogeny of foraging behaviour Cataglyphis; ontogeny of learning walks naive ants path integration; geomagnetic compass learning walks; early foraging life landmark learning Cataglyphis noda; ontogeny of orientation flight honeybee harmonic radar; bumblebee first learning flight path integration"
 related_topics: ["01", "04", "05", "06", "07", "08", "12", "13"]
 ---
 
@@ -1084,6 +1085,131 @@ the neural result.
   as [Marr:A] for doeller2008distinct's own evidence, with the implementational part carried
   by doeller2008parallel.
 
+### Round 2
+
+Pass p91 (LLM-assisted), round 2 of the honesty and verification pass (2026-12-07),
+covering item S03 of `workflows/residuals2_triage_2026-12-07.json`. New works are recorded
+in `bibliography/verification/03_animal_navigation_calculators_p91.json`. Search of
+2026-12-07: Crossref, OpenAlex, PubMed and Europe PMC for the ontogeny of foraging,
+learning walks and orientation or learning flights in desert ants, honeybees and
+bumblebees, with forward searches from Wehner, Meier & Zollikofer (2004) and Müller &
+Wehner (2010). Full texts were read where open (noted per item); two journal full texts
+were read in the reprints and chapter versions of the first author's doctoral thesis
+(University of Würzburg).
+
+**S03 (source). Path integration in naive insects: in use from the first excursions,
+measured on the first foraging trip only after learning walks, innateness not tested.**
+Chapter 03's open question asks whether naive ants or bees path integrate accurately on
+their first outbound trip, and its section 11 table marks the insect integration
+architecture "assumed; not tested". Outcome: studies of nest-directed behaviour on the
+earliest excursions and of home-vector use on the first foraging trip exist, so the open
+question should cite them. None measures path-integration accuracy on a naive animal's first
+outbound trip with its prior experience controlled, so the table row keeps "innateness not
+tested". This also qualifies R37 above: studies outside this note do ask when the integrator
+is first used, but none tests innateness, so R37's outcome stands.
+
+- S1. *Ontogeny of excursions in desert ants.* Individually followed *Cataglyphis bicolor*
+  foragers have short foraging lives (half-life 4.5 days, 3.7 ± 1.9 runs per day), during
+  which run duration, maximum distance (up to 28.2 ± 4.1 m), success and, above all,
+  direction fidelity increase [@wehner2004ontogeny]. Abstract only; the abstract reports no
+  measure of path integration. A later review, drawing on a sketch based on that paper, says
+  the ant's first excursion covers only a few centimetres and that its direct return
+  "indicates that the homeward leg of the path is guided by path integration"
+  [@collett2023instinct]. That is the review's inference from a path drawing, not a
+  measurement of accuracy. In *C. fortis*, newcomers made at least three and up to seven
+  learning walks, starting within 0.3 m of the nest and widening, before foraging; ants that
+  found food during a learning walk returned to the nest in a straight line. Its displacement
+  tests used zero-vector ants, so they measured landmark learning (which improved gradually
+  with the number of learning walks), not path integration [@fleischmann2016ontogeny].
+  [Marr:A] [Evidence:behavioural] [Evidence:developmental]
+- S2. *Nest-directed gazes on the earliest learning walks follow a compass-referenced vector.*
+  In *C. noda* novices, the longest stopping phase of each pirouette pointed at the nest
+  entrance (mean 177.0°, nest at 180°, 95% CI 167.9°–186.0°, n = 15). Blocking the
+  polarization pattern, UV light and the sun's position from the first day of learning walks
+  left this accuracy unchanged (mean 183.2°, CI 166.4°–200.0°, n = 15) [@grob2017role].
+  Removing the horizontal component of the magnetic field during a learning walk abolished
+  the nest-directed gaze. Rotating it by +90°, 180° or −90° turned the gaze onto the fictive
+  nest that the rotated field implies (means 166.8°, 173.8° and 167.3° relative to the
+  fictive nest, n = 15 each) [@fleischmann2018geomagnetic]. With the horizontal component
+  removed for three days, gazes were random; with the whole field removed they stayed
+  nest-directed (mean 189.1°, n = 15), which the authors read as a switch to a backup
+  compass [@grob2024importance]. Because the nest entrance is not visible to the ant and the
+  gaze follows the manipulated field rather than the real nest, the authors infer that the
+  gaze reads out a path integrator with a geomagnetic compass [@fleischmann2018geomagnetic;
+  @collett2023instinct]. Qualifications: *C. fortis*, from featureless salt pans, makes no
+  gaze-back stops during its learning-walk turns; the analysed walks were early ones, but
+  whether a walk was an ant's first "usually could not" be decided
+  [@fleischmann2017species]; and the distances are centimetres to about a metre. The
+  nest-directed stops reported in *Ocymyrmex* [@muller2010path] were made by experienced
+  ants performing "re-learning walks" after the landmarks around the nest were changed
+  [@fleischmann2017species], not by naive ants. [Marr:A] [Evidence:behavioural] Linking
+  inference: the gaze is a behavioural readout of a stored, compass-referenced nest direction
+  [Marr:A]. That this direction is computed by integrating the walk is inferred from its
+  dependence on the compass and the nest's invisibility; it is not measured.
+- S3. *Home-vector use on the first foraging trip.* *C. noda* novices completed their
+  learning walks and were then trained to a feeder 5 m from the nest. Captured on their
+  first feeder visit and released 5 m from the nest on the opposite side, so that the home
+  vector pointed away from the nest, they "followed their home vectors almost completely".
+  Median ± IQR distances to the turning point were 4.4 ± 2.0 m (n = 33), 4.6 ± 1.7 m
+  (n = 32) and 3.8 ± 1.7 m (n = 32) in three setups, and 4.2 ± 2.4 m (n = 10) for ants
+  trained in a glass channel. After ten visits the run-off was shorter (3.3 ± 1.2, 3.2 ± 1.1
+  and 2.9 ± 1.8 m; significant in five of six comparisons) as landmark guidance came into
+  play. The authors conclude that "foragers rely on their path integrator from their first
+  feeder visit onward" [@fleischmann2018early]. Full text read. This is the closest
+  measurement located of path integration on a first foraging trip. It measures the distance
+  run off in a cue-conflict test, not the error of a homing run, and direction accuracy was
+  not quantified in the text. The ants had already made days of learning walks. [Marr:A]
+  [Evidence:behavioural]
+- S4. *Bees.* Bumblebees (*Bombus terrestris*, commercially reared, n = 33) were filmed on the
+  first occasion they left the nest. Within the first 5 cm of their first learning flight,
+  32 of them fixated the nest (body axis within ±10° of it). The authors argue that path
+  integration is "a likely answer" to how a bee unacquainted with its surroundings knows
+  when it faces the nest; they did not test it. The bees had seen daylight through
+  transparent exit tubes for a few days before release [@collett2023how]. In honeybees,
+  harmonic-radar tracks showed that later orientation flights were faster and covered more
+  area than earlier ones, each confined to a narrow sector, with the changes tied to the
+  number of previous flights rather than to age [@capaldi2000ontogeny]. Homing after a
+  single orientation flight has been tested only with displaced bees, which removes the
+  path-integration vector. First-flight bees homed quickly from sites in view of the
+  landmarks near the hive but were confused out of their sight [@capaldi1999role]. Bees
+  returned faster and straighter from areas explored on their first flight, with path
+  integration excluded as the explanation [@degen2016honeybees]. Abstracts only for the
+  three honeybee studies. No honeybee study located measures path-integration accuracy on a
+  first flight. [Marr:A] [Evidence:behavioural]
+- S5. *Experience-dependent calibration of the compass inputs.* Structural plasticity in the
+  central complex and mushroom bodies of *C. noda* after learning walks required UV light
+  with a naturally changing polarization pattern, which the authors take as initial
+  calibration of the celestial compass [@grob2017role]. Manipulating the magnetic field
+  also altered this plasticity [@grob2024importance]. [Marr:I] [Evidence:neurophysiological]
+  Linking inference: structural change in compass and memory centres coinciding with
+  learning walks is read as calibration of the compass input [Marr:A/I]; neither study shows that the
+  change is needed for accurate integration. On this note's reading, the celestial compass
+  input to the integrator is calibrated by experience during learning walks. The magnetic
+  compass that guides the earliest gazes is held to need no calibration
+  [@collett2023instinct], so a fixed component and a calibrated one coexist. Whether the
+  integration operation itself is independent of experience, no study located tests.
+  [Marr:A]
+- Assessment. Path integration is used from the first excursions of naive desert ants:
+  nest-directed gazes on the earliest learning walks depend on a compass and follow a
+  rotated field to a fictive nest [@grob2017role; @fleischmann2018geomagnetic;
+  @grob2024importance]. After learning walks, ants run off almost the whole home vector on
+  their first foraging trip [@fleischmann2018early]. Bumblebees fixate the nest on their
+  first learning flight, by a mechanism argued, not shown, to be path integration
+  [@collett2023how]. Early use is not innateness. Every animal tested had prior experience
+  (walking inside the nest, learning walks or daylight exposure), no study restricted that
+  experience before a first homing run, and none measured the error of such a run. No study
+  was located (search of 2026-12-07) that measures path-integration accuracy on a naive
+  animal's first outbound trip with its prior experience controlled. Chapter 03's open
+  question should cite S1 to S4 and be narrowed to that controlled test. The section 11
+  table row should keep "innateness not tested" and may add that the integrator is in use
+  from the first excursions. [Marr:C/A] (the innateness claim concerns the function form, C,
+  as realised in an integration architecture, A)
+- Open question (reworded for Chapter 03). Is the error of a naive ant's first homing run,
+  taken from its first outward excursion before any learning walk has widened, as small as
+  an experienced forager's and of the same systematic pattern [@muller1988path]? Is it
+  unchanged in ants whose experience of walking and of compass cues before that run has
+  been restricted?
+
 ## Sources
 
 Each entry ends with the verifier's status (`verified`, `corrected` or `unverifiable`). The researcher located a matching
@@ -1098,6 +1224,8 @@ through published reviews.
 - [@biebach1989timeandplace] Biebach, H., Gordijn, M., & Krebs, J. R. (1989). Time-and-place learning by garden warblers, *Sylvia borin*. *Animal Behaviour*, 37, 353-360. doi:10.1016/0003-3472(89)90083-3. verified
 - [@brown2007growing] Brown, A. A., Spetch, M. L., & Hurd, P. L. (2007). Growing in circles: Rearing environment alters spatial navigation in fish. *Psychological Science*, 18(7), 569-573. doi:10.1111/j.1467-9280.2007.01941.x. verified
 - [@buhusi2005makes] Buhusi, C. V., & Meck, W. H. (2005). What makes us tick? Functional and neural mechanisms of interval timing. *Nature Reviews Neuroscience*, 6(10), 755-765. doi:10.1038/nrn1764. verified
+- [@capaldi1999role] Capaldi, E. A., & Dyer, F. C. (1999). The role of orientation flights on homing performance in honeybees. *Journal of Experimental Biology*, 202(12), 1655-1666. doi:10.1242/jeb.202.12.1655. verified (p91; PubMed 10333511; abstract only)
+- [@capaldi2000ontogeny] Capaldi, E. A., Smith, A. D., Osborne, J. L., Fahrbach, S. E., Farris, S. M., Reynolds, D. R., Edwards, A. S., Martin, A., Robinson, G. E., Poppy, G. M., & Riley, J. R. (2000). Ontogeny of orientation flight in the honeybee revealed by harmonic radar. *Nature*, 403(6769), 537-540. doi:10.1038/35000564. verified (p91; PubMed 10676960; abstract only)
 - [@cheeseman2014reply] Cheeseman, J. F., Millar, C. D., Greggers, U., Lehmann, K., Pawley, M. D. M., Gallistel, C. R., Warman, G. R., & Menzel, R. (2014). Reply to Cheung et al.: The cognitive map hypothesis remains the best interpretation of the data in honeybee navigation. *PNAS*, 111(42), E4398. doi:10.1073/pnas.1415738111. verified (page E4398 confirmed in PubMed 25277971)
 - [@cheeseman2014wayfinding] Cheeseman, J. F., Millar, C. D., Greggers, U., Lehmann, K., Pawley, M. D. M., Gallistel, C. R., Warman, G. R., & Menzel, R. (2014). Way-finding in displaced clock-shifted bees proves bees use a cognitive map. *PNAS*, 111(24), 8949-8954. doi:10.1073/pnas.1408039111. verified
 - [@cheng1986purely] Cheng, K. (1986). A purely geometric module in the rat's spatial representation. *Cognition*, 23(2), 149-178. doi:10.1016/0010-0277(86)90041-7. verified
@@ -1113,12 +1241,15 @@ through published reviews.
 - [@clayton2008response] Clayton, N. S., Correia, S. P. C., Raby, C. R., Alexis, D. M., Emery, N. J., & Dickinson, A. (2008). Response to Suddendorf & Corballis (2008): In defence of animal foresight. *Animal Behaviour*, 76(4), e9-e11. doi:10.1016/j.anbehav.2008.06.020. verified
 - [@collett1998local] Collett, M., Collett, T. S., Bisch, S., & Wehner, R. (1998). Local and global vectors in desert ant navigation. *Nature*, 394(6690), 269-272. doi:10.1038/28378. verified
 - [@collett2013spatial] Collett, M., Chittka, L., & Collett, T. S. (2013). Spatial memory in insect navigation. *Current Biology*, 23(17), R789-R800. doi:10.1016/j.cub.2013.07.020. verified
+- [@collett2023how] Collett, T. S., Robert, T., Frasnelli, E., Philippides, A., & Hempel de Ibarra, N. (2023). How bumblebees coordinate path integration and body orientation at the start of their first learning flight. *Journal of Experimental Biology*, 226(8), jeb245271. doi:10.1242/jeb.245271. verified (p91; PubMed 36995307; full text read, PMC10263152)
+- [@collett2023instinct] Collett, T. S., & Hempel de Ibarra, N. (2023). An 'instinct for learning': The learning flights and walks of bees, wasps and ants from the 1850s to now. *Journal of Experimental Biology*, 226(6), jeb245278. doi:10.1242/jeb.245278. verified (p91; PubMed 37015045; review; full text read, PMC10112973)
 - [@collett2025neuroethology] Collett, T. S., Graham, P., & Heinze, S. (2025). The neuroethology of ant navigation. *Current Biology*, 35(3), R110-R124. doi:10.1016/j.cub.2024.12.034. verified
 - [@correia2007western] Correia, S. P. C., Dickinson, A., & Clayton, N. S. (2007). Western scrub-jays anticipate future needs independently of their current motivational state. *Current Biology*, 17(10), 856-861. doi:10.1016/j.cub.2007.03.063. verified
 - [@cramer1997vervet] Cramer, A. E., & Gallistel, C. R. (1997). Vervet monkeys as travelling salesmen. *Nature*, 387(6632), 464. doi:10.1038/387464a0. verified
 - [@cruse2011need] Cruse, H., & Wehner, R. (2011). No need for a cognitive map: Decentralized memory for insect navigation. *PLoS Computational Biology*, 7(3), e1002009. doi:10.1371/journal.pcbi.1002009. verified
 - [@crystal2021evaluating] Crystal, J. D. (2021). Evaluating evidence from animal models of episodic memory. *Journal of Experimental Psychology: Animal Learning and Cognition*, 47(3), 337-356. doi:10.1037/xan0000294. verified
 - [@dacke2013dung] Dacke, M., Baird, E., Byrne, M., Scholtz, C. H., & Warrant, E. J. (2013). Dung beetles use the Milky Way for orientation. *Current Biology*, 23(4), 298-300. doi:10.1016/j.cub.2012.12.034. verified
+- [@degen2016honeybees] Degen, J., Kirbach, A., Reiter, L., Lehmann, K., Norton, P., Storms, M., Koblofsky, M., Winter, S., Georgieva, P. B., Nguyen, H., Chamkhi, H., Meyer, H., Singh, P. K., Manz, G., Greggers, U., & Menzel, R. (2016). Honeybees learn landscape features during exploratory orientation flights. *Current Biology*, 26(20), 2800-2804. doi:10.1016/j.cub.2016.08.013. verified (p91; PubMed 27693138; abstract only)
 - [@dhein2023cognitive] Dhein, K. (2023). The cognitive map debate in insects: A historical perspective on what is at stake. *Studies in History and Philosophy of Science*, 98, 62-79. doi:10.1016/j.shpsa.2022.12.008. verified
 - [@dickinson1996insects] Dickinson, J. A., & Dyer, F. C. (1996). How insects learn about the sun's course: Alternative modeling approaches. In P. Maes et al. (Eds.), *From Animals to Animats 4* (pp. 193-203). MIT Press. doi:10.7551/mitpress/3118.003.0025. verified (conference proceedings; pages 193-203 confirmed in Crossref)
 - [@doeller2008distinct] Doeller, C. F., & Burgess, N. (2008). Distinct error-correcting and incidental learning of location relative to landmarks and boundaries. *PNAS*, 105(15), 5909-5914. doi:10.1073/pnas.0711433105. verified
@@ -1130,6 +1261,10 @@ through published reviews.
 - [@emlen1970celestial] Emlen, S. T. (1970). Celestial rotation: Its importance in the development of migratory orientation. *Science*, 170(3963), 1198-1201. doi:10.1126/science.170.3963.1198. verified
 - [@esch2001honeybee] Esch, H. E., Zhang, S., Srinivasan, M. V., & Tautz, J. (2001). Honeybee dances communicate distances measured by optic flow. *Nature*, 411(6837), 581-583. doi:10.1038/35079072. verified
 - [@etienne2004path] Etienne, A. S., & Jeffery, K. J. (2004). Path integration in mammals. *Hippocampus*, 14(2), 180-192. doi:10.1002/hipo.10173. verified
+- [@fleischmann2016ontogeny] Fleischmann, P. N., Christian, M., Müller, V. L., Rössler, W., & Wehner, R. (2016). Ontogeny of learning walks and the acquisition of landmark information in desert ants, *Cataglyphis fortis*. *Journal of Experimental Biology*, 219(19), 3137-3145. doi:10.1242/jeb.140459. verified (p91; PubMed 27481270; full text read in the reprint in the first author's Würzburg doctoral thesis)
+- [@fleischmann2017species] Fleischmann, P. N., Grob, R., Wehner, R., & Rössler, W. (2017). Species-specific differences in the fine structure of learning walk elements in *Cataglyphis* ants. *Journal of Experimental Biology*, 220(13), 2426-2435. doi:10.1242/jeb.158147. verified (p91; PubMed 28679795; full text read in the reprint in the first author's Würzburg doctoral thesis)
+- [@fleischmann2018early] Fleischmann, P. N., Rössler, W., & Wehner, R. (2018). Early foraging life: Spatial and temporal aspects of landmark learning in the ant *Cataglyphis noda*. *Journal of Comparative Physiology A*, 204(6), 579-592. doi:10.1007/s00359-018-1260-6. verified (p91; PubMed 29679143; full text read, PMC5966506)
+- [@fleischmann2018geomagnetic] Fleischmann, P. N., Grob, R., Müller, V. L., Wehner, R., & Rössler, W. (2018). The geomagnetic field is a compass cue in *Cataglyphis* ant navigation. *Current Biology*, 28(9), 1440-1444.e2. doi:10.1016/j.cub.2018.03.043. verified (p91; PubMed 29706513; abstract read; numbers from the chapter version in the first author's Würzburg doctoral thesis)
 - [@froy2003illuminating] Froy, O., Gotter, A. L., Casselman, A. L., & Reppert, S. M. (2003). Illuminating the circadian clock in monarch butterfly migration. *Science*, 300(5623), 1303-1305. doi:10.1126/science.1084874. verified
 - [@gallistel1989animal] Gallistel, C. R. (1989). Animal cognition: The representation of space, time and number. *Annual Review of Psychology*, 40, 155-189. doi:10.1146/annurev.ps.40.020189.001103. verified
 - [@gallistel1990organization] Gallistel, C. R. (1990). *The Organization of Learning*. MIT Press (Bradford Books). No DOI; existence confirmed by contemporaneous reviews (e.g., Science 252:1015, doi:10.1126/science.252.5008.1015). verified (648 pp; Open Library and author's publication list)
@@ -1156,6 +1291,8 @@ through published reviews.
 - [@gould1987learning] Gould, J. L., & Marler, P. (1987). Learning by instinct. *Scientific American*, 256(1), 74-85. doi:10.1038/scientificamerican0187-74. verified; non-peer-reviewed (popular science magazine), used only for the position, not for empirical claims
 - [@gouteux2001rhesus] Gouteux, S., Thinus-Blanc, C., & Vauclair, J. (2001). Rhesus monkeys use geometric and nongeometric information during a reorientation task. *Journal of Experimental Psychology: General*, 130(3), 505-519. doi:10.1037/0096-3445.130.3.505. verified
 - [@green2017neural] Green, J., Adachi, A., Shah, K. K., Hirokawa, J. D., Magani, P. S., & Maimon, G. (2017). A neural circuit architecture for angular integration in Drosophila. *Nature*, 546(7656), 101-106. doi:10.1038/nature22343. verified
+- [@grob2017role] Grob, R., Fleischmann, P. N., Grübel, K., Wehner, R., & Rössler, W. (2017). The role of celestial compass information in *Cataglyphis* ants during learning walks and for neuroplasticity in the central complex and mushroom bodies. *Frontiers in Behavioral Neuroscience*, 11, 226. doi:10.3389/fnbeh.2017.00226. verified (p91; PubMed 29184487; full text read, PMC5694495)
+- [@grob2024importance] Grob, R., Müller, V. L., Grübel, K., Rössler, W., & Fleischmann, P. N. (2024). Importance of magnetic information for neuronal plasticity in desert ants. *PNAS*, 121(8), e2320764121. doi:10.1073/pnas.2320764121. verified (p91; PubMed 38346192; full text read, PMC10895258)
 - [@harris2011acquisition] Harris, J. A. (2011). The acquisition of conditioned responding. *Journal of Experimental Psychology: Animal Behavior Processes*, 37(2), 151-164. doi:10.1037/a0021883. verified (p90; PubMed 21381859; abstract only)
 - [@harris2022learning] Harris, J. A. (2022). The learning curve, revisited. *Journal of Experimental Psychology: Animal Learning and Cognition*, 48(4), 265-280. doi:10.1037/xan0000331. verified (p90; PubMed 35771547; abstract only)
 - [@harris2026information] Harris, J. A., & Gallistel, C. R. (2026). Information, certainty, and learning. *eLife*, 13, RP102155. doi:10.7554/eLife.102155. Version of record 2 Feb 2026; first posted as an eLife reviewed preprint in 2024 (bioRxiv doi:10.1101/2024.07.31.606111). verified
@@ -1197,6 +1334,7 @@ through published reviews.
 - [@mouritsen2001migrating] Mouritsen, H., & Larsen, O. N. (2001). Migrating songbirds tested in computer-controlled Emlen funnels use stellar cues for a time-independent compass. *Journal of Experimental Biology*, 204(22), 3855-3865. doi:10.1242/jeb.204.22.3855. verified
 - [@mouritsen2002virtual] Mouritsen, H., & Frost, B. J. (2002). Virtual migration in tethered flying monarch butterflies reveals their orientation mechanisms. *PNAS*, 99(15), 10162-10166. doi:10.1073/pnas.152137299. verified
 - [@muller1988path] Müller, M., & Wehner, R. (1988). Path integration in desert ants, *Cataglyphis fortis*. *PNAS*, 85(14), 5287-5290. doi:10.1073/pnas.85.14.5287. verified
+- [@muller2010path] Müller, M., & Wehner, R. (2010). Path integration provides a scaffold for landmark learning in desert ants. *Current Biology*, 20(15), 1368-1371. doi:10.1016/j.cub.2010.06.035. verified (p91; PubMed 20619653; abstract only; *Ocymyrmex*, experienced ants re-learning a changed landmark array)
 - [@mussellspires2024converting] Mussells Pires, P., Zhang, L., Parache, V., Abbott, L. F., & Maimon, G. (2024). Converting an allocentric goal into an egocentric steering signal. *Nature*, 626(8000), 808-818. doi:10.1038/s41586-023-07006-3. verified
 - [@nihei2026interpretation] Nihei, M., Matsumoto, N., Hojo, D., & Sawa, K. (2026). Interpretation of Weibull model for individual learning curves in Pavlovian conditioning. *Learning & Behavior*. doi:10.3758/s13420-026-00721-7 (online 20 Jul 2026, ahead of print). verified (p90; PubMed 42477274; abstract only)
 - [@noorman2024maintaining] Noorman, M., Hulse, B. K., Jayaraman, V., Romani, S., & Hermundstad, A. M. (2024). Maintaining and updating accurate internal representations of continuous variables with a handful of neurons. *Nature Neuroscience*, 27(11), 2207-2217. doi:10.1038/s41593-024-01766-5. verified (pages 2207-2217 from PubMed PMID 39363052; not in the Crossref record)
@@ -1246,6 +1384,7 @@ through published reviews.
 - [@ward2013information] Ward, R. D., Gallistel, C. R., & Balsam, P. D. (2013). It's the information! *Behavioural Processes*, 95, 3-7. doi:10.1016/j.beproc.2013.01.005. verified
 - [@wehner1990insects] Wehner, R., & Menzel, R. (1990). Do insects have cognitive maps? *Annual Review of Neuroscience*, 13, 403-414. doi:10.1146/annurev.ne.13.030190.002155. verified
 - [@wehner2003desert] Wehner, R. (2003). Desert ant navigation: How miniature brains solve complex tasks. *Journal of Comparative Physiology A*, 189(8), 579-588. doi:10.1007/s00359-003-0431-1. verified
+- [@wehner2004ontogeny] Wehner, R., Meier, C., & Zollikofer, C. (2004). The ontogeny of foraging behaviour in desert ants, *Cataglyphis bicolor*. *Ecological Entomology*, 29(2), 240-250. doi:10.1111/j.0307-6946.2004.00591.x. verified (p91; abstract only; the Crossref title string is corrupted)
 - [@wehner2008desert] Wehner, R. (2008). The desert ant's navigational toolkit: Procedural rather than positional knowledge. *Navigation: Journal of the Institute of Navigation*, 55(2), 101-114. doi:10.1002/j.2161-4296.2008.tb00421.x. verified
 - [@wehner2016steering] Wehner, R., Hoinville, T., Cruse, H., & Cheng, K. (2016). Steering intermediate courses: Desert ants combine information from various navigational routines. *Journal of Comparative Physiology A*, 202(7), 459-472. doi:10.1007/s00359-016-1094-z. verified
 - [@wehner2020desert] Wehner, R. (2020). *Desert Navigator: The Journey of an Ant*. Belknap Press of Harvard University Press. doi:10.4159/9780674247918. verified (Open Library: Harvard University Press, hardcover ISBN 9780674045880 with LC call number QL568.F7 W427 2020, e-book ISBN 9780674247918, 2020; Crossref's De Gruyter deposit gives the subtitle as "The Journey of the Ant"; Belknap imprint not separately shown in the records reached)

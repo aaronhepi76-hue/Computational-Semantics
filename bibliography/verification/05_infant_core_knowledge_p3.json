@@ -287,7 +287,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/29635110/",
-  "note": "Crossref and PubMed match. Abstract: anticipatory looking with successive coloured shapes predicting a puppet's location; 7-month-olds learned same but not different; 12-month-olds learned same-shape but not different-shape."
+  "note": "Crossref and PubMed match. Abstract: anticipatory looking with successive coloured shapes predicting a puppet's location; 7-month-olds learned same but not different; 12-month-olds learned same-shape but not different-shape. Pass p91 (2026-12-07, round 2), item S18: no open full text was found (OpenAlex closed; HAL hal-03097847 lists only an ISTEX link requiring institutional access). PubMed abstract re-read: two experiments, anticipatory looking; 'In Experiment 1, 7-month-olds learned and generalized a rule predicated on the relation same, but not a rule predicated on the relation different. Similarly, in Experiment 2, 12-month-olds learned a rule predicated on the relation same-shape, but not ... different-shape'; the authors conclude that infants 'already possess a representation of the abstract relation same, which serves as input to a rule' but find 'no evidence that they represent the relation different'. Sample sizes were not checked. Fidelity unchanged."
  },
  {
   "key": "hyde2011neural",
@@ -478,7 +478,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.1073/pnas.1809144116",
-  "note": "Crossref matches (online 5 March 2019, issue 19 March 2019). Abstract: three experiments, high-density EEG, 150 five-month-olds; ABA words followed by a fish picture, AAB by a lion; expectations generalised to novel words and to reversed order; authors interpret this as a bidirectional mapping beyond conditioned association."
+  "note": "Crossref matches (online 5 March 2019, issue 19 March 2019). Abstract: three experiments, high-density EEG, 150 five-month-olds; ABA words followed by a fish picture, AAB by a lion; expectations generalised to novel words and to reversed order; authors interpret this as a bidirectional mapping beyond conditioned association. Pass p91 (2026-12-07, round 2), item S18: the full text was read on the PMC HTML page (PMC6431210; Europe PMC returned no XML). Detail corrected: '150' is the number tested, not analysed. The Introduction gives three experiments 'conducted with 48, 57, and 45 infants' (the Methods give 47, 57 and 44 recruited); analysed samples were 32 (experiment 1, visual labels), 34 visual and 32 auditory (experiment 2) and 34 (experiment 3). The reversed-order (label-before-structure) result comes from experiment 3 alone: 'Monte Carlo P corr = 0.044 in 34 infants', and on the experiment 2 auditory cluster t(33) = 1.73, P = 0.046 one-tailed; the authors call experiment 2 a replication of experiment 1 within the study. The Introduction concedes that earlier discrimination studies could be passed by 'a mere detector of immediate repetition, without an explicit representation of the sequence structure', and the study's aim is to show that the detected structure is recoded into 'a unitary mental variable' that can be labelled; the structure categories themselves (AAB, ABA, ABB) are defined by the position of a repetition. Fidelity unchanged (supported) for the authors' reading; chapters should say '150 tested across three experiments' and attribute the reversal result to 34 infants."
  },
  {
   "key": "kahneman1992reviewing",

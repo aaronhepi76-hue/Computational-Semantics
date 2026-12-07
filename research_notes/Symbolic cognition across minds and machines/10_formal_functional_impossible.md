@@ -376,9 +376,13 @@ constituency-based and count-based dependencies.
 - Where LMs do show graded preferences, the evidence points to *information locality* and
   sequence complexity [@kallini2024mission; @janarthan2026transformers]. Those are
   domain-general processing properties, not to be confused with structure dependence. Even
-  a robust ease-of-learning asymmetry would not by itself show a human-like boundary,
-  because the human boundary is categorical at the level of the language faculty (findings
-  16–17), not a difference in learning speed.
+  a robust ease-of-learning asymmetry would not by itself show a human-like boundary. The
+  boundary is *hypothesised* to be categorical at the level of the language faculty:
+  count-based rules lie "outside the capacity of the mental faculties that are recruited in
+  naturalistic language development" [@hunter2025kallini]. The human evidence for it,
+  however, is a difference in neural recruitment and response time, not in attainable
+  accuracy (findings 16–17; addendum B4), and Hunter's test for any learner is a matched
+  asymmetry, not a categorical gap (addendum, Round 2, S19). [corrected by verifier]
 - The scaling result [@jia2026scaling] (preprint) cuts against using LM ease-of-learning
   as evidence of UG-like bias. Larger models narrow the possible/impossible gap rather
   than sharpening it, which is the opposite of what a human-like boundary predicts.
@@ -685,7 +689,8 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
     dependence, ATB, parasitic gaps, islands) and avoid those children never make
     [@katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics;
     @frank2023bridging]. [Marr:A] [Evidence:theoretical]
-60. **C2. A categorical possible/impossible asymmetry with the right shape.** The model must
+60. **C2. A possible/impossible asymmetry with the right shape.** [corrected by verifier:
+    "categorical" removed from the heading; see the addendum, Round 2, S19] The model must
     show, across many languages [@ziv2026biasless; @yang2025anything], a learnability
     asymmetry between matched constituency-based and count-based dependencies
     [@hunter2025kallini]. The asymmetry must not reduce to randomness, complexity or
@@ -693,6 +698,9 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
     scale [@jia2026scaling]. Human evidence suggests the relevant signature is a difference
     in neural recruitment (Broca's area engaged selectively by possible rules), not merely
     slower learning [@musso2003broca; @tettamanti2002neural]. [corrected by verifier]
+    Hunter requires an asymmetry, not a categorical gap. Asking that the asymmetry also be
+    categorical, or show beyond learning curves, is this note's inference from the human
+    evidence, not Hunter's condition. [corrected by verifier]
     [Marr:C/A] [Evidence:theoretical]
 61. **C3. A competence–performance separation.** The model's errors on hard constructions
     (centre embedding, nested agreement) must behave like performance errors: recoverable
@@ -838,6 +846,39 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
    compatible with a structure-sensitive computation but weakens the claim that the
    boundary is language-specific. No published response from the Moro group to this
    specific point was found.
+10. **Mahowald et al. (2024): LLMs "have already overturned" impossibility claims about
+    acquisition.** [added in verification pass p91, round 2; see the addendum, S20]
+    Challenge: "LLMs have already overturned claims about the fundamental impossibility of
+    acquiring certain linguistic knowledge—including hierarchical structure and abstract
+    categories—from the statistics of linguistic input alone". The sentence opens the
+    second paragraph of the subsection "Using LLMs as models of formal linguistic
+    competence in humans", in the section "LLMs have largely mastered formal linguistic
+    competence in English", of the PMC author manuscript (PMC11416727). It cites
+    Piantadosi's LingBuzz paper (007180), later published as [@piantadosi2024modern]. The
+    authors continue that if language modelling improves, "including learning from more
+    realistic kinds and amounts of data", this "would allow testing more general versions
+    of this 'poverty of the stimulus' argument" [@mahowald2024dissociating]. [Marr:C/A;
+    the link is that what a learner without built-in structure attains from given input is
+    evidence about which biases acquisition needs] [Evidence:theoretical]
+    Response: the poverty-of-stimulus argument concerns the input children actually
+    receive, in which the decisive evidence is present but insufficient
+    [@legate2002empirical]. On that reading (the chapters' and this note's, not a quoted
+    claim), success from corpora far larger than a child's does not bear on it, and the
+    relevant test is generalisation from comparable data [@katzir2023large]. On
+    child-sized input, LSTMs and Transformers generalised English yes/no questions "in a
+    way more consistent with an incorrect linear rule" [@yedetore2023poor]. Tested on
+    parasitic gaps and ATB extraction, networks "do not succeed in acquiring or even
+    adequately approximating wh-movement" [@lan2024large]. Mahowald et al.'s own Box 3
+    grants that "some evidence suggests that a model's training dataset would need to
+    be unrealistically large to handle some constructions in a human-like way", "without
+    stronger priors", citing Yedetore et al. (2023) among others, before stating "reason
+    for optimism" from small-corpus (BabyLM) results [@mahowald2024dissociating]. [Marr:A]
+    [Evidence:computational] Limits of the reply: the matched-data results are mixed. LMs
+    acquired filler–gap dependencies and island constraints, against the APS "for this
+    particular structure" [@wilcox2024using]. Pretraining encoder–decoder Transformers on
+    child-directed speech "induces a hierarchical bias using an order-of-magnitude less
+    data" than web text or Wikipedia [@mueller2023plant]. Status: contested. The reply
+    holds for the constructions and learners tested at child scale, not beyond them.
 
 ## Internal debates
 
@@ -877,10 +918,13 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 
 ## Open questions
 
-- Does any LM architecture show a categorical learnability asymmetry between a
-  constituency-offset and a count-offset marker placement, matched as Hunter (2025)
-  specifies, across at least eight typologically diverse languages, with complexity and
-  locality controlled?
+- Does any LM architecture show a learnability asymmetry between a constituency-offset and
+  a count-offset marker placement, matched on the logic Hunter (2025) lays out (both
+  dependencies non-adjacent, other factors controlled), across at least eight
+  typologically diverse languages, with complexity and locality controlled? Whether the
+  asymmetry must also be categorical, or show beyond learning curves, is this note's
+  further question, not Hunter's condition. [corrected by verifier; see the addendum,
+  Round 2, S19]
 - With modern individual-subject localisers and n > 40, does the Musso/Tettamanti Broca
   signature for possible versus impossible rules replicate, and is it confined to the
   language network or shared with MD regions?
@@ -1067,6 +1111,127 @@ a theory"?**
   [@mccoy2026strange]. He writes as a conciliator, not for the symbolic camp. [Marr:C]
   [Evidence:theoretical]
 
+### Round 2
+
+Pass p91 (LLM-assisted), round 2 of the honesty and verification pass, covering items S19
+and S20 of `workflows/residuals2_triage_2026-12-07.json`. No new works were added to the
+bibliography, so no `_p91` record file was needed. The checks are appended to the existing
+records of Hunter (2025) in `_p2` and Mahowald et al. (2024) in `_p3`. Legate & Yang
+(2002) and Mueller & Linzen (2023), already verified for notes 02 and 20, are newly cited
+here and added to the Sources list.
+
+**S19 (consistency). What a fair learnability test requires (Hunter 2025).**
+
+- B8. *Outcome: Hunter's test is a matched asymmetry, not a categorical gap.* The version
+  of record (*Computational Linguistics* 51(2), read in full) and the arXiv preprint carry
+  the same sentence: "Rather than any raw measure of successful learning of any single
+  kind of rule, the critical issue is an asymmetry between count-based and
+  constituency-based rules" (p. 644). Two concessions on the same page precede it. First,
+  "given a simple enough artificial grammar-learning experiment, a human may show some
+  success at learning and applying a count-based rule, perhaps by recruiting other mental
+  faculties to the task". Second, a proponent of a human-like ill-suitedness to
+  count-based rules in LLMs "is not committed to the prediction that an LLM will always
+  show zero evidence of having extracted any count-based rule from training data". (The preprint reads "may well
+  show" and "precisely zero evidence".) The contrast must be between count-based and
+  constituency-based *non-adjacent* dependencies, and "Testing for such an asymmetry
+  obviously requires controlling for other factors" (p. 644). Section 3 (pp. 647–649)
+  sketches two candidate designs (Tables 2 and 3). It also names unresolved issues: which
+  constituent is the verb's sister; whether a composition of constituency-based relations
+  is itself constituency-based; and the uniform category of the word before the marker in
+  NoHop-like rules. Hunter adds: "I make no attempt to resolve all these issues here". The
+  categorical element in his text belongs to the hypothesis about the faculty, not to the
+  test. Count-based rules are "humanly impossible—outside the capacity of the mental
+  faculties that are recruited in naturalistic language development", and "no human's
+  linguistic development would ever give rise to such a language in the first place"
+  (p. 644 and its footnote 2). Even the faculty claim is put comparatively on p. 642: the
+  faculty accommodates constituency-based non-adjacent dependencies "to a degree that does
+  not hold for count-based non-adjacent dependencies". Hunter specifies no metric and
+  makes no demand for cross-language measurement or neural measures. [Marr:C/A; the link
+  is that a computational-level hypothesis about the class of attainable grammars is
+  tested through an algorithmic-level contrast in learning between matched rule types]
+  [Evidence:theoretical] [@hunter2025kallini]
+- B9. *The single statement every chapter should make.* A fair test of any learner, model
+  or human, is an asymmetry between matched constituency-based and count-based
+  non-adjacent dependencies, with adjacency and other confounds controlled. Hunter does
+  not require the asymmetry to be categorical, and he grants that humans may learn
+  count-based rules with some success in simple artificial-grammar experiments
+  [@hunter2025kallini]. Two further conditions come from other sources, not from Hunter:
+  measurement across languages [@ziv2026biasless], and control of complexity and
+  randomness [@bowers2026studies]. The human contrast comes from two small adult fMRI
+  studies from one research circle, and it lies in neural recruitment and response time,
+  not accuracy. In Musso et al., real and unreal rules were learned to equally high
+  accuracy, responses to real rules were faster, and Broca's-area activation increased
+  over time for real rules only [@musso2003broca] (addendum B4). In Tettamanti et al.,
+  Broca's activation rose with proficiency for grammatical rules only
+  [@tettamanti2002neural]. No human study with Hunter's matched design was located
+  (addendum B5). Demanding a categorical signature, or one beyond learning curves, is
+  therefore this review's inference from that human evidence. It must be marked as such
+  and not attributed to Hunter. On this note's reading, Hunter's test is compatible with
+  the Kallini group's gradient notion of learning [@kallini2026language]: both sides
+  accept that a learner may show some success with count-based rules. They differ on
+  whether the right asymmetry has been tested and on what it would show about the
+  faculty. [Marr:C/A; the link is as in B8] [Evidence:theoretical]
+- B10. *Which current wordings are wrong, and how.*
+  - Chapter 10, §5.2, is right in substance ("does not require a categorical gap"). Its
+    "(preprint wording)" is unnecessary, because the version of record has the same
+    sentence on p. 644, and the page should be cited.
+  - Chapter 10's Open questions ("a categorical learnability asymmetry ... matched as
+    Hunter (2025) specifies") and digest 10 ("a categorical asymmetry ... matched as Hunter
+    specifies") attribute a categorical requirement to Hunter's specification, which
+    contradicts §5.2. They should ask for "an asymmetry ... matched as Hunter specifies".
+    Any categorical or beyond-learning-curve condition should be marked as the chapter's
+    own further condition.
+  - Chapter 02, §8, says a fair test of any learner "needs a matched asymmetry" (Hunter),
+    "measured across languages" (Ziv et al.), "with complexity and randomness controlled"
+    (Bowers & Mitchell), "and a categorical signature, not merely slower learning". The
+    last item carries no source but reads as part of the cited standard. It goes beyond Hunter, and it is in tension with his statement that
+    the issue is an asymmetry rather than raw learning success. It should be marked as the
+    chapter's inference, as the following sentence already does for the linking
+    hypothesis.
+  - Chapter 02's Open questions and digest 02 ask for "a categorical asymmetry, in
+    accuracy or in neural recruitment" in human learners. No source predicts a categorical
+    accuracy asymmetry. Hunter grants some human success with count-based rules, and Musso
+    et al. report equally high accuracy. Those items should ask for "an asymmetry in
+    accuracy, response time or Broca's-area recruitment", as Chapter 10's human open
+    question already does.
+  - Note 02 states nothing on this point and needs no change. In this note, three passages
+    are corrected in place: the second KQ2 inference, the heading and wording of
+    criterion C2 (finding 60), and the first open question.
+
+**S20 (notes fix). Mahowald et al.'s "overturned" statement.**
+
+- B11. *Fix applied: the statement is now Challenges item 10.* Round 1 (R50) restored it in
+  the chapters from a chapter-stage check, but not in this note. The quotation was
+  re-checked in the PMC author manuscript (PMC11416727). The sentence opens the second
+  paragraph of the subsection "Using LLMs as models of formal linguistic competence in
+  humans", within the section "LLMs have largely mastered formal linguistic competence in
+  English". It reads: "LLMs have already overturned claims about the fundamental
+  impossibility of acquiring certain linguistic knowledge—including hierarchical structure
+  and abstract categories—from the statistics of linguistic input alone". Its reference is
+  Piantadosi's LingBuzz paper 007180, published as [@piantadosi2024modern]. The next
+  sentence looks ahead to further tests: "If language modeling continues
+  to improve (including learning from more realistic kinds and amounts of data; Box 3),
+  this would allow testing more general versions of this 'poverty of the stimulus'
+  argument" [@mahowald2024dissociating]. The page in the version of record (*Trends in
+  Cognitive Sciences* 28(6), 517–540) was not checked. [Marr:C/A; the link is that what a
+  learner without built-in structure attains is evidence about which biases acquisition
+  needs] [Evidence:theoretical]
+  - *Symbolic-camp response, as the chapters give it.* The argument concerns the input
+    children actually receive, in which the decisive evidence is insufficient
+    [@legate2002empirical]. The test is therefore generalisation from comparable data
+    [@katzir2023large]. On child-sized input, models generalised yes/no questions linearly
+    [@yedetore2023poor] and failed on parasitic gaps and ATB extraction [@lan2024large].
+    Mahowald et al.'s own Box 3 ("Limitations of LLMs as human-like language learners and
+    processors") grants that "a model's training dataset would need to be unrealistically
+    large to handle some constructions in a human-like way", "without stronger priors".
+    Among the works it cites for this is Yedetore et al. (2023). [Marr:A]
+    [Evidence:computational]
+  - *Limits of the response.* Filler–gap dependencies and islands were acquired by LMs
+    [@wilcox2024using], and child-directed pretraining induced a hierarchical bias in
+    deeper encoder–decoder Transformers [@mueller2023plant]. The reply therefore holds for
+    the constructions and learners tested at child scale. Status: contested. [Marr:A]
+    [Evidence:computational]
+
 ## Sources
 
 - [@ambridge2024large] Ambridge, B., & Blything, L. (2024). Large language models are better than theoretical linguists at theoretical linguistics. *Theoretical Linguistics*, 50(1–2), 33–48. https://doi.org/10.1515/tl-2024-2002 — verified
@@ -1121,6 +1286,7 @@ a theory"?**
 - [@lakretz2022transformers] Lakretz, Y., Desbordes, T., Hupkes, D., & Dehaene, S. (2022). Can transformers process recursive nested constructions, like humans? *Proceedings of COLING 2022*, 3226–3232. https://aclanthology.org/2022.coling-1.285 (arXiv:2110.07240) — verified
 - [@lan2022minimum] Lan, N., Geyer, M., Chemla, E., & Katzir, R. (2022). Minimum description length recurrent neural networks. *Transactions of the ACL*, 10, 785–799. https://doi.org/10.1162/tacl_a_00489 — verified
 - [@lan2024large] Lan, N., Chemla, E., & Katzir, R. (2024). Large language models and the argument from the poverty of the stimulus. *Linguistic Inquiry*, advance online publication. https://doi.org/10.1162/ling_a_00533 — verified
+- [@legate2002empirical] Legate, J. A., & Yang, C. D. (2002). Empirical re-assessment of stimulus poverty arguments. *The Linguistic Review*, 19(1–2), 151–162. https://doi.org/10.1515/tlir.19.1-2.151 — verified (record in note 02; cited here from pass p91)
 - [@leivada2023dall] Leivada, E., Murphy, E., & Marcus, G. (2023). DALL·E 2 fails to reliably capture common syntactic processes. *Social Sciences & Humanities Open*, 8(1), 100648. https://doi.org/10.1016/j.ssaho.2023.100648 — verified
 - [@leivada2024evaluating] Leivada, E., Dentella, V., & Günther, F. (2024). Evaluating the language abilities of Large Language Models vs. humans: Three caveats. *Biolinguistics*, 18, e14391. https://doi.org/10.5964/bioling.14391 — verified
 - [@leivada2024reply] Leivada, E., Günther, F., & Dentella, V. (2024). Reply to Hu et al.: Applying different evaluation standards to humans vs. Large Language Models overestimates AI performance. *PNAS*, 121(36), e2406752121. https://doi.org/10.1073/pnas.2406752121 — verified
@@ -1145,6 +1311,7 @@ a theory"?**
 - [@moro2008boundaries] Moro, A. (2008). *The Boundaries of Babel: The Brain and the Enigma of Impossible Languages*. MIT Press. https://doi.org/10.7551/mitpress/9780262134989.001.0001 — verified
 - [@moro2016impossible] Moro, A. (2016). *Impossible Languages*. MIT Press. https://doi.org/10.7551/mitpress/9780262034890.001.0001 — verified
 - [@moro2023large] Moro, A., Greco, M., & Cappa, S. F. (2023). Large languages, impossible languages and human brains. *Cortex*, 167, 82–85. https://doi.org/10.1016/j.cortex.2023.07.003 — verified
+- [@mueller2023plant] Mueller, A., & Linzen, T. (2023). How to plant trees in language models: Data and architectural effects on the emergence of syntactic inductive biases. *Proceedings of ACL 2023 (Long Papers)*, 11237–11252. https://doi.org/10.18653/v1/2023.acl-long.629 — verified (record in note 20; cited here from pass p91)
 - [@murphy2025fundamental] Murphy, E., Leivada, E., Dentella, V., Montero, R., Günther, F., & Marcus, G. (2025). Fundamental principles of linguistic structure are not represented by ChatGPT. *Biolinguistics*, 19, e19021. https://doi.org/10.5964/bioling.19021 — corrected (R. Montero added as fourth author, per Crossref)
 - [@murphy2026machine] Murphy, E., Morosi, P., Leivada, E., & Nevins, A. (2026). Machine yearning: LLMs do not capture formal linguistic structure and obscure neuroscientific inquiry. *Behavioral and Brain Sciences*, 49, e217. (Commentary.) https://doi.org/10.1017/S0140525X26104634 — verified (article number e217 added)
 - [@musso2003broca] Musso, M., Moro, A., Glauche, V., Rijntjes, M., Reichenbach, J., Büchel, C., & Weiller, C. (2003). Broca's area and the language instinct. *Nature Neuroscience*, 6(7), 774–781. https://doi.org/10.1038/nn1077 — verified

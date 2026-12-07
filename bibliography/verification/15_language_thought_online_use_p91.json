@@ -1,0 +1,26 @@
+[
+  {
+    "key": "martins2017cognitive",
+    "entry_type": "article",
+    "authors": [
+      "Martins, Mauricio Dias",
+      "Gingras, Bruno",
+      "Puig-Waldmueller, Estela",
+      "Fitch, W. Tecumseh"
+    ],
+    "year": 2017,
+    "title": "Cognitive representation of “musical fractals”: Processing hierarchy and recursion in the auditory domain",
+    "venue": "Cognition",
+    "volume": "161",
+    "issue": "",
+    "pages": "31-45",
+    "publisher": "Elsevier",
+    "doi": "10.1016/j.cognition.2017.01.001",
+    "url": "https://doi.org/10.1016/j.cognition.2017.01.001",
+    "peer_reviewed": true,
+    "status": "verified",
+    "claim_fidelity": "supported",
+    "evidence_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5348576/",
+    "note": "Pass p91 (2026-12-07), item S12; new to note 15. Crossref and PubMed 28103526 (PMC5348576) match: four authors as above, Cognition 161, 31-45 (April 2017; online 16 January 2017). Full text read in PMC. Abstract: 'unlike iteration, recursion in audition was well correlated with its non-auditory (recursive) analogues in the visual and action sequencing domains. These results suggest that the cognitive machinery involved in establishing recursive representations is domain-general, even though this machinery requires access to information resulting from domain-specific processes.' Full text, Experiment 2: 40 adults (24 female, 18-49 y); exploratory Spearman correlations: auditory recursion (ART) and auditory iteration (AIT) both correlated with visual recursion (rs = 0.37, p = 0.02; rs = 0.32, p = 0.05); in stepwise regression ART was predicted by AIT (b = 0.69) and visual recursion (b = 0.15, p = 0.04), with Tower of Hanoi (b = 0.15, p = 0.14) also retained; a second principal component (15.8% of variance) loaded on Tower of Hanoi, visual and auditory recursion and melodic memory. No linguistic task was included ('In the future we intend to ... incorporat[e] specific linguistic recursion tasks'). Introduction, on martins2015representing: 'it is still possible that the same cognitive machinery is used to implement recursion in both domains (language and vision), if a domain-general (abstract) code were used instead of a linguistic or verbal one'; Discussion 4.1: after that work 'it remained an open question whether recursion is domain-specific or domain-general'. Cited in note 15 finding 79 for exploratory cross-domain correlations among non-linguistic recursion tasks only."
+  }
+]

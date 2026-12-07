@@ -372,9 +372,9 @@
   "url": "https://doi.org/10.1073/pnas.2520095123",
   "peer_reviewed": true,
   "status": "verified",
-  "claim_fidelity": "supported",
+  "claim_fidelity": "partially",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/42406951/",
-  "note": "Crossref and PubMed match (10 authors; online 6 July 2026, issue 14 July 2026; PMC13367833). Abstract: language network not engaged in logical reasoning; patients with severe aphasia show intact performance on logic tasks; inductive reasoning recruits the multiple-demand network, deductive reasoning regions distinct from both networks. Finding 47 matches. Earlier bioRxiv preprint 10.1101/2025.07.26.666979."
+  "note": "Crossref and PubMed match (10 authors; online 6 July 2026, issue 14 July 2026; PMC13367833). Abstract: language network not engaged in logical reasoning; patients with severe aphasia show intact performance on logic tasks; inductive reasoning recruits the multiple-demand network, deductive reasoning regions distinct from both networks. Finding 47 matches. Earlier bioRxiv preprint 10.1101/2025.07.26.666979. Pass p91 (2026-12-07), item S09: full text read (published PNAS version as posted by the senior author's laboratory, https://evlab.mit.edu/s/Kean_et_el_2026_PNAS.pdf; the PMC copy PMC13367833 is under embargo and PMC withholds its XML, and the PNAS and bioRxiv pages are behind a browser check); details in 15_language_thought_online_use_p3.json. The aphasia result rests on two men with severe agrammatic aphasia (S.A., 78, and G.S., 50; large left inferior frontal and temporal lesions; sentence comprehension at or below chance), who performed like 40 age-matched controls on number-list rule induction (19/25 and 39/40 rules; Crawford-Howell ps > 0.499) and above age norms on WASI-II Matrix Reasoning (T = 73 and 68). The syllogism (deduction) task was used only in fMRI (29 adults, at least 17 per task), and the authors name 'nonverbal versions of purely deductive tasks' as a needed extension. Fidelity set to partially: finding 47's 'patients with severe aphasia perform logic tasks normally' (and the landmark row's 'intact logic in aphasia') omits the patient count and the task restriction. That note's text is not edited in this pass (the p91 verifier's scope is note 15)."
  },
  {
   "key": "khemlani2012theories",

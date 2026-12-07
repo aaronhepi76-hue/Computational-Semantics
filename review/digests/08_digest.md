@@ -26,7 +26,9 @@ replies to a published knockout challenge through a compensation account [Marr:I
 correlational, and binding theories divide on role–filler independence with no family having a
 specific neural signature [Marr:A/I]. The path integrator and content-independent indexes
 (chickadee barcodes, object-file pointers) are the nearest neural registers and addresses, each
-meeting only part of Gallistel's demand; no experiment yet joins read, write and rewrite of
+meeting only part of Gallistel's demand; the digit-structured reading of the grid code holds,
+if at all, only for movement on open surfaces, its extension to 3D and the mechanism that
+generates the code being contested [Marr:A/I]; no experiment yet joins read, write and rewrite of
 quantitative or bound content to causal tests of independence and addressing [Marr:C/A/I].
 
 ## Key claims
@@ -94,12 +96,24 @@ quantitative or bound content to causal tests of independence and addressing [Ma
     integration, sparing other spatial cells [@gil2018impaired] [Marr:I/C]. *Single study
     convergent with lesion data* [@vancauter2013distinct] [Marr:I]. Bat grid cells without
     theta were presented as evidence against oscillatory-interference models
-    [@yartsev2011grid]; *contested* in a published exchange [@barry2012models;
-    @yartsev2012reply] [Marr:I].
+    [@yartsev2011grid], *contested* in a published exchange known from abstracts only
+    [@barry2012models; @yartsev2012reply]; later work finds no continuous theta in flight
+    [@yartsev2013representation; @ginosar2021locally; @forli2025replay], none of 166 bat
+    cells rhythmic at 1-20 Hz by both of two methods (grid cells recorded while crawling), and
+    phase coding on a non-rhythmic field potential [@eliav2018nonoscillatory], which counts
+    against classical, theta-based models; the modellers reply that revised models need no
+    theta [@bush2014hybrid; @orchard2015oscillatorinterference; @bush2020advantages], the
+    original authors' group grants such models "may be compatible" [@eliav2018nonoscillatory],
+    and the mechanism stays *contested* [Marr:I].
 13. The grid code is an analog-valued, digit-structured, error-correcting code
     [@stensola2012entorhinal; @fiete2008grid; @sreenivasan2011grid] [Marr:A], which weakens the
     case for making discrete values necessary for symbolhood [Marr:C/A]. *The review's
-    synthesis*; module-wise read-out untested.
+    synthesis*; module-wise read-out untested; it rests on movement on surfaces. In 3D,
+    *contested*: grid fields without a global lattice in flying bats and climbing rats
+    [@ginosar2021locally; @grieves2021irregular] [Marr:I], against an earlier combinatorial-code
+    model with a qualitative match [@klukas2020efficient] [Marr:A] and a preprint, not peer
+    reviewed, reporting planar periodicity in three flying bats [@qi2026twodimensional]
+    [Marr:I].
 14. Chickadee cache barcodes [@chettih2024barcoding] and object-file pointers
     [@thyer2022storage; @kibbe2013object] supply, on the review's analysis, unique
     content-independent identifiers [Marr:A/I]. *Single study* (barcodes); *replicated*
@@ -184,10 +198,35 @@ quantitative or bound content to causal tests of independence and addressing [Ma
   contested [@alyan1999hippocampectomized; @maaswinkel1999hippocampectomized; @kim2013contrasting]
   [Marr:I].
 - **Bat grid cells without theta against oscillatory interference** [@yartsev2011grid]
-  [Marr:A/I]. Challenge: the data "may be consistent" with those models [@barry2012models].
-  Reply: the comparison set was biased and the bat data had power to detect theta
-  [@yartsev2012reply] [Marr:I]. Status: contested; on the review's inference it concerns how
-  the code is generated, not its format [Marr:A/I].
+  [Marr:I]. Challenge: the data "may be consistent" with those models, the apparent lack of
+  theta reflecting slow movement and low firing rates [@barry2012models]. Reply: the comparison set was biased
+  and the bat data had power to detect theta [@yartsev2012reply] [Marr:I] (both known from
+  abstracts only). Later evidence: no continuous theta in flight, in place cells, entorhinal
+  grid cells or field potentials [@yartsev2013representation; @ginosar2021locally;
+  @forli2025replay]; rhythmicity measures are biased by firing rate
+  [@climer2015examination], and bat neurons lack theta resonance [@heys2013bat], but none of
+  166 bat cells, high-rate CA1 interneurons included, was rhythmic at 1-20 Hz by both of two
+  methods, and spikes phase-locked to a non-rhythmic field potential (crawling data; fractions
+  lower than in rodent CA1; entorhinal precession in examples only) [@eliav2018nonoscillatory]
+  [Marr:I]. Response: interference models need no theta [@bush2014hybrid; @hasselmo2014grid;
+  @orchard2015oscillatorinterference], a nonoscillatory model shares their features
+  [@horiuchi2015grid], phase coding may occur against an irregular baseline [@bush2019neural],
+  and it survives an arrhythmic baseline in simulations with an imposed grid
+  [@bush2020advantages] [Marr:I/A]; the original authors' group
+  grants non-classical versions "may be compatible" [@eliav2018nonoscillatory]. Flight place
+  cells lock to the ~8 Hz wing-beat [@forli2025replay], read by the modellers as theta-like
+  [@bush2025neural]; not shown for grid cells. Monkey and marmoset theta is intermittent
+  [@killian2012map; @courellis2019spatial] [Marr:I]. Status: counts against classical,
+  theta-based models; the revised class is not refuted; contested. On the review's inference
+  it concerns how the code is generated, not its format [Marr:A/I].
+- **Periodicity away from surfaces** [@ginosar2021locally; @grieves2021irregular] [Marr:I]:
+  3D grid fields with local order but no global lattice; global periodicity "not central to
+  the function of grid cells"; in rats, irregular even for floor fields. Response: an earlier
+  model proposes that classical 2D modules combined by random projections can generate such
+  fields, a qualitative match [@klukas2020efficient] [Marr:A]; a preprint, not peer reviewed,
+  reports planar periodicity and toroidal ensembles in three flying bats
+  [@qi2026twodimensional] [Marr:I]. Status: contested; the digit-structured reading holds, if
+  at all, for movement on open surfaces [Marr:A/I].
 - **Grids from trained networks** (target) [@banino2018vectorbased]: driven by post-hoc
   implementation choices [@schaeffer2022free] [Marr:A]; contrary view [@sorscher2023unified];
   either way grids need constraints beyond the task [Marr:A].
@@ -228,7 +267,8 @@ quantitative or bound content to causal tests of independence and addressing [Ma
 ## Verdicts on the criteria
 
 - **Discreteness**: head-direction ring, a discrete variable with an analog value [Marr:A];
-  rodent grid modules discrete as vehicles [Marr:I], each digit a continuous phase [Marr:A];
+  rodent grid modules discrete as vehicles [Marr:I], each digit a continuous phase on surfaces,
+  global periodicity in 3D contested [Marr:A];
   primate rank and task variables index discrete states on continuous population vehicles,
   unsettled [Marr:A/I]; object-file indexes (humans, monkeys, crows) are D1 evidence and,
   contested, D2 evidence for the set of indexes, not for discrete content, with no D3 claim
@@ -277,6 +317,10 @@ quantitative or bound content to causal tests of independence and addressing [Ma
 - Do MTL content and context populations show synchrony-style variable-value independence?
 - Does a module-specific grid phase shift move decoded position and homing error as
   predicted?
+- Do bat grid cells in flight lock to the wing-beat, with the speed-proportional frequency
+  difference theta-independent interference models are argued to require?
+- Does peer-reviewed work confirm planar grid periodicity in flight, and is 3D position read
+  from combined 2D modules or from locally ordered fields?
 - Do avian grid-like cells keep phase relations in darkness and passive transport?
 - Do cache barcodes persist across days and bias search when reactivated?
 - Do pointer signals in infants, monkeys and crows saturate at behavioural capacity?

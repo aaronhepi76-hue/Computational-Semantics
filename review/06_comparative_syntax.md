@@ -231,20 +231,31 @@ possibly unique to humans" [@dehaene2015neural] [Marr:A/I]. The implementational
 a conjecture derived from the algorithmic one.
 
 Jiang and colleagues trained two macaques to reproduce spatial sequences on a hexagon in
-the same ("repeat") or reverse ("mirror") order; mirror sequences need a supra-regular
-grammar. Trained on mirror sequences of lengths 2 and 3, both monkeys transferred above
-chance to novel sequences, to untrained length-4 sequences and to new layouts. Length 5
-was tested in one monkey only, which transferred to it; the same monkey alone was trained
-on sequences that combine two abstract rules ("next" and "mirror") and generalised them
-to untrained shapes. The full six-item sequence was trained, not generalised. Learning was
-slow: they received 10,000 to 25,000 training trials before performing at about 60%
-correct on length 4, whereas most children aged 5–6 learned after five demonstrations by
-chunking. The authors conclude that supra-regular grammars are "accessible to nonhuman primates
-through extensive training" and that human uniqueness "may lie in the speed and learning
+the same ("repeat") or reverse ("mirror") order, two grammars the authors class as
+supra-regular. Trained on repeat and mirror sequences of lengths 2 and 3 only, on a
+subset of the sequence patterns, both monkeys produced mirror sequences above chance on
+novel sequences, on untrained length-4 sequences and on new layouts. Length 5 was tested
+in one monkey only, which transferred to it; the same monkey alone was trained on
+sequences that combine two abstract rules ("next" and "mirror") and generalised them to
+untrained shapes. The full six-item sequence was trained, not generalised. The transfer
+tests have limits: every test trial was rewarded, which allowed improvement across blocks
+during the tests, chance was set at 1/24 for length 4 (a baseline the authors call
+conservative), and the main text gives no accuracy figure for the first day of length-4
+transfer. Length 4 was trained only after all the transfer tests, about 10,000 trials per
+monkey according to the Methods. Learning was slow: the monkeys "received thousands
+(10,000 to 25,000) of training trials before their performance ranged around 60% correct
+on length-4 sequences". The paper does not say which trials that range counts. The
+roughly 60% level therefore describes performance after the later length-4 training, and
+if the count is cumulative, only an unknown part of it preceded the transfer tests. Even
+after that training the monkeys' accuracy declined linearly with ordinal position, with
+primacy and recency effects, whereas most children aged 5–6 learned after five
+demonstrations and chunked length-4 sequences into two groups of two. The authors
+conclude that supra-regular grammars are "accessible to nonhuman primates through
+extensive training" and that human uniqueness "may lie in the speed and learning
 strategy" [@jiang2018production; @fitch2018biolinguistics] [Marr:A]. Fourteen Guinea
 baboons slowed at violations of a context-free mirror grammar but not of a
-context-sensitive repeat grammar; humans were sensitive to both
-[@malassis2020baboons] [Marr:A].
+context-sensitive repeat grammar; humans were sensitive to both [@malassis2020baboons]
+[Marr:A].
 
 The bracket paradigm tests transfer. Ferrigno and colleagues trained bracket-like pairs on
 lists ambiguous between centre-embedded and other orders, then tested novel pairs. US
@@ -285,11 +296,16 @@ and that a sequence-memory model gives a second non-recursive account of the mon
 success within the trained depth does not diagnose recursion. The continuity side cites
 the crows' performance at a raised depth [@liao2022recursive], the pooled evidence
 [@dedhe2026flexibility] and, most directly, the macaques' above-chance transfer from
-trained mirror lengths 2 and 3 to untrained length 4 in both monkeys and length 5 in the
-one monkey tested [@jiang2018production] [Marr:A]. The crow and pooled studies did not
-test beyond the trained depth, and the macaques went one item beyond it (two in one
-monkey); on this chapter's reading, that falls short of the depths needed to separate a
-stack-like procedure from bounded sequence memory.
+trained lengths 2 and 3 to untrained length 4 in both monkeys and length 5 in the one
+monkey tested, before any length-4 training [@jiang2018production] [Marr:A]. The crow and
+pooled studies did not test beyond the trained depth, and the macaques went one item
+beyond it (two in one monkey); on this chapter's reading, that falls short of the depths
+needed to separate a stack-like procedure from bounded sequence memory. Jiang and
+colleagues add their own scope limit, on grammar class rather than depth: the two
+grammars they tested "may be accommodated by a simple 'stack'", a memory that stores
+items in sequential order and operates in two retrieval modes, and whether monkeys can
+learn "more complex supra-regular grammars remains to be tested" [@jiang2018production]
+[Marr:A].
 
 The human signature lies in strategy. In a common spatial-sequence task, only humans of
 every age spontaneously extracted the spatial relations between consecutive items and
@@ -569,7 +585,10 @@ role–filler independence over templates of fixed arity. No language-trained an
 shown constituency that can be embedded as an argument of a further combination, or
 productive combination; the nearest case is a sea lion's hierarchical relations among
 subsets of signs within fixed-length instructions, which her investigators later suggested
-complex associative learning could explain. [Marr:A]
+complex associative learning could explain, although they still called her position-based
+sign classes evidence of syntactic comprehension. Before the 1992 result was published,
+Herman, defending a representational reading of the dolphin work, had already granted
+that the representational evidence for the sea lion was "lacking or weak". [Marr:A]
 
 Note 07 can be read as saying that role–filler independence is untested in animals. Note
 17 corrects that reading, and this chapter follows it: reversible relational instructions
@@ -630,29 +649,77 @@ named object was present, and interpreted untrained sequences of human points by
 language's inverse rule [@herman2010laboratory]. Schusterman and Gisiner argued that
 dolphins and sea lions rely on two phrase-structure rules and three learned skills,
 including conditional sequential discrimination [@schusterman1988artificial]; Herman
-defended the syntactic reading [@herman1988language; @herman1999dolphin]. The sea lion
-Rocky (named in a later review from her laboratory [@cook2021mind]) responded to
-reordered, deleted or added signs in ways that showed sequential conditional relations
-between sign classes and *hierarchical* conditional relations between subsets of signs
-within a combination [@gisiner1992sequence] [Marr:A]. That is hierarchical grouping
-inside a fixed-length instruction; whether such a group can itself be embedded was not
-tested.
+replied in defence of the syntactic reading [@herman1988language], and the exchange
+continued in 1989 [@schusterman1989please; @herman1989procrustean]. The sea lion Rocky
+(named in Herman's 1989 reply, in a 2002 chapter by Schusterman and colleagues and in a
+2021 review by researchers Schusterman mentored [@herman1989procrustean;
+@schusterman2002cognitive; @cook2021mind]) responded to reordered, deleted or added signs
+in ways that showed sequential conditional relations between sign classes and
+*hierarchical* conditional relations between subsets of signs within a combination
+[@gisiner1992sequence] [Marr:A]. That is hierarchical grouping inside a fixed-length
+instruction; whether such a group can itself be embedded was not tested.
 
-*The researchers' own deflationary reading.* That 2021 review reports that Schusterman
-and Gisiner later (1997) "argued that these impressive capabilities could potentially be
+*The researchers' own deflationary reading.* Schusterman and Gisiner returned to the
+question in a 1997 book chapter [@schusterman1997pinnipeds]. Its text could not be read
+for this review, so what it argues is known only from secondary reports. The 2021 review
+reports that they "argued that these impressive capabilities could potentially be
 explained not via specific language- or meaning-related adaptations, but through complex
 associative learning", and it summarises "a general consensus" that non-human animals
 "have not demonstrated an ability to use grammar or syntax in a systematic way", although
-some respond to the order of symbols [@cook2021mind] [Marr:A]. The challenge continues
-their 1988 argument [@schusterman1988artificial]; the 1997 chapter itself has not been
-checked, so the report rests on the review. The response remains Herman's defence of a
-syntactic and referential reading [@herman1988language; @herman1999dolphin], and the
-review itself concludes that sea lions' appropriate responses to "novel combinations of
-'word' order" suggest "that syntax-relevant abilities are spread very widely in the animal
-kingdom" [@cook2021mind] [Marr:A]. No source read here tests an associative account
-against Rocky's responses to novel combinations, so this section's claims for the sea
-lion stand as reported behaviour whose syntactic interpretation its own investigators
-later questioned.
+some respond to the order of symbols [@cook2021mind] [Marr:A]. The 2002 chapter, which
+cites the 1997 chapter among the team's language papers, states the position directly.
+Positive results "with animals that were smaller brained, shorter lived, and less social
+than apes and dolphins" led the team "to speculate that we were dealing with general
+learning processes rather than specialized cognitive abilities such as language", and the
+team came to believe that the sea lions' performance depended on "conditional
+discriminations or *if ... then* rules, rather than on linguistic processes". It cites
+the 1997 chapter for one such mechanism, learning by exclusion: given a novel sign, the
+sea lion went at once to the only novel object [@schusterman2002cognitive;
+@schusterman1997pinnipeds] [Marr:A]. The argument continues the 1988–1989 exchange, in
+which their "most parsimonious explanation" required that the animals connect signs with
+referents, place signs into classes and make conditional discriminations about
+sequentially presented signs [@schusterman1989please; @schusterman1988artificial]
+[Marr:A]. Its target is the mechanism (learned conditional rules rather than linguistic
+processes), not whether the signs were organised into classes, which that account itself
+grants. The same 2002 chapter attributes "part of the performance" to "relatively simple
+forms of learning", such as specific *if ... then* rules and a more general exclusion
+rule. It still calls Rocky's organisation of signs into classes by type, which is tied to
+their position in the sequence, "evidence of syntactic comprehension" (citing Gisiner and
+Schusterman [@gisiner1992sequence]), and it reads her search behaviour as suggesting that
+she was "translating the gestural cue into a representation, or search image, of the
+target object". On four- to five-sign relational instructions her accuracy was above
+chance but below 50 per cent (35 trials, read from a figure) [@schusterman2002cognitive]
+[Marr:A]. A 2020 review instead cites the 1997 chapter as reviewing the sea lions'
+correct responses to novel gesture combinations, and reads them as "something akin to
+receptive syntax" [@bauer2020relevance] [Marr:A].
+
+*Response, and its limit.* No reply by Herman to the 1997 chapter has been found; his
+replies answer the 1988 and 1989 versions of the argument [@herman1988language;
+@herman1989procrustean], and his 1999 paper answers a different critic, Kako (below)
+[@herman1999dolphin]. In 1989 he argued that associative chains are limited in handling
+serial order that involves "remote associations among links in the chain, as in the words
+of a sentence", that sequential conditional associations may not let an animal "exceed the
+boundaries of the sequences explicitly taught", that results with Akeakamai suggest
+"mental representations of 'words' and sequences of words", and that symmetry, which
+Schusterman and Gisiner proposed as the major test of reference, is "an inadequate if not
+an inappropriate test of reference" [@herman1989procrustean] [Marr:A]. Akeakamai's
+extraction of non-adjacent units from anomalous strings bears on the remote-association
+point [@herman1993responses]; that link is drawn by note 17 and this chapter, not in the
+abstract of Herman's 1989 reply, the only part of it read here. The reply defends the
+dolphin, not the sea lion: evidence for this level of representation "is lacking or weak
+for the sea lion Rocky", and "for the dolphin, but apparently not the sea lion, gestural
+signs were attached to concepts rather than to entities" [@herman1989procrustean]
+[Marr:A]. That judgement predates the 1992 report of Rocky's responses to reordered,
+deleted and added signs. The 2021 review nonetheless concludes that sea lions'
+appropriate responses to "novel combinations of 'word' order" suggest "that
+syntax-relevant abilities are spread very widely in the animal kingdom" [@cook2021mind]
+[Marr:A]. No source read here tests an associative account against Rocky's responses to
+novel combinations; Schusterman's group turned instead to stimulus equivalence as its
+test of symbolic meaning (below) [@schusterman2002cognitive]. This section's claims for
+the sea lion therefore stand as reported behaviour whose syntactic interpretation is
+contested: its own investigators later questioned the mechanism while still calling her
+position-based sign classes evidence of syntactic comprehension, and Herman, defending
+the dolphin, had in 1989 called the representational evidence for her "lacking or weak".
 
 *Equivalence classes as target.* Another sea lion, Rio, formed stimulus equivalence
 classes and transferred functions among members in 28 of 30 tests, and Schusterman and
@@ -694,7 +761,7 @@ replies from all three groups [@pepperberg1999rethinking; @herman1999dolphin;
 | Nim (chimpanzee) | Positional regularities | Productivity; non-imitative production |
 | Kanzi (bonobo) | Reference; role assignment by word order | Coordinated-phrase constituency |
 | Akeakamai, Phoenix (dolphins) | Role–filler independence; non-adjacent units in anomalies (Akeakamai only) | Embedding of a relational phrase |
-| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations (an associative reading was later offered by the researchers themselves) | Embedding of a relational phrase |
+| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations (an associative reading of the mechanism was later offered by the researchers themselves, who still called her position-based sign classes syntactic comprehension; Herman's 1989 reply defends the dolphin and calls the representational evidence for the sea lion "lacking or weak") | Embedding of a relational phrase |
 | Chaser (dog) | Reference; separate names and commands; possibly roles | Independent replication of role reversals |
 | Alex (parrot) | Dimension–value binding | Role reversal; embedding |
 
@@ -907,8 +974,11 @@ embedding.
 - Trained dolphins, a sea lion and a bonobo, and wild baboons, chimpanzees and ravens, show
   role–filler independence over fixed-arity structures; no animal shows constituency
   that can be embedded in a further combination (a sea lion's hierarchical grouping of signs
-  stays within fixed-length instructions, and her investigators later offered an
-  associative reading), and ape production is not productive. [Marr:A]
+  stays within fixed-length instructions; her investigators later offered an associative
+  reading of the mechanism while still calling her position-based sign classes evidence of
+  syntactic comprehension, and Herman's 1989 reply, which defends the dolphin, called the
+  sea lion's representational evidence "lacking or weak"), and ape production is not
+  productive. [Marr:A]
 - The uniqueness of Merge over meaning-bearing units is unrefuted, but its auxiliary claims
   have weakened and the core claim is partly protected by its definition [Marr:C].
   Berwick and Chomsky's proposed implementation, completion of a dorsal–ventral
@@ -947,7 +1017,9 @@ embedding.
   avoid) depending on the call it is combined with?
 - Does an associative-learning account fitted to a language-trained sea lion's or
   dolphin's training history predict its responses to novel reordered, deleted or added
-  signs as well as a two-rule grammar does?
+  signs, and to non-adjacent grammatical units in anomalous strings (the remote
+  associations that, Herman argued, limit associative chains), as well as a two-rule
+  grammar does?
 - Does the weak chimpanzee arcuate connection to the middle temporal gyrus complete the
   dorsal–ventral ring that Berwick and Chomsky's proposed implementation requires, or
   leave the arcuate–superior-temporal-sulcus gap the book draws for the macaque?
@@ -1012,3 +1084,17 @@ embedding.
 - Open questions: added a test of an associative account against trained marine mammals' responses to novel sign combinations, and whether the chimpanzee arcuate connection completes the ring Berwick and Chomsky's proposal requires.
 - Digest: thesis, claims 7, 14 and 16, the mirror-sequence and reversible-instruction evidence, the marine-mammal and arcuate challenges, the debates, the out-of-distribution verdict and the open questions updated to match.
 - Adversarial check of this pass: the Jiang et al. (2018) trained lengths (2 and 3), the length-4 test in both monkeys, the length-5 test in monkey G alone and the two-rule training of that monkey alone were re-checked against the PMC full text (PMC6606444), and Section 4 now says the two-rule sequences were trained, not only tested, in one monkey. Section 10 now quotes the book's hedge on the rewiring ("may have arisen from"), says the authors "tentatively link" it to the ring and that their level mapping is speculative, and cites Perani et al. (2011) only for what its verified abstract supports (immature intrahemispheric connectivity in newborns). Because whether the chimpanzee connection completes the ring is open, "removes an argument for saltational origin" became "weakens", here and in digest claim 16. The Summary bullet on the tract now records that no reply was found and that ring completion is open; Section 8's closing sentence says the investigators "questioned" the syntactic interpretation rather than "disputed" the mechanism.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- S13 (consistency), Section 4: Jiang et al. (2018) now states the verifier's resolution: both macaques were trained on repeat and mirror sequences (not mirror only) of lengths 2 and 3 only, transferred to untrained length 4 before any length-4 training, and were trained on length 4 (about 10,000 trials each, per the Methods) only after all transfer tests; the about-60% length-4 accuracy is post-training performance, and the paper does not say which trials its 10,000–25,000 range counts.
+- S13 (consistency), Section 4: the test conditions the verifier recorded (every test trial rewarded, chance set at 1/24 for length 4, no first-day accuracy in the main text) and the trained monkeys' ordinal-position pattern, against the children's chunking, added.
+- S13 (consistency), Section 4 challenges: "trained mirror lengths 2 and 3" corrected to trained lengths 2 and 3, the transfer placed before length-4 training, and the authors' own scope limit added (both grammars "may be accommodated by a simple 'stack'"; more complex supra-regular grammars untested).
+- S07 (source added), Section 8: Schusterman and Gisiner (1997) now cited directly as a verified work whose text was not read; its content is attributed to Cook et al. (2021) and to Schusterman, Reichmuth Kastak and Kastak (2002), which states the associative position (general learning processes, *if ... then* rules, learning by exclusion); the 1989 parsimony argument (Schusterman and Gisiner 1989) added as the argument it continues.
+- S07 (source added), Section 8: the scope of the challenge stated: it targets mechanism, not sign classes; the 2002 chapter credits rules with only "part of the performance", still calls Rocky's position-based sign classes "evidence of syntactic comprehension" and puts her relational-instruction accuracy above chance but below 50%; Bauer et al. (2020) added as a review that reads the results as "something akin to receptive syntax".
+- S07 (source added), Section 8: the response corrected: Herman (1999) answers Kako, not Schusterman and Gisiner, and is now cited only for that; the response rests on Herman (1988) and Herman (1989), whose arguments (remote associations, exceeding taught sequences, symmetry as a test of reference) are given with its concession that representational evidence is "lacking or weak for the sea lion Rocky", dated before the 1992 study; no Herman reply to the 1997 chapter was found.
+- S07, Section 8: Rocky's name now cited to Herman (1989), Schusterman et al. (2002) and Cook et al. (2021), and Cook et al. described as a review by researchers Schusterman mentored instead of "a later review from her laboratory", which the cook2021mind record does not support (bibliography rebuild, S26).
+- S07, Section 8 thesis, Table 3 (Rocky row) and the Summary's role-structure bullet: Herman's 1989 concession for the sea lion added beside the investigators' associative reading.
+- S07, Open questions: the associative-account question extended to non-adjacent units in anomalous strings, the remote associations Herman argued limit associative chains.
+- Digest: claims 7 and 14, the mirror-sequence evidence (the wrong ordering "after 10,000 to 25,000 trials" removed), the within-depth and marine-mammal challenges and the sea-lion open question updated to match.
+- Adversarial check of this pass: the Section 4 Jiang et al. (2018) text and the Section 8 sea-lion text were re-checked against the note 07 and note 17 round-2 addenda and the jiang2018production and p91 records. The stack caveat is now introduced as a limit on grammar class, not depth ("in a similar way" overstated the parallel). Section 8 now quotes the 2002 chapter's "part of the performance" with its "relatively simple forms of learning" (dropping "only", which set it against the same chapter's *if ... then* statement), gives "evidence of syntactic comprehension" as the 2002 chapter citing Gisiner and Schusterman (1992), and says the remote-association link is not in the abstract of Herman's 1989 reply, the only part read (its full text is closed). For balance, the Section 8 thesis and closing sentence, Table 3's Rocky row, the Summary bullet and digest claim 14 now add that the investigators still called Rocky's position-based sign classes syntactic comprehension, and quote Herman's "lacking or weak" rather than "weak"; "the main defender" became "Herman", and "the dolphins" became "the dolphin" where the 1989 reply (about Akeakamai) is meant. Digest: "a simple stack fits" became "may accommodate", following the source.

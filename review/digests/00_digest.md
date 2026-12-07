@@ -22,16 +22,20 @@ meet D1 and fail D2, the grid code is digit-structured with analog values, vehic
 discreteness never settles format, and object files give D1 evidence and contested D2
 evidence for the set of indexes [Marr:A/I]. The argument for operations over variables
 stands independently of infant rule learning, which failed close and 30-laboratory
-replications and a follow-up, with no reply by the original authors located [Marr:A];
-structure dependence is established in human behaviour, but its neural correlates are
-correlational and partly contested, and at child scale learners without built-in
-hierarchy generalised linearly or failed to acquire the constructions tested, with two
-contested exceptions [Marr:C/A]. No trained network has been shown to meet the
-nomological criterion of systematicity, guaranteed truth preservation resides in the
-discrete components of engineered hybrids, discrete logical operators in infants and
-animals are unestablished, the inferential core of deduction does not require the language
-network (imaging contested), and Fodor's globality worry, now partly formal, binds every
-architecture [Marr:C/A].
+replications and a follow-up, with no reply by the original authors located; the three
+strongest remaining infant studies are unreplicated and rest on identity relations
+[Marr:A]. Structure dependence is established in human behaviour, but its neural
+correlates are correlational and partly contested, and at child scale learners without
+built-in hierarchy generalised linearly or failed to acquire the constructions tested,
+with two partial, contested exceptions; zero-shot nested-agreement failures in
+transformers hold only for the models, prompts and depths tested [Marr:C/A]. No trained
+network has been shown to meet the nomological criterion of systematicity, guaranteed
+truth preservation resides in the discrete components of engineered hybrids, discrete
+logical operators in infants and animals are unestablished, the inferential core of
+deduction does not appear to require the language network on thin evidence (one
+stimulation study; two aphasic patients given no purely deductive task; frontal lesions
+show only that language is not sufficient; imaging contested), and Fodor's globality
+worry, now partly formal, binds every architecture [Marr:C/A].
 
 ## Key claims
 
@@ -49,9 +53,11 @@ architecture [Marr:C/A].
    evidence is needed [@quiltydunn2023best] [Marr:C/A]. *Established* (conceded).
 4. Standard neuroscience methods failed to recover a simulated microprocessor's architecture
    [@jonas2017could], and reverse inference weakens as selectivity falls
-   [@poldrack2006cognitive]; the dissociation of deduction's inferential core from language
-   shows only that language is not necessary for that core [@reverberi2009cortical;
-   @coetzee2022dissociating; @kean2026evidence] [Marr:A/I]. *Methodological; the
+   [@poldrack2006cognitive]; evidence dissociating deduction's inferential core from
+   language can show only that language is not necessary for that core
+   [@coetzee2022dissociating; @kean2026evidence], and frontal lesions impairing deduction
+   with language preserved show only that language is not sufficient
+   [@reverberi2009cortical; @monti2012logic] [Marr:A/I]. *Methodological; the
    microprocessor result is a single study.*
 5. Open-ended computation needs an addressable read/write memory [@gallistel2009memory]
    [Marr:C/I]; the step to a digital, molecular store is *contested*
@@ -88,7 +94,8 @@ architecture [Marr:C/A].
     [@mcclelland2002rules].
 13. Infant algebraic rule learning [@marcus1999rule] shows a small meta-analytic effect
     [@rabagliati2019profile] but failed a four-lab replication [@geambasu2023robustness],
-    ManyBabies 3 [@visser2026manybabies] and a six-month follow-up at 11 to 18 months
+    ManyBabies 3 (Bayes factors favouring the null, BF01 = 29.72 for the rule-learning
+    term) [@visser2026manybabies] and a six-month follow-up at 11 to 18 months
     [@wagner2026stability] [Marr:A]. *Failed replication*; no reply by the original authors
     located (7 December 2026); the training-space argument does not rest on it
     [@marcus1998rethinking].
@@ -105,11 +112,14 @@ architecture [Marr:C/A].
     partly *contested*; Musso et al.'s unreal rules, only half of them count-based, were
     learned to high accuracy though with slower responses, so their contrast is neural, not
     one of attainable accuracy.
-16. Two macaques, after 10,000 to 25,000 training trials, produced supra-regular mirror
-    sequences and transferred above chance to untrained length 4; length 5 and a two-rule
-    embedding were tested in one monkey only [@jiang2018production] [Marr:A]. *Single
-    study*; most children learned after five demonstrations, and the authors locate the
-    human advantage in "speed and learning strategy".
+16. Two macaques trained on repeat and mirror grammars at lengths 2 and 3 only produced
+    supra-regular mirror sequences above chance on untrained length 4; only one monkey was
+    tested on length 5 and trained on a two-rule program. Length-4 training (about 10,000
+    trials each) came after these tests, the paper does not say which trials are counted in
+    its 10,000 to 25,000 before about 60% correct on length 4, and the monkeys still relied
+    on ordinal memory [@jiang2018production] [Marr:A]. *Single study*; most children learned after
+    five demonstrations by chunking, and the authors locate the human advantage in "speed
+    and learning strategy".
 17. Meta-learned systematicity [@lake2023human] failed a re-test [@goodale2026fodor], and
     near-ceiling benchmark results used explicit scaffolds [@qiu2022improving;
     @zhou2023least; @drozdov2023compositional] [Marr:C/A] (linked to architecture by the
@@ -138,7 +148,8 @@ architecture [Marr:C/A].
 - **Default inflection** (adults): novel and unusual-sounding verbs take *-ed* regardless of
   similarity; irregulars are graded [@prasada1993generalisation; @marcus1995german] [Marr:A].
 - **ManyBabies 3** (650 infants, 30 laboratories): registered conceptual replication of rule
-  learning; no effect, Bayes factor favouring the null [@visser2026manybabies] [Marr:A].
+  learning; no effect, Bayes factors favouring the null (BF01 = 29.72), null also in the
+  subset matching the original design [@visser2026manybabies] [Marr:A].
 - **Alignment of a random network** (language model): non-linear maps reached 100%
   interchange-intervention accuracy for a task the model could not perform, but no alignment
   with disjoint names [@sutter2025nonlinear] [Marr:A/I].
@@ -175,12 +186,16 @@ architecture [Marr:C/A].
   the task is not a sensitive assay [@wagner2026stability]; the ManyBabies 3 authors answer
   stimulus defences, concede an unidentified property, and leave the network-versus-symbol
   question open [@visser2026manybabies]; no reply by Marcus or co-authors located
-  (7 December 2026) [Marr:A]. The strongest remaining infant evidence is three single
-  studies awaiting independent replication [@kovacs2014hierarchical; @hochmann2018infants],
-  among them one EEG study of 150 five-month-olds, read by its authors as a bidirectional
-  mapping "beyond conditioned associations"; variable rule versus identity detector
-  unsettled [@kabdebon2019symbolic] [Marr:A/I]. Failed replication; the training-space
-  argument is unaffected.
+  (7 December 2026) [Marr:A]. The strongest remaining infant evidence for operations over
+  variables is three single studies, none independently replicated: hierarchical
+  repetition patterns at 7 months (14 per experiment, adjacent repetitions only)
+  [@kovacs2014hierarchical], *same* but not *different* at 7 and 12 months
+  [@hochmann2018infants] [Marr:A], and an EEG study of five-month-olds (150 tested across
+  three experiments, 32 to 34 analysed in each; the reversed-order result from 34 infants
+  in one experiment), read by its authors as a bidirectional mapping "beyond conditioned
+  associations" [@kabdebon2019symbolic] [Marr:A/I]. All rest on identity relations, so
+  none settles variable rule versus perceptual identity detector [@endress2009perceptual]
+  [Marr:A]. Failed replication; the training-space argument is unaffected.
 - **Past tense**: one integrated mechanism [@mcclelland2002rules] versus rule plus
   dissociations [@pinker2002past; @ullman1997neural]; many stochastic rules beat analogy
   [@albright2003rules] [Marr:A]. Contested.
@@ -198,18 +213,30 @@ architecture [Marr:C/A].
   Contested.
 - **Source of structure dependence** [@ambridge2008structure]: input present but too rare
   [@legate2002empirical] [Marr:A]. Concerns source, not existence.
-- **Macaque recursion** [@jiang2018production; @ferrigno2020recursive]: transfer to length 4
-  in both monkeys, length 5 in one; the authors locate the human difference in "speed and
-  learning strategy"; the camp replies that embedded outputs do not show a recursive
-  procedure [@watumull2014recursion] [Marr:A].
+- **Macaque recursion** [@jiang2018production; @ferrigno2020recursive]: after training on
+  lengths 2 and 3 only, transfer to untrained length 4 in both monkeys, length 5 in one;
+  length-4 training came afterwards, and ordinal memory persisted; the authors locate the
+  human difference in "speed and learning strategy"; the camp replies that embedded
+  outputs do not show a recursive procedure [@watumull2014recursion] [Marr:A].
 - **Language-model syntax** [@gulordava2018colorless; @warstadt2020blimp] [Marr:C], evidence
-  against the hierarchy criterion only by a stated linking inference [Marr:C/A]: failure on
-  lengthened embeddings [@lakretz2022transformers]; linear-rule bias [@mccoy2020syntax],
-  including from child-directed speech [@yedetore2023poor]; no parasitic gaps or ATB from
-  child-sized corpora [@lan2024large]; contested exceptions, a hierarchical bias after
-  child-directed pretraining on an amount not shown to be child-sized [@mueller2023plant]
-  and filler–gap and islands from 90 million or more tokens of adult-directed text
-  [@wilcox2024using] [Marr:C/A]. Open.
+  against the hierarchy criterion only by a stated linking inference [Marr:C/A]. Replies:
+  zero-shot, GPT-2 and RoBERTa models fell below chance on the embedded verb in one or
+  both incongruent conditions of lengthened nested agreement, above chance on the main
+  dependency [@lakretz2022transformers] [Marr:C]; challenge: a larger model, also below
+  chance zero-shot, beat human error rates with a two-shot prompt, and first-encounter
+  humans were not clearly above chance [@lampinen2024can]; counter-reply: prompting need
+  not make the comparison fair [@dentella2025language], none from Lakretz et al.; a
+  preprint (not peer reviewed) finds zero-shot failure at intermediate depths in most of 12
+  models and, with prompting, parity with humans in the best two, not superiority
+  [@zhang2026humanlike] [Marr:C]. Linear-rule bias
+  [@mccoy2020syntax], including from child-directed speech [@yedetore2023poor]; no
+  parasitic gaps or ATB from child-sized corpora [@lan2024large]. Partial, contested
+  exceptions: after pretraining on 5 million words of child-directed speech (below a
+  three-year-old's input on Yedetore et al.'s estimate) and synthetic fine-tuning, a 0.73
+  majority, not consistent, hierarchical preference on question formation, with
+  passivisation near ceiling from every corpus [@mueller2023plant], against children's
+  near-categorical profile [@crain1987structure]; and filler–gap and islands from 90
+  million or more tokens of adult-directed text [@wilcox2024using] [Marr:C/A]. Open.
 - **Systematicity critiques**: the datum begs the question and systematic capacities abound
   outside language [@cummins1996systematicity; @cummins2012precis]; maps are systematic
   [@camp2007thinking]; language's systematicity unclear [@johnson2004systematicity];
@@ -226,11 +253,19 @@ architecture [Marr:C/A].
 - **Deduction network**: imaging contested, core regions outside language
   [@monti2007functional; @monti2009boundaries] versus a meta-analysis of 28 studies finding
   left inferior frontal gyrus and not the core regions, without "definitive evidence" of
-  syntactic processing [@prado2011brain]; lesion, stimulation and aphasia data support the
-  necessity claim for the inferential core [@reverberi2009cortical;
-  @coetzee2022dissociating; @kean2026evidence]; language regions may serve encoding,
-  content and generation [@goel2000dissociation; @reverberi2007neural] [Marr:I]. Core
-  replicated by inference across literatures; format undecided.
+  syntactic processing [@prado2011brain]; frontal lesions impair elementary deduction with
+  language preserved, which shows only that language is not sufficient
+  [@reverberi2009cortical; @monti2012logic] [Marr:A/I]; the necessity claim rests on left
+  BA 44 inhibition sparing deduction [@coetzee2022dissociating] and two men with severe
+  agrammatic aphasia who matched controls on rule induction and exceeded age norms on
+  matrix reasoning but were given no purely deductive task [@kean2026evidence] [Marr:I];
+  challenge: two cases, while aphasic stroke patients as a group are disproportionately
+  impaired on relational matrix items [@baldo2010relational]; reply: evidence from such
+  rare cases is "precious and important" and dissociations outweigh associations
+  [@kean2026evidence] [Marr:A/I]; language regions
+  may serve encoding, content and generation [@goel2000dissociation;
+  @reverberi2007neural] [Marr:I]. Necessity an inference across thin, convergent
+  evidence; purely deductive reasoning in severe aphasia untested; format undecided.
 - **Proofs without a checker** (non-peer-reviewed) [@luong2025advanced]: a gap between answers
   and valid proofs [@dekoninck2025open] [Marr:C].
 - **Globality** [@fodor2000mind]: replies [@pinker2005mind; @samuels2010classical]; now formal
@@ -265,9 +300,12 @@ architecture [Marr:C/A].
 - **Operations over variables**: default-rule signature in adult inflection, mechanism
   contested [Marr:A]; infant algebraic rules unsupported after replication and a
   follow-up, no reply located, three unreplicated single studies remaining, one of them
-  EEG [Marr:A]; monkey
-  prefrontal rule neurons and language-model variable heads (single laboratory) are
-  implementational candidates [@wallis2001single; @yang2025emergent] [Marr:A/I];
+  EEG, all resting on identity relations [Marr:A]; monkey prefrontal rule neurons and
+  language-model variable heads (single laboratory) are implementational candidates
+  [@wallis2001single; @yang2025emergent] [Marr:A/I]; an earlier, independent report of an
+  "abstraction head" in small transformers trained from scratch rests on attention maps
+  alone, without causal tests, and does not replicate the mechanism
+  [@alsaeedi2025emergence] [Marr:A/I];
   back-propagation networks argued unable to generalise outside the training space
   [Marr:C/A].
 - **Role–filler binding**: adults code roles spontaneously, with a soft limit near four
@@ -277,12 +315,15 @@ architecture [Marr:C/A].
   [Marr:A]; language models symbol-like in function, continuous in format [Marr:A/I].
 - **Hierarchical recursion**: structure dependence established in children and adults
   [Marr:C]; description length predicts errors in French and Munduruku participants
-  [@amalric2017language] [Marr:A]; neural correlates contested [Marr:I]; macaques reach
-  supra-regular production slowly (length 4 in both, length 5 in one), centre-embedding
-  only with extra exposure [Marr:A]; language models score 83.0% against 88.6% on minimal
-  pairs [Marr:C] but fail lengthened embeddings, with no causal nested mechanism [Marr:A];
-  at child scale linear generalisation or failure on the constructions tested, with two
-  contested exceptions [Marr:C/A].
+  [@amalric2017language] [Marr:A]; neural correlates contested [Marr:I]; macaques trained
+  on lengths 2 and 3 transfer supra-regular production to untrained length 4 (length 5 in
+  one), but learn slowly and keep an ordinal strategy, and induce centre-embedding only
+  with extra exposure [Marr:A]; language models score 83.0% against 88.6% on minimal pairs
+  and fall below chance zero-shot on some lengthened nested agreement, a failure that a
+  two-shot prompt removed in larger models in one study and prompting brought to human
+  parity only in the best two of 12 models in a preprint [Marr:C], with no causal
+  nested mechanism [Marr:A]; at child scale linear generalisation or failure on the
+  constructions tested, with two partial, contested exceptions [Marr:C/A].
 - **Systematic OOD generalisation**: humans err too, which the camp reads as performance
   errors over a systematic competence [Marr:A]; no trained network has been shown to meet
   the nomological criterion [Marr:C/A]; whether classicism meets the critics' explanatory
@@ -291,7 +332,9 @@ architecture [Marr:C/A].
   [@cesanaarlotti2018precursors], but discrete operators unestablished [Marr:A]; animal
   logical operators unestablished [Marr:C/A]; adult attitudes respond to logical
   intervention [@mandelbaum2016attitude] [Marr:A]; imaging of a brain deduction network
-  contested, inferential core not dependent on the language network [Marr:I]; hybrids
+  contested; frontal lesions show language not sufficient; the inferential core appears
+  not to depend on the language network on one stimulation study and two aphasic patients
+  without a purely deductive task [Marr:I]; hybrids
   guaranteed by their discrete component, formalisation unguaranteed [Marr:A/I]; models
   without a checker carry no guarantee [Marr:C].
 - **Addressable memory**: argued from the nature of computation [Marr:C/I]; no molecular
@@ -306,8 +349,11 @@ architecture [Marr:C/A].
 - Does a filler code trained on one role decode the same filler in the other role, and does
   perturbing a neural role code reassign fillers without degrading them?
 - Do infants extract algebraic rules from meaningful stimuli in a preregistered multi-lab
-  study, and does the five-month EEG structure–label result replicate in another laboratory?
+  study, and do the three strongest single studies (including the five-month EEG
+  structure–label result) replicate in other laboratories, separating a variable rule from
+  an identity detector?
 - Do infants and monkeys use a discrete disjunctive syllogism in four-cup designs?
+- Do people with severe aphasia solve nonverbal, purely deductive tasks?
 - Can a trained network be shown strongly systematic by architecture?
 - Which alignment maps and accuracy threshold make "network N implements algorithm H"
   non-trivial?

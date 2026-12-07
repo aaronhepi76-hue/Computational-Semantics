@@ -742,10 +742,16 @@ which a visual model cannot explain (a symbolic model also outperformed a visual
 on their data) [@adriano2025sensitivity]; and baboons trained to categorise
 perpendicularity and parallelism did not thereby acquire it (a preprint)
 [@dighierobrecht2026testing] [Marr:A]. In sequence production, two macaques trained on
-mirror-symmetric spatial sequences over 10,000 to 25,000 trials transferred above chance
-to an untrained length of four items; length five and a two-rule embedding were tested
-in one monkey only. Preschoolers learned within a few demonstrations by chunking, and
-the authors conclude that "human uniqueness may lie in the speed and learning strategy"
+repeat and mirror grammars with spatial sequences of lengths 2 and 3 only then produced
+mirror-symmetric sequences above chance on untrained length-4 sequences, in rewarded
+test blocks; only one monkey was tested on length 5, and only that monkey was trained on
+a two-rule program, which it generalised to untrained shapes. Length-4 training (about
+10,000 trials per monkey) came after these tests; the paper reports 10,000 to 25,000
+training trials before performance reached about 60% correct on length 4, without saying
+which trials that range counts. Even after that training the monkeys relied on ordinal
+memory, whereas most children aged 5 to 6 learned after five demonstrations by chunking.
+The authors note that both grammars tested "may be accommodated by a simple 'stack'" and
+conclude that "human uniqueness may lie in the speed and learning strategy"
 [@jiang2018production] [Marr:A]; monkeys generalised centre-embedded sequences only with
 additional exposure [@ferrigno2020recursive] (Chapter 06).
 
@@ -1012,45 +1018,79 @@ debate.
 | What stores a symbol? | Molecular, addressable read/write memory [@gallistel2009memory; @gallistel2017coding] | Engram connectivity or neural-circuit codes [@ryan2015engram; @kazanina2023neural] | Unresolved; no molecular code for a learned quantity demonstrated (Chapter 08) |
 | How much association? | Gallistel: none as explanatory framework, conditioning being recast as the learning of intervals and rates that drive decisions, set against the associative framework [@gallistel2000time], and LTP not explaining the properties of associative learning [@gallistel2013neuroscience]; Albright and Hayes: more rules in place of an associative lexicon [@albright2003rules]; Embick and Marantz: grammar plus memorised, similarity-organised, frequency-sensitive stem lists in place of whole-form storage of irregulars [@embick2005cognitive] (checked against the 2000 draft) | An associative memory for irregulars beside a default rule [@pinker1999words]; rules combined with learned statistics [@marcus2001algebraic] | Unresolved (Sections 4 and 6) |
 | Analog or discrete formats? | Magnitudes as symbols for reals [@gallistel2000nonverbal] | Analog, iconic or rational-number content [@carey2009origin; @clarke2021number]; perception wholly iconic [@block2023border] | Pluralism widely accepted; the border is disputed [@quiltydunn2020perceptual; @fodor2007revenge] (Chapter 13) |
-| Language and thought | A LoT prior to language [@fodor1975language; @gallistel2011prelinguistic] | Language as instrument of thought [@berwick2016why; @watumull2024language]; language as combinatorial glue [@spelke2003makes; @carruthers2002cognitive] | Adult dissociations favour a LoT independent of the language network, with qualifications (below; Chapter 07) |
+| Language and thought | A LoT prior to language [@fodor1975language; @gallistel2011prelinguistic] | Language as instrument of thought [@berwick2016why; @watumull2024language]; language as combinatorial glue [@spelke2003makes; @carruthers2002cognitive] | Adult dissociations favour a LoT independent of the language network for reorientation and structure-dependent arithmetic; for deduction the evidence is thinner and contested (imaging that other imaging contests, one stimulation study, two aphasic patients given no purely deductive task), with qualifications (below; Chapter 07) |
 | Networks: rival or implementation? | Implementation at best [@fodor1988connectionism; @fodor1990connectionism] | Integrated levels [@smolensky1988proper; @smolensky2022neurocompositional] | Turns on whether constituents are causally tokened (Chapter 12) |
 
-The language–thought row needs qualification. Agrammatic patients solved recursive
-bracket equations [@varley2005agrammatic] [Marr:A]; global aphasics retain arithmetic,
-logic, theory of mind, music and navigation, with little or no engagement of the
-language network in non-linguistic tasks [@fedorenko2016language] [Marr:A/I]; logical
-inference alone recruited frontal "core" regions, though it shared frontoparietal
-support areas with linguistic inference [@monti2009boundaries] [Marr:I]; and the
-language network is not engaged during formal logical reasoning, while patients with
-severe aphasia perform logic tasks normally [@kean2026evidence] [Marr:I]. The
+The language–thought row needs qualification. Three men with severe agrammatic aphasia
+solved recursive, structure-dependent bracket equations [@varley2005agrammatic], and one
+further patient with severe aphasia judged and simplified algebraic expressions
+[@klessinger2007algebra] [Marr:A]; a review reports that global aphasics retain
+arithmetic, logic, theory of mind, music and navigation, with little or no engagement of
+the language network in non-linguistic tasks [@fedorenko2016language] [Marr:A/I];
+logical inference alone recruited frontal "core" regions, though it shared
+frontoparietal support areas with linguistic inference [@monti2009boundaries] [Marr:I];
+in healthy adults (23 for the syllogism task) the language network did not respond to
+deductive difficulty [@kean2026evidence]; and inhibiting left BA 44 impaired linguistic
+but not deductive reasoning [@coetzee2022dissociating] [Marr:I]. The lesion evidence for
+deduction is thinner: two men with severe agrammatic aphasia performed like age-matched
+controls (40 in all) on rule induction and above age norms on matrix reasoning, but no
+purely deductive task was given to people with severe aphasia, since the syllogism task
+was used only in the fMRI study [@kean2026evidence] [Marr:I]. The authors acknowledge
+that the aphasia component "includes only two participants" and that the findings should
+be extended to non-verbal, purely deductive tasks; they reply that profound aphasia is
+rare, that intact cognition in such cases is "precious and important, even if it comes
+from a handful of participants", and that dissociations weigh more than lesion
+associations because stroke damage does not respect functional boundaries
+[@kean2026evidence]. The imaging evidence is itself contested: content-based syllogisms
+recruit a left temporal system [@goel2000dissociation] and a meta-analysis of 28 studies
+found a left frontoparietal deductive system including left inferior frontal gyrus
+[@prado2011brain], while Monti and Osherson reply that language serves only the initial
+encoding of verbally presented premises [@monti2012logic] [Marr:I] (Chapter 07). The
 verbal-shadowing result for language as glue [@hermervazquez1999sources] appeared with
 incidental learning but not explicit instructions, and not in a larger room
-[@ratliff2008language; @hupbach2007spatial]; people with severe aphasia reoriented using
-landmark and geometric cues like controls, even under a concurrent verbal task, in a
-small lesion series [@bek2010language]; and verbal interference with adult false-belief
-reasoning was matched by an equally demanding non-verbal load [@dungan2012matched] and
-had no specific effect in a non-verbal cartoon paradigm [@forgeotdarc2011belief]
-[Marr:A]. This evidence is replicated across methods and laboratories for reorientation,
-arithmetic, formal deduction and belief attribution (gap note 15 withdraws an earlier
-note's "robust" and "most of the camp"), but most lesion series are small, all concern
-adults who had language before injury, and it does not extend to reasoning in general.
-In 107 left-hemisphere stroke patients, those with aphasia were disproportionately
-impaired on the relational items of Raven's matrices, with left temporal and inferior
-parietal lesions [@baldo2010relational]; card-sorting performance tracked language
-comprehension and naming [@baldo2005problem]; and people with aphasia are selectively
-impaired on single-dimension categorisation, in a series of twelve [@lupyan2013linking]
-[Marr:A/I]. That the relational and card-sorting deficits lie in verbal working memory
-or inner speech is the Baldo group's suggestion [@baldo2015impaired], not a tested
-account; on it, the deficits fit a role for inner speech in maintaining task goals
-rather than thought formatted in natural language [@jackendoff1996language]. The
-LoT-first reply is that fluid-intelligence loss tracks multiple-demand rather than
-language damage [@woolgar2018fluid], and that the categorisation effect concerns
-selecting a dimension, which a label can cue; the lesion overlap between left temporal
-cortex and relational reasoning remains unexplained. The inference from network
-non-overlap [Marr:I] to format [Marr:A] licenses only the conclusion that thought does
-not use the language network's computations, not that it lacks language-like constituent
-structure. The Chomskyan reply adds that dissociation studies test performance, not
-competence [@watumull2024language].
+[@ratliff2008language; @hupbach2007spatial], and in a further study only when
+instructions were unclear and extraneous visual information was present [@bek2013dual];
+people with severe aphasia reoriented using landmark and geometric cues like controls,
+even under a concurrent verbal task, in a small lesion series [@bek2010language]
+[Marr:A]. For belief attribution the lesion evidence is two single cases of severe
+grammatical impairment [@varley2000evidence; @apperly2006intact], and in healthy adults
+verbal interference with false-belief reasoning was matched by an equally demanding
+non-verbal load [@dungan2012matched] and had no specific effect in a non-verbal cartoon
+paradigm [@forgeotdarc2011belief] [Marr:A]. The evidence is therefore of unequal
+strength (gap note 15 withdraws an earlier note's "robust" and "most of the camp"). It
+is replicated for landmark-geometry reorientation (a small lesion series and dual-task
+studies from more than one laboratory) and for structure-dependent arithmetic (one
+lesion study of three patients, with imaging from another laboratory in which the
+mathematical content of advanced mathematical statements engaged regions outside the
+language areas [@amalric2016origins; @amalric2019distinct]); for formal deduction it
+rests on imaging that other imaging studies contest and on one stimulation study, with
+lesion support from one study of two patients given no purely deductive task; belief
+attribution (two single cases) and algebra (one case) are single-case extensions, not
+part of the common claim. Most lesion series are small, all concern adults who had
+language before injury, and the claim extends neither to reasoning in general nor to the
+retrieval of exact arithmetic facts, which are acquired in a language-specific format
+[@dehaene1999sources; @spelke2001language] [Marr:A]. In 107 left-hemisphere stroke
+patients, those with aphasia were disproportionately impaired on the relational items of
+Raven's matrices, with left temporal and inferior parietal lesions
+[@baldo2010relational]; card-sorting performance tracked language comprehension and
+naming [@baldo2005problem]; and people with aphasia are selectively impaired on
+single-dimension categorisation, in a series of twelve [@lupyan2013linking] [Marr:A/I].
+Kean and colleagues' two patients, whose lesions included left temporal cortex, scored
+above age norms on matrix reasoning, so two selected cases and a group disagree on one
+task family; on gap note 15's reading the open question is why the cases differ from the
+group, not why logic differs from matrix reasoning [@kean2026evidence;
+@baldo2010relational] [Marr:A/I]. That the relational and card-sorting deficits lie in
+verbal working memory or inner speech is the Baldo group's suggestion
+[@baldo2015impaired], not a tested account; on it, the deficits fit a role for inner
+speech in maintaining task goals rather than thought formatted in natural language
+[@jackendoff1996language]. The LoT-first reply is that fluid-intelligence loss tracks
+multiple-demand rather than language damage [@woolgar2018fluid], and that the
+categorisation effect concerns selecting a dimension, which a label can cue; the lesion
+overlap between left temporal cortex and relational reasoning remains unexplained. The
+inference from network non-overlap [Marr:I] to format [Marr:A] licenses only the
+conclusion that thought does not use the language network's computations, not that it
+lacks language-like constituent structure. The Chomskyan reply adds that dissociation
+studies test performance, not competence [@watumull2024language].
 
 **Open problem.** Does the association between left temporal lesions and
 relational-reasoning deficits survive when task goals are cued non-verbally throughout?
@@ -1094,11 +1134,14 @@ without this exception.
   architecture. Nativism versus bootstrapping is stalled at this level for want of a
   shared definition of expressive power and, on number, on what the initial state can
   express, which Carey concedes is open.
-- [Marr:A/I] Adult dissociations show that reorientation, arithmetic, formal deduction
-  and belief attribution do not use the language network's computations, not that
-  thought lacks language-like constituent structure or that language is unnecessary for
-  reasoning in general; lesion counter-evidence on relational reasoning and card sorting
-  is unexplained, and the inner-speech account of it is untested.
+- [Marr:A/I] Replicated adult dissociations show that landmark-geometry reorientation
+  and structure-dependent arithmetic do not use the language network's computations, not
+  that thought lacks language-like constituent structure or that language is unnecessary
+  for reasoning in general or for exact arithmetic facts. For formal deduction the
+  evidence is contested imaging, one stimulation study and two aphasic patients who were
+  given no purely deductive task; belief attribution rests on two single cases. Lesion
+  counter-evidence on relational reasoning and card sorting is unexplained, and the
+  inner-speech account of it is untested.
 - [Marr:C/A/I] Several of the tradition's weakest inferences cross levels without a
   stated link: from a computational premise to molecular memory (Section 6), from
   behavioural dissociations to a genetic grammar module (Section 4), from model fit to
@@ -1137,6 +1180,8 @@ without this exception.
   features alone?
 - Does the lesion association between left temporal cortex and relational reasoning
   survive non-verbal cueing of task goals?
+- Do people with severe aphasia perform like controls on non-verbal, purely deductive
+  tasks, and do more than two such patients match controls on matrix reasoning?
 
 ## Review log
 
@@ -1218,3 +1263,24 @@ without this exception.
 - Table 4 (R16, R62): the "How much association?" cell split by author, so "none as explanatory framework" applies to Gallistel only and Embick and Marantz keep their frequency-sensitive list memory.
 - Digest: claim 17 and the recursion verdict attribute the shape-result reading to Reviewer #3 with the authors' concession; the rule-camp entry adds the no-*kep* exchange; the Purkinje entry adds "may seem at odds" and the in vitro authors' explanation; "no independent replication" reworded to "none located".
 - Length: these corrections add about 250 words (prose now about 11,450 words excluding citation keys and tags), still above the 9,000-word target.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- S09 (check, corrected), Section 11, Table 4, Summary and Open questions: "patients with severe aphasia perform logic tasks normally" replaced by the full-text result [@kean2026evidence]: two men with severe agrammatic aphasia performed like 40 age-matched controls on rule induction and above age norms on matrix reasoning, and no purely deductive task was given to people with severe aphasia (the syllogism task was used only in the fMRI study, where the language network did not respond to deductive difficulty); the authors' reply on rare cases and dissociations added.
+- S09, Section 11: the disagreement between the two patients' above-norm matrix reasoning and the 107-patient relational-matrix deficit [@baldo2010relational] stated as gap note 15 reads it (two selected cases versus a group on one task family); open question added on non-verbal, purely deductive tasks and on matrix reasoning in more than two such patients.
+- S09 and S17, Section 11: with the deduction claim now resting partly on imaging, the contested imaging literature added in brief [@goel2000dissociation; @prado2011brain] with Monti and Osherson's reply [@monti2012logic] (Chapter 07); inhibition of left BA 44 sparing deduction added [@coetzee2022dissociating].
+- S13 (consistency), Section 8: Jiang et al. restated in the verifier's resolution (repeat and mirror grammars trained at lengths 2 and 3 only; above-chance transfer to untrained length 4 in rewarded test blocks; length 5 and a two-rule program in one monkey; about 10,000 length-4 training trials per monkey after the tests; 10,000 to 25,000 trials before about 60% correct on length 4, of unspecified scope; ordinal memory persisting while children chunk; the authors' note that a simple stack may accommodate both grammars). "Trained ... over 10,000 to 25,000 trials transferred" removed as wrong in order.
+- S17 (consistency), Section 11: "replicated across methods and laboratories for reorientation, arithmetic, formal deduction and belief attribution" replaced by the verifier's tiers: replicated for landmark-geometry reorientation and structure-dependent arithmetic; formal deduction on contested imaging, one stimulation study and one two-patient lesion study; belief attribution (two single cases [@varley2000evidence; @apperly2006intact], with the healthy-adult dual-task nulls) and algebra (one case [@klessinger2007algebra]) as single-case extensions outside the common claim.
+- S17, Section 11: scope now excludes the retrieval of exact arithmetic facts as well as reasoning in general [@dehaene1999sources; @spelke2001language]; Varley et al. stated as three patients; a further conditional shadowing failure added [@bek2013dual]; Fedorenko and Varley marked as a review.
+- S17, Table 4 and Summary: the language–thought status and Summary bullet restricted to reorientation and structure-dependent arithmetic as replicated, with deduction on thinner evidence and belief attribution on two single cases.
+- S06 and S08 (not verified in round 2): no change, as instructed; the Gallistel and King network-model critics and the Raymond and Medina characterisation stay as they were.
+- Digest: claim 20 split by tier with strength labels, the recursion and truth-preserving verdicts corrected, a challenge entry on the two-patient aphasia evidence with the authors' reply, and an open question added.
+- Length: these changes add about 480 words (prose now about 11,900 words excluding citation keys and tags), above the 9,000-word target, because each qualification, challenge and reply is required by the honesty clause.
+
+### Adversarial check of the round-2 pass (2026-12-07)
+
+- Section 8 (S13): "length 5 and a two-rule program were tested in one monkey" corrected to the verifier's statement (only monkey G was tested on length 5, and only it was trained on the two-rule program, which it generalised to untrained shapes); "Even then" made explicit as after the length-4 training.
+- Section 11 (S17): the arithmetic tier no longer says "replicated across methods and laboratories" without an imaging citation; it now names its basis as in the verifier's statement (one lesion study of three patients, with imaging of advanced mathematics from another laboratory [@amalric2016origins; @amalric2019distinct]), and the reorientation tier names a small lesion series and dual-task studies from more than one laboratory.
+- Section 11 (S09): Kean et al.'s own limitation ("includes only two participants"; findings to be extended to non-verbal, purely deductive tasks) added before their reply; "like 40 age-matched controls" restated as "like age-matched controls (40 in all)", since the controls were split across rule sets; Klessinger's case stated as a patient with severe aphasia and the belief-attribution cases as severe grammatical impairment, as their records describe them.
+- Table 4: the deduction clause now lists contested imaging and the stimulation study beside the two patients.
+- Digest: claim 20 cites the arithmetic imaging and labels deduction contested on the imaging side; the two-patient challenge entry is retitled to the aphasia evidence, adds the authors' acknowledgement, and separates Monti and Osherson's reply from the contested imaging it answers; the truth-preserving verdict marks the imaging as contested; the recursion verdict says "generalise centre-embedded sequences", as the chapter does.

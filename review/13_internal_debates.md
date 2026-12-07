@@ -635,8 +635,13 @@ vocabularies over one shared syntax and genuinely different syntaxes. Bracketing
 arithmetic was reported to prime relative-clause attachment and the reverse, across
 languages [@scheepers2011structural; @scheepers2019hierarchical; @pozniak2018cross]; music
 and action structure were reported to prime across domains while flat sequences did not
-[@vandecavey2016domain]; and visual recursion is acquired as well under heavy verbal
-interference [@martins2015representing] [Marr:A]. The priming line is now contested. In a
+[@vandecavey2016domain] [Marr:A]. A dual-task result, that visual recursion is acquired as
+well under heavy verbal interference [@martins2015representing], has also been cited for this
+reading, but it bears on a different question: it shows recursion
+without verbal resources and does not test whether vision and language share one code. Its
+authors later wrote that the same machinery might still serve both domains through a
+domain-general code, and that whether recursion is domain-specific or domain-general
+"remained an open question" [@martins2017cognitive] [Marr:A]. The priming line is now contested. In a
 large-sample replication by an independent group, arithmetic primes built on the original
 stimuli did not shift relative-clause attachment in two replication experiments (273
 calculus students; the in-person experiment preregistered) or with an exponent prime (108
@@ -656,25 +661,39 @@ precedence) [@tooley2026lack; @lau2023representation] do not obviously explain t
 replication sampled calculus students, its reported instructions contain no such reminder,
 and the null held online and in person. Priming licenses the claim of a shared structural
 representation [Marr:A] only if the behavioural effect is robust, so it no longer supports
-the "shared syntax" reading; that reading now rests on the dual-task result above and the
-lesion data of §8.5. Most priming studies also vary attachment side rather than depth, and
-most positive replications share an author.
+the "shared syntax" reading. The dual-task result does not test that reading either, and in
+40 adults, exploratory correlations of auditory with visual recursion (auditory iteration
+also correlated with visual recursion), with the Tower of Hanoi loading on a shared
+component, which their authors read as suggesting domain-general recursive machinery,
+included no linguistic task [@martins2017cognitive] [Marr:A]. What
+remains bearing on a code shared with language is one exploratory lesion correlation (§8.5)
+and the untested music and action primes. No verified evidence currently establishes one
+syntax shared across domains; the "shared syntax" reading is an inference, not a result.
+Most priming studies also vary attachment side rather than depth, and most positive
+replications share an author.
 
 **Status and open problem.** An open programme: the format claim is supported by MDL fits and
 the tactile result, and uniqueness survives as a difference of degree, spontaneity and use of
-time; the "shared syntax" reading has lost its priming support and rests on dual-task and
-lesion evidence. Decisive tests: transfer of a recursive primitive across domains at the
-level of description length, cross-decoding of abstract structure between domains, and a
-high-powered, preregistered cross-domain priming design with many items per condition and a
-processing measure, as the replicators recommend.
+time; the "shared syntax" reading has lost its arithmetic-priming support, is not tested by
+the dual-task result and otherwise rests on one exploratory lesion correlation and the
+unretested music and action primes; no verified evidence establishes it, so it is an
+inference rather than a result. Decisive tests: transfer of a recursive primitive
+across domains at the level of description length, cross-decoding of abstract structure
+between domains, including language, and a high-powered, preregistered cross-domain priming
+design with many items per condition and a processing measure, as the replicators recommend.
 
 ## 8. The relation between natural language and thought
 
-**Thesis.** On present evidence, mature thought is not run in NL: its inferential operations
-in arithmetic, deduction, belief attribution, spatial conjunction and visual recursion survive
-the loss or blocking of language, though the necessity claim does not extend to reasoning in
-general: relational reasoning and card sorting show lesion counter-evidence (§8.1). But some
-concepts are built with a public symbol system, sometimes only in childhood.
+**Thesis.** On present evidence, mature thought is not run in NL. Landmark–geometry
+reorientation (spatial conjunction) and structure-dependent calculation survive the loss or
+blocking of language in evidence replicated across methods; formal deduction does so on
+weaker evidence (imaging, one stimulation study and two aphasic patients who were given no
+purely deductive task); belief attribution rests on two single cases, and visual recursion
+on one dual-task study that blocked verbal resources in healthy adults without testing the
+language network itself. The necessity claim does not extend to reasoning in general, where
+relational reasoning and card sorting show lesion counter-evidence (§8.1), or to the retrieval of exact
+arithmetic facts (§8.4). But some concepts are built with a public symbol system, sometimes
+only in childhood.
 The strong online-medium view is unsupported; Chomsky's view is neither refuted nor
 confirmed. The debates note needs three corrections.
 
@@ -721,10 +740,20 @@ comprehension and naming, and articulatory suppression impaired healthy adults' 
 impaired on card sorting [@baldo2015impaired] [Marr:A/I]. That the difference lies in verbal
 working memory or inner speech is the authors' suggestion [@baldo2015impaired], not a tested
 account; the LoT-first reply is that fluid-intelligence loss tracks MD rather than language
-damage [@woolgar2018fluid]. People with severe aphasia also perform formal logic tasks
-normally [@kean2026evidence] (§8.2). The necessity claim therefore holds for reorientation,
-formal deduction and arithmetic, not for reasoning in general, and the overlap between
-relational reasoning and language is unresolved.
+damage [@woolgar2018fluid]. On the same task family the lesion evidence disagrees: two men
+with severe agrammatic aphasia performed like 40 age-matched controls on rule induction and
+scored above age norms on matrix reasoning [@kean2026evidence] [Marr:A/I], so the
+disagreement is between two selected cases and a group, not between formal logic and matrix
+reasoning. Kean and colleagues reply that profound aphasia is rare, so that even a handful
+of such cases is informative, that patients with milder aphasia may rely on what remains of
+the language network, and that associations
+between language and cognitive deficits can reflect the proximity of language and other
+areas, since stroke damage "does not respect functional boundaries", so that dissociations
+weigh more than associations [@kean2026evidence]. Their patients were given no purely
+deductive task (§8.2). The necessity claim therefore holds for reorientation (a small aphasia
+series plus dual-task studies from several laboratories) and structure-dependent arithmetic
+(§8.5), and more weakly for formal deduction (§8.2); it does not hold for reasoning in
+general, and the overlap between relational reasoning and language is unresolved.
 
 The linguistic-relativity exchange shows the same online profile; it bears on (b) rather
 than (c), since it concerns language-specific categories, not the combination of core-system
@@ -774,9 +803,15 @@ connective-based inferences recruit frontal "core" regions distinct from the lan
 regions used by matched linguistic inferences, with shared frontoparietal support areas
 [@monti2007functional; @monti2009boundaries]; the core regions track deductive load, and
 inhibiting left BA 44 impaired linguistic reasoning but not deduction [@coetzee2018core;
-@coetzee2022dissociating]; algebra dissociates from NL syntax [@monti2012thought]; and the
-language network is not engaged during logical reasoning, which people with severe aphasia
-perform normally [@kean2026evidence] [Marr:I]. The gap note adds the omitted literature.
+@coetzee2022dissociating]; algebra dissociates from NL syntax [@monti2012thought]; and in
+29 adults, individually localised language regions showed no significant response to
+deductive or matrix-reasoning difficulty, though they responded weakly to rule induction
+[@kean2026evidence] [Marr:I]. The same study's aphasia evidence is narrower than its abstract
+suggests: two men with severe agrammatic aphasia performed like controls on rule induction
+and above age norms on matrix reasoning, but the syllogism task was used only in the imaging
+study because it uses verbal stimuli, so no purely deductive task was given to people with
+severe aphasia, and the authors name non-verbal deductive tasks as a needed extension
+[@kean2026evidence] [Marr:A/I]. The gap note adds the omitted literature.
 Content-laden syllogisms recruit left temporal cortex [@goel2000dissociation;
 @goel2003explaining] within a "fractionated" reasoning system [@goel2007anatomy]; generating
 conclusions recruits left BA 44 [@reverberi2007neural; @reverberi2010conditional];
@@ -805,15 +840,27 @@ text could not be checked. The lesion data, which Monti and Osherson read as sho
 are Reverberi and colleagues', whose prefrontal patients Monti and Osherson describe as
 having preserved language skills: left lateral and medial prefrontal patients were impaired
 on elementary deduction and right frontal patients were not, the left lateral patients only
-when working memory was also impaired [@reverberi2009cortical] [Marr:A/I]. Individual
+when working memory was also impaired and the medial patients regardless, with medial
+patients also losing metadeductive sensitivity [@reverberi2009cortical] [Marr:A/I]. Because
+these patients kept their language, the study shows that elementary deduction depends on
+non-linguistic frontal resources and that language is not sufficient for it; it does not
+test whether deduction proceeds without language. Impaired deduction with spared language
+[Marr:I] bears on the non-sufficiency of language [Marr:A]; only spared deduction with
+impaired or blocked language bears on necessity. Individual
 localisers, which show language-selective and MD regions interleaved in Broca's area, and
 the weakness of reverse inference where selectivity is low, favour the reply for the
 inferential core [@fedorenko2012language; @poldrack2006cognitive] [Marr:I]. The imaging
-record is therefore contested; lesion [@reverberi2009cortical], stimulation
-[@coetzee2022dissociating] and aphasia [@kean2026evidence] data support a necessity claim,
-that the inferential core of deduction does not require the language network, while language
-regions may serve verbal encoding, content-laden reasoning and conclusion generation
-[@goel2000dissociation; @reverberi2007neural] [Marr:A/I].
+record is therefore contested. The necessity claim, that the inferential core of deduction
+does not require the language network, rests on inhibition of left BA 44, which spared
+deduction in healthy adults [@coetzee2022dissociating], on imaging in which logical
+inference recruited regions outside the perisylvian language areas [@monti2009boundaries]
+and individually localised language regions did not respond to deductive difficulty
+[@kean2026evidence], which the group-level findings above contest, and on two
+aphasic patients who succeeded on rule induction and matrix reasoning but were given no
+purely deductive task [@kean2026evidence] [Marr:A/I]; it is weaker than the corresponding
+claims for reorientation and arithmetic. Language regions may serve verbal encoding,
+content-laden reasoning and conclusion generation [@goel2000dissociation;
+@reverberi2007neural] [Marr:A/I].
 
 The step from network non-overlap [Marr:I] to "the LoT is not natural language" [Marr:A]
 needs four premises: NL representations would be computed in the localised language network
@@ -822,16 +869,18 @@ abstract syntax shared by NL and thought, §8.5); absence of activation means ab
 (*null*), which lesion tests strengthen; group activations are language-selective
 (*selectivity*), which localiser data undercut; and different networks imply different
 formats (*format individuation*). The last is the weakest: a format is individuated by the
-operations defined over it, not by location. The dissociations therefore license a
-*necessity* claim, that the inferential core of adult deduction, arithmetic and belief
-attribution does not require the perisylvian network, not a claim that the LoT lacks NL-like
-constituent structure.
+operations defined over it, not by location. The dissociations therefore license at most a
+*necessity* claim, that the inferential core of adult arithmetic and, on weaker evidence,
+deduction does not require the perisylvian network (belief attribution resting on single
+cases, §8.4), not a claim that the LoT lacks NL-like constituent structure.
 
 *Correction.* The note's "replicated" holds only for the inferential core, in Monti's
-paradigm, under stimulation and in aphasia, not for deduction as a whole: language regions
-may serve verbal encoding, content-laden reasoning and conclusion generation, and the core
-does not need them. This is an inference across the imaging and lesion literatures, not a
-result any single study has shown [Marr:A/I]; the imaging record on its own is contested.
+paradigm and under stimulation, not for deduction as a whole: language regions may serve
+verbal encoding, content-laden reasoning and conclusion generation, and the core does not
+need them. The aphasia support is two patients given no purely deductive task, and the
+prefrontal lesion study bears on the non-sufficiency of language, not on necessity. This is
+an inference across the imaging and stimulation literatures, not a result any single study
+has shown [Marr:A/I]; the imaging record on its own is contested.
 
 ### 8.3 Mental logic or mental models
 
@@ -881,47 +930,56 @@ a leaner reading of the younger infants' success [@feiman2022development] [Marr:
 
 ### 8.5 Recursion outside language and position (a)
 
-Agrammatic patients solve bracketed arithmetic, though with Arabic notation intact, so they
-show independence from grammar rather than from every symbol code [@varley2005agrammatic]
-[Marr:A/I]. Posterior temporal lesions slow recursive-rule extraction in vision, with visual
-and linguistic embedding accuracies correlated [@martins2019recursive] [Marr:I], on the
+Three men with severe agrammatic aphasia solve bracketed arithmetic, though with Arabic
+notation intact, so they show independence from grammar rather than from every symbol code
+[@varley2005agrammatic] [Marr:A/I]. In 44 patients with chronic left-hemisphere lesions, a
+cohort its authors describe as mildly impaired, posterior temporal lesions slowed
+recursive-rule extraction in vision, and visual and two-level linguistic embedding
+accuracies correlated in an exploratory analysis [@martins2019recursive] [Marr:I], on the
 authors' reading of a slower accumulation rate as less efficient rule extraction [Marr:A].
-Cross-domain priming (§7), once cited for a shared structure-building code, is now contested
-by a failed large-sample replication [@tooley2026lack], so the case for a shared code rests
-on the dual-task result (§7) and the lesion data, which place a shared resource in posterior
-temporal cortex, a syntax hub; advanced mathematics avoids the language network
-[@amalric2019distinct] [Marr:I]. The
-parsimonious reading is a hierarchical code that language uses but does not own (gap-note
-inference). If that
-code is Merge, (a) and (b) converge on a language-independent recursive LoT, and their
-dispute turns on whether "language" names the generative procedure or the perisylvian
-network; if language-specific syntax is a separate specialisation, (b) holds. The evidence
-does not yet decide.
+Arithmetic-to-language priming (§7), once cited for a shared structure-building code, is now
+contested by a failed large-sample replication [@tooley2026lack], and the dual-task result (§7) shows
+recursion without verbal resources without testing whether the code is shared
+[@martins2015representing; @martins2017cognitive]. What bears on a code shared with language
+is therefore this one exploratory lesion correlation and the unretested music and action
+primes (§7). The posterior temporal overlap
+[Marr:I], in a region described as a syntax hub, would support a shared code [Marr:A] only if the same
+representations serve both domains, which a correlation in one lesion sample does not show;
+advanced mathematics avoids the language network [@amalric2019distinct] [Marr:I]. No
+verified evidence currently establishes one syntax shared by language and other domains. A
+hierarchical code that language uses but does not own is the gap note's parsimonious
+reading, but it is an inference, not a result. If such a code is Merge, (a) and (b)
+converge on a language-independent recursive LoT, and their dispute turns on whether
+"language" names the generative procedure or the perisylvian network; if language-specific
+syntax is a separate specialisation, (b) holds. The evidence does not yet decide.
 
 Table 13.2. Positions on language and thought, reconciled
 
 | Position | Adult processing ("run in") | Development ("built by") | Reconciled status |
 |---|---|---|---|
-| (a) I-language as instrument of thought | Depends on whether the generative procedure is the language network; evidence for a shared code now rests on dual-task and lesion data, cross-domain priming being contested | Undecided | Not refuted; converges with (b) if the shared code is Merge |
-| (b) LoT prior to NL | Strong for necessity across arithmetic, deduction, belief, spatial conjunction, visual recursion; not for reasoning in general (relational reasoning) | Partial: some concepts need a symbol system | Supported for adult processing; incomplete developmentally; language-caused frame-of-reference differences contested |
+| (a) I-language as instrument of thought | Depends on whether the generative procedure is the language network; no verified evidence establishes a code shared with language (arithmetic priming contested, music and action primes unretested; the dual-task result shows recursion without language, not sharing; one exploratory lesion correlation) | Undecided | Not refuted; converges with (b) if a shared code exists and is Merge |
+| (b) LoT prior to NL | Necessity replicated for reorientation (spatial conjunction) and structure-dependent arithmetic; weaker for deduction (stimulation and imaging; two aphasic patients given no deductive task); two single cases for belief attribution; visual recursion survives verbal interference in one dual-task study, which does not test the language network; not for reasoning in general (relational reasoning) or exact-fact retrieval | Partial: some concepts need a symbol system | Supported for adult processing; incomplete developmentally; language-caused frame-of-reference differences contested |
 | (c) NL as online medium | Weak: shadowing effects fail under matched or varied conditions | — | Strong form unsupported; lexical codes as optional tools supported |
 | (c-dev) NL builds representations | — | Strong for false belief, with a sensitive period; exact number built by any count list | Supported for specific concepts; constructor often a public notation |
 
 *Corrections.* The research note held that "the adult dissociation evidence is robust and
 has moved most of the camp toward (b)". "Robust" holds only with qualifications: the
-dissociations replicate across methods and laboratories for arithmetic, deduction and belief
-in acquired aphasia, but lesion series are small, all patients had pre-morbid language, the
-deduction imaging is contested, and relational reasoning shows lesion counter-evidence. "Most
+dissociations replicate across methods and laboratories for reorientation and
+structure-dependent arithmetic, but the lesion evidence for deduction is two patients given
+no purely deductive task, belief attribution rests on two single cases, lesion series are
+small, all patients had pre-morbid language, the deduction imaging is contested, and
+relational reasoning shows lesion counter-evidence. "Most
 of the camp" has no source: Fodor, Pinker and Gallistel held (b) before this evidence, Chomsky
 keeps (a) [@chomsky2017language; @watumull2024language], Spelke's later work still frames core
 knowledge as input to composition [@spelke2024precis], and no survey of the camp exists.
 
 **Status and open problem.** (b) for the vehicle of adult thought plus (c-dev) for particular
-concepts best fits the evidence. The decisive missing experiment gives late-L1 and homesigning
-adults the deduction, bracketed-arithmetic and second-order false-belief tasks on which aphasic
-adults succeed, and tests whether aphasia impairs generating conclusions while sparing their
-evaluation, a reconciliation Monti and Osherson raise and argue against but that no aphasia
-study has tested.
+concepts best fits the evidence. The decisive missing experiments give people with severe
+aphasia a non-verbal, purely deductive task, which no study has yet done; give late-L1 and
+homesigning adults that task and the bracketed-arithmetic and second-order false-belief tasks
+that three and one aphasic adults, respectively, passed; and test whether aphasia impairs generating conclusions
+while sparing their evaluation, a reconciliation Monti and Osherson raise and argue against
+but that no aphasia study has tested.
 
 ## 9. The memory substrate: molecular read/write memory or circuit codes
 
@@ -1072,23 +1130,31 @@ attributable to publication bias, with learning most likely from meaningful stim
 [@rabagliati2019profile]; but a close, preregistered four-lab replication with the original
 stimuli found no effect [@geambasu2023robustness], and a 30-lab registered-report conceptual
 replication found strong evidence for the null, with no effect in 30 of 31 samples
-[@visser2026manybabies] [Marr:A]; no reply by Marcus or his co-authors was located. The
-remaining infant evidence is neural. Newborns detect identity relations in speech
-[@gervain2008neonate], which alone does not separate a rule over variables from a perceptual
-identity detector; and in high-density EEG, 150 five-month-olds who heard ABA or AAB
-triplets paired with arbitrary pictures expected the matching picture for new words and in
-reversed order, which the authors read as a bidirectional symbol–referent mapping over
-abstract variables "beyond conditioned associations" [@kabdebon2019symbolic] [Marr:A/I]. It
-is the strongest remaining infant evidence for abstract variables, from a single study
-awaiting independent replication (Chapter 05), and these data do not settle whether the
-structure side needs a variable-based rule rather than an identity detector.
+[@visser2026manybabies] [Marr:A]; no reply by Marcus or his co-authors was located.
+Newborns detect identity relations in speech [@gervain2008neonate], which alone does not
+separate a rule over variables from a perceptual identity detector. The strongest remaining
+infant evidence for operations over variables is three single studies, one neural and two
+behavioural, each awaiting independent replication (Chapter 05; none was located among
+their citing works, searched 7 December 2026). In high-density EEG, 150 five-month-olds
+were tested across three experiments, with 32 to 34 analysed in each: labels predicted by
+ABA or AAB syllable structure were expected for new words and, in one experiment of 34
+infants, in the reversed order, which the authors read as a bidirectional symbol–referent
+mapping over abstract variables "beyond conditioned associations" [@kabdebon2019symbolic]
+[Marr:A/I]. Seven-month-olds (14 per experiment) generalised a repetition pattern over
+word-level repetition patterns, but only when the word patterns had adjacent repetitions
+(p = .044; the joint analysis of both experiments was marginal) [@kovacs2014hierarchical]
+[Marr:A]; and 7- and 12-month-olds learned a rule over *same* but
+not over *different* [@hochmann2018infants] [Marr:A]. All three rest on identity relations,
+so none settles whether a rule over variables or identity-based perceptual primitives is at
+work [@endress2009perceptual] [Marr:A].
 
 **Status and open problem.** The research note judged that "the strongest current challenges
 ... come from inside the rule camp, not from associationism". As stated, this is not supported
 (gap note). Reconciled status: unresolved; the dissociation evidence is contested on
 phonological grounds with partial replies; the associative component and the procedural
 mapping are contested from inside the rule camp; and the infant evidence for algebraic rules is
-weaker than when the hybrid view was formulated. A preregistered multi-site study of unselected
+weaker than when the hybrid view was formulated, now resting on three unreplicated single
+studies of identity relations. A preregistered multi-site study of unselected
 nonfluent patients with shared matched items would settle the first dispute.
 
 ## 11. Neurosymbolic integration and what emergent circuits mean
@@ -1151,8 +1217,14 @@ inference).
 *Emergent circuits.* In 13 open language models an ABA-versus-ABB task is solved by heads that
 map tokens to abstract variables, heads that induce over them and heads that retrieve the bound
 token, though the variables carry some token-specific information [@yang2025emergent]
-[Marr:A/I]. The authors give both readings: at odds with innate symbol processors, yet
-vindicating the claim that symbol processing of some form is necessary, since the network built
+[Marr:A/I]. The mechanism has not been replicated outside its laboratory (Chapter 12). An
+earlier workshop paper by an independent group reported a related "abstraction head" in two-
+and three-layer transformers trained from scratch on digit templates, identified from
+attention maps alone, with no ablation, patching or decoding, and some runs solved a variant
+of the task without it; it neither tests nor replicates the three-stage mechanism in
+pretrained models [@alsaeedi2025emergence] [Marr:A/I]. The authors of the 13-model study
+give both readings: at odds with innate symbol processors, yet vindicating the claim that
+symbol processing of some form is necessary, since the network built
 its own; Geiger and colleagues suggest that "essential aspects of symbolic reasoning can
 emerge from data-driven, nonsymbolic learning processes" [@geiger2023relational], and others
 read modular subnetworks as "obviating the need for specialized symbolic mechanisms"
@@ -1195,12 +1267,12 @@ Table 13.3. Internal debates of the symbolic camp
 | Evolution (§4) | Gradual (Pinker, Bloom, Jackendoff; Martins, Boeckx); single-step Merge (Berwick, Chomsky) | 2019 exchange | Saltation or series (C vs I) | Operation weaker than set formation; nested-only systems | Unresolved; arguments at different levels |
 | Concepts (§5) | Nativism (Fodor, Rey; Leslie, Gelman, Gallistel); bootstrapping (Carey, Beck); rationalist learning (Margolis, Laurence) | Rips et al. 2006 / Margolis and Laurence 2008; Rey 2014 / Carey 2014, 2015 | Can learning raise expressive power? (C) | Formal account under an agreed definition | Unresolved; turns on a definition of expressive power not yet shared and, by Carey's conditional concession, on which resources precede the count list; base widened beyond number (*refined*) |
 | Formats (§6) | Magnitudes as real-valued symbols (Gallistel, Gelman); analog ANS (Carey, Beck); rational ANS (Clarke, Beck); pluralism (Quilty-Dunn, Green); iconic perception (Block) | *BBS* 2021; Block 2023 | How many formats; borders (A) | ANS exact substitution; feature loss in perception | Pluralism widely accepted; three discreteness notions (*refined*) |
-| One LoT or many (§7) | One Mentalese (Fodor); many LoTs (Dehaene, Mandelbaum, Camp) | 2022 programme papers | Shared syntax (A); uniqueness (C) | Cross-domain transfer; cross-decoding; high-powered priming replication | Format claim supported; uniqueness graded; cross-domain priming contested after a failed large-sample replication (*corrected*) |
-| Language and thought (§8) | (a) Chomsky, Berwick, Watumull; (b) Fodor, Pinker, Gallistel; (c) Carruthers, Spelke | Fedorenko et al. 2024 / Watumull 2024; Monti and Osherson 2012 / Prado et al. 2011 | Vehicle of adult thought; constructor of concepts (A) | Late-L1 adults on aphasia-tested tasks | (b) for adult vehicle plus (c-dev); "robust" qualified; necessity not for reasoning in general; "most of the camp" unsupported; deduction imaging contested and "replicated" only for the inferential core; language-caused frame-of-reference differences contested (*corrected*) |
+| One LoT or many (§7) | One Mentalese (Fodor); many LoTs (Dehaene, Mandelbaum, Camp) | 2022 programme papers | Shared syntax (A); uniqueness (C) | Cross-domain transfer; cross-decoding; high-powered priming replication | Format claim supported; uniqueness graded; cross-domain priming contested after a failed large-sample replication; no verified evidence for one syntax shared across domains (*corrected*) |
+| Language and thought (§8) | (a) Chomsky, Berwick, Watumull; (b) Fodor, Pinker, Gallistel; (c) Carruthers, Spelke | Fedorenko et al. 2024 / Watumull 2024; Monti and Osherson 2012 / Prado et al. 2011 | Vehicle of adult thought; constructor of concepts (A) | Late-L1 adults on aphasia-tested tasks | (b) for adult vehicle plus (c-dev); "robust" qualified; necessity replicated for reorientation and arithmetic, weaker for deduction (two aphasic patients given no deductive task; prefrontal lesions show only non-sufficiency), single cases for belief, not for reasoning in general; "most of the camp" unsupported; deduction imaging contested and "replicated" only for the inferential core; language-caused frame-of-reference differences contested (*corrected*) |
 | Deduction format (§8.3) | Mental logic (Rips, Braine); mental models (Johnson-Laird, Khemlani) | 2012 meta-analysis | Format of deduction (A) | Behavioural signatures separating schemas from models | Unresolved; not decidable by localisation (*added*) |
 | Memory (§9) | Molecular (Gallistel, King); engram connectivity (Tonegawa, Josselyn, Ryan) | Langille and Gallistel 2020 | Addressability (A); substrate (I) | Write test for a learned interval; independent Purkinje replication | Unresolved; addressability separated from substrate; cell-intrinsic timing not independently replicated (*refined*) |
-| Association (§10) | Associative framework rejected as explanation (Gallistel); dual route (Pinker, Ullman); hybrid (Marcus); multiple or minor rules (Albright, Hayes, Yang); grammar plus stored stem lists (Embick, Marantz; from their 2000 draft) | Bird et al. 2003 / Ullman et al. 2005; Albright and Hayes 2003 | Where association sits (A); mapping (I) | Multi-site matched-item aphasia study | Three challenges distinguished; infant rule evidence not robust (*corrected*) |
-| Implementation (§11) | Implementation only (Fodor, Pylyshyn, McLaughlin); integrated levels (Smolensky); built-in hybrid (Marcus); learned implementation (Pavlick); emergence from non-symbolic learning, tested by causal abstraction (Geiger and colleagues) | Fodor and McLaughlin 1990; Lake and Baroni 2023 / Goodale and Mascarenhas 2026 | Level theory or rival architecture (A/I) | Causal tokening under constrained alignment | Unresolved; peer-reviewed classical reply exists (*corrected*) |
+| Association (§10) | Associative framework rejected as explanation (Gallistel); dual route (Pinker, Ullman); hybrid (Marcus); multiple or minor rules (Albright, Hayes, Yang); grammar plus stored stem lists (Embick, Marantz; from their 2000 draft) | Bird et al. 2003 / Ullman et al. 2005; Albright and Hayes 2003 | Where association sits (A); mapping (I) | Multi-site matched-item aphasia study | Three challenges distinguished; infant rule evidence not robust, three unreplicated single studies remain (*corrected*) |
+| Implementation (§11) | Implementation only (Fodor, Pylyshyn, McLaughlin); integrated levels (Smolensky); built-in hybrid (Marcus); learned implementation (Pavlick); emergence from non-symbolic learning, tested by causal abstraction (Geiger and colleagues) | Fodor and McLaughlin 1990; Lake and Baroni 2023 / Goodale and Mascarenhas 2026 | Level theory or rival architecture (A/I) | Causal tokening under constrained alignment | Unresolved; peer-reviewed classical reply exists; emergent-head mechanism unreplicated outside one laboratory (*corrected*) |
 
 Three cross-cutting observations follow. First, much of the disagreement arises when an
 argument at one Marr level is answered with evidence from another: intentional versus
@@ -1240,11 +1312,17 @@ feasible designs.
   vehicle discreteness localises the remaining disputes, and the "many LoTs" format claim
   survives while its claim of categorical human uniqueness must be graded; cross-domain
   structural priming, once cited for a shared syntax, is contested after arithmetic-to-language
-  priming failed a large-sample replication (the music and action primes are untested).
-- [Marr:A/I] On present evidence, the inferential core of arithmetic, formal deduction,
-  belief attribution, reorientation and visual recursion does not require the perisylvian
-  language network, but the necessity claim does not extend to reasoning in general
-  (relational reasoning is the counter-case); the deduction imaging record is contested;
+  priming failed a large-sample replication (the music and action primes are untested), and
+  the dual-task result shows recursion without language, not a shared code, so no verified
+  evidence currently establishes one syntax shared across domains.
+- [Marr:A/I] On present evidence, reorientation and structure-dependent arithmetic do not
+  require the perisylvian language network (replicated across methods), formal deduction
+  more weakly so (stimulation and imaging; two aphasic patients given no purely deductive
+  task; the prefrontal lesion data show only that language is not sufficient), and belief
+  attribution only in two single cases; visual recursion survives verbal interference in one
+  dual-task study, which does not test the language network; the necessity claim
+  does not extend to reasoning in general (relational reasoning is the counter-case) or to
+  exact-fact retrieval; the deduction imaging record is contested;
   some concepts are built with a public symbol system; effects of a particular language are
   mostly online, and a language-caused difference in spatial frames of reference is
   contested; network non-overlap licenses only a necessity claim, which cannot decide mental
@@ -1253,9 +1331,10 @@ feasible designs.
   molecular store for learned values is a separate, open implementational claim, and the
   cell-intrinsic Purkinje timing result closest to it lacks independent replication.
 - [Marr:A/I] The dual route faces three distinct challenges and the infant looking-time
-  evidence for algebraic rules failed two multi-lab replications; Gallistel rejects the
-  associative framework, not associative phenomena; meta-learned systematicity has a
-  peer-reviewed classical reply; emergent circuits admit vindicating and deflationary
+  evidence for algebraic rules failed two multi-lab replications, leaving three unreplicated
+  single studies of identity relations; Gallistel rejects the associative framework, not
+  associative phenomena; meta-learned systematicity has a peer-reviewed classical reply;
+  emergent circuits, unreplicated outside one laboratory, admit vindicating and deflationary
   readings until implementation is established with constrained methods.
 
 ## Open questions
@@ -1282,11 +1361,17 @@ feasible designs.
 - Does a recursive primitive learned in geometry transfer to tone sequences in description
   length, and does cross-domain structural priming, including the music and action primes and
   priming of embedding depth, survive a high-powered preregistered design with many items per
-  condition and a processing measure (§7)?
-- Do late-L1 and homesigning adults match aphasic adults on propositional deduction,
-  bracketed arithmetic and non-verbal second-order false belief, and does severe aphasia
+  condition and a processing measure; does any cross-decoding or transfer design that
+  includes a linguistic recursion task show one structural code shared by language and
+  another domain (§7)?
+- Do people with severe aphasia succeed on a non-verbal, purely deductive task, which no
+  study has yet given them; do late-L1 and homesigning adults match aphasic adults on that
+  task, bracketed arithmetic and non-verbal second-order false belief; and does severe aphasia
   impair generating deductive conclusions but not evaluating them, as a reconciliation that
   Monti and Osherson argue against would predict (§8)?
+- Why do two selected cases of severe aphasia score above age norms on matrix reasoning while
+  aphasic patients in a group of 107 stroke patients are impaired on relational matrix items,
+  and does the difference survive matched items and lesion sites (§8.1)?
 - Retested on Haun and colleagues' instructed frame-switching test, rather than a preference
   task, with instructions that avoid left/right words, do Hai||om children switch to an
   egocentric frame as Tseltal-speaking children did (§8.1)?
@@ -1301,8 +1386,10 @@ feasible designs.
 - In a preregistered multi-site study of unselected nonfluent patients, does a regular-past
   deficit survive phonological matching and extend to regular plural and third-person *-s*
   (§10)?
-- Does an independent laboratory replicate the EEG evidence that 5-month-olds map abstract
-  syllable structures bidirectionally onto arbitrary labels (§10)?
+- Does an independent laboratory replicate any of the three remaining infant results (the
+  bidirectional EEG mapping at 5 months, hierarchical repetition patterns at 7 months, a rule
+  over *same* but not *different*), and does any survive a design that separates a rule over
+  variables from identity-based perceptual primitives (§10)?
 - In networks that generalise systematically, does ablating a role or filler subspace, located
   with constrained alignment and role-swapping controls, selectively abolish generalisation to
   novel role–filler combinations (§11)?
@@ -1378,3 +1465,16 @@ feasible designs.
 - R29 (consistency): checked; the chapter already uses the canonical key berwick2016why and cites none of the other duplicated works, so no change was needed.
 - Adversarial check of this pass: §5 marks the application of Fodor's argument to Carey as the research note's and gives Carey's "not ... a shred of evidence" qualifier; §7 drops "first" (Lau's 2023 null predates the replication), flags lau2023representation as a doctoral dissertation, adds the untested language-to-arithmetic direction and cites the moderators; Summary and digest limit the failed replication to arithmetic-to-language priming; §8.1 limits li2019alternative to children, adds the Dutch perseveration explanation and states that Kısa et al. do not rule out a role for language; §8.2 attributes the baseline and deep-operculum points to Monti and Osherson ("not surprising", not "explains") and restores "preserved language skills"; §9 adds the in vitro authors' recording-duration explanation and restates the ricci2023computational model as a proof of principle; §10 attaches "a dual system view" to computation plus list consultation, as in the draft; §11 and digest give geiger2023relational's "suggest".
 - Length: prose grew by about 2,100 words to about 12,200 (excluding tables, citation keys and Marr tags), above the 7,000–10,000 target, because this pass adds challenges, failed replications and replies; no evidential content was cut to compensate.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- S12 (check, corrected), §7, §7 status, Open questions: the dual-task result (martins2015representing) is no longer listed as evidence for one shared syntax; it is reported as recursion without verbal resources, with its authors' later statement that sharing "remained an open question" and their non-linguistic recursion correlations (martins2017cognitive, new); the "shared syntax" reading is now stated to have no verified support and to be an inference; cross-decoding "including language" added to the decisive tests and the open question.
+- S12 (check, corrected), §8.5, Table 13.2 row (a): the shared-code case no longer "rests on dual-task and lesion evidence"; martins2019recursive is given with its sample (44 chronic left-hemisphere patients, described as mildly impaired) and as an exploratory correlation, with the linking inference from posterior temporal overlap to a shared code stated; the hierarchical-code reading is marked as an inference, not a result.
+- S09 (check, corrected), §8.1, §8.2: kean2026evidence restated from the full-text check: two men with severe agrammatic aphasia matched controls on rule induction and exceeded age norms on matrix reasoning, and no purely deductive task was given to them; the fMRI result is stated as no language-network response to deductive or matrix-reasoning difficulty (weak response to rule induction); the disagreement with baldo2010relational is placed between two selected cases and a group, with Kean and colleagues' reply that dissociations weigh more than associations.
+- S16 (consistency, resolved), §8.2, §8.2 correction, Table 13.3: reverberi2009cortical is now cited for the non-sufficiency of language (patients with preserved language impaired; medial patients' metadeductive loss added), not as lesion support for necessity; the necessity claim for deduction now rests on coetzee2022dissociating, the imaging non-response and the two-patient aphasia data, and is stated to be weaker than for reorientation and arithmetic.
+- S17 (consistency, resolved), §8 thesis, §8.1, §8.2 premises paragraph, §8.5, Table 13.2 row (b), §8 corrections, Table 13.3, Summary: the necessity claim is now replicated only for reorientation and structure-dependent arithmetic (three agrammatic patients stated), weaker for formal deduction, and single-case or single-study for belief attribution and visual recursion; exact-fact retrieval is excluded alongside reasoning in general; "replicate ... for arithmetic, deduction and belief" corrected.
+- S09 and S17, §8 status and Open questions: the decisive missing experiment now begins with a non-verbal, purely deductive task in severe aphasia, which no study has given; the deduction task is no longer described as one "on which aphasic adults succeed"; added an open question on two selected aphasic cases above norms on matrix reasoning versus a group impaired on relational items.
+- S18 (consistency, resolved), §10, §10 status, Table 13.3, Summary, Open questions: "The remaining infant evidence is neural" removed as false; the strongest remaining infant evidence is now three unreplicated single studies (kabdebon2019symbolic with 150 tested, 32 to 34 analysed per experiment and the reversed-order result from 34; kovacs2014hierarchical; hochmann2018infants), all resting on identity relations (endress2009perceptual), with the citing-work search date; the open question covers all three.
+- S05 (source, added), §11, Table 13.3, Summary: stated that the Yang et al. mechanism is unreplicated outside its laboratory and added the earlier, independent and weaker workshop report of a related "abstraction head" in small transformers trained from scratch, identified from attention maps alone, which neither tests nor replicates the mechanism (alsaeedi2025emergence).
+- Digest 13: thesis, claims 13, 14, 17 and 18, the deduction evidence row, the deduction, relational-reasoning and priming challenges, the verdict rows for infants, language models, hierarchical recursion and truth-preserving inference, Debates touched and Open questions aligned with the above.
+- Adversarial check of this pass: §7 now reports the martins2017cognitive correlations as exploratory, notes that auditory iteration also correlated with visual recursion and that the Tower of Hanoi only loaded on a shared component; the §7 status line and §8.5 name the unretested music and action primes alongside the lesion correlation, and §8.5 and Table 13.2 row (a) limit the failed replication to arithmetic priming; §8.2 no longer cites monti2009boundaries for a non-response to deductive difficulty (its design contrasts inference types, not load) and notes that the group-level imaging contests the localiser null; the §8 thesis, Table 13.2 row (b) and Summary say that the visual-recursion study blocked verbal resources without testing the language network (S17); the §8 status gives the three and one aphasic adults who passed bracketed arithmetic and second-order false belief; §10 adds kovacs2014hierarchical's p = .044 and marginal joint analysis; digest claim 13, the priming challenge, the hierarchical-recursion verdict and Debates touched aligned.

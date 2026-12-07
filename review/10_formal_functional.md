@@ -66,12 +66,16 @@ usually set human neural selectivity (implementational) against LLM ease of lear
 ## 2. Language and thought come apart in the human brain
 
 **Thesis.** In adults, a left fronto-temporal network selective for language is separable
-from the domain-general multiple-demand (MD) network and from the ToM network, and the core
-of arithmetic, formal deduction, belief reasoning and spatial reorientation survives
-acquired aphasia, although relational matrix reasoning and some categorisation do not
-[Marr:I]. With stated linking premises this
-supports only a necessity claim: the inferential core of these capacities does not require
-the language network's computations [Marr:A]. It does not show that thought lacks
+from the domain-general multiple-demand (MD) network and from the ToM network [Marr:I].
+When language is lost or blocked, landmark-geometry reorientation and structure-dependent
+calculation survive on replicated evidence; formal deduction has weaker support (imaging,
+one stimulation study, and two aphasic patients who were given no purely deductive task);
+belief attribution, event semantics and visual recursion rest on single cases or single
+studies; and relational matrix reasoning and some categorisation are impaired in aphasic
+groups, although two selected cases scored above age norms on matrix reasoning
+[Marr:A/I]. With stated linking premises this supports only a necessity claim, as strong
+for each capacity as its evidence: the inferential core of these capacities does not
+require the language network's computations [Marr:A]. It does not show that thought lacks
 language-like constituent structure.
 
 ### 2.1 Selectivity, necessity and the ToM network
@@ -98,9 +102,18 @@ aphasia [@klessinger2007algebra] [Marr:A/I; the inference runs from a lesion dis
 deduction and algebra dissociate from sentence processing [@monti2009boundaries;
 @monti2012thought], and advanced mathematical reflection in professional mathematicians
 recruits networks outside the language areas [@amalric2016origins] [Marr:I]. The most
-direct recent test found the language network unengaged during inductive or deductive logic
-and logic intact in severe aphasia, with induction recruiting the MD network and deduction
-regions distinct from both [@kean2026evidence] [Marr:I]. Two people with global aphasia also
+direct recent test combined imaging with two patients. In 29 healthy adults (17 to 23 per
+task) with individually localised language regions, the language network did not respond to deductive
+difficulty in syllogisms (with words or with nonwords) or to matrix-reasoning difficulty,
+and responded only weakly, though reliably, to rule induction (its response to sentences
+was more than four times stronger); induction recruited the MD network, and the syllogism
+contrast engaged neither network but frontal and parietal regions found by a whole-brain
+search. Two men with severe agrammatic aphasia, with large left inferior frontal and
+temporal lesions and sentence comprehension at or below chance, performed like 40
+age-matched controls on number-list rule induction and above age norms on matrix
+reasoning. The syllogism task, being verbal, was not given to them, so no purely deductive
+task was tested in aphasia; matrix reasoning "taxes both deductive and inductive
+reasoning" [@kean2026evidence] [Marr:I]. Two people with global aphasia also
 judged the plausibility of pictured events near control level [@ivanova2021language]
 [Marr:I].
 
@@ -163,20 +176,33 @@ syntax (§3.2, p. 14; [@prado2010recomposing]); and that "prefrontal patients wi
 language skills" are impaired on elementary deductions, which "seems to indicate that
 linguistic resources are not sufficient for deductive inference" (§4, p. 15)
 [@monti2012logic]. In the lesion study
-they cite, medial prefrontal patients were impaired whatever their working memory, and left
-lateral patients only when working memory was also impaired [@reverberi2009cortical]
-[Marr:A/I]. Theta-burst inhibition of left BA44 impaired linguistic reasoning but not
-deduction [@coetzee2022dissociating]; people with severe aphasia performed formal logic
-tasks normally [@kean2026evidence]; group-averaged imaging can blur adjacent
-language-selective and MD regions [@fedorenko2012language]; and reverse inference from
-activation to process is weak where selectivity is low [@poldrack2006cognitive] [Marr:I].
-Lesion, stimulation and aphasia data thus support a necessity claim: the inferential core
-of deduction does not require the language network [Marr:A/I; the link runs from a
-dissociation (I) to inferential procedures that do not use the network's computations
-(A)]. Calling that claim replicated is an inference across two literatures, imaging on one
-side and lesion, stimulation and aphasia on the other, not one study's result, and it
-covers only the inferential core: language regions may still serve verbal encoding,
-content-laden reasoning and the generation of conclusions [@goel2000dissociation;
+they cite, left lateral and medial frontal lesions impaired elementary deduction and right
+frontal lesions did not; left lateral patients were impaired only when working memory was
+also impaired, medial patients whatever their working memory, and medial patients also lost
+metadeductive sensitivity to proof difficulty [@reverberi2009cortical] [Marr:A/I]. Because
+Monti and Osherson describe these patients as having preserved language and no aphasic
+group is reported, the study shows that language is not sufficient for deduction and that
+deduction depends on non-linguistic frontal resources; it does not test whether deduction proceeds
+without language [Marr:A/I; linking inference: impaired deduction with spared language (I)
+shows that language is not sufficient (A); only spared deduction with impaired or blocked
+language bears on necessity]. The necessity test comes from elsewhere: theta-burst
+inhibition of left BA44 impaired linguistic reasoning but not deduction in healthy adults
+[@coetzee2022dissociating], and Kean et al.'s two aphasic patients succeeded on rule
+induction and matrix reasoning but were given no purely deductive task [@kean2026evidence]
+[Marr:I]. Against the imaging that favours a linguistic role, group-averaged imaging can
+blur adjacent language-selective and MD regions [@fedorenko2012language], and reverse
+inference from activation to process is weak where selectivity is low
+[@poldrack2006cognitive] [Marr:I]. Stimulation and aphasia data thus
+support a necessity claim, more weakly than for reorientation or arithmetic: the
+inferential core of deduction does not require the language network [Marr:A/I; the link
+runs from a dissociation (I) to inferential procedures that do not use the network's
+computations (A)]. The aphasia support is indirect, because the patients' only task with a
+deductive component also taxes induction and, on note 15's reading, visual pattern
+analysis, and the authors call for "nonverbal versions of purely deductive tasks"
+[@kean2026evidence]. For deduction the claim therefore rests on convergence across two
+literatures, imaging on one side and one stimulation study and two-patient aphasia data on
+the other, not on replication within either, and it covers only the inferential core:
+language regions may still serve verbal encoding, content-laden reasoning and the generation of conclusions [@goel2000dissociation;
 @reverberi2007neural]. Generating conclusions from conditional and disjunctive premises
 produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
 [@reverberi2007neural] [Marr:I]. Monti and Osherson raise the possibility that having to
@@ -184,36 +210,63 @@ produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
 against it: it "cannot explain" why the generation task of Prado et al. did not activate the
 inferior frontal sections reported by Reverberi and colleagues (§4, p. 15)
 [@monti2012logic]. They do not concede it, but the empirical question stays open, because
-conclusion generation has not been tested in severe aphasia. The dispute over whether
-"language is widely distributed throughout the brain" or
+neither conclusion generation nor any purely deductive task has been tested in severe
+aphasia. The dispute over whether "language is widely distributed throughout the brain" or
 a core, selective network [@drijvers2025language; @fedorenko2025reply] [Marr:I] bears on how
-cleanly formal competence can be localised, not on the lesion evidence for necessity.
+cleanly formal competence can be localised, not on the stimulation and aphasia evidence for
+necessity.
 
 *Lesion counter-evidence.* Not every form of reasoning survives aphasia. People with severe
 agrammatic or global aphasia reoriented using landmark and geometric cues like healthy
 controls, even during a concurrent verbal task [@bek2010language] (a small lesion series),
-and performed formal logic tasks normally [@kean2026evidence] [Marr:A/I]. But among 107
+and in healthy adults verbal shadowing disrupted reorientation only with incidental
+learning or unclear instructions, and not in a larger room, in studies from more than one
+laboratory [@ratliff2008language; @hupbach2007spatial; @bek2013dual]; Kean et al.'s two aphasic
+patients performed like controls on rule induction and above age norms on matrix reasoning
+[@kean2026evidence] [Marr:A/I]. But among 107
 left-hemisphere stroke patients, those with aphasia were disproportionately impaired on the
 relational items of Raven's matrices, with deficits mapped to left middle and superior
 temporal gyri and inferior parietal lobule [@baldo2010relational]; card-sorting and Raven's
 scores tracked language comprehension and naming, and articulatory suppression impaired
 healthy adults on card sorting [@baldo2005problem]; and people with aphasia were selectively
 impaired at categorising along a single dimension, in proportion to their naming deficit
-[@lupyan2013linking] [Marr:A/I]. The necessity claim therefore holds for reorientation,
-formal deduction, arithmetic and belief attribution, not for reasoning in general [Marr:A].
-Why formal logic survives aphasia when relational matrix reasoning does not has not been
-established; the studies differ in tasks and patients, and no analysis compares them. That
-the difference lies in verbal working memory or inner speech is Baldo and colleagues'
-suggestion [@baldo2015impaired], not a tested account. The reply from those who hold that a
-non-linguistic code comes first is that fluid-intelligence loss tracks damage to the MD
-network rather than to the language network: in 80 patients, lesion volume weighted by MD
-maps, but not by language maps, predicted the fluid-intelligence deficit, with the opposite
-pattern for verbal fluency [@woolgar2018fluid] [Marr:I]. That result concerns a
-fluid-intelligence score and network-weighted lesion volume, whereas Baldo et al. analysed
-relational items and lesion sites, so the two have not been reconciled.
+[@lupyan2013linking] [Marr:A/I]. The necessity claim therefore holds on replicated
+evidence for landmark-geometry reorientation and for structure-dependent calculation (three
+men with severe agrammatism, algebra in one further case, and an imaging dissociation for
+advanced mathematics [@varley2005agrammatic; @klessinger2007algebra; @amalric2016origins]);
+on weaker evidence for formal deduction (above); and only as single-case or single-study
+extensions for belief attribution (two single cases [@varley2000evidence;
+@apperly2006intact]), event semantics (two patients [@ivanova2021language]) and visual
+recursion (one dual-task study in healthy adults, which blocks verbal resources but does
+not remove the language network [@martins2015representing]). It does not hold for
+reasoning in general, nor for the retrieval of exact arithmetic facts, which bilingual
+training studies indicate are stored in a language-specific format [@dehaene1999sources;
+@spelke2001language] [Marr:A]. On matrix reasoning the two sets of results disagree about
+one task family in different samples: Kean et al.'s two patients scored above age norms,
+whereas the aphasic patients in Baldo et al.'s group of 107 were disproportionately
+impaired on its relational items. The open question is why two selected cases differ from
+a group, not why formal logic and matrix reasoning differ, and no analysis compares the
+samples. Kean et al. reply that profound linguistic impairment is rare, so evidence of
+intact cognition in such cases is "precious and important, even if it comes from a handful
+of participants"; that patients with milder aphasia would be less informative because they
+might be "relying on the remaining portions of the language network"; and that
+correlations between language and cognitive impairment can reflect "the proximity between
+the language areas and other cognitive areas", since stroke damage "does not respect
+functional boundaries", so dissociations weigh more than associations [@kean2026evidence].
+That the relational deficits lie in verbal working memory or inner speech is Baldo and
+colleagues' suggestion [@baldo2015impaired], not a tested account. The reply from those
+who hold that a non-linguistic code comes first is that fluid-intelligence loss tracks
+damage to the MD network rather than to the language network: in 80 patients, lesion
+volume weighted by MD maps, but not by language maps, predicted the fluid-intelligence
+deficit, with the opposite pattern for verbal fluency [@woolgar2018fluid] [Marr:I]. That
+result concerns a fluid-intelligence score and network-weighted lesion volume, whereas
+Baldo et al. analysed relational items and lesion sites, so the two have not been
+reconciled.
 
-*From network to format.* Kean et al. conclude that "the language of thought is not natural
-language" [@kean2026evidence], and note 10 read the dissociation as support for a language
+*From network to format.* From imaging in 29 adults and the two aphasic patients, Kean et
+al. conclude that "the language of thought is not natural language", while stating that
+their study "does not speak to" a role for language in acquiring logical concepts
+[@kean2026evidence], and note 10 read the dissociation as support for a language
 of thought distinct from natural language at the algorithmic level [@fodor1975language].
 Following gap note 15, this chapter qualifies that reading. The step from network
 non-overlap [Marr:I] to representational format [Marr:A] needs four linking premises:
@@ -225,7 +278,8 @@ and individual localisers answer the selectivity objection. The locus premise is
 established for an abstract syntax shared by language and thought, and format
 individuation is the weakest, because at the algorithmic level a format is individuated by
 the operations defined over it, not by its location. The dissociations therefore license
-only a *necessity* claim: the inferential core of adult deduction, arithmetic and ToM does
+only a *necessity* claim: the inferential core of adult reorientation and arithmetic and,
+on weaker evidence, of deduction (with belief attribution resting on two single cases) does
 not require the computations of the perisylvian language network [Marr:A/I]. They do not
 show that thought lacks language-like constituent structure, or that it was not built with
 the help of language (Chapter 07).
@@ -271,11 +325,13 @@ Hauser and Watumull propose as "the source of our expressive power in language,
 mathematics, morality, and music" [@hauser2017universal] (Chapter 13); only this title-level
 claim is used, because the paper's text and abstract were not accessible.
 
-**Open problem.** Whether conclusion generation, as opposed to evaluation, survives severe
-aphasia; whether cross-domain structural priming survives preregistered, large-sample tests
-in the music, action and language-to-arithmetic directions; and whether the hierarchical
-code shared across language, arithmetic and music is one operation or several isomorphic
-ones.
+**Open problem.** Whether purely deductive reasoning, tested non-verbally and in more than
+two patients, and conclusion generation, as opposed to evaluation, survive severe aphasia;
+why two selected aphasic cases score above age norms on matrix reasoning when aphasic
+patients as a group are impaired on its relational items; whether cross-domain
+structural priming survives preregistered, large-sample tests in the music, action and
+language-to-arithmetic directions; and whether the hierarchical code shared across
+language, arithmetic and music is one operation or several isomorphic ones.
 
 ## 3. What the dissociation does and does not show about language models
 
@@ -413,11 +469,12 @@ specificity to language [Marr:A; the link, as in the thesis, is that which rules
 acquire, and how readily, is evidence about how their learning procedure ranks
 hypotheses]. The symbolic camp's standing
 reply is that adults can learn unattested patterns with faculties outside the language
-system: Hunter grants that "a human may well show some success at learning and applying a
-count-based rule, perhaps by recruiting other mental faculties" (preprint wording)
-[@hunter2025kallini], and Smith et al. credit their controls' success to central problem
-solving [@smith1993learning]. On that reply the decisive human evidence is the neural and
-processing signature, not accuracy.
+system: Hunter grants that "given a simple enough artificial grammar-learning experiment, a
+human may show some success at learning and applying a count-based rule, perhaps by
+recruiting other mental faculties to the task" (p. 644) [@hunter2025kallini], and Smith et
+al. credit their controls' success to central problem solving [@smith1993learning]. On
+that reply, and on this chapter's inference rather than Hunter's statement, the decisive
+human evidence is the neural and processing signature, not accuracy.
 
 *Neural evidence.* Fourteen adults learning novel rules showed selective activation of a
 left network including Broca's area for hierarchical but not rigid-position rules
@@ -545,13 +602,27 @@ conciliator, reports that when a generative theory was distilled into a network,
 notion of impossibility in the generative theory became improbability inside its neural
 instantiation", which he reads as discreteness at the computational level and gradience at
 the algorithmic level [@mccoy2026strange] [Marr:C/A]. On the symbolic side, Hunter does not
-require a categorical gap either: "the critical issue is an asymmetry" (preprint wording)
-[@hunter2025kallini]. Milway's test of kind (a component other than the language faculty
-does the learning) and Hunter's matched asymmetry are thus different tests, and neither
-requires count-based rules to be unlearnable. On this chapter's reading, not the authors',
-the human difference in kind is attested as a difference in neural recruitment and
-processing rather than in attainable accuracy (Section 4), so a model test of kind needs a
-linking hypothesis beyond learning curves.
+require a categorical gap either. In the version of record, as in the preprint: "Rather
+than any raw measure of successful learning of any single kind of rule, the critical issue
+is an asymmetry between count-based and constituency-based rules", to be tested between
+matched non-adjacent dependencies with other factors controlled, and a proponent of a
+human-like bias "is not committed to the prediction that an LLM will always show zero
+evidence of having extracted any count-based rule" (p. 644) [@hunter2025kallini]. The
+categorical element in his text belongs to the hypothesis about the faculty, that
+count-based rules are "humanly impossible", not to the test, for which he specifies no
+metric and no cross-language or neural measure [@hunter2025kallini] [Marr:C/A; the link is
+that a computational-level hypothesis about attainable grammars is tested through an
+algorithmic-level learning contrast between matched rule types]. Milway's test of kind (a
+component other than the language faculty does the learning) and Hunter's matched
+asymmetry are thus different tests, and neither requires count-based rules to be
+unlearnable. On note 10's reading, Hunter's test is compatible with Kallini and Potts's
+gradient notion of learning: both sides accept that a learner may show some success with
+count-based rules, and they differ on whether the right asymmetry has been tested and on
+what it would show about the faculty. On this chapter's reading, not the authors', the
+human difference in kind is attested as a difference in neural recruitment and processing
+rather than in attainable accuracy (Section 4), so a model test of kind needs a linking
+hypothesis beyond learning curves; that condition, like measurement across languages
+[@ziv2026biasless] and control of complexity [@bowers2026studies], is not Hunter's.
 
 *Does it generalise across languages?* Across nine languages and six perturbations, Ziv, Lan
 and Chemla found only 28 of 54 language–perturbation pairs in the expected direction
@@ -660,7 +731,8 @@ strongest is the empirical, data-matched form of the argument from the poverty o
 stimulus (APS) [Marr:A; linking inference: what a learner generalises from fixed input is
 evidence about its inductive bias], although the child-scale evidence is mixed: models fail
 on yes/no questions, ATB and parasitic gaps, but some acquire filler–gap dependencies and
-islands, and child-directed pretraining can induce a hierarchical bias.
+islands, and pretraining on 5 million words of child-directed speech induced a majority,
+though not a consistent, hierarchical preference in question formation.
 
 *The target.* Piantadosi claimed that language models are better linguistic theories than
 generative proposals and "refute" Chomsky's approach [@piantadosi2024modern] (target only);
@@ -686,8 +758,9 @@ proviso about realistic amounts of data anticipates and which Katzir defends bel
 dependence, parasitic gaps and ATB extraction [@yedetore2023poor; @lan2024large] (below)
 [Marr:A]. The reply does not settle the matter, because the matched-data results are
 themselves mixed: filler–gap dependencies and islands were acquired from about a late
-childhood's quantity of adult-directed text, and child-directed pretraining induced a
-hierarchical bias [@wilcox2024using; @mueller2023plant] (*Challenges and responses* below).
+childhood's quantity of adult-directed text, and pretraining on a child-scale corpus of
+child-directed speech induced a majority hierarchical preference in question formation
+[@wilcox2024using; @mueller2023plant] (*Challenges and responses* below).
 
 *Matched-data generalisation.* Katzir argues that a model of human linguistic cognition must
 at least reach human-like generalisations from comparable data, a "low bar" that LLMs fail:
@@ -763,7 +836,7 @@ it targets [@lan2024large; @yedetore2023poor].
 
 | Argument | Proponents | Strongest evidence | Reply | Marr |
 |---|---|---|---|---|
-| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired, smallest model on 90 million tokens of adult-directed text [@wilcox2024using]; hierarchical bias from child-directed pretraining [@mueller2023plant]; impossibility claims "overturned" [@mahowald2024dissociating] | A |
+| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired, smallest model on 90 million tokens of adult-directed text [@wilcox2024using]; majority (0.73) hierarchical preference in question formation after pretraining on 5 million words of child-directed speech [@mueller2023plant]; impossibility claims "overturned" [@mahowald2024dissociating] | A |
 | Typology | @katzir2023large; @lidz2026llms | No account of conjunct-gap, adjunct-island or conservativity universals | Models as proofs of concept [@futrell2025linguistics] | C |
 | Competence vs performance | @katzir2023large; @fox2024large | Failures are not resource-sensitive | Dismissal "may be premature" [@milliere2024language] | C/A |
 | Grammaticality vs likelihood | @katzir2023large; @leivada2025large (preprint) | Frequent ungrammatical strings preferred; no distinctive surprisal signature of ungrammaticality | "String Statistics Strawman" [@futrell2026fight] | C |
@@ -771,19 +844,37 @@ it targets [@lan2024large; @yedetore2023poor].
 
 *Challenges and responses.* Wilcox et al.'s filler–gap results are a real challenge for
 islands, at an input size comparable to late childhood though not child-directed, and no
-reply by them to Lan et al. was found. In encoder–decoder Transformers pretrained and then
-fine-tuned on question formation and passivisation, pretraining on child-directed speech
-induced a hierarchical bias with about an order of magnitude less data than web text or
-Wikipedia, and depth mattered more than width; the authors suggest that in cognitively
-plausible settings such models may be more data-efficient than previously thought
-[@mueller2023plant] [Marr:C/A; linking inference: the generalisation a pretrained model
-adopts on ambiguous fine-tuning data is evidence about the bias pretraining induced]. This
-sits in tension with Yedetore et al.'s result, and no symbolic-camp reply specific to it is
-recorded; the test that matters is whether such a bias extends to ATB and parasitic gaps at
-child-sized input. The child-scale evidence thus points both ways: linear generalisation of
-yes/no questions from about a child's input of child-directed speech [@yedetore2023poor] and
-failure on parasitic gaps and ATB extraction from child-sized corpora [@lan2024large], but a
-hierarchical bias after child-directed pretraining [@mueller2023plant] and filler–gap
+reply by them to Lan et al. was found. Mueller and Linzen pretrained T5-style
+encoder–decoder Transformers from scratch on 5 million words of English child-directed
+speech from CHILDES, which they call "a developmentally plausible amount of data", and then
+fine-tuned them on 100,000 examples consistent with both a linear and a hierarchical rule.
+The amount is child-scale: it is below the 8.5 million words that Yedetore et al. place
+"near the lower end" of the 10 to 33 million words American children hear by age 3
+[@yedetore2023poor]. On question formation the best model (8 encoder and 8 decoder layers)
+moved the main auxiliary in 0.73 of generalisation items, against 0.49 for a 2-layer
+model, a majority rather than a consistent hierarchical preference; Simple Wikipedia and
+web text needed 100 million words (web text then scored 0.67, though in the authors' plot
+it was already about 0.54 at 10 million), and Wikipedia 1 billion, to reach "well over
+50%", which is the basis of the authors' "order-of-magnitude less
+data". On passivisation the
+child-directed model moved the object in 0.99 of items, but models pretrained on every
+corpus were at or near ceiling from 10 million words, so that task shows little advantage
+for child-directed data. Depth mattered more than width; only English, two transformations
+and T5-like models were tested; and the authors suggest that in cognitively plausible
+settings such models may be more data-efficient than previously thought
+[@mueller2023plant] [Marr:C/A; linking inference: the rule a pretrained model adopts on
+ambiguous fine-tuning data (C) is taken as evidence of the bias pretraining induced (A); no
+representation was examined]. This sits in tension with Yedetore et al.'s linear
+generalisation at a similar scale, from overlapping authors; both set-ups add task training
+that children do not receive. No symbolic-camp reply specific to the study is recorded. On
+note 20's inference, a 0.73 majority falls short of the near-categorical profile of
+children aged 3 to 5, who "unerringly hypothesize structure-dependent rules"
+[@crain1987structure] [Marr:C], and the test that matters is whether such a bias extends
+to ATB and parasitic gaps at child-sized input. The child-scale evidence thus points both
+ways: linear generalisation of yes/no questions from about a child's input of
+child-directed speech [@yedetore2023poor] and failure on parasitic gaps and ATB extraction
+from child-sized corpora [@lan2024large], but a majority hierarchical preference in
+question formation after child-directed pretraining [@mueller2023plant] and filler–gap
 dependencies and islands from 90 million tokens of adult-directed text [@wilcox2024using]
 [Marr:C/A; linking inference as in the thesis: what a learner generalises from fixed input
 is evidence about its inductive bias]. The broader question of what networks can contribute to
@@ -1032,7 +1123,7 @@ derivations].
 
 | Condition | Content | Sources | Level | Current status |
 |---|---|---|---|---|
-| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB, parasitic gaps or yes/no questions; contested for islands (adult-directed input of 90 million tokens or more) [@wilcox2024using] and by a hierarchical bias after child-directed pretraining [@mueller2023plant] |
+| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB, parasitic gaps or yes/no questions; contested for islands (adult-directed input of 90 million tokens or more) [@wilcox2024using] and, for question formation, by a majority (0.73), not consistent, hierarchical preference after 5 million words of child-directed pretraining [@mueller2023plant] |
 | C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality, and not shrinking with model size | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form, in models or in humans |
 | C3 Competence–performance separation | Errors on hard constructions recover with more resources, like performance errors | @katzir2023large; @fox2024large; @lakretz2021mechanisms | C/A | Untested |
 | C4 Grammaticality independent of likelihood | Well-formedness represented separately from string probability | @chomsky1957syntactic; @katzir2023large; @leivada2025large | C | Evidence against (preprint) |
@@ -1041,11 +1132,12 @@ derivations].
 | C7 Explanatory adequacy | An interpretable explanation of universals and the course of acquisition | @kodner2023linguistics; @rawski2023modern; @lidz2026llms; @culbertson2026language; @dupre2021deep | C | Not met |
 | C8 Neural linking (optional) | Predicts selective neural signatures of structure beyond length, position and static embeddings | @feghhi2024large; @musso2003broca; @tettamanti2002neural | I | Not shown |
 
-C1 to C4 and C6 are behavioural and testable now [Marr:C/A]; by Section 5.3, a behavioural
-asymmetry satisfies C2 only as a necessary condition, because the human signature is
-selective recruitment [@musso2003broca; @tettamanti2002neural], whose model-internal
-analogue belongs to C5. C5 is where the I-language/E-language distinction becomes
-operational. Without an abstraction map from network states to derivations, a model at most
+C1 to C4 and C6 are behavioural and testable now [Marr:C/A]; by Section 5.3, and on this
+chapter's inference rather than Hunter's specification, which asks only for the matched
+asymmetry, a behavioural asymmetry satisfies C2 only as a necessary condition, because the
+human signature is selective recruitment [@musso2003broca; @tettamanti2002neural], whose
+model-internal analogue belongs to C5. C5 is where the I-language/E-language distinction
+becomes operational. Without an abstraction map from network states to derivations, a model at most
 *implements* an I-language that must be stated independently, which is Kodner et al.'s
 point that a separate theory is required [@kodner2023linguistics] [Marr:A/I]; causal
 abstraction could supply the map [@milliere2026keeping] (Chapter 12), and current evidence
@@ -1073,12 +1165,18 @@ that empirical case must contain.
 ## Summary
 
 - [Marr:I] In adults a language-selective network is separable from the multiple-demand
-  and theory-of-mind networks, and arithmetic, formal deduction, belief reasoning and
-  reorientation survive acquired aphasia, though relational matrix reasoning and
-  dimension-selective categorisation do not, for reasons not yet tested. Imaging of
-  deduction is contested; lesion, stimulation and aphasia data support the necessity claim
-  for deduction's inferential core. With stated linking premises this licenses only a
-  necessity claim at [Marr:A], not that thought lacks language-like constituent structure.
+  and theory-of-mind networks. When language is lost or blocked, reorientation and
+  structure-dependent arithmetic survive on replicated evidence; formal deduction has
+  weaker support (contested imaging, one stimulation study, and two aphasic patients who
+  were given no purely deductive task); belief attribution, event semantics and visual
+  recursion rest on single cases or single studies; relational matrix reasoning and
+  dimension-selective categorisation are impaired in aphasic groups, and why two selected
+  cases score above age norms on matrix reasoning where an aphasic group is impaired is
+  untested.
+  Frontal lesions that spare language impair deduction, which shows that language is not
+  sufficient for it, not that deduction proceeds without it. With stated linking premises
+  this licenses only a necessity claim at [Marr:A], not that thought lacks language-like
+  constituent structure.
   Cross-domain structural priming, once evidence for a shared hierarchical code, failed a
   large-sample replication and is contested.
 - [Marr:C] Fluent text is therefore no evidence of reasoning, and functional competence in
@@ -1102,7 +1200,8 @@ that empirical case must contain.
   data-matched failure on ATB, parasitic gaps and auxiliary inversion from child-sized
   input, with no competence–performance or grammaticality–likelihood distinction [Marr:C].
   The child-scale evidence is mixed (filler–gap dependencies and islands from 90 million
-  tokens of adult text; a hierarchical bias after child-directed pretraining), and the
+  tokens of adult text; a majority, not consistent, hierarchical preference in question
+  formation after 5 million words of child-directed pretraining), and the
   claim that models have overturned impossibility claims is answered by the matched-data
   formulation of the poverty-of-the-stimulus argument.
 - [Marr:C] Symbolic-side behavioural tests report instability, a yes-bias and failures on
@@ -1121,10 +1220,13 @@ that empirical case must contain.
 
 ## Open questions
 
-- Does any architecture show a categorical learnability asymmetry between constituency-offset
-  and count-offset marker placement, matched as Hunter (2025) specifies, across at least
-  eight typologically diverse languages, with complexity and information locality
-  controlled?
+- Does any architecture show a learnability asymmetry between constituency-offset and
+  count-offset marker placement, matched as Hunter (2025) specifies, across at least eight
+  typologically diverse languages (Ziv et al.'s condition), with complexity and information
+  locality controlled (the condition of Bowers and Mitchell and of Janarthan et al.), and,
+  as this chapter's further condition rather than Hunter's, with a distinct internal
+  mechanism for the constituency-based rule rather than only a difference in learning
+  curves?
 - In human artificial-language learning, does a marker at a constituency-defined offset
   versus a count-defined offset produce an asymmetry in accuracy, response time or
   Broca's-area recruitment? No such human study was located.
@@ -1141,10 +1243,12 @@ that empirical case must contain.
   that keeps two nested long-range dependencies separate?
 - Under identical read-outs and repetition protocols for humans and models, do the yes-bias
   and instability reported by Dentella et al. (2023) survive?
-- Do people with severe aphasia *generate* valid conclusions from verbal premises at control
-  level, and do their relational-reasoning deficits disappear when verbal working-memory
-  demands are removed, or track MD rather than language damage when lesions are weighted
-  by network maps?
+- In samples larger than two, do people with severe aphasia solve non-verbal versions of
+  purely deductive tasks and *generate* valid conclusions at control level? Why did Kean et
+  al.'s two patients score above age norms on matrix reasoning when aphasic patients as a
+  group are impaired on its relational items, and do those relational deficits disappear
+  when verbal working-memory demands are removed, or track MD rather than language damage
+  when lesions are weighted by network maps?
 - Does cross-domain structural priming survive preregistered, large-sample replication in
   the music-to-language, action-to-language and language-to-arithmetic directions?
 - Does a model's internal state predict the language network's *selective* response to
@@ -1259,3 +1363,35 @@ Items R01, R19, R20, R21, R22, R23, R24, R25, R29, R32, R41, R50, R51, R57, R60 
 - R60, §8.4: the "(19 rules plus masking)" parenthesis moved to qualify the programs, not RASP.
 - Summary: "the hierarchical learning bias extend[s] beyond language" hedged to a preprint report; §1 "most count-based rules" narrowed to "most of the count-based rules tested".
 - Digest: claim 7 marks Srinivas et al. as a single study and Harrigan and Srinivas as a preprint report; claim 9 attributes the degree-versus-kind objection to Milway instead of stating it as a reading of impossibility.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+Items S09, S14, S16, S17 and S19 of `workflows/residuals2_triage_2026-12-07.json`, applied from the verifiers' outcomes in `workflows/residuals2_verify_outcomes_2026-12-07.json`, the Round 2 addenda of notes 10, 15 and 20, and the rebuilt `references.bib`. No item for this chapter was marked not verified.
+
+- S09/S17, §2 thesis: the single list of capacities that "survive acquired aphasia" replaced by evidence tiers: reorientation and structure-dependent calculation replicated; formal deduction weaker (imaging, one stimulation study, two aphasic patients without a purely deductive task); belief attribution, event semantics and visual recursion single cases or studies.
+- S09, §2.1: Kean et al. (2026) restated from the full-text check: fMRI in 29 adults (no language-network response to deductive or matrix difficulty, a weak but reliable response to rule induction); two men with severe agrammatic aphasia at control level on rule induction and above age norms on matrix reasoning; the syllogism task not given to them, so no purely deductive task was tested in aphasia.
+- S16, §2.3: Reverberi et al. (2009) restated as showing that language is not sufficient for deduction (frontal patients with preserved language impaired; medial patients also lost metadeductive sensitivity), not as a test of deduction without language, with the linking inference stated; the necessity claim for deduction now rests on BA44 stimulation and the two aphasic patients, called weaker than for reorientation and arithmetic, with the authors' call for non-verbal purely deductive tasks.
+- S16, §2.3: "Calling that claim replicated" now spans imaging and the stimulation and two-patient aphasia data (lesion data removed); the generation question extended to purely deductive tasks; the localisation dispute now said to bear not on the stimulation and aphasia evidence.
+- S09/S17, §2.3 lesion counter-evidence: "performed formal logic tasks normally" replaced by the two patients' tasks; dual-task reorientation evidence from more than one laboratory added (Ratliff and Newcombe 2008; Hupbach et al. 2007; Bek et al. 2013).
+- S17, §2.3: the necessity claim restated by tier, with samples (three agrammatic men and one algebra case for calculation; two single cases for belief attribution; two patients for event semantics; one dual-task study for visual recursion, which does not remove the language network), and excluding reasoning in general and exact-fact retrieval (Dehaene et al. 1999; Spelke and Tsivkin 2001).
+- S09, §2.3: "Why formal logic survives aphasia when relational matrix reasoning does not" corrected: Kean et al.'s patients were tested on matrix reasoning, so the open question is why two selected cases differ from Baldo et al.'s group; Kean et al.'s reply (rarity of profound aphasia; residual network in milder cases; anatomical proximity, so dissociations weigh more than associations) added.
+- S09/S17, §2.3 "From network to format": Kean et al.'s conclusion attributed to imaging plus two patients, with their statement that the study "does not speak to" language's role in acquiring logical concepts; the necessity claim restated by tier.
+- S09, §2 open problem and Open questions: purely deductive non-verbal tasks in more than two patients, and the two-cases-versus-group discrepancy on matrix reasoning, added.
+- S19, §4: Hunter's concession quoted from the version of record (p. 644) instead of the preprint wording; the decisive-neural-evidence sentence marked as this chapter's inference, not Hunter's.
+- S19, §5.2: "(preprint wording)" dropped and p. 644 cited; Hunter's test stated as a matched asymmetry with confounds controlled and no metric, cross-language or neural measure, the categorical element placed in his faculty hypothesis; note 10's reading that the test is compatible with Kallini and Potts's gradient notion added; the beyond-learning-curve, cross-language and complexity conditions marked as not Hunter's.
+- S19, §10: C2's "necessary condition only" reading marked as the chapter's inference, not Hunter's specification.
+- S19, Open questions: "categorical learnability asymmetry ... matched as Hunter (2025) specifies" corrected to "learnability asymmetry"; the cross-language, complexity and internal-mechanism conditions attributed to Ziv et al., to Bowers and Mitchell and Janarthan et al., and to the chapter.
+- S14, §6 thesis, learnability challenge and Table 3: Mueller and Linzen's result restated as a majority, not consistent, hierarchical preference in question formation after 5 million words of child-directed speech.
+- S14, §6 Challenges: size and qualifiers added from the full-text check (5 million words of CHILDES, "developmentally plausible", below the 8.5 million words Yedetore et al. place near the low end of a three-year-old's input; 0.73 against 0.49 main-auxiliary accuracy; 100 million words (web text then 0.67) and 1 billion for other corpora to reach "well over 50%"; passivisation at ceiling for every corpus; English, two tasks, T5 only); the linking inference now states that no representation was examined; overlapping authorship and task training children do not receive noted; note 20's inference against children's near-categorical structure dependence (Crain and Nakayama 1987) added.
+- S14, Table 4 C1 and Summary: the Mueller and Linzen qualification carried into the status cell and the data-matched bullet.
+- Summary: the dissociation bullet restated with the evidence tiers, the two-patient deduction evidence, the cases-versus-group discrepancy and Reverberi et al. as non-sufficiency (S09, S16, S17).
+- Digest: thesis, claim 2 (evidence tiers, two patients, Kean et al.'s reply, exact-fact retrieval excluded), claim 9 (Hunter's matched asymmetry, not a categorical gap), claim 10 and the filler–gap challenge (Mueller and Linzen's size and qualifiers), the localiser-and-lesion evidence row, the deduction and aphasia challenges (Reverberi et al. as non-sufficiency; necessity resting on stimulation and two patients; cases versus group), the language-of-thought debate, the truth-preserving-inference verdict and two open questions aligned with the chapter (S09, S14, S16, S17, S19).
+
+### Adversarial check of the honesty and verification pass, round 2 (2026-12-07)
+
+- S09/S17, §2 thesis, Summary and digest (thesis, claim 2): "relational matrix reasoning ... do not survive" narrowed to impairment in aphasic groups, since the same passages now report two selected cases above age norms on matrix reasoning (note 15, Challenge 12).
+- S09, §2.1: the fMRI sample of Kean et al. given per task (17 to 23 of the 29 adults; note 15, finding 78).
+- S16, §2.3: "described as having preserved language" attributed to Monti and Osherson (note 15, S16); the BA44 and two-patient necessity tests separated from the replies to the imaging (group averaging; reverse inference), which the new "The necessity test comes from elsewhere" had made read as necessity tests.
+- S16/S17, §2.3 and digest deduction challenge: "Calling the claim replicated" replaced by convergence across imaging and one stimulation study plus two-patient aphasia data, not replication, so that "replicated" is reserved for reorientation and arithmetic as in the thesis and note 15's S17 status; "lesion support" for the two patients renamed "aphasia support", and "visual pattern analysis" marked as note 15's reading.
+- S14, §6 Challenges: web text at about 0.54 after 10 million words added (note 20, D3), so that "needed 100 million words to reach 'well over 50%'" is not read as below 50% at 10 million.
+- Digest claim 2: reorientation under verbal interference qualified (shadowing disrupts it with incidental learning or unclear instructions; not in a larger room), with hupbach2007spatial; BA44 stimulation added to the deduction evidence; deduction status restated as weaker rather than "single study". Strongest-evidence row and deduction challenge: the two patients were above age norms on matrix reasoning, not at control level.

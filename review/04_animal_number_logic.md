@@ -323,35 +323,42 @@ dots.
 
 **Spontaneity and convergence.** Number neurons occur in monkeys performing an unrelated
 colour-matching task [@viswanathan2013neuronal], numerically naive crows
-[@wagener2018neurons] and young chicks [@kobylkov2022number]. The crow nidopallium
-caudolaterale, which evolved independently of neocortex, holds log-compressed number
-neurons closely resembling primate ones [@ditz2015neurons], and crow sensorimotor neurons
-turn a perceived number into a planned number of pecks [@kirschhock2022number]; Nieder
-argues for convergent evolution [@nieder2021evolutionary]. [Marr:I] That one coding scheme
-appears in a layered cortex and a nuclear pallium suggests that it is defined above its
-tissue, the implementational face of substrate independence; the inference is from
-convergence, not from a demonstrated common algorithm. [Marr:A/I]
+[@wagener2018neurons] and young chicks [@kobylkov2022number]. Spontaneous tuning is also
+modifiable: Nieder's 2025 commentary treats the numerosity-selective neurons found in the
+monkey ventral intraparietal area before any numerosity training as "initial evidence
+that learning is not required" for them, and reports that discrimination training then
+increased the number of prefrontal numerosity-selective neurons and sharpened their
+tuning, while tuning in the ventral intraparietal area did not sharpen
+[@nieder2025neuronal]. [Marr:I] The
+crow nidopallium caudolaterale, which evolved independently of neocortex, holds
+log-compressed number neurons closely resembling primate ones [@ditz2015neurons], and
+crow sensorimotor neurons turn a perceived number into a planned number of pecks
+[@kirschhock2022number]; Nieder argues for convergent evolution
+[@nieder2021evolutionary]. [Marr:I] That one coding scheme appears in a layered cortex
+and a nuclear pallium suggests that it is defined above its tissue, the implementational
+face of substrate independence; the inference is from convergence, not from a
+demonstrated common algorithm. [Marr:A/I]
 
 **Challenges and responses.** Units tuned to numerosity with ratio-dependent (Weber-law)
 discrimination have been reported in a deep network trained for object recognition
 [@nasr2019number] and in untrained, randomly initialised networks [@kim2021visual], which
-challenges the inference from tuning in naive animals to an innate code. Zhang and Wu reply
-that the test used to find such units is invalid when the image sample is small relative to
-the number of units: in Nasr and colleagues' network the selective fraction fell from 9.6%
-with 7 images per condition to about 2% with 20 and to zero with 80. They call their own
-results on numerosity-trained networks mixed [@zhang2020numerosity]. [Marr:A] Re-tests
-from 2023 to 2026 used different networks and stimuli, so none replicates Zhang and Wu
-directly. With larger samples, units passing the selection test persist, at low rates
-rather than at zero: 1.70% of a late layer in an object-trained network and 0.54% in an
-untrained one with 900 images per condition [@chapalain2025encoding], 0 to 0.39% in
-trained and untrained networks of another architecture [@truong2026reassessing]
-(preprint), and 0.05 to 0.39% in networks tested on everyday objects [@brandes2025cnns].
-In trained networks the units are not needed for numerosity readout. Cutting the output
-connections of those that stayed number-selective through numerosity training left
-accuracy at 99.7%, and keeping only them dropped it to 25% [@mistry2023learning].
-Decoders restricted to them failed to generalise numerosity across object and scene
-changes, while the rest of a trained network's population succeeded
-[@chapalain2025encoding]. Units selected for fit to a numerical-distance model
+challenges the inference from tuning in naive animals to an innate code. Zhang and Wu
+reply that the test used to find such units is invalid when the image sample is small
+relative to the number of units: in Nasr and colleagues' network the selective fraction
+fell from 9.6% with 7 images per condition to about 2% with 20 and to zero with 80. They
+call their own results on numerosity-trained networks mixed [@zhang2020numerosity].
+[Marr:A] Re-tests from 2023 to 2026 used different networks and stimuli, so none
+replicates Zhang and Wu directly. With larger samples, units passing the selection test
+persist, at low rates rather than at zero: 1.70% of a late layer in an object-trained
+network and 0.54% in an untrained one with 900 images per condition
+[@chapalain2025encoding], 0 to 0.39% in trained and untrained networks of another
+architecture [@truong2026reassessing] (preprint), and 0.05 to 0.39% in networks tested on
+everyday objects [@brandes2025cnns]. In trained networks the units are not needed for
+numerosity readout. Cutting the output connections of those that stayed number-selective
+through numerosity training left accuracy at 99.7%, and keeping only them dropped it to
+25% [@mistry2023learning]. Decoders restricted to them failed to generalise numerosity
+across object and scene changes, while the rest of a trained network's population
+succeeded [@chapalain2025encoding]. Units selected for fit to a numerical-distance model
 overlapped little with them [@truong2026reassessing]. On photorealistic images, decoding
 in untrained networks tracked low-level image statistics, not numerosity abstracted from
 other visual properties [@chapalain2025encoding], and unit selection in untrained
@@ -361,16 +368,42 @@ original uncorrected criterion, again found such units in 7.7% of an untrained n
 last convolutional layer and 5.7% of a trained one's. It replies that unit-level
 selectivity in untrained networks is real, while reporting that it does not separate
 trained from untrained networks, and argues that learning from natural images refines it
-into robust population-level representations [@cho2026learning] (preprint). No reply
-from the symbolic camp was found. [Marr:A] The re-tests cut both ways. They weaken,
-without removing, the network challenge to an inborn code. The linking inference from
-network units to animal neurons needs the units to share the properties on which the
-animal inference rests, and in the larger-sample re-tests untrained networks' units are
-rare and lack abstraction from other visual properties. They strengthen the chapter's
-conclusion, which follows the gap research on object files, that tuning alone does not
-diagnose a symbolic code: in trained networks numerosity is read from a population from
-which the tuned units can be removed, and tuning establishes abstraction and a variable,
-not discrete values or role structure. [Marr:A/I]
+into robust population-level representations [@cho2026learning] (preprint). [Marr:A] No
+reply from the number-neuron camp, whose recordings the network challenge targets, was
+found in the sources read. Nieder, whose laboratory recorded many of the neurons above
+and who is the senior author of the trained-network result, has two reviews that cite the
+untrained-network reassessment [@chapalain2025encoding], and these are where such a reply
+would be expected; his 2025 commentary cited above cites no network work
+[@nieder2025neuronal]. The 2025 review cites the reassessment's preprint once, in passing
+and in agreement: "untrained neural networks ... indeed respond to such simple image
+statistics". It then places abstract, location-independent numerosity tuning later in the
+visual hierarchy, in intraparietal and prefrontal cortex, and criticises current network
+models of numerosity, the trained-network result among them, for failing to capture the
+spatiotopic organisation and receptive-field independence of that tuning: their layers
+"have spatial access to the entire stimulus layout", which overlooks the hierarchical
+structure of the visual system. It does not discuss number-tuned units in untrained
+networks or the unit-selection test, and does not defend network number units
+[@nieder2025numerosity]; it appeared before the published version of the reassessment,
+Truong and colleagues' re-test and the reply [@truong2026reassessing; @cho2026learning].
+[Marr:A/I] The 2026 review cites the untrained-network result and the reassessment, but
+was read here only as abstract and reference list, so whether it replies is not
+established [@nieder2026making]. Its abstract separates numerical content, to which
+humans and many animals show an innate sensitivity, from the format that represents it,
+an innate nonsymbolic estimation system or culturally developed symbolic formats such as
+numerals and number words [@nieder2026making]; this separates what is computed from how
+it is represented. [Marr:C/A] The review whose text was read therefore agrees with the
+reassessment's untrained-network result rather than answering it, treating
+untrained-network responses as low-level image statistics [@nieder2025numerosity], and
+the case for an innate number sense in the 2025 commentary rests on recordings from
+numerically naive animals, not on networks [@nieder2025neuronal]. [Marr:A/I] The
+re-tests cut both ways. They weaken, without removing, the network challenge to an inborn code. The
+linking inference from network units to animal neurons needs the units to share the
+properties on which the animal inference rests, and in the larger-sample re-tests
+untrained networks' units are rare and lack abstraction from other visual properties.
+They strengthen the chapter's conclusion, which follows the gap research on object files,
+that tuning alone does not diagnose a symbolic code: in trained networks numerosity is
+read from a population from which the tuned units can be removed, and tuning establishes
+abstraction and a variable, not discrete values or role structure. [Marr:A/I]
 
 From inside the camp, Gallistel objects that tuned firing-rate codes do not explain how a
 number is written to memory and carried forward; he sketches a fixed-point code whose
@@ -759,32 +792,61 @@ nor linguistic have been neglected [@camp2009language; @camp2007thinking]. The d
 role-sensitive hierarchical structure, not a sentence-like format rather than a tree or
 fixed-arity table (Chapter 13). [Marr:A]
 
-**Bearing on domain restriction.** The richest animal role structure lies in its domain of
-origin, and no study shows baboons applying the rank-and-kin schema to non-social stimuli.
-But in trained animals role binding operates over arbitrary symbols: dolphins
+**Bearing on domain restriction.** The richest animal role structure lies in its domain
+of origin, and no study shows baboons applying the rank-and-kin schema to non-social
+stimuli. But in trained animals role binding operates over arbitrary symbols: dolphins
 distinguished "take the ball to the hoop" from "take the hoop to the ball" by word order
 and understood novel sentences [@herman1984comprehension], some as long as five words
 [@herman2010laboratory], and a sea lion learned role-sensitive sign combinations
-[@gisiner1992sequence] (Chapter 06). Schusterman and Gisiner attributed such comprehension
-to a few learned conditional discriminations [@schusterman1988artificial], and a 2021
-review from the laboratory where the sea-lion work was done reports that in 1997 they
-argued that complex associative learning could explain it [@cook2021mind] (the 1997
-chapter was not checked). Herman defended a syntactic and referential reading, in reply to
-the 1988 argument and later to other critics [@herman1988language; @herman1999dolphin].
-Against the deflationary reading, a dolphin extracted non-adjacent grammatical units from
-anomalous strings [@herman1993responses] and the sea lion showed hierarchical conditional
-relations between subsets of signs [@gisiner1992sequence]. The 2021 review leaves the
-associative question open: it summarises a general consensus that non-human animals have
-not shown systematic use of grammar or syntax, although some respond to symbol order, and
-concludes that the sea lions' appropriate responses to meaning carried by novel
-combinations of sign order suggest that syntax-relevant abilities are widespread
-[@cook2021mind]. No source read here tests an associative account against the sea lion's
-responses to novel combinations. The binding is to a fixed-arity template, no embedding
-was tested, and the dolphin paradigm, whose subjects have died, has no post-2010
-replication [@herman2010laboratory]. [Marr:A] So role binding is not confined to social
-content across species, although no individual is shown to carry a schema across domains:
-domain restriction survives as a claim about individual organisation and spontaneous use,
-not about the availability of role binding. [Marr:A]
+[@gisiner1992sequence] (Chapter 06). Schusterman and Gisiner, who ran the sea-lion work,
+argued in 1988 and 1989 that the dolphins' and sea lions' comprehension is most
+parsimoniously explained by connections between signs and referents, classes of signs and
+conditional discriminations about the relations between sequentially presented signs, and
+that analyses based on demonstrated cognitive skills are preferable to language metaphors
+[@schusterman1988artificial; @schusterman1989please]. In 1997, from a "bottom-up
+perspective", they argued that complex associative learning, not language- or
+meaning-related adaptations, could explain the sea lions' performance
+[@schusterman1997pinnipeds]. The 1997 chapter is verified as a work, but its text was not
+read here; its content is known from a 2021 chapter in an edited volume by three
+researchers Schusterman mentored, one of them at Long Marine Laboratory, UC Santa Cruz
+[@cook2021mind], and from Schusterman's 2002 chapter [@schusterman2002cognitive]. The
+2002 chapter credits "part of the performance" to learned *if ... then* rules and a more
+general exclusion rule (given a novel sign, the sea lion went at once to the only novel
+object), yet still calls the sea lion's grouping of signs into classes by their position
+in the sequence evidence of syntactic comprehension, citing the 1992 study
+[@gisiner1992sequence]; on four- to five-sign relational instructions (35 trials) her
+accuracy was above chance but, read from the figure, below 50 per cent
+[@schusterman2002cognitive]. [Marr:A] Herman replied to the 1988 and 1989 versions of the
+argument [@herman1988language; @herman1989procrustean]. In 1989 he argued that
+associative chains are limited in handling serial order with remote associations among
+links, as among the words of a sentence; that sequential conditional associations may not
+let an animal exceed the sequences explicitly taught; that the dolphin's results suggest
+mental representations of "words" and word sequences; and that symmetry, which
+Schusterman and Gisiner proposed as the major test of reference, is "an inadequate if not
+an inappropriate test of reference" [@herman1989procrustean]. The same reply concedes
+that evidence for this level of representation is "lacking or weak" for the sea lion, and
+that for the dolphin but apparently not the sea lion signs were attached to concepts
+rather than entities [@herman1989procrustean]. So the symbolic camp's defence covers the
+dolphin, not the sea lion. No reply by Herman to the 1997 chapter was found; his 1999
+paper answers a different critic [@herman1999dolphin]. [Marr:A] Against the deflationary reading, a dolphin
+extracted non-adjacent grammatical units from anomalous strings [@herman1993responses],
+which bears on the remote-association point (a link drawn in the gap research, not in
+Herman's 1989 abstract), and the sea lion showed hierarchical conditional relations
+between subsets of signs [@gisiner1992sequence]. The 2021 chapter leaves the associative
+question open: it summarises a general consensus that non-human animals have not shown
+systematic use of grammar or syntax, although some respond to symbol order, and concludes
+that the sea lions' appropriate responses to meaning carried by novel combinations of
+sign order suggest that syntax-relevant abilities are widespread [@cook2021mind]. A 2020
+review sharing an author with the 2021 chapter cites the 1997 chapter for the sea lions'
+appropriate responses to novel gesture combinations and reads them as "something akin to
+receptive syntax" [@bauer2020relevance]. No source read here tests an associative account against
+the sea lion's responses to novel combinations. The binding is to a fixed-arity template,
+no embedding was tested, and the dolphin paradigm, whose subjects have died, has no
+post-2010 replication [@herman2010laboratory]. [Marr:A] So role binding is not confined
+to social content across species, though the trained-animal case rests mainly on the
+dolphins, and no individual is shown to carry a schema across domains: domain restriction
+survives as a claim about individual organisation and spontaneous use, not about the
+availability of role binding. [Marr:A]
 
 **Open problem.** Can baboons or ravens learn an arbitrary two-level ordering faster when
 it mirrors their rank-and-kin schema?
@@ -902,7 +964,7 @@ evidence by the sense of restriction. [Marr:A]
 | No cross-domain compression | Format, domain | Symmetric space–time interference in two monkeys [@merritt2010monkeys]; weak baboon geometry [@sablemeyer2026comparing] | Moderate |
 | Stimulus-category restriction | Domain | Duckling relations only for some stimuli [@langbein2017comment] | Weak |
 | Counter: within-domain generality | — | Supramodal number and rule neurons [@nieder2012supramodal; @ditz2020formatdependent; @veit2013abstract]; cross-modal rule transfer in bees [@giurfa2001concepts] | Strong |
-| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence]; associative reading by the sea-lion researchers [@schusterman1988artificial; @cook2021mind] | Moderate |
+| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence]; associative reading by the sea-lion researchers [@schusterman1988artificial; @schusterman1989please; @schusterman1997pinnipeds] (1997 text not read); Herman's reply defends the dolphin and grants the sea-lion evidence is weak [@herman1989procrustean] | Moderate (mainly the dolphins; no post-2010 replication) |
 | Counter: quantitative differences | — | Exemplar-dependent transfer [@katz2002mechanisms; @katz2006same]; graded geometry [@li2026continuity] | Moderate |
 
 Shettleworth's mosaic of modular and domain-general processes attempts a reconciliation
@@ -927,7 +989,7 @@ attributes to a combinatorial medium that non-humans lack. [Marr:A]
 | Number is abstract and arithmetic | A discrete variable; operations on untrained values | Discrete values; a successor function | A |
 | Object-tracking limits | Discrete indexes near three or four in birds and fish | A primate signature independent of one laboratory | A |
 | Trained numerals | Tokens as operands; one parrot's ordinal-to-cardinal inference | Bidirectional reference in insects; induction of integers | A |
-| Number neurons | Abstraction over modality and format; spontaneity; convergence | Role binding; storage; discrete values; a symbolic code from tuning alone (tuned units are dispensable for readout in trained networks) | I (A by linking inference) |
+| Number neurons | Abstraction over modality and format; spontaneity (present before numerosity training, sharpened by it in prefrontal cortex); convergence | Role binding; storage; discrete values; a symbolic code from tuning alone (tuned units are dispensable for readout in trained networks) | I (A by linking inference) |
 | Rule neurons | Operation held apart from operands | Reuse outside the trained task family | A/I |
 | Same/different | Relational concepts with transfer | Immunity to perceptual-variability strategies; a neural sameness code in birds or insects (none located) | A |
 | Relational matching | Relations between relations in apes, corvids, parrots, trained baboons | Spontaneous use in monkeys; cross-domain reuse | A |
@@ -958,9 +1020,12 @@ studies, not measured within subjects.
   number-tuned units in networks, some of them preprints, find them rare in larger image
   samples, dispensable for numerosity readout in trained networks and, in untrained
   networks, tied to low-level image statistics, while a reply holds that untrained-network
-  selectivity is real; this weakens, without removing, the untrained-network challenge to
-  an inborn code and supports the conclusion that tuning alone does not diagnose a
-  symbolic code. [Marr:A/I]
+  selectivity is real. No reply from the number-neuron camp was found: Nieder's 2025
+  review cites the untrained-network reassessment in passing and in agreement without
+  replying, and his 2026 review was read only as abstract and reference list. The
+  re-tests weaken, without removing, the untrained-network challenge to an inborn code
+  and support the conclusion that tuning alone does not diagnose a symbolic code.
+  [Marr:A/I]
 - Transitive inference in monkeys rests on an ordered-list representation that defeats
   value transfer as a general account, though very large value manipulations control some
   pairings; exclusion is widespread, but exclusive disjunction is contested because
@@ -999,6 +1064,10 @@ studies, not measured within subjects.
   relational matching in monkeys that otherwise fail it?
 - Can baboons learn an arbitrary two-level token ordering faster when it mirrors
   matrilineal rank?
+- Does a language-trained sea lion or dolphin respond correctly to novel instructions in
+  which a sign's role depends on a non-adjacent sign, the remote-association case that
+  Herman held associative chains are limited in handling and that the sea-lion researchers'
+  conditional-discrimination account must meet?
 - Can any animal compute the value of a never-experienced action from a learned causal
   structure that changes between training and test?
 - Does rats' discounting of self-produced cues survive a design in which the intervention
@@ -1076,3 +1145,21 @@ studies, not measured within subjects.
 - Adversarial check of this pass: section 4 no longer calls the re-tests' direction "consistent" with Zhang and Wu (they find low, non-zero rates where Zhang and Wu found zero at 80 images); readout dispensability is limited to trained networks, as in the chapalain2025encoding and mistry2023learning records; added the reply group's own counts with the original criterion (7.7% untrained, 5.7% trained; cho2026learning, preprint) and limited "rare" to the larger-sample re-tests. Summary bullet and Table 4 row aligned.
 - Adversarial check, section 8: added the 2021 review's summary of a consensus against systematic grammar or syntax use in non-humans and its own conclusion that responses to novel sign orders suggest widespread syntax-relevant abilities (cook2021mind, as recorded in note 17's addendum), so the associative challenge and the reply are both stated.
 - Adversarial check, digest: the nutcracker critique is attributed through the reply's summary (biegler1999how cited for the critique's existence only, per its record); the role-binding verdict no longer presents Herman's 1988 reply as answering the 1997 associative reading; the thesis states that the network re-tests cut both ways.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- Section 4, challenges (S04, source added): "No reply from the symbolic camp was found" now reads as a search result about the number-neuron camp with its scope stated: of Nieder's two reviews that cite the untrained-network reassessment, the 2025 Cerebral Cortex review (nieder2025numerosity, bhaf180, not the triage's bhaf019) cites its preprint once, in passing and in agreement that untrained networks respond to simple image statistics, places abstract numerosity tuning in intraparietal and prefrontal cortex and criticises network models including nasr2019number, without replying; the 2026 review (nieder2026making) cites kim2021visual and chapalain2025encoding but was read only as abstract and reference list, so whether it replies is not established; its abstract's content/format distinction added [Marr:C].
+- Section 4, challenges (S04): added that the one review read in full agrees with the reassessment rather than answering it, and that the commentary's case for an innate number sense rests on recordings from untrained animals, not networks; the conclusion that tuning alone does not diagnose a symbolic code is unchanged.
+- Section 4, spontaneity (S04): added Nieder's 2025 commentary (nieder2025neuronal, bhaf019; cites no network work): intraparietal numerosity-selective neurons before numerosity training as "initial evidence that learning is not required", and prefrontal neurons increased in number and sharpened in tuning by discrimination training, intraparietal tuning not sharpened.
+- Section 8 (S07, source added): the 1997 associative-learning reading now cites schusterman1997pinnipeds directly, flagged as verified as a work with its text not read and its content reported by cook2021mind and schusterman2002cognitive; replaced "(the 1997 chapter was not checked)".
+- Section 8 (S07): added the 1989 parsimony argument (sign–referent connections, sign classes, conditional sequential discriminations; schusterman1989please) and the 2002 chapter's position that if-then and exclusion rules explain part of the performance while position-based sign classes are still called syntactic comprehension, with the four- to five-sign accuracy (35 trials, below 50 per cent read from the figure).
+- Section 8 (S07): Herman's response now cites herman1989procrustean (associative chains and remote serial order; symmetry not a test of reference) and states its concession that the sea-lion evidence is "lacking or weak", so the symbolic camp's defence covers the dolphin, not the sea lion; herman1999dolphin is now identified as answering a different critic, not Schusterman and Gisiner; no Herman reply to the 1997 chapter was found.
+- Section 8 (S07): added bauer2020relevance's reading of the sea lions' novel-combination responses as "something akin to receptive syntax"; the anomalous-string result is linked to the remote-association point as the gap research's inference; the conclusion now says the trained-animal case for role binding over arbitrary content rests mainly on the dolphins.
+- Table 3 (S07): role-binding counter-line adds schusterman1989please, schusterman1997pinnipeds (text not read) and herman1989procrustean with its concession; strength stays Moderate, qualified "mainly the dolphins; no post-2010 replication".
+- Table 4 (S04): number-neuron row qualifies spontaneity (present before training, sharpened by it in prefrontal cortex).
+- Summary (S04): number-neuron bullet states that no number-neuron-camp reply was found, with the scope of the two Nieder reviews.
+- Open questions (S07): added a remote-serial-order test for language-trained marine mammals that separates Herman's account from the conditional-discrimination account.
+- Digest: thesis, key claim 7, the network-units challenge, a new sea-lion associative-learning challenge, the role-binding verdict and one open question updated to match.
+- Adversarial check of round 2, section 4 (S04): the non-sharpening is limited to the ventral intraparietal area, as in the nieder2025neuronal record (not intraparietal cortex in general); the 2025 review is said to agree with the reassessment's untrained-network result, not with the reassessment as a whole; the commentary's evidence is from numerically naive animals (monkeys trained on other tasks), not "untrained animals"; the content/format sentence of nieder2026making is retagged [Marr:C/A] with its link (what is computed versus how it is represented); the Summary bullet's "This weakens" now names the re-tests, not the absence of a reply; Table 4 says "before numerosity training".
+- Adversarial check of round 2, section 8 (S07, S26): applied the S26 bibliography-rebuild outcome, which the patch had not: cook2021mind is no longer "a 2021 review from the laboratory where the sea-lion work was done" (its record does not support that) but a 2021 chapter in an edited volume by three researchers Schusterman mentored, one of them at Long Marine Laboratory, UC Santa Cruz, and is marked as a book chapter; later mentions say "the 2021 chapter". gisiner1992sequence now attaches only to the 2002 chapter's syntactic-comprehension claim, not to the four- to five-sign accuracy read from the 2002 figure. Removed "both camps rank the sea-lion case below the dolphin case": no record shows the sea-lion researchers ranking it lower (their 1988-1989 account covers both species, and the 2002 chapter still calls the sea lion's sign classes syntactic comprehension).
+- Adversarial check of round 2, digest: thesis scope "in the sources read"; key claim 7 limits non-sharpening to ventral intraparietal tuning and marks the source as a commentary; the sea-lion challenge marks both reporting sources as book chapters, quotes symmetry as an inadequate (not a non-) test of reference, and states the exchange as open for both species (defence covers the dolphin only; no test of the associative account on the sea lion's data; no post-2010 replication).

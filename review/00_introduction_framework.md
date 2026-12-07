@@ -105,11 +105,13 @@ Five pitfalls are documented.
    neural primitives differ in grain and ontology [@poeppel2005defining], links between
    them are mostly correlational rather than integrated or explanatory
    [@embick2015towards], and reverse inference from activation to process weakens as
-   regional selectivity falls [@poldrack2006cognitive]. Gap note 15 adds that the
-   dissociation of deduction's inferential core from the language network
-   [@reverberi2009cortical; @coetzee2022dissociating; @kean2026evidence] shows that
-   language is not necessary for that core, not which format deduction uses, since format
-   is individuated by operations, not location. [Marr:A/I]
+   regional selectivity falls [@poldrack2006cognitive]. Gap note 15 adds that evidence
+   dissociating deduction's inferential core from the language network
+   [@coetzee2022dissociating; @kean2026evidence] can show at most that language is not
+   necessary for that core, not which format deduction uses, since format is individuated
+   by operations, not location; frontal lesions that impair deduction while language is
+   preserved show the converse, that language is not sufficient for it
+   [@reverberi2009cortical; @monti2012logic]. [Marr:A/I]
 4. *From computation to implementation.* Gallistel and King argue that computing over an
    open-ended input space needs an addressable read/write memory, so the brain must write
    quantities into memory and read them back [@gallistel2009memory]. [Marr:C/I] The
@@ -332,16 +334,23 @@ prefrontal stripe holds a pointer that gates another [@kriete2013indirection], a
 transformer heads in several open language models that map tokens to abstract variables,
 linearly decodable on token sets disjoint from training (about 98% accuracy in the one
 model in which decoding was reported) though also carrying token-specific information, a
-result not yet replicated outside its laboratory [@yang2025emergent]. [Marr:A/I]
+result not yet replicated outside its laboratory [@yang2025emergent]. [Marr:A/I] An
+earlier workshop paper from another group reported an "abstraction head" in two- and
+three-layer transformers trained from scratch on digit templates, but identified it from
+attention maps alone, with no ablation, patching or decoding, and some models solved a
+variant of the task without it; it neither tests nor replicates the mechanism in
+pretrained models [@alsaeedi2025emergence]. [Marr:A/I]
 
 **Evidence against.** Seven-month-olds were reported to generalise ABA or ABB patterns to
 new syllables [@marcus1999rule]. A meta-analysis of 63 experiments found a small but
 statistically robust overall effect (g = 0.25), with learning most likely from meaningful
 stimuli [@rabagliati2019profile]; a close four-lab replication found no effect
 [@geambasu2023robustness]; and ManyBabies 3, a registered conceptual replication in 30
-laboratories with 650 infants analysed, found no effect, a Bayes-factor analysis favouring
-the null, and no evidence of learning in 30 of 31 samples [@visser2026manybabies]. Note
-05, which records ManyBabies 3, thus supersedes note 01's record of one failed
+laboratories with 650 infants analysed, found no effect, with Bayes factors favouring the
+null (BF01 = 29.72 for the rule-learning term), no evidence of learning in 30 of 31
+samples, and no rule learning in the subset matching the original design (19
+seven-month-old English learners tested by head-turn preference) [@visser2026manybabies].
+Note 05, which records ManyBabies 3, thus supersedes note 01's record of one failed
 replication. A preregistered retest of one participating laboratory's infants about six
 months later again found no rule learning, extending the null to 11 to 18 months; its
 authors leave open both that infants do not reliably generalise repetition-based relations
@@ -354,16 +363,20 @@ learn abstract rules but does not settle whether rule learning requires symbolic
 representations [@visser2026manybabies]. No published reply by Marcus or his co-authors to
 either replication was located in a search on 7 December 2026; the training-space argument
 does not rest on the infant result [@marcus1998rethinking; @lake2018generalization].
-[Marr:A] By note 05's assessment, the strongest remaining infant evidence for abstract
-variables consists of three single studies, each awaiting independent replication:
-hierarchical repetition patterns [@kovacs2014hierarchical], an abstract *same* relation
-[@hochmann2018infants] and a high-density EEG study. In the last, after ABA or AAB
-syllable structures were paired with arbitrary pictures, 150 five-month-olds expected the
-structure-appropriate picture for novel words and in the reversed order, picture before
-structure, which the authors read as a bidirectional symbol–referent mapping over abstract
-variables, "beyond conditioned associations" [@kabdebon2019symbolic]. Whether its
-structure side needs a variable-based rule rather than a perceptual identity detector is
-not settled by these data. [Marr:A/I] In inflection, McClelland and Patterson
+[Marr:A] By note 05's assessment, the strongest remaining infant evidence for operations
+over variables consists of three single studies, none independently replicated in a search
+of their citing works on 7 December 2026. Seven-month-olds (14 per experiment) generalised
+a repetition pattern over word-level repetition patterns, but only when the word patterns
+had adjacent repetitions [@kovacs2014hierarchical]; 7- and 12-month-olds learned a rule
+over *same* but not over *different* [@hochmann2018infants] [Marr:A]; and in a
+high-density EEG study, after ABA or AAB syllable structures were paired with arbitrary
+pictures, five-month-olds (150 tested across three experiments, 32 to 34 analysed in each)
+expected the structure-appropriate picture for novel words and, in one experiment of 34
+infants, in the reversed order, picture before structure, which the authors read as a
+bidirectional symbol–referent mapping over abstract variables, "beyond conditioned
+associations" [@kabdebon2019symbolic] [Marr:A/I]. All three rest on identity relations,
+so none settles whether a rule over variables or an identity-based perceptual primitive is
+at work [@endress2009perceptual]. [Marr:A] In inflection, McClelland and Patterson
 argue for gradual acquisition, graded phonological and semantic sensitivity and a single
 integrated mechanism [@mcclelland2002rules]; Pinker and Ullman reply that a concatenation
 rule applies whenever lexical memory fails, with neuropsychological dissociations as
@@ -472,41 +485,71 @@ weakens the claim that the boundary is specific to language. [Marr:A/I]
 attributed to surface co-occurrence and taken to tell against an innate constraint
 [@ambridge2008structure]; that argument concerns the source of structure dependence, not
 its existence, and the reply is that the relevant input is present but too rare to suffice
-[@legate2002empirical]. Two macaques, after 10,000 to 25,000 training trials, produced
-mirror-symmetric sequences that require a supra-regular grammar (one beyond finite-state
-power) and transferred above chance to untrained length 4; length 5 and an embedding of
-two rules were tested in one monkey only, whereas most children aged 5 to 6 learned after
-five demonstrations by chunking [@jiang2018production]; monkeys, unlike children and
-adults in two cultures, induced centre-embedded sequences only with additional exposure
-[@ferrigno2020recursive]. [Marr:A] Jiang and colleagues locate the human difference in the
-"speed and learning strategy" of acquisition [@jiang2018production], and the camp replies
-that embedded outputs do not show a recursive procedure [@watumull2014recursion].
-Recurrent language models track long-distance agreement in four languages, even in
-nonsensical sentences [@gulordava2018colorless], and GPT-2 scored 83.0% against a human
-88.6% on a benchmark of 67 syntactic minimal-pair paradigms [@warstadt2020blimp]. [Marr:C]
-These scores say which input–output function the models compute. They tell against the
-hierarchy criterion only through a linking inference: structure-sensitive behaviour
-reached by a learner without built-in hierarchy would show that the behaviour does not
-require built-in hierarchical representations. [Marr:C/A] The reply is that islands and
-negative-polarity licensing remain hardest [@warstadt2020blimp], that transformer models
-fall below chance once an embedded dependency is lengthened by three words
-[@lakretz2022transformers], and that gap note 20 found no causal study showing a mechanism
-for nested dependencies in any trained language model. Most sequential networks
-generalised question formation by a linear rule, and only tree-structured models showed a
-consistent hierarchical bias [@mccoy2020syntax]. At about a child's input, LSTMs and
-transformers trained on child-directed speech favoured a linear rule for English yes/no
-questions [@yedetore2023poor], and networks trained on child-sized corpora did not acquire
-parasitic gaps or across-the-board extraction [@lan2024large]. There are two contested
-exceptions. Pretraining on child-directed speech induced a hierarchical bias in deeper
-encoder–decoder transformers with about an order of magnitude less data than web text or
-Wikipedia, an amount not shown to be child-sized [@mueller2023plant]; and language models
-acquired filler–gap dependencies and island constraints from adult-directed text, the
-smallest from 90 million tokens of Wikipedia, about an eight-year-old's input by the
-authors' estimate in their manuscript [@wilcox2024using] (Chapters 02 and 10). [Marr:C/A]
-The linking inference is that the generalisation a learner reaches from given input is
-evidence about its inductive bias. *Open problem:* no cross-species test has separated
-centre-embedding from counting while requiring generalisation to unseen depth under
-matched training.
+[@legate2002empirical]. Two macaques trained on repeat and mirror grammars at lengths 2
+and 3 only then produced mirror-symmetric sequences, which require a supra-regular grammar
+(one beyond finite-state power), above chance on untrained length-4 sequences; only one
+monkey was tested on length 5 and trained on a two-rule program. Length-4 training (about
+10,000 trials per monkey) came after these tests; the paper reports 10,000 to 25,000
+training trials before performance reached about 60% correct on length 4, without saying
+which trials that range counts. Even after that training the monkeys relied on ordinal
+memory, whereas most
+children aged 5 to 6 learned after five demonstrations and chunked the sequences
+[@jiang2018production]; monkeys, unlike children and adults in two cultures, induced
+centre-embedded sequences only with additional exposure [@ferrigno2020recursive].
+[Marr:A] Jiang and colleagues locate the human difference in the "speed and learning
+strategy" of acquisition [@jiang2018production], and the camp replies that embedded
+outputs do not show a recursive procedure [@watumull2014recursion]. Recurrent language
+models track long-distance agreement in four languages, even in nonsensical sentences
+[@gulordava2018colorless], and GPT-2 scored 83.0% against a human 88.6% on a benchmark of
+67 syntactic minimal-pair paradigms [@warstadt2020blimp]. [Marr:C] These scores say which
+input–output function the models compute. They tell against the hierarchy criterion only
+through a linking inference: structure-sensitive behaviour reached by a learner without
+built-in hierarchy would show that the behaviour does not require built-in hierarchical
+representations. [Marr:C/A] The reply is that islands and negative-polarity licensing
+remain hardest [@warstadt2020blimp], that in nested number agreement, once a three-word
+phrase lengthened the embedded dependency, GPT-2 and RoBERTa models tested zero-shot fell
+below chance on the embedded verb in one (GPT-2) or both (RoBERTa) incongruent conditions
+while staying above chance on the main dependency [@lakretz2022transformers], and that gap
+note 20 found no causal study showing a mechanism for nested dependencies in any trained
+language model. [Marr:C/A] That failure is challenged: on the same stimuli a
+70-billion-parameter model, also below chance zero-shot, beat human error rates in every
+condition with a two-shot prompt, and a reanalysis put first-encounter human performance
+on the hardest structures not clearly above chance [@lampinen2024can]. Critics reply that
+prompting need not make the comparison with humans fair [@dentella2025language]; no reply
+by Lakretz and colleagues was located. In its agreement experiment, a preprint (not peer
+reviewed) found most of 12 open models below chance at intermediate depths of
+centre-embedding where human participants were mostly above chance; an eight-shot prompt
+brought the best two to parity with humans, not beyond, and a small model fine-tuned on
+depths 1 to 5 rose from 0.49 to 0.73 mean accuracy but generalised only weakly to depths
+6 and 7 [@zhang2026humanlike]. [Marr:C] So the
+below-chance result holds for zero-shot evaluation of the models tested, not for
+transformers as such, and neither failure nor superiority can be stated without naming
+the model, the prompt and the depth. Most sequential networks generalised question
+formation by a linear rule, and only tree-structured models showed a consistent
+hierarchical bias [@mccoy2020syntax]. At about a child's input, LSTMs and transformers
+trained on child-directed speech favoured a linear rule for English yes/no questions
+[@yedetore2023poor], and networks trained on child-sized corpora did not acquire parasitic
+gaps or across-the-board extraction [@lan2024large]. There are two partial, contested
+exceptions. Encoder–decoder transformers pretrained on 5 million words of English
+child-directed speech, which the authors call "a developmentally plausible amount of data"
+and which is below the 8.5 million words that Yedetore and colleagues place near the lower
+end of a three-year-old's input [@yedetore2023poor], and then fine-tuned on examples
+consistent with both rules, moved the main auxiliary in 0.73 of question-formation test
+items in the best (eight-layer) model and 0.49 with two layers: a majority, not a
+consistent, hierarchical preference. Simple Wikipedia and web text needed 100 million
+words, and Wikipedia 1 billion, to reach "well over 50%"; on passivisation every corpus
+brought models near ceiling, so that task showed little advantage for child-directed
+data; and only English, two transformations and one model family were tested
+[@mueller2023plant]. Children aged 3 to 5, by contrast, "unerringly" hypothesised
+structure-dependent rules [@crain1987structure], and on gap note 20's reading the two
+child-scale studies, from overlapping authors, point in opposite directions. Language
+models also acquired filler–gap dependencies and island constraints from adult-directed
+text, the smallest from 90 million tokens of Wikipedia, about an eight-year-old's input by
+the authors' estimate in their manuscript [@wilcox2024using] (Chapters 02 and 10).
+[Marr:C/A] The linking inference is that the generalisation a learner reaches from given
+input is evidence about its inductive bias. *Open problem:* no cross-species test has
+separated centre-embedding from counting while requiring generalisation to unseen depth
+under matched training.
 
 ### 3.6 Systematicity and productivity
 
@@ -598,19 +641,37 @@ colleagues find connective-based inference in frontal "core" regions outside the
 network [@monti2007functional; @monti2009boundaries], whereas a meta-analysis of 28
 studies (382 participants) finds left inferior frontal gyrus consistently recruited and
 Monti's core regions not, while conceding that its data give no "definitive evidence" of
-syntactic processing [@prado2011brain] (Chapter 07). Lesion, stimulation and aphasia data
-support a necessity claim: patients with medial frontal lesions were impaired on elementary
-deduction even with working memory spared, and left lateral frontal patients when working
-memory was also impaired, whereas right frontal patients were not [@reverberi2009cortical];
-inhibiting left BA 44 impaired linguistic reasoning but not deduction
-[@coetzee2022dissociating]; and people with severe aphasia performed logic tasks normally
-[@kean2026evidence]. So the inferential core of deduction does not require the language
-network. Language regions may still serve verbal encoding, content-laden reasoning and the
-generation of conclusions [@goel2000dissociation; @reverberi2007neural]. That the core
-result is replicated is an inference across these
-literatures, not one study's result, and by pitfall 3 even an established network would
-show only that language is not necessary. [Marr:I] Implementational, in engineered
-systems: in every neurosymbolic architecture of Chapter 11, guaranteed truth-preserving
+syntactic processing [@prado2011brain] (Chapter 07). A frontal-lesion study shows that
+language is not sufficient for deduction: patients with left lateral or medial frontal
+lesions were impaired on elementary deduction and right frontal patients were not, the left lateral
+patients only when working memory was also impaired and the medial patients regardless,
+with a loss of metadeductive sensitivity [@reverberi2009cortical]; Monti and Osherson
+describe these patients as having preserved language and conclude that linguistic
+resources are "not sufficient" for deductive inference [@monti2012logic]. No aphasic group
+is reported, so the study does not test whether deduction proceeds without language.
+[Marr:A/I]
+The necessity claim rests on two sources. Inhibiting left BA 44 impaired linguistic
+reasoning but not deduction [@coetzee2022dissociating]; and two men with severe
+agrammatic aphasia performed like controls on rule induction and above age norms on matrix
+reasoning, but neither was given a purely deductive task, since the syllogism task was
+used only in the authors' fMRI study of healthy adults, where the language network did not
+respond to deductive difficulty [@kean2026evidence]. [Marr:I] Two cases are a small
+sample, and in a group of 107 left-hemisphere stroke patients those with aphasia were
+disproportionately impaired on relational matrix items [@baldo2010relational], so, on gap
+note 15's reading, two selected cases and a group disagree on one task family. The
+authors reply that profound aphasia is rare, that evidence of intact cognition in such
+cases is "precious and important, even if it comes from a handful of participants", and
+that dissociations outweigh lesion associations because stroke damage does not respect
+functional boundaries [@kean2026evidence]. [Marr:A/I] The inferential
+core of deduction therefore does not appear to require the language network, on one
+stimulation study and an indirect two-patient lesion result, with the imaging contested;
+purely deductive reasoning in severe aphasia is untested. Language regions may still serve
+verbal encoding, content-laden reasoning and the generation of conclusions
+[@goel2000dissociation; @reverberi2007neural]. The necessity claim is an inference across
+these literatures, not a replicated result of any one method, and by pitfall 3 even an
+established dissociation would show only that language is not necessary. [Marr:A/I]
+Implementational, in engineered systems: in every neurosymbolic architecture of Chapter
+11, guaranteed truth-preserving
 inference is carried by a discrete component such as a plan validator or proof kernel, the
 network proposes, and nothing guarantees that the formalisation matches the problem as
 posed [@kambhampati2024position; @hubert2025olympiad]. This is an architectural fact, not
@@ -710,17 +771,26 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   rule learning, which failed close and 30-laboratory replications and a six-month
   follow-up despite a small positive meta-analytic effect; no reply by the original
   authors was located, and the strongest remaining infant results, three single studies
-  including one EEG study, await independent replication. [Marr:A]
+  including one EEG study, await independent replication and, all resting on identity
+  relations, do not separate a rule over variables from a perceptual identity detector.
+  [Marr:A]
 - Neural evidence for role–filler independence is correlational and mixed: the
   temporal-cortex role registers are role-specific, untested across roles and read as
   distributed by a preprint reanalysis, and no causal reassignment test has been
   reported. [Marr:A/I]
 - Structure dependence is established in human behaviour; its neural correlates are
-  correlational and partly contested, and trained macaques produce supra-regular
-  sequences, so on these sequence tasks the human advantage documented so far lies in the
-  speed and strategy of acquisition. At about a child's input, learners without built-in
-  hierarchy generalised linearly or failed to acquire the constructions tested, with two
-  contested exceptions. [Marr:C/A]
+  correlational and partly contested, and macaques trained on short sequences produce
+  supra-regular sequences one length (in one monkey two) beyond training, so on these
+  sequence tasks the human advantage documented so far lies in the speed and strategy of
+  acquisition. At about a child's input, learners without built-in hierarchy generalised
+  linearly or failed to acquire the constructions tested, with two partial, contested
+  exceptions: a majority (0.73), not consistent, hierarchical preference after
+  pretraining on 5 million words of child-directed speech and synthetic fine-tuning, and
+  filler–gap and island learning from adult-directed text at about an eight-year-old's
+  input. Zero-shot below-chance nested agreement in transformers was removed by a two-shot
+  prompt in larger models in one study; in a preprint it recurred at intermediate depths
+  in most of 12 models, and prompting brought only the best two to human parity, so it
+  holds only for the models, prompts and depths tested. [Marr:C/A]
 - No trained network has been shown to meet the nomological criterion of systematicity;
   near-ceiling benchmark successes rely on explicit compositional scaffolds, and claims
   that meta-learning meets the challenge have not survived re-testing. Aizawa argues that
@@ -728,11 +798,12 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   standard is too strict for accepted science; no classicist reply to Aizawa was located.
   [Marr:C/A]
 - Guaranteed truth preservation resides in the discrete components of engineered hybrids,
-  and discrete logical operators in infants and animals are unestablished. Lesion,
-  stimulation and aphasia data indicate that the inferential core of deduction does not
-  require the language network, while the imaging evidence is contested. Fodor's
-  globality worry is now partly formal but, given the invariance thesis, binds every
-  architecture. [Marr:C/A]
+  and discrete logical operators in infants and animals are unestablished. One stimulation
+  study and two aphasic patients, who were given no purely deductive task, suggest that
+  the inferential core of deduction does not require the language network; frontal-lesion
+  data show only that language is not sufficient for it, and the imaging evidence is
+  contested. Fodor's globality worry is now partly formal but, given the invariance
+  thesis, binds every architecture. [Marr:C/A]
 
 ## Open questions
 
@@ -749,12 +820,16 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   role code (a temporal-cortex agent subregion, a prefrontal rank subspace) change which
   filler takes which role without degrading the filler?
 - Do infants extract algebraic rules from meaningful stimuli in a preregistered multi-lab
-  study, and does the EEG evidence for a bidirectional structure–label mapping at five
-  months replicate in another laboratory, with a design that separates a variable-based
-  rule from an identity detector?
+  study, and do the three strongest single studies (the EEG evidence for a bidirectional
+  structure–label mapping at five months, hierarchical repetition patterns and the
+  abstract *same* relation) replicate in other laboratories, with designs that separate a
+  variable-based rule from an identity detector?
 - Do infants and monkeys use a discrete disjunctive syllogism, in four-cup designs with
   confidence measures that separate it from a "maybe A, maybe B" strategy over minimal
   representations of possibility?
+- Do people with severe aphasia solve nonverbal, purely deductive tasks? The aphasia
+  evidence cited for the necessity claim is two patients tested on rule induction and
+  matrix reasoning only.
 - Can a trained network be shown, by proof or by ablations across arbitrary changes to its
   training distribution, to be strongly systematic by architecture?
 - Which class of alignment maps, and which accuracy threshold, make "network N implements
@@ -835,3 +910,24 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
 - R21, 3.5: the Wilcox et al. sizes (GRNN trained on 90 million tokens of English Wikipedia, "comparable to a 8-year-old" at about 11 million words a year) were re-checked against the authors' LingBuzz 006327 manuscript; they are not yet in note 10 or the `wilcox2024using` record.
 - R21, Summary and digest (thesis, verdict): "most learners ... generalised linearly" misdescribed Lan et al., whose networks failed to acquire parasitic gaps and ATB extraction rather than generalising linearly; now "generalised linearly or failed to acquire the constructions tested".
 - Length: the body is now about 7,950 words including tables and citation keys.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- S05 (source, added), 3.3 and digest verdicts: after the Yang et al. variable heads ("not yet replicated outside its laboratory", which stays accurate), an earlier, independent and weaker report is added (`alsaeedi2025emergence`: an "abstraction head" in two- and three-layer transformers trained from scratch on digit templates, identified from attention maps alone, no causal tests, some models solving a variant without it; not a replication).
+- S09 (check, corrected), 3.7, Summary, Open questions and digest: "people with severe aphasia performed logic tasks normally" replaced by the full-text result (`kean2026evidence`): two men with severe agrammatic aphasia matched controls on rule induction and exceeded age norms on matrix reasoning, with no purely deductive task given (syllogisms used only in the fMRI study); the authors' reply on rare cases and dissociations and the group counter-evidence (`baldo2010relational`) added; an open question on nonverbal, purely deductive tasks in severe aphasia added.
+- S10 (check, confirmed), 3.3 and digest: the ManyBabies 3 wording is kept as Bayes factors favouring the null and now gives the checked figure (BF01 = 29.72 for the rule-learning term) and the null in the subset matching the original design (19 infants).
+- S13 (consistency), 3.5, Summary and digest: Jiang et al. now in the verifier's statement (training on repeat and mirror grammars at lengths 2 and 3 only; above-chance transfer to untrained length 4; length 5 and the two-rule program in one monkey; about 10,000 length-4 training trials per monkey after the tests; the 10,000 to 25,000 range before about 60% correct on length 4 of unspecified scope; ordinal memory persisting, children chunking). "After 10,000 to 25,000 training trials ... transferred" removed as wrong in order.
+- S14 (consistency), 3.5, Summary and digest: "an amount not shown to be child-sized" replaced by the reported size (5 million words of CHILDES, "a developmentally plausible amount of data", below the 8.5 million words `yedetore2023poor` place near the low end of a three-year-old's input), with both qualifiers (0.73 main-auxiliary accuracy in the best, eight-layer model, a majority, not consistent, preference; passivisation near ceiling from every corpus), "well over 50%" for the larger corpora, the scope (English, two tasks, one model family) and the contrast with children (`crain1987structure`); "contested exceptions" is now "partial, contested exceptions".
+- S15 (consistency), 3.5, Summary and digest: the Lakretz et al. result is scoped (zero-shot GPT-2 and RoBERTa; below chance on the embedded verb in one or both incongruent conditions of Long-Nested; above chance on the main dependency), and the challenge (`lampinen2024can`), the reply (`dentella2025language`; none from Lakretz et al.) and the new preprint (`zhang2026humanlike`, not peer reviewed: zero-shot failure at intermediate depths in most of 12 models, prompted parity, not superiority, weak transfer to untrained depths after fine-tuning) are added, with the conclusion that the failure holds only for the models, prompts and depths tested.
+- S16 (consistency), pitfall 3, 3.7, Summary and digest: `reverberi2009cortical` is no longer cited as lesion support for the necessity claim; it now shows that language is not sufficient for deduction (patients with preserved language impaired; `monti2012logic`), with its pattern stated (left lateral patients only with working-memory deficits, medial patients regardless, with lost metadeductive sensitivity). The necessity claim now rests on `coetzee2022dissociating` and the two-patient `kean2026evidence` result, and "replicated" is replaced by an inference across thin, convergent evidence.
+- S18 (consistency), 3.3, Summary, Open questions and digest: the three strongest infant studies are given in the verifier's common statement (Kovács and Endress, 14 per experiment, adjacent repetitions only; Hochmann et al., *same* but not *different*; Kabdebon and Dehaene-Lambertz, 150 tested across three experiments, 32 to 34 analysed in each, reversed order from 34 infants in one experiment), with the point that all rest on identity relations and so none separates a variable rule from a perceptual identity detector (`endress2009perceptual`). "150 five-month-olds" is no longer presented as the analysed sample. The open question now asks for replication of all three.
+- S06 (source, not verified in round 2): no change, as instructed; Gallistel and King's network-model critics remain reported only through the encyclopedia's attribution in pitfall 4.
+- Length: the body (sections 1 to 5, Summary and Open questions) is now about 8,840 words including tables and citation keys, up from about 7,950, because each added qualification, challenge and reply is required by the honesty clause.
+
+### Adversarial check of the honesty and verification pass, round 2 (2026-12-07)
+
+- S13, 3.5 and digest: "length 5 and a two-rule program were tested in one monkey" now says, as note 07's round-2 statement does, that one monkey was tested on length 5 and trained on the two-rule program; "Even then" now reads "Even after that training".
+- S15, 3.5, Summary, review log and digest: the preprint's zero-shot failure is in "most of 12" models (on average 23 of 65 positions below chance), not all 12; humans were "mostly" above chance (56 of 65 positions); prompting brought only the best two models to human parity. The fine-tuned model's rise from 0.49 to 0.73 mean accuracy, reported in note 20 (D6) beside its weak transfer to depths 6 and 7, is restored. The digest marks the preprint as not peer reviewed.
+- S09, 3.7 and digest: the challenge (two cases; the group result of `baldo2010relational`) now precedes Kean et al.'s reply, as in note 15's Challenge 12, and the reply quotes the authors on evidence from such cases rather than on the cases themselves; the fMRI study is marked as one of healthy adults.
+- S16, 3.7: "Lesion data show" narrowed to "A frontal-lesion study shows", since the non-sufficiency point rests on `reverberi2009cortical` alone.
+- Checked without change: S05, S10, S14 and S18 against notes 12, 05 and 20 and their records; every key cited in the round-2 additions is verified or corrected in `references.bib`; S06 is correctly left unchanged (not verified in round 2). Length: the body is now about 8,870 words including tables and citation keys.

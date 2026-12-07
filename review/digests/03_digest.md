@@ -24,7 +24,8 @@ that individual learning curves are steps is contested and partly revised by Gal
 the chapter's reading, the informativeness argument does not depend on curve shape [Marr:A]. These systems are
 "specialised calculators": distinct variables (D1) holding analog values (not D2), innate
 function forms (shown for some; assumed, not tested, for the path integrators and the interval
-timer), partial insulation, operations reaching unencountered values only in restricted cases,
+timer, though the insect integrator is in use from a desert ant's first excursions), partial
+insulation, operations reaching unencountered values only in restricted cases,
 and no known cross-domain or recursive composition [Marr:C/A]. The
 read/write memory the account requires remains unlocated [Marr:I].
 
@@ -32,7 +33,16 @@ read/write memory the account requires remains unlocated [Marr:I].
 
 1. Desert ants integrate compass direction and distance into a geocentric home vector by an
    approximation whose systematic errors identify the algorithm [@muller1988path;
-   @vickerstaff2010coordinate] [Marr:C/A]. *Established* (ants, bees, flies).
+   @vickerstaff2010coordinate] [Marr:C/A]. *Established* (ants, bees, flies). Naive desert ants
+   use it from their first excursions, on the authors' reading of nest-directed gazes on the
+   earliest learning walks, which persist without celestial cues [@grob2017role], fail without
+   the horizontal magnetic field [@grob2024importance] and follow a rotated field to a fictive
+   nest [@fleischmann2018geomagnetic]; after learning walks, novices run off 3.8 to 4.6 m of a
+   5 m vector on their first feeder visit [@fleischmann2018early] [Marr:A]; bumblebee
+   first-flight nest fixation is only argued to use it [@collett2023how]. *Early use shown in
+   desert ants; innateness not tested*: every animal had prior experience, and no study
+   located (search of 2026-12-07) measures first-trip accuracy with experience controlled; the
+   *Ocymyrmex* study [@muller2010path] concerns experienced ants [@fleischmann2017species].
 2. The ant odometer is a stride integrator that projects sloped segments onto the
    horizontal; a separate optic-flow odometer does not share information with it; the bee
    odometer gauges image motion [@wittlinger2006ant; @wohlgemuth2001ant; @pfeffer2016optic;
@@ -55,13 +65,22 @@ read/write memory the account requires remains unlocated [Marr:I].
    @hoydal2019objectvector; @sarel2017vectorial] [Marr:A/I]. Causal links of grid cells to
    path integration are *convergent but not unanimous* [@gil2018impaired] [Marr:I/C];
    necessity of the hippocampus proper is *contested*. Grid cells in bats were recorded
-   without continuous theta [@yartsev2011grid] [Marr:A/I]; whether this excludes
-   oscillatory-interference models is *contested* [@barry2012models; @yartsev2012reply]
-   [Marr:I].
+   without continuous theta [@yartsev2011grid] [Marr:A/I]; later work finds no continuous
+   theta in flight either [@yartsev2013representation; @ginosar2021locally; @forli2025replay]
+   and no 1 to 20 Hz rhythmicity even in high-rate hippocampal interneurons, with spikes locked
+   to a non-rhythmic field potential [@eliav2018nonoscillatory] [Marr:I]. This counts against
+   classical, theta-based oscillatory-interference models; the modellers reply that their models
+   need no theta [@bush2014hybrid; @orchard2015oscillatorinterference; @bush2020advantages], and
+   read the wing-beat-locked phase coding of 37% of flight place cells [@forli2025replay] as
+   theta-like [@bush2025neural]; whether the data exclude the revised class is *contested*
+   [@barry2012models; @yartsev2012reply] [Marr:I].
 6. The grid code has discrete modules [@stensola2012entorhinal] [Marr:I] in a geometric
    scale progression [@wei2015principle] [Marr:I/A] and is an "error-correcting code for
    analog variables" [@sreenivasan2011grid] [Marr:A]: multi-digit, but each digit a continuous phase, so it fails
-   D2 [Marr:A]. *Established structure; the consequences for D2 are the review's inference.*
+   D2 [Marr:A]. *Established structure in two dimensions; the consequences for D2 are the
+   review's inference.* Whether the code stays globally periodic in three dimensions is
+   *contested* [@ginosar2021locally; @grieves2021irregular; @klukas2020efficient;
+   @qi2026twodimensional] [Marr:A/I] (the last a preprint, not peer reviewed).
 7. Bees reared seeing only the afternoon sun dance a morning azimuth they never saw, from an
    innate ephemeris template [@dyer1994development] [Marr:C/A], stored relative to the
    landscape [@towne2008connection] [Marr:A]. *Single studies*; parametric fitting untested.
@@ -156,8 +175,28 @@ read/write memory the account requires remains unlocated [Marr:I].
   may be consistent with oscillatory-interference models, the missing theta reflecting slow
   movement and low firing rates [@barry2012models]; the authors reply that the comparison set
   was biased and their data had power to detect theta, and uphold their interpretation
-  [@yartsev2012reply] [Marr:I]. Contested; bears on how the code is generated, not its
-  format.
+  [@yartsev2012reply] [Marr:I] (both known from abstracts only). Later evidence: no continuous
+  theta in flight [@yartsev2013representation; @ginosar2021locally; @forli2025replay]; the
+  firing-rate and slower-rhythm objections [@climer2015examination; @heys2013bat] answered with
+  no 1 to 20 Hz rhythmicity in 166 bat cells, including high-rate CA1 interneurons, and phase
+  coding against a non-rhythmic field potential (crawling data; entorhinal precession shown only
+  in examples) [@eliav2018nonoscillatory] [Marr:I]. Response: interference and related models
+  need no theta [@bush2014hybrid; @hasselmo2014grid; @orchard2015oscillatorinterference;
+  @horiuchi2015grid], and phase coding may occur against an irregular baseline
+  [@bush2019neural], surviving it in simulation with the grid imposed [@bush2020advantages]
+  [Marr:I/A]; the original group grants that non-classical versions "may be compatible"
+  [@eliav2018nonoscillatory]. In flight 37% of place cells lock to an 8 Hz wing-beat
+  [@forli2025replay], read by Bush and Burgess as theta-like [@bush2025neural] (place cells,
+  not grid cells). Monkey and marmoset theta is intermittent,
+  though most monkey grid cells were theta-modulated [@killian2012map; @courellis2019spatial]
+  [Marr:I]. Against classical theta-based models; revised class contested; bears on how the
+  code is generated, not its format.
+- **Grid periodicity in three dimensions**: flying-bat and climbing-rat grid fields lack a
+  global lattice [@ginosar2021locally; @grieves2021irregular] [Marr:A/I]; responses: 2D modules
+  combined by random projection yield such fields (qualitative match) [@klukas2020efficient]
+  [Marr:A], and a preprint, not peer reviewed, reports planar hexagonal periodicity and toroidal
+  topology in flight [@qi2026twodimensional] [Marr:A/I]. Contested; the multi-digit reading and
+  its D2 inference rest on the two-dimensional case.
 - **Grids from task-trained networks** (target of refutation) [@banino2018vectorbased]: such
   units depend on post-hoc implementation choices [@schaeffer2022free] [Marr:A]; on either
   view grids need constraints beyond the task.
@@ -224,8 +263,9 @@ read/write memory the account requires remains unlocated [Marr:I].
 - **Modularity and nativism**: adaptive specialisation with innate function forms
   [@gallistel2000replacement] [Marr:C], shown for the ephemeris template, chick geometry and
   heritable migratory direction but assumed, not tested, for the path integrators and the
-  interval timer [Marr:C/A]; strict encapsulation fails under weighted cue integration
-  [@wehner2016steering; @legge2014combining] [Marr:A]; an inherited map would specify a
+  interval timer (the insect integrator is in use from a desert ant's first excursions
+  [@grob2017role; @fleischmann2018early], which is not innateness) [Marr:C/A]; strict encapsulation fails under weighted cue
+  integration [@wehner2016steering; @legge2014combining] [Marr:A]; an inherited map would specify a
   function rather than a value [Marr:C].
 - **Human singularity** (Chapter 07): Gallistel locates it in a communicable system of
   comparable power [@gallistel2011prelinguistic] [Marr:C]; Shettleworth sees a mosaic, Spelke
@@ -240,8 +280,9 @@ Each calculator meets T1 and T2; T3 most clearly in insect vector memory, time-p
 and cache memory; T4 only in restricted form [Marr:A].
 
 - **Discreteness**: all magnitude codes meet D1 and fail D2 (insect bump and phasor, timing,
-  vectors); the mammalian grid code is multi-digit but fails D2 per digit; columns and modules
-  are D3 and settle nothing about format [Marr:A].
+  vectors); the mammalian grid code is multi-digit in two dimensions (global periodicity in 3D
+  contested) but fails D2 per digit; columns and modules are D3 and settle nothing about format
+  [Marr:A].
 - **Operations over variables**: met for path integration (each outbound path new) in insects
   and mammals [Marr:A]; avian map calculator extrapolates in one species [Marr:C]; halfway
   rule interpolates only [Marr:C/A]; inherited vector is read-only, entering no subtraction
@@ -279,12 +320,17 @@ and cache memory; T4 only in restricted form [Marr:A].
   vector averaging?
 - Does a module-specific grid phase shift move decoded position as module-wise read-out
   predicts?
+- Do bat grid cells in flight lock to the wing-beat rhythm, and do their inputs show a
+  speed-proportional frequency difference, as theta-independent interference models are argued
+  to require?
 - Do boundary-vector lesions abolish geometric reorientation but spare place recognition?
 - Do cache barcodes persist across days and bias search when reactivated?
 - Does the C/T law hold across two orders of magnitude of absolute duration, curve by curve?
 - Do decile fits, Weibull fits and change-point parsing classify the same individual curves
   differently?
 - Does an independent laboratory reproduce adaptively timed Purkinje pauses in awake animals?
-- Do naive insects path integrate on their first trip, and is scalar timing present at the
-  earliest trainable age?
+- Is a naive ant's first homing run, with prior experience of walking and compass cues
+  controlled, as accurate as an experienced forager's (early use is shown; no controlled test
+  was located, search of 2026-12-07), and is scalar timing present at the earliest trainable
+  age?
 - Does any animal apply a navigation operation to a non-spatial magnitude?

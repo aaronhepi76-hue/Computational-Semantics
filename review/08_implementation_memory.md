@@ -200,8 +200,8 @@ the nervous system of sensitization-trained *Aplysia* induced sensitization when
 untrained animals; the effect required DNA methylation, and the RNA raised the excitability of
 sensory but not motor neurons in culture [@bedecarrats2018rna] [Marr:I]. Glanzman's group
 proposes that memories held temporarily in synaptic plasticity undergo "nuclear encoding" if
-important [@gold2021central], and a review finds "no conclusive proof that memories reside at
-synapses" [@abraham2019plasticity] [Marr:I]. Outside neurons, non-neural human cell lines show a
+important [@gold2021central], and a review finds the field "still without conclusive proof that
+memories reside at synapses" [@abraham2019plasticity] [Marr:I]. Outside neurons, non-neural human cell lines show a
 massed-spaced effect in CREB-driven reporter expression, so canonical features of memory can be
 "embedded in the dynamics of signaling cascades" [@kukushkin2024massedspaced]; Gershman,
 Balbi, Gallistel and Gunawardena argue that the criticisms of Gelber's contested reports of
@@ -647,8 +647,9 @@ level, the variable-value independence that synchrony predicts and tensor produc
 populations coding the variables of a known computation have been identified. The position
 code has been causally tested against path-integration behaviour, and the heading code as a
 necessary input to the position code. It is a register-like *state* code updated online, not the
-long-term addressable store Gallistel requires, and its grid component is the closest known
-neural magnitude code to digit structure. [Marr:A/I]
+long-term addressable store Gallistel requires, and its grid component, for movement on open
+surfaces, is the closest known neural magnitude code to digit structure; how the grid code is
+generated, and whether it stays periodic in three dimensions, are contested. [Marr:A/I]
 
 **Registers.** Path integration maintains a position estimate by integrating heading and
 distance (Chapter 03) [Marr:C]. Calling a neural population a *register* for one of these
@@ -687,22 +688,76 @@ or parietal lesions made homing on a circular platform inaccurate [@parron2004ev
 Anterior thalamic inactivation disrupted both head-direction and grid signals
 [@winter2015disruption] [Marr:I]: the heading input is necessary for the grid code, as
 path-integration models require, but this is a test at the neural level, not of homing
-behaviour. Grid cells in crawling bats were recorded without continuous theta oscillations and
-with almost no theta modulation of spiking; the authors presented this as strong evidence
-against oscillatory-interference models, which propose that interference between somatic and
-dendritic theta-band oscillations in single neurons turns a temporal oscillation into a
-spatially periodic grid, the rival class being network models based on attractor dynamics
-[@yartsev2011grid] [Marr:I]. The conclusion was contested in print. Barry, Bush, O'Keefe and
-Burgess argued that the bat data "may be consistent with these models, with the apparent lack
-of theta rhythmicity reflecting slow movement speeds and low firing rates"
+behaviour.
+
+**How the grid is generated: the bat theta exchange.** Grid cells in crawling bats were recorded
+without continuous theta oscillations and with almost no theta modulation of spiking; the authors
+presented this as strong evidence against oscillatory-interference models, which propose that
+interference between somatic and dendritic theta-band oscillations in single neurons turns a
+temporal oscillation into a spatially periodic grid, the rival class being network models based
+on attractor dynamics [@yartsev2011grid] [Marr:I]. The conclusion was contested in print. Barry,
+Bush, O'Keefe and Burgess argued that the bat data "may be consistent with these models, with the
+apparent lack of theta rhythmicity reflecting slow movement speeds and low firing rates"
 [@barry2012models]; Yartsev, Witter and Ulanovsky replied that the comment's rat comparison set
 was biased (only 58% of its grid cells theta-modulated, analysed during near-immobility), that
-the bat data "have adequate statistical power to detect theta rhythmicity—if it was present",
-and that the comment ignored their disproof of "second generation" models, and upheld their
-interpretation [@yartsev2012reply] [Marr:I]. The question is contested, not settled, and later
-evidence on theta and grid firing is not reviewed here. On this review's inference, not a claim
-of either side, both model classes are implementational proposals for the same periodic code,
-so the dispute bears on the mechanism that generates the code, not on its format [Marr:A/I].
+the bat data "have adequate statistical power to detect theta rhythmicity—if it was present", and
+that the comment ignored their disproof of "second generation" models, and upheld their
+interpretation [@yartsev2012reply] [Marr:I]. Both items are known here only from their abstracts,
+the full texts being closed. Later work tested the comment's explanations without settling the
+exchange. *Slow movement.* In flight, which sped movement up almost two orders of magnitude
+relative to crawling and raised firing rates, only 2 of 55 bat hippocampal place cells (3.6%) were
+theta-modulated, no more than chance at the population level, which the authors judged
+"incongruent with dual-oscillatory models" [@yartsev2013representation]; none
+of 125 medial entorhinal cells recorded in flight, grid cells included, reached the threshold for
+theta modulation [@ginosar2021locally]; and only 9% of 2,472 flights showed detectable
+hippocampal field-potential theta, whose authors conclude that "even during flight, continuous
+theta oscillations are absent in the bat hippocampus" [@forli2025replay] [Marr:I]. *Low firing
+rates and a slower rhythm.* A methods study showed that autocorrelogram measures of rhythmicity
+are biased by firing rate and suggested that the bat recordings may have lacked the data to test
+rhythmicity robustly, although its more sensitive method also found none in bat grid cells
+[@climer2015examination]. Whole-cell recordings found no theta-frequency membrane resonance in
+bat entorhinal neurons, which their authors read as a different grid mechanism in bats or no
+theta contribution to grid firing in either species [@heys2013bat]; a later study describes this
+work and a follow-up as showing resonance at a lower 1.6 to 3.0 Hz, the basis of the objection
+that the bat rhythm may simply be slower [@eliav2018nonoscillatory] [Marr:I]. That study answered
+both objections: none of 166 bat cells, including 44 high-rate CA1 interneurons and 25 grid cells
+recorded while crawling, was significantly rhythmic anywhere from 1 to 20 Hz by both of two
+methods, against 67% of rat medial entorhinal cells; the high-rate test rests on hippocampal
+interneurons, not entorhinal cells [@eliav2018nonoscillatory] [Marr:I]. *Phase coding without
+oscillation.* In the same study bat spikes locked to non-rhythmic field-potential fluctuations
+(44% of CA1 principal cells, 20% of grid cells), with phase precession in 23% of CA1 place cells
+and, in entorhinal cortex, only in examples; these fractions are lower than in rodent CA1, and all
+phase analyses used crawling data. The authors read spike phase as a position code carried by a
+non-rhythmic vehicle and conclude that the absence of rhythmicity "strongly argues against
+classical 'oscillatory interference models' of grid cells", granting that "some non-classical
+versions of the model may be compatible" but at the price of "non-trivial assumptions"
+[@eliav2018nonoscillatory] [Marr:I/A]. *The modellers' response.* Oscillatory-interference and
+related modellers replied that their models do not need theta: grids of the same scale form with a
+1.5 Hz baseline in a hybrid interference–attractor model [@bush2014hybrid]; a rebound-spiking model
+generates grid-like patterns across a range of resonance frequencies, including the low ones found
+in bats [@hasselmo2014grid]; interference models "do not require theta oscillations"
+[@orchard2015oscillatorinterference]; a nonoscillatory model of 3D grid cells shares many of their
+features [@horiuchi2015grid]; phase coding may occur against a highly irregular baseline (an
+abstract-level claim) [@bush2019neural]; and in simulation grid-cell phase precession survives an
+arrhythmic baseline [@bush2020advantages] [Marr:I/A]. In those simulations the grid pattern is
+imposed, not generated, and the paper describes the 2018 grid-cell phase code as coming from
+flying bats, whereas those cells were recorded while crawling [@bush2020advantages;
+@eliav2018nonoscillatory]. In flight, 37% of hippocampal place cells lock to the wing-beat cycle of
+about 8 Hz, 45% of these with phase precession relative to it, and decoded position sweeps ahead
+of the bat [@forli2025replay], which Bush and Burgess, two of the comment's authors, read as
+theta-like phase coding resembling rodent data [@bush2025neural]; these are place cells, not grid
+cells, and the sources do not explain why the 2013 and 2025 flight recordings differ [Marr:I]. In
+head-fixed monkeys exploring images, 13 of 23 entorhinal grid cells (fields in visual space) were
+theta-modulated, locked to theta that came in intermittent bouts, and the authors conclude that
+oscillation-based models "will need to be adapted" [@killian2012map]; marmoset hippocampal theta
+also came in short bouts, not consistently coupled to place-cell activity, and no grid cells were
+recorded [@courellis2019spatial] [Marr:I]. The later evidence therefore counts against classical,
+theta-based interference models; the revised, theta-independent class is not refuted, the
+original authors' group grants that it "may be compatible", and no source read decides which
+mechanism generates the grid code, so the exchange stays contested [Marr:I]. On this review's
+inference, not a claim of either side, both model classes are implementational proposals for the
+same periodic code, so the dispute bears on the mechanism that generates the code, not on its
+format [Marr:A/I].
 
 **Challenges and responses.** In complete darkness, mouse grid cells lose periodicity even with
 head-direction signals largely preserved [@chen2016absence], and grid scale rescales with the
@@ -762,21 +817,39 @@ analog-valued, digit-structured code, of the combinatorial kind Gallistel prefer
 discrete values, without discrete values, it weakens the case for making discrete values (D2)
 necessary for symbolhood (Chapter 13) [Marr:C/A]. This format analysis is this review's synthesis
 from the cited sources, and whether downstream readers decode the grid code module by module is
-untested. Two limits matter for Gallistel's argument: the grid code holds the animal's *current*
-state, updated online, not records written once and read much later, and its vehicle is continuous attractor activity, not the medium
-he predicts for long-term storage.
+untested. It also rests on recordings from animals moving on surfaces. In flying bats, 3D grid
+cells had a characteristic distance between neighbouring fields "but lacked any global lattice
+arrangement", and the authors "suggest that global spatial periodicity is not central to the
+function of grid cells" [@ginosar2021locally]; in rats foraging in a cubic lattice, grid fields
+were irregularly arranged, even when only fields on the lattice's floor were considered, and the
+authors conclude that "grids may not need to be regular to support spatial computations"
+[@grieves2021irregular] [Marr:I]. A combinatorial-code model published before these studies
+proposes that the fields of flying bats and climbing rats can be generated by combining classical
+two-dimensional modules through random projections, a qualitative match to some reported
+properties, not a reply [@klukas2020efficient] [Marr:A], and a preprint, not peer reviewed,
+reports periodic firing and toroidal ensemble structure in three flying bats when firing is
+analysed on the flight's plane of motion [@qi2026twodimensional] [Marr:I]. The linking inference
+is that the arrangement of firing fields (I) shows the format of the position code (A): a global
+lattice supports the periodic, digit-structured reading, and local order alone does not. The
+digit-structured reading therefore holds, if at all, for movement on open surfaces; whether it
+extends to three dimensions is contested [Marr:A/I]. Two limits matter for
+Gallistel's argument: the grid code holds the animal's *current* state, updated online, not
+records written once and read much later, and its vehicle is continuous attractor activity, not
+the medium he predicts for long-term storage.
 
 **Table 8.5.** Variables of vector navigation and their candidate registers.
 
 | Variable [Marr:C] | Register [Marr:I] | Format [Marr:A] | Causal evidence |
 |---|---|---|---|
 | Heading | Head-direction cells [@taube1990head] | Ring attractor [@chaudhuri2019intrinsic] | Anterior thalamic inactivation disrupts the grid code, a neural-level test [@winter2015disruption] |
-| Position | Grid modules [@stensola2012entorhinal] | Phase on a torus per module [@gardner2022toroidal] | Grid disruption [@gil2018impaired]; entorhinal lesions [@vancauter2013distinct] |
+| Position | Grid modules [@stensola2012entorhinal] | Phase on a torus per module [@gardner2022toroidal], on surfaces; global periodicity in 3D contested [@ginosar2021locally; @grieves2021irregular; preprint: @qi2026twodimensional] | Grid disruption [@gil2018impaired]; entorhinal lesions [@vancauter2013distinct] |
 | Object relation | Object-vector cells [@hoydal2019objectvector] | Distance and direction from any object | None |
 | Goal | Goal-vector cells [@sarel2017vectorial] | Vector to goal | None |
 
 *Open problem.* Does a module-specific optogenetic phase shift move decoded position, and homing
-error, by the amount a module-by-module read-out predicts?
+error, by the amount a module-by-module read-out predicts? And do bat grid cells, recorded in
+flight, lock to the wing-beat cycle and show the speed-proportional frequency difference that
+theta-independent interference models are argued to require [@eliav2018nonoscillatory]?
 
 ## 8.8 Content-independent indexes: barcodes and object files as candidate addresses
 
@@ -973,7 +1046,7 @@ independent and recombinable, all anchored in a behavioural decomposition at mat
 | Content-specific write | Write a graded quantity artificially and recover it in behaviour | False memories and LTD/LTP switching for associative content [@ramirez2013creating; @nabavi2014engineering] | A quantitative value, to discriminate connectivity from intracellular storage [@queenan2017research] | I |
 | Role–filler independence | Perturbing a role code reassigns fillers without degrading them | Codes generalising across fillers and roles [@frankland2020two; @bausch2026distinct; @xie2022geometry] | Any intervention; the variable-value signature tensor binding violates [@martin2020tensors] | A/I |
 | Addressing | Retrieval keyed by a content-independent token; tokens stored as content | Barcodes and pointers [@chettih2024barcoding; @thyer2022storage] | Key-driven retrieval, persistence, indirection | A/I |
-| Formal isomorphism | Derive the vehicle's algebraic structure from behaviour; find a stable, dense, cheap substrate [@piantadosi2024formalising] | Combinatorial grid codes [@fiete2008grid]; polynucleotide proposals [@gallistel2018finding] | A long-term store with that structure | C/I |
+| Formal isomorphism | Derive the vehicle's algebraic structure from behaviour; find a stable, dense, cheap substrate [@piantadosi2024formalising] | Combinatorial grid codes for 2D position [@fiete2008grid]; polynucleotide proposals [@gallistel2018finding] | A long-term store with that structure | C/I |
 | Matched grain | Behavioural decomposition and matched primitives [@krakauer2017neuroscience; @embick2015towards] | Path integration with grid disruption [@gil2018impaired] | Equivalent decompositions for binding and storage | C/A/I |
 
 Every test must resist the failure mode shown by the microprocessor study
@@ -1024,10 +1097,16 @@ offers a stored quantity, a bound role and an address together.
   specific neural signature [Marr:A/I].
 - The hippocampal-entorhinal system holds registers for path integration, with position causally
   tested against behaviour and heading as a necessary input to the position code; on the
-  untested assumption of module-by-module read-out, its grid code is an analog-valued,
-  digit-structured, error-correcting code for current state, not a long-term addressable store
-  [Marr:A/I]. Whether bat grid cells without theta rule out oscillatory-interference models of
-  how the code is generated is contested in print [Marr:I].
+  untested assumption of module-by-module read-out, its grid code is, for movement on open surfaces,
+  an analog-valued, digit-structured, error-correcting code for current state, not a long-term
+  addressable store [Marr:A/I]. Later bat recordings, in flight as well as crawling, find no
+  continuous theta and count against classical, theta-based oscillatory-interference models of
+  how the code is generated; in flight, place cells (not grid cells) lock to an 8 Hz wing-beat
+  rhythm that two of the modellers read as theta-like; the modellers reply that revised models
+  need no theta, the original authors' group grants that such models may be compatible with the
+  data, and the exchange stays contested [Marr:I]. Three-dimensional recordings without a global lattice challenge the
+  periodic reading away from surfaces, with a modelling response and a not yet peer-reviewed
+  report of planar periodicity in flight; that question is also contested [Marr:A/I].
 - Chickadee barcodes and object-file pointers are candidate content-independent indexes that, on
   this review's analysis, meet the first of Gallistel's demands; keyed retrieval, indirection and (for barcodes) persistence are untested
   [Marr:A/I]. Object files are D1 evidence (an index persists when its features are lost) and,
@@ -1059,6 +1138,12 @@ offers a stored quantity, a bound role and an address together.
   variable-value independence that synchrony models predict and tensor products violate?
 - Does a module-specific optogenetic phase shift move decoded grid position, and homing error, as a
   module-by-module read-out predicts?
+- Do bat grid cells recorded in flight lock to the wing-beat cycle, and does any oscillatory input
+  keep the speed-proportional frequency difference that theta-independent interference models
+  are argued to require?
+- Does peer-reviewed work confirm planar grid periodicity in flying bats, and is 3D position read
+  from combined two-dimensional modules, as a combinatorial-code model proposes, or from locally
+  ordered fields without a global lattice?
 - Do avian grid-like cells keep their phase relations in darkness and during passive transport?
 - Do chickadee cache barcodes persist across days, and does reactivating one bias search toward its
   cache?
@@ -1160,3 +1245,26 @@ verification records and the triage items listing Chapter 08, LLM-assisted. All 
   marks the D2 reading as the review's linking inference.
 - Digest: matching changes to key claims 8 and 14 and to the Dayan, molecular-evidence,
   synaptic-theory and bat-theta challenges.
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+Applied the outcome of `workflows/residuals2_verify_outcomes_2026-12-07.json` for triage item S02 (note 14 addendum, Round 2; records in `bibliography/verification/14_vertebrate_navigation_birds_hippocampal_p91.json`), LLM-assisted. Items S01, S06 and S08 also list Chapter 08 but were not verified in round 2 (verifier stopped), so no change was made for them.
+
+- 8.7 (S02, source added): the bat theta exchange moved from the causal-tests paragraph into its own paragraph, "How the grid is generated: the bat theta exchange".
+- 8.7 (S02): stated that barry2012models and yartsev2012reply are known only from their abstracts, the full texts being closed.
+- 8.7 (S02): "later evidence on theta and grid firing is not reviewed here" replaced by the verified later evidence: no continuous theta in flight, in place cells, entorhinal grid cells and field potentials (yartsev2013representation; ginosar2021locally; forli2025replay).
+- 8.7 (S02): added the low-firing-rate and slower-rhythm objections (climer2015examination; heys2013bat, with the 1.6 to 3.0 Hz figure attributed to eliav2018nonoscillatory) and the 2018 answer with its limits (interneurons, not entorhinal cells; grid cells recorded while crawling).
+- 8.7 (S02): added non-rhythmic phase coding and the authors' conclusion against classical interference models, with their concession that non-classical versions "may be compatible" (eliav2018nonoscillatory).
+- 8.7 (S02): added the oscillatory-interference modellers' reply that theta is not required (bush2014hybrid, the hybrid model, not bush2015using; hasselmo2014grid; orchard2015oscillatorinterference; horiuchi2015grid; bush2019neural; bush2020advantages), with its limits (imposed grid pattern; the 2018 grid cells were crawling, not flying).
+- 8.7 (S02): added the wing-beat-locked place-cell rhythm in flight and Bush and Burgess's theta-like reading (forli2025replay; bush2025neural), limited to place cells, with the unexplained difference from the 2013 flight data.
+- 8.7 (S02): added intermittent theta in monkey entorhinal grid cells and marmoset hippocampus (killian2012map; courellis2019spatial).
+- 8.7 (S02): status sentence now says the later evidence counts against classical, theta-based models, the revised class is not refuted, and the exchange stays contested.
+- 8.7 format paragraph (S02, source added): new challenge from 3D recordings without a global lattice (ginosar2021locally; grieves2021irregular), the combinatorial-code response (klukas2020efficient) and a not-peer-reviewed preprint reporting planar periodicity in flight (qi2026twodimensional), with the I-to-A linking inference; the digit-structured reading is limited to movement on surfaces.
+- 8.7 thesis (S02): the digit-structure claim is limited to movement on surfaces; the generating mechanism and 3D periodicity are marked contested.
+- Table 8.5 (S02): Position format cell adds "on surfaces; global periodicity in 3D contested".
+- 8.7 open problem (S02): added the wing-beat locking of bat grid cells in flight and the speed-proportional frequency difference.
+- Table 8.7 (S02): formal-isomorphism evidence narrowed to "combinatorial grid codes for 2D position".
+- Summary (S02): grid bullet limits the digit-structured reading to surfaces, replaces "contested in print" with the later evidence, the modellers' reply and the contested status, and adds the contested 3D periodicity.
+- Open questions (S02): added questions on wing-beat locking and the speed-proportional frequency difference in flying bats, and on planar periodicity and the read-out of 3D position.
+- Digest: matching changes to the thesis, key claims 12 and 13, the bat-theta challenge, a new 3D-periodicity challenge, the discreteness verdict and the open questions.
+- Checker corrections (round 2, LLM-assisted), aligned with the Chapter 03 checker: yartsev2013representation's 3.6% noted as no more than chance, with the speed-up stated relative to crawling; Eliav et al.'s null rhythmicity result stated as "by both of two methods", with phase-locking fractions noted as lower than in rodent CA1; the modellers' response separated by source (orchard2015oscillatorinterference quoted; horiuchi2015grid as a nonoscillatory model sharing their features, not an interference modeller's reply; bush2019neural as an abstract-level claim, not a simulation; bush2020advantages as the simulation; hasselmo2014grid as a range of resonance frequencies including bats' low ones); the wing-beat result given as 45% of locked cells with precession; killian2012map limited to head-fixed monkeys exploring images (fields in visual space) and courellis2019spatial noted as recording no grid cells; grieves2021irregular's irregularity stated to hold even for floor fields, so the digit-structured reading is limited to open surfaces; klukas2020efficient stated as a proposal with a qualitative match, not a reply; qi2026twodimensional's sample (three bats) given; Table 8.5 cites grieves2021irregular and labels the preprint in the citation; the Summary grid bullet adds the wing-beat rhythm and the modellers' theta-like reading. Outside S02, from the rebuild outcome of S23: §8.3 quotation of abraham2019plasticity corrected to the verbatim "still without conclusive proof that memories reside at synapses".

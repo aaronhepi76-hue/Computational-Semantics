@@ -18,10 +18,12 @@ laboratory; exact labels need training and no animal induces a successor functio
 Number and rule neurons are the strongest implementational evidence for variable-like states
 but leave storage and role binding open; network re-tests weaken, without removing, the
 untrained-network challenge to an inborn code and support the conclusion that tuning alone does
-not diagnose a symbolic code [Marr:A/I]. Transitive inference in monkeys defeats its
-associative target, exclusion is widespread, the disjunctive syllogism is contested and
-structured counterfactual inference is undemonstrated [Marr:A]. Role binding is documented
-within the social domain but not across domains, so the relational reinterpretation hypothesis
+not diagnose a symbolic code; no reply from the number-neuron camp was found in the sources
+read [Marr:A/I].
+Transitive inference in monkeys defeats its associative target, exclusion is widespread, the
+disjunctive syllogism is contested and structured counterfactual inference is undemonstrated
+[Marr:A]. Role binding is documented within the social domain, and over arbitrary signs mainly
+in dolphins, but not across domains, so the relational reinterpretation hypothesis
 [@penn2008darwinsa] is unrefuted on cross-domain reuse and eroded on relational representation
 [Marr:C/A].
 
@@ -60,9 +62,10 @@ within the social domain but not across domains, so the relational reinterpretat
    [@nieder2002representation; @nieder2004parietofrontal] [Marr:I] abstract over modality and
    format [@nieder2012supramodal; @ditz2020formatdependent] [Marr:A/I], occur without training
    and in the convergently evolved crow pallium [@viswanathan2013neuronal;
-   @wagener2018neurons; @ditz2015neurons] [Marr:I]. *Established*; the step to a category
-   variable is a linking inference, and tuning alone does not diagnose a symbolic code
-   (network re-tests below) [Marr:A/I].
+   @wagener2018neurons; @ditz2015neurons] [Marr:I]; numerosity training sharpens prefrontal
+   but not ventral intraparietal tuning (a commentary) [@nieder2025neuronal] [Marr:I].
+   *Established*; the step to a category variable is a linking inference, and tuning alone
+   does not diagnose a symbolic code (network re-tests below) [Marr:A/I].
 8. Rule neurons encode the active rule independently of operands and generalise to new
    stimuli in monkeys and crows [@wallis2001single; @bongard2010basic; @veit2013abstract]
    [Marr:A/I]; in crows the rules are "match" and "nonmatch", coded by 68 of 336
@@ -143,7 +146,12 @@ within the social domain but not across domains, so the relational reinterpretat
   image statistics and are unstable across initialisations [@chapalain2025encoding;
   @cai2026perceptual] [Marr:A]. Reply: with the original criterion such units are again
   found (7.7% untrained, 5.7% trained), unit selectivity in untrained networks is real, and
-  learning refines it [@cho2026learning] (preprint). No symbolic-camp reply found. The
+  learning refines it [@cho2026learning] (preprint). No reply from the number-neuron camp
+  found: Nieder's 2025 review cites the reassessment once, in passing and in agreement that
+  untrained networks respond to simple image statistics, places abstract tuning in
+  intraparietal and prefrontal cortex and criticises network models including
+  [@nasr2019number], without replying [@nieder2025numerosity]; his 2026 review cites it but
+  was read only as abstract and reference list [@nieder2026making] [Marr:A/I]. The
   challenge to an inborn code is weakened, not removed; tuning alone does not diagnose a
   symbolic code [Marr:A/I]. Gallistel: tuned codes do not explain storage
   [@gallistel2018finding] [Marr:I].
@@ -176,6 +184,18 @@ within the social domain but not across domains, so the relational reinterpretat
 - **Social roles as equivalence classes** [@schusterman1998functional]: two-level ordering
   exceeds them (inference only) [Marr:A]; Camp's format challenge [@camp2009language]
   stands [Marr:A].
+- **Sea-lion and dolphin comprehension as associative learning** [@schusterman1988artificial;
+  @schusterman1989please; @schusterman1997pinnipeds] (1997 text not read; reported in two
+  book chapters [@cook2021mind; @schusterman2002cognitive]): the 2002 chapter credits part
+  of the performance to *if ... then* and exclusion rules but still calls position-based
+  sign classes syntactic comprehension [@schusterman2002cognitive] [Marr:A]. Reply to the
+  1988-1989 versions: associative chains are limited for remote serial order, and symmetry is
+  an inadequate test of reference; conceded that the sea-lion evidence is "lacking or weak"
+  [@herman1988language; @herman1989procrustean]; anomalous-string data [@herman1993responses]
+  [Marr:A]. No reply to the 1997 chapter found; [@herman1999dolphin] answers a different
+  critic. Open: the defence covers the dolphin only, no source read tests the associative
+  account on the sea lion's data, and the dolphin paradigm has no post-2010 replication
+  [@herman2010laboratory].
 - **Crow geometry** [@schmidbauer2025crows]: re-analysis, preprint [@sablemeyer2025response];
   rotation invariance [@li2026continuity]; networks out-predict the symbolic model
   [@pajot2026neural] [Marr:A].
@@ -213,10 +233,13 @@ within the social domain but not across domains, so the relational reinterpretat
 - **Role–filler binding**: met within the social domain (baboons, chimpanzees, ravens)
   [Marr:A]; dolphins and a sea lion bind arbitrary symbols to a fixed-arity template
   [@herman1984comprehension; @gisiner1992sequence], which the sea-lion researchers read as
-  learned conditional discriminations [@schusterman1988artificial] and later as complex
-  associative learning [@cook2021mind], while Herman defended a syntactic reading
-  [@herman1988language; @herman1999dolphin] [Marr:A]; no neural numerosity-to-role binding;
-  no cross-domain reuse [Marr:A].
+  learned conditional discriminations [@schusterman1988artificial; @schusterman1989please]
+  and in 1997 as complex associative learning [@schusterman1997pinnipeds] (text not read;
+  reported by [@cook2021mind; @schusterman2002cognitive]); Herman's replies to the 1988-1989
+  versions defend a representational reading for the dolphin and grant that the sea-lion
+  evidence is "lacking or weak" [@herman1988language; @herman1989procrustean], so the case
+  rests mainly on the dolphins [Marr:A]; no neural numerosity-to-role binding; no
+  cross-domain reuse [Marr:A].
 - **Hierarchical recursion**: two-level rank-and-kin hierarchy in baboons and crow means–ends
   hierarchy [Marr:A]; no embedding tested in dolphins [Marr:A]; baboons learned geometric
   features without composing them [@dighierobrecht2026testing], while humans show additive
@@ -243,6 +266,9 @@ within the social domain but not across domains, so the relational reinterpretat
 - Do corvids and other parrots pass four-cup tasks with converse and reversed controls?
 - Does Kroupin–Carey training produce relational matching in monkeys?
 - Do baboons learn a two-level token ordering faster when it mirrors matrilineal rank?
+- Do language-trained sea lions or dolphins handle novel instructions in which a sign's role
+  depends on a non-adjacent sign, separating Herman's account from conditional
+  discriminations?
 - Can any animal compute a never-experienced action's value from a changed causal structure?
 - Does rats' discounting survive a design without response competition?
 - Within subjects, do relational matching, transitive inference and four-cup scores covary?

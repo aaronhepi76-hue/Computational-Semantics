@@ -15,9 +15,12 @@ that combines the outputs of separately evolved systems into new cross-domain st
 and reuses a structured operation whatever its content [Marr:C/A]. A public symbol system
 helps build particular concepts in development (explicit false belief, exact large
 cardinalities, possibly flexible spatial conjunctions), but mature thought does not run on
-the machinery of natural language: arithmetic, deduction, belief attribution, spatial
-conjunction and visual recursion survive the loss or blocking of language, though not all
-reasoning does (relational reasoning suffers in aphasia) [Marr:A]. For
+the machinery of natural language: landmark–geometry reorientation and structure-dependent
+arithmetic survive the loss or blocking of language, formal deduction does so on weaker
+evidence (no purely deductive task has been given in severe aphasia), and belief
+attribution, algebra, event semantics and visual recursion only in single cases or single
+studies; not all reasoning survives (relational reasoning suffers in aphasia), and exact
+arithmetic facts are retrieved in a language-specific format [Marr:A]. For
 exact number the constructor is an ordered numeral notation, verbal or iconic and
 learnable in adulthood, and the successor function arrives years after the
 cardinal-principle transition [Marr:C/A]. Recursive mental programs whose difficulty
@@ -97,16 +100,27 @@ failed a large-sample replication and is contested [Marr:A].
     frames [@abarbanell2011revisiting; @li2018competing], and the Haun group now holds that
     language "may amplify preferences, rather than create them" [@kisa2026neither]
     [Marr:A].
-12. **Thought without language.** Aphasic adults reason causally, attribute false belief
-    and do algebra [@varley2000evidence; @apperly2006intact; @klessinger2007algebra]
-    [Marr:A/I]; mathematics and logic spare the language network
-    [@monti2012thought; @amalric2016origins; @fedorenko2011functional; @kean2026evidence]
-    [Marr:I]. Deduction imaging alone is contested [@prado2011brain]; the necessity claim
-    rests on lesion, stimulation and aphasia data [@reverberi2009cortical;
-    @coetzee2022dissociating; @kean2026evidence] [Marr:A/I]. *Replicated with caveats* for
-    the inferential core only, an inference across two literatures; not for reasoning in
-    general, since relational reasoning suffers in aphasia [@baldo2010relational];
-    licenses a necessity claim, not a format claim [Marr:C].
+12. **Thought without language.** People with severe aphasia reorient by landmark and
+    geometry [@bek2010language] and solve structure-dependent calculations
+    [@varley2005agrammatic] [Marr:A/I]; mathematics spares the language network
+    [@monti2012thought; @amalric2016origins; @fedorenko2011functional]; logic inference
+    recruits regions outside the perisylvian language regions [@monti2009boundaries], and
+    the individually localised language network does not respond to syllogism difficulty
+    [@kean2026evidence] [Marr:I].
+    For deduction, imaging alone is contested [@prado2011brain]; necessity rests on BA 44
+    stimulation [@coetzee2022dissociating] and on two men with severe agrammatic aphasia who
+    performed like controls on rule induction and above age norms on matrix reasoning but
+    were given no purely deductive task [@kean2026evidence] [Marr:A/I]; frontal lesions
+    with spared language impair deduction, showing only that language is not sufficient
+    [@reverberi2009cortical; @monti2012logic] [Marr:A/I]. Belief attribution (two single
+    cases), algebra (one case), event semantics (two patients) and visual recursion (one
+    dual-task study) are extensions [@varley2000evidence; @apperly2006intact;
+    @klessinger2007algebra; @ivanova2021language; @martins2015representing] [Marr:A/I].
+    *Replicated with caveats* for reorientation and structure-dependent arithmetic; *single
+    studies* for deduction (one stimulation study, one study of two patients) beside
+    contested imaging; single cases or single studies for the extensions; not for reasoning
+    in general, since relational reasoning suffers in aphasia [@baldo2010relational], or for
+    exact-fact retrieval; licenses a necessity claim, not a format claim [Marr:C].
 13. **Built by language: false belief.** Homesigners fail it [@gagne2017visible]; sign
     access by about age 10 predicts it [@morgan2006nicaraguan; @pyers2009language;
     @schick2007language] [Marr:A]. *Replicated with caveats*: small, schooling-confounded
@@ -122,7 +136,10 @@ failed a large-sample replication and is contested [Marr:A].
 15. **A shared structure-building code.** Visual recursion survives verbal interference
     [@martins2015representing] [Marr:A]; posterior temporal lesions slow visual recursion
     [@martins2019recursive] [Marr:I]; agrammatic patients solve bracketed arithmetic
-    [@varley2005agrammatic] [Marr:A/I]. *Single studies*, convergent. Cross-domain priming
+    [@varley2005agrammatic] [Marr:A/I]. *Single studies*, convergent on structure-building
+    without language; the dual-task result does not test whether the code is shared, which
+    its authors call open [@martins2017cognitive], so a code shared with language is an
+    inference suggested by lesion overlap, not a result [Marr:A]. Cross-domain priming
     of relative-clause attachment [@scheepers2011structural; @vandecavey2016domain] failed
     a large-sample replication [@tooley2026lack; @lau2023representation] [Marr:A]:
     *contested*, with no reply found; the music and action primes have not been retested.
@@ -154,9 +171,12 @@ failed a large-sample replication and is contested [Marr:A].
   about 5.5 to 6 years [@cheung2017infinity]; opaque count lists lag
   [@schneider2020children] [Marr:A].
 - **Lesion necessity** (severe aphasia): three agrammatic men solved bracketed problems
-  [@varley2005agrammatic]; PH passed non-verbal second-order false belief
-  [@apperly2006intact]; aphasic adults performed logic normally while the language network
-  stayed unengaged in healthy adults [@kean2026evidence] [Marr:A/I].
+  [@varley2005agrammatic]; a small series reoriented by landmark and geometry under verbal
+  load [@bek2010language]; PH (a single case) passed non-verbal second-order false belief
+  [@apperly2006intact]; two agrammatic men performed like controls on rule induction and
+  above age norms on matrix reasoning, though no purely deductive task was given, while
+  the language network did not respond to deductive difficulty in healthy adults
+  [@kean2026evidence] [Marr:A/I].
 - **Crossed false-belief pattern** (Nicaraguan homesigners and signers): four homesigners
   failed false belief while passing visual perspective taking [@gagne2017visible]; among
   22 deaf Nicaraguans, access to sign by about 10 predicted success
@@ -208,14 +228,22 @@ failed a large-sample replication and is contested [Marr:A].
   [@prado2010recomposing]) and lesion insufficiency, with the generation and effortless
   reconciliations raised and argued against, not conceded [@monti2012logic]; individual
   localisers [@fedorenko2012language], weak reverse inference [@poldrack2006cognitive]
-  [Marr:I]. Imaging alone contested; lesion, stimulation and aphasia data
-  [@reverberi2009cortical; @coetzee2022dissociating; @kean2026evidence] support necessity
-  for the inferential core only [Marr:A/I].
+  [Marr:I]. Imaging alone contested; the frontal-lesion study shows non-sufficiency of
+  language, not necessity [@reverberi2009cortical]; stimulation and two-patient aphasia
+  data [@coetzee2022dissociating; @kean2026evidence] support necessity for the inferential
+  core of deduction, with indirect lesion support (no purely deductive task) [Marr:A/I].
 - **Relational reasoning in aphasia** [@baldo2010relational; @baldo2005problem]
   [Marr:A/I]: verbal working memory or inner speech is the authors' untested suggestion
   [@baldo2015impaired]; reply that fluid-intelligence loss tracks multiple-demand rather
   than language damage [@woolgar2018fluid] [Marr:I]. Unresolved; the necessity claim does
   not cover reasoning in general.
+- **Two cases against a group on matrix reasoning** [@kean2026evidence;
+  @baldo2010relational] [Marr:A/I]: Kean et al.'s two patients scored above age norms where
+  Baldo et al.'s aphasic group was impaired on relational items. Reply (Kean et al.):
+  profound impairment is rare, milder cases may use residual language network, and stroke
+  damage "does not respect functional boundaries", so dissociations outweigh associations.
+  Open; one study of two patients, and purely deductive reasoning in severe aphasia is
+  untested.
 - **Double dissociations presuppose modularity** [@vanorden2001double]: inference to the
   best explanation [@davies2010double] [Marr:C].
 - **Infant false belief** [@onishi2005infants]: implicit measures replicate poorly
@@ -258,17 +286,17 @@ failed a large-sample replication and is contested [Marr:A].
   [@dehaene2022symbols]; (e) tools [@jackendoff1996language]. Verdict: (b) or (d) as
   vehicle, (c-dev) and (e) supported, (c) not; (a) neither supported nor refuted
   [@watumull2024language] [Marr:C/A].
-- **One LoT versus many**: (d) is supported for format; whether the shared code is Merge
-  is undecided, and cross-domain priming no longer counts as evidence for a shared code
+- **One LoT versus many**: (d) is supported for format; whether a shared code exists (an
+  inference) and is Merge is undecided, and cross-domain priming no longer counts as evidence for a shared code
   [Marr:A].
 - **Analog versus discrete**: ratio magnitudes versus the count list in rational number
   [Marr:A].
-- **Recursion and uniqueness**: recursion is not uniquely human; the comparative profile
-  fits interface and relational accounts [@hauser2009possibility; @penn2008darwinsa]
-  better than recursion-only accounts, which Pinker rejects [@pinker2005faculty];
-  Corballis's recursion thesis is weakened at high depths only
-  [@corballis2011recursive]; recent Merge [@berwick2016why] versus evolutionary evidence
-  too poor to test [@hauser2014mystery] [Marr:C].
+- **Recursion and uniqueness**: recursion, at the shallow depths tested, is not uniquely
+  human; the comparative profile fits interface and relational accounts
+  [@hauser2009possibility; @penn2008darwinsa] better than recursion-only accounts, which
+  Pinker rejects [@pinker2005faculty]; Corballis's recursion thesis is weakened at high
+  depths only [@corballis2011recursive]; recent Merge [@berwick2016why] versus
+  evolutionary evidence too poor to test [@hauser2014mystery] [Marr:C].
 - **Mental logic versus mental models**: neither adequate [@khemlani2012theories]
   [Marr:A].
 
@@ -280,24 +308,29 @@ failed a large-sample replication and is contested [Marr:A].
   [Marr:A]; an analog ratio primitive for rational number is contested [Marr:A].
 - **Operations over variables**: children's successor function at 5.5 to 6 [Marr:A];
   cardinal-principle knowledge modelled as a recursive program over symbolic primitives
-  [Marr:A]; algebra survives aphasia [Marr:A/I]; animal causal cognition stays within a
-  domain, mostly failing transfers [@seed2006investigating; @seed2009chimpanzees]
-  [Marr:A].
+  [Marr:A]; algebra survives aphasia in one case [Marr:A/I]; animal causal cognition stays
+  within a domain, mostly failing transfers [@seed2006investigating;
+  @seed2009chimpanzees] [Marr:A].
 - **Role–filler binding**: language helps children bind colour and location [Marr:A];
   adults bind up to about four arguments [Marr:A/I]; baboons, chimpanzees and ravens show
   role–filler independence over flat, fixed-arity relations [@bergman2003hierarchical;
   @massen2014ravens] [Marr:A].
 - **Hierarchical recursion**: humans induce centre-embedding spontaneously, macaques and
-  crows after training (two macaques, 10,000 to 25,000 trials, transfer to length 4;
-  length 5 in one monkey) [@jiang2018production; @ferrigno2020recursive;
-  @liao2022recursive] [Marr:A]; human mentalising depth is capacity-limited [Marr:A];
+  crows after training (two macaques trained on lengths 2 and 3 transferred to untrained
+  length 4, length 5 in one monkey; about 10,000 length-4 training trials each came only
+  after these tests, and the paper's 10,000 to 25,000 trials before about 60 per cent on
+  length 4 has unspecified scope) [@jiang2018production; @ferrigno2020recursive;
+  @liao2022recursive] [Marr:A]; transfer depth is shallow (one or two items beyond
+  training) [Marr:A]; human mentalising depth is capacity-limited [Marr:A];
   Kanzi parsed flatly [@truswell2017dendrophobia] [Marr:A]; no animal test of embedded
   attitudes [Marr:A].
 - **Systematic OOD generalisation**: crows transfer to novel bracket pairs [Marr:A]; no
   non-human shows spontaneous cross-domain reuse of an operation [Marr:A]; language
   models near chance on nonsense-variable counterfactuals [Marr:C/A].
-- **Truth-preserving inference**: the inferential core of human deduction survives
-  aphasia, relational reasoning less so [Marr:A/I];
+- **Truth-preserving inference**: the inferential core of human deduction survives BA 44
+  inhibition, and two agrammatic patients kept rule induction and matrix reasoning, but no
+  purely deductive task has been given in severe aphasia; relational reasoning suffers in
+  aphasia [Marr:A/I];
   disjunctive syllogism by about 3, exclusion by 20 months, 12-month result contested
   [@mody2016emergence; @feiman2022development; @cesanaarlotti2018precursors] [Marr:A];
   structured counterfactual inference met by adults across separate studies, with
@@ -309,16 +342,20 @@ failed a large-sample replication and is contested [Marr:A].
 
 ## Open questions
 
-- Do late or non-signers, schooling matched, pass the deduction, bracketed arithmetic,
-  algebra and second-order false-belief tasks that aphasic adults pass?
+- Do late or non-signers, schooling matched, pass the bracketed arithmetic, algebra and
+  second-order false-belief tasks that aphasic adults pass, and how do both groups fare on
+  non-verbal, purely deductive tasks?
 - Does a transparent artificial count list accelerate successor knowledge?
 - Which logical and numerical resources exist before the count list is learned?
 - Does placeholder-notation training for density or fractions transfer better, and can
   bootstrapping be formally shown to gain expressive power?
 - Does load-matched verbal shadowing selectively disrupt adult reorientation in a
   preregistered multi-site study?
-- Does severe aphasia impair generating deductive conclusions but spare evaluating them
-  (a reconciliation raised and argued against, but untested)?
+- Do people with severe aphasia, in samples larger than two patients, solve non-verbal,
+  purely deductive tasks? Does severe aphasia impair generating deductive conclusions but
+  spare evaluating them (a reconciliation raised and argued against, but untested)?
+- Why do two selected aphasic patients exceed age norms on matrix reasoning while aphasic
+  groups are impaired on relational matrix items?
 - Does arithmetic-to-language priming survive a design with many more items and a
   processing measure, and do music and action primes replicate?
 - Are trained baboons or macaques graded by MDL; any non-human regularity effect by touch?

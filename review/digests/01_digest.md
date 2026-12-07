@@ -103,11 +103,25 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
     @thagard1998coherence] [Marr:C], for every architecture by the Invariance thesis
     [@frixione2001tractable; @vanrooij2003tractable] [Marr:C]. *Established* (conditional on
     P ≠ NP; Invariance unproven).
-20. Reorientation, arithmetic, formal deduction and belief attribution do not use the
-    language network [@varley2005agrammatic; @bek2010language] [Marr:A]
-    [@fedorenko2016language] [Marr:A/I] [@kean2026evidence] [Marr:I]. *Replicated with
-    caveats*: small adult series; not reasoning in general (relational Raven's items and
-    card sorting [@baldo2010relational; @baldo2005problem]).
+20. Landmark-geometry reorientation and structure-dependent arithmetic do not use the
+    language network: three men with severe agrammatic aphasia solve bracket equations
+    [@varley2005agrammatic] [Marr:A], and in another laboratory's imaging the
+    mathematical content of advanced mathematical statements engages regions outside the
+    language areas [@amalric2016origins; @amalric2019distinct] [Marr:I]; a small aphasia
+    series reorients under verbal load [@bek2010language]; the verbal-shadowing effect
+    fails under several conditions in more than one laboratory [@ratliff2008language;
+    @hupbach2007spatial; @bek2013dual] [Marr:A] [@fedorenko2016language] [Marr:A/I].
+    *Replicated with caveats*: small adult series; not reasoning in general (relational
+    Raven's items and card sorting [@baldo2010relational; @baldo2005problem]) nor
+    exact-fact retrieval [@dehaene1999sources; @spelke2001language]. Formal deduction:
+    no language-network response in imaging [@monti2009boundaries; @kean2026evidence],
+    contested by other imaging [@goel2000dissociation; @prado2011brain]; left BA 44
+    inhibition spares deduction [@coetzee2022dissociating]; two men with severe
+    agrammatic aphasia match controls on rule induction and exceed age norms on matrix
+    reasoning, with no purely deductive task given [@kean2026evidence] [Marr:I].
+    *Contested* on the imaging side; *single study* on the lesion side (two patients).
+    Belief attribution (two single cases [@varley2000evidence; @apperly2006intact]) and
+    algebra (one case [@klessinger2007algebra]) [Marr:A]: *single-case extensions*.
 
 ## Strongest evidence
 
@@ -220,6 +234,17 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   tracks multiple-demand damage [@woolgar2018fluid]; the inner-speech account is the
   Baldo group's untested suggestion [@baldo2015impaired; @jackendoff1996language];
   temporal-lesion overlap unexplained.
+- **The aphasia evidence for logic without language is two cases** [@kean2026evidence]
+  [Marr:I]: two men given rule induction and matrix reasoning, no purely deductive task
+  (the authors acknowledge "only two participants"); in a group of 107 left-hemisphere
+  stroke patients, those with aphasia were impaired on relational matrix items
+  [@baldo2010relational], so two selected cases and a group disagree on one task family.
+  Response (Kean et al.): profound aphasia is rare, such cases are "precious and
+  important, even if it comes from a handful of participants", and dissociations
+  outweigh lesion associations. Deduction's necessity claim otherwise rests on imaging
+  contested by other imaging [@goel2000dissociation; @prado2011brain], with Monti and
+  Osherson's reply that language only encodes verbal premises [@monti2012logic], and on
+  one stimulation study [@coetzee2022dissociating]. Unresolved.
 - **Massive modularity and rival frameworks**: adaptive-toolbox, massively modular and
   resource-rational proposals only relocate intractability to evolution [@rich2020how];
   probabilistic rivals' central computations are intractable and not rescued by
@@ -266,22 +291,27 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   event roles in vision [Marr:A]; cortical role codes reported, filler identity untested
   [Marr:A/I] (single study, internal replication only, no cross-role test); tensor
   products fail [Marr:A]; rodent cell types proposed as primitives [Marr:A/I].
-- **Hierarchical recursion**: humans, recursive mental programs with additive composition
-  [@sablemeyer2022language] [Marr:A]; agrammatic patients solve recursive bracket
-  equations [Marr:A]; two macaques transfer mirror-symmetric sequences to untrained
-  length 4 after 10,000 to 25,000 trials (length 5 and two-rule embedding in one monkey
-  only) [@jiang2018production] [Marr:A] and centre-embedding only with extra exposure
-  [@ferrigno2020recursive]; brain-level shape coding shows features without evidence of
-  combination, on a reviewer's reading [Marr:A/I];
-  baboons and macaques graded [Marr:A]; crows contested.
+- **Hierarchical recursion**: humans, recursive mental programs with additive
+  composition [@sablemeyer2022language] [Marr:A]; agrammatic patients solve recursive
+  bracket equations [Marr:A]; two macaques trained on repeat and mirror grammars at
+  lengths 2 and 3 only transfer mirror-symmetric sequences above chance to untrained
+  length 4 (length 5 and two-rule program in one monkey only); length-4 training (about
+  10,000 trials each) came after the tests, and the reported 10,000 to 25,000 trials
+  before about 60% correct on length 4 are of unspecified scope; ordinal memory
+  persists, children chunk [@jiang2018production] [Marr:A]; monkeys generalise
+  centre-embedded sequences only with extra exposure [@ferrigno2020recursive];
+  brain-level shape coding shows features without evidence of combination, on a
+  reviewer's reading [Marr:A/I]; baboons and macaques graded [Marr:A]; crows contested.
 - **Systematic OOD generalisation**: humans met [Marr:A]; sequence-to-sequence networks
   fail strong systematicity [Marr:A]; the meta-learned transformer fails slightly out of
   distribution [Marr:A]; no trained network meets the nomological criterion.
-- **Truth-preserving inference**: humans, logical inference without the language network
-  [@monti2009boundaries; @kean2026evidence] [Marr:I], intact in severe aphasia, and
-  logically sensitive implicit attitudes [@mandelbaum2016attitude] [Marr:A]; infants
-  contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning] [Marr:A];
-  logical operators least secure in non-linguistic minds; consistency checking
+- **Truth-preserving inference**: humans, no language-network response to deductive
+  difficulty (imaging contested) [@monti2009boundaries; @kean2026evidence] and deduction
+  spared by left BA 44 inhibition [@coetzee2022dissociating] [Marr:I]; in severe aphasia
+  only rule induction and matrix reasoning tested, in two patients [@kean2026evidence]
+  [Marr:I]; logically sensitive implicit attitudes [@mandelbaum2016attitude] [Marr:A];
+  infants contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning]
+  [Marr:A]; logical operators least secure in non-linguistic minds; consistency checking
   intractable [Marr:C].
 - **Addressable memory**: required by the computational argument [Marr:C→I]; scrub-jay
   bound records [@clayton1998episodic] [Marr:A]; Purkinje cells learn timing without
@@ -309,3 +339,5 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   integers?
 - Does shape-regularity coding show primitives combined by rule, not features alone?
 - Does the left-temporal relational-reasoning association survive non-verbal goal cueing?
+- Do people with severe aphasia match controls on non-verbal, purely deductive tasks, and
+  do more than two such patients match them on matrix reasoning?

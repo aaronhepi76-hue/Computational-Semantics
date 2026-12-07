@@ -16,18 +16,21 @@ over hierarchical structure, never over linear strings, and the strongest curren
 the poverty-of-the-stimulus argument concerns the learner: learners without built-in
 hierarchy trained at child scale mostly generalised linearly or failed on wh-movement, but
 models that learned filler–gap dependencies and islands from adult-directed text, and
-deeper networks pretrained on child-directed speech, contest it [Marr:C]; learner evidence
-[Marr:A]. Comprehension builds hierarchical constituents incrementally, and hierarchical
-models generally beat sequential ones fitted to the same neural data, though linear
-effects are widespread and the parser varies [Marr:A].
-A left fronto-temporal network implements structure building, but which node builds it is
-unresolved, frequency tagging cannot by itself separate constituency from rule-based
-chunking, and nearly all neural evidence is correlational: neural "merge" signatures index
-a parser's operations, not Merge [Marr:I] [Marr:A/I]. The developmental double dissociation
-for a grammar module has not survived, and the thesis that language is primarily an
-instrument of thought faces a robust dissociation from reasoning whose best reply concedes
-that the generative capacity is not exclusively linguistic. The programme has established
-a computational-level fact more securely than the biological story told about it.
+deeper networks that showed a majority (not consistent) hierarchical preference after
+pretraining on child-directed speech, contest it [Marr:C]; learner evidence [Marr:A].
+Comprehension builds hierarchical constituents incrementally, and hierarchical models
+generally beat sequential ones fitted to the same neural data, though linear effects are
+widespread and the parser varies [Marr:A]. A left fronto-temporal network implements
+structure building, but which node builds it is unresolved, frequency tagging cannot by
+itself separate constituency from rule-based chunking, and nearly all neural evidence is
+correlational: neural "merge" signatures index a parser's operations, not Merge [Marr:I]
+[Marr:A/I]. The developmental double dissociation for a grammar module has not survived,
+and the thesis that language is primarily an instrument of thought faces a dissociation
+from reasoning, consistent in imaging that localises language regions in individual
+participants but resting in patients on small case series, whose
+best reply concedes that the generative capacity is not exclusively linguistic. The
+programme has established a computational-level fact more securely than the biological
+story told about it.
 
 ## Key claims
 
@@ -58,19 +61,25 @@ a computational-level fact more securely than the biological story told about it
    study is contested and lacks a large multi-site replication.*
 5. The data premise is disputed: the evidence occurs in corpora [@pullum2002empirical] but
    is far too rare to suffice [@legate2002empirical] [Marr:C]. *Contested.*
-6. The learner premise has grown stronger at child scale: most sequential networks
-   generalise question formation linearly and only tree-structured models are hierarchical
-   on both tasks [@mccoy2020syntax] [Marr:A]; LSTMs and Transformers on child-directed
+6. The learner premise has grown stronger for most learners tested at child scale: most
+   sequential networks generalise question formation linearly and only tree-structured
+   models are hierarchical on both tasks [@mccoy2020syntax] [Marr:A]; LSTMs and Transformers on child-directed
    speech follow a linear rule [@yedetore2023poor]; networks on child-sized corpora fail
    parasitic-gap and across-the-board wh-movement [@lan2024large] [Marr:A]. Two results
    cut the other way: language models trained on adult-directed text, the smallest on
    90 million tokens (about an eight-year-old's input by the authors' estimate), acquired
    filler–gap dependencies and islands, with some failures [@wilcox2024using], and
-   pretraining on
-   child-directed speech induced a hierarchical bias in deeper encoder–decoder
-   Transformers with about an order of magnitude less data than web text
-   [@mueller2023plant] [Marr:A]. *Single studies, convergent at child scale; contested at
-   the edges.*
+   T5-style encoder–decoder Transformers pretrained on 5 million words of child-directed
+   speech ("a developmentally plausible amount of data", below the 8.5 million words that
+   Yedetore et al. place near the lower end of a three-year-old's input [@yedetore2023poor]), then
+   fine-tuned on ambiguous examples, moved the main auxiliary in 0.73 of question-formation
+   items in the best, eight-layer model (0.49 with two layers): a majority, not a
+   consistent, hierarchical preference, which web text reached "well over 50%" only at 100
+   million words; passivisation was near ceiling for every corpus; English, two tasks, T5
+   only [@mueller2023plant] [Marr:C] (the bias pretraining induced is inferred from the rule
+   adopted [Marr:A]). *Single studies, mostly convergent at child scale; the two
+   child-scale studies, from overlapping authors, point in opposite directions; contested
+   at the edges.*
 7. Adults learning an artificial language favour structural similarity over surface order
    [@culbertson2014language] [Marr:C/A]. *Single study.*
 8. The core system is modality-independent: sign and speech share a left-lateralised network
@@ -102,8 +111,14 @@ a computational-level fact more securely than the biological story told about it
     not one of learnability [@musso2003broca] [Marr:I]. A word-counting rule defeated a
     savant and his controls, but a structure-independent agreement rule was learned by him
     and one control [@smith1993learning] [Marr:C/A]; BA44 also serves non-rigid
-    visuo-spatial rules [@tettamanti2009syntax] [Marr:I]. *Single studies, small, one
-    research circle; no matched-offset human study located.*
+    visuo-spatial rules [@tettamanti2009syntax] [Marr:I]. A fair test of any learner is an
+    asymmetry between matched constituency-based and count-based non-adjacent
+    dependencies, not a categorical gap: "the critical issue is an asymmetry" (p. 644)
+    [@hunter2025kallini] [Marr:C/A]; cross-language measurement [@ziv2026biasless] and
+    control of complexity [@bowers2026studies] are other authors' conditions, and a
+    categorical or beyond-learning-curve signature is the chapter's own inference from the
+    human evidence. *Single studies, small, one research circle; no matched-offset human
+    study located.*
 14. FLN/FLB is a research proposal [@hauser2002faculty] [Marr:C]; Merge's emergence in one
     recent step [@berwick2013evolution; @bolhuis2014language] [Marr:C] rests on indirect,
     archaeological evidence that proponents acknowledge [@hauser2014mystery] [Marr:C].
@@ -128,8 +143,9 @@ a computational-level fact more securely than the biological story told about it
 - **Learners on ambiguous data** (nine sequential architectures, tree-structured models;
   LSTMs and Transformers on child-directed speech): sequential learners mostly chose the
   linear rule; only tree-structured models were hierarchical on both tasks
-  [@mccoy2020syntax; @yedetore2023poor] [Marr:A]. Deeper Transformers pretrained on
-  child-directed speech are a partial exception [@mueller2023plant].
+  [@mccoy2020syntax; @yedetore2023poor] [Marr:A]. Deeper Transformers pretrained on 5
+  million words of child-directed speech are a partial exception: a majority (0.73), not
+  consistent, hierarchical preference on question formation [@mueller2023plant] [Marr:C].
 - **Modality independence** (23 studies, 316 signers; Nicaraguan Sign Language cohorts):
   a supramodal sign-comprehension hub in Broca's area [@trettenbrein2021functional]
   [Marr:I]; children sequenced event elements hierarchically "according to principles not
@@ -141,7 +157,12 @@ a computational-level fact more securely than the biological story told about it
 - **Language–reasoning dissociation** (individually localised networks; aphasic patients):
   language regions show "little or no response" to arithmetic or working memory
   [@fedorenko2011functional]; agrammatic patients solved recursive bracket problems
-  [@varley2005agrammatic]; severe aphasia left logic intact [@kean2026evidence] [Marr:I].
+  [@varley2005agrammatic]; in 29 adults (17 to 23 per task) individually localised
+  language regions showed no reliable response to deductive difficulty, and two men with
+  severe agrammatic aphasia performed like controls on rule induction and above age norms
+  on matrix reasoning, though neither was given a purely deductive task
+  [@kean2026evidence] [Marr:I]. The individually localised imaging is consistent; the
+  lesion arm for logic is two cases.
 - **Structure-dependent knowledge in Williams syndrome**: participants know scope,
   c-command, entailments and De Morgan's laws, falling slightly below mental-age controls
   only on their relation [@musolino2010uncovering] [Marr:C/A].
@@ -171,14 +192,25 @@ a computational-level fact more securely than the biological story told about it
   [@watumull2014recursion]); on matched data, models generalise linearly or fail
   [@yedetore2023poor; @lan2024large]. The authors themselves say that learning "from more
   realistic kinds and amounts of data" would allow testing more general versions of the
-  argument. Holds at child scale; does not cover [@wilcox2024using; @mueller2023plant].
+  argument. Holds for most learners tested at child scale; does not cover
+  [@wilcox2024using; @mueller2023plant].
 - **Hierarchical bias from child-directed pretraining** in deeper Transformers
-  [@mueller2023plant] [Marr:A]: whether the amount is child-sized was not established.
-  Partial exception; open.
+  [@mueller2023plant] [Marr:C]: 5 million words of CHILDES, below the 8.5 million words
+  that Yedetore et al. place near the lower end of a three-year-old's input
+  [@yedetore2023poor]; a majority
+  (0.73), not consistent, preference on question formation; passivisation uninformative
+  (every corpus near ceiling); English, two tasks, T5 only; task training children do not
+  receive. No reply specific to the study; children "unerringly" hypothesise
+  structure-dependent rules [@crain1987structure], and on the chapter's inference a 0.73
+  majority falls short of that profile. Partial exception; open.
 - **Dissociation from reasoning**: dissociation studies test performance, not competence
   [@watumull2024language] [Marr:C]; an inferred reply relocates Merge to a domain-general
   Universal Generative Faculty [@hauser2017universal], conceding the capacity is not
-  exclusively linguistic. Contested.
+  exclusively linguistic. The lesion support for logic is two cases given no purely
+  deductive task [@kean2026evidence], and in 107 left-hemisphere stroke patients aphasia
+  went with relational matrix deficits [@baldo2010relational] [Marr:A/I]; Kean et al.
+  reply that such cases are rare and that dissociations outweigh associations because
+  stroke damage "does not respect functional boundaries" [@kean2026evidence]. Contested.
 - **Constituent-size effects as anticipation** [@matchin2017role; @pattamadilok2016role]:
   neither denies encoding; both question whether these regions build structure. Open.
 - **Frequency tagging**: a lexical model reproduces the spectra [@frank2018lexical],
@@ -282,17 +314,22 @@ a computational-level fact more securely than the biological story told about it
   [Marr:I]. Sequential networks: mostly absent; tree-structured models: present [Marr:A].
   Songbirds: share vocal learning but, per Berwick and colleagues, lack the ability
   [@berwick2013evolution] [Marr:C].
-- **Systematic OOD generalisation.** Children: structure-dependent generalisation from rare
-  evidence [Marr:C], source disputed. Adults: structure over surface order, single study
-  [Marr:C/A]. LSTMs and Transformers on child-directed speech: linear [Marr:A];
-  filler–gap contested; deeper Transformers pretrained on child-directed speech:
-  hierarchical bias [@mueller2023plant] [Marr:A]. Impossible languages: humans fail some
+- **Systematic OOD generalisation.** Children: structure-dependent generalisation from
+  rare evidence [Marr:C], source disputed. Adults: structure over surface order, single
+  study [Marr:C/A]. LSTMs and Transformers on child-directed speech: linear [Marr:A];
+  filler–gap contested; deeper Transformers pretrained on 5 million words of
+  child-directed speech: a majority (0.73), not consistent, hierarchical preference on
+  question formation [@mueller2023plant] [Marr:C]. Impossible languages: humans fail some
   rules over linear order and learn others, sometimes to equal accuracy, but with slower
-  responses and without the Broca's-area increase [Marr:C/A] [Marr:I]; GPT-2 small "can largely distinguish" attested from
-  impossible languages with weaker biases [@yang2025anything] [Marr:A].
+  responses and without the Broca's-area increase [Marr:C/A] [Marr:I]; GPT-2 small "can
+  largely distinguish" attested from impossible languages with weaker biases
+  [@yang2025anything] [Marr:A].
 - **Truth-preserving inference.** Humans: logical reasoning recruits regions outside the
-  language network and survives severe aphasia [@monti2009boundaries; @kean2026evidence]
-  [Marr:I]; Williams syndrome: entailments and De Morgan's laws present [Marr:C/A].
+  language network, which does not respond to deductive difficulty [@monti2009boundaries;
+  @kean2026evidence] [Marr:I]; two men with severe agrammatic aphasia performed like
+  controls on rule induction and above age norms on matrix reasoning, but no purely
+  deductive task was given to people with severe aphasia [@kean2026evidence] [Marr:I];
+  Williams syndrome: entailments and De Morgan's laws present [Marr:C/A].
 - **Addressable memory.** Bears only through the "data registers" reading [Marr:A/I]; no
   direct test.
 
@@ -307,12 +344,16 @@ a computational-level fact more securely than the biological story told about it
 - Does the Broca's-area possible/impossible signature replicate preregistered, with over 40
   participants and individual localisers, in adults and children, and is it confined to the
   language network?
-- Do human learners show a categorical asymmetry, in accuracy or neural recruitment,
-  between constituency-defined and matched count-defined agreement offsets? No such human
+- Do human learners show an asymmetry, in accuracy, response time or Broca's-area
+  recruitment, between constituency-defined and matched count-defined agreement offsets
+  (the matched comparison Hunter's test specifies; he names no measure)? No such human
   study was located.
 - Do deaf native signers show the constituent-size effect in BA44 and pSTS?
 - Does recursive structure in bracket arithmetic or visuo-spatial hierarchies survive
   selective BA44 lesions?
+- Do people with severe agrammatic aphasia, in more than the two cases tested so far, solve
+  nonverbal, purely deductive problems (those two were given none), and does their matrix
+  reasoning stay above norms where group studies find relational deficits?
 - Does a learner with a child's input and a hierarchical but not language-specific bias
   acquire auxiliary fronting, negative-polarity licensing and across-the-board constraints
   together?

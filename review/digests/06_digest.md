@@ -59,8 +59,11 @@ the core claim survives partly because it is defined where sequence data cannot 
    [@malassis2020baboons], rhesus [@ferrigno2020recursive] and crows [@liao2022recursive]
    produce or anticipate mirror or centre-embedded sequences after training; pooled data
    show graded hierarchical reasoning [@dedhe2026flexibility] [Marr:A]. *Replicated with
-   caveats*: small samples; transfer beyond trained depth is one length in both macaques
-   and two in one (length 5 and the two-rule embedding were tested in one monkey only).
+   caveats*: small samples; the macaques were trained on lengths 2 and 3 only, and their
+   transfer beyond trained depth, before any length-4 training, is one length in both and
+   two in one (length 5 and the two-rule embedding were tested in one monkey only); the
+   authors note that both grammars tested "may be accommodated by a simple 'stack'"
+   [@jiang2018production].
 8. **Human strategy.** Only humans spontaneously extract spatial relations and chunk;
    monkeys fit an item-by-position code [@zhang2022working]; human sequence memory tracks
    minimal description length (MDL) [@planton2021theory; @alroumi2021mental] [Marr:A]; only
@@ -97,7 +100,12 @@ the core claim survives partly because it is defined where sequence data cannot 
     conditional relations within fixed-length instructions [@gisiner1992sequence]
     [Marr:A]. *Single subjects or laboratories*; Kanzi failed coordinated noun phrases
     [@truswell2017dendrophobia] [Marr:A] (*contested* on trial exclusion); the sea lion's
-    investigators later offered an associative reading [@cook2021mind] (*contested*).
+    investigators later offered an associative reading of the mechanism
+    [@schusterman1997pinnipeds] (1997 text unread; reported by [@cook2021mind;
+    @schusterman2002cognitive]) while still calling her position-based sign classes
+    "evidence of syntactic comprehension" [@schusterman2002cognitive], and Herman's 1989
+    reply, which defends the dolphin, called her representational evidence "lacking or
+    weak" [@herman1989procrustean] [Marr:A] (sea-lion case *contested*).
 15. **Wild role binding.** Baboons, chimpanzees and ravens bind individuals to rank roles;
     baboons classify by rank and kin at once [@cheney1995responses;
     @bergman2003hierarchical; @slocombe2010chimpanzees; @massen2014ravens] [Marr:A].
@@ -115,10 +123,14 @@ the core claim survives partly because it is defined where sequence data cannot 
 
 ## Strongest evidence
 
-- **Mirror sequences** (two macaques): trained on mirror lengths 2 and 3, they transferred
-  above chance to untrained length 4 and new layouts (length 5 and the two-rule embedding
-  tested in one monkey only), after 10,000 to 25,000 trials; most children aged 5–6
-  learned after five demonstrations [@jiang2018production] [Marr:A].
+- **Mirror sequences** (two macaques): trained on repeat and mirror sequences of lengths 2
+  and 3 only, both produced mirror sequences above chance on untrained length 4 and new
+  layouts (length 5 and the two-rule embedding in one monkey only), with every test trial
+  rewarded. Length 4 was trained only after these tests (about 10,000 trials each), so
+  the about 60% correct on length 4 that the paper reports after "10,000 to 25,000"
+  training trials came after that later training; the paper does not say which trials the
+  range counts. Most children aged 5–6 learned after five demonstrations, by chunking
+  [@jiang2018production] [Marr:A].
 - **Bracket transfer** (adults, children, rhesus, crows): US and Tsimane' adults and children
   aged 3–5 induced centre-embedding spontaneously; three rhesus did so only after extra
   exposure [@ferrigno2020recursive]; two carrion crows transferred to never-seen pairings,
@@ -155,7 +167,9 @@ the core claim survives partly because it is defined where sequence data cannot 
   [@dedhe2023cognitive] [Marr:A]. May fit baboon pair training; refuted for transfer.
 - **Within-depth success is not recursion** (preprint) [@lakretz2021recursive] [Marr:A]:
   the continuity side cites [@liao2022recursive; @dedhe2026flexibility;
-  @jiang2018production]. Unresolved; the decisive depth test is unrun.
+  @jiang2018production]; Jiang and colleagues themselves note that a simple stack may
+  accommodate both grammars they tested and that more complex supra-regular grammars are
+  untested [@jiang2018production]. Unresolved; the decisive depth test is unrun.
 - **Crow geometry** [@schmidbauer2025crows]: a re-analysis preprint by the original
   contrast's authors finds the perceptual model always, the symbolic model never, a
   significant predictor; geometry beyond perception explains r^2^ = .01 and .03, on 20
@@ -182,13 +196,24 @@ the core claim survives partly because it is defined where sequence data cannot 
   [@savagerumbaugh1987communication; @savagerumbaugh1993language] [Marr:A].
 - **Kanzi's coordination failure**: on the original figures (7 of 21 versus 12 of 21) the
   difference is not significant [@truswell2017dendrophobia] [Marr:A]. Open.
-- **Marine-mammal syntax**: learned skills and two rules [@schusterman1988artificial] versus
-  [@herman1988language; @herman1999dolphin]; the sea lion's investigators later (1997)
-  proposed complex associative learning, as reported by a review that still concludes
-  "syntax-relevant abilities are spread very widely" [@cook2021mind] [Marr:A] (1997 text
-  unchecked; no test of the associative account against novel combinations); Kako's
-  critique [@kako1999elements] drew replies and a response [@pepperberg1999rethinking;
-  @shanker1999kanzi; @kako1999response]. Equivalence classes [@schusterman1998functional]
+- **Marine-mammal syntax**: learned skills and two rules, the "most parsimonious
+  explanation" [@schusterman1988artificial; @schusterman1989please], versus Herman's
+  replies [@herman1988language; @herman1989procrustean]: associative chains are limited
+  with remote serial associations and may not exceed the sequences taught, and symmetry is
+  "an inadequate if not an inappropriate test of reference"; but the 1989 reply defends the
+  dolphin and grants that representational evidence is "lacking or weak for the sea lion
+  Rocky" (before the 1992 report) [Marr:A]. The investigators later (1997) proposed
+  complex associative learning [@schusterman1997pinnipeds] (text unread; reported by
+  [@cook2021mind; @schusterman2002cognitive]), crediting "part of the performance" to
+  simple *if ... then* and exclusion rules while still calling Rocky's position-based sign classes
+  "evidence of syntactic comprehension"; her relational-instruction accuracy was above
+  chance but below 50% [@schusterman2002cognitive] [Marr:A]. Reviews still read the
+  results as "akin to receptive syntax" [@bauer2020relevance] or conclude
+  "syntax-relevant abilities are spread very widely" [@cook2021mind] [Marr:A]. No Herman
+  reply to the 1997 chapter found; no test of the associative account against novel
+  combinations. Kako's critique [@kako1999elements] drew replies, Herman's among them, and
+  a response [@pepperberg1999rethinking; @herman1999dolphin; @shanker1999kanzi;
+  @kako1999response]. Equivalence classes [@schusterman1998functional]
   cannot encode theme versus goal [Marr:A], nor, by an unpublished inference, the baboon
   two-level asymmetry.
 - **Domain restriction** [@penn2008darwinsa] [Marr:C]: survives for spontaneous use, not
@@ -281,6 +306,7 @@ the core claim survives partly because it is defined where sequence data cannot 
 - Does canary song require a supra-regular grammar against bounded-memory fits?
 - Can a call's referent change role with its combination partner?
 - Does an associative account fitted to a trained sea lion's or dolphin's history predict
-  its responses to novel sign combinations as well as a two-rule grammar?
+  its responses to novel sign combinations, and to non-adjacent units in anomalous
+  strings, as well as a two-rule grammar?
 - Does the weak chimpanzee arcuate–middle-temporal connection complete the ring Berwick
   and Chomsky's implementation requires?

@@ -22,10 +22,11 @@ compound-divergence and structural splits contains an explicit grammar, parser,
 decomposition or executor, and structural generalisation remains the hard core
 [Marr:C/A]. Hierarchical generalisation without built-in structure has appeared mostly
 with more data or training than children receive or with particular objectives; near child
-scale, models pretrained on child-directed speech generalised hierarchically only by
-majority on question formation but almost always on passivisation, and language models
-learned filler-gap dependencies and islands from adult-directed text of late-childhood size
-[Marr:C/A]. LLM theory-of-mind and
+scale, models pretrained on 5 million words of child-directed speech generalised
+hierarchically only by majority on question formation (almost always on passivisation,
+where models pretrained on every corpus were near ceiling from 10 million words), and
+language models learned filler-gap dependencies and islands from adult-directed text of
+late-childhood size [Marr:C/A]. LLM theory-of-mind and
 causal-counterfactual successes on canonical items fail structure-sensitivity, renaming and
 coherence diagnostics, and imposed symbolic states or procedures restore much of the gap
 [Marr:C/A]. The evidence supports the weaker thesis that systematic generalisation needs
@@ -70,15 +71,18 @@ procedure over variables (for hybrids, the procedure is known by construction).
    embeddings to about 6–32% [@kim2022uncontrolled] [Marr:C]. *Single study* (preprint,
    unreplicated).
 9. Only tree-structured models consistently generalised hierarchically [@mccoy2020syntax];
-   child-scale LSTMs and Transformers favoured a linear rule [@yedetore2023poor]; networks
-   trained on child-sized corpora did not acquire parasitic gaps or across-the-board
-   extraction [@lan2024large] [Marr:C/A]. *Contested* [@mueller2022coloring;
-   @murty2023grokking; @ahuja2025learning] [Marr:C]: deeper encoder-decoder Transformers
-   pretrained on 5 million words of child-directed speech preferred the hierarchical rule
-   by majority, not consistently, on question formation (main-auxiliary accuracy 0.73) and
-   almost always on passivisation (object accuracy 0.99) [@mueller2023plant], and language
-   models trained on 90 million tokens of text or more learned filler-gap dependencies and
-   islands, with failures in some cases [@wilcox2024using] [Marr:C/A].
+   LSTMs and Transformers trained on 8.5 million words of child-directed speech favoured a
+   linear rule [@yedetore2023poor]; networks trained on child-sized corpora did not acquire
+   parasitic gaps or across-the-board extraction [@lan2024large] [Marr:C/A]. *Contested*
+   [@mueller2022coloring; @murty2023grokking; @ahuja2025learning] [Marr:C]: deeper
+   encoder-decoder Transformers pretrained on 5 million words of child-directed speech,
+   then fine-tuned on ambiguous examples, preferred the hierarchical rule by majority, not
+   consistently, on question formation (main-auxiliary accuracy 0.73; web text needed 100
+   million words to reach "well over 50%") and almost always on passivisation (object
+   accuracy 0.99, with every corpus near ceiling from 10 million words); English, two
+   tasks, T5-like models only [@mueller2023plant] [Marr:C]; language models trained on 90
+   million tokens of text or more learned filler-gap dependencies and islands, with
+   failures in some cases [@wilcox2024using] [Marr:C/A].
 10. LLM accuracy tracks task and output probability (GPT-4 shift cipher 51% versus 13%)
     [@mccoy2024embers], falls on counterfactual variants [@wu2024reasoning], and drops by up
     to 65% with one irrelevant clause [@mirzadeh2025gsmsymbolic] [Marr:C/A]. *Replicated
@@ -156,14 +160,21 @@ procedure over variables (for hybrids, the procedure is known by construction).
   [@zhang2024careful; @balunovic2025matharena] [Marr:C].
 - **Hierarchical generalisation emerges** [@mueller2022coloring; @murty2023grokking;
   @ahuja2025learning; @wilcox2024using]. Response: data requirement and child-scale results
-  [@yedetore2023poor; @lan2024large] [Marr:C/A]. Unanswered: the objective result, and the
-  hierarchical bias after pretraining on 5 million words of child-directed speech (by
-  majority on question formation, almost always on passivisation) [@mueller2023plant]
-  [Marr:C/A].
+  [@yedetore2023poor; @lan2024large] [Marr:C/A]. Unanswered: the objective result. No reply
+  specific to the bias after pretraining on 5 million words of child-directed speech (by
+  majority on question formation; passivisation near ceiling for every corpus from 10
+  million words) [@mueller2023plant]; set against children's near-categorical structure
+  dependence at 3 to 5 years [@crain1987structure] (occasional errors aside
+  [@ambridge2008structure]), a 0.73 majority falls short, and the two child-scale studies
+  from overlapping authors point in opposite directions (an inference) [Marr:C/A].
 - **Nested agreement** [@lampinen2024can] [Marr:C]: the zero-shot below-chance Transformer
-  result [@lakretz2022transformers] reverses with a two-shot prompt. Response: no reply by
-  Lakretz and colleagues located; prompting need not make the human comparison fairer
-  [@dentella2025language]. Unresolved; no mechanism either way.
+  result (embedded dependency only; main dependency above chance) [@lakretz2022transformers]
+  recurs zero-shot in a larger (70B) model, and a two-shot prompt removes it, beating the
+  human error rates. Response: no reply by Lakretz and colleagues located; prompting need
+  not make the human comparison fairer [@dentella2025language]. A preprint finds most of
+  12 models below chance at intermediate depths zero-shot where English-speaking humans
+  are above chance, and with a prompt parity, not superiority, for the best models
+  [@zhang2026humanlike] [Marr:C]. Unresolved; no mechanism either way.
 - **Analogy** [@webb2023emergent; @webb2025evidence]. Response: humans stay accurate on
   permuted and symbol alphabets (overall accuracy across alphabets 0.753 against
   0.350–0.488 for GPT models), though these
@@ -226,11 +237,14 @@ procedure over variables (for hybrids, the procedure is known by construction).
 - **Hierarchical recursion**: sequence models at child scale mostly prefer linear rules;
   pretrained ones generalise with far more data, except deeper encoder-decoder models
   pretrained on child-directed speech, hierarchical by majority on question formation and
-  almost always on passivisation [@mueller2023plant] [Marr:C/A]; Transformers 0% on SLOG centre embedding
+  almost always on passivisation (where every corpus was near ceiling from 10 million
+  words) [@mueller2023plant] [Marr:C/A]; Transformers 0% on SLOG centre embedding
   [Marr:C/A]; LSTMs below chance where humans above on embedded dependencies
-  [@lakretz2021mechanisms], as their sparse mechanism predicts [Marr:C/A]; challenged: prompted, a 70B
-  Transformer beat the human error rates, and the human advantage is marginal on
-  reanalysis [@lampinen2024can] [Marr:C];
+  [@lakretz2021mechanisms], as their sparse mechanism predicts [Marr:C/A]; challenged:
+  prompted, a 70B Transformer beat the human error rates, and the human advantage is
+  marginal on reanalysis [@lampinen2024can] [Marr:C]; qualified: zero-shot failure at
+  intermediate depths recurs in most of 12 models, humans are above chance in English,
+  and prompting gives parity, not superiority (preprint) [@zhang2026humanlike] [Marr:C];
   stack-augmented networks generalise [@deletang2023neural] [Marr:C/A]; adults track at
   least seven mentalising orders [@ogrady2015ease], but errors rise steeply around fifth
   order [@kinderman1998theory; @wilson2023recursive] [Marr:C/A].
@@ -255,7 +269,8 @@ procedure over variables (for hybrids, the procedure is known by construction).
 - Does per-step Hanoi error stay flat with unlimited tokens and the algorithm given?
 - Do disentangled-concept models pass fully crossed three-place converse inference?
 - Does any architecture without built-in hierarchy generalise question formation
-  consistently, not just by majority, hierarchically at child scale?
+  consistently, not just by majority, hierarchically at child scale and without task
+  training children do not receive?
 - Under which training distributions does next-step accuracy coincide with Myhill-Nerode
   coherence?
 - Do reasoning models pass CounterBench and Corr2Cause renaming unscaffolded, and do adults

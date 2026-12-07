@@ -449,6 +449,23 @@ same signatures, more strongly with greater data diversity, even in modified tra
 and multilayer perceptrons (preprint) [@li2026drives], and that vision–language models bind
 features through a content-independent spatial indexing scheme [@assouel2025visual].
 [Marr:A/I]
+An earlier workshop paper from a different group, presented in January 2025 before Yang
+et al.'s first preprint, reports an "abstraction head" in small transformers trained from
+scratch on digit sequences that instantiate length-8 templates over three variables:
+positions in later instantiations attend to "the corresponding next position in the first
+instantiation" [@alsaeedi2025emergence]. [Marr:A/I] Most two- and three-layer runs
+completed held-out templates, written in the training digits, almost perfectly (one
+two-layer run reached at most 60%); one-layer models failed on the final token, though they
+succeeded on a separate variable-matching measure [@alsaeedi2025emergence].
+[Marr:C] The head was identified from
+the attention maps of selected heads alone, with no ablation, patching, decoding or
+statistical test; in a variant task some models succeeded without developing it;
+and the authors limit the result to "very simplified experiments based on sequences of
+numbers" in models of one to three layers [@alsaeedi2025emergence]. Linking inference:
+where a component attends (I) is read as a template-matching step (A) without an
+intervention to license the step, so the paper shows neither that the head is needed nor
+what it encodes. Yang et al.'s later versions cite it as complementary work on smaller
+models trained on synthetic tasks [@yang2025emergent].
 
 **Role–filler structure as tensor products.** Tensor-product representations encode
 structure as sums of role ⊗ filler bindings [@smolensky1990tensor]. Decomposition networks
@@ -490,7 +507,7 @@ reading of the reported evidence.
 | IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion shown on IOI (alongside a success case guided by the prior circuit analysis) [@makelov2024subspace]; random-network triviality on IOI [@sutter2025nonlinear] | Replicated; reused |
 | Binding IDs [@feng2024language] | Content-independent role–filler indices | Continuous; mixed schemes [@gurarieh2026mixing] | Replicated, refined |
 | Lookbacks [@prakash2026language] | Pointer-like retrieval of beliefs | Stated visibility only; higher orders untested | Single study |
-| Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables (model specified in advance) | Token leakage; no IIA under DAS; non-symbolic rivals untested; one laboratory | Single study |
+| Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables (model specified in advance) | Token leakage; no IIA under DAS; non-symbolic rivals untested; one laboratory (an earlier independent report of a related head in small from-scratch models rests on attention maps only [@alsaeedi2025emergence]) | Single study |
 | Tensor-product structure [@mccoy2019rnns] | Role–filler composition | Task-dependent; LLM extension a preprint | Replicated (role learning) |
 | Othello board state [@li2023emergent] | Structured state variables | Coherence depends on training data [@vafa2024evaluating] | Replicated |
 | Arithmetic [@nikankin2025arithmetic] | (counter-case) | Heuristic mixture, not one algorithm | Contested |
@@ -499,6 +516,18 @@ reading of the reported evidence.
 replication outside the original laboratory and no IIA for the full three-stage
 architecture under a DAS-style alignment with generalisation tests were found in the
 sources reviewed; the evidence is patching-based mediation plus representational analyses.
+The independent report of an "abstraction head" does not change this. It is earlier and
+weaker, not a replication: small models trained from scratch, a different task (digit
+templates rather than ABA/ABB with arbitrary tokens) and attention maps without causal
+tests, with no test of the three-stage mechanism in pretrained models
+[@alsaeedi2025emergence]. By its description, a head that attends from a later
+instantiation to the corresponding next template position in the first resembles Yang
+et al.'s symbolic induction heads more than
+their symbol abstraction heads: the queries and keys of the former fitted an encoding of
+position within the example better than one of the previous variable, whereas the latter
+abstract over relations between tokens. Neither paper tests the correspondence (this
+inference is the chapter's own, following note 12) [@alsaeedi2025emergence;
+@yang2025emergent]. [Marr:A/I]
 The high-level model was specified in advance, as the paper reports it, but informally (in
 words and a schematic, without value sets or an alignment map, and with no preregistration
 reported), and no non-symbolic rival (memorised token roles, positional heuristics, a
@@ -946,9 +975,18 @@ keys separate from retrieved values) [@yang2025emergent] resemble the addressabl
 read/write memory classical theorists require [@gallistel2009memory] (Chapter 08).
 [Marr:A] The strongest counter to this reply is the from-scratch result, in which symbolic
 signatures appear even in multilayer perceptrons and grow with data diversity; it is still
-a preprint [@li2026drives]. [Marr:A/I] No peer-reviewed reply from the nativist side
-addressing symbol abstraction heads or binding IDs was found; the classical positions
-above are inferred from earlier texts.
+a preprint [@li2026drives]. [Marr:A/I] An earlier, independent workshop paper reports an
+"abstraction head", which its authors read as template matching, emerging in two- and
+three-layer transformers trained from scratch on digit templates, identified from
+attention maps only [@alsaeedi2025emergence]. [Marr:A/I] It is weak convergent evidence
+that attention heads of this kind can emerge in small transformers trained on abstract
+patterns; it does not show that the head is needed or what it encodes
+[@alsaeedi2025emergence]. [Marr:A/I] It does not bear on whether pretrained models
+implement filler-invariant variables, and it leaves the reply above untouched, since its
+models are transformers with the same built-in token slots and key–query indirection
+(this inference is the chapter's own). [Marr:A] No peer-reviewed reply from the nativist
+side addressing symbol abstraction heads, binding IDs or the abstraction-head report was
+found; the classical positions above are inferred from earlier texts.
 
 **The deflationary reading.** What emerges is approximate, mixed and brittle. Abstract
 variables carry token-specific information and weaken on error trials [@yang2025emergent];
@@ -1022,7 +1060,8 @@ or noise around discrete values. [Marr:A/I]
 
 *Open problem.* None of the three readings has been tested on a mechanism that meets the
 criteria of Section 12.9. Until one is, the vindication reading rests on partial
-abstractions, the challenge reading partly on preprints, and the deflationary reading on
+abstractions, the challenge reading partly on preprints and on attention maps without
+causal tests, and the deflationary reading on
 documented failures that a better-trained or differently evaluated network might not show,
 as a prompted larger transformer already does not on nested agreement
 [@lampinen2024can].
@@ -1082,7 +1121,10 @@ as a prompted larger transformer already does not on nested agreement
   trained by other groups and for other rule types (AAB, ABC), and do they pass DAS-style
   IIA with random-network controls, on-manifold checks against parasite pathways, and
   tests against non-symbolic rivals (memorised roles, positional heuristics) specified in
-  advance alongside the three-stage model?
+  advance alongside the three-stage model? The one independent report found, of a related
+  "abstraction head" in small transformers trained from scratch on digit templates, rests
+  on attention maps alone [@alsaeedi2025emergence]; whether that head is needed, what it
+  encodes and which of the three stages, if any, it corresponds to are untested.
 - **Roles versus relations.** When training data hold token roles fixed, which conditions
   make models read roles from relations rather than memorise them, and can an
   interventional test separate the two without a behavioural out-of-distribution test
@@ -1177,3 +1219,13 @@ as a prompted larger transformer already does not on nested agreement
 - Open questions (R63, R64): replication question adds non-symbolic rivals specified in advance; nested-agreement question adds the mechanism a two-shot prompt recruits and a matched human–model comparison.
 - Digest updated to match (thesis, claims 5, 10, 12 and 13, evidence table, challenges, debates, criteria verdicts, open questions; R57 retags for Bruns and Sclar et al.).
 - Adversarial check of this pass: transformer below-chance result scoped to some conditions wherever restated (12.7 thesis, 12.9 K8 status, 12.10 vindication list, digest thesis and verdict row); "a short prompt removes" narrowed to a larger model (12.7, digest); the serial-budget inference limited to the zero-shot Chinchilla model; Marr tags split where mechanism (A/I) and behaviour (C) were joined under one tag (12.7 thesis, 12.9, Summary); citation added for the "poorly understood" quotation; digest wording on the human reanalysis aligned with the chapter ("not clearly above chance").
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- 12.6 (S05, source added): new paragraph after the follow-ups on Al-Saeedi and Härmä (2025) [@alsaeedi2025emergence] (new verified key): an earlier workshop paper from a different group reporting an "abstraction head" in one- to three-layer transformers trained from scratch on digit templates, with its method limits (attention maps of selected heads only, no ablation, patching, decoding or statistical test; a variant task solved without the head; test digits shared with training; authors' own limits) and a linking inference for reading attention (I) as a template-matching step (A); Yang et al.'s later versions cite it as complementary work.
+- 12.6 (S05): Table 12.2 symbol-abstraction row keeps "one laboratory" and "Single study" and adds that an earlier independent report of a related head in small from-scratch models rests on attention maps only.
+- 12.6 (S05): challenge paragraph keeps "no replication outside the original laboratory ... in the sources reviewed" and states why the new paper is earlier and weaker, not a replication (small from-scratch models, different task, no causal tests, no test of the three-stage mechanism in pretrained models), with the chapter's inference, following note 12, that its head resembles symbolic induction heads more than symbol abstraction heads; the correspondence is untested.
+- 12.10 (S05): challenge reading adds the paper as weak convergent evidence that template-matching heads emerge from training on abstract patterns, noting (chapter's inference) that its models are transformers, so the built-in-features reply applies unchanged; the no-reply sentence now covers it; the open problem says the challenge reading rests partly on attention maps without causal tests.
+- Open questions (S05): replication question records the one independent report found and what it leaves untested (necessity, content, correspondence to the three stages).
+- Digest updated to match (claim 10, symbol-abstraction challenge, nativism debate, replication open question); no claim is rephrased as "no other group has reported such heads".
+- Adversarial check of this pass: 12.6 one-layer result scoped to the final-token task (the record notes success on variable matching); the head's attention described as going to the corresponding *next* template position, as quoted, in the induction-head comparison; 12.10 and digest no longer call the head "template-matching" as fact (the authors' reading, unlicensed without an intervention), the convergent-evidence claim is narrowed to small transformers and to heads of this kind, its limits (necessity, content) are restated, and the Marr tags are split so the evidence sentence is [Marr:A/I] and the built-ins inference [Marr:A]; the digest marks "leaves the built-ins reply untouched" as the chapter's inference.

@@ -490,20 +490,23 @@ inference for the behavioural results in this section. On that test, standard
 sequence architectures trained at child scale prefer the linear rule, and hierarchical
 generalisation emerges in vanilla architectures mostly only with pretraining beyond child
 input, very long training or particular objectives. There are two exceptions near child
-scale: deeper encoder-decoder Transformers pretrained on child-directed speech generalised
-hierarchically almost always on passivisation but only by majority on question formation,
-and language models learned filler-gap dependencies and islands from adult-directed text
-of late-childhood size. The evidence is contested, and the dispute turns on the quantity
-and kind of data. [Marr:C/A]
+scale: deeper encoder-decoder Transformers pretrained on 5 million words of child-directed
+speech, below estimates of a three-year-old's input, generalised hierarchically only by
+majority on question formation (they were almost always correct on passivisation, where
+models pretrained on every corpus were near ceiling from 10 million words), and language
+models learned filler-gap dependencies and islands from adult-directed text of
+late-childhood size. The evidence is contested, and the dispute turns on the quantity and
+kind of data. [Marr:C/A]
 
 On English question formation and tense reinflection, every architectural factor varied
 changed how models generalised, but only tree-structured models consistently generalised
 hierarchically across both tasks; two of the nine sequential variants preferred the
 hierarchical rule on question formation alone [@mccoy2020syntax]. LSTMs and Transformers
-trained on a corpus of child-directed speech of about the size of a child's input captured
-its surface statistics but generalised yes/no-question formation in a way "more consistent
-with an incorrect linear rule", and the authors conclude that human-like generalisation
-from text alone requires stronger biases [@yedetore2023poor]. Networks trained on
+trained on 8.5 million words of child-directed speech, which the authors place near the
+lower end of the input American children receive by age 3, captured its surface
+statistics but generalised yes/no-question formation in a way "more consistent with an
+incorrect linear rule", and the authors conclude that human-like generalisation from text
+alone requires stronger biases [@yedetore2023poor]. Networks trained on
 child-sized corpora also did not acquire, or adequately approximate, parasitic gaps and
 across-the-board extraction; one model improved considerably when the data were enriched
 with these constructions, which the authors tentatively read as support for the argument
@@ -520,19 +523,31 @@ grokking"), with an inverted-U dependence on depth [@murty2023grokking]. The
 language-modelling objective, unlike sequence-to-sequence or classification objectives,
 consistently produced hierarchical generalisation on synthetic data [@ahuja2025learning]
 (its probabilistic interpretation is out of scope). [Marr:C] The result closest to child
-scale is Mueller and Linzen's: encoder-decoder Transformers pretrained on 5 million words
-of child-directed speech (CHILDES), an amount the authors call developmentally plausible,
-preferred the hierarchical rule on question formation after fine-tuning (main-auxiliary
-accuracy 0.73 for the best eight-layer model, 0.49 for a two-layer one), where web text
-needed about 100 million words to exceed 50%; on passivisation the best such model moved
-the object correctly in 99% of generalisation items, a task on which most models pretrained
-on larger corpora were also at or near ceiling [@mueller2023plant]. [Marr:C] On the
-section's linking inference, depth and simpler input, not only quantity, shape the learned
-bias; the result is in tension with the child-scale finding, though on question formation
-a mean accuracy of 0.73 is a majority preference, not consistent hierarchical
-generalisation. [Marr:C/A] Language models also acquired filler-gap dependencies, their
-unboundedness and island constraints, which the authors take as evidence against the
-poverty-of-stimulus argument for this particular structure; their smallest-data model,
+scale is Mueller and Linzen's. T5-style encoder-decoder Transformers were pretrained on 5
+million words of child-directed speech (CHILDES), an amount the authors call
+"developmentally plausible" and below the 8.5 million words Yedetore and colleagues place
+near the lower end of a three-year-old's input [@yedetore2023poor]; they were then
+fine-tuned on examples consistent with both a linear and a hierarchical rule and tested
+where the two diverge. On question formation the best (eight-layer) model moved the main
+auxiliary in 0.73 of generalisation items, against 0.49 for a two-layer one; Simple
+Wikipedia and web text (C4) needed 100 million words, and Wikipedia 1 billion, to reach
+"well over 50%" (C4 scored 0.67 at 100 million words). On passivisation the
+child-directed model moved the object in 0.99 of items, but models pretrained on every
+corpus were at or near ceiling from 10 million words, so that task shows little advantage
+for child-directed data. Only English, two transformations and T5-like models were
+tested, each configuration was pretrained once, and the child-directed pretraining length
+was the checkpoint at which the transformation tasks scored best [@mueller2023plant].
+[Marr:C] On the section's linking inference, the rule a pretrained model adopts on
+ambiguous fine-tuning data is evidence of the bias pretraining induced (no representation
+was examined), and depth and simpler input, not only quantity, shape that bias. The result
+is in tension with Yedetore and colleagues' finding at a similar scale, from overlapping
+authors, though on question formation a mean accuracy of 0.73 is a majority preference,
+not consistent hierarchical generalisation, and both set-ups add task training that
+children do not receive (the synthetic fine-tuning set here, declarative-question pairs in
+Yedetore and colleagues' second experiment). [Marr:C/A] Language models also acquired
+filler-gap dependencies, their unboundedness and island constraints, which the authors
+take as evidence against the poverty-of-stimulus argument for this particular structure;
+their smallest-data model,
 trained on about 90 million tokens of adult-directed Wikipedia text (about eight years of
 a child's input on the authors' estimate), performed as well as GPT-3, though the authors
 report acquisition failures in some cases and weaker effects for left-branch, subject and
@@ -545,8 +560,15 @@ state themselves, and on the child-scale results [@yedetore2023poor; @lan2024lar
 answers the pretraining and, arguably, the training-time results; Lan and colleagues answer
 Wilcox and colleagues by showing that related wh-movement constructions are not acquired
 from child-sized corpora [@lan2024large]. It does not answer the objective result, whose
-survival at child-scale natural input is untested, or the child-directed-speech result, to
-which no reply was located. [Marr:C/A] Internal hierarchy is
+survival at child-scale natural input is untested. No reply specific to the
+child-directed-speech result was located; the comparison the camp draws is with children,
+who between ages 3 and 5 "unerringly hypothesize structure-dependent rules"
+[@crain1987structure], though children occasionally make structure-dependence errors,
+which Ambridge and colleagues take as evidence against an innate constraint (Chapter 02)
+[@ambridge2008structure]. Set against that near-categorical profile (an inference of this
+review, not a published reply), a 0.73 majority preference falls short, and the two
+child-scale studies from overlapping authors point in opposite directions
+[@yedetore2023poor; @mueller2023plant]. [Marr:C/A] Internal hierarchy is
 treated in Chapters 10 and 12, but mechanistic results bear on recursion. Intervention
 studies show more than correlation: altering BERT's encoding of relative-clause boundaries
 shifted its agreement predictions in the direction English grammar predicts
@@ -556,20 +578,39 @@ mechanisms found are sparse and bounded, however. An LSTM language model's long-
 agreement rested on two sparse number units [@lakretz2019emergence]. [Marr:A] As that
 sparse mechanism predicts, LSTMs fell below chance on an embedded long-range dependency
 where humans were above chance [@lakretz2021mechanisms]; the predicted failure links the
-behaviour to the mechanism. [Marr:C/A] Transformers also fell below chance once three words
-lengthened it (in one of the two incongruent conditions for the GPT-2 models, in both for
-the masked models) [@lakretz2022transformers], a behavioural result whose authors call the
-Transformers' mechanisms for syntactic processing poorly understood. [Marr:C] That
-comparison has been challenged: the models were tested zero-shot and the humans after
-instruction and training, and with a two-shot prompt a 70B-parameter decoder-only
-Transformer beat the human error rates in every condition, while a reanalysis of the human
-data found people not clearly above chance on the hardest structures at first encounter;
-this study, too, reports no mechanism [@lampinen2024can]. [Marr:C] No reply by Lakretz and
-colleagues was located; critics of such comparisons answer that prompting choices can
-change results and need not make the comparison with humans fairer
-[@dentella2025language]. [Marr:C] Two readings remain open: a bounded approximation to
-a symbolic grammar, as a performance system would be, or a non-recursive solution that
-coincides with grammar on common constructions.
+behaviour to the mechanism. [Marr:C/A] Transformers tested zero-shot also fell below
+chance on the embedded dependency once three words lengthened it (in one of the two
+incongruent conditions for the GPT-2 models, in both for the masked models), while every
+model stayed above chance on the main dependency [@lakretz2022transformers], a behavioural
+result whose authors call the Transformers' mechanisms for syntactic processing poorly
+understood. [Marr:C] That comparison has been challenged: the models were tested zero-shot
+and the humans after instruction and training. On the same stimuli a 70B-parameter
+decoder-only Transformer was also worse than chance zero-shot in two difficult conditions,
+but with a two-shot prompt it beat the human error rates in every condition, while a
+reanalysis of the (Italian) human data found people not clearly above chance on the hardest
+structures at first encounter; this study, too, reports no mechanism [@lampinen2024can].
+[Marr:C] No reply by Lakretz and colleagues was located; critics of such comparisons answer
+that prompting choices can change results and need not make the comparison with humans
+fairer [@dentella2025language]. [Marr:C] A later preprint, not peer reviewed, qualifies
+both sides. Across 12 open-weight models and 42 online participants tested in English at
+total depths of 1 to 10, most models were below chance at most intermediate depths
+zero-shot, especially when total depth exceeded three, while humans were above chance at
+56 of 65 positions where the nouns' numbers varied at random (mean accuracy 0.67, against
+0.59 for the best model); with an eight-shot prompt taken from Lampinen's study, accuracy
+rose in all but one model, but the drop at intermediate depths persisted and the two best
+models reached parity with humans, not superiority. GPT-2 small fine-tuned on
+centre-embeddings of depth 1 to 5 rose from 0.49 to 0.73 mean accuracy but showed only
+"some limited capacity to generalize this improvement to untrained depths" (6 and 7)
+[@zhang2026humanlike]. [Marr:C] On the section's linking inference, that weak transfer
+gives no evidence of a depth-unbounded procedure. [Marr:C/A] The authors explain human centre-embedding difficulty by exposure rather than
+working-memory limits, a reading reported here, not adopted, and call their results
+"largely neutral" on whether human linguistic representations are recursive; no reply was
+located, and on this review's reading the study does not target the
+competence-performance distinction as such [@chomsky1965aspects]. Neither "Transformers
+fail where humans succeed" nor "prompted Transformers outperform humans" holds without
+naming the model, the prompt and the depth. [Marr:C] Two readings remain open: a bounded
+approximation to a symbolic grammar, as a performance system would be, or a non-recursive
+solution that coincides with grammar on common constructions.
 
 **Open problem.** Can causal intervention find, in any trained language model, a mechanism
 that keeps two nested long-range dependencies separate?
@@ -1181,8 +1222,8 @@ structure: the reversal mitigations, the Othello result, structural grokking, th
 hierarchical bias induced by child-directed speech and meta-learning show networks
 acquiring some of it under special conditions, mostly with far more data or training than
 humans and within distribution bounds; near child scale, the hierarchical bias reached only
-a majority on question formation, though almost all passivisation items.
-[Marr:C/A]
+a majority on question formation, and on passivisation, where it reached almost all items,
+models pretrained on every corpus were near ceiling from 10 million words. [Marr:C/A]
 
 Five internal debates remain open. (1) *Innate or learned structure:* Fodor and Pylyshyn
 and Marcus hold that symbol manipulation over variables must be architectural
@@ -1221,10 +1262,11 @@ measured performance with content effects and inductive biases [@lake2019human;
   networks fit in-distribution data; hierarchical generalisation without built-in
   structure has so far appeared mostly with more data or training than children receive
   or with particular objectives; near child scale, deeper encoder-decoder models
-  pretrained on child-directed speech generalised hierarchically only by majority on
-  question formation but almost always on passivisation, and language models learned
-  filler-gap dependencies and islands from adult-directed text of late-childhood size;
-  both disputes remain contested. [Marr:C/A]
+  pretrained on 5 million words of child-directed speech generalised hierarchically only
+  by majority on question formation (almost always on passivisation, a task on which
+  models pretrained on every corpus were near ceiling from 10 million words), and language
+  models learned filler-gap dependencies and islands from adult-directed text of
+  late-childhood size; both disputes remain contested. [Marr:C/A]
 - SCAN, CFQ and COGS are largely solved; pretraining alone suffices for lexical
   recombination, but every method near ceiling on the length, compound-divergence and
   structural splits contains an explicit grammar, parser, decomposition or executor, and
@@ -1258,11 +1300,12 @@ measured performance with content effects and inductive biases [@lake2019human;
 - Does a model that breaks the reversal curse through disentangled concept representations
   also pass converse inference for three-place relations with novel role assignments in a
   fully crossed design?
-- At child-scale input, does any architecture without explicit hierarchical structure
-  generalise question formation consistently hierarchically, beyond the majority
-  preference of deeper encoder-decoder models pretrained on child-directed speech, and
-  does the language-modelling objective's advantage on synthetic data survive at that
-  scale?
+- At child-scale input (the 5 to 8.5 million words of child-directed speech used so far),
+  does any architecture without explicit hierarchical structure generalise question
+  formation consistently hierarchically, beyond the majority preference of deeper
+  encoder-decoder models pretrained on child-directed speech, without task-specific
+  training children do not receive, and does the language-modelling objective's
+  advantage on synthetic data survive at that scale?
 - Under which training distributions does next-step accuracy coincide with Myhill-Nerode
   coherence? Varying state-space coverage would yield a learnability curve.
 - Do reasoning-trained models pass CounterBench and Corr2Cause renaming tests without an
@@ -1349,3 +1392,24 @@ measured performance with content effects and inductive biases [@lake2019human;
 - Length: these corrections add about 250 words; prose is now about 11,850 words (keys, tags, tables and review log excluded), still above the target; condensation remains for the editorial pass.
 - Verification layer: the Mueller and Linzen and Wilcox et al. figures are checked against the full texts but are not yet recorded in the mueller2023plant and wilcox2024using verification records; a later verification pass should add them.
 
+
+### Honesty and verification pass, round 2 (2026-12-07)
+
+- S14, Section 7: "web text needed about 100 million words to exceed 50%" corrected to the verifier's reading of Mueller and Linzen (2023): Simple Wikipedia and C4 needed 100 million words, and Wikipedia 1 billion, to reach "well over 50%" (C4 0.67 at 100 million words; the 10-million-word C4 model is already at about 0.54), per the note 20 addendum (round 2, D1 and D3) and the mueller2023plant record, whose fidelity is now partially.
+- S14, Section 7: the Mueller and Linzen sentence now states the design (T5-style models fine-tuned on ambiguous examples and tested where the rules diverge), the size comparison (5 million words, below the 8.5 million words Yedetore et al. place near the lower end of a three-year-old's input), the passivisation qualifier as "every corpus at or near ceiling from 10 million words" (was "most models pretrained on larger corpora"), and the stated limits (English, two transformations, T5-like models, one pretraining run per configuration, checkpoint chosen by task performance), per D1 and D2.
+- S14, Section 7: the linking-inference sentence now names the inference (adopted rule on ambiguous data as evidence of the induced bias; no representation examined) and adds that both child-scale set-ups include task training children do not receive (D2); Yedetore et al.'s corpus size (8.5 million words) is stated where their result is reported.
+- S14, Section 7 response: "no reply was located" for the child-directed-speech result is kept and now followed by the comparison the camp draws with children (Crain and Nakayama 1987, ages 3 to 5) and, marked as this review's inference, that a 0.73 majority falls short of that near-categorical profile and that the two child-scale studies from overlapping authors point in opposite directions (D2).
+- S14, Section 7 thesis, Section 13, Summary and Open questions: the passivisation exception now carries the every-corpus ceiling, and the open question names the 5 to 8.5 million-word scale and the task-training caveat; strength unchanged (majority, not consistent, hierarchical preference).
+- S15 (points the note 20 verifier addressed to Chapter 09 and digest 09, D5 and D6), Section 7: the Lakretz et al. (2022) clause now says the models were tested zero-shot and stayed above chance on the main dependency; the Lampinen (2024) challenge now says the 70B model was also worse than chance zero-shot in two difficult conditions before the two-shot prompt.
+- S15 (D6, charter section 4.2), Section 7: added the Zhang et al. preprint (2026, not peer reviewed): most of 12 open-weight models below chance at most intermediate depths zero-shot where English-speaking humans were above chance at most positions; with an eight-shot prompt the intermediate-depth drop persisted and the best models reached parity with humans, not superiority; weak transfer of fine-tuning to untrained depths. The authors' exposure-based account of human difficulty is reported, not adopted, with their statement that the results are neutral on recursive representation and this review's reading that the study does not target the competence-performance distinction; "Neither 'Transformers fail where humans succeed' nor 'prompted Transformers outperform humans' holds without naming the model, the prompt and the depth" added.
+- Digest: thesis, key claim 9, the hierarchical-generalisation and nested-agreement challenges, the hierarchical-recursion verdict and the child-scale open question updated to match; the nested-agreement challenge no longer says the GPT-2 and RoBERTa result "reverses" with a two-shot prompt (Lampinen did not re-test those models; in a larger model the zero-shot pattern recurs and the prompt removes it).
+- Verification layer (S22, no chapter change): the Mueller and Linzen and Wilcox et al. full-text figures flagged as unrecorded in the adversarial check above are now in the mueller2023plant record (note 20, pass p91) and the wilcox2024using record (note 10); the Wilcox et al. figures in Section 7 match the record.
+- Length: these changes add about 450 words of prose, above the target; condensation remains for the editorial pass.
+
+### Adversarial check of the honesty and verification pass, round 2 (2026-12-07)
+
+- S14 and S15: every new or changed figure in Section 7 and the digest was checked against the note 20 round-2 addendum (D1-D6) and the mueller2023plant, lakretz2022transformers, lampinen2024can and zhang2026humanlike records (the zhang2026humanlike eight-shot prompt was also confirmed in the arXiv 2612.01176 v2 supplement, S5.4); all cited keys are verified in references.bib. The triage lists Chapter 09 only under S14; S15's D5 and D6 points that name Chapter 09 and digest 09 were applied; S21 and S22 needed no text change (chapter 09 already cites the canonical keys).
+- S14, Section 7 thesis, Section 13, Summary and digest (thesis, challenge, verdict): "models pretrained on every corpus were near ceiling" on passivisation now adds "from 10 million words", as in D1 and the record (at 1 million words Wikipedia was at about 0.71), so the summaries no longer overstate the null for child-directed data.
+- Honesty (charter section 4.2), Section 7 response and digest challenge: the Crain and Nakayama comparison ("unerringly") was stated without its challenge, which Chapter 02 reports as contested; added that children occasionally make structure-dependence errors, which Ambridge, Rowland and Pine take as evidence against an innate constraint (ambridge2008structure, verified, note 02). The inference that a 0.73 majority falls short of a near-categorical profile is unchanged.
+- S15 (D6), Section 7: "especially beyond depth three" now reads "especially when total depth exceeded three" (the record's wording); "no reply has yet appeared" now reads "no reply was located", the review's standard wording for a search result.
+- Residual: the 8.5-million-word figure and its age-3 comparison are cited to yedetore2023poor but recorded, with locator (sec. 6.4), in the mueller2023plant record and note 20 D2, not in the yedetore2023poor records, which hold the abstract only; a later verification pass could copy the check there.

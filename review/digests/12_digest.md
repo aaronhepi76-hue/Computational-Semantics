@@ -81,7 +81,11 @@ deflationary reading.
     binding IDs [@yang2025emergent; @altabaa2024abstractors]. [Marr:A/I] Single study, one
     laboratory; the strongest emergent-symbol finding. The model is prior but informal (no
     value sets, alignment map or preregistration); rivals were tested only within the
-    mechanism family, not against non-symbolic shortcuts.
+    mechanism family, not against non-symbolic shortcuts. An earlier workshop paper from a
+    different group reports a related "abstraction head" in two- and three-layer
+    transformers trained from scratch on digit templates, identified from attention maps
+    only (no ablation, patching or decoding; some models solved a variant task without
+    it); it is weaker and not a replication [@alsaeedi2025emergence]. [Marr:A/I]
 11. **Counter-cases.** World-model coherence depends on training data [@vafa2024evaluating]
     [Marr:C/A]; arithmetic has three conflicting descriptions [@kantamneni2025language;
     @nikankin2025arithmetic; @lindsey2025biology]. [Marr:A/I] Contested.
@@ -159,7 +163,12 @@ deflationary reading.
 - **Symbol abstraction heads.** No outside replication found, no IIA under DAS with random
   controls, and no non-symbolic rival (memorised roles, positional heuristics) specified or
   tested; the three-stage model itself was specified before the search, as reported
-  [@yang2025emergent]. Status: open. [Marr:A/I]
+  [@yang2025emergent]. The one independent report found is earlier and weaker: an
+  "abstraction head" in small transformers trained from scratch on digit templates,
+  identified from attention maps without causal tests, which tests neither the three-stage
+  mechanism nor pretrained models; by its description it resembles the symbolic induction
+  heads more than the symbol abstraction heads (the chapter's inference)
+  [@alsaeedi2025emergence]. Status: open. [Marr:A/I]
 - **Nested agreement, zero-shot versus prompted.** A larger transformer was also below
   chance zero-shot on the long-nested stimuli, but with a two-shot prompt beat the human
   error rates in every condition; a reanalysis finds first-encounter human performance on
@@ -187,7 +196,12 @@ deflationary reading.
 - **Nativism versus bootstrapping.** The challenge reading [@geiger2023relational;
   @lepori2023break; @pavlick2023symbols] against the chapter's reply that transformer
   built-ins resemble addressable memory [@yang2025emergent]; the from-scratch preprint
-  [@li2026drives] is the strongest counter. No nativist reply found. [Marr:A]
+  [@li2026drives] is the strongest counter. An attention-map report of an "abstraction
+  head", read by its authors as template matching, emerging in small from-scratch
+  transformers [@alsaeedi2025emergence] is weak convergent evidence that such heads can
+  emerge in small models; it does not show that the head is needed or what it encodes, and
+  (the chapter's inference) leaves the built-ins reply untouched. No nativist reply found.
+  [Marr:A]
 - **Analog versus discrete formats.** Whether activation geometry is implementation or
   algorithmic format [@davies2024cognitive; @engels2025language]; K7 decides. [Marr:A/I]
 - **Recursion.** Below-chance nested agreement versus narrowly above-chance humans is
@@ -232,6 +246,8 @@ deflationary reading.
   trained ones?
 - Do symbol abstraction heads replicate in other groups' models and other rule types, and
   pass DAS-style IIA with controls and against non-symbolic rivals specified in advance?
+  Is the related head reported in small from-scratch models [@alsaeedi2025emergence]
+  needed, what does it encode, and does it correspond to any of the three stages?
 - What makes models read roles from relations rather than memorise them, and can
   interventions alone separate the two?
 - Can intervention find a mechanism keeping two nested agreement dependencies apart, do

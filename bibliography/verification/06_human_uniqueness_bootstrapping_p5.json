@@ -254,7 +254,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/27345164/",
-  "note": "Crossref and PubMed match. Abstract: 90 children and 8 great apes; none of youngest but most 4-year-olds covered both openings on first trial; apes performed like 2-year-olds; later passes consistent with trial-and-error. Finding 63 and table row match."
+  "note": "Crossref and PubMed match. Abstract: 90 children and 8 great apes; none of youngest but most 4-year-olds covered both openings on first trial; apes performed like 2-year-olds; later passes consistent with trial-and-error. Finding 63 and table row match. Bibliography rebuild, round 2 (2026-12-07), residual S21 (duplicate keys): redshaw2016children is the canonical key for this work; the record for the duplicate key redshaw2016childrens in 05_infant_core_knowledge_p5.json (same work, DOI 10.1016/j.cub.2016.04.062; status verified, fidelity supported; evidence_url https://pubmed.ncbi.nlm.nih.gov/27345164/) was deleted, and its note is kept here: [Crossref and PubMed match. Abstract: 90 children (2-4 years) and 8 great apes, forked tube with two openings; most 4-year-olds but no 2-year-olds or apes covered both openings on the first trial; some apes and 2-year-olds later passed by trial and error; no evidence of the capacity in apes. Finding 60 matches the authors' conclusion.] Fidelity unchanged: the deleted record was supported, and the entry's fidelity is already partially through the note 19 record (19_causal_counterfactual_mentalising_p5.json). Every use of the duplicate key in the notes, chapters, digests and evidence matrix was replaced by redshaw2016children."
  },
  {
   "key": "rey2014innate",
@@ -417,34 +417,6 @@
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/36403385/",
   "note": "Crossref and PubMed match. Abstract: Logo-like language combining discrete numbers and continuous integration via repetition, concatenation, embedding; simplest programs generate cultural shapes; MDL predicts encoding; additive complexity laws confirmed. Finding 34 matches."
- },
- {
-  "key": "sablemeyer2025geometric",
-  "entry_type": "article",
-  "authors": [
-   "Sablé-Meyer, Mathias",
-   "Benjamin, Lucas",
-   "Potier Watkins, Cassandra",
-   "He, Chenxi",
-   "Pajot, Maxence",
-   "Morfoisse, Théo",
-   "Al Roumi, Fosca",
-   "Dehaene, Stanislas"
-  ],
-  "year": 2026,
-  "title": "A geometric shape regularity effect in the human brain",
-  "venue": "eLife",
-  "volume": "14",
-  "issue": "",
-  "pages": "RP106464",
-  "publisher": "eLife Sciences Publications",
-  "doi": "10.7554/eLife.106464.3",
-  "url": "https://doi.org/10.7554/eLife.106464.3",
-  "peer_reviewed": true,
-  "status": "corrected",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://api.crossref.org/works/10.7554/eLife.106464.3",
-  "note": "Notes cited reviewed preprint v2 (10.7554/eLife.106464.2, 2025). Crossref: version of record published 12 Jan 2026, eLife 14:RP106464. Year, venue and DOI corrected; key kept. VOR abstract supports finding 35 and the quoted 'bigger deep-learning models of vision'."
  },
  {
   "key": "sarnecka2007grammatical",

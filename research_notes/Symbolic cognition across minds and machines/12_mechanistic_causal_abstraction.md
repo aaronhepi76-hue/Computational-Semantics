@@ -424,7 +424,7 @@ test. Preprints and non-peer-reviewed items are marked in the text and in Source
     roles. [Marr:A/I] [Evidence:formal] [@zhang2026emergent]
 52. The epistemic situation was anticipated in neuroscience: standard analysis methods
     applied to a microprocessor whose algorithm is fully known failed to recover that
-    algorithm. [Marr:A/I] [Evidence:computational] [@jonas2017neuroscientist]
+    algorithm. [Marr:A/I] [Evidence:computational] [@jonas2017could]
 
 ### F. Readings of the positive findings
 
@@ -609,7 +609,7 @@ the benchmark against which discovery methods are validated.
   production rules.
 - Compiled models supply the missing ground truth for method validation (Tracr, synthetic
   circuits), the analogue of a calibrated instrument; neuroscience lacks this for brains
-  [@jonas2017neuroscientist].
+  [@jonas2017could].
 
 #### Gaps
 - Few studies test whether DAS-style discovery recovers the exact algorithm of a compiled
@@ -1146,7 +1146,7 @@ heads?**
 - [@hase2023localization] Hase, P., Bansal, M., Kim, B., & Ghandeharioun, A. (2023). Does localization inform editing? Surprising differences in causality-based localization vs. knowledge editing in language models. *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*. https://doi.org/10.52202/075280-0774 — verified
 - [@hewitt2019designing] Hewitt, J., & Liang, P. (2019). Designing and interpreting probes with control tasks. *Proceedings of EMNLP-IJCNLP 2019*. https://doi.org/10.18653/v1/D19-1275 — verified
 - [@huang2024ravel] Huang, J., Wu, Z., Potts, C., Geva, M., & Geiger, A. (2024). RAVEL: Evaluating interpretability methods on disentangling language model representations. *Proceedings of the 62nd Annual Meeting of the ACL (Volume 1: Long Papers)*. https://doi.org/10.18653/v1/2024.acl-long.470 — verified
-- [@jonas2017neuroscientist] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. https://doi.org/10.1371/journal.pcbi.1005268 — verified
+- [@jonas2017could] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. https://doi.org/10.1371/journal.pcbi.1005268 — verified
 - [@kantamneni2025language] Kantamneni, S., & Tegmark, M. (2025). Language models use trigonometry to do addition. arXiv:2502.00873. **Preprint.** — verified
 - [@kastner2024explaining] Kästner, L., & Crook, B. (2024). Explaining AI through mechanistic interpretability. *European Journal for Philosophy of Science*, 14. https://doi.org/10.1007/s13194-024-00614-4 — verified
 - [@lepori2023break] Lepori, M. A., Serre, T., & Pavlick, E. (2023). Break it down: Evidence for structural compositionality in neural networks. *Advances in Neural Information Processing Systems 36 (NeurIPS 2023)*. https://doi.org/10.52202/075280-1848 — verified

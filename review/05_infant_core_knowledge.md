@@ -493,7 +493,7 @@ degrees [@izard2011flexible]; both are single-group demonstrations. [Marr:C]
 
 **Challenges to encapsulation.** Toddlers use metric geometry to reorient, but not through
 a module impenetrable to landmark information [@learmonth2001toddlers]; children use a
-landmark in a large space but not a small one [@learmonth2002childrens]; and Newcombe and
+landmark in a large space but not a small one [@learmonth2002children]; and Newcombe and
 colleagues doubt a geometric module [@newcombe2010young; @twyman2010five]. Cross-species
 reviews propose a modified concept of modularity [@cheng2005geometric] and conclude that
 no current theory accounts for all reorientation findings [@cheng2013years]. [Marr:A]
@@ -800,7 +800,7 @@ language-of-thought features [@carey2023nonlinguistic]; a preprint comment offer
 object-tracking account of the 2018 gaze data [@jasbi2019comment]. Most 4-year-olds, but
 no 2-year-olds or great apes, prepared for two mutually exclusive outcomes on the first
 trial by covering both exits of an inverted-Y tube; some apes and 2-year-olds later passed
-by trial and error [@redshaw2016childrens]. [Marr:A]
+by trial and error [@redshaw2016children]. [Marr:A]
 
 **The methodological middle.** Five ancillary demands, among them action planning and
 working memory, can mask possibility reasoning in common tasks [@turankucuk2026ancillary];

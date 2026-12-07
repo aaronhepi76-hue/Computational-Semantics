@@ -303,7 +303,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/27197636/",
-  "note": "19 authors (Poo first, Stevens last). Abstract: a Forum bringing together contemporary views on memory mechanisms and what the engram means today. Cited as 'see also' only."
+  "note": "19 authors (Poo first, Stevens last). Abstract: a Forum bringing together contemporary views on memory mechanisms and what the engram means today. Cited as 'see also' only (use note superseded at the round-2 rebuild; see below). Bibliography rebuild, round 2 (2026-12-07), residual S23: passages read in pass p90 (residual R27) and quoted in the note 08 addendum, which Chapter 08 quotes; re-checked at this rebuild in the PMC full text (PMC4874022). Contribution 'Engram cell connectivity as a substrate for memory storage' by Michele Pignatelli, Tomás J. Ryan and Susumu Tonegawa, subsection 'If L-LTP is dispensable for memory storage, what mechanism is responsible?': 'This is because synapses that are activated during the encoding stage will dictate the eventual pattern of cellular connectivity of the upstream and downstream engram cell ensembles. This notion is compatible with the broad view that synapses are the basic units of information storage (see Bonhoeffer, this Forum).' Use: no longer 'see also' only. Note 08 (addendum R27) and Chapter 08 (§8.4) quote this contribution as the engram-connectivity authors' own statement that their account is compatible with synaptic storage; the finding that cites the forum as 'see also' is unchanged. Status and claim_fidelity unchanged."
  },
  {
   "key": "ryan2015engram",
@@ -535,7 +535,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/28683265/",
-  "note": "Bibliography matches. Abstract: synaptic plasticity determines connectivity maps; intrinsic plasticity drives engram integration; move from exclusively synaptocentric to non-exclusive neurocentric view."
+  "note": "Bibliography matches. Abstract: synaptic plasticity determines connectivity maps; intrinsic plasticity drives engram integration; move from exclusively synaptocentric to non-exclusive neurocentric view. Bibliography rebuild, round 2 (2026-12-07), residual S23: passages read in pass p90 (residual R27) and quoted in the note 08 addendum, which Chapter 08 quotes; re-checked at this rebuild in the PMC full text (PMC5519140, author manuscript). Opening section, on Ryan et al. (2015): 'From the perspective of synaptic learning theories, the interpretation of this finding is that under physiological conditions enhanced synaptic weights increase the probability for spike firing in the engram cell, and that photo-stimulation simply bypasses the need for sufficiently strong synaptic drive (see Nabavi et al., 2014; Poo et al., 2016).' The authors then argue from the anisomycin results that 'non-synaptic, cell-autonomous modulation of neuronal excitability is sufficient for engram integration under some conditions'. Status and claim_fidelity unchanged."
  },
  {
   "key": "lisman2018memory",
@@ -559,7 +559,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/29434376/",
-  "note": "Bibliography matches. Abstract: CREB-mediated excitability changes have modest storage capacity, serve memory allocation and may promote cell-assembly formation; the two mechanisms work together."
+  "note": "Bibliography matches. Abstract: CREB-mediated excitability changes have modest storage capacity, serve memory allocation and may promote cell-assembly formation; the two mechanisms work together. Bibliography rebuild, round 2 (2026-12-07), residual S23: passages read in pass p90 (residual R27) and quoted in the note 08 addendum, which Chapter 08 quotes; re-checked at this rebuild in the PMC full text (PMC5915620, author manuscript). Discussion, on CREB-mediated excitability: 'it is not itself a stable information-storage mechanism and thus cannot mediate long-term memory. That important function may rely on stable changes at the synapse (but see refs. 62, 63) or on learning-related transcriptional changes other than those mediated by CREB'. Ref. 62 is Ryan et al. (2015), 'Engram cells retain memory under retrograde amnesia', Science 348, 1007-1013; ref. 63 is Chen et al. (2014), the Aplysia reinstatement study in eLife. This is the only engagement with Ryan et al. (2015) that pass p90 found in this review. Status and claim_fidelity unchanged."
  },
  {
   "key": "mongillo2017intrinsic",
@@ -650,6 +650,6 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/30416432/",
-  "note": "Bibliography matches. Abstract answers Trettenbrein's six critiques; concludes the synaptic theory 'has not met its demise' and memory has synaptic and intrinsic plasticity components."
+  "note": "Bibliography matches. Abstract answers Trettenbrein's six critiques; concludes the synaptic theory 'has not met its demise' and memory has synaptic and intrinsic plasticity components. Bibliography rebuild, round 2 (2026-12-07), residual S23: passages read in pass p90 (residual R27 and R48) and quoted in the note 08 addendum, which Chapter 08 quotes; re-checked at this rebuild in the PMC full text (PMC6212519). Section 'Contrary Opinions', on Bédécarrats et al. (2018): 'However, the modified expression of these gene products likely serves to change synaptic weights, an idea supported by Bèdècarrats et al.'s (2018) demonstration of an increase in sensory neuron excitability following RNA injection. While these genetic and epigenetic views are minority opinions, they cannot be ruled out.' R27 check: the reference list does not include Ryan et al. (2015) ('Engram cells retain memory under retrograde amnesia'); its only Ryan entry is the 2016 forum (poo2016memory). Status and claim_fidelity unchanged."
  }
 ]

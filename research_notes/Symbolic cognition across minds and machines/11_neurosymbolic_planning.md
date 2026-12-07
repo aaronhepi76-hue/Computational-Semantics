@@ -170,7 +170,7 @@ output carries a correctness guarantee.
     "thinking" traces is not a harmless metaphor: it implies that the tokens resemble the
     steps a human would take and give an interpretable window into the model's computation,
     which the evidence of finding 14 does not support, and it leads to questionable research
-    (position paper; ICML 2026 version of arXiv:2504.09762). [Marr:A] [Evidence:theoretical] [@kambhampati2025stop;
+    (position paper; ICML 2026 version of arXiv:2504.09762). [Marr:A] [Evidence:theoretical] [@kambhampati2025stopa;
     @kambhampati2025reasoning]
 16. Kambhampati's general thesis, stated for a cognitive-science readership, is that LLMs
     act as approximate knowledge sources without guarantees, that planning and
@@ -658,7 +658,7 @@ interface.
    is no guarantee; combining LRMs with verifiers (LRM-Modulo) is still needed for
    correctness [@valmeekam2024llms; @valmeekam2025systematic]. They also argue that the
    intermediate tokens behind the gains need not be derivations [@valmeekam2025beyond;
-   @kambhampati2025stop]. A related dispute over reasoning-model collapse on puzzles
+   @kambhampati2025stopa]. A related dispute over reasoning-model collapse on puzzles
    [@shojaee2025illusion] is covered in 09.
 2. **Prompting without verifiers.** AoT+ prompting reports state-of-the-art results on
    Blocksworld, Logistics and two inductive-reasoning benchmarks "all autonomously", matching
@@ -978,7 +978,7 @@ Challenge 2 and the internal-debates entry on program synthesis were corrected i
 - [@kambhampati2024large] Kambhampati, S. (2024). Can large language models reason and plan? Annals of the New York Academy of Sciences, 1534(1), 15-18. doi:10.1111/nyas.15125. verified (verifier: Crossref match; claim checked against the arXiv version, arXiv:2403.04121)
 - [@kambhampati2024position] Kambhampati, S., Valmeekam, K., Guan, L., Verma, M., Stechly, K., Bhambri, S., Saldyt, L., & Murthy, A. (2024). Position: LLMs can't plan, but can help planning in LLM-Modulo frameworks. Proceedings of the 41st International Conference on Machine Learning, PMLR 235, 22895-22907. (arXiv:2402.01817). verified (verifier: PMLR page matches title, authors and pages; quotations checked against full text)
 - [@kambhampati2025reasoning] Kambhampati, S., Stechly, K., & Valmeekam, K. (2025). (How) do reasoning models reason? Annals of the New York Academy of Sciences, 1547(1), 33-40. doi:10.1111/nyas.15339 (preprint: arXiv:2504.09762 v1). verified (verifier: Crossref match)
-- [@kambhampati2025stop] Kambhampati, S., Stechly, K., Valmeekam, K., Saldyt, L., Bhambri, S., Palod, V., Gundawar, A., Samineni, S. R., Kalwar, D., & Biswas, U. (2025). Stop anthropomorphizing intermediate tokens as reasoning/thinking traces! arXiv:2504.09762 v2 (27 May 2025). preprint; a revised version (v3 onward; author order changed and Gundawar no longer an author) is labelled "Position" and appears in the ICML 2026 Position Paper Track, https://openreview.net/forum?id=nP7rL36vYj. verified (verifier: arXiv v2 author list matches; ICML 2026 record confirmed on OpenReview; note on revised author list amended)
+- [@kambhampati2025stopa] Kambhampati, S., Stechly, K., Valmeekam, K., Saldyt, L., Bhambri, S., Palod, V., Gundawar, A., Samineni, S. R., Kalwar, D., & Biswas, U. (2025). Stop anthropomorphizing intermediate tokens as reasoning/thinking traces! arXiv:2504.09762 v2 (27 May 2025). preprint; a revised version (v3 onward; author order changed and Gundawar no longer an author) is labelled "Position" and appears in the ICML 2026 Position Paper Track, https://openreview.net/forum?id=nP7rL36vYj. verified (verifier: arXiv v2 author list matches; ICML 2026 record confirmed on OpenReview; note on revised author list amended)
 - [@katz2024thought] Katz, M., Kokel, H., Srinivas, K., & Sohrabi, S. (2024). Thought of Search: Planning with language models through the lens of efficiency. Advances in Neural Information Processing Systems 37, 138491-138568. doi:10.52202/079017-4395. verified (verifier: Crossref match; claim checked against abstract)
 - [@kautz2022third] Kautz, H. (2022). The third AI summer: AAAI Robert S. Engelmore Memorial Lecture. AI Magazine, 43(1), 105-125. doi:10.1002/aaai.12036 (a second record exists: 43(1), 93-104, doi:10.1609/aimag.v43i1.19122). verified (verifier: Crossref match for both DOIs; taxonomy and quotations checked against the author-hosted Wiley PDF, pp. 118-120; type-4 and System 1 training passages re-read in the 2026-12-07 pass, pp. 119-120)
 - [@lample2020deep] Lample, G., & Charton, F. (2020). Deep learning for symbolic mathematics. International Conference on Learning Representations (ICLR 2020). arXiv:1912.01412. verified (verifier: OpenReview and dblp list it at ICLR 2020; arXiv record matches; claim checked against abstract and Kautz p. 119)

@@ -514,28 +514,6 @@
   "note": "Abstract matches all four points: 'virtually no relevant parallels' in animals, uninformative fossils and archaeology, impoverished genetics, models with unfounded assumptions and no empirical tests."
  },
  {
-  "key": "berwick2016only",
-  "entry_type": "book",
-  "authors": [
-   "Berwick, Robert C.",
-   "Chomsky, Noam"
-  ],
-  "year": 2016,
-  "title": "Why Only Us: Language and Evolution",
-  "venue": "",
-  "volume": "",
-  "issue": "",
-  "pages": "",
-  "publisher": "MIT Press",
-  "doi": "10.7551/mitpress/9780262034241.001.0001",
-  "url": "https://doi.org/10.7551/mitpress/9780262034241.001.0001",
-  "peer_reviewed": false,
-  "status": "verified",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://api.crossref.org/works/10.7551/mitpress/9780262034241.001.0001",
-  "note": "Publisher and MIT News summaries and reviews (Language, LINGUIST List): Merge as the evolved core, internal language as the basis of thought, externalisation secondary, recent emergence through a small change."
- },
- {
   "key": "huybregts2017phonemic",
   "entry_type": "article",
   "authors": [

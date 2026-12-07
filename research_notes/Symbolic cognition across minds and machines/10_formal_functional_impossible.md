@@ -576,7 +576,7 @@ competence (KQ6).
     quantification, double objects, coordination, ellipsis and comparatives. It "fails to
     accurately represent inferred meanings, performing at or near chance", in contrast to
     young children who master these. [Marr:A] [Evidence:computational]
-    [@leivada2023dall]
+    [@leivada2023dalle]
 52. **Murphy et al. 2025.** OpenAI's o3-mini-high passed some tests that rely on linear,
     surface statistics. It failed to generalise basic phrase-structure rules, failed on
     comparatives with semantically illegal cardinality comparisons ("Escher sentences"),
@@ -611,7 +611,7 @@ competence (KQ6).
   @leivada2025large]. Prompted judgements add instruction-following noise.
 - The failures that matter most to the symbolic case are structural and compositional:
   nested long-range dependencies [@lakretz2022transformers], meaning-sensitive
-  comprehension [@dentella2024testing] and syntax-to-image mappings [@leivada2023dall].
+  comprehension [@dentella2024testing] and syntax-to-image mappings [@leivada2023dalle].
   These bear directly on hierarchical compositionality and role–filler binding (charter
   §2).
 
@@ -655,7 +655,7 @@ role–filler binding, not only on syntax.
     [Marr:C] [Evidence:theoretical]
 58. **Symbolic-camp position.** Behavioural evidence of "insensitivity to underlying meaning"
     [@dentella2024testing] and of failures to compose syntax into meaning
-    [@leivada2023dall; @murphy2025fundamental] is the empirical counterpart of the
+    [@leivada2023dalle; @murphy2025fundamental] is the empirical counterpart of the
     form/meaning argument. Bolhuis et al. state the generative version: meaning is fixed by
     mind-internal hierarchical structure, not by externalised strings [@bolhuis2026large].
     [Marr:C/A] [Evidence:theoretical]
@@ -722,7 +722,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
     (cross-reference 12)
 64. **C6. Compositional form–meaning mapping.** The model must interpret novel combinations
     systematically and stably across repetitions and read-outs
-    [@dentella2023systematic; @dentella2024testing; @leivada2023dall; @bender2020climbing].
+    [@dentella2023systematic; @dentella2024testing; @leivada2023dalle; @bender2020climbing].
     [Marr:C/A] [Evidence:theoretical]
 65. **C7. Explanatory adequacy.** The model must explain why languages have the properties
     they have, including typological universals and the developmental trajectory of
@@ -787,7 +787,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 | lan2024large | Poverty-of-stimulus test | Several LMs on child-sized corpora | Parasitic gaps, ATB movement | Failure; improvement with enriched data | Supports the APS for wh-movement | A | single study (contests wilcox2024using) |
 | dentella2023systematic | Prompted grammaticality judgements | GPT-3 (two versions), ChatGPT | 8 phenomena × 10 sentences × 10 repetitions | Below-chance on ungrammatical items; yes-bias; instability | No stable grammatical knowledge in the prompted read-out | A | contested (hu2024language) |
 | dentella2024testing | Comprehension questions | 7 LLMs; 400 humans | Short texts, high-frequency constructions | LLMs at chance as a group (3 of 7 above chance individually); non-human errors [corrected by verifier] | No compositional form–meaning mapping | A | single study |
-| leivada2023dall | Text-to-image syntax | DALL·E 2 | 10 syntactic and semantic phenomena | At or near chance | Syntax not mapped to inferred meaning | A | single study |
+| leivada2023dalle | Text-to-image syntax | DALL·E 2 | 10 syntactic and semantic phenomena | At or near chance | Syntax not mapped to inferred meaning | A | single study |
 
 ## Challenges and responses
 
@@ -834,7 +834,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
    [@feghhi2024large] (preprint). [corrected by verifier]
 7. **Meaning from form.** Challenge: [@piantadosi2022meaning; @sogaard2023grounding;
    @coelhomollo2026vector]. Response: [@bender2020climbing; @merrill2021provable], plus
-   the behavioural failures of composition [@dentella2024testing; @leivada2023dall].
+   the behavioural failures of composition [@dentella2024testing; @leivada2023dalle].
 8. **The language network is not a natural kind.** Drijvers, Small & Skipper argue that
    "language is widely distributed throughout the brain" [@drijvers2025language].
    Fedorenko, Ivanova & Regev reply in defence of a core, selective network
@@ -892,7 +892,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 2. **Language and thought.** The dissociation evidence (KQ1) supports a language of thought
    distinct from natural language [@fodor1975language; @kean2026evidence]. Fedorenko,
    Piantadosi & Gibson go further: language is "primarily a tool for communication rather
-   than thought" [@fedorenko2024languagea]. Chomskyan biolinguists hold instead that
+   than thought" [@fedorenko2024language]. Chomskyan biolinguists hold instead that
    language is an instrument of thought that "recursively generates hierarchical thought
    structures" [@bolhuis2026large]. Watumull's rejoinder holds that language is not "for"
    communication and "creates thoughts" [@watumull2024language]. The symbolic camp is
@@ -1232,6 +1232,24 @@ here and added to the Sources list.
     the constructions and learners tested at child scale. Status: contested. [Marr:A]
     [Evidence:computational]
 
+**S22 (bibliography). Wilcox, Futrell and Levy's training sizes.** Recorded at the
+bibliography rebuild of 2026-12-07 (round 2); the check is now also stored in the
+wilcox2024using record (`_p4`).
+
+- B12. *Outcome: the chapters' figures come from the authors' manuscript.* The training
+  sizes and failures the chapters give for [@wilcox2024using] were checked against the
+  authors' manuscript (LingBuzz 006327, dated November 2021), not the *Linguistic Inquiry*
+  version of record, whose full text is closed. The smallest of the four models, GRNN,
+  "was trained on 90 million tokens of English Wikipedia" (p. 13). The authors estimate
+  that at "≈ 11-million words per year" it "has the linguistic experience comparable to a
+  8-year-old" (p. 14, sec. 3.4). JRNN was trained on the One Billion Word Benchmark and
+  GPT-2 and GPT-3 on about 8 billion and 500 billion tokens, and "all models were trained
+  on newswire or similar adult-directed text" (pp. 13–14). The authors also report
+  failures: GRNN showed no significant subject-island effect (p. 33), and "all models
+  show lower power in the sentential subject and subject experiments" (p. 36). [Marr:C/A;
+  linking inference: which generalisations a learner reaches from given input is evidence
+  about its inductive bias] [Evidence:computational]
+
 ## Sources
 
 - [@ambridge2024large] Ambridge, B., & Blything, L. (2024). Large language models are better than theoretical linguists at theoretical linguistics. *Theoretical Linguistics*, 50(1–2), 33–48. https://doi.org/10.1515/tl-2024-2002 — verified
@@ -1258,7 +1276,7 @@ here and added to the Sources list.
 - [@fedorenko2012language] Fedorenko, E., Duncan, J., & Kanwisher, N. (2012). Language-selective and domain-general regions lie side by side within Broca's area. *Current Biology*, 22(21), 2059–2062. https://doi.org/10.1016/j.cub.2012.09.011 — verified
 - [@fedorenko2013broad] Fedorenko, E., Duncan, J., & Kanwisher, N. (2013). Broad domain generality in focal regions of frontal and parietal cortex. *PNAS*, 110(41), 16616–16621. https://doi.org/10.1073/pnas.1315235110 — verified
 - [@fedorenko2016language] Fedorenko, E., & Varley, R. (2016). Language and thought are not the same thing: Evidence from neuroimaging and neurological patients. *Annals of the New York Academy of Sciences*, 1369(1), 132–153. https://doi.org/10.1111/nyas.13046 — verified
-- [@fedorenko2024languagea] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. https://doi.org/10.1038/s41586-024-07522-w — verified
+- [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. https://doi.org/10.1038/s41586-024-07522-w — verified
 - [@fedorenko2024languageb] Fedorenko, E., Ivanova, A. A., & Regev, T. I. (2024). The language network as a natural kind within the broader landscape of the human brain. *Nature Reviews Neuroscience*, 25(5), 289–312. https://doi.org/10.1038/s41583-024-00802-4 — verified
 - [@fedorenko2025reply] Fedorenko, E., Ivanova, A. A., & Regev, T. I. (2025). Reply to 'Language is widely distributed throughout the brain'. *Nature Reviews Neuroscience*, 26(3), 190–191. https://doi.org/10.1038/s41583-024-00904-z — verified
 - [@feghhi2024large] Feghhi, E., Hadidi, N., Song, B., Blank, I. A., & Kao, J. C. (2024). What are large language models mapping to in the brain? A case against over-reliance on brain scores. arXiv:2406.01538. https://arxiv.org/abs/2406.01538 — preprint; verified
@@ -1287,7 +1305,7 @@ here and added to the Sources list.
 - [@lan2022minimum] Lan, N., Geyer, M., Chemla, E., & Katzir, R. (2022). Minimum description length recurrent neural networks. *Transactions of the ACL*, 10, 785–799. https://doi.org/10.1162/tacl_a_00489 — verified
 - [@lan2024large] Lan, N., Chemla, E., & Katzir, R. (2024). Large language models and the argument from the poverty of the stimulus. *Linguistic Inquiry*, advance online publication. https://doi.org/10.1162/ling_a_00533 — verified
 - [@legate2002empirical] Legate, J. A., & Yang, C. D. (2002). Empirical re-assessment of stimulus poverty arguments. *The Linguistic Review*, 19(1–2), 151–162. https://doi.org/10.1515/tlir.19.1-2.151 — verified (record in note 02; cited here from pass p91)
-- [@leivada2023dall] Leivada, E., Murphy, E., & Marcus, G. (2023). DALL·E 2 fails to reliably capture common syntactic processes. *Social Sciences & Humanities Open*, 8(1), 100648. https://doi.org/10.1016/j.ssaho.2023.100648 — verified
+- [@leivada2023dalle] Leivada, E., Murphy, E., & Marcus, G. (2023). DALL·E 2 fails to reliably capture common syntactic processes. *Social Sciences & Humanities Open*, 8(1), 100648. https://doi.org/10.1016/j.ssaho.2023.100648 — verified
 - [@leivada2024evaluating] Leivada, E., Dentella, V., & Günther, F. (2024). Evaluating the language abilities of Large Language Models vs. humans: Three caveats. *Biolinguistics*, 18, e14391. https://doi.org/10.5964/bioling.14391 — verified
 - [@leivada2024reply] Leivada, E., Günther, F., & Dentella, V. (2024). Reply to Hu et al.: Applying different evaluation standards to humans vs. Large Language Models overestimates AI performance. *PNAS*, 121(36), e2406752121. https://doi.org/10.1073/pnas.2406752121 — verified
 - [@leivada2025large] Leivada, E., Montero, R., Morosi, P., Moskvina, N., Serrano, T., Pantelidou, N., Aguilar, M., & Günther, F. (2025). Large language model probabilities cannot reliably distinguish between possible and impossible language. arXiv:2509.15114. https://arxiv.org/abs/2509.15114 — preprint; verified

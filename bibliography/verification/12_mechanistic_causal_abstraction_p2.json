@@ -323,28 +323,6 @@
   "note": "Crossref matches. Abstract: with Llama2-7B as target, Multi-task DAS (MDAS) achieves state-of-the-art results on RAVEL."
  },
  {
-  "key": "jonas2017neuroscientist",
-  "entry_type": "article",
-  "authors": [
-   "Jonas, Eric",
-   "Kording, Konrad Paul"
-  ],
-  "year": 2017,
-  "title": "Could a neuroscientist understand a microprocessor?",
-  "venue": "PLoS Computational Biology",
-  "volume": "13",
-  "issue": "1",
-  "pages": "e1005268",
-  "publisher": "Public Library of Science",
-  "doi": "10.1371/journal.pcbi.1005268",
-  "url": "https://doi.org/10.1371/journal.pcbi.1005268",
-  "peer_reviewed": true,
-  "status": "verified",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1005268",
-  "note": "Crossref matches. Abstract: neuroscience analyses reveal structure but do not meaningfully describe the microprocessor's information-processing hierarchy; argues for known-ground-truth validation."
- },
- {
   "key": "kantamneni2025language",
   "entry_type": "misc",
   "authors": [

@@ -23,29 +23,6 @@
   "note": "Crossref and OpenAlex match (advance online 30 Aug 2024, pp. 1-28, no volume/issue assigned yet). Abstract: networks 'do not succeed in acquiring or even adequately approximating wh-movement' (parasitic gaps, ATB) from child-sized corpora; one model improves considerably with enriched data, 'albeit tentatively' supporting the APS."
  },
  {
-  "key": "leivada2023dall",
-  "entry_type": "article",
-  "authors": [
-   "Leivada, Evelina",
-   "Murphy, Elliot",
-   "Marcus, Gary"
-  ],
-  "year": 2023,
-  "title": "DALL·E 2 fails to reliably capture common syntactic processes",
-  "venue": "Social Sciences & Humanities Open",
-  "volume": "8",
-  "issue": "1",
-  "pages": "100648",
-  "publisher": "Elsevier",
-  "doi": "10.1016/j.ssaho.2023.100648",
-  "url": "https://doi.org/10.1016/j.ssaho.2023.100648",
-  "peer_reviewed": true,
-  "status": "verified",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1016/j.ssaho.2023.100648",
-  "note": "Crossref matches all fields. Abstract (OpenAlex) lists the same 10 phenomena and says DALL-E 2 'fails to accurately represent inferred meanings, performing at or near chance', in contrast to young infants who master these tasks."
- },
- {
   "key": "leivada2024evaluating",
   "entry_type": "article",
   "authors": [

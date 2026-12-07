@@ -419,7 +419,7 @@ levels.
     acquisition only, independent of the kind of language." A News and Views commentary
     summarised the result as Broca's area tracking acquisition of rules consistent with
     real languages but not of comparable inconsistent rules. [Marr:I]
-    [Evidence:neuroimaging] [@musso2003brocas; @marcus2003brocas]
+    [Evidence:neuroimaging] [@musso2003broca; @marcus2003brocas]
     [fidelity: the specific "unreal" rules (e.g., fixed word-position rules) not checked against full text]
 43. Tettamanti et al. (2009) extended the contrast to a visuo-spatial "syntax". Acquiring
     non-rigid (structure-based) rules activated left BA44 in both the language and the
@@ -502,7 +502,7 @@ from reasoning in neuroimaging and aphasia.
     mainly in externalisation. Asoulin (2016) assembles comparative, neuropathological,
     developmental and neuroscientific arguments for the "language as an instrument of
     thought" hypothesis. [Marr:C] [Evidence:theoretical]
-    [@berwick2016only; @chomsky2017language; @asoulin2016language]
+    [@berwick2016why; @chomsky2017language; @asoulin2016language]
 51. Modality independence, lesion evidence: 23 deaf signers with unilateral lesions showed
     the same left-hemisphere dominance for sign language as for speech. Sign-language
     production dissociated from production of non-linguistic gestures (Hickok et al.,
@@ -629,7 +629,7 @@ Merge itself, or memory and control for a parser, is not settled (see Internal d
     them to form the set {a, b}". Berwick & Chomsky (2016) argue that so minimal an
     operation could arise by a small neural change and then be recruited for
     externalisation. [Marr:C]
-    [Evidence:theoretical] [@bolhuis2014language; @berwick2016only; @chomsky2010simple]
+    [Evidence:theoretical] [@bolhuis2014language; @berwick2016why; @chomsky2010simple]
 65. Hauser et al. (2014) argue that the evidence base is poor. Animal studies offer
     "virtually no relevant parallels", fossils and archaeology do not reveal computations,
     genetics is far from connecting genes to linguistic processes, and models rest on
@@ -644,7 +644,7 @@ Merge itself, or memory and control for a parser, is not settled (see Internal d
 | culbertson2014language | Artificial-language learning, poverty of input | English-speaking adults | Patterns ambiguous between order-preserving and structure-preserving grammars | Learners favour structural over surface-order similarity | Bias for isomorphic hierarchical meaning-to-form mapping | C/A | single study |
 | smith1993learning | Controlled-input L2 learning of invented Epun | Polyglot savant (n = 1) and 4 controls | Possible, structure-dependent-impossible and structure-independent rules | Structure-independent rules defeated all; controls but not Christopher solved structure-dependent impossible rules | Language faculty restricts hypotheses to structure-dependent rules; central systems can compensate only partly | C/A | single study |
 | tettamanti2002neural | fMRI rule learning | 14 adults (Italian) | Hierarchical (grammatical) vs rigid-position (nongrammatical) rules | Broca's area selective for grammatical rules; proficiency effect | Neural correlate of the possible/impossible boundary | I | single study (convergent with Musso 2003) |
-| musso2003brocas | fMRI rule learning over time | German adults | "Real" Italian or Japanese rules vs "unreal" UG-violating rules, same lexicon | Broca's activation rises over time for real rules only | Biological constraint on learnable rules has a neural correlate | I | single study (convergent with Tettamanti 2002) |
+| musso2003broca | fMRI rule learning over time | German adults | "Real" Italian or Japanese rules vs "unreal" UG-violating rules, same lexicon | Broca's activation rises over time for real rules only | Biological constraint on learnable rules has a neural correlate | I | single study (convergent with Tettamanti 2002) |
 | tettamanti2009syntax | fMRI rule learning, non-linguistic | 16 Italian adults | Rigid vs non-rigid visuo-spatial "syntax" | BA44 for non-rigid rules in both domains | Hierarchical rule computation in BA44 is cross-domain | I | single study |
 | pallier2011cortical | Parametric fMRI, constituent size | French adults | Constituents of 1–12 words in 12-item streams; real words vs jabberwocky | Parametric increase with constituent size; IFG and pSTS also for jabberwocky | Brain encodes nested constituents; abstract frames from function words | I | contested (interpretation; Matchin et al. 2017) |
 | ding2016cortical | Frequency tagging, MEG and ECoG | Chinese and English listeners | Isochronous syllables; phrase and sentence rates; known vs unknown language | Peaks at phrase and sentence rates only for comprehended language; independent of acoustics and transition probability | Endogenous construction of multi-level constituents | I | contested (replicated, interpretation disputed) |
@@ -831,7 +831,7 @@ embedding in outputs (Watumull et al., 2014). Detailed treatment is in subtopic 
   language of thought is not natural language", place thought in a non-linguistic
   symbolic medium. Both positions reject the communication-only view of thought; they
   differ on whether the medium of thought is I-language. Cross-ref 01 and 13.
-  [@berwick2016only; @kean2026evidence; @fedorenko2024language]
+  [@berwick2016why; @kean2026evidence; @fedorenko2024language]
 - **Parsing strategy.** Bottom-up/left-corner (Nelson et al., 2017, English and French
   reading [corrected by verifier]), top-down (Coopmans et al., 2025, Dutch listening) and
   a comprehension/production split (Giglio et al., 2024) may reflect language-specific or task-specific algorithms for one
@@ -1062,7 +1062,7 @@ Abstracts were read. Full texts were not read because bioRxiv refused the reques
   of learnability. Left IFG activity rose with accuracy for real rules only, and a right
   inferior frontal region was active for both (pp. 777–778). This sharpens the KQ4
   takeaway: adults learned the unreal rules to high accuracy, but without the
-  Broca's-area increase. [Marr:I] [Evidence:neuroimaging] [@musso2003brocas]
+  Broca's-area increase. [Marr:I] [Evidence:neuroimaging] [@musso2003broca]
 
 ## Sources
 
@@ -1093,7 +1093,7 @@ against Crossref and/or PubMed.
 - [@berwick2013evolution] Berwick, R. C., Friederici, A. D., Chomsky, N., & Bolhuis, J. J. (2013). Evolution, brain, and the nature of language. *Trends in Cognitive Sciences* 17(2), 89–98. doi:10.1016/j.tics.2012.12.002. verified (verifier: Crossref, PubMed)
 - [@bolhuis2014language] Bolhuis, J. J., Tattersall, I., Chomsky, N., & Berwick, R. C. (2014). How could language have evolved? *PLoS Biology* 12(8), e1001934. doi:10.1371/journal.pbio.1001934. verified (verifier: Crossref, PubMed; claim in finding 64 qualified)
 - [@hauser2014mystery] Hauser, M. D., Yang, C., Berwick, R. C., Tattersall, I., Ryan, M. J., Watumull, J., Chomsky, N., & Lewontin, R. C. (2014). The mystery of language evolution. *Frontiers in Psychology* 5, 401. doi:10.3389/fpsyg.2014.00401. verified (verifier: Crossref, OpenAlex abstract)
-- [@berwick2016only] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref, Open Library)
+- [@berwick2016why] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref, Open Library)
 - [@huybregts2017phonemic] Huybregts, M. A. C. (2017). Phonemic clicks and the mapping asymmetry: how language emerged and speech developed. *Neuroscience & Biobehavioral Reviews* 81(Pt B), 279–294. doi:10.1016/j.neubiorev.2017.01.041. verified (verifier: Crossref, PubMed)
 - [@everaert2015structures] Everaert, M. B. H., Huybregts, M. A. C., Chomsky, N., Berwick, R. C., & Bolhuis, J. J. (2015). Structures, not strings: linguistics as part of the cognitive sciences. *Trends in Cognitive Sciences* 19(12), 729–743. doi:10.1016/j.tics.2015.09.008. verified (verifier: Crossref, PubMed; all quotations checked against the Utrecht repository full text)
 - [@friederici2017languagea] Friederici, A. D. (2017). *Language in Our Brain: The Origins of a Uniquely Human Capacity* (foreword by N. Chomsky). MIT Press. doi:10.7551/mitpress/9780262036924.001.0001. verified (verifier: Crossref monograph and chapter records; Crossref lists Chomsky as co-author because of his foreword; finding 32 claim corrected)
@@ -1166,7 +1166,7 @@ against Crossref and/or PubMed.
 - [@skeide2016ontogeny] Skeide, M. A., & Friederici, A. D. (2016). The ontogeny of the cortical language network. *Nature Reviews Neuroscience* 17(5), 323–332. doi:10.1038/nrn.2016.23. verified (verifier: Crossref, PubMed abstract; full text not accessible)
 - [@perani2011neural] Perani, D., Saccuman, M. C., Scifo, P., Anwander, A., Spada, D., Baldoli, C., Poloniato, A., Lohmann, G., & Friederici, A. D. (2011). Neural language networks at birth. *PNAS* 108(38), 16056–16061. doi:10.1073/pnas.1102991108. verified (verifier: Crossref, OpenAlex abstract)
 - [@rilling2008evolution] Rilling, J. K., Glasser, M. F., Preuss, T. M., Ma, X., Zhao, T., Hu, X., & Behrens, T. E. J. (2008). The evolution of the arcuate fasciculus revealed with comparative DTI. *Nature Neuroscience* 11(4), 426–428. doi:10.1038/nn2072. verified (verifier: Crossref, PubMed abstract; online Mar 2008)
-- [@musso2003brocas] Musso, M., Moro, A., Glauche, V., Rijntjes, M., Reichenbach, J., Büchel, C., & Weiller, C. (2003). Broca's area and the language instinct. *Nature Neuroscience* 6(7), 774–781. doi:10.1038/nn1077. verified (verifier: Crossref, PubMed abstract; quotation verbatim)
+- [@musso2003broca] Musso, M., Moro, A., Glauche, V., Rijntjes, M., Reichenbach, J., Büchel, C., & Weiller, C. (2003). Broca's area and the language instinct. *Nature Neuroscience* 6(7), 774–781. doi:10.1038/nn1077. verified (verifier: Crossref, PubMed abstract; quotation verbatim)
 - [@marcus2003brocas] Marcus, G. F., Vouloumanos, A., & Sag, I. A. (2003). Does Broca's play by the rules? *Nature Neuroscience* 6(7), 651–652. doi:10.1038/nn0703-651. verified (verifier: Crossref, PubMed; News and Views, editorially reviewed; standfirst checked on the publisher page)
 - [@tettamanti2002neural] Tettamanti, M., Alkadhi, H., Moro, A., Perani, D., Kollias, S., & Weniger, D. (2002). Neural correlates for the acquisition of natural language syntax. *NeuroImage* 17(2), 700–709. doi:10.1006/nimg.2002.1201. verified (verifier: Crossref, PubMed abstract)
 - [@tettamanti2009syntax] Tettamanti, M., Rotondi, I., Perani, D., Scotti, G., Fazio, F., Cappa, S. F., & Moro, A. (2009). Syntax without language: neurobiological evidence for cross-domain syntactic computations. *Cortex* 45(7), 825–838. doi:10.1016/j.cortex.2008.11.014. verified (verifier: Crossref, PubMed abstract; 16 native Italian speakers and quotation confirmed; online Dec 2008)

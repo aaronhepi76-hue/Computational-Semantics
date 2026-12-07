@@ -350,7 +350,7 @@ learning appears only as the contrast that the algebraic-rule design was built t
     [Marr:C] [Evidence:developmental] [@alderete2025three; @baumann2026understanding; @turankucuk2026ancillary]
 60. Preschoolers by about 4 years, but not 2-year-olds or great apes, prepare for two
     mutually exclusive outcomes by covering both exits of an inverted-Y tube.
-    [Marr:C] [Evidence:comparative] [@redshaw2016childrens]
+    [Marr:C] [Evidence:comparative] [@redshaw2016children]
 
 ### G. Agents, thematic roles and social partners
 
@@ -560,7 +560,7 @@ specific challenges above.
 Challenges: toddlers use geometric (metric) information to reorient, but not through a
 module impenetrable to landmark information [@learmonth2001toddlers], and young
 (preschool and school-age) children use a landmark to reorient in a large space but not
-in a small one [@learmonth2002childrens] [corrected by verifier]; reviews of animal and human evidence
+in a small one [@learmonth2002children] [corrected by verifier]; reviews of animal and human evidence
 reject strict encapsulation [@twyman2010five], cast doubt on parts of the modularity
 claim while proposing a modified concept of modularity [@cheng2005geometric], and
 conclude that no current theory (modular, view-matching, associative, adaptive-combination
@@ -1199,7 +1199,7 @@ Finding 47 and the two R40 entries above now point here; three Sources entries w
 - [@leahy2020acquisition] Leahy, B. P., & Carey, S. E. (2020). The acquisition of modal concepts. Trends in Cognitive Sciences, 24(1), 65-78. https://doi.org/10.1016/j.tics.2019.11.004 — verified
 - [@leahy2022minimal] Leahy, B., Huemer, M., Steele, M., Alderete, S., & Carey, S. (2022). Minimal representations of possibility at age 3. PNAS, 119(52), e2207499119. https://doi.org/10.1073/pnas.2207499119 — verified
 - [@learmonth2001toddlers] Learmonth, A. E., Newcombe, N. S., & Huttenlocher, J. (2001). Toddlers' use of metric information and landmarks to reorient. Journal of Experimental Child Psychology, 80(3), 225-244. https://doi.org/10.1006/jecp.2001.2635 — verified
-- [@learmonth2002childrens] Learmonth, A. E., Nadel, L., & Newcombe, N. S. (2002). Children's use of landmarks: Implications for modularity theory. Psychological Science, 13(4), 337-341. https://doi.org/10.1111/j.0956-7976.2002.00461.x — verified
+- [@learmonth2002children] Learmonth, A. E., Nadel, L., & Newcombe, N. S. (2002). Children's use of landmarks: Implications for modularity theory. Psychological Science, 13(4), 337-341. https://doi.org/10.1111/j.0956-7976.2002.00461.x — verified
 - [@lee2006reorientation] Lee, S. A., Shusterman, A., & Spelke, E. S. (2006). Reorientation and landmark-guided search by young children: Evidence for two systems. Psychological Science, 17(7), 577-582. https://doi.org/10.1111/j.1467-9280.2006.01747.x — verified
 - [@lee2011young] Lee, S. A., & Spelke, E. S. (2011). Young children reorient by computing layout geometry, not by matching images of the environment. Psychonomic Bulletin & Review, 18(1), 192-198. https://doi.org/10.3758/s13423-010-0035-z — verified (online 2010)
 - [@lee2012navigation] Lee, S. A., Sovrano, V. A., & Spelke, E. S. (2012). Navigation as a source of geometric knowledge: Young children's use of length, angle, distance, and direction in a reorientation task. Cognition, 123(1), 144-161. https://doi.org/10.1016/j.cognition.2011.12.015 — verified
@@ -1235,7 +1235,7 @@ Finding 47 and the two R40 entries above now point here; three Sources entries w
 - [@quiltydunn2023language] Quilty-Dunn, J., Porot, N., & Mandelbaum, E. (2023). The language-of-thought hypothesis as a working hypothesis in cognitive science (authors' response). Behavioral and Brain Sciences, 46, e292. https://doi.org/10.1017/s0140525x23002431 — verified
 - [@rabagliati2019profile] Rabagliati, H., Ferguson, B., & Lew-Williams, C. (2019). The profile of abstract rule learning in infancy: Meta-analytic and experimental evidence. Developmental Science, 22(1), e12704. https://doi.org/10.1111/desc.12704 — verified
 - [@ratliff2008language] Ratliff, K. R., & Newcombe, N. S. (2008). Is language necessary for human spatial reorientation? Reconsidering evidence from dual task paradigms. Cognitive Psychology, 56(2), 142-163. https://doi.org/10.1016/j.cogpsych.2007.06.002 — verified
-- [@redshaw2016childrens] Redshaw, J., & Suddendorf, T. (2016). Children's and apes' preparatory responses to two mutually exclusive possibilities. Current Biology, 26(13), 1758-1762. https://doi.org/10.1016/j.cub.2016.04.062 — verified
+- [@redshaw2016children] Redshaw, J., & Suddendorf, T. (2016). Children's and apes' preparatory responses to two mutually exclusive possibilities. Current Biology, 26(13), 1758-1762. https://doi.org/10.1016/j.cub.2016.04.062 — verified
 - [@rissman2019thematic] Rissman, L., & Majid, A. (2019). Thematic roles: Core knowledge or linguistic construct? Psychonomic Bulletin & Review, 26(6), 1850-1869. https://doi.org/10.3758/s13423-019-01634-5 — verified
 - [@rivera1999drawbridge] Rivera, S. M., Wakeley, A., & Langer, J. (1999). The drawbridge phenomenon: Representational reasoning or perceptual preference? Developmental Psychology, 35(2), 427-435. https://doi.org/10.1037/0012-1649.35.2.427 — verified
 - [@saffran1996statistical] Saffran, J. R., Aslin, R. N., & Newport, E. L. (1996). Statistical learning by 8-month-old infants. Science, 274(5294), 1926-1928. https://doi.org/10.1126/science.274.5294.1926 — verified

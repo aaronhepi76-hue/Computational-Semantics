@@ -557,9 +557,9 @@
   "url": "https://doi.org/10.1111/j.0956-7976.2002.00461.x",
   "peer_reviewed": true,
   "status": "verified",
-  "claim_fidelity": "supported",
+  "claim_fidelity": "partially",
   "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12137136/",
-  "note": "Crossref and PubMed match. Abstract: young children did not use the landmark in a small space but did in a large one. Finding 28 and Challenge 4 match."
+  "note": "Crossref and PubMed match. Abstract: young children did not use the landmark in a small space but did in a large one. Finding 28 and Challenge 4 match. Bibliography rebuild, round 2 (2026-12-07), residual S21 (duplicate keys): learmonth2002children is the canonical key for this work; the record for the duplicate key learmonth2002childrens in 05_infant_core_knowledge_p4.json (same work, DOI 10.1111/j.0956-7976.2002.00461.x; status verified, fidelity partially; evidence_url https://pubmed.ncbi.nlm.nih.gov/12137136/) was deleted, and its note is kept here: [Crossref and PubMed match. Abstract: young children did not use a landmark in a small space but did in a large one. C7 grouped this study under 'toddlers'; PubMed indexes the sample as Child and Child, Preschool (not infants/toddlers). C7 rewritten to 'young (preschool and school-age) children'.] Every use of the duplicate key in the notes, chapters, digests and evidence matrix was replaced by learmonth2002children. claim_fidelity changed from supported to partially, the more cautious value of the two records: partially applies to note 05's use (its claim C7 had grouped the study under 'toddlers', while PubMed indexes the sample as Child and Child, Preschool; the note 05 verifier rewrote C7 to 'young (preschool and school-age) children'), while note 06's use (finding 28 and challenge 4) was found supported."
  },
  {
   "key": "lecorre2006revisiting",

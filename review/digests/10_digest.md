@@ -104,7 +104,7 @@ C1 and the rest are untested or unmet [Marr:C/A].
     exactly [@lan2022minimum] [Marr:A].
 12. **Behavioural failures depend on read-out.** Yes-bias and instability
     [@dentella2023systematic], chance comprehension [@dentella2024testing] and failed
-    syntax-to-meaning mapping [@leivada2023dall; @murphy2025fundamental] [Marr:C] versus
+    syntax-to-meaning mapping [@leivada2023dalle; @murphy2025fundamental] [Marr:C] versus
     high minimal-pair accuracy [@hu2024language] [Marr:C]. Contested.
 13. **Nested dependencies fail as predicted, in LSTMs.** LSTMs fall below chance on
     embedded long-range agreement [@lakretz2021mechanisms] [Marr:C], predicted by a
@@ -219,7 +219,7 @@ C1 and the rest are untested or unmet [Marr:C/A].
 ## Debates touched
 
 - **Language as instrument of thought versus communication.** Fedorenko, Piantadosi and
-  Gibson's view [@fedorenko2024languagea] against biolinguists [@bolhuis2026large;
+  Gibson's view [@fedorenko2024language] against biolinguists [@bolhuis2026large;
   @everaert2015structures]. Fodorian theorists accept the dissociation; Merge-based accounts
   must place the generative procedure outside the perisylvian network, for example the
   Universal Generative Faculty proposed (title-level claim only) as the source of
@@ -255,8 +255,8 @@ addressable memory is not addressed directly.
 | Operations over variables | Aphasic adults | Algebra and calculation procedures intact [@klessinger2007algebra; @varley2005agrammatic] | [Marr:A/I] |
 | | Recurrent networks | No unified agreement representation [@mitchell2020priorless] | [Marr:A] |
 | | Description-length networks | Exact grammars provably correct for every input [@lan2022minimum] | [Marr:A] |
-| Role–filler binding | Language models | Syntax-to-meaning and binding failures [@dentella2024testing; @leivada2023dall; @murphy2025fundamental]; triple binding in simplified ToM stories [@prakash2026language] | [Marr:C]; [Marr:A/I] |
-| | Children | Succeed where the image model fails [@leivada2023dall] | [Marr:C] |
+| Role–filler binding | Language models | Syntax-to-meaning and binding failures [@dentella2024testing; @leivada2023dalle; @murphy2025fundamental]; triple binding in simplified ToM stories [@prakash2026language] | [Marr:C]; [Marr:A/I] |
+| | Children | Succeed where the image model fails [@leivada2023dalle] | [Marr:C] |
 | Hierarchical recursion | Adults | Constituent building in the language network; bracket equations survive agrammatism; visual recursion survives verbal interference [@pallier2011cortical; @nelson2017neurophysiological; @varley2005agrammatic; @martins2015representing] | [Marr:I]; [Marr:A/I]; [Marr:A] |
 | | Children | Structure-dependent hypotheses [@crain1987structure] | [Marr:C/A] |
 | | LSTM and Transformer LMs | Hierarchical information used causally but bounded; below chance on nesting (Transformers only zero-shot [@lampinen2024can]); no recursive mechanism [@lakretz2019emergence; @lakretz2021mechanisms; @lakretz2022transformers] | [Marr:A]; [Marr:C] |

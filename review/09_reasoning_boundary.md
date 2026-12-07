@@ -695,7 +695,7 @@ training frequency of partial computations, which the algorithm ignores, links t
 behaviour to the procedure. [Marr:C/A] Transformers trained far past overfitting learned
 implicit two-hop composition and comparison over stored facts but generalised OOD only for
 comparison, which the authors trace to the generalising circuit's configuration across
-layers [@wang2024grokked]. [Marr:A] In models trained from scratch, chain-of-thought
+layers [@wang2024grokking]. [Marr:A] In models trained from scratch, chain-of-thought
 performance degraded systematically under shifts in task, length and format, "a brittle
 mirage" outside the training distribution [@zhao2025chain]; prompted chain of thought
 improved Blocksworld planning only with problem-specific exemplars, and those gains

@@ -1,24 +1,5 @@
 [
   {
-    "key": "jonas2017neuroscientist",
-    "entry_type": "article",
-    "authors": ["Jonas, Eric", "Kording, Konrad Paul"],
-    "year": 2017,
-    "title": "Could a neuroscientist understand a microprocessor?",
-    "venue": "PLoS Computational Biology",
-    "volume": "13",
-    "issue": "1",
-    "pages": "e1005268",
-    "publisher": "Public Library of Science (PLoS)",
-    "doi": "10.1371/journal.pcbi.1005268",
-    "url": "https://doi.org/10.1371/journal.pcbi.1005268",
-    "peer_reviewed": true,
-    "status": "verified",
-    "claim_fidelity": "supported",
-    "evidence_url": "https://api.crossref.org/works/10.1371/journal.pcbi.1005268",
-    "note": "Crossref, OpenAlex and PubMed (PMID 28081141) match: two authors, published 12 January 2017, 13(1) e1005268. Abstract: popular neuroscience data-analysis methods applied to a microprocessor 'reveal interesting structure in the data but do not meaningfully describe the hierarchy of information processing'. Findings 60 and 67 are consistent with this."
-  },
-  {
     "key": "piccinini2013neural",
     "entry_type": "article",
     "authors": ["Piccinini, Gualtiero", "Bahar, Sonya"],

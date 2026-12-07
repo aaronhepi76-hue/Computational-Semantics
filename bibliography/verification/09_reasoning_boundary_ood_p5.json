@@ -97,30 +97,6 @@
   "note": "Year corrected 2025 -> 2026: OpenReview record 'Accepted by TMLR' (J2C Certification), published 2026-05-12, bibtex year 2026; arXiv:2505.13775 (v1 May 2025, v4 comment 'Published in TMLR'). Key kept; text 'Valmeekam et al. 2025' changed to 2026. Earlier version at NeurIPS 2025 FoRLM workshop with Stechly first. v4 abstract supports finding 41 (invalid traces with correct answers; corrupted traces perform similarly and even generalise better OOD; GRPO raises accuracy not trace validity; length agnostic to complexity). D3 cited it for the claim that the question is 'disputed within the camp', which the paper does not show; rewritten as the authors' own position."
  },
  {
-  "key": "wang2024grokked",
-  "entry_type": "inproceedings",
-  "authors": [
-   "Wang, Boshi",
-   "Yue, Xiang",
-   "Su, Yu",
-   "Sun, Huan"
-  ],
-  "year": 2024,
-  "title": "Grokking of implicit reasoning in transformers: A mechanistic journey to the edge of generalization",
-  "venue": "Advances in Neural Information Processing Systems 37 (NeurIPS 2024)",
-  "volume": "",
-  "issue": "",
-  "pages": "95238-95265",
-  "publisher": "Neural Information Processing Systems Foundation, Inc.",
-  "doi": "10.52202/079017-3017",
-  "url": "https://doi.org/10.52202/079017-3017",
-  "peer_reviewed": true,
-  "status": "corrected",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://api.crossref.org/works/10.52202/079017-3017",
-  "note": "The NeurIPS 37 version of record (Crossref; OpenReview CtNphXexMt, NeurIPS 2024 poster) is titled 'Grokking of Implicit Reasoning in Transformers: ...'; the notes gave the arXiv:2405.15071 title 'Grokked Transformers are Implicit Reasoners: ...'. Title, pages and DOI corrected; key kept. Abstract: implicit composition and comparison learned only through grokking; on OOD examples transformers 'fail to systematically generalize for composition but succeed for comparison'; systematicity linked to the configuration of the generalising circuit. Finding 58 supported."
- },
- {
   "key": "wang2025reversal",
   "entry_type": "inproceedings",
   "authors": [

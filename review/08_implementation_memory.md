@@ -434,7 +434,7 @@ independence are lacking. [Marr:A/I]
 A neural code implements a variable if its role code generalises across fillers, its filler code
 generalises across roles, and downstream computation reads it. Decoding studies establish the
 first and sometimes the second; that an experimenter's classifier recovers a variable does not
-show that the brain uses it [@jonas2017neuroscientist] [Marr:A/I].
+show that the brain uses it [@jonas2017could] [Marr:A/I].
 
 **Thematic roles.** In fMRI experiments using multivoxel pattern analysis, left mid-superior
 temporal cortex (lmSTC) encoded "who did what to whom" in sentences, and role-specific patterns
@@ -924,13 +924,13 @@ linguistic primitives do not reduce to neuroscience's units [@poeppel2005definin
 Embick and Poeppel distinguish *correlational* connections (neural computation correlated with a
 computational/representational theory), *integrated* ones (neural data decide between such
 theories) and *explanatory* ones (neural properties explain why the theory is as it is)
-[@embick2015computationalist]; Poeppel separates the "maps problem" of where things happen from
+[@embick2015towards]; Poeppel separates the "maps problem" of where things happen from
 the "mapping problem" of aligning primitives [@poeppel2012maps] [Marr:A/I]. Krakauer and
 colleagues argue that behavioural analysis "is best suited for discovering component processes
 and their underlying algorithms" and that "in most cases" implementation "is best investigated
 after such behavioral work" [@krakauer2017neuroscience] [Marr:C/A/I]. Standard analyses applied to
 a microprocessor whose algorithm is known did not recover the algorithm
-[@jonas2017neuroscientist] [Marr:A/I].
+[@jonas2017could] [Marr:A/I].
 
 By these standards most evidence in this chapter is correlational. The role, rank and concept
 codes of section 8.5 correlate neural states with algorithmic variables; the engram experiments
@@ -974,10 +974,10 @@ independent and recombinable, all anchored in a behavioural decomposition at mat
 | Role–filler independence | Perturbing a role code reassigns fillers without degrading them | Codes generalising across fillers and roles [@frankland2020two; @bausch2026distinct; @xie2022geometry] | Any intervention; the variable-value signature tensor binding violates [@martin2020tensors] | A/I |
 | Addressing | Retrieval keyed by a content-independent token; tokens stored as content | Barcodes and pointers [@chettih2024barcoding; @thyer2022storage] | Key-driven retrieval, persistence, indirection | A/I |
 | Formal isomorphism | Derive the vehicle's algebraic structure from behaviour; find a stable, dense, cheap substrate [@piantadosi2024formalising] | Combinatorial grid codes [@fiete2008grid]; polynucleotide proposals [@gallistel2018finding] | A long-term store with that structure | C/I |
-| Matched grain | Behavioural decomposition and matched primitives [@krakauer2017neuroscience; @embick2015computationalist] | Path integration with grid disruption [@gil2018impaired] | Equivalent decompositions for binding and storage | C/A/I |
+| Matched grain | Behavioural decomposition and matched primitives [@krakauer2017neuroscience; @embick2015towards] | Path integration with grid disruption [@gil2018impaired] | Equivalent decompositions for binding and storage | C/A/I |
 
 Every test must resist the failure mode shown by the microprocessor study
-[@jonas2017neuroscientist]. Interventions that test whether a hypothesised high-level variable
+[@jonas2017could]. Interventions that test whether a hypothesised high-level variable
 mediates behaviour are the methodological bridge to causal abstraction, which applies the same
 logic to artificial networks (Chapter 12) [Marr:A/I]. The Purkinje cell (storage), the rodent grid
 system (registers) and the chickadee hippocampus (indexes) each offer one test; no preparation yet

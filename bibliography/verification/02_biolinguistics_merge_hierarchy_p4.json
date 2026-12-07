@@ -499,33 +499,6 @@
     "note": "Crossref and PubMed match; brief communication, online 23 Mar 2008. Abstract: prominent temporal-lobe projection of human arcuate fasciculus, much smaller or absent in chimpanzees and macaques."
   },
   {
-    "key": "musso2003brocas",
-    "entry_type": "article",
-    "authors": [
-      "Musso, Mariacristina",
-      "Moro, Andrea",
-      "Glauche, Volkmar",
-      "Rijntjes, Michel",
-      "Reichenbach, Jürgen",
-      "Büchel, Christian",
-      "Weiller, Cornelius"
-    ],
-    "year": 2003,
-    "title": "Broca's area and the language instinct",
-    "venue": "Nature Neuroscience",
-    "volume": "6",
-    "issue": "7",
-    "pages": "774-781",
-    "publisher": "Springer Science and Business Media LLC",
-    "doi": "10.1038/nn1077",
-    "url": "https://doi.org/10.1038/nn1077",
-    "peer_reviewed": true,
-    "status": "verified",
-    "claim_fidelity": "supported",
-    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12819784/",
-    "note": "Crossref and PubMed match; online 22 Jun 2003. Abstract: German speakers learned real vs unreal (UG-violating) Italian or Japanese rules; quoted sentence verbatim. Specific unreal rules not checked against full text. Pass p90 (2026-12-07), residual R67: full text read (publisher-typeset PDF with the Nature Publishing Group watermark, obtained via typeset.io; journal pages 774-781). Unreal rules (pp. 775-776, Tables 1-2). Unreal Italian: negation by 'putting the negation word no always after the third word of the phrase' ('Maria [1] compra [2] il [3] no caffè [4]'); interrogatives by 'inverting the linear sequence of the words of a sentence'; indefinite articles that 'always agree with the last noun of the phrase'. Unreal Japanese: negation nai 'always after the third word in the linear sequence of words'; interrogatives by 'inverting the order of the single words'; past tense by adding -ta 'on the second word, counting from right to left'. The authors say the unreal rules 'defined a mere linear order of the single words' (p. 775). So three of the six rules count word positions (both negation rules and the Japanese past tense), two are full-string reversals, and one is agreement with the linearly last noun. The paper cites Smith et al.'s savant study as a similar paradigm (ref. 13). Participants: 12 tested and 8 analysed (Italian), 11 tested and 8 analysed (Japanese) (p. 779). Behaviour (p. 776): 'equally high accuracy' at the end for real and unreal rules (real Italian 97 ± 4.1%, unreal Italian 91.6 ± 10%, real Japanese 97 ± 3.2%, unreal Japanese 94 ± 4.68%); reaction times were faster for real than for unreal rule tasks. The dissociation is neural (left IFG BOLD rose with accuracy for real rules only; a right IFG region was common to both), not a difference in learnability. claim_fidelity unchanged (supported)."
-  },
-  {
     "key": "marcus2003brocas",
     "entry_type": "article",
     "authors": [

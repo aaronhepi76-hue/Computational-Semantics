@@ -639,7 +639,7 @@ distribution-bound one.
     past overfitting learned implicit two-hop composition and comparison over stored facts,
     but on out-of-distribution facts they generalised systematically for comparison and not
     for composition; the authors trace the difference to how the generalising circuit is
-    configured across layers. [Marr:A] [Evidence:computational] [@wang2024grokked]
+    configured across layers. [Marr:A] [Evidence:computational] [@wang2024grokking]
 
 #### Inferences
 - The formal and empirical literatures agree on a two-part boundary. Representation: in a
@@ -1237,7 +1237,7 @@ corrected in place.
 - [@valmeekam2023planning] Valmeekam, K., Marquez, M., Sreedharan, S., & Kambhampati, S. (2023). On the planning abilities of large language models: A critical investigation. Advances in Neural Information Processing Systems 36, 75993–76005. doi:10.52202/075280-3320. verified
 - [@valmeekam2024llms] Valmeekam, K., Stechly, K., & Kambhampati, S. (2024). LLMs still can't plan; can LRMs? A preliminary evaluation of OpenAI's o1 on PlanBench. arXiv:2409.13373. preprint. verified (no peer-reviewed version found)
 - [@valmeekam2025beyond] Valmeekam, K., Palod, V., Stechly, K., Gundawar, A., & Kambhampati, S. (2026). Beyond semantics: The unreasonable effectiveness of reasonless intermediate tokens. Transactions on Machine Learning Research. https://openreview.net/forum?id=gDE7YcRC3F. arXiv:2505.13775 (first posted 2025). corrected (year 2025 -> 2026: OpenReview TMLR record, J2C Certification, published May 2026, bibtex year 2026; key kept; an earlier version appeared at the NeurIPS 2025 FoRLM workshop with Stechly as first author)
-- [@wang2024grokked] Wang, B., Yue, X., Su, Y., & Sun, H. (2024). Grokking of implicit reasoning in transformers: A mechanistic journey to the edge of generalization. Advances in Neural Information Processing Systems 37, 95238–95265. doi:10.52202/079017-3017. arXiv:2405.15071. corrected (title of the NeurIPS 37 version of record per Crossref and OpenReview; the arXiv preprint is titled "Grokked transformers are implicit reasoners: A mechanistic journey to the edge of generalization"; key kept)
+- [@wang2024grokking] Wang, B., Yue, X., Su, Y., & Sun, H. (2024). Grokking of implicit reasoning in transformers: A mechanistic journey to the edge of generalization. Advances in Neural Information Processing Systems 37, 95238–95265. doi:10.52202/079017-3017. arXiv:2405.15071. corrected (title of the NeurIPS 37 version of record per Crossref and OpenReview; the arXiv preprint is titled "Grokked transformers are implicit reasoners: A mechanistic journey to the edge of generalization"; key kept)
 - [@wang2025reversal] Wang, B., & Sun, H. (2026). Is the reversal curse a binding problem? Uncovering limitations of transformers from a basic generalization failure. International Conference on Learning Representations (ICLR 2026). https://openreview.net/forum?id=iiLLQhhrtb. arXiv:2504.01928 (first posted 2025). corrected (year and venue updated to the ICLR 2026 version of record, OpenReview poster; key kept)
 - [@webb2023emergent] Webb, T., Holyoak, K. J., & Lu, H. (2023). Emergent analogical reasoning in large language models. Nature Human Behaviour, 7(9), 1526–1541. doi:10.1038/s41562-023-01659-w. verified
 - [@webb2025evidence] Webb, T. W., Holyoak, K. J., & Lu, H. (2025). Evidence from counterfactual tasks supports emergent analogical reasoning in large language models. PNAS Nexus, 4(5), pgaf135. doi:10.1093/pnasnexus/pgaf135. verified

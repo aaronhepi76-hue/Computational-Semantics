@@ -184,29 +184,6 @@
     "note": "Crossref and PubMed match. Abstract: confirms toddlers use geometric information to reorient but gives reason to doubt a module impenetrable to non-geometric information. C7 sentence rewritten to state exactly this (the 'larger rooms' detail is not in the abstract)."
   },
   {
-    "key": "learmonth2002childrens",
-    "entry_type": "article",
-    "authors": [
-      "Learmonth, Amy E.",
-      "Nadel, Lynn",
-      "Newcombe, Nora S."
-    ],
-    "year": 2002,
-    "title": "Children's use of landmarks: Implications for modularity theory",
-    "venue": "Psychological Science",
-    "volume": "13",
-    "issue": "4",
-    "pages": "337-341",
-    "publisher": "SAGE Publications",
-    "doi": "10.1111/j.0956-7976.2002.00461.x",
-    "url": "https://doi.org/10.1111/j.0956-7976.2002.00461.x",
-    "peer_reviewed": true,
-    "status": "verified",
-    "claim_fidelity": "partially",
-    "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/12137136/",
-    "note": "Crossref and PubMed match. Abstract: young children did not use a landmark in a small space but did in a large one. C7 grouped this study under 'toddlers'; PubMed indexes the sample as Child and Child, Preschool (not infants/toddlers). C7 rewritten to 'young (preschool and school-age) children'."
-  },
-  {
     "key": "lee2006reorientation",
     "entry_type": "article",
     "authors": [

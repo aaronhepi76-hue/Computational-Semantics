@@ -214,36 +214,6 @@
   "note": "Crossref matches all fields; arXiv:2504.09762 v1 has the same title and authors. Abstract: 'broad unifying perspective on the recent breed of large reasoning models ... promise, sources of power, misconceptions, and limitations'."
  },
  {
-  "key": "kambhampati2025stop",
-  "entry_type": "misc",
-  "authors": [
-   "Kambhampati, Subbarao",
-   "Stechly, Kaya",
-   "Valmeekam, Karthik",
-   "Saldyt, Lucas",
-   "Bhambri, Siddhant",
-   "Palod, Vardhan",
-   "Gundawar, Atharva",
-   "Samineni, Soumya Rani",
-   "Kalwar, Durgesh",
-   "Biswas, Upasana"
-  ],
-  "year": 2025,
-  "title": "Stop anthropomorphizing intermediate tokens as reasoning/thinking traces!",
-  "venue": "arXiv preprint arXiv:2504.09762 (v2)",
-  "volume": "",
-  "issue": "",
-  "pages": "",
-  "publisher": "arXiv",
-  "doi": "10.48550/arXiv.2504.09762",
-  "url": "https://arxiv.org/abs/2504.09762v2",
-  "peer_reviewed": false,
-  "status": "verified",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://openreview.net/forum?id=nP7rL36vYj",
-  "note": "arXiv v2 (27 May 2025) has this title and these 10 authors; v1 of the identifier is the Annals preprint. The revised 'Position:' version (v3/v4) appears in the ICML 2026 Position Paper Track (OpenReview nP7rL36vYj) with 9 authors in a new order and without Gundawar; Sources note amended to say so. Abstract (v3/v4) supports the claim, including the 'interpretable window' wording used in finding 15."
- },
- {
   "key": "valmeekam2025beyond",
   "entry_type": "article",
   "authors": [

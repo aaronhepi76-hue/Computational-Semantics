@@ -175,7 +175,7 @@ quantitative or bound content to causal tests of independence and addressing [Ma
   populations [@bausch2026distinct]. **Population geometry as abstraction without symbols**
   [@bernardi2020geometry; @courellis2024abstract]: factorized subspaces implementing variables
   is permitted, not compelled [Marr:A/I]. Decoding does not show use
-  [@jonas2017neuroscientist] [Marr:A/I].
+  [@jonas2017could] [Marr:A/I].
 - **Against synchrony** [@shadlen1999synchrony] [Marr:I]. Response: oscillatory signatures
   [@martin2017mechanism; @lisman2013theta]; no direct test of phase-coded binding. Open.
 - **Grid instability** in darkness and rescaling [@chen2016absence;

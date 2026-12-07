@@ -547,7 +547,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://api.crossref.org/works/10.1016/j.ssaho.2023.100648",
-  "note": "Crossref matches. Abstract: 10 phenomena tested (binding and coreference, passives, structural ambiguity, negation, word order, quantification, double objects, coordination, ellipsis, comparatives); DALL·E 2 performs at or near chance."
+  "note": "Crossref matches. Abstract: 10 phenomena tested (binding and coreference, passives, structural ambiguity, negation, word order, quantification, double objects, coordination, ellipsis, comparatives); DALL·E 2 performs at or near chance. Bibliography rebuild, round 2 (2026-12-07), residual S21 (duplicate keys): leivada2023dalle is the canonical key for this work; the record for the duplicate key leivada2023dall in 10_formal_functional_impossible_p3.json (same work, DOI 10.1016/j.ssaho.2023.100648; status verified, fidelity supported; evidence_url https://api.openalex.org/works/https://doi.org/10.1016/j.ssaho.2023.100648) was deleted, and its note is kept here: [Crossref matches all fields. Abstract (OpenAlex) lists the same 10 phenomena and says DALL-E 2 'fails to accurately represent inferred meanings, performing at or near chance', in contrast to young infants who master these tasks.] Every use of the duplicate key in the notes, chapters, digests and evidence matrix was replaced by leivada2023dalle."
  },
  {
   "key": "lewis2024using",

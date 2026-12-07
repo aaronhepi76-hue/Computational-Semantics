@@ -537,28 +537,5 @@
   "claim_fidelity": "supported",
   "evidence_url": "https://api.openalex.org/works/doi:10.1111/nyas.13046",
   "note": "Crossref matches. Abstract: global aphasia and fMRI show many aspects of thought engage regions distinct from, and do not depend on, language. Specific network descriptors in finding 10 come mainly from the co-cited 2024 NRN review."
- },
- {
-  "key": "fedorenko2024languagea",
-  "entry_type": "article",
-  "authors": [
-   "Fedorenko, Evelina",
-   "Piantadosi, Steven T.",
-   "Gibson, Edward A. F."
-  ],
-  "year": 2024,
-  "title": "Language is primarily a tool for communication rather than thought",
-  "venue": "Nature",
-  "volume": "630",
-  "issue": "8017",
-  "pages": "575-586",
-  "publisher": "Springer Nature",
-  "doi": "10.1038/s41586-024-07522-w",
-  "url": "https://doi.org/10.1038/s41586-024-07522-w",
-  "peer_reviewed": true,
-  "status": "verified",
-  "claim_fidelity": "supported",
-  "evidence_url": "https://pubmed.ncbi.nlm.nih.gov/38898296/",
-  "note": "Crossref and PubMed match. Abstract argues language is a tool for communication, not a prerequisite for complex thought, contrary to language-for-thinking views."
  }
 ]

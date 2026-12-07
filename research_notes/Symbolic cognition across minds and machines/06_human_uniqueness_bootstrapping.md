@@ -357,7 +357,7 @@ training, so recursion itself is not uniquely human (cross-ref 07).
     Convolutional networks capture early visual responses but not later dorsal parietal
     and prefrontal signals, which are captured by discrete geometric features "or by
     bigger deep-learning models of vision". [Marr:A/I] [Evidence:neuroimaging]
-    [@sablemeyer2025geometric]
+    [@sablemeyer2026geometric]
 36. Synthesis, offered as a hypothesis: Dehaene et al. propose that humans possess
     multiple internal languages of thought, akin to computer
     languages, for mathematics, music, shape and so on, implemented in cortical circuits
@@ -773,7 +773,7 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
 | dessalegn2008more | Delayed colour-location matching | 4-year-olds | Directional sentence vs non-linguistic cue | Only directional sentences help | Language binds fillers to roles | A | single study |
 | amalric2017language | Octagon sequence prediction | French adults, preschoolers, Mundurukú | Sequence complexity in a geometric language | Errors track shortest-expression complexity | Recursive geometric LoT across cultures | A | replicated (alroumi2021mental) |
 | planton2021theory | Binary sequence violation detection | Human adults | MDL in recursive language vs alternative models | MDL best predictor | Memory compresses via recursive programs | A | replicated (5 experiments) |
-| sablemeyer2021sensitivity | Intruder detection, quadrilaterals | French adults and children, Himba adults, baboons | Shape regularity | Regularity effect in all humans, absent in baboons | Symbolic geometric encoding as a candidate human signature | A | replicated within study; brain-level follow-up published in *eLife* 2026 (sablemeyer2025geometric) |
+| sablemeyer2021sensitivity | Intruder detection, quadrilaterals | French adults and children, Himba adults, baboons | Shape regularity | Regularity effect in all humans, absent in baboons | Symbolic geometric encoding as a candidate human signature | A | replicated within study; brain-level follow-up published in *eLife* 2026 (sablemeyer2026geometric) |
 | varley2005agrammatic | Calculation with bracket expressions | 3 men with severe agrammatic aphasia | Recursive, structure-dependent arithmetic | Intact | Recursive arithmetic survives loss of grammar | A/I | replicated (klessinger2007algebra) |
 | apperly2006intact | First- and non-verbal second-order false belief | Patient PH, severe agrammatism | Complement-clause impairment | Near-perfect ToM | Mature ToM not run in complement syntax | A/I | replicated (varley2000evidence; varley2001severe) |
 | monti2009boundaries | fMRI, logic vs linguistic inference | Healthy adults | Connective-based vs syntactic inferences | Logic recruits core deduction regions, linguistic inference perisylvian regions; frontoparietal support areas shared [corrected by verifier] | Deduction not embedded in natural language | I | replicated (monti2007functional; kean2026evidence) |
@@ -887,7 +887,7 @@ example geometry and colour conjunction under matched conditions) in apes. Hause
     the human geometric-regularity effect [@sablemeyer2021sensitivity]. Honesty note:
     the 2026 *eLife* brain study reports that later parietal and prefrontal shape signals were
     captured by discrete geometric features "or by bigger deep-learning models of
-    vision" [@sablemeyer2025geometric], so the network-failure result is limited to the
+    vision" [@sablemeyer2026geometric], so the network-failure result is limited to the
     model classes tested.
 
 ## Internal debates
@@ -1176,7 +1176,7 @@ entry adds Fodor's later statements of the objection and Carey's reply.
 - [@rips2008numerical] Rips, L. J., Bloomfield, A., & Asmuth, J. (2008). From numerical concepts to concepts of number. *Behavioral and Brain Sciences*, 31(6), 623–642. https://doi.org/10.1017/S0140525X08005566 — verified (Crossref, PubMed; abstract checked; debate entry corrected)
 - [@sablemeyer2021sensitivity] Sablé-Meyer, M., Fagot, J., Caparos, S., van Kerkoerle, T., Amalric, M., & Dehaene, S. (2021). Sensitivity to geometric shape regularity in humans and baboons: A putative signature of human singularity. *PNAS*, 118(16), e2023123118. https://doi.org/10.1073/pnas.2023123118 — verified (Crossref, PubMed; abstract checked)
 - [@sablemeyer2022language] Sablé-Meyer, M., Ellis, K., Tenenbaum, J., & Dehaene, S. (2022). A language of thought for the mental representation of geometric shapes. *Cognitive Psychology*, 139, 101527. https://doi.org/10.1016/j.cogpsych.2022.101527 — verified (Crossref, PubMed; abstract checked)
-- [@sablemeyer2025geometric] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). A geometric shape regularity effect in the human brain. *eLife*, 14, RP106464. https://doi.org/10.7554/eLife.106464.3 — corrected (Crossref: version of record published 12 Jan 2026; notes cited reviewed preprint v2, 10.7554/eLife.106464.2, 2025; key kept; abstract checked)
+- [@sablemeyer2026geometric] Sablé-Meyer, M., Benjamin, L., Potier Watkins, C., He, C., Pajot, M., Morfoisse, T., Al Roumi, F., & Dehaene, S. (2026). A geometric shape regularity effect in the human brain. *eLife*, 14, RP106464. https://doi.org/10.7554/eLife.106464.3 — corrected (Crossref: version of record published 12 Jan 2026; notes cited reviewed preprint v2, 10.7554/eLife.106464.2, 2025; key kept; abstract checked)
 - [@sarnecka2007grammatical] Sarnecka, B. W., Kamenskaya, V. G., Yamana, Y., Ogura, T., & Yudovina, Y. B. (2007). From grammatical number to exact numbers: Early meanings of 'one', 'two', and 'three' in English, Russian, and Japanese. *Cognitive Psychology*, 55(2), 136–168. https://doi.org/10.1016/j.cogpsych.2006.09.001 — verified (Crossref, PubMed; abstract checked)
 - [@sarnecka2008counting] Sarnecka, B. W., & Carey, S. (2008). How counting represents number: What children must learn and when they learn it. *Cognition*, 108(3), 662–674. https://doi.org/10.1016/j.cognition.2008.05.007 — verified (Crossref, PubMed; abstract checked)
 - [@schick2007language] Schick, B., de Villiers, P., de Villiers, J., & Hoffmeister, R. (2007). Language and theory of mind: A study of deaf children. *Child Development*, 78(2), 376–396. https://doi.org/10.1111/j.1467-8624.2007.01004.x — verified (Crossref, PubMed; abstract checked; claim corrected)

@@ -498,28 +498,6 @@
   "note": "Volume: LoC LCCN 2005040007 (Mahwah, NJ: Erlbaum, 2005, ed. Cutler). Chapter confirmed by the editors' introduction (MPI PuRe item_60438) and the Poeppel lab publication list, whose linked manuscript defines the Granularity Mismatch and Ontological Incommensurability Problems as noted. First page 103 per Crossref-deposited references; end page unconfirmed."
  },
  {
-  "key": "embick2015computationalist",
-  "entry_type": "article",
-  "authors": [
-   "Embick, David",
-   "Poeppel, David"
-  ],
-  "year": 2015,
-  "title": "Towards a computational(ist) neurobiology of language: Correlational, integrated and explanatory neurolinguistics",
-  "venue": "Language, Cognition and Neuroscience",
-  "volume": "30",
-  "issue": "4",
-  "pages": "357-366",
-  "publisher": "Informa UK Limited",
-  "doi": "10.1080/23273798.2014.980750",
-  "url": "https://doi.org/10.1080/23273798.2014.980750",
-  "peer_reviewed": true,
-  "status": "verified",
-  "claim_fidelity": "partially",
-  "evidence_url": "https://api.openalex.org/works/doi:10.1080/23273798.2014.980750",
-  "note": "Crossref matches (online 20 Nov 2014). Abstract: CR theories 'must be used to investigate' NB foundations; explanatory way = 'properties of NB explain why a CR theory is the way it is'; authors 'examine ... prospects' for it. Notes defined the explanatory kind as CR theories constraining neural hypotheses and said they argue for it; finding 57 rewritten."
- },
- {
   "key": "poeppel2012maps",
   "entry_type": "article",
   "authors": [

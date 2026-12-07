@@ -265,7 +265,7 @@ circuits pass formal hypothesis tests for behaviour preservation, localisation a
 minimality, whereas circuits discovered in trained transformers satisfy them only to
 varying degrees [@shi2024hypothesis]. [Marr:A/I] Neuroscience lacks such a calibrated
 instrument: standard analysis methods applied to a microprocessor whose algorithm is fully
-known failed to recover it [@jonas2017neuroscientist]. [Marr:A/I]
+known failed to recover it [@jonas2017could]. [Marr:A/I]
 
 *Challenge and open problem.* Few studies test whether discovery methods recover
 the exact algorithm of a compiled model after compression or fine-tuning, so the
@@ -845,7 +845,7 @@ source states them jointly. [Marr:A/I]
   @gross2024compact; @zhong2023clock; @stander2024grokking].
 - **K10. Calibration on compiled ground truth.** The discovery pipeline recovers the known
   program of a compiled model, ideally after compression or fine-tuning
-  [@lindner2023tracr; @shi2024hypothesis; @jonas2017neuroscientist].
+  [@lindner2023tracr; @shi2024hypothesis; @jonas2017could].
 
 **How the criteria fix the Marr relation.** K2 is where the relation between the
 algorithmic and implementational levels is fixed. Causal abstraction makes that relation a

@@ -232,7 +232,7 @@ the help of language (Chapter 07).
 
 *What the dissociation means for language.* Fedorenko, Piantadosi and Gibson conclude that
 language is "primarily a tool for communication" that "reflects, rather than gives rise to"
-human cognitive sophistication [@fedorenko2024languagea]. Chomskyan biolinguists hold that
+human cognitive sophistication [@fedorenko2024language]. Chomskyan biolinguists hold that
 it is an instrument of thought, a "mind-internal computational system that recursively
 generates hierarchical thought structures" [@bolhuis2026large; @everaert2015structures].
 Watumull replies that language creates thoughts, "primarily" for communicating with
@@ -825,7 +825,7 @@ wavered between repetitions and made "distinctly non-human errors". The authors 
 "may be due to" the lack of "a compositional operator for regulating grammatical and
 semantic information" [@dentella2024testing] [Marr:C]. A text-to-image model tested on ten
 phenomena, including binding, passives, negation and quantification, performed "at or near
-chance", unlike young children [@leivada2023dall] [Marr:C]. A reasoning-trained model passed
+chance", unlike young children [@leivada2023dalle] [Marr:C]. A reasoning-trained model passed
 some tests that rely on surface statistics but failed to generalise basic phrase-structure
 rules, failed on comparatives with illegal cardinality comparisons ("Escher sentences"), and
 appeared "incapable of representing multiple parses" [@murphy2025fundamental] [Marr:C]. On
@@ -998,7 +998,7 @@ referential grounding by meeting teleosemantic conditions [@coelhomollo2026vecto
 found.
 
 *The symbolic position.* Insensitivity to underlying meaning [@dentella2024testing] and
-failures to compose syntax into meaning [@leivada2023dall; @murphy2025fundamental] are the
+failures to compose syntax into meaning [@leivada2023dalle; @murphy2025fundamental] are the
 empirical counterpart of the form–meaning argument. In the generative version meaning is
 fixed by mind-internal hierarchical structure, not by externalised strings
 [@bolhuis2026large] [Marr:C/A], and well-formedness has long been distinguished from
@@ -1037,7 +1037,7 @@ derivations].
 | C3 Competence–performance separation | Errors on hard constructions recover with more resources, like performance errors | @katzir2023large; @fox2024large; @lakretz2021mechanisms | C/A | Untested |
 | C4 Grammaticality independent of likelihood | Well-formedness represented separately from string probability | @chomsky1957syntactic; @katzir2023large; @leivada2025large | C | Evidence against (preprint) |
 | C5 Mechanistically verified structure | Internal causal structure implements the grammar's categories and operations, with an abstraction map to derivations | @mitchell2020priorless; @milliere2026keeping; @mccoy2026strange; @kodner2023linguistics | A/I | Partial and bounded mechanisms only |
-| C6 Compositional form–meaning mapping | Stable interpretation of novel combinations across repetitions and read-outs | @dentella2023systematic; @dentella2024testing; @leivada2023dall; @bender2020climbing | C/A | Not met in tested systems |
+| C6 Compositional form–meaning mapping | Stable interpretation of novel combinations across repetitions and read-outs | @dentella2023systematic; @dentella2024testing; @leivada2023dalle; @bender2020climbing | C/A | Not met in tested systems |
 | C7 Explanatory adequacy | An interpretable explanation of universals and the course of acquisition | @kodner2023linguistics; @rawski2023modern; @lidz2026llms; @culbertson2026language; @dupre2021deep | C | Not met |
 | C8 Neural linking (optional) | Predicts selective neural signatures of structure beyond length, position and static embeddings | @feghhi2024large; @musso2003broca; @tettamanti2002neural | I | Not shown |
 

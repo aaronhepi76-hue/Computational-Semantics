@@ -673,7 +673,7 @@ supra-regular sequence patterns, and the neural "uniqueness" evidence has soften
     ascribes the syntactic computational system to a recent, slight rewiring of the brain
     (reviewers report a date of about 80,000 years ago). It treats birdsong as relevant
     to externalisation, not to Merge. [Marr:C] [Evidence:theoretical]
-    [@berwick2016only; @studdertkennedy2017beginning] (see Addendum, R49, for the book's
+    [@berwick2016why; @studdertkennedy2017beginning] (see Addendum, R49, for the book's
     own dating window and the fibre-tract "ring" it proposes as the rewiring)
 81. Under the "Strong Minimalist Thesis", the key distinguishing feature of language, and
     what evolutionary theory must explain, is hierarchical syntactic structure; at the
@@ -852,7 +852,7 @@ regular grammars with bounded memory before it bears on hierarchy.
 Berwick and Chomsky, Bolhuis and colleagues: a single, recent, discrete computational
 innovation; birdsong parallels bear on vocal learning and externalisation, and there is
 no convincing evidence of syntax-determined meaning in non-human animals
-[@berwick2016only; @bolhuis2014language; @bolhuis2018meaningful] [corrected by verifier]. Fitch: a graded
+[@berwick2016why; @bolhuis2014language; @bolhuis2018meaningful] [corrected by verifier]. Fitch: a graded
 propensity to infer trees from sequences, requiring supra-regular capacity and a neural
 push-down stack, testable by comparative AGL [@fitch2014computational; @fitch2012artificial].
 The training results (KQ3) favour Fitch's framing, because the animal–human difference is
@@ -863,7 +863,7 @@ human singularity in multiple recursive, symbol-based internal languages (geomet
 number, music, sequences) that rely on circuits outside the classical language areas
 [@dehaene2022symbols; @sablemeyer2021sensitivity; @wang2015representation]. Berwick and
 Chomsky place it in a single Merge operation whose primary interface is thought
-[@berwick2016only]. Both predict non-human failure on spontaneous symbolic compression.
+[@berwick2016why]. Both predict non-human failure on spontaneous symbolic compression.
 They differ on whether the geometric regularity effect needs language-specific Merge
 (cross-ref 06, 13).
 
@@ -990,7 +990,7 @@ same book (same DOI).
 
   [Marr:I, offered as the implementation of a Marr:C claim; the link is the authors'
   speculative mapping of Merge's components (operation, word-like elements, workspace)
-  onto regions and tracts] [Evidence:theoretical] [@berwick2016only; @perani2011neural]
+  onto regions and tracts] [Evidence:theoretical] [@berwick2016why; @perani2011neural]
 - *Qualifications.* (i) The book's unit is a dorsal–ventral "ring", not the dorsal pathway
   alone. Its developmental evidence picks out the dorsal limb from temporal cortex to
   BA 44. Its macaque figure places the gap between the arcuate fasciculus and a ventral
@@ -1002,7 +1002,7 @@ same book (same DOI).
   "approximately 5,000–6,000 generations" and says it is not "overnight in one generation"
   (pp. 156–157). Finding 80's "(reviewers report a date of about 80,000 years ago)"
   reports the reviewers correctly, but the book's own dating is this window.
-  [Marr:C] [Evidence:theoretical] [@berwick2016only; @studdertkennedy2017beginning]
+  [Marr:C] [Evidence:theoretical] [@berwick2016why; @studdertkennedy2017beginning]
 - *Challenge (honesty clause).* Becker et al. (2025) found a direct but weaker arcuate
   connection into the middle temporal gyrus in wild and captive chimpanzees (finding 83).
   This bears directly on the book's chimpanzee clause. In a 2026 Forum opinion article,
@@ -1150,7 +1150,7 @@ means I checked specific numbers against PMC or repository full text.
 - [@berthet2025extensive] Berthet, M., Surbeck, M., & Townsend, S. W. (2025). Extensive compositionality in the vocal system of bonobos. *Science* 388(6742), 104–108. doi:10.1126/science.adv1170. verified (verifier: Crossref, PubMed abstract)
 - [@berwick2011songs] Berwick, R. C., Okanoya, K., Beckers, G. J. L., & Bolhuis, J. J. (2011). Songs to syntax: the linguistics of birdsong. *Trends in Cognitive Sciences* 15(3), 113–121. doi:10.1016/j.tics.2011.01.002. verified (verifier: Crossref, PubMed abstract; the quoted k-reversible passage could not be re-checked behind the paywall, its substance matches berwick2012bird)
 - [@berwick2012bird] Berwick, R. C., Beckers, G. J. L., Okanoya, K., & Bolhuis, J. J. (2012). A bird's eye view of human language evolution. *Frontiers in Evolutionary Neuroscience* 4, 5. doi:10.3389/fnevo.2012.00005. verified (verifier: Crossref, PubMed; PMC full text checked)
-- [@berwick2016only] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. Cambridge, MA: MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref monograph record; content checked against the PMC text of studdertkennedy2017beginning; D1 summary corrected; book text read in pass p90 for the "rewiring" passages, pp. 79, 107–108, 110, 156–164)
+- [@berwick2016why] Berwick, R. C., & Chomsky, N. (2016). *Why Only Us: Language and Evolution*. Cambridge, MA: MIT Press. doi:10.7551/mitpress/9780262034241.001.0001. verified (verifier: Crossref monograph record; content checked against the PMC text of studdertkennedy2017beginning; D1 summary corrected; book text read in pass p90 for the "rewiring" passages, pp. 79, 107–108, 110, 156–164)
 - [@berwick2019all] Berwick, R. C., & Chomsky, N. (2019). All or nothing: no half-Merge and the evolution of syntax. *PLOS Biology* 17(11), e3000539. doi:10.1371/journal.pbio.3000539. verified (record in note 13, `13_internal_debates_p1.json`; cited here in the p90 addendum)
 - [@bolhuis2014language] Bolhuis, J. J., Tattersall, I., Chomsky, N., & Berwick, R. C. (2014). How could language have evolved? *PLoS Biology* 12(8), e1001934. doi:10.1371/journal.pbio.1001934. verified (verifier: Crossref, PubMed abstract; finding 81 and D1 qualified)
 - [@bolhuis2018meaningful] Bolhuis, J. J., Beckers, G. J. L., Huybregts, M. A. C., Berwick, R. C., & Everaert, M. B. H. (2018). Meaningful syntactic structure in songbird vocalizations? *PLoS Biology* 16(6), e2005157. doi:10.1371/journal.pbio.2005157. verified (verifier: Crossref, PubMed; PMC full text checked; D1 summary corrected)

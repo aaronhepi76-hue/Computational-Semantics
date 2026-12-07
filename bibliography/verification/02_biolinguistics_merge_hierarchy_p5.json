@@ -175,9 +175,9 @@
     "url": "https://doi.org/10.1080/23273798.2014.980750",
     "peer_reviewed": true,
     "status": "verified",
-    "claim_fidelity": "supported",
+    "claim_fidelity": "partially",
     "evidence_url": "https://api.openalex.org/works/https://doi.org/10.1080/23273798.2014.980750",
-    "note": "Crossref matches (online 20 Nov 2014, print 2015). Abstract defines correlational, integrated and explanatory CR-NB links and asks to what extent NB could be specialised for particular computations."
+    "note": "Crossref matches (online 20 Nov 2014, print 2015). Abstract defines correlational, integrated and explanatory CR-NB links and asks to what extent NB could be specialised for particular computations. Bibliography rebuild, round 2 (2026-12-07), residual S21 (duplicate keys): embick2015towards is the canonical key for this work; the record for the duplicate key embick2015computationalist in 08_neural_implementation_memory_p5.json (same work, DOI 10.1080/23273798.2014.980750; status verified, fidelity partially; evidence_url https://api.openalex.org/works/doi:10.1080/23273798.2014.980750) was deleted, and its note is kept here: [Crossref matches (online 20 Nov 2014). Abstract: CR theories 'must be used to investigate' NB foundations; explanatory way = 'properties of NB explain why a CR theory is the way it is'; authors 'examine ... prospects' for it. Notes defined the explanatory kind as CR theories constraining neural hypotheses and said they argue for it; finding 57 rewritten.] Every use of the duplicate key in the notes, chapters, digests and evidence matrix was replaced by embick2015towards. claim_fidelity changed from supported to partially, the more cautious value of the two records: partially applies to note 08's use (its finding 57 had defined the explanatory kind of link as computational-representational theories constraining neural hypotheses and said the authors argue for it; the note 08 verifier rewrote it), while note 02's use (the three kinds of link and the question of computation-specific neurobiology) was found supported."
   },
   {
     "key": "poeppel2012maps",

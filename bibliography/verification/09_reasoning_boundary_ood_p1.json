@@ -284,7 +284,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://arxiv.org/abs/2412.04604",
-  "note": "arXiv record matches. Abstract: state-of-the-art on the ARC-AGI private evaluation set rose from 33% to 55.5%, propelled by deep-learning-guided program synthesis and test-time training. Non-peer-reviewed organiser report."
+  "note": "arXiv record matches. Abstract: state-of-the-art on the ARC-AGI private evaluation set rose from 33% to 55.5%, propelled by deep-learning-guided program synthesis and test-time training. Non-peer-reviewed organiser report. Bibliography rebuild, round 2 (2026-12-07), residual S25: the full-text checks of this report (arXiv:2412.04604 v2, secs. 3, 3.1, 3.3 and 4.2, including the quotations 'pull away from brute-force search' and 'does not carry a useful signal towards AGI') are recorded in the chollet2024arc record in 11_neurosymbolic_planning_p2.json."
  },
  {
   "key": "chollet2025arcagi",

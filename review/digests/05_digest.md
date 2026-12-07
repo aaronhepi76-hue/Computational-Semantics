@@ -275,7 +275,7 @@ are built later or present but masked [Marr:C].
   across events (single), cost across dimensions [Marr:A].
 - **Truth-preserving inference**: first-year disjunctive syllogism contested; exclusion at 17
   to 20 months; exclusive "or" about 5 years [@gautam2021young]; preparing for two outcomes
-  from 4 years, not in apes [@redshaw2016childrens] [Marr:A].
+  from 4 years, not in apes [@redshaw2016children] [Marr:A].
 - **Addressable memory**: an index persisting after feature loss (one group) [Marr:A]; infant
   load not shown content-independent [Marr:A/I]; a verbal symbol writes to an absent-object
   representation at 22 months [@ganea2007thinking] [Marr:A]; implementation in Chapter 08.

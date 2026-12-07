@@ -636,7 +636,7 @@ constrains the search for implementation, rather than the reverse.
     theory), *integrated* (NB data provide crucial evidence for choosing among CR theories) and
     *explanatory* (properties of NB explain why a CR theory is the way it is). They then examine
     the prospects for explanatory connections in particular. [corrected by verifier] [Marr:C/A/I]
-    [Evidence:theoretical] [@embick2015computationalist]
+    [Evidence:theoretical] [@embick2015towards]
 58. Poeppel separates the "maps problem", where things happen, from the "mapping problem", how the
     primitives of cognition align with those of neurobiology. [Marr:A/I] [Evidence:theoretical]
     [@poeppel2012maps]
@@ -648,7 +648,7 @@ constrains the search for implementation, rather than the reverse.
 60. Applying standard neuroscience analyses (lesions, tuning curves, correlations, dimensionality
     reduction) to a microprocessor whose algorithm is fully known did not recover that algorithm.
     This cautions against reading algorithms off neural data. [Marr:A/I]
-    [Evidence:computational] [@jonas2017neuroscientist]
+    [Evidence:computational] [@jonas2017could]
 61. Piantadosi and Gallistel develop a formal method for proving that certain neural representations
     must exist given behaviour. Under stated conditions, an ant's ability to know its distance from
     the nest implies neural structures isomorphic to the natural numbers. Path integration implies
@@ -704,8 +704,8 @@ evidence would need all three of the following.
     [@gallistel2018finding] are candidates of the required type. [Marr:C→I] [Evidence:formal]
 67. **Behaviour-first and mechanism-level caution.** Decisive evidence must be anchored in a
     behavioural decomposition [@krakauer2017neuroscience] and in primitives at matched granularity
-    [@poeppel2012maps; @embick2015computationalist]. It should resist the failure mode shown by the
-    microprocessor study [@jonas2017neuroscientist]. Interventional methods that test whether a
+    [@poeppel2012maps; @embick2015towards]. It should resist the failure mode shown by the
+    microprocessor study [@jonas2017could]. Interventional methods that test whether a
     hypothesised high-level variable mediates behaviour are the bridge to 12 (causal abstraction).
     [Marr:A/I] [Evidence:theoretical]
 
@@ -908,7 +908,7 @@ tensor product representations, decodes the fMRI role data better than a localis
 
 - Behaviour-first and formal-isomorphism positions [@krakauer2017neuroscience;
   @piantadosi2024formalising].
-- Explanatory neurolinguistics, which asks for matched primitives [@embick2015computationalist;
+- Explanatory neurolinguistics, which asks for matched primitives [@embick2015towards;
   @poeppel2012maps].
 - The "ingredients are available" optimism [@kazanina2023neural], against commentary that disputes
   the mapping [@vanbree2024neural].
@@ -1297,10 +1297,10 @@ verification status.
 - [@fodor1988connectionism] Fodor, J. A., & Pylyshyn, Z. W. (1988). Connectionism and cognitive architecture: A critical analysis. *Cognition*, 28(1–2), 3–71. https://doi.org/10.1016/0010-0277(88)90031-5 (verified; PMID 2450716)
 - [@marr1982vision] Marr, D. (1982). *Vision: A computational investigation into the human representation and processing of visual information*. W. H. Freeman (reissued MIT Press, 2010, https://doi.org/10.7551/mitpress/9780262514620.001.0001). (verified; Library of Congress record: San Francisco, W. H. Freeman, 1982, LCCN 81015076)
 - [@poeppel2005defining] Poeppel, D., & Embick, D. (2005). Defining the relation between linguistics and neuroscience. In A. Cutler (Ed.), *Twenty-first century psycholinguistics: Four cornerstones* (pp. 103–118). Lawrence Erlbaum. (verified; volume: Mahwah, NJ, Lawrence Erlbaum Associates, 2005, Library of Congress LCCN 2005040007; chapter confirmed by the editors' introduction to the volume and by the authors' lab publication list and manuscript; first page 103 corroborated by Crossref-deposited references, end page 118 not independently confirmed; claim checked against the chapter text)
-- [@embick2015computationalist] Embick, D., & Poeppel, D. (2015). Towards a computational(ist) neurobiology of language: Correlational, integrated and explanatory neurolinguistics. *Language, Cognition and Neuroscience*, 30(4), 357–366. https://doi.org/10.1080/23273798.2014.980750 (verified; published online 20 November 2014; claim checked against abstract)
+- [@embick2015towards] Embick, D., & Poeppel, D. (2015). Towards a computational(ist) neurobiology of language: Correlational, integrated and explanatory neurolinguistics. *Language, Cognition and Neuroscience*, 30(4), 357–366. https://doi.org/10.1080/23273798.2014.980750 (verified; published online 20 November 2014; claim checked against abstract)
 - [@poeppel2012maps] Poeppel, D. (2012). The maps problem and the mapping problem: Two challenges for a cognitive neuroscience of speech and language. *Cognitive Neuropsychology*, 29(1–2), 34–55. https://doi.org/10.1080/02643294.2012.710600 (verified; PMID 23017085; claim checked against abstract)
 - [@krakauer2017neuroscience] Krakauer, J. W., Ghazanfar, A. A., Gomez-Marin, A., MacIver, M. A., & Poeppel, D. (2017). Neuroscience needs behavior: Correcting a reductionist bias. *Neuron*, 93(3), 480–490. https://doi.org/10.1016/j.neuron.2016.12.041 (verified; PMID 28182904; claim checked against abstract)
-- [@jonas2017neuroscientist] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. https://doi.org/10.1371/journal.pcbi.1005268 (verified; PMID 28081141; claim checked against abstract)
+- [@jonas2017could] Jonas, E., & Kording, K. P. (2017). Could a neuroscientist understand a microprocessor? *PLoS Computational Biology*, 13(1), e1005268. https://doi.org/10.1371/journal.pcbi.1005268 (verified; PMID 28081141; claim checked against abstract)
 - [@piccinini2013neural] Piccinini, G., & Bahar, S. (2013). Neural computation and the computational theory of cognition. *Cognitive Science*, 37(3), 453–488. https://doi.org/10.1111/cogs.12012 (verified; PMID 23126542; issue dated April 2013, published online 5 November 2012; claim checked against abstract)
 - [@volk2013pkm] Volk, L. J., Bachman, J. L., Johnson, R., Yu, Y., & Huganir, R. L. (2013). PKM-ζ is not required for hippocampal synaptic plasticity, learning and memory. *Nature*, 493(7432), 420–423. https://doi.org/10.1038/nature11802 (verified; pass p90, R02; PMID 23283174; claim checked against abstract)
 - [@lee2013prkcz] Lee, A. M., Kanter, B. R., Wang, D., Lim, J. P., Zou, M. E., Qiu, C., McMahon, T., Dadgar, J., Fischbach-Weiss, S. C., & Messing, R. O. (2013). Prkcz null mice show normal learning and memory. *Nature*, 493(7432), 416–419. https://doi.org/10.1038/nature11803 (verified; pass p90, R02; PMID 23283171; claim checked against PMC text)

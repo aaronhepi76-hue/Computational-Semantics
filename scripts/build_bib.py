@@ -550,6 +550,13 @@ def self_check(text: str, entries: dict[str, dict]) -> list[str]:
 def main() -> int:
     args = set(sys.argv[1:])
     recs = load_records()
+    bad_status = [r for r in recs if r.get("status") not in STATUS_RANK]
+    if bad_status:
+        for r in bad_status:
+            print(f"ERROR    {r['_file']}: key {r.get('key')!r} has status {r.get('status')!r}; "
+                  f"expected one of {sorted(STATUS_RANK)}")
+        print("Not written: fix the status of every record above in its verification JSON.")
+        return 1
     by_key: dict[str, list[dict]] = defaultdict(list)
     for r in recs:
         if r["status"] != "not_found":

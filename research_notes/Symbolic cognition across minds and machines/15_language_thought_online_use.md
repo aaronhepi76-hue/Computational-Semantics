@@ -1142,6 +1142,11 @@ accordingly (KQ3 inferences).
 - Does severe aphasia impair the *generation* of deductive conclusions (Reverberi
   paradigm) while sparing their *evaluation* (Monti paradigm)? This would test the
   reconciliation that @monti2012logic raise and argue against [corrected by verifier].
+- Do people with severe agrammatic aphasia perform at control level on a non-verbal,
+  purely deductive task (for example, a pictorial analogue of modus tollens against
+  modus ponens, the contrast used in fMRI by @kean2026evidence), in a series larger than
+  two patients? This is the missing lesion test of necessity for deduction (finding 78)
+  [corrected by verifier].
 - In individual-localiser fMRI, are the left IFG voxels active in categorical-syllogism
   and conclusion-generation tasks language-selective or multiple-demand? A re-analysis of
   paradigms of the type used by @prado2011brain with individual functional regions would decide L3.
@@ -1399,6 +1404,218 @@ section numbers are given so the passages can be found in the published version.
   and modality of presentation (i.e., visual versus auditory; Rodriguez-Moreno and Hirsch,
   2009)". [Marr:I] [@monti2012logic; @rodriguezmoreno2009dynamics]
 
+### Round 2
+
+Items S09, S12, S16 and S17 of `workflows/residuals2_triage_2026-12-07.json` (honesty and
+verification pass, round 2, 2026-12-07). The work new to this note, martins2017cognitive,
+is recorded in `bibliography/verification/15_language_thought_online_use_p91.json`.
+Records changed in place: kean2026evidence in `15_language_thought_online_use_p3.json`
+(fidelity supported to partially; this record carries the full-text check) and in the
+records of notes 02 (p5), 06 (p3), 10 (p2) and 13 (p4) (fidelity partially, with a short
+summary pointing to the note-15 record; the note-02 record's author "Chen, Jason A." is
+corrected to "Chen, Jason"); martins2015representing (p4) and reverberi2009cortical (p5)
+(notes extended; fidelity unchanged, because findings 66 and 23 state the results
+correctly). Corrected in place and marked [corrected by verifier]: finding 24; premise L2
+and the necessity paragraph of the KQ2 inferences; the KQ2 gap; the KQ7 takeaway and the
+"shared or independent" inference; Challenges 1 and 10; the (a) and (b) rows of the
+reconciled-status table and the net verdict; the landmark row for martins2015representing
+(new rows for kean2026evidence and martins2017cognitive). Findings 78 and 79 and
+Challenge 12 continue the numbering above. The notes of 02, 06, 10 and 13 are not edited
+here; their kean2026evidence records state the qualification to apply.
+
+#### S09 (check): what Kean et al. (2026) tested in aphasia
+
+Outcome: corrected (fidelity supported to partially). The full text was read in the
+published PNAS version as posted by the senior author's laboratory; the PMC copy
+(PMC13367833) is under embargo and PMC does not release its XML, and the publisher and
+bioRxiv pages are behind a browser check. Every earlier record rested on the abstract. The
+aphasia result rests on two patients, who were tested on rule induction and matrix
+reasoning, not on a purely deductive task.
+
+78. Study 1 (fMRI): in 29 healthy adults (at least 17 per task; 23 for syllogisms) with
+    individually localised language regions, the language network did not respond to
+    deductive difficulty (Modus Tollens over Modus Ponens syllogisms, with words or with
+    nonwords) or to matrix-reasoning difficulty (ps > 0.1), and responded weakly but
+    reliably to rule induction over rule application (P < 0.05; the sentence contrast was
+    "over four times stronger"). The syllogism contrast did not engage the
+    multiple-demand network either (P > 0.48); frontal and parietal regions found by a
+    whole-brain search did respond to it. Study 2 (behaviour): "Two profoundly aphasic
+    male participants" (S.A., aged 78, left-hemisphere subdural empyema at 45; G.S., aged
+    50, left-hemisphere stroke at 48), with large lesions damaging left inferior frontal
+    and left temporal areas, classified as severely agrammatic, at or below chance on
+    spoken and written sentence comprehension and markedly impaired at assigning thematic
+    roles in reversible sentences. Against 40 age-matched controls (10 per set of 10
+    rules), they solved 19 of 25 and 39 of 40 number-list rules (Crawford-Howell
+    single-case tests, ps > 0.499), and scored 25/30 and 26/30 on WASI-II Matrix Reasoning
+    (T = 73 and 68, 2.3 and 1.8 SD above age norms). Neither patient scored below controls
+    on any task given. The syllogism task was used only in fMRI because it "uses verbal
+    stimuli"; matrix reasoning "taxes both deductive and inductive reasoning" but is "not
+    as pure as the syllogistic reasoning task". The authors state that "the aphasia
+    component includes only two participants", that the findings "should be extended to
+    ... nonverbal versions of purely deductive tasks", and that the study "does not speak
+    to" a role for language in acquiring logical concepts [@kean2026evidence].
+    [Marr:I] [Evidence:neuroimaging] [Evidence:lesion] Linking inference: from preserved
+    performance after destruction of left perisylvian cortex [Marr:I] to reasoning
+    procedures that do not need the language network's computations [Marr:A] (premises L1
+    to L3, KQ2). For deduction the step is indirect, because the patients' only deductive
+    test was a matrix task that also taxes induction and visual pattern analysis.
+
+**Challenge 12. The aphasia evidence that logic does not need language is two cases on
+non-verbal tasks** [@kean2026evidence]. This limits the lesion support for the necessity
+claim for formal deduction (KQ2) and for "intact logic in severe aphasia" as cited in
+notes 02, 06, 10 and 13. It also bears on Challenge 1: Kean et al.'s two patients scored
+above age norms on matrix reasoning, while the aphasic patients among 107 left-hemisphere
+stroke patients were disproportionately impaired on relational matrix items
+[@baldo2010relational], so the two results disagree about one task family in different
+samples (two selected cases versus a group), not about formal logic versus matrix
+reasoning. *Response (Kean et al.):* profound linguistic impairment is rare; evidence of
+intact cognition in such cases is "precious and important, even if it comes from a
+handful of participants"; patients with milder aphasia would be less informative because
+they might be "relying on the remaining portions of the language network"; and
+correlations between language and cognitive impairment can reflect "the proximity between
+the language areas and other cognitive areas", since stroke damage "does not respect
+functional boundaries", so dissociations weigh more than associations
+[@kean2026evidence]. Convergent single-case and small-series evidence of structured
+reasoning after severe agrammatism comes from arithmetic [@varley2005agrammatic], algebra
+[@klessinger2007algebra] and false belief [@varley2000evidence; @apperly2006intact].
+Status: single study (two patients); purely deductive reasoning in severe aphasia is
+untested (KQ2 gap). [Marr:A/I]
+
+*Statement for every chapter that cites the aphasia result.* "Two men with severe
+agrammatic aphasia performed like controls on rule induction and above age norms on
+matrix reasoning [@kean2026evidence]; no purely deductive task was given to people with
+severe aphasia." This replaces "people with severe aphasia performed (formal) logic tasks
+normally" or "logic intact in severe aphasia" (in the review: Chapters 00 §3, 01 §11, 02,
+05 §5, 07 §5.2 to §5.3 and its L2 table, 10 §2.1 to §2.3, 13 §8.1 to §8.2; digests 00,
+01, 02, 05, 07, 10 and 13; the matrix rows that cite kean2026evidence). Chapter 10's "Why
+formal logic survives aphasia when relational matrix reasoning does not has not been
+established; the studies differ in tasks and patients" and digest 10's "the task
+difference is unexplained" are wrong on the task: Kean et al.'s patients were tested on
+matrix reasoning, so the open question is why two selected cases differ from a group.
+
+#### S12 (check): what the dual-task recursion result supports
+
+Outcome: finding 66 confirmed; the "shared syntax" reading is not supported by
+@martins2015representing, and the KQ7 takeaway and inference, Challenge 10 and the
+reconciled-status table were corrected. The full text of @martins2015representing could
+not be reached (publisher paywall; no file in the Max Planck repository; no open copy in
+Unpaywall or Semantic Scholar; a thesis copy behind an anti-bot check), so it was checked
+against its abstract and the same authors' account of it in an open full text.
+
+79. The authors of @martins2015representing later wrote that its result shows that visual
+    recursion "neither required verbal resources", and added: "However, it is still
+    possible that the same cognitive machinery is used to implement recursion in both
+    domains (language and vision), if a domain-general (abstract) code were used instead
+    of a linguistic or verbal one"; after that work "it remained an open question whether
+    recursion is domain-specific or domain-general". In 40 adults they then found, in
+    exploratory analyses, that auditory recursion performance correlated with visual
+    recursion (rs = 0.37), as auditory iteration also did (rs = 0.32); visual recursion
+    predicted auditory recursion beyond auditory iteration in a stepwise regression
+    (b = 0.15, p = 0.04), and a second principal component (15.8% of variance) loaded on
+    visual and auditory recursion, the Tower of Hanoi and melodic memory. They read this as
+    suggesting domain-general recursive machinery; no linguistic task was included
+    [@martins2017cognitive]. [Marr:A] [Evidence:behavioural]
+
+*Statement.* The dual-task result shows that visual recursion can be acquired and used
+without verbal resources, that is, recursion without language [@martins2015representing];
+it does not test whether vision and language share one structural code, and its authors
+leave that question open [@martins2017cognitive]. Evidence bearing on a code shared with
+language is limited to one lesion study, in which posterior temporal lesions slowed
+visual recursion and visual and two-level centre-embedded sentence accuracies correlated
+in an exploratory analysis, in a cohort of 44 patients with chronic left-hemisphere
+lesions that its authors call mildly impaired (32 with language impairment at testing)
+[@martins2019recursive], and to the music and action primes of @vandecavey2016domain,
+which have not been retested. Correlations among non-linguistic recursion tasks
+[@martins2017cognitive] do not include language. With arithmetic-to-language priming
+contested [@tooley2026lack; Challenge 10], no verified evidence currently establishes one
+syntax shared by language and other domains; that reading is an inference, not a result.
+[Marr:A] Linking inference: the posterior temporal overlap [Marr:I] would support a
+shared [Marr:A] code only if the same representations serve both domains, which a
+correlation in one lesion sample does not show. Chapter 13 §7 ("that reading now rests on
+the dual-task result above and the lesion data of §8.5"), §8.5 ("rests on dual-task and
+lesion evidence"), Table 13.2's (a) row and digest 13 ("The shared-code reading now rests
+on dual-task and lesion evidence [@martins2015representing; @martins2019recursive]")
+should be restated accordingly.
+
+#### S16 (consistency): what Reverberi et al. (2009) show
+
+Outcome: the round-1 common statement (R24) cited @reverberi2009cortical as lesion
+support for the claim that the inferential core of deduction does not require the
+language network. The study does not test that. Its full text could not be reached
+(publisher paywall; both Italian repository copies closed); the abstract (PubMed) and
+Monti and Osherson's account (R25) were used.
+
+*Statement.* Patients with left lateral or medial frontal lesions were impaired on
+elementary deduction and patients with right frontal lesions were not; left lateral
+patients were impaired only when working memory was also impaired, medial patients
+regardless, and medial patients also lost metadeductive sensitivity to proof difficulty
+[@reverberi2009cortical]. Monti and Osherson describe these as "prefrontal patients with
+preserved language skills" and read the result as showing that "linguistic resources are
+not sufficient for deductive inference" [@monti2012logic]. The study thus shows that
+elementary deduction depends on non-linguistic frontal resources and that language is
+not sufficient for it; its patients are described as having preserved language and no
+aphasic group is reported, so it does not test whether deduction proceeds without
+language. [Marr:A/I] Linking inference: impaired deduction
+with spared language [Marr:I] shows non-sufficiency of language [Marr:A]; only spared
+deduction with impaired or blocked language bears on necessity. The necessity of the
+language network for deduction is tested instead by inhibition of left BA 44, which
+impaired linguistic but not deductive reasoning in healthy adults
+[@coetzee2022dissociating], and by the two aphasic patients of finding 78, who were given
+no purely deductive task [@kean2026evidence]; the imaging remains contested (Challenge 5).
+Wording to correct: Chapters 00 (pitfall 3 and §3, "Lesion, stimulation and aphasia data
+support a necessity claim" with reverberi2009cortical first), 07 §5.3 ("The necessity
+claim ... rests on lesion [@reverberi2009cortical], stimulation ... and aphasia ...
+data"), 10 §2.3 ("Lesion, stimulation and aphasia data thus support a necessity claim")
+and 13 §8.2; digests 00, 07, 10 and 13; and the evidence-matrix entries that list
+reverberi2009cortical among the necessity evidence (E05-21 and the E05, E06 and E09
+contested entries). Those passages should cite it for non-sufficiency, as matrix E09
+already does where it says language "is not sufficient for deduction", and rest the
+necessity claim on @coetzee2022dissociating and @kean2026evidence with the qualifications
+above.
+
+#### S17 (consistency): scope of the claim that language is not required
+
+Outcome: the chapters give five different lists. The evidence supports different
+strengths for each operation, and the five-item list (arithmetic, deduction, belief
+attribution, spatial conjunction, visual recursion) came from this note's own net
+verdict, now corrected.
+
+*Statement.* Loss or blocking of language leaves intact: (i) landmark-geometry
+reorientation, in a small series of people with severe agrammatic or global aphasia, even
+under concurrent verbal load [@bek2010language], with failures of the verbal-shadowing
+effect in healthy adults from more than one laboratory [@ratliff2008language;
+@hupbach2007spatial; @bek2013dual]; (ii) structure-dependent calculation, in three men
+with severe agrammatic aphasia [@varley2005agrammatic], with algebra in one further case
+[@klessinger2007algebra] and an fMRI dissociation for advanced mathematics
+[@amalric2019distinct]; and, on weaker lesion evidence, (iii) formal deduction: the
+language network does not respond to deductive difficulty in fMRI [@monti2009boundaries;
+@kean2026evidence], inhibiting left BA 44 spared deduction [@coetzee2022dissociating], and
+two aphasic patients succeeded on rule induction and matrix reasoning with no purely
+deductive task [@kean2026evidence]. Belief attribution (two single cases
+[@varley2000evidence; @apperly2006intact]), event semantics (two patients
+[@ivanova2021language], note 10) and visual recursion (one dual-task study in healthy
+adults, which blocks verbal resources but does not remove the language network
+[@martins2015representing]) are single-case or single-study extensions, to be reported
+with their sample and not folded into the common claim. The claim does not cover
+reasoning in general (relational matrix items and card sorting are impaired in aphasia
+[@baldo2010relational; @baldo2005problem]) or the retrieval of exact arithmetic facts,
+which are stored in a language-specific format [@dehaene1999sources;
+@spelke2001language]. [Marr:A/I] Status: replicated for reorientation (lesion and
+dual-task) and structure-dependent arithmetic (lesion and imaging); for deduction,
+convergent imaging and one stimulation study with lesion support from one study of two
+patients; single cases or single studies for the rest. Wording to correct: Chapter 01 §11
+("replicated across methods and laboratories for reorientation, arithmetic, formal
+deduction and belief attribution": belief attribution rests on two single cases, and the
+lesion evidence for deduction on two patients); Chapter 07's thesis, Table 6 (b) row and
+Summary, Chapter 13's §8 thesis, Table 13.2 (b) row and Summary, which put belief
+attribution, event semantics, algebra, spatial conjunction or visual recursion in the
+same tier as arithmetic without their samples (and say visual recursion does not require
+the language network, which the dual-task study did not test); Chapter 10 §2.3, which
+adds belief attribution to the common list; and every list (Chapters 07 §5.3, 10 §2.3,
+13 §8.1, digest 13, matrix E05 and E06 contested entries and row E05-21) that names
+formal deduction without the qualification of finding 78. The three-item list of the
+round-1 statement (R41) stands, with that qualification for deduction.
+
 ## Sources
 
 New sources (verification status `unverified` until the verifier runs; bibliographic
@@ -1424,7 +1641,7 @@ records were checked against Crossref, PubMed or OpenAlex while writing):
 - [@goel2007anatomy] Goel, V. (2007). Anatomy of deductive reasoning. *Trends in Cognitive Sciences*, 11(10), 435–441. https://doi.org/10.1016/j.tics.2007.09.003 — verified (Crossref; PubMed 17913567; abstract checked)
 - [@goel2007hemispheric] Goel, V., Tierney, M., Sheesley, L., Bartolo, A., Vartanian, O., & Grafman, J. (2007). Hemispheric specialization in human prefrontal cortex for resolving certain and uncertain inferences. *Cerebral Cortex*, 17(10), 2245–2250. https://doi.org/10.1093/cercor/bhl132 — verified (Crossref; PubMed 17158186; OpenAlex abstract checked; online December 2006, print October 2007; 18 PFC lesion patients)
 - [@reverberi2007neural] Reverberi, C., Cherubini, P., Rapisarda, A., Rigamonti, E., Caltagirone, C., Frackowiak, R. S. J., Macaluso, E., & Paulesu, E. (2007). Neural basis of generation of conclusions in elementary deduction. *NeuroImage*, 38(4), 752–762. https://doi.org/10.1016/j.neuroimage.2007.07.060 — verified (Crossref; PubMed 17904384; abstract checked)
-- [@reverberi2009cortical] Reverberi, C., Shallice, T., D'Agostini, S., Skrap, M., & Bonatti, L. L. (2009). Cortical bases of elementary deductive reasoning: Inference, memory, and metadeduction. *Neuropsychologia*, 47(4), 1107–1116. https://doi.org/10.1016/j.neuropsychologia.2009.01.004 — verified (Crossref; PubMed 19166867; abstract checked)
+- [@reverberi2009cortical] Reverberi, C., Shallice, T., D'Agostini, S., Skrap, M., & Bonatti, L. L. (2009). Cortical bases of elementary deductive reasoning: Inference, memory, and metadeduction. *Neuropsychologia*, 47(4), 1107–1116. https://doi.org/10.1016/j.neuropsychologia.2009.01.004 — verified (Crossref; PubMed 19166867; abstract checked; p91: full text closed, cited for non-sufficiency of language, not for necessity)
 - [@reverberi2010conditional] Reverberi, C., Cherubini, P., Frackowiak, R. S. J., Caltagirone, C., Paulesu, E., & Macaluso, E. (2010). Conditional and syllogistic deductive tasks dissociate functionally during premise integration. *Human Brain Mapping*, 31(9), 1430–1445. https://doi.org/10.1002/hbm.20947 — verified (Crossref; PubMed 20112243; abstract checked; finding 18 rewritten: syllogisms shared BA 44/45 and 6 with conditionals but also recruited BA 7 and BA 47)
 - [@prado2010recomposing] Prado, J., Van der Henst, J.-B., & Noveck, I. A. (2010). Recomposing a fragmented literature: How conditional and relational arguments engage different neural systems for deductive reasoning. *NeuroImage*, 51(3), 1213–1221. https://doi.org/10.1016/j.neuroimage.2010.03.026 — verified (Crossref; PubMed 20302951; abstract checked)
 - [@prado2011brain] Prado, J., Chadha, A., & Booth, J. R. (2011). The brain network for deductive reasoning: A quantitative meta-analysis of 28 neuroimaging studies. *Journal of Cognitive Neuroscience*, 23(11), 3483–3497. https://doi.org/10.1162/jocn_a_00063 — verified (Crossref; PubMed 21568632; PMC3188687 full text checked)
@@ -1497,7 +1714,7 @@ records were checked against Crossref, PubMed or OpenAlex while writing):
 - [@shain2023evidence] Shain, C., Paunov, A., Chen, X., Lipkin, B., & Fedorenko, E. (2023). No evidence of theory of mind reasoning in the human language network. *Cerebral Cortex*, 33(10), 6299–6319. https://doi.org/10.1093/cercor/bhac505 — verified (Crossref; PubMed 36585774; abstract checked; online December 2022)
 - [@siegal2002neural] Siegal, M., & Varley, R. (2002). Neural systems involved in 'theory of mind'. *Nature Reviews Neuroscience*, 3(6), 463–471. https://doi.org/10.1038/nrn844 — verified (Crossref; PubMed 12042881; abstract checked)
 - [@martins2014fractal] Martins, M. J., Fischmeister, F. P., Puig-Waldmüller, E., Oh, J., Geißler, A., Robinson, S., Fitch, W. T., & Beisteiner, R. (2014). Fractal image perception provides novel insights into hierarchical cognition. *NeuroImage*, 96, 300–308. https://doi.org/10.1016/j.neuroimage.2014.03.064 — verified (Crossref; PubMed 24699014; abstract checked; author list matches Crossref)
-- [@martins2015representing] Martins, M. J. D., Muršič, Z., Oh, J., & Fitch, W. T. (2015). Representing visual recursion does not require verbal or motor resources. *Cognitive Psychology*, 77, 20–41. https://doi.org/10.1016/j.cogpsych.2015.01.004 — verified (Crossref; PubMed 25743443; abstract checked)
+- [@martins2015representing] Martins, M. J. D., Muršič, Z., Oh, J., & Fitch, W. T. (2015). Representing visual recursion does not require verbal or motor resources. *Cognitive Psychology*, 77, 20–41. https://doi.org/10.1016/j.cogpsych.2015.01.004 — verified (Crossref; PubMed 25743443; abstract checked; p91: full text not reachable, the authors' account in martins2017cognitive read; supports recursion without verbal resources, not a shared code)
 - [@martins2019recursive] Martins, M. J. D., Krause, C., Neville, D. A., Pino, D., Villringer, A., & Obrig, H. (2019). Recursive hierarchical embedding in vision is impaired by posterior middle temporal gyrus lesions. *Brain*, 142(10), 3217–3229. https://doi.org/10.1093/brain/awz242 — verified (Crossref; PubMed 31560064; abstract checked; author list matches Crossref)
 - [@scheepers2011structural] Scheepers, C., Sturt, P., Martin, C. J., Myachykov, A., Teevan, K., & Viskupova, I. (2011). Structural priming across cognitive domains: From simple arithmetic to relative-clause attachment. *Psychological Science*, 22(10), 1319–1326. https://doi.org/10.1177/0956797611416997 — verified (Crossref; PubMed 21873569; abstract checked)
 - [@scheepers2014bidirectional] Scheepers, C., & Sturt, P. (2014). Bidirectional syntactic priming across cognitive domains: From arithmetic to language and back. *Quarterly Journal of Experimental Psychology*, 67(8), 1643–1654. https://doi.org/10.1080/17470218.2013.873815 — verified (Crossref; PubMed 24328811; abstract checked)
@@ -1536,7 +1753,7 @@ re-verified):
 - [@monti2009boundaries] Monti, M. M., Parsons, L. M., & Osherson, D. N. (2009). The boundaries of language and thought in deductive inference. *Proceedings of the National Academy of Sciences*, 106(30), 12554–12559. https://doi.org/10.1073/pnas.0902422106 — verified (note 06; re-checked here: Crossref, PubMed 19617569, abstract)
 - [@coetzee2018core] Coetzee, J. P., & Monti, M. M. (2018). At the core of reasoning: Dissociating deductive and non-deductive load. *Human Brain Mapping*, 39(4), 1850–1861. https://doi.org/10.1002/hbm.23979 — verified (note 06; re-checked here: Crossref, PubMed 29341386, abstract)
 - [@coetzee2022dissociating] Coetzee, J. P., Johnson, M. A., Lee, Y., Wu, A. D., Iacoboni, M., & Monti, M. M. (2022). Dissociating language and thought in human reasoning. *Brain Sciences*, 13(1), 67. https://doi.org/10.3390/brainsci13010067 — verified (note 06; re-checked here: Crossref, PubMed 36672048, abstract; published 29 Dec 2022 in the 2023 volume)
-- [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., & Fedorenko, E. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *Proceedings of the National Academy of Sciences*, 123(28), e2520095123. https://doi.org/10.1073/pnas.2520095123 — verified (notes 06, 13; re-checked here: Crossref, PubMed 42406951, abstract)
+- [@kean2026evidence] Kean, H., Fung, A., Jaggers, P., Chen, J., Rule, J. S., Benn, Y., Tenenbaum, J. B., Piantadosi, S. T., Varley, R. A., & Fedorenko, E. (2026). Evidence from formal logical reasoning reveals that the language of thought is not natural language. *Proceedings of the National Academy of Sciences*, 123(28), e2520095123. https://doi.org/10.1073/pnas.2520095123 — verified (notes 06, 13; re-checked here: Crossref, PubMed 42406951, abstract; p91: full text read, two patients tested on rule induction and matrix reasoning only; claim corrected)
 - [@fedorenko2016language] Fedorenko, E., & Varley, R. (2016). Language and thought are not the same thing: Evidence from neuroimaging and neurological patients. *Annals of the New York Academy of Sciences*, 1369(1), 132–153. https://doi.org/10.1111/nyas.13046 — verified (Crossref; PubMed 27096882; abstract checked)
 - [@fedorenko2024language] Fedorenko, E., Piantadosi, S. T., & Gibson, E. A. F. (2024). Language is primarily a tool for communication rather than thought. *Nature*, 630(8017), 575–586. https://doi.org/10.1038/s41586-024-07522-w — verified (Crossref; PubMed 38898296; abstract checked)
 - [@fedorenko2012language] Fedorenko, E., Duncan, J., & Kanwisher, N. (2012). Language-selective and domain-general regions lie side by side within Broca's area. *Current Biology*, 22(21), 2059–2062. https://doi.org/10.1016/j.cub.2012.09.011 — verified (Crossref; PubMed 23063434; abstract checked)
@@ -1557,3 +1774,4 @@ re-verified):
 - [@abarbanell2021unraveling] Abarbanell, L., & Li, P. (2021). Unraveling the contribution of left-right language on spatial perspective taking. *Spatial Cognition & Computation*, 21(1), 1–38. https://doi.org/10.1080/13875868.2020.1825442 — verified (Crossref; PubMed 33767577; abstract checked; online October 2020; added in pass p90, R07)
 - [@kisa2026cognitive] Kısa, Y. D., Stengelin, R., Maurits, L., & Haun, D. B. M. (2026). Cognitive change without linguistic change: The rise of egocentric frames of reference in the Hai||om. *Cognition*, 273, 106522. https://doi.org/10.1016/j.cognition.2026.106522 — verified (Crossref; PubMed 41825160; open-access full text read; corrigendum doi 10.1016/j.cognition.2026.106595 not read; added in pass p90, R07)
 - [@kisa2026neither] Kısa, Y. D., Stengelin, R., & Haun, D. B. M. (2026). Neither uniformly egocentric nor allocentric: Early spatial preferences in an egocentric culture. *Developmental Science*, 30(1), e70323. https://doi.org/10.1111/desc.70323 — verified (Crossref; PubMed 43140344; PMC13839272 full text read; online 5 December 2026, January 2027 issue; added in pass p90, R07)
+- [@martins2017cognitive] Martins, M. D., Gingras, B., Puig-Waldmueller, E., & Fitch, W. T. (2017). Cognitive representation of “musical fractals”: Processing hierarchy and recursion in the auditory domain. *Cognition*, 161, 31–45. https://doi.org/10.1016/j.cognition.2017.01.001 — verified (Crossref; PubMed 28103526; PMC5348576 full text read; added in p91, Round 2)

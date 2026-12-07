@@ -22,6 +22,7 @@ queries:
   - "Web: von Saint Paul 1982 geese path integration; Walcott Schmidt-Koenig 1973 Auk anesthesia; Mittelstaedt 1982 homing by path integration; Kamil Jones 1997 halfway landmarks; Grieves Dudchenko 2013 abstract; Wiltschko 1985 ontogeny; Balda Kamil 1992 retention"
   - "arXiv API: 1803.07770"
   - "Verifier pass p90 (2026-12-07): Crossref, OpenAlex and PubMed E-utilities for DOIs 10.1038/nature11276, 10.1038/nature11277, 10.1006/anbe.1998.1003, 10.1006/anbe.1998.1004, 10.2307/1128229; Nature article pages; UNL DigitalCommons and CORE records; Internet Archive (The Auk vol. 90 index); web search for Biegler et al. 1999, Hazen et al. 1978 and Walcott and Schmidt-Koenig 1973"
+  - "Verifier pass p91 (2026-12-07), item S02: Crossref, OpenAlex and PubMed E-utilities (bat AND grid cell AND theta OR oscillat*; bats OR Rousettus AND entorhinal; oscillatory interference AND grid; 2012-2026); Europe PMC and PMC full texts; bioRxiv API; author-hosted PDFs (Ulanovsky lab, Bush lab); nature.com and NTNU/NVA for the 2012 comment and reply"
 related_topics: ["03", "04", "05", "06", "08", "13", "16", "17", "18", "20"]
 ---
 
@@ -947,12 +948,17 @@ substantially more theta-modulated than bat grid cells; that the bat data had ad
 statistical power to detect theta rhythmicity had it been present; and that the comment
 addressed only "first generation" oscillatory-interference models, not the "second
 generation" models they also argued against. They upheld their interpretation
-[@yartsev2012reply]. *Status:* contested in print; this note records no later
-resolution. The dispute is about which implementation produces the grid code [Marr:I].
-This note's inference, not a claim of either side: because both model classes are
-proposed mechanisms for the same spatially periodic firing, the dispute does not by
-itself bear on the algorithmic reading of the grid code as a periodic position variable
-[Marr:A].
+[@yartsev2012reply]. *Status:* contested in print. Later evidence (2013-2026), recorded
+in the addendum (Round 2, S02), finds no continuous theta in bats in flight as well as
+while crawling, and oscillatory-interference modellers answered that their models do not
+require theta; no source read settles which mechanism generates the grid code, so the
+status stays contested (added by verifier, Round 2). The dispute is about which
+implementation produces the grid code [Marr:I]. This note's inference, not a claim of
+either side: because both model classes are proposed mechanisms for the same spatially
+periodic firing, the dispute does not by itself bear on the algorithmic reading of the
+grid code as a periodic position variable [Marr:A]. Three-dimensional recordings in flying
+bats and in rats in a cubic lattice bear on that algorithmic reading separately and are
+recorded in Round 2 of the addendum (added by verifier, Round 2).
 
 ## Internal debates
 
@@ -1126,6 +1132,189 @@ corrected in place, and challenge C10 was added, to match this addendum.
   "essentially identical results" [@walcott1973effect]. [Marr:C] [Evidence:behavioural]
   Claim fidelity stays partially.
 
+### Round 2
+
+Item S02 of `workflows/residuals2_triage_2026-12-07.json`. New works are recorded in
+`bibliography/verification/14_vertebrate_navigation_birds_hippocampal_p91.json`
+(eliav2018nonoscillatory, bush2019neural, bush2020advantages, bush2014hybrid,
+orchard2015oscillatorinterference, heys2013bat, climer2015examination,
+yartsev2013representation, ginosar2021locally, forli2025replay, bush2025neural,
+killian2012map, courellis2019spatial, klukas2020efficient, grieves2021irregular,
+qi2026twodimensional, hasselmo2014grid, horiuchi2015grid). The p90 records of
+barry2012models and yartsev2012reply gained a note on this round; their fields and fidelity
+are unchanged. Searches on 2026-12-07 used Crossref (DOI and bibliographic queries),
+OpenAlex, PubMed E-utilities (bat, grid cell and theta or oscillation; bats or *Rousettus*
+and entorhinal; oscillatory interference and grid; all limited to 2012-2026), Europe PMC
+and PMC full texts, the bioRxiv API, and PDFs hosted by the authors' laboratories (the
+Ulanovsky lab for the 2013 flight study, the 2018 phase-coding study and the 2021 3D grid
+study; the Bush lab for the 2025 Dispatch). Challenge C10 and the Sources list were updated
+in place to match this entry.
+
+- **S02 (source): later evidence on theta and grid firing in bats and other non-rodents,
+  and the response of the oscillatory-interference modellers.**
+  - *The 2012 comment and reply, again.* Neither full text is open: the nature.com PDF
+    address returns the abstract page, OpenAlex lists both as closed, and the NTNU
+    repository record of the reply has no file. The exchange is still known only from its
+    two abstracts [@barry2012models; @yartsev2012reply].
+  - *Cellular properties (2013).* Whole-cell recordings found no theta-frequency membrane
+    resonance in bat entorhinal neurons, which the authors read as "suggesting grid-cell
+    coding via different mechanisms in bats and rats or lack of theta rhythmic
+    contributions to grid-cell firing in either species" [@heys2013bat]. Eliav and
+    colleagues describe this study and a 2016 follow-up (not read here) as finding
+    low-frequency resonance (1.6-3.0 Hz), and treat it, with the 2012 comment, as one of two
+    arguments against the reported absence of theta: the bat rhythm might simply be slower
+    [@eliav2018nonoscillatory]. [Marr:I] [Evidence:neurophysiological; Evidence:comparative]
+  - *The slow-movement objection, tested in flight.* The comment attributed the missing
+    rhythmicity to slow movement and low firing rates [@barry2012models]. In flying bats,
+    only 2 of 55 hippocampal 3D place cells (3.6%) were significantly theta-modulated, no
+    more than chance at the population level, although flight sped movement up almost two
+    orders of magnitude and raised firing rates; the authors judged the near absence of
+    theta modulation "incongruent with dual-oscillatory models of spatial coding"
+    [@yartsev2013representation]. In the medial entorhinal cortex of flying bats, all 125
+    recorded cells, all grid cells included, had a theta index below the threshold for
+    theta modulation [@ginosar2021locally]. In hippocampal field potentials recorded in
+    flight, only 228 of 2,472 flights (9%) showed detectable theta, and theta bouts occurred
+    mainly at rest; the authors, who cite the comment for the possibility that theta
+    appears in flight, conclude that "even during flight, continuous theta oscillations are
+    absent in the bat hippocampus" [@forli2025replay]. [Marr:I]
+    [Evidence:neurophysiological; Evidence:comparative]
+  - *A wing-beat rhythm in flight (2025).* In the same flight recordings, 326 of 875
+    hippocampal place cells (37%) were phase-locked to the wing-beat cycle (about 8 Hz),
+    147 of these (45%) showed phase precession relative to it, and decoded position swept
+    ahead of the bat in each cycle; the sweeps "occurred in the absence of theta
+    oscillations, and were instead phase locked to ... the bat's wing-beat cycle"
+    [@forli2025replay]. Bush and Burgess, two of the comment's authors, read these results
+    as "theta sweeps and phase coding that closely resemble rodent data during their most
+    natural form of movement — free flying", and call the absence of field-potential theta
+    in flight "puzzling ... given the relatively high proportion of cells with theta
+    modulated firing rates" [@bush2025neural]. They also note the contrast with the earlier
+    flight recordings, which found almost no spike-train theta rhythmicity (the Dispatch
+    says "<3%"; the primary source gives 3.6%, 2 of 55) [@bush2025neural;
+    @yartsev2013representation]. These are hippocampal place cells, not grid cells; neither
+    source discusses oscillatory-interference models of grid cells; and the sources read do
+    not explain why the 2013 and 2025 flight recordings differ. [Marr:I]
+    [Evidence:neurophysiological]
+  - *The low-firing-rate objection (2015, 2018).* Climer and colleagues showed that
+    autocorrelogram measures of rhythmicity are "substantially biased" by peak firing rate
+    and time spent in the firing field, and suggested that the bat grid-cell recordings
+    "may have lacked enough data to examine theta rhythmicity robustly"; their more
+    sensitive maximum-likelihood method "was also unable to detect rhythmicity in bat grid
+    cells" [@climer2015examination]. Eliav and colleagues answered with high-firing-rate
+    CA1 interneurons (44 cells, recorded in flight and crawling) as well as place cells and
+    25 medial entorhinal grid cells recorded while crawling: none of 166 bat cells was
+    significantly rhythmic in the 1-20 Hz range by both of two methods, against 273 of 409
+    rat medial entorhinal cells (67%) [@eliav2018nonoscillatory]. The high-rate test comes
+    from CA1 interneurons, not entorhinal cells, and the grid-cell sample is crawling data.
+    [Marr:I] [Evidence:neurophysiological; Evidence:comparative]
+  - *Phase coding without oscillation (2018).* Bat neurons locked to non-rhythmic
+    field-potential fluctuations: 44% of CA1 principal cells (19 of 43), 20% of medial
+    entorhinal grid cells (5 of 25) and 29% of medial entorhinal non-spatial principal
+    cells (13 of 45). In CA1, 23% of place cells (7 of 30) showed phase precession and 38%
+    (16 of 42) phase coding of position; in medial entorhinal cortex phase precession was
+    shown only in examples, because the low field-potential amplitude "precluded systematic
+    analysis". The phase analyses used crawling data, because the field potential in flight
+    was contaminated by wing-beat artefacts, and the fractions are lower than in rodent CA1
+    [@eliav2018nonoscillatory]. The authors conclude that the absence of rhythmicity
+    "strongly argues against classical 'oscillatory interference models' of grid cells ...,
+    although some non-classical versions of the model may be compatible with our results";
+    they favour an asymmetric-depolarization account of phase precession, because a
+    non-rhythmic interference model "requires some non-trivial assumptions—such as a
+    mechanism to maintain two highly variable signals at a frequency difference precisely
+    proportional to the movement speed" [@eliav2018nonoscillatory]. [Marr:I/A]
+    [Evidence:neurophysiological] Linking inference (the authors'): spike phase relative to
+    the field potential carries position, so it is read as a code for position (A) carried
+    by a non-rhythmic vehicle (I).
+  - *Response of the oscillatory-interference modellers.* (i) In a hybrid
+    oscillatory-interference and continuous-attractor model, grid patterns of the same scale
+    arise with a 1.5 Hz baseline frequency, a value "that might occur in the hippocampal
+    formation of bats, where theta appears to be absent" [@bush2014hybrid]. This paper, not
+    [@bush2015using] (a model of vector navigation, finding 45), is the hybrid model the
+    triage item had in mind. (ii) A rebound-spiking model generates grid-like patterns "with
+    a range of different resonance frequencies, indicating how grid cells could be
+    generated with low frequencies present in bats" [@hasselmo2014grid]. (iii) "OI models
+    do not require theta oscillations": Orchard explains why the absence of theta "does not
+    contradict OI models" and how the two model families could be distinguished
+    experimentally [@orchard2015oscillatorinterference]; a nonoscillatory model of 3D grid
+    cells "shares many of the features of existing oscillatory-interference models"
+    [@horiuchi2015grid]. (iv) Commenting on the 2018 bat result, Bush and Burgess wrote that
+    phase coding "may occur even when the baseline frequency is highly irregular, as seen in
+    bats and humans" (abstract read) [@bush2019neural]. Their 2020 simulations show that
+    phase precession of grid cells, and its computational advantages, survive against a
+    human hippocampal field potential without regular rhythmicity; they propose that "the
+    most parsimonious explanation" for the required frequency difference is that the
+    baseline "reflects the average frequency of velocity controlled oscillatory inputs"
+    [@bush2020advantages]. Two limits: the 2020 grid pattern is imposed phenomenologically,
+    so the simulations show phase coding, not generation of the grid, without rhythmicity;
+    and the paper describes the 2018 data as a phase code in grid cells of "the flying bat",
+    whereas those grid cells were recorded while crawling and their phase precession was
+    shown only in examples [@bush2020advantages; @eliav2018nonoscillatory]. *Position of the
+    2011 authors' group:* the 2018 paper accepts that a non-classical, non-rhythmic
+    interference model "may be compatible" with the data but judges its assumptions
+    non-trivial (above) [@eliav2018nonoscillatory]. [Marr:I/A]
+    [Evidence:computational; Evidence:theoretical]
+  - *Other non-rodents.* In head-fixed monkeys exploring images, 13 of 23 entorhinal grid
+    cells (57%) were theta-modulated and phase-locked to the trough of field-potential
+    theta, which came in intermittent bouts; the authors report grid cells "in the absence
+    of continuous theta-band oscillations in the LFP" and conclude that oscillation-based
+    models "will need to be adapted to account for both intermittent theta and exploration
+    through saccadic movements", an optimal model probably including both interference and
+    attractor elements [@killian2012map]. In freely moving marmosets, hippocampal theta
+    "occurred in short bouts (approximately .4 s)—rather than continuously—and was neither
+    significantly modulated by locomotion nor consistently coupled to place-cell activity"
+    (place cells; no grid cells were recorded) [@courellis2019spatial]. [Marr:I]
+    [Evidence:neurophysiological; Evidence:comparative]
+  - *Three-dimensional grid coding (bears on the algorithmic reading, not on theta).* In
+    flying bats, 3D grid cells had a characteristic distance between neighbouring fields
+    (local order) "but lacked any global lattice arrangement"; the authors "suggest that
+    global spatial periodicity is not central to the function of grid cells", find it "less
+    plausible that 3D grid cells are involved in general-purpose geometric computations",
+    and say that existing attractor models "would need to be substantially modified"
+    [@ginosar2021locally]. In rats foraging in a cubic lattice, grid fields were "sparser,
+    larger, more variably sized and irregularly arranged", and the authors conclude that
+    "grids may not need to be regular to support spatial computations"
+    [@grieves2021irregular]. *Response from the combinatorial-code side:* a model published
+    before these studies encodes higher-dimensional variables by random projections onto
+    classical two-dimensional grid modules, without three-dimensional lattices, and states
+    that the fields of flying bats or climbing rats "can be generated by neurons that
+    combine activity from multiple grid modules"; its match to the bat data is qualitative
+    [@klukas2020efficient]. A 2026 preprint (not peer reviewed) from one of the bat groups
+    reports that 687 of 979 multi-field medial entorhinal units (70.2%) in flying bats fired
+    periodically along structured flight paths, that co-modular ensembles had
+    two-dimensional toroidal topology stable across flight and rest, and that firing was
+    well described by a hexagonal lattice on the flight's plane of motion; the authors argue
+    that the earlier loss of periodicity "can be reconciled by considering the ethological
+    geometry of movement" [@qi2026twodimensional]. [Marr:A/I]
+    [Evidence:neurophysiological; Evidence:comparative; Evidence:computational] Linking
+    inference: the arrangement of firing fields (I) is read as the format of the position
+    code (A); a global lattice supports the periodic, combinatorial reading of KQ6, and local
+    order alone does not.
+  - *Outcome.* The exchange stays contested. (a) Continuous theta is absent from the bat
+    hippocampal formation in crawling and in flight, in entorhinal and hippocampal spike
+    trains and in hippocampal field potentials, so the flight data do not support the
+    slow-movement explanation [@yartsev2013representation; @ginosar2021locally;
+    @forli2025replay]; the low-firing-rate concern was sharpened [@climer2015examination] and
+    answered with high-rate CA1 interneurons [@eliav2018nonoscillatory]. (b) A wing-beat
+    locked modulation of hippocampal place-cell spiking at about 8 Hz appears in flight
+    [@forli2025replay], which the oscillatory-interference modellers read as theta-like
+    [@bush2025neural]; in the sources read it has not been reported for grid cells.
+    (c) Oscillatory-interference and related modellers answered that their models need not
+    use theta: lower baselines [@bush2014hybrid; @hasselmo2014grid], non-rhythmic oscillators
+    [@orchard2015oscillatorinterference; @horiuchi2015grid] and phase coding against
+    arrhythmic baselines [@bush2019neural; @bush2020advantages]; the original authors' group
+    grants that such non-classical models "may be compatible" with the data
+    [@eliav2018nonoscillatory]. The later evidence therefore counts against classical,
+    theta-based interference models but does not refute the revised class, and no source
+    read decides which mechanism generates the grid code. [Marr:I] (d) Separately,
+    three-dimensional recordings challenge the reading of the grid code as a globally
+    periodic position variable away from two-dimensional surfaces [@ginosar2021locally;
+    @grieves2021irregular], with a modelling response [@klukas2020efficient] and a report,
+    not yet peer reviewed, of planar periodicity in flight [@qi2026twodimensional]; that
+    question is also contested. [Marr:A] Not covered: rodent evidence on the mechanism
+    (septal inactivation, intracellular recordings in head-fixed mice), the 2016 bat
+    resonance study, the 2013 *Science* Perspective by Barry and Doeller on the bat papers
+    (HTTP 403), and the 2021 News and Views on the 3D studies. Cross-reference note 08,
+    whose R03 cross-reference points to this addendum.
+
 ## Sources
 
 Verification status is `unverified` for every entry until the verifier runs. The
@@ -1148,7 +1337,11 @@ parentheses.
 - [@bingman2005mechanisms] Bingman, V. P., & Cheng, K. (2005). Mechanisms of animal global navigation: Comparative perspectives and enduring challenges. *Ethology Ecology & Evolution*, 17(4), 295–318. https://doi.org/10.1080/08927014.2005.9522584 — verified (Crossref; OpenAlex abstract checked)
 - [@biro2004familiar] Biro, D., Meade, J., & Guilford, T. (2004). Familiar route loyalty implies visual pilotage in the homing pigeon. *Proceedings of the National Academy of Sciences*, 101(50), 17440–17443. https://doi.org/10.1073/pnas.0406984101 — verified (Crossref)
 - [@burak2009accurate] Burak, Y., & Fiete, I. R. (2009). Accurate path integration in continuous attractor network models of grid cells. *PLoS Computational Biology*, 5(2), e1000291. https://doi.org/10.1371/journal.pcbi.1000291 — verified (Crossref; PubMed abstract checked)
+- [@bush2014hybrid] Bush, D., & Burgess, N. (2014). A hybrid oscillatory interference/continuous attractor network model of grid cell firing. *Journal of Neuroscience*, 34(14), 5065–5079. https://doi.org/10.1523/JNEUROSCI.4017-13.2014 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 24695724; abstract and the Results passage on low baseline frequencies read on PMC)
 - [@bush2015using] Bush, D., Barry, C., Manson, D., & Burgess, N. (2015). Using grid cells for navigation. *Neuron*, 87(3), 507–520. https://doi.org/10.1016/j.neuron.2015.07.006 — verified (Crossref; PubMed abstract checked)
+- [@bush2019neural] Bush, D., & Burgess, N. (2019). Neural oscillations: Phase coding in the absence of rhythmicity. *Current Biology*, 29(2), R55–R57. https://doi.org/10.1016/j.cub.2018.11.056 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 30668948; abstract only)
+- [@bush2020advantages] Bush, D., & Burgess, N. (2020). Advantages and detection of phase coding in the absence of rhythmicity. *Hippocampus*, 30(7), 745–762. https://doi.org/10.1002/hipo.23199 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 32065488; full text read, PMC7383596)
+- [@bush2025neural] Bush, D., & Burgess, N. (2025). Neural sequences: Hippocampal representation of spatial trajectories in flying bats. *Current Biology*, 35(18), R888–R890. https://doi.org/10.1016/j.cub.2025.07.079 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 40987269; full text read)
 - [@chapuis1987role] Chapuis, N., Durup, M., & Thinus-Blanc, C. (1987). The role of exploratory experience in a shortcut task by golden hamsters (*Mesocricetus auratus*). *Animal Learning & Behavior*, 15(2), 174–178. https://doi.org/10.3758/BF03204960 — verified (Crossref; publisher abstract checked by verifier)
 - [@chaudhuri2019intrinsic] Chaudhuri, R., Gerçek, B., Pandey, B., Peyrache, A., & Fiete, I. (2019). The intrinsic attractor manifold and population dynamics of a canonical cognitive circuit across waking and sleep. *Nature Neuroscience*, 22(9), 1512–1520. https://doi.org/10.1038/s41593-019-0460-x — verified (Crossref; PubMed abstract checked)
 - [@chen2016absence] Chen, G., Manson, D., Cacucci, F., & Wills, T. J. (2016). Absence of visual input results in the disruption of grid cell firing in the mouse. *Current Biology*, 26(17), 2335–2342. https://doi.org/10.1016/j.cub.2016.06.043 — verified (Crossref; PubMed abstract checked)
@@ -1156,36 +1349,47 @@ parentheses.
 - [@chernetsov2017migratory] Chernetsov, N., Pakhomov, A., Kobylkov, D., Kishkinev, D., Holland, R. A., & Mouritsen, H. (2017). Migratory Eurasian reed warblers can use magnetic declination to solve the longitude problem. *Current Biology*, 27(17), 2647–2651.e2. https://doi.org/10.1016/j.cub.2017.07.024 — verified (Crossref; PubMed abstract; result restated in chernetsov2020evidence)
 - [@chernetsov2020evidence] Chernetsov, N., Pakhomov, A., Davydov, A., Cellarius, F., & Mouritsen, H. (2020). No evidence for the use of magnetic declination for migratory navigation in two songbird species. *PLoS ONE*, 15(4), e0232136. https://doi.org/10.1371/journal.pone.0232136 — verified (Crossref; OpenAlex abstract checked; seed's "verify authors" resolved)
 - [@chettih2024barcoding] Chettih, S. N., Mackevicius, E. L., Hale, S., & Aronov, D. (2024). Barcoding of episodic memories in the hippocampus of a food-caching bird. *Cell*, 187(8), 1922–1935.e20. https://doi.org/10.1016/j.cell.2024.02.032 — verified (Crossref; PubMed abstract checked)
+- [@climer2015examination] Climer, J. R., DiTullio, R., Newman, E. L., Hasselmo, M. E., & Eden, U. T. (2015). Examination of rhythmicity of extracellularly recorded neurons in the entorhinal cortex. *Hippocampus*, 25(4), 460–473. https://doi.org/10.1002/hipo.22383 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 25331248; abstract read)
+- [@courellis2019spatial] Courellis, H. S., Nummela, S. U., Metke, M., Diehl, G. W., Bussell, R., Cauwenberghs, G., & Miller, C. T. (2019). Spatial encoding in primate hippocampus during free navigation. *PLOS Biology*, 17(12), e3000546. https://doi.org/10.1371/journal.pbio.3000546 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 31815940; abstract read)
 - [@cueva2018emergence] Cueva, C. J., & Wei, X.-X. (2018). Emergence of grid-like representations by training recurrent neural networks to perform spatial localization. *International Conference on Learning Representations (ICLR 2018)*. arXiv:1803.07770. https://arxiv.org/abs/1803.07770 — verified (arXiv record with journal_ref ICLR 2018; OpenAlex lists ICLR location)
+- [@eliav2018nonoscillatory] Eliav, T., Geva-Sagiv, M., Yartsev, M. M., Finkelstein, A., Rubin, A., Las, L., & Ulanovsky, N. (2018). Nonoscillatory phase coding and synchronization in the bat hippocampal formation. *Cell*, 175(4), 1119–1130.e15. https://doi.org/10.1016/j.cell.2018.09.017 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, OpenAlex, PubMed 30318145; full text read)
 - [@etienne1996path] Etienne, A. S., Maurer, R., & Séguinot, V. (1996). Path integration in mammals and its interaction with visual landmarks. *Journal of Experimental Biology*, 199(1), 201–209. https://doi.org/10.1242/jeb.199.1.201 — verified (Crossref)
 - [@etienne2004path] Etienne, A. S., & Jeffery, K. J. (2004). Path integration in mammals. *Hippocampus*, 14(2), 180–192. https://doi.org/10.1002/hipo.10173 — verified (Crossref; PubMed abstract checked; also verified in note 03)
 - [@fiete2008grid] Fiete, I. R., Burak, Y., & Brookings, T. (2008). What grid cells convey about rat location. *Journal of Neuroscience*, 28(27), 6858–6871. https://doi.org/10.1523/JNEUROSCI.5684-07.2008 — verified (Crossref; verifier: OpenAlex abstract matches 'fully combinatorial in capacity', excess capacity for error correction, arithmetic properties for updating; also verified in note 08)
+- [@forli2025replay] Forli, A., Fan, W., Qi, K. K., & Yartsev, M. M. (2025). Replay and representation dynamics in the hippocampus of freely flying bats. *Nature*, 645(8082), 974–980. https://doi.org/10.1038/s41586-025-09341-z — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 40633570; full text read, PMC12460160)
 - [@gagliardo1999homing] Gagliardo, A., Ioalè, P., & Bingman, V. P. (1999). Homing in pigeons: The role of the hippocampal formation in the representation of landmarks used for navigation. *Journal of Neuroscience*, 19(1), 311–315. https://doi.org/10.1523/JNEUROSCI.19-01-00311.1999 — verified (Crossref; verifier: OpenAlex abstract confirms pilotage in controls and only site-specific sun-compass orientation in hippocampal-lesioned birds)
 - [@gallistel1990organization] Gallistel, C. R. (1990). *The Organization of Learning*. MIT Press. — verified (Open Library record: MIT Press, Cambridge, MA, 1990, ISBN 0262071134; book text not read by verifier; also verified in notes 01 and 03)
 - [@gallistel2009memory] Gallistel, C. R., & King, A. P. (2009). *Memory and the Computational Brain: Why Cognitive Science Will Transform Neuroscience*. Wiley-Blackwell. — verified (Crossref monograph record 10.1002/9781444310498; Open Library; also verified in notes 01, 03, 04, 08, 13)
 - [@gallistel2017coding] Gallistel, C. R. (2017). The coding question. *Trends in Cognitive Sciences*, 21(7), 498–508. https://doi.org/10.1016/j.tics.2017.04.012 — verified (Crossref; PubMed 28522379; verifier: abstract argues a combinatorial code for quantities is more plausible than a rate code, so KQ6 (b) and internal debate 4 were narrowed)
 - [@gardner2022toroidal] Gardner, R. J., Hermansen, E., Pachitariu, M., Burak, Y., Baas, N. A., Dunn, B. A., Moser, M.-B., & Moser, E. I. (2022). Toroidal topology of population activity in grid cells. *Nature*, 602(7895), 123–128. https://doi.org/10.1038/s41586-021-04268-7 — verified (Crossref; verifier: OpenAlex abstract checked; online 12 January 2022, issue 3 February 2022)
 - [@gil2018impaired] Gil, M., Ancau, M., Schlesiger, M. I., Neitz, A., Allen, K., De Marco, R. J., & Monyer, H. (2018). Impaired path integration in mice with disrupted grid cell firing. *Nature Neuroscience*, 21(1), 81–91. https://doi.org/10.1038/s41593-017-0039-3 — verified (Crossref; verifier: OpenAlex abstract checked; online 11 December 2017, issue January 2018)
+- [@ginosar2021locally] Ginosar, G., Aljadeff, J., Burak, Y., Sompolinsky, H., Las, L., & Ulanovsky, N. (2021). Locally ordered representation of 3D space in the entorhinal cortex. *Nature*, 596(7872), 404–409. https://doi.org/10.1038/s41586-021-03783-x — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 34381211; full text read)
 - [@goodman1968languages] Goodman, N. (1968). *Languages of Art: An Approach to a Theory of Symbols*. Bobbs-Merrill (2nd ed. Hackett, 1976). — verified (Open Library: Bobbs-Merrill, Indianapolis, 1968, LCCN 68031825; 2nd ed. Hackett 1976; verifier: finding 57 reworded after the Stanford Encyclopedia of Philosophy summary, since Goodman does not equate notational with digital)
 - [@gould2010scatterhoarding] Gould, K. L., Kelly, D. M., & Kamil, A. C. (2010). What scatter-hoarding animals have taught us about small-scale navigation. *Philosophical Transactions of the Royal Society B*, 365(1542), 901–914. https://doi.org/10.1098/rstb.2009.0214 — verified (Crossref; PubMed 20156815; verifier: PMC2830246 full text has no 11–285-day figures and does not present multiple bearings as an alternative to a geometric rule; findings 31 and 32 narrowed)
 - [@grieves2013cognitive] Grieves, R. M., & Dudchenko, P. A. (2013). Cognitive maps and spatial inference in animals: Rats fail to take a novel shortcut, but can take a previously experienced one. *Learning and Motivation*, 44(2), 81–92. https://doi.org/10.1016/j.lmot.2012.08.001 — verified (Crossref and OpenAlex give Grieves first; the Stirling repository lists Dudchenko first; verifier: abstract says the task replicates Hazen, Lockman and Pick (1978), not finding 12; finding 47 and C7 corrected)
+- [@grieves2021irregular] Grieves, R. M., Jedidi-Ayoub, S., Mishchanchuk, K., Liu, A., Renaudineau, S., Duvelle, É., & Jeffery, K. J. (2021). Irregular distribution of grid cell firing fields in rats exploring a 3D volumetric space. *Nature Neuroscience*, 24(11), 1567–1573. https://doi.org/10.1038/s41593-021-00907-4 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 34381241; abstract read)
 - [@guilford2014route] Guilford, T., & Biro, D. (2014). Route following and the pigeon's familiar area map. *Journal of Experimental Biology*, 217(2), 169–179. https://doi.org/10.1242/jeb.092908 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@gwinner1978endogenously] Gwinner, E., & Wiltschko, W. (1978). Endogenously controlled changes in migratory direction of the garden warbler, *Sylvia borin*. *Journal of Comparative Physiology A*, 125(3), 267–273. https://doi.org/10.1007/BF00656605 — verified (Crossref; no abstract indexed; content via later reviews describing hand-raised birds tested in orientation cages)
 - [@gwinner1996circadian] Gwinner, E. (1996). Circadian and circannual programmes in avian migration. *Journal of Experimental Biology*, 199(1), 39–48. https://doi.org/10.1242/jeb.199.1.39 — verified (Crossref; verifier: OpenAlex abstract says it is unclear whether the time programme sets distance, with evidence against; finding 17 narrowed)
 - [@hafting2005microstructure] Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., & Moser, E. I. (2005). Microstructure of a spatial map in the entorhinal cortex. *Nature*, 436(7052), 801–806. https://doi.org/10.1038/nature03721 — verified (Crossref; verifier: PubMed 15965463 abstract checked)
+- [@hasselmo2014grid] Hasselmo, M. E., & Shay, C. F. (2014). Grid cell firing patterns may arise from feedback interaction between intrinsic rebound spiking and transverse traveling waves with multiple heading angles. *Frontiers in Systems Neuroscience*, 8, 201. https://doi.org/10.3389/fnsys.2014.00201 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 25400555; abstract read)
 - [@hazen1978development] Hazen, N. L., Lockman, J. J., & Pick, H. L. (1978). The development of children's representations of large-scale environments. *Child Development*, 49(3), 623–636. https://doi.org/10.2307/1128229 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref and OpenAlex, abstract checked; last page from citing reference lists)
 - [@helbig1991inheritance] Helbig, A. J. (1991). Inheritance of migratory direction in a bird species: A cross-breeding experiment with SE- and SW-migrating blackcaps (*Sylvia atricapilla*). *Behavioral Ecology and Sociobiology*, 28(1), 9–12. https://doi.org/10.1007/BF00172133 — verified (Crossref; pages 9–12 from the Springer record; abstract via search: genetic basis and intermediate inheritance of direction)
+- [@heys2013bat] Heys, J. G., MacLeod, K. M., Moss, C. F., & Hasselmo, M. E. (2013). Bat and rat neurons differ in theta-frequency resonance despite similar coding of space. *Science*, 340(6130), 363–367. https://doi.org/10.1126/science.1233831 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 23599495; abstract read)
 - [@holland2014true] Holland, R. A. (2014). True navigation in birds: From quantum physics to global migration. *Journal of Zoology*, 293(1), 1–15. https://doi.org/10.1111/jzo.12107 — verified (Crossref; verifier: OpenAlex abstract checked; quotation in finding 26 corrected to the exact wording)
+- [@horiuchi2015grid] Horiuchi, T. K., & Moss, C. F. (2015). Grid cells in 3-D: Reconciling data and models. *Hippocampus*, 25(12), 1489–1500. https://doi.org/10.1002/hipo.22469 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 25913890; abstract read)
 - [@hoydal2019objectvector] Høydal, Ø. A., Skytøen, E. R., Andersson, S. O., Moser, M.-B., & Moser, E. I. (2019). Object-vector coding in the medial entorhinal cortex. *Nature*, 568(7752), 400–404. https://doi.org/10.1038/s41586-019-1077-7 — verified (Crossref; verifier: PubMed 30944479 abstract checked)
 - [@jones2002comparative] Jones, J. E., Antoniadis, E., Shettleworth, S. J., & Kamil, A. C. (2002). A comparative study of geometric rule learning by nutcrackers (*Nucifraga columbiana*), pigeons (*Columba livia*), and jackdaws (*Corvus monedula*). *Journal of Comparative Psychology*, 116(4), 350–356. https://doi.org/10.1037/0735-7036.116.4.350 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@kamil1997seedstoring] Kamil, A. C., & Jones, J. E. (1997). The seed-storing corvid Clark's nutcracker learns geometric relationships among landmarks. *Nature*, 390(6657), 276–279. https://doi.org/10.1038/36840 — verified (Crossref; verifier: Nature abstract confirms transfer to new distances and two distinct processes; the authors' 1999 reply says novel distances lay within the trained range)
 - [@kamil1999how] Kamil, A. C., & Jones, J. E. (1999). How do they, indeed? A reply to Biegler et al. *Animal Behaviour*, 57(3), F9–F10. https://doi.org/10.1006/anbe.1998.1004 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref, OpenAlex, PubMed 10196069; opening two paragraphs read in the UNL DigitalCommons record; rest not read)
 - [@kamil2000geometric] Kamil, A. C., & Jones, J. E. (2000). Geometric rule learning by Clark's nutcrackers (*Nucifraga columbiana*). *Journal of Experimental Psychology: Animal Behavior Processes*, 26(4), 439–453. https://doi.org/10.1037/0097-7403.26.4.439 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@kamil2001wayfinding] Kamil, A. C., & Cheng, K. (2001). Way-finding and landmarks: The multiple-bearings hypothesis. *Journal of Experimental Biology*, 204(1), 103–113. https://doi.org/10.1242/jeb.204.1.103 — verified (Crossref; verifier: abstract checked; it does not set the hypothesis against a global rule, so finding 31 and C8 were reworded)
+- [@killian2012map] Killian, N. J., Jutras, M. J., & Buffalo, E. A. (2012). A map of visual space in the primate entorhinal cortex. *Nature*, 491(7426), 761–764. https://doi.org/10.1038/nature11587 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 23103863; full text read, PMC3565234)
 - [@kim2013contrasting] Kim, S., Sapiurka, M., Clark, R. E., & Squire, L. R. (2013). Contrasting effects on path integration after hippocampal damage in humans and rats. *Proceedings of the National Academy of Sciences*, 110(12), 4732–4737. https://doi.org/10.1073/pnas.1300869110 — verified (Crossref; PubMed; verifier: patients' success limited to direct paths with the target found within 20 s; C5 and internal debate 3 qualified)
 - [@kishkinev2015eurasian] Kishkinev, D., Chernetsov, N., Pakhomov, A., Heyers, D., & Mouritsen, H. (2015). Eurasian reed warblers compensate for virtual magnetic displacement. *Current Biology*, 25(19), R822–R824. https://doi.org/10.1016/j.cub.2015.08.012 — verified (Crossref; PubMed 26439333, no abstract; content via the Bangor and Keele records and press summaries: virtual displacement to Zvenigorod)
 - [@kishkinev2016experienced] Kishkinev, D., Heyers, D., Woodworth, B. K., Mitchell, G. W., Hobson, K. A., & Norris, D. R. (2016). Experienced migratory songbirds do not display goal-ward orientation after release following a cross-continental displacement: An automated telemetry study. *Scientific Reports*, 6, 37326. https://doi.org/10.1038/srep37326 — verified (Crossref; verifier: OpenAlex abstract checked)
 - [@kishkinev2021navigation] Kishkinev, D., Packmor, F., Zechmeister, T., Winkler, H. C., Chernetsov, N., Mouritsen, H., & Holland, R. A. (2021). Navigation by extrapolation of geomagnetic cues in a migratory songbird. *Current Biology*, 31(7), 1563–1569.e4. https://doi.org/10.1016/j.cub.2021.01.051 — verified (Crossref; verifier: PubMed 33581072 abstract checked)
+- [@klukas2020efficient] Klukas, M., Lewis, M., & Fiete, I. (2020). Efficient and flexible representation of higher-dimensional cognitive variables with grid cells. *PLOS Computational Biology*, 16(4), e1007796. https://doi.org/10.1371/journal.pcbi.1007796 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 32343687; abstract and 3D passages read, PMC7209352)
 - [@krebs1989hippocampal] Krebs, J. R., Sherry, D. F., Healy, S. D., Perry, V. H., & Vaccarino, A. L. (1989). Hippocampal specialization of food-storing birds. *Proceedings of the National Academy of Sciences*, 86(4), 1388–1392. https://doi.org/10.1073/pnas.86.4.1388 — verified (Crossref; verifier: OpenAlex abstract checked, 52 individuals of 35 passerine species or subspecies)
 - [@landau1981spatial] Landau, B., Gleitman, H., & Spelke, E. (1981). Spatial knowledge and geometric representation in a child blind from birth. *Science*, 213(4513), 1275–1278. https://doi.org/10.1126/science.7268438 — verified (Crossref; PubMed abstract checked; verifier: OpenAlex abstract confirms)
 - [@lewis1971analog] Lewis, D. (1971). Analog and digital. *Noûs*, 5(3), 321–327. https://doi.org/10.2307/2214671 — verified (Crossref, first page only; verifier: JSTOR scan confirms 5(3), 321–327 and the two definitions)
@@ -1203,6 +1407,7 @@ parentheses.
 - [@mouritsen2018long] Mouritsen, H. (2018). Long-distance navigation and magnetoreception in migratory animals. *Nature*, 558(7708), 50–59. https://doi.org/10.1038/s41586-018-0176-1 — verified (Crossref; PubMed abstract checked)
 - [@okeefe1971hippocampus] O'Keefe, J., & Dostrovsky, J. (1971). The hippocampus as a spatial map: Preliminary evidence from unit activity in the freely-moving rat. *Brain Research*, 34(1), 171–175. https://doi.org/10.1016/0006-8993(71)90358-1 — verified (Crossref; PubMed record; verifier: full text checked)
 - [@okeefe1978hippocampus] O'Keefe, J., & Nadel, L. (1978). *The Hippocampus as a Cognitive Map*. Clarendon Press. — verified (Open Library catalogue: Oxford, Clarendon Press, 1978, ISBN 0198572069; also verified in note 03)
+- [@orchard2015oscillatorinterference] Orchard, J. (2015). Oscillator-interference models of path integration do not require theta oscillations. *Neural Computation*, 27(3), 548–560. https://doi.org/10.1162/NECO_a_00701 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 25602772; abstract read)
 - [@ormond2022hippocampal] Ormond, J., & O'Keefe, J. (2022). Hippocampal place cells have goal-oriented vector fields during navigation. *Nature*, 607(7920), 741–746. https://doi.org/10.1038/s41586-022-04913-9 — verified (Crossref; OpenAlex abstract checked)
 - [@packmor2024migratory] Packmor, F., Kishkinev, D., Zechmeister, T. C., Mouritsen, H., & Holland, R. A. (2024). Migratory birds can extract positional information from magnetic inclination and magnetic declination alone. *Proceedings of the Royal Society B*, 291(2034), 20241363. https://doi.org/10.1098/rspb.2024.1363 — verified (Crossref; PubMed and PMC full text checked; the byline prints Thomas Zechmeister without the middle initial)
 - [@padget2019shearwaters] Padget, O., Stanley, G., Willis, J. K., Fayet, A. L., Bond, S., Maurice, L., Shoji, A., Dean, B., Kirk, H., Juarez-Martinez, I., Freeman, R., Bolton, M., & Guilford, T. (2019). Shearwaters know the direction and distance home but fail to encode intervening obstacles after free-ranging foraging trips. *Proceedings of the National Academy of Sciences*, 116(43), 21629–21633. https://doi.org/10.1073/pnas.1903829116 — verified (Crossref; OpenAlex abstract checked; full author list confirmed via Crossref)
@@ -1212,6 +1417,7 @@ parentheses.
 - [@perdeck1958two] Perdeck, A. C. (1958). Two types of orientation in migrating starlings, *Sturnus vulgaris* L., and chaffinches, *Fringilla coelebs* L., as revealed by displacement experiments. *Ardea*, 46, 1–37. https://doi.org/10.5253/arde.v1i2.p1 — verified (the Crossref record from the Netherlands Ornithologists' Union matches author, title and journal but carries garbled 2002, volume '38-90' metadata; verifier: the Crossref-deposited reference list of piersma2020rethinking gives Ardea 46, first page 1, 1958)
 - [@peyrache2015internally] Peyrache, A., Lacroix, M. M., Petersen, P. C., & Buzsáki, G. (2015). Internally organized mechanisms of the head direction sense. *Nature Neuroscience*, 18(4), 569–575. https://doi.org/10.1038/nn.3968 — verified (Crossref; PubMed abstract checked)
 - [@piersma2020rethinking] Piersma, T., Loonstra, A. H. J., Verhoeven, M. A., & Oudman, T. (2020). Rethinking classic starling displacement experiments: Evidence for innate or for learned migratory directions? *Journal of Avian Biology*, 51(5), e02337. https://doi.org/10.1111/jav.02337 — verified (Crossref; OpenAlex abstract checked; verifier: Crossref abstract confirms juveniles kept the Dutch-site direction and the 'jury is out' conclusion; findings 14, C2 supported)
+- [@qi2026twodimensional] Qi, K. K., & Yartsev, M. M. (2026). A two-dimensional grid-cell code for three-dimensional navigation in freely flying bats. *bioRxiv* (preprint, not peer reviewed). https://doi.org/10.64898/2026.06.10.728358 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref posted content, bioRxiv API versions 1-3, PubMed 42327151; version 1 full text and version 3 abstract read)
 - [@roberts2007rats] Roberts, W. A., Cruz, C., & Tremblay, J. (2007). Rats take correct novel routes and shortcuts in an enclosed maze. *Journal of Experimental Psychology: Animal Behavior Processes*, 33(2), 79–91. https://doi.org/10.1037/0097-7403.33.2.79 — verified (Crossref; OpenAlex abstract checked; verifier: above chance on some tests in Experiments 1 and 2, better than controls in Experiment 3)
 - [@sarel2017vectorial] Sarel, A., Finkelstein, A., Las, L., & Ulanovsky, N. (2017). Vectorial representation of spatial goals in the hippocampus of bats. *Science*, 355(6321), 176–180. https://doi.org/10.1126/science.aak9589 — verified (Crossref; OpenAlex abstract checked; verifier: PubMed 28082589; goal-direction cells, many tuned to an occluded goal, and goal-distance cells in CA1)
 - [@schaeffer2022free] Schaeffer, R., Khona, M., & Fiete, I. (2022). No free lunch from deep learning in neuroscience: A case study through models of the entorhinal-hippocampal circuit. *Advances in Neural Information Processing Systems 35 (NeurIPS 2022)*, 16052–16067. https://doi.org/10.52202/068431-1168 (preprint: https://doi.org/10.1101/2022.08.07.503109) — verified (Crossref; abstract checked; verifier: NeurIPS proceedings PDF says grid emergence 'depends wholly' on structural and readout choices 'rather than on the path integration task')
@@ -1249,4 +1455,5 @@ parentheses.
 - [@wynn2020natal] Wynn, J., Padget, O., Mouritsen, H., Perrins, C., & Guilford, T. (2020). Natal imprinting to the Earth's magnetic field in a pelagic seabird. *Current Biology*, 30(14), 2869–2873.e2. https://doi.org/10.1016/j.cub.2020.05.039 — verified (Crossref; PubMed abstract checked, PMID 32559442)
 - [@yartsev2011grid] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2011). Grid cells without theta oscillations in the entorhinal cortex of bats. *Nature*, 479(7371), 103–107. https://doi.org/10.1038/nature10583 — verified (Crossref; PubMed abstract checked, PMID 22051680)
 - [@yartsev2012reply] Yartsev, M. M., Witter, M. P., & Ulanovsky, N. (2012). Yartsev et al. reply. *Nature*, 488(7409), E2. https://doi.org/10.1038/nature11277 — verified (pass p90, 2026-12-07; record in 14_vertebrate_navigation_birds_hippocampal_p90.json; Crossref and OpenAlex; abstract checked on the Nature page, full text not read)
+- [@yartsev2013representation] Yartsev, M. M., & Ulanovsky, N. (2013). Representation of three-dimensional space in the hippocampus of flying bats. *Science*, 340(6130), 367–372. https://doi.org/10.1126/science.1235338 — verified (pass p91, 2026-12-07, Round 2 item S02; record in 14_vertebrate_navigation_birds_hippocampal_p91.json; Crossref, PubMed 23599496; full text read)
 - [@yoon2013specific] Yoon, K., Buice, M. A., Barry, C., Hayman, R., Burgess, N., & Fiete, I. R. (2013). Specific evidence of low-dimensional continuous attractor dynamics in grid cells. *Nature Neuroscience*, 16(8), 1077–1084. https://doi.org/10.1038/nn.3450 — verified (Crossref; PubMed abstract checked, PMID 23852111)

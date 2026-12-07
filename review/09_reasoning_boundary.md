@@ -1041,8 +1041,8 @@ and Corr2Cause renaming tests were not found.
 
 ## 13. Synthesis: where the boundary lies
 
-**Thesis.** Set against the criteria of Section 1, the evidence places the boundary in two
-places, what a single forward pass can represent and what training on a finite
+**Thesis.** Set against the criteria of Section 1, the evidence locates the boundary at
+two points, what a single forward pass can represent and what training on a finite
 distribution selects; it supports a weaker symbolic thesis than the camp's classical one.
 [Marr:A]
 
@@ -1065,8 +1065,8 @@ distribution selects; it supports a weaker symbolic thesis than the camp's class
 
 The evidence supports a two-part boundary. In representation, a single pass of a
 log-precision Transformer cannot compute inherently serial functions for unbounded inputs
-under standard conjectures; intermediate steps lift this limit (Section 9). In learning, even when a general
-algorithm is representable, training on a finite distribution tends to select interpolants
+under standard conjectures; intermediate steps lift this limit (Section 9). In learning,
+even when a general algorithm is representable, training on a finite distribution tends to select interpolants
 correct only on the training region, and the remedies that work (stacks, tapes, index
 embeddings, grammars, decompositions, executors, checkers) supply, on the symbolic
 reading, what symbolic theories posit: addressable memory and variables that range over
@@ -1088,10 +1088,10 @@ products, index embeddings, memory layers) vindicates or refutes the camp depend
 whether constituents must be causally efficacious [@fodor1990connectionism] or may be
 graded [@smolensky1988proper], a question the binding diagnosis of the reversal curse
 revives [@wang2025reversal] (Chapters 08 and 12). (3) *Where the symbolic component sits:*
-in explicit knowledge and reasoning modules [@marcus2020next], in sound external verifiers
-that check LLM candidates [@kambhampati2024large], or in the serial output buffer that
-already makes a Transformer a more powerful sequential device [@merrill2024expressive]
-(Chapter 11). (4) *Expressivity or learning:* circuit bounds give
+in explicit knowledge and reasoning modules, for Marcus [@marcus2020next]; in sound
+external verifiers that check LLM candidates, for Kambhampati [@kambhampati2024large]; or
+in the serial output buffer that, on the expressivity results, already makes a Transformer
+a more powerful sequential device [@merrill2024expressive] (Chapter 11). (4) *Expressivity or learning:* circuit bounds give
 the clearest in-principle limits [@merrill2023parallelism; @peng2024limitations], but the
 camp's classical argument concerns generalisation outside the training space, which
 learnability results address [@marcus1998rethinking; @abbe2023generalization;
@@ -1184,3 +1184,23 @@ measured performance with content effects and inductive biases [@lake2019human;
 - Section 12: thesis inference "the competence resides in the procedure" attributed to the symbolic camp's reading, with the collider exception added; the cross-system profile now says LLMs "approach" the profile with imposed procedures and still fall short of humans on CounterBench; the "missing ingredient" convergence marked as an inference.
 - Section 13 and Summary: "on the symbolic reading" added to the claim that the working remedies supply what symbolic theories posit; Table 5 cells for world models and causal inference softened to match the notes; "restore most of the gap" changed to "much of the gap", as in note 19.
 - Spot-checked against abstracts or full text (Crossref, OpenAlex, arXiv): COGS, SCAN, SLOG, Csordás et al., embers of autoregression, o1 embers, reversal curse, GSM-Symbolic, least-to-most, dynamic least-to-most, Lewis and Mitchell, Webb et al. 2025, Kosinski, Ullman, CLadder, Corr2Cause, CounterBench, SimpleToM, Vafa et al., Kim et al. 2022, Yedetore et al., Murty et al., Mueller et al. 2023, McCoy et al. 2020, Ravfogel et al., Finlayson et al., Hill et al., Pavlick, Lampinen et al., Qiu et al. 2022, DeepSeek-R1, Yue et al., Wen et al., Illusion of Thinking, Rethinking the Illusion of Thinking, Proof or Bluff, McLeish et al., ARC-AGI-2. No framing violations found (statistical accounts appear only as targets; the embers paper's training-objective explanation is reported without adoption).
+
+### Argument, levels and coverage review
+
+- Introduction: Marr-level convention extended to state that invariant success licenses only consistency with an algorithm over variables, and how probe, ablation and intervention evidence on activations is tagged ([Marr:A] versus [Marr:A/I] with the alignment as linking inference).
+- Section 1 (coverage of the brief): added a definition of variable binding (Marcus 2001) and a "Truth-preserving inference" paragraph with the formality condition (Fodor 1980, verified), plus a Table 1 row; the brief's "truth-preserving inference" clause was previously only implicit. Added a linking clause to the Fodor and McLaughlin [Marr:A/I] claim; moved Marcus's essays to the world-model paragraph; added Marr tags after Tables 1 and 2.
+- Section 2: thesis stated an "if" (sufficient) condition that contradicted the later "necessary but not sufficient" qualification; rewritten as behavioural consequences whose failure is evidence against the algorithm, tagged [Marr:C/A]; removed process references to "gap note 19" and "note 09".
+- Section 3: the dissociation argument no longer calls all of Pinker and Ullman's dissociations implementational; neuropsychological (implementational) and developmental and processing (behavioural) evidence are distinguished.
+- Section 4: defined CFQ, LSTM, PCFG, gSCAN and MNLI on first use; "IID splits" replaced by "random in-distribution splits".
+- Section 5: thesis and "symbolic camp's reading" restricted "every near-ceiling method contains an explicit component" to the hard splits, since fine-tuned T5 reaches 99.5% on SCAN add-jump without a scaffold; "the strongest counter-evidence" restricted to the benchmarks (Section 10 makes a competing superlative); heading changed to "The benchmark challenge"; multiset tagging described as built-in output structure; added Botvinick et al.'s commentary (verified) as the learned-structure challenge to which Lake et al.'s reply responds; open problem no longer duplicates the final Open questions verbatim.
+- Section 6: replaced "Gap note 20 qualifies note 09's SLOG summary" with a substantive statement about output format; removed the duplicated RASP inference; tagged the lexical-exposure criterion sentence.
+- Section 7: "Three results" corrected to "Four results"; added that the data-quantity reply does not yet answer the language-modelling-objective result; Mueller and Linzen 2023 retagged [Marr:A] for consistency with the other inductive-bias results.
+- Section 8: added Malek et al.'s easy-task and trivialised-puzzle failures of reasoning models (note 09, verified preprint), a landmark counterfactual-variant result missing from the chapter; tagged the USAMO proof-grading sentence.
+- Section 9: thesis "in proportion to their number" corrected (logarithmic steps add little; linear and polynomial steps differ in kind); added definitions of AC0, TC0, NC1, L and P with the conjectures used; Chiang and Cholak's ε = 0 assumption now attached only to the confidence-restoration result in Table 4; added Zhou et al. 2024's seed and data-order fragility of length generalisation (verified preprint) with the reply that uses it.
+- Section 10: defined AIME, pass@1, pass@k, IMO and the Lean kernel; added Gandhi et al.'s finding that RL gains depend on pre-existing behaviours (supports the reweighting reading), Aristotle's formally verified gold-equivalent IMO 2025 result (without it the formal family appeared to fall short of gold), and Palod et al.'s trace-length result; condensed the assessment.
+- Section 11: added Le et al. (ToM QA datasets solvable without belief tracking) and BigToM (human comparison with controls), both verified; tagged the probing sentence [Marr:A] under the convention; "Honesty points" renamed "Limits of the evidence".
+- Section 12: "near chance" corrected to "at or only modestly above chance" (GPT-4 62.03% against 49.27% on CLadder; best 68.0% on CounterBench); removed "gap note 19" process reference; defined the N400; separated the N400 [Marr:A/I] inference from the eye-tracking result, now tagged [Marr:A] with its comparison condition; condensed the cross-system profile.
+- Section 13: added a thesis; Table 5 gained rows for inferential coherence and efficient acquisition (criteria in Table 1 with no row), moved greedy proof planning to sound multi-step inference, and its trailing tag changed from [Marr:A] to [Marr:C/A] to match its rows; "licenses" softened to "supports"; removed a repetition of Section 9; debates condensed.
+- Summary: added a bullet for the past-tense and hierarchical-generalisation sections; restricted the near-ceiling claim to the hard splits; "their guarantees come from symbolic checkers" corrected to "where guarantees exist", since the natural-language systems have none.
+- Open questions: added a settleable question on whether RLVR creates new procedures (formal-grammar problem family, pass@k at all k, causal circuit comparison).
+- Cross-references to Chapters 01, 02, 04, 05, 07, 08, 10, 11, 12 and 13 checked against docs/03_search_plan.md; all match. Prose length after edits is within the 7,000–10,000-word target (keys, tags and tables excluded).

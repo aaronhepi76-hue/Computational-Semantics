@@ -1,7 +1,7 @@
 ---
 title: "Neurosymbolic architectures and the LLM-Modulo framework"
 chapter: "11"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["11", "20"]
 method: LLM-assisted synthesis, see workflows/chapters.js
@@ -33,14 +33,16 @@ The chapter argues five theses.
    time, and their residual success depends on the names of actions and predicates, which a
    procedure over the domain model would ignore. In the tests reviewed, chain-of-thought
    prompting and self-critique did not repair this, because the model does not verify; one
-   contrary prompting result has not been tested on obfuscated domains. [Marr:A]
+   contrary prompting result has not been tested on obfuscated domains. [Marr:C/A] (link:
+   success that a structure-preserving renaming destroys cannot come from a procedure
+   over the domain model; Section 2)
 2. Reasoning models (o1, the only ones evaluated on PlanBench in the sources reviewed)
-   narrowed the gap but still collapse as plans lengthen and give no guarantee; their
-   intermediate tokens are weak evidence about the algorithm. [Marr:A]
+   narrowed the gap but still collapse as plans lengthen and give no guarantee [Marr:C];
+   their intermediate tokens are weak evidence about the algorithm [Marr:A].
 3. In every high-performing hybrid reviewed, LLM-Modulo included, the guarantee belongs to
-   the symbolic component and holds only relative to a formal statement; the translation
-   of the natural-language problem into that statement is the one link nothing verifies.
-   [Marr:C/A]
+   the symbolic component and holds only relative to a formal statement or model; the
+   translation of the natural-language problem into that statement or model is the one
+   link nothing verifies. [Marr:C/A]
 4. The neurosymbolic taxonomies (Kautz; Garcez and Lamb) classify engineering
    architectures, not theories of the mind. [Marr:A]
 5. Training against rule-based checkers moves the symbolic test from inference to training
@@ -61,9 +63,10 @@ only its structural claims are reported.
 
 ## 1. Why classical planning is a diagnostic test bed
 
-**Thesis.** Classical planning separates competence from retrieval cleanly: correctness
-is decided mechanically by simulation, and the domain model fixes the semantics
-independently of the names used. [Marr:C]
+**Thesis.** Classical planning is a diagnostic test bed because correctness is decided
+mechanically by simulation and the domain model fixes the semantics independently of the
+names used, so renaming can separate competence over the model from retrieval of familiar
+plans; contamination of long-published domains is the remaining confound. [Marr:C]
 
 In classical, STRIPS-style planning [@fikes1971strips; @ghallab2004automated], a domain is
 a set of action schemas with preconditions and effects over predicates; a problem gives an
@@ -72,7 +75,8 @@ Planning Domain Definition Language (PDDL) writes these down, and VAL, the valid
 for the International Planning Competitions (IPC), checks a plan against PDDL semantics,
 including the temporal features and continuous effects of PDDL2.1 [@howey2004val;
 @fox2003pddl21]. Two formal facts matter. Plan existence for propositional STRIPS is
-PSPACE-complete [@bylander1994computational], whereas checking a given plan only requires
+PSPACE-complete (as hard as any problem solvable in polynomial memory)
+[@bylander1994computational], whereas checking a given plan only requires
 simulating it, so verification is easier than generation as a property of the *problem*.
 And classical planners such as Fast Downward [@helmert2006fast] are sound, and complete
 under a complete search configuration. [Marr:C]

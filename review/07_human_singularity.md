@@ -1169,3 +1169,39 @@ LLM-assisted adversarial review (lens: citation fidelity, honesty, framing). All
 - §9.3: Kanzi's age and the original authors' "word recursion" claim restored; Seyfarth et al.'s own "hierarchically structured" description restored, with "flat, fixed-arity" marked as the note's inference; uniqueness claim restricted to constituency over meaning-bearing units, consistent with §6.3.
 - §10, Table 6 and Summary: false-belief "built by language" verdict hedged for small, schooling-confounded samples and contested infant findings; carey2011concept marked as non-peer-reviewed.
 - Framing (charter §4.1): no excluded framing, scaling narrative or deflationary account found; the integer model's inference engine stays flagged as out of scope.
+
+### Argument, levels and coverage review
+
+- Front matter: status set to reviewed.
+- Section 1: "core systems" defined at first use; thesis retagged [Marr:C/A] (it includes a format claim) and qualified: for both candidate operations, uniqueness rests partly on the absence of animal tests (sections 7.5, 8.4); a note-history sentence replaced by a pointer to section 5.6.
+- Section 2.1: process wording ("the gap research") removed.
+- Section 2.2: "subset-knower" defined (section 2.3 used it undefined); paragraph-final [Marr:A] added.
+- Section 2.3: Rips and Hespos's objection tagged [Marr:C].
+- Section 2.4: successor function defined; Cheung et al. stated as in note 06 (generalisation to all numbers in the list); "the critics' empirical point" made precise (the cardinal-principle induction does not by itself deliver the successor structure).
+- Section 2.5: homesigners defined at first use; note-history clause cut; linking inference stated for the Salillas ERP and semantic-dementia [Marr:A/I] claims.
+- Section 2.6: the Australian and Gelman and Butterworth challenge tagged [Marr:A].
+- Section 3.3: Jacob and Nieder (fMRI adaptation) had sat under a behavioural [Marr:A] tag; split out, tagged [Marr:A/I], linking inference stated.
+- Section 3.4: verdict tightened (Kepler simulations implement only the analogical step).
+- Section 3.5: replies and the beyond-number underdetermination inference tagged [Marr:C].
+- Section 3.7: added Ganea et al. 2007 (note 21 landmark; verified): verbal updating of an absent object's representation at 22 but not 19 months.
+- Section 4.2: added Hermer-Vazquez et al. 2001 (note 06 finding 21; verified; correlational), the developmental evidence for Spelke's thesis; note-history phrasing removed.
+- Section 4.3: the lateralised colour effect's cross-level inference (visual-field projection to hemisphere) stated and tagged [Marr:A/I].
+- Section 5.2: added Willems et al. 2011 (note 06 finding 42; verified), non-verbal communicative intention in severe aphasia; Brodmann area defined; Fedorenko et al.'s conclusion tagged [Marr:C] (it sat under [Marr:I]).
+- Section 5.3: process wording ("the honesty clause requires") replaced by a thesis sentence.
+- Section 5.5: I-language and Merge defined at first use, with a pointer to Chapter 02.
+- Section 5.6: crossed-pattern paragraph tagged [Marr:A]; morgan2006nicaraguan cited for the sensitive period; ManyBabies 2 sample sizes moved here from section 7.5.
+- Section 6.1: process wording replaced.
+- Section 6.2: geometric regularity effect glossed; Sablé-Meyer et al. 2021 and 2022 (behavioural) separated from the 2025 imaging study, whose [Marr:I] tag had covered all three; Fitch and Martins 2014 had been cited for the colour-control priming result, which belongs to Van de Cavey and Hartsuiker only; it is now cited for its own review claim (premotor cortex and hierarchy) and tagged [Marr:A/I]; priming caveat tightened.
+- Section 6.3: note-history opening replaced by the source's own baboon result and "putative signature" phrase (sablemeyer2021sensitivity); Pajot et al. tagged [Marr:A].
+- Section 7.4: thesis sentence added; third description of patient PH shortened and marked as a single case.
+- Section 7.5: repeated Kulke and ManyBabies description replaced by a back-reference to section 5.6; stated that attitude-embedding uniqueness is untested in animals rather than supported by animal failures; machine paragraph separated.
+- Section 8.1: "best-supported candidate" changed to "strongest candidate", stating that the candidacy rests on an untested gap while human adults meet all five diagnostics.
+- Section 8.2, Table 4: coricelli2005regret was cited as an orbitofrontal-patient study; per its verification record it is fMRI in healthy adults, and is now stated so.
+- Section 8.3: beck2006children was cited for preschoolers' success, but its record shows that marking both outcomes or answering open counterfactuals is harder; restated, with harris1996children cited separately. The generation-versus-evaluation contrast was attributed to vanhoeck2015cognitive, whose record gives a three-network review; it is now an inference from Gomez Beldarrain et al., tagged [Marr:A/I]. N400 defined; Gerstenberg et al. tagged [Marr:A].
+- Section 8.4: closing sentence ties the absence of counterfactual tests in animals to the section 8.1 qualification.
+- Section 8.5: thesis sentence added; meta-analysis tagged.
+- Section 9.2: Berwick and Chomsky, and Hauser et al. 2014, tagged [Marr:C]; Deacon tagged [Marr:C/I] with his linking relation (prefrontal expansion enables symbolic reference); Boyd et al. tagged [Marr:C].
+- Section 10: "Mature human thought is not run in natural language" contradicted section 5.1's limit on what dissociations license; now "does not run on the machinery of natural language", with the format caveat of section 5.4; [Marr:A] added; the caution about the camp's movement rephrased as a claim, not a missing survey.
+- Summary: the dissociation bullet retagged [Marr:A/I] and corrected (the necessity claim rests on the locus, null and selectivity premises; the format premise fails, so no conclusion about format follows); added bullets on the shared structure-building code [Marr:A] and on the language–thought verdict [Marr:C/A]; the candidate-operations bullet qualified by the absence of animal tests.
+- Open questions: the formal-specification question rephrased so that a proof can settle it.
+- Coverage checked clause by clause against the brief: integer bootstrapping and critiques; language as glue (shadowing, Nicaraguan Sign Language, homesign, Amazonian number); thought without language (aphasia, mathematics network, deduction); Dehaene's mental programs (geometry, sequences, human–baboon contrasts); recursive mentalising and complement syntax; counterfactual inference and symbolic deduction; humaniqueness; positions (a) to (e) with a verdict and a forward reference to Chapter 13; bootstrapping beyond the integers (matter, weight and density; heat and temperature; rational number) and critics; online-use evidence (exact arithmetic, deduction and language regions, verbal interference with theory of mind, deprivation, relativity, recursion outside language); cross-species causal, counterfactual and mentalising evidence; Premack, Pinker, Deacon. All present. Landmark tables of notes 06, 15, 19 and 21 compared: three landmarks added (above); the others were present. Chapter cross-references (02, 03, 04, 05, 06, 09, 13) match docs/03_search_plan.md. Over-long lines rewrapped without changing words. Prose is about 9,950 words, excluding citations and tables.

@@ -1,7 +1,7 @@
 ---
 title: "Core knowledge in pre-linguistic infants"
 chapter: "05"
-status: draft
+status: reviewed
 date: 2026-12-07
 sources: ["05", "16", "14", "15", "21"]
 method: LLM-assisted synthesis, see workflows/chapters.js.
@@ -33,7 +33,7 @@ number system is analog" concerns D2, not D1. [Marr:A]
 **Method.** Most evidence below comes from the violation-of-expectation (VOE) paradigm,
 in which longer looking at an impossible than at a possible outcome is taken to show that
 the outcome violated a represented expectation. A recent overview reviews the pupil, gaze,
-event-related potential and exploration measures added to looking time and the controls
+event-related potential (ERP) and exploration measures added to looking time and the controls
 needed before results can be read as evidence about expectations [@margoni2024violation].
 [Marr:C] Two general challenges hang over the method. Haith argued that "rich
 interpretation" of looking time is too costly [@haith1998put]; Blumberg and Adolph argue
@@ -49,16 +49,18 @@ controlled, on which inferences to the [Marr:C] content attributed to infants re
 does not show that the content is absent, but until it is answered it raises the bar for
 content claims about newborns and young infants.
 
-**Framing.** Several infant results below have also been modelled within inference
-frameworks that charter section 4.1 excludes; only their representational and
-behavioural results are reported. Transitional-probability learning appears only as the
-account the algebraic-rule design was built to exclude (section 7).
+**Framing.** Several infant results below have also been modelled in inference frameworks
+that charter section 4.1 excludes; only their representational and behavioural results are
+reported, and transitional-probability learning appears only as the target of the
+algebraic-rule design (section 7).
 
-**The argument.** Each domain-specific system (sections 2 to 6) has a limit that marks
-its format: D2-discrete structure is clearest in the object-index system, whose bare
-pointers persist when their features are lost, while number and geometry are D1 registers
-with analog values. The domain-general claims (sections 7 and 8) are contested, rule
-learning empirically and pre-verbal logic representationally. Section 9 treats
+**The argument.** Where a domain-specific system (sections 3 to 6) has a diagnosed limit,
+the limit marks its format. Discreteness in both senses is clearest in the object-index
+system: its pointers are distinct registers that persist when their features are lost
+(D1), and the set of pointers takes one of a few states and fails catastrophically above
+them (D2). Number and geometry are D1 registers with analog values. The domain-general
+claims (sections 7 and 8) are contested, rule learning empirically and pre-verbal logic
+representationally. Section 9 treats
 composition and external symbols; section 10 weighs the replication record.
 
 **Table 1.** Signatures that diagnose format in the infant literature, each with the foil
@@ -70,7 +72,7 @@ it excludes.
 | Ratio limit independent of set size | Analog value in a dedicated register | Exact discrete count | 8 vs 16 but not 8 vs 12 at 6 months (4) |
 | Index survives loss of its features | A variable that persists while its values are lost | Holistic storage | Shape change ignored, vanishing noticed (3) |
 | Category kept without perceptual identity | Conceptual content bound to an index | Perceptual similarity store | Doll versus ball at 6 months (3) |
-| Selective metric sensitivity | Analog code for some geometric properties | Full Euclidean metric | Distance and sense, not length or angle (5) |
+| Selective metric sensitivity | A specialised register for some geometric properties | A general-purpose Euclidean representation | Distance and sense, not length or angle (5) |
 | *Same* without *different* | A primitive identity detector | General relational algebra | Same learned, different not (7) |
 
 ## 2. The architecture of core knowledge
@@ -107,13 +109,17 @@ day 3 without prior experience of occlusion [@regolin1995perception], choose the
 that could hide an imprinting object [@chiandetti2011intuitive], and bind colour and shape
 at the onset of visual experience [@wood2014newly]. Vallortigara argues
 that core systems for objects, number and geometry are found in animals reared with no or
-very reduced experience [@vallortigara2012core; @versace2018priors]. [Marr:C] Even there
+very reduced experience [@vallortigara2012core; @versace2018priors]. Great apes and 19- to
+26-month-old children solve visible and invisible displacement problems at comparable
+levels [@call2001object; @barth2006tracking], but a critical review concludes that once
+blinding and associative strategies are controlled, evidence for understanding invisible
+displacement "remains only for great apes" [@jaakkola2014animals]. [Marr:C] Even there
 the developmental question is open: chick object permanence developed without occlusion
 events but failed with temporally non-smooth objects, which Prasad and colleagues read as
 confirming a prediction of temporal learning models [@prasad2019using], whereas a later
 preprint from the same laboratory reports permanence surviving thousands of contrary
-"teleporting" events [@wood2024object] (preprint). Chapter 04 treats the comparative
-object system.
+"teleporting" events [@wood2024object] (preprint). [Marr:C] Chapter 04 treats the
+cross-species object-tracking signature.
 
 **Challenge and response.** Developmental-systems theorists argue that the
 nativist–empiricist debate distracts from developmental process, citing spatial
@@ -122,10 +128,9 @@ core systems are the start state of learning, not its end [@spelke2007core;
 @carey2009origin]; the substantive disputes are better addressed system by system, as in
 the sections that follow.
 
-*Open problem.* Whether core knowledge is perceptual or conceptual is not settled by the
-behavioural record alone. A test would ask whether a core representation can enter an
-inference outside its input domain while keeping its signature limit, which the
-perceptual reading forbids and the conceptual reading allows.
+*Open problem.* The behavioural record alone does not settle whether core knowledge is
+perceptual or conceptual; the test is whether a core representation keeps its signature
+limit when it enters an inference outside its input domain.
 
 ## 3. Objects: principles, discrete indexes and kinds
 
@@ -175,9 +180,9 @@ at a cost. This is the clearest case of discrete symbolic structure in infancy: 
 variable (the index) persists while its values (features) are bound, changed or lost.
 [Marr:A]
 
-*The theory.* Object files and Pylyshyn's FINSTs were introduced as discrete indexes that
-pick out and track individuals by spatiotemporal continuity, with features bound to each
-file [@kahneman1992reviewing; @pylyshyn1989role; @pylyshyn2001visual; @scholl2001objects];
+*The theory.* Object files and Pylyshyn's FINSTs ("fingers of instantiation") were
+introduced as discrete indexes that pick out and track individuals by spatiotemporal
+continuity, with features bound to each file [@kahneman1992reviewing; @pylyshyn1989role; @pylyshyn2001visual; @scholl2001objects];
 adults track about four to five targets among identical distractors
 [@pylyshyn1988tracking]. Leslie and colleagues applied the idea to infants: an index points
 to an object without representing its properties, so *individuation* (assigning an index)
@@ -216,8 +221,8 @@ objects but remember the featural identity of only one [@kibbe2011infants]. Nine
 use shape (not colour) to identify two objects whose locations switch
 [@kaldy2003identification], 6.5-month-olds store only one object with bound shape when
 another hiding intervenes [@kaldy2005memory], and 4-month-olds keep identity or location
-across occlusion, but not their binding [@mareschal2003what]. Nine-month-olds' memory for the shape of a probed object fails when
-it is one of three hidden objects but not one of two, and 12-month-olds succeed; Kibbe and
+across occlusion, but not their binding [@mareschal2003what]. Nine-month-olds' memory for
+the shape of a probed object fails when it is one of three hidden objects but not one of two, and 12-month-olds succeed; Kibbe and
 Leslie conclude that infant working memory "supports a small number of featureless object
 representations that index the current locations of objects", to which features can be
 bound only at substantial cost [@kibbe2013object]. When a humanlike doll and a ball were
@@ -226,11 +231,12 @@ its perceptual identity, so an index may carry conceptual content without percep
 features [@kibbe2019conceptually]. Visual short-term memory capacity rises from one item
 in the youngest infants to up to four by 13 months [@rosssheehy2003development]. [Marr:A]
 
-The index-plus-binding architecture is an early case of role–filler independence: the
-same index keeps its identity while its bound features change. [Marr:A] The gap research
-extends note 05's treatment of object files as the small-number system: index and features
-dissociate in development and in memory, which supports reading the index as a variable
-rather than a stored percept, on evidence that so far comes from one laboratory.
+The index-plus-binding architecture is variable–value binding of the kind role–filler
+independence requires: the same index keeps its identity while its bound features change.
+The converse half, one feature value bound to different indexes without loss of either,
+has not been tested separately in infants. [Marr:A] Index and features thus dissociate in
+development and in memory, which supports reading the index as a variable rather than a
+stored percept.
 
 *Implementation and the adult bridge.* In adults, inferior intraparietal activity is fixed
 at about four objects whatever their complexity, while superior intraparietal and lateral
@@ -242,9 +248,11 @@ pointers predicts. In infants, 6-month-olds show a burst of gamma-band EEG over 
 cortex during occlusion [@kaufman2003representing], right temporal oscillations follow
 only a disappearance consistent with continued existence [@kaufman2005oscillatory], and
 gamma activity is greater for two occluded objects than for one at 6 to 8 months
-[@leung2016oscillatory]. [Marr:I] Two cautions apply: in adults the transient induced
-gamma response tracks miniature saccades [@yuvalgreenberg2008transient], and the infant
-gamma results come from one group. Chapter 08 develops the implementation.
+[@leung2016oscillatory]. [Marr:I] If this signal indexes maintenance, its rise from one
+object to two is the load signature of Table 2, not yet shown to be content-independent.
+[Marr:A/I] Two cautions apply: in adults the transient induced gamma response tracks
+miniature saccades [@yuvalgreenberg2008transient], and the infant gamma results come from
+one group. Chapter 08 develops the implementation.
 
 *Discreteness tested directly.* Table 2 applies the gap note's discreteness diagnostics.
 In adults, continuous-resource models challenge discrete storage
@@ -261,7 +269,7 @@ note 16).
 | Diagnostic | Infants | Adults | Status |
 |---|---|---|---|
 | Ratio-independent catastrophic failure above the limit | Yes: 1 vs 4 [@feigenson2005limits] | Discrete item limit favoured [@luck2013visual] | Replicated across tasks |
-| Index survives feature loss | Yes, at 6 months [@kibbe2011infants] | Features fail independently [@fougnie2011object] | One laboratory in infants |
+| Index survives feature loss | Yes, at 6 months [@kibbe2011infants] | Features fail independently [@fougnie2011object] | One research group in infants |
 | Categorical content without percept | Yes, at 6 months [@kibbe2019conceptually] | Not tested in this form | Single study |
 | Content-independent load signal | Partial: gamma greater for two objects than one [@leung2016oscillatory] | Yes [@thyer2022storage; @xu2006dissociable] | Infant data from one group |
 | All-or-none loss (banded guessing) | Not tested | Yes [@ngiam2023distinguishing; @adam2017clear] | Contested by resource models |
@@ -275,9 +283,10 @@ separate features in separate discrete slots with predicate–argument structure
 the multiple-slots view; the infant data fit it, but whether features from different
 dimensions fail independently in infants is untested (Chapter 13).
 
-*Open problem.* The "index without features" signature has been shown only by the Leslie
-and Kibbe laboratories; a preregistered multi-laboratory replication would settle whether
-the infant index is a bare variable with separately stored values.
+*Open problem.* The "index without features" signature has been shown only by one
+research group (Leslie, Kibbe and colleagues); a preregistered multi-laboratory
+replication would settle whether the infant index is a bare variable with separately
+stored values.
 
 ### 3.3 Kind-based individuation
 
@@ -290,13 +299,14 @@ a precondition. [Marr:A]
 Xu and Carey found that 10-month-olds used spatiotemporal information but not property or
 kind contrasts (a duck and a truck emerging alternately from one screen) to establish two
 numerically distinct objects, whereas 12-month-olds succeeded with kind contrasts; they
-proposed that the earliest sortal is the general one, *physical object*
+proposed that the earliest sortal (a concept that supplies criteria for individuating and
+re-identifying things of a kind) is the general one, *physical object*
 [@xu1996infants; @xu1999infants]. Manual search converged: given only property or kind
 information, 12-month-olds but not 10-month-olds searched for a second object
 [@vandewalle2000bases]. Twelve-month-olds individuated by cross-kind shape differences
 but not by colour, size, pattern or within-kind shape differences, so kind-based
-individuation is only beginning at the end of the first year [@xu2004emergence]. Two distinct labels, but not
-one label, two tones, two sounds or two emotional expressions, enabled 9-month-olds to
+individuation is only beginning at the end of the first year [@xu2004emergence]. Two
+distinct labels, but not one label, two tones, two sounds or two emotional expressions, enabled 9-month-olds to
 individuate two objects, and Xu proposed that words act as "essence placeholders" for kind
 concepts [@xu2002role; @xu2007sortal]. [Marr:A]
 
@@ -317,8 +327,8 @@ what the maintained representation encodes.)
 overriding property evidence [@xu2005object]. Stavans and colleagues propose that an
 object-file system and a physical-reasoning system both bear on individuation, and that
 when they disagree infants suffer "catastrophic individuation failures", holding no
-expectation about how many objects are present [@stavans2019catastrophic]; priming the object-file system with object arrays or novel
-labels let 7- to 13-month-olds detect violations involving an as-yet-unidentified feature
+expectation about how many objects are present [@stavans2019catastrophic]; priming the
+object-file system with object arrays or novel labels let 7- to 13-month-olds detect violations involving an as-yet-unidentified feature
 earlier than usual [@lin2021objectfile]. [Marr:A]
 
 **Comparative evidence and the amended verdict.** In the "tunnel effect", rhesus monkeys
@@ -330,18 +340,19 @@ discuss possible associative alternatives [@phillips2007evidence], great apes
 individuated by property and kind
 [@mendes2008ape], and young chicks individuated by colour, shape or size and, with the
 caveat that property differences cannot be fully excluded, by kind
-[@fontanari2011object; @fontanari2014use]. [Marr:A] Gap note 16 concludes, and this
-chapter follows it in qualifying note 05, that the strong claim that kind sortals depend on
-language is not supported, while the weaker claim, that labels help human infants recruit
-kind information, survives. The phenomenon is robust across laboratories, tasks and
+[@fontanari2011object; @fontanari2014use]. [Marr:A] Following gap note 16, which qualifies
+note 05, the strong claim that kind sortals depend on language is not supported, while the
+weaker claim, that labels help human infants recruit kind information, survives. The
+thesis follows from task dependence: if property and kind contrasts are used at 9 to 10
+months in simpler tasks, after function demonstrations or with labels, success at 12
+months in the Xu–Carey task cannot mark the first appearance of the representation,
+whatever its format. [Marr:A] The phenomenon is robust across laboratories, tasks and
 species, but its onset is task-dependent and no multi-laboratory replication of the
-Xu–Carey paradigm was found. The animal results
-establish individuation without language but not sortals with identity conditions, as
-Mendes and colleagues note [@mendes2008ape].
+Xu–Carey paradigm was found. The animal results establish individuation without language
+but not sortals with identity conditions, as Mendes and colleagues note [@mendes2008ape].
 
-*Open problem.* Does a 10-month-old, or a monkey, treat a transformed object as the same
-individual across a change of kind under the controls used in infant individuation work?
-That test would separate sortals from property clusters.
+*Open problem.* No study tests whether infants or monkeys keep an individual's identity
+across a change of kind, the test that would separate sortals from property clusters.
 
 ## 4. Number: two core systems, neither with exact symbols above three
 
@@ -359,8 +370,8 @@ improving later in the first year [@lipton2003origins]. Six-month-olds also disc
 ratios between quantities that differ by a factor of two but not 1.5
 [@mccrink2007ratio]. Newborns, at a mean age of 49 hours, matched auditory sequences to
 visual arrays by number at 3:1 (4 vs 12 and 6 vs 18; 15 of 16 infants in each experiment)
-but not reliably at 2:1 (p = .071) [@izard2009newborn]. In the same paradigm newborns succeeded at 3 versus 9 but
-failed with pairs including 2 (2 vs 6) at the same ratio, a small–large dissociation
+but not reliably at 2:1 (p = .071) [@izard2009newborn]. In the same paradigm newborns
+succeeded at 3 versus 9 but failed with pairs including 2 (2 vs 6) at the same ratio, a small–large dissociation
 already at birth, though with the boundary between 2 and 3; the authors leave open
 whether newborns have a separate small-set system limited to two items or a single system
 that is non-functional or very imprecise for small numbers [@coubart2014dissociation].
@@ -373,9 +384,8 @@ the register is abstract: a single visual magnitude cannot carry an auditory seq
 habituation studies found that infants tracked continuous extent (contour length, area)
 rather than number when the two were dissociated [@clearfield1999number;
 @feigenson2002infants], while large-number discrimination survives these controls
-[@xu2005number]. In manual search, expectations followed the number of individuals
-[@feigenson2003tracking]; in cracker choice, total extent
-[@feigenson2002representations]. Which quantity the OTS delivers depends on the task.
+[@xu2005number]. Since manual search follows the number of individuals and cracker choice
+follows total extent (section 3.2), which quantity the OTS delivers depends on the task.
 [Marr:A]
 
 *Neural dissociations.* In 3-month-olds, changes in number engage a right
@@ -397,9 +407,9 @@ pattern [@cohen2002infants]. A meta-analysis of 12 studies
 (26 samples, 550 infants) found a summary effect of d = +0.34, probably inflated by
 moderate publication bias but positive after correction [@christodoulou2017babies].
 [Marr:C] Inside the camp, object-file models of the scene rather than numerical symbols are
-held to explain the pattern [@uller1999representations; @feigenson2004core]: on the
-meta-analytic evidence the effect is reliable but small, and on the camp's own reading its
-best explanation is the OTS, not number concepts. [Marr:A]
+held to explain it [@uller1999representations; @feigenson2004core]: the effect is reliable
+but small, and on the camp's own reading its best explanation is the OTS, not number
+concepts. [Marr:A]
 
 **Challenge: number or continuous magnitude?** A target article argues that the "number
 sense" is a sense of magnitude and that infant, adult and animal results can be explained
@@ -424,23 +434,23 @@ collection [@feigenson2004core; @rugani2014small]. [Marr:A]
 cross-modal: it meets D1 (a distinct register with type-specific operations of comparison
 and approximate addition and subtraction) but not D2. The OTS is discrete in D2 (one, two
 or three pointers) but carries no symbol for cardinality, which is implicit in how many
-pointers are active. [Marr:A] Neither contains discrete symbols for exact numbers above
-three. On Carey's account the first numeral meanings are built from enriched parallel
-individuation together with natural-language set quantification, with analog magnitudes
+pointers are active. [Marr:A] On Carey's account the first numeral meanings are built
+from enriched parallel individuation together with natural-language set quantification, with analog magnitudes
 integrated later [@carey2009origin]; Chapter 07 evaluates the account.
 
-*Open problem.* No independent laboratory has replicated the newborn number-matching
-result, and no large multi-laboratory infant number study exists. An independent
-replication with rate and total duration dissociated would settle whether an abstract
-numerical register is present at birth.
+*Open problem.* The newborn number-matching result lacks an independent replication; one
+with rate and total duration dissociated would settle whether an abstract numerical
+register is present at birth.
 
 ## 5. Geometry: places, forms and the reorientation debate
 
-**Thesis.** Young children reorient by an analog code for the distance and direction of
-extended surfaces, and a second system analyses the shape of forms; both are selective in
+**Thesis.** Young children reorient by a code for the distance and direction of extended
+surfaces, analog by inference rather than by a tested signature, and a second system
+analyses the shape of forms; both are selective in
 the metric properties they encode. The geometric case supports specialised computation
 over metric primitives more securely than it supports strict encapsulation, and the claim
-that language combines the two systems online has not survived replication. [Marr:A]
+that language combines geometric and landmark information online in adults has not
+generalised beyond its original conditions. [Marr:A]
 
 *Places.* Disoriented 18- to 24-month-olds in a rectangular room searched the correct
 corner and its geometric equivalent equally often, ignoring a distinctive coloured wall
@@ -452,7 +462,10 @@ discrete objects as beacons rather than as a geometric frame [@lee2006reorientat
 @lee2011young].
 Two-year-olds in fragmented rhombic and rectangular arenas reorient by surface distances
 and directions (sense) but not by surface lengths or corner angles: the navigation system
-encodes some, not all, Euclidean properties [@lee2012navigation]. [Marr:A]
+encodes some, not all, Euclidean properties [@lee2012navigation]. A congenitally blind
+2.5-year-old took the appropriate new path between two objects after travelling to each
+from a third, which the authors read as use of the layout's Euclidean properties (a
+single-child case study) [@landau1981spatial]. [Marr:A]
 
 *Forms.* A second core geometric system analyses visual forms by size-invariant shape
 (length ratios and angles) but is insensitive to sense (mirror images); preschoolers
@@ -478,9 +491,9 @@ landmark search, with selective use of distance and sense [@lee2006reorientation
 like children and rats, remembering geometric and landmark information but failing to
 conjoin them [@hermervazquez1999sources]. The result has not generalised: it appeared
 only under incidental learning, a spatial secondary task impeded feature use at least as
-much, and there was no impairment in a larger room [@ratliff2008language; @hupbach2007spatial].
-Gap note 15 adds two results that tell against the adult claim: people with severe agrammatic
-or global aphasia integrated landmark and geometry like controls, even under a concurrent
+much, and there was no impairment in a larger room [@ratliff2008language;
+@hupbach2007spatial]. Gap note 15 adds two results that tell against the adult claim:
+people with severe agrammatic or global aphasia integrated landmark and geometry like controls, even under a concurrent
 verbal task [@bek2010language], and in healthy adults shadowing disrupted reorientation
 only when instructions were unclear and extraneous visual information was present, with
 prose and non-word syllables having similar effects [@bek2013dual]. [Marr:A] Following the
@@ -490,17 +503,19 @@ as not supported, and the original result as *contested*.
 A developmental version survives in weakened form. Four-year-olds who heard an expression
 making the red wall task-relevant ("The red wall can help you get the sticker"), with no
 "left" or "right", switched from failure to success, whereas "Look at the pretty red wall"
-did not help [@shusterman2011cognitive]. Because a non-spatial expression worked, the result is better
-read as language signalling relevance than as language supplying a combinatorial format.
+did not help [@shusterman2011cognitive]. Because a non-spatial expression worked, the
+result is better read as language signalling relevance than as language supplying a combinatorial format.
 Nicaraguan signers with richer spatial language search better [@pyers2010evidence], which
 bears on language building spatial representations over development rather than running
 them online. [Marr:A] Chapter 07 weighs the language–thought relation.
 
 **Format.** The place system represents metric distance and direction of surfaces,
 continuous quantities in an analog code, and is limited in what it combines with; the
-form system codes shape relations [@spelke2010beyond; @spelke2022babies]. Neither is
-discrete in D2. The symbolic claim in this domain is about distinct registers with
-specialised operations (D1) and about their encapsulation and later combination, not
+form system codes shape relations [@spelke2010beyond; @spelke2022babies]. The analog
+reading rests on what is encoded and on the parallel with animal reorientation (Chapter
+03); no format diagnostic such as a ratio signature has been applied to the child place
+system in the work reviewed here, and neither system shows D2 discreteness. The symbolic
+claim in this domain is about distinct registers with specialised operations (D1) and about their encapsulation and later combination, not
 about a discrete geometric vocabulary. [Marr:A]
 
 *Open problem.* No reorientation data for pre-walking infants were found. Can a looking-time
@@ -509,10 +524,10 @@ show the same selectivity for distance and sense?
 
 ## 6. Agents, event roles and social partners
 
-**Thesis.** Infants represent the goal of an agent's action, expect agents to act
-efficiently and represent abstract agent and patient roles by 7 months; the replication
-record supports caution about the goal-encoding demonstrations and rejects some
-higher-level social claims. [Marr:C/A]
+**Thesis.** Infants represent the goal of an agent's action and expect agents to act
+efficiently, and one study finds abstract agent and patient roles at 7 months; the
+replication record supports caution about the goal-encoding demonstrations, and
+multi-laboratory tests have failed to support some higher-level social claims. [Marr:C/A]
 
 *Goals and efficiency.* Six- and 9-month-olds habituated to a hand reaching for one of two
 toys looked longer, after the toys swapped places, when the hand grasped the new toy than
@@ -527,9 +542,7 @@ to a self-propelled box [@luo2005selfpropelled]; 6-month-olds expect agents to m
 action cost [@liu2017six]; and 10-month-olds infer that an agent values more the goal it
 pays more to reach, generalising cost across height, width and incline, which the authors
 take to implicate an abstract variable such as force, work or effort [@liu2017ten].
-[Marr:A] A quantity that generalises across physically different manipulations is the
-kind of variable the charter has in mind, though whether infants represent one variable
-or three learned similarities has not been tested.
+[Marr:A]
 
 *Event roles.* Seven-month-olds (N = 143) shown different interactions in which A acted on
 B showed surprise in habituation and pupillometry when the roles reversed. The authors
@@ -538,8 +551,8 @@ of thematic-role structure they say a propositional language of thought implies,
 combinatorial capacity [@papeo2024abstract]. A cross-population review finds strong
 support for abstract Agent and Patient categories; clear evidence that Goal and Recipient
 are abstract, but mixed evidence on whether they form one category or two; and no clear
-evidence of abstraction for Instrument [@rissman2019thematic]. [Marr:A] The 7-month result is a single study and was shown only
-for social interactions.
+evidence of abstraction for Instrument [@rissman2019thematic]. [Marr:A] The 7-month result
+is a single study and was shown only for social interactions.
 
 *Social partners.* Young infants prefer to look at native-language speakers, older infants
 accept toys from them and preschoolers choose them as friends, with accent sufficing
@@ -552,8 +565,8 @@ for an agent system.
 the target toy, while seven teams' analyses of the same infants' pupil dilation diverged,
 two finding no significant effects [@sirois2023pupil]. A two-laboratory replication of
 goal-based anticipation (after Cannon and Woodward, 2012) found that infants anticipate
-paths, not goals [@ganglmayer2019infants]. ManyBabies 4 (37 laboratories, 567 included infants aged 5.5 to
-10.5 months) found no preference for helpers over hinderers, 49.34 percent choosing the
+paths, not goals [@ganglmayer2019infants]. ManyBabies 4 (37 laboratories, 567 included
+infants aged 5.5 to 10.5 months) found no preference for helpers over hinderers, 49.34 percent choosing the
 helper [@lucca2025infants], contrary to the original report [@hamlin2007social]. For
 implicit false belief, a preregistered adult replication of four anticipatory-looking tasks
 reliably replicated only one, which failed once confounds were removed
@@ -570,10 +583,15 @@ measure, so the anticipatory-looking failures bear on them only indirectly. No
 multi-laboratory replication of the rational-action paradigm [@gergely1995taking] was
 found.
 
-*Open problem.* Does the agent/patient structure found at 7 months extend to non-social
-causal events, and does a multi-laboratory replication of the rational-action and
-goal-encoding paradigms, with path and goal manipulated orthogonally, reproduce goal
-encoding?
+**Format.** No Table 1 diagnostic has been applied to the agent system. The cost that
+10-month-olds generalise across height, width and incline is a candidate D1 register with
+a magnitude value, though one variable has not been distinguished from three learned
+similarities; agent and patient, if the 7-month result holds, are distinct role registers
+whose fillers change across events. [Marr:A]
+
+*Open problem.* Does the 7-month agent/patient structure extend to non-social causal
+events, and does goal encoding survive a multi-laboratory replication with path and goal
+manipulated orthogonally?
 
 ## 7. Algebraic rule learning: design, meta-analytic profile and replication failure
 
@@ -600,8 +618,8 @@ animal sounds, and from non-speech more readily after hearing the rule in speech
 [@marcus2007infant]; they learned rules over pictures of dog breeds [@saffran2007dog].
 Visual rule learning was fragile: 8-month-olds habituated to ABB distinguished it from ABA
 but not from AAB, and ABA was not learned at 8 or 11 months [@johnson2009abstract];
-5-month-olds learned from multimodal but not unimodal input [@frank2009information]. Twelve-month-old bilinguals learned two
-structures, each predicting a different screen location, whereas monolinguals learned one
+5-month-olds learned from multimodal but not unimodal input [@frank2009information].
+Twelve-month-old bilinguals learned two structures, each predicting a different screen location, whereas monolinguals learned one
 [@kovacs2009flexible]; 7-month-olds learned a "repetition pattern of repetition patterns",
 but only when the word structure had adjacent repetitions [@kovacs2014hierarchical].
 [Marr:A]
@@ -611,7 +629,10 @@ adjacent-repetition (ABB) syllable sequences than to random ABC sequences, with 
 growing over exposure, but do not discriminate non-adjacent ABA from ABC
 [@gervain2008neonate]; they encode both the identity and the sequential position of the
 repetition [@gervain2012binding], and they discriminate AAB from ABC tone sequences with a
-decreasing rather than increasing response [@nallet2023neonate]. [Marr:I] High-density EEG
+decreasing rather than increasing response [@nallet2023neonate]. [Marr:I] Linking
+inference: because the sequences are built from many different syllables, a response that
+separates ABB from ABC tracks the repetition relation rather than particular tokens; that
+licenses an identity detector [Marr:A], not a rule over variables. High-density EEG
 in 150 five-month-olds showed that after brief pairing of ABA or AAB structures with
 arbitrary pictures (a fish, a lion), infants expected the structure-appropriate picture for
 new words and generalised to the reversed order, picture before structure, which the
@@ -636,33 +657,30 @@ paper by Kovács and Mehler, on cognitive gains rather than rule learning, also 
 close multi-centre replication [@spit2023robustness]. [Marr:C] No published reply by
 Marcus or co-authors to ManyBabies 3 was found.
 
-**Responses available to the camp.** Neural measures show sensitivity to repetition
-structure independently of looking time [@gervain2008neonate; @kabdebon2019symbolic], and
-the effect depends on communicative framing [@rabagliati2019profile]. Neither restores the
-behavioural effect: the meta-analysis pooled the literature the registered replications
-tested, and ManyBabies 3 found no moderation by procedure.
+**Responses available to the camp.** Neural sensitivity to repetition structure
+[@gervain2008neonate; @kabdebon2019symbolic] and dependence on communicative framing
+[@rabagliati2019profile] do not restore the behavioural effect: the meta-analysis pooled
+the literature the registered replications tested, and ManyBabies 3 found no moderation by
+procedure.
 
 **Internal debate: variables or perceptual primitives?** Marcus holds that infant rule
 learning implements operations over variables [@marcus1999rule; @marcus2001algebraic].
 Endress and colleagues argue that much of it reflects perceptual primitives, an identity
 detector and edge-based positional codes, which explains why ABB is easier than ABA
 [@endress2009perceptual; @pena2002signal]; their tone-grammar evidence comes from adults
-[@endress2007perceptual]. Seven- and 12-month-olds learned
-a rule predicated on *same* but not one predicated on *different*, and 14-month-olds'
+[@endress2007perceptual]. Seven- and 12-month-olds learned a rule predicated on *same* but not one predicated on *different*, and 14-month-olds'
 match- and non-match-to-sample performance suggested reliance on *same* only
 [@hochmann2018infants; @hochmann2016infants].
 Ferry, Hespos and Gentner failed to replicate single-exemplar same/different
 generalisation at 7 and 9 months but found it with four exemplars, with signatures of
-analogical comparison [@ferry2015prelinguistic]. [Marr:A] *Same* without *different*, the adjacent-over-non-adjacent asymmetry from
-birth and the speech advantage fit an identity primitive better than a general algebra,
+analogical comparison [@ferry2015prelinguistic]. [Marr:A] *Same* without *different*, the
+adjacent-over-non-adjacent asymmetry from birth and the speech advantage fit an identity primitive better than a general algebra,
 though an identity primitive whose output can be bound to an arbitrary label
 [@kabdebon2019symbolic] is already more than a perceptual detector.
 
-*Open problem.* A preregistered multi-laboratory study with neural measures (EEG response
-to new-token ABA/ABB items) would show whether generalisation appears where looking-time
-measures failed; and a rule that binds a variable to a non-identity relation (for example
-AB-then-BA reversals with new tokens) would dissociate an identity detector from a
-variable-based rule.
+*Open problem.* Would neural measures in a preregistered multi-laboratory study show
+generalisation where looking times failed, and would a non-identity rule (AB-then-BA with
+new tokens) dissociate an identity detector from a variable-based rule?
 
 ## 8. Pre-verbal logic: disjunctive inference or minimal models?
 
@@ -677,12 +695,11 @@ object's identity was ambiguous between two (a snake or a ball scooped into a cu
 resolved by elimination looked longer at outcomes inconsistent with the disjunctive
 syllogism, and at the moment of potential deduction their pupils dilated and their gaze
 moved to the ambiguous object, with oculomotor markers resembling adults'
-[@cesanaarlotti2018precursors]. Fourteen-month-olds
-used a disjunctive inference about a hidden object's identity to evaluate an agent's
+[@cesanaarlotti2018precursors]. Fourteen-month-olds used a disjunctive inference about a hidden object's identity to evaluate an agent's
 reaching [@cesanaarlotti2020infants], and 10-month-olds inferred by elimination which of
 two faces matched a voice, with a pupillary response at the inference point
-[@ekramnia2021disjunctive]. Seventeen-month-olds, but not 16- or 14-month-olds, map a novel word to a novel rather
-than a familiar object [@halberda2003development], and in children and adults the familiar
+[@ekramnia2021disjunctive]. Seventeen-month-olds, but not 16- or 14-month-olds, map a novel
+word to a novel rather than a familiar object [@halberda2003development], and in children and adults the familiar
 object is inspected and rejected before the novel one is selected, the gaze profile of a
 disjunctive syllogism [@halberda2006dax]. Quilty-Dunn, Porot and Mandelbaum list logical
 operators among the language-of-thought properties supported by infant and animal
@@ -692,8 +709,8 @@ reasoning [@quiltydunn2023best]. [Marr:A]
 location, but in a four-cup version that separates the disjunctive syllogism from "avoid
 the empty cup" strategies, 3- to 5-year-olds succeeded and 2.5-year-olds did not
 [@mody2016emergence]. In two exclusion paradigms, a two-cup task adapted from comparative
-work (Chapter 04) and a blicket-detector task, infants failed at 15 months, succeeded
-fragilely at 17 months and robustly by about 20 months; Feiman, Mody and Carey propose a
+work (Chapter 04) and a blicket-detector task (a box that activates only for some
+objects), infants failed at 15 months, succeeded fragilely at 17 months and robustly by about 20 months; Feiman, Mody and Carey propose a
 leaner "1-to-1 mapping" account, a mapping between working-memory object models and the
 visible objects without negation or disjunction, which their data favour for the
 12-month-old results, while treating the masking of earlier competence by task demands as
@@ -704,8 +721,7 @@ only at 5 years, with younger children behaving as if "or" were inclusive
 possibility symbolically, from *minimal* representations, which encode no modal status,
 and argue that infant successes can be minimal [@leahy2020acquisition]; 3-year-olds
 choosing between a singleton and a pair behave as if they build one overly specific model
-[@leahy2022minimal]. Carey
-concludes that there is no good evidence for non-linguistic deductive reasoning with the
+[@leahy2022minimal]. Carey concludes that there is no good evidence for non-linguistic deductive reasoning with the
 disjunctive syllogism and that animals and pre-linguistic children "probably do not make
 logical inferences", while granting that some non-linguistic systems show several
 language-of-thought features [@carey2023nonlinguistic]; a preprint comment offers an
@@ -743,10 +759,9 @@ decisive test, the last row, has not been run: Feiman and colleagues propose a s
 which the two accounts predict different looking outcomes [@feiman2022development]. No
 independent replication of Cesana-Arlotti et al. (2018) was found.
 
-*Open problem.* Do 12-month-olds pass a version of the Cesana-Arlotti scenes in which the
-1-to-1 mapping and disjunctive-syllogism accounts predict different looking outcomes? Does
-infants' first success with *different* (the negation of *same*, section 7) coincide with
-the emergence of exclusion by negation at 17 to 20 months?
+*Open problem.* Do 12-month-olds pass Cesana-Arlotti scenes in which the two accounts
+predict different looking outcomes, and does first success with *different* (the negation
+of *same*, section 7) coincide with exclusion by negation at 17 to 20 months?
 
 ## 9. Composition and external symbols before language production
 
@@ -759,14 +774,13 @@ composition triggered by language comprehension, not composition without languag
 
 Twelve-month-olds taught two novel quantity words (*mize* for one, *padu* for two) looked
 to the named set on hearing a novel combination such as "padu duck": they composed kind and
-quantity concepts online [@pomiechowska2024early]. With abstract event roles [@papeo2024abstract], hierarchical
-repetition patterns [@kovacs2014hierarchical], abstract *same* [@hochmann2018infants] and
+quantity concepts online [@pomiechowska2024early]. With abstract event roles
+[@papeo2024abstract], hierarchical repetition patterns [@kovacs2014hierarchical], abstract *same* [@hochmann2018infants] and
 object files as pointers with bound features [@green2021object], this is the strongest
 current case that infant representations have language-of-thought structure
 [@quiltydunn2023best; @quiltydunn2020perceptual], although the kind-by-quantity, event-role
 and *same* results are each single studies and the index-without-features result comes from
-one laboratory (section 10). [Marr:A] Against it stands Spelke's view
-that core systems are encapsulated and combined by language as a domain-general
+one research group (section 10). [Marr:A] Against it stands Spelke's view that core systems are encapsulated and combined by language as a domain-general
 combinatorial medium [@spelke2003makes; @spelke2022babies]. The online version of that view
 fails for adult reorientation (section 5); the developmental version is untouched by the
 kind-by-quantity result, because its input was verbal (Chapter 07).
@@ -785,21 +799,20 @@ and sign. Chapter 07 treats these findings as the precondition for bootstrapping
 focused attention on object categories [@waxman1995words]. At 6 and 12 months a novel word,
 but not a tone sequence, supported object categorisation [@fulkerson2007words], and of
 forty-six 3- to 4-month-olds, those who heard a labelling phrase categorised and those who
-heard tones did not [@ferry2010categorization]. Lemur vocalisations also
-supported categorisation at 3 to 4 months but backward speech did not, and by 6 months
+heard tones did not [@ferry2010categorization]. Lemur vocalisations also supported
+categorisation at 3 to 4 months but backward speech did not, and by 6 months
 only human vocalisations did [@ferry2013nonhuman; @perszyk2016listening]; hearing
 4-month-olds categorised when a woman signed, but not when she only pointed and gazed
-[@novack2021sign]. Waxman and colleagues argue that early word
-learning entails reference, not mere association [@waxman2009early;
-@perszyk2018linking]. Label effects on individuation (section 3.3) [@xu2002role] and label–structure
-binding (section 7) [@kabdebon2019symbolic] belong to the same picture. [Marr:A] **Challenge.** Sloutsky and
+[@novack2021sign]. Waxman and colleagues argue that early word learning entails
+reference, not mere association [@waxman2009early; @perszyk2018linking]. Label effects on
+individuation (section 3.3) [@xu2002role] and label–structure binding (section 7)
+[@kabdebon2019symbolic] belong to the same picture. [Marr:A] **Challenge.** Sloutsky and
 Robinson argue that some early label effects may stem from familiarity with speech and from
-auditory input affecting visual attention [@sloutsky2008role]. **Response.** Tones did not
-support categorisation at 3 to 4, 6 or 12 months while speech did, backward speech did
-not, and silent sign did at 4 months while pointing and gaze alone did not [@ferry2010categorization;
-@fulkerson2007words; @ferry2013nonhuman; @novack2021sign], and Ferguson and Waxman review
-the attentional alternatives [@ferguson2017linking]. The positive findings come mainly from one research
-group, however, and lack a multi-laboratory replication. Relational labels did not help
+auditory input affecting visual attention [@sloutsky2008role]. **Response.** The controls above
+(tones at the ages tested, backward speech, pointing and gaze without sign) answer that
+account [@ferry2010categorization; @fulkerson2007words; @ferry2013nonhuman;
+@novack2021sign], and Ferguson and Waxman review the attentional alternatives
+[@ferguson2017linking]. The positive findings come mainly from one research group, however, and lack a multi-laboratory replication. Relational labels did not help
 12-month-olds abstract *same* and *different* [@anderson2022evidence], and most 2- and
 3-year-olds who produce "same" and "different" do not comprehend them until about 4
 [@hochmann2026hard] (preprint). These results fit Carey's claim that early words act as
@@ -822,8 +835,7 @@ took it to refer to the real object [@preissler2004pictures], and many 15- to
 24-month-olds extended a word learned from a picture book to the real object; when the
 object's colour differed from the picture's, however, no age group made a consistent
 referential choice and only 24-month-olds extended the word reliably
-[@ganea2009toddlers]. Two-year-olds
-construe pictures both as representations and as objects [@preissler2007twoyearolds];
+[@ganea2009toddlers]. Two-year-olds construe pictures both as representations and as objects [@preissler2007twoyearolds];
 low-functioning children with autism, unlike controls matched on receptive language, mapped
 the word onto the picture, which Preissler reads as association without symbolic construal
 [@preissler2008associative]. The contrast shows that the reference criterion discriminates.
@@ -837,7 +849,9 @@ three of four conditions, and above chance when given one trial in each of four 
 suggesting that perseveration masks earlier understanding [@suddendorf2003early].
 **Response.** Dual representation predicts easier success with photos than with models,
 and the shrinking-room and window manipulations isolate it from other demands
-[@deloache1997credible; @deloache2000dual]. [Marr:A]
+[@deloache1997credible; @deloache2000dual]. [Marr:A] The order of the steps fits the same
+account, on gap note 21's inference: words, which are not salient as objects, act earliest,
+while pictures and models, which are, act later. [Marr:A]
 
 *Language as an update channel.* Twenty-two-month-olds, but not 19-month-olds, identified a
 toy solely by a property they had been told it acquired out of view [@ganea2007thinking]:
@@ -845,30 +859,28 @@ here an external symbol writes to an object representation (a single study, not 
 replicated). [Marr:A] Some chimpanzees use scale models [@kuhlmeier1999scale;
 @kuhlmeier2002chimpanzees] and two of three lexigram-trained chimpanzees sorted new
 lexigrams by category from the names alone [@savagerumbaugh1980reference], so the criteria
-are not uniquely human (Chapter 06); whether any animal can update an absent object's
-representation from a symbol alone has not, in the sources reviewed, been tested.
+are not uniquely human (Chapters 06 and 07); whether any animal can update an absent
+object's representation from a symbol alone has not, in the sources reviewed, been tested.
 
 *Open problem.* Do children who fail picture–word reference also fail scale-model and
-placeholder-based learning, as a single symbolic-construal capacity would predict? Does the
-3- to 4-month words-versus-tones effect survive a preregistered multi-laboratory
-replication?
+placeholder-based learning, as a single symbolic-construal capacity predicts, and does the
+3- to 4-month words-versus-tones effect survive a multi-laboratory replication?
 
 ## 10. The replication record and the format comparison
 
-**Thesis.** Effects that replicate across laboratories and paradigms (the ANS ratio
-signature, the OTS set-size limit, the small-room geometric reorientation pattern) are the
-best foundation for symbolic claims about infants; several higher-level claims have failed
-multi-laboratory tests, and the claims that bear most directly on symbols (the index
+**Thesis.** Effects that replicate across paradigms, and for the ANS and reorientation
+across laboratories (the ANS ratio signature, the OTS set-size limit, the small-room
+geometric reorientation pattern), are the best foundation for symbolic claims about
+infants; several higher-level claims have failed multi-laboratory tests, and the claims that bear most directly on symbols (the index
 without its features, event roles, kind-by-quantity composition, disjunctive inference)
 are mostly single-laboratory. [Marr:C]
 
 ManyBabies 1 (67 laboratories) found a reliable but smaller infant-directed-speech
 preference (d = 0.35) than the prior meta-analytic mean (0.67); for this one phenomenon
 the gap is consistent with, but does not by itself establish, inflation of published
-infant effects [@frank2020quantifying]. ManyBabies 3
-failed to find rule learning [@visser2026manybabies], ManyBabies 4 failed to find a helper
-preference [@lucca2025infants], and anticipatory-looking false-belief effects have failed
-(section 6). [Marr:C] No multi-laboratory study has yet tested the core systems'
+infant effects [@frank2020quantifying]. ManyBabies 3 [@visser2026manybabies] and 4
+[@lucca2025infants] and the anticipatory-looking false-belief studies failed (sections 6
+and 7). [Marr:C] No multi-laboratory study has yet tested the core systems'
 signature limits; their support comes from convergence across designs and species. The
 failures cluster in paradigms that infer abstract or social content from small
 looking-time differences, where the rich-interpretation challenge of section 1 also
@@ -878,22 +890,23 @@ bites.
 
 | System | Format (D1 / D2) | Signature limits | Replication status | Key sources |
 |---|---|---|---|---|
-| Object indexes | Discrete pointers (D1, D2); features bound at cost | About 3; catastrophic failure above; chunking; index survives feature loss | Limit replicated across tasks; across species in birds and fish, task-dependent in primates; feature-loss signature one laboratory | [@feigenson2005limits; @kibbe2011infants] |
+| Object indexes | Discrete pointers (D1, D2); features bound at cost, their format open | About 3; catastrophic failure above; chunking; index survives feature loss | Limit replicated across tasks; across species in birds and fish, task-dependent in primates; feature-loss signature one research group | [@feigenson2005limits; @kibbe2011infants] |
 | Kind individuation | Sortal or property cluster (contested) | Spatiotemporal priority; kinds near 12 months, earlier in some tasks | Robust phenomenon; onset task-dependent | [@xu1996infants; @stavans2019catastrophic] |
 | Number: OTS | Discrete pointers, no cardinal symbol | Limit 3; fails 1 vs 4 and 3 vs 6 | Replicated | [@feigenson2002representations; @feigenson2003tracking] |
 | Number: ANS | D1 register, analog value | Ratio (3:1 at birth, 2:1 at 6 months); cross-modal | Replicated; newborn result one group, whose small–large split at birth admits a single-system reading | [@izard2009newborn; @xu2000large; @coubart2014dissociation] |
-| Places | D1 register, analog metric value | Distance and sense, not length or angle | Pattern replicated; encapsulation contested | [@hermer1994geometric; @lee2012navigation] |
+| Places | D1 register, analog metric value (inferred, not diagnosed) | Distance and sense, not length or angle | Pattern replicated; encapsulation contested | [@hermer1994geometric; @lee2012navigation] |
 | Forms | Analog shape code | Blind to sense; not integrated with layout | Few studies | [@dillon2013core] |
 | Repetition rules | Variable or identity detector (contested) | Adjacent over non-adjacent; no *different* | Behavioural effect failed multi-lab replication | [@gervain2008neonate; @visser2026manybabies] |
 | Logic | Logical symbols or minimal models (contested) | Exclusion at 17 to 20 months; exclusive "or" about 5 years | Infant looking single-group; search replicated | [@cesanaarlotti2018precursors; @feiman2022development] |
 | Agents and roles | Teleological structure; agent/patient roles | Non-mentalistic in first year; roles shown for social events only | Goal encoding contested; helper preference failed; roles single study | [@gergely2003teleological; @papeo2024abstract; @lucca2025infants] |
 | External symbols | Referential construal | Words 3 to 4 months; pictures 15 to 24 months; models about 3 years | Words-versus-tones one group; verbal update single study; others replicated within groups | [@ferry2010categorization; @deloache1987rapid; @ganea2007thinking] |
 
-**The format comparison.** Read through the D1/D2 distinction, the table resolves an
-apparent conflict. D2 discreteness (finitely differentiated values) is clearest in the
-object-index system, which holds a few pointers, loses them catastrophically above
-capacity, and keeps a pointer while losing its features (the last shown so far in one
-laboratory). [Marr:A] Number and geometry are
+**The format comparison.** Read through the D1/D2 distinction, the table resolves the
+apparent conflict between calling core systems analog and calling them symbolic. The
+object-index system is discrete in both senses: its pointers are distinct registers that
+survive the loss of their features (D1, shown so far by one research group), and the set of
+pointers takes one of a few states and fails catastrophically above them (D2); whether the
+bound features are D2 is open. [Marr:A] Number and geometry are
 D1-discrete registers with type-specific operations but analog values, symbolic in the
 sense of variables and operations, not of a discrete vocabulary. [Marr:A] The
 domain-general claims, operations over variables and logical operators, are where the
@@ -906,57 +919,72 @@ between them (Chapter 13).
 
 ## Summary
 
-- Core knowledge consists of domain-specific systems for objects, places, number, forms,
-  agents and social partners, each with a signature limit that diagnoses its format;
-  whether they are perceptual or conceptual is unresolved. [Marr:C]
-- Object files are discrete indexes: infants hold about three pointers, fail
-  catastrophically and ratio-independently above that limit, and keep a pointer when its
-  features are lost, the clearest infant case of a variable with separately bound values,
-  though the feature-loss signature has so far been shown in one laboratory. [Marr:A]
-- Following the gap research, the 12-month shift to kind-based individuation is a change in
-  which information infants recruit, not a new representational type, and language is one
-  route to kinds, not a precondition. [Marr:A]
-- The ANS is a cross-modal D1 register with analog, ratio-limited values (at 3:1 from
-  birth, in one group's newborn data); the OTS is discrete but has no cardinal symbol. Infant ERP dissociations match the
-  two signatures, if the components index the representations. [Marr:A/I]
-- Reorientation uses an analog code for surface distance and sense; strict encapsulation is
-  contested, and language as the online combiner has failed in adults with aphasia and
-  under matched secondary tasks. [Marr:A]
-- Algebraic rule learning failed close and 30-laboratory registered replications; neural
-  data show identity detection from birth and label–structure binding at 5 months, which
-  does not decide between a variable-based rule and an identity primitive. [Marr:A]
+- Core knowledge comprises domain-specific systems for objects, places, number, forms,
+  agents and social partners; where format diagnostics have been applied (objects,
+  number) their limits mark the format, and whether the systems are perceptual or
+  conceptual is unresolved. [Marr:C]
+- Object files are discrete in both senses: about three pointers that fail catastrophically
+  and ratio-independently above that limit (D2) and persist when their features are lost
+  (D1), the clearest infant case of a variable with separately bound values; the
+  feature-loss signature comes from one research group. [Marr:A]
+- The 12-month shift to kind-based individuation changes which information infants
+  recruit, not their representational type; language is one route to kinds, not a
+  precondition, and whether infant kinds are sortals is open. [Marr:A]
+- The ANS is a cross-modal D1 register with analog, ratio-limited values (3:1 at birth in
+  one group's data); the OTS is discrete without a cardinal symbol. Infant ERP
+  dissociations match the two signatures, if the components index the representations.
+  [Marr:A/I]
+- Reorientation uses a specialised code for surface distance and sense, analog by
+  inference rather than diagnosis; strict encapsulation is contested, and language as the
+  online combiner has failed in adults with aphasia and under matched secondary tasks.
+  [Marr:A]
+- Infants encode goals and expect efficient action, but goal encoding is contested,
+  helper preference failed a 37-laboratory test, and abstract agent and patient roles rest
+  on one study. [Marr:C/A]
+- Algebraic rule learning failed close and 30-laboratory replications; neural data show
+  identity detection from birth and label–structure binding at 5 months, which do not
+  decide between a variable-based rule and an identity primitive. [Marr:A]
 - Pre-verbal disjunctive inference is a live debate: first-year looking and pupil data are
-  argued to be predicted by both logical operators and a minimal one-model account, while search tasks
+  argued to fit both logical operators and a minimal one-model account, while search tasks
   place exclusion at 17 to 20 months. [Marr:A]
+- Composition across core systems has been shown only with words as input. [Marr:A]
 - Words act on categories from 3 to 4 months, pictures are referential by 15 to 24 months
-  and scale models are symbols at about 3 years; the best-replicated infant effects are the
-  core systems' signature limits, while several social and rule-learning claims have
-  failed multi-laboratory tests. [Marr:A]
+  and scale models are symbols at about 3 years, an order that fits dual representation.
+  [Marr:A]
+- The best-replicated infant effects are the signature limits of core systems; several
+  social and rule-learning claims failed multi-laboratory tests, and most claims bearing
+  directly on symbols are single-laboratory. [Marr:C]
 
 ## Open questions
 
 - Does a preregistered multi-laboratory replication show 6-month-olds surprised at an
   object's vanishing but not at its change of shape, and do features from different
-  dimensions fail independently in infants as in adults?
+  dimensions fail independently in infants?
 - Does a content-independent multivariate EEG load signal appear in infants and saturate at
-  the behavioural set-size limit of three?
-- Does a preregistered multi-laboratory EEG study of new-token ABA/ABB items find
-  generalisation where ManyBabies 3's looking-time measures did not?
-- Do infants learn a rule that binds a variable to a non-identity relation (AB followed by
-  BA, with new tokens), which an identity detector cannot represent?
-- In scenes where the 1-to-1 mapping and disjunctive-syllogism accounts predict different
-  looking outcomes, which outcome surprises 12-month-olds, and does it replicate in an
-  independent laboratory?
-- Does first success with *different* coincide with exclusion by negation at 17 to 20
-  months?
+  three?
+- Do infants or monkeys keep an individual's identity across a change of kind, under the
+  controls used in infant individuation work?
+- Can a core representation enter an inference outside its input domain while keeping its
+  signature limit, as the conceptual reading allows and the perceptual reading forbids?
 - Is the newborn 3:1 number-matching effect replicated by an independent laboratory with
   rate and total duration dissociated?
-- Does the 7-month agent/patient structure extend to non-social causal events, and can
-  12-month-olds compose kind and number in a purely visual task with no labels?
-- Does a reorientation task for pre-walking infants show selective use of distance and
-  sense?
+- Does children's reorientation by surface distance show a ratio signature, as an analog
+  code predicts, and does a task for pre-walking infants show selective use of distance
+  and sense?
 - Does a multi-laboratory replication of the rational-action and goal-encoding paradigms,
-  with path and goal manipulated orthogonally, reproduce goal encoding in the first year?
+  with path and goal manipulated orthogonally, reproduce goal encoding, and does the
+  7-month agent/patient structure extend to non-social events?
+- Does a preregistered multi-laboratory EEG study of new-token ABA/ABB items find
+  generalisation where ManyBabies 3's looking-time measures did not, and do infants learn
+  a non-identity rule (AB followed by BA, new tokens) that an identity detector cannot
+  represent?
+- In scenes where the 1-to-1 mapping and disjunctive-syllogism accounts predict different
+  looking outcomes, which outcome surprises 12-month-olds, and does first success with
+  *different* coincide with exclusion by negation at 17 to 20 months?
+- Can 12-month-olds compose kind and number in a purely visual task with no labels?
+- Do children who fail picture–word reference also fail scale-model use, and does the
+  3- to 4-month words-versus-tones effect survive a preregistered multi-laboratory
+  replication?
 
 ## Review log
 

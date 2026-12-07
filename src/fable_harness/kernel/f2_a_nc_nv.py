@@ -5,14 +5,18 @@ from __future__ import annotations
 import itertools
 import json
 import time
-from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 import z3
 
 from fable_harness.ir.base import SemanticsMode
-from fable_harness.ir.errors import CFSIRError, FragmentViolationError
+from fable_harness.ir.errors import (
+    CFSIRError,
+    FootprintViolationError,
+    FragmentViolationError,
+)
 from fable_harness.ir.expr_dag import ExprVar
 from fable_harness.ir.organization import (
     EditCompositeTag,
@@ -34,7 +38,18 @@ from fable_harness.ir.question import (
     QueryAST,
     QuestionIR,
 )
-from fable_harness.ir.sorts import BoolSort, EnumSort, FiniteSetSort, GroundVal, IntRangeSort, IntSort, PortSort, RealSort, TupleSort
+from fable_harness.ir.sorts import (
+    BoolSort,
+    EnumSort,
+    FiniteSetSort,
+    GroundVal,
+    IntRangeSort,
+    IntSort,
+    PortSort,
+    RealSort,
+    TupleSort,
+    validate_ground_val_against_sort,
+)
 from fable_harness.ir.transport import CandidateAccountIR, PortMapEntry, TransportIR
 from fable_harness.ir.verdicts import (
     CounterexamplePayload,
@@ -52,7 +67,13 @@ from fable_harness.ir.verdicts import (
 from fable_harness.kernel.f1_portfolio import (
     KernelResourceCaps,
     _expr_dag_is_nonlinear,
+    _intersecting_subnetwork_bg,
+    _validate_anchor_targets,
+    _validate_e_comps,
+    _validate_edit_boundary,
+    _validate_pi_for_ports,
     compile_port_map_for_env,
+    compile_port_map_with_defs,
     ensure_shared_context,
     verify_f1_portfolio,
 )
@@ -60,11 +81,17 @@ from fable_harness.kernel.finite_eval import (
     can_use_finite_single_org,
     finite_proj_set,
     finite_sol_subnetwork,
+    try_finite_eval_noncircular_answers,
     try_finite_f2_pairs,
     try_finite_query_fidelity,
 )
 from fable_harness.kernel.roles import infer_respect
-from fable_harness.kernel.z3_compiler import CompiledOrg, _z3_and, _z3_or
+from fable_harness.kernel.z3_compiler import (
+    CompiledOrg,
+    _z3_and,
+    _z3_or,
+    canonical_ground_val_key,
+)
 
 
 @dataclass(frozen=True)
@@ -122,7 +149,7 @@ def _make_verdict(
         ],
         unsettled_reasons=[],
         counterexample=counterexample,
-        details_json=json.dumps(details, sort_keys=True),
+        details_json=json.dumps(details, sort_keys=True, allow_nan=False),
     )
 
 
@@ -152,6 +179,132 @@ def _e_active_components(
 
 def _e_subnetwork_ports(co_e: CompiledOrg, comps: Sequence[str]) -> list[str]:
     return sorted({w for k in comps for w in co_e.comps[k].footprint})
+
+
+def _validate_e_comp_groups(
+    co_e: CompiledOrg,
+    active_gamma: Sequence[str],
+    subnetwork_background: Sequence[str] = (),
+    assembly_background: Sequence[str] = (),
+) -> None:
+    _validate_e_comps(co_e, active_gamma, "active_gamma")
+    _validate_e_comps(co_e, subnetwork_background, "subnetwork_background")
+    _validate_e_comps(co_e, assembly_background, "assembly_background")
+
+
+def _validate_boundary_ans_ports(
+    co_e: CompiledOrg,
+    boundary_ans_ports_e: Sequence[str],
+) -> None:
+    for w in boundary_ans_ports_e:
+        if w not in co_e.ports:
+            raise CFSIRError(
+                f"boundary_ans_ports_e references unknown port {w!r} in model organization {co_e.org.org_id!r}.",
+                port_id=w,
+            )
+
+
+def _validate_transport_pairs(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    transport: TransportIR,
+    pairs_list: Sequence[tuple[str, str]],
+    *,
+    tau_map: dict[str, str] | None = None,
+    sig_map: dict[str, str] | None = None,
+    extra_pairs: Sequence[tuple[str, str]] = (),
+) -> None:
+    id_d = co_d.org.identity_edit
+    id_e = co_e.org.identity_edit
+    if id_d not in co_d.edits:
+        raise CFSIRError(
+            f"Unknown identity_edit {id_d!r} in organization {co_d.org.org_id!r}.",
+            edit_id=id_d,
+        )
+    if id_e not in co_e.edits:
+        raise CFSIRError(
+            f"Unknown identity_edit {id_e!r} in model organization {co_e.org.org_id!r}.",
+            edit_id=id_e,
+        )
+    tmap = tau_map if tau_map is not None else {m.src_edit: m.dst_edit for m in transport.tau}
+    smap = sig_map if sig_map is not None else {m.src_boundary: m.dst_boundary for m in transport.sigma}
+    for a, b in [*pairs_list, *extra_pairs]:
+        if a not in tmap or b not in smap:
+            raise CFSIRError(
+                f"Transport {transport.transport_id!r} does not map contract pair ({a!r}, {b!r}).",
+                edit_id=a,
+                boundary_id=b,
+            )
+        _validate_edit_boundary(co_d, co_e, a, b, tmap[a], smap[b])
+
+
+def _validate_pi_for_target_ports(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    transport: TransportIR,
+    target_ports: Sequence[str],
+) -> None:
+    pi_map = {pm.target_port: pm for pm in transport.pi}
+    for w in target_ports:
+        if w not in co_e.ports:
+            raise CFSIRError(f"Unknown target port {w!r} in model organization.", port_id=w)
+        pm = pi_map.get(w)
+        if pm is None:
+            raise CFSIRError(f"Port {w!r} is missing from transport.pi.", port_id=w)
+        for sp in pm.source_ports:
+            if sp not in co_d.ports:
+                raise CFSIRError(
+                    f"PortMapEntry {w!r} references unknown source port {sp!r}.",
+                    port_id=sp,
+                )
+        target_sort = co_e.ports[w].sort
+        if pm.expr_map is not None:
+            target_tag = co_d._port_sort_to_tag(target_sort)
+            raw_compiled = co_d.compile_expr(
+                pm.expr_map,
+                set(pm.source_ports),
+                env=co_d.port_vars,
+                require_bool=False,
+                expected_sort_tag=target_tag,
+            )
+            raw_list = list(raw_compiled) if isinstance(target_sort, TupleSort) else [raw_compiled]
+            field_sorts = co_e._port_field_sorts[w]
+            if len(raw_list) != len(field_sorts):
+                raise FragmentViolationError(
+                    f"PortMapEntry {w!r} expr_map arity {len(raw_list)} != {len(field_sorts)}.",
+                    port_id=w,
+                )
+            for fi, (ex, fs) in enumerate(zip(raw_list, field_sorts)):
+                if isinstance(fs, RealSort) and z3.is_int(ex):
+                    ex = z3.ToReal(ex)
+                if isinstance(fs, RealSort) and not z3.is_real(ex):
+                    raise FragmentViolationError(
+                        f"PortMapEntry {w!r} field {fi} sort {ex.sort()} != Real.",
+                        port_id=w,
+                    )
+        if pm.value_map is not None:
+            seen_keys: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
+            for src_vals, dst_val in pm.value_map:
+                if len(src_vals) != len(pm.source_ports):
+                    raise CFSIRError(
+                        f"PortMapEntry {w!r} value_map entry has {len(src_vals)} source values, "
+                        f"expected {len(pm.source_ports)} for source_ports {pm.source_ports}.",
+                        port_id=w,
+                    )
+                src_key = tuple(canonical_ground_val_key(gv) for gv in src_vals)
+                dst_key = canonical_ground_val_key(dst_val)
+                prev = seen_keys.get(src_key)
+                if prev is not None and prev != dst_key:
+                    raise CFSIRError(
+                        f"PortMapEntry {w!r} value_map maps source tuple to conflicting outputs.",
+                        port_id=w,
+                    )
+                if prev is not None:
+                    continue
+                seen_keys[src_key] = dst_key
+                validate_ground_val_against_sort(dst_val, target_sort, port_id=w)
+                for sp, gv in zip(pm.source_ports, src_vals):
+                    validate_ground_val_against_sort(gv, co_d.ports[sp].sort, port_id=sp)
 
 
 def _full_compose_map(co: CompiledOrg) -> dict[tuple[str, str], str]:
@@ -216,18 +369,20 @@ def check_f2_and_tau(
     co_d, co_e = ensure_shared_context(co_d, co_e)
     ctx = co_d.ctx
 
+    _validate_e_comp_groups(co_e, active_gamma, subnetwork_background, assembly_background)
+    _validate_anchor_targets(co_d, transport, active_gamma)
     e_comps_all = _e_active_components(active_gamma, subnetwork_background, assembly_background)
     pairs_list = list(dict.fromkeys(contract_pairs))
     tau_map = {m.src_edit: m.dst_edit for m in transport.tau}
     sig_map = {m.src_boundary: m.dst_boundary for m in transport.sigma}
-
-    for a, b in pairs_list:
-        if a not in tau_map or b not in sig_map:
-            raise CFSIRError(
-                f"Transport {transport.transport_id!r} does not map contract pair ({a!r}, {b!r}).",
-                edit_id=a,
-                boundary_id=b,
-            )
+    _validate_transport_pairs(
+        co_d,
+        co_e,
+        transport,
+        pairs_list,
+        tau_map=tau_map,
+        sig_map=sig_map,
+    )
 
     summary = f"active_gamma={list(active_gamma)}, pairs={len(pairs_list)}"
 
@@ -307,6 +462,11 @@ def check_f2_and_tau(
                 )
 
     # 3. Whole-target bidirectional equality pi[Sol_D(a, b)] == Sol_{E|Gamma}(tau(a), sigma(b)).
+    v_e_sub = _e_subnetwork_ports(co_e, e_comps_all)
+    if not v_e_sub:
+        v_e_sub = list(co_e.port_order)
+    _validate_pi_for_target_ports(co_d, co_e, transport, v_e_sub)
+
     if _f1_certified_whole_target:
         return _make_verdict(
             claim_name,
@@ -317,10 +477,6 @@ def check_f2_and_tau(
             None,
             {"f2_passed": True, "tau_ok": True, "pairs_checked": len(pairs_list)},
         )
-
-    v_e_sub = _e_subnetwork_ports(co_e, e_comps_all)
-    if not v_e_sub:
-        v_e_sub = list(co_e.port_order)
 
     res_fin_f2 = try_finite_f2_pairs(
         co_d, co_e, transport, e_comps_all, v_e_sub, pairs_list, tau_map, sig_map, active_caps
@@ -606,11 +762,71 @@ def check_f2_and_tau(
 
 
 def _queried_d_ports(co_d: CompiledOrg, query: QueryAST) -> list[str]:
+    d_ports_set = set(co_d.ports.keys())
     if isinstance(query, QProd):
-        return list(dict.fromkeys(query.target_ports))
+        tports = list(dict.fromkeys(query.target_ports))
+        for pid in tports:
+            if pid not in d_ports_set:
+                raise FootprintViolationError(
+                    f"QProd target_port {pid!r} is not declared in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+        if query.partition_map is not None:
+            for vals_list, _ in query.partition_map:
+                if len(vals_list) != len(tports):
+                    raise CFSIRError(
+                        f"QProd partition_map entry expects {len(tports)} values, got {len(vals_list)}."
+                    )
+                for pid, gv in zip(tports, vals_list):
+                    validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
+        return tports
     if isinstance(query, QId):
-        return sorted(set(query.obs_ports) | query.feature_expr.free_vars())
+        for pid in query.obs_ports:
+            if pid not in d_ports_set:
+                raise FootprintViolationError(
+                    f"QId obs_port {pid!r} is not declared in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+        feat_vars = query.feature_expr.free_vars()
+        extra_fv = sorted(feat_vars - d_ports_set)
+        if extra_fv:
+            raise FootprintViolationError(
+                f"QId feature_expr references unknown ports {extra_fv} not in {co_d.org.org_id!r}.",
+                port_id=extra_fv[0],
+            )
+        if query.obs_value is not None:
+            if len(query.obs_value) != len(query.obs_ports):
+                raise CFSIRError(
+                    f"QId obs_value length {len(query.obs_value)} != obs_ports {len(query.obs_ports)}."
+                )
+            for pid, gv in zip(query.obs_ports, query.obs_value):
+                validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
+        return sorted(set(query.obs_ports) | feat_vars)
     if isinstance(query, QObs):
+        if query.step_comp not in co_d.comps:
+            raise CFSIRError(
+                f"QObs step_comp {query.step_comp!r} is not declared in organization {co_d.org.org_id!r}.",
+                comp_id=query.step_comp,
+            )
+        extra_sp = sorted(query.start_pred.free_vars() - d_ports_set)
+        if extra_sp:
+            raise FootprintViolationError(
+                f"QObs start_pred references unknown ports {extra_sp}.",
+                port_id=extra_sp[0],
+            )
+        extra_gp = sorted(query.goal_pred.free_vars() - d_ports_set)
+        if extra_gp:
+            raise FootprintViolationError(
+                f"QObs goal_pred references unknown ports {extra_gp}.",
+                port_id=extra_gp[0],
+            )
+        if query.invariant_expr is not None:
+            extra_ip = sorted(query.invariant_expr.free_vars() - d_ports_set)
+            if extra_ip:
+                raise FootprintViolationError(
+                    f"QObs invariant_expr references unknown ports {extra_ip}.",
+                    port_id=extra_ip[0],
+                )
         ports = (
             query.start_pred.free_vars()
             | query.goal_pred.free_vars()
@@ -620,12 +836,50 @@ def _queried_d_ports(co_d: CompiledOrg, query: QueryAST) -> list[str]:
             ports |= query.invariant_expr.free_vars()
         return sorted(ports)
     if isinstance(query, QRule):
+        if query.rule_comp not in co_d.comps:
+            raise CFSIRError(
+                f"QRule rule_comp {query.rule_comp!r} is not declared in organization {co_d.org.org_id!r}.",
+                comp_id=query.rule_comp,
+            )
+        for pid in (*query.state_ports, *query.status_ports):
+            if pid not in d_ports_set:
+                raise FootprintViolationError(
+                    f"QRule port {pid!r} is not declared in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+        if query.query_state is not None:
+            if len(query.query_state) != len(query.state_ports):
+                raise CFSIRError(
+                    f"QRule query_state length {len(query.query_state)} != state_ports {len(query.state_ports)}."
+                )
+            for pid, gv in zip(query.state_ports, query.query_state):
+                validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
         return sorted(
             set(query.state_ports)
             | set(query.status_ports)
             | set(co_d.comps[query.rule_comp].footprint)
         )
     if isinstance(query, QPurposeAR):
+        for pid in (*query.effect_ports, query.action_port, query.context_port):
+            if pid not in d_ports_set:
+                raise FootprintViolationError(
+                    f"QPurposeAR port {pid!r} is not declared in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+        validate_ground_val_against_sort(
+            query.action_val, co_d.ports[query.action_port].sort, port_id=query.action_port
+        )
+        validate_ground_val_against_sort(
+            query.context_val, co_d.ports[query.context_port].sort, port_id=query.context_port
+        )
+        allowed_ar = set(query.effect_ports) | {query.context_port}
+        extra_ar = sorted(query.goal_pred.free_vars() - allowed_ar)
+        if extra_ar:
+            raise FootprintViolationError(
+                f"QPurposeAR goal_pred references ports {extra_ar} outside "
+                f"effect_ports | {{context_port}} = {sorted(allowed_ar)}.",
+                port_id=extra_ar[0],
+            )
         return sorted(
             set(query.effect_ports)
             | {query.action_port, query.context_port}
@@ -655,19 +909,28 @@ def _sort_has_at_least_two(sort: PortSort) -> bool:
 def _value_map_sensitive_to_q(pm: PortMapEntry, q_d_set: set[str]) -> bool:
     if not pm.value_map:
         return False
+    if len(set(pm.source_ports)) < len(pm.source_ports):
+        return False
     non_q_indices = [i for i, sp in enumerate(pm.source_ports) if sp not in q_d_set]
     q_indices = [i for i, sp in enumerate(pm.source_ports) if sp in q_d_set]
     if not q_indices:
         return False
-    by_non_q: dict[tuple[str, ...], dict[tuple[str, ...], str]] = {}
+    seen_src: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
+    by_non_q: dict[
+        tuple[tuple[Any, ...], ...], dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]]
+    ] = {}
     for src_vals, dst_val in pm.value_map:
-        non_q_key = tuple(json.dumps(src_vals[i].model_dump(mode="json"), sort_keys=True) for i in non_q_indices)
-        q_key = tuple(json.dumps(src_vals[i].model_dump(mode="json"), sort_keys=True) for i in q_indices)
-        dst_key = json.dumps(dst_val.model_dump(mode="json"), sort_keys=True)
-        q_map = by_non_q.setdefault(non_q_key, {})
-        prev = q_map.get(q_key)
-        if prev is not None and prev != dst_key:
+        if len(src_vals) != len(pm.source_ports):
             return False
+        src_key = tuple(canonical_ground_val_key(sv) for sv in src_vals)
+        dst_key = canonical_ground_val_key(dst_val)
+        prev_src = seen_src.get(src_key)
+        if prev_src is not None and prev_src != dst_key:
+            return False
+        seen_src[src_key] = dst_key
+        non_q_key = tuple(src_key[i] for i in non_q_indices)
+        q_key = tuple(src_key[i] for i in q_indices)
+        q_map = by_non_q.setdefault(non_q_key, {})
         q_map[q_key] = dst_key
     return any(len(set(q_map.values())) >= 2 for q_map in by_non_q.values())
 
@@ -679,20 +942,26 @@ def _find_queried_e_ports(
     e_comps_all: Sequence[str],
     queried_d_ports: Sequence[str],
     timeout_ms: int,
-) -> list[str]:
-    """Identify E-ports in V_{E|Gamma} semantically dependent on V_{Q, D}."""
+) -> list[str] | None:
+    """Identify E-ports in V_{E|Gamma} semantically dependent on V_{Q, D}; None on timeout."""
     ctx = co_d.ctx
     v_e_sub = _e_subnetwork_ports(co_e, e_comps_all)
     if not v_e_sub:
         v_e_sub = list(co_e.port_order)
+    _validate_pi_for_target_ports(co_d, co_e, transport, v_e_sub)
+
     q_d_set = set(queried_d_ports)
     non_q_d = [p for p in co_d.port_order if p not in q_d_set]
     pi_map = {pm.target_port: pm for pm in transport.pi}
     fast_sensitive: list[str] = []
     need_z3: list[str] = []
+    eff_src_map: dict[str, set[str]] = {}
     for w in v_e_sub:
         pm = pi_map[w]
-        eff_src = pm.expr_map.free_vars() if pm.expr_map is not None else set(pm.source_ports)
+        eff_src = set(pm.expr_map.free_vars()) if pm.expr_map is not None else set()
+        if pm.expr_map is None or bool(pm.value_map):
+            eff_src |= set(pm.source_ports)
+        eff_src_map[w] = eff_src
         if not (eff_src & q_d_set):
             continue
         if (
@@ -717,12 +986,17 @@ def _find_queried_e_ports(
     fast_sensitive_set = set(fast_sensitive)
     z1_env, _, dom1 = co_d.make_fresh_port_env("__qe_z1")
     z2_env, _, dom2 = co_d.make_fresh_port_env("__qe_z2")
-    pi1, pi_def1 = compile_port_map_for_env(co_d, co_e, transport, z1_env, target_ports_e=v_e_sub)
-    pi2, pi_def2 = compile_port_map_for_env(co_d, co_e, transport, z2_env, target_ports_e=v_e_sub)
+    pi1, pi_def1_map = compile_port_map_with_defs(
+        co_d, co_e, transport, z1_env, target_ports_e=need_z3
+    )
+    pi2, pi_def2_map = compile_port_map_with_defs(
+        co_d, co_e, transport, z2_env, target_ports_e=need_z3
+    )
 
     fix_non_q = _z3_and(
         ctx, [_exprs_eq(ctx, z1_env[p], z2_env[p]) for p in non_q_d]
     )
+    call_to = max(1, int(timeout_ms))
     sensitive: list[str] = []
     syntactic: list[str] = []
     for w in v_e_sub:
@@ -730,23 +1004,25 @@ def _find_queried_e_ports(
             sensitive.append(w)
             syntactic.append(w)
             continue
-        pm = pi_map[w]
-        eff_src = pm.expr_map.free_vars() if pm.expr_map is not None else set(pm.source_ports)
-        if not (eff_src & q_d_set):
+        if not (eff_src_map[w] & q_d_set):
             continue
         syntactic.append(w)
+        d1 = pi_def1_map[w]
+        d2 = pi_def2_map[w]
         s = z3.Solver(ctx=ctx)
-        s.set("timeout", max(1, int(timeout_ms)))
-        s.add(dom1, dom2, pi_def1, pi_def2, fix_non_q)
-        s.add(z3.Not(_exprs_eq(ctx, pi1[w], pi2[w])))
-        if s.check() == z3.sat:
+        s.set("timeout", call_to)
+        s.add(dom1, dom2, fix_non_q)
+        s.add(z3.Or(d1 != d2, z3.And(d1, d2, z3.Not(_exprs_eq(ctx, pi1[w], pi2[w])))))
+        res = s.check()
+        if res == z3.unknown:
+            return None
+        if res == z3.sat:
             sensitive.append(w)
 
     if sensitive:
         return sensitive
     if syntactic:
         return syntactic
-    # Final fallback: check raw source_ports declared on PortMapEntry.
     fallback = [w for w in v_e_sub if set(pi_map[w].source_ports) & q_d_set]
     return fallback
 
@@ -809,9 +1085,15 @@ def _compile_query_psi(
                     for pid, gv in zip(query.obs_ports, query.obs_value)
                 ],
             )
+        else:
+            flt = z3.BoolVal(True, ctx=ctx)
+        if query.mode == "fibre":
+            all_state_vars = [v for pid in co_d.port_order for v in env[pid]]
+            return all_state_vars, flt, {}
+        if query.obs_value is not None:
             return feat_list, flt, {}
         obs_vars = [v for pid in query.obs_ports for v in env[pid]]
-        return obs_vars + feat_list, z3.BoolVal(True, ctx=ctx), {}
+        return obs_vars + feat_list, flt, {}
 
     if isinstance(query, QObs):
         s_expr = co_d.compile_expr(query.start_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
@@ -845,7 +1127,8 @@ def _compile_query_psi(
     if isinstance(query, QPurposeAR):
         act_eq = co_d.eq_port_val(env[query.action_port], query.action_val, query.action_port)
         ctx_eq = co_d.eq_port_val(env[query.context_port], query.context_val, query.context_port)
-        goal_ok = co_d.compile_expr(query.goal_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
+        allowed_ar = set(query.effect_ports) | {query.context_port}
+        goal_ok = co_d.compile_expr(query.goal_pred, allowed_ports=allowed_ar, env=env, require_bool=True)
         return [act_eq, ctx_eq, goal_ok], z3.And(act_eq, ctx_eq), {}
 
     raise CFSIRError(f"Unsupported QueryAST variant {type(query).__name__}.")
@@ -908,16 +1191,18 @@ def _check_query_factorization(
     obs1, flt1, lbls = _compile_query_psi(co_d, query, z1_env)
     obs2, flt2, _ = _compile_query_psi(co_d, query, z2_env)
 
-    # For queries conditioned on obs == obs_value (QId) or state == query_state (QRule) or (QPurposeAR),
-    # pi must allow distinguishing whether the conditioning predicate holds AND distinguishing answers when it holds.
-    if (isinstance(query, QId) and query.obs_value is not None) or (
-        isinstance(query, QRule) and query.query_state is not None
+    # For queries conditioned on obs == obs_value (QId), state == query_state (QRule),
+    # QPurposeAR, or partial QProd.partition_map, pi must distinguish whether conditioning holds
+    # AND distinguish answers when it holds.
+    if (
+        (isinstance(query, QId) and query.obs_value is not None)
+        or (isinstance(query, QRule) and query.query_state is not None)
+        or (isinstance(query, QProd) and query.partition_map is not None)
+        or isinstance(query, QPurposeAR)
     ):
         psi_diff = z3.Or(flt1 != flt2, z3.And(flt1, flt2, z3.Not(_exprs_eq(ctx, obs1, obs2))))
     else:
         psi_diff = z3.Not(_exprs_eq(ctx, obs1, obs2))
-        if isinstance(query, QProd) and query.partition_map is not None:
-            psi_diff = z3.And(flt1, flt2, psi_diff)
 
     s = z3.Solver(ctx=ctx)
     s.set("timeout", max(1, int(timeout_ms)))
@@ -952,10 +1237,221 @@ def _check_query_factorization(
     return True, None
 
 
+def _resolve_qrule_eval_scope(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    transport: TransportIR,
+    cand: CandidateAccountIR,
+    e_comps_all: Sequence[str],
+    v_e_sub: Sequence[str],
+    rule_comp: str,
+) -> tuple[list[str], list[str], list[str]]:
+    lam_map = {am.model_comp: set(am.target_comps) for am in transport.lam}
+    e_rule_anchors = [k for k in e_comps_all if rule_comp in lam_map.get(k, set())]
+    if e_rule_anchors:
+        d_eval_comps = sorted({j for k in e_rule_anchors for j in lam_map.get(k, set())})
+        for j in d_eval_comps:
+            if j not in co_d.comps:
+                raise CFSIRError(
+                    f"Transport anchor for QRule component references unknown target component {j!r} "
+                    f"in organization {co_d.org.org_id!r}.",
+                    comp_id=j,
+                )
+        bg_all = list(dict.fromkeys([*cand.subnetwork_background, *cand.assembly_background]))
+        bg_rule = _intersecting_subnetwork_bg(co_e, e_rule_anchors, bg_all)
+        e_eval_comps = list(dict.fromkeys([*e_rule_anchors, *bg_rule]))
+    else:
+        d_eval_comps = list(co_d.comps.keys())
+        e_eval_comps = list(e_comps_all)
+    v_e_eval = _e_subnetwork_ports(co_e, e_eval_comps) or list(v_e_sub)
+    return d_eval_comps, e_eval_comps, v_e_eval
+
+
+def _resolve_qobs_step_scope(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    transport: TransportIR,
+    cand: CandidateAccountIR,
+    e_comps_all: Sequence[str],
+    v_e_sub: Sequence[str],
+    step_comp: str,
+) -> tuple[list[str], list[str], list[str], list[str]]:
+    lam_map = {am.model_comp: set(am.target_comps) for am in transport.lam}
+    e_step_anchors = [k for k in e_comps_all if step_comp in lam_map.get(k, set())]
+    if e_step_anchors:
+        d_step_comps = sorted({j for k in e_step_anchors for j in lam_map.get(k, set())})
+        for j in d_step_comps:
+            if j not in co_d.comps:
+                raise CFSIRError(
+                    f"Transport anchor for QObs step_comp references unknown target component {j!r} "
+                    f"in organization {co_d.org.org_id!r}.",
+                    comp_id=j,
+                )
+        bg_all = list(dict.fromkeys([*cand.subnetwork_background, *cand.assembly_background]))
+        bg_step = _intersecting_subnetwork_bg(co_e, e_step_anchors, bg_all)
+        e_step_comps = list(dict.fromkeys([*e_step_anchors, *bg_step]))
+        v_e_step = _e_subnetwork_ports(co_e, e_step_comps) or list(v_e_sub)
+    else:
+        d_step_comps = list(co_d.comps.keys())
+        e_step_comps = list(e_comps_all)
+        v_e_step = list(v_e_sub)
+    return e_step_anchors, d_step_comps, e_step_comps, v_e_step
+
+
+def _check_s_unmap_z3(
+    co_d: CompiledOrg,
+    transport: TransportIR,
+    sol_e_y: z3.BoolRef,
+    bridge_ports: Sequence[str],
+    y_env: dict[str, list[z3.ExprRef]],
+    z_b_env: dict[str, list[z3.ExprRef]],
+    pi_b: dict[str, list[z3.ExprRef]],
+    pi_def_b_map: dict[str, z3.BoolRef],
+    call_timeout: int,
+) -> tuple[bool | None, z3.ModelRef | None]:
+    if not bridge_ports:
+        return False, None
+    ctx = co_d.ctx
+    bridge_set = set(bridge_ports)
+    pi_src_ports = sorted(
+        {sp for pm in transport.pi if pm.target_port in bridge_set for sp in pm.source_ports}
+    )
+    z_sub_vars = [v for pid in pi_src_ports for v in z_b_env[pid]]
+    d_sub_dom = (
+        co_d.all_domain_constraints(env_override=z_b_env, port_subset=pi_src_ports)
+        if pi_src_ports
+        else z3.BoolVal(True, ctx=ctx)
+    )
+    pi_def_sub = _z3_and(ctx, [pi_def_b_map[w] for w in bridge_ports])
+    bridge_sub = _z3_and(
+        ctx, [d_sub_dom, pi_def_sub] + [_exprs_eq(ctx, y_env[w], pi_b[w]) for w in bridge_ports]
+    )
+    s_unmap = z3.Solver(ctx=ctx)
+    s_unmap.set("timeout", max(1, int(call_timeout)))
+    s_unmap.set("mbqi", True)
+    s_unmap.add(sol_e_y)
+    if z_sub_vars:
+        s_unmap.add(z3.ForAll(z_sub_vars, z3.Not(bridge_sub)))
+    else:
+        s_unmap.add(z3.Not(bridge_sub))
+    res = s_unmap.check()
+    if res == z3.unknown:
+        return None, None
+    if res == z3.sat:
+        return True, s_unmap.model()
+    return False, None
+
+
+def _eval_id_bool_z3(
+    co_d: CompiledOrg,
+    query: QId,
+    phi1: z3.BoolRef,
+    env1: dict[str, list[z3.ExprRef]],
+    phi2: z3.BoolRef,
+    env2: dict[str, list[z3.ExprRef]],
+    call_timeout: int,
+) -> bool | None:
+    ctx = co_d.ctx
+    obs_1, flt_1, _ = _compile_query_psi(co_d, query, env1)
+    obs_2, flt_2, _ = _compile_query_psi(co_d, query, env2)
+    to = max(1, int(call_timeout))
+    if query.obs_value is not None:
+        s_ne = z3.Solver(ctx=ctx)
+        s_ne.set("timeout", to)
+        s_ne.add(phi1, flt_1)
+        r_ne = s_ne.check()
+        if r_ne == z3.unknown:
+            return None
+        if r_ne != z3.sat:
+            return False
+        s_id = z3.Solver(ctx=ctx)
+        s_id.set("timeout", to)
+        s_id.add(phi1, flt_1, phi2, flt_2, z3.Not(_exprs_eq(ctx, obs_1, obs_2)))
+        r_id = s_id.check()
+        if r_id == z3.unknown:
+            return None
+        return r_id == z3.unsat
+
+    s_id = z3.Solver(ctx=ctx)
+    s_id.set("timeout", to)
+    s_id.add(phi1, phi2)
+    o_vars_1 = [v for pid in query.obs_ports for v in env1[pid]]
+    o_vars_2 = [v for pid in query.obs_ports for v in env2[pid]]
+    s_id.add(_exprs_eq(ctx, o_vars_1, o_vars_2))
+    f1_e = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=env1, require_bool=False)
+    f2_e = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=env2, require_bool=False)
+    l1 = f1_e if isinstance(f1_e, list) else [f1_e]
+    l2 = f2_e if isinstance(f2_e, list) else [f2_e]
+    s_id.add(z3.Not(_exprs_eq(ctx, l1, l2)))
+    r_id = s_id.check()
+    if r_id == z3.unknown:
+        return None
+    return r_id == z3.unsat
+
+
+def _eval_ar_z3(
+    co_d: CompiledOrg,
+    query: QPurposeAR,
+    phi: z3.BoolRef,
+    env: dict[str, list[z3.ExprRef]],
+    call_timeout: int,
+) -> bool | None:
+    ctx = co_d.ctx
+    to = max(1, int(call_timeout))
+    act_eq = co_d.eq_port_val(env[query.action_port], query.action_val, query.action_port)
+    ctx_eq = co_d.eq_port_val(env[query.context_port], query.context_val, query.context_port)
+    allowed_ar = set(query.effect_ports) | {query.context_port}
+    goal_ok = co_d.compile_expr(query.goal_pred, allowed_ports=allowed_ar, env=env, require_bool=True)
+    s1 = z3.Solver(ctx=ctx)
+    s1.set("timeout", to)
+    s1.add(phi, act_eq, ctx_eq)
+    r1 = s1.check()
+    if r1 == z3.unknown:
+        return None
+    if r1 != z3.sat:
+        return False
+    s2 = z3.Solver(ctx=ctx)
+    s2.set("timeout", to)
+    s2.add(phi, act_eq, ctx_eq, z3.Not(goal_ok))
+    r2 = s2.check()
+    if r2 == z3.unknown:
+        return None
+    return r2 == z3.unsat
+
+
+def _eval_obs_z3(
+    co_d: CompiledOrg,
+    query: QObs,
+    phi: z3.BoolRef,
+    step_phi: z3.BoolRef,
+    env: dict[str, list[z3.ExprRef]],
+    call_timeout: int,
+) -> tuple[bool, ...] | None:
+    ctx = co_d.ctx
+    to = max(1, int(call_timeout))
+    sp = co_d.compile_expr(query.start_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
+    gp = co_d.compile_expr(query.goal_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
+    checks: list[z3.BoolRef] = [z3.And(phi, sp), z3.And(phi, gp)]
+    if query.invariant_expr is not None:
+        ip = co_d.compile_expr(query.invariant_expr, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
+        checks.extend([z3.And(phi, sp, z3.Not(ip)), z3.And(phi, ip, gp), z3.And(step_phi, z3.Not(ip))])
+    out: list[bool] = []
+    for cond in checks:
+        sv = z3.Solver(ctx=ctx)
+        sv.set("timeout", to)
+        sv.add(cond)
+        rk = sv.check()
+        if rk == z3.unknown:
+            return None
+        out.append(rk == z3.sat)
+    return tuple(out)
+
+
 def _compare_pair_query_answers(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
     transport: TransportIR,
+    cand: CandidateAccountIR,
     e_comps_all: Sequence[str],
     v_e_sub: Sequence[str],
     query: QueryAST,
@@ -971,7 +1467,7 @@ def _compare_pair_query_answers(
     z_b_env: dict[str, list[z3.ExprRef]],
     d_dom_b: z3.BoolRef,
     pi_b: dict[str, list[z3.ExprRef]],
-    pi_def_b: z3.BoolRef,
+    pi_def_b_map: dict[str, z3.BoolRef],
     f2_certified: bool,
 ) -> tuple[bool | None, QueryPushforwardCounterexample | None]:
     """Compare Ans_p(a, b) vs induced Ans_{E|Gamma}(tau(a), sigma(b)) on a single pair."""
@@ -980,58 +1476,46 @@ def _compare_pair_query_answers(
     q_d_ports = _queried_d_ports(co_d, query)
 
     if isinstance(query, QRule):
-        sol_d_base = co_d.sol_formula(a, b, comp_subset=[query.rule_comp], env=z_d_env)
-        lam_map = {am.model_comp: set(am.target_comps) for am in transport.lam}
-        e_eval_comps = [
-            k for k in e_comps_all if query.rule_comp in lam_map.get(k, set())
-        ] or list(e_comps_all)
+        d_eval_comps, e_eval_comps, v_e_eval = _resolve_qrule_eval_scope(
+            co_d, co_e, transport, cand, e_comps_all, v_e_sub, query.rule_comp
+        )
+        sol_d_base = co_d.sol_formula(a, b, comp_subset=d_eval_comps, env=z_d_env)
     else:
-        sol_d_base = co_d.sol_formula(a, b, env=z_d_env)
         e_eval_comps = list(e_comps_all)
+        v_e_eval = list(v_e_sub)
+        sol_d_base = co_d.sol_formula(a, b, env=z_d_env)
     sol_d = z3.And(d_dom_a, sol_d_base)
 
     # E|Gamma bridge env: (y in Sol_{E|Gamma}(ta, sb)) linked to z_b in X_D via pi(z_b) == y.
+    e_dom_eval = (
+        e_dom_y
+        if list(v_e_eval) == list(v_e_sub)
+        else co_e.all_domain_constraints(env_override=y_e_env, port_subset=v_e_eval)
+    )
     sol_e_y = _z3_and(
         ctx,
-        [e_dom_y] + [co_e.compile_component_rel(k, ta, sb, env=y_e_env) for k in e_eval_comps],
+        [e_dom_eval] + [co_e.compile_component_rel(k, ta, sb, env=y_e_env) for k in e_eval_comps],
     )
+    pi_def_eval = _z3_and(ctx, [pi_def_b_map[w] for w in v_e_eval])
     bridge = _z3_and(
-        ctx, [d_dom_b, pi_def_b] + [_exprs_eq(ctx, y_e_env[w], pi_b[w]) for w in v_e_sub]
+        ctx, [d_dom_b, pi_def_eval] + [_exprs_eq(ctx, y_e_env[w], pi_b[w]) for w in v_e_eval]
     )
 
     obs_d, flt_d, lbls = _compile_query_psi(co_d, query, z_d_env)
     obs_b, flt_b, _ = _compile_query_psi(co_d, query, z_b_env)
 
-    # Ensure every y in Sol_{E|Gamma}(ta, sb) has a preimage under pi in X_D (when not already F2-certified).
-    if v_e_sub and not f2_certified:
-        pi_src_ports = sorted(
-            {sp for pm in transport.pi if pm.target_port in v_e_sub for sp in pm.source_ports}
+    # Ensure every y in Sol_{E}(ta, sb) has a preimage under pi in X_D.
+    if v_e_eval and (not f2_certified or set(e_eval_comps) != set(e_comps_all)):
+        unmapped_e, m_u = _check_s_unmap_z3(
+            co_d, transport, sol_e_y, v_e_eval, y_e_env, z_b_env, pi_b, pi_def_b_map, call_timeout
         )
-        z_sub_vars = [v for pid in pi_src_ports for v in z_b_env[pid]]
-        d_sub_dom = (
-            co_d.all_domain_constraints(env_override=z_b_env, port_subset=pi_src_ports)
-            if pi_src_ports
-            else z3.BoolVal(True, ctx=ctx)
-        )
-        bridge_sub = _z3_and(
-            ctx, [d_sub_dom, pi_def_b] + [_exprs_eq(ctx, y_e_env[w], pi_b[w]) for w in v_e_sub]
-        )
-        s_unmap = z3.Solver(ctx=ctx)
-        s_unmap.set("timeout", call_timeout)
-        s_unmap.set("mbqi", True)
-        s_unmap.add(sol_e_y)
-        if z_sub_vars:
-            s_unmap.add(z3.ForAll(z_sub_vars, z3.Not(bridge_sub)))
-        else:
-            s_unmap.add(z3.Not(bridge_sub))
-        res_unmap = s_unmap.check()
-        if res_unmap == z3.unknown:
+        if unmapped_e is None:
             return None, None
-        if res_unmap == z3.sat:
-            m_u = s_unmap.model()
+        if unmapped_e:
+            assert m_u is not None
             y_vals = [
                 f"{w}={co_e.decode_port_val(m_u, w, env=y_e_env).model_dump(mode='json')}"
-                for w in v_e_sub
+                for w in v_e_eval
             ]
             return False, QueryPushforwardCounterexample(
                 kind="query_pushforward_cex",
@@ -1062,107 +1546,101 @@ def _compare_pair_query_answers(
 
     if isinstance(query, QId) and query.mode == "identified_bool":
         z_d2, _, d_dom_2 = co_d.make_fresh_port_env("__qa_zd2")
-        obs_d2, flt_d2, _ = _compile_query_psi(co_d, query, z_d2)
-        sol_d2 = co_d.sol_formula(a, b, env=z_d2)
-        s_d = z3.Solver(ctx=ctx)
-        s_d.set("timeout", call_timeout)
-        s_d.add(sol_d, flt_d, d_dom_2, sol_d2, flt_d2)
-        if query.obs_value is None:
-            o_vars_1 = [v for pid in query.obs_ports for v in z_d_env[pid]]
-            o_vars_2 = [v for pid in query.obs_ports for v in z_d2[pid]]
-            s_d.add(_exprs_eq(ctx, o_vars_1, o_vars_2))
-            f1_e = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=z_d_env, require_bool=False)
-            f2_e = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=z_d2, require_bool=False)
-            l1 = f1_e if isinstance(f1_e, list) else [f1_e]
-            l2 = f2_e if isinstance(f2_e, list) else [f2_e]
-            s_d.add(z3.Not(_exprs_eq(ctx, l1, l2)))
-        else:
-            s_d.add(z3.Not(_exprs_eq(ctx, obs_d, obs_d2)))
-        rd = s_d.check()
-        if rd == z3.unknown:
+        sol_d2 = z3.And(d_dom_2, co_d.sol_formula(a, b, env=z_d2))
+        id_d = _eval_id_bool_z3(co_d, query, sol_d, z_d_env, sol_d2, z_d2, call_timeout)
+        if id_d is None:
             return None, None
-        id_d = (rd == z3.unsat)
 
-        y_e2, _, e_dom_y2 = co_e.make_fresh_port_env("__qa_ye2", port_ids=v_e_sub)
+        y_e2, _, e_dom_y2 = co_e.make_fresh_port_env("__qa_ye2", port_ids=v_e_eval)
         z_b2, _, d_dom_b2 = co_d.make_fresh_port_env("__qa_zb2")
-        pi_b2, pi_def_b2 = compile_port_map_for_env(co_d, co_e, transport, z_b2, target_ports_e=v_e_sub)
+        pi_b2, pi_def_b2_map = compile_port_map_with_defs(
+            co_d, co_e, transport, z_b2, target_ports_e=v_e_eval
+        )
+        pi_def_b2 = _z3_and(ctx, [pi_def_b2_map[w] for w in v_e_eval])
         sol_e2 = _z3_and(
             ctx,
-            [e_dom_y2] + [co_e.compile_component_rel(k, ta, sb, env=y_e2) for k in e_comps_all],
+            [e_dom_y2] + [co_e.compile_component_rel(k, ta, sb, env=y_e2) for k in e_eval_comps],
         )
         bridge2 = _z3_and(
-            ctx, [d_dom_b2, pi_def_b2] + [_exprs_eq(ctx, y_e2[w], pi_b2[w]) for w in v_e_sub]
+            ctx, [d_dom_b2, pi_def_b2] + [_exprs_eq(ctx, y_e2[w], pi_b2[w]) for w in v_e_eval]
         )
-        obs_b2, flt_b2, _ = _compile_query_psi(co_d, query, z_b2)
-
-        s_e = z3.Solver(ctx=ctx)
-        s_e.set("timeout", call_timeout)
-        s_e.add(sol_e_y, bridge, flt_b, sol_e2, bridge2, flt_b2)
-        if query.obs_value is None:
-            ob_1 = [v for pid in query.obs_ports for v in z_b_env[pid]]
-            ob_2 = [v for pid in query.obs_ports for v in z_b2[pid]]
-            s_e.add(_exprs_eq(ctx, ob_1, ob_2))
-            fb1 = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=z_b_env, require_bool=False)
-            fb2 = co_d.compile_expr(query.feature_expr, allowed_ports=set(co_d.port_order), env=z_b2, require_bool=False)
-            lb1 = fb1 if isinstance(fb1, list) else [fb1]
-            lb2 = fb2 if isinstance(fb2, list) else [fb2]
-            s_e.add(z3.Not(_exprs_eq(ctx, lb1, lb2)))
-        else:
-            s_e.add(z3.Not(_exprs_eq(ctx, obs_b, obs_b2)))
-        re = s_e.check()
-        if re == z3.unknown:
+        id_e = _eval_id_bool_z3(
+            co_d,
+            query,
+            z3.And(sol_e_y, bridge),
+            z_b_env,
+            z3.And(sol_e2, bridge2),
+            z_b2,
+            call_timeout,
+        )
+        if id_e is None:
             return None, None
-        id_e = (re == z3.unsat)
         return _check_boolean_pair(id_d, id_e, "identified_bool")
 
     if isinstance(query, QObs):
-        def _eval_obs(phi: z3.BoolRef, env: dict[str, list[z3.ExprRef]]) -> tuple[bool, ...] | None:
-            sp = co_d.compile_expr(query.start_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
-            gp = co_d.compile_expr(query.goal_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
-            checks = [z3.And(phi, sp), z3.And(phi, gp)]
-            if query.invariant_expr is not None:
-                ip = co_d.compile_expr(query.invariant_expr, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
-                checks.extend([z3.And(phi, sp, z3.Not(ip)), z3.And(phi, ip, gp)])
-            out: list[bool] = []
-            for cond in checks:
-                sv = z3.Solver(ctx=ctx)
-                sv.set("timeout", call_timeout)
-                sv.add(cond)
-                rk = sv.check()
-                if rk == z3.unknown:
-                    return None
-                out.append(rk == z3.sat)
-            return tuple(out)
+        e_step_anchors, d_step_comps, e_step_comps, v_e_step = _resolve_qobs_step_scope(
+            co_d, co_e, transport, cand, e_comps_all, v_e_sub, query.step_comp
+        )
+        if e_step_anchors:
+            step_phi_d = z3.And(d_dom_a, co_d.sol_formula(a, b, comp_subset=d_step_comps, env=z_d_env))
+            e_dom_step = (
+                e_dom_y
+                if list(v_e_step) == list(v_e_sub)
+                else co_e.all_domain_constraints(env_override=y_e_env, port_subset=v_e_step)
+            )
+            step_sol_e = _z3_and(
+                ctx,
+                [e_dom_step] + [co_e.compile_component_rel(k, ta, sb, env=y_e_env) for k in e_step_comps],
+            )
+            if v_e_step and (not f2_certified or set(e_step_comps) != set(e_comps_all)):
+                unmap_step, m_us = _check_s_unmap_z3(
+                    co_d,
+                    transport,
+                    step_sol_e,
+                    v_e_step,
+                    y_e_env,
+                    z_b_env,
+                    pi_b,
+                    pi_def_b_map,
+                    call_timeout,
+                )
+                if unmap_step is None:
+                    return None, None
+                if unmap_step:
+                    assert m_us is not None
+                    y_vals = [
+                        f"{w}={co_e.decode_port_val(m_us, w, env=y_e_env).model_dump(mode='json')}"
+                        for w in v_e_step
+                    ]
+                    return False, QueryPushforwardCounterexample(
+                        kind="query_pushforward_cex",
+                        defect_kind="answer_mismatch",
+                        edit_id=a,
+                        boundary_id=b,
+                        z1_witness=[],
+                        z2_witness=[],
+                        pi_val=", ".join(y_vals),
+                        psi_z1="<unmapped E step solution>",
+                        psi_z2="<Ans_p>",
+                    )
+            step_pi_def = _z3_and(ctx, [pi_def_b_map[w] for w in v_e_step])
+            step_bridge = _z3_and(
+                ctx, [d_dom_b, step_pi_def] + [_exprs_eq(ctx, y_e_env[w], pi_b[w]) for w in v_e_step]
+            )
+            step_phi_e = z3.And(step_sol_e, step_bridge)
+        else:
+            step_phi_d = sol_d
+            step_phi_e = z3.And(sol_e_y, bridge)
 
-        ans_d_t = _eval_obs(sol_d, z_d_env)
-        ans_e_t = _eval_obs(z3.And(sol_e_y, bridge), z_b_env)
+        ans_d_t = _eval_obs_z3(co_d, query, sol_d, step_phi_d, z_d_env, call_timeout)
+        ans_e_t = _eval_obs_z3(co_d, query, z3.And(sol_e_y, bridge), step_phi_e, z_b_env, call_timeout)
         if ans_d_t is None or ans_e_t is None:
             return None, None
         return _check_boolean_pair(ans_d_t == ans_e_t, True, f"QObs({ans_d_t} vs {ans_e_t})")
 
     if isinstance(query, QPurposeAR):
-        def _eval_ar(phi: z3.BoolRef, env: dict[str, list[z3.ExprRef]]) -> bool | None:
-            act_eq = co_d.eq_port_val(env[query.action_port], query.action_val, query.action_port)
-            ctx_eq = co_d.eq_port_val(env[query.context_port], query.context_val, query.context_port)
-            goal_ok = co_d.compile_expr(query.goal_pred, allowed_ports=set(co_d.port_order), env=env, require_bool=True)
-            s1 = z3.Solver(ctx=ctx)
-            s1.set("timeout", call_timeout)
-            s1.add(phi, act_eq, ctx_eq)
-            r1 = s1.check()
-            if r1 == z3.unknown:
-                return None
-            if r1 != z3.sat:
-                return False
-            s2 = z3.Solver(ctx=ctx)
-            s2.set("timeout", call_timeout)
-            s2.add(phi, act_eq, ctx_eq, z3.Not(goal_ok))
-            r2 = s2.check()
-            if r2 == z3.unknown:
-                return None
-            return r2 == z3.unsat
-
-        ad = _eval_ar(sol_d, z_d_env)
-        ae = _eval_ar(z3.And(sol_e_y, bridge), z_b_env)
+        ad = _eval_ar_z3(co_d, query, sol_d, z_d_env, call_timeout)
+        ae = _eval_ar_z3(co_d, query, z3.And(sol_e_y, bridge), z_b_env, call_timeout)
         if ad is None or ae is None:
             return None, None
         return _check_boolean_pair(ad, ae, "QPurposeAR")
@@ -1184,6 +1662,7 @@ def _compare_pair_query_answers(
         s_dst.add(phi_e)
 
         seen_dst_blocks: list[z3.BoolRef] = []
+        dst_uses_nra = False
         while len(seen_dst_blocks) < qf_cap:
             r_src = s_src.check()
             if r_src == z3.unknown:
@@ -1193,8 +1672,18 @@ def _compare_pair_query_answers(
                 break
             m_d = s_src.model()
             vals_d = [m_d.eval(ex, model_completion=True) for ex in obs_d]
+            if not dst_uses_nra and any(isinstance(v, z3.AlgebraicNumRef) for v in vals_d):
+                dst_uses_nra = True
+                s_dst = z3.SolverFor("QF_NRA", ctx=ctx)
+                s_dst.set("timeout", call_timeout)
+                s_dst.add(phi_e)
             match_dst = [ob == val for ob, val in zip(obs_b, vals_d)]
-            r_dst = s_dst.check(*match_dst)
+            s_dst.push()
+            try:
+                s_dst.add(*match_dst)
+                r_dst = s_dst.check()
+            finally:
+                s_dst.pop()
             if r_dst == z3.unknown:
                 return None, None
             if r_dst != z3.sat:
@@ -1236,7 +1725,7 @@ def _compare_pair_query_answers(
             return True, None
 
     # Symbolic fallback for continuous/large sets via ForAll + mbqi.
-    y_vars = [v for w in v_e_sub for v in y_e_env[w]]
+    y_vars = [v for w in v_e_eval for v in y_e_env[w]]
     z_d_vars = [v for pid in co_d.port_order for v in z_d_env[pid]]
     z_b_vars = [v for pid in co_d.port_order for v in z_b_env[pid]]
 
@@ -1305,6 +1794,12 @@ def check_query_fidelity(
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
 
+    _validate_e_comp_groups(
+        co_e, cand.active_gamma, cand.subnetwork_background, cand.assembly_background
+    )
+    _validate_boundary_ans_ports(co_e, cand.boundary_ans_ports_e)
+    _validate_anchor_targets(co_d, cand.transport, cand.active_gamma)
+
     e_comps_all = _e_active_components(
         cand.active_gamma, cand.subnetwork_background, cand.assembly_background
     )
@@ -1315,6 +1810,20 @@ def check_query_fidelity(
     pairs_list = list(dict.fromkeys(question.contract_pairs))
     tau_map = {m.src_edit: m.dst_edit for m in cand.transport.tau}
     sig_map = {m.src_boundary: m.dst_boundary for m in cand.transport.sigma}
+    if question.baseline_boundary not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown baseline_boundary {question.baseline_boundary!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=question.baseline_boundary,
+        )
+    _validate_transport_pairs(
+        co_d,
+        co_e,
+        cand.transport,
+        pairs_list,
+        tau_map=tau_map,
+        sig_map=sig_map,
+    )
+    _validate_pi_for_target_ports(co_d, co_e, cand.transport, v_e_sub)
     summary = f"question_id={question.question_id}, query={question.query.kind}"
 
     # 1. Optional respect validation.
@@ -1361,10 +1870,58 @@ def check_query_fidelity(
                 {"a_passed": False, "factorizes": False, "defect_kind": "misposed_respect"},
             )
 
+    call_cap = max(1, int(active_caps.per_call_timeout_ms))
+    loop_cap = max(1, int(active_caps.per_loop_timeout_ms))
+    t0_qf = time.perf_counter()
+
+    def _rem_qf_caps() -> tuple[KernelResourceCaps | None, bool, float]:
+        elapsed_ms = max(0.0, (time.perf_counter() - t0_qf) * 1000.0)
+        rem_loop = float(loop_cap) - elapsed_ms
+        if rem_loop <= 0.0:
+            return None, True, float(loop_cap)
+        eff_call = max(1, min(call_cap, int(rem_loop)))
+        throttled = rem_loop < float(call_cap)
+        limit_ms = float(loop_cap) if throttled else float(min(call_cap, loop_cap))
+        return replace(active_caps, per_call_timeout_ms=eff_call), throttled, limit_ms
+
     q_d_ports = _queried_d_ports(co_d, question.query)
+    cur_caps_fq, throttled_fq, limit_fq = _rem_qf_caps()
+    if cur_caps_fq is None:
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            summary,
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage="find_queried_e_ports",
+                elapsed_ms=max(0.0, (time.perf_counter() - t0_qf) * 1000.0),
+                limit_ms=float(loop_cap),
+                partial_subset_checked=[],
+            ),
+            {"a_passed": None, "factorizes": None},
+        )
     v_q_e = _find_queried_e_ports(
-        co_d, co_e, cand.transport, e_comps_all, q_d_ports, active_caps.per_call_timeout_ms
+        co_d, co_e, cand.transport, e_comps_all, q_d_ports, cur_caps_fq.per_call_timeout_ms
     )
+    if v_q_e is None:
+        elapsed_fq = max(0.0, (time.perf_counter() - t0_qf) * 1000.0)
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            summary,
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage="find_queried_e_ports",
+                elapsed_ms=elapsed_fq,
+                limit_ms=float(loop_cap) if (elapsed_fq >= loop_cap or throttled_fq) else limit_fq,
+                partial_subset_checked=[],
+            ),
+            {"a_passed": None, "factorizes": None},
+        )
 
     res_fin_qf = try_finite_query_fidelity(
         co_d,
@@ -1375,7 +1932,7 @@ def check_query_fidelity(
         v_e_sub,
         v_q_e,
         active_mode,
-        active_caps,
+        cur_caps_fq,
         f2_certified=_f2_certified,
     )
     if res_fin_qf is not None:
@@ -1406,18 +1963,8 @@ def check_query_fidelity(
         )
 
     # 2. Pullback factorization gate: ker(pi) <= ker(psi_Q).
-    t0_fact = time.perf_counter()
-    fac_ok, fac_cex = _check_query_factorization(
-        co_d,
-        co_e,
-        cand.transport,
-        e_comps_all,
-        v_q_e,
-        question.query,
-        active_mode,
-        active_caps.per_call_timeout_ms,
-    )
-    if fac_ok is None:
+    cur_caps_fac, throttled_fac, limit_fac = _rem_qf_caps()
+    if cur_caps_fac is None:
         return _make_verdict(
             claim_name,
             "timeout",
@@ -1427,8 +1974,35 @@ def check_query_fidelity(
             TimeoutDiagnostic(
                 kind="timeout_diagnostic",
                 stage="query_factorization",
-                elapsed_ms=(time.perf_counter() - t0_fact) * 1000.0,
-                limit_ms=float(active_caps.per_call_timeout_ms),
+                elapsed_ms=max(0.0, (time.perf_counter() - t0_qf) * 1000.0),
+                limit_ms=float(loop_cap),
+                partial_subset_checked=[],
+            ),
+            {"a_passed": None, "factorizes": None},
+        )
+    fac_ok, fac_cex = _check_query_factorization(
+        co_d,
+        co_e,
+        cand.transport,
+        e_comps_all,
+        v_q_e,
+        question.query,
+        active_mode,
+        cur_caps_fac.per_call_timeout_ms,
+    )
+    if fac_ok is None:
+        elapsed_fac = max(0.0, (time.perf_counter() - t0_qf) * 1000.0)
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            summary,
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage="query_factorization",
+                elapsed_ms=elapsed_fac,
+                limit_ms=float(loop_cap) if (elapsed_fac >= loop_cap or throttled_fac) else limit_fac,
                 partial_subset_checked=[],
             ),
             {"a_passed": None, "factorizes": None},
@@ -1451,7 +2025,7 @@ def check_query_fidelity(
 
     if _f2_certified and active_mode == "strengthened_v1" and (
         (isinstance(question.query, QProd) and question.query.partition_map is None)
-        or (isinstance(question.query, QId) and question.query.mode in ("fibre", "feature_set"))
+        or (isinstance(question.query, QId) and question.query.mode == "feature_set")
     ):
         return _make_verdict(
             claim_name,
@@ -1467,35 +2041,12 @@ def check_query_fidelity(
     z_d_env, _, d_dom_a = co_d.make_fresh_port_env("__qa_zd")
     y_e_env, _, e_dom_y = co_e.make_fresh_port_env("__qa_ye", port_ids=v_e_sub)
     z_b_env, _, d_dom_b = co_d.make_fresh_port_env("__qa_zb")
-    pi_b, pi_def_b = compile_port_map_for_env(
+    pi_b, pi_def_b_map = compile_port_map_with_defs(
         co_d, co_e, cand.transport, z_b_env, target_ports_e=v_e_sub
     )
     for a, b in pairs_list:
-        ta, sb = tau_map[a], sig_map[b]
-        t0_p = time.perf_counter()
-        ok_a, cex_a = _compare_pair_query_answers(
-            co_d,
-            co_e,
-            cand.transport,
-            e_comps_all,
-            v_e_sub,
-            question.query,
-            a,
-            b,
-            ta,
-            sb,
-            active_caps,
-            z_d_env,
-            d_dom_a,
-            y_e_env,
-            e_dom_y,
-            z_b_env,
-            d_dom_b,
-            pi_b,
-            pi_def_b,
-            _f2_certified,
-        )
-        if ok_a is None:
+        cur_caps_p, throttled_p, limit_p = _rem_qf_caps()
+        if cur_caps_p is None:
             return _make_verdict(
                 claim_name,
                 "timeout",
@@ -1505,8 +2056,49 @@ def check_query_fidelity(
                 TimeoutDiagnostic(
                     kind="timeout_diagnostic",
                     stage="query_answer_equality",
-                    elapsed_ms=(time.perf_counter() - t0_p) * 1000.0,
-                    limit_ms=float(active_caps.per_call_timeout_ms),
+                    elapsed_ms=max(0.0, (time.perf_counter() - t0_qf) * 1000.0),
+                    limit_ms=float(loop_cap),
+                    partial_subset_checked=[f"{a},{b}"],
+                ),
+                {"a_passed": None, "factorizes": True},
+            )
+        ta, sb = tau_map[a], sig_map[b]
+        ok_a, cex_a = _compare_pair_query_answers(
+            co_d,
+            co_e,
+            cand.transport,
+            cand,
+            e_comps_all,
+            v_e_sub,
+            question.query,
+            a,
+            b,
+            ta,
+            sb,
+            cur_caps_p,
+            z_d_env,
+            d_dom_a,
+            y_e_env,
+            e_dom_y,
+            z_b_env,
+            d_dom_b,
+            pi_b,
+            pi_def_b_map,
+            _f2_certified,
+        )
+        if ok_a is None:
+            elapsed_p = max(0.0, (time.perf_counter() - t0_qf) * 1000.0)
+            return _make_verdict(
+                claim_name,
+                "timeout",
+                active_indices,
+                active_mode,
+                summary,
+                TimeoutDiagnostic(
+                    kind="timeout_diagnostic",
+                    stage="query_answer_equality",
+                    elapsed_ms=elapsed_p,
+                    limit_ms=float(loop_cap) if (elapsed_p >= loop_cap or throttled_p) else limit_p,
                     partial_subset_checked=[f"{a},{b}"],
                 ),
                 {"a_passed": None, "factorizes": True},
@@ -1555,7 +2147,27 @@ def compute_qrange(
 ) -> QRangeResult:
     """Evaluate QRange_C(t) across a lattice/collection of candidate QueryAST queries."""
     co_d, co_e = ensure_shared_context(co_d, co_e)
+    if not active_gamma:
+        raise CFSIRError("compute_qrange requires non-empty active_gamma.")
+    if not contract_pairs and baseline_boundary is None:
+        raise CFSIRError(
+            "compute_qrange requires non-empty contract_pairs when baseline_boundary is None."
+        )
+    items = list(queries.items()) if isinstance(queries, dict) else list(queries)
+    if not contract_pairs and items:
+        raise CFSIRError("compute_qrange requires non-empty contract_pairs for QuestionIR.")
+
+    _validate_e_comp_groups(co_e, active_gamma, subnetwork_background, assembly_background)
+    _validate_anchor_targets(co_d, transport, active_gamma)
     b0 = baseline_boundary if baseline_boundary is not None else contract_pairs[0][1]
+    if b0 not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown baseline_boundary {b0!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=b0,
+        )
+    pairs_list = list(dict.fromkeys(contract_pairs))
+    _validate_transport_pairs(co_d, co_e, transport, pairs_list)
+
     cand = CandidateAccountIR(
         candidate_id=f"qrange_{transport.transport_id}",
         question_handle="qrange_probe",
@@ -1569,7 +2181,6 @@ def compute_qrange(
         cfs_semantics_mode=cfs_semantics_mode,
     )
 
-    items = list(queries.items()) if isinstance(queries, dict) else list(queries)
     qrange_ids: list[str] = []
     entries: dict[str, QRangeEntry] = {}
 
@@ -1628,22 +2239,19 @@ def _edit_sets_any_port(edit_tag: Any) -> set[str]:
     return set()
 
 
-def _nc_proj_sol_equal(
-    co: CompiledOrg,
-    ports: Sequence[str],
+def _nc_expr_sol_equal(
+    ctx: z3.Context,
+    exprs1: Sequence[z3.ExprRef],
     phi1: z3.BoolRef,
+    free_vars1: Sequence[z3.ExprRef],
+    exprs2: Sequence[z3.ExprRef],
     phi2: z3.BoolRef,
-    env1: dict[str, list[z3.ExprRef]],
-    env2: dict[str, list[z3.ExprRef]],
+    free_vars2: Sequence[z3.ExprRef],
     caps: KernelResourceCaps,
 ) -> bool | None:
-    """Check if proj_ports(phi1) == proj_ports(phi2); returns None on timeout."""
-    ctx = co.ctx
+    """Check if {eval(exprs1) | phi1} == {eval(exprs2) | phi2}; free_vars1 & free_vars2 disjoint."""
     call_timeout = max(1, int(caps.per_call_timeout_ms))
-    u_ports = list(dict.fromkeys(ports))
-    vars1 = [v for pid in u_ports for v in env1[pid]]
-    vars2 = [v for pid in u_ports for v in env2[pid]]
-    if not vars1:
+    if not exprs1:
         s1 = z3.Solver(ctx=ctx)
         s1.set("timeout", call_timeout)
         s1.add(phi1)
@@ -1656,8 +2264,12 @@ def _nc_proj_sol_equal(
             return None
         return (r1 == z3.sat) == (r2 == z3.sat)
 
-    has_real = any(z3.is_real(v) for v in vars1)
-    qf_cap = min(caps.max_qf_proj_enum, 4) if (caps.max_qf_proj_enum > 0 and has_real) else caps.max_qf_proj_enum
+    has_real = any(z3.is_real(e) for e in (*exprs1, *exprs2, *free_vars1, *free_vars2))
+    qf_cap = (
+        min(caps.max_qf_proj_enum, 4)
+        if (caps.max_qf_proj_enum > 0 and has_real)
+        else caps.max_qf_proj_enum
+    )
 
     exhausted1 = False
     if qf_cap > 0:
@@ -1668,6 +2280,7 @@ def _nc_proj_sol_equal(
         s2.set("timeout", call_timeout)
         s2.add(phi2)
         blocks2: list[z3.BoolRef] = []
+        s2_uses_nra = False
         while len(blocks2) < qf_cap:
             r1 = s1.check()
             if r1 == z3.unknown:
@@ -1676,15 +2289,25 @@ def _nc_proj_sol_equal(
                 exhausted1 = True
                 break
             m1 = s1.model()
-            vals = [m1.eval(v, model_completion=True) for v in vars1]
-            eq2 = [v2 == val for v2, val in zip(vars2, vals)]
-            r2 = s2.check(*eq2)
+            vals = [m1.eval(e, model_completion=True) for e in exprs1]
+            if not s2_uses_nra and any(isinstance(v, z3.AlgebraicNumRef) for v in vals):
+                s2_uses_nra = True
+                s2 = z3.SolverFor("QF_NRA", ctx=ctx)
+                s2.set("timeout", call_timeout)
+                s2.add(phi2)
+            eq2 = [e2 == val for e2, val in zip(exprs2, vals)]
+            s2.push()
+            try:
+                s2.add(*eq2)
+                r2 = s2.check()
+            finally:
+                s2.pop()
             if r2 == z3.unknown:
                 return None
             if r2 != z3.sat:
                 return False
             blocks2.append(_z3_and(ctx, eq2))
-            s1.add(z3.Not(_z3_and(ctx, [v1 == val for v1, val in zip(vars1, vals)])))
+            s1.add(z3.Not(_z3_and(ctx, [e1 == val for e1, val in zip(exprs1, vals)])))
         if exhausted1:
             if blocks2:
                 s2.add(*[z3.Not(b) for b in blocks2])
@@ -1694,26 +2317,15 @@ def _nc_proj_sol_equal(
             return r_b == z3.unsat
 
     # Symbolic ForAll fallback.
-    if env1 is env2:
-        fb_env, _, _ = co.make_fresh_port_env("__nc_fb")
-        vars2_cmp = [v for pid in u_ports for v in fb_env[pid]]
-        subs_fb = [(ov, nv) for pid in env1 for ov, nv in zip(env1[pid], fb_env[pid])]
-        phi2_cmp = z3.substitute(phi2, subs_fb) if subs_fb else phi2
-        env2_cmp = fb_env
-    else:
-        vars2_cmp = vars2
-        phi2_cmp = phi2
-        env2_cmp = env2
-
-    all_v1 = [v for pid in env1 for v in env1[pid]]
-    all_v2 = [v for pid in env2_cmp for v in env2_cmp[pid]]
-    eq_p = _exprs_eq(ctx, vars1, vars2_cmp)
-
+    eq_p = _exprs_eq(ctx, exprs1, exprs2)
     sf = z3.Solver(ctx=ctx)
     sf.set("timeout", call_timeout)
     sf.set("mbqi", True)
     sf.add(phi1)
-    sf.add(z3.ForAll(all_v2, z3.Implies(phi2_cmp, z3.Not(eq_p))))
+    if free_vars2:
+        sf.add(z3.ForAll(list(free_vars2), z3.Implies(phi2, z3.Not(eq_p))))
+    else:
+        sf.add(z3.Implies(phi2, z3.Not(eq_p)))
     rf = sf.check()
     if rf == z3.unknown:
         return None
@@ -1723,12 +2335,44 @@ def _nc_proj_sol_equal(
     sb = z3.Solver(ctx=ctx)
     sb.set("timeout", call_timeout)
     sb.set("mbqi", True)
-    sb.add(phi2_cmp)
-    sb.add(z3.ForAll(all_v1, z3.Implies(phi1, z3.Not(eq_p))))
+    sb.add(phi2)
+    if free_vars1:
+        sb.add(z3.ForAll(list(free_vars1), z3.Implies(phi1, z3.Not(eq_p))))
+    else:
+        sb.add(z3.Implies(phi1, z3.Not(eq_p)))
     rb = sb.check()
     if rb == z3.unknown:
         return None
     return rb == z3.unsat
+
+
+def _nc_proj_sol_equal(
+    co: CompiledOrg,
+    ports: Sequence[str],
+    phi1: z3.BoolRef,
+    phi2: z3.BoolRef,
+    env1: dict[str, list[z3.ExprRef]],
+    env2: dict[str, list[z3.ExprRef]],
+    caps: KernelResourceCaps,
+) -> bool | None:
+    """Check if proj_ports(phi1) == proj_ports(phi2); returns None on timeout."""
+    ctx = co.ctx
+    u_ports = list(dict.fromkeys(ports))
+    vars1 = [v for pid in u_ports for v in env1[pid]]
+    if env1 is env2:
+        fb_env, _, _ = co.make_fresh_port_env("__nc_fb", port_ids=list(env1.keys()))
+        vars2_cmp = [v for pid in u_ports for v in fb_env[pid]]
+        subs_fb = [(ov, nv) for pid in env1 for ov, nv in zip(env1[pid], fb_env[pid])]
+        phi2_cmp = z3.substitute(phi2, subs_fb) if subs_fb else phi2
+        env2_cmp = fb_env
+    else:
+        vars2_cmp = [v for pid in u_ports for v in env2[pid]]
+        phi2_cmp = phi2
+        env2_cmp = env2
+
+    all_v1 = [v for pid in env1 for v in env1[pid]]
+    all_v2 = [v for pid in env2_cmp for v in env2_cmp[pid]]
+    return _nc_expr_sol_equal(ctx, vars1, phi1, all_v1, vars2_cmp, phi2_cmp, all_v2, caps)
 
 
 def _is_concrete_z3_val(v: z3.ExprRef) -> bool:
@@ -1753,14 +2397,29 @@ def _nc_port_varies_across_c(
     env1: dict[str, list[z3.ExprRef]],
     dom1: z3.BoolRef,
     sol_e_fn: Any,
+    rem_caps_fn: Callable[[], tuple[KernelResourceCaps | None, bool, float]] | None = None,
+    timeout_info_out: list[tuple[bool, float]] | None = None,
 ) -> bool | None:
     """Return True iff proj_{port_id}(Sol_{E|Gamma}(ta, sb)) takes >= 2 values across (a,b) in C."""
+    del e_comps_all
     ctx = co_e.ctx
-    call_timeout = max(1, int(caps.per_call_timeout_ms))
+    default_call_to = max(1, int(caps.per_call_timeout_ms))
 
     # Check if any single pair already admits two distinct values on port_id, or any two pairs differ.
     sample_val_clauses: list[z3.ExprRef] | None = None
     for a, b in pairs_list:
+        if rem_caps_fn is not None:
+            cur_caps, throttled, limit_ms = rem_caps_fn()
+            if cur_caps is None:
+                if timeout_info_out is not None:
+                    timeout_info_out[:] = [(throttled, limit_ms)]
+                return None
+            call_timeout = max(1, int(cur_caps.per_call_timeout_ms))
+            if timeout_info_out is not None:
+                timeout_info_out[:] = [(throttled, limit_ms)]
+        else:
+            call_timeout = default_call_to
+
         ta, sb = tau_map[a], sig_map[b]
         s = z3.Solver(ctx=ctx)
         s.set("timeout", call_timeout)
@@ -1785,7 +2444,10 @@ def _nc_port_varies_across_c(
                 s_cmp = z3.Solver(ctx=ctx)
                 s_cmp.set("timeout", call_timeout)
                 s_cmp.add(z3.Not(_exprs_eq(ctx, vals1, sample_val_clauses)))
-                if s_cmp.check() == z3.sat:
+                rc = s_cmp.check()
+                if rc == z3.unknown:
+                    return None
+                if rc == z3.sat:
                     return True
         s.add(z3.Not(_z3_and(ctx, [v == val for v, val in zip(env1[port_id], vals1)])))
         r2 = s.check()
@@ -1794,6 +2456,37 @@ def _nc_port_varies_across_c(
         if r2 == z3.sat:
             return True
     return False
+
+
+def _ports_1to1_exprvar(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    pi_map: dict[str, PortMapEntry],
+    ports: Sequence[str],
+) -> dict[str, str] | None:
+    """Return {w: sp} iff every w in ports maps 1-to-1 via pure ExprVar(sp) with exact PortSort eq."""
+    mapping: dict[str, str] = {}
+    used_src: set[str] = set()
+    for w in ports:
+        pm = pi_map.get(w)
+        if pm is None or pm.value_map is not None or pm.expr_map is None:
+            return None
+        if (
+            len(pm.expr_map.nodes) != 1
+            or pm.expr_map.root_idx != 0
+            or not isinstance(pm.expr_map.nodes[0], ExprVar)
+        ):
+            return None
+        sp = pm.expr_map.nodes[0].port_id
+        if sp not in co_d.ports or w not in co_e.ports:
+            return None
+        if co_d.ports[sp].sort != co_e.ports[w].sort:
+            return None
+        if sp in used_src:
+            return None
+        used_src.add(sp)
+        mapping[w] = sp
+    return mapping
 
 
 def eval_noncircular(
@@ -1814,6 +2507,12 @@ def eval_noncircular(
     co_d, co_e = ensure_shared_context(co_d, co_e)
     ctx = co_e.ctx
 
+    _validate_e_comp_groups(
+        co_e, cand.active_gamma, cand.subnetwork_background, cand.assembly_background
+    )
+    _validate_boundary_ans_ports(co_e, cand.boundary_ans_ports_e)
+    _validate_anchor_targets(co_d, cand.transport, cand.active_gamma)
+
     gamma_list = list(cand.active_gamma)
     e_comps_all = _e_active_components(
         gamma_list, cand.subnetwork_background, cand.assembly_background
@@ -1826,13 +2525,89 @@ def eval_noncircular(
     pair_set = set(pairs_list)
     tau_map = {m.src_edit: m.dst_edit for m in cand.transport.tau}
     sig_map = {m.src_boundary: m.dst_boundary for m in cand.transport.sigma}
+    id_d = co_d.org.identity_edit
+    b0 = question.baseline_boundary
+    if b0 not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown baseline_boundary {b0!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=b0,
+        )
+    _validate_transport_pairs(
+        co_d,
+        co_e,
+        cand.transport,
+        pairs_list,
+        tau_map=tau_map,
+        sig_map=sig_map,
+        extra_pairs=[(id_d, b0)],
+    )
+    _validate_pi_for_target_ports(co_d, co_e, cand.transport, v_e_sub)
     summary = f"candidate_id={cand.candidate_id}, mode={active_mode}"
 
     q_d_ports = _queried_d_ports(co_d, question.query)
     q_d_set = set(q_d_ports)
+    pi_map = {pm.target_port: pm for pm in cand.transport.pi}
+
+    call_cap = max(1, int(active_caps.per_call_timeout_ms))
+    loop_cap = max(1, int(active_caps.per_loop_timeout_ms))
+    t0_nc = time.perf_counter()
+
+    def _rem_nc_caps() -> tuple[KernelResourceCaps | None, bool, float]:
+        elapsed_ms = max(0.0, (time.perf_counter() - t0_nc) * 1000.0)
+        rem_loop = float(loop_cap) - elapsed_ms
+        if rem_loop <= 0.0:
+            return None, True, float(loop_cap)
+        eff_call = max(1, min(call_cap, int(rem_loop)))
+        throttled = rem_loop < float(call_cap)
+        limit_ms = float(loop_cap) if throttled else float(min(call_cap, loop_cap))
+        return replace(active_caps, per_call_timeout_ms=eff_call), throttled, limit_ms
+
+    def _nc_timeout_verdict(
+        stage: str,
+        partial: Sequence[str],
+        *,
+        throttled_by_loop: bool,
+        limit_ms_hint: float,
+    ) -> VerdictEnvelope:
+        elapsed_diag = max(0.0, (time.perf_counter() - t0_nc) * 1000.0)
+        limit_diag = (
+            float(loop_cap)
+            if (elapsed_diag >= float(loop_cap) or throttled_by_loop)
+            else limit_ms_hint
+        )
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            summary,
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage=stage,
+                elapsed_ms=elapsed_diag,
+                limit_ms=limit_diag,
+                partial_subset_checked=list(partial),
+            ),
+            {
+                "noncircular": None,
+                "per_call_timeout_ms": call_cap,
+                "per_loop_timeout_ms": loop_cap,
+                "elapsed_ms": elapsed_diag,
+            },
+        )
+
+    cur_caps_fq, throttled_fq, limit_fq = _rem_nc_caps()
+    if cur_caps_fq is None:
+        return _nc_timeout_verdict(
+            "find_queried_e_ports", [], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
+        )
     v_q_e = _find_queried_e_ports(
-        co_d, co_e, cand.transport, e_comps_all, q_d_ports, active_caps.per_call_timeout_ms
+        co_d, co_e, cand.transport, e_comps_all, q_d_ports, cur_caps_fq.per_call_timeout_ms
     )
+    if v_q_e is None:
+        return _nc_timeout_verdict(
+            "find_queried_e_ports", [], throttled_by_loop=throttled_fq, limit_ms_hint=limit_fq
+        )
     v_q_e_set = set(v_q_e)
 
     # Pre-build connected components over active_gamma U subnetwork_background U assembly_background.
@@ -1877,7 +2652,7 @@ def eval_noncircular(
     if not factors:
         factors.append(([], [], []))
 
-    # Lazily allocate reusable environments for E projection checks (after NC-1 / NC-2a fast checks).
+    # Lazily allocate distinct E environments for aux variation / 1-to-1 fast path.
     _nc_envs: tuple[
         dict[str, list[z3.ExprRef]],
         z3.BoolRef,
@@ -1896,7 +2671,8 @@ def eval_noncircular(
         nonlocal _nc_envs
         if _nc_envs is None:
             dom_sub = co_e.all_domain_constraints(port_subset=v_e_sub)
-            _nc_envs = (co_e.port_vars, dom_sub, co_e.port_vars, dom_sub, co_e.port_vars)
+            env2_fresh, _, dom2_fresh = co_e.make_fresh_port_env("__nc_e2", port_ids=v_e_sub)
+            _nc_envs = (co_e.port_vars, dom_sub, env2_fresh, dom2_fresh, co_e.port_vars)
         return _nc_envs
 
     _sol_e_cache: dict[tuple[int, str, str], z3.BoolRef] = {}
@@ -1913,11 +2689,595 @@ def eval_noncircular(
             _sol_e_cache[key] = cached
         return cached
 
-    id_d = co_d.org.identity_edit
-    id_e = co_e.org.identity_edit
-    b0 = question.baseline_boundary
     tau_1 = tau_map[id_d]
     sig_b0 = sig_map[b0]
+
+    # Precheck 1-to-1 ExprVar QProd(partition_map=None) fast-path eligibility.
+    sp_of_vq: dict[str, str] | None = None
+    if isinstance(question.query, QProd) and question.query.partition_map is None and v_q_e:
+        cand_map = _ports_1to1_exprvar(co_d, co_e, pi_map, v_q_e)
+        tports_set = set(dict.fromkeys(question.query.target_ports))
+        if cand_map is not None and set(cand_map.values()) == tports_set:
+            sp_of_vq = cand_map
+    v_e_sub_1to1 = (
+        sp_of_vq is not None and _ports_1to1_exprvar(co_d, co_e, pi_map, v_e_sub) is not None
+    )
+
+    # Pre-enumerated D factor Ans_p(1, b0) cache for 1-to-1 fast path.
+    _d_1to1_cache: dict[tuple[str, ...], tuple[bool, list[list[z3.ExprRef]]] | None] = {}
+    _d_sol_b0_formula: z3.BoolRef | None = None
+
+    def _get_d_sol_b0() -> z3.BoolRef:
+        nonlocal _d_sol_b0_formula
+        if _d_sol_b0_formula is None:
+            _d_sol_b0_formula = co_d.sol_formula(id_d, b0)
+        return _d_sol_b0_formula
+
+    def _get_1to1_d_factor_ans(
+        v_q_i: Sequence[str],
+        cur_caps: KernelResourceCaps,
+    ) -> tuple[bool, list[list[z3.ExprRef]]] | None:
+        assert sp_of_vq is not None
+        key = tuple(v_q_i)
+        if key in _d_1to1_cache:
+            return _d_1to1_cache[key]
+        d_exprs_i = [v for w in v_q_i for v in co_d.port_vars[sp_of_vq[w]]]
+        has_real = any(z3.is_real(v) for v in d_exprs_i)
+        qf_cap = (
+            min(cur_caps.max_qf_proj_enum, 4)
+            if (cur_caps.max_qf_proj_enum > 0 and has_real)
+            else cur_caps.max_qf_proj_enum
+        )
+        if qf_cap <= 0:
+            _d_1to1_cache[key] = (False, [])
+            return _d_1to1_cache[key]
+        sd = z3.Solver(ctx=ctx)
+        sd.set("timeout", max(1, int(cur_caps.per_call_timeout_ms)))
+        sd.add(_get_d_sol_b0())
+        tuples_d: list[list[z3.ExprRef]] = []
+        exhausted_d = False
+        while len(tuples_d) < qf_cap:
+            rc_loop, _, _ = _rem_nc_caps()
+            if rc_loop is None:
+                return None
+            r = sd.check()
+            if r == z3.unknown:
+                return None
+            if r != z3.sat:
+                exhausted_d = True
+                break
+            m = sd.model()
+            vals = [m.eval(v, model_completion=True) for v in d_exprs_i]
+            tuples_d.append(vals)
+            sd.add(z3.Not(_z3_and(ctx, [dv == val for dv, val in zip(d_exprs_i, vals)])))
+        res = (exhausted_d, tuples_d)
+        _d_1to1_cache[key] = res
+        return res
+
+    # Lazily allocated general bridged Ans environments and scope data.
+    _ans_state: dict[str, Any] | None = None
+
+    def _get_ans_state() -> dict[str, Any]:
+        nonlocal _ans_state
+        if _ans_state is not None:
+            return _ans_state
+        query = question.query
+        if isinstance(query, QRule):
+            d_eval_comps, e_eval_comps, v_e_eval = _resolve_qrule_eval_scope(
+                co_d, co_e, cand.transport, cand, e_comps_all, v_e_sub, query.rule_comp
+            )
+        else:
+            d_eval_comps = list(co_d.comps.keys())
+            e_eval_comps = list(e_comps_all)
+            v_e_eval = list(v_e_sub)
+
+        if isinstance(query, QObs):
+            e_step_anchors, d_step_comps, e_step_comps, v_e_step = _resolve_qobs_step_scope(
+                co_d, co_e, cand.transport, cand, e_comps_all, v_e_sub, query.step_comp
+            )
+        else:
+            e_step_anchors, d_step_comps, e_step_comps, v_e_step = [], [], [], []
+
+        z_d_env, z_d_vars, d_dom_a = co_d.make_fresh_port_env("__nc_zd")
+        z_d2_env, _, d_dom_a2 = co_d.make_fresh_port_env("__nc_zd2")
+        z_b1_env, z_b1_vars, d_dom_b1 = co_d.make_fresh_port_env("__nc_zb1")
+        y_e1_env, _, _ = co_e.make_fresh_port_env("__nc_ye1", port_ids=v_e_sub)
+        pi_b1, pi_def_map_b1 = compile_port_map_with_defs(
+            co_d, co_e, cand.transport, z_b1_env, target_ports_e=v_e_sub
+        )
+        z_b2_env, z_b2_vars, d_dom_b2 = co_d.make_fresh_port_env("__nc_zb2")
+        y_e2_env, _, _ = co_e.make_fresh_port_env("__nc_ye2", port_ids=v_e_sub)
+        pi_b2, pi_def_map_b2 = compile_port_map_with_defs(
+            co_d, co_e, cand.transport, z_b2_env, target_ports_e=v_e_sub
+        )
+
+        sol_d_b0 = z3.And(d_dom_a, co_d.sol_formula(id_d, b0, comp_subset=d_eval_comps, env=z_d_env))
+        sol_d2_b0 = z3.And(d_dom_a2, co_d.sol_formula(id_d, b0, comp_subset=d_eval_comps, env=z_d2_env))
+        step_phi_d_b0 = (
+            z3.And(d_dom_a, co_d.sol_formula(id_d, b0, comp_subset=d_step_comps, env=z_d_env))
+            if e_step_anchors
+            else sol_d_b0
+        )
+        obs_d, flt_d, _ = _compile_query_psi(co_d, query, z_d_env)
+        obs_b1, flt_b1, _ = _compile_query_psi(co_d, query, z_b1_env)
+        obs_b2, flt_b2, _ = _compile_query_psi(co_d, query, z_b2_env)
+        phi_d_b0 = z3.And(sol_d_b0, flt_d)
+
+        _ans_state = {
+            "d_eval_comps": d_eval_comps,
+            "e_eval_comps": e_eval_comps,
+            "v_e_eval": v_e_eval,
+            "e_step_anchors": e_step_anchors,
+            "d_step_comps": d_step_comps,
+            "e_step_comps": e_step_comps,
+            "v_e_step": v_e_step,
+            "z_d_env": z_d_env,
+            "z_d_vars": z_d_vars,
+            "z_d2_env": z_d2_env,
+            "z_b1_env": z_b1_env,
+            "z_b1_vars": z_b1_vars,
+            "d_dom_b1": d_dom_b1,
+            "y_e1_env": y_e1_env,
+            "pi_b1": pi_b1,
+            "pi_def_map_b1": pi_def_map_b1,
+            "z_b2_env": z_b2_env,
+            "z_b2_vars": z_b2_vars,
+            "d_dom_b2": d_dom_b2,
+            "y_e2_env": y_e2_env,
+            "pi_b2": pi_b2,
+            "pi_def_map_b2": pi_def_map_b2,
+            "sol_d_b0": sol_d_b0,
+            "sol_d2_b0": sol_d2_b0,
+            "step_phi_d_b0": step_phi_d_b0,
+            "obs_d": obs_d,
+            "obs_b1": obs_b1,
+            "flt_b1": flt_b1,
+            "obs_b2": obs_b2,
+            "flt_b2": flt_b2,
+            "phi_d_b0": phi_d_b0,
+            "ans_p_scalar_computed": False,
+            "ans_p_scalar": None,
+            "pair_scalar_cache": {},
+            "pair_unmap_cache": {},
+        }
+        return _ans_state
+
+    def _build_bridge_nc(
+        bridge_ports: Sequence[str],
+        y_env: dict[str, list[z3.ExprRef]],
+        d_dom_b: z3.BoolRef,
+        pi_b: dict[str, list[z3.ExprRef]],
+        pi_def_map_b: dict[str, z3.BoolRef],
+    ) -> z3.BoolRef:
+        pi_def = _z3_and(ctx, [pi_def_map_b[w] for w in bridge_ports])
+        return _z3_and(
+            ctx, [d_dom_b, pi_def] + [_exprs_eq(ctx, y_env[w], pi_b[w]) for w in bridge_ports]
+        )
+
+    def _get_ans_p_scalar(cur_caps: KernelResourceCaps) -> Any | None:
+        st = _get_ans_state()
+        if st["ans_p_scalar_computed"]:
+            return st["ans_p_scalar"]
+        query = question.query
+        to = max(1, int(cur_caps.per_call_timeout_ms))
+        if isinstance(query, QId) and query.mode == "identified_bool":
+            val = _eval_id_bool_z3(
+                co_d, query, st["sol_d_b0"], st["z_d_env"], st["sol_d2_b0"], st["z_d2_env"], to
+            )
+        elif isinstance(query, QPurposeAR):
+            val = _eval_ar_z3(co_d, query, st["sol_d_b0"], st["z_d_env"], to)
+        elif isinstance(query, QObs):
+            val = _eval_obs_z3(co_d, query, st["sol_d_b0"], st["step_phi_d_b0"], st["z_d_env"], to)
+        else:
+            raise CFSIRError("Unexpected query variant in scalar Ans_p.")
+        if val is None:
+            return None
+        st["ans_p_scalar"] = val
+        st["ans_p_scalar_computed"] = True
+        return val
+
+    def _clamp_check_z3(
+        k: str,
+        v_q_i: Sequence[str],
+        cur_caps: KernelResourceCaps,
+    ) -> tuple[bool | None, bool, float]:
+        bg_k = _intersecting_subnetwork_bg(co_e, [k], cand.subnetwork_background)
+        k_comps = list(dict.fromkeys([k, *bg_k]))
+        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_i))
+
+        # 1-to-1 QProd(None) fast path when k_ports are also 1-to-1 ExprVar.
+        if (
+            sp_of_vq is not None
+            and _ports_1to1_exprvar(co_d, co_e, pi_map, k_ports) is not None
+        ):
+            _, _, _, _, env_k = _get_nc_envs()
+            env_k_arg = None if env_k is co_e.port_vars else env_k
+            sol_k_dom = co_e.all_domain_constraints(env_override=env_k_arg, port_subset=k_ports)
+            sol_k = _z3_and(
+                ctx,
+                [sol_k_dom] + [co_e.compile_component_rel(c, tau_1, sig_b0, env=env_k_arg) for c in k_comps],
+            )
+            d_ans_info = _get_1to1_d_factor_ans(v_q_i, cur_caps)
+            if d_ans_info is None:
+                return None, False, float(cur_caps.per_call_timeout_ms)
+            exhausted_d, d_tuples = d_ans_info
+            rc_after_d, thr, lim = _rem_nc_caps()
+            if rc_after_d is None:
+                return None, True, float(loop_cap)
+            e_exprs_i = [v for w in v_q_i for v in env_k[w]]
+            if exhausted_d:
+                has_alg_d = any(
+                    isinstance(v, z3.AlgebraicNumRef) for row in d_tuples for v in row
+                )
+                sk = z3.SolverFor("QF_NRA", ctx=ctx) if has_alg_d else z3.Solver(ctx=ctx)
+                sk.set("timeout", max(1, int(rc_after_d.per_call_timeout_ms)))
+                sk.add(sol_k)
+                if not d_tuples:
+                    rk = sk.check()
+                    if rk == z3.unknown:
+                        return None, thr, lim
+                    return rk == z3.unsat, thr, lim
+                blocks_k: list[z3.BoolRef] = []
+                for vals in d_tuples:
+                    rc_v, thr_v, lim_v = _rem_nc_caps()
+                    if rc_v is None:
+                        return None, True, float(loop_cap)
+                    eq_k_v = [ev == val for ev, val in zip(e_exprs_i, vals)]
+                    sk.push()
+                    try:
+                        sk.add(*eq_k_v)
+                        rk = sk.check()
+                    finally:
+                        sk.pop()
+                    if rk == z3.unknown:
+                        return None, thr_v, lim_v
+                    if rk != z3.sat:
+                        return False, thr_v, lim_v
+                    blocks_k.append(_z3_and(ctx, eq_k_v))
+                sk.add(*[z3.Not(b) for b in blocks_k])
+                rb = sk.check()
+                if rb == z3.unknown:
+                    return None, thr, lim
+                return rb == z3.unsat, thr, lim
+
+            # Non-exhausted fallback via disjoint d_env_fb
+            d_env_fb, d_vars_fb, _ = co_d.make_fresh_port_env("__nc_dfb")
+            sol_d_fb = co_d.sol_formula(id_d, b0, env=d_env_fb)
+            d_exprs_fb = [v for w in v_q_i for v in d_env_fb[sp_of_vq[w]]]
+            k_free_vars = [v for w in k_ports for v in env_k[w]]
+            eq_fb = _nc_expr_sol_equal(
+                ctx, e_exprs_i, sol_k, k_free_vars, d_exprs_fb, sol_d_fb, d_vars_fb, rc_after_d
+            )
+            return eq_fb, thr, lim
+
+        # General bridged Ans Clamp(k) check.
+        st = _get_ans_state()
+        query = question.query
+        is_qrule_or_fibre = isinstance(query, QRule) or (
+            isinstance(query, QId) and query.mode == "fibre"
+        )
+        bridge_ports_k = (
+            sorted(set(st["v_e_eval"]) | {w for c in k_comps for w in co_e.comps[c].footprint})
+            if is_qrule_or_fibre
+            else sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_e))
+        )
+        y_e1_env = st["y_e1_env"]
+        z_b1_env = st["z_b1_env"]
+        pi_b1 = st["pi_b1"]
+        pi_def_map_b1 = st["pi_def_map_b1"]
+        to = max(1, int(cur_caps.per_call_timeout_ms))
+
+        e_dom_k = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=bridge_ports_k)
+        sol_k_1 = _z3_and(
+            ctx,
+            [e_dom_k] + [co_e.compile_component_rel(c, tau_1, sig_b0, env=y_e1_env) for c in k_comps],
+        )
+        unmap_k, _ = _check_s_unmap_z3(
+            co_d, cand.transport, sol_k_1, bridge_ports_k, y_e1_env, z_b1_env, pi_b1, pi_def_map_b1, to
+        )
+        if unmap_k is None:
+            return None, False, float(to)
+        if unmap_k:
+            return False, False, float(to)
+
+        bridge_k1 = _build_bridge_nc(bridge_ports_k, y_e1_env, st["d_dom_b1"], pi_b1, pi_def_map_b1)
+        phi_k1 = z3.And(sol_k_1, bridge_k1)
+
+        if isinstance(query, QId) and query.mode == "identified_bool":
+            ans_p = _get_ans_p_scalar(cur_caps)
+            if ans_p is None:
+                return None, False, float(to)
+            rc_k2, thr_k2, lim_k2 = _rem_nc_caps()
+            if rc_k2 is None:
+                return None, True, float(loop_cap)
+            y_e2_env = st["y_e2_env"]
+            z_b2_env = st["z_b2_env"]
+            pi_b2 = st["pi_b2"]
+            pi_def_map_b2 = st["pi_def_map_b2"]
+            e_dom_k2 = co_e.all_domain_constraints(env_override=y_e2_env, port_subset=bridge_ports_k)
+            sol_k_2 = _z3_and(
+                ctx,
+                [e_dom_k2] + [co_e.compile_component_rel(c, tau_1, sig_b0, env=y_e2_env) for c in k_comps],
+            )
+            bridge_k2 = _build_bridge_nc(
+                bridge_ports_k, y_e2_env, st["d_dom_b2"], pi_b2, pi_def_map_b2
+            )
+            ans_k = _eval_id_bool_z3(
+                co_d,
+                query,
+                phi_k1,
+                z_b1_env,
+                z3.And(sol_k_2, bridge_k2),
+                z_b2_env,
+                rc_k2.per_call_timeout_ms,
+            )
+            if ans_k is None:
+                return None, thr_k2, lim_k2
+            return (ans_k == ans_p), thr_k2, lim_k2
+
+        if isinstance(query, QPurposeAR):
+            ans_p = _get_ans_p_scalar(cur_caps)
+            if ans_p is None:
+                return None, False, float(to)
+            rc_k2, thr_k2, lim_k2 = _rem_nc_caps()
+            if rc_k2 is None:
+                return None, True, float(loop_cap)
+            ans_k = _eval_ar_z3(co_d, query, phi_k1, z_b1_env, rc_k2.per_call_timeout_ms)
+            if ans_k is None:
+                return None, thr_k2, lim_k2
+            return (ans_k == ans_p), thr_k2, lim_k2
+
+        if isinstance(query, QObs):
+            ans_p = _get_ans_p_scalar(cur_caps)
+            if ans_p is None:
+                return None, False, float(to)
+            rc_k2, thr_k2, lim_k2 = _rem_nc_caps()
+            if rc_k2 is None:
+                return None, True, float(loop_cap)
+            to_k2 = max(1, int(rc_k2.per_call_timeout_ms))
+            if st["e_step_anchors"]:
+                e_step_set = set(st["e_step_comps"])
+                k_step_comps = [c for c in k_comps if c in e_step_set]
+                step_ports_k = sorted(
+                    set(st["v_e_step"]) | {w for c in k_step_comps for w in co_e.comps[c].footprint}
+                )
+                e_dom_sk = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=step_ports_k)
+                step_sol_k = _z3_and(
+                    ctx,
+                    [e_dom_sk]
+                    + [co_e.compile_component_rel(c, tau_1, sig_b0, env=y_e1_env) for c in k_step_comps],
+                )
+                if k_step_comps:
+                    unmap_sk, _ = _check_s_unmap_z3(
+                        co_d,
+                        cand.transport,
+                        step_sol_k,
+                        step_ports_k,
+                        y_e1_env,
+                        z_b1_env,
+                        pi_b1,
+                        pi_def_map_b1,
+                        to_k2,
+                    )
+                    if unmap_sk is None:
+                        return None, thr_k2, lim_k2
+                    if unmap_sk:
+                        return False, thr_k2, lim_k2
+                step_bridge_k = _build_bridge_nc(
+                    step_ports_k, y_e1_env, st["d_dom_b1"], pi_b1, pi_def_map_b1
+                )
+                step_phi_k = z3.And(step_sol_k, step_bridge_k)
+            else:
+                step_phi_k = phi_k1
+            ans_k = _eval_obs_z3(co_d, query, phi_k1, step_phi_k, z_b1_env, to_k2)
+            if ans_k is None:
+                return None, thr_k2, lim_k2
+            return (ans_k == ans_p), thr_k2, lim_k2
+
+        # Set-valued general Ans: QProd, QRule, QId(fibre/feature_set).
+        free_k1 = [v for w in bridge_ports_k for v in y_e1_env[w]] + st["z_b1_vars"]
+        eq_k = _nc_expr_sol_equal(
+            ctx,
+            st["obs_b1"],
+            z3.And(phi_k1, st["flt_b1"]),
+            free_k1,
+            st["obs_d"],
+            st["phi_d_b0"],
+            st["z_d_vars"],
+            cur_caps,
+        )
+        return eq_k, False, float(to)
+
+    def _eval_general_e_pair_scalar_or_unmap(
+        ta: str,
+        sb: str,
+        cur_caps: KernelResourceCaps,
+    ) -> tuple[bool, Any] | None:
+        st = _get_ans_state()
+        cache_s: dict[tuple[str, str], tuple[bool, Any]] = st["pair_scalar_cache"]
+        pkey = (ta, sb)
+        if pkey in cache_s:
+            return cache_s[pkey]
+
+        v_e_eval = st["v_e_eval"]
+        e_eval_comps = st["e_eval_comps"]
+        y_e1_env = st["y_e1_env"]
+        z_b1_env = st["z_b1_env"]
+        pi_b1 = st["pi_b1"]
+        pi_def_map_b1 = st["pi_def_map_b1"]
+        to = max(1, int(cur_caps.per_call_timeout_ms))
+
+        e_dom_1 = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=v_e_eval)
+        sol_e1 = _z3_and(
+            ctx,
+            [e_dom_1] + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_eval_comps],
+        )
+        unmap_1, _ = _check_s_unmap_z3(
+            co_d, cand.transport, sol_e1, v_e_eval, y_e1_env, z_b1_env, pi_b1, pi_def_map_b1, to
+        )
+        if unmap_1 is None:
+            return None
+        bridge_1 = _build_bridge_nc(v_e_eval, y_e1_env, st["d_dom_b1"], pi_b1, pi_def_map_b1)
+        phi_1 = z3.And(sol_e1, bridge_1)
+        query = question.query
+        rc_2, _, _ = _rem_nc_caps()
+        if rc_2 is None:
+            return None
+        to2 = max(1, int(rc_2.per_call_timeout_ms))
+
+        if isinstance(query, QId) and query.mode == "identified_bool":
+            y_e2_env = st["y_e2_env"]
+            z_b2_env = st["z_b2_env"]
+            pi_b2 = st["pi_b2"]
+            pi_def_map_b2 = st["pi_def_map_b2"]
+            e_dom_2 = co_e.all_domain_constraints(env_override=y_e2_env, port_subset=v_e_eval)
+            sol_e2 = _z3_and(
+                ctx,
+                [e_dom_2] + [co_e.compile_component_rel(c, ta, sb, env=y_e2_env) for c in e_eval_comps],
+            )
+            bridge_2 = _build_bridge_nc(v_e_eval, y_e2_env, st["d_dom_b2"], pi_b2, pi_def_map_b2)
+            ans_val: Any = _eval_id_bool_z3(
+                co_d, query, phi_1, z_b1_env, z3.And(sol_e2, bridge_2), z_b2_env, to2
+            )
+        elif isinstance(query, QPurposeAR):
+            ans_val = _eval_ar_z3(co_d, query, phi_1, z_b1_env, to2)
+        elif isinstance(query, QObs):
+            if st["e_step_anchors"]:
+                v_e_step = st["v_e_step"]
+                e_step_comps = st["e_step_comps"]
+                e_dom_step = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=v_e_step)
+                step_sol_e = _z3_and(
+                    ctx,
+                    [e_dom_step]
+                    + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_step_comps],
+                )
+                unmap_step, _ = _check_s_unmap_z3(
+                    co_d,
+                    cand.transport,
+                    step_sol_e,
+                    v_e_step,
+                    y_e1_env,
+                    z_b1_env,
+                    pi_b1,
+                    pi_def_map_b1,
+                    to2,
+                )
+                if unmap_step is None:
+                    return None
+                step_bridge = _build_bridge_nc(v_e_step, y_e1_env, st["d_dom_b1"], pi_b1, pi_def_map_b1)
+                step_phi_e = z3.And(step_sol_e, step_bridge)
+            else:
+                unmap_step = False
+                step_phi_e = phi_1
+            obs_t = _eval_obs_z3(co_d, query, phi_1, step_phi_e, z_b1_env, to2)
+            if obs_t is None:
+                return None
+            ans_val = (unmap_step, obs_t)
+        else:
+            raise CFSIRError("Unexpected query variant in scalar pair eval.")
+
+        if ans_val is None:
+            return None
+        cache_s[pkey] = (unmap_1, ans_val)
+        return cache_s[pkey]
+
+    def _pair_ans_eq_z3(
+        ta: str,
+        t1: str,
+        sb: str,
+        proj_ports: Sequence[str],
+        cur_caps: KernelResourceCaps,
+    ) -> tuple[bool | None, bool, float]:
+        if v_e_sub_1to1:
+            env1, dom1, env2, dom2, _ = _get_nc_envs()
+            sol_ab = _sol_e(env1, dom1, ta, sb)
+            sol_1b = _sol_e(env2, dom2, t1, sb)
+            eq_a = _nc_proj_sol_equal(co_e, proj_ports, sol_ab, sol_1b, env1, env2, cur_caps)
+            return eq_a, False, float(cur_caps.per_call_timeout_ms)
+
+        st = _get_ans_state()
+        query = question.query
+        if isinstance(query, (QPurposeAR, QObs)) or (
+            isinstance(query, QId) and query.mode == "identified_bool"
+        ):
+            r_ab = _eval_general_e_pair_scalar_or_unmap(ta, sb, cur_caps)
+            if r_ab is None:
+                return None, False, float(cur_caps.per_call_timeout_ms)
+            rc_2, thr_2, lim_2 = _rem_nc_caps()
+            if rc_2 is None:
+                return None, True, float(loop_cap)
+            r_1b = _eval_general_e_pair_scalar_or_unmap(t1, sb, rc_2)
+            if r_1b is None:
+                return None, thr_2, lim_2
+            return (r_ab == r_1b), thr_2, lim_2
+
+        # Set-valued general Ans pair comparison.
+        v_e_eval = st["v_e_eval"]
+        e_eval_comps = st["e_eval_comps"]
+        y_e1_env = st["y_e1_env"]
+        z_b1_env = st["z_b1_env"]
+        pi_b1 = st["pi_b1"]
+        pi_def_map_b1 = st["pi_def_map_b1"]
+        y_e2_env = st["y_e2_env"]
+        z_b2_env = st["z_b2_env"]
+        pi_b2 = st["pi_b2"]
+        pi_def_map_b2 = st["pi_def_map_b2"]
+        to = max(1, int(cur_caps.per_call_timeout_ms))
+
+        e_dom_1 = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=v_e_eval)
+        sol_e1 = _z3_and(
+            ctx,
+            [e_dom_1] + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_eval_comps],
+        )
+        unmap_cache: dict[tuple[str, str], bool] = st["pair_unmap_cache"]
+        if (ta, sb) not in unmap_cache:
+            u_ab, _ = _check_s_unmap_z3(
+                co_d, cand.transport, sol_e1, v_e_eval, y_e1_env, z_b1_env, pi_b1, pi_def_map_b1, to
+            )
+            if u_ab is None:
+                return None, False, float(to)
+            unmap_cache[(ta, sb)] = u_ab
+        unmap_ab = unmap_cache[(ta, sb)]
+
+        rc_2, thr_2, lim_2 = _rem_nc_caps()
+        if rc_2 is None:
+            return None, True, float(loop_cap)
+        to2 = max(1, int(rc_2.per_call_timeout_ms))
+        e_dom_2 = co_e.all_domain_constraints(env_override=y_e2_env, port_subset=v_e_eval)
+        sol_e2 = _z3_and(
+            ctx,
+            [e_dom_2] + [co_e.compile_component_rel(c, t1, sb, env=y_e2_env) for c in e_eval_comps],
+        )
+        if (t1, sb) not in unmap_cache:
+            u_1b, _ = _check_s_unmap_z3(
+                co_d, cand.transport, sol_e2, v_e_eval, y_e2_env, z_b2_env, pi_b2, pi_def_map_b2, to2
+            )
+            if u_1b is None:
+                return None, thr_2, lim_2
+            unmap_cache[(t1, sb)] = u_1b
+        unmap_1b = unmap_cache[(t1, sb)]
+
+        if unmap_ab != unmap_1b:
+            return False, thr_2, lim_2
+
+        rc_3, thr_3, lim_3 = _rem_nc_caps()
+        if rc_3 is None:
+            return None, True, float(loop_cap)
+        bridge_1 = _build_bridge_nc(v_e_eval, y_e1_env, st["d_dom_b1"], pi_b1, pi_def_map_b1)
+        bridge_2 = _build_bridge_nc(v_e_eval, y_e2_env, st["d_dom_b2"], pi_b2, pi_def_map_b2)
+        free_1 = [v for w in v_e_eval for v in y_e1_env[w]] + st["z_b1_vars"]
+        free_2 = [v for w in v_e_eval for v in y_e2_env[w]] + st["z_b2_vars"]
+        eq_a = _nc_expr_sol_equal(
+            ctx,
+            st["obs_b1"],
+            z3.And(sol_e1, bridge_1, st["flt_b1"]),
+            free_1,
+            st["obs_b2"],
+            z3.And(sol_e2, bridge_2, st["flt_b2"]),
+            free_2,
+            rc_3,
+        )
+        return eq_a, thr_3, lim_3
 
     def _run_nc_pp() -> VerdictEnvelope:
         gamma_set = set(gamma_list)
@@ -1978,30 +3338,20 @@ def eval_noncircular(
                 )
 
             # NC-2b': Compute standalone answer-clamping components Clamp(Gamma_{Q, i}).
-            env1, dom1, env2, dom2, env_k = _get_nc_envs()
-            sol_e_base = _sol_e(env1, dom1, tau_1, sig_b0)
             clamping_comps: list[str] = []
             for k in gamma_q_i:
-                k_ports = sorted(set(co_e.comps[k].footprint) | set(v_q_i))
-                env_k_arg = None if env_k is co_e.port_vars else env_k
-                sol_k_dom = co_e.all_domain_constraints(env_override=env_k_arg, port_subset=k_ports)
-                sol_k = z3.And(sol_k_dom, co_e.compile_component_rel(k, tau_1, sig_b0, env=env_k_arg))
-                eq_k = _nc_proj_sol_equal(co_e, v_q_i, sol_k, sol_e_base, env_k, env1, active_caps)
+                cur_caps_c, thr_c, lim_c = _rem_nc_caps()
+                if cur_caps_c is None:
+                    return _nc_timeout_verdict(
+                        "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
+                    )
+                eq_k, thr_sub, lim_sub = _clamp_check_z3(k, v_q_i, cur_caps_c)
                 if eq_k is None:
-                    return _make_verdict(
-                        claim_name,
-                        "timeout",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        TimeoutDiagnostic(
-                            kind="timeout_diagnostic",
-                            stage="nc_clamp_check",
-                            elapsed_ms=0.0,
-                            limit_ms=float(active_caps.per_call_timeout_ms),
-                            partial_subset_checked=[k],
-                        ),
-                        {"noncircular": None},
+                    return _nc_timeout_verdict(
+                        "nc_clamp_check",
+                        [k],
+                        throttled_by_loop=(thr_c or thr_sub),
+                        limit_ms_hint=lim_sub if thr_sub else lim_c,
                     )
                 if eq_k:
                     clamping_comps.append(k)
@@ -2025,26 +3375,39 @@ def eval_noncircular(
                 )
 
             # Check via Z3 that at least one port p in V_{aux, i} varies across C in Sol_{E|Gamma}.
+            env1, dom1, _, _, _ = _get_nc_envs()
             aux_varies = False
             for p_aux in v_aux_i:
+                cur_caps_a, thr_a, lim_a = _rem_nc_caps()
+                if cur_caps_a is None:
+                    return _nc_timeout_verdict(
+                        "nc_aux_variation",
+                        [p_aux],
+                        throttled_by_loop=True,
+                        limit_ms_hint=float(loop_cap),
+                    )
+                tinfo: list[tuple[bool, float]] = [(thr_a, lim_a)]
                 pv = _nc_port_varies_across_c(
-                    co_e, p_aux, e_comps_all, pairs_list, tau_map, sig_map, active_caps, env1, dom1, _sol_e
+                    co_e,
+                    p_aux,
+                    e_comps_all,
+                    pairs_list,
+                    tau_map,
+                    sig_map,
+                    cur_caps_a,
+                    env1,
+                    dom1,
+                    _sol_e,
+                    rem_caps_fn=_rem_nc_caps,
+                    timeout_info_out=tinfo,
                 )
                 if pv is None:
-                    return _make_verdict(
-                        claim_name,
-                        "timeout",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        TimeoutDiagnostic(
-                            kind="timeout_diagnostic",
-                            stage="nc_aux_variation",
-                            elapsed_ms=0.0,
-                            limit_ms=float(active_caps.per_call_timeout_ms),
-                            partial_subset_checked=[p_aux],
-                        ),
-                        {"noncircular": None},
+                    thr_out, lim_out = tinfo[-1]
+                    return _nc_timeout_verdict(
+                        "nc_aux_variation",
+                        [p_aux],
+                        throttled_by_loop=thr_out,
+                        limit_ms_hint=lim_out,
                     )
                 if pv:
                     aux_varies = True
@@ -2072,6 +3435,7 @@ def eval_noncircular(
 
             # Enforce upstream EditPortSetTag mediation (must touch non-queried port / component).
             comp_net_set = set(comp_net_i)
+            ports_net_set = set(ports_net_i)
             v_q_i_set = set(v_q_i)
             for a, b in pairs_list:
                 if a == id_d or (id_d, b) not in pair_set:
@@ -2124,26 +3488,28 @@ def eval_noncircular(
                 ps_e = _edit_sets_any_port(co_e.edits[ta].edit_tag)
                 if ps_e & v_q_i_set:
                     continue
+                if len(factors) > 1 and not v_e_sub_1to1:
+                    touches_factor_i = bool(set(co_e.edits[ta].repl) & comp_net_set) or bool(
+                        ps_e & ports_net_set
+                    )
+                    if not touches_factor_i:
+                        continue
 
-                env1, dom1, env2, dom2, _ = _get_nc_envs()
-                sol_ab = _sol_e(env1, dom1, ta, sb)
-                sol_1b = _sol_e(env2, dom2, t1, sb)
-                eq_ans = _nc_proj_sol_equal(co_e, v_q_i, sol_ab, sol_1b, env1, env2, active_caps)
+                cur_caps_v, thr_v, lim_v = _rem_nc_caps()
+                if cur_caps_v is None:
+                    return _nc_timeout_verdict(
+                        "nc_variation_check",
+                        [f"{a},{b}"],
+                        throttled_by_loop=True,
+                        limit_ms_hint=float(loop_cap),
+                    )
+                eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_i, cur_caps_v)
                 if eq_ans is None:
-                    return _make_verdict(
-                        claim_name,
-                        "timeout",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        TimeoutDiagnostic(
-                            kind="timeout_diagnostic",
-                            stage="nc_variation_check",
-                            elapsed_ms=0.0,
-                            limit_ms=float(active_caps.per_call_timeout_ms),
-                            partial_subset_checked=[f"{a},{b}"],
-                        ),
-                        {"noncircular": None},
+                    return _nc_timeout_verdict(
+                        "nc_variation_check",
+                        [f"{a},{b}"],
+                        throttled_by_loop=(thr_v or thr_sub),
+                        limit_ms_hint=lim_sub if thr_sub else lim_v,
                     )
                 if eq_ans:
                     continue
@@ -2228,7 +3594,19 @@ def eval_noncircular(
             fin_proj_cache[key] = finite_proj_set(co_e, comps, sub_ports, proj_ports, ta, sb)
         return fin_proj_cache[key]
 
+    cur_caps_fin, _, _ = _rem_nc_caps()
+    fin_ans = (
+        try_finite_eval_noncircular_answers(
+            co_d, co_e, question, cand, e_comps_all, v_e_sub, v_q_e, cur_caps_fin
+        )
+        if cur_caps_fin is not None
+        else None
+    )
+
     def _run_nc_pp_finite() -> VerdictEnvelope | None:
+        if fin_ans is None:
+            return None
+        is_1to1_sep, clamp_eq_fin, pair_ans_eq_fin = fin_ans
         gamma_set = set(gamma_list)
         if not v_q_e:
             return _make_verdict(
@@ -2284,16 +3662,17 @@ def eval_noncircular(
                     {"noncircular": False, "failed_clause": "NC-2a", "factor_comps": gamma_q_i},
                 )
 
-            sol_e_base_q = _fin_proj(e_comps_all, v_e_sub, v_q_i, tau_1, sig_b0)
-            if sol_e_base_q is None:
-                return None
             clamping_comps: list[str] = []
             for k in gamma_q_i:
-                k_ports = sorted(set(co_e.comps[k].footprint) | set(v_q_i))
-                sol_k_q = _fin_proj([k], k_ports, v_q_i, tau_1, sig_b0)
-                if sol_k_q is None:
+                rc_fk, _, _ = _rem_nc_caps()
+                if rc_fk is None:
+                    return _nc_timeout_verdict(
+                        "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
+                    )
+                eq_k_fin = clamp_eq_fin(k, v_q_i)
+                if eq_k_fin is None:
                     return None
-                if sol_k_q == sol_e_base_q:
+                if eq_k_fin:
                     clamping_comps.append(k)
 
             v_aux_i = sorted(set(ports_net_i) - set(v_q_i))
@@ -2318,6 +3697,14 @@ def eval_noncircular(
             for p_aux in v_aux_i:
                 vals_seen: set[Any] = set()
                 for a, b in pairs_list:
+                    rc_fa, _, _ = _rem_nc_caps()
+                    if rc_fa is None:
+                        return _nc_timeout_verdict(
+                            "nc_aux_variation",
+                            [p_aux],
+                            throttled_by_loop=True,
+                            limit_ms_hint=float(loop_cap),
+                        )
                     ps_set = _fin_proj(e_comps_all, v_e_sub, [p_aux], tau_map[a], sig_map[b])
                     if ps_set is None:
                         return None
@@ -2349,6 +3736,7 @@ def eval_noncircular(
                 )
 
             comp_net_set = set(comp_net_i)
+            ports_net_set = set(ports_net_i)
             v_q_i_set = set(v_q_i)
             for a, b in pairs_list:
                 if a == id_d or (id_d, b) not in pair_set:
@@ -2400,12 +3788,25 @@ def eval_noncircular(
                 ps_e = _edit_sets_any_port(co_e.edits[ta].edit_tag)
                 if ps_e & v_q_i_set:
                     continue
+                if len(factors) > 1 and not is_1to1_sep:
+                    touches_factor_i = bool(set(co_e.edits[ta].repl) & comp_net_set) or bool(
+                        ps_e & ports_net_set
+                    )
+                    if not touches_factor_i:
+                        continue
 
-                sol_ab_q = _fin_proj(e_comps_all, v_e_sub, v_q_i, ta, sb)
-                sol_1b_q = _fin_proj(e_comps_all, v_e_sub, v_q_i, t1, sb)
-                if sol_ab_q is None or sol_1b_q is None:
+                rc_fv, _, _ = _rem_nc_caps()
+                if rc_fv is None:
+                    return _nc_timeout_verdict(
+                        "nc_variation_check",
+                        [f"{a},{b}"],
+                        throttled_by_loop=True,
+                        limit_ms_hint=float(loop_cap),
+                    )
+                eq_ans_fin = pair_ans_eq_fin(ta, t1, sb, v_q_i)
+                if eq_ans_fin is None:
                     return None
-                if sol_ab_q == sol_1b_q:
+                if eq_ans_fin:
                     continue
 
                 repl_q = set(co_e.edits[ta].repl) & set(gamma_q_i)
@@ -2472,12 +3873,13 @@ def eval_noncircular(
             {"noncircular": True, "warnings": []},
         )
 
-    if can_use_finite_single_org(co_e, active_caps):
+    if fin_ans is not None:
         if active_mode == "strengthened_v1":
             res_nc_fin = _run_nc_pp_finite()
             if res_nc_fin is not None:
                 return res_nc_fin
         else:
+            _, _, pair_ans_eq_fin = fin_ans
             bnd_overlap_all = sorted(v_q_e_set & set(cand.boundary_ans_ports_e))
             if bnd_overlap_all:
                 return _make_verdict(
@@ -2508,12 +3910,19 @@ def eval_noncircular(
                     continue
                 if _edit_sets_any_port(co_e.edits[ta].edit_tag) & v_q_e_set:
                     continue
-                sol_ab_all = _fin_proj(e_comps_all, v_e_sub, v_q_e, ta, sb)
-                sol_1b_all = _fin_proj(e_comps_all, v_e_sub, v_q_e, t1, sb)
-                if sol_ab_all is None or sol_1b_all is None:
+                rc_fb, _, _ = _rem_nc_caps()
+                if rc_fb is None:
+                    return _nc_timeout_verdict(
+                        "nc_baseline_block",
+                        [f"{a},{b}"],
+                        throttled_by_loop=True,
+                        limit_ms_hint=float(loop_cap),
+                    )
+                eq_ab_all = pair_ans_eq_fin(ta, t1, sb, v_q_e)
+                if eq_ab_all is None:
                     fin_fallback = True
                     break
-                if sol_ab_all != sol_1b_all:
+                if not eq_ab_all:
                     block_witness_fin = True
                     break
             if not fin_fallback:
@@ -2535,6 +3944,8 @@ def eval_noncircular(
                     )
                 ncpp_fin = _run_nc_pp_finite()
                 if ncpp_fin is not None:
+                    if ncpp_fin.status == "timeout":
+                        return ncpp_fin
                     warnings_fin: list[str] = []
                     if ncpp_fin.status == "refuted":
                         warnings_fin.append(
@@ -2584,25 +3995,21 @@ def eval_noncircular(
             continue
         if _edit_sets_any_port(co_e.edits[ta].edit_tag) & v_q_e_set:
             continue
-        env1, dom1, env2, dom2, _ = _get_nc_envs()
-        sol_ab = _sol_e(env1, dom1, ta, sb)
-        sol_1b = _sol_e(env2, dom2, t1, sb)
-        eq_ans = _nc_proj_sol_equal(co_e, v_q_e, sol_ab, sol_1b, env1, env2, active_caps)
+        cur_caps_b, thr_b, lim_b = _rem_nc_caps()
+        if cur_caps_b is None:
+            return _nc_timeout_verdict(
+                "nc_baseline_block",
+                [f"{a},{b}"],
+                throttled_by_loop=True,
+                limit_ms_hint=float(loop_cap),
+            )
+        eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_e, cur_caps_b)
         if eq_ans is None:
-            return _make_verdict(
-                claim_name,
-                "timeout",
-                active_indices,
-                active_mode,
-                summary,
-                TimeoutDiagnostic(
-                    kind="timeout_diagnostic",
-                    stage="nc_baseline_block",
-                    elapsed_ms=0.0,
-                    limit_ms=float(active_caps.per_call_timeout_ms),
-                    partial_subset_checked=[f"{a},{b}"],
-                ),
-                {"noncircular": None},
+            return _nc_timeout_verdict(
+                "nc_baseline_block",
+                [f"{a},{b}"],
+                throttled_by_loop=(thr_b or thr_sub),
+                limit_ms_hint=lim_sub if thr_sub else lim_b,
             )
         if not eq_ans:
             block_witness = True
@@ -2626,6 +4033,8 @@ def eval_noncircular(
         )
 
     ncpp_res = _run_nc_pp()
+    if ncpp_res.status == "timeout":
+        return ncpp_res
     warnings: list[str] = []
     if ncpp_res.status == "refuted":
         warnings.append("BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK")
@@ -2661,8 +4070,36 @@ def eval_nonvacuous(
     ctx = co_d.ctx
 
     id_d = co_d.org.identity_edit
+    if id_d not in co_d.edits:
+        raise CFSIRError(
+            f"Unknown identity_edit {id_d!r} in organization {co_d.org.org_id!r}.",
+            edit_id=id_d,
+        )
     b0 = question.baseline_boundary
+    if b0 not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown baseline_boundary {b0!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=b0,
+        )
     pairs_list = list(dict.fromkeys(question.contract_pairs))
+    for a, b in pairs_list:
+        if a not in co_d.edits:
+            raise CFSIRError(
+                f"Unknown edit_id {a!r} in organization {co_d.org.org_id!r}.",
+                edit_id=a,
+            )
+        if b not in co_d.org.boundaries:
+            raise CFSIRError(
+                f"Unknown boundary_id {b!r} in organization {co_d.org.org_id!r}.",
+                boundary_id=b,
+            )
+    if cand is not None and co_e is not None:
+        _validate_e_comp_groups(
+            co_e, cand.active_gamma, cand.subnetwork_background, cand.assembly_background
+        )
+        _validate_boundary_ans_ports(co_e, cand.boundary_ans_ports_e)
+        _validate_transport_pairs(co_d, co_e, cand.transport, pairs_list)
+
     pair_set = set(pairs_list)
     summary = f"question_id={question.question_id}, baseline={b0}"
 
@@ -2684,6 +4121,8 @@ def eval_nonvacuous(
         )
 
     # 2. Sol_D(1, b0) != empty.
+    call_to_nv = max(1, int(active_caps.per_call_timeout_ms))
+    t0_nv = time.perf_counter()
     sol_b0_fin = (
         finite_sol_subnetwork(co_d, list(co_d.comps.keys()), list(co_d.port_order), id_d, b0)
         if can_use_finite_single_org(co_d, active_caps)
@@ -2693,7 +4132,7 @@ def eval_nonvacuous(
         res_b0 = z3.sat if sol_b0_fin else z3.unsat
     else:
         s_b0 = z3.Solver(ctx=ctx)
-        s_b0.set("timeout", max(1, int(active_caps.per_call_timeout_ms)))
+        s_b0.set("timeout", call_to_nv)
         s_b0.add(co_d.sol_formula(id_d, b0))
         res_b0 = s_b0.check()
     if res_b0 == z3.unknown:
@@ -2706,8 +4145,8 @@ def eval_nonvacuous(
             TimeoutDiagnostic(
                 kind="timeout_diagnostic",
                 stage="nv_baseline_sol",
-                elapsed_ms=0.0,
-                limit_ms=float(active_caps.per_call_timeout_ms),
+                elapsed_ms=max(0.0, (time.perf_counter() - t0_nv) * 1000.0),
+                limit_ms=float(call_to_nv),
                 partial_subset_checked=[],
             ),
             {"nonvacuous": None},
@@ -2854,6 +4293,50 @@ def check_account(
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
 
+    _validate_e_comp_groups(
+        co_e, cand.active_gamma, cand.subnetwork_background, cand.assembly_background
+    )
+    _validate_boundary_ans_ports(co_e, cand.boundary_ans_ports_e)
+    summary_acc = f"candidate_id={cand.candidate_id}, question_id={question.question_id}"
+
+    def _timeout_account_verdict(
+        sub_v: VerdictEnvelope,
+        timed_out_stage: str,
+        *,
+        exp_ok: bool,
+        f1_ok: bool | None = None,
+        f2_ok: bool | None = None,
+        a_ok: bool | None = None,
+        nc_ok: bool | None = None,
+        nv_ok: bool | None = None,
+        warnings: list[str] | None = None,
+        nc_failed_clause: str | None = None,
+        nv_defect_kind: str | None = None,
+    ) -> VerdictEnvelope:
+        sub_details = json.loads(sub_v.details_json)
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            summary_acc,
+            sub_v.counterexample,
+            {
+                "Account": None,
+                "ExposureComplete": exp_ok,
+                "F1": f1_ok,
+                "F2": f2_ok,
+                "A": a_ok,
+                "NonCircular": nc_ok,
+                "NonVacuous": nv_ok,
+                "warnings": warnings if warnings is not None else [],
+                "nc_failed_clause": nc_failed_clause,
+                "nv_defect_kind": nv_defect_kind,
+                "timed_out_stage": timed_out_stage,
+                "sub_details": sub_details,
+            },
+        )
+
     v_f1 = verify_f1_portfolio(
         co_d=co_d,
         co_e=co_e,
@@ -2865,8 +4348,41 @@ def check_account(
         caps=active_caps,
         indices=active_indices,
     )
+    d_f1 = json.loads(v_f1.details_json)
     if v_f1.status == "timeout":
-        return v_f1
+        return _timeout_account_verdict(
+            v_f1,
+            "F1",
+            exp_ok=bool(d_f1.get("exposure_complete", True)),
+        )
+
+    exp_ok = bool(d_f1.get("exposure_complete", v_f1.status == "certified"))
+    if isinstance(v_f1.counterexample, ExposureDefect) or (
+        v_f1.status == "refuted" and not exp_ok
+    ):
+        return _make_verdict(
+            claim_name,
+            "refuted",
+            active_indices,
+            active_mode,
+            summary_acc,
+            v_f1.counterexample,
+            {
+                "Account": False,
+                "ExposureComplete": False,
+                "F1": False,
+                "F2": False,
+                "A": False,
+                "NonCircular": False,
+                "NonVacuous": False,
+                "warnings": [],
+                "nc_failed_clause": None,
+                "nv_defect_kind": None,
+            },
+        )
+
+    _validate_anchor_targets(co_d, cand.transport, cand.active_gamma)
+    f1_ok = (v_f1.status == "certified") and bool(d_f1.get("f1_passed", True))
 
     f1_covers_f2 = False
     if (
@@ -2874,8 +4390,7 @@ def check_account(
         and not cand.subnetwork_background
         and not cand.assembly_background
     ):
-        f1_det = json.loads(v_f1.details_json)
-        clusters_f1 = f1_det.get("clusters", [])
+        clusters_f1 = d_f1.get("clusters", [])
         lam_comps = {
             j
             for am in cand.transport.lam
@@ -2885,7 +4400,7 @@ def check_account(
         v_gamma = _e_subnetwork_ports(co_e, cand.active_gamma)
         v_gamma_set = set(v_gamma)
         lam_ports = sorted(
-            {p for j in co_d.comps for p in co_d.comps[j].footprint}
+            {p for j in lam_comps for p in co_d.comps[j].footprint}
             | {
                 sp
                 for pm in cand.transport.pi
@@ -2916,7 +4431,8 @@ def check_account(
         _f1_certified_whole_target=f1_covers_f2,
     )
     if v_f2.status == "timeout":
-        return v_f2
+        return _timeout_account_verdict(v_f2, "F2", exp_ok=exp_ok, f1_ok=f1_ok)
+    f2_ok = v_f2.status == "certified"
 
     v_a = check_query_fidelity(
         co_d=co_d,
@@ -2927,10 +4443,11 @@ def check_account(
         caps=active_caps,
         indices=active_indices,
         enforce_respect=enforce_respect,
-        _f2_certified=(v_f2.status == "certified"),
+        _f2_certified=f2_ok,
     )
     if v_a.status == "timeout":
-        return v_a
+        return _timeout_account_verdict(v_a, "A", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok)
+    a_ok = v_a.status == "certified"
 
     v_nc = eval_noncircular(
         co_d=co_d,
@@ -2942,7 +4459,12 @@ def check_account(
         indices=active_indices,
     )
     if v_nc.status == "timeout":
-        return v_nc
+        return _timeout_account_verdict(
+            v_nc, "NonCircular", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok, a_ok=a_ok
+        )
+    d_nc = json.loads(v_nc.details_json)
+    nc_ok = v_nc.status == "certified"
+    warnings: list[str] = list(d_nc.get("warnings", []))
 
     v_nv = eval_nonvacuous(
         co_d=co_d,
@@ -2957,23 +4479,21 @@ def check_account(
         indices=active_indices,
     )
     if v_nv.status == "timeout":
-        return v_nv
-
-    d_f1 = json.loads(v_f1.details_json)
-    d_f2 = json.loads(v_f2.details_json)
-    d_a = json.loads(v_a.details_json)
-    d_nc = json.loads(v_nc.details_json)
+        return _timeout_account_verdict(
+            v_nv,
+            "NonVacuous",
+            exp_ok=exp_ok,
+            f1_ok=f1_ok,
+            f2_ok=f2_ok,
+            a_ok=a_ok,
+            nc_ok=nc_ok,
+            warnings=warnings,
+            nc_failed_clause=d_nc.get("failed_clause"),
+        )
     d_nv = json.loads(v_nv.details_json)
-
-    exp_ok = bool(d_f1.get("exposure_complete", v_f1.status == "certified"))
-    f1_ok = (v_f1.status == "certified") and bool(d_f1.get("f1_passed", True))
-    f2_ok = v_f2.status == "certified"
-    a_ok = v_a.status == "certified"
-    nc_ok = v_nc.status == "certified"
     nv_ok = v_nv.status == "certified"
     acc_ok = exp_ok and f1_ok and f2_ok and a_ok and nc_ok and nv_ok
 
-    warnings: list[str] = list(d_nc.get("warnings", []))
     first_cex: CounterexamplePayload | None = None
     for sub_v in (v_f1, v_f2, v_a, v_nc, v_nv):
         if sub_v.status == "refuted" and sub_v.counterexample is not None:
@@ -2997,7 +4517,7 @@ def check_account(
         "certified" if acc_ok else "refuted",
         active_indices,
         active_mode,
-        f"candidate_id={cand.candidate_id}, question_id={question.question_id}",
+        summary_acc,
         None if acc_ok else first_cex,
         details,
     )

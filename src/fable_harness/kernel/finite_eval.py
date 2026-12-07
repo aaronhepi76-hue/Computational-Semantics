@@ -3,13 +3,21 @@
 from __future__ import annotations
 
 import itertools
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from fable_harness.ir.base import SemanticsMode
-from fable_harness.ir.expr_dag import ExprConst, ExprVar
+from fable_harness.ir.errors import FragmentViolationError
+from fable_harness.ir.expr_dag import (
+    ExprBinOp,
+    ExprConst,
+    ExprDAG,
+    ExprIte,
+    ExprUnOp,
+    ExprVar,
+)
 from fable_harness.ir.organization import ExtRel, FullRel
-from fable_harness.ir.question import QProd, QRule, QuestionIR
+from fable_harness.ir.question import QId, QProd, QRule, QuestionIR
 from fable_harness.ir.sorts import (
     BoolSort,
     EnumSort,
@@ -18,6 +26,7 @@ from fable_harness.ir.sorts import (
     GroundInt,
     GroundVal,
     IntRangeSort,
+    validate_ground_val_against_sort,
 )
 from fable_harness.ir.transport import CandidateAccountIR, PortMapEntry, TransportIR
 from fable_harness.ir.verdicts import (
@@ -26,19 +35,19 @@ from fable_harness.ir.verdicts import (
     PortValueBinding,
     QueryPushforwardCounterexample,
 )
-from fable_harness.kernel.z3_compiler import CompiledOrg
+from fable_harness.kernel.z3_compiler import CompiledOrg, canonical_ground_val_key
 
 TagVal = tuple[str, Any]
 
 
-def _gv_to_tag(gv: GroundVal) -> TagVal:
+def _gv_to_tag(gv: GroundVal) -> TagVal | None:
     if isinstance(gv, GroundBool):
         return ("b", bool(gv.value))
     if isinstance(gv, GroundEnum):
         return ("e", gv.value)
     if isinstance(gv, GroundInt):
         return ("i", int(gv.value))
-    raise TypeError(f"Unsupported GroundVal {type(gv).__name__} in finite relational evaluator.")
+    return None
 
 
 def _tag_to_gv(tv: TagVal) -> GroundVal:
@@ -117,6 +126,13 @@ def can_use_finite_table_eval(
             else:
                 if pm.expr_map is not None and not (_is_expr_var(pm) or _is_expr_const(pm)):
                     return False
+                for src_vals, dst_val in pm.value_map:
+                    if len(src_vals) != len(pm.source_ports):
+                        return False
+                    if not isinstance(dst_val, (GroundBool, GroundEnum, GroundInt)):
+                        return False
+                    if not all(isinstance(sv, (GroundBool, GroundEnum, GroundInt)) for sv in src_vals):
+                        return False
     return True
 
 
@@ -185,7 +201,14 @@ def effective_comp_rows(
             if len(row) != len(fp):
                 cache[ckey] = None
                 return None
-            tup = tuple(_gv_to_tag(gv) for gv in row)
+            tup_items: list[TagVal] = []
+            for gv in row:
+                tv = _gv_to_tag(gv)
+                if tv is None:
+                    cache[ckey] = None
+                    return None
+                tup_items.append(tv)
+            tup = tuple(tup_items)
             if all(tv in ds for tv, ds in zip(tup, dom_sets)):
                 valid.append(tup)
         res = (fp, frozenset(valid), False)
@@ -345,31 +368,71 @@ def _build_pi_evaluators(
         if w not in co_e.ports or w not in pi_map:
             return None
         pm = pi_map[w]
-        if any(sp not in d_port_idx for sp in pm.source_ports):
+        if any(sp not in d_port_idx or sp not in co_d.ports for sp in pm.source_ports):
             return None
+        try:
+            src_dom_sets = [set(port_domain(co_d, sp)) for sp in pm.source_ports]
+            e_dom_set = set(port_domain(co_e, w))
+        except TypeError:
+            return None
+
         vmap: dict[tuple[TagVal, ...], TagVal] | None = None
         if pm.value_map is not None:
             vmap = {}
+            canon_seen: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
             for src_vals, dst_val in pm.value_map:
                 if len(src_vals) != len(pm.source_ports):
                     return None
-                sk = tuple(_gv_to_tag(sv) for sv in src_vals)
-                dv = _gv_to_tag(dst_val)
-                prev = vmap.get(sk)
-                if prev is not None and prev != dv:
+                try:
+                    canon_sk = tuple(canonical_ground_val_key(sv) for sv in src_vals)
+                    canon_dv = canonical_ground_val_key(dst_val)
+                except (TypeError, ValueError, FragmentViolationError):
                     return None
+                prev_c = canon_seen.get(canon_sk)
+                if prev_c is not None and prev_c != canon_dv:
+                    return None
+                sk_list: list[TagVal] = []
+                for sv in src_vals:
+                    sv_tag = _gv_to_tag(sv)
+                    if sv_tag is None:
+                        return None
+                    sk_list.append(sv_tag)
+                dv = _gv_to_tag(dst_val)
+                if dv is None:
+                    return None
+                sk = tuple(sk_list)
+                if any(t not in sd for t, sd in zip(sk, src_dom_sets)) or dv not in e_dom_set:
+                    return None
+                canon_seen[canon_sk] = canon_dv
                 vmap[sk] = dv
+
         src_indices = [d_port_idx[sp] for sp in pm.source_ports]
         fallback_idx: int | None = None
         const_tag: TagVal | None = None
         if _is_expr_var(pm):
             var_pid = pm.expr_map.nodes[0].port_id  # type: ignore[union-attr]
-            if var_pid not in d_port_idx:
+            if var_pid not in d_port_idx or var_pid not in co_d.ports:
+                return None
+            try:
+                if co_d._port_sort_to_tag(co_d.ports[var_pid].sort) != co_e._port_sort_to_tag(
+                    co_e.ports[w].sort
+                ):
+                    return None
+            except FragmentViolationError:
                 return None
             fallback_idx = d_port_idx[var_pid]
         elif _is_expr_const(pm):
-            const_tag = _gv_to_tag(pm.expr_map.nodes[0].val)  # type: ignore[union-attr]
-        e_dom_set = set(port_domain(co_e, w))
+            raw_gv = pm.expr_map.nodes[0].val  # type: ignore[union-attr]
+            try:
+                validate_ground_val_against_sort(raw_gv, co_e.ports[w].sort, port_id=w)
+            except FragmentViolationError:
+                return None
+            const_tag = _gv_to_tag(raw_gv)
+            if const_tag is None or const_tag not in e_dom_set:
+                return None
+        elif pm.value_map is None:
+            return None
+
         evals.append((w, vmap, src_indices, fallback_idx, const_tag, e_dom_set))
     return evals
 
@@ -408,8 +471,25 @@ def _intersecting_sub_bg(
     subset: Sequence[str],
     subnetwork_background: Sequence[str],
 ) -> list[str]:
-    v_u = {w for k in subset for w in co_e.comps[k].footprint}
-    return [bc for bc in subnetwork_background if set(co_e.comps[bc].footprint) & v_u]
+    """Return subnetwork_background components transitively connected to V_subset."""
+    if not subnetwork_background:
+        return []
+    active_ports: set[str] = {w for k in subset for w in co_e.comps[k].footprint}
+    selected: list[str] = []
+    selected_set: set[str] = set()
+    changed = True
+    while changed:
+        changed = False
+        for bc in subnetwork_background:
+            if bc in selected_set:
+                continue
+            fp = set(co_e.comps[bc].footprint)
+            if fp & active_ports:
+                selected.append(bc)
+                selected_set.add(bc)
+                active_ports.update(fp)
+                changed = True
+    return selected
 
 
 def try_finite_f1_single_subset(
@@ -539,11 +619,13 @@ def try_finite_verify_f1_portfolio(
         return None
 
     checked = 0
+    max_len = max((len(c) for c in clusters), default=0)
     for a, b in pairs_list:
         ta, sb = tau_map[a], sig_map[b]
-        # Forward sweep (BFS cardinality 1..len(cluster)) matches minimal counterexample order.
-        for cluster in clusters:
-            for sz in range(1, len(cluster) + 1):
+        for sz in range(1, max_len + 1):
+            for cluster in clusters:
+                if sz > len(cluster):
+                    continue
                 for sub in itertools.combinations(cluster, sz):
                     checked += 1
                     res = try_finite_f1_single_subset(
@@ -561,44 +643,13 @@ def try_finite_verify_f1_portfolio(
                     )
                     if res is None:
                         return None
-                    ok, direction, cex = res
-                    if not ok and direction in ("forward", "empty_anchor"):
-                        return (
-                            False,
-                            cex,
-                            {
-                                "f1_passed": False,
-                                "minimal_subset": list(sub),
-                                "subsets_checked": checked,
-                                "clusters": clusters,
-                            },
-                        )
-
-        # Backward sweep (BFS cardinality 1..len(cluster)).
-        for cluster in clusters:
-            for sz in range(1, len(cluster) + 1):
-                for sub in itertools.combinations(cluster, sz):
-                    res = try_finite_f1_single_subset(
-                        co_d,
-                        co_e,
-                        transport,
-                        sub,
-                        sub_bg_list,
-                        a,
-                        b,
-                        ta,
-                        sb,
-                        cfs_semantics_mode,
-                        skip_forward=True,
-                    )
-                    if res is None:
-                        return None
                     ok, _, cex = res
                     if not ok:
                         return (
                             False,
                             cex,
                             {
+                                "exposure_complete": True,
                                 "f1_passed": False,
                                 "minimal_subset": list(sub),
                                 "subsets_checked": checked,
@@ -690,6 +741,388 @@ def try_finite_f2_pairs(
     return True, None, None
 
 
+def _eval_finite_expr_dag(
+    co_d: CompiledOrg,
+    dag: ExprDAG,
+    d_idx: dict[str, int],
+    z_row: tuple[TagVal, ...],
+) -> tuple[TagVal, tuple[Any, ...]] | None:
+    """Evaluate a pure discrete (Bool/Enum/IntRange) ExprDAG over z_row; None -> Z3 fallback."""
+    if len(dag.nodes) > 64:
+        return None
+
+    def _resolve_lit(
+        val_tv: TagVal,
+        lit_tag: tuple[Any, ...],
+        target_tag: tuple[Any, ...],
+    ) -> tuple[TagVal, tuple[Any, ...]] | None:
+        if lit_tag[0] != "enum_lit":
+            return val_tv, lit_tag
+        if target_tag[0] != "enum":
+            return None
+        sym = lit_tag[1]
+        if sym not in target_tag[1]:
+            return None
+        return ("e", sym), target_tag
+
+    def _resolve_pair(
+        lv: tuple[TagVal, tuple[Any, ...], int | None],
+        rv: tuple[TagVal, tuple[Any, ...], int | None],
+    ) -> tuple[
+        tuple[TagVal, tuple[Any, ...], int | None],
+        tuple[TagVal, tuple[Any, ...], int | None],
+    ] | None:
+        l_tv, l_tag, l_ci = lv
+        r_tv, r_tag, r_ci = rv
+        l_is_lit = l_tag[0] == "enum_lit"
+        r_is_lit = r_tag[0] == "enum_lit"
+        if l_is_lit and r_is_lit:
+            return None
+        if l_is_lit:
+            res = _resolve_lit(l_tv, l_tag, r_tag)
+            if res is None:
+                return None
+            l_tv, l_tag = res
+        elif r_is_lit:
+            res = _resolve_lit(r_tv, r_tag, l_tag)
+            if res is None:
+                return None
+            r_tv, r_tag = res
+        return (l_tv, l_tag, l_ci), (r_tv, r_tag, r_ci)
+
+    vals: list[tuple[TagVal, tuple[Any, ...], int | None]] = []
+    for node in dag.nodes:
+        if isinstance(node, ExprVar):
+            idx = d_idx.get(node.port_id)
+            if idx is None or node.port_id not in co_d.ports:
+                return None
+            ps = co_d.ports[node.port_id].sort
+            if isinstance(ps, BoolSort):
+                stag: tuple[Any, ...] = ("bool",)
+            elif isinstance(ps, IntRangeSort):
+                stag = ("int",)
+            elif isinstance(ps, EnumSort):
+                stag = ("enum", tuple(ps.symbols))
+            else:
+                return None
+            vals.append((z_row[idx], stag, None))
+        elif isinstance(node, ExprConst):
+            gv = node.val
+            if isinstance(gv, GroundBool):
+                vals.append((("b", bool(gv.value)), ("bool",), None))
+            elif isinstance(gv, GroundInt):
+                iv = int(gv.value)
+                vals.append((("i", iv), ("int",), iv))
+            elif isinstance(gv, GroundEnum):
+                vals.append((("e", str(gv.value)), ("enum_lit", str(gv.value)), None))
+            else:
+                return None
+        elif isinstance(node, ExprUnOp):
+            if node.arg >= len(vals):
+                return None
+            a_tv, a_tag, a_ci = vals[node.arg]
+            if node.op == "not":
+                if a_tag != ("bool",):
+                    return None
+                vals.append((("b", not bool(a_tv[1])), ("bool",), None))
+            elif node.op == "neg":
+                if a_tag != ("int",):
+                    return None
+                vals.append((("i", -int(a_tv[1])), ("int",), -a_ci if a_ci is not None else None))
+            else:
+                return None
+        elif isinstance(node, ExprBinOp):
+            if node.left >= len(vals) or node.right >= len(vals):
+                return None
+            lv = vals[node.left]
+            rv = vals[node.right]
+            op = node.op
+            if op in ("and", "or", "implies", "xor", "iff"):
+                if lv[1] != ("bool",) or rv[1] != ("bool",):
+                    return None
+                lb = bool(lv[0][1])
+                rb = bool(rv[0][1])
+                if op == "and":
+                    res_b = lb and rb
+                elif op == "or":
+                    res_b = lb or rb
+                elif op == "implies":
+                    res_b = (not lb) or rb
+                elif op == "xor":
+                    res_b = lb != rb
+                else:
+                    res_b = lb == rb
+                vals.append((("b", res_b), ("bool",), None))
+            elif op in ("eq", "neq"):
+                resolved = _resolve_pair(lv, rv)
+                if resolved is None:
+                    return None
+                rl, rr = resolved
+                if rl[1] != rr[1]:
+                    return None
+                eq_res = rl[0] == rr[0]
+                vals.append((("b", eq_res if op == "eq" else not eq_res), ("bool",), None))
+            elif op in ("lt", "le", "gt", "ge"):
+                if lv[1] != ("int",) or rv[1] != ("int",):
+                    return None
+                li, ri = int(lv[0][1]), int(rv[0][1])
+                if op == "lt":
+                    cmp_b = li < ri
+                elif op == "le":
+                    cmp_b = li <= ri
+                elif op == "gt":
+                    cmp_b = li > ri
+                else:
+                    cmp_b = li >= ri
+                vals.append((("b", cmp_b), ("bool",), None))
+            elif op in ("add", "sub", "mul"):
+                if lv[1] != ("int",) or rv[1] != ("int",):
+                    return None
+                li, ri = int(lv[0][1]), int(rv[0][1])
+                l_ci, r_ci = lv[2], rv[2]
+                if op == "add":
+                    out_i = li + ri
+                    out_ci = l_ci + r_ci if (l_ci is not None and r_ci is not None) else None
+                elif op == "sub":
+                    out_i = li - ri
+                    out_ci = l_ci - r_ci if (l_ci is not None and r_ci is not None) else None
+                else:
+                    out_i = li * ri
+                    out_ci = l_ci * r_ci if (l_ci is not None and r_ci is not None) else None
+                vals.append((("i", out_i), ("int",), out_ci))
+            elif op == "mod":
+                if lv[1] != ("int",) or rv[1] != ("int",):
+                    return None
+                r_ci = rv[2]
+                if r_ci is None or r_ci == 0:
+                    return None
+                li = int(lv[0][1])
+                l_ci = lv[2]
+                mod_d = abs(r_ci)
+                out_i = li % mod_d
+                out_ci = (l_ci % mod_d) if l_ci is not None else None
+                vals.append((("i", out_i), ("int",), out_ci))
+            else:
+                return None
+        elif isinstance(node, ExprIte):
+            if (
+                node.cond >= len(vals)
+                or node.then_idx >= len(vals)
+                or node.else_idx >= len(vals)
+            ):
+                return None
+            cv = vals[node.cond]
+            if cv[1] != ("bool",):
+                return None
+            resolved = _resolve_pair(vals[node.then_idx], vals[node.else_idx])
+            if resolved is None:
+                return None
+            tv_branch, ev_branch = resolved
+            if tv_branch[1] != ev_branch[1]:
+                return None
+            chosen = tv_branch if bool(cv[0][1]) else ev_branch
+            vals.append((chosen[0], chosen[1], None))
+        else:
+            return None
+
+    if dag.root_idx >= len(vals):
+        return None
+    root_tv, root_tag, _ = vals[dag.root_idx]
+    if root_tag[0] == "enum_lit":
+        return None
+    return root_tv, root_tag
+
+
+def _prepare_finite_query_spec(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    cand: CandidateAccountIR,
+    query: QProd | QRule | QId,
+    e_comps_all: Sequence[str],
+    v_e_sub: Sequence[str],
+    d_ports: list[str],
+    d_idx: dict[str, int],
+    x_d_rows: list[tuple[TagVal, ...]],
+) -> tuple[
+    list[str],
+    Callable[[tuple[TagVal, ...]], tuple[bool, tuple[Any, ...], str]],
+    list[str],
+    list[str],
+    list[str],
+    dict[tuple[TagVal, ...], TagVal] | None,
+    list[int],
+] | None:
+    """Validate and compile finite evaluators/scoping for QProd/QRule/QId; None -> Z3."""
+    if isinstance(query, QProd):
+        tports = list(dict.fromkeys(query.target_ports))
+        if any(p not in d_idx or p not in co_d.ports for p in tports):
+            return None
+        q_d_ports = tports
+        t_indices = [d_idx[p] for p in tports]
+        t_dom_sets = [set(port_domain(co_d, p)) for p in tports]
+        if query.partition_map is None:
+            def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+                obs = tuple(z_row[i] for i in t_indices)
+                return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
+        elif len(query.partition_map) == 0:
+            def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+                return True, ("__unmapped__",), "(-1)"
+        else:
+            part_lookup: dict[tuple[TagVal, ...], str] = {}
+            for vals_list, lbl in query.partition_map:
+                if len(vals_list) != len(tports):
+                    return None
+                k_items: list[TagVal] = []
+                for gv, t_dom in zip(vals_list, t_dom_sets):
+                    tv = _gv_to_tag(gv)
+                    if tv is None or tv not in t_dom:
+                        return None
+                    k_items.append(tv)
+                k_tup = tuple(k_items)
+                if k_tup not in part_lookup:
+                    part_lookup[k_tup] = lbl
+
+            def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+                k = tuple(z_row[i] for i in t_indices)
+                lbl = part_lookup.get(k)
+                if lbl is None:
+                    return False, (), ""
+                return True, ("lbl", lbl), lbl
+
+        return (
+            q_d_ports,
+            _psi_row,
+            list(co_d.comps.keys()),
+            list(e_comps_all),
+            list(v_e_sub),
+            None,
+            [],
+        )
+
+    if isinstance(query, QRule):
+        if query.rule_comp not in co_d.comps:
+            return None
+        if any(p not in d_idx or p not in co_d.ports for p in query.state_ports) or any(
+            p not in d_idx or p not in co_d.ports for p in query.status_ports
+        ):
+            return None
+        q_d_ports = sorted(
+            set(query.state_ports)
+            | set(query.status_ports)
+            | set(co_d.comps[query.rule_comp].footprint)
+        )
+        st_indices = [d_idx[p] for p in query.state_ports]
+        ss_indices = [d_idx[p] for p in query.status_ports]
+        if query.query_state is not None:
+            if len(query.query_state) != len(query.state_ports):
+                return None
+            q_list: list[TagVal] = []
+            for p, gv in zip(query.state_ports, query.query_state):
+                tv = _gv_to_tag(gv)
+                if tv is None or tv not in set(port_domain(co_d, p)):
+                    return None
+                q_list.append(tv)
+            q_tags = tuple(q_list)
+
+            def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+                flt = tuple(z_row[i] for i in st_indices) == q_tags
+                if not flt:
+                    return False, (), ""
+                obs = tuple(z_row[i] for i in ss_indices)
+                return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
+        else:
+            all_r_indices = st_indices + ss_indices
+
+            def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+                obs = tuple(z_row[i] for i in all_r_indices)
+                return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
+
+        lam_map = {am.model_comp: set(am.target_comps) for am in cand.transport.lam}
+        e_rule_anchors = [
+            k for k in e_comps_all if query.rule_comp in lam_map.get(k, set())
+        ]
+        if e_rule_anchors:
+            d_eval_comps = sorted({j for k in e_rule_anchors for j in lam_map.get(k, set())})
+            if any(j not in co_d.comps for j in d_eval_comps):
+                return None
+            bg_all = list(dict.fromkeys([*cand.subnetwork_background, *cand.assembly_background]))
+            if any(bc not in co_e.comps for bc in bg_all):
+                return None
+            bg_rule = _intersecting_sub_bg(co_e, e_rule_anchors, bg_all)
+            e_eval_comps = list(dict.fromkeys([*e_rule_anchors, *bg_rule]))
+        else:
+            d_eval_comps = list(co_d.comps.keys())
+            e_eval_comps = list(e_comps_all)
+        v_e_eval = sorted({w for k in e_eval_comps for w in co_e.comps[k].footprint}) or list(v_e_sub)
+        return q_d_ports, _psi_row, d_eval_comps, e_eval_comps, v_e_eval, None, []
+
+    # QId
+    if any(p not in d_idx or p not in co_d.ports for p in query.obs_ports):
+        return None
+    feat_free = query.feature_expr.free_vars()
+    if not feat_free <= set(d_idx):
+        return None
+    obs_indices = [d_idx[p] for p in query.obs_ports]
+    obs_tags: tuple[TagVal, ...] | None = None
+    if query.obs_value is not None:
+        if len(query.obs_value) != len(query.obs_ports):
+            return None
+        o_list: list[TagVal] = []
+        for p, gv in zip(query.obs_ports, query.obs_value):
+            tv = _gv_to_tag(gv)
+            if tv is None or tv not in set(port_domain(co_d, p)):
+                return None
+            o_list.append(tv)
+        obs_tags = tuple(o_list)
+
+    feat_by_row: dict[tuple[TagVal, ...], TagVal] = {}
+    for z_row in x_d_rows:
+        eval_res = _eval_finite_expr_dag(co_d, query.feature_expr, d_idx, z_row)
+        if eval_res is None:
+            return None
+        feat_by_row[z_row] = eval_res[0]
+
+    q_d_ports = sorted(set(query.obs_ports) | feat_free)
+
+    def _psi_row_qid(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
+        if obs_tags is not None and tuple(z_row[i] for i in obs_indices) != obs_tags:
+            return False, (), ""
+        if query.mode == "fibre":
+            obs = z_row
+        elif obs_tags is not None:
+            obs = (feat_by_row[z_row],)
+        else:
+            obs = tuple(z_row[i] for i in obs_indices) + (feat_by_row[z_row],)
+        return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
+
+    return (
+        q_d_ports,
+        _psi_row_qid,
+        list(co_d.comps.keys()),
+        list(e_comps_all),
+        list(v_e_sub),
+        feat_by_row,
+        obs_indices,
+    )
+
+
+def _eval_qid_identified_bool_rows(
+    rows: Sequence[tuple[TagVal, ...]],
+    obs_value_present: bool,
+    obs_indices: Sequence[int],
+    psi_row: Callable[[tuple[TagVal, ...]], tuple[bool, tuple[Any, ...], str]],
+    feat_by_row: dict[tuple[TagVal, ...], TagVal],
+) -> bool:
+    if obs_value_present:
+        rows_f = [r for r in rows if psi_row(r)[0]]
+        return len(rows_f) > 0 and len({feat_by_row[r] for r in rows_f}) == 1
+    by_obs: dict[tuple[TagVal, ...], set[TagVal]] = {}
+    for r in rows:
+        ok = tuple(r[i] for i in obs_indices)
+        by_obs.setdefault(ok, set()).add(feat_by_row[r])
+    return all(len(fs) == 1 for fs in by_obs.values())
+
+
 def try_finite_query_fidelity(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
@@ -702,11 +1135,16 @@ def try_finite_query_fidelity(
     caps: Any,
     f2_certified: bool = False,
 ) -> tuple[bool, bool, str | None, QueryPushforwardCounterexample | None] | None:
-    """Exact finite relational check for (A) factorization + answer equality on QProd/QRule."""
+    """Exact finite relational check for (A) factorization + answer equality on QProd/QRule/QId."""
     if not can_use_finite_table_eval(co_d, co_e, cand.transport, caps):
         return None
     query = question.query
-    if not isinstance(query, (QProd, QRule)):
+    if not isinstance(query, (QProd, QRule, QId)):
+        return None
+    if any(
+        c not in co_e.comps
+        for c in (*cand.active_gamma, *cand.subnetwork_background, *cand.assembly_background)
+    ):
         return None
 
     d_ports = list(co_d.port_order)
@@ -721,69 +1159,12 @@ def try_finite_query_fidelity(
         return None
     x_d_rows = list(itertools.product(*d_doms))
 
-    try:
-        if isinstance(query, QProd):
-            tports = list(dict.fromkeys(query.target_ports))
-            if any(p not in d_idx for p in tports):
-                return None
-            q_d_ports = tports
-            t_indices = [d_idx[p] for p in tports]
-            if query.partition_map is None:
-                def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
-                    obs = tuple(z_row[i] for i in t_indices)
-                    return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
-            else:
-                if len(query.partition_map) == 0:
-                    def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
-                        return True, ("__unmapped__",), "(-1)"
-                else:
-                    part_lookup: dict[tuple[TagVal, ...], str] = {}
-                    for vals_list, lbl in query.partition_map:
-                        if len(vals_list) != len(tports):
-                            return None
-                        k = tuple(_gv_to_tag(gv) for gv in vals_list)
-                        if k not in part_lookup:
-                            part_lookup[k] = lbl
-
-                    def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
-                        k = tuple(z_row[i] for i in t_indices)
-                        lbl = part_lookup.get(k)
-                        if lbl is None:
-                            return False, (), ""
-                        return True, ("lbl", lbl), lbl
-        else:
-            if query.rule_comp not in co_d.comps:
-                return None
-            if any(p not in d_idx for p in query.state_ports) or any(
-                p not in d_idx for p in query.status_ports
-            ):
-                return None
-            q_d_ports = sorted(
-                set(query.state_ports)
-                | set(query.status_ports)
-                | set(co_d.comps[query.rule_comp].footprint)
-            )
-            st_indices = [d_idx[p] for p in query.state_ports]
-            ss_indices = [d_idx[p] for p in query.status_ports]
-            if query.query_state is not None:
-                if len(query.query_state) != len(query.state_ports):
-                    return None
-                q_tags = tuple(_gv_to_tag(gv) for gv in query.query_state)
-
-                def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
-                    flt = tuple(z_row[i] for i in st_indices) == q_tags
-                    if not flt:
-                        return False, (), ""
-                    obs = tuple(z_row[i] for i in ss_indices)
-                    return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
-            else:
-                all_r_indices = st_indices + ss_indices
-
-                def _psi_row(z_row: tuple[TagVal, ...]) -> tuple[bool, tuple[Any, ...], str]:
-                    obs = tuple(z_row[i] for i in all_r_indices)
-                    return True, obs, "(" + ", ".join(str(t[1]) for t in obs) + ")"
-    except TypeError:
+    prep = _prepare_finite_query_spec(
+        co_d, co_e, cand, query, e_comps_all, v_e_sub, d_ports, d_idx, x_d_rows
+    )
+    if prep is None:
         return None
+    q_d_ports, _psi_row, d_eval_comps, e_eval_comps, v_e_eval, feat_by_row, obs_indices = prep
 
     # 1. Pullback factorization check: ker(pi_check) <= ker(psi_Q).
     if (
@@ -802,17 +1183,16 @@ def try_finite_query_fidelity(
     seen_pi: dict[tuple[TagVal, ...], tuple[tuple[Any, ...], str, tuple[TagVal, ...]]] = {}
     is_part_qprod = isinstance(query, QProd) and query.partition_map is not None
     is_filtered_qrule = isinstance(query, QRule) and query.query_state is not None
+    is_filtered_qid = isinstance(query, QId) and query.obs_value is not None
     for z_row in x_d_rows:
         pi_val = _eval_pi_row(evals_chk, z_row)
         if pi_val is None:
             return None
         flt, obs, obs_str = _psi_row(z_row)
         if is_part_qprod:
-            if not flt:
-                continue
-            sig: tuple[Any, ...] = obs
-            cur_str = obs_str
-        elif is_filtered_qrule:
+            sig: tuple[Any, ...] = (flt, obs)
+            cur_str = obs_str if flt else "<unmapped>"
+        elif is_filtered_qrule or is_filtered_qid:
             sig = (flt, obs)
             cur_str = obs_str if flt else "<filtered>"
         else:
@@ -850,42 +1230,50 @@ def try_finite_query_fidelity(
     evals_full = _build_pi_evaluators(co_d, co_e, cand.transport, list(v_e_sub), d_idx)
     if evals_full is None:
         return None
-    preimages: dict[tuple[TagVal, ...], list[tuple[TagVal, ...]]] = {}
     for z_row in x_d_rows:
-        y_full = _eval_pi_row(evals_full, z_row)
-        if y_full is None:
+        if _eval_pi_row(evals_full, z_row) is None:
             return None
-        preimages.setdefault(y_full, []).append(z_row)
 
-    if isinstance(query, QRule):
-        d_eval_comps = [query.rule_comp]
-        lam_map = {am.model_comp: set(am.target_comps) for am in cand.transport.lam}
-        e_eval_comps = [
-            k for k in e_comps_all if query.rule_comp in lam_map.get(k, set())
-        ] or list(e_comps_all)
+    if list(v_e_eval) == list(v_e_sub):
+        evals_eval = evals_full
     else:
-        d_eval_comps = list(co_d.comps.keys())
-        e_eval_comps = list(e_comps_all)
+        evals_eval = _build_pi_evaluators(co_d, co_e, cand.transport, list(v_e_eval), d_idx)
+        if evals_eval is None:
+            return None
+
+    preimages_eval: dict[tuple[TagVal, ...], list[tuple[TagVal, ...]]] = {}
+    for z_row in x_d_rows:
+        y_eval = _eval_pi_row(evals_eval, z_row)
+        if y_eval is None:
+            return None
+        preimages_eval.setdefault(y_eval, []).append(z_row)
 
     tau_map = {m.src_edit: m.dst_edit for m in cand.transport.tau}
     sig_map = {m.src_boundary: m.dst_boundary for m in cand.transport.sigma}
     pairs_list = list(dict.fromkeys(question.contract_pairs))
+    need_unmap_check = bool(v_e_eval) and (
+        not f2_certified or set(e_eval_comps) != set(e_comps_all)
+    )
 
     for a, b in pairs_list:
         if a not in tau_map or b not in sig_map:
             return None
         ta, sb = tau_map[a], sig_map[b]
+        if a not in co_d.edits or b not in co_d.org.boundaries:
+            return None
+        if ta not in co_e.edits or sb not in co_e.org.boundaries:
+            return None
         sol_d = finite_sol_subnetwork(co_d, d_eval_comps, d_ports, a, b)
-        sol_e = finite_sol_subnetwork(co_e, e_eval_comps, list(v_e_sub), ta, sb)
+        sol_e = finite_sol_subnetwork(co_e, e_eval_comps, list(v_e_eval), ta, sb)
         if sol_d is None or sol_e is None:
             return None
 
-        if v_e_sub and not f2_certified:
+        if need_unmap_check:
             for y_tup in sol_e:
-                if y_tup not in preimages:
+                if y_tup not in preimages_eval:
                     y_vals_str = [
                         f"{w}={_tag_to_gv(tv).model_dump(mode='json')}"
-                        for w, tv in zip(v_e_sub, y_tup)
+                        for w, tv in zip(v_e_eval, y_tup)
                     ]
                     return (
                         False,
@@ -904,6 +1292,42 @@ def try_finite_query_fidelity(
                         ),
                     )
 
+        if isinstance(query, QId) and query.mode == "identified_bool":
+            assert feat_by_row is not None
+            id_d = _eval_qid_identified_bool_rows(
+                sol_d,
+                query.obs_value is not None,
+                obs_indices,
+                _psi_row,
+                feat_by_row,
+            )
+            e_rows_pre = [z_b for y_tup in sol_e for z_b in preimages_eval.get(y_tup, ())]
+            id_e = _eval_qid_identified_bool_rows(
+                e_rows_pre,
+                query.obs_value is not None,
+                obs_indices,
+                _psi_row,
+                feat_by_row,
+            )
+            if id_d != id_e:
+                return (
+                    False,
+                    True,
+                    "answer_mismatch",
+                    QueryPushforwardCounterexample(
+                        kind="query_pushforward_cex",
+                        defect_kind="answer_mismatch",
+                        edit_id=a,
+                        boundary_id=b,
+                        z1_witness=[],
+                        z2_witness=[],
+                        pi_val=None,
+                        psi_z1=f"identified_bool={id_d}",
+                        psi_z2=f"identified_bool={id_e}",
+                    ),
+                )
+            continue
+
         ans_d: dict[tuple[Any, ...], tuple[str, tuple[TagVal, ...]]] = {}
         for z_row in sol_d:
             flt, obs, obs_str = _psi_row(z_row)
@@ -912,7 +1336,7 @@ def try_finite_query_fidelity(
 
         ans_e: dict[tuple[Any, ...], tuple[str, tuple[TagVal, ...]]] = {}
         for y_tup in sol_e:
-            for z_b in preimages.get(y_tup, ()):
+            for z_b in preimages_eval.get(y_tup, ()):
                 flt, obs, obs_str = _psi_row(z_b)
                 if flt and obs not in ans_e:
                     ans_e[obs] = (obs_str, z_b)
@@ -964,11 +1388,242 @@ def try_finite_query_fidelity(
     return True, True, None, None
 
 
+def _ports_1to1_exprvar_map(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    pi_map: dict[str, PortMapEntry],
+    ports: Sequence[str],
+) -> dict[str, str] | None:
+    """Return {w: sp} iff every w in ports maps 1-to-1 via pure ExprVar(sp) with exact PortSort eq."""
+    mapping: dict[str, str] = {}
+    used_src: set[str] = set()
+    for w in ports:
+        pm = pi_map.get(w)
+        if pm is None or pm.value_map is not None or not _is_expr_var(pm):
+            return None
+        sp = pm.expr_map.nodes[0].port_id  # type: ignore[union-attr]
+        if sp not in co_d.ports or w not in co_e.ports:
+            return None
+        if co_d.ports[sp].sort != co_e.ports[w].sort:
+            return None
+        if sp in used_src:
+            return None
+        used_src.add(sp)
+        mapping[w] = sp
+    return mapping
+
+
+def try_finite_eval_noncircular_answers(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    question: QuestionIR,
+    cand: CandidateAccountIR,
+    e_comps_all: Sequence[str],
+    v_e_sub: Sequence[str],
+    v_q_e: Sequence[str],
+    caps: Any,
+) -> (
+    tuple[
+        bool,
+        Callable[[str, Sequence[str]], bool | None],
+        Callable[[str, str, str, Sequence[str]], bool | None],
+    ]
+    | None
+):
+    """Build exact finite NC++ Clamp and variation Ans evaluators; None if ineligible -> Z3."""
+    if not can_use_finite_table_eval(co_d, co_e, cand.transport, caps):
+        return None
+    query = question.query
+    if not isinstance(query, (QProd, QRule, QId)):
+        return None
+    if any(
+        c not in co_e.comps
+        for c in (*cand.active_gamma, *cand.subnetwork_background, *cand.assembly_background)
+    ):
+        return None
+
+    d_ports = list(co_d.port_order)
+    d_idx = {p: i for i, p in enumerate(d_ports)}
+    d_doms = [port_domain(co_d, p) for p in d_ports]
+    total_xd = 1
+    for dom in d_doms:
+        total_xd *= len(dom)
+        if total_xd > 1024:
+            return None
+    if total_xd == 0:
+        return None
+    x_d_rows = list(itertools.product(*d_doms))
+
+    prep = _prepare_finite_query_spec(
+        co_d, co_e, cand, query, e_comps_all, v_e_sub, d_ports, d_idx, x_d_rows
+    )
+    if prep is None:
+        return None
+    _, _psi_row, d_eval_comps, e_eval_comps, v_e_eval, feat_by_row, obs_indices = prep
+
+    evals_full = _build_pi_evaluators(co_d, co_e, cand.transport, list(v_e_sub), d_idx)
+    if evals_full is None:
+        return None
+    for z_row in x_d_rows:
+        if _eval_pi_row(evals_full, z_row) is None:
+            return None
+
+    id_d = co_d.org.identity_edit
+    b0 = question.baseline_boundary
+    tau_map = {m.src_edit: m.dst_edit for m in cand.transport.tau}
+    sig_map = {m.src_boundary: m.dst_boundary for m in cand.transport.sigma}
+    if id_d not in tau_map or b0 not in sig_map:
+        return None
+    tau_1 = tau_map[id_d]
+    sig_b0 = sig_map[b0]
+    if (
+        id_d not in co_d.edits
+        or b0 not in co_d.org.boundaries
+        or tau_1 not in co_e.edits
+        or sig_b0 not in co_e.org.boundaries
+    ):
+        return None
+
+    pi_map = {pm.target_port: pm for pm in cand.transport.pi}
+    sp_of_vq = None
+    if isinstance(query, QProd) and query.partition_map is None and v_q_e:
+        tports_set = set(dict.fromkeys(query.target_ports))
+        cand_map = _ports_1to1_exprvar_map(co_d, co_e, pi_map, v_q_e)
+        if cand_map is not None and set(cand_map.values()) == tports_set:
+            sp_of_vq = cand_map
+
+    is_1to1_qprod_separable = sp_of_vq is not None
+    v_e_sub_1to1 = (
+        is_1to1_qprod_separable
+        and _ports_1to1_exprvar_map(co_d, co_e, pi_map, v_e_sub) is not None
+    )
+
+    sol_d_b0 = finite_sol_subnetwork(co_d, d_eval_comps, d_ports, id_d, b0)
+    if sol_d_b0 is None:
+        return None
+
+    def _ans_from_d_rows(rows: Sequence[tuple[TagVal, ...]]) -> Any:
+        if isinstance(query, QId) and query.mode == "identified_bool":
+            assert feat_by_row is not None
+            return _eval_qid_identified_bool_rows(
+                rows,
+                query.obs_value is not None,
+                obs_indices,
+                _psi_row,
+                feat_by_row,
+            )
+        return frozenset(obs for r in rows for flt, obs, _ in [_psi_row(r)] if flt)
+
+    ans_p_base = _ans_from_d_rows(sol_d_b0)
+    preimages_cache: dict[
+        tuple[str, ...], dict[tuple[TagVal, ...], list[tuple[TagVal, ...]]] | None
+    ] = {}
+
+    def _get_preimages(
+        bridge_ports: Sequence[str],
+    ) -> dict[tuple[TagVal, ...], list[tuple[TagVal, ...]]] | None:
+        key = tuple(bridge_ports)
+        if key in preimages_cache:
+            return preimages_cache[key]
+        evals_p = (
+            evals_full
+            if list(bridge_ports) == list(v_e_sub)
+            else _build_pi_evaluators(co_d, co_e, cand.transport, list(bridge_ports), d_idx)
+        )
+        if evals_p is None:
+            preimages_cache[key] = None
+            return None
+        pre: dict[tuple[TagVal, ...], list[tuple[TagVal, ...]]] = {}
+        for z_row in x_d_rows:
+            y_tup = _eval_pi_row(evals_p, z_row)
+            if y_tup is None:
+                preimages_cache[key] = None
+                return None
+            pre.setdefault(y_tup, []).append(z_row)
+        preimages_cache[key] = pre
+        return pre
+
+    is_qrule_or_fibre = isinstance(query, QRule) or (
+        isinstance(query, QId) and query.mode == "fibre"
+    )
+    d_1to1_proj_cache: dict[tuple[str, ...], frozenset[tuple[TagVal, ...]]] = {}
+    pair_ans_cache: dict[tuple[str, str], tuple[bool, Any] | None] = {}
+
+    def _clamp_eq(k: str, v_q_i: Sequence[str]) -> bool | None:
+        bg_k = _intersecting_sub_bg(co_e, [k], cand.subnetwork_background)
+        k_comps = list(dict.fromkeys([k, *bg_k]))
+        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_i))
+        if (
+            sp_of_vq is not None
+            and _ports_1to1_exprvar_map(co_d, co_e, pi_map, k_ports) is not None
+        ):
+            vq_key = tuple(v_q_i)
+            if vq_key not in d_1to1_proj_cache:
+                d_pos = [d_idx[sp_of_vq[w]] for w in v_q_i]
+                d_1to1_proj_cache[vq_key] = frozenset(
+                    tuple(row[i] for i in d_pos) for row in sol_d_b0
+                )
+            sol_k_q = finite_proj_set(co_e, k_comps, k_ports, v_q_i, tau_1, sig_b0)
+            if sol_k_q is None:
+                return None
+            return sol_k_q == d_1to1_proj_cache[vq_key]
+
+        bridge_ports_k = (
+            sorted(set(v_e_eval) | {w for c in k_comps for w in co_e.comps[c].footprint})
+            if is_qrule_or_fibre
+            else sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_e))
+        )
+        pre_k = _get_preimages(bridge_ports_k)
+        if pre_k is None:
+            return None
+        sol_k_e = finite_sol_subnetwork(co_e, k_comps, bridge_ports_k, tau_1, sig_b0)
+        if sol_k_e is None:
+            return None
+        if any(y not in pre_k for y in sol_k_e):
+            return False
+        k_rows = [z_b for y in sol_k_e for z_b in pre_k[y]]
+        return _ans_from_d_rows(k_rows) == ans_p_base
+
+    def _eval_pair_state(ta: str, sb: str) -> tuple[bool, Any] | None:
+        pkey = (ta, sb)
+        if pkey in pair_ans_cache:
+            return pair_ans_cache[pkey]
+        pre_eval = _get_preimages(v_e_eval)
+        if pre_eval is None:
+            pair_ans_cache[pkey] = None
+            return None
+        sol_e = finite_sol_subnetwork(co_e, e_eval_comps, v_e_eval, ta, sb)
+        if sol_e is None:
+            pair_ans_cache[pkey] = None
+            return None
+        unmapped = any(y not in pre_eval for y in sol_e)
+        e_rows = [z_b for y in sol_e for z_b in pre_eval.get(y, ())]
+        ans_val = _ans_from_d_rows(e_rows)
+        pair_ans_cache[pkey] = (unmapped, ans_val)
+        return pair_ans_cache[pkey]
+
+    def _pair_ans_eq(ta: str, t1: str, sb: str, v_q_i: Sequence[str]) -> bool | None:
+        if v_e_sub_1to1:
+            p_ab = finite_proj_set(co_e, e_comps_all, v_e_sub, v_q_i, ta, sb)
+            p_1b = finite_proj_set(co_e, e_comps_all, v_e_sub, v_q_i, t1, sb)
+            if p_ab is None or p_1b is None:
+                return None
+            return p_ab == p_1b
+        res_ab = _eval_pair_state(ta, sb)
+        res_1b = _eval_pair_state(t1, sb)
+        if res_ab is None or res_1b is None:
+            return None
+        return res_ab == res_1b
+
+    return is_1to1_qprod_separable, _clamp_eq, _pair_ans_eq
+
+
 __all__ = [
     "can_use_finite_single_org",
     "can_use_finite_table_eval",
     "finite_proj_set",
     "finite_sol_subnetwork",
+    "try_finite_eval_noncircular_answers",
     "try_finite_f1_single_subset",
     "try_finite_f2_pairs",
     "try_finite_query_fidelity",

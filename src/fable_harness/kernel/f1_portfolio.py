@@ -21,11 +21,13 @@ from fable_harness.ir.sorts import (
     BoolSort,
     EnumSort,
     FiniteSetSort,
+    GroundTuple,
     IntRangeSort,
     IntSort,
     RealSort,
     ScalarSortUnion,
     TupleSort,
+    validate_ground_val_against_sort,
 )
 from fable_harness.ir.transport import PortMapEntry, TransportIR
 from fable_harness.ir.verdicts import (
@@ -42,7 +44,12 @@ from fable_harness.kernel.finite_eval import (
     try_finite_f1_single_subset,
     try_finite_verify_f1_portfolio,
 )
-from fable_harness.kernel.z3_compiler import CompiledOrg, _z3_and, _z3_or
+from fable_harness.kernel.z3_compiler import (
+    CompiledOrg,
+    _z3_and,
+    _z3_or,
+    canonical_ground_val_key,
+)
 
 
 @dataclass(frozen=True)
@@ -120,6 +127,12 @@ def compile_port_map_with_defs(
         if w not in pi_map:
             raise CFSIRError(f"Port {w!r} is missing from transport.pi.", port_id=w)
         pm: PortMapEntry = pi_map[w]
+        for sp in pm.source_ports:
+            if sp not in z_env:
+                raise CFSIRError(
+                    f"PortMapEntry {w!r} references unknown source port {sp!r}.",
+                    port_id=sp,
+                )
         target_sort = co_e.ports[w].sort
         target_tag = co_e._port_sort_to_tag(target_sort)
         field_sorts = co_e._port_field_sorts[w]
@@ -152,27 +165,35 @@ def compile_port_map_with_defs(
             expr_fallback = norm_list
 
         if pm.value_map is not None:
-            seen_keys: dict[tuple[str, ...], str] = {}
+            seen_keys: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
             dedup_entries: list[tuple[z3.BoolRef, list[z3.ExprRef]]] = []
             for src_vals, dst_val in pm.value_map:
-                src_key = tuple(gv.model_dump_json() for gv in src_vals)
-                dst_json = dst_val.model_dump_json()
+                if len(src_vals) != len(pm.source_ports):
+                    raise CFSIRError(
+                        f"PortMapEntry {w!r} value_map entry has {len(src_vals)} source values, "
+                        f"expected {len(pm.source_ports)} for source_ports {pm.source_ports}.",
+                        port_id=w,
+                    )
+                src_key = tuple(canonical_ground_val_key(gv) for gv in src_vals)
+                dst_key = canonical_ground_val_key(dst_val)
                 prev = seen_keys.get(src_key)
-                if prev is not None and prev != dst_json:
+                if prev is not None and prev != dst_key:
                     raise CFSIRError(
                         f"PortMapEntry {w!r} value_map maps source tuple to conflicting outputs.",
                         port_id=w,
                     )
                 if prev is not None:
                     continue
-                seen_keys[src_key] = dst_json
+                seen_keys[src_key] = dst_key
+                validate_ground_val_against_sort(dst_val, target_sort, port_id=w)
                 cond_clauses = [
                     co_d.eq_port_val(z_env[sp], gv, sp)
                     for sp, gv in zip(pm.source_ports, src_vals)
                 ]
                 cond = _z3_and(ctx, cond_clauses)
                 if isinstance(target_sort, TupleSort):
-                    dst_items = dst_val.items  # type: ignore[union-attr]
+                    assert isinstance(dst_val, GroundTuple)
+                    dst_items = dst_val.items
                     dst_z3 = [
                         co_e.val_to_z3(it, w, field_idx=fi)
                         for fi, it in enumerate(dst_items)
@@ -226,54 +247,214 @@ def compile_port_map_for_env(
     return pi_exprs, _z3_and(co_d.ctx, [pi_def_map[w] for w in target_list])
 
 
+def _validate_e_comps(co_e: CompiledOrg, comps: Sequence[str], label: str) -> None:
+    for cid in comps:
+        if cid not in co_e.comps:
+            raise CFSIRError(
+                f"{label} references unknown component {cid!r} in model organization {co_e.org.org_id!r}.",
+                comp_id=cid,
+            )
+
+
+def _validate_anchor_targets(
+    co_d: CompiledOrg,
+    transport: TransportIR,
+    e_comps: Sequence[str],
+) -> None:
+    lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
+    for k in e_comps:
+        for j in lam_map.get(k, []):
+            if j not in co_d.comps:
+                raise CFSIRError(
+                    f"Transport anchor for model component {k!r} references unknown target component {j!r} "
+                    f"in organization {co_d.org.org_id!r}.",
+                    comp_id=j,
+                )
+
+
+def _validate_edit_boundary(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    edit_a: str,
+    bnd_b: str,
+    tau_a: str,
+    sig_b: str,
+) -> None:
+    if edit_a not in co_d.edits:
+        raise CFSIRError(
+            f"Unknown edit_id {edit_a!r} in organization {co_d.org.org_id!r}.",
+            edit_id=edit_a,
+        )
+    if bnd_b not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown boundary_id {bnd_b!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=bnd_b,
+        )
+    if tau_a not in co_e.edits:
+        raise CFSIRError(
+            f"Unknown edit_id {tau_a!r} in model organization {co_e.org.org_id!r}.",
+            edit_id=tau_a,
+        )
+    if sig_b not in co_e.org.boundaries:
+        raise CFSIRError(
+            f"Unknown boundary_id {sig_b!r} in model organization {co_e.org.org_id!r}.",
+            boundary_id=sig_b,
+        )
+
+
+def _validate_pi_for_ports(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    transport: TransportIR,
+    e_comps: Sequence[str],
+    *,
+    require_present: bool = True,
+) -> None:
+    target_ports = sorted({w for k in e_comps for w in co_e.comps[k].footprint})
+    pi_map = {pm.target_port: pm for pm in transport.pi}
+    for w in target_ports:
+        if w not in co_e.ports:
+            raise CFSIRError(f"Unknown target port {w!r} in model organization.", port_id=w)
+        pm = pi_map.get(w)
+        if pm is None:
+            if require_present:
+                raise CFSIRError(f"Port {w!r} is missing from transport.pi.", port_id=w)
+            continue
+        for sp in pm.source_ports:
+            if sp not in co_d.ports:
+                raise CFSIRError(
+                    f"PortMapEntry {w!r} references unknown source port {sp!r}.",
+                    port_id=sp,
+                )
+        target_sort = co_e.ports[w].sort
+        if pm.expr_map is not None:
+            target_tag = co_d._port_sort_to_tag(target_sort)
+            raw_compiled = co_d.compile_expr(
+                pm.expr_map,
+                set(pm.source_ports),
+                env=co_d.port_vars,
+                require_bool=False,
+                expected_sort_tag=target_tag,
+            )
+            raw_list = (
+                list(raw_compiled) if isinstance(target_sort, TupleSort) else [raw_compiled]
+            )
+            field_sorts = co_e._port_field_sorts[w]
+            if len(raw_list) != len(field_sorts):
+                raise FragmentViolationError(
+                    f"PortMapEntry {w!r} expr_map arity {len(raw_list)} != {len(field_sorts)}.",
+                    port_id=w,
+                )
+            for fi, (ex, fs) in enumerate(zip(raw_list, field_sorts)):
+                if isinstance(fs, RealSort) and z3.is_int(ex):
+                    ex = z3.ToReal(ex)
+                if isinstance(fs, RealSort) and not z3.is_real(ex):
+                    raise FragmentViolationError(
+                        f"PortMapEntry {w!r} field {fi} sort {ex.sort()} != Real.",
+                        port_id=w,
+                    )
+        if pm.value_map is not None:
+            seen_keys: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
+            for src_vals, dst_val in pm.value_map:
+                if len(src_vals) != len(pm.source_ports):
+                    raise CFSIRError(
+                        f"PortMapEntry {w!r} value_map entry has {len(src_vals)} source values, "
+                        f"expected {len(pm.source_ports)} for source_ports {pm.source_ports}.",
+                        port_id=w,
+                    )
+                src_key = tuple(canonical_ground_val_key(gv) for gv in src_vals)
+                dst_key = canonical_ground_val_key(dst_val)
+                prev = seen_keys.get(src_key)
+                if prev is not None and prev != dst_key:
+                    raise CFSIRError(
+                        f"PortMapEntry {w!r} value_map maps source tuple to conflicting outputs.",
+                        port_id=w,
+                    )
+                if prev is not None:
+                    continue
+                seen_keys[src_key] = dst_key
+                validate_ground_val_against_sort(dst_val, target_sort, port_id=w)
+                for sp, gv in zip(pm.source_ports, src_vals):
+                    validate_ground_val_against_sort(gv, co_d.ports[sp].sort, port_id=sp)
+
+
+def _sub_bg_groups(
+    co_e: CompiledOrg,
+    bg_comps: Sequence[str],
+) -> list[tuple[list[str], set[str]]]:
+    """Partition bg_comps into connected components by shared E-port footprints."""
+    bg_list = list(dict.fromkeys(bg_comps))
+    if not bg_list:
+        return []
+    _validate_e_comps(co_e, bg_list, "subnetwork_background")
+    adj: dict[str, set[str]] = {b: set() for b in bg_list}
+    for i, b1 in enumerate(bg_list):
+        fp1 = set(co_e.comps[b1].footprint)
+        for b2 in bg_list[i + 1 :]:
+            if fp1 & set(co_e.comps[b2].footprint):
+                adj[b1].add(b2)
+                adj[b2].add(b1)
+    groups: list[tuple[list[str], set[str]]] = []
+    seen: set[str] = set()
+    for b in bg_list:
+        if b in seen:
+            continue
+        grp_comps: list[str] = []
+        grp_ports: set[str] = set()
+        stack = [b]
+        seen.add(b)
+        while stack:
+            cur = stack.pop()
+            grp_comps.append(cur)
+            grp_ports.update(co_e.comps[cur].footprint)
+            for nxt in adj[cur]:
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        groups.append((sorted(grp_comps), grp_ports))
+    return groups
+
+
 def connected_clusters_gamma(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
     transport: TransportIR,
     active_gamma: Sequence[str],
     subnetwork_background: Sequence[str] = (),
+    cfs_semantics_mode: SemanticsMode = "strengthened_v1",
 ) -> list[list[str]]:
     """Partition active_gamma by E-ports, anchors, anchor ports, and subnetwork_background."""
-    gamma_list = list(active_gamma)
+    gamma_list = list(dict.fromkeys(active_gamma))
+    _validate_e_comps(co_e, gamma_list, "active_gamma")
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+    if not gamma_list:
+        return []
+
     lam_map = {am.model_comp: set(am.target_comps) for am in transport.lam}
-
-    # Connected components of subnetwork_background by shared E-ports.
-    sub_bg_list = list(subnetwork_background)
-    sub_bg_adj: dict[str, set[str]] = {b: set() for b in sub_bg_list}
-    for i, b1 in enumerate(sub_bg_list):
-        fp1 = set(co_e.comps[b1].footprint)
-        for b2 in sub_bg_list[i + 1 :]:
-            if fp1 & set(co_e.comps[b2].footprint):
-                sub_bg_adj[b1].add(b2)
-                sub_bg_adj[b2].add(b1)
-
-    sub_bg_groups: list[set[str]] = []
-    seen_bg: set[str] = set()
-    for b in sub_bg_list:
-        if b in seen_bg:
-            continue
-        grp_ports: set[str] = set()
-        stack = [b]
-        seen_bg.add(b)
-        while stack:
-            cur = stack.pop()
-            grp_ports.update(co_e.comps[cur].footprint)
-            for nxt in sub_bg_adj[cur]:
-                if nxt not in seen_bg:
-                    seen_bg.add(nxt)
-                    stack.append(nxt)
-        sub_bg_groups.append(grp_ports)
+    sub_bg_groups = _sub_bg_groups(co_e, sub_bg_list)
 
     vp_map = {k: set(co_e.comps[k].footprint) for k in gamma_list}
     anc_map = {k: lam_map.get(k, set()) for k in gamma_list}
+    for k in gamma_list:
+        for j in anc_map[k]:
+            if j not in co_d.comps:
+                raise CFSIRError(
+                    f"Anchor lambda({k!r}) references unknown target component {j!r} "
+                    f"in organization {co_d.org.org_id!r}.",
+                    comp_id=j,
+                )
     ap_map = {
         k: {pid for j in anc_map[k] for pid in co_d.comps[j].footprint}
         for k in gamma_list
     }
     bg_group_hits = {
-        k: {gi for gi, grp_ports in enumerate(sub_bg_groups) if vp_map[k] & grp_ports}
+        k: {gi for gi, (_, grp_ports) in enumerate(sub_bg_groups) if vp_map[k] & grp_ports}
         for k in gamma_list
     }
+
+    if cfs_semantics_mode == "strict_baseline" and any(bg_group_hits.values()):
+        return [sorted(gamma_list)]
 
     adj: dict[str, set[str]] = {k: set() for k in gamma_list}
     for i, k1 in enumerate(gamma_list):
@@ -382,12 +563,20 @@ def classify_f1_domain(
     sig_b: str,
 ) -> DomainKind:
     """Classify a cluster at (a, b) into 'finite', 'lra', or 'lia_nra'."""
+    cluster_list = list(dict.fromkeys(cluster))
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
+    _validate_e_comps(co_e, cluster_list, "cluster")
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+    _validate_anchor_targets(co_d, transport, cluster_list)
+    _validate_edit_boundary(co_d, co_e, edit_a, bnd_b, tau_a, sig_b)
+    _validate_pi_for_ports(co_d, co_e, transport, cluster_list, require_present=False)
+
     lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
     pi_map = {pm.target_port: pm for pm in transport.pi}
-    sub_bg_active = _intersecting_subnetwork_bg(co_e, cluster, subnetwork_background)
+    sub_bg_active = _intersecting_subnetwork_bg(co_e, cluster_list, sub_bg_list)
 
-    lam_j = sorted({j for k in cluster for j in lam_map.get(k, [])})
-    v_cluster = sorted({w for k in cluster for w in co_e.comps[k].footprint})
+    lam_j = sorted({j for k in cluster_list for j in lam_map.get(k, [])})
+    v_cluster = sorted({w for k in cluster_list for w in co_e.comps[k].footprint})
     v_e_all = sorted(
         set(v_cluster)
         | {w for bc in sub_bg_active for w in co_e.comps[bc].footprint}
@@ -417,7 +606,7 @@ def classify_f1_domain(
                 spec.fragment == "QF_NRA" or _expr_dag_is_nonlinear(spec.expr)
             ):
                 return "lia_nra"
-        for k in list(cluster) + sub_bg_active:
+        for k in cluster_list + sub_bg_active:
             spec = co_e.get_effective_rel_spec(k, tau_a, sig_b)
             if isinstance(spec, SMTRel) and (
                 spec.fragment == "QF_NRA" or _expr_dag_is_nonlinear(spec.expr)
@@ -479,6 +668,40 @@ def _default_indices(contract_id: str = "f1_contract") -> DeclaredIndices:
     )
 
 
+def _collect_qe_result(
+    qe_res: z3.ApplyResult,
+    ctx: z3.Context,
+    allowed_ids: set[int],
+) -> z3.BoolRef | None:
+    """Materialize quantifier-free Tactic('qe') result; return None on uneliminated Q or Skolem leak."""
+    if len(qe_res) == 0:
+        return z3.BoolVal(False, ctx=ctx)
+    proj = _z3_or(
+        ctx,
+        [
+            _z3_and(ctx, list(sg)) if len(sg) > 0 else z3.BoolVal(True, ctx=ctx)
+            for sg in qe_res
+        ],
+    )
+    seen: set[int] = set()
+    stack: list[z3.Ast] = [proj]
+    while stack:
+        node = stack.pop()
+        nid = node.get_id()
+        if nid in seen:
+            continue
+        seen.add(nid)
+        if z3.is_quantifier(node) or not z3.is_app(node):
+            return None
+        if node.decl().kind() == z3.Z3_OP_UNINTERPRETED:
+            if node.num_args() > 0 or nid not in allowed_ids:
+                return None
+        for ch in node.children():
+            if ch.get_id() not in seen:
+                stack.append(ch)
+    return proj
+
+
 def _check_f1_single_subset_compiled(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
@@ -497,21 +720,48 @@ def _check_f1_single_subset_compiled(
     shared_y_env: dict[str, list[z3.ExprRef]],
     shared_pi_exprs: dict[str, list[z3.ExprRef]],
     shared_pi_def_map: dict[str, z3.BoolRef],
+    *,
+    budget_state: dict[str, bool] | None = None,
+    per_call_cap: int | None = None,
+    loop_budget_ms: float | None = None,
 ) -> tuple[bool | None, str, F1Counterexample | None]:
     """Execute exact (F1) forward + backward checks on a single subset U."""
+    subset_list = list(dict.fromkeys(subset))
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
+    _validate_e_comps(co_e, subset_list, "subset")
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+    _validate_anchor_targets(co_d, transport, subset_list)
+    _validate_edit_boundary(co_d, co_e, edit_a, bnd_b, tau_a, sig_b)
+    _validate_pi_for_ports(co_d, co_e, transport, subset_list, require_present=True)
+
+    t0_sub = time.perf_counter()
     ctx = co_d.ctx
     lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
     pi_map = {pm.target_port: pm for pm in transport.pi}
 
-    lam_j = sorted({j for k in subset for j in lam_map.get(k, [])})
+    def _rem_sub_ms() -> int | None:
+        elapsed = (time.perf_counter() - t0_sub) * 1000.0
+        if loop_budget_ms is not None and per_call_cap is not None:
+            rem_loop_cur = loop_budget_ms - elapsed
+            rem_call_cur = float(per_call_cap) - elapsed
+            if budget_state is not None:
+                budget_state["last_call_throttled"] = rem_loop_cur < rem_call_cur
+            if rem_loop_cur <= 0.0 or rem_call_cur <= 0.0:
+                return None
+            return max(1, min(int(rem_call_cur), int(rem_loop_cur)))
+        if elapsed >= timeout_ms:
+            return None
+        return max(1, int(timeout_ms - elapsed))
+
+    lam_j = sorted({j for k in subset_list for j in lam_map.get(k, [])})
     if not lam_j:
         return (
             False,
             "empty_anchor",
             F1Counterexample(
                 kind="f1_counterexample",
-                subset_U=list(subset),
-                raw_subset=list(subset),
+                subset_U=list(subset_list),
+                raw_subset=list(subset_list),
                 edit_id=edit_a,
                 boundary_id=bnd_b,
                 direction="empty_anchor",
@@ -520,15 +770,15 @@ def _check_f1_single_subset_compiled(
             ),
         )
 
-    v_u = sorted({w for k in subset for w in co_e.comps[k].footprint})
+    v_u = sorted({w for k in subset_list for w in co_e.comps[k].footprint})
     v_u_set = set(v_u)
     lam_ports = sorted(
         {p for j in lam_j for p in co_d.comps[j].footprint}
         | {sp for w in v_u if w in pi_map for sp in pi_map[w].source_ports}
     )
 
-    inc_bg = (cfs_semantics_mode == "strengthened_v1") or (len(subset) > 1)
-    bg_comps = _intersecting_subnetwork_bg(co_e, subset, subnetwork_background) if inc_bg else []
+    inc_bg = (cfs_semantics_mode == "strengthened_v1") or (len(subset_list) > 1)
+    bg_comps = _intersecting_subnetwork_bg(co_e, subset_list, sub_bg_list) if inc_bg else []
     v_bg_all = sorted(v_u_set | {w for bc in bg_comps for w in co_e.comps[bc].footprint})
     v_bg_ext = sorted(set(v_bg_all) - v_u_set)
     u_pi_def = _z3_and(ctx, [shared_pi_def_map[w] for w in v_u])
@@ -545,12 +795,15 @@ def _check_f1_single_subset_compiled(
             img_env[w] = ext_env[w]
 
         e_img_dom = co_e.all_domain_constraints(env_override=img_env, port_subset=v_u)
-        e_img_rels = [co_e.compile_component_rel(k, tau_a, sig_b, env=img_env) for k in subset]
+        e_img_rels = [co_e.compile_component_rel(k, tau_a, sig_b, env=img_env) for k in subset_list]
         e_img_bg = [co_e.compile_component_rel(bc, tau_a, sig_b, env=img_env) for bc in bg_comps]
         e_img_all = _z3_and(ctx, [u_pi_def, e_img_dom] + e_img_rels + e_img_bg)
 
+        rem_fwd = _rem_sub_ms()
+        if rem_fwd is None:
+            return None, "timeout_forward", None
         sf = z3.Solver(ctx=ctx)
-        sf.set("timeout", max(1, int(timeout_ms)))
+        sf.set("timeout", rem_fwd)
         sf.add(sol_d_lam)
         if ext_vars:
             sf.set("mbqi", True)
@@ -575,8 +828,8 @@ def _check_f1_single_subset_compiled(
                 "forward",
                 F1Counterexample(
                     kind="f1_counterexample",
-                    subset_U=list(subset),
-                    raw_subset=list(subset),
+                    subset_U=list(subset_list),
+                    raw_subset=list(subset_list),
                     edit_id=edit_a,
                     boundary_id=bnd_b,
                     direction="forward",
@@ -587,7 +840,7 @@ def _check_f1_single_subset_compiled(
 
     # 2. Backward liftability check.
     e_dom = co_e.all_domain_constraints(env_override=shared_y_env, port_subset=v_bg_all)
-    e_rels = [co_e.compile_component_rel(k, tau_a, sig_b, env=shared_y_env) for k in subset]
+    e_rels = [co_e.compile_component_rel(k, tau_a, sig_b, env=shared_y_env) for k in subset_list]
     e_bg_rels = [co_e.compile_component_rel(bc, tau_a, sig_b, env=shared_y_env) for bc in bg_comps]
     sol_e_u = _z3_and(ctx, [e_dom] + e_rels + e_bg_rels)
 
@@ -598,28 +851,33 @@ def _check_f1_single_subset_compiled(
     z_q = [v for pid in lam_ports for v in shared_z_env[pid]]
 
     if domain_kind == "lra" and z_q:
+        rem_qe = _rem_sub_ms()
+        if rem_qe is None:
+            return None, "timeout_backward", None
         g = z3.Goal(ctx=ctx)
         g.add(z3.Exists(z_q, _z3_and(ctx, [sol_d_lam, phi_match])))
         try:
-            qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), max(1, int(timeout_ms)))(g)
+            qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), rem_qe)(g)
         except z3.Z3Exception:
             return None, "timeout_backward", None
-        proj_formula = (
-            _z3_or(
-                ctx,
-                [_z3_and(ctx, list(sg)) if len(sg) > 0 else z3.BoolVal(True, ctx=ctx) for sg in qe_res],
-            )
-            if len(qe_res) > 0
-            else z3.BoolVal(False, ctx=ctx)
-        )
+        allowed_ids = {v.get_id() for w in v_u for v in shared_y_env[w]}
+        proj_formula = _collect_qe_result(qe_res, ctx, allowed_ids)
+        if proj_formula is None:
+            return None, "timeout_backward", None
+        rem_b = _rem_sub_ms()
+        if rem_b is None:
+            return None, "timeout_backward", None
         sb = z3.Solver(ctx=ctx)
-        sb.set("timeout", max(1, int(timeout_ms)))
+        sb.set("timeout", rem_b)
         sb.add(sol_e_u)
         sb.add(z3.Not(proj_formula))
         res_b = sb.check()
     else:
+        rem_b = _rem_sub_ms()
+        if rem_b is None:
+            return None, "timeout_backward", None
         sb = z3.Solver(ctx=ctx)
-        sb.set("timeout", max(1, int(timeout_ms)))
+        sb.set("timeout", rem_b)
         sb.set("mbqi", True)
         sb.add(sol_e_u)
         if z_q:
@@ -638,8 +896,8 @@ def _check_f1_single_subset_compiled(
             "backward",
             F1Counterexample(
                 kind="f1_counterexample",
-                subset_U=list(subset),
-                raw_subset=list(subset),
+                subset_U=list(subset_list),
+                raw_subset=list(subset_list),
                 edit_id=edit_a,
                 boundary_id=bnd_b,
                 direction="backward",
@@ -667,6 +925,13 @@ def check_f1_single_subset(
 ) -> tuple[bool | None, str, F1Counterexample | None]:
     """Verify exact (F1) forward + backward liftability on a single subset U."""
     co_d, co_e = ensure_shared_context(co_d, co_e)
+    subset_list = list(dict.fromkeys(subset))
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
+    _validate_e_comps(co_e, subset_list, "subset")
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+    _validate_anchor_targets(co_d, transport, subset_list)
+    _validate_edit_boundary(co_d, co_e, edit_a, bnd_b, tau_a, sig_b)
+    _validate_pi_for_ports(co_d, co_e, transport, subset_list, require_present=True)
     if timeout_ms >= 100 and can_use_finite_table_eval(
         co_d,
         co_e,
@@ -677,8 +942,8 @@ def check_f1_single_subset(
             co_d,
             co_e,
             transport,
-            subset,
-            subnetwork_background,
+            subset_list,
+            sub_bg_list,
             edit_a,
             bnd_b,
             tau_a,
@@ -691,19 +956,19 @@ def check_f1_single_subset(
 
     z_env, _, _ = co_d.make_fresh_port_env("__f1_z")
     y_env, _, _ = co_e.make_fresh_port_env("__f1_y")
-    sub_ports = sorted({w for k in subset for w in co_e.comps[k].footprint})
+    sub_ports = sorted({w for k in subset_list for w in co_e.comps[k].footprint})
     pi_exprs, pi_def_map = compile_port_map_with_defs(
         co_d, co_e, transport, z_env, target_ports_e=sub_ports
     )
     dkind = classify_f1_domain(
-        co_d, co_e, transport, subset, subnetwork_background, edit_a, bnd_b, tau_a, sig_b
+        co_d, co_e, transport, subset_list, sub_bg_list, edit_a, bnd_b, tau_a, sig_b
     )
     return _check_f1_single_subset_compiled(
         co_d=co_d,
         co_e=co_e,
         transport=transport,
-        subset=subset,
-        subnetwork_background=subnetwork_background,
+        subset=subset_list,
+        subnetwork_background=sub_bg_list,
         edit_a=edit_a,
         bnd_b=bnd_b,
         tau_a=tau_a,
@@ -736,13 +1001,28 @@ def extract_minimal_failing_subset(
     shared_y_env: dict[str, list[z3.ExprRef]] | None = None,
     shared_pi_exprs: dict[str, list[z3.ExprRef]] | None = None,
     shared_pi_def_map: dict[str, z3.BoolRef] | None = None,
-) -> tuple[list[str], F1Counterexample | None, bool]:
+    per_loop_timeout_ms: float | int | None = None,
+    budget_state: dict[str, bool] | None = None,
+) -> tuple[list[str] | None, F1Counterexample | None, bool]:
     """Greedy + exact cardinality-minimal shrinking from a failing subset."""
     co_d, co_e = ensure_shared_context(co_d, co_e)
+    raw_list = list(dict.fromkeys(raw_subset))
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
+    _validate_e_comps(co_e, raw_list, "raw_subset")
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+    _validate_anchor_targets(co_d, transport, raw_list)
+    _validate_edit_boundary(co_d, co_e, edit_a, bnd_b, tau_a, sig_b)
+    _validate_pi_for_ports(co_d, co_e, transport, raw_list, require_present=True)
+    if not raw_list:
+        return None, None, False
+
+    t0_shrink = time.perf_counter()
+    loop_cap = float(per_loop_timeout_ms) if per_loop_timeout_ms is not None else float(timeout_ms)
+
     z_env = shared_z_env if shared_z_env is not None else co_d.make_fresh_port_env("__f1s_z")[0]
     y_env = shared_y_env if shared_y_env is not None else co_e.make_fresh_port_env("__f1s_y")[0]
     if shared_pi_exprs is None or shared_pi_def_map is None:
-        all_ports = sorted({w for k in raw_subset for w in co_e.comps[k].footprint})
+        all_ports = sorted({w for k in raw_list for w in co_e.comps[k].footprint})
         pi_exprs, pi_def_map = compile_port_map_with_defs(
             co_d, co_e, transport, z_env, target_ports_e=all_ports
         )
@@ -753,34 +1033,44 @@ def extract_minimal_failing_subset(
         domain_kind
         if domain_kind is not None
         else classify_f1_domain(
-            co_d, co_e, transport, raw_subset, subnetwork_background, edit_a, bnd_b, tau_a, sig_b
+            co_d, co_e, transport, raw_list, sub_bg_list, edit_a, bnd_b, tau_a, sig_b
         )
     )
 
     def _test(sub: Sequence[str]) -> tuple[bool | None, F1Counterexample | None]:
+        elapsed_s = (time.perf_counter() - t0_shrink) * 1000.0
+        rem_loop_float = loop_cap - elapsed_s
+        if budget_state is not None:
+            budget_state["last_call_throttled"] = rem_loop_float < float(timeout_ms)
+        if rem_loop_float <= 0.0:
+            return None, None
+        call_to = max(1, min(int(timeout_ms), int(rem_loop_float)))
         ok, _, cex = _check_f1_single_subset_compiled(
             co_d=co_d,
             co_e=co_e,
             transport=transport,
             subset=sub,
-            subnetwork_background=subnetwork_background,
+            subnetwork_background=sub_bg_list,
             edit_a=edit_a,
             bnd_b=bnd_b,
             tau_a=tau_a,
             sig_b=sig_b,
             cfs_semantics_mode=cfs_semantics_mode,
             domain_kind=dkind,
-            timeout_ms=timeout_ms,
+            timeout_ms=call_to,
             skip_forward=False,
             shared_z_env=z_env,
             shared_y_env=y_env,
             shared_pi_exprs=pi_exprs,
             shared_pi_def_map=pi_def_map,
+            budget_state=budget_state,
+            per_call_cap=int(timeout_ms),
+            loop_budget_ms=rem_loop_float,
         )
         return ok, cex
 
     best_cex: F1Counterexample | None = None
-    cur = list(raw_subset)
+    cur = list(raw_list)
     changed = True
     while changed and len(cur) > 1:
         changed = False
@@ -796,7 +1086,7 @@ def extract_minimal_failing_subset(
                 break
 
     for size in range(1, len(cur)):
-        for comb in itertools.combinations(raw_subset, size):
+        for comb in itertools.combinations(raw_list, size):
             ok, cex = _test(comb)
             if ok is None:
                 return cur, best_cex, True
@@ -805,7 +1095,7 @@ def extract_minimal_failing_subset(
                     F1Counterexample(
                         kind="f1_counterexample",
                         subset_U=list(comb),
-                        raw_subset=list(raw_subset),
+                        raw_subset=list(raw_list),
                         edit_id=edit_a,
                         boundary_id=bnd_b,
                         direction=cex.direction,
@@ -821,12 +1111,14 @@ def extract_minimal_failing_subset(
         ok, cex = _test(cur)
         if ok is None:
             return cur, None, True
+        if ok:
+            return None, None, False
         best_cex = cex
     if best_cex is not None:
         best_cex = F1Counterexample(
             kind="f1_counterexample",
             subset_U=list(cur),
-            raw_subset=list(raw_subset),
+            raw_subset=list(raw_list),
             edit_id=edit_a,
             boundary_id=bnd_b,
             direction=best_cex.direction,
@@ -896,17 +1188,18 @@ def _stage1_folded_forward(
     for k in active_gamma:
         lk = co_e.compile_component_rel(k, tau_a, sig_b, env=e_img_env)
         bad_terms.append(z3.And(s[k], z3.Not(lk)))
-    for bc in subnetwork_background:
-        bc_ports = co_e.comps[bc].footprint
-        if bc_ports:
-            touch_lists = [
-                [s[k] for k in active_gamma if w in co_e.comps[k].footprint]
-                for w in bc_ports
-            ]
-            if all(touch_lists):
-                bc_covered = _z3_and(ctx, [_z3_or(ctx, tl) for tl in touch_lists])
-                lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=e_img_env)
-                bad_terms.append(z3.And(bc_covered, z3.Not(lbg)))
+    if not (cfs_semantics_mode == "strict_baseline" and len(active_gamma) < 2):
+        for bc in subnetwork_background:
+            bc_ports = co_e.comps[bc].footprint
+            if bc_ports:
+                touch_lists = [
+                    [s[k] for k in active_gamma if w in co_e.comps[k].footprint]
+                    for w in bc_ports
+                ]
+                if all(touch_lists):
+                    bc_covered = _z3_and(ctx, [_z3_or(ctx, tl) for tl in touch_lists])
+                    lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=e_img_env)
+                    bad_terms.append(z3.And(bc_covered, z3.Not(lbg)))
 
     sf.add(_z3_or(ctx, bad_terms))
     res = sf.check()
@@ -952,36 +1245,188 @@ def _stage4_finite_mbqi_cluster(
     y_env: dict[str, list[z3.ExprRef]],
     pi_exprs: dict[str, list[z3.ExprRef]],
     pi_def_map: dict[str, z3.BoolRef],
+    *,
+    skip_forward: bool = False,
+    t0_loop: float | None = None,
+    caps: KernelResourceCaps | None = None,
+    max_subset_size: int | None = None,
+    budget_state: dict[str, bool] | None = None,
 ) -> tuple[bool | None, list[str] | None, F1Counterexample | None]:
-    """Selector-folded exists (s, y) forall z check for finite clusters |C_r| >= 3."""
+    """Selector-folded forward + backward exists (s, y) forall z checks for finite |C_r| >= 3."""
+    if max_subset_size is not None and max_subset_size < 3:
+        return True, None, None
+
     ctx = co_d.ctx
+    t0_eff = t0_loop if t0_loop is not None else time.perf_counter()
+
+    def _rem_budget() -> int | None:
+        elapsed = (time.perf_counter() - t0_eff) * 1000.0
+        if caps is not None:
+            rem_loop_float = float(caps.per_loop_timeout_ms) - elapsed
+            if budget_state is not None:
+                budget_state["last_call_throttled"] = rem_loop_float < float(caps.per_call_timeout_ms)
+            if rem_loop_float <= 0.0:
+                return None
+            return max(1, min(caps.per_call_timeout_ms, int(rem_loop_float)))
+        if elapsed >= timeout_ms:
+            return None
+        return max(1, int(timeout_ms - elapsed))
+
     lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
     pi_map = {pm.target_port: pm for pm in transport.pi}
 
     v_cluster = sorted({w for k in cluster for w in co_e.comps[k].footprint})
-    v_all = sorted(set(v_cluster) | {w for bc in sub_bg_cluster for w in co_e.comps[bc].footprint})
+    v_cluster_set = set(v_cluster)
+    v_all = sorted(v_cluster_set | {w for bc in sub_bg_cluster for w in co_e.comps[bc].footprint})
     lam_ports = sorted(
         {p for k in cluster for j in lam_map.get(k, []) for p in co_d.comps[j].footprint}
         | {sp for w in v_cluster if w in pi_map for sp in pi_map[w].source_ports}
     )
     z_q = [v for pid in lam_ports for v in z_env[pid]]
+    bg_groups = _sub_bg_groups(co_e, sub_bg_cluster)
 
+    # 1. Forward check over 3 <= |U| <= max_subset_size.
+    if not skip_forward:
+        s_f = {k: z3.Bool(f"__f1s4f_{k}", ctx=ctx) for k in cluster}
+        sf = z3.Solver(ctx=ctx)
+        sf.add(z3.PbGe([(s_f[k], 1) for k in cluster], 3))
+        if max_subset_size is not None:
+            sf.add(z3.PbLe([(s_f[k], 1) for k in cluster], max_subset_size))
+        sf.add(co_d.all_domain_constraints(env_override=z_env, port_subset=lam_ports))
+        for k in cluster:
+            j_cs = [
+                co_d.compile_component_rel(j, edit_a, bnd_b, env=z_env)
+                for j in lam_map.get(k, [])
+            ]
+            if j_cs:
+                sf.add(z3.Implies(s_f[k], _z3_and(ctx, j_cs)))
+
+        w_act_map = {
+            w: _z3_or(ctx, [s_f[k] for k in cluster if w in co_e.comps[k].footprint])
+            for w in v_cluster
+        }
+        direct_bad: list[z3.BoolRef] = []
+        for w in v_cluster:
+            w_act = w_act_map[w]
+            direct_bad.append(z3.And(w_act, z3.Not(pi_def_map[w])))
+            direct_bad.append(
+                z3.And(
+                    w_act,
+                    z3.Not(co_e.domain_constraint_for_port(w, var_override=pi_exprs[w])),
+                )
+            )
+        for k in cluster:
+            lk_pi = co_e.compile_component_rel(k, tau_a, sig_b, env=pi_exprs)
+            direct_bad.append(z3.And(s_f[k], z3.Not(lk_pi)))
+
+        if bg_groups:
+            bg_ports_all = sorted({w for _, gports in bg_groups for w in gports})
+            always_active_ports = {
+                w for w in v_cluster_set if all(w in co_e.comps[k].footprint for k in cluster)
+            }
+            dyn_bg_ports = sorted(set(bg_ports_all) - always_active_ports)
+            if dyn_bg_ports:
+                ext_env, ext_vars, ext_dom = co_e.make_fresh_port_env(
+                    "__f1s4_ext", port_ids=dyn_bg_ports
+                )
+            else:
+                ext_env, ext_vars, ext_dom = {}, [], z3.BoolVal(True, ctx=ctx)
+
+            eff_env: dict[str, list[z3.ExprRef]] = {}
+            for w in bg_ports_all:
+                if w in always_active_ports:
+                    eff_env[w] = pi_exprs[w]
+                elif w in v_cluster_set:
+                    w_act = w_act_map[w]
+                    eff_env[w] = [
+                        z3.If(w_act, pe, ee) for pe, ee in zip(pi_exprs[w], ext_env[w])
+                    ]
+                else:
+                    eff_env[w] = ext_env[w]
+
+            bg_bad: list[z3.BoolRef] = []
+            for grp_comps, grp_ports in bg_groups:
+                grp_touch = [s_f[k] for k in cluster if set(co_e.comps[k].footprint) & grp_ports]
+                if grp_touch:
+                    touch_cond = _z3_or(ctx, grp_touch)
+                    for bc in grp_comps:
+                        lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=eff_env)
+                        bg_bad.append(z3.And(touch_cond, z3.Not(lbg)))
+
+            if bg_bad:
+                if ext_vars:
+                    sf.set("mbqi", True)
+                    sf.add(
+                        _z3_or(
+                            ctx,
+                            direct_bad
+                            + [z3.ForAll(ext_vars, z3.Implies(ext_dom, _z3_or(ctx, bg_bad)))],
+                        )
+                    )
+                else:
+                    sf.add(_z3_or(ctx, direct_bad + bg_bad))
+            else:
+                sf.add(_z3_or(ctx, direct_bad))
+        else:
+            sf.add(_z3_or(ctx, direct_bad))
+
+        rem_fwd = _rem_budget()
+        if rem_fwd is None:
+            return None, None, None
+        sf.set("timeout", rem_fwd)
+        res_f = sf.check()
+        if res_f == z3.unknown:
+            return None, None, None
+        if res_f == z3.sat:
+            m = sf.model()
+            u_raw = [k for k in cluster if z3.is_true(m.eval(s_f[k], model_completion=True))]
+            v_raw = sorted({w for k in u_raw for w in co_e.comps[k].footprint})
+            lam_ports_u = sorted(
+                {p for k in u_raw for j in lam_map.get(k, []) for p in co_d.comps[j].footprint}
+                | {sp for w in v_raw if w in pi_map for sp in pi_map[w].source_ports}
+            )
+            z_wit = _decode_bindings(co_d, m, lam_ports_u, z_env)
+            y_wit = [
+                PortValueBinding(
+                    port_id=w,
+                    value=co_e.decode_port_val(m, w, env=pi_exprs),
+                )
+                for w in v_raw
+            ]
+            return (
+                False,
+                u_raw,
+                F1Counterexample(
+                    kind="f1_counterexample",
+                    subset_U=u_raw,
+                    raw_subset=u_raw,
+                    edit_id=edit_a,
+                    boundary_id=bnd_b,
+                    direction="forward",
+                    y_witness=y_wit,
+                    z_witness=z_wit,
+                ),
+            )
+
+    # 2. Backward liftability check over 3 <= |U| <= max_subset_size.
     s = {k: z3.Bool(f"__f1s4_{k}", ctx=ctx) for k in cluster}
     sol = z3.Solver(ctx=ctx)
-    sol.set("timeout", max(1, int(timeout_ms)))
     sol.set("mbqi", True)
 
     sol.add(z3.PbGe([(s[k], 1) for k in cluster], 3))
+    if max_subset_size is not None:
+        sol.add(z3.PbLe([(s[k], 1) for k in cluster], max_subset_size))
     sol.add(co_e.all_domain_constraints(env_override=y_env, port_subset=v_all))
     for k in cluster:
         lk = co_e.compile_component_rel(k, tau_a, sig_b, env=y_env)
         sol.add(z3.Implies(s[k], lk))
-    for bc in sub_bg_cluster:
-        bc_ports = set(co_e.comps[bc].footprint)
-        bc_touch = [s[k] for k in cluster if set(co_e.comps[k].footprint) & bc_ports]
-        if bc_touch:
-            lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=y_env)
-            sol.add(z3.Implies(_z3_or(ctx, bc_touch), lbg))
+    for grp_comps, grp_ports in bg_groups:
+        grp_touch = [s[k] for k in cluster if set(co_e.comps[k].footprint) & grp_ports]
+        if grp_touch:
+            touch_cond = _z3_or(ctx, grp_touch)
+            for bc in grp_comps:
+                lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=y_env)
+                sol.add(z3.Implies(touch_cond, lbg))
 
     ant_cs: list[z3.BoolRef] = [
         co_d.all_domain_constraints(env_override=z_env, port_subset=lam_ports)
@@ -1002,6 +1447,10 @@ def _stage4_finite_mbqi_cluster(
     else:
         sol.add(z3.Implies(_z3_and(ctx, ant_cs), _z3_or(ctx, mismatch_cs)))
 
+    rem_b = _rem_budget()
+    if rem_b is None:
+        return None, None, None
+    sol.set("timeout", rem_b)
     res = sol.check()
     if res == z3.unknown:
         return None, None, None
@@ -1040,36 +1489,321 @@ def _stage4_lra_cegar_cluster(
     t0_loop: float,
     caps: KernelResourceCaps,
     y_env: dict[str, list[z3.ExprRef]],
+    *,
+    skip_forward: bool = False,
+    z_env: dict[str, list[z3.ExprRef]] | None = None,
+    pi_exprs: dict[str, list[z3.ExprRef]] | None = None,
+    pi_def_map: dict[str, z3.BoolRef] | None = None,
+    max_subset_size: int | None = None,
+    budget_state: dict[str, bool] | None = None,
 ) -> tuple[bool | None, list[str] | None, F1Counterexample | None]:
-    """Maximal-Grow CEGAR + pure-conjunctive Tactic('qe') projection for QF_LRA |C_r| > 6."""
+    """Forward QE-CEGAR + Maximal-Grow Backward CEGAR for QF_LRA |C_r| > 6."""
+    if max_subset_size is not None and max_subset_size < 3:
+        return True, None, None
+
     ctx = co_d.ctx
     lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
     pi_map = {pm.target_port: pm for pm in transport.pi}
     v_cluster = sorted({w for k in cluster for w in co_e.comps[k].footprint})
     v_all = sorted(set(v_cluster) | {w for bc in sub_bg_cluster for w in co_e.comps[bc].footprint})
+    bg_groups = _sub_bg_groups(co_e, sub_bg_cluster)
 
+    def _rem_budget() -> int | None:
+        elapsed_ms = (time.perf_counter() - t0_loop) * 1000.0
+        rem_loop_float = float(caps.per_loop_timeout_ms) - elapsed_ms
+        if budget_state is not None:
+            budget_state["last_call_throttled"] = rem_loop_float < float(caps.per_call_timeout_ms)
+        if rem_loop_float <= 0.0:
+            return None
+        return max(1, min(caps.per_call_timeout_ms, int(rem_loop_float)))
+
+    # 1. Forward verification (direct QF check + per-group Tactic('qe') CEGAR when bg_groups != []).
+    if not skip_forward:
+        fz_env = z_env if z_env is not None else co_d.make_fresh_port_env("__f1c_fz")[0]
+        if pi_exprs is None or pi_def_map is None:
+            f_pi_exprs, f_pi_def_map = compile_port_map_with_defs(
+                co_d, co_e, transport, fz_env, target_ports_e=v_cluster
+            )
+        else:
+            f_pi_exprs, f_pi_def_map = pi_exprs, pi_def_map
+
+        lam_ports_all = sorted(
+            {p for k in cluster for j in lam_map.get(k, []) for p in co_d.comps[j].footprint}
+            | {sp for w in v_cluster if w in pi_map for sp in pi_map[w].source_ports}
+        )
+        j_cs_map: dict[str, list[z3.BoolRef]] = {}
+        lk_pi_map: dict[str, z3.BoolRef] = {}
+        for k in cluster:
+            j_cs_map[k] = [
+                co_d.compile_component_rel(j, edit_a, bnd_b, env=fz_env)
+                for j in lam_map.get(k, [])
+            ]
+            lk_pi_map[k] = co_e.compile_component_rel(k, tau_a, sig_b, env=f_pi_exprs)
+
+        # Step 1a: Direct quantifier-free forward check on V_cluster.
+        s_f = {k: z3.Bool(f"__f1cf_{k}", ctx=ctx) for k in cluster}
+        sf = z3.Solver(ctx=ctx)
+        sf.add(z3.PbGe([(s_f[k], 1) for k in cluster], 3))
+        if max_subset_size is not None:
+            sf.add(z3.PbLe([(s_f[k], 1) for k in cluster], max_subset_size))
+        sf.add(co_d.all_domain_constraints(env_override=fz_env, port_subset=lam_ports_all))
+        for k in cluster:
+            if j_cs_map[k]:
+                sf.add(z3.Implies(s_f[k], _z3_and(ctx, j_cs_map[k])))
+        direct_bad: list[z3.BoolRef] = []
+        for w in v_cluster:
+            w_act = _z3_or(ctx, [s_f[k] for k in cluster if w in co_e.comps[k].footprint])
+            direct_bad.append(z3.And(w_act, z3.Not(f_pi_def_map[w])))
+            direct_bad.append(
+                z3.And(
+                    w_act,
+                    z3.Not(co_e.domain_constraint_for_port(w, var_override=f_pi_exprs[w])),
+                )
+            )
+        for k in cluster:
+            direct_bad.append(z3.And(s_f[k], z3.Not(lk_pi_map[k])))
+        sf.add(_z3_or(ctx, direct_bad))
+
+        rem_ms = _rem_budget()
+        if rem_ms is None:
+            return None, None, None
+        sf.set("timeout", rem_ms)
+        res_sf = sf.check()
+        if res_sf == z3.unknown:
+            return None, None, None
+        if res_sf == z3.sat:
+            m = sf.model()
+            u_raw = [k for k in cluster if z3.is_true(m.eval(s_f[k], model_completion=True))]
+            v_raw = sorted({w for k in u_raw for w in co_e.comps[k].footprint})
+            lam_ports_u = sorted(
+                {p for k in u_raw for j in lam_map.get(k, []) for p in co_d.comps[j].footprint}
+                | {sp for w in v_raw if w in pi_map for sp in pi_map[w].source_ports}
+            )
+            z_wit = _decode_bindings(co_d, m, lam_ports_u, fz_env)
+            y_wit = [
+                PortValueBinding(
+                    port_id=w,
+                    value=co_e.decode_port_val(m, w, env=f_pi_exprs),
+                )
+                for w in v_raw
+            ]
+            return (
+                False,
+                u_raw,
+                F1Counterexample(
+                    kind="f1_counterexample",
+                    subset_U=u_raw,
+                    raw_subset=u_raw,
+                    edit_id=edit_a,
+                    boundary_id=bnd_b,
+                    direction="forward",
+                    y_witness=y_wit,
+                    z_witness=z_wit,
+                ),
+            )
+
+        # Step 1b: Per-group Tactic('qe') forward CEGAR for subnetwork_background groups.
+        z_vars_flat = [v for pid in lam_ports_all for v in fz_env[pid]]
+        for grp_comps, grp_ports in bg_groups:
+            grp_cluster_ks = [k for k in cluster if set(co_e.comps[k].footprint) & grp_ports]
+            if not grp_cluster_ks:
+                continue
+            grp_cluster_ports = sorted(set(v_cluster) & grp_ports)
+            s_g = {k: z3.Bool(f"__f1cfg_{k}", ctx=ctx) for k in cluster}
+            sf_bg = z3.Solver(ctx=ctx)
+            sf_bg.add(z3.PbGe([(s_g[k], 1) for k in cluster], 3))
+            if max_subset_size is not None:
+                sf_bg.add(z3.PbLe([(s_g[k], 1) for k in cluster], max_subset_size))
+            sf_bg.add(_z3_or(ctx, [s_g[k] for k in grp_cluster_ks]))
+            sf_bg.add(co_d.all_domain_constraints(env_override=fz_env, port_subset=lam_ports_all))
+            for k in cluster:
+                if j_cs_map[k]:
+                    sf_bg.add(z3.Implies(s_g[k], _z3_and(ctx, j_cs_map[k])))
+                sf_bg.add(z3.Implies(s_g[k], lk_pi_map[k]))
+            for w in v_cluster:
+                w_act = _z3_or(ctx, [s_g[k] for k in cluster if w in co_e.comps[k].footprint])
+                sf_bg.add(
+                    z3.Implies(
+                        w_act,
+                        z3.And(
+                            f_pi_def_map[w],
+                            co_e.domain_constraint_for_port(w, var_override=f_pi_exprs[w]),
+                        ),
+                    )
+                )
+
+            q_grp_env, _, _ = co_e.make_fresh_port_env("__f1cfq", port_ids=sorted(grp_ports))
+            poly_cache: dict[tuple[str, ...], z3.BoolRef] = {}
+            while True:
+                rem_ms = _rem_budget()
+                if rem_ms is None:
+                    return None, None, None
+                sf_bg.set("timeout", rem_ms)
+                r_out = sf_bg.check()
+                if r_out == z3.unknown:
+                    return None, None, None
+                if r_out == z3.unsat:
+                    break
+
+                m_out = sf_bg.model()
+                u_star = [k for k in cluster if z3.is_true(m_out.eval(s_g[k], model_completion=True))]
+                z_subs = [(v, m_out.eval(v, model_completion=True)) for v in z_vars_flat]
+
+                v_u_star = {w for k in u_star for w in co_e.comps[k].footprint}
+                for k in cluster:
+                    if max_subset_size is not None and len(u_star) >= max_subset_size:
+                        break
+                    if k in u_star:
+                        continue
+                    k_fp = set(co_e.comps[k].footprint)
+                    if not ((k_fp & grp_ports) - v_u_star):
+                        continue
+                    rem_ms = _rem_budget()
+                    if rem_ms is None:
+                        return None, None, None
+                    chk_f = z3.Solver(ctx=ctx)
+                    chk_f.set("timeout", rem_ms)
+                    if j_cs_map[k]:
+                        cs_expr = _z3_and(ctx, j_cs_map[k])
+                        chk_f.add(z3.substitute(cs_expr, z_subs) if z_subs else cs_expr)
+                    for kw in k_fp:
+                        pd_expr = f_pi_def_map[kw]
+                        ed_expr = co_e.domain_constraint_for_port(kw, var_override=f_pi_exprs[kw])
+                        chk_f.add(z3.substitute(pd_expr, z_subs) if z_subs else pd_expr)
+                        chk_f.add(z3.substitute(ed_expr, z_subs) if z_subs else ed_expr)
+                    lk_expr = lk_pi_map[k]
+                    chk_f.add(z3.substitute(lk_expr, z_subs) if z_subs else lk_expr)
+                    res_cf = chk_f.check()
+                    if res_cf == z3.unknown:
+                        return None, None, None
+                    if res_cf == z3.sat:
+                        u_star.append(k)
+                        v_u_star.update(k_fp)
+
+                pin_ports = tuple(sorted(grp_ports & v_u_star))
+                free_ports = sorted(grp_ports - set(pin_ports))
+
+                inner_env, _, _ = co_e.make_fresh_port_env("__f1cfi", port_ids=sorted(grp_ports))
+                rem_ms = _rem_budget()
+                if rem_ms is None:
+                    return None, None, None
+                inner = z3.Solver(ctx=ctx)
+                inner.set("timeout", rem_ms)
+                inner.add(co_e.all_domain_constraints(env_override=inner_env, port_subset=sorted(grp_ports)))
+                for w in pin_ports:
+                    for iv, pe in zip(inner_env[w], f_pi_exprs[w]):
+                        inner.add(iv == m_out.eval(pe, model_completion=True))
+                for bc in grp_comps:
+                    inner.add(co_e.compile_component_rel(bc, tau_a, sig_b, env=inner_env))
+                res_in = inner.check()
+                if res_in == z3.unknown:
+                    return None, None, None
+                if res_in == z3.unsat:
+                    v_raw = sorted(v_u_star)
+                    lam_ports_u = sorted(
+                        {p for k in u_star for j in lam_map.get(k, []) for p in co_d.comps[j].footprint}
+                        | {sp for w in v_raw if w in pi_map for sp in pi_map[w].source_ports}
+                    )
+                    z_wit = _decode_bindings(co_d, m_out, lam_ports_u, fz_env)
+                    y_wit = [
+                        PortValueBinding(
+                            port_id=w,
+                            value=co_e.decode_port_val(m_out, w, env=f_pi_exprs),
+                        )
+                        for w in v_raw
+                    ]
+                    return (
+                        False,
+                        u_star,
+                        F1Counterexample(
+                            kind="f1_counterexample",
+                            subset_U=u_star,
+                            raw_subset=u_star,
+                            edit_id=edit_a,
+                            boundary_id=bnd_b,
+                            direction="forward",
+                            y_witness=y_wit,
+                            z_witness=z_wit,
+                        ),
+                    )
+
+                if pin_ports not in poly_cache:
+                    q_dom = co_e.all_domain_constraints(
+                        env_override=q_grp_env, port_subset=sorted(grp_ports)
+                    )
+                    q_rels = [
+                        co_e.compile_component_rel(bc, tau_a, sig_b, env=q_grp_env)
+                        for bc in grp_comps
+                    ]
+                    if not free_ports:
+                        poly_cache[pin_ports] = _z3_and(ctx, [q_dom] + q_rels)
+                    else:
+                        free_vars = [v for w in free_ports for v in q_grp_env[w]]
+                        g_f = z3.Goal(ctx=ctx)
+                        g_f.add(z3.Exists(free_vars, _z3_and(ctx, [q_dom] + q_rels)))
+                        rem_ms = _rem_budget()
+                        if rem_ms is None:
+                            return None, None, None
+                        try:
+                            qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), rem_ms)(g_f)
+                        except z3.Z3Exception:
+                            return None, None, None
+                        allowed_ids = {v.get_id() for w in pin_ports for v in q_grp_env[w]}
+                        proj_poly = _collect_qe_result(qe_res, ctx, allowed_ids)
+                        if proj_poly is None:
+                            return None, None, None
+                        poly_cache[pin_ports] = proj_poly
+
+                pin_subs = [
+                    (qv, pv) for w in pin_ports for qv, pv in zip(q_grp_env[w], f_pi_exprs[w])
+                ]
+                feasible_on_pi = (
+                    z3.substitute(poly_cache[pin_ports], pin_subs)
+                    if pin_subs
+                    else poly_cache[pin_ports]
+                )
+                pin_set = set(pin_ports)
+                inactive_rest = [
+                    z3.Not(
+                        _z3_or(ctx, [s_g[k] for k in cluster if w in co_e.comps[k].footprint])
+                    )
+                    for w in grp_cluster_ports
+                    if w not in pin_set
+                ]
+                if inactive_rest:
+                    sf_bg.add(z3.Implies(_z3_and(ctx, inactive_rest), z3.Not(feasible_on_pi)))
+                else:
+                    sf_bg.add(z3.Not(feasible_on_pi))
+
+    # 2. Backward CEGAR verification.
     s = {k: z3.Bool(f"__f1c_{k}", ctx=ctx) for k in cluster}
     outer = z3.Solver(ctx=ctx)
     outer.add(z3.PbGe([(s[k], 1) for k in cluster], 3))
+    if max_subset_size is not None:
+        outer.add(z3.PbLe([(s[k], 1) for k in cluster], max_subset_size))
     outer.add(co_e.all_domain_constraints(env_override=y_env, port_subset=v_all))
     for k in cluster:
         lk = co_e.compile_component_rel(k, tau_a, sig_b, env=y_env)
         outer.add(z3.Implies(s[k], lk))
-    for bc in sub_bg_cluster:
-        bc_ports = set(co_e.comps[bc].footprint)
-        bc_touch = [s[k] for k in cluster if set(co_e.comps[k].footprint) & bc_ports]
-        if bc_touch:
-            lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=y_env)
-            outer.add(z3.Implies(_z3_or(ctx, bc_touch), lbg))
+    for grp_comps, grp_ports in bg_groups:
+        grp_touch = [s[k] for k in cluster if set(co_e.comps[k].footprint) & grp_ports]
+        if grp_touch:
+            touch_cond = _z3_or(ctx, grp_touch)
+            for bc in grp_comps:
+                lbg = co_e.compile_component_rel(bc, tau_a, sig_b, env=y_env)
+                outer.add(z3.Implies(touch_cond, lbg))
 
     y_vars_flat = [v for w in v_cluster for v in y_env[w]]
     rel_k_cache = {k: co_e.compile_component_rel(k, tau_a, sig_b, env=y_env) for k in cluster}
+    z_in_env, _, _ = co_d.make_fresh_port_env("__f1cin")
+    pi_in_exprs, pi_in_def_map = compile_port_map_with_defs(
+        co_d, co_e, transport, z_in_env, target_ports_e=v_cluster
+    )
 
     while True:
-        elapsed_ms = (time.perf_counter() - t0_loop) * 1000.0
-        if elapsed_ms >= caps.per_loop_timeout_ms:
+        rem_ms = _rem_budget()
+        if rem_ms is None:
             return None, None, None
-        rem_ms = max(1, min(caps.per_call_timeout_ms, int(caps.per_loop_timeout_ms - elapsed_ms)))
         outer.set("timeout", rem_ms)
         res_out = outer.check()
         if res_out == z3.unknown:
@@ -1084,20 +1818,41 @@ def _stage4_lra_cegar_cluster(
         if not sub_bg_cluster:
             u_grow = list(u_star)
             for k in cluster:
+                if max_subset_size is not None and len(u_grow) >= max_subset_size:
+                    break
                 if k not in u_grow:
+                    rem_ms = _rem_budget()
+                    if rem_ms is None:
+                        return None, None, None
                     chk = z3.Solver(ctx=ctx)
                     chk.set("timeout", rem_ms)
-                    chk.add(z3.substitute(rel_k_cache[k], y_subs))
-                    if chk.check() == z3.sat:
+                    chk.add(z3.substitute(rel_k_cache[k], y_subs) if y_subs else rel_k_cache[k])
+                    res_chk = chk.check()
+                    if res_chk == z3.unknown:
+                        return None, None, None
+                    if res_chk == z3.sat:
                         u_grow.append(k)
             u_star = u_grow
 
         lam_j = sorted({j for k in u_star for j in lam_map.get(k, [])})
         v_u = sorted({w for k in u_star for w in co_e.comps[k].footprint})
-        z_in_env, _, _ = co_d.make_fresh_port_env("__f1cin")
-        pi_in_exprs, pi_in_def = compile_port_map_for_env(
-            co_d, co_e, transport, z_in_env, target_ports_e=v_u
-        )
+        if not lam_j:
+            y_wit = _decode_bindings(co_e, m_out, v_u, y_env)
+            return (
+                False,
+                u_star,
+                F1Counterexample(
+                    kind="f1_counterexample",
+                    subset_U=u_star,
+                    raw_subset=u_star,
+                    edit_id=edit_a,
+                    boundary_id=bnd_b,
+                    direction="empty_anchor",
+                    y_witness=y_wit,
+                    z_witness=None,
+                ),
+            )
+        pi_in_def = _z3_and(ctx, [pi_in_def_map[w] for w in v_u])
         lam_ports = sorted(
             {p for j in lam_j for p in co_d.comps[j].footprint}
             | {sp for w in v_u if w in pi_map for sp in pi_map[w].source_ports}
@@ -1108,6 +1863,9 @@ def _stage4_lra_cegar_cluster(
             [co_d.all_domain_constraints(env_override=z_in_env, port_subset=lam_ports)]
             + [co_d.compile_component_rel(j, edit_a, bnd_b, env=z_in_env) for j in lam_j],
         )
+        rem_ms = _rem_budget()
+        if rem_ms is None:
+            return None, None, None
         inner = z3.Solver(ctx=ctx)
         inner.set("timeout", rem_ms)
         inner.add(sol_d_in)
@@ -1140,23 +1898,22 @@ def _stage4_lra_cegar_cluster(
         qe_cs: list[z3.BoolRef] = [sol_d_in, pi_in_def] + [
             _port_vars_eq(ctx, y_env[w], pi_in_exprs[w]) for w in v_u
         ]
-        g = z3.Goal(ctx=ctx)
-        if z_in_q:
-            g.add(z3.Exists(z_in_q, _z3_and(ctx, qe_cs)))
+        if not z_in_q:
+            proj_poly = _z3_and(ctx, qe_cs)
         else:
-            g.add(_z3_and(ctx, qe_cs))
-        try:
-            qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), rem_ms)(g)
-        except z3.Z3Exception:
-            return None, None, None
-        proj_poly = (
-            _z3_or(
-                ctx,
-                [_z3_and(ctx, list(sg)) if len(sg) > 0 else z3.BoolVal(True, ctx=ctx) for sg in qe_res],
-            )
-            if len(qe_res) > 0
-            else z3.BoolVal(False, ctx=ctx)
-        )
+            rem_ms = _rem_budget()
+            if rem_ms is None:
+                return None, None, None
+            g = z3.Goal(ctx=ctx)
+            g.add(z3.Exists(z_in_q, _z3_and(ctx, qe_cs)))
+            try:
+                qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), rem_ms)(g)
+            except z3.Z3Exception:
+                return None, None, None
+            allowed_ids = {v.get_id() for w in v_u for v in y_env[w]}
+            proj_poly = _collect_qe_result(qe_res, ctx, allowed_ids)
+            if proj_poly is None:
+                return None, None, None
         not_in_u = [s[k] for k in cluster if k not in u_star]
         outer.add(_z3_or(ctx, not_in_u + [z3.Not(proj_poly)]))
 
@@ -1176,8 +1933,8 @@ def verify_f1_portfolio(
     """Execute the 4-stage hybrid (F1) verification portfolio across all (a, b) in C."""
     active_caps = caps if caps is not None else KernelResourceCaps()
     active_indices = indices if indices is not None else _default_indices()
-    gamma_list = list(active_gamma)
-    sub_bg_list = list(subnetwork_background)
+    gamma_list = list(dict.fromkeys(active_gamma))
+    sub_bg_list = list(dict.fromkeys(subnetwork_background))
     pairs_list = list(dict.fromkeys(contract_pairs))
 
     co_d, co_e = ensure_shared_context(co_d, co_e)
@@ -1201,7 +1958,7 @@ def verify_f1_portfolio(
             ],
             unsettled_reasons=[],
             counterexample=cex,
-            details_json=json.dumps(details, sort_keys=True),
+            details_json=json.dumps(details, sort_keys=True, allow_nan=False),
         )
 
     exp_defect = check_exposure_completeness(
@@ -1214,6 +1971,8 @@ def verify_f1_portfolio(
             {"exposure_complete": False, "f1_passed": False},
         )
 
+    _validate_e_comps(co_e, sub_bg_list, "subnetwork_background")
+
     tau_map = {m.src_edit: m.dst_edit for m in transport.tau}
     sig_map = {m.src_boundary: m.dst_boundary for m in transport.sigma}
     for a, b in pairs_list:
@@ -1223,8 +1982,18 @@ def verify_f1_portfolio(
                 edit_id=a,
                 boundary_id=b,
             )
+        _validate_edit_boundary(co_d, co_e, a, b, tau_map[a], sig_map[b])
 
-    clusters = connected_clusters_gamma(co_d, co_e, transport, gamma_list, sub_bg_list)
+    _validate_pi_for_ports(co_d, co_e, transport, gamma_list, require_present=True)
+
+    clusters = connected_clusters_gamma(
+        co_d,
+        co_e,
+        transport,
+        gamma_list,
+        sub_bg_list,
+        cfs_semantics_mode=cfs_semantics_mode,
+    )
     v_gamma = sorted({w for k in gamma_list for w in co_e.comps[k].footprint})
     v_bg_all = sorted(
         set(v_gamma) | {w for bc in sub_bg_list for w in co_e.comps[bc].footprint}
@@ -1234,6 +2003,38 @@ def verify_f1_portfolio(
 
     checked_subsets = 0
     stages_used: list[str] = []
+
+    def _timeout_verdict(
+        stage: str,
+        t0_ref: float,
+        partial_subset: Sequence[str],
+        *,
+        throttled_by_loop: bool = False,
+    ) -> VerdictEnvelope:
+        elapsed_diag = max(0.0, (time.perf_counter() - t0_ref) * 1000.0)
+        limit_diag = (
+            float(active_caps.per_loop_timeout_ms)
+            if (elapsed_diag >= active_caps.per_loop_timeout_ms or throttled_by_loop)
+            else float(min(active_caps.per_call_timeout_ms, active_caps.per_loop_timeout_ms))
+        )
+        return _make_verdict(
+            "timeout",
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage=stage,
+                elapsed_ms=elapsed_diag,
+                limit_ms=limit_diag,
+                partial_subset_checked=list(partial_subset),
+            ),
+            {
+                "subsets_checked": checked_subsets,
+                "clusters": clusters,
+                "per_call_timeout_ms": active_caps.per_call_timeout_ms,
+                "per_loop_timeout_ms": active_caps.per_loop_timeout_ms,
+                "elapsed_ms": elapsed_diag,
+            },
+        )
+
     res_fin_p = try_finite_verify_f1_portfolio(
         co_d,
         co_e,
@@ -1261,6 +2062,7 @@ def verify_f1_portfolio(
 
     pairs_to_check = list(pairs_list)
     lam_map_fold = {am.model_comp: list(am.target_comps) for am in transport.lam}
+    t0_fold: float | None = None
     if (
         len(clusters) == 1
         and 1 <= len(gamma_list) <= 3
@@ -1280,6 +2082,7 @@ def verify_f1_portfolio(
             for a, b in pairs_list
         )
     ):
+        t0_fold = time.perf_counter()
         ctx = co_d.ctx
         cluster_0 = clusters[0]
         pi_map_fold = {pm.target_port: pm for pm in transport.pi}
@@ -1288,15 +2091,11 @@ def verify_f1_portfolio(
             | {sp for w in v_gamma if w in pi_map_fold for sp in pi_map_fold[w].source_ports}
         )
         z_q_fold = [v for pid in lam_ports_fold for v in z_env[pid]]
-        fold_rem = max(
-            100, min(active_caps.per_call_timeout_ms, active_caps.per_loop_timeout_ms)
-        )
 
         # Folded Forward over pairs_list x (nonempty U subseteq cluster_0).
         p_sel_f = [z3.Bool(f"__f1pf_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
         s_f = {k: z3.Bool(f"__f1sf_{k}", ctx=ctx) for k in cluster_0}
         sf_fold = z3.Solver(ctx=ctx)
-        sf_fold.set("timeout", fold_rem)
         sf_fold.add(z3.PbEq([(p, 1) for p in p_sel_f], 1))
         sf_fold.add(_z3_or(ctx, [s_f[k] for k in cluster_0]))
         sf_fold.add(co_d.all_domain_constraints(env_override=z_env, port_subset=lam_ports_fold))
@@ -1323,7 +2122,24 @@ def verify_f1_portfolio(
                 lk = co_e.compile_component_rel(k, ta_i, sb_i, env=e_img_fold)
                 bad_terms_f.append(z3.And(p_sel_f[i], s_f[k], z3.Not(lk)))
         sf_fold.add(_z3_or(ctx, bad_terms_f))
+        fold_budget_state: dict[str, bool] = {"last_call_throttled": False}
+        elapsed_fold = (time.perf_counter() - t0_fold) * 1000.0
+        rem_loop_ff = float(active_caps.per_loop_timeout_ms) - elapsed_fold
+        if rem_loop_ff <= 0.0:
+            return _timeout_verdict(
+                "f1_stage1_folded_pair_subset_mbqi", t0_fold, cluster_0, throttled_by_loop=True
+            )
+        fold_budget_state["last_call_throttled"] = rem_loop_ff < float(active_caps.per_call_timeout_ms)
+        fold_rem_ff = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop_ff)))
+        sf_fold.set("timeout", fold_rem_ff)
         res_ff = sf_fold.check()
+        if res_ff == z3.unknown:
+            return _timeout_verdict(
+                "f1_stage1_folded_pair_subset_mbqi",
+                t0_fold,
+                cluster_0,
+                throttled_by_loop=fold_budget_state["last_call_throttled"],
+            )
         if res_ff == z3.sat:
             m_ff = sf_fold.model()
             fail_idx = next(
@@ -1336,7 +2152,6 @@ def verify_f1_portfolio(
             p_sel_b = [z3.Bool(f"__f1pb_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
             s_b = {k: z3.Bool(f"__f1sb_{k}", ctx=ctx) for k in cluster_0}
             sb_fold = z3.Solver(ctx=ctx)
-            sb_fold.set("timeout", fold_rem)
             sb_fold.set("mbqi", True)
             sb_fold.add(z3.PbEq([(p, 1) for p in p_sel_b], 1))
             sb_fold.add(_z3_or(ctx, [s_b[k] for k in cluster_0]))
@@ -1369,7 +2184,23 @@ def verify_f1_portfolio(
                 )
             else:
                 sb_fold.add(z3.Implies(_z3_and(ctx, ant_cs_b), _z3_or(ctx, mismatch_cs_b)))
+            elapsed_fold = (time.perf_counter() - t0_fold) * 1000.0
+            rem_loop_fb = float(active_caps.per_loop_timeout_ms) - elapsed_fold
+            if rem_loop_fb <= 0.0:
+                return _timeout_verdict(
+                    "f1_stage1_folded_pair_subset_mbqi", t0_fold, cluster_0, throttled_by_loop=True
+                )
+            fold_budget_state["last_call_throttled"] = rem_loop_fb < float(active_caps.per_call_timeout_ms)
+            fold_rem_fb = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop_fb)))
+            sb_fold.set("timeout", fold_rem_fb)
             res_fb = sb_fold.check()
+            if res_fb == z3.unknown:
+                return _timeout_verdict(
+                    "f1_stage1_folded_pair_subset_mbqi",
+                    t0_fold,
+                    cluster_0,
+                    throttled_by_loop=fold_budget_state["last_call_throttled"],
+                )
             if res_fb == z3.unsat:
                 return _make_verdict(
                     "certified",
@@ -1394,16 +2225,26 @@ def verify_f1_portfolio(
                 )
                 pairs_to_check = pairs_to_check[fail_idx:] + pairs_to_check[:fail_idx]
 
-    for a, b in pairs_to_check:
+    for idx_pair, (a, b) in enumerate(pairs_to_check):
         ta, sb = tau_map[a], sig_map[b]
-        t0_pair = time.perf_counter()
+        t0_pair = t0_fold if (idx_pair == 0 and t0_fold is not None) else time.perf_counter()
+        budget_state: dict[str, bool] = {"last_call_throttled": False}
+        best_u: list[str] | None = None
+        best_cex: F1Counterexample | None = None
 
-        # Stage 1: Quantifier-free folded forward check (exact when sub_bg has no external ports).
+        # Stage 1: Quantifier-free folded forward check (exact when sub_bg == [] and no ext bg ports).
         stage1_certified_fwd = False
-        if not has_ext_bg_ports:
+        if fold_forward_valid:
+            elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+            rem_loop_s1 = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+            if rem_loop_s1 <= 0.0:
+                return _timeout_verdict(
+                    "f1_stage1_folded_forward", t0_pair, gamma_list, throttled_by_loop=True
+                )
             stages_used.append("stage1_folded_forward")
-            rem_s1 = max(1, min(active_caps.per_call_timeout_ms, active_caps.per_loop_timeout_ms))
-            ok_fwd, u_fwd, fwd_cex = _stage1_folded_forward(
+            budget_state["last_call_throttled"] = rem_loop_s1 < float(active_caps.per_call_timeout_ms)
+            rem_s1 = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop_s1)))
+            ok_fwd, u_fwd, _ = _stage1_folded_forward(
                 co_d,
                 co_e,
                 transport,
@@ -1420,19 +2261,23 @@ def verify_f1_portfolio(
                 pi_def_map,
             )
             if ok_fwd is None:
-                return _make_verdict(
-                    "timeout",
-                    TimeoutDiagnostic(
-                        kind="timeout_diagnostic",
-                        stage="f1_stage1_folded_forward",
-                        elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                        limit_ms=float(rem_s1),
-                        partial_subset_checked=gamma_list,
-                    ),
-                    {"subsets_checked": checked_subsets, "clusters": clusters},
+                return _timeout_verdict(
+                    "f1_stage1_folded_forward",
+                    t0_pair,
+                    gamma_list,
+                    throttled_by_loop=budget_state["last_call_throttled"],
                 )
-            if not ok_fwd:
+            if ok_fwd:
+                if fold_forward_valid and not (cfs_semantics_mode == "strict_baseline" and sub_bg_list):
+                    stage1_certified_fwd = True
+            else:
                 assert u_fwd is not None
+                elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                rem_shrink_loop = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                if rem_shrink_loop <= 0.0:
+                    return _timeout_verdict(
+                        "f1_shrink_forward", t0_pair, u_fwd, throttled_by_loop=True
+                    )
                 u_min, min_cex, timed_out = extract_minimal_failing_subset(
                     co_d,
                     co_e,
@@ -1449,61 +2294,64 @@ def verify_f1_portfolio(
                     shared_y_env=y_env,
                     shared_pi_exprs=pi_exprs,
                     shared_pi_def_map=pi_def_map,
+                    per_loop_timeout_ms=rem_shrink_loop,
+                    budget_state=budget_state,
                 )
                 if timed_out:
-                    return _make_verdict(
-                        "timeout",
-                        TimeoutDiagnostic(
-                            kind="timeout_diagnostic",
-                            stage="f1_shrink_forward",
-                            elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                            limit_ms=float(active_caps.per_loop_timeout_ms),
-                            partial_subset_checked=u_min,
-                        ),
-                        {"subsets_checked": checked_subsets, "clusters": clusters},
+                    return _timeout_verdict(
+                        "f1_shrink_forward",
+                        t0_pair,
+                        u_min if u_min is not None else u_fwd,
+                        throttled_by_loop=budget_state["last_call_throttled"],
                     )
-                return _make_verdict(
-                    "refuted",
-                    min_cex if min_cex is not None else fwd_cex,
-                    {"f1_passed": False, "minimal_subset": u_min, "clusters": clusters},
-                )
-            if fold_forward_valid and not (cfs_semantics_mode == "strict_baseline" and sub_bg_list):
-                stage1_certified_fwd = True
+                if u_min is not None and min_cex is not None:
+                    if len(u_min) == 1:
+                        return _make_verdict(
+                            "refuted",
+                            min_cex,
+                            {
+                                "exposure_complete": True,
+                                "f1_passed": False,
+                                "minimal_subset": u_min,
+                                "subsets_checked": checked_subsets,
+                                "clusters": clusters,
+                            },
+                        )
+                    best_u = u_min
+                    best_cex = min_cex
 
-        # Stage 2 & Stage 3: Per-cluster BFS sweep for |U_r| <= 2, then Stage 4 for |C_r| >= 3.
+        # Stage 2 & Stage 3: Interleaved BFS sweep for |U_r| <= 2 across all clusters.
         stages_used.append("stage2_clusters")
-        for cluster in clusters:
-            dkind = classify_f1_domain(
-                co_d, co_e, transport, cluster, sub_bg_list, a, b, ta, sb
+        cluster_meta = [
+            (
+                cluster,
+                classify_f1_domain(
+                    co_d, co_e, transport, cluster, sub_bg_list, a, b, ta, sb
+                ),
+                _intersecting_subnetwork_bg(co_e, cluster, sub_bg_list),
             )
-            sub_bg_cluster = _intersecting_subnetwork_bg(co_e, cluster, sub_bg_list)
-
+            for cluster in clusters
+        ]
+        if any(cluster for cluster, _, _ in cluster_meta):
             stages_used.append("stage3_bfs_le2")
-            for sz in (1, 2):
+        for sz in (1, 2):
+            if best_u is not None and sz >= len(best_u):
+                break
+            for cluster, dkind, _ in cluster_meta:
                 if sz > len(cluster):
                     continue
                 for sub in itertools.combinations(cluster, sz):
                     elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
-                    if elapsed_ms >= active_caps.per_loop_timeout_ms:
-                        return _make_verdict(
-                            "timeout",
-                            TimeoutDiagnostic(
-                                kind="timeout_diagnostic",
-                                stage="f1_stage3_bfs_le2",
-                                elapsed_ms=elapsed_ms,
-                                limit_ms=float(active_caps.per_loop_timeout_ms),
-                                partial_subset_checked=list(sub),
-                            ),
-                            {"subsets_checked": checked_subsets, "clusters": clusters},
+                    rem_loop_s3 = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                    if rem_loop_s3 <= 0.0:
+                        return _timeout_verdict(
+                            "f1_stage3_bfs_le2", t0_pair, sub, throttled_by_loop=True
                         )
                     checked_subsets += 1
-                    rem_ms = max(
-                        100,
-                        min(
-                            active_caps.per_call_timeout_ms,
-                            int(active_caps.per_loop_timeout_ms - elapsed_ms),
-                        ),
+                    budget_state["last_call_throttled"] = rem_loop_s3 < float(
+                        active_caps.per_call_timeout_ms
                     )
+                    rem_ms = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop_s3)))
                     skip_fwd = stage1_certified_fwd and not (
                         cfs_semantics_mode == "strict_baseline" and sz == 1 and bool(sub_bg_list)
                     )
@@ -1525,24 +2373,23 @@ def verify_f1_portfolio(
                         shared_y_env=y_env,
                         shared_pi_exprs=pi_exprs,
                         shared_pi_def_map=pi_def_map,
+                        budget_state=budget_state,
+                        per_call_cap=active_caps.per_call_timeout_ms,
+                        loop_budget_ms=rem_loop_s3,
                     )
                     if ok is None:
-                        return _make_verdict(
-                            "timeout",
-                            TimeoutDiagnostic(
-                                kind="timeout_diagnostic",
-                                stage="f1_stage3_bfs_le2",
-                                elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                limit_ms=float(active_caps.per_loop_timeout_ms),
-                                partial_subset_checked=list(sub),
-                            ),
-                            {"subsets_checked": checked_subsets, "clusters": clusters},
+                        return _timeout_verdict(
+                            "f1_stage3_bfs_le2",
+                            t0_pair,
+                            sub,
+                            throttled_by_loop=budget_state["last_call_throttled"],
                         )
                     if not ok:
                         return _make_verdict(
                             "refuted",
                             cex,
                             {
+                                "exposure_complete": True,
                                 "f1_passed": False,
                                 "minimal_subset": list(sub),
                                 "subsets_checked": checked_subsets,
@@ -1550,28 +2397,42 @@ def verify_f1_portfolio(
                             },
                         )
 
-            if len(cluster) >= 3:
-                elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
-                if elapsed_ms >= active_caps.per_loop_timeout_ms:
-                    return _make_verdict(
-                        "timeout",
-                        TimeoutDiagnostic(
-                            kind="timeout_diagnostic",
-                            stage="f1_stage4_dispatch",
-                            elapsed_ms=elapsed_ms,
-                            limit_ms=float(active_caps.per_loop_timeout_ms),
-                            partial_subset_checked=list(cluster),
-                        ),
-                        {"subsets_checked": checked_subsets, "clusters": clusters},
-                    )
-                rem_ms = max(
-                    100,
-                    min(
-                        active_caps.per_call_timeout_ms,
-                        int(active_caps.per_loop_timeout_ms - elapsed_ms),
-                    ),
-                )
+        if best_cex is not None and best_u is not None and len(best_u) <= 3:
+            return _make_verdict(
+                "refuted",
+                best_cex,
+                {
+                    "exposure_complete": True,
+                    "f1_passed": False,
+                    "minimal_subset": best_u,
+                    "subsets_checked": checked_subsets,
+                    "clusters": clusters,
+                },
+            )
 
+        # Stage 4: Iterative cardinality-minimal Stage 4 verification for |C_r| >= 3.
+        for cluster, dkind, sub_bg_cluster in cluster_meta:
+            if len(cluster) < 3:
+                continue
+            if best_u is not None and len(best_u) <= 3:
+                break
+            fwd_cleared_cluster = stage1_certified_fwd
+            while True:
+                max_sz = (len(best_u) - 1) if best_u is not None else None
+                if max_sz is not None and max_sz < 3:
+                    break
+                elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                rem_loop_s4 = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                if rem_loop_s4 <= 0.0:
+                    return _timeout_verdict(
+                        "f1_stage4_dispatch", t0_pair, cluster, throttled_by_loop=True
+                    )
+                budget_state["last_call_throttled"] = rem_loop_s4 < float(
+                    active_caps.per_call_timeout_ms
+                )
+                rem_ms = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop_s4)))
+
+                stage4_handled = True
                 if dkind == "finite":
                     stages_used.append("stage4_finite_mbqi")
                     ok4, u_raw, cex4 = _stage4_finite_mbqi_cluster(
@@ -1589,56 +2450,78 @@ def verify_f1_portfolio(
                         y_env,
                         pi_exprs,
                         pi_def_map,
+                        skip_forward=fwd_cleared_cluster,
+                        t0_loop=t0_pair,
+                        caps=active_caps,
+                        max_subset_size=max_sz,
+                        budget_state=budget_state,
                     )
                     if ok4 is None:
-                        return _make_verdict(
-                            "timeout",
-                            TimeoutDiagnostic(
-                                kind="timeout_diagnostic",
-                                stage="f1_stage4_finite_mbqi",
-                                elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                limit_ms=float(active_caps.per_loop_timeout_ms),
-                                partial_subset_checked=list(cluster),
-                            ),
-                            {"subsets_checked": checked_subsets, "clusters": clusters},
+                        return _timeout_verdict(
+                            "f1_stage4_finite_mbqi",
+                            t0_pair,
+                            cluster,
+                            throttled_by_loop=budget_state["last_call_throttled"],
                         )
-                    if not ok4:
-                        assert u_raw is not None
-                        u_min, min_cex, timed_out = extract_minimal_failing_subset(
-                            co_d,
-                            co_e,
-                            transport,
-                            u_raw,
-                            a,
-                            b,
-                            ta,
-                            sb,
-                            subnetwork_background=sub_bg_list,
-                            cfs_semantics_mode=cfs_semantics_mode,
-                            domain_kind=dkind,
-                            timeout_ms=active_caps.per_call_timeout_ms,
-                            shared_z_env=z_env,
-                            shared_y_env=y_env,
-                            shared_pi_exprs=pi_exprs,
-                            shared_pi_def_map=pi_def_map,
+                    if ok4:
+                        break
+                    assert u_raw is not None
+                    assert cex4 is not None
+                    elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                    rem_shrink_loop = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                    if rem_shrink_loop <= 0.0:
+                        return _timeout_verdict(
+                            "f1_stage4_finite_shrink", t0_pair, u_raw, throttled_by_loop=True
                         )
-                        if timed_out:
+                    u_min, min_cex, timed_out = extract_minimal_failing_subset(
+                        co_d,
+                        co_e,
+                        transport,
+                        u_raw,
+                        a,
+                        b,
+                        ta,
+                        sb,
+                        subnetwork_background=sub_bg_list,
+                        cfs_semantics_mode=cfs_semantics_mode,
+                        domain_kind=dkind,
+                        timeout_ms=active_caps.per_call_timeout_ms,
+                        shared_z_env=z_env,
+                        shared_y_env=y_env,
+                        shared_pi_exprs=pi_exprs,
+                        shared_pi_def_map=pi_def_map,
+                        per_loop_timeout_ms=rem_shrink_loop,
+                        budget_state=budget_state,
+                    )
+                    if timed_out:
+                        return _timeout_verdict(
+                            "f1_stage4_finite_shrink",
+                            t0_pair,
+                            u_min if u_min is not None else u_raw,
+                            throttled_by_loop=budget_state["last_call_throttled"],
+                        )
+                    if u_min is None or min_cex is None:
+                        stage4_handled = False
+                    else:
+                        if cex4.direction == "backward" and not fwd_cleared_cluster:
+                            fwd_cleared_cluster = True
+                        if len(u_min) <= 3:
                             return _make_verdict(
-                                "timeout",
-                                TimeoutDiagnostic(
-                                    kind="timeout_diagnostic",
-                                    stage="f1_stage4_finite_shrink",
-                                    elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                    limit_ms=float(active_caps.per_loop_timeout_ms),
-                                    partial_subset_checked=u_min,
-                                ),
-                                {"subsets_checked": checked_subsets, "clusters": clusters},
+                                "refuted",
+                                min_cex,
+                                {
+                                    "exposure_complete": True,
+                                    "f1_passed": False,
+                                    "minimal_subset": u_min,
+                                    "subsets_checked": checked_subsets,
+                                    "clusters": clusters,
+                                },
                             )
-                        return _make_verdict(
-                            "refuted",
-                            min_cex if min_cex is not None else cex4,
-                            {"f1_passed": False, "minimal_subset": u_min, "clusters": clusters},
-                        )
+                        if best_u is None or len(u_min) < len(best_u):
+                            best_u = u_min
+                            best_cex = min_cex
+                            continue
+                        break
                 elif dkind == "lra" and len(cluster) > 6:
                     stages_used.append("stage4_lra_cegar_qe")
                     ok4, u_raw, cex4 = _stage4_lra_cegar_cluster(
@@ -1654,81 +2537,101 @@ def verify_f1_portfolio(
                         t0_pair,
                         active_caps,
                         y_env,
+                        skip_forward=fwd_cleared_cluster,
+                        z_env=z_env,
+                        pi_exprs=pi_exprs,
+                        pi_def_map=pi_def_map,
+                        max_subset_size=max_sz,
+                        budget_state=budget_state,
                     )
                     if ok4 is None:
-                        return _make_verdict(
-                            "timeout",
-                            TimeoutDiagnostic(
-                                kind="timeout_diagnostic",
-                                stage="f1_stage4_lra_cegar_qe",
-                                elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                limit_ms=float(active_caps.per_loop_timeout_ms),
-                                partial_subset_checked=list(cluster),
-                            ),
-                            {"subsets_checked": checked_subsets, "clusters": clusters},
+                        return _timeout_verdict(
+                            "f1_stage4_lra_cegar_qe",
+                            t0_pair,
+                            cluster,
+                            throttled_by_loop=budget_state["last_call_throttled"],
                         )
-                    if not ok4:
-                        assert u_raw is not None
-                        u_min, min_cex, timed_out = extract_minimal_failing_subset(
-                            co_d,
-                            co_e,
-                            transport,
-                            u_raw,
-                            a,
-                            b,
-                            ta,
-                            sb,
-                            subnetwork_background=sub_bg_list,
-                            cfs_semantics_mode=cfs_semantics_mode,
-                            domain_kind=dkind,
-                            timeout_ms=active_caps.per_call_timeout_ms,
-                            shared_z_env=z_env,
-                            shared_y_env=y_env,
-                            shared_pi_exprs=pi_exprs,
-                            shared_pi_def_map=pi_def_map,
+                    if ok4:
+                        break
+                    assert u_raw is not None
+                    assert cex4 is not None
+                    elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                    rem_shrink_loop = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                    if rem_shrink_loop <= 0.0:
+                        return _timeout_verdict(
+                            "f1_stage4_lra_shrink", t0_pair, u_raw, throttled_by_loop=True
                         )
-                        if timed_out:
+                    u_min, min_cex, timed_out = extract_minimal_failing_subset(
+                        co_d,
+                        co_e,
+                        transport,
+                        u_raw,
+                        a,
+                        b,
+                        ta,
+                        sb,
+                        subnetwork_background=sub_bg_list,
+                        cfs_semantics_mode=cfs_semantics_mode,
+                        domain_kind=dkind,
+                        timeout_ms=active_caps.per_call_timeout_ms,
+                        shared_z_env=z_env,
+                        shared_y_env=y_env,
+                        shared_pi_exprs=pi_exprs,
+                        shared_pi_def_map=pi_def_map,
+                        per_loop_timeout_ms=rem_shrink_loop,
+                        budget_state=budget_state,
+                    )
+                    if timed_out:
+                        return _timeout_verdict(
+                            "f1_stage4_lra_shrink",
+                            t0_pair,
+                            u_min if u_min is not None else u_raw,
+                            throttled_by_loop=budget_state["last_call_throttled"],
+                        )
+                    if u_min is None or min_cex is None:
+                        stage4_handled = False
+                    else:
+                        if cex4.direction == "backward" and not fwd_cleared_cluster:
+                            fwd_cleared_cluster = True
+                        if len(u_min) <= 3:
                             return _make_verdict(
-                                "timeout",
-                                TimeoutDiagnostic(
-                                    kind="timeout_diagnostic",
-                                    stage="f1_stage4_lra_shrink",
-                                    elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                    limit_ms=float(active_caps.per_loop_timeout_ms),
-                                    partial_subset_checked=u_min,
-                                ),
-                                {"subsets_checked": checked_subsets, "clusters": clusters},
+                                "refuted",
+                                min_cex,
+                                {
+                                    "exposure_complete": True,
+                                    "f1_passed": False,
+                                    "minimal_subset": u_min,
+                                    "subsets_checked": checked_subsets,
+                                    "clusters": clusters,
+                                },
                             )
-                        return _make_verdict(
-                            "refuted",
-                            min_cex if min_cex is not None else cex4,
-                            {"f1_passed": False, "minimal_subset": u_min, "clusters": clusters},
-                        )
+                        if best_u is None or len(u_min) < len(best_u):
+                            best_u = u_min
+                            best_cex = min_cex
+                            continue
+                        break
                 else:
+                    stage4_handled = False
+
+                if not stage4_handled:
                     stage_name = "stage4_lra_per_subset_qe" if dkind == "lra" else "stage4_per_subset"
                     stages_used.append(stage_name)
-                    for sz in range(3, len(cluster) + 1):
+                    upper_sz = min(len(cluster), max_sz) if max_sz is not None else len(cluster)
+                    found_smaller = False
+                    for sz in range(3, upper_sz + 1):
                         for sub in itertools.combinations(cluster, sz):
                             elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
-                            if elapsed_ms >= active_caps.per_loop_timeout_ms:
-                                return _make_verdict(
-                                    "timeout",
-                                    TimeoutDiagnostic(
-                                        kind="timeout_diagnostic",
-                                        stage=stage_name,
-                                        elapsed_ms=elapsed_ms,
-                                        limit_ms=float(active_caps.per_loop_timeout_ms),
-                                        partial_subset_checked=list(sub),
-                                    ),
-                                    {"subsets_checked": checked_subsets, "clusters": clusters},
+                            rem_loop_inner = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                            if rem_loop_inner <= 0.0:
+                                return _timeout_verdict(
+                                    stage_name, t0_pair, sub, throttled_by_loop=True
                                 )
                             checked_subsets += 1
+                            budget_state["last_call_throttled"] = rem_loop_inner < float(
+                                active_caps.per_call_timeout_ms
+                            )
                             rem_inner = max(
-                                100,
-                                min(
-                                    active_caps.per_call_timeout_ms,
-                                    int(active_caps.per_loop_timeout_ms - elapsed_ms),
-                                ),
+                                1, min(active_caps.per_call_timeout_ms, int(rem_loop_inner))
                             )
                             ok, _, cex = _check_f1_single_subset_compiled(
                                 co_d=co_d,
@@ -1743,35 +2646,56 @@ def verify_f1_portfolio(
                                 cfs_semantics_mode=cfs_semantics_mode,
                                 domain_kind=dkind,
                                 timeout_ms=rem_inner,
-                                skip_forward=stage1_certified_fwd,
+                                skip_forward=fwd_cleared_cluster,
                                 shared_z_env=z_env,
                                 shared_y_env=y_env,
                                 shared_pi_exprs=pi_exprs,
                                 shared_pi_def_map=pi_def_map,
+                                budget_state=budget_state,
+                                per_call_cap=active_caps.per_call_timeout_ms,
+                                loop_budget_ms=rem_loop_inner,
                             )
                             if ok is None:
-                                return _make_verdict(
-                                    "timeout",
-                                    TimeoutDiagnostic(
-                                        kind="timeout_diagnostic",
-                                        stage=stage_name,
-                                        elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                                        limit_ms=float(active_caps.per_loop_timeout_ms),
-                                        partial_subset_checked=list(sub),
-                                    ),
-                                    {"subsets_checked": checked_subsets, "clusters": clusters},
+                                return _timeout_verdict(
+                                    stage_name,
+                                    t0_pair,
+                                    sub,
+                                    throttled_by_loop=budget_state["last_call_throttled"],
                                 )
                             if not ok:
-                                return _make_verdict(
-                                    "refuted",
-                                    cex,
-                                    {
-                                        "f1_passed": False,
-                                        "minimal_subset": list(sub),
-                                        "subsets_checked": checked_subsets,
-                                        "clusters": clusters,
-                                    },
-                                )
+                                if sz <= 3:
+                                    return _make_verdict(
+                                        "refuted",
+                                        cex,
+                                        {
+                                            "exposure_complete": True,
+                                            "f1_passed": False,
+                                            "minimal_subset": list(sub),
+                                            "subsets_checked": checked_subsets,
+                                            "clusters": clusters,
+                                        },
+                                    )
+                                if best_u is None or sz < len(best_u):
+                                    best_u = list(sub)
+                                    best_cex = cex
+                                found_smaller = True
+                                break
+                        if found_smaller:
+                            break
+                    break
+
+        if best_cex is not None and best_u is not None:
+            return _make_verdict(
+                "refuted",
+                best_cex,
+                {
+                    "exposure_complete": True,
+                    "f1_passed": False,
+                    "minimal_subset": best_u,
+                    "subsets_checked": checked_subsets,
+                    "clusters": clusters,
+                },
+            )
 
     return _make_verdict(
         "certified",

@@ -1030,8 +1030,13 @@ class CompiledOrg:
                         if l.const_int is not None
                         else None
                     )
+                    r_mod = (
+                        z3.IntVal(abs(r.const_int), ctx=self.ctx)
+                        if r.const_int < 0
+                        else r.expr
+                    )
                     return _CompiledVal(
-                        expr=l.expr % r.expr,
+                        expr=l.expr % r_mod,
                         sort_tag=("int",),
                         deg=l.deg,
                         const_int=c_int,

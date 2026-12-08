@@ -436,7 +436,18 @@ class OrganizationIR(StrictModel):
                     edit_id=rel.edit_id,
                     boundary_id=rel.boundary_id,
                 )
-            rkey = (rel.comp_id, rel.edit_id, rel.boundary_id)
+            if rel.edit_id != self.identity_edit and rel.comp_id not in edit_map[rel.edit_id].repl:
+                raise CFSIRError(
+                    f"Relation entry for ({rel.comp_id!r}, {rel.edit_id!r}, {rel.boundary_id!r}) "
+                    f"names component {rel.comp_id!r}, which is not in repl "
+                    f"{edit_map[rel.edit_id].repl} of edit {rel.edit_id!r}; the kernel would "
+                    f"ignore this entry and use the baseline relation.",
+                    comp_id=rel.comp_id,
+                    edit_id=rel.edit_id,
+                    boundary_id=rel.boundary_id,
+                    details={"repl": list(edit_map[rel.edit_id].repl)},
+                )
+            rkey =(rel.comp_id, rel.edit_id, rel.boundary_id)
             if rkey in seen_rel:
                 raise CFSIRError(
                     f"Duplicate relation entry for (comp_id={rel.comp_id!r}, "

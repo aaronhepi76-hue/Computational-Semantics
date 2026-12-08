@@ -3637,7 +3637,7 @@ def eval_noncircular(
     def _run_nc_pp_finite() -> VerdictEnvelope | None:
         if fin_ans is None:
             return None
-        is_1to1_sep, clamp_eq_fin, pair_ans_eq_fin = fin_ans
+        _, clamp_eq_fin, pair_ans_eq_fin = fin_ans
         gamma_set = set(gamma_list)
         if not v_q_e:
             return _make_verdict(
@@ -3657,6 +3657,7 @@ def eval_noncircular(
             )
 
         for comp_net_i, ports_net_i, v_q_i in factors:
+            factor_comps_i = frozenset(comp_net_i)
             gamma_q_i = sorted(set(comp_net_i) & gamma_set)
             if not gamma_q_i:
                 return _make_verdict(
@@ -3700,7 +3701,7 @@ def eval_noncircular(
                     return _nc_timeout_verdict(
                         "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
                     )
-                eq_k_fin = clamp_eq_fin(k, v_q_i)
+                eq_k_fin = clamp_eq_fin(k, v_q_i, factor_comps_i)
                 if eq_k_fin is None:
                     return None
                 if eq_k_fin:
@@ -3767,7 +3768,6 @@ def eval_noncircular(
                 )
 
             comp_net_set = set(comp_net_i)
-            ports_net_set = set(ports_net_i)
             v_q_i_set = set(v_q_i)
             for a, b in pairs_list:
                 if a == id_d or (id_d, b) not in pair_set:
@@ -3819,12 +3819,6 @@ def eval_noncircular(
                 ps_e = _edit_sets_any_port(co_e.edits[ta].edit_tag)
                 if ps_e & v_q_i_set:
                     continue
-                if len(factors) > 1 and not is_1to1_sep:
-                    touches_factor_i = bool(set(co_e.edits[ta].repl) & comp_net_set) or bool(
-                        ps_e & ports_net_set
-                    )
-                    if not touches_factor_i:
-                        continue
 
                 rc_fv, _, _ = _rem_nc_caps()
                 if rc_fv is None:
@@ -3834,7 +3828,7 @@ def eval_noncircular(
                         throttled_by_loop=True,
                         limit_ms_hint=float(loop_cap),
                     )
-                eq_ans_fin = pair_ans_eq_fin(ta, t1, sb, v_q_i)
+                eq_ans_fin = pair_ans_eq_fin(ta, t1, sb, v_q_i, factor_comps_i)
                 if eq_ans_fin is None:
                     return None
                 if eq_ans_fin:
@@ -3949,7 +3943,7 @@ def eval_noncircular(
                         throttled_by_loop=True,
                         limit_ms_hint=float(loop_cap),
                     )
-                eq_ab_all = pair_ans_eq_fin(ta, t1, sb, v_q_e)
+                eq_ab_all = pair_ans_eq_fin(ta, t1, sb, v_q_e, None)
                 if eq_ab_all is None:
                     fin_fallback = True
                     break

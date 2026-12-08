@@ -1,8 +1,9 @@
-"""Rule NC-F (spec 03 section 4.3): the Z3 evaluator against the fixed model families."""
+"""Rule NC-F (spec 03 section 4.3): the Z3 and finite evaluators against the fixed model families and the reference."""
 
 from __future__ import annotations
 
 import json
+from typing import Any
 
 import pytest
 
@@ -10,7 +11,8 @@ import fable_harness.kernel.f2_a_nc_nv as f2_mod
 from fable_harness.ir import NonCircularityDefect
 from fable_harness.kernel import KernelResourceCaps, eval_noncircular
 
-from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases, compiled, two_genuine_case
+from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases, compiled, random_case, two_genuine_case
+from tests.fable_harness.nc_reference import reference_noncircular
 
 
 def kernel_verdict(case: NcCase) -> tuple[str, str | None, list[str], list[str]]:
@@ -27,6 +29,32 @@ def kernel_verdict(case: NcCase) -> tuple[str, str | None, list[str], list[str]]
 def force_z3(monkeypatch: pytest.MonkeyPatch) -> None:
     """Make the finite evaluator decline, so eval_noncircular takes its Z3 path."""
     monkeypatch.setattr(f2_mod, "try_finite_eval_noncircular_answers", lambda *args, **kwargs: None)
+
+
+def spy_finite_closures(monkeypatch: pytest.MonkeyPatch) -> dict[str, int]:
+    """Wrap the finite evaluator so that its two closures count their calls and their None results."""
+    calls = {"declined": 0, "clamp_calls": 0, "pair_calls": 0, "none_results": 0}
+    real = f2_mod.try_finite_eval_noncircular_answers
+
+    def _counting(fn: Any, name: str) -> Any:
+        def _wrapped(*args: Any, **kwargs: Any) -> Any:
+            calls[name] += 1
+            res = fn(*args, **kwargs)
+            if res is None:
+                calls["none_results"] += 1
+            return res
+        return _wrapped
+
+    def _spy(*args: Any, **kwargs: Any) -> Any:
+        res = real(*args, **kwargs)
+        if res is None:
+            calls["declined"] += 1
+            return None
+        is_sep, clamp_eq, pair_ans_eq = res
+        return is_sep, _counting(clamp_eq, "clamp_calls"), _counting(pair_ans_eq, "pair_calls")
+
+    monkeypatch.setattr(f2_mod, "try_finite_eval_noncircular_answers", _spy)
+    return calls
 
 
 @pytest.mark.parametrize("case", all_fixed_cases(), ids=lambda c: c.name)
@@ -59,3 +87,23 @@ def test_two_factor_check_times_out_cleanly(path: str, monkeypatch: pytest.Monke
             stages.append(v.counterexample.stage)
     assert stages[-1] == "find_queried_e_ports"              # step 1.0: budget gone before the factor loop
     assert any(s.startswith("nc_") for s in stages)          # a smaller step: budget gone inside the factor loop
+
+
+@pytest.mark.parametrize("case", all_fixed_cases(), ids=lambda c: c.name)
+def test_default_path_matches_expected_and_uses_finite_tables(case: NcCase, monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = spy_finite_closures(monkeypatch)      # counts closure calls and None results
+    status, clause, factor, clamps = kernel_verdict(case)
+    assert (status, clause) == case.expected
+    assert (factor, clamps) == case.expected_factor
+    assert calls["none_results"] == 0            # the finite evaluator answered everything it was asked
+
+
+@pytest.mark.parametrize("seed", range(40))
+def test_reference_finite_and_z3_agree_on_random_models(seed: int, monkeypatch: pytest.MonkeyPatch) -> None:
+    case = random_case(seed)
+    ref = reference_noncircular(case)
+    fin = kernel_verdict(case)
+    with monkeypatch.context() as mp:
+        force_z3(mp)
+        z3v = kernel_verdict(case)
+    assert fin == z3v == ref

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import itertools
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
 from fable_harness.ir.base import SemanticsMode
@@ -230,23 +230,31 @@ def finite_sol_subnetwork(
     edit_id: str,
     bnd_id: str,
     max_rows: int = 1024,
+    *,
+    edit_by_comp: Mapping[str, str] | None = None,
 ) -> list[tuple[TagVal, ...]] | None:
-    """Compute exact sorted unique tuples over port_list for subnetwork comps at (edit_id, bnd_id)."""
+    """Compute exact sorted unique tuples over port_list for subnetwork comps at (edit_id, bnd_id).
+
+    ``edit_by_comp`` names a different edit for the listed components (rule NC-F factor restriction);
+    every other component uses ``edit_id``.
+    """
     u_comps = sorted(set(comps))
     u_ports = list(dict.fromkeys(port_list))
+    comp_edits = tuple((edit_by_comp or {}).get(c, edit_id) for c in u_comps)
     cache: dict[
-        tuple[tuple[str, ...], tuple[str, ...], str, str], list[tuple[TagVal, ...]] | None
+        tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...], str],
+        list[tuple[TagVal, ...]] | None,
     ] | None = getattr(co, "_finite_sol_cache", None)
     if cache is None:
         cache = {}
         setattr(co, "_finite_sol_cache", cache)
-    skey = (tuple(u_comps), tuple(u_ports), edit_id, bnd_id)
+    skey = (tuple(u_comps), tuple(u_ports), comp_edits, bnd_id)
     if skey in cache:
         return cache[skey]
 
     comp_data: list[tuple[str, list[str], frozenset[tuple[TagVal, ...]], bool]] = []
-    for cid in u_comps:
-        info = effective_comp_rows(co, cid, edit_id, bnd_id, max_rows=max_rows)
+    for cid, cid_edit in zip(u_comps, comp_edits):
+        info = effective_comp_rows(co, cid, cid_edit, bnd_id, max_rows=max_rows)
         if info is None:
             return None
         fp, rset, is_full = info
@@ -323,11 +331,15 @@ def finite_proj_set(
     edit_id: str,
     bnd_id: str,
     max_rows: int = 1024,
+    *,
+    edit_by_comp: Mapping[str, str] | None = None,
 ) -> frozenset[tuple[TagVal, ...]] | None:
     """Compute exact projected tuple set proj_{proj_ports}(Sol_{comps}(edit_id, bnd_id))."""
     u_sub = list(dict.fromkeys(sub_ports))
     u_proj = list(dict.fromkeys(proj_ports))
-    sol = finite_sol_subnetwork(co, comps, u_sub, edit_id, bnd_id, max_rows=max_rows)
+    sol = finite_sol_subnetwork(
+        co, comps, u_sub, edit_id, bnd_id, max_rows=max_rows, edit_by_comp=edit_by_comp
+    )
     if sol is None:
         return None
     sub_idx = {p: i for i, p in enumerate(u_sub)}
@@ -1440,8 +1452,8 @@ def try_finite_eval_noncircular_answers(
 ) -> (
     tuple[
         bool,
-        Callable[[str, Sequence[str]], bool | None],
-        Callable[[str, str, str, Sequence[str]], bool | None],
+        Callable[[str, Sequence[str], frozenset[str]], bool | None],
+        Callable[[str, str, str, Sequence[str], frozenset[str] | None], bool | None],
     ]
     | None
 ):
@@ -1562,23 +1574,35 @@ def try_finite_eval_noncircular_answers(
         isinstance(query, QId) and query.mode == "fibre"
     )
     d_1to1_proj_cache: dict[tuple[str, ...], frozenset[tuple[TagVal, ...]]] = {}
-    pair_ans_cache: dict[tuple[str, str], tuple[bool, Any] | None] = {}
+    pair_ans_cache: dict[
+        tuple[str, str, frozenset[str] | None], tuple[bool, Any] | None
+    ] = {}
 
-    def _clamp_eq(k: str, v_q_i: Sequence[str]) -> bool | None:
+    def _restricted(
+        comps: Sequence[str], factor_comps: frozenset[str] | None
+    ) -> dict[str, str] | None:
+        """Rule NC-F: components outside the factor keep their relation under tau_1."""
+        if factor_comps is None:
+            return None
+        return {c: tau_1 for c in comps if c not in factor_comps}
+
+    def _clamp_eq(k: str, v_q_i: Sequence[str], factor_comps: frozenset[str]) -> bool | None:
         bg_k = _intersecting_sub_bg(co_e, [k], cand.subnetwork_background)
-        k_comps = list(dict.fromkeys([k, *bg_k]))
-        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_i))
+        k_comps = list(
+            dict.fromkeys([k, *bg_k, *(c for c in e_comps_all if c not in factor_comps)])
+        )
+        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_e))
         if (
             sp_of_vq is not None
             and _ports_1to1_exprvar_map(co_d, co_e, pi_map, k_ports) is not None
         ):
-            vq_key = tuple(v_q_i)
+            vq_key = tuple(v_q_e)
             if vq_key not in d_1to1_proj_cache:
-                d_pos = [d_idx[sp_of_vq[w]] for w in v_q_i]
+                d_pos = [d_idx[sp_of_vq[w]] for w in v_q_e]
                 d_1to1_proj_cache[vq_key] = frozenset(
                     tuple(row[i] for i in d_pos) for row in sol_d_b0
                 )
-            sol_k_q = finite_proj_set(co_e, k_comps, k_ports, v_q_i, tau_1, sig_b0)
+            sol_k_q = finite_proj_set(co_e, k_comps, k_ports, v_q_e, tau_1, sig_b0)
             if sol_k_q is None:
                 return None
             return sol_k_q == d_1to1_proj_cache[vq_key]
@@ -1599,15 +1623,20 @@ def try_finite_eval_noncircular_answers(
         k_rows = [z_b for y in sol_k_e for z_b in pre_k[y]]
         return _ans_from_d_rows(k_rows) == ans_p_base
 
-    def _eval_pair_state(ta: str, sb: str) -> tuple[bool, Any] | None:
-        pkey = (ta, sb)
+    def _eval_pair_state(
+        ta: str, sb: str, factor_comps: frozenset[str] | None
+    ) -> tuple[bool, Any] | None:
+        pkey = (ta, sb, factor_comps)
         if pkey in pair_ans_cache:
             return pair_ans_cache[pkey]
         pre_eval = _get_preimages(v_e_eval)
         if pre_eval is None:
             pair_ans_cache[pkey] = None
             return None
-        sol_e = finite_sol_subnetwork(co_e, e_eval_comps, v_e_eval, ta, sb)
+        sol_e = finite_sol_subnetwork(
+            co_e, e_eval_comps, v_e_eval, ta, sb,
+            edit_by_comp=_restricted(e_eval_comps, factor_comps),
+        )
         if sol_e is None:
             pair_ans_cache[pkey] = None
             return None
@@ -1617,15 +1646,20 @@ def try_finite_eval_noncircular_answers(
         pair_ans_cache[pkey] = (unmapped, ans_val)
         return pair_ans_cache[pkey]
 
-    def _pair_ans_eq(ta: str, t1: str, sb: str, v_q_i: Sequence[str]) -> bool | None:
+    def _pair_ans_eq(
+        ta: str, t1: str, sb: str, v_q_i: Sequence[str], factor_comps: frozenset[str] | None
+    ) -> bool | None:
         if v_e_sub_1to1:
-            p_ab = finite_proj_set(co_e, e_comps_all, v_e_sub, v_q_i, ta, sb)
+            p_ab = finite_proj_set(
+                co_e, e_comps_all, v_e_sub, v_q_i, ta, sb,
+                edit_by_comp=_restricted(e_comps_all, factor_comps),
+            )
             p_1b = finite_proj_set(co_e, e_comps_all, v_e_sub, v_q_i, t1, sb)
             if p_ab is None or p_1b is None:
                 return None
             return p_ab == p_1b
-        res_ab = _eval_pair_state(ta, sb)
-        res_1b = _eval_pair_state(t1, sb)
+        res_ab = _eval_pair_state(ta, sb, factor_comps)
+        res_1b = _eval_pair_state(t1, sb, None)
         if res_ab is None or res_1b is None:
             return None
         return res_ab == res_1b

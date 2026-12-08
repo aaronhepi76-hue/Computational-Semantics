@@ -2,7 +2,95 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-08
+
+### Integrated report, research agenda and glossary (layer 4)
+- `reports/Symbolic cognition across minds and machines.md`: the integrated synthesis (about
+  17,400 words), written blind to `semantics/` and `src/fable_harness/` (ADR-0006). Three
+  independent reviewers (framing and honesty, citation fidelity, argument and completeness)
+  raised 81 issues, 34 of them major; a reviser applied them, 13 in a modified form where the
+  proposed wording conflicted with the chapters or the matrix, and a final check corrected eight
+  more claims. Record: `workflows/report_outcomes_2026-12-08.json`.
+- `agenda/research_agenda.md`: 50 questions (Q-01 to Q-50; 44 open, 6 partly answered) under
+  RQ1 to RQ6, with a top-ten priority list and a map of all 184 chapter open-question bullets.
+  An adversarial check made five questions decidable, added missing counter-evidence and
+  replies, and marked 12 preprint or non-peer-reviewed keys.
+- `docs/02_glossary.md`: 100 terms plus 11 cross-references and an abbreviations table. An
+  adversarial check added rival usages, challenges and linking inferences.
+
+### Marked relation sections (ADR-0006, point 2)
+- `workflows/relation.js` added one `## Relation to the semantics and harness (non-evidential)`
+  section to each of the 14 chapters, the report and the agenda, after the evidential content
+  was final. An independent checker reviewed each section and fixed 178 issues across the 16
+  documents (fidelity to the baseline and the specs, symmetry, overclaiming, levels). Mechanical
+  checks: no line changed outside the sections and the review logs, and no section cites a key
+  its evidential part does not cite. Record: `workflows/relation_outcomes_2026-12-08.json`.
+
+### Editorial pass on evidential errors surfaced by the relation stage
+- The relation writers, who may not edit evidential text, reported errors in it. One bounded,
+  blind pass (`workflows/editorial.js`, items E01 to E15 in
+  `workflows/editorial_items_2026-12-08.json`) fixed them, each group checked by an independent
+  agent, then a sync stage aligned the report, glossary, agenda, digests, matrix and notes, and a
+  relation-aware stage updated six relation sections that relied on the old wording. Main
+  corrections:
+  - Sutter et al.: the non-linear alignment result assumes a network that solves the task and is
+    an existence proof; with disjoint names the trained model still aligned and the random one
+    did not. The report had said no alignment was found.
+  - Counterfactual inference: adults meet four of the five diagnostics across separate studies;
+    multi-step propagation has not been shown without an explicit procedure. Chapter 07 and the
+    report had said all five were met.
+  - Mystery Blocksworld figures cited to the zero-shot source; Fast Downward's result limited to
+    the 600-instance sets; Wu's method 15 of 26 (record corrected); the infant
+    approximate-number A row read consistently as a limit; cho2026learning described as a reply;
+    the crows' trained depth, the Musso rules, the Hauser caveat, the yes/no-question status, the
+    Kallini comparator and arrow-form Marr tags corrected.
+- Record: `workflows/editorial_outcomes_2026-12-08.json`. Follow-up blind edits aligned note 11
+  (findings 11 and 57) and chapter 09's CounterBench baseline (a trained-expert baseline).
+
+### Known limitations of the review (recorded, not triaged again)
+- Three round 2 items were not verified because safeguards stopped the note 08 verifier: S01
+  (the rejoinder to the PKMzeta-knockout result), S06 (network-model critiques of Gallistel and
+  King) and S08 (Raymond and Medina's independence from the other critics).
+- Some sources were read only as abstracts or in another version: monti2012logic,
+  monti2009boundaries, reverberi2009cortical, the sea-lion papers (the 1997 chapter unread),
+  Leslie and Keeble 1987, Kamil and Jones 1999, Walcott 1973, Dayan 2009 and the Jiang et al.
+  Figure S3 supplement; the Meewis et al. figures come from the thesis, not the published text.
+  The aphasia status of the samson2004left and apperly2004frontal patients was not checked.
+- Chapters run to about 10,000 to 16,000 words against 6,000 to 10,000-word targets, and the
+  report to about 17,400 words; accepted as a deviation from the protocol's lengths.
+- Remaining editorial items are listed in the residual fields of
+  `workflows/residuals3_outcomes_2026-12-07.json` and `workflows/editorial_outcomes_2026-12-08.json`
+  (for example: no verified source states that relevance has no agreed formal definition, so
+  chapter 13 marks it as its own assessment).
+- Issues found on the semantics and harness side during the relation stage are not fixed here;
+  they are kept for the semantics area: the specs give Mystery Blocksworld as 0.16% vs 34.6%,
+  which matches neither 1 and 210 of 600 nor PlanBench's 26 and 206; `evaluate_provenance` marks
+  every induced transport undirected although CFS Part IV allows directed ones (no Audit 05
+  finding); and specs 00, 02 and 03 contain stale statements about which code exists.
+
 ## 2026-12-07
+
+### Review pipeline: gap round, evidence matrix, chapters and the honesty and verification pass
+- Gap round: eight further notes (14 to 21) closing gaps the researchers reported
+  (`workflows/research_gaps.json`, `workflows/gap_plan.json`).
+- Evidence matrix (`bibliography/evidence_matrix.md`, domain sections E01 to E12 in
+  `bibliography/evidence_matrix/`): 424 rows, 22 rated A, 257 B and 145 C; by status 35
+  established, 147 replicated with caveats, 113 single studies, 118 contested and 11 failed
+  replications.
+- Chapters `review/00` to `review/13`, each drafted, reviewed through two adversarial lenses and
+  digested (`review/digests/`).
+- Honesty and verification pass (charter 4.2), in three rounds:
+  - Round 1: the 182 residual concerns from the chapter stage, triaged into 75 items (R); new and
+    re-checked records in the p90 files (105 records), 55 earlier records corrected or annotated.
+  - Round 2: the 158 items round 1 left open, triaged into 35 (S); 45 new records in the p91
+    files; eleven works cited under two keys merged (S21). S01, S06 and S08 were not completed
+    (see Known limitations, 2026-12-08).
+  - Round 3, the final round: 12 hand-triaged items (T01 to T12) that made statements consistent
+    across chapters, the matrix and the notes (for example deduction without the language
+    network, the meaning of "replicated", the Lampinen and Zhang results, the infant and sea-lion
+    claims). Records were annotated in place. Record:
+    `workflows/residuals3_outcomes_2026-12-07.json`.
+  - Details of each round are in `bibliography/README.md` ("Honesty and verification pass").
 
 ### Marked relation sections and full citation grammar (ADR-0006)
 - `docs/decisions/ADR-0006-marked-relation-sections.md` amends point 2 of ADR-0005 (free cross-referencing):

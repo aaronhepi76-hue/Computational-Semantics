@@ -668,3 +668,20 @@ from 139 files (21 notes files), giving 2,205 distinct keys and 2,204 entries.
 
 Notes: 79 entries carry preprint, 49 carry non-peer-reviewed and 1 carries a retraction notice
 (`hauser2002rule`). No alias groups remain.
+
+### Round 3 (2026-12-07) and the editorial pass (2026-12-08)
+
+Round 3, the final round, worked through 12 hand-triaged items (T01–T12,
+`workflows/residuals3_items_2026-12-07.json`). It added no new records and no p92 files: nine
+existing records were annotated or corrected in place, each with a dated note naming its item.
+They are `yedetore2023poor` (three records, notes 02, 09 and 10), `kabdebon2019symbolic`,
+`meewis2024search`, `coetzee2022dissociating`, `schusterman1988artificial`, `lampinen2024can`
+and `zhang2026humanlike`. No status changed. What round 3 left open is recorded as a known
+limitation in `workflows/residuals3_outcomes_2026-12-07.json` and in `CHANGELOG.md`
+(2026-12-08), not triaged again. Three round 2 items (S01, S06, S08, from note 08) were never
+completed.
+
+The editorial pass of 2026-12-08 (`workflows/editorial_items_2026-12-08.json`) corrected one
+record's note: `sinha2024wus` now says that Wu's method alone solved 15 of the 26 problems
+translatable into JGEX, not 15 of 30 (arXiv 2404.06405 v2, footnote 1). No bibliographic field
+changed, and `references.bib` was rebuilt (2,204 entries, 2,203 verified or corrected).

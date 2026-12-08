@@ -17,13 +17,13 @@ specification agenda so that every claim stays traceable, checkable and open to 
 
 | If you want… | Read |
 |--------------|------|
-| The synthesis | `reports/Symbolic cognition across minds and machines.md` *(pending — Layer 4)* |
-| The full literature review, by theme | `review/` *(pending — Layer 3; chapter map in [`docs/03_search_plan.md`](docs/03_search_plan.md))* |
-| The landmark experiments in one table | `bibliography/evidence_matrix.md` *(pending — Layer 2b; Layer 2a records in [`bibliography/verification/`](bibliography/verification/))* |
-| Open questions and next steps | `agenda/research_agenda.md` *(pending — Layer 4)* |
+| The synthesis | [`reports/Symbolic cognition across minds and machines.md`](reports/Symbolic%20cognition%20across%20minds%20and%20machines.md) |
+| The full literature review, by theme | [`review/`](review/) (chapters 00–13; one-page digests in [`review/digests/`](review/digests/); chapter map in [`docs/03_search_plan.md`](docs/03_search_plan.md)) |
+| The landmark experiments in one table | [`bibliography/evidence_matrix.md`](bibliography/evidence_matrix.md) (424 rows in 12 domains; records in [`bibliography/verification/`](bibliography/verification/)) |
+| Open questions and next steps | [`agenda/research_agenda.md`](agenda/research_agenda.md) |
 | Scope, questions, exclusions, evidence standards | [`docs/00_research_charter.md`](docs/00_research_charter.md) |
 | How the work was done and checked | [`docs/01_protocol.md`](docs/01_protocol.md), [`docs/decisions/`](docs/decisions/) |
-| Terms (variable binding, Merge, role–filler independence…) | `docs/02_glossary.md` *(pending)* |
+| Terms (variable binding, Merge, role–filler independence…) | [`docs/02_glossary.md`](docs/02_glossary.md) |
 | Semantics & symbolic harness area (CFS baseline, R1–R3 research, audits, specs) | [`semantics/`](semantics/README.md) ([ADR-0005](docs/decisions/ADR-0005-semantics-and-harness-mission.md)) |
 | Slice 1 build proposal & spec suite (`00_–03_` + `CFS-S01..S12`) | [`semantics/spec/00_build_proposal_overview.md`](semantics/spec/00_build_proposal_overview.md), [`01_`](semantics/spec/01_cfs_strengthening_proposals.md), [`02_`](semantics/spec/02_cfs_ir_and_driver_protocol_spec.md), [`03_`](semantics/spec/03_verification_kernel_and_witness_spec.md), [`audit/04_`](semantics/audit/04_build_proposal_audit.md) |
 | Symbolic harness package (M1/M2-scoped implementation + Track-1 hardening: `36/45` `W1–W5` rows + M2 `(F1)` `W4-09`; `9` M3 rows, M3 `W4-09`, & `18` `W6` rows pending) | [`src/fable_harness/`](src/fable_harness/), [`tests/fable_harness/`](tests/fable_harness/), [`tests/fable_harness/normative_coverage.json`](tests/fable_harness/normative_coverage.json), [`pyproject.toml`](pyproject.toml), [`constraints-harness.txt`](constraints-harness.txt) |
@@ -133,4 +133,12 @@ Record method changes as a new ADR.
 
 ## Status
 
-See [`CHANGELOG.md`](CHANGELOG.md).
+The literature review is complete: notes, verified bibliography, evidence matrix, chapters,
+integrated report, research agenda and glossary, each checked by independent adversarial
+agents, followed by a three-round honesty and verification pass and one editorial pass. Each
+chapter, the report and the agenda end with a marked, non-evidential section relating the
+evidence to the semantics and the harness (ADR-0006).
+
+Known limitations (unverified items, sources read only as abstracts, over-length chapters) are
+listed in the report's Limitations section and in [`CHANGELOG.md`](CHANGELOG.md) (2026-12-08).
+The semantics and harness area continues separately; see [`semantics/README.md`](semantics/README.md).

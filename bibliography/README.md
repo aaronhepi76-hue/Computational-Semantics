@@ -283,6 +283,24 @@ one, and none identifies the cited work in the cited version, so no DOI was take
   Thought*);
 - another version: `allenzhu2025physics` (an SSRN copy of the paper).
 
+### Re-check of 2026-12-08
+
+After the honesty and verification pass and the editorial pass, `scripts/verify_bib.py` was run
+again on the 2,204 entries: 1,919 ok, 107 no-record, 102 doi-not-found, 17 match-no-doi and 59
+mismatch. Against the earlier run, the changes are all of the kinds described above:
+- New `doi-not-found` rows are arXiv DOIs (prefix 10.48550, registered with DataCite, not
+  Crossref): `altabaa2024abstractors`, `cho2026learning` and `zhang2026humanlike`.
+- New `no-record` rows are theses, chapters, LingBuzz or OSF preprints and proceedings that
+  Crossref does not hold: `alsaeedi2025emergence`, `brandes2025cnns`, `gerstenberg2013back`,
+  `lau2023representation`, `milway2024modern`, `schusterman1997pinnipeds`, and `lewis2024using`
+  (now the CogSci 2024 proceedings version, which has no Crossref DOI).
+- `meewis2024search` (a thesis) is match-no-doi: Crossref holds a DOI for the thesis that the
+  record, which cites the HAL deposit, does not use.
+- The one new mismatch, `wuzhang2012cellular`, is a Crossref title without the subtitle; the DOI
+  is the same.
+- Rows for keys merged in round 2 (for example `berwick2016only`, `musso2003brocas`,
+  `kambhampati2025stop`) are gone.
+
 ## Rebuild and re-check
 
 ```sh

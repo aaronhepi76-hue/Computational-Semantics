@@ -17,6 +17,7 @@ const IDS = A.chapters || []
 const TARGETS = A.targets || []
 const REPORT = `${ROOT}/reports/${TITLE}.md`
 const AGENDA = `${ROOT}/agenda/research_agenda.md`
+const DATE = A.date || '2026-12-08'
 const HEADING = '## Relation to the semantics and harness (non-evidential)'
 
 const WRITE_SCHEMA = {
@@ -94,7 +95,7 @@ function structure(kind) {
 }
 
 function placement(kind) {
-  if (kind === 'chapter') return 'Place the section after "## Open questions" and before "## Review log" (at the end if there is no Review log). Then add to "## Review log" a sub-heading "### Relation stage" with one line saying the section was added (date 2026-12-07).'
+  if (kind === 'chapter') return `Place the section after "## Open questions" and before "## Review log" (at the end if there is no Review log). Then add to "## Review log" a sub-heading "### Relation stage" with one line saying the section was added (date ${DATE}).`
   if (kind === 'report') return 'Place the section after the last evidential section of the report and before "## Method and review note" (and before any references heading). Then add one sentence to "## Method and review note" saying the relation section was added afterwards by a separate stage under ADR-0006 and is non-evidential.'
   return 'Place the section at the end of the agenda (before any references heading).'
 }

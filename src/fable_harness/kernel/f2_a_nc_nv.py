@@ -2675,22 +2675,36 @@ def eval_noncircular(
             _nc_envs = (co_e.port_vars, dom_sub, env2_fresh, dom2_fresh, co_e.port_vars)
         return _nc_envs
 
-    _sol_e_cache: dict[tuple[int, str, str], z3.BoolRef] = {}
+    _sol_e_cache: dict[tuple[int, str, str, frozenset[str] | None], z3.BoolRef] = {}
 
-    def _sol_e(env: dict[str, list[z3.ExprRef]], dom: z3.BoolRef, ta: str, sb: str) -> z3.BoolRef:
-        key = (id(env), ta, sb)
+    def _sol_e(
+        env: dict[str, list[z3.ExprRef]],
+        dom: z3.BoolRef,
+        ta: str,
+        sb: str,
+        factor_comps: frozenset[str] | None = None,
+    ) -> z3.BoolRef:
+        key = (id(env), ta, sb, factor_comps)
         cached = _sol_e_cache.get(key)
         if cached is None:
             rel_env = None if env is co_e.port_vars else env
             cached = _z3_and(
                 ctx,
-                [dom] + [co_e.compile_component_rel(k, ta, sb, env=rel_env) for k in e_comps_all],
+                [dom]
+                + [
+                    co_e.compile_component_rel(k, _edit_for(k, ta, factor_comps), sb, env=rel_env)
+                    for k in e_comps_all
+                ],
             )
             _sol_e_cache[key] = cached
         return cached
 
     tau_1 = tau_map[id_d]
     sig_b0 = sig_map[b0]
+
+    def _edit_for(c: str, ta: str, factor_comps: frozenset[str] | None) -> str:
+        """Rule NC-F: edit ``ta`` for components of the examined factor, identity edit elsewhere."""
+        return ta if factor_comps is None or c in factor_comps else tau_1
 
     # Precheck 1-to-1 ExprVar QProd(partition_map=None) fast-path eligibility.
     sp_of_vq: dict[str, str] | None = None
@@ -2879,11 +2893,15 @@ def eval_noncircular(
     def _clamp_check_z3(
         k: str,
         v_q_i: Sequence[str],
+        factor_comps: frozenset[str],
         cur_caps: KernelResourceCaps,
     ) -> tuple[bool | None, bool, float]:
+        # Rule NC-F: k alone replaces factor i; everything outside factor i is kept, and the whole
+        # question (v_q_e) is asked, so v_q_i is not used here.
         bg_k = _intersecting_subnetwork_bg(co_e, [k], cand.subnetwork_background)
-        k_comps = list(dict.fromkeys([k, *bg_k]))
-        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_i))
+        outside_i = [c for c in e_comps_all if c not in factor_comps]
+        k_comps = list(dict.fromkeys([k, *bg_k, *outside_i]))
+        k_ports = sorted({w for c in k_comps for w in co_e.comps[c].footprint} | set(v_q_e))
 
         # 1-to-1 QProd(None) fast path when k_ports are also 1-to-1 ExprVar.
         if (
@@ -2897,14 +2915,14 @@ def eval_noncircular(
                 ctx,
                 [sol_k_dom] + [co_e.compile_component_rel(c, tau_1, sig_b0, env=env_k_arg) for c in k_comps],
             )
-            d_ans_info = _get_1to1_d_factor_ans(v_q_i, cur_caps)
+            d_ans_info = _get_1to1_d_factor_ans(v_q_e, cur_caps)
             if d_ans_info is None:
                 return None, False, float(cur_caps.per_call_timeout_ms)
             exhausted_d, d_tuples = d_ans_info
             rc_after_d, thr, lim = _rem_nc_caps()
             if rc_after_d is None:
                 return None, True, float(loop_cap)
-            e_exprs_i = [v for w in v_q_i for v in env_k[w]]
+            e_exprs_i = [v for w in v_q_e for v in env_k[w]]
             if exhausted_d:
                 has_alg_d = any(
                     isinstance(v, z3.AlgebraicNumRef) for row in d_tuples for v in row
@@ -2943,7 +2961,7 @@ def eval_noncircular(
             # Non-exhausted fallback via disjoint d_env_fb
             d_env_fb, d_vars_fb, _ = co_d.make_fresh_port_env("__nc_dfb")
             sol_d_fb = co_d.sol_formula(id_d, b0, env=d_env_fb)
-            d_exprs_fb = [v for w in v_q_i for v in d_env_fb[sp_of_vq[w]]]
+            d_exprs_fb = [v for w in v_q_e for v in d_env_fb[sp_of_vq[w]]]
             k_free_vars = [v for w in k_ports for v in env_k[w]]
             eq_fb = _nc_expr_sol_equal(
                 ctx, e_exprs_i, sol_k, k_free_vars, d_exprs_fb, sol_d_fb, d_vars_fb, rc_after_d
@@ -3091,11 +3109,12 @@ def eval_noncircular(
     def _eval_general_e_pair_scalar_or_unmap(
         ta: str,
         sb: str,
+        factor_comps: frozenset[str] | None,
         cur_caps: KernelResourceCaps,
     ) -> tuple[bool, Any] | None:
         st = _get_ans_state()
-        cache_s: dict[tuple[str, str], tuple[bool, Any]] = st["pair_scalar_cache"]
-        pkey = (ta, sb)
+        cache_s: dict[tuple[str, str, frozenset[str] | None], tuple[bool, Any]] = st["pair_scalar_cache"]
+        pkey = (ta, sb, factor_comps)
         if pkey in cache_s:
             return cache_s[pkey]
 
@@ -3110,7 +3129,11 @@ def eval_noncircular(
         e_dom_1 = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=v_e_eval)
         sol_e1 = _z3_and(
             ctx,
-            [e_dom_1] + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_eval_comps],
+            [e_dom_1]
+            + [
+                co_e.compile_component_rel(c, _edit_for(c, ta, factor_comps), sb, env=y_e1_env)
+                for c in e_eval_comps
+            ],
         )
         unmap_1, _ = _check_s_unmap_z3(
             co_d, cand.transport, sol_e1, v_e_eval, y_e1_env, z_b1_env, pi_b1, pi_def_map_b1, to
@@ -3133,7 +3156,11 @@ def eval_noncircular(
             e_dom_2 = co_e.all_domain_constraints(env_override=y_e2_env, port_subset=v_e_eval)
             sol_e2 = _z3_and(
                 ctx,
-                [e_dom_2] + [co_e.compile_component_rel(c, ta, sb, env=y_e2_env) for c in e_eval_comps],
+                [e_dom_2]
+                + [
+                    co_e.compile_component_rel(c, _edit_for(c, ta, factor_comps), sb, env=y_e2_env)
+                    for c in e_eval_comps
+                ],
             )
             bridge_2 = _build_bridge_nc(v_e_eval, y_e2_env, st["d_dom_b2"], pi_b2, pi_def_map_b2)
             ans_val: Any = _eval_id_bool_z3(
@@ -3149,7 +3176,10 @@ def eval_noncircular(
                 step_sol_e = _z3_and(
                     ctx,
                     [e_dom_step]
-                    + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_step_comps],
+                    + [
+                        co_e.compile_component_rel(c, _edit_for(c, ta, factor_comps), sb, env=y_e1_env)
+                        for c in e_step_comps
+                    ],
                 )
                 unmap_step, _ = _check_s_unmap_z3(
                     co_d,
@@ -3186,11 +3216,12 @@ def eval_noncircular(
         t1: str,
         sb: str,
         proj_ports: Sequence[str],
+        factor_comps: frozenset[str] | None,
         cur_caps: KernelResourceCaps,
     ) -> tuple[bool | None, bool, float]:
         if v_e_sub_1to1:
             env1, dom1, env2, dom2, _ = _get_nc_envs()
-            sol_ab = _sol_e(env1, dom1, ta, sb)
+            sol_ab = _sol_e(env1, dom1, ta, sb, factor_comps)
             sol_1b = _sol_e(env2, dom2, t1, sb)
             eq_a = _nc_proj_sol_equal(co_e, proj_ports, sol_ab, sol_1b, env1, env2, cur_caps)
             return eq_a, False, float(cur_caps.per_call_timeout_ms)
@@ -3200,13 +3231,13 @@ def eval_noncircular(
         if isinstance(query, (QPurposeAR, QObs)) or (
             isinstance(query, QId) and query.mode == "identified_bool"
         ):
-            r_ab = _eval_general_e_pair_scalar_or_unmap(ta, sb, cur_caps)
+            r_ab = _eval_general_e_pair_scalar_or_unmap(ta, sb, factor_comps, cur_caps)
             if r_ab is None:
                 return None, False, float(cur_caps.per_call_timeout_ms)
             rc_2, thr_2, lim_2 = _rem_nc_caps()
             if rc_2 is None:
                 return None, True, float(loop_cap)
-            r_1b = _eval_general_e_pair_scalar_or_unmap(t1, sb, rc_2)
+            r_1b = _eval_general_e_pair_scalar_or_unmap(t1, sb, None, rc_2)
             if r_1b is None:
                 return None, thr_2, lim_2
             return (r_ab == r_1b), thr_2, lim_2
@@ -3227,17 +3258,23 @@ def eval_noncircular(
         e_dom_1 = co_e.all_domain_constraints(env_override=y_e1_env, port_subset=v_e_eval)
         sol_e1 = _z3_and(
             ctx,
-            [e_dom_1] + [co_e.compile_component_rel(c, ta, sb, env=y_e1_env) for c in e_eval_comps],
+            [e_dom_1]
+            + [
+                co_e.compile_component_rel(c, _edit_for(c, ta, factor_comps), sb, env=y_e1_env)
+                for c in e_eval_comps
+            ],
         )
-        unmap_cache: dict[tuple[str, str], bool] = st["pair_unmap_cache"]
-        if (ta, sb) not in unmap_cache:
+        unmap_cache: dict[tuple[str, str, frozenset[str] | None], bool] = st["pair_unmap_cache"]
+        key_ab = (ta, sb, factor_comps)
+        key_1b = (t1, sb, None)
+        if key_ab not in unmap_cache:
             u_ab, _ = _check_s_unmap_z3(
                 co_d, cand.transport, sol_e1, v_e_eval, y_e1_env, z_b1_env, pi_b1, pi_def_map_b1, to
             )
             if u_ab is None:
                 return None, False, float(to)
-            unmap_cache[(ta, sb)] = u_ab
-        unmap_ab = unmap_cache[(ta, sb)]
+            unmap_cache[key_ab] = u_ab
+        unmap_ab = unmap_cache[key_ab]
 
         rc_2, thr_2, lim_2 = _rem_nc_caps()
         if rc_2 is None:
@@ -3248,14 +3285,14 @@ def eval_noncircular(
             ctx,
             [e_dom_2] + [co_e.compile_component_rel(c, t1, sb, env=y_e2_env) for c in e_eval_comps],
         )
-        if (t1, sb) not in unmap_cache:
+        if key_1b not in unmap_cache:
             u_1b, _ = _check_s_unmap_z3(
                 co_d, cand.transport, sol_e2, v_e_eval, y_e2_env, z_b2_env, pi_b2, pi_def_map_b2, to2
             )
             if u_1b is None:
                 return None, thr_2, lim_2
-            unmap_cache[(t1, sb)] = u_1b
-        unmap_1b = unmap_cache[(t1, sb)]
+            unmap_cache[key_1b] = u_1b
+        unmap_1b = unmap_cache[key_1b]
 
         if unmap_ab != unmap_1b:
             return False, thr_2, lim_2
@@ -3345,7 +3382,7 @@ def eval_noncircular(
                     return _nc_timeout_verdict(
                         "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
                     )
-                eq_k, thr_sub, lim_sub = _clamp_check_z3(k, v_q_i, cur_caps_c)
+                eq_k, thr_sub, lim_sub = _clamp_check_z3(k, v_q_i, frozenset(comp_net_i), cur_caps_c)
                 if eq_k is None:
                     return _nc_timeout_verdict(
                         "nc_clamp_check",
@@ -3435,7 +3472,7 @@ def eval_noncircular(
 
             # Enforce upstream EditPortSetTag mediation (must touch non-queried port / component).
             comp_net_set = set(comp_net_i)
-            ports_net_set = set(ports_net_i)
+            factor_comps_i = frozenset(comp_net_i)
             v_q_i_set = set(v_q_i)
             for a, b in pairs_list:
                 if a == id_d or (id_d, b) not in pair_set:
@@ -3488,12 +3525,6 @@ def eval_noncircular(
                 ps_e = _edit_sets_any_port(co_e.edits[ta].edit_tag)
                 if ps_e & v_q_i_set:
                     continue
-                if len(factors) > 1 and not v_e_sub_1to1:
-                    touches_factor_i = bool(set(co_e.edits[ta].repl) & comp_net_set) or bool(
-                        ps_e & ports_net_set
-                    )
-                    if not touches_factor_i:
-                        continue
 
                 cur_caps_v, thr_v, lim_v = _rem_nc_caps()
                 if cur_caps_v is None:
@@ -3503,7 +3534,7 @@ def eval_noncircular(
                         throttled_by_loop=True,
                         limit_ms_hint=float(loop_cap),
                     )
-                eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_i, cur_caps_v)
+                eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_i, factor_comps_i, cur_caps_v)
                 if eq_ans is None:
                     return _nc_timeout_verdict(
                         "nc_variation_check",
@@ -4003,7 +4034,7 @@ def eval_noncircular(
                 throttled_by_loop=True,
                 limit_ms_hint=float(loop_cap),
             )
-        eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_e, cur_caps_b)
+        eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_e, None, cur_caps_b)
         if eq_ans is None:
             return _nc_timeout_verdict(
                 "nc_baseline_block",

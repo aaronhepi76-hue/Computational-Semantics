@@ -135,16 +135,24 @@ Five pitfalls are documented.
 5. *Implementation claims about networks.* Causal abstraction formalises the
    algorithm–implementation relation as agreement under interventions between a high-level
    causal model and a network, through an alignment map [@geiger2025causala].
-   Unconstrained maps make the relation nearly trivial, as Putnam's argument did for
-   automata [@putnam1988representation; @chalmers1996rock]. Sutter and colleagues prove
-   that, under stated assumptions, non-linear maps can align any network with any
-   algorithm; they aligned a randomly initialised language model with an algorithm for a
-   task it could not perform at 100% interchange-intervention accuracy (every swap of
-   aligned internal states between inputs changed the output as the algorithm predicts),
-   though with disjoint training and test names no alignment was found for the random
-   model [@sutter2025nonlinear]. The class of admissible maps is therefore part of the
-   hypothesis; Geiger, Harding and Icard would restrict it, when the aim is explanation,
-   to maps that support prediction on unobserved inputs [@geiger2025causalb]. [Marr:A/I]
+   Unconstrained maps threaten to trivialise the relation, as Putnam's argument did for
+   automata [@putnam1988representation], which Chalmers answered by requiring
+   counterfactual-supporting causal structure [@chalmers1996rock]. Sutter and colleagues
+   prove that, under five stated assumptions (countable inputs, input-injective and
+   output-surjective layers, matchable orderings of algorithm and network, and a network
+   that solves the task), non-linear maps can align any network with any algorithm for the
+   task; the proof is an existence proof and, as the authors note, guarantees neither that
+   such a map can be learned from limited data nor that it generalises. Empirically, they
+   aligned a randomly initialised language model, which could not perform the task, with an
+   algorithm for it at 100% interchange-intervention accuracy (every swap of aligned internal states
+   between inputs changed the output as the algorithm predicts), but with disjoint training
+   and test names no alignment was found for the random model, whereas the trained model
+   still aligned, perfectly with non-linear maps and reasonably well with linear ones
+   [@sutter2025nonlinear]. The class of admissible maps is therefore part of the
+   hypothesis; Geiger, Harding and Icard, who read the result as a triviality argument that
+   survives Chalmers's requirement, accept that bare implementation is this weak and would
+   restrict the class, when the aim is explanation, to maps that support prediction on
+   unobserved inputs [@geiger2025causalb]. [Marr:A/I]
 
 Level autonomy is itself challenged. Churchland and Sejnowski keep Marr's three levels of
 analysis but find many levels of organisation in the nervous system, and so many levels of
@@ -1063,6 +1071,18 @@ none.
 - Sync stage (T06), Summary: "removed by a two-shot prompt" now "removed by two-shot or eight-shot prompts"; "prompting brought only the best two to human parity" now "brought the best two to parity with humans, not beyond (the other ten were not compared individually)", since the preprint compared only the top two models with humans (Table S23).
 - Sync stage (T06), digest: the language-model challenge and the hierarchical-recursion verdict carry the same corrections, with the preprint's co-authorship, its prompt and the completion-task result.
 - Sync stage (T11, proposed by the group that re-read Kabdebon and Dehaene-Lambertz 2019), digest thesis and operations-over-variables verdict: "unreplicated" replaced by "not independently replicated", with the note that the EEG study replicated its canonical-order effect within the study (experiment 2, 34 infants; `kabdebon2019symbolic` record, pass p92). The chapter body already said "none independently replicated" and needed no change.
+
+### Editorial pass (2026-12-08)
+
+- E01, section 2, pitfall 5: "Unconstrained maps make the relation nearly trivial" now "threaten to trivialise the relation", with Chalmers's reply to Putnam stated; Sutter et al.'s result now gives the five assumptions (among them a network that solves the task), that the proof is existential with no guarantee of learnability or generalisation (the authors' note, checked in the arXiv full text), and that with disjoint names the trained model still aligned (perfectly with non-linear maps, reasonably with linear ones) while the random model did not; Geiger, Harding and Icard's reply now says they read it as a triviality argument that survives Chalmers's requirement and accept that bare implementation is this weak.
+- E01, digest: key claim 6 and the random-network row of Strongest evidence carry the same assumptions, existence-proof status and disjoint-names result (trained model aligned, random model not).
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group A (E01; LLM-assisted), against the sutter2025nonlinear record and arXiv 2507.08802 v2 (Theorem 1, App. F, Sec. 7, App. I.2.3 and Fig. 12).
+
+- Section 2, pitfall 5: the sentence on the random network reordered so that "could not perform" attaches to the model and "at 100% interchange-intervention accuracy" to the alignment (it read as a task the model could not perform at 100%).
+- Digest, key claim 6: "a random model could not be aligned" now "no alignment was found for a random model", as the authors report it ("we cannot find an alignment"), so that a failed search is not stated as an impossibility.
 
 ### Relation stage
 

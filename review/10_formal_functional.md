@@ -367,8 +367,14 @@ competence is "patchy" and often depends on specialised fine-tuning or external 
 and that architectural or emergent modularity is needed [@mahowald2024dissociating]
 [Marr:C/A]. On their own framework fluent output cannot show that a model reasons; that
 needs independent evidence from out-of-distribution, variable-binding and planning tests
-(Chapters 09 and 11) [Marr:C]. The call for modularity converges with the symbolic camp's
-architectural proposals.
+(Chapters 09 and 11) [Marr:C]. On this chapter's inference, following note 10, the call
+for modularity converges with the symbolic camp's architectural proposals, such as
+Marcus's call for hybrid architectures [@marcus2020next] (non-peer-reviewed essay) that
+represent operations over variables explicitly [@marcus2001algebraic] (Chapter 11). The
+convergence is partial: Mahowald et al. allow the modularity to be emergent rather than
+built in, and the grounds differ, the dissociation between formal and functional
+competence in one case and the demands of generalisation over variables in the other
+[Marr:A].
 
 *Functional competence in practice: theory of mind.* The ToM literature shows where the
 patches lie (Chapter 09). On canonical vignettes one model solved 75% of 40 false-belief
@@ -501,13 +507,14 @@ left network including Broca's area for hierarchical but not rigid-position rule
 Japanese and "unreal" rules built from the same lexicon but violating principles of
 Universal Grammar (UG), "Increase of activation over time in Broca's area was specific for
 'real' language acquisition only, independent of the kind of language" [@musso2003broca]
-[Marr:I]. The unreal rules were negation after the third word (Italian and Japanese),
-questions formed by reversing the whole word string (both), an article agreeing with the
-last noun of the phrase (Italian) and a past-tense suffix on the second word from the right
-(Japanese) (pp. 775–776). Only three of the six count word positions; two are reversals and
-one is agreement with the linearly last noun, so comparisons with count-based impossible
-languages for models hold for half the set. Behaviourally the unreal rules were learned to
-"equally high" accuracy (91.6% and 94%, against 97% for the real rules), though responses
+[Marr:I]. There were three unreal rules per language: negation after the third word
+(Italian and Japanese), questions formed by reversing the whole word string (both), an
+indefinite article agreeing with the last noun of the phrase (Italian) and a past-tense
+suffix on the second word counting from the right (Japanese) (pp. 775–776). Only three of
+the six count word positions (the two negation rules and the Japanese past tense); two are
+reversals and one is agreement with the linearly last noun, so comparisons with
+count-based impossible languages for models hold for half the set. Behaviourally the
+unreal rules were learned to "equally high" accuracy (91.6% and 94%, against 97% for the real rules), though responses
 were slower than on the real rules (p. 776), and eight participants were analysed per
 language (p. 779). The dissociation is in neural recruitment and response speed, not in
 attained accuracy [@musso2003broca] [Marr:I]. When the rigid versus non-rigid contrast was moved to visuo-spatial sequences,
@@ -606,8 +613,13 @@ separate the reversal and hop models, and each deterministic-shuffle model recog
 own shuffle best. Each reading omits a qualification: without positional encodings one
 partial-reversal model had significantly lower probe accuracy early in training, Kallini et
 al. suggest the hop perturbations were too weak to affect latent structure, and they
-themselves report that GPT-2 learns deterministic, invertible shuffles better
-[@kallini2024mission] [Marr:A]. No reply naming Milway was found. Kallini and Potts grant
+themselves report that the deterministic shuffles reached lower perplexity than the
+random, irreversible shuffle, so that GPT-2 "is better at learning shuffling patterns when
+they are deterministic, invertible functions", while English, the local shuffles and the
+even–odd shuffle still had lower perplexity than the deterministic shuffles (their Section
+4.2 and Appendix E) [@kallini2024mission] [Marr:A]. Milway's second reading thus
+reinterprets a result the authors report rather than adding one. No reply naming Milway
+was found. Kallini and Potts grant
 that language models "do not inherently define a binary notion of 'learning a language'";
 holding that "human language learning is itself gradient and fluid", they would likely
 change "our conception of what it means to learn a language" [@kallini2026language]. Futrell and
@@ -749,9 +761,10 @@ I-language/E-language contrast behind the fourth, and the impossible-language ar
 strongest is the empirical, data-matched form of the argument from the poverty of the
 stimulus (APS) [Marr:A; linking inference: what a learner generalises from fixed input is
 evidence about its inductive bias], although the child-scale evidence is mixed: models fail
-on yes/no questions, ATB and parasitic gaps, but some acquire filler–gap dependencies and
-islands, and pretraining on 5 million words of child-directed speech induced a majority,
-though not a consistent, hierarchical preference in question formation.
+on ATB and parasitic gaps; on yes/no question formation one study found a linear
+generalisation, while in another pretraining on 5 million words of child-directed speech
+induced a majority, though not a consistent, hierarchical preference; and some models
+acquire filler–gap dependencies and islands from adult-directed text.
 
 *The target.* Piantadosi claimed that language models are better linguistic theories than
 generative proposals and "refute" Chomsky's approach [@piantadosi2024modern] (target only);
@@ -773,8 +786,9 @@ about what a learner without the relevant bias would do with it [@chomsky1980rul
 @legate2002empirical], so success from corpora far larger than a child's does not bear on
 it. The relevant test is therefore matched-data learning, which Mahowald et al.'s own
 proviso about realistic amounts of data anticipates and which Katzir defends below
-[@katzir2023large]; there, models trained on child-sized input fail on structure
-dependence, parasitic gaps and ATB extraction [@yedetore2023poor; @lan2024large] (below)
+[@katzir2023large]; there, models trained on child-sized input fail on parasitic gaps and
+ATB extraction and, in one study, on structure dependence in yes/no questions
+[@yedetore2023poor; @lan2024large] (below)
 [Marr:C/A; the behavioural failures (C) bear on the learners' biases (A) by the linking
 inference stated below]. The reply does not settle the matter, because the matched-data results are
 themselves mixed: filler–gap dependencies and islands were acquired from about a late
@@ -863,7 +877,7 @@ it targets [@lan2024large; @yedetore2023poor].
 | Typology | @katzir2023large; @lidz2026llms | No account of conjunct-gap, adjunct-island or conservativity universals | Models as proofs of concept [@futrell2025linguistics] | C |
 | Competence vs performance | @katzir2023large; @fox2024large | Failures are not resource-sensitive | Dismissal "may be premature" [@milliere2024language] | C/A |
 | Grammaticality vs likelihood | @katzir2023large; @leivada2025large (preprint) | Frequent ungrammatical strings preferred; no distinctive surprisal signature of ungrammaticality | "String Statistics Strawman" [@futrell2026fight] | C |
-| Interpretable theory | @kodner2023linguistics; @rawski2019free | A predictive artefact states no principle | Models can instantiate formal theories [@mccoy2026strange] | C |
+| Interpretable theory | @kodner2023linguistics (preprint); @rawski2023modern (non-peer-reviewed); @rawski2019free | A predictive artefact states no principle ("useful tools, but useless as theories" [@rawski2023modern]); a learner without stated biases is no theory of human learning [@rawski2019free] | Models can instantiate formal theories [@mccoy2026strange] | C |
 
 *Challenges and responses.* Wilcox et al.'s filler–gap results are a real challenge for
 islands, at an input size comparable to late childhood though not child-directed, and no
@@ -1147,8 +1161,10 @@ repetitions and read-outs when content words are replaced by unseen strings.
 
 **Thesis.** The literature yields a set of necessary conditions for treating a language model
 as a model of I-language rather than of E-language strings. None is sufficient alone, and no
-tested model meets them all: tested models fail C1, and several conditions are untested
-[Marr:C/A]. The list is note 10's synthesis; no single paper states it as a checklist.
+tested model meets them all: tested models fail C1 on ATB and parasitic gaps, the evidence
+on yes/no question formation and islands is contested, and several conditions are
+untested [Marr:C/A]. The list is note 10's synthesis; no single paper states it as a
+checklist.
 
 An I-language pairs hierarchical structures with sound and meaning [@chomsky1986knowledge;
 @everaert2015structures]. A grammar's *weak generative capacity* is the set of strings it
@@ -1162,7 +1178,7 @@ derivations].
 
 | Condition | Content | Sources | Level | Current status |
 |---|---|---|---|---|
-| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB, parasitic gaps or yes/no questions; contested for islands (adult-directed input of 90 million tokens or more) [@wilcox2024using] and, for question formation, by a majority (0.73), not consistent, hierarchical preference after 5 million words of child-directed pretraining [@mueller2023plant] |
+| C1 Matched-data generalisation | Reach children's generalisations (structure dependence, ATB, parasitic gaps, islands) from child-sized input | @katzir2023large; @lan2024large; @yedetore2023poor; @kodner2023linguistics; @frank2023bridging | A | Not met for ATB or parasitic gaps; contested for yes/no question formation, between a linear generalisation from child-directed speech [@yedetore2023poor] and a majority (0.73), not consistent, hierarchical preference after 5 million words of child-directed pretraining [@mueller2023plant], which on note 20's inference falls short of children's near-categorical structure dependence [@crain1987structure]; contested for islands (adult-directed input of 90 million tokens or more) [@wilcox2024using] |
 | C2 A boundary of the right shape | Asymmetry between matched constituency- and count-based dependencies, across languages, not reducible to complexity or locality, and not shrinking with model size | @hunter2025kallini; @ziv2026biasless; @yang2025anything; @bowers2026studies; @janarthan2026transformers; @jia2026scaling | C/A | Untested in the required form, in models or in humans |
 | C3 Competence–performance separation | Errors on hard constructions recover with more resources, like performance errors | @katzir2023large; @fox2024large; @lakretz2021mechanisms | C/A | Untested |
 | C4 Grammaticality independent of likelihood | Well-formedness represented separately from string probability | @chomsky1957syntactic; @katzir2023large; @leivada2025large | C | Evidence against (preprint) |
@@ -1240,13 +1256,14 @@ that empirical case must contain.
   constituency-versus-count contrast has not been tested in any model or human, and a
   learning-speed difference is not the analogue of human neural selectivity [Marr:I].
 - [Marr:A] The strongest case that language models are not theories of I-language is
-  data-matched failure on ATB, parasitic gaps and auxiliary inversion from child-sized
-  input, with no competence–performance or grammaticality–likelihood distinction [Marr:C].
-  The child-scale evidence is mixed (filler–gap dependencies and islands from 90 million
-  tokens of adult text; a majority, not consistent, hierarchical preference in question
-  formation after 5 million words of child-directed pretraining), and the
-  claim that models have overturned impossibility claims is answered by the matched-data
-  formulation of the poverty-of-the-stimulus argument.
+  data-matched failure on ATB and parasitic gaps from child-sized input, with no
+  competence–performance or grammaticality–likelihood distinction [Marr:C].
+  The child-scale evidence is mixed (a linear generalisation of auxiliary inversion from
+  child-directed speech in one study, but a majority, not consistent, hierarchical
+  preference in question formation after 5 million words of child-directed pretraining in
+  another; filler–gap dependencies and islands from 90 million tokens of adult text), and
+  the claim that models have overturned impossibility claims is answered by the
+  matched-data formulation of the poverty-of-the-stimulus argument.
 - [Marr:C] Symbolic-side behavioural tests report instability, a yes-bias and failures on
   nested dependencies and syntax-to-meaning mapping, but results depend on the read-out
   and, for nested dependencies in Transformers, on prompting; the
@@ -1258,8 +1275,9 @@ that empirical case must contain.
 - [Marr:C/A] A model of linguistic competence would need matched-data generalisation, a
   correctly shaped possible/impossible asymmetry, a competence–performance separation,
   grammaticality independent of likelihood, verified structure with an abstraction map to
-  derivations, and compositional form–meaning mapping. Tested models fail the first; the
-  rest are unshown.
+  derivations, and compositional form–meaning mapping. Tested models fail the first on
+  ATB and parasitic gaps, with question formation and islands contested; the rest are
+  unshown.
 
 ## Open questions
 
@@ -1577,6 +1595,27 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T01, §2 thesis and digest thesis: "imaging that shows non-engagement and is contested" stated contested imaging as settled; now "reports non-engagement".
 - T02, §2.3 lesion counter-evidence: the arithmetic imaging now includes the one study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation, and the contrast is with bracketed calculation as such.
 - Checked without change: the stimulation sample and quotation against the full text of `coetzee2022dissociating`; the deduction paragraph's separation of engagement (imaging), necessity (stimulation, lesion) and sufficiency (frontal lesions); three single cases for belief attribution.
+
+### Editorial pass (2026-12-08)
+
+- E14(a), §6 thesis: "models fail on yes/no questions" contradicted the 0.73 majority hierarchical preference reported in the same sentence; models now fail on ATB and parasitic gaps, yes/no question formation is split between a linear generalisation (yedetore2023poor) and a majority, not consistent, hierarchical preference (mueller2023plant), and filler–gap dependencies and islands are acquired from adult-directed text.
+- E14(a), §6 learnability challenge: "fail on structure dependence, parasitic gaps and ATB extraction" now limits the structure-dependence failure to one study.
+- E14(a), Table 4 row C1: "Not met for ATB, parasitic gaps or yes/no questions" now "Not met for ATB or parasitic gaps"; yes/no question formation is listed as contested (yedetore2023poor against mueller2023plant, the 0.73 falling short of children's near-categorical structure dependence on note 20's inference, crain1987structure), islands as before.
+- E14(a), §10 thesis and Summary (strongest-case and conditions bullets): "tested models fail C1" and "data-matched failure on ATB, parasitic gaps and auxiliary inversion" now name ATB and parasitic gaps as the failures and question formation and islands as contested.
+- E14(b), §5.2 (Milway paragraph): the comparator is now given from kallini2024mission (their Section 4.2 and Appendix E, read on arXiv 2401.06416): the deterministic shuffles reached lower perplexity than the random, irreversible shuffle, while English, the local shuffles and the even–odd shuffle had lower perplexity than the deterministic shuffles; Milway's second reading is said to reinterpret a reported result (note 10, B3).
+- E14(c), §3: the uncited sentence on modularity converging with the symbolic camp's architectural proposals is marked as the chapter's inference following note 10 and cites Marcus's hybrid-architecture essay (non-peer-reviewed) and The Algebraic Mind (marcus2020next and marcus2001algebraic, both verified in references.bib and already cited elsewhere in the review, among other places in Chapter 11), with the difference in grounds stated; tagged [Marr:A].
+- E14(d), Table 3 (interpretable-theory row): checked against references.bib and the records: rawski2019free is Rawski and Heinz (2019, Language; no free lunch) and rawski2023modern is Rawski and Baumont (2023, LingBuzz; "useful tools, but useless as theories"), so §6's attributions are correct; the row now lists rawski2023modern (non-peer-reviewed) beside rawski2019free and kodner2023linguistics (preprint) and attributes each claim to its source.
+- E11 carry-over, §4: Musso et al.'s unreal rules now say three per language, "indefinite article" and "second word counting from the right", and name the three count-based rules (the two negation rules and the Japanese past tense).
+- Digest: thesis (C1 failures named, question formation and islands contested; the arrow tag [Marr:I → A] replaced by [Marr:I/A] with its link stated), key claim 7 (which three of the six unreal rules count positions), key claim 11 (rawski2023modern added), the data-matched row of the strongest-evidence table and the poverty-of-the-stimulus challenge updated to match.
+- Sync (after the adversarial check, its residual on key claim 10): Digest, key claim 10: the status "Failures replicated with caveats" covered the linear yes/no rule, which the chapter now gives as one study and contested; the status now follows the matrix rows: the tree-structure result replicated with caveats, the ATB and parasitic-gap failure from child-sized input a single controlled study, the linear yes/no rule from child-directed speech contested.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group C (items E11 carry-over and E14; LLM-assisted).
+
+- E14(c), Section 3: "(non-peer-reviewed essay)" sat after a phrase citing both marcus2020next and the monograph marcus2001algebraic; the flag now follows marcus2020next alone. "Both separate components" overstated the convergence, since Mahowald et al. allow architectural or emergent modularity; the sentence now says the convergence is partial, modularity may be emergent rather than built in, and the grounds differ.
+- Digest: key claim 10 still said networks "prefer a linear yes/no rule" without qualification; it now says "in one study", as the chapter and the digest's challenge entry do. The systematic-OOD verdict row now says the linear rule was found in one study and is contested (mueller2023plant). Two over-long lines from the editorial pass (thesis, key claim 11) rewrapped.
+- Checked without change: E14(b) against arXiv 2401.06416 (Section 4.2: NondeterministicShuffle highest perplexity, then the three DeterministicShuffle models, then LocalShuffle, with LocalShuffle(w = 3) and EvenOddShuffle closest to NoShuffle, which is lowest; footnote 5 and Appendix E: each deterministic model has lower perplexity on its own shuffle); the quotation "is better at learning shuffling patterns when they are deterministic, invertible functions" is verbatim; note 10 B3 calls Milway's point a reinterpretation of that reported result. E14(a) wording in Section 6, Table 4 C1, Section 10 and the Summary; E14(d) attributions (rawski2019free Rawski and Heinz, Language; rawski2023modern Rawski and Baumont, LingBuzz) against references.bib and the records; all cited keys verified.
 
 ### Relation stage
 

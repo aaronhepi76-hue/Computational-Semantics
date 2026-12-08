@@ -270,9 +270,19 @@ natural-language quantifiers, and analog magnitudes are mapped onto numerals onl
 [@carey2009origin; @feigenson2004core]; Gallistel and Gelman derive integers from
 magnitudes instead [@gallistel2000nonverbal]. The animal data cannot decide between them,
 because no animal has been shown to induce the successor principle and Alex's inference
-concerns two values in one subject. If the rhesus results hold, monkeys have parallel
-individuation (the index system of section 3.2), a singular–plural distinction and
-magnitudes [@hauser2000spontaneous;
+concerns two values in one subject. The rhesus studies cited here for parallel individuation
+and a singular–plural distinction [@hauser2000spontaneous; @barner2008evidence] were
+co-authored by Marc Hauser, as was the large-number addition study
+[@flombaum2005rhesus]. As section 3.2 reports, none of these papers is among the works
+named in the 2012 research-misconduct findings against him [@ori2012findings], but no
+independent replication of the semi-free-ranging paradigms was found. Rhesus magnitudes
+are also shown by trained monkeys in studies Hauser did not co-author
+[@brannon1998ordering; @cantlon2006shared] (section 2); the index-like evidence in monkeys
+from other laboratories, identity tracking by spatiotemporal continuity and a
+working-memory capacity near four [@flombaum2004dynamic; @buschman2011neural] (section
+3.2), does not test numerical choice. If the Hauser co-authored rhesus
+results hold, monkeys have parallel individuation (the index system of section 3.2) and a
+singular–plural distinction besides magnitudes [@hauser2000spontaneous;
 @barner2008evidence; @flombaum2005rhesus], so what they lack is the placeholder list and
 its linguistic support, which is Carey's position (Chapter 07). [Marr:C/A]
 
@@ -1296,6 +1306,19 @@ a Marr level.
 
 - Section 8: the patch named the sea lion "Rocky" with gisiner1992sequence as the only citation, but the 1992 abstract does not name her (gisiner1992sequence record); the name is now cited to Herman's 1989 reply and the 2002 chapter (herman1989procrustean; schusterman2002cognitive), which the records show naming her.
 - Checked, no change: the T12 wording in section 8 (sign order assigned transported object and goal; reversals on successive trials run, no accuracy reported) matches the schusterman1988artificial record; the edited-volume and abstract-only qualifications match the cook2021mind, schusterman2002cognitive and herman1989procrustean records; no sentence in the chapter or digest says that both camps rank the sea lion below the dolphin.
+
+### Editorial pass (2026-12-08)
+
+- E12, Section 3.4: the "If the rhesus results hold" sentence now points back to section 3.2: the parallel-individuation and singular–plural studies (hauser2000spontaneous, barner2008evidence) and the large-number addition study (flombaum2005rhesus) were co-authored by Marc Hauser; none is named in the 2012 misconduct notice (ori2012findings), but no independent replication of the semi-free-ranging paradigms was found; rhesus magnitudes are also shown in studies Hauser did not co-author (brannon1998ordering, cantlon2006shared; section 2). The hedge now reads "If the Hauser co-authored rhesus results hold".
+- Digest: the Origin-of-integers debate adds that the rhesus parallel-individuation and singular–plural evidence rests on Hauser co-authored studies, none named in the notice and none of whose semi-free-ranging paradigms was found independently replicated.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group C (item E12; LLM-assisted).
+
+- E12, Section 3.4: the new sentence contrasted Hauser co-authored index evidence only with rhesus magnitudes from other laboratories, which understated section 3.2's index-like evidence in monkeys from other laboratories; it now adds identity tracking by spatiotemporal continuity and a working-memory capacity near four [@flombaum2004dynamic; @buschman2011neural] (section 3.2; Flombaum, Kundey, Santos and Scholl, and Buschman et al., per their records), noting that neither tests numerical choice.
+- E12, digest (Origin of integers): "rests on rhesus studies co-authored by Hauser" now "rests mainly on", matching key claim 4 ("primate support rests mainly on one laboratory") and the section 3.2 evidence from other laboratories.
+- Checked without change: none of hauser2000spontaneous, barner2008evidence and flombaum2005rhesus is named in the ORI notice (ori2012findings record lists the named works); brannon1998ordering and cantlon2006shared have no Hauser co-authorship and are cited in section 2; all keys verified in references.bib.
 
 ### Relation stage
 

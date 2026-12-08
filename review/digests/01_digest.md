@@ -22,7 +22,9 @@ training regimes [Marr:A]; Aizawa argues that the argument's standard defeats cl
 too. Gallistel and King's premise that cognition needs unbounded access to stored
 quantities is largely untouched by the critics reviewed, but their conclusion of
 digital, addressable, molecular storage is undemonstrated, and no independent
-replication of its Purkinje-cell anchor was located [Marr:C→I]. Complexity theory formalises the globality
+replication of its Purkinje-cell anchor was located [Marr:C/I; the link imposes on the
+hardware the addressable read/write memory the computational premise requires].
+Complexity theory formalises the globality
 (not the isotropy) half of Fodor's problem, and its limits bind every architecture
 [Marr:C]. The strands diverge on seven questions (Table 4 of the chapter), and several
 of the tradition's weakest inferences cross levels without a stated link [Marr:C/A/I].
@@ -76,7 +78,9 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
     *Contested*: meta-analytic g = 0.25 [@rabagliati2019profile], failed four-laboratory
     registered replication [@geambasu2023robustness].
 14. Open-ended computation requires addressable read/write memory; weight-only
-    architectures function as finite-state machines [@gallistel2009memory] [Marr:C→I].
+    architectures function as finite-state machines [@gallistel2009memory] [Marr:C/I;
+    the link: the computation's need for addressable read/write memory is imposed on the
+    hardware, so neuroscience must look for a read/write mechanism].
     *Contested* (conclusion). Conditioning recast as learning intervals and rates
     [@gallistel2000time] [Marr:C/A]; LTP does not explain associative learning
     [@gallistel2013neuroscience] [Marr:I].
@@ -292,7 +296,8 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
 - **Discreteness**: humans, discrete constituents in explicit thought [Marr:A] and object
   files in perception [Marr:A] (disputed by Block); core cognition possibly iconic
   [Marr:A]; tensor products contain no explicit token of their parts [Marr:A]; digital
-  storage undemonstrated [Marr:C→I].
+  storage undemonstrated [Marr:C/I; inferred from the computational premise, not
+  observed in hardware].
 - **Operations over variables**: humans, default inflection and identity extension met
   [Marr:A]; infants contested [Marr:A]; networks without variables fail [Marr:A].
 - **Role–filler binding**: humans keep variable–value independence [Marr:A/I] and extract
@@ -322,7 +327,8 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   infants contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning]
   [Marr:A]; logical operators least secure in non-linguistic minds; consistency checking
   intractable [Marr:C].
-- **Addressable memory**: required by the computational argument [Marr:C→I]; scrub-jay
+- **Addressable memory**: required by the computational argument, which imposes it on the
+  hardware [Marr:C/I]; scrub-jay
   bound records [@clayton1998episodic] [Marr:A]; Purkinje cells learn timing without
   patterned input [@johansson2014memory] [Marr:I] (one group; no independent
   replication located); no molecular code shown.

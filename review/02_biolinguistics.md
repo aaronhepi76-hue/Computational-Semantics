@@ -870,7 +870,7 @@ Table 5. Impossible-language studies in human learners.
 |-------|------------|----------|--------|--------|
 | Smith, Tsimpli & Ouhalla 1993 | Savant Christopher; 4 linguistics-student controls | Possible, structure-dependent impossible, structure-independent rules | Word-counting rule defeated all; Christopher and one control got a structure-independent agreement rule right; controls, not Christopher at first, learned structure-dependent impossible rules | single study |
 | Tettamanti et al. 2002 | 14 adults | Hierarchical vs fixed-position rules | Broca's area selective for hierarchical rules | single study |
-| Musso et al. 2003 | German-speaking adults (8 analysed per study) | Real Italian or Japanese rules vs unreal rules (word counting, string reversal, agreement with the last noun), same lexicon | Unreal rules learned to equally high accuracy but answered more slowly; Broca's activation rose over time only for real rules | single study |
+| Musso et al. 2003 | German-speaking adults (8 analysed per study) | Real Italian or Japanese rules vs three unreal rules per language (three of six count word positions, two reverse the string, one agrees with the last noun), same lexicon | Unreal rules learned to equally high accuracy but answered more slowly; Broca's activation rose over time only for real rules | single study |
 | Tettamanti et al. 2009 | 16 Italian-speaking adults | Rigid vs non-rigid visuo-spatial rules | BA44 for non-rigid rules outside language | single study |
 | Srinivas et al. 2025 (proceedings paper) | 120 adults | Hierarchical vs alternating-position grammar, in a language and a shape task | Both learned above chance; hierarchical advantage significant for shapes, not for language | single study |
 
@@ -879,11 +879,15 @@ Broca's area was selectively activated by the hierarchical rules, and its activa
 with proficiency only for them [@tettamanti2002neural] [Marr:I]. Musso and colleagues taught
 German speakers "real" rules of Italian or Japanese and "unreal" rules built from the same
 lexicon but violating Universal Grammar (UG, the genetically given component of the
-language faculty). The unreal rules placed negation after the third word, formed
-questions by reversing the word string, made the article agree with the last noun
-(Italian) and put the past tense on the second word from the right (Japanese)
-(pp. 775–776). Only three of the six count word positions, so comparisons with count-based
-impossible languages for language models hold for half the set. Eight participants were
+language faculty). There were three unreal rules per language, six in all. In Italian
+they placed the negation word after the third word, formed questions by reversing the
+word string and made the indefinite article agree with the last noun of the phrase; in
+Japanese they placed the negation word after the third word, formed questions by
+reversing the word string and put the past-tense suffix on the second word counting from
+the right (pp. 775–776). Three of the six count word positions (the two negation rules
+and the Japanese past tense), two reverse the whole string and one is agreement with the
+linearly last noun, so comparisons with count-based impossible languages for language
+models hold for half the set. Eight participants were
 analysed in each study. Final accuracy was "equally high" for real and unreal rules (97%
 against 91.6–94%), but responses were slower for unreal rules (p. 776). "Increase of
 activation over time in Broca's area was specific for 'real' language acquisition only,
@@ -1473,6 +1477,19 @@ grain ℓ.
 - T07, Section 3: the Lan et al. sentence read as if the authors themselves applied the review's linking inference; it now says that their conclusion about the learner rests on that inference.
 - T07, Section 3: "did not suffice" now says for what ("to yield the hierarchical rule from this input"); the Section 3 paragraphs edited in this round were rewrapped.
 - Checked without change: Table 2 (C (to A) rows; 8.5 million words of CHILDES, confirmed in Yedetore et al. sections 4.1 and 6.4), Table 7 and the Summary; Chapter 12 does not cite yedetore2023poor, and Chapter 09 already tags these results [Marr:C/A] with the linking inference; evidence-matrix sections E08.14 and E12.8 already read C/A with the inference stated.
+
+### Editorial pass (2026-12-08)
+
+- E11, Section 8: Musso et al.'s unreal rules are now listed by language, three each (Italian: negation after the third word, questions by reversing the word string, an indefinite article agreeing with the last noun; Japanese: negation after the third word, questions by reversing the word string, the past-tense suffix on the second word counting from the right), and the count is made checkable: three count word positions (the two negation rules and the Japanese past tense), two reverse the string, one is last-noun agreement (musso2003broca record, full text pp. 775–776; "article" corrected to "indefinite article").
+- E11, Table 5: the Musso et al. row states three unreal rules per language and the three-two-one split.
+- Digest: key claim 13 lists the split of the six unreal rules by language and rule type.
+- Sync (after the adversarial check, its residual on the same claim): Digest, key claim 13: the accuracy-and-response-time sentence carried [Marr:I], while Section 8 (its closing paragraph on the human contrast) tags the same evidence [Marr:A/I]; it is now [Marr:A/I] with the link stated, and says the contrast is neural and in processing speed, as Section 8 does.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group C (item E11; LLM-assisted).
+
+- Checked without change: the six unreal rules in Section 8, Table 5 and digest claim 13 match the musso2003broca record (full text pp. 775–776): Italian negation after the third word, question by reversing the word string and an indefinite article agreeing with the last noun of the phrase; Japanese negation after the third word, question by reversing the word order and past-tense -ta on the second word counting from the right; three count positions, two reverse the string, one is last-noun agreement.
 
 ### Relation stage
 

@@ -136,12 +136,15 @@ deflationary reading.
 
 ## Challenges and responses
 
-- **Non-linear representation dilemma.** Unconstrained maps align any network with any
-  algorithm; random networks reached high IIA [@sutter2025nonlinear]. Response: an
+- **Non-linear representation dilemma.** Under five stated assumptions, among them that
+  the network solves the task, unconstrained maps can align any network with any algorithm
+  for the task (an existence proof, not a guarantee of learnability or generalisation);
+  empirically, random networks reached high IIA [@sutter2025nonlinear]. Response: an
   implementation claim is explanatory only under constrained maps justified by prediction
   on unobserved inputs [@geiger2025causalb; @geiger2025causala]; trained but not random
   Pythia aligned with disjoint names. Status: concedes linearity is substantive, and it can
-  fail [@csordas2024recurrent; @engels2025language]; no principled bound exists. [Marr:A/I]
+  fail [@csordas2024recurrent; @engels2025language]; no principled bound has been
+  established. [Marr:A/I]
 - **Interpretability illusions and parasites.** Subspace patching can activate dormant
   pathways [@makelov2024subspace]; DAS authors reply the cases are artefacts (preprint)
   [@wu2024reply]; parasite features occur even with linear maps [@sutter2026parasite].

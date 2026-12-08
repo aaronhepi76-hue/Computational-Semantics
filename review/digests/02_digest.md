@@ -110,10 +110,13 @@ story told about it.
     integrated at the algorithmic level only, and none explanatory [@embick2015towards]
     [Marr:C/A/I]. *Chapter's assessment.*
 13. Rules over linear order do not recruit Broca's area as possible rules do
-    [@tettamanti2002neural; @musso2003broca] [Marr:I]. Musso et al.'s unreal rules (only
-    three of six count-based; the rest string reversal and last-noun agreement) were
-    learned to equally high accuracy but answered more slowly, so the contrast is neural,
-    not one of learnability [@musso2003broca] [Marr:I]. A word-counting rule defeated a
+    [@tettamanti2002neural; @musso2003broca] [Marr:I]. Musso et al.'s six unreal rules,
+    three per language (three count word positions: the two negation rules and the
+    Japanese past tense; two reverse the string; one is last-noun agreement), were
+    learned to equally high accuracy but answered more slowly, so the contrast is neural
+    and in processing speed, not one of learnability [@musso2003broca] [Marr:A/I] (link:
+    accuracy and response time are behavioural measures of the learned procedure, the
+    Broca's-area contrast is implementational). A word-counting rule defeated a
     savant and his controls, but a structure-independent agreement rule was learned by him
     and one control [@smith1993learning] [Marr:C/A]; BA44 also serves non-rigid
     visuo-spatial rules [@tettamanti2009syntax] [Marr:I]. A fair test of any learner is an

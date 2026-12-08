@@ -113,8 +113,10 @@ Table 13.1. Complexity of the central problems behind the globality argument [Ma
 
 Three conclusions follow. First, "globality" is formalised for specific problems: if
 belief fixation computes any of these functions over unrestricted inputs, it is intractable
-unless P = NP or the polynomial hierarchy collapses. "Isotropy" is not, because relevance
-has no agreed formal definition [Marr:C]. Second, the results bind every architecture. By
+unless P = NP or the polynomial hierarchy collapses. "Isotropy" is not, because, on this
+chapter's assessment (not a claim of a cited source), relevance has no agreed formal
+definition, and no complexity result was found for a model of revision that builds in a
+relevance relation [Marr:C]. Second, the results bind every architecture. By
 the *invariance thesis* (widely accepted, though a thesis rather than a theorem),
 complexity classes hold up to a polynomial factor across reasonable machine models,
 networks included, and polynomial parallelism cannot make an exponential cost polynomial
@@ -144,7 +146,7 @@ assessed in parallel by specialists competing for broadcast, so no serial search
 architecture-invariant, this algorithmic proposal still owes a tractability proof for the
 function it computes (an inference from the formal results, not a published refutation). A
 Fodorian can reply that the theorems concern idealised exact problems while his worry was
-relevance itself; no complexity result exists for a model of revision that builds in a
+relevance itself; no complexity result was found for a model of revision that builds in a
 relevance relation [Marr:C].
 
 **Status and open problem.** The research note's decisive test, "a tractable classical
@@ -1257,9 +1259,14 @@ model [@geiger2021causal; @geiger2025causala] [Marr:A/I]. Entity–attribute "bi
 continuous subspace [@feng2024language], which raises §6's question of format versus vehicle in
 a new substrate. The methods have limits (Chapter 12) [Marr:A/I]: subspace interventions can
 create "interpretability illusions", disputed by the method's authors in a preprint reply
-[@makelov2024subspace; @wu2024reply]; unconstrained non-linear alignment can map any network to
-any algorithm under stated assumptions, although with held-out names an alignment was found
-for the trained network and not for a random one [@sutter2025nonlinear]; several circuits and
+[@makelov2024subspace; @wu2024reply]; under five stated assumptions, among them that the
+network solves the task, unconstrained non-linear alignment can map any network to any
+algorithm for the task (an existence proof, with no guarantee that the map is learnable or
+generalises); empirically, such maps also aligned randomly initialised networks that could
+not perform the task, but with disjoint training and test names an alignment was found for
+the trained network and not for a randomly initialised one [@sutter2025nonlinear], while
+Geiger, Harding and Icard restrict the maps admissible for explanation to those that
+predict on unobserved inputs [@geiger2025causalb]; several circuits and
 algorithms can fit one behaviour [@meloux2025everything]; and fixed-role training data let a
 memorised-role solution pass standard intervention tests in a small transformer, while
 pretrained models fine-tuned on such data kept reading the pattern (preprint)
@@ -1425,7 +1432,7 @@ feasible designs.
 This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
 `semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
 non-evidential (ADR-0006) and cites only keys used above. CFS "does not prove that any
-human, machine, institution or lineage belongs to the classes defined" (Part 0, "What this document does not claim"), so this evidence cannot confirm or
+human, machine, institution or lineage belongs to the classes defined" (Part 0, "What this document does not claim"), so evidence cannot confirm or
 refute its definitions. Marr tags describe the evidence; the grain index ℓ is not a Marr
 level. CFS-S01 to CFS-S12 are candidates awaiting author approval. Finding ids are from
 `semantics/audit/05_owner_additions_audit.md`.
@@ -1490,22 +1497,21 @@ level. CFS-S01 to CFS-S12 are candidates awaiting author approval. Finding ids a
    apply. `evaluate_provenance` (`src/fable_harness/ir/primitives.py`) marks declared
    transports, which that spec's §2.7.3 bars from (R), (G) and (EK); `CandidateAccountIR`
    carries no provenance, so Account verdicts, like (E), ignore how π was produced. The
-   default finite NC++ verdict also changes under an equivalent rewrite of π (L7-01,
+   default finite NC++ verdict changes under an equivalent rewrite of π (L7-01,
    critical).
 7. **W4-01 (`semantics/spec/03_verification_kernel_and_witness_spec.md` §8.4;
-   `tests/fable_harness/test_w4_kernel.py`).** *Supplies a test case* for Derivation 9,
-   which §11's several-circuits finding instantiates [@meloux2025everything] [Marr:A/I].
-   The test checks only the intervention half and passes a mutant whose I/O table differs
-   (L8-04).
+   `tests/fable_harness/test_w4_kernel.py`).** *Supplies a test case* for Derivation 9
+   (item 1) [@meloux2025everything] [Marr:A/I]. The test checks only the intervention half
+   and passes a mutant whose I/O table differs (L8-04).
 
 ### Tensions and counter-evidence
 
 - **(E) does not bound π (genuine, open; the strongest constraint).** Part IV,
-  "Transports", lets each π_w be any map from exposed anchor ports; Attack A (Part XV)
-  counts only counterexamples "with a non-declared transport". §11
-  reports that unconstrained non-linear alignment can map any network to any algorithm
-  under stated assumptions, though with held-out names an alignment was found for the
-  trained network and not a random one [@sutter2025nonlinear]. CFS's resource is
+  "Transports", lets π_w be any map from exposed ports; Attack A (Part XV) counts only
+  counterexamples "with a non-declared transport". §11 reports that, under stated
+  assumptions, unconstrained alignment can map a task-solving network to any algorithm for
+  the task (an existence proof) and aligned random networks, though with disjoint names
+  only the trained network was found to align [@sutter2025nonlinear]. CFS's resource is
   provenance ("A declared transport does not make an occurrence represent anything", Part
   IV, "Representation is derived"), not a bound, so Account verdicts under declared maps
   may come cheap. Candidate CFS-S10, that (F1) is stricter than causal abstraction, is
@@ -1526,13 +1532,12 @@ level. CFS-S01 to CFS-S12 are candidates awaiting author approval. Finding ids a
 ### Candidate follow-ups for the semantics area
 
 - `semantics/research/`: does (F1) over all groupings block unconstrained alignment, or
-  must a bound on π be declared? How do (New) and Build relate to expressive power
-  (Carey's integer case)?
+  must a bound on π, such as prediction on unobserved inputs [@geiger2025causalb], be
+  declared? How do (New) and Build relate to expressive power (Carey's integer case)?
 - `semantics/spec/`: a Derivation 2 witness separating memorised from variable-bound roles
   only under a role-swap contract; tie the W4-01 I/O check to both organizations (L8-04).
-- `semantics/audit/`: prove or relabel the §7.2 treewidth bound of
-  `semantics/spec/03_verification_kernel_and_witness_spec.md` (L3-04); recheck the finite
-  (F1) path against its §7.3 deadline (L7-03).
+- `semantics/audit/`: prove or relabel item 5's treewidth bound (L3-04); recheck the
+  finite (F1) path's deadline (L7-03).
 
 ## Review log
 
@@ -1643,6 +1648,20 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T02, §8 corrections paragraph: "no line has been independently replicated" now "no necessity result", since the cross-laboratory convergence the sentence grants is real.
 - Digest: the deduction challenge's "no line independently replicated" now "neither necessity line independently replicated".
 
+### Editorial pass (2026-12-08)
+
+- E06, §1.2: "relevance has no agreed formal definition" is now marked as the chapter's own assessment, not a claim of a cited source, and joined to the note's finding that no complexity result was found for a model of revision that builds in a relevance relation.
+- E01, §11: Sutter et al.'s result now gives the key assumption (a network that solves the task), its existence-proof status and the disjoint-names result in the same terms as Chapters 00 and 12 and the report, and adds Geiger, Harding and Icard's reply [@geiger2025causalb].
+- E06 and E01, digest: key claim 1 marks the relevance claim as the chapter's assessment; the interpretability-methods challenge adds the alignment result and the reply.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group A (E01, E06; LLM-assisted), against the sutter2025nonlinear record, arXiv 2507.08802 v2 (Theorem 1, App. F, Sec. 7, App. I.2.3) and note 18 (finding 34, inference (a), Gaps).
+
+- §11: the sentence on Sutter et al. now also reports that non-linear maps aligned randomly initialised networks that could not perform the task, so that the disjoint-names result (trained network aligned, random one not) no longer stands alone and the challenge is not understated.
+- §1.2, Challenges and responses: "no complexity result exists for a model of revision that builds in a relevance relation" now "no complexity result was found", matching the Gaps of note 18 and the corrected first conclusion of §1.2 (a search result, not a proof of absence).
+- Digest, interpretability methods: "unconstrained non-linear alignment maps any network" now "can map", marked as an existence proof, with the random-network alignment added before the disjoint-names result; the restriction of admissible maps to those that predict on unobserved inputs is now attributed to Geiger, Harding and Icard rather than stated as settled.
+
 ### Relation stage
 
 - 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
@@ -1661,3 +1680,4 @@ Independent adversarial check of the relation section, 2026-12-08 (LLM-assisted)
 - Tension 3: the kernel checks fidelity on a supplied contract, not relevance; named `QuestionIR.contract_pairs` and marked the MCP server pending (M5).
 - Removed "Checked, not tensions" to keep the section under 1,000 words; genuine tensions are listed, and ℓ versus Marr is stated in the opening.
 - Replaced "Spec", "Research" and "Audit" shorthands with full `semantics/` paths; labelled CFS-S01 to CFS-S12 as candidates in the opening.
+- Editorial alignment (2026-12-08): the editorial pass (item E01) restated Sutter et al.'s result in §11 (assumptions including a network that solves the task, an existence proof, random networks aligned, an alignment found for the trained and not a random network with disjoint names) and added Geiger, Harding and Icard's reply; Tension 1 now states the result in those terms instead of "any network to any algorithm", and the first follow-up names their predictive restriction (`geiger2025causalb`, now cited in §11) as one candidate bound on π. E06 (§1.2, relevance) does not touch Tension 3, which draws on the unchanged frame-problem sentence. For length: "Part IV, Transports" paraphrased more briefly, item 7 points to item 1, the audit follow-up points to item 5's findings (LLM-assisted).

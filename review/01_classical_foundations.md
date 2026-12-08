@@ -521,9 +521,12 @@ tables, which explode combinatorially. (c) Carrying information forward for late
 unanticipated computation requires an addressable read/write memory, like a Turing
 machine's tape. (d) Architectures that store information only in connection weights or
 reverberating activity lack such a memory and function as finite-state machines. (e)
-Neuroscience must therefore look for a read/write mechanism. [Marr:C→I] The linking
-inference is explicit: an architectural requirement derived from the computation is
-imposed on the hardware.
+Neuroscience must therefore look for a read/write mechanism. [Marr:C/I] The linking
+inference is explicit and runs from the computational level to the implementational
+one: an architectural requirement derived from the computation, an addressable
+read/write memory, is imposed on the hardware, on the premise that whatever a
+computation must store and later read has to be physically realised by a mechanism that
+writes and reads it.
 
 Scrub jays recover caches according to what was cached, where and when, avoiding
 perishable food after long delays [@clayton1998episodic] [Marr:A], which Gallistel and
@@ -1125,11 +1128,13 @@ without this exception.
   outlasted its associative half (contested inside the rule camp), its procedural-memory
   mapping and the developmental and genetic case for a grammar module; single-mechanism
   researchers contest the dissociation evidence, which has met partial replies.
-- [Marr:C→I] Gallistel and King's premise, that cognition needs unbounded access to
-  stored quantities, is largely untouched by the critics reviewed here; their conclusion
-  of digital, addressable, molecular storage is undemonstrated and contested, and its
-  empirical anchor, cell-intrinsic interval timing in Purkinje cells, comes from one
-  research group, with no independent replication located and the contribution of
+- [Marr:C/I] Gallistel and King's computational premise, that cognition needs unbounded
+  access to stored quantities, is largely untouched by the critics reviewed here; their
+  implementational conclusion of digital, addressable, molecular storage, reached by
+  imposing on the hardware the addressable read/write memory that the premise requires,
+  is undemonstrated and contested, and its empirical anchor, cell-intrinsic interval
+  timing in Purkinje cells, comes from one research group, with no independent
+  replication located and the contribution of
   network timing treated as unresolved by independent laboratories.
 - [Marr:A] LoT formats are best supported for human geometry and sequence
   (description-length fits, additive composition, amodality), though large vision
@@ -1430,6 +1435,18 @@ Independent check of the round-3 fix to group A (items T01, T02 and T04; LLM-ass
 - T02, Section 11: "no line has been independently replicated" was too broad, since non-engagement of the language network by arithmetic and mathematics is found across laboratories; it now says no lesion, dual-task or stimulation result for necessity has been independently replicated.
 - T02, Section 11: the arithmetic tier omitted the one imaging study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation; it is now cited, and the contrast is with bracketed arithmetic as such (no deflation of the imaging line).
 - Checked without change: the T04 count (three single cases, two laboratories; first-order theory of mind in SA and MR, first-order and non-verbal second-order false belief in PH, as Apperly et al. 2006 describe PH as "a third" case after Varley and colleagues' two); the stimulation sample and quotation against the full text of `coetzee2022dissociating` (Europe PMC PMC9856203: N = 15, "preliminary causal evidence", "larger and more diverse sample"); every key cited in the round-3 additions is verified in `references.bib`.
+
+### Editorial pass (2026-12-08)
+
+- E15, Section 6: the arrow tag [Marr:C→I] replaced by the protocol's combined form [Marr:C/I]; the linking inference is now stated in words (the addressable read/write memory that the computation requires is imposed on the hardware, on the premise that what a computation must store and later read has to be realised by a mechanism that writes and reads it).
+- E15, Summary: the Gallistel and King bullet's [Marr:C→I] replaced by [Marr:C/I]; the bullet now names the premise as computational and the conclusion as implementational and states the link between them.
+- Digest: the four [Marr:C→I] tags (thesis, key claim 14, the discreteness and addressable-memory verdicts) replaced by [Marr:C/I] with the link stated.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group C (item E15; LLM-assisted).
+
+- Checked without change: no arrow-form Marr tag remains in the chapter or digest; the Section 6 and Summary tags are [Marr:C/I], each with the linking inference stated in words (the addressable read/write memory the computation requires is imposed on the hardware), matching the protocol's combined form; the four digest conversions state the same link.
 
 ### Relation stage
 

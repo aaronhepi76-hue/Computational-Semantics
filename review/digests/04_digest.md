@@ -210,7 +210,11 @@ in dolphins, but not across domains, so the relational reinterpretation hypothes
   @goodman1968languages; @maley2011analog] [Marr:A]; Gallistel prefers combinatorial codes
   [@gallistel2017coding].
 - **Origin of integers** (Chapter 07): Carey's placeholder [@carey2009origin] versus integers
-  from magnitudes [@gallistel2000nonverbal]; animal data cannot decide [Marr:C/A].
+  from magnitudes [@gallistel2000nonverbal]; animal data cannot decide [Marr:C/A]. That
+  monkeys have parallel individuation and a singular–plural distinction rests mainly on
+  rhesus studies co-authored by Hauser [@hauser2000spontaneous; @barner2008evidence], none named in
+  the misconduct notice [@ori2012findings]; no independent replication of the
+  semi-free-ranging paradigms was found.
 - **Logical connectives**: core primitives [@cesanaarlotti2018precursors] or built late
   [@mody2016emergence; @leahy2020acquisition]; LoT properties [@quiltydunn2023best]
   [Marr:C/A].

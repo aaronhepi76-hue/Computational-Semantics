@@ -781,9 +781,11 @@ reason in the commit message.
 - **Status.** open.
 - **Marr level.** [Marr:A].
 - **Why it matters.** Trained macaques, baboons and crows produce mirror and
-  centre-embedded sequences, transferring one untrained length beyond training (one macaque
-  two), and humans differ in speed, spontaneity, chunking and compression; whether the
-  animal successes are recursive is untested at depths well beyond training. The geometric
+  centre-embedded sequences; macaques transferred one untrained length beyond training (one
+  macaque two), while monkeys and crows on the bracket task were tested only at the trained
+  depth (the crows' raised depth of three pairs was trained before testing), and humans
+  differ in speed, spontaneity, chunking and compression; whether the animal successes are
+  recursive is untested at depths well beyond training. The geometric
   regularity effect is a graded human advantage, not a categorical signature, and model fit
   alone cannot diagnose a symbolic code. The uniqueness of Merge over meaning-bearing units
   is unrefuted but partly protected by its definition.
@@ -842,8 +844,12 @@ reason in the commit message.
 - **Why it matters.** Structured counterfactual inference is the strongest candidate for a
   uniquely human inferential operation, but animals show only its components and the
   operation itself has never been tested in them, so the candidacy rests on an untested
-  gap, not on animal failures. Adults meet the diagnostics only across separate studies,
-  with multi-step propagation least tested.
+  gap, not on animal failures. Adults meet four of the five diagnostics, only across
+  separate studies; multi-step propagation has not been shown in adults reasoning without
+  an explicit procedure: no study reports accuracy by number of causal steps,
+  diamond-structure answers are mixed (most fit reasoning along the untouched path, which
+  the authors read as local rather than whole-model updating), and the only adult data on
+  longer structures come from two causal-inference experts following reasoning guidelines.
 - **Paradigm or method.** Two-step tasks whose causal structure changes between training
   and test; rat intervention designs without response competition; parametric multi-step
   causal chains in adults.
@@ -851,7 +857,7 @@ reason in the commit message.
   contested); E06-32 (B); E06-33 (B, single study).
 - **Key citations.** [@blaisdell2006causal; @dwyer2009causal; @byrne2005rational;
   @rafetseder2013counterfactual; @gerstenberg2013back; @rips2013inference;
-  @redshaw2016children; @hayden2009fictive]
+  @redshaw2016children; @hayden2009fictive; @chen2025counterbench]
 - **Chapters.** 04 (§7), 07 (§8).
 
 ### RQ4. The reasoning boundary
@@ -897,11 +903,12 @@ reason in the commit message.
   acquires auxiliary fronting, negative-polarity licensing and across-the-board constraints
   together; whether the language-modelling objective's advantage on synthetic data survives
   at child scale.
-- **Status.** partly answered. Most networks without built-in hierarchy trained at child
-  scale chose a linear rule for yes/no questions and failed on parasitic gaps and
-  across-the-board extraction; deeper encoder–decoder models pretrained on 5 million words
-  of child-directed speech showed a majority (0.73), not a consistent, hierarchical
-  preference; language models learned filler–gap dependencies and islands from adult text
+- **Status.** partly answered. Networks without built-in hierarchy trained on child-sized
+  corpora failed on parasitic gaps and across-the-board extraction; yes/no question
+  formation is contested, since in one study such networks chose a linear rule, while
+  deeper encoder–decoder models pretrained on 5 million words of child-directed speech
+  showed a majority (0.73), not a consistent, hierarchical preference; language models
+  learned filler–gap dependencies and islands from adult text
   (the smallest at about an eight-year-old's input). The consistent-generalisation version
   is open.
 - **Marr level.** [Marr:C], bearing on [Marr:A] through the linking inference that the
@@ -1087,8 +1094,9 @@ reason in the commit message.
 - **Status.** open.
 - **Marr level.** [Marr:C/A]. Invariance of success to structure-preserving renaming
   [Marr:C] is the diagnostic of a procedure over the domain model [Marr:A].
-- **Why it matters.** Run autonomously, GPT-4's Blocksworld success fell from 210 of 600 to
-  1 of 600 under renaming; a specialised prompting method reports more on standard
+- **Why it matters.** Run autonomously with zero-shot natural-language prompts, GPT-4's
+  Blocksworld success fell from 210 of 600 to 1 of 600 under renaming (PlanBench's one-shot
+  runs give 206 against 26 of 600); a specialised prompting method reports more on standard
   Blocksworld but is untested on renamed or larger instances, and its comparisons are not
   shown to use the same instances. A human baseline is needed to show that the obfuscation
   test diagnoses symbolic planning in people as well as machines.
@@ -1096,7 +1104,7 @@ reason in the commit message.
   domains with no published instances.
 - **Evidence now.** E10-01 and E10-02 (B); E10-06 (B); E10-07 (C, single study); E10-08
   (C, single study); E10-09 (B, single study).
-- **Key citations.** [@valmeekam2023planbench; @valmeekam2023planning; @sel2025llms;
+- **Key citations.** [@valmeekam2023planning; @valmeekam2023planbench; @sel2025llms;
   @stechly2024chain; @lehnert2024beyond]; [@valmeekam2024llms] (preprint)
 - **Chapters.** 11 (§2, §4).
 
@@ -1204,9 +1212,11 @@ reason in the commit message.
   count as implementation.
 - **Why it matters.** Causal abstraction formalises Marr's algorithmic–implementational
   relation as a family of relations indexed by the class of admissible maps. Unconstrained
-  non-linear alignment can map any network to any algorithm under stated assumptions,
-  although with held-out names an alignment was found for the trained network and not for a
-  random one. The theory's authors answer that an implementation claim is explanatory only
+  non-linear alignment can map any network that solves the task to any algorithm for it
+  under five stated assumptions (an existence proof, with no guarantee that the map is
+  learnable or generalises), and such maps aligned randomly initialised networks with
+  algorithms for tasks they could not perform, although with held-out names an alignment
+  was found for the trained network and not for a random one. The theory's authors answer that an implementation claim is explanatory only
   under further constraints on admissible maps, conceding that linearity, or any such
   constraint, is a substantive assumption. Interpretability illusions, parasite features and
   non-identifiability add further failure modes. Without a bound, mechanistic evidence cannot decide what a network
@@ -1333,8 +1343,10 @@ reason in the commit message.
   theorems that bind every architecture (on the invariance thesis, widely accepted but a
   thesis rather than a theorem), probabilistic rivals included, and massive
   modularity only relocates intractability to the evolutionary level. Isotropy is not
-  formalised, because relevance has no agreed formal definition, so the half of Fodor's
-  problem that concerns relevance is still open.
+  formalised: on Chapter 13's own assessment (not a claim of a cited source), relevance has
+  no agreed formal definition, and no complexity result was found for a model of revision
+  that builds in a relevance relation, so the half of Fodor's problem that concerns
+  relevance is still open.
 - **Paradigm or method.** Measurement of the constraints active in real revision episodes;
   parameterised complexity analysis of a defined relevance relation.
 - **Evidence now.** E12-28 (C, contested); E12-29 to E12-31 (B, established); E12-32 (B);
@@ -1706,14 +1718,31 @@ one per line:
 - Section 3: items 2, 3, 6, 8 and 10 no longer claim that a null or a failure would "confirm" or "remove" a claim; item 7 carries Q-28's [Marr:I] tag; items 1, 4 and 5 restated to match their entries.
 - Section 4: completion note added for three bullets.
 
+Editorial sync (2026-12-08; LLM-assisted), after the bounded editorial pass of
+`workflows/editorial_items_2026-12-08.json` and its adversarial checks, aligning the agenda
+with the corrected chapters, matrix rows and records:
+
+- Q-23: Why it matters no longer says that trained crows transferred one length beyond training; that figure is the macaques', and the monkeys and crows of the bracket task were tested only at the trained depth (the crows' three-pair depth was trained before testing; Chapter 06 §4, E13).
+- Q-25: Why it matters no longer says adults "meet the diagnostics ... with multi-step propagation least tested"; adults meet four of the five, across separate studies, and multi-step propagation has not been shown without an explicit procedure (no study reports accuracy by number of steps; mixed diamond-structure evidence; only two trained experts on longer structures). `chen2025counterbench` added to Key citations (Chapter 07 §8.1 and §8.3, E07).
+- Q-27: Status no longer says that "most networks" at child scale chose a linear rule for yes/no questions; the ATB and parasitic-gap failures are stated, and yes/no question formation is contested between one study's linear rule (`yedetore2023poor`) and a majority, not consistent, hierarchical preference (`mueller2023plant`) (Chapter 10, E14(a)).
+- Q-33: the 210-to-1 drop is now said to come from zero-shot natural-language prompts, with PlanBench's one-shot counterpart (206 against 26 of 600); `valmeekam2023planning`, which reports the zero-shot drop, now comes first in Key citations (E02).
+- Q-37: the non-linear alignment result now states its assumption (a network that solves the task), its existence-proof status and the alignment of randomly initialised networks, beside the held-out-names result (E01).
+- Q-42: "relevance has no agreed formal definition" is now marked as Chapter 13's own assessment, not a claim of a cited source, and joined to the finding that no complexity result was found for a model of revision that builds in a relevance relation (E06).
+
+Relation-section alignment (2026-12-08; LLM-assisted), after the sync above: the relation
+section's statement of Q-37's non-linear alignment result (its assumption, existence-proof
+status and the alignment of random networks) and its follow-up comparing a cited
+Blocksworld figure with Q-33 (now against the zero-shot and one-shot counts) were aligned
+with the corrected questions; nothing else in that section relied on changed text.
+
 ## Relation to the semantics and harness (non-evidential)
 
 This section relates the questions above to the Claude Fable Semantics (CFS,
 `semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
 non-evidential (ADR-0006): it adds no empirical claim and cites only keys cited above. CFS
-defines "a structural class of explanatory creativity" (its subtitle) and "does not prove
-that any human, machine, institution or lineage belongs to the classes defined" (Part 0,
-"What this document does not claim"), so no answer here can prove or refute a definition.
+"does not prove that any human, machine, institution or lineage belongs to the classes
+defined" (Part 0, "What this document does not claim"), so no answer can prove or refute a
+definition.
 Marr tags describe the cited evidence; the grain index ℓ is part–whole, not a Marr level.
 CFS-S01 to CFS-S12 (spec 01) are candidates awaiting author approval; harness items name
 their milestone (M1 and M2 implemented, M3 to M5 pending).
@@ -1725,11 +1754,11 @@ their milestone (M1 and M2 implemented, M3 to M5 pending).
    *Shows an assumption is non-trivial.* A transport's translations are "assembled port by
    port", with no stated limit on the maps, and which organization an occurrence
    instantiates is "supplied by the physical module, not by the semantics". Q-37 reports
-   that unconstrained non-linear alignment can map any network to any algorithm under
-   stated assumptions, and that implementation claims explain only under further
-   constraints on admissible maps. Whether power-set (F1) and anchoring supply such a
-   constraint is unproved; CFS-S10 separates (F1) from exact causal abstraction and does
-   not discuss the non-linear result.
+   that unconstrained non-linear alignment can map any network that solves a task to any
+   algorithm for it under stated assumptions (an existence proof), that such maps aligned
+   random networks, and that implementation claims explain only under further constraints
+   on admissible maps. Whether power-set (F1) and anchoring supply one is unproved; CFS-S10
+   separates (F1) from exact causal abstraction and does not discuss the non-linear result.
 2. **Part V, "Fidelity at a standard"; Part VIII, "Approximate transport".** Draws on Q-39
    [@feng2024language; @gurarieh2026mixing; @beckers2019approximate] [Marr:A/I]. *Supplies
    a test case.* "Fidelity as defined is exact", and "a claim at a standard is a claim at a
@@ -1831,7 +1860,7 @@ their milestone (M1 and M2 implemented, M3 to M5 pending).
 - `semantics/spec/`: generator-side relabelling; an accept/reject-only arm in M4
   evaluation; a declared bound on π before Gap 4.
 - `semantics/audit/`: an erratum to spec 02 §3.4, items 1 to 3, extending L9-05; check its
-  "0.16% vs 34.6%" against Q-33's 1 and 210 of 600.
+  "0.16% vs 34.6%" against Q-33's zero-shot and one-shot counts.
 
 Proposals cite primary sources, not this section.
 

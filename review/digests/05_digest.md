@@ -73,7 +73,8 @@ are built later or present but masked [Marr:C].
 7. The approximate number system (ANS) is ratio-limited, 8 versus 16 but not 8 versus 12 at
    6 months with continuous variables controlled [@xu2000large; @xu2005number], cross-modal
    at birth at 3:1 [@izard2009newborn], and supports approximate arithmetic at 9 months
-   [@mccrink2004large] [Marr:A]. *Replicated*; the newborn result is one group's, and a
+   [@mccrink2004large] [Marr:A]. *Replicated* for the ratio signature; the 9-month
+   arithmetic result is a single study, the newborn result is one group's, and a
    small–large split at birth admits a single-system reading [@coubart2014dissociation].
 8. A parietal P500 scales with ratio for large numbers and an occipito-temporal P400 tracks
    small cardinal values [@hyde2011neural] [Marr:I], supporting two formats [Marr:A] if the

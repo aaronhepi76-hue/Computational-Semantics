@@ -44,7 +44,8 @@ corrected against the evidence, and Table 13.3 marks each correction.
    limit on those rivals); and massive modularity, like adaptive-toolbox and resource-rational
    proposals, relocates intractability to evolution, whereas adapting a classically rational
    architecture is tractable [@rich2020how]. [Marr:C] Established (conditional on P ≠ NP);
-   isotropy remains unformalised.
+   isotropy remains unformalised, because, on the chapter's own assessment (not a claim
+   of a cited source), relevance has no agreed formal definition.
 2. **The developmental grammar-module dissociation fails.** The KE phenotype is broad and
    orofacial [@varghakhadem1995praxic; @watkins2002behavioural] [Marr:A]; FOXP2 is not a
    grammar gene [@lai2001forkhead; @marcus2003foxp2] [Marr:I]; the Williams syndrome irregular
@@ -254,7 +255,13 @@ corrected against the evidence, and Table 13.3 marks each correction.
   possibly because of recording duration [@gornov2026classical]; the Lund reply is a passage-of-time model
   [@ricci2023computational] [Marr:I]. Open.
 - **Interpretability methods.** Illusions disputed (preprint) [@makelov2024subspace;
-  @wu2024reply]; non-identifiability [@meloux2025everything] [Marr:A/I]. Open.
+  @wu2024reply]; under stated assumptions, among them that the network solves the task,
+  unconstrained non-linear alignment can map any network to any algorithm for the task (an
+  existence proof), and such maps also aligned randomly initialised networks, but with
+  disjoint training and test names only the trained network, not a randomly initialised
+  one, aligned [@sutter2025nonlinear]; Geiger, Harding and Icard restrict the maps
+  admissible for explanation to those that predict on unobserved inputs [@geiger2025causalb];
+  non-identifiability [@meloux2025everything] [Marr:A/I]. Open.
 
 ## Debates touched
 

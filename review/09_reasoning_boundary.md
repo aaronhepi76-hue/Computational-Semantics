@@ -50,7 +50,8 @@ algorithmic claim rests on their known construction. [Marr:A] alone marks claims
 procedures that rest on construction, formal analysis or argument, and probes and
 ablations of a trained network's activations; where an intervention on activations is
 aligned with an explicit causal model, the tag is [Marr:A/I] and the alignment is the
-linking inference. [Marr:C/A]
+linking inference. The convention is a rule for tagging that states the review's linking
+inference; it is not itself a claim about cognition and carries no tag.
 
 ## 1. The criteria: what the symbolic tradition says reasoning requires
 
@@ -935,12 +936,14 @@ RLVR descendant.
 Olympiad mathematics divides the same way. In formal systems a symbolic engine supplies
 correctness: AlphaGeometry's language model proposes auxiliary constructions and a
 symbolic engine performs every deduction (25 of 30 hand-translated problems)
-[@trinh2024solving], though Wu's algebraic method with that engine and no learned
-component solved 21 (preprint) [@sinha2024wus]. AlphaProof, whose proofs are checked by
-the kernel of the Lean proof assistant, solved three of five non-geometry problems at the
-2024 International Mathematical Olympiad (IMO) from hand-formalised statements
-[@hubert2025olympiad]. At IMO 2025, again from hand-formalised statements, one Lean prover
-proved four of six problems by the deadline (preprint) [@chen2025seedprover], and
+[@trinh2024solving], though Wu's algebraic method combined with that engine's deductive
+database and algebraic reasoning, with no learned component, solved 21 of the same 30 on a
+laptop CPU with a five-minute limit per problem (preprint) [@sinha2024wus]. AlphaProof,
+whose proofs are checked by the kernel of the Lean proof assistant, solved three of five
+non-geometry problems at the 2024 International Mathematical Olympiad (IMO) from
+hand-formalised statements [@hubert2025olympiad]. At IMO 2025, again from hand-formalised
+statements, one Lean prover proved four of six problems by the deadline (preprint)
+[@chen2025seedprover], and
 Aristotle, combining Lean proof search with a separate geometry solver, reported formally
 verified gold-medal-equivalent solutions to five (preprint) [@achim2025aristotle]. In
 these systems the division of labour between learned proposal and symbolic checking is
@@ -1180,12 +1183,19 @@ would have differed [@gerstenberg2017eyetracking]; the eye movements are behavio
 evidence that the judgment involves the counterfactual path. [Marr:C/A] No study gives LLMs
 nearest-possible-world items with human baselines.
 
-**Cross-system profile.** Adults pass the diagnostics on causal and counterfactual
-problems, and children pass structure sensitivity and hold factual and supposed worlds
-apart at four to five years; LLMs approach this profile only when an explicit symbolic
-procedure or state is imposed, and even then fall short of human accuracy on
-CounterBench; animals pass within a trained or ecological domain but transfer poorly
-(Chapters 04 and 07); the diagnostics carry the linking inference. [Marr:C/A] On the symbolic reading, an inference rather than a finding
+**Cross-system profile.** Adults pass the diagnostics applied to them on causal and
+counterfactual problems, though only across separate studies. Untrained adults are
+structure-sensitive, but no study reports their accuracy as a function of the number of
+causal steps, and their answers sometimes shift with question order toward backtracking
+to causes [@gerstenberg2013back] (Chapter 07). The CounterBench human baseline, on
+nonsense-name queries over structures of five to nine events, comes from two PhD students
+with expertise in causal inference who had practice items and reasoning guidelines
+[@chen2025counterbench], so it shows multi-step propagation under an explicit procedure.
+Children pass structure sensitivity and hold factual and supposed worlds apart at four to
+five years; LLMs approach this profile only when an explicit symbolic procedure or state
+is imposed, and even then fall short of that trained human baseline on CounterBench;
+animals pass within a trained or ecological domain but transfer poorly (Chapters 04 and
+07); the diagnostics carry the linking inference. [Marr:C/A] On the symbolic reading, an inference rather than a finding
 of any one study, the missing ingredient in unscaffolded models is an operation over a
 structured representation that applies whatever the content. [Marr:A]
 
@@ -1549,6 +1559,24 @@ Proposals cite primary sources, not this section.
 - T06, Section 7: the reconciliation sentence no longer presents compatibility as the authors' reading; they describe Lampinen's result as superiority on shallow, "ecologically realistic" centre-embedding and test greater depths without comparing the two directly, so "does not contradict" is marked as this review's inference, and the models are added to the differences (Chinchilla against 12 open-weight models). Paragraph rewrapped.
 - Digest: the nested-agreement challenge says the same ("its authors read the two results as compatible" replaced).
 - Checked without change: the two-shot and eight-shot statements, the 7B, deeper-nesting and reanalysis clauses, and the preprint's figures (56 of 65, 0.67, 0.59, all models but one, parity of the best two) match the published Lampinen paper, arXiv 2612.01176 v2 and the records; the 8.5-million-word statement matches Yedetore et al. section 6.4 (T08).
+
+### Editorial pass (2026-12-08)
+
+Group B of `workflows/editorial_items_2026-12-08.json`, items E09 and, for consistency, E07 (LLM-assisted).
+
+- E09 (a), §10: the denominator for Wu's method is stated: with the deductive database and algebraic reasoning and no learned component it solved 21 of the same 30 IMO-AG-30 problems, on a laptop CPU with a five-minute limit per problem (`sinha2024wus` record; arXiv abstract, v2).
+- E09 (b), Introduction, "Marr-level convention": the closing [Marr:C/A] removed; a sentence states that the convention is a tagging rule that states the review's linking inference, not a claim about cognition, and carries no tag.
+- E07 (consistency with Chapter 07), §12 cross-system profile: "Adults pass the diagnostics on causal and counterfactual problems" narrowed to the diagnostics applied to adults (structure sensitivity; nonsense variable names, two annotators), across separate studies, with multi-step propagation untested and order-dependent backtracking [@gerstenberg2013back].
+- Digest: states none of these matters; no change.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the group B fix to items E09 and, for consistency, E07 (LLM-assisted; `sinha2024wus` and `chen2025counterbench` records, arXiv 2404.06405 v2 and 2502.11008 v2 full text read).
+
+- E07 (consistency), §12 cross-system profile: the fix listed "nonsense variable names, with two annotators" among diagnostics adults pass while saying that propagation through several steps is untested in adults, although CounterBench's items require propagation over structures of five to nine events. The paragraph now separates untrained adults (structure-sensitive; no study reports accuracy by number of steps; order-dependent backtracking) from the CounterBench baseline, two PhD students in causal inference with practice items and reasoning guidelines, which shows multi-step propagation under an explicit procedure; LLMs fall short of "that trained human baseline".
+- Digest: key claim 17's human figure now reads "97.75% for two trained annotators with reasoning guidelines".
+- E09 (a), §10: "21 of the same 30" matches the arXiv abstract ("21 out of 30"); kept. E09 (b): the tag removal and the added sentence are kept.
+- Checked without change: no line in the relation section or the relation sub-sections of this log changed.
 
 ### Relation stage
 

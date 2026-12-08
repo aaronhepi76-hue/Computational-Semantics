@@ -823,10 +823,13 @@ solutions, incoherent world models).
 ## Challenges and responses
 
 **1. Triviality (non-linear representation dilemma).** With unconstrained alignment maps,
-any network can be shown to implement any algorithm, including untrained networks
-[@sutter2025nonlinear]. *Response from the causal-abstraction side:* Geiger, Harding and
-Icard read this as a triviality argument stronger than Putnam's, one that Chalmers-style
-causal and counterfactual requirements do not block; rather than tightening the analysis
+any network that solves a task can, under five stated assumptions, be shown to implement
+any algorithm for it (an existence proof); empirically, non-linear maps also aligned
+randomly initialised networks, though for IOI not when training and test names were
+disjoint [@sutter2025nonlinear] [corrected 2026-12-08, see addendum]. *Response from the
+causal-abstraction side:* Geiger, Harding and Icard read this as a triviality argument
+stronger than Putnam's, one that Chalmers-style causal and counterfactual requirements do
+not block; rather than tightening the analysis
 of implementation, they accept the minimal notion and argue that an implementation claim
 is explanatory only under further constraints on the admissible maps, motivated by goals
 such as prediction on unobserved inputs and under further learning [@geiger2025causalb;
@@ -1103,6 +1106,20 @@ heads?**
   the algorithmic level [@fodor1988connectionism; @marcus2001algebraic]. No reply to this
   paper was found. The open question on heads "in models from other groups' training runs"
   stays open; an independent test would still need the interventions listed there.
+
+## Addendum: editorial sync (2026-12-08)
+
+LLM-assisted factual correction carried over from the 2026-12-08 editorial pass (item E01),
+which checked the sutter2025nonlinear record against arXiv 2507.08802 v2 (Theorem 1 and
+App. F, five assumptions, the fifth that the network solves the task; Sec. 7, an existence
+proof with no guarantee of learnability or generalisation; App. I.2.3 and Fig. 12, no
+alignment found for the randomly initialised Pythia-410m with disjoint names, while the
+trained model aligned, perfectly with non-linear maps and reasonably with linear ones).
+*Challenges and responses*, item 1, first sentence, said that "any network can be shown to
+implement any algorithm, including untrained networks", which joined the theorem (which
+assumes a network that solves the task) to the empirical random-network result. It now
+states the assumption, the existence-proof status and the disjoint-names limit. The
+response and assessment that follow are unchanged. [Marr:A/I]
 
 ## Sources
 

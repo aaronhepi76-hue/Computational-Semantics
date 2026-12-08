@@ -17,8 +17,9 @@ variable-like mechanisms in trained networks (binding indices, abstract-variable
 addressable dereferencing, structured circuits), but these mechanisms are approximate,
 dependent on seed and training data, and sometimes mixed with heuristics. The same
 literature shows that a claim that a network implements an algorithm is informative only
-relative to a constrained class of alignment maps and to tests on new fillers, because
-unconstrained maps align any network with any algorithm [@sutter2025nonlinear],
+relative to a constrained class of alignment maps and to tests on new fillers, because,
+under stated assumptions, unconstrained maps can align any network that solves a task with
+any algorithm for it [@sutter2025nonlinear],
 interventions can recruit dormant pathways [@makelov2024subspace], and several algorithms
 can fit one network [@meloux2025everything].
 
@@ -182,9 +183,12 @@ Rows that record counter-evidence say so in the "What it shows" cell.
   [@sutter2026parasite]. Response: the illusion criterion would reject intuitive, correct
   explanations, and the reported cases reflect training and evaluation choices (preprint)
   [@wu2024reply]. No agreed test resolving the dispute has been published. [Marr:A/I]
-- **E11-32 (non-linear representation dilemma), limit on every positive row.** With
-  unconstrained maps any network, including an untrained one, can be aligned with any
-  algorithm [@sutter2025nonlinear]. Response: Geiger, Harding and Icard accept the minimal
+- **E11-32 (non-linear representation dilemma), limit on every positive row.** Under five
+  stated assumptions, among them a network that solves the task, unconstrained maps can
+  align any network with any algorithm for the task (an existence proof); empirically,
+  non-linear maps also aligned randomly initialised networks, though with disjoint training
+  and test names no alignment was found for the random model while the trained model
+  aligned [@sutter2025nonlinear]. Response: Geiger, Harding and Icard accept the minimal
   notion of implementation and require further constraints, motivated by prediction on
   unobserved inputs and under further learning, for explanatory claims
   [@geiger2025causalb]; the JMLR theory treats the choice of translation as an empirical
@@ -294,3 +298,4 @@ Rows that record counter-evidence say so in the "What it shows" cell.
   Lakretz reply kept. B and status unchanged.
 - 2026-12-07 round 3, sync stage (T06, proposed by the group that re-read Lampinen 2024): E11-08's Result cell and its contested entry now say that Chinchilla beat the human error rates with two-shot or eight-shot prompts (three prompts of each kind; lampinen2024can record, pass p92), and that the prompt with which the preprint's two best models reached parity was Lampinen's own eight-shot prompt, in agreement judgements (zhang2026humanlike record, S5.4). Strength B and Status unchanged.
 - 2026-12-07 round 3, sync stage: the assembled `bibliography/evidence_matrix.md` now carries E11-08's Result cell as it stands here, and its shortened E11-07/E11-08 contested entry was rewritten to match.
+- 2026-12-08, editorial sync (E01, LLM-assisted): the introduction no longer says that unconstrained maps "align any network with any algorithm"; it now says that, under stated assumptions, they can align any network that solves a task with any algorithm for it. The E11-32 contested entry no longer says that "any network, including an untrained one, can be aligned": it now gives the five assumptions (among them a network that solves the task), the existence-proof status, the alignment of randomly initialised networks, and the disjoint-names result (no alignment for the random model; the trained model aligned), as row E11-32 already states. Row cells unchanged; the assembled introduction and shortened E11-31 to E11-34 entry were changed to match.

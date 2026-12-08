@@ -20,8 +20,9 @@ cases or studies, whereas relational matrix reasoning is impaired in an aphasic 
 (though not in two selected cases); this blocks the inference
 from fluent text to thought, but with its linking premises it licenses only a necessity
 claim, graded by that evidence, not that thought lacks language-like constituent structure
-[Marr:I → A]. The inference from fluent text to knowledge of a grammar is unsupported,
-because the evidence offered measures string
+[Marr:I/A; the link: with its stated linking premises, the neural dissociation (I)
+licenses a necessity claim at the algorithmic level (A)]. The inference from fluent text
+to knowledge of a grammar is unsupported, because the evidence offered measures string
 distributions, and Mahowald et al.'s "formal competence" includes statistical regularities
 whereas an I-language is a generative procedure [Marr:C]. The impossible-languages argument
 is false in its popular "equal facility" form, but its narrow form, an asymmetry between
@@ -32,7 +33,8 @@ difference is not the analogue of human neural selectivity [Marr:A; Marr:I]. Lan
 models use hierarchical information causally through sparse, construction-specific, bounded
 mechanisms, none shown to be recursive [Marr:A]. The chapter
 ends with eight conditions (C1–C8) for a model of linguistic competence; tested models fail
-C1 and the rest are untested or unmet [Marr:C/A].
+C1 on ATB and parasitic gaps, with question formation and islands contested, and the rest
+are untested or unmet [Marr:C/A].
 
 ## Key claims
 
@@ -93,7 +95,8 @@ C1 and the rest are untested or unmet [Marr:C/A].
    "partially confirmed" [@smith1993learning] (quotations checked only against a
    non-publisher transcription); adults and children favour structure
    [@culbertson2014language; @crain1987structure] [Marr:C/A]. Adults learned Musso et al.'s
-   unreal rules (three of six count-based) to 92–94% accuracy, more slowly, while Broca's
+   six unreal rules (three of them count-based: both negation rules and the Japanese past
+   tense) to 92–94% accuracy, more slowly, while Broca's
    area rose for real rules only (n = 8 per language) [@musso2003broca;
    @tettamanti2002neural] [Marr:I]. A linear grammar was learned above chance with no
    significant hierarchical advantage in a language task [@srinivas2025pattern]
@@ -118,20 +121,23 @@ C1 and the rest are untested or unmet [Marr:C/A].
    (non-peer-reviewed manuscript) [Marr:C/A]. Contested.
 10. **Data-matched poverty of the stimulus.** LLMs violate the ATB generalisation children
     acquire [@katzir2023large] [Marr:C/A]; from child-sized input, networks fail ATB and
-    parasitic gaps [@lan2024large] and prefer a linear yes/no rule [@yedetore2023poor]; only
-    tree-structured models generalise hierarchically [@mccoy2020syntax] [Marr:C/A].
-    Failures replicated with caveats; contested in part, as the child-scale evidence is
-    mixed: filler–gap dependencies and islands
-    acquired from 90 million tokens of adult-directed text upwards [@wilcox2024using], and
+    parasitic gaps [@lan2024large] and, in one study, prefer a linear yes/no rule
+    [@yedetore2023poor]; only tree-structured models generalise hierarchically
+    [@mccoy2020syntax] [Marr:C/A].
+    The tree-structure result is replicated with caveats; the ATB and parasitic-gap failure
+    from child-sized input rests on a single controlled study; the linear yes/no rule from
+    child-directed speech is contested. The child-scale evidence is mixed: filler–gap
+    dependencies and islands acquired from 90 million tokens of adult-directed text upwards
+    [@wilcox2024using], and
     pretraining on 5 million words of child-directed speech, a child-scale amount
     [@yedetore2023poor], induced a majority (0.73), not consistent, hierarchical preference
     in question formation, with passivisation near ceiling for every corpus (English, two
     tasks, T5 only) [@mueller2023plant] [Marr:C/A].
 11. **No typology, no competence–performance or grammaticality–likelihood distinction, no
     interpretable theory** [@katzir2023large; @kodner2023linguistics] (preprint)
-    [@rawski2019free; @lidz2026llms] [Marr:C]. Contested [@futrell2025linguistics;
-    @futrell2026fight]. Description-length networks learn aⁿbⁿ, aⁿbⁿcⁿ and addition
-    exactly [@lan2022minimum] [Marr:A].
+    [@rawski2023modern] (non-peer-reviewed) [@rawski2019free; @lidz2026llms] [Marr:C].
+    Contested [@futrell2025linguistics; @futrell2026fight]. Description-length networks
+    learn aⁿbⁿ, aⁿbⁿcⁿ and addition exactly [@lan2022minimum] [Marr:A].
 12. **Behavioural failures depend on read-out.** Yes-bias and instability
     [@dentella2023systematic], chance comprehension [@dentella2024testing] and failed
     syntax-to-meaning mapping [@leivada2023dalle; @murphy2025fundamental] [Marr:C] versus
@@ -164,7 +170,7 @@ C1 and the rest are untested or unmet [Marr:C/A].
 | Constituent-size and intracranial parsing | Adults (fMRI, intracranial) | Constituent size; pseudowords; parser model comparison | Activity tracks constituents; drops at phrase closure | [@pallier2011cortical; @nelson2017neurophysiological] | [Marr:I]; [Marr:A/I] |
 | Impossible-rule learning | Savant and four controls; adults | Possible, impossible, structure-independent rules | Word-counting rule defeats all learners; unreal rules otherwise learned to high accuracy; Broca's rises for possible rules only | [@smith1993learning; @tettamanti2002neural; @musso2003broca] | [Marr:C/A]; [Marr:I] |
 | Impossible languages in models | GPT-2 small; nine and twelve languages | Shuffles, reversals, hop rules | Shuffles separated; hop gaps small; no systematic cross-language separation | [@kallini2024mission; @ziv2026biasless; @yang2025anything] | [Marr:A] |
-| Data-matched generalisation | LSTMs, Transformers on child-sized input | ATB, parasitic gaps, question formation | Fail to acquire; linear rule preferred | [@lan2024large; @yedetore2023poor; @mccoy2020syntax] | [Marr:C/A] |
+| Data-matched generalisation | LSTMs, Transformers on child-sized input | ATB, parasitic gaps, question formation | ATB and parasitic gaps not acquired; linear yes/no rule preferred in one study (contested by a majority hierarchical preference after child-directed pretraining [@mueller2023plant]) | [@lan2024large; @yedetore2023poor; @mccoy2020syntax] | [Marr:C/A] |
 | Number units and nesting | LSTM and Transformer LMs; humans | Unit ablation; nested agreement | Ablation drops agreement 87.2% to 54.2%; models below, humans above chance on nesting zero-shot (not under a short prompt on the long-nested stimuli [@lampinen2024can]; prompted parity, not superiority, at greater depths in a preprint [@zhang2026humanlike]) | [@lakretz2019emergence; @lakretz2021mechanisms; @lakretz2022transformers] | [Marr:A]; [Marr:C] |
 
 ## Challenges and responses
@@ -242,6 +248,7 @@ C1 and the rest are untested or unmet [Marr:C/A].
 - **LLMs have "overturned" impossibility claims** [@mahowald2024dissociating]. Response:
   the poverty-of-the-stimulus argument concerns children's input, not any input
   [@chomsky1980rules; @legate2002empirical], so the test is matched data, where models fail
+  on ATB and parasitic gaps and, in one study, prefer a linear yes/no rule
   [@katzir2023large; @yedetore2023poor; @lan2024large] [Marr:C/A]. Status: contested; the
   authors' own proviso about realistic data points to the matched-data test, where results
   are mixed (claim 10).
@@ -325,7 +332,7 @@ addressable memory is not addressed directly.
 | | Children | Structure-dependent hypotheses [@crain1987structure] | [Marr:C/A] |
 | | LSTM and Transformer LMs | Hierarchical information used causally but bounded; below chance on nesting (Transformers only zero-shot [@lampinen2024can]); no recursive mechanism [@lakretz2019emergence; @lakretz2021mechanisms; @lakretz2022transformers] | [Marr:A]; [Marr:C] |
 | | Tree-structured models, RNNGs | Hierarchical generalisation; better on structural tests [@mccoy2020syntax; @wilcox2019structural] | [Marr:A] |
-| Systematic OOD generalisation | Language models | Very low structural generalisation; 0% on deeper centre embedding [@yao2022structural; @kim2022uncontrolled; @li2023slog]; linear rule from child-sized input [@yedetore2023poor] | [Marr:C]; [Marr:C/A] |
+| Systematic OOD generalisation | Language models | Very low structural generalisation; 0% on deeper centre embedding [@yao2022structural; @kim2022uncontrolled; @li2023slog]; linear rule from child-sized input in one study, contested [@yedetore2023poor; @mueller2023plant] | [Marr:C]; [Marr:C/A] |
 | | Compositional parser; RASP program | 99.5–100% on deeper embedding; near-perfect on most structural splits, so a transformer-expressible solution exists [@li2023slog; @bruns2025exploring] (the latter a preprint) | [Marr:C]; [Marr:A] |
 | | Structured belief state | Zero-shot ToM gains and OOD robustness [@sclar2023minding] | [Marr:A] |
 | Truth-preserving inference | Adults | Imaging contested and bearing on engagement only; inferential core of deduction does not require the language network on one stimulation study of 15 adults and two-patient aphasia data, neither independently replicated, with no purely deductive task given in aphasia; frontal lesions that spare language impair deduction (language not sufficient); generation untested [@monti2009boundaries; @prado2011brain; @coetzee2022dissociating; @kean2026evidence; @reverberi2009cortical] | [Marr:I]; [Marr:A/I] |

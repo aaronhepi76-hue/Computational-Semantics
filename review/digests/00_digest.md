@@ -65,9 +65,13 @@ worry, now partly formal, binds every architecture [Marr:C/A].
    [@dayan2009neurocomputational; @piccinini2013neural] [Marr:I]. Only Dayan's opening
    paragraph is verified; his separation doubt is known through an encyclopedia
    [@rescorla2015computational], and his further objections are unchecked.
-6. Under stated assumptions, non-linear maps can align any network with any algorithm
-   [@sutter2025nonlinear] [Marr:A/I]. *Single study with proof*; the class of admissible
-   maps is part of the hypothesis [@geiger2025causalb].
+6. Under five stated assumptions, among them that the network solves the task, non-linear
+   maps can align any network with any algorithm for the task [@sutter2025nonlinear]
+   [Marr:A/I]. *Single study with an existence proof*, which guarantees neither learnability
+   nor generalisation: with disjoint training and test names no alignment was found for a
+   random model, whereas the trained model aligned. The class of admissible maps is part of
+   the hypothesis; for explanation, Geiger, Harding and Icard restrict it to maps that
+   predict on unobserved inputs [@geiger2025causalb].
 7. The insect heading bump lies over fixed columns but is read downstream as a continuous
    phasor [@seelig2015neural; @lyu2022building; @westeinde2024transforming]: a D1 register
    with an analog value [Marr:A/I]. *Recordings established; the format reading is an
@@ -152,8 +156,9 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   learning; no effect, Bayes factors favouring the null (BF01 = 29.72), null also in the
   subset matching the original design [@visser2026manybabies] [Marr:A].
 - **Alignment of a random network** (language model): non-linear maps reached 100%
-  interchange-intervention accuracy for a task the model could not perform, but no alignment
-  with disjoint names [@sutter2025nonlinear] [Marr:A/I].
+  interchange-intervention accuracy for a task the model could not perform, but with
+  disjoint training and test names no alignment was found for the random model, while the
+  trained model still aligned [@sutter2025nonlinear] [Marr:A/I].
 
 ## Challenges and responses
 

@@ -163,14 +163,20 @@ contested [Marr:A].
     predicts and trains false belief [@devilliers2002complements; @milligan2007language;
     @hale2003influence] [Marr:A] but load-matched interference shows no language-specific
     online role [@dungan2012matched] [Marr:A]. *Contested*.
-17. **Counterfactual inference.** Human adults meet five diagnostics separating structured
-    counterfactual inference from foregone-outcome representation, but only across
+17. **Counterfactual inference.** Human adults meet four of the five diagnostics separating
+    structured counterfactual inference from foregone-outcome representation, only across
     separate studies [@rafetseder2013counterfactual; @gerstenberg2017eyetracking;
     @santamaria2005counterfactual; @nieuwland2012if] [Marr:A/I]; children succeed with
-    novel causal structures by 4 to 5 [@nyhout2019mature]; multi-step propagation is the
-    least tested and adults sometimes backtrack [@rips2010two; @gerstenberg2013back]
-    [Marr:A]; animals show components only [@hayden2009fictive; @steiner2014behavioral]
-    [Marr:A]. *Replicated with caveats* in humans; *untested* in animals.
+    novel causal structures by 4 to 5 [@nyhout2019mature]; multi-step propagation has not
+    been shown without an explicit procedure (no study reports adult accuracy by number of
+    steps; diamond-structure answers are mixed, fitting reasoning along the untouched path
+    but read by the authors as local updating; two causal-inference experts with reasoning
+    guidelines scored about 98 per cent on queries over five- to nine-event structures
+    [@chen2025counterbench]) and adults sometimes backtrack [@rips2010two;
+    @gerstenberg2013back] [Marr:A]; animals show components only [@hayden2009fictive;
+    @steiner2014behavioral] [Marr:A]. *Replicated with caveats* in humans for four
+    diagnostics, multi-step propagation *untested* without an explicit procedure;
+    *untested* in animals.
 18. **Deduction.** Rule and model accounts share a structured format
     [@rips1994psychology; @braine1998mental; @johnsonlaird2010mental] [Marr:A]; none of
     twelve syllogistic theories is adequate [@khemlani2012theories]; relational complexity
@@ -340,7 +346,8 @@ contested [Marr:A].
   after these tests, and the paper's 10,000 to 25,000 trials before about 60 per cent on
   length 4 has unspecified scope) [@jiang2018production; @ferrigno2020recursive;
   @liao2022recursive] [Marr:A]; transfer depth is shallow (one or two items beyond
-  training) [Marr:A]; human mentalising depth is capacity-limited [Marr:A];
+  training in the macaques; the crows, whose raised depth of three pairs was trained, were
+  tested only at the trained depth) [Marr:A]; human mentalising depth is capacity-limited [Marr:A];
   Kanzi parsed flatly [@truswell2017dendrophobia] [Marr:A]; no animal test of embedded
   attitudes [Marr:A].
 - **Systematic OOD generalisation**: crows transfer to novel bracket pairs [Marr:A]; no
@@ -352,9 +359,9 @@ contested [Marr:A].
   aphasia [Marr:A/I];
   disjunctive syllogism by about 3, exclusion by 20 months, 12-month result contested
   [@mody2016emergence; @feiman2022development; @cesanaarlotti2018precursors] [Marr:A];
-  structured counterfactual inference met by adults across separate studies, with
-  multi-step propagation least tested and some backtracking; untested in animals
-  [Marr:C/A].
+  structured counterfactual inference met by adults on four of five diagnostics across
+  separate studies, with multi-step propagation not shown without an explicit procedure
+  and some backtracking; untested in animals [Marr:C/A].
 - **Addressable memory**: not assessed directly; number words may hold cardinality in
   memory (contested) [Marr:A], and homesigners' number gestures do not serve as cardinal
   summaries [@spaepen2013generating] [Marr:A].
@@ -380,7 +387,8 @@ contested [Marr:A].
   processing measure, and do music and action primes replicate?
 - Are trained baboons or macaques graded by MDL; any non-human regularity effect by touch?
 - Does mindreading depth correlate with spatial centre-embedding depth?
-- Does adults' counterfactual accuracy fall with the number of propagation steps, and when
-  does question order make them backtrack?
+- Do adults without an explicit procedure propagate a counterfactual change through
+  several causal steps, does accuracy fall with the number of steps, and when does
+  question order make them backtrack?
 - Can any animal compute a never-experienced counterfactual outcome, or transfer a
   structured operation across core domains?

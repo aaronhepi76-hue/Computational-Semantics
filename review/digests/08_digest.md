@@ -188,8 +188,10 @@ quantitative or bound content to causal tests of independence and addressing [Ma
   [Marr:A/I]. Response: different functions [@frankland2020two]; co-firing independent
   populations [@bausch2026distinct]. **Population geometry as abstraction without symbols**
   [@bernardi2020geometry; @courellis2024abstract]: factorized subspaces implementing variables
-  is permitted, not compelled [Marr:A/I]. Decoding does not show use
-  [@jonas2017could] [Marr:A/I].
+  is permitted, not compelled [Marr:A/I]. Decoding does not show use (the chapter's
+  inference) [Marr:A/I]; in a microprocessor whose algorithm is known, five transistors
+  strongly tuned to displayed luminance were not directly related to the luminance to be
+  written, and standard analyses did not recover the algorithm [@jonas2017could] [Marr:A/I].
 - **Against synchrony** [@shadlen1999synchrony] [Marr:I]. Response: oscillatory signatures
   [@martin2017mechanism; @lisman2013theta]; no direct test of phase-coded binding. Open.
 - **Grid instability** in darkness and rescaling [@chen2016absence;

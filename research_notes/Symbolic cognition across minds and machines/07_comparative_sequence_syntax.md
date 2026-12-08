@@ -362,9 +362,13 @@ non-recursive sequence memory is contested.
 42. Liao, Brecht, Johnston and Nieder ran the same bracket protocol with two carrion crows.
     The crows transferred centre-embedded structure to never-seen bracket pairings and
     performed "on par with" 3- to 4-year-old children, better than macaques on first
-    exposure. After training on longer, three-pair lists, they also produced mostly
-    centre-embedded sequences on novel three-pair combinations; the authors did not test
-    transfer to depths beyond those trained. [corrected by verifier] [Marr:A]
+    exposure. After training on longer, three-pair lists, centre-embedded sequences were
+    the most frequent classified response on novel three-pair combinations (about 43 % of
+    completed sequences, 579 of 1343, far above a chance level under 1 %, 6 of 720 orders;
+    about 1 % crossed; none tail-embedded); the authors did not test transfer to depths
+    beyond those trained, because "even human children struggle with spontaneously
+    generalizing to deeper center-embedded structures". [corrected by verifier; corrected
+    2026-12-08, see addendum] [Marr:A]
     [Evidence:comparative] [@liao2022recursive]
 43. A reanalysis published online in October 2026 pooled previously published data
     (Ferrigno et al. 2020; Liao et al. 2022) with newly collected data; the combined
@@ -731,7 +735,7 @@ depths and role–filler independence. The closest candidates combine meaning wi
 | jiang2018production | Sequence production on a hexagon touchscreen | 2 rhesus macaques; preschool children | Repeat vs mirror grammars; novel and longer sequences; two-level embedding (one monkey) | Monkeys trained on lengths 2 and 3 generalise to novel and untrained longer sequences (length 4; length 5 in one monkey); only later length-4 training brought them to ~60% correct on length 4 (authors: 10,000–25,000 training trials, scope unspecified; addendum S13); children learn after ~5 demonstrations [corrected by verifier] | Supra-regular production possible with training; human advantage in speed and strategy | A | single study (convergent with malassis2020baboons) |
 | malassis2020baboons | Target-tracking prediction (RT to violations) | 14 Guinea baboons; humans | Mirror (context-free) vs repeat (context-sensitive) location sequences | Baboons sensitive to mirror violations only; humans to both | Context-free but not context-sensitive sensitivity in baboons | A | single study |
 | ferrigno2020recursive | Bracket-sequence generation with transfer | 3 rhesus macaques; US adults; Tsimane' adults; US children 3–5 | Training lists ambiguous between recursive and other orders; novel bracket pairs | Humans induce centre-embedding spontaneously; 2/3 monkeys after extra exposure | Recursive sequencing robust in humans; claimed not unique | A | contested (lakretz2021recursive, preprint); partly replicated in crows (liao2022recursive) |
-| liao2022recursive | Same bracket protocol | 2 carrion crows | Novel pairings; deeper embedding | Crows on par with children, above macaques | Claimed recursive capacity outside primates | A | contested (rey2023associative) |
+| liao2022recursive | Same bracket protocol | 2 carrion crows | Novel pairings; three-pair depth, trained before testing | Crows on par with children, above macaques | Claimed recursive capacity outside primates | A | contested (rey2023associative) |
 | rey2012centreembedded | Paired-associate training then free ordering | Guinea baboons | Intensive pair training on visual shapes | Spontaneous centre-embedded response order | Associative target account of centre-embedding | A | contested (ferrigno2020recursive: transfer to novel items; poletiek2016baboons) |
 | wang2015representation | fMRI with tone sequences | Untrained macaques; humans | Number of tones x repetition pattern | Shared parietal and prefrontal coding; joint coding only in human IFG/STG | Human-specific circuit integrating sequence properties | I | single study |
 | zhang2022working | Spatial sequence reproduction | Macaques; children; adults | Sequences with geometric relations between items | Only humans extract relations and chunk | Human compression of sequences into structured codes | A | single study |
@@ -1139,6 +1143,22 @@ works and no record changed.
   still named a second key and described it as a duplicate. It now names only
   `berwick2016why`, the key the note's findings, R49 and Sources already use. Nothing
   else in R49 changed. [@berwick2016why]
+
+## Addendum: editorial sync (2026-12-08)
+
+LLM-assisted factual corrections carried over from the 2026-12-08 editorial pass (item E13)
+and its adversarial check, both against the full text of Liao et al. (2022; PMC9629703,
+Results, experiment 3, and Discussion). Finding 42 said that after three-pair training the
+crows "produced mostly centre-embedded sequences" on novel three-pair combinations. The
+proportion was about 43 % of completed sequences (579 of 1343): the most frequent
+classified response and far above a chance level under 1 % (6 of 720 orders), against
+about 1 % crossed and no tail-embedded sequences, but not a majority. The finding now
+gives these figures and the authors' reason for not testing deeper nesting. In the
+landmark table, the manipulation "deeper embedding" now reads "three-pair depth, trained
+before testing", since the crows were trained on three-pair lists before the three-pair
+test. The *Challenges and responses* wording ("continued to produce centre-embedded
+sequences on novel combinations at that depth") is consistent with the corrected figures
+and was not changed. [Marr:A] [Evidence:comparative] [@liao2022recursive]
 
 ## Sources
 

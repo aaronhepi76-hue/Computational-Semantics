@@ -93,8 +93,8 @@ qualified, not withdrawn. [Marr:C/A]
    goal translation caused every planner failure [@guan2023leveraging]. [Marr:C] Single
    studies.
 10. **Mathematics.** AlphaGeometry's constructions added 11 to the engine's 14 (25 of 30)
-    [@trinh2024solving]; Wu's method with the engine solves 21 unaided (preprint)
-    [@sinha2024wus]. AlphaProof's soundness is "guaranteed by Lean's kernel", on
+    [@trinh2024solving]; Wu's method with the engine solves 21 of the same 30 unaided
+    (preprint) [@sinha2024wus]. AlphaProof's soundness is "guaranteed by Lean's kernel", on
     expert-formalised statements [@hubert2025olympiad]. [Marr:A]; [Marr:C] Single studies,
     unreplicated on newly formalised problems.
 11. **Logic, vision, program synthesis.** Logic-LM, LINC and SatLM are faithful to the
@@ -129,8 +129,8 @@ qualified, not withdrawn. [Marr:C/A]
 | Mystery Blocksworld | GPT-4 | Structure-preserving renaming of actions and predicates | 210/600 to 1/600 zero-shot; 26/600 one-shot | [@valmeekam2023planning] | [Marr:C]; [Marr:C/A] |
 | Self-critique versus sound verifier | GPT-4 on four domains | LLM vs sound verifier; binary vs first-error feedback; resampling control | Self-critique hurt in 3/4; sound verifier mid-80s; resampling keeps most gain | [@stechly2025self] | [Marr:C]; [Marr:C/A] |
 | Corrupted-trace training | Transformers trained from scratch on A* traces | Valid vs corrupted traces; GRPO | Similar accuracy; GRPO raised accuracy, not trace validity | [@valmeekam2025beyond] | [Marr:C/A] |
-| o1 on PlanBench | o1-preview | Standard, obfuscated, larger instances | 97.8%, 52.8%, 23.63%; Fast Downward solved all, guaranteed, in about 0.27 s | [@valmeekam2024llms] (preprint) | [Marr:C] |
-| AlphaGeometry ablation and re-examination | AlphaGeometry; Wu's method | Removing components | Engine 14, constructions +11 (25/30); Wu plus engine 21; combined 27 | [@trinh2024solving; @sinha2024wus] (latter preprint) | [Marr:A] |
+| o1 on PlanBench | o1-preview | Standard, obfuscated, larger instances | 97.8%, 52.8%, 23.63%; Fast Downward solved all 600 standard and obfuscated instances, guaranteed, in about 0.27 s (no planner run reported on larger or unsolvable instances) | [@valmeekam2024llms] (preprint) | [Marr:C] |
+| AlphaGeometry ablation and re-examination | AlphaGeometry; Wu's method | Removing components | Engine 14, constructions +11 (25/30); Wu plus engine 21/30; combined 27/30 | [@trinh2024solving; @sinha2024wus] (latter preprint) | [Marr:A] |
 | Semantic equivalence of PDDL | GPT-4o | Equivalence check against ground truth | 94.4% solvable, 24.8% correct | [@zuo2025planetarium] | [Marr:C] |
 
 ## Challenges and responses

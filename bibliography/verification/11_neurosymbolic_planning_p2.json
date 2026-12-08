@@ -126,7 +126,7 @@
   "status": "verified",
   "claim_fidelity": "supported",
   "evidence_url": "https://openreview.net/forum?id=aKRtC45gle",
-  "note": "arXiv record matches (comment 'Work in Progress'). Abstract: Wu's method alone 15/30; with DD and angle/ratio/distance chasing 21/30 on a CPU-only laptop, 5 min per problem; with AlphaGeometry 27/30. A version titled 'Wu's method boosts symbolic AI ...' appeared at the NeurIPS 2024 MATH-AI workshop (OpenReview aKRtC45gle); the Gaps line saying no peer-reviewed version existed was corrected to note this workshop paper."
+  "note": "arXiv record matches (comment 'Work in Progress'). Abstract: Wu's method alone 15 (of the 26 problems that could be translated into JGEX; footnote 1: 4 of the 30 were untranslatable; the abstract says only 'solve 15 problems'); with DD and angle/ratio/distance chasing 21/30 on a CPU-only laptop, 5 min per problem; with AlphaGeometry 27/30. A version titled 'Wu's method boosts symbolic AI ...' appeared at the NeurIPS 2024 MATH-AI workshop (OpenReview aKRtC45gle); the Gaps line saying no peer-reviewed version existed was corrected to note this workshop paper. 2026-12-08 editorial sync: '15/30' corrected to 15 of the 26 translatable problems after reading arXiv 2404.06405 v2, footnote 1 (LLM-assisted); 21/30 and 27/30 confirmed in the abstract and Section 2."
  },
  {
   "key": "chou2000deductive",

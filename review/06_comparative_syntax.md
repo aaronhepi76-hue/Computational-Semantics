@@ -265,9 +265,15 @@ after additional exposure, after which two produced significantly more centre-em
 than crossed responses. The authors conclude that "the capacity itself is not unique to
 humans" [@ferrigno2020recursive] [Marr:A]. Two carrion crows transferred centre-embedded
 structure to never-seen pairings, "on par with" children aged 3–4 and better than macaques
-on first exposure; after training on three-pair lists they mostly produced
-centre-embedded sequences on novel three-pair combinations, but transfer beyond the
-trained depth was not tested [@liao2022recursive] [Marr:A]. A pooled reanalysis, online in
+on first exposure. The authors then raised the depth from two to three bracket pairs, but
+trained the crows on three-pair lists before testing them on novel three-pair
+combinations; centre-embedded sequences were then the most frequent classified response
+(about 43% of completed sequences, far above a chance level under 1%, against about 1%
+crossed and no tail-embedded ones). The authors say they "shied away" from testing deeper
+nesting than trained, because even human children struggle to generalise spontaneously to
+deeper centre-embedded structures, so transfer beyond the trained depth was not tested
+[@liao2022recursive] [Marr:A]. A pooled
+reanalysis, online in
 October 2026, combined these data with new data across ages, populations and species. It
 found evidence of hierarchical reasoning across ages and species, with much individual and
 cross-population variation: most consistent in adults, graded in children and non-humans
@@ -294,7 +300,8 @@ bracket task with non-recursive mechanisms and then fail at deeper embedding tha
 and that a sequence-memory model gives a second non-recursive account of the monkey data
 [@lakretz2021recursive] [Marr:A]. The point is not that networks model cognition, but that
 success within the trained depth does not diagnose recursion. The continuity side cites
-the crows' performance at a raised depth [@liao2022recursive], the pooled evidence
+the crows' centre-embedded responses to novel combinations at the raised depth of three
+pairs, a depth on which they had been trained [@liao2022recursive], the pooled evidence
 [@dedhe2026flexibility] and, most directly, the macaques' above-chance transfer from
 trained lengths 2 and 3 to untrained length 4 in both monkeys and length 5 in the one
 monkey tested, before any length-4 training [@jiang2018production] [Marr:A]. The crow and
@@ -1246,6 +1253,21 @@ Marr tags describe the evidence, not the CFS grain ℓ.
 - Section 8: the non-standard tag "[Marr:A, contested]" (not a protocol tag, and not counted by the validator) replaced by "contested and not established [Marr:A]".
 - Digest: the role–filler binding verdict listed Rocky without qualification beside the dolphins and Kanzi; it now states the sea lion's case as order-dependent behaviour whose representational reading is contested, as section 8, Table 3 and the Summary do. The marine-mammal challenge's "[Marr:A, contested]" tag was replaced in the same way.
 - Checked, no change: the 1988 abstract wording (sign order assigned transported object and goal; reversing the order reversed the meaning; reversals on successive trials listed among variables influencing memory for the goal; no accuracy given), the 35-trial relational figure (above chance, below 50 per cent, read from a figure) and the edited-volume status of cook2021mind and schusterman2002cognitive match their records; no sentence says that both camps rank the sea lion below the dolphin.
+
+### Editorial pass (2026-12-08)
+
+- E13, Section 4 (bracket paradigm): the crows' raised depth is now stated from the PMC full text of liao2022recursive: the authors raised the depth from two to three bracket pairs but trained the crows on three-pair lists before testing novel three-pair combinations, and say they "shied away" from testing deeper nesting than trained.
+- E13, same passage (error found while checking): "mostly produced centre-embedded sequences" overstated the three-pair result; centre-embedded sequences were the most frequent classified response, about 43% of completed sequences (579 of 1343), against about 1% crossed and no tail-embedded responses.
+- E13, Challenges and responses: "the crows' performance at a raised depth" now reads "the crows' centre-embedded responses to novel combinations at the raised depth of three pairs, a depth on which they had been trained", so it cannot be read as transfer beyond training.
+- Digest: the bracket-transfer item adds the three-pair test after three-pair training; the within-depth challenge says the continuity side cites crows at a raised but trained depth, pooled data and the macaques' transfer one length beyond training (two in one monkey).
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group C (item E13; LLM-assisted).
+
+- E13, Section 4 (bracket paradigm): the three-pair proportion (about 43% of completed sequences) was given without the chance level, which could deflate the result; checked against the PMC9629703 full text (6 centre-embedded orders of 720, chance under 1%; 579 of 1343 completed six-item sequences, "far more often than expected by chance"), the sentence now says far above a chance level under 1%.
+- E13, same passage: the authors' reason for not testing deeper nesting ("even human children struggle with spontaneously generalizing to deeper center-embedded structures") added beside "shied away", so the scope limit is reported with the authors' own justification.
+- Checked without change: three-pair training before testing (two three-pair training lists, criterion 60% over 2 days, then 10% transfer trials), about 1% crossed (1.3% and 0.8%) and no tail-embedded responses, the Challenges sentence and both digest entries.
 
 ### Relation stage
 

@@ -1349,6 +1349,16 @@ describe evidence, not the grain index ℓ.
 - Digest: the operations-over-variables verdict said label–structure binding was "replicated within the study" without saying that only its canonical-order effect was; it now says so. The non-social-roles challenge carries the crossover in the same terms as section 6.
 - Checked, no change: "not independently replicated" with the within-study replication now stands in the section 7 thesis, the Kabdebon passage, "What remains", Table 4 and the Summary; the adult figures (91.0% versus 73.9%; χ² = 2.12, p = .145) and the infant figures match the meewis2024search record and the thesis text.
 
+### Editorial pass (2026-12-08)
+
+Sync after the bounded editorial pass (item E05, which concerned the report's reading of
+matrix row E04-08; LLM-assisted). The chapter text was not changed.
+
+- Digest: key claim 7 said "*Replicated*" for the approximate number system as a whole,
+  including the 9-month arithmetic result; it now limits "replicated" to the ratio
+  signature and says the arithmetic result is a single study, as matrix row E04-08 and the
+  report now do.
+
 ### Relation stage
 
 - 2026-12-08: Added the section "Relation to the semantics and harness (non-evidential)" after Open questions (ADR-0006); the evidential part was not changed.

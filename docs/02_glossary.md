@@ -403,8 +403,11 @@ displayed or learned, as one more outcome variable [@byrne2005rational]. [Marr:C
 inference is defined by what it computes, and behavioural diagnostics are read as showing
 whether a structured model is held fixed and updated.) Chapter 07 treats it as the strongest
 candidate for a uniquely human inferential operation. *Status:* the animal literature documents
-its components but has never tested the operation itself, and in humans the five diagnostics are
-met only across separate studies. *Chapters:* 07, 09 (also 04, 12).
+its components but has never tested the operation itself; in human adults four of the five
+diagnostics are met, only across separate studies; multi-step propagation has not been shown
+without an explicit procedure (only two trained experts following reasoning guidelines are
+shown propagating over longer structures), and answers sometimes backtrack to causes.
+*Chapters:* 07, 09 (also 04, 12).
 
 **Count list.** See *Bootstrapping*; *Successor function*.
 
@@ -947,7 +950,9 @@ loss of fluid intelligence [@woolgar2018fluid]. *Chapters:* 10, 13 (also 01, 07)
 **Mystery Blocksworld.** A version of the Blocksworld planning domain in which actions and
 predicates are renamed ("pickup" becomes "attack") while the domain model stays identical for
 a classical planner; GPT-4 solved 1 of 600 instances zero-shot, against 210 of 600 in the
-original domain [@valmeekam2023planning; @valmeekam2023planbench]. [Marr:C/A] The collapse is
+original domain [@valmeekam2023planning]; the renamed domain is part of the PlanBench suite,
+whose paper reports the one-shot counterpart, 26 against 206 of 600 [@valmeekam2023planbench].
+[Marr:C/A] The collapse is
 evidence about procedure, not merely difficulty, by the linking inference that a procedure over
 the domain model would ignore names. *Status:* no human baseline on the renamed domain was
 collected; the reasoning model o1-preview solved 52.8% of Mystery instances against 97.8% of
@@ -979,15 +984,17 @@ high that classicism fails it too [@aizawa1997explaining]; no classicist reply a
 that article was located. *Chapters:* 00, 01 (also 09, 12, 13).
 
 **Non-linear representation dilemma.** Sutter and colleagues' result that, if alignment maps
-in *causal abstraction* are unconstrained, any network can be mapped to any algorithm with
-perfect *interchange intervention* accuracy under stated assumptions; non-linear maps
-aligned randomly initialised networks with algorithms for tasks they could not perform
-[@sutter2025nonlinear]. [Marr:A/I] (An alignment map relates a network's activations to an
-algorithm's variables.) Geiger, Harding and Icard reply that implementation claims
-are explanatory only under constraints on admissible maps motivated by prediction on
-unobserved inputs [@geiger2025causalb], so the map class is part of the hypothesis. With
-disjoint training and test fillers, no alignment was found for the random model.
-*Chapters:* 12 (also 00).
+in *causal abstraction* are unconstrained, any network that solves the task can be mapped to
+any algorithm for it with perfect *interchange intervention* accuracy under five stated
+assumptions (an existence proof, with no guarantee that the map is learnable or
+generalises); non-linear maps aligned randomly initialised networks with algorithms for
+tasks they could not perform [@sutter2025nonlinear]. [Marr:A/I] (An alignment map relates a
+network's activations to an algorithm's variables.) Geiger, Harding and Icard reply that
+implementation claims are explanatory only under constraints on admissible maps motivated
+by prediction on unobserved inputs [@geiger2025causalb], so the map class is part of the
+hypothesis. With disjoint training and test names, no alignment was found for the randomly
+initialised model, whereas the trained model still aligned, perfectly with non-linear maps
+and reasonably well with linear ones. *Chapters:* 12 (also 00, 13).
 
 **Number neurons.** Neurons tuned to a preferred numerosity, with tuning that abstracts over
 modality and format when area, density and shape are controlled, found in monkey prefrontal
@@ -1092,8 +1099,8 @@ formation, where the main-clause auxiliary is fronted) adopts the hierarchical o
 inference is that the rule a learner adopts on ambiguous data reveals its inductive bias
 [Marr:C/A]. *Status:* the data premise remains disputed. Most sequential networks generalised
 linearly and only tree-structured models showed a consistent hierarchical bias
-[@mccoy2020syntax]; networks trained at about a child's input favoured the linear rule
-[@yedetore2023poor], with a partial, contested exception showing a majority, not consistent,
+[@mccoy2020syntax]; in one study, networks trained at about a child's input favoured the
+linear rule [@yedetore2023poor], with a partial, contested exception showing a majority, not consistent,
 hierarchical preference [@mueller2023plant]. The learner premise has grown stronger for most
 learners and constructions tested at child scale [@yedetore2023poor; @lan2024large] but is
 contested at its edges [@wilcox2024using; @mueller2023plant], and pretrained models and
@@ -1362,8 +1369,8 @@ fixed-parameter tractable in parameters that are small in the inputs actually me
 [@frixione2001tractable; @vanrooij2008tractable; @vanrooij2019cognition]. [Marr:C] With the
 *invariance thesis* it turns Fodor's globality worry into measurable questions (see *Globality
 and isotropy*). *Status:* whether real belief revision stays within tractable parameter ranges
-is open, and no complexity result exists for a model of revision that builds in a relevance
-relation. *Chapters:* 13, 01 (also 00, 12).
+is open, and no complexity result was found for a model of revision that builds in a
+relevance relation. *Chapters:* 13, 01 (also 00, 12).
 
 **Transitive inference.** Inferring an untrained relation (B > D) from trained adjacent pairs
 (A > B, B > C, C > D, D > E), reported in many vertebrates and in wasps

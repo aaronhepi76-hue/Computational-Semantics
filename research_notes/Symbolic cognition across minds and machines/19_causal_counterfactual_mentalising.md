@@ -650,7 +650,7 @@ together. Intermediate cases are listed in the table below.
 | Non-occurrence mapping | Action predicts absence of a specific outcome | laurent2015factual; laurent2016extinction | none (learned contingency) | A; I (infralimbic cortex) |
 | Alternative future possibilities | Two mutually exclusive future outcomes | redshaw2016children; suddendorf2017preparatory; engelmann2023chimpanzeesa | future, not counterfactual; contested | A |
 | Intervention versus observation | Produced events cut from usual causes | blaisdell2006causal; leising2008special; waldmann2005seeing; sloman2005do | (iv) in humans; contested in rats | A |
-| Structured counterfactual inference | Supposed world propagated from contrary antecedent | nyhout2019mature; rafetseder2013counterfactual; gerstenberg2017eyetracking; nieuwland2012if | (i)-(v) in humans | C/A; I (right IFG, cuneus, caudate, PFC) |
+| Structured counterfactual inference | Supposed world propagated from contrary antecedent | nyhout2019mature; rafetseder2013counterfactual; gerstenberg2017eyetracking; nieuwland2012if | (i), (ii), (iv), (v) in human adults across separate studies; (iii) not shown without an explicit procedure (no study reports accuracy by number of steps; diamond evidence mixed, gerstenberg2013back; two causal-inference experts with practice items and reasoning guidelines 97.75 % on queries over five- to nine-event structures, chen2025counterbench); non-backtracking clause of (iv) fails under some question orders [corrected 2026-12-08] | C/A; I (right IFG, cuneus, caudate, PFC) |
 
 43. Monkeys' choices depended on fictive outcomes (rewards they would have received for
     unchosen options); dorsal anterior cingulate neurons signalled fictive as well as
@@ -806,8 +806,10 @@ and regret do not survive as uniquely human.
     P8; first-order false-belief evidence in apes is contested and knowledge-ignorance
     tracking in monkeys is the firmest mentalising result (findings 15, 31-42, 52).
     [Marr:A] [Evidence:comparative] [Evidence:theoretical]
-56. *Humans.* Adults meet P1-P9 on causal and counterfactual problems (findings 18, 48,
-    50); children meet P3 and P8 at 4-5 years on novel causal structures but master
+56. *Humans.* Adults meet P1-P9 on causal and counterfactual problems across separate
+    studies (findings 18, 48, 50), except that propagation through several causal steps is
+    shown only by trained experts following reasoning guidelines and answers sometimes
+    backtrack depending on question order (addendum R66) [corrected 2026-12-08]; children meet P3 and P8 at 4-5 years on novel causal structures but master
     nearest-possible-world items only in adolescence (finding 29); recursive mentalising
     is capacity-limited (finding 14). [Marr:A] [Evidence:behavioural]
     [Evidence:developmental]
@@ -1096,6 +1098,31 @@ record changed fidelity. The body of the note was not edited.
   and adults' answers, though structure-sensitive, sometimes propagate a change back to
   its causes, depending on question order and framing." The KQ5 table row "(i)-(v) in
   humans" and finding 56 should carry the same qualification.
+
+## Addendum: editorial sync (2026-12-08)
+
+LLM-assisted factual corrections carried over from the 2026-12-08 editorial pass (item E07)
+and its adversarial check, which re-read Gerstenberg, Bechlivanidis and Lagnado (2013; the
+authors' PDF) and CounterBench (arXiv 2502.11008 v2, §2.2 and Appendix B). They apply the
+qualification that the R66 addendum above asked for, in the stronger form the check
+settled on.
+
+- KQ5 table, row "Structured counterfactual inference", column "Meets diagnostics": "(i)-(v)
+  in humans" now reads (i), (ii), (iv) and (v) in human adults across separate studies;
+  (iii) not shown without an explicit procedure; the non-backtracking clause of (iv) fails
+  under some question orders. [Marr:C/A]
+- Finding 56: "Adults meet P1-P9 on causal and counterfactual problems" now adds "across
+  separate studies" and the exceptions for multi-step propagation and backtracking.
+  [Marr:A]
+- R66 study-by-diagnostic list (addition): CounterBench's human baseline
+  [@chen2025counterbench] bears on (i), (ii), (iii) and (iv), but only for two PhD students
+  with causal-inference expertise who received practice items, reasoning guidelines and a
+  calibration phase; they answered formally specified yes/no queries with nonsense
+  variable names over structures of five to nine events at 97.75 % on 200 items. It shows
+  multi-step propagation by trained experts following an explicit procedure and leaves
+  untrained adults untested, so (iii) remains not shown for adults reasoning without such
+  a procedure. No study located reports adult accuracy as a function of the number of
+  causal steps. [Marr:C/A] [Evidence:behavioural]
 
 ## Sources
 

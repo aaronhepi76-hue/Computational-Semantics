@@ -253,9 +253,11 @@ o1-preview solved 97.8% of the 600 Blocksworld instances (best LLM, LLaMA 3.1 40
 variant given with full PDDL. On 110 larger instances (6–20 blocks, 20–40-step plans) it
 solved 23.63%, falling quickly beyond about 28 steps. It reported unsolvability correctly
 for 27% (Blocksworld) and 16% (randomised Mystery) of unsolvable instances, and declared
-some solvable instances unsolvable. Fast Downward solved every instance with a guarantee
-in about 0.27 s on average, whereas o1-preview averaged 40 to 111 s per instance, depending
-on the domain, at a reported $42.12 per 100 instances (preprint) [@valmeekam2024llms].
+some solvable instances unsolvable. Fast Downward solved all 600 instances in each of the
+Blocksworld, Mystery Blocksworld and randomised-Mystery sets, with guaranteed correctness,
+in about 0.27 s on average; the paper reports no planner run on the 110 larger instances or
+on the unsolvable ones. o1-preview averaged 40 to 111 s per instance, depending on the
+domain, at a reported $42.12 per 100 instances (preprint) [@valmeekam2024llms].
 [Marr:C] The authors call this a "quantum improvement" that does not saturate the
 benchmark. The journal version adds scheduling and shows that pairing o1 with external
 verifiers ("LRM-Modulo") guarantees the correctness of the combined system's outputs while
@@ -485,12 +487,14 @@ contributions: the deductive database alone solved 7, algebraic reasoning raised
 14, and the model's constructions added 11. GPT-4 writing natural-language proofs solved
 none. Problems were hand-translated into a specialised geometry language, which cannot
 express inequality and combinatorial problems [@trinh2024solving]. [Marr:A] A
-re-examination shifts the credit further toward symbols: Wu's method alone solves 15; Wu's method with the deductive
-database and algebraic reasoning solves 21 on a laptop CPU in five minutes per problem,
-with no learned component; and AlphaGeometry plus Wu's method solves 27 (preprint; workshop
-paper) [@sinha2024wus]. AlphaGeometry 2 extended the language (coverage of 2000–2024 IMO
-geometry problems from 66% to 88%), strengthened the engine and replaced the language
-model, raising the solve rate on those problems from 54% to 84% (preprint)
+re-examination of the same 30 problems shifts the credit further toward symbols: Wu's
+method alone solves 15 (of the 26 that could be translated into the software used for it,
+against the 10 reported above); Wu's method with the deductive database and algebraic
+reasoning solves 21 of the 30 on a laptop CPU with a five-minute limit per problem, with no
+learned component; and AlphaGeometry plus Wu's method solves 27 of the 30 (preprint;
+workshop paper) [@sinha2024wus]. AlphaGeometry 2 extended the language (coverage of
+2000–2024 IMO geometry problems from 66% to 88%), strengthened the engine and replaced the
+language model, raising the solve rate on those problems from 54% to 84% (preprint)
 [@chervonyi2025gold]. [Marr:A]
 
 *AlphaProof.* AlphaProof is a reinforcement-learning agent inspired by AlphaZero, in the
@@ -1179,6 +1183,22 @@ LLM-assisted check of the pass above against note 11's addendum and the `11_neur
 - Summary, reading of the hybrids (R54): "not excluded for performance alone" attached grammatically to "needed"; rewritten so that the dichotomy is the review's, the verdict carries "on the evidence reviewed", and absorption is the reading not excluded for performance.
 - Digest: thesis tag for intermediate tokens changed to [Marr:C/A] with the link, as in thesis 2 (R57); key claim 8 heading limited to complete solvers, the Guan et al. guarantee stated as soundness because no configuration is reported and no completeness claimed (the pass had written that the paper "claims soundness"), and the head-to-head caveat corrected (R56); the AoT+ challenge now says "not shown to be like for like", attributes exemplar–query similarity to the ReAct test, and carries tags and a link (R55); the Compile-or-accrete entry marks the preprint and the non-peer-reviewed report, and the Necessity-or-convenience verdict regains "on the evidence reviewed" with the Kautz qualification (R54).
 - Length: about 8,950 words by the same count (tables, citation keys, tags and link parentheticals excluded), above the 8,000-word target for the reasons given in the pass.
+
+### Editorial pass (2026-12-08)
+
+Group B of `workflows/editorial_items_2026-12-08.json`, item E10 and, for consistency, E09 (a) (LLM-assisted; `valmeekam2024llms` full text, arXiv 2409.13373 v1, Table 2, Table 3 and the accuracy, cost and guarantees section, read).
+
+- E10, §4: "Fast Downward solved every instance with a guarantee" restricted to what the source reports: all 600 instances in each of the Blocksworld, Mystery Blocksworld and randomised-Mystery sets, with guaranteed correctness, in about 0.27 s on average; the paper reports no planner run on the 110 larger instances or on the unsolvable ones, so "solved or proved unsolvable" is not claimed.
+- E09 (a) (consistency with Chapter 09), §7: the counts for Wu's method alone (15), with the engine (21) and combined with AlphaGeometry (27) now carry their denominator (of the same 30), and "in five minutes per problem" reads "with a five-minute limit per problem".
+- Digest: key claim 10 and the o1 and AlphaGeometry rows of the strongest-evidence table aligned.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the group B fix to items E10 and E09 (a) (LLM-assisted; `valmeekam2024llms` and `sinha2024wus` records, arXiv 2409.13373 v1 Tables 2 and 3 and arXiv 2404.06405 v2 full text read).
+
+- E09 (a) (consistency), §7: the fix gave Wu's method alone "15 of the 30", but the paper's footnote says four of the 30 problems could not be translated into JGEX, so its 15 is out of 26 attempted; the sentence now reads "15 (of the 26 that could be translated into the software used for it, against the 10 reported above)". The 21 and 27 remain "of the 30", as in the abstract; an over-long line left by the fix was rewrapped.
+- E10, §4: checked against Table 2 (Fast Downward 600/600 on Blocksworld, Mystery Blocksworld one- and zero-shot, and randomised Mystery; 0.265 s) and the guarantees paragraph ("achieve 100% on our dataset ... providing guarantees that their answers are correct"); no planner result is reported for the 110 larger or the 100 unsolvable instances. The fix's wording is exact; kept, with the digest row.
+- Checked without change: no line in the relation section or the relation sub-sections of this log changed.
 
 ### Relation stage
 

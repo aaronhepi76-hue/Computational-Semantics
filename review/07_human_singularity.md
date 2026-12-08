@@ -1047,11 +1047,19 @@ the rest of a structured causal or role model fixed, propagates the change to un
 consequences and keeps factual and supposed worlds together, is the strongest candidate for a
 uniquely human inferential operation. [Marr:C/A] The animal literature documents its
 components but has never tested the operation itself, so the candidacy rests on an untested
-gap, not on animal failures. Human adults, by contrast, meet the five diagnostics set out
-below (sections 8.2 and 8.3), but only on evidence assembled across separate studies: no
-single study tests all five, multi-step propagation is the least directly tested, and
-adults' answers, though structure-sensitive, sometimes propagate a change back to its
-causes, depending on question order and framing. [Marr:C/A]
+gap, not on animal failures. Human adults, by contrast, meet four of the five diagnostics
+set out below (sections 8.2 and 8.3), and only on evidence assembled across separate
+studies, none of which tests all five. The fifth, multi-step propagation, has not been
+shown in adults reasoning without an explicit procedure: no study located reports adults'
+accuracy as a function of the number of causal steps between antecedent and consequence;
+the nearest evidence, from diamond-shaped causal structures, is mixed, since most answers
+fit reasoning along the path the supposition leaves untouched while the authors read the
+pattern as local rather than whole-model updating; and the only adult data located on
+longer structures come from two causal-inference experts who worked with practice items
+and reasoning guidelines. Adults' answers, though structure-sensitive, also sometimes
+propagate a change back to its causes, depending on question order and framing. On the
+human side, then, the operation as defined is shown piecemeal, and its multi-step
+component only by trained experts following explicit guidelines. [Marr:C/A]
 
 ### 8.2 A distinction the literature needs
 
@@ -1071,7 +1079,7 @@ Table 4. Counterfactual-like representations and the evidence for them.
 | Non-occurrence mapping | Rats learn action–outcome-absence relations dependent on infralimbic cortex [@laurent2015factual; @laurent2016extinction] | No: a learned contingency | A; I |
 | Alternative future possibilities | First-trial covering of both exits of a forked tube rises from none of the 2-year-olds to most 4-year-olds, and no ape does so on the first trial, though some apes and 2-year-olds later pass by apparent trial and error [@redshaw2016children; @suddendorf2017preparatory]; chimpanzees protect both food pieces from a competitor [@engelmann2023chimpanzeesa], with leaner explanations argued [@redshaw2024can] | Future, not counterfactual; contested in apes | A |
 | Intervention versus observation | Humans distinguish seeing from doing [@waldmann2005seeing; @sloman2005do]; rats discount their own interventions [@blaisdell2006causal], challenged by a response-competition replication [@dwyer2009causal] | In humans; contested in rats | A |
-| Structured counterfactual inference | Developmental, ERP, eye-tracking, priming and lesion evidence (section 8.3) | In humans, across separate studies; multi-step propagation least tested; adults sometimes backtrack | C/A; I |
+| Structured counterfactual inference | Developmental, ERP, eye-tracking, priming and lesion evidence (section 8.3) | Four of five in human adults, across separate studies; multi-step propagation not shown without an explicit procedure (diamond-structure evidence mixed; shown only by two experts following reasoning guidelines); adults sometimes backtrack | C/A; I |
 
 ### 8.3 Human evidence
 
@@ -1095,13 +1103,21 @@ reasoning gives the right answer (95 per cent in one study) [@rafetseder2013coun
 and after a counterfactual they read the facts ("not p and not q") faster than after an
 indicative conditional while reading the supposition equally fast, which the authors take to
 show both possibilities in mind [@santamaria2005counterfactual]. [Marr:A] Two qualifications
-follow from a diagnostic-by-diagnostic check of this evidence (note 19). No adult study
-located varies the number of steps between antecedent and consequence, and on diamond-shaped
-causal structures adults were less certain about upstream than downstream components, which
-the authors read as "local" processing rather than updating of the whole model
-[@gerstenberg2013back]. And adults sometimes backtrack, inferring from a supposed change to an
-effect that its cause was absent: two causal-network theories, one of which rules out
-backtracking, failed to predict people's judgements [@rips2010two]; answers depended on
+follow from a diagnostic-by-diagnostic check of this evidence (note 19). First, multi-step
+propagation has not been shown in adults reasoning without an explicit procedure. No study
+located reports adults' accuracy as a function of the number of steps between antecedent
+and consequence, and the only adult data located on longer structures come from two
+trained experts (below). The nearest evidence comes from diamond-shaped structures, in
+which one cause has two effects that both feed a final effect. In Sloman and Lagnado's
+abstract version, as Gerstenberg and colleagues summarise it, 80 per cent of participants
+answered that the final effect would still have occurred had one intermediate effect not
+occurred, which is consistent with reasoning along the untouched path [@sloman2005do;
+@gerstenberg2013back]; but on devices with this structure adults were less certain about
+the upstream component than about the two components downstream of it, which the authors
+read as "local" processing rather than updating of the whole model [@gerstenberg2013back].
+Second, adults sometimes backtrack, inferring from a supposed change to an effect that its
+cause was absent: two causal-network theories, one of which rules out backtracking, failed
+to predict people's judgements [@rips2010two]; answers depended on
 whether a component "had not operated" or "had failed" and on whether the device was
 deterministic [@rips2013inference]; and backtracking answers rose from 15 to 36 of 160
 participants when the question about the upstream component came first [@gerstenberg2013back].
@@ -1130,11 +1146,14 @@ longer at outcomes inconsistent with a disjunctive inference [@cesanaarlotti2018
 Feiman and colleagues favour a leaner one-to-one mapping account of the 12-month result while
 treating a competence masked by task demands as still open. [Marr:A] Piecemeal emergence of
 this kind is what a bootstrapping account of logical vocabulary would predict. On formally
-specified yes/no counterfactual queries with nonsense variable names, most language models
-scored near the 50 per cent chance level (best 68 per cent) under standard prompting, and an
-imposed explicit stepwise procedure raised the best to about 90 per cent, against about 98
-per cent for two human annotators, which places much of the competence in the procedure
-[@chen2025counterbench] (Chapter 09). [Marr:C/A]
+specified yes/no counterfactual queries with nonsense variable names, over structures of
+five to nine events, most language models scored near the 50 per cent chance level (best
+68 per cent) under standard prompting, and an imposed explicit stepwise procedure raised
+the best to about 90 per cent, which places much of the competence in the procedure. The
+human comparison, about 98 per cent on 200 items, comes from two PhD students with
+expertise in causal inference who had practice items and reasoning guidelines; it shows
+multi-step propagation by trained experts following explicit guidelines and leaves
+untrained adults untested [@chen2025counterbench] (Chapter 09). [Marr:C/A]
 
 ### 8.4 Animal causal reasoning: structure within a domain
 
@@ -1374,8 +1393,11 @@ for that code, failed a large-sample replication and is now contested (section 6
 - [Marr:A] The best candidates for uniquely human operations are an attitude-embedding
   format, not mentalising depth, and structured counterfactual inference, of which animals
   show only components. For both, uniqueness rests partly on the absence of animal tests.
-  Human adults meet the counterfactual diagnostics only across separate studies, with
-  multi-step propagation least tested and some backtracking.
+  Human adults meet four of the five counterfactual diagnostics, only across separate
+  studies and with some backtracking; multi-step propagation has not been shown without an
+  explicit procedure (the nearest, diamond-structure evidence is mixed, and only two
+  trained experts following reasoning guidelines are shown propagating over longer
+  structures).
 - [Marr:C] The classical accounts converge on cross-domain combination as the human
   difference, and the comparative profile fits interface and relational accounts better
   than recursion-only accounts.
@@ -1418,7 +1440,8 @@ for that code, failed a large-sample replication and is now contested (section 6
   embedding rather than attachment side?
 - Does recursive-mindreading depth correlate within individuals with recursion depth in
   centre-embedded spatial sequences?
-- Does adults' counterfactual accuracy fall with the number of causal steps between
+- Do adults without an explicit procedure propagate a counterfactual change through
+  several causal steps, does their accuracy fall with the number of steps between
   antecedent and consequence, and when does question order make them backtrack?
 - Can any animal compute the outcome of a never-experienced counterfactual action from a
   learned causal structure, or transfer a learned structured operation across core domains
@@ -1428,7 +1451,7 @@ for that code, failed a large-sample replication and is now contested (section 6
 
 This section relates the evidence above to the Claude Fable Semantics (CFS,
 `semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
-non-evidential (ADR-0006): no new empirical claim, and only keys cited above. CFS "does not
+non-evidential (ADR-0006): no new empirical claim; only keys cited above. CFS "does not
 prove that any human, machine, institution or lineage belongs to the classes defined"
 (Part 0, "What this document does not claim"), so human cases serve only as test cases or
 analogies. Marr tags describe evidence; the CFS grain index ℓ is not a Marr level. CFS-S01
@@ -1464,11 +1487,13 @@ author approval.
   only if that format is selected or induced, which the evidence leaves open.
 - **Part II, "Organizations"; Part III, "The respect is the query".** Section 8.1's
   operation resembles a CFS edit: "a component that a does not replace keeps its
-  baseline relation". Adults sometimes backtrack; answers depend on whether a component
-  "had not operated" or "had failed" [@rips2010two; @rips2013inference;
-  @gerstenberg2013back]. *Supplies a test case* (CFS claims nothing about human judgement): "Two
-  questions with the same D and different (C,Q) are different questions", so the wording
-  may mark different questions.
+  baseline relation". Adults meet four of its five diagnostics, across separate studies;
+  multi-step propagation, which Sol_D gives jointly, is not shown without an explicit
+  procedure (diamond evidence mixed) [@gerstenberg2013back; @chen2025counterbench]. Adults
+  sometimes backtrack, depending on whether a component "had not operated" or "had
+  failed" [@rips2010two; @rips2013inference]. *Supplies a test case* (CFS claims nothing
+  about human judgement): "Two questions with the same D and different (C,Q) are
+  different questions", so the wording may mark different questions.
 
 ### Bearing on the harness
 
@@ -1517,8 +1542,6 @@ author approval.
   yet depth is capacity-limited (level-5 accuracy 17 and 15 per cent
   on strict tasks [@wilson2023recursive]). *Analogy only*: (RC) concerns targets of
   scrutiny, not mentalising.
-- Checked, no tension: whether thought runs in natural language (section 10) bears on no
-  clause, since "Any carrier may bear an organization" (Part I).
 
 ### Candidate follow-ups for the semantics area
 
@@ -1663,6 +1686,28 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T02, §5.3 tier sentence: the arithmetic imaging now includes the one study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation, and the contrast is with bracketed arithmetic; Table 6 (b) row says "imaging of arithmetic and mathematics in general".
 - Checked without change: §5.6 crossed pattern (T04) against the varley2000evidence, varley2001severe and apperly2006intact records and PubMed abstracts (Apperly et al. call PH "a third" case of retained first-order theory of mind after severe loss of grammar); §6.2 (T03) against the martins2015representing, martins2017cognitive, martins2019recursive and vandecavey2016domain records; the chapter does not call the shared-code reading parsimonious.
 
+### Editorial pass (2026-12-08)
+
+Group B of `workflows/editorial_items_2026-12-08.json`, item E07 (LLM-assisted; note 19 R66 addendum, the `gerstenberg2013back` record and the paper's full text re-read).
+
+- E07, §8.1 thesis: "meet the five diagnostics ... multi-step propagation is the least directly tested" replaced by: adults meet four of the five, across separate studies none of which tests all five; multi-step propagation has not been shown (no adult study varies the number of steps; the nearest, diamond-structure evidence suggests local rather than whole-model updating); backtracking kept; a closing sentence says the operation is shown in humans piecemeal and without its multi-step component.
+- E07, Table 4 (last row): "multi-step propagation least tested" replaced by "Four of five in human adults, across separate studies; multi-step propagation not shown (updating appears local)".
+- E07, §8.3: the two qualifications numbered; the first now states that multi-step propagation has not been shown, adds the diamond result consistent with reasoning along the untouched path (80 per cent in Sloman and Lagnado's abstract version, as Gerstenberg et al. summarise it) [@sloman2005do; @gerstenberg2013back] next to the authors' "local" reading.
+- E07, Summary (candidate-operations bullet) and the step-number open question aligned with §8.1.
+- Digest: key claim 17 (status split: four diagnostics replicated with caveats, multi-step propagation untested), the truth-preserving-inference entry and the step-number open question aligned.
+- Sync (after the adversarial check, item E13 carried over from Chapter 06): Digest, hierarchical-recursion verdict: "transfer depth is shallow (one or two items beyond training)" applied to the crows as well as the macaques; it now limits that figure to the macaques and says the crows, whose raised depth of three pairs was trained, were tested only at the trained depth (Chapter 06 §4; `liao2022recursive`, PMC9629703, experiment 3 and Discussion).
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the group B fix to item E07 (LLM-assisted; the `gerstenberg2013back` record and the authors' PDF, the `chen2025counterbench` record and arXiv 2502.11008 v2 full text, and note 19's R66 addendum re-read).
+
+- E07, settlement corrected: the fix stated multi-step propagation as "not shown" in adults without qualification, but §8.3 itself cites CounterBench's human baseline, and the paper (section 2.2 and appendix B) shows queries over structures of five to nine events answered at 97.75 per cent by two PhD students in causal inference given practice items, reasoning guidelines and a calibration phase. §8.1 now says multi-step propagation has not been shown in adults reasoning without an explicit procedure, and that the only adult data located on longer structures come from those two trained experts; Table 4's last row, the Summary bullet and the step-number open question follow.
+- E07, one-sided reading of the diamond evidence: the fix's §8.1, Table 4 and Summary gave only the authors' "local" reading; the note's addendum and §8.3 also report the 80 per cent consistent with reasoning along the untouched path. The nearest evidence is now called mixed wherever it is summarised.
+- §8.3: "no adult study located varies the number of steps" replaced by "no study located reports adults' accuracy as a function of the number of steps" (CounterBench stratifies items by number of events but reports human accuracy only overall); "less certain about the upstream component than about downstream ones" made exact ("than about the two components downstream of it": the paper compares A with C and D); a short line rewrapped.
+- §8.3, CounterBench sentence: the human comparison now names the annotators (two PhD students with causal-inference expertise, practice items and reasoning guidelines) and the five-to-nine-event structures, so that it does not read as an untrained-adult baseline.
+- Digest: key claim 17 (status: multi-step propagation untested without an explicit procedure; the experts' result cited to `chen2025counterbench`), the truth-preserving-inference verdict and the step-number open question aligned.
+- Checked without change: the 80 per cent and 79 per cent figures and the "local" quotation against the authors' PDF; keys `sloman2005do`, `gerstenberg2013back`, `chen2025counterbench` are verified or corrected; no line in the relation section or the relation sub-sections of this log changed.
+
 ### Relation stage
 
 - 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
@@ -1682,3 +1727,4 @@ Adversarial check of the relation section, 2026-12-08 (LLM-assisted).
 - Harness: the L5-02 clause (no bearing on the chapter's evidence) dropped; the false-belief analogy attached to `evaluate_provenance`; Audit 05 L4-07 added beside L4-05 and L4-06 in the follow-ups.
 - Follow-ups: added a Part IV classification study of learners over preselected primitives; spec 03 path spelled out.
 - Checked without change: every quotation against the baseline; every key against the evidential part; M1/M2 versus M3/M4 status; Audit 05 L5-01, L6-02 and L4-08. Section is 1,000 words; nothing outside the section and this log changed.
+- Editorial alignment (2026-12-08): after the editorial pass (item E07) settled that adults meet four of the five counterfactual diagnostics, with multi-step propagation not shown without an explicit procedure and the diamond-structure evidence mixed, the Part II item, which likens section 8.1's operation to a CFS edit, now states that status beside Sol_D's joint solution (`gerstenberg2013back`, `chen2025counterbench`, both cited in §8.3); the backtracking clause keeps `rips2010two` and `rips2013inference`. The "Checked, no tension" bullet on language and thought was dropped to stay within 1,000 words; the section still lists genuine tensions (LLM-assisted).

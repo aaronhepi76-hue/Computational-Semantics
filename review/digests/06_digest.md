@@ -139,7 +139,8 @@ the core claim survives partly because it is defined where sequence data cannot 
 - **Bracket transfer** (adults, children, rhesus, crows): US and Tsimane' adults and children
   aged 3–5 induced centre-embedding spontaneously; three rhesus did so only after extra
   exposure [@ferrigno2020recursive]; two carrion crows transferred to never-seen pairings,
-  depth beyond training untested [@liao2022recursive] [Marr:A].
+  and to novel three-pair combinations after training on three-pair lists; depth beyond
+  training untested [@liao2022recursive] [Marr:A].
 - **One versus two speakers** (wild Japanese tits): an alert–recruitment sequence elicited
   mobbing from one loudspeaker but not from two with the same timing
   [@suzuki2022experimental] [Marr:A], the "important exception" [@schlenker2023abcd].
@@ -171,9 +172,11 @@ the core claim survives partly because it is defined where sequence data cannot 
   [@ferrigno2020recursive]; human recursive generation crosses novel depths
   [@dedhe2023cognitive] [Marr:A]. May fit baboon pair training; refuted for transfer.
 - **Within-depth success is not recursion** (preprint) [@lakretz2021recursive] [Marr:A]:
-  the continuity side cites [@liao2022recursive; @dedhe2026flexibility;
-  @jiang2018production]; Jiang and colleagues themselves note that a simple stack may
-  accommodate both grammars they tested and that more complex supra-regular grammars are
+  the continuity side cites crows at a raised but trained depth of three pairs
+  [@liao2022recursive], pooled data [@dedhe2026flexibility] and the macaques' transfer one
+  length beyond training (two in one monkey) [@jiang2018production]; Jiang and
+  colleagues themselves note that a simple stack may accommodate both grammars they
+  tested and that more complex supra-regular grammars are
   untested [@jiang2018production]. Unresolved; the decisive depth test is unrun.
 - **Crow geometry** [@schmidbauer2025crows]: a re-analysis preprint by the original
   contrast's authors finds the perceptual model always, the symbolic model never, a

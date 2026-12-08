@@ -433,8 +433,14 @@ independence are lacking. [Marr:A/I]
 
 A neural code implements a variable if its role code generalises across fillers, its filler code
 generalises across roles, and downstream computation reads it. Decoding studies establish the
-first and sometimes the second; that an experimenter's classifier recovers a variable does not
-show that the brain uses it [@jonas2017could] [Marr:A/I].
+first and sometimes the second, not the third: that an experimenter's classifier recovers a
+variable does not show that the brain uses it, an inference from the correlational character
+of decoding [Marr:A/I]. A device whose workings are known shows the analogous gap for tuning
+curves: in a simulated microprocessor, five transistors strongly tuned to the luminance of
+the most recently displayed pixel were known not to be directly related to the luminance of
+the pixel to be written, so that their tuning was "not really insightful about their role",
+and standard neuroscience analyses did not recover the known algorithm [@jonas2017could]
+[Marr:A/I].
 
 **Thematic roles.** In fMRI experiments using multivoxel pattern analysis, left mid-superior
 temporal cortex (lmSTC) encoded "who did what to whom" in sentences, and role-specific patterns
@@ -1170,10 +1176,10 @@ tags describe the evidence; the grain index ℓ is part–whole, not a Marr leve
 ### Bearing on the Claude Fable Semantics
 
 1. **Part III, "The respect is the query"; Part IV, "Representation is derived".** Draws
-   on sections 8.5 and 8.9: decoding [@frankland2015architecture] does not show use
-   (8.5, citing [@jonas2017could]); most links are correlational [@embick2015towards]
-   [Marr:A/I]. *Supplies a test case.* Of identification and production, "the first
-   answer is not the second". Two states are one value "when no admitted response of the
+   on sections 8.5 and 8.9: decoding [@frankland2015architecture] does not show use (8.5's
+   inference; a known microprocessor shows the analogous gap for tuning [@jonas2017could]);
+   most links are correlational [@embick2015towards] [Marr:A/I]. *Supplies a test case.*
+   Of identification and production, "the first answer is not the second". Two states are one value "when no admitted response of the
    containing organization tells them apart"; the declared boundary fixes which responses
    count, so an experimenter's decoder counts only if declared inside it. Untested
    module-by-module grid read-out [@fiete2008grid; @sreenivasan2011grid] is the missing
@@ -1183,22 +1189,22 @@ tags describe the evidence; the grain index ℓ is part–whole, not a Marr leve
    [@chettih2024barcoding] [Marr:A/I]. *Supplies a test case.* Direction "is read from
    what moves under intervention": w is downstream of u when setting u changes w and
    setting w leaves u unchanged. Reactivating one barcode to see whether search moves to
-   its cache (the chapter's open problem) is the first comparison only.
+   its cache (an open problem) is the first comparison only.
 3. **Part XIII, "Recursion and universality", (RC).** Draws on section 8.8's demands
    [@gallistel2009memory] and Table 8.6: no candidate has shown indirection
    [@chettih2024barcoding; @thyer2022storage] [Marr:A/I]. *Analogy; a test case for depth
    only.* A format "gives depth only if that place accepts the format's own outputs" or
    uses an external notation; an address stored in another record would be such a case
    (this section's reading). (RC) also needs criticism and operative return: a self-rewriting processor
-   supplies "the depth, given memory, and nothing about criticism". The chapter offers no
-   witness; CFS claims none.
+   supplies "the depth, given memory, and nothing about criticism". No witness is offered;
+   CFS claims none.
 4. **Part IV, "The primitive layer and the simulation layer".** Draws on section 8.8: an
    index survives loss of its features [@kibbe2011infants; @kibbe2013object] [Marr:A].
    *Analogy only.* CFS allows "persistence and re-identification" to be "carried by
    separate components that fail separately" (lost shape memory as failed
    re-identification is this section's reading), fixes "the form of this layer, not its
-   inventory", and presupposes it in no "particular physical system". The paradigm comes
-   from one group.
+   inventory", and presupposes it in no "particular physical system". The paradigm is one
+   group's.
 5. **Part IV, "Representation is derived"; Part XII, "System boundary and continuity".**
    Draws on section 8.4: retrieval without potentiation [@ryan2015engram], the joint
    accessibility reading [@queenan2017research], turnover and volatility
@@ -1213,18 +1219,17 @@ tags describe the evidence; the grain index ℓ is part–whole, not a Marr leve
 6. **Spec 02 §3.2 handles; `compute_ir_handle` (`src/fable_harness/ir/schema_adapters.py`,
    M1); `OccurrenceThetaRecord.occ_id` (`src/fable_harness/ir/primitives.py`).** Draws on
    section 8.8 [@gallistel2009memory; @chettih2024barcoding]. *Analogy only.* As
-   specified, artifacts are indexed by digest and handles passed between tools; the
-   registry (`mcp/handles.py`) is pending (M4, spec 00 §4.2). Content hashes individuate
-   contents, not write events as barcodes do; an in-place edit changes a model's handle
-   (Audit 05, L5-13, minor). `occ_id`s, assigned like barcodes, are not checked for
-   uniqueness (L5-02, minor).
+   specified, artifacts are indexed by digest and passed as handles; the registry
+   (`mcp/handles.py`) is pending (M4, spec 00 §4.2). Content hashes individuate contents,
+   not write events as barcodes do; an in-place edit changes a model's handle (Audit 05,
+   L5-13). `occ_id`s, assigned like barcodes, are not checked for uniqueness (L5-02).
 7. **`derive_roles` (`src/fable_harness/kernel/roles.py`, M1), interventional masking
    under candidate CFS-S04 (spec 01 §3; default in `strengthened_v1`).** Draws on
-   sections 8.9 and 8.10: correlation does not settle use [@embick2015towards;
-   @jonas2017could]. *Motivates a design choice; constrains.* Interventions, not
-   conditioning, fit that lesson, but when no contract edit sets the masking port a real
-   dependence is omitted from `DerivedRolesResult.downstream` (Audit 05, L4-03, major),
-   treating untested as null.
+   sections 8.9 and 8.10: correlational links [@embick2015towards] and a known algorithm
+   that standard analyses missed [@jonas2017could]. *Motivates a design choice;
+   constrains.* Interventions, not conditioning, answer this, but when no contract edit
+   sets the masking port a real dependence is omitted from `DerivedRolesResult.downstream`
+   (Audit 05, L4-03), treating untested as null.
 
 ### Tensions and counter-evidence
 
@@ -1233,7 +1238,7 @@ tags describe the evidence; the grain index ℓ is part–whole, not a Marr leve
   most evidence is correlational (sections 8.1, 8.9, 8.10) [@embick2015towards]
   [Marr:A/I]. CFS checks transports "only by what changes when things are changed" (Part
   0, "What this document claims"), so contracts with content-changing edits cannot yet be
-  checked here; items 1, 2 and 5 stay untested. This limits application, not the
+  checked here; items 1, 2 and 5 stay untested. This limits application, not
   definitions.
 - **Distributional discriminations (constrains).** Disputes in sections 8.3 and 8.8 turn
   on correlations, ROC slopes and error distributions [@gallistel2022quantitative;
@@ -1380,6 +1385,22 @@ Applied the outcome of `workflows/residuals2_verify_outcomes_2026-12-07.json` fo
 - Digest: matching changes to the thesis, key claims 12 and 13, the bat-theta challenge, a new 3D-periodicity challenge, the discreteness verdict and the open questions.
 - Checker corrections (round 2, LLM-assisted), aligned with the Chapter 03 checker: yartsev2013representation's 3.6% noted as no more than chance, with the speed-up stated relative to crawling; Eliav et al.'s null rhythmicity result stated as "by both of two methods", with phase-locking fractions noted as lower than in rodent CA1; the modellers' response separated by source (orchard2015oscillatorinterference quoted; horiuchi2015grid as a nonoscillatory model sharing their features, not an interference modeller's reply; bush2019neural as an abstract-level claim, not a simulation; bush2020advantages as the simulation; hasselmo2014grid as a range of resonance frequencies including bats' low ones); the wing-beat result given as 45% of locked cells with precession; killian2012map limited to head-fixed monkeys exploring images (fields in visual space) and courellis2019spatial noted as recording no grid cells; grieves2021irregular's irregularity stated to hold even for floor fields, so the digit-structured reading is limited to open surfaces; klukas2020efficient stated as a proposal with a qualitative match, not a reply; qi2026twodimensional's sample (three bats) given; Table 8.5 cites grieves2021irregular and labels the preprint in the citation; the Summary grid bullet adds the wing-beat rhythm and the modellers' theta-like reading. Outside S02, from the rebuild outcome of S23: §8.3 quotation of abraham2019plasticity corrected to the verbatim "still without conclusive proof that memories reside at synapses".
 
+### Editorial pass (2026-12-08)
+
+Group B of `workflows/editorial_items_2026-12-08.json`, item E08 (LLM-assisted; the `jonas2017could` record and the paper's open-access full text read).
+
+- E08, §8.5: `jonas2017could` no longer carries the claim that a classifier's recovery of a variable does not show use; that claim is marked as the chapter's inference from the correlational character of decoding, and the citation now supports what the paper shows: transistors strongly tuned to the luminance of the most recently displayed pixel were known not to be directly related to the luminance of the pixel being written, and standard neuroscience analyses did not recover the known algorithm.
+- E08, §8.9 and §8.10: checked against the record; the statements (the analyses did not recover the algorithm; the failure mode every test must resist) match it, so no change.
+- Digest: the population-geometry entry under challenges aligned (inference and finding separated).
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the group B fix to item E08 (LLM-assisted; `jonas2017could` record and the Europe PMC full text of PMC5230747 re-read).
+
+- E08, §8.5: the paper reports the strong tuning for "a small number of transistors" and knows "for each of the five displayed transistors" that they are not directly related to the luminance of the pixel to be written; "transistors strongly tuned" became "five transistors strongly tuned", the authors' conclusion that the tuning "is not really insightful about their role" is quoted, and the example is labelled as the analogous gap for tuning curves (the paper applies tuning, lesion, correlation, Granger-causality and dimensionality-reduction analyses, not a decoder).
+- Digest: the population-geometry entry says "five transistors" and "the luminance to be written".
+- Checked without change: the chapter's inference (decoding does not show use) is marked as the chapter's and tagged [Marr:A/I]; §8.9 and §8.10 match the record; no line in the relation section or the relation sub-sections of this log changed.
+
 ### Relation stage
 
 - 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
@@ -1400,3 +1421,4 @@ Adversarial check of the relation section (2026-12-08; LLM-assisted). Changes:
 - Tensions: added the strongest constraint (no content-changing intervention yet, sections 8.1, 8.9, 8.10, against CFS's edit-response checks).
 - Tensions: `evaluate_provenance` now contrasted with Part IV, "Targets and directed provenance", for induced transports of either kind; spec 02 §2.7.3 noted as silent.
 - Tensions: the formal-isomorphism "checked, not found" sentence removed for length.
+- Editorial alignment (2026-12-08): the editorial pass (item E08) marked "decoding does not show use" in section 8.5 as the chapter's inference and limited `jonas2017could` to the microprocessor's tuning curves and unrecovered algorithm; relation item 1 now gives that inference as section 8.5's and the microprocessor as the analogous gap, and item 7 states what sections 8.9 and 8.10 cite (correlational links; a known algorithm that standard analyses missed) instead of "correlation does not settle use"; severity labels on L5-13, L5-02 and L4-03 dropped for length (LLM-assisted).

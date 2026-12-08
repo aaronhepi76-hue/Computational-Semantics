@@ -504,7 +504,7 @@ reading of the reported evidence.
 |---|---|---|---|
 | Modular-addition Fourier circuit [@nanda2023progress] | Exact discrete procedure | Algorithm varies with run [@zhong2023clock] | Replicated in some runs |
 | Variable dereferencing [@wu2025transformers] | Addressable read/write memory | One synthetic task, trained from scratch | Single study |
-| IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion shown on IOI (alongside a success case guided by the prior circuit analysis) [@makelov2024subspace]; random-network triviality on IOI [@sutter2025nonlinear] | Replicated; reused |
+| IOI circuit [@wang2023interpretability] | Role assignment by a circuit | Illusion shown on IOI (alongside a success case guided by the prior circuit analysis) [@makelov2024subspace]; non-linear maps align an IOI algorithm with randomly initialised Pythia models, though no alignment was found for them when training and test names were disjoint [@sutter2025nonlinear] | Replicated; reused |
 | Binding IDs [@feng2024language] | Content-independent role–filler indices | Continuous; mixed schemes [@gurarieh2026mixing] | Replicated, refined |
 | Lookbacks [@prakash2026language] | Pointer-like retrieval of beliefs | Stated visibility only; higher orders untested | Single study |
 | Symbol abstraction heads [@yang2025emergent] | Filler-invariant variables (model specified in advance) | Token leakage; no IIA under DAS; non-symbolic rivals untested; one laboratory (an earlier independent report of a related head in small from-scratch models rests on attention maps only [@alsaeedi2025emergence]) | Single study |
@@ -742,10 +742,11 @@ partial orders and a network that solves the task. Empirically, non-linear maps 
 over 80% IIA on *randomly initialised* multilayer perceptrons for hierarchical equality and
 near-perfect IIA on randomly initialised Pythia models for IOI; patterns seen with linear
 DAS disappeared with more powerful maps, and linear maps tracked task competence more
-closely. The theorem is an existence proof, not a guarantee of learnability: when
-training and test used disjoint sets of names, no alignment could be found for the
-randomly initialised Pythia model, whereas the trained model still aligned, perfectly with
-non-linear maps and reasonably well with linear ones [@sutter2025nonlinear]. [Marr:A/I] The
+closely. The theorem is an existence proof, not a guarantee of learnability or
+generalisation, as the authors note: when training and test used disjoint sets of names,
+no alignment could be found for the randomly initialised Pythia model (410M parameters),
+whereas the trained model still aligned, perfectly with non-linear maps and reasonably
+well with linear ones [@sutter2025nonlinear]. [Marr:A/I] The
 last result is the key to the response. Geiger, Harding and Icard read the dilemma as a
 triviality argument stronger than Putnam's, one that survives Chalmers's causal and
 counterfactual requirements. They accept a minimal notion of implementation and argue that
@@ -1164,10 +1165,12 @@ eight-shot prompt [@zhang2026humanlike].
   heads, does a linearly aligned high-level model with high IIA on training fillers keep
   high IIA on disjoint fillers, lengths and compositions? A pre-registered test across these
   mechanisms would show how many meet K4.
-- **A principled bound on alignment maps.** Is there a complexity bound on alignment maps,
-  such as a description-length penalty, under which randomly initialised networks never
-  reach high IIA but trained networks that solve the task do? A theorem or a systematic
-  sweep over map classes would decide it.
+- **A principled bound on alignment maps.** A split with disjoint training and test names
+  separated a randomly initialised from a trained Pythia model in one experiment
+  [@sutter2025nonlinear]. Is there, beyond such generalisation tests, a complexity bound
+  on alignment maps, such as a description-length penalty, under which randomly
+  initialised networks never reach high IIA but trained networks that solve the task do?
+  A theorem or a systematic sweep over map classes would decide it.
 - **Independent replication of symbol abstraction heads.** Do these heads appear in models
   trained by other groups and for other rule types (AAB, ABC), and do they pass DAS-style
   IIA with random-network controls, on-manifold checks against parasite pathways, and
@@ -1212,7 +1215,7 @@ eight-shot prompt [@zhang2026humanlike].
 
 This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
 `semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
-non-evidential (ADR-0006): it adds no empirical claims or citation keys. CFS "does
+non-evidential (ADR-0006) and adds no empirical claims or keys. CFS "does
 not prove that any human, machine, institution or lineage belongs to the classes defined"
 (Part 0, "What this document does not claim"), so findings cannot prove or refute its
 definitions. Marr tags describe the evidence; the part–whole grain index ℓ is not a Marr
@@ -1243,23 +1246,21 @@ level. Spec n and Audit n are in `semantics/spec/` and `semantics/audit/`.
    change.
 4. **Part XVI, Derivation 3.** Draws on fixed-role shortcuts (§12.8; preprint)
    [@zhang2026emergent] [Marr:A/I]. *Conditional test case.* If training counts as
-   selection ("a learner that retains among candidate transports by a condition is a
-   selection process", Part IV, "Provenance"; CFS does not classify gradient training),
-   fixed-role data admit two survivors differing where roles change. Which survived varied
-   with depth and pretraining, as "a population restriction ... may already fix a value"
-   allows.
+   selection (Part IV, "Provenance"; CFS does not classify gradient training), fixed-role
+   data admit two survivors differing where roles change. Which survived varied with depth
+   and pretraining, as "a population restriction ... may already fix a value" allows.
 5. **Part XIII, "Recursive capacity".** Draws on lookbacks (§12.6) [@prakash2026language]
    and K8 (§12.9) [@lakretz2021mechanisms] [Marr:A/I]. *Analogy only.* A format with
-   places for "an agent, an attitude and a content gives breadth", and depth "only if that
-   place accepts the format's own outputs". Lookbacks show first-order breadth, depth
-   untested; (RC) concerns scrutinised targets, not syntactic embedding.
+   agent, attitude and content places "gives breadth", and depth "only if that place
+   accepts the format's own outputs". Lookbacks show first-order breadth, depth untested;
+   (RC) concerns scrutinised targets, not syntactic embedding.
 
 ### Bearing on the harness
 
 6. **`ThetaInterface` (spec 02 §2.7.1; `src/fable_harness/ir/primitives.py`, M1); Gap 4
    deferral (spec 00 §1.3).** Draws on Table 12.3 and §12.9 [Marr:A/I]. *Motivates.*
    The solver "never infers" Org_ℓ,β(o) "from neural weights", and DAS probing awaits
-   Slice 2; the limits support that deferral (uncited there). Slice 2 would need K1–K10.
+   Slice 2; the limits support that deferral (uncited there).
 7. **`GradedStandardFS`, `evaluate_fs_standard` (`ir/verdicts.py`, M1); per-class (FS) in
    spec 02 §3.3 (Tool 8) and spec 03 §6.2 (M3–M4, pending).** Draws on metric fragility
    (§12.8) [@zhang2024best; @miller2024transformer] [Marr:A/I] and condition-specific
@@ -1281,7 +1282,7 @@ level. Spec n and Audit n are in `semantics/spec/` and `semantics/audit/`.
    @shi2024hypothesis] [Marr:A/I]. *Analogy.* (F1) over every grouping parallels joint
    interchange. Deciding (F1) is Π₂ᴾ-complete per candidate CFS-S12; as with discovery,
    cost must be bounded (cluster factorization; caps, which the finite path ignores:
-   Audit 05, L7-03). Witnesses, like Tracr, calibrate only partly: W4-01 passes a mutant
+   Audit 05, L7-03). Witnesses, like Tracr, calibrate partly: W4-01 passes a mutant
    with a different I/O table (L8-04).
 
 ### Tensions and counter-evidence
@@ -1289,10 +1290,12 @@ level. Spec n and Audit n are in `semantics/spec/` and `semantics/audit/`.
 - **Map class (genuine tension; the strongest).** Each π_w is "one map ... from a fixed set
   of ports" (Part IV, "Transports"), with no stated bound; `PortMapEntry` (spec 02
   §2.6) accepts any finite `value_map`, and `DeclaredIndices` has no map-class field.
-  Unconstrained maps trivialise IIA under stated assumptions; whether (F1) blocks this is
-  untested, and (R)'s provenance clause would deny a random network representation, not
-  fidelity. Onion and circular codes (§12.8) [@csordas2024recurrent;
-  @engels2025language] cut against fixing linearity.
+  Unconstrained maps can align a task-solving network with any algorithm, under stated
+  assumptions (an existence proof); random networks aligned too, but with disjoint names
+  no alignment was found for a random one (§12.8). Whether (F1) blocks this is untested,
+  and (R)'s provenance clause would deny a random network representation, not fidelity.
+  Onion and circular codes (§12.8) [@csordas2024recurrent; @engels2025language] cut
+  against fixing linearity.
 - **Illusions and parasites (constrains).** A transport is "checked only by what changes
   when things are changed" (Part 0), yet interventions can succeed through dormant or
   parasite pathways, even under linear maps (§12.8) [@makelov2024subspace;
@@ -1412,6 +1415,20 @@ Proposals cite primary sources, not this section.
 - 12.7 later test (T06, charter section 4.2): added the preprint's sentence-completion result (proprietary post-trained models outperformed humans at depths 2 to 4 and converged from depth 5, a gap whose cause the authors leave open), and the paragraph's conclusion is scoped to agreement judgements ("was not found at greater depths" rather than "not at greater depths"); quotation in the zhang2026humanlike record.
 - Digest: nested-agreement challenge updated the same way (mostly nested prompts; reconciliation marked as the chapter's inference, models added; completion-task result); the humans verdict row and the nested-agreement open question now say "preprint, not peer reviewed"; over-long thesis and strength lines rewrapped.
 
+### Editorial pass (2026-12-08)
+
+- E01, Table 12.2 (IOI row): "random-network triviality on IOI" now states the result and its limit: non-linear maps align an IOI algorithm with randomly initialised Pythia models, though not when training and test names are disjoint.
+- E01, 12.8 (triviality): the existence-proof sentence now says the theorem guarantees neither learnability nor generalisation, as the authors note, and names the model of the disjoint-names test (Pythia, 410M parameters), checked against the arXiv full text (App. I.2.3).
+- E01, Open questions: the alignment-bound question now starts from the disjoint-names split that separated a random from a trained model in one experiment.
+- E01, digest: the non-linear representation dilemma challenge now gives the assumptions (among them a network that solves the task) and the existence-proof status before the random-network result.
+
+### Adversarial check, editorial pass (2026-12-08)
+
+Independent check of the editorial fix to group A (E01; LLM-assisted), against the sutter2025nonlinear record and arXiv 2507.08802 v2 (Theorem 1, App. F, Sec. 7, App. I.2.3 and Fig. 12: Pythia-410m, layer 12). The 12.8 paragraph and the Open question hold against the source.
+
+- Table 12.2 (IOI row): "though not when training and test names are disjoint" now "though no alignment was found for them when training and test names were disjoint", as the authors report it, so that a failed search is not stated as an impossibility.
+- Digest, non-linear representation dilemma: "unconstrained maps align any network" now "can align" (the theorem is existential), and the status "no principled bound exists" now "no principled bound has been established", which the chapter's Open question leaves open.
+
 ### Relation stage
 
 - 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
@@ -1429,3 +1446,4 @@ Proposals cite primary sources, not this section.
 - Item 9: CFS-S12's Π₂ᴾ-completeness is labelled as the candidate's statement; the budget point now attaches to the caps it concerns (L7-03).
 - Tensions: added "Illusions and parasites (constrains)" (dormant and parasite pathways pass change-based checks; CFS supplies no rule for which edits a contract admits); map class marked as the strongest tension; added that (R)'s provenance clause would block representation, not fidelity, for a random network; the "Checked, not found" bullet removed ("CFS claims nothing about machines" misstated Part 0; Clock and Pizza went to item 3).
 - Graded values: added the §12.10 locus for the graded-binding reading; follow-ups gained normal conditions for intervention contracts. Section kept under 1,000 words; no change outside the section and this log.
+- Editorial alignment (2026-12-08): the editorial pass (item E01) restated Sutter et al.'s result in §12.8 and Table 12.2 (an existence proof assuming a network that solves the task; random networks aligned, but no alignment found for a random model with disjoint names); the map-class tension no longer says unconstrained maps "trivialise IIA" but states the theorem's key assumption, its existence-proof status, the random-network alignment and the disjoint-names result. To stay within 1,000 words, item 4's quotation of Part IV was replaced by its locus, item 5's Part XIII quotation paraphrased, and item 6's "Slice 2 would need K1–K10" dropped (the follow-ups keep it) (LLM-assisted).

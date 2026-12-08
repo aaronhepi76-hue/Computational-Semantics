@@ -103,8 +103,9 @@ sequences only one item beyond the trained length (two in one monkey)
 [@jiang2018production] and trained monkeys and crows, the crows on par with young children
 on novel pairings, were tested only at the trained depth [@ferrigno2020recursive;
 @liao2022recursive], a difference that pooled data across ages and species show to be
-graded [@dedhe2026flexibility]; structured counterfactual inference; and an
-attitude-embedding format for mentalising. [Marr:A] On the language–thought
+graded [@dedhe2026flexibility]; structured counterfactual inference, met by adults on four
+of its five diagnostics across separate studies, with multi-step propagation not shown
+without an explicit procedure; and an attitude-embedding format for mentalising. [Marr:A] On the language–thought
 relation the evidence favours a prior or non-linguistic medium for the vehicle of adult
 thought, with a public symbol system building particular concepts in development; the
 necessity evidence is convergent but thin, strongest for reorientation and arithmetic,
@@ -116,9 +117,9 @@ structure-sensitive composition, truth-preserving inference over a structured mo
 systematic generalisation that degrades only with the algorithm's own complexity, and a
 readable and writable store for intermediate results. Networks trained end to end fail the
 joint test at novel roles and structures, converse relations, greater length or depth, and
-renamed variants; GPT-4's Blocksworld success fell from 210 of 600 to 1 of 600 under
-structure-preserving renaming [@valmeekam2023planning] (no human baseline on the renamed
-domain exists). Where the gap has closed on length, compound-divergence and structural
+renamed variants; GPT-4's zero-shot Blocksworld success fell from 210 of 600 to 1 of 600
+under structure-preserving renaming [@valmeekam2023planning] (no human baseline on the
+renamed domain exists). Where the gap has closed on length, compound-divergence and structural
 splits, the successful system contains explicit structure (a grammar, stack, executor or
 sound checker), which on the symbolic camp's reading does the compositional work; lexical
 splits were largely closed by pretraining alone. LLM-Modulo
@@ -134,8 +135,16 @@ discrete variables, rules and binding exactly [@weiss2021thinking; @lindner2023t
 Trained networks contain approximate symbol-like mechanisms (binding identifiers, pointer
 lookbacks, filler-invariant abstract variables), but no mechanism in a pretrained language
 model has been shown to meet all ten criteria (K1–K10) that would license the claim that
-it compiles a discrete symbolic circuit, and unconstrained alignment maps make the
-implementation relation nearly trivial [@sutter2025nonlinear]. [Marr:A/I]
+it compiles a discrete symbolic circuit. Under five stated assumptions, among them that
+the network solves the task, unconstrained (non-linear) alignment maps can align any
+network with any algorithm for that task; the proof is an existence proof that, its
+authors note, guarantees neither that such a map can be learned nor that it generalises.
+Empirically, such maps aligned randomly initialised language models with an algorithm for
+a task they could not perform, but with disjoint training and test names no alignment was
+found for the randomly initialised model, whereas the trained model aligned
+[@sutter2025nonlinear]. Implementation claims are therefore informative only relative to a
+constrained class of maps, which causal-abstraction theorists, for explanation, restrict to
+maps that predict on unobserved inputs [@geiger2025causalb]. [Marr:A/I]
 
 **Confidence.** Only 5.2% of matrix rows are A-grade and 34.2% are graded C (contested,
 failed or open to a well-supported alternative reading). The
@@ -199,10 +208,13 @@ procedure over variables without proving one. [Marr:C/A] Second, neural findings
 against a symbolic claim only if they bear on the algorithm, and Churchland and Sejnowski's
 point that neural data constrain the search for algorithms is epistemic, not a denial that
 algorithms can be specified apart from their realisation [@churchland1988perspectives;
-@pylyshyn1984computation]. [Marr:A/I] Third, because unconstrained mappings make any system
-implement any automaton [@putnam1988representation], claims that a network implements an
-algorithm are informative only relative to a stated class of alignment maps
-[@geiger2025causala; @geiger2025causalb]. [Marr:A/I]
+@pylyshyn1984computation]. [Marr:A/I] Third, because unconstrained mappings threaten to
+make any system implement any automaton, as Putnam argued [@putnam1988representation]
+(Chalmers replied by requiring counterfactual-supporting causal structure
+[@chalmers1996rock], and Geiger, Harding and Icard read the non-linear alignment result of
+Section 6 as a triviality argument that survives that requirement [@geiger2025causalb]),
+claims that a network implements an algorithm are informative only relative to a stated
+class of alignment maps [@geiger2025causala; @geiger2025causalb]. [Marr:A/I]
 
 The three-way split of discreteness does most of the work in later sections. The insect
 heading bump lies over a fixed set of columns (D3), yet downstream circuits read it as a
@@ -311,11 +323,18 @@ A-grade coverage only for hierarchy and, through locus results, for operations a
 inference; language-learning children add discreteness and operations over variables
 (knower levels) and role–filler structure and hierarchy (the language-deprivation
 false-belief row, whose participants include adult signers) [@lecorre2007one;
-@pyers2009language]. Pre-linguistic infants have A-grade coverage only for discreteness of
-variables and operations over analog magnitudes, through the approximate number row
-[@xu2005number; @mccrink2004large]. Systematicity has positive A support only in animals (rule neurons
-and transitive inference), and read/write registers only in insects, rodents and monkey
-number neurons, whose memory reading Gallistel disputes. [Marr:C/A/I]
+@pyers2009language]. Pre-linguistic infants have no positive A-grade coverage for any
+criterion. Their one A row, the approximate number system, is counted above among the rows
+that mark a limit, and it enters the criteria only in that capacity: its grade rests on the
+ratio signature, which fixes an analog format and so counts against discrete values for
+infant number (D2), and its bearing on operations is confined to approximate arithmetic
+and ratio comparison over analog magnitudes, which rest on single studies
+[@xu2005number; @mccrink2004large; @mccrink2007ratio]. The matrix's criteria-coverage
+table now lists the row under operations over variables as a limit, not as positive A
+support, in agreement with its text. The infant entries of Table 7 carry the same reading. Systematicity has positive
+A support only in animals (rule neurons and transitive inference), and read/write
+registers only in insects, rodents and monkey number neurons, whose memory reading
+Gallistel disputes. [Marr:C/A/I]
 
 The six strongest bodies of counter-evidence are equally important for the overall
 judgement. (1) Trained networks acquire variable-like, binding-like and hierarchical
@@ -437,10 +456,18 @@ operation apart from its operands in monkeys and crows [@wallis2001single;
 @bongard2010basic; @veit2013abstract]. [Marr:A/I] The value format is analog, with
 ratio-dependent precision, so these are D1 registers without D2 values. [Marr:A] Two
 qualifications matter. Convolutional networks trained only for object recognition
-[@nasr2019number], and untrained ones [@kim2021visual], also contain number-tuned units,
-and re-tests weaken without removing this challenge to an inborn code
-[@chapalain2025encoding; @cho2026learning] (the second a preprint), so tuning alone does
-not diagnose a symbolic code. [Marr:A/I] And no animal has induced a
+[@nasr2019number], and untrained ones [@kim2021visual], also contain number-tuned units.
+Re-tests with larger image samples find such units at low but non-zero rates, find them
+not needed for numerosity readout in trained networks, and find decoding in untrained
+networks tracking low-level image statistics [@chapalain2025encoding;
+@truong2026reassessing] (the second a preprint); they weaken this challenge to an inborn
+code without removing it. A reply from a group that includes a co-author of the
+untrained-network result, applying the original, uncorrected criterion, again finds such
+units (7.7% of an untrained network's last convolutional layer, 5.7% of a trained one's),
+holds that their selectivity is real and argues that learning refines it,
+while reporting that unit-level selectivity does not separate trained from untrained
+networks (preprint) [@cho2026learning]. On either reading, tuning alone does not diagnose a
+symbolic code. [Marr:A/I] And no animal has induced a
 successor function: exact labels appear only after training with arbitrary tokens, and the
 nearest case is a single grey parrot that, taught the labels for seven and eight and their
 order relative to six, inferred which sets they named, which Pepperberg and Carey read as
@@ -454,7 +481,8 @@ fail 4 versus 8, a set-size rather than a ratio limit [@hauser2000spontaneous;
 @hauser2003spontaneous]. Chicks with contour, area and spacing equated, and guppies, show
 the same pattern [@rugani2008discrimination; @agrillo2012evidence], and crows and monkeys
 hold about four items with largely independent hemifield capacities
-[@balakhonov2017crows; @buschman2011neural; @hahn2021working]. Against this, trained
+[@balakhonov2017crows; @buschman2011neural; @hahn2021working], in memory tasks that do not
+test numerical choice. Against this, trained
 monkeys and apes show ratio dependence with no small-number break [@cantlon2006shared;
 @hanus2007discrete]. Several rhesus studies, including the approximate-addition study
 above [@flombaum2005rhesus], were co-authored by Marc Hauser, whom the US Office of
@@ -804,15 +832,21 @@ symbols, and that whether the operation is Merge itself remains open.
 
 Structured counterfactual inference, which holds a model fixed except for an
 intervened-on variable and propagates the change through its dependencies, is met by
-adults across separate studies: people judging whether one billiard ball caused another's
+adults on four of its five diagnostics, across separate studies: people judging whether one
+billiard ball caused another's
 motion spontaneously look to where the second ball would have gone
 [@gerstenberg2017eyetracking], and adults answer correctly when only counterfactual reasoning
 gives the right answer [@rafetseder2013counterfactual]. [Marr:C/A] Children answer
 counterfactual questions about a clear, novel causal structure at four or five
 [@nyhout2019mature] but find tasks hard well into the school years when counterfactual and
 basic conditional reasoning give different answers [@rafetseder2013counterfactual].
-[Marr:A] Multi-step propagation is the least tested, and adults sometimes reason by
-backtracking [@rips2010two]. In animals only components are shown:
+[Marr:A] Multi-step propagation has not been shown in adults reasoning without an explicit
+procedure: no study reports adult accuracy by number of causal steps; diamond-structure
+answers are mixed, since most fit reasoning along the untouched path but the authors read
+them as local rather than whole-model updating [@gerstenberg2013back]; and the only adult
+data on longer structures come from two causal-inference experts following reasoning
+guidelines [@chen2025counterbench]. Adults also sometimes reason by backtracking
+[@rips2010two; @gerstenberg2013back]. [Marr:A] In animals only components are shown:
 cortical signals of foregone reward [@hayden2009fictive] and contested evidence that rats
 distinguish observing from intervening [@blaisdell2006causal; @dwyer2009causal]. [Marr:C/I]
 
@@ -987,8 +1021,9 @@ statistical regularities of strings, so success on strings does not establish an
 I-language, a generative procedure [@katzir2023large]. [Marr:C] The decisive test the
 review identifies is matched data, because the poverty-of-the-stimulus argument concerns
 what children acquire from children's input [@legate2002empirical; @pullum2002empirical].
-From child-sized input, networks prefer a linear yes/no-question rule [@yedetore2023poor],
-fail across-the-board extraction and parasitic gaps [@lan2024large], and only
+From child-sized input, networks in one study prefer a linear yes/no-question rule
+[@yedetore2023poor], networks fail across-the-board extraction and parasitic gaps
+[@lan2024large], and only
 tree-structured models generalise hierarchically [@mccoy2020syntax]. [Marr:C/A] The
 complicating evidence is real: language models trained on adult-directed text, the
 smallest on about 90 million tokens (about eight years of a child's input on the authors'
@@ -1001,9 +1036,9 @@ The review's conditions for a model to count as a theory of linguistic competenc
 (matched-data generalisation, a correctly shaped possible/impossible asymmetry, a
 competence–performance separation, grammaticality independent of likelihood, verified
 structure mapped to derivations, compositional form–meaning mapping) are, as of the
-literature reviewed, not met for the first on across-the-board extraction, parasitic gaps
-and yes/no questions, contested for islands and question formation, and unshown for the
-rest. [Marr:C/A]
+literature reviewed, not met for the first on across-the-board extraction and parasitic
+gaps, contested for yes/no question formation and islands, and unshown for the rest.
+[Marr:C/A]
 
 ### 5.3 Impossible languages, with the complicating evidence
 
@@ -1141,9 +1176,12 @@ without withdrawing, the boundary.
 
 Classical planning gives the cleanest test of N4 because validity is decidable against a
 formal domain model. Run autonomously, GPT-4 produced valid plans for about 12% of
-instances across domains, and its Blocksworld success fell from 210 of 600 to 1 of 600
-when action and object names were replaced by unrelated words with the structure unchanged
-[@valmeekam2023planning; @valmeekam2023planbench]. [Marr:C/A] The linking inference is that
+instances across domains, and its zero-shot Blocksworld success with natural-language
+prompts fell from 210 of 600 to 1 of 600 when action and predicate names were replaced by
+unrelated words with the structure unchanged, and to 0 of 600 with random strings
+[@valmeekam2023planning]; the renamed domain, Mystery Blocksworld, is part of the PlanBench
+suite, whose paper reports the one-shot counterpart, 206 of 600 against 26 of 600
+[@valmeekam2023planbench]. [Marr:C/A] The linking inference is that
 a procedure over the domain model is invariant to renaming, so residual success did not
 come from one. Chain-of-thought gains were subclass-specific: on 261 table-to-stack
 problems GPT-4 rose from 3.8% to 59.3% with a demonstration for that subclass, gained almost
@@ -1152,8 +1190,10 @@ shown [@stechly2024chain]. [Marr:C/A] Self-critique lowered accuracy in three of
 domains, graph colouring falling from 16% to 2%, because the model rejected most correct
 answers [@stechly2025self]. [Marr:C] The reasoning model o1-preview solved 97.8% of
 Blocksworld and 52.8% of Mystery Blocksworld but 23.63% of larger instances, falling
-quickly beyond about 28 steps, and detected unsolvability poorly; a classical planner solved
-every instance with a guarantee (preprint) [@valmeekam2024llms]. [Marr:C] Answers also
+quickly beyond about 28 steps, and detected unsolvability poorly; a classical planner (Fast
+Downward) solved all 600 instances of the standard and obfuscated sets with a guarantee, in
+about 0.27 s on average, and the paper reports no planner run on the larger or unsolvable
+instances (preprint) [@valmeekam2024llms]. [Marr:C] Answers also
 survive corrupted reasoning traces [@valmeekam2025beyond], so intermediate tokens are not
 reliably derivations on which answers depend. [Marr:C/A] Three qualifications apply. Most
 PlanBench evidence comes from the benchmark's authors, and no human baseline on Mystery
@@ -1188,8 +1228,9 @@ and returned the unsatisfiable core of infeasible queries [@hao2025large]. [Marr
 reasoning is the one A-grade hybrid row in the matrix [@pan2023logiclm; @olausson2023linc],
 and in geometry a neural model proposing constructions for a symbolic deduction engine
 solved 25 of 30 olympiad problems [@trinh2024solving]; a later preprint reports that Wu's
-classical algebraic method with the deduction engine, and no learned component, solves 21,
-and 27 when combined with the neural system [@sinha2024wus]. [Marr:C/A]
+classical algebraic method with the deduction engine, and no learned component, solves 21
+of the same 30, and 27 of the 30 when combined with the neural system [@sinha2024wus].
+[Marr:C/A]
 
 The weak point of every hybrid is the translation from natural language into the formal
 statement. In one benchmark of LLM-written planning problems, 96.1% parsed and 94.4% were
@@ -1245,12 +1286,19 @@ inputs (an interchange intervention) changes N's output exactly as swapping the 
 changes H's output, and interchange-intervention accuracy measures how often it does
 [@geiger2021causal; @geiger2025causala]. [Marr:A/I] This formalises Marr's
 algorithmic–implementational relation, but as a family of relations indexed by the class
-of admissible maps. Sutter and colleagues prove that, under stated assumptions, non-linear
-maps can align any network with any algorithm; they aligned a randomly initialised model
-with an algorithm for a task it could not perform at 100% interchange-intervention
-accuracy, though with disjoint training and test names no alignment was found
-[@sutter2025nonlinear]. [Marr:A/I] Geiger, Harding and Icard answer that, for explanation,
-admissible maps are those that support prediction on unobserved inputs
+of admissible maps. Sutter and colleagues prove that, under five stated assumptions
+(countable inputs, input-injective and output-surjective layers, matchable orderings of
+algorithm and network, and a network that solves the task), non-linear maps can align any
+network with any algorithm for the task at perfect interchange-intervention accuracy; the
+proof is an existence proof and, as the authors note, guarantees neither that such a map
+can be learned from limited data nor that it generalises. Empirically, they aligned
+randomly initialised Pythia language models, which could not perform the task, with an
+algorithm for it at 100% interchange-intervention accuracy; with disjoint sets of names in
+training and test, however, no alignment was found for the randomly initialised model,
+whereas the trained model still aligned, perfectly with non-linear maps and reasonably
+well with linear ones [@sutter2025nonlinear]. [Marr:A/I] Geiger, Harding and Icard accept
+that bare implementation is this weak and answer that, for explanation, admissible maps
+are those that support prediction on unobserved inputs and under further learning
 [@geiger2025causalb]. The class of maps is therefore part of the hypothesis, just as
 Putnam's argument made it part of any claim that a physical system implements an automaton
 [@putnam1988representation].
@@ -1396,7 +1444,7 @@ Table 7. Symbolic criteria across five kinds of system.
 | System | Discreteness | Operations over variables | Role–filler binding | Hierarchical recursion | Systematic OOD generalisation | Truth-preserving inference | Addressable memory |
 |---|---|---|---|---|---|---|---|
 | Adult humans | Met: discrete numeral lists needed for exact large sets; object indexes · A/I · B | Met: default rules, algebra, successor function; run outside the language network · C/A, I · A for locus, B for signatures | Met up to about four arguments; role codes contested · A/I · B | Met: structure dependence, modality-independent syntax, spontaneous centre-embedding · C/A/I · A | Met, with content effects; novel depths · C/A · B | Met, with content effects; deduction partly language-independent (thin) · A/I · B | Implied by behaviour; no store located · C/I · B behaviour, C substrate |
-| Pre-linguistic infants | Object indexes D1 (one group), D2 by inference (contested); number D1 not D2 · A · A for the analog number format (ratio signature), B otherwise | Domain-specific (approximate arithmetic); domain-general rules failed replication · A · A for approximate number (arithmetic single studies), C for domain-general rules | Index–feature binding (one group); agent–patient roles (single study) · A · B/C | Two-level sets; repetition of repetitions (single study) · A · C | Number cross-modal at birth; new-token rules null · A · B and C | First-year disjunctive syllogism contested; exclusion in search appears only at 17–20 months, after language onset · A · C | Index persists after feature loss; addressing untested · A · C |
+| Pre-linguistic infants | Object indexes D1 (one group), D2 by inference (contested); number D1 not D2 · A · A for the analog number format (ratio signature; a limit that counts against D2, not positive support for discreteness), B otherwise | Domain-specific (approximate arithmetic); domain-general rules failed replication · A · the approximate-number row is A for its ratio signature, but its arithmetic and ratio components are single studies; C for domain-general rules | Index–feature binding (one group); agent–patient roles (single study) · A · B/C | Two-level sets; repetition of repetitions (single study) · A · C | Number cross-modal at birth; new-token rules null · A · B and C | First-year disjunctive syllogism contested; exclusion in search appears only at 17–20 months, after language onset · A · C | Index persists after feature loss; addressing untested · A · C |
 | Non-human animals | D1 met with analog values; discrete reference in alarm calls · A/I · A; small-set object-index signature contested · A · C | Met within domains: path integration, transitive inference, rule neurons · C/A/I · A; path integration in birds shown only at short range or in development · C · C | Met for social roles over fixed-arity relations; not across domains · A · A | Not shown: macaques' nested outputs one or two items beyond trained length; monkeys and crows tested only at trained depth; graded across species · A · B | Within domains: transitive inference, rule neurons (A); ephemeris, untrained numerosities (B); no cross-domain reuse · C/A · A within, B absence | Transitive inference, exclusion; disjunction contested; counterfactuals undemonstrated · A · A/C | Stored vectors, heading registers and number-tuned units (read/write registers), caches · C/A · A for registers in insects, rodents and monkeys (memory reading of monkey units disputed); barcodes · I · B; retrieval by address untested; no long-term store at A; substrate unlocated |
 | LLMs | Discrete tokens at the interface; internal variables approximate and graded · A/I · B | Partial; accuracy tracks probability and familiarity · C/A · A (failure profile) | Fails for stored relations (reversal curse); partial in context (binding identifiers) · C/A/I · A failure, B mechanism | Partial: sparse, construction-specific mechanisms; no recursive mechanism shown · A/I · B | Lexical splits largely solved; structural, length and novel-task splits fail · C/A · B | Not guaranteed; collapses under renaming; local steps often valid · C/A · B | No addressable store in weights; intermediate steps act as a serial buffer · A · B (formal) |
 | LLM-Modulo and neurosymbolic systems | Met in the symbolic component by construction · A · A (construction) | Met in solver or verifier, relative to the formal statement · A · A for solver-backed logic | Met in the formal representation · A · B | Met where a grammar, parser, stack or tape is supplied · C/A · B | Restored on structural splits with explicit structure; bounded by translation · C/A · B | Sound relative to verifier models, incomplete; translation unverified · C/A · A logic, B planning | Met by construction (stacks, tapes, external stores) · A · B |
@@ -1492,7 +1540,8 @@ domains; this is a lead in manipulations that identify the controlling variable,
 finding that symbols are better evidenced in animals than in human language. **What humans
 add is composition**: hierarchy that generalises to unseen depths, an operation that reuses
 structure across contents (whose shared code is inferred, not shown), structured
-counterfactuals and an attitude-embedding format, built in part with the help of public
+counterfactuals (whose multi-step propagation is not yet shown) and an attitude-embedding
+format, built in part with the help of public
 symbols, but, for the adult abilities tested and on thin evidence, not running on natural
 language. On the review's synthesis, **the boundary of genuine reasoning is architectural
 but not tied to a substrate**: it is crossed only by a system that contains variables with
@@ -1511,12 +1560,11 @@ discrete circuit. [Marr:C/A/I]
 
 This section relates the report to the Claude Fable Semantics (CFS,
 `semantics/claude_fable_semantics.md`) and to the symbolic harness (`semantics/spec/`,
-`src/fable_harness/`). Under ADR-0006 it is non-evidential: written after Sections 1 to 10
-were final, it adds no empirical claim, cites only works cited above and synthesises the
-fourteen chapters' relation sections. CFS is a definitional semantics, not a theory of
+`src/fable_harness/`). Under ADR-0006 it is non-evidential: it adds no empirical claim,
+cites only works cited above and synthesises the fourteen chapters' relation sections. CFS is a definitional semantics, not a theory of
 human or animal cognition: it "does not prove that any human, machine, institution or
-lineage belongs to the classes defined. It defines the classes" (Part 0, "What this
-document does not claim"). Evidence can bear on its definitions, never prove or refute
+lineage belongs to the classes defined" (Part 0, "What this document does not
+claim"). Evidence can bear on its definitions, never prove or refute
 them. The candidates CFS-S01 to CFS-S12
 (`semantics/spec/01_cfs_strengthening_proposals.md`) await author approval and are kept
 apart from the baseline. Harness milestones M1 (CFS-IR, Z3 compiler) and M2 (kernel core)
@@ -1563,9 +1611,11 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
 5. **The class of maps.** *Locus:* Part IV, "Transports"; Part V, (E); Part XV, Attack A;
    candidate CFS-S10. *Report claim:* Sections 1 (third linking rule) and 6:
    implementation claims are informative only relative to a stated class of alignment
-   maps; under stated assumptions non-linear maps aligned a random model perfectly, though
-   not with disjoint names [@putnam1988representation; @geiger2025causala;
-   @geiger2025causalb; @sutter2025nonlinear]. *Bearing:* genuine tension (cuts against).
+   maps; under stated assumptions, including a network that solves the task, non-linear
+   maps can align it with any algorithm for the task (an existence proof); random models
+   aligned too, but with disjoint names an alignment was found only for the trained model
+   [@putnam1988representation; @geiger2025causala; @geiger2025causalb;
+   @sutter2025nonlinear]. *Bearing:* genuine tension (cuts against).
    *Argument:* Each port is computed by "one map π_w from a fixed set of ports of D", with
    no bound on the map. By the third rule, an Account under an unrestricted declared map
    may come cheap. The baseline guards with provenance, not (E): "A declared transport
@@ -1597,7 +1647,6 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
    *Bearing:* shows an assumption is non-trivial. *Argument:* A response unchanged when
    the represented connection is reversed "has not used the reason, whatever reasons are
    reported for it", and Derivation 9 extends this to "attribution from emitted text".
-   This shows the distinction is non-empty, not that any model meets or fails it.
 9. **Post-hoc narrowing.** *Locus:* Part III, "Scope, and a question that can be wrong";
    Part XIII, "Barriers". *Report claim:* Section 5.6: the weaker thesis is testable only
    if structure is identified mechanistically; the stronger is not licensed, as networks
@@ -1638,12 +1687,12 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
 3. **Metamorphic relabelling gate.** *Locus:* spec 02 §3.4, item 2 (M4;
    `mcp/metamorphic.py` not built); the `run_metamorphic_relabelling_trials` field of
    `CheckAccountInput` (`src/fable_harness/ir/mcp_schemas.py`). *Report claim:* Section
-   5.5: Blocksworld success fell from 210 of 600 to 1 of 600 when names were replaced
-   [@valmeekam2023planning]. *Bearing:* constrains. *Argument:* The evidence concerns the
+   5.5: zero-shot Blocksworld success fell from 210 of 600 to 1 of 600 when names were
+   replaced [@valmeekam2023planning]. *Bearing:* constrains. *Argument:* The evidence concerns the
    language model's sensitivity to names, but the gate permutes finished IR, so it tests
    the kernel's equivariance (Derivation 8), not the driver's translation. Audit 03
-   (Challenge 5) asks for the language-model component to be tested. The trial count is
-   stored; no trial runs.
+   (Challenge 5) asks to test the language model. The trial count is stored; no trial
+   runs.
 4. **Typed counterexamples.** *Locus:* spec 02 §3.4, item 3; `VerdictEnvelope`
    (`src/fable_harness/ir/verdicts.py`) and `extract_minimal_failing_subset`
    (`src/fable_harness/kernel/f1_portfolio.py`). *Report claim:* Section 5.5:
@@ -1727,8 +1776,8 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
   @li2023emergent; @lake2023human; @goodale2026fodor], bar reading Derivations 3 and 10 as
   barriers; so does Part XIII, "Barriers".
 - **Disagreements among chapters.** Chapters 00, 07, 08, 09, 10 and 11 put the MCP modules
-  in M4, with spec 00 §4.2; chapters 01, 02, 06 and 13 say M5, with audit 05 (lane L5);
-  the CHANGELOG says "M3–M5". This section follows spec 00. Chapters 03, 04, 05 and 08
+  in M4, with spec 00 §4.2; chapters 01, 02, 06 and 13 say M5, with audit 05 (lane L5).
+  This section follows spec 00. Chapters 03, 04, 05 and 08
   note that `evaluate_provenance` marks every induced transport undirected, though Part
   IV, "Targets and directed provenance", allows directed induced provenance; no audit 05
   finding covers this.
@@ -1739,8 +1788,9 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
 
 ### Candidate follow-ups for the semantics area
 
-- *Research:* does (F1) under declared maps block alignments like those in
-  [@sutter2025nonlinear], and what does CFS-S10 need on its abstraction side?
+- *Research:* does (F1) under declared maps, on contracts with held-out changes, block
+  alignments like those in [@sutter2025nonlinear], and what does CFS-S10 need on its
+  abstraction side?
 - *Research:* classify gradient training and RLVR under Part IV; whether ratio-dependent
   formats need a declared measure over states.
 - *Spec:* driver-side relabelling tests on natural-language input; echo equivalence checks
@@ -1749,7 +1799,8 @@ only specified. Marr tags describe the cited evidence, never the CFS grain index
   depths and disjoint names (Section 5.4).
 - *Audit:* an erratum for spec 02 §3.4 items 1 and 3 (L9-05); induced directedness in
   `evaluate_provenance`; consistent M4/M5 labels; spec 02's Mystery Blocksworld
-  percentages against 210/600 and 1/600; research 03 §2.5's "Mirroring" wording.
+  percentages against Section 5.5's zero-shot and one-shot counts; research 03 §2.5's
+  "Mirroring" wording.
 
 ## Method and review note
 
@@ -1758,11 +1809,19 @@ digests, the evidence matrix and the verified research notes, citing only biblio
 entries whose verification status is verified or corrected. The draft was then reviewed
 independently through three lenses: framing and honesty, citation fidelity, and argument
 and completeness. Each reviewer's findings were checked against the chapters, the evidence
-matrix and the verification records before being applied, and a few were applied in
-modified form where the chapters or matrix differed from the proposed wording. The
+matrix and the verification records before being applied, and 13 were applied in
+modified form where the chapters or matrix differed from the proposed wording. The record
+of that review is `workflows/report_outcomes_2026-12-08.json`: it gives the per-lens issue
+counts (framing and honesty 27 issues, 10 of them major; citation fidelity 25, 10 major;
+argument and completeness 29, 14 major; 81 in all, 34 major), the reviser's record of the
+issues applied (75, a figure the file does not reconcile with the 81 raised) and of those
+applied in modified form, and the final check. The individual review issues are kept in
+the workflow run record, not in the repository. The
 section "Relation to the semantics and harness (non-evidential)" was added afterwards by a
 separate stage under ADR-0006, is non-evidential, and was then independently checked by an
-adversarial checking stage. Major changes made in revision:
+adversarial checking stage; after the editorial pass of 2026-12-08 (below), its statements
+of the non-linear alignment result (Sections 1 and 6) and of the Blocksworld renaming
+figures (Section 5.5) were aligned with the corrected text, in that section only. Major changes made in revision:
 
 - The animal-versus-human headline now says that the matrix does not rate human language's own structure, that A grades favour manipulable paradigms, and that the animal lead concerns variables and operations, not a discrete vocabulary.
 - The claim that adult thought does not run on natural language is limited to the abilities tested, on thin and unreplicated evidence.
@@ -1776,4 +1835,6 @@ adversarial checking stage. Major changes made in revision:
 - Coverage was added for the brief's named topics: Marr's levels defined, substrate independence in Table 1, bird path integration, geometric reorientation and its challenges, the past-tense debate, Moro's own statement of the impossible-languages argument, LLM-Modulo results, domain-general workspace candidates, and adult role–filler binding.
 - Citation errors were corrected: the exclusion paradigm, causal transfer in crows, untrained number-tuned networks, monkey versus crow number neurons, the Chomsky–Watumull attribution, the language-of-thought commentaries, the Délétang result, the TravelPlanner citation, the Corr2Cause figures and the impossible-language study details.
 - Preprints and non-peer-reviewed sources are now flagged consistently.
-- Final check (2026-12-08): all 34 major issues confirmed applied (the modified forms hold against Chapters 03, 04, 06, 11 and 13 and matrix rows E01-21, E02-07, E04-08, E04-29 and E04-30); changes made: the opening now says no animal extends nested sequences more than one or two items beyond training (not "levels"); Section 2 adds the infants' A-grade criteria coverage (discreteness and operations over magnitudes, from the approximate number row); Section 3.1 attributes the shearwater conclusion to its authors and separates the fish rearing result from Twyman and Newcombe's review; Section 4.5 limits the dissociation sentence to the adult abilities tested; Section 4.6 adds the weaker internal replication and the preprint reanalysis of the role codes [@lalisse2021distributed]; Section 7 cites Pinker's own 2005 summary for the quoted thesis; and Section 8 says hierarchy and cross-domain reuse are not shown in animals rather than absent.
+- Final check (2026-12-08): all 34 major issues (the major issues counted per lens in `workflows/report_outcomes_2026-12-08.json`) confirmed applied (the modified forms hold against Chapters 03, 04, 06, 11 and 13 and matrix rows E01-21, E02-07, E04-08, E04-29 and E04-30); changes made: the opening now says no animal extends nested sequences more than one or two items beyond training (not "levels"); Section 2 adds the infants' A-grade criteria coverage (discreteness and operations over magnitudes, from the approximate number row; withdrawn in the editorial pass below); Section 3.1 attributes the shearwater conclusion to its authors and separates the fish rearing result from Twyman and Newcombe's review; Section 4.5 limits the dissociation sentence to the adult abilities tested; Section 4.6 adds the weaker internal replication and the preprint reanalysis of the role codes [@lalisse2021distributed]; Section 7 cites Pinker's own 2005 summary for the quoted thesis; and Section 8 says hierarchy and cross-domain reuse are not shown in animals rather than absent.
+- Editorial pass (2026-12-08): The non-linear alignment result [@sutter2025nonlinear] is now stated the same way in the Executive summary, Sections 1 and 6 and Chapters 00, 12 and 13: under five stated assumptions, among them a network that solves the task, unconstrained maps can align any network with any algorithm for the task; the proof is existential, and with disjoint training and test names no alignment was found for the randomly initialised model while the trained model aligned (Section 6 had said that no alignment was found at all), followed by Geiger, Harding and Icard's reply [@geiger2025causalb]. The Blocksworld drop from 210 to 1 of 600 (zero-shot) is now cited to [@valmeekam2023planning] alone, which reports it, with PlanBench [@valmeekam2023planbench] cited for its own one-shot figures (206 against 26 of 600). This note now points to `workflows/report_outcomes_2026-12-08.json` for the per-lens issue counts, the reviser's applied and modified-form record and the final check, and says that the individual review issues are kept in the workflow run record. Section 3.2 now reports [@cho2026learning] as Chapter 04 does, as a reply that re-finds number-tuned units in untrained networks and defends their selectivity, not as a re-test that weakens the challenge, and adds [@truong2026reassessing] among the re-tests. Section 2 and Table 7 now read the infant approximate-number row (E04-08) one way, as the matrix does: an A grade for the ratio signature, which marks an analog limit and counts against discrete values, with its arithmetic components single studies, so that pre-linguistic infants have no positive A-grade coverage for any criterion. Sync after the adversarial checks (LLM-assisted): Section 4.4, the Executive summary and the Conclusion now say that adults meet four of the five diagnostics of structured counterfactual inference, across separate studies, and that multi-step propagation has not been shown in adults reasoning without an explicit procedure (no study reports accuracy by number of causal steps; diamond-structure answers are mixed [@gerstenberg2013back]; the only adult data on longer structures come from two causal-inference experts following reasoning guidelines [@chen2025counterbench]), where Section 4.4 had called it the least tested (Chapter 07). Section 5.5 now limits the classical planner's guaranteed success to the 600 instances of each standard and obfuscated set, about 0.27 s on average, with no planner run reported on the larger or unsolvable instances [@valmeekam2024llms], and gives Wu's method with the deduction engine as 21 of the same 30 problems and the combination as 27 of the 30 [@sinha2024wus] (Chapter 11). Section 5.2 now gives the linear yes/no rule from child-sized input as one study and, among the conditions for a model of competence, lists yes/no question formation as contested with islands, not as unmet, as Chapter 10 does. Section 3.2 adds that the crow and monkey working-memory capacity results are memory tasks that do not test numerical choice, as Chapter 04 now says beside the Hauser co-authorship caveat. Section 2 now says that the matrix's criteria-coverage table lists the infant approximate-number row as a limit, in agreement with its text, since the table was corrected in this sync. Changes in the chapters that this report summarises without restating: Chapter 02 lists Musso et al.'s six unreal rules by language, so the count of three count-based rules can be checked; Chapter 04's rhesus parallel to Carey's account points to the Hauser co-authorship caveat and to the lack of independent replication of the semi-free-ranging paradigms; Chapter 06 says the crows' raised depth of three pairs was trained before testing, so it is not transfer beyond training; Chapter 10 reports yes/no question formation as contested rather than not met, names the comparator in Kallini et al.'s deterministic-shuffle result, marks the modularity convergence as its own inference and attributes the interpretable-theory argument to both Rawski papers; Chapter 01's arrow-form Marr tags were replaced by [Marr:C/I] with the linking inference stated.
+- Adversarial check, editorial pass (2026-12-08; LLM-assisted), each item checked against the verification records and the primary texts (arXiv 2507.08802 v2, Theorem 1, App. F, Sec. 7 and App. I.2.3; arXiv 2305.15771 Table 1; PlanBench Tables 1 and 2): the Executive summary now also reports that non-linear maps aligned randomly initialised language models with an algorithm for a task they could not perform, so that the disjoint-names result does not stand alone, and says "no alignment was found" for the random model rather than "could not be aligned", as the authors put it; Section 6 reorders its sentence so that "could not perform" attaches to the models and "100%" to the alignment; Section 2 says that the matrix's criteria-coverage table lists the approximate-number row under operations over variables (qualified as operations over analog magnitudes only) while its text counts no positive infant A row, and that this report follows the text; Section 3.2 says the reply applied the original, uncorrected criterion, as Chapter 04 does; this note gives the number of issues applied in modified form (13, from the reviser's record) and marks the final check's Section 2 infant-coverage change as withdrawn by the editorial pass.

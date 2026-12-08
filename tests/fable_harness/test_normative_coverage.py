@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import unquote
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = REPO_ROOT / "tests" / "fable_harness" / "normative_coverage.json"
@@ -211,6 +212,15 @@ def test_normative_coverage_manifest_bijection_and_ci_gate() -> None:
     assert "mcp/metamorphic.py" in by_id["W6-Meta"]["required_assertions"]
 
 
+def _resolve_doc_link(doc_path: Path, target: str) -> Path:
+    """Resolve a relative Markdown link target against the linking document's directory.
+
+    Drops any ``#fragment`` and decodes percent-escapes (``%20`` -> space) before resolving.
+    """
+    path_part = unquote(target.split("#", 1)[0])
+    return (doc_path.parent / path_part).resolve()
+
+
 def test_docs_links_and_llm_attribution_hygiene() -> None:
     """Verify updated docs have zero broken relative links and zero banned LLM model/version strings."""
     link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
@@ -229,8 +239,18 @@ def test_docs_links_and_llm_attribution_hygiene() -> None:
         for target in link_re.findall(text):
             if target.startswith(("http://", "https://", "#")):
                 continue
-            resolved = (doc_path.parent / target.split("#", 1)[0]).resolve()
+            resolved = _resolve_doc_link(doc_path, target)
             assert resolved.exists(), (
                 f"Broken relative link {target!r} in {doc_path.relative_to(REPO_ROOT)}"
             )
 
+
+
+def test_resolve_doc_link_decodes_percent_escapes(tmp_path: Path) -> None:
+    doc = tmp_path / "README.md"
+    doc.write_text("x", encoding="utf-8")
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "A report with spaces.md").write_text("x", encoding="utf-8")
+    assert _resolve_doc_link(doc, "reports/A%20report%20with%20spaces.md#top").exists()
+    assert _resolve_doc_link(doc, "reports/A report with spaces.md").exists()
+    assert not _resolve_doc_link(doc, "reports/Missing%20file.md").exists()

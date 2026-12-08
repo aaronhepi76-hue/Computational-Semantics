@@ -1,4 +1,4 @@
-"""Model families T, T-empty, C, G and B for the non-circularity factor rule NC-F (spec 03 section 4.3).
+"""Model families T, T-empty, C, G, B and O for the non-circularity factor rule NC-F (spec 03 section 4.3).
 
 Family T is the tide-and-bell circular account (semantics/audit/05_repro/nc_shield3.py), family C its
 variant with a source component (semantics/audit/05_repro/v7/nc_both2.py), and family G two genuine

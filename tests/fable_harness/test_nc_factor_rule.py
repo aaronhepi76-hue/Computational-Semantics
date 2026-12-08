@@ -97,6 +97,8 @@ def test_default_path_matches_expected_and_uses_finite_tables(case: NcCase, monk
     assert (status, clause) == case.expected
     assert (factor, clamps) == case.expected_factor
     assert calls["none_results"] == 0            # the finite evaluator answered everything it was asked
+    assert calls["declined"] == 0                # the finite evaluator did not decline outright
+    assert calls["clamp_calls"] + calls["pair_calls"] > 0   # its tables answered at least one check
 
 
 @pytest.mark.parametrize("seed", range(40))

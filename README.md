@@ -142,8 +142,9 @@ evidence to the semantics and the harness (ADR-0006).
 Known limitations (unverified items, sources read only as abstracts, over-length chapters) are
 listed in the report's Limitations section and in [`CHANGELOG.md`](CHANGELOG.md) (2026-12-08).
 The verification kernel's fixes after audit 05 are done (non-circularity rule `NC-F`, finite
-fast-path budget, relation entry check, deterministic deadline test). The harness suite stands
-at 388 passed and 2 failed: the two `test_validate_repo` tests, which draft pull request #1 (not
+fast-path budget, relation entry check, deterministic deadline test), and so is the follow-up to
+the review of those fixes (findings R-1 to R-3). The harness suite stands at 459 passed and 2
+failed: the two `test_validate_repo` tests, which draft pull request #1 (not
 merged) addresses. See [`CHANGELOG.md`](CHANGELOG.md) (2026-12-08) for details and open items.
 
 The semantics and harness area continues separately; see [`semantics/README.md`](semantics/README.md).

@@ -30,7 +30,10 @@ from fable_harness.kernel import (
 )
 import fable_harness.kernel.finite_eval as fin_mod
 
-CAPS = KernelResourceCaps(per_call_timeout_ms=200, per_loop_timeout_ms=500)
+from tests.fable_harness.sla_telemetry import get_sla_scale
+
+_SLA_SCALE = get_sla_scale()  # the real-clock budgets scale with FABLE_SLA_SCALE (review R-3)
+CAPS = KernelResourceCaps(per_call_timeout_ms=int(200 * _SLA_SCALE), per_loop_timeout_ms=int(500 * _SLA_SCALE))
 Z3_STAGES = ["stage1_folded_forward", "stage2_clusters", "stage3_bfs_le2", "stage4_finite_mbqi"]
 
 

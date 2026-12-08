@@ -56,15 +56,61 @@ owner's decision. The suite is therefore not fully green.
   the wording of `CFS-S01` only and does not approve it.
 
 **Known limitations**
-- The n=12 case in `tests/fable_harness/test_f1_finite_budget.py` has about a 20 percent timing
-  margin against the 500 ms loop budget (measured 345 to 420 ms), so it may fail on a slower or
-  loaded machine.
+- The real-clock budgets in `tests/fable_harness/test_f1_finite_budget.py` are now 200 ms per
+  call and 500 ms per loop times `FABLE_SLA_SCALE`; see the follow-up subsection below for the
+  result of a loaded run.
 - The finite-oracle decline-and-rerun path in `eval_noncircular` (the finite oracle declining
   and the check re-running on the Z3 driver from the start) has no dedicated test; it was
   checked only by reading against the pre-refactor code.
 - `NC-F` judges "restating" against the target's baseline answer, so a standalone
   non-circularity call on a model that already fails question fidelity (A) at the baseline can
   miss a restating component; the full account check still refutes it through (A) and (F2).
+
+#### Follow-up to the review of the kernel fixes (findings R-1 to R-3)
+- Provenance: an independent LLM-assisted review of commits `cff6238..08c6610`, run on
+  2026-12-08, raised three findings. The owner approved the three changes on 2026-12-08. Plan:
+  `docs/superpowers/plans/2026-12-08-kernel-fixes-followup.md`. Commits: `8714325` (R-1),
+  `72102cb` (R-2), and the commit that carries this subsection (R-3).
+- R-1: spec 03 section 4.3 (rule `NC-F`) and the reference checker
+  (`tests/fable_harness/nc_reference.py`) now use the connected-background reading: a clamp
+  candidate is checked with every `subnetwork_background` component reachable from it through
+  shared ports, directly or through other `subnetwork_background` components. The kernel is
+  unchanged. Family B (4 fixed cases) and 60 random background models agree on the reference,
+  finite and Z3 paths. The case `B-chain-frees` needs D's baseline answer to differ from E's,
+  which is the spec's stated limit for a standalone non-circularity call.
+- R-2: a queried E port that lies in no component (and has a port-map entry) is a query factor
+  without components and is refuted under `NC-1` on both paths (`failed_clause="NC-1"`, empty
+  `factor_comps` and `clamping_comps`). `strict_baseline` verdicts are unchanged; its existing
+  warning `BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK` reports the case. No
+  pre-existing test had such a port (396 `eval_noncircular` calls checked). Family O (3 cases,
+  `orphan_port_cases()`) was added.
+- R-3: the real-clock budgets scale with `FABLE_SLA_SCALE`. The stepping-clock deadline test,
+  the enumeration cap and the stage and subset-count assertions are unchanged. Before the
+  change, under 8 busy loops on this 4-CPU machine at `FABLE_SLA_SCALE=2.0`, every one of 5 runs
+  of that file failed 2 or 3 of its 4 tests (`test_large_cluster_skips_finite_enumeration` and
+  the `n=12` case of `test_verdict_is_the_same_on_both_sides_of_the_cap` in all five runs, the
+  `n=13` case also in run 1). The default-path test
+  `test_default_path_matches_expected_and_uses_finite_tables` now also asserts that the finite
+  evaluator did not decline outright and that its closures answered at least one check. With the
+  finite evaluator forced to decline, that test passed on all 27 fixed cases before the change
+  and fails on all 27 after it.
+- Agreement: the reference, finite and Z3 evaluators agree on the fixed families (27 cases), the
+  background family (4 cases), the orphan-port cases (3 cases) and both random grids (40 random
+  models and 60 random background models).
+- Test-suite result: 459 passed and 2 failed. The two failures are the `test_validate_repo`
+  tests `test_current_repo_passes_default_and_strict_notes` and
+  `test_cli_require_bib_and_require_synthesis_flags`; they assert the live repository's warning
+  count, and their fix is draft pull request #1, which the owner has decided not to merge. The
+  suite is therefore not fully green. `test_f1_finite_budget.py` passed 10 of 10 runs unloaded
+  at `FABLE_SLA_SCALE=2.0`.
+
+**Known limitations**
+- Spec 03's `strict_baseline` text names a check `len(V_aux) > 0` that the kernel has never made.
+- The reference checker covers product (`QProd`) queries only.
+- The real-clock half of the r5 deadline test only bounds the elapsed time, which is weaker than
+  before the first plan.
+- Loaded run after the change (5 runs, 8 busy loops, `FABLE_SLA_SCALE=4.0`, 4-CPU machine): all
+  5 runs passed 4 of 4 tests. This is an observation on one machine, not a guarantee.
 
 ### Integrated report, research agenda and glossary (layer 4)
 - `reports/Symbolic cognition across minds and machines.md`: the integrated synthesis (about

@@ -145,8 +145,10 @@ output carries a correctness guarantee.
     blocks, plans of 20 to 40 steps) it solved 23.63%, with performance falling quickly past
     about 28 steps. On deliberately unsolvable instances it correctly reported
     unsolvability in 27% (Blocksworld) and 16% (randomised Mystery) of cases, and it also
-    wrongly declared some solvable instances unsolvable. Fast Downward solved every instance
-    with a guarantee in about 0.27 s on average. The authors call o1's gain a "quantum
+    wrongly declared some solvable instances unsolvable. Fast Downward solved 600 of 600
+    instances on each of the standard Blocksworld, Mystery Blocksworld and
+    randomised-Mystery sets with a guarantee, in about 0.27 s on average; no planner run is
+    reported on the 110 larger or the unsolvable instances. The authors call o1's gain a "quantum
     improvement" that does not saturate the benchmark and carries no guarantee (preprint).
     [Marr:A] [Evidence:computational] [@valmeekam2024llms]
 12. The extended o1 study (published in TMLR) adds scheduling benchmarks and shows that
@@ -603,8 +605,10 @@ interface.
     Logic-LM's semantic mistranslations that solver feedback cannot repair, and LLM+P's
     failures from missing initial conditions are all of this kind. [Marr:C]
     [Evidence:computational] [@zuo2025planetarium; @pan2023logiclm; @liu2023llmp]
-57. The cost asymmetry is large: on PlanBench, Fast Downward solved every instance with a
-    guarantee in a fraction of a second, against tens of seconds and a reported $42.12 per
+57. The cost asymmetry is large: on PlanBench, Fast Downward solved 600 of 600 instances on
+    each of the standard Blocksworld, Mystery Blocksworld and randomised-Mystery sets with a
+    guarantee, in about 0.27 s on average (no planner run is reported on the 110 larger or
+    the unsolvable instances), against 40 to 111 s per instance and a reported $42.12 per
     100 instances for o1-preview without a guarantee. [Marr:A] [Evidence:computational]
     [@valmeekam2024llms]
 
@@ -940,6 +944,11 @@ Challenge 2 and the internal-debates entry on program synthesis were corrected i
   finding 53 table row now give these figures and name goal translation as a second
   unverified link [corrected by verifier]. [Marr:A] [Evidence:computational]
   [@guan2023leveraging]
+
+## Addendum: editorial sync (2026-12-08)
+
+- Finding 57 (LLM-assisted; consistency with Chapter 11 Section 4 and evidence-matrix row E10-06): "Fast Downward solved every instance with a guarantee in a fraction of a second, against tens of seconds" replaced by 600 of 600 on each of the standard Blocksworld, Mystery Blocksworld and randomised-Mystery sets with a guarantee, in about 0.27 s on average, no planner run reported on the 110 larger or the unsolvable instances, against 40 to 111 s per instance for o1-preview (`valmeekam2024llms` record in `bibliography/verification/11_neurosymbolic_planning_p1.json`; arXiv 2409.13373 v1, Table 2 and the guarantees paragraph, re-read).
+- Finding 11 (LLM-assisted; same sources and consistency target as finding 57): "Fast Downward solved every instance with a guarantee in about 0.27 s on average" replaced by 600 of 600 on each of the standard Blocksworld, Mystery Blocksworld and randomised-Mystery sets with a guarantee, in about 0.27 s on average, no planner run reported on the 110 larger or the unsolvable instances (`valmeekam2024llms` record in `bibliography/verification/11_neurosymbolic_planning_p1.json`; arXiv 2409.13373 v1, Table 2 and the guarantees paragraph).
 
 ## Sources
 

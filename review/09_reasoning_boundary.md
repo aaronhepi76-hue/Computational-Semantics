@@ -1159,7 +1159,10 @@ causal models with nonsense variable names: most LLMs were near the 50% random l
 standard prompting (best 68.0%); with the formal-steps prompt GPT-4o reached 75.8%, 86% of
 its errors lying in inference rather than graph extraction; an explicit procedure
 (extraction, abduction, intervention, forward inference, validation) raised accuracy to
-about 90%; two human annotators scored 97.75% on 200 items [@chen2025counterbench].
+about 90%; two human annotators scored 97.75% on 200 items over structures of five to
+nine events, but they were PhD students with expertise in causal inference who had
+practice items, reasoning guidelines and a calibration phase, so the figure is a
+trained-expert baseline, not untrained adults' performance [@chen2025counterbench].
 [Marr:C/A]
 
 Development sharpens the contrast. Four- and five-year-olds reason counterfactually about
@@ -1568,6 +1571,7 @@ Group B of `workflows/editorial_items_2026-12-08.json`, items E09 and, for consi
 - E09 (b), Introduction, "Marr-level convention": the closing [Marr:C/A] removed; a sentence states that the convention is a tagging rule that states the review's linking inference, not a claim about cognition, and carries no tag.
 - E07 (consistency with Chapter 07), §12 cross-system profile: "Adults pass the diagnostics on causal and counterfactual problems" narrowed to the diagnostics applied to adults (structure sensitivity; nonsense variable names, two annotators), across separate studies, with multi-step propagation untested and order-dependent backtracking [@gerstenberg2013back].
 - Digest: states none of these matters; no change.
+- §12, CounterBench sentence (LLM-assisted; consistency with Chapter 07 §8.3 and matrix row E06-33): "two human annotators scored 97.75% on 200 items" now says they were PhD students with expertise in causal inference who had practice items, reasoning guidelines and a calibration phase, on structures of five to nine events, so the figure is not read as untrained adults' performance (`chen2025counterbench` record; arXiv 2502.11008 v2, §2.2 and Appendix B); digest key claim 17 aligned.
 
 ### Adversarial check, editorial pass (2026-12-08)
 

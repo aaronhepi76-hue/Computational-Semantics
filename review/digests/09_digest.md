@@ -112,8 +112,9 @@ procedure over variables (for hybrids, the procedure is known by construction).
     [@kim2023fantom; @gu2026simpletom] [Marr:C/A]. *Contested*.
 17. GPT-4 scored 62.03% against a 49.27% baseline on CLadder, with near-perfect graph
     extraction but about 53% estimand derivation [@jin2023cladder]; an explicit procedure
-    raised CounterBench to about 90% against 97.75% for two trained annotators with
-    reasoning guidelines [@chen2025counterbench]
+    raised CounterBench to about 90% against 97.75% for two PhD annotators expert in
+    causal inference, with practice items, reasoning guidelines and a calibration phase
+    [@chen2025counterbench]
     [Marr:C/A]. *Replicated with caveats*.
 
 ## Strongest evidence

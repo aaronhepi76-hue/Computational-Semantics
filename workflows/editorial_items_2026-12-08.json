@@ -1,0 +1,127 @@
+{
+  "provenance": "LLM-assisted. Hand-triaged from the residual concerns that the writers and checkers of the relation stage (workflows/relation_outcomes_2026-12-08.json) and the report's final check (workflows/report_outcomes_2026-12-08.json) raised about the EVIDENTIAL parts of the chapters and the report, which the relation stage was not allowed to change. One bounded editorial pass: whatever it cannot settle is recorded as a known limitation, not triaged again. Concerns about the semantics and harness side (specs, code) are not here; they are kept for the semantics area. Cosmetic hard-wrap irregularities and chapter over-length are not items (accepted deviations).",
+  "date": "2026-12-08",
+  "groups": [
+    {
+      "id": "A",
+      "files": [
+        "reports/Symbolic cognition across minds and machines.md",
+        "review/00_introduction_framework.md",
+        "review/12_mechanistic.md",
+        "review/13_internal_debates.md",
+        "review/digests/00_digest.md",
+        "review/digests/12_digest.md",
+        "review/digests/13_digest.md"
+      ],
+      "items": [
+        {
+          "id": "E01",
+          "where": "report Section 6 and Executive summary ('Mechanistic tests'); chapters 00, 12 and 13 wherever they report the same result",
+          "text": "Sutter et al. [@sutter2025nonlinear] on unconstrained (non-linear) alignment maps. The report's Section 6 says that with disjoint training and test names 'no alignment was found', but chapters 12 and 13 report that the trained model still aligned. The report's Executive summary says unconstrained alignment maps 'make the implementation relation nearly trivial' and drops the qualifiers Section 6 gives ('under stated assumptions'). Establish from the verification record and the primary text (arXiv) what the paper reports for the disjoint-names condition and under which assumptions the triviality result holds; then make the report (both places) and chapters 00, 12 and 13 state it the same way, with the authors' qualifiers and the causal-abstraction camp's reply where the chapters give one."
+        },
+        {
+          "id": "E02",
+          "where": "report Executive summary and Section 5.5",
+          "text": "The Mystery Blocksworld drop (210 of 600 to 1 of 600) is cited [@valmeekam2023planning; @valmeekam2023planbench] in Section 5.5 but only [@valmeekam2023planning] in the Executive summary. Check which source reports which figure and cite consistently."
+        },
+        {
+          "id": "E03",
+          "where": "report '## Method and review note'",
+          "text": "The note says 'all 34 major issues' were applied, which a reader cannot trace from the report. Point the reader to workflows/report_outcomes_2026-12-08.json (per-lens issue counts, the reviser's applied and modified-form record, and the final check), and say that the individual review issues are kept in the workflow run record, not in the repository."
+        },
+        {
+          "id": "E04",
+          "where": "report Section 3.2",
+          "text": "[@cho2026learning] is listed among the 're-tests' that weaken the untrained-network challenge to number neurons, but chapter 04 describes it as a reply that re-finds such units and defends them. Make the report describe it as chapter 04 does."
+        },
+        {
+          "id": "E05",
+          "where": "report Section 2 (A-row tally and criteria-coverage paragraph) and Table 7",
+          "text": "The infant approximate-number A row (E04-08) is counted in Section 2's tally as 'a limit or a method' while the criteria-coverage paragraph and Table 7 credit it with A-grade coverage of criteria D and V. Check the matrix row and state one consistent reading (or say explicitly why it counts both ways)."
+        },
+        {
+          "id": "E06",
+          "where": "chapter 13 Section 1.2",
+          "text": "The sentence saying relevance has no agreed formal definition carries no citation and is not marked as the chapter's own assessment. Cite a verified source already in the review that says so, or mark it as the chapter's assessment."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "files": [
+        "review/07_human_singularity.md",
+        "review/08_implementation_memory.md",
+        "review/09_reasoning_boundary.md",
+        "review/11_neurosymbolic.md",
+        "review/digests/07_digest.md",
+        "review/digests/08_digest.md",
+        "review/digests/09_digest.md",
+        "review/digests/11_digest.md"
+      ],
+      "items": [
+        {
+          "id": "E07",
+          "where": "chapter 07 Section 8.1, Table 4 (last row), Summary (candidate-operations bullet), against Section 8.3",
+          "text": "Section 8.1, Table 4's last row and the Summary say that human adults meet all five counterfactual diagnostics across separate studies, multi-step propagation included, calling that diagnostic only 'least tested'. Section 8.3 says that no adult study located varies the number of steps between antecedent and consequence, and reads the diamond-structure results as 'local' processing rather than updating of the whole model. Settle the status of the multi-step propagation diagnostic from the chapter's sources (not yet shown, contested, or met) and state it consistently in 8.1, Table 4, 8.3, the Summary and the digest. If the report, the glossary or the evidence matrix states the same matter (grep for 'counterfactual'), give exact proposed wording for them in not_applied; do not edit them."
+        },
+        {
+          "id": "E08",
+          "where": "chapter 08 Sections 8.5 and 8.9",
+          "text": "Section 8.5 cites [@jonas2017could] for the claim that an experimenter's classifier recovering a variable does not show the brain uses it. As Section 8.9 reports, the source's result is that standard neuroscience analyses applied to a microprocessor did not recover its known algorithm. Check the fit against the verification record (and the paper, which is open access); either rephrase 8.5 so the citation supports exactly what the paper shows, or cite a verified key already in the review that makes the narrower point."
+        },
+        {
+          "id": "E09",
+          "where": "chapter 09 Section 10 and the Introduction's 'Marr-level convention' paragraph",
+          "text": "(a) Wu's method is reported as solving 21 'with that engine and no learned component' next to AlphaGeometry's 25 of 30; state the denominator for the 21 explicitly from the source. (b) The Marr-level convention paragraph ends with a [Marr:C/A] tag although it states a tagging rule, not a claim about cognition; remove the tag or justify it."
+        },
+        {
+          "id": "E10",
+          "where": "chapter 11 Section 4",
+          "text": "'Fast Downward solved every instance with a guarantee' appears next to unsolvable Blocksworld and randomised-Mystery instances. Check against [@valmeekam2024llms] (and the record) whether the source means 'solved or proved unsolvable' and state it exactly."
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "files": [
+        "review/01_classical_foundations.md",
+        "review/02_biolinguistics.md",
+        "review/04_animal_number_logic.md",
+        "review/06_comparative_syntax.md",
+        "review/10_formal_functional.md",
+        "review/digests/01_digest.md",
+        "review/digests/02_digest.md",
+        "review/digests/04_digest.md",
+        "review/digests/06_digest.md",
+        "review/digests/10_digest.md"
+      ],
+      "items": [
+        {
+          "id": "E11",
+          "where": "chapter 02 Section 8 (Musso et al. paragraph)",
+          "text": "The paragraph lists four unreal rules (negation after the third word, string reversal, last-noun agreement, past tense on the second word from the right) and then says 'Only three of the six count word positions'. A reader cannot recover the six rules or check the count. From the record and the source [@musso2003broca], list the rules or rephrase so the count is checkable."
+        },
+        {
+          "id": "E12",
+          "where": "chapter 04 Section 3.4",
+          "text": "Section 3.4 grounds the primate parallel-individuation parallel only in rhesus studies co-authored by Hauser [@hauser2000spontaneous; @barner2008evidence; @flombaum2005rhesus] and hedges 'If the rhesus results hold', but does not point back to Section 3.2's note that no independent replication of the semi-free-ranging paradigms was found (and the misconduct findings caveat where the chapter gives it). Add the pointer."
+        },
+        {
+          "id": "E13",
+          "where": "chapter 06 Section 4, 'Challenges and responses'",
+          "text": "'The continuity side cites the crows' performance at a raised depth [@liao2022recursive]' sits next to 'The crow and pooled studies did not test beyond the trained depth'. If 'raised depth' means the trained three-pair lists, say so; readers may take it as transfer beyond training. Check against the record and source."
+        },
+        {
+          "id": "E14",
+          "where": "chapter 10 Sections 3, 5.2 and 6, Tables 3 and 4",
+          "text": "(a) Section 6 thesis and Table 4 row C1 list yes/no questions as 'not met' while question formation is 'contested' by Mueller and Linzen's 0.73 majority hierarchical preference [@mueller2023plant]; make the two consistent. (b) Section 5.2 (Milway paragraph): 'they themselves report that GPT-2 learns deterministic, invertible shuffles better' names no comparator; take it from [@kallini2024mission]. (c) Section 3: 'The call for modularity converges with the symbolic camp's architectural proposals' has no citation; cite or mark as the chapter's inference. (d) Table 3's interpretable-theory row lists [@rawski2019free] (Rawski and Heinz) while Section 6 attributes the 'useless as theories' quotation to [@rawski2023modern] (Rawski and Baumont); check attributions against references.bib and the records."
+        },
+        {
+          "id": "E15",
+          "where": "chapter 01 Section 6 and Summary",
+          "text": "Two Marr tags use the arrow form [Marr:C→I]; protocol section 3.1 specifies the combined form (for example [Marr:C/I]) with the linking inference stated in words. Convert them and make sure the linking inference is stated."
+        }
+      ]
+    }
+  ]
+}

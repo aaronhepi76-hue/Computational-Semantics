@@ -10,20 +10,25 @@ import z3
 from fable_harness.ir import (
     ContrastClass,
     ExposureDefect,
+    ExprBuilder,
     F1Counterexample,
     GradedStandardFS,
     GroundBool,
+    OrganizationIR,
     PairWeight,
+    RelationEntry,
+    RelationSpec,
+    SymFiniteRel,
     TimeoutDiagnostic,
     TrajectoryBoundT2,
     evaluate_fs_standard,
 )
 from fable_harness.kernel import (
+    CompiledOrg,
     KernelResourceCaps,
     check_f1_single_subset,
     check_f2_and_tau,
     connected_clusters_gamma,
-    projections_equal,
     validate_static_and_algebra,
     verify_f1_portfolio,
 )
@@ -41,6 +46,47 @@ from tests.fable_harness.m2_witness_builders import (
 from tests.fable_harness.sla_telemetry import check_sla
 
 
+def _io_table(co: CompiledOrg) -> dict[tuple[bool, bool], frozenset[bool]]:
+    """Baseline I/O table of an organization: for each (x1, x2), the set of y values the Z3 encoding admits."""
+    table: dict[tuple[bool, bool], frozenset[bool]] = {}
+    for x1 in (False, True):
+        for x2 in (False, True):
+            allowed: set[bool] = set()
+            for y in (False, True):
+                solver = z3.Solver(ctx=co.ctx)
+                solver.add(co.sol_formula("1", "b0"))
+                solver.add(co.eq_port_val("x1", GroundBool(kind="bool", value=x1)))
+                solver.add(co.eq_port_val("x2", GroundBool(kind="bool", value=x2)))
+                solver.add(co.eq_port_val("y", GroundBool(kind="bool", value=y)))
+                result = solver.check()
+                if result == z3.sat:
+                    allowed.add(y)
+                elif result != z3.unsat:
+                    raise AssertionError(f"Z3 returned {result} for x1={x1}, x2={x2}, y={y}")
+            table[(x1, x2)] = frozenset(allowed)
+    return table
+
+
+def _u1_is_not_x1() -> SymFiniteRel:
+    b = ExprBuilder()
+    b.eq(b.var("u1"), b.not_(b.var("x1")))
+    return SymFiniteRel(kind="sym_finite_rel", expr=b.build())
+
+
+def _with_baseline_relation(org: OrganizationIR, *, comp: str, spec: RelationSpec) -> OrganizationIR:
+    """Validated copy of org whose identity-edit relation for component comp is replaced by spec."""
+    matches = [r for r in org.relations if r.comp_id == comp and r.edit_id == org.identity_edit]
+    if len(matches) != 1:
+        raise ValueError(f"expected exactly one baseline relation for {comp!r}, found {len(matches)}")
+    data = org.model_dump()
+    data["relations"] = [
+        RelationEntry(comp_id=r.comp_id, edit_id=r.edit_id, boundary_id=r.boundary_id, spec=spec)
+        if r is matches[0] else r
+        for r in org.relations
+    ]
+    return OrganizationIR.model_validate(data)
+
+
 def test_w4_01_derivation9_parallel_vs_priority_or_wiring() -> None:
     """W4-01: Parallel vs priority OR-wiring have identical I/O tables yet diverge under hold(u1=0)."""
     d_par, d_pri = build_deriv9_par_vs_pri_or()
@@ -56,13 +102,8 @@ def test_w4_01_derivation9_parallel_vs_priority_or_wiring() -> None:
     s_io.add(y_par != y_pri)
     assert s_io.check() == z3.unsat
 
-    # Check projections on (x1, x2, y) via Z3 organizations at baseline.
-    assert projections_equal(
-        co_par,
-        ["x1", "x2", "y"],
-        co_par.sol_formula("1", "b0"),
-        co_par.sol_formula("1", "b0"),
-    )
+    # Baseline I/O tables are derived from both organizations and compared with the OR table.
+    assert _io_table(co_par) == _io_table(co_pri) == EXPECTED_OR_TABLE
 
     # Under internal intervention hold(u1 = False) at (x1=True, x2=True): par -> y=True, pri -> y=False.
     s_par = z3.Solver(ctx=co_par.ctx)
@@ -81,6 +122,22 @@ def test_w4_01_derivation9_parallel_vs_priority_or_wiring() -> None:
 
     elapsed_ms = (time.perf_counter() - t0) * 1000.0
     check_sla("W4-01", elapsed_ms, 100.0)
+
+
+EXPECTED_OR_TABLE = {(False, False): frozenset({False}), (False, True): frozenset({True}),
+                     (True, False): frozenset({True}), (True, True): frozenset({True})}
+
+
+def test_w4_01_io_tables_come_from_both_organizations() -> None:
+    d_par, d_pri = build_deriv9_par_vs_pri_or()
+    assert _io_table(validate_static_and_algebra(d_par)) == EXPECTED_OR_TABLE
+    assert _io_table(validate_static_and_algebra(d_pri)) == EXPECTED_OR_TABLE
+
+
+def test_w4_01_io_table_detects_a_mutant() -> None:
+    _, d_pri = build_deriv9_par_vs_pri_or()
+    mutant = _with_baseline_relation(d_pri, comp="cu1", spec=_u1_is_not_x1())   # audit mutant: y becomes NOT x1
+    assert _io_table(validate_static_and_algebra(mutant)) != EXPECTED_OR_TABLE
 
 
 def test_w4_07_theorem_ca2_scm_separation() -> None:

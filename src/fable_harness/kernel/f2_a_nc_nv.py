@@ -2489,6 +2489,25 @@ def _ports_1to1_exprvar(
     return mapping
 
 
+class _NcOracleDeclined(Exception):
+    """The finite evaluator cannot answer this probe; the caller reruns the check with Z3."""
+
+
+_NcProbe = tuple[bool | None, bool, float]  # (answer, or None on timeout; throttled_by_loop; limit_ms)
+
+
+@dataclass(frozen=True)
+class _NcOracle:
+    """Answers the three probes of the non-circularity drivers (finite tables or Z3)."""
+
+    name: str
+    clamp_eq: Callable[[str, Sequence[str], frozenset[str], KernelResourceCaps], _NcProbe]
+    aux_varies: Callable[[str, KernelResourceCaps], _NcProbe]
+    pair_ans_eq: Callable[
+        [str, str, str, Sequence[str], frozenset[str] | None, KernelResourceCaps], _NcProbe
+    ]
+
+
 def eval_noncircular(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
@@ -3316,7 +3335,29 @@ def eval_noncircular(
         )
         return eq_a, thr_3, lim_3
 
-    def _run_nc_pp() -> VerdictEnvelope:
+    def _z3_aux_varies(p_aux: str, caps: KernelResourceCaps) -> _NcProbe:
+        env1, dom1, _, _, _ = _get_nc_envs()
+        tinfo: list[tuple[bool, float]] = [(True, float(loop_cap))]
+        pv = _nc_port_varies_across_c(
+            co_e,
+            p_aux,
+            e_comps_all,
+            pairs_list,
+            tau_map,
+            sig_map,
+            caps,
+            env1,
+            dom1,
+            _sol_e,
+            rem_caps_fn=_rem_nc_caps,
+            timeout_info_out=tinfo,
+        )
+        if pv is None:
+            thr_out, lim_out = tinfo[-1]
+            return None, thr_out, lim_out
+        return pv, False, 0.0
+
+    def _run_nc_pp(oracle: _NcOracle) -> VerdictEnvelope:
         gamma_set = set(gamma_list)
         if not v_q_e:
             return _make_verdict(
@@ -3336,6 +3377,7 @@ def eval_noncircular(
             )
 
         for comp_net_i, ports_net_i, v_q_i in factors:
+            factor_comps_i = frozenset(comp_net_i)
             gamma_q_i = sorted(set(comp_net_i) & gamma_set)
             # NC-1: query-connected active commitments non-empty.
             if not gamma_q_i:
@@ -3382,7 +3424,7 @@ def eval_noncircular(
                     return _nc_timeout_verdict(
                         "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
                     )
-                eq_k, thr_sub, lim_sub = _clamp_check_z3(k, v_q_i, frozenset(comp_net_i), cur_caps_c)
+                eq_k, thr_sub, lim_sub = oracle.clamp_eq(k, v_q_i, factor_comps_i, cur_caps_c)
                 if eq_k is None:
                     return _nc_timeout_verdict(
                         "nc_clamp_check",
@@ -3411,8 +3453,7 @@ def eval_noncircular(
                     {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
                 )
 
-            # Check via Z3 that at least one port p in V_{aux, i} varies across C in Sol_{E|Gamma}.
-            env1, dom1, _, _, _ = _get_nc_envs()
+            # At least one port p in V_{aux, i} must vary across C in Sol_{E|Gamma}.
             aux_varies = False
             for p_aux in v_aux_i:
                 cur_caps_a, thr_a, lim_a = _rem_nc_caps()
@@ -3423,23 +3464,8 @@ def eval_noncircular(
                         throttled_by_loop=True,
                         limit_ms_hint=float(loop_cap),
                     )
-                tinfo: list[tuple[bool, float]] = [(thr_a, lim_a)]
-                pv = _nc_port_varies_across_c(
-                    co_e,
-                    p_aux,
-                    e_comps_all,
-                    pairs_list,
-                    tau_map,
-                    sig_map,
-                    cur_caps_a,
-                    env1,
-                    dom1,
-                    _sol_e,
-                    rem_caps_fn=_rem_nc_caps,
-                    timeout_info_out=tinfo,
-                )
+                pv, thr_out, lim_out = oracle.aux_varies(p_aux, cur_caps_a)
                 if pv is None:
-                    thr_out, lim_out = tinfo[-1]
                     return _nc_timeout_verdict(
                         "nc_aux_variation",
                         [p_aux],
@@ -3472,7 +3498,6 @@ def eval_noncircular(
 
             # Enforce upstream EditPortSetTag mediation (must touch non-queried port / component).
             comp_net_set = set(comp_net_i)
-            factor_comps_i = frozenset(comp_net_i)
             v_q_i_set = set(v_q_i)
             for a, b in pairs_list:
                 if a == id_d or (id_d, b) not in pair_set:
@@ -3534,7 +3559,7 @@ def eval_noncircular(
                         throttled_by_loop=True,
                         limit_ms_hint=float(loop_cap),
                     )
-                eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_i, factor_comps_i, cur_caps_v)
+                eq_ans, thr_sub, lim_sub = oracle.pair_ans_eq(ta, t1, sb, v_q_i, factor_comps_i, cur_caps_v)
                 if eq_ans is None:
                     return _nc_timeout_verdict(
                         "nc_variation_check",
@@ -3609,6 +3634,91 @@ def eval_noncircular(
             {"noncircular": True, "warnings": []},
         )
 
+    def _run_nc_strict(oracle: _NcOracle) -> VerdictEnvelope:
+        # strict_baseline: NC-2a + global BlockRemovalOnly over active_gamma, plus NC++ diagnostic warning.
+        bnd_overlap_all = sorted(v_q_e_set & set(cand.boundary_ans_ports_e))
+        if bnd_overlap_all:
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonCircularityDefect(
+                    kind="non_circularity_defect",
+                    failed_clause="NC-2a",
+                    factor_comps=gamma_list,
+                    clamping_comps=[],
+                    reason=f"Queried port(s) {bnd_overlap_all} sit in unanalysed boundary_ans_ports_e.",
+                ),
+                {"noncircular": False, "failed_clause": "NC-2a", "warnings": []},
+            )
+
+        block_witness = False
+        gamma_set_all = set(gamma_list)
+        for a, b in pairs_list:
+            if a == id_d or (id_d, b) not in pair_set:
+                continue
+            if _edit_sets_any_port(co_d.edits[a].edit_tag) & q_d_set:
+                continue
+            ta, t1, sb = tau_map[a], tau_map[id_d], sig_map[b]
+            if not (set(co_e.edits[ta].repl) & gamma_set_all):
+                continue
+            if _edit_sets_any_port(co_e.edits[ta].edit_tag) & v_q_e_set:
+                continue
+            cur_caps_b, thr_b, lim_b = _rem_nc_caps()
+            if cur_caps_b is None:
+                return _nc_timeout_verdict(
+                    "nc_baseline_block",
+                    [f"{a},{b}"],
+                    throttled_by_loop=True,
+                    limit_ms_hint=float(loop_cap),
+                )
+            eq_ans, thr_sub, lim_sub = oracle.pair_ans_eq(ta, t1, sb, v_q_e, None, cur_caps_b)
+            if eq_ans is None:
+                return _nc_timeout_verdict(
+                    "nc_baseline_block",
+                    [f"{a},{b}"],
+                    throttled_by_loop=(thr_b or thr_sub),
+                    limit_ms_hint=lim_sub if thr_sub else lim_b,
+                )
+            if not eq_ans:
+                block_witness = True
+                break
+
+        if not block_witness:
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonCircularityDefect(
+                    kind="non_circularity_defect",
+                    failed_clause="NC-3",
+                    factor_comps=gamma_list,
+                    clamping_comps=[],
+                    reason="No contract edit replaces a block of Gamma while altering the query answer.",
+                ),
+                {"noncircular": False, "failed_clause": "NC-3", "warnings": []},
+            )
+
+        ncpp_res = _run_nc_pp(oracle)
+        if ncpp_res.status == "timeout":
+            return ncpp_res
+        warnings: list[str] = []
+        if ncpp_res.status == "refuted":
+            warnings.append("BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK")
+        return _make_verdict(
+            claim_name,
+            "certified",
+            active_indices,
+            active_mode,
+            summary,
+            None,
+            {"noncircular": True, "warnings": warnings},
+        )
+
     fin_proj_cache: dict[
         tuple[tuple[str, ...], tuple[str, ...], str, str], frozenset[Any] | None
     ] = {}
@@ -3634,444 +3744,61 @@ def eval_noncircular(
         else None
     )
 
-    def _run_nc_pp_finite() -> VerdictEnvelope | None:
-        if fin_ans is None:
-            return None
+    z3_oracle = _NcOracle(name="z3", clamp_eq=_clamp_check_z3, aux_varies=_z3_aux_varies, pair_ans_eq=_pair_ans_eq_z3)
+
+    finite_oracle: _NcOracle | None = None
+    if fin_ans is not None:
         _, clamp_eq_fin, pair_ans_eq_fin = fin_ans
-        gamma_set = set(gamma_list)
-        if not v_q_e:
-            return _make_verdict(
-                claim_name,
-                "refuted",
-                active_indices,
-                active_mode,
-                summary,
-                NonCircularityDefect(
-                    kind="non_circularity_defect",
-                    failed_clause="NC-1",
-                    factor_comps=[],
-                    clamping_comps=[],
-                    reason="No port in E|Gamma corresponds to queried ports V_{Q, D}.",
-                ),
-                {"noncircular": False, "failed_clause": "NC-1"},
-            )
 
-        for comp_net_i, ports_net_i, v_q_i in factors:
-            factor_comps_i = frozenset(comp_net_i)
-            gamma_q_i = sorted(set(comp_net_i) & gamma_set)
-            if not gamma_q_i:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-1",
-                        factor_comps=[],
-                        clamping_comps=[],
-                        reason=f"Queried ports {v_q_i} have empty query-connected active commitment set Gamma_{{Q,i}}.",
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-1", "factor_ports": v_q_i},
-                )
+        def _fin_clamp_eq(
+            k: str, ports: Sequence[str], factor_comps: frozenset[str], caps: KernelResourceCaps
+        ) -> _NcProbe:
+            r = clamp_eq_fin(k, ports, factor_comps)
+            if r is None:
+                raise _NcOracleDeclined
+            return r, False, 0.0
 
-            bnd_overlap = sorted(set(v_q_i) & set(cand.boundary_ans_ports_e))
-            if bnd_overlap:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-2a",
-                        factor_comps=gamma_q_i,
-                        clamping_comps=[],
-                        reason=f"Queried port(s) {bnd_overlap} sit in unanalysed boundary_ans_ports_e.",
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-2a", "factor_comps": gamma_q_i},
-                )
-
-            clamping_comps: list[str] = []
-            for k in gamma_q_i:
-                rc_fk, _, _ = _rem_nc_caps()
-                if rc_fk is None:
-                    return _nc_timeout_verdict(
-                        "nc_clamp_check", [k], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
-                    )
-                eq_k_fin = clamp_eq_fin(k, v_q_i, factor_comps_i)
-                if eq_k_fin is None:
-                    return None
-                if eq_k_fin:
-                    clamping_comps.append(k)
-
-            v_aux_i = sorted(set(ports_net_i) - set(v_q_i))
-            if not v_aux_i:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-2b",
-                        factor_comps=gamma_q_i,
-                        clamping_comps=clamping_comps,
-                        reason=f"Query factor {v_q_i} ({gamma_q_i}) has no non-queried auxiliary/upstream ports.",
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
-                )
-
-            aux_varies = False
-            for p_aux in v_aux_i:
-                vals_seen: set[Any] = set()
-                for a, b in pairs_list:
+        def _fin_aux_varies(p_aux: str, caps: KernelResourceCaps) -> _NcProbe:
+            vals_seen: set[Any] = set()
+            for idx, (a, b) in enumerate(pairs_list):
+                # The driver's per-port clock check stands in for the first pair's check.
+                if idx > 0:
                     rc_fa, _, _ = _rem_nc_caps()
                     if rc_fa is None:
-                        return _nc_timeout_verdict(
-                            "nc_aux_variation",
-                            [p_aux],
-                            throttled_by_loop=True,
-                            limit_ms_hint=float(loop_cap),
-                        )
-                    ps_set = _fin_proj(e_comps_all, v_e_sub, [p_aux], tau_map[a], sig_map[b])
-                    if ps_set is None:
-                        return None
-                    vals_seen.update(ps_set)
-                    if len(vals_seen) >= 2:
-                        aux_varies = True
-                        break
-                if aux_varies:
-                    break
+                        return None, True, float(loop_cap)
+                ps_set = _fin_proj(e_comps_all, v_e_sub, [p_aux], tau_map[a], sig_map[b])
+                if ps_set is None:
+                    raise _NcOracleDeclined
+                vals_seen.update(ps_set)
+                if len(vals_seen) >= 2:
+                    return True, False, 0.0
+            return False, False, 0.0
 
-            if not aux_varies:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-2b",
-                        factor_comps=gamma_q_i,
-                        clamping_comps=clamping_comps,
-                        reason=(
-                            f"Non-queried ports {v_aux_i} in query-connected subnetwork {gamma_q_i} "
-                            "remain constant across all contract pairs in C."
-                        ),
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
-                )
+        def _fin_pair_ans_eq(
+            ta: str,
+            t1: str,
+            sb: str,
+            ports: Sequence[str],
+            factor_comps: frozenset[str] | None,
+            caps: KernelResourceCaps,
+        ) -> _NcProbe:
+            r = pair_ans_eq_fin(ta, t1, sb, ports, factor_comps)
+            if r is None:
+                raise _NcOracleDeclined
+            return r, False, 0.0
 
-            comp_net_set = set(comp_net_i)
-            v_q_i_set = set(v_q_i)
-            for a, b in pairs_list:
-                if a == id_d or (id_d, b) not in pair_set:
-                    continue
-                d_ed = co_d.edits[a]
-                if not isinstance(d_ed.edit_tag, EditPortSetTag):
-                    continue
-                if d_ed.edit_tag.port_id in q_d_set:
-                    continue
-                ta = tau_map[a]
-                e_ed = co_e.edits[ta]
-                e_repl_net = set(e_ed.repl) & comp_net_set
-                ps_e_ports = _edit_sets_any_port(e_ed.edit_tag)
-                if (
-                    e_repl_net
-                    and all(set(co_e.comps[c_id].footprint) <= v_q_i_set for c_id in e_repl_net)
-                    and not (ps_e_ports - v_q_i_set)
-                ):
-                    return _make_verdict(
-                        claim_name,
-                        "refuted",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        NonCircularityDefect(
-                            kind="non_circularity_defect",
-                            failed_clause="NC-2b",
-                            factor_comps=gamma_q_i,
-                            clamping_comps=clamping_comps,
-                            reason=(
-                                f"Upstream intervention {a!r} maps under tau to queried-only "
-                                f"component replacement {sorted(e_repl_net)} without mediating "
-                                "through any non-queried component."
-                            ),
-                        ),
-                        {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
-                    )
-
-            clamping_set = set(clamping_comps)
-            has_non_clamp_variation = False
-            has_nc3_witness = False
-
-            for a, b in pairs_list:
-                if a == id_d or (id_d, b) not in pair_set:
-                    continue
-                if _edit_sets_any_port(co_d.edits[a].edit_tag) & q_d_set:
-                    continue
-                ta, t1, sb = tau_map[a], tau_map[id_d], sig_map[b]
-                ps_e = _edit_sets_any_port(co_e.edits[ta].edit_tag)
-                if ps_e & v_q_i_set:
-                    continue
-
-                rc_fv, _, _ = _rem_nc_caps()
-                if rc_fv is None:
-                    return _nc_timeout_verdict(
-                        "nc_variation_check",
-                        [f"{a},{b}"],
-                        throttled_by_loop=True,
-                        limit_ms_hint=float(loop_cap),
-                    )
-                eq_ans_fin = pair_ans_eq_fin(ta, t1, sb, v_q_i, factor_comps_i)
-                if eq_ans_fin is None:
-                    return None
-                if eq_ans_fin:
-                    continue
-
-                repl_q = set(co_e.edits[ta].repl) & set(gamma_q_i)
-                touches_non_q_port = bool(ps_e - v_q_i_set)
-                touches_only_clamps = (
-                    bool(repl_q)
-                    and repl_q.issubset(clamping_set)
-                    and not touches_non_q_port
-                )
-                if not touches_only_clamps:
-                    has_non_clamp_variation = True
-                if repl_q:
-                    has_nc3_witness = True
-                if has_non_clamp_variation and has_nc3_witness:
-                    break
-
-            if not has_non_clamp_variation:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-2b",
-                        factor_comps=gamma_q_i,
-                        clamping_comps=clamping_comps,
-                        reason=(
-                            f"Factor {gamma_q_i} lacks answer variation outside standalone "
-                            f"clamping component(s) {clamping_comps}."
-                        ),
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
-                )
-
-            if not has_nc3_witness:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-3",
-                        factor_comps=gamma_q_i,
-                        clamping_comps=clamping_comps,
-                        reason=(
-                            f"No contract pair (a, b) in C removes/replaces a nonempty block "
-                            f"of Gamma_{{Q,i}}={gamma_q_i} while altering Ans_{{E|Gamma}}."
-                        ),
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-3", "clamping_comps": clamping_comps},
-                )
-
-        return _make_verdict(
-            claim_name,
-            "certified",
-            active_indices,
-            active_mode,
-            summary,
-            None,
-            {"noncircular": True, "warnings": []},
+        finite_oracle = _NcOracle(
+            name="finite", clamp_eq=_fin_clamp_eq, aux_varies=_fin_aux_varies, pair_ans_eq=_fin_pair_ans_eq
         )
 
-    if fin_ans is not None:
-        if active_mode == "strengthened_v1":
-            res_nc_fin = _run_nc_pp_finite()
-            if res_nc_fin is not None:
-                return res_nc_fin
-        else:
-            _, _, pair_ans_eq_fin = fin_ans
-            bnd_overlap_all = sorted(v_q_e_set & set(cand.boundary_ans_ports_e))
-            if bnd_overlap_all:
-                return _make_verdict(
-                    claim_name,
-                    "refuted",
-                    active_indices,
-                    active_mode,
-                    summary,
-                    NonCircularityDefect(
-                        kind="non_circularity_defect",
-                        failed_clause="NC-2a",
-                        factor_comps=gamma_list,
-                        clamping_comps=[],
-                        reason=f"Queried port(s) {bnd_overlap_all} sit in unanalysed boundary_ans_ports_e.",
-                    ),
-                    {"noncircular": False, "failed_clause": "NC-2a", "warnings": []},
-                )
-            fin_fallback = False
-            block_witness_fin = False
-            gamma_set_all = set(gamma_list)
-            for a, b in pairs_list:
-                if a == id_d or (id_d, b) not in pair_set:
-                    continue
-                if _edit_sets_any_port(co_d.edits[a].edit_tag) & q_d_set:
-                    continue
-                ta, t1, sb = tau_map[a], tau_map[id_d], sig_map[b]
-                if not (set(co_e.edits[ta].repl) & gamma_set_all):
-                    continue
-                if _edit_sets_any_port(co_e.edits[ta].edit_tag) & v_q_e_set:
-                    continue
-                rc_fb, _, _ = _rem_nc_caps()
-                if rc_fb is None:
-                    return _nc_timeout_verdict(
-                        "nc_baseline_block",
-                        [f"{a},{b}"],
-                        throttled_by_loop=True,
-                        limit_ms_hint=float(loop_cap),
-                    )
-                eq_ab_all = pair_ans_eq_fin(ta, t1, sb, v_q_e, None)
-                if eq_ab_all is None:
-                    fin_fallback = True
-                    break
-                if not eq_ab_all:
-                    block_witness_fin = True
-                    break
-            if not fin_fallback:
-                if not block_witness_fin:
-                    return _make_verdict(
-                        claim_name,
-                        "refuted",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        NonCircularityDefect(
-                            kind="non_circularity_defect",
-                            failed_clause="NC-3",
-                            factor_comps=gamma_list,
-                            clamping_comps=[],
-                            reason="No contract edit replaces a block of Gamma while altering the query answer.",
-                        ),
-                        {"noncircular": False, "failed_clause": "NC-3", "warnings": []},
-                    )
-                ncpp_fin = _run_nc_pp_finite()
-                if ncpp_fin is not None:
-                    if ncpp_fin.status == "timeout":
-                        return ncpp_fin
-                    warnings_fin: list[str] = []
-                    if ncpp_fin.status == "refuted":
-                        warnings_fin.append(
-                            "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
-                        )
-                    return _make_verdict(
-                        claim_name,
-                        "certified",
-                        active_indices,
-                        active_mode,
-                        summary,
-                        None,
-                        {"noncircular": True, "warnings": warnings_fin},
-                    )
+    driver = _run_nc_pp if active_mode == "strengthened_v1" else _run_nc_strict
+    if finite_oracle is not None:
+        try:
+            return driver(finite_oracle)
+        except _NcOracleDeclined:
+            pass
+    return driver(z3_oracle)
 
-    if active_mode == "strengthened_v1":
-        return _run_nc_pp()
-
-    # strict_baseline: NC-2a + global BlockRemovalOnly over active_gamma, plus NC++ diagnostic warning.
-    bnd_overlap_all = sorted(v_q_e_set & set(cand.boundary_ans_ports_e))
-    if bnd_overlap_all:
-        return _make_verdict(
-            claim_name,
-            "refuted",
-            active_indices,
-            active_mode,
-            summary,
-            NonCircularityDefect(
-                kind="non_circularity_defect",
-                failed_clause="NC-2a",
-                factor_comps=gamma_list,
-                clamping_comps=[],
-                reason=f"Queried port(s) {bnd_overlap_all} sit in unanalysed boundary_ans_ports_e.",
-            ),
-            {"noncircular": False, "failed_clause": "NC-2a", "warnings": []},
-        )
-
-    block_witness = False
-    gamma_set_all = set(gamma_list)
-    for a, b in pairs_list:
-        if a == id_d or (id_d, b) not in pair_set:
-            continue
-        if _edit_sets_any_port(co_d.edits[a].edit_tag) & q_d_set:
-            continue
-        ta, t1, sb = tau_map[a], tau_map[id_d], sig_map[b]
-        if not (set(co_e.edits[ta].repl) & gamma_set_all):
-            continue
-        if _edit_sets_any_port(co_e.edits[ta].edit_tag) & v_q_e_set:
-            continue
-        cur_caps_b, thr_b, lim_b = _rem_nc_caps()
-        if cur_caps_b is None:
-            return _nc_timeout_verdict(
-                "nc_baseline_block",
-                [f"{a},{b}"],
-                throttled_by_loop=True,
-                limit_ms_hint=float(loop_cap),
-            )
-        eq_ans, thr_sub, lim_sub = _pair_ans_eq_z3(ta, t1, sb, v_q_e, None, cur_caps_b)
-        if eq_ans is None:
-            return _nc_timeout_verdict(
-                "nc_baseline_block",
-                [f"{a},{b}"],
-                throttled_by_loop=(thr_b or thr_sub),
-                limit_ms_hint=lim_sub if thr_sub else lim_b,
-            )
-        if not eq_ans:
-            block_witness = True
-            break
-
-    if not block_witness:
-        return _make_verdict(
-            claim_name,
-            "refuted",
-            active_indices,
-            active_mode,
-            summary,
-            NonCircularityDefect(
-                kind="non_circularity_defect",
-                failed_clause="NC-3",
-                factor_comps=gamma_list,
-                clamping_comps=[],
-                reason="No contract edit replaces a block of Gamma while altering the query answer.",
-            ),
-            {"noncircular": False, "failed_clause": "NC-3", "warnings": []},
-        )
-
-    ncpp_res = _run_nc_pp()
-    if ncpp_res.status == "timeout":
-        return ncpp_res
-    warnings: list[str] = []
-    if ncpp_res.status == "refuted":
-        warnings.append("BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK")
-    return _make_verdict(
-        claim_name,
-        "certified",
-        active_indices,
-        active_mode,
-        summary,
-        None,
-        {"noncircular": True, "warnings": warnings},
-    )
 
 
 def eval_nonvacuous(

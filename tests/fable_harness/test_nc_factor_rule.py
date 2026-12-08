@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -107,3 +108,13 @@ def test_reference_finite_and_z3_agree_on_random_models(seed: int, monkeypatch: 
         force_z3(mp)
         z3v = kernel_verdict(case)
     assert fin == z3v == ref
+
+
+@pytest.mark.parametrize("text", [
+    "lacks answer variation outside standalone",
+    "remain constant across all contract pairs in C",
+    "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK",
+])
+def test_each_refutation_is_produced_in_one_place(text: str) -> None:
+    src = Path(f2_mod.__file__).read_text(encoding="utf-8")
+    assert src.count(text) == 1               # 2 before: once per copied driver

@@ -23,7 +23,8 @@ discreteness never settles format, and object files give D1 evidence and contest
 evidence for the set of indexes [Marr:A/I]. The argument for operations over variables
 stands independently of infant rule learning, which failed close and 30-laboratory
 replications and a follow-up, with no reply by the original authors located; the three
-strongest remaining infant studies are unreplicated and rest on identity relations
+strongest remaining infant studies have not been independently replicated (one
+replicated its canonical-order effect within the study) and rest on identity relations
 [Marr:A]. Structure dependence is established in human behaviour, but its neural
 correlates are correlational and partly contested, and at child scale learners without
 built-in hierarchy generalised linearly or failed to acquire the constructions tested,
@@ -33,7 +34,7 @@ network has been shown to meet the nomological criterion of systematicity, guara
 truth preservation resides in the discrete components of engineered hybrids, discrete
 logical operators in infants and animals are unestablished, the inferential core of
 deduction does not appear to require the language network on thin evidence (one
-stimulation study; two aphasic patients given no purely deductive task; frontal lesions
+stimulation study of 15 adults; two aphasic patients given no purely deductive task; frontal lesions
 show only that language is not sufficient; imaging contested), and Fodor's globality
 worry, now partly formal, binds every architecture [Marr:C/A].
 
@@ -223,11 +224,13 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   zero-shot, GPT-2 and RoBERTa models fell below chance on the embedded verb in one or
   both incongruent conditions of lengthened nested agreement, above chance on the main
   dependency [@lakretz2022transformers] [Marr:C]; challenge: a larger model, also below
-  chance zero-shot, beat human error rates with a two-shot prompt, and first-encounter
-  humans were not clearly above chance [@lampinen2024can]; counter-reply: prompting need
-  not make the comparison fair [@dentella2025language], none from Lakretz et al.; a
-  preprint (not peer reviewed) finds zero-shot failure at intermediate depths in most of 12
-  models and, with prompting, parity with humans in the best two, not superiority
+  chance zero-shot, beat human error rates with two-shot or eight-shot prompts, and
+  first-encounter humans were not clearly above chance [@lampinen2024can]; counter-reply:
+  prompting need not make the comparison fair [@dentella2025language], none from Lakretz
+  et al.; a preprint (not peer reviewed; Lampinen a co-author) finds zero-shot failure at
+  intermediate depths in most of 12 models and, with Lampinen's eight-shot prompt, parity
+  with humans in the best two, not superiority, in agreement judgements, while in its
+  completion task proprietary models outperformed humans at depths 2 to 4
   [@zhang2026humanlike] [Marr:C]. Linear-rule bias
   [@mccoy2020syntax], including from child-directed speech [@yedetore2023poor]; no
   parasitic gaps or ATB from child-sized corpora [@lan2024large]. Partial, contested
@@ -251,12 +254,16 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   fail four cups [@mody2016emergence] [Marr:A]; humans are content-sensitive too
   [@lampinen2024language] [Marr:C/A]. Unestablished.
 - **Deduction network**: imaging contested, core regions outside language
-  [@monti2007functional; @monti2009boundaries] versus a meta-analysis of 28 studies finding
+  [@monti2007functional; @monti2009boundaries] tracking deductive load
+  [@coetzee2018core] versus a meta-analysis of 28 studies finding
   left inferior frontal gyrus and not the core regions, without "definitive evidence" of
-  syntactic processing [@prado2011brain]; frontal lesions impair elementary deduction with
+  syntactic processing [@prado2011brain]; reply: baselines and a deep opercular site in
+  individual studies, the meta-analysis not discussed [@monti2012logic]; imaging shows
+  engagement, not necessity [Marr:I]; frontal lesions impair elementary deduction with
   language preserved, which shows only that language is not sufficient
   [@reverberi2009cortical; @monti2012logic] [Marr:A/I]; the necessity claim rests on left
-  BA 44 inhibition sparing deduction [@coetzee2022dissociating] and two men with severe
+  BA 44 inhibition sparing deduction in 15 healthy adults, called preliminary by its
+  authors [@coetzee2022dissociating], and two men with severe
   agrammatic aphasia who matched controls on rule induction and exceeded age norms on
   matrix reasoning but were given no purely deductive task [@kean2026evidence] [Marr:I];
   challenge: two cases, while aphasic stroke patients as a group are disproportionately
@@ -265,7 +272,8 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   [@kean2026evidence] [Marr:A/I]; language regions
   may serve encoding, content and generation [@goel2000dissociation;
   @reverberi2007neural] [Marr:I]. Necessity an inference across thin, convergent
-  evidence; purely deductive reasoning in severe aphasia untested; format undecided.
+  evidence, neither line independently replicated; purely deductive reasoning in severe
+  aphasia untested; format undecided.
 - **Proofs without a checker** (non-peer-reviewed) [@luong2025advanced]: a gap between answers
   and valid proofs [@dekoninck2025open] [Marr:C].
 - **Globality** [@fodor2000mind]: replies [@pinker2005mind; @samuels2010classical]; now formal
@@ -299,8 +307,9 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   which continuous-resource accounts contest; features may be graded [Marr:A].
 - **Operations over variables**: default-rule signature in adult inflection, mechanism
   contested [Marr:A]; infant algebraic rules unsupported after replication and a
-  follow-up, no reply located, three unreplicated single studies remaining, one of them
-  EEG, all resting on identity relations [Marr:A]; monkey prefrontal rule neurons and
+  follow-up, no reply located, three single studies remaining, none independently
+  replicated, one of them EEG (which replicated its canonical-order effect within the
+  study), all resting on identity relations [Marr:A]; monkey prefrontal rule neurons and
   language-model variable heads (single laboratory) are implementational candidates
   [@wallis2001single; @yang2025emergent] [Marr:A/I]; an earlier, independent report of an
   "abstraction head" in small transformers trained from scratch rests on attention maps
@@ -319,9 +328,10 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   on lengths 2 and 3 transfer supra-regular production to untrained length 4 (length 5 in
   one), but learn slowly and keep an ordinal strategy, and induce centre-embedding only
   with extra exposure [Marr:A]; language models score 83.0% against 88.6% on minimal pairs
-  and fall below chance zero-shot on some lengthened nested agreement, a failure that a
-  two-shot prompt removed in larger models in one study and prompting brought to human
-  parity only in the best two of 12 models in a preprint [Marr:C], with no causal
+  and fall below chance zero-shot on some lengthened nested agreement, a failure that
+  two-shot or eight-shot prompts removed in larger models in one study and prompting
+  brought to parity with humans, not beyond, in the best two of 12 models in a preprint
+  (the other ten not compared individually) [Marr:C], with no causal
   nested mechanism [Marr:A]; at child scale linear generalisation or failure on the
   constructions tested, with two partial, contested exceptions [Marr:C/A].
 - **Systematic OOD generalisation**: humans err too, which the camp reads as performance
@@ -333,8 +343,8 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   logical operators unestablished [Marr:C/A]; adult attitudes respond to logical
   intervention [@mandelbaum2016attitude] [Marr:A]; imaging of a brain deduction network
   contested; frontal lesions show language not sufficient; the inferential core appears
-  not to depend on the language network on one stimulation study and two aphasic patients
-  without a purely deductive task [Marr:I]; hybrids
+  not to depend on the language network on one stimulation study (15 adults) and two
+  aphasic patients without a purely deductive task [Marr:I]; hybrids
   guaranteed by their discrete component, formalisation unguaranteed [Marr:A/I]; models
   without a checker carry no guarantee [Marr:C].
 - **Addressable memory**: argued from the nature of computation [Marr:C/I]; no molecular
@@ -353,7 +363,8 @@ worry, now partly formal, binds every architecture [Marr:C/A].
   structure–label result) replicate in other laboratories, separating a variable rule from
   an identity detector?
 - Do infants and monkeys use a discrete disjunctive syllogism in four-cup designs?
-- Do people with severe aphasia solve nonverbal, purely deductive tasks?
+- Do people with severe aphasia solve nonverbal, purely deductive tasks, and does left
+  BA 44 inhibition spare deduction in a larger, independent sample?
 - Can a trained network be shown strongly systematic by architecture?
 - Which alignment maps and accuracy threshold make "network N implements algorithm H"
   non-trivial?

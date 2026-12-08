@@ -111,16 +111,24 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
     series reorients under verbal load [@bek2010language]; the verbal-shadowing effect
     fails under several conditions in more than one laboratory [@ratliff2008language;
     @hupbach2007spatial; @bek2013dual] [Marr:A] [@fedorenko2016language] [Marr:A/I].
-    *Replicated with caveats*: small adult series; not reasoning in general (relational
+    *Convergent but thin; not independently replicated*: one lesion study of three
+    patients; imaging of arithmetic in general, of algebraic syntax in one study
+    [@monti2012thought] and of advanced mathematics, not of bracketed arithmetic as such;
+    one small aphasia series and mixed dual-task evidence for reorientation; not
+    reasoning in general (relational
     Raven's items and card sorting [@baldo2010relational; @baldo2005problem]) nor
     exact-fact retrieval [@dehaene1999sources; @spelke2001language]. Formal deduction:
-    no language-network response in imaging [@monti2009boundaries; @kean2026evidence],
-    contested by other imaging [@goel2000dissociation; @prado2011brain]; left BA 44
-    inhibition spares deduction [@coetzee2022dissociating]; two men with severe
+    no language-network engagement in imaging [@monti2009boundaries; @kean2026evidence],
+    contested by other imaging [@goel2000dissociation; @prado2011brain], and imaging
+    shows engagement, not necessity; left BA 44
+    inhibition spares deduction in 15 adults, "preliminary" on its authors' word
+    [@coetzee2022dissociating]; two men with severe
     agrammatic aphasia match controls on rule induction and exceed age norms on matrix
     reasoning, with no purely deductive task given [@kean2026evidence] [Marr:I].
-    *Contested* on the imaging side; *single study* on the lesion side (two patients).
-    Belief attribution (two single cases [@varley2000evidence; @apperly2006intact]) and
+    *Contested* on the imaging side; *single study* on the stimulation side (15 adults)
+    and on the lesion side (two patients).
+    Belief attribution (three single cases [@varley2000evidence; @varley2001severe;
+    @apperly2006intact]; second-order in one) and
     algebra (one case [@klessinger2007algebra]) [Marr:A]: *single-case extensions*.
 
 ## Strongest evidence
@@ -244,7 +252,7 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
   outweigh lesion associations. Deduction's necessity claim otherwise rests on imaging
   contested by other imaging [@goel2000dissociation; @prado2011brain], with Monti and
   Osherson's reply that language only encodes verbal premises [@monti2012logic], and on
-  one stimulation study [@coetzee2022dissociating]. Unresolved.
+  one stimulation study of 15 adults [@coetzee2022dissociating]. Unresolved.
 - **Massive modularity and rival frameworks**: adaptive-toolbox, massively modular and
   resource-rational proposals only relocate intractability to evolution [@rich2020how];
   probabilistic rivals' central computations are intractable and not rescued by
@@ -305,9 +313,10 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
 - **Systematic OOD generalisation**: humans met [Marr:A]; sequence-to-sequence networks
   fail strong systematicity [Marr:A]; the meta-learned transformer fails slightly out of
   distribution [Marr:A]; no trained network meets the nomological criterion.
-- **Truth-preserving inference**: humans, no language-network response to deductive
-  difficulty (imaging contested) [@monti2009boundaries; @kean2026evidence] and deduction
-  spared by left BA 44 inhibition [@coetzee2022dissociating] [Marr:I]; in severe aphasia
+- **Truth-preserving inference**: humans, no language-network engagement by logic
+  inference or deductive difficulty (imaging contested) [@monti2009boundaries;
+  @kean2026evidence] and deduction spared by left BA 44 inhibition in one study of 15
+  adults [@coetzee2022dissociating] [Marr:I]; in severe aphasia
   only rule induction and matrix reasoning tested, in two patients [@kean2026evidence]
   [Marr:I]; logically sensitive implicit attitudes [@mandelbaum2016attitude] [Marr:A];
   infants contested [Marr:A]; baboons reported, weakly [@ferrigno2021reasoning]
@@ -340,4 +349,5 @@ of the tradition's weakest inferences cross levels without a stated link [Marr:C
 - Does shape-regularity coding show primitives combined by rule, not features alone?
 - Does the left-temporal relational-reasoning association survive non-verbal goal cueing?
 - Do people with severe aphasia match controls on non-verbal, purely deductive tasks, and
-  do more than two such patients match them on matrix reasoning?
+  do more than two such patients match them on matrix reasoning? Do the stimulation and
+  agrammatic-arithmetic results hold in independent, larger samples?

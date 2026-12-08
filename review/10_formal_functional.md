@@ -68,8 +68,10 @@ usually set human neural selectivity (implementational) against LLM ease of lear
 **Thesis.** In adults, a left fronto-temporal network selective for language is separable
 from the domain-general multiple-demand (MD) network and from the ToM network [Marr:I].
 When language is lost or blocked, landmark-geometry reorientation and structure-dependent
-calculation survive on replicated evidence; formal deduction has weaker support (imaging,
-one stimulation study, and two aphasic patients who were given no purely deductive task);
+calculation survive on convergent evidence that is thin in each line and not independently
+replicated; formal deduction has weaker support (one stimulation study of 15 adults, two
+aphasic patients who were given no purely deductive task, and imaging that reports
+non-engagement and is contested);
 belief attribution, event semantics and visual recursion rest on single cases or single
 studies; and relational matrix reasoning and some categorisation are impaired in aphasic
 groups, although two selected cases scored above age norms on matrix reasoning
@@ -156,9 +158,9 @@ string-level fit, is the standard a model of formal competence must meet.
 
 *Language regions in deduction.* The imaging evidence is contested. Monti and colleagues
 found deductive load engaging "core" regions in left rostral and medial frontal cortex
-outside the language areas, and inference with sentential connectives recruiting those
-regions while matched linguistic inference recruited perisylvian cortex
-[@monti2007functional; @monti2009boundaries] [Marr:I]. Content-based syllogistic reasoning,
+outside the language areas [@monti2007functional; @coetzee2018core], and inference with
+sentential connectives recruiting those regions while matched linguistic inference
+recruited perisylvian cortex [@monti2009boundaries] [Marr:I]. Content-based syllogistic reasoning,
 by contrast, recruited a left temporal system [@goel2000dissociation], and a meta-analysis
 of 28 studies (382 participants) found the left inferior frontal gyrus consistently
 recruited and Monti's core regions (left rostrolateral prefrontal cortex and medial BA 8)
@@ -185,23 +187,27 @@ group is reported, the study shows that language is not sufficient for deduction
 deduction depends on non-linguistic frontal resources; it does not test whether deduction proceeds
 without language [Marr:A/I; linking inference: impaired deduction with spared language (I)
 shows that language is not sufficient (A); only spared deduction with impaired or blocked
-language bears on necessity]. The necessity test comes from elsewhere: theta-burst
-inhibition of left BA44 impaired linguistic reasoning but not deduction in healthy adults
-[@coetzee2022dissociating], and Kean et al.'s two aphasic patients succeeded on rule
+language bears on necessity]. Imaging, on either side, shows whether the language network
+is engaged, not whether it is needed. The necessity test comes from elsewhere: in 15
+healthy adults, continuous theta-burst inhibition of left BA44 impaired linguistic
+reasoning but not deduction, a result its authors call "preliminary causal evidence" that
+needs a larger sample, and the study inhibited one region of the network
+[@coetzee2022dissociating]; and Kean et al.'s two aphasic patients succeeded on rule
 induction and matrix reasoning but were given no purely deductive task [@kean2026evidence]
 [Marr:I]. Against the imaging that favours a linguistic role, group-averaged imaging can
 blur adjacent language-selective and MD regions [@fedorenko2012language], and reverse
 inference from activation to process is weak where selectivity is low
-[@poldrack2006cognitive] [Marr:I]. Stimulation and aphasia data thus
-support a necessity claim, more weakly than for reorientation or arithmetic: the
+[@poldrack2006cognitive] [Marr:I]. One small stimulation study and indirect aphasia data
+thus support a necessity claim, more weakly than for reorientation or arithmetic: the
 inferential core of deduction does not require the language network [Marr:A/I; the link
 runs from a dissociation (I) to inferential procedures that do not use the network's
 computations (A)]. The aphasia support is indirect, because the patients' only task with a
 deductive component also taxes induction and, on note 15's reading, visual pattern
 analysis, and the authors call for "nonverbal versions of purely deductive tasks"
-[@kean2026evidence]. For deduction the claim therefore rests on convergence across two
-literatures, imaging on one side and one stimulation study and two-patient aphasia data on
-the other, not on replication within either, and it covers only the inferential core:
+[@kean2026evidence]. For deduction the claim therefore rests on one stimulation study of 15
+adults and indirect two-patient aphasia data, neither independently replicated, with which
+the imaging of non-engagement is consistent without testing it; and it covers only the
+inferential core:
 language regions may still serve verbal encoding, content-laden reasoning and the generation of conclusions [@goel2000dissociation;
 @reverberi2007neural]. Generating conclusions from conditional and disjunctive premises
 produced inference-specific activity in left frontal BA 44/6 and parietal BA 40
@@ -220,8 +226,10 @@ necessity.
 agrammatic or global aphasia reoriented using landmark and geometric cues like healthy
 controls, even during a concurrent verbal task [@bek2010language] (a small lesion series),
 and in healthy adults verbal shadowing disrupted reorientation only with incidental
-learning or unclear instructions, and not in a larger room, in studies from more than one
-laboratory [@ratliff2008language; @hupbach2007spatial; @bek2013dual]; Kean et al.'s two aphasic
+learning or unclear instructions, and not in a larger room, and spatial tasks disrupted it
+at least as much, in studies from more than one laboratory [@ratliff2008language;
+@hupbach2007spatial; @bek2013dual], so the dual-task evidence is mixed and is not a
+replicated test of necessity; Kean et al.'s two aphasic
 patients performed like controls on rule induction and above age norms on matrix reasoning
 [@kean2026evidence] [Marr:A/I]. But among 107
 left-hemisphere stroke patients, those with aphasia were disproportionately impaired on the
@@ -230,13 +238,17 @@ temporal gyri and inferior parietal lobule [@baldo2010relational]; card-sorting 
 scores tracked language comprehension and naming, and articulatory suppression impaired
 healthy adults on card sorting [@baldo2005problem]; and people with aphasia were selectively
 impaired at categorising along a single dimension, in proportion to their naming deficit
-[@lupyan2013linking] [Marr:A/I]. The necessity claim therefore holds on replicated
-evidence for landmark-geometry reorientation and for structure-dependent calculation (three
-men with severe agrammatism, algebra in one further case, and an imaging dissociation for
-advanced mathematics [@varley2005agrammatic; @klessinger2007algebra; @amalric2016origins]);
-on weaker evidence for formal deduction (above); and only as single-case or single-study
-extensions for belief attribution (two single cases [@varley2000evidence;
-@apperly2006intact]), event semantics (two patients [@ivanova2021language]) and visual
+[@lupyan2013linking] [Marr:A/I]. The necessity claim therefore holds on convergent but
+thin evidence, which no laboratory has independently replicated, for landmark-geometry
+reorientation (one small lesion series, with dual-task evidence that is mixed) and for
+structure-dependent calculation (three men with severe agrammatism and algebra in one
+further case from the same laboratory [@varley2005agrammatic; @klessinger2007algebra],
+with imaging that shows arithmetic, algebraic syntax (one study) and advanced mathematics
+sparing the language network [@fedorenko2011functional; @monti2012thought;
+@amalric2016origins], which bears on engagement and does not test bracketed calculation as
+such); on weaker evidence for formal deduction
+(above); and only as single-case or single-study extensions for belief attribution (three
+single cases [@varley2000evidence; @varley2001severe; @apperly2006intact]), event semantics (two patients [@ivanova2021language]) and visual
 recursion (one dual-task study in healthy adults, which blocks verbal resources but does
 not remove the language network [@martins2015representing]). It does not hold for
 reasoning in general, nor for the retrieval of exact arithmetic facts, which bilingual
@@ -279,7 +291,7 @@ established for an abstract syntax shared by language and thought, and format
 individuation is the weakest, because at the algorithmic level a format is individuated by
 the operations defined over it, not by its location. The dissociations therefore license
 only a *necessity* claim: the inferential core of adult reorientation and arithmetic and,
-on weaker evidence, of deduction (with belief attribution resting on two single cases) does
+on weaker evidence, of deduction (with belief attribution resting on three single cases) does
 not require the computations of the perisylvian language network [Marr:A/I]. They do not
 show that thought lacks language-like constituent structure, or that it was not built with
 the help of language (Chapter 07).
@@ -314,10 +326,17 @@ sampled calculus students without such a reminder, online and in person [@tooley
 @lau2023representation]. The replicators do not treat the published effects as false
 positives; they hold that cross-domain priming may be real but smaller and more fragile than published, its size
 probably inflated by publication bias [@tooley2026lack]. Cross-domain priming is therefore
-contested, and the case for a shared hierarchical code now rests on the dual-task and
-agrammatic-arithmetic results above and on BA44's response to non-rigid visuo-spatial rules
-(Section 4) [@tettamanti2009syntax]. The parsimonious reading remains a domain-general
-hierarchical structure-building code that language uses but does not own [Marr:A], on
+contested. The dual-task and agrammatic-arithmetic results above show hierarchical
+structure-building without language; they do not test whether that structure-building uses
+a code shared with language, a question the dual-task authors call open
+[@martins2017cognitive] [Marr:A]. What bears on a shared code is one exploratory lesion
+correlation between visual and linguistic embedding in a mildly impaired cohort
+[@martins2019recursive] and the music and action primes, which have not been retested
+[@vandecavey2016domain]; BA44's response to non-rigid visuo-spatial rules (Section 4)
+[@tettamanti2009syntax] shows a shared locus [Marr:I], not a shared code [Marr:A]. A
+domain-general hierarchical structure-building code that language uses but does not own
+[Marr:A] is therefore an inference, which note 15 marks as its own, not a result; to call
+it the parsimonious reading would be a judgement about that inference, and it now rests on
 thinner evidence than before. That divides the symbolic camp: Fodorian theorists can accept
 the dissociation outright, whereas Merge-based accounts must locate the generative procedure
 outside the perisylvian network. One candidate is the Universal Generative Faculty that
@@ -756,7 +775,8 @@ it. The relevant test is therefore matched-data learning, which Mahowald et al.'
 proviso about realistic amounts of data anticipates and which Katzir defends below
 [@katzir2023large]; there, models trained on child-sized input fail on structure
 dependence, parasitic gaps and ATB extraction [@yedetore2023poor; @lan2024large] (below)
-[Marr:A]. The reply does not settle the matter, because the matched-data results are
+[Marr:C/A; the behavioural failures (C) bear on the learners' biases (A) by the linking
+inference stated below]. The reply does not settle the matter, because the matched-data results are
 themselves mixed: filler–gap dependencies and islands were acquired from about a late
 childhood's quantity of adult-directed text, and pretraining on a child-scale corpus of
 child-directed speech induced a majority hierarchical preference in question formation
@@ -781,14 +801,17 @@ from given input is evidence about its inductive bias]. Lan, Chemla and Katzir r
 parasitic gaps (a gap licensed only by another gap, as in *Which paper did you file __
 without reading __?*) and ATB movement: networks "do not succeed in acquiring or even
 adequately approximating wh-movement" from child-sized corpora, and one model improved
-considerably when the data were enriched with these constructions, which tentatively
-suggests that the failure reflects poverty of the input and *supports* the APS
-[@lan2024large] [Marr:A]. LSTMs and Transformers trained on a child's quantity of
+considerably when the data were enriched with these constructions [@lan2024large]
+[Marr:C]; the authors take this as tentative evidence that the failure reflects poverty of
+the input and *supports* the APS, a conclusion about the learner that rests on the linking
+inference stated below [Marr:C/A]. LSTMs and Transformers trained on a child's quantity of
 child-directed speech generalised yes/no questions "in a way more consistent with an
 incorrect linear rule than the correct hierarchical rule" [@yedetore2023poor], and among
 sequence-to-sequence networks only tree-structured models chose the hierarchical
 generalisation for both question formation and tense reinflection [@mccoy2020syntax]
-[Marr:A]. The decisive evidence is present in the input but far too rare to suffice
+[Marr:C]. Linking inference: the rule a learner adopts on ambiguous data reveals its
+inductive bias, so these behavioural results bear on the learners' biases [Marr:C/A]. The
+decisive evidence is present in the input but far too rare to suffice
 [@legate2002empirical], and a bigram learner's success on one construction fails on related
 ones [@kam2008bigrams; @berwick2011poverty] (Chapter 02).
 
@@ -836,7 +859,7 @@ it targets [@lan2024large; @yedetore2023poor].
 
 | Argument | Proponents | Strongest evidence | Reply | Marr |
 |---|---|---|---|---|
-| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired, smallest model on 90 million tokens of adult-directed text [@wilcox2024using]; majority (0.73) hierarchical preference in question formation after pretraining on 5 million words of child-directed speech [@mueller2023plant]; impossibility claims "overturned" [@mahowald2024dissociating] | A |
+| Matched-data generalisation | @katzir2023large; @lan2024large | ATB and parasitic gaps not acquired from child-sized input; linear generalisation from child-directed speech [@yedetore2023poor] | Filler–gap and islands acquired, smallest model on 90 million tokens of adult-directed text [@wilcox2024using]; majority (0.73) hierarchical preference in question formation after pretraining on 5 million words of child-directed speech [@mueller2023plant]; impossibility claims "overturned" [@mahowald2024dissociating] | C/A |
 | Typology | @katzir2023large; @lidz2026llms | No account of conjunct-gap, adjunct-island or conservativity universals | Models as proofs of concept [@futrell2025linguistics] | C |
 | Competence vs performance | @katzir2023large; @fox2024large | Failures are not resource-sensitive | Dismissal "may be premature" [@milliere2024language] | C/A |
 | Grammaticality vs likelihood | @katzir2023large; @leivada2025large (preprint) | Frequent ungrammatical strings preferred; no distinctive surprisal signature of ungrammaticality | "String Statistics Strawman" [@futrell2026fight] | C |
@@ -927,16 +950,29 @@ condition and masked ones in both, while all stayed above chance on the main dep
 [@lakretz2022transformers] [Marr:C]. The LSTM failure was predicted from an identified
 single-dependency mechanism (Section 8.4); the Transformer study is behavioural and reports
 no mechanism. Lampinen challenges the comparison. Zero-shot, a 70-billion-parameter model
-was also below chance in two conditions, but with a two-shot prompt of short nested
-sentences it beat the human error rates in every condition, and a reanalysis of the human
+was also below chance in two conditions, but with two-shot prompts of short nested
+sentences it beat the human error rates in every condition, as it did with eight-shot
+prompts (mostly nested sentences), and a reanalysis of the human
 data (55 participants) found humans not clearly above chance on the hardest structures on
 first encounter. He notes that humans were tested in Italian and the models in English, and
 that whether such models could learn these structures from a human-like amount of language
 experience "remains to be seen" [@lampinen2024can] [Marr:C]. No reply by Lakretz and
 colleagues was found; critics reply in general terms that it is not clear that trying
-several prompts makes the comparison with humans fair [@dentella2025language]. The
-below-chance Transformer result therefore holds for zero-shot evaluation of the models
-tested.
+several prompts makes the comparison with humans fair [@dentella2025language]. A later
+preprint, not peer reviewed, whose authors include Lampinen, took one of his eight-shot
+prompts to synthetic centre-embeddings of total depth 1 to 10: zero-shot, most of 12
+open-weight models were below chance at most intermediate depths where 42 English-speaking
+adults were above chance at 56 of 65 positions, and with the prompt the drop at
+intermediate depths persisted and the two best models reached parity with humans, not
+superiority [@zhang2026humanlike] [Marr:C]. Its authors describe Lampinen's result as
+superiority on shallow centre-embedding and theirs as a test at greater depths; that the
+two need not conflict, since the models, stimuli, human samples and tasks differ, is this
+chapter's inference. In the preprint's sentence-completion task, by contrast, proprietary
+post-trained models outperformed humans at depths 2 to 4 before converging with them from
+depth 5 [@zhang2026humanlike] [Marr:C]. The below-chance Transformer result therefore holds
+for zero-shot evaluation of the models tested; prompted superiority in agreement
+judgements holds for the long-nested stimuli and, on the preprint's evidence, was not
+found at greater depths, where prompting gave parity.
 
 **Interpretation.** The Dentella–Hu exchange shows that a model's "judgements" depend on the
 read-out, and neither read-out measures a grammar [Marr:C]: probability comparisons measure
@@ -1020,8 +1056,11 @@ The response has four parts. First, the best causal evidence shows sparse,
 construction-dependent mechanisms, and the documented one has a capacity of one long-range
 dependency: it predicted, and testing confirmed, failure on nested constructions in LSTMs
 [@lakretz2019emergence; @lakretz2021mechanisms] [Marr:A]. Transformers also failed
-zero-shot, with no mechanism identified, but not under a short prompt
-[@lakretz2022transformers; @lampinen2024can] (Section 7) [Marr:C]. No
+zero-shot, with no mechanism identified, but not under a short prompt on the long-nested
+stimuli; at greater depths a preprint finds the drop at intermediate depths persisting
+under the prompt, with the best two models at parity with humans in agreement judgements,
+not superiority [@lakretz2022transformers; @lampinen2024can; @zhang2026humanlike]
+(Section 7) [Marr:C]. No
 intervention study shows a mechanism that keeps two or more nested long-range dependencies
 separate. Second, in the 2020 BLiMP evaluation the largest gaps were on islands, with polarity
 licensing and quantifiers also hard [@warstadt2020blimp], but later
@@ -1166,9 +1205,11 @@ that empirical case must contain.
 
 - [Marr:I] In adults a language-selective network is separable from the multiple-demand
   and theory-of-mind networks. When language is lost or blocked, reorientation and
-  structure-dependent arithmetic survive on replicated evidence; formal deduction has
-  weaker support (contested imaging, one stimulation study, and two aphasic patients who
-  were given no purely deductive task); belief attribution, event semantics and visual
+  structure-dependent arithmetic survive on convergent evidence that is thin in each line
+  and not independently replicated; formal deduction has weaker support (one stimulation
+  study of 15 adults, called preliminary by its authors, two aphasic patients who were
+  given no purely deductive task, and contested imaging, which shows engagement, not
+  necessity); belief attribution, event semantics and visual
   recursion rest on single cases or single studies; relational matrix reasoning and
   dimension-selective categorisation are impaired in aphasic groups, and why two selected
   cases score above age norms on matrix reasoning where an aphasic group is impaired is
@@ -1177,8 +1218,10 @@ that empirical case must contain.
   sufficient for it, not that deduction proceeds without it. With stated linking premises
   this licenses only a necessity claim at [Marr:A], not that thought lacks language-like
   constituent structure.
-  Cross-domain structural priming, once evidence for a shared hierarchical code, failed a
-  large-sample replication and is contested.
+  A hierarchical code shared with language is an inference, not a result: the dual-task
+  and agrammatic-arithmetic results do not test it, one exploratory lesion correlation
+  bears on it, and regional overlap shows a shared locus. Cross-domain structural priming,
+  once evidence for such a code, failed a large-sample replication and is contested.
 - [Marr:C] Fluent text is therefore no evidence of reasoning, and functional competence in
   language models is patchy: theory-of-mind successes on canonical vignettes often fail
   under premise-relevant perturbations. Because Mahowald et al.'s "formal competence"
@@ -1243,6 +1286,8 @@ that empirical case must contain.
   that keeps two nested long-range dependencies separate?
 - Under identical read-outs and repetition protocols for humans and models, do the yes-bias
   and instability reported by Dentella et al. (2023) survive?
+- Does an independent stimulation study, larger than 15 adults and inhibiting language
+  regions beyond BA44, again spare deduction while impairing language tasks?
 - In samples larger than two, do people with severe aphasia solve non-verbal versions of
   purely deductive tasks and *generate* valid conclusions at control level? Why did Kean et
   al.'s two patients score above age norms on matrix reasoning when aphasic patients as a
@@ -1395,3 +1440,30 @@ Items S09, S14, S16, S17 and S19 of `workflows/residuals2_triage_2026-12-07.json
 - S16/S17, §2.3 and digest deduction challenge: "Calling the claim replicated" replaced by convergence across imaging and one stimulation study plus two-patient aphasia data, not replication, so that "replicated" is reserved for reorientation and arithmetic as in the thesis and note 15's S17 status; "lesion support" for the two patients renamed "aphasia support", and "visual pattern analysis" marked as note 15's reading.
 - S14, §6 Challenges: web text at about 0.54 after 10 million words added (note 20, D3), so that "needed 100 million words to reach 'well over 50%'" is not read as below 50% at 10 million.
 - Digest claim 2: reorientation under verbal interference qualified (shadowing disrupts it with incidental learning or unclear instructions; not in a larger room), with hupbach2007spatial; BA44 stimulation added to the deduction evidence; deduction status restated as weaker rather than "single study". Strongest-evidence row and deduction challenge: the two patients were above age norms on matrix reasoning, not at control level.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+Outcomes of `workflows/residuals3_items_2026-12-07.json` for this chapter (items T01, T02,
+T03 and T04; statements settled in note 15, Round 3; LLM-assisted).
+
+- T02 (consistency), §2 thesis: "survive on replicated evidence" replaced by "convergent evidence that is thin in each line and not independently replicated"; deduction's support reordered so that the stimulation study (15 adults) and the two patients come first and imaging is said to show non-engagement and to be contested.
+- T01 (consistency), §2.3 language regions in deduction: deductive load cited to monti2007functional and coetzee2018core, and the contrast of logic with linguistic inference to monti2009boundaries alone; a sentence states that imaging on either side shows engagement, not necessity; the stimulation result carries its sample (15 healthy adults), the authors' "preliminary causal evidence" and the single region inhibited; "Stimulation and aphasia data thus support" now "One small stimulation study and indirect aphasia data"; the closing sentence no longer counts imaging as one of two converging necessity literatures and says neither necessity line is independently replicated.
+- T02, §2.3 lesion counter-evidence: "holds on replicated evidence" replaced by convergent but thin evidence that no laboratory has independently replicated, with each line's sample (one small lesion series and mixed dual-task evidence for reorientation, spatial tasks disrupting it at least as much; three men and one algebra case from the same laboratory for calculation); the imaging cited there (`fedorenko2011functional` added, `amalric2016origins`) said to bear on engagement and not to test structure-dependent calculation as such.
+- T04 (check), §2.3 and "From network to format": belief attribution rests on three single cases (`varley2001severe` added), not two.
+- T03 (check), §2.3 Watumull paragraph: "the case for a shared hierarchical code now rests on the dual-task and agrammatic-arithmetic results above and on BA44's response" and "The parsimonious reading remains" replaced: the dual-task and arithmetic results show structure-building without language and do not test a shared code (`martins2017cognitive`); one exploratory lesion correlation (`martins2019recursive`) and the unretested music and action primes (`vandecavey2016domain`) bear on it; BA44's response shows a shared locus [Marr:I], not a shared code [Marr:A]; "parsimonious" attributed to note 15 as a judgement about an inference.
+- Summary first bullet: the same tiers, the stimulation sample and the shared-code statement; Open questions: an independent, larger stimulation study added.
+- Digest: thesis, key claim 2, the shared-code claim, the strongest-evidence and deduction-challenge entries, the language-of-thought debate, the truth-preserving-inference verdict and the open questions aligned.
+
+- Sync stage (T06, proposed by the group that re-read Lampinen 2024 and corrected by its adversarial check), §7: Chinchilla beat the human error rates "with two-shot prompts ... as it did with eight-shot prompts (mostly nested sentences)" (three prompts of each kind; `lampinen2024can` record, pass p92). A paragraph on the preprint (`zhang2026humanlike`, not peer reviewed, Lampinen a co-author) is added: one of his eight-shot prompts at total depths 1 to 10; zero-shot, most of 12 open-weight models below chance at most intermediate depths where 42 adults were above chance at 56 of 65 positions; with the prompt the intermediate-depth drop persisted and the two best models reached parity, not superiority. Its authors' framing (superiority on shallow centre-embedding; their own study a test at greater depths) is reported, and "the two need not conflict" is marked as the chapter's inference. The completion-task result (proprietary models above humans at depths 2 to 4, converging from depth 5) is added (charter 4.2). The paragraph's conclusion is scoped to agreement judgements: prompted superiority holds for the long-nested stimuli and was not found at greater depths, where prompting gave parity.
+- Sync stage (T06), §8.4: "but not under a short prompt" now "on the long-nested stimuli", adding that at greater depths the preprint finds the intermediate-depth drop persisting under the prompt, with parity in agreement judgements in the best two models, not superiority.
+- Sync stage (T07, proposed by the group that retagged Chapter 02), §6: the matched-data failures in the reply to Mahowald et al. are tagged [Marr:C/A] with the linking inference named; the Lan et al. result is tagged [Marr:C], and their tentative support for the APS is given as the authors' conclusion about the learner [Marr:C/A]; the McCoy et al. and Yedetore et al. results are tagged [Marr:C], followed by the linking inference (the rule a learner adopts on ambiguous data reveals its inductive bias) [Marr:C/A]. Table 3's matched-data row now gives C/A. Table 4 row C1 keeps A, the level of the condition, not of the evidence.
+- Sync stage, digest: claim 13, the number-units row of the strongest-evidence table and the nested-agreement challenge carry the T06 corrections (two-shot or eight-shot prompts; the preprint, its co-authorship, its depths and prompt, parity not superiority in agreement judgements, the completion-task result, the authors' framing and the inference marked as the chapter's; Status scoped); claim 10, the data-matched strongest-evidence row, the "overturned" challenge and the systematic-generalisation verdict are retagged [Marr:C/A] (T07).
+
+### Adversarial check, round 3 (2026-12-07)
+
+Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted).
+
+- T03, §2.3 Watumull paragraph: "calling it the parsimonious reading, as note 15 does" misattributed the phrase; note 15 (KQ7) calls the domain-general reading its own inference and never "parsimonious". The sentence now says the code is an inference that note 15 marks as its own, and that to call it the parsimonious reading would be a judgement about that inference; digest 10's Watumull entry aligned ("marked by note 15 as its own").
+- T01, §2 thesis and digest thesis: "imaging that shows non-engagement and is contested" stated contested imaging as settled; now "reports non-engagement".
+- T02, §2.3 lesion counter-evidence: the arithmetic imaging now includes the one study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation, and the contrast is with bracketed calculation as such.
+- Checked without change: the stimulation sample and quotation against the full text of `coetzee2022dissociating`; the deduction paragraph's separation of engagement (imaging), necessity (stimulation, lesion) and sufficiency (frontal lesions); three single cases for belief attribution.

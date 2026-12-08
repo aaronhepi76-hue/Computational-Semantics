@@ -169,12 +169,17 @@ procedure over variables (for hybrids, the procedure is known by construction).
   from overlapping authors point in opposite directions (an inference) [Marr:C/A].
 - **Nested agreement** [@lampinen2024can] [Marr:C]: the zero-shot below-chance Transformer
   result (embedded dependency only; main dependency above chance) [@lakretz2022transformers]
-  recurs zero-shot in a larger (70B) model, and a two-shot prompt removes it, beating the
-  human error rates. Response: no reply by Lakretz and colleagues located; prompting need
-  not make the human comparison fairer [@dentella2025language]. A preprint finds most of
-  12 models below chance at intermediate depths zero-shot where English-speaking humans
-  are above chance, and with a prompt parity, not superiority, for the best models
-  [@zhang2026humanlike] [Marr:C]. Unresolved; no mechanism either way.
+  recurs zero-shot in a larger (70B) model, and two-shot or eight-shot prompts remove it,
+  beating the human error rates. Response: no reply by Lakretz and colleagues located;
+  prompting need not make the human comparison fairer [@dentella2025language]. A
+  preprint (not peer reviewed), Lampinen among its authors, finds most of 12 models below
+  chance at intermediate depths (total depth 1 to 10) zero-shot where English-speaking
+  humans are above chance, and with Lampinen's eight-shot prompt parity, not superiority,
+  for the best two; its authors describe Lampinen's result as superiority on shallow
+  centre-embedding and theirs as a test at greater depth, without comparing the two
+  directly, so the two need not conflict (the chapter's inference: models, stimuli, human
+  samples and tasks also differ) [@zhang2026humanlike] [Marr:C]. Unresolved; no
+  mechanism either way.
 - **Analogy** [@webb2023emergent; @webb2025evidence]. Response: humans stay accurate on
   permuted and symbol alphabets (overall accuracy across alphabets 0.753 against
   0.350–0.488 for GPT models), though these
@@ -241,10 +246,12 @@ procedure over variables (for hybrids, the procedure is known by construction).
   words) [@mueller2023plant] [Marr:C/A]; Transformers 0% on SLOG centre embedding
   [Marr:C/A]; LSTMs below chance where humans above on embedded dependencies
   [@lakretz2021mechanisms], as their sparse mechanism predicts [Marr:C/A]; challenged:
-  prompted, a 70B Transformer beat the human error rates, and the human advantage is
-  marginal on reanalysis [@lampinen2024can] [Marr:C]; qualified: zero-shot failure at
-  intermediate depths recurs in most of 12 models, humans are above chance in English,
-  and prompting gives parity, not superiority (preprint) [@zhang2026humanlike] [Marr:C];
+  prompted (two-shot or eight-shot), a 70B Transformer beat the human error rates on the
+  same stimuli, and the human advantage is marginal on reanalysis [@lampinen2024can]
+  [Marr:C]; qualified: at total depths 1 to 10 zero-shot failure at intermediate depths
+  recurs in most of 12 models, humans are above chance in English, and Lampinen's
+  eight-shot prompt gives parity, not superiority (preprint, not peer reviewed)
+  [@zhang2026humanlike] [Marr:C];
   stack-augmented networks generalise [@deletang2023neural] [Marr:C/A]; adults track at
   least seven mentalising orders [@ogrady2015ease], but errors rise steeply around fifth
   order [@kinderman1998theory; @wilson2023recursive] [Marr:C/A].

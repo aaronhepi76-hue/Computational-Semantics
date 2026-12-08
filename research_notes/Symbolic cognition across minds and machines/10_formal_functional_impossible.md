@@ -451,8 +451,9 @@ sharpened rather than settled the dispute.
     statistics well. For English yes/no questions, however, they generalised "in a way more
     consistent with an incorrect linear rule than the correct hierarchical rule". Human-like
     generalisation "requires stronger biases than the general sequence-processing biases of
-    standard neural network architectures". [Marr:A] [Evidence:computational]
-    [@yedetore2023poor] (cross-reference 02)
+    standard neural network architectures". [Marr:C] [Evidence:computational]
+    [@yedetore2023poor] (cross-reference 02) Linking inference: the rule adopted on
+    ambiguous data is read as the learner's inductive bias. [Marr:C/A]
 40. Earlier, among sequence-to-sequence networks trained on question formation, explicit
     tree structure in the architecture was the dependable source of hierarchical
     generalisation [@mccoy2020syntax]. [Marr:A] [Evidence:computational] (claim from title
@@ -782,7 +783,7 @@ assembled from the cited sources; the ordering and synthesis are inferences of t
 | ziv2026biasless | Cross-linguistic LM ease-of-learning | GPT-2, 9 languages | 6 impossible perturbations per language | 28/54 in expected direction (p = 0.892); no separation | No sensitivity to impossibility | A | single study (failed replication of kallini2024mission's generalisation) |
 | yang2025anything | Cross-linguistic LM ease-of-learning | GPT-2 small, 12 languages | Impossible perturbations; Universal 20 NP orders | Partial separation; perplexity fails for NP orders | Biases weaker than human | A | contested |
 | janarthan2026transformers | LM grammaticality vs generation | GPT-2-style models | Impossible English variants; BLiMP; generation | Gradual BLiMP decline tracking locality; generation failures | Preferences track locality, not structure dependence | A | single study |
-| yedetore2023poor | Hierarchical generalisation | LSTMs, Transformers trained on CHILDES | English yes/no question formation | Linear-rule generalisation preferred | Child-sized data plus generic biases do not yield structure dependence | A | replicated (convergent with mccoy2020syntax) |
+| yedetore2023poor | Hierarchical generalisation | LSTMs, Transformers trained on CHILDES | English yes/no question formation | Linear-rule generalisation preferred | Child-sized data plus generic biases do not yield structure dependence | C/A | replicated (convergent with mccoy2020syntax) |
 | lakretz2022transformers | Nested-agreement tests | Transformer LMs (humans in lakretz2021mechanisms) | Short- vs long-range embedded dependencies | Below-chance long-range embedded agreement | No robust recursive structure-building | A | replicated (RNNs: lakretz2021mechanisms) |
 | lan2024large | Poverty-of-stimulus test | Several LMs on child-sized corpora | Parasitic gaps, ATB movement | Failure; improvement with enriched data | Supports the APS for wh-movement | A | single study (contests wilcox2024using) |
 | dentella2023systematic | Prompted grammaticality judgements | GPT-3 (two versions), ChatGPT | 8 phenomena × 10 sentences × 10 repetitions | Below-chance on ungrammatical items; yes-bias; instability | No stable grammatical knowledge in the prompted read-out | A | contested (hu2024language) |
@@ -1249,6 +1250,16 @@ wilcox2024using record (`_p4`).
   show lower power in the sentential subject and subject experiments" (p. 36). [Marr:C/A;
   linking inference: which generalisations a learner reaches from given input is evidence
   about its inductive bias] [Evidence:computational]
+
+### Round 3, sync stage (2026-12-07)
+
+- Marr tag (round 3, item T07, proposed by the chapter 02 pass): finding 39 tagged the
+  question-formation result of Yedetore et al. [Marr:A]. It is a behavioural result, now
+  tagged [Marr:C], and the step to the learners' inductive bias is stated as a linking
+  inference [Marr:C/A], as in Chapter 02 Section 3 and Chapter 10 Section 6. The landmark
+  row now gives C/A. No source was re-read for this change; the yedetore2023poor record
+  (`10_formal_functional_impossible_p4.json`) holds the round-3 full-text check of its
+  Sections 4.1, 6.4 and 7.
 
 ## Sources
 

@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, PubMed, Crossref, OpenAlex]
-queries: ["Spelke Kinzler core knowledge", "What Babies Know core knowledge and composition", "object files indexing infants Leslie Xu Tremoulet Scholl", "Xu Carey numerical identity kind-based individuation", "catastrophic individuation failures infancy", "core systems of number object tracking approximate number", "newborn infants perceive abstract numbers", "Wynn addition subtraction replication meta-analysis", "geometric reorientation young children Hermer Spelke", "geometric module adaptive combination Newcombe", "Mundurucu geometry Dehaene Izard", "rule learning seven-month-old infants replication", "ManyBabies 3 algebraic rule learning", "profile of abstract rule learning meta-analysis", "neonate brain speech structure repetition", "symbolic labeling 5-month-old infants", "precursors of logical reasoning preverbal infants", "reasoning by exclusion in infancy Feiman Mody Carey", "disjunctive syllogism early childhood", "acquisition of modal concepts minimal representations possibility", "do nonlinguistic creatures deploy mental symbols for logical connectives", "abstract thematic roles infants", "combinatorial thought infants kind quantity", "Woodward goal object reach replication", "teleological stance rational action infants", "ManyBabies 4 helpers hinderers", "ManyBabies 2 action anticipation epistemic state", "implicit theory of mind systematic replication", "protracted development motor cortex rich interpretations infant cognition", "same different relation infants rule", "works citing Geambasu 2023 and ManyBabies 3 (OpenAlex cites filter)", "Gary Marcus publications 2023-2026", "Marcus reply ManyBabies 3 rule learning", "Correction to Infants' Social Evaluation of Helpers and Hinderers", "Current Biology dispatch Papeo 2024 abstract thematic roles", "works citing Papeo 2024 (OpenAlex cites filter)", "ManyBabies 3 PMC full text Bayes factor bridge sampling", "Meewis doctoral thesis HAL tel-04917151 role reversal", "Hafri 2024 dispatch author PDF", "Leslie Keeble 1987 full text", "Belanger Desrochers 2001 causality launching", "Kominsky Carey 2024 Michottean triggering events", "works citing Kabdebon 2019, Kovacs 2014 and Hochmann 2018 (OpenAlex cites filter)"]
+queries: ["Spelke Kinzler core knowledge", "What Babies Know core knowledge and composition", "object files indexing infants Leslie Xu Tremoulet Scholl", "Xu Carey numerical identity kind-based individuation", "catastrophic individuation failures infancy", "core systems of number object tracking approximate number", "newborn infants perceive abstract numbers", "Wynn addition subtraction replication meta-analysis", "geometric reorientation young children Hermer Spelke", "geometric module adaptive combination Newcombe", "Mundurucu geometry Dehaene Izard", "rule learning seven-month-old infants replication", "ManyBabies 3 algebraic rule learning", "profile of abstract rule learning meta-analysis", "neonate brain speech structure repetition", "symbolic labeling 5-month-old infants", "precursors of logical reasoning preverbal infants", "reasoning by exclusion in infancy Feiman Mody Carey", "disjunctive syllogism early childhood", "acquisition of modal concepts minimal representations possibility", "do nonlinguistic creatures deploy mental symbols for logical connectives", "abstract thematic roles infants", "combinatorial thought infants kind quantity", "Woodward goal object reach replication", "teleological stance rational action infants", "ManyBabies 4 helpers hinderers", "ManyBabies 2 action anticipation epistemic state", "implicit theory of mind systematic replication", "protracted development motor cortex rich interpretations infant cognition", "same different relation infants rule", "works citing Geambasu 2023 and ManyBabies 3 (OpenAlex cites filter)", "Gary Marcus publications 2023-2026", "Marcus reply ManyBabies 3 rule learning", "Correction to Infants' Social Evaluation of Helpers and Hinderers", "Current Biology dispatch Papeo 2024 abstract thematic roles", "works citing Papeo 2024 (OpenAlex cites filter)", "ManyBabies 3 PMC full text Bayes factor bridge sampling", "Meewis doctoral thesis HAL tel-04917151 role reversal", "Hafri 2024 dispatch author PDF", "Leslie Keeble 1987 full text", "Belanger Desrochers 2001 causality launching", "Kominsky Carey 2024 Michottean triggering events", "works citing Kabdebon 2019, Kovacs 2014 and Hochmann 2018 (OpenAlex cites filter)", "p92 (2026-12-07, round 3, item T11): Kabdebon and Dehaene-Lambertz 2019 PMC6431210 full text re-read for the experiment 1 and 2 statistics; HAL and theses.fr for the Meewis thesis PDF (not reachable)", "p92 adversarial check (2026-12-07, round 3, item T11): HAL document endpoint for tel-04917151 (Meewis thesis PDF, reached; Chapter 3 baboon and adult results re-read)"]
 related_topics: ["01", "03", "04", "06", "07", "08", "13"]
 ---
 
@@ -1110,6 +1110,74 @@ Finding 47 and the two R40 entries above now point here; three Sources entries w
     These texts, and finding 44 above before this pass, give the sample as 150
     five-month-olds; 150 were tested across three experiments, 32 to 34 were analysed in
     each, and the reversed-order result comes from 34 infants in one experiment. [Marr:A]
+
+### Round 3
+
+Pass p92 (LLM-assisted), item T11 of `workflows/residuals3_items_2026-12-07.json`. No new
+works. The kabdebon2019symbolic record (`05_infant_core_knowledge_p3.json`) is extended in
+place with the statistics below; its status and fidelity are unchanged.
+
+- **T11 (consistency): "unreplicated" for the three identity-relation studies.** Chapter
+  05, digest 05 and other texts used "unreplicated" as shorthand for "no independent
+  replication located among citing works checked by title on 7 December 2026" (S18
+  above). One of the three studies contains a replication within the study. Kabdebon and
+  Dehaene-Lambertz's experiment 1 (32 infants) found a late congruency effect over a right
+  central cluster (cluster-corrected P = 0.036). In experiment 2 (labels a picture and an
+  auditory word; 34 infants analysed for the visual label) "The visual effects computed
+  on the same spatiotemporal cluster replicated the findings of experiment 1" (t(33) =
+  2.06, one-tailed P = 0.024). An ANOVA across the two experiments found a main effect of
+  condition (F(1,64) = 15.86, P < 0.001) and no condition × experiment interaction
+  (F(1,64) = 1.31, P = 0.26). The replication covers the canonical (structure-then-label)
+  order by the same authors; the reversed-order result was tested in experiment 3 alone.
+  [Marr:A/I] [Evidence:neurophysiological] [@kabdebon2019symbolic]
+  - *Common statement, amended.* The S18 statement above stands, with "each awaiting
+    independent replication" read as "none independently replicated", and with (i) adding
+    that the label–structure mapping in canonical order was replicated within the study
+    (experiment 2), while the reversed-order result rests on one experiment of 34 infants.
+    Texts should say "not independently replicated", not "unreplicated". [Marr:A]
+- **T11 (check): the baboon and adult results in Meewis et al.** Chapter 05 reported that
+  neither the adults nor the baboons showed a deficit specific to the reversed launch,
+  without the figures recorded in Round 2 above. The meewis2024search record gives, for
+  the submitted version: baboons, an event type × test type interaction (χ² = 9.72,
+  p = .002), with the reversed launch classified at 60.7% and the reversed gap event at
+  66.4% (z = -1.96, p = .050); adults, no interaction (χ² = 2.12, p = .145), with mirrored
+  events classified better than reversed ones (91.0% versus 73.9%). Round 2 above adds,
+  from the same reading of the thesis, that the mirrored gap event was lowest for the
+  baboons (52.8%). The thesis could not be re-opened in round 3 (HAL returned a
+  bot-protection page; theses.fr reset the connection), so the 52.8% figure rests on the
+  round 2 reading. The authors' conclusion, no deficit specific to the reversed launch,
+  holds at their threshold. The baboon reversed-launch difference falls exactly at
+  p = .050, in the predicted direction, and the interaction is significant, but the
+  interaction is a crossover driven also by the mirrored events (see the adversarial
+  check below) [sentence qualified in the round 3 adversarial check]. Chapter 05, digest
+  05 and the E04-22 row now give these figures beside the conclusion. [Marr:C]
+  [Evidence:comparative] [@meewis2024search; @meewis2026evidence]
+- **Adversarial check, round 3** (LLM-assisted; no new works, no record changed).
+  - The Meewis thesis was re-opened (HAL, tel-04917151, the PDF document endpoint; 140
+    pages; Chapter 3, printed pp. 70-71). Baboons: "the baboons were equally good at
+    classifying the reversed L compared to the reversed STG (60.7 ± 4.2(SEM)% correct vs.
+    66.4 ± 3.9(SEM)% correct; z = -1.96, p = .050). They were significantly better at
+    classifying the mirrored L compared to the mirrored STG (60.1 ± 4.7(SEM)% correct vs.
+    52.8 ± 6.1(SEM)% correct; z = 2.45, p = .014)"; reversed and mirrored launch did not
+    differ (z = 0.19, p = .952); "the baboons did not perform worst on the reversed
+    launching event, suggesting no effect of the role reversal" (STG is the spatial and
+    temporal gap event). Adults: no interaction (χ² = 2.12, p = .145), mirrored better
+    than reversed (91.0 versus 73.9% correct; χ² = 36.05, p < .001), no effect of event
+    type (83.3 versus 81.6%; χ² = 0.39, p = .53). So the 52.8% figure is confirmed from the
+    text, and the interaction is a crossover: the reversed launch is lower than the
+    reversed gap by a borderline margin, but the mirrored gap is lower than the mirrored
+    launch and is the lowest of the four. [Marr:C] [Evidence:comparative]
+    [@meewis2024search]
+  - Chapter 05 section 6, digest 05 and the E04-22 row and contested entry said the
+    reversed launch fell below the reversed gap "at the conventional threshold" or "only
+    at threshold"; they now say "by a borderline margin", give the mirrored comparison
+    and say that the mirrored gap event, not the reversed launch, was lowest. The
+    meewis2024search record (`05_infant_core_knowledge_p91.json`) does not yet carry the
+    mirrored figures; that record file is outside this group's files, so it was not
+    extended here.
+  - Kabdebon and Dehaene-Lambertz: the chapter's "same electrode cluster" was corrected to
+    "same spatiotemporal cluster", the authors' term quoted above; digest 05's verdict now
+    says that only the canonical-order effect was replicated within the study.
 
 ## Sources
 

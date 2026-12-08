@@ -963,8 +963,7 @@ in the note.
 **R49 (check). Does *Why Only Us* identify its "rewiring" with the dorsal pathway?**
 Outcome: yes, with qualifications. The book text (MIT Press, 2016) was read, and page
 numbers are taken from its running heads. The book is the work cited in this note as
-`berwick2016only`. The bibliography also holds `berwick2016why`, a duplicate key for the
-same book (same DOI).
+`berwick2016why` [key updated in round 3, T10].
 
 - The book says that unbounded Merge "may have arisen from something as straightforward
   as a slight rewiring of the brain, perhaps only a slight extension of existing cortical
@@ -1128,6 +1127,18 @@ cites, could not be retrieved.
     and the `_p3` record for note 06 make no trial-count claim and need no change. C4's "tens of thousands of
     trials" overstated the paper's "thousands (10,000 to 25,000)". All four are corrected
     in place.
+
+### Round 3
+
+Pass p92 (LLM-assisted), item T10 of `workflows/residuals3_items_2026-12-07.json`. No new
+works and no record changed.
+
+- **T10 (notes fix): the key for *Why Only Us*.** Round 2 merged duplicate keys (item
+  S21; `bibliography/README.md`, "Duplicate keys merged"), and `references.bib` now holds
+  one entry for Berwick and Chomsky (2016), `berwick2016why`. The opening of R49 above
+  still named a second key and described it as a duplicate. It now names only
+  `berwick2016why`, the key the note's findings, R49 and Sources already use. Nothing
+  else in R49 changed. [@berwick2016why]
 
 ## Sources
 

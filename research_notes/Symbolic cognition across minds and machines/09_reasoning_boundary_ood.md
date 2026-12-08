@@ -250,8 +250,10 @@ pre-training narrow it on lexical splits but much less on structural ones.
     child's input captured the surface statistics well (by perplexity) but generalised
     yes/no-question formation in a way more consistent with the incorrect linear rule than
     the hierarchical one; the authors conclude that human-like generalisation from text
-    alone requires stronger biases than standard sequence architectures provide. [Marr:A]
+    alone requires stronger biases than standard sequence architectures provide. [Marr:C]
     [Evidence:computational] [@yedetore2023poor] (poverty-of-stimulus context in 02, 10)
+    Linking inference: the rule adopted on ambiguous data is read as the learner's
+    inductive bias. [Marr:C/A]
 
 23. Neural models of natural language inference trained on MNLI, including BERT, performed
     very poorly on HANS, a controlled set on which the lexical-overlap, subsequence and
@@ -869,7 +871,7 @@ measured correctly once confounds are removed.
 | kim2020cogs | COGS sentence to logical form | Transformer, LSTM | Lexical and structural generalisation splits | 96–99% in-distribution vs 16–35% generalisation (status note: wu2023recogs; csordas2021devil) | Lexical and structural role recombination fail | A | contested |
 | li2023slog | SLOG structural splits | Transformers incl. pre-trained; structure-aware parser | 17 novel-structure cases | ≤40.6% Transformers; 70.8% structure-aware parser | Structural generalisation is the hard core | A | single study |
 | mccoy2020syntax | Question formation, tense reinflection | Seq2seq variants, tree-structured nets | Ambiguous training (linear vs hierarchical rule) | Only tree-structured models generalise hierarchically (status note: mueller2022coloring; murty2023grokking; ahuja2025learning) | Hierarchical bias must be built into architecture | A | contested |
-| yedetore2023poor | Question formation from child-directed speech | LSTM, Transformer trained on CHILDES | Child-scale input | Linear rather than hierarchical generalisation | Generic sequence biases insufficient at child-scale data | A | single study |
+| yedetore2023poor | Question formation from child-directed speech | LSTM, Transformer trained on CHILDES | Child-scale input | Linear rather than hierarchical generalisation | Generic sequence biases insufficient at child-scale data | C/A | single study |
 | mccoy2019right | HANS diagnostic for NLI | BERT and others trained on MNLI | Cases where overlap heuristics fail | Very poor accuracy | Benchmark success via heuristics, not structure-sensitive inference | A | replicated |
 | dziri2023faith | Multiplication, logic grids, DP as computation graphs | GPT-3/3.5/4, LLaMA, FlanT5; fine-tuned GPT-3 | Depth and width beyond training | Near-zero accuracy at higher complexity; subgraph-frequency effect | Composition reduced to matching of seen subcomputations | A | single study |
 | mccoy2024embers | Deterministic tasks varying output, input, task probability | Five LLMs | High vs low probability variants | Cipher decoding 51% vs 13% (GPT-4) (status note: mccoy2024language, same group) | Accuracy depends on irrelevant probability, not rule | A | replicated |
@@ -1130,6 +1132,16 @@ corrected in place.
   is in C6. Chapter 09 (the sentence on counterfactual letter-string alphabets) and the
   evidence-matrix rows E08.25 and E08-25 still flag this work "(preprint)". The flag
   should be dropped at the later stage.
+
+### Round 3, sync stage (2026-12-07)
+
+- Marr tag (round 3, item T07, proposed by the chapter 02 pass): finding 22 tagged the
+  question-formation result of Yedetore et al. [Marr:A]. It is a behavioural result, now
+  tagged [Marr:C], and the step to the learners' inductive bias is stated as a linking
+  inference [Marr:C/A], as in Chapter 02 Section 3. The landmark row now gives C/A. No
+  source was re-read for this change; the yedetore2023poor record
+  (`09_reasoning_boundary_ood_p5.json`) holds the round-3 full-text check of its Sections
+  4.1, 6.4 and 7.
 
 ## Sources
 

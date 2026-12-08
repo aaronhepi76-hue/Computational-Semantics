@@ -23,7 +23,8 @@ type-specific operations but analog values (for geometry, by inference), symboli
 sense of variables and operations, not of a discrete vocabulary [Marr:A]. The domain-general
 claims are weakest: behavioural rule learning failed close and 30-laboratory replications
 and a one-laboratory follow-up to 18 months, with no reply from the original authors
-located, the remaining positive evidence is three unreplicated single studies resting on
+located, the remaining positive evidence is three single studies, not independently
+replicated (one replicated its canonical-order effect within the study), resting on
 identity relations, and a minimal one-model account is argued to predict the first-year
 logic data [Marr:A]. The
 signature limits are the best-replicated infant effects, most symbol-relevant claims are
@@ -116,15 +117,16 @@ are built later or present but masked [Marr:C].
     [Marr:C]. No reply by Marcus or co-authors was located (search of 7 December 2026).
 14. Newborns detect adjacent repetition [@gervain2008neonate; @gervain2012binding] [Marr:I],
     licensing an identity detector, not a rule over variables [Marr:A]. The strongest
-    remaining infant evidence for operations over variables is three single studies, with
-    no independent replication located: 5-month-olds (150 tested, 32 to 34 analysed per
-    experiment) bind structures to arbitrary pictures and, in one experiment of 34 infants,
-    in the reversed order, which the authors read as a mapping over abstract variables "beyond
-    conditioned associations" [@kabdebon2019symbolic] [Marr:A/I]; 7-month-olds (14 per
-    experiment) learn a repetition pattern of repetition patterns with adjacent repetitions
-    only [@kovacs2014hierarchical] [Marr:A]; infants learn *same* but not *different*
-    [@hochmann2018infants] [Marr:A]. Two are behavioural; all rest on identity relations,
-    so none settles rule versus identity primitive [@endress2009perceptual] [Marr:A].
+    remaining infant evidence for operations over variables is three single studies, with no
+    independent replication located: 5-month-olds (150 tested, 32 to 34 analysed per
+    experiment) bind structures to arbitrary pictures (replicated within the study, in
+    experiment 2) and, in one experiment of 34 infants, in the reversed order, which the
+    authors read as a mapping over abstract variables "beyond conditioned associations"
+    [@kabdebon2019symbolic] [Marr:A/I]; 7-month-olds (14 per experiment) learn a repetition
+    pattern of repetition patterns with adjacent repetitions only [@kovacs2014hierarchical]
+    [Marr:A]; infants learn *same* but not *different* [@hochmann2018infants] [Marr:A]. Two
+    are behavioural; all rest on identity relations, so none settles rule versus identity
+    primitive [@endress2009perceptual] [Marr:A].
 15. Pre-verbal disjunctive syllogism [@cesanaarlotti2018precursors; @ekramnia2021disjunctive]
     [Marr:A] is *contested*: exclusion in search emerges at 17 to 20 months, and a 1-to-1
     mapping account is argued to predict the 12-month data [@feiman2022development;
@@ -217,8 +219,12 @@ are built later or present but masked [Marr:C].
   ManyBabies 4 correction alters no conclusion [@lucca2025infants].
 - **Non-social roles** [@meewis2026evidence]: Leslie and Keeble's launching role reversal
   [@leslie1987infants] did not replicate at 6 months (53 of 68 analysed, χ² = 2.08,
-  p = .149, submitted version [@meewis2024search]), and 39 adults and 11 baboons showed no
-  reversal-specific effect [Marr:C]. Earlier nulls [@belanger2001infants;
+  p = .149, submitted version [@meewis2024search]), and the authors report no
+  reversal-specific deficit in 39 adults or 11 baboons; the baboons did show an
+  event-by-test interaction (χ² = 9.72, p = .002), a crossover: the reversed launch was
+  below the reversed gap by a borderline margin (60.7% versus 66.4%, z = −1.96,
+  p = .050; "equally good" for the authors), and the mirrored gap event was lowest, below
+  the mirrored launch (52.8% versus 60.1%, z = 2.45, p = .014) [Marr:C]. Earlier nulls [@belanger2001infants;
   @kominsky2024infants]; Kominsky and Carey read theirs as triggering events not construed
   as causal [Marr:A]. **Reply (replicators):** the role-reversal paradigm, not infants'
   capacity, is more likely at fault, and Papeo et al. is positive evidence from another
@@ -287,9 +293,10 @@ are built later or present but masked [Marr:C].
 - **Operations over variables**: ANS comparison and approximate arithmetic [Marr:A];
   behavioural rule learning not supported (two multi-lab failures and a one-laboratory
   follow-up);
-  identity detection from birth [Marr:A]; three unreplicated single studies resting on
-  identity relations (label–structure binding at 5 months [Marr:A/I], hierarchical
-  repetition and a *same*-only rule [Marr:A]); cost variable a candidate [Marr:A].
+  identity detection from birth [Marr:A]; three single studies, not independently
+  replicated, resting on identity relations (label–structure binding at 5 months, its
+  canonical-order effect replicated within the study [Marr:A/I]; hierarchical repetition
+  and a *same*-only rule [Marr:A]); cost variable a candidate [Marr:A].
 - **Role–filler binding**: index–feature binding met, converse untested [Marr:A];
   agent/patient roles a single social study; the launching analogue failed to replicate,
   which its replicators attribute mainly to the paradigm [Marr:A].

@@ -544,7 +544,10 @@ reviewed no recursive mechanism has been shown, one that keeps two or more neste
 long-range dependencies apart. [Marr:A/I] The causal studies and the gap on nesting are
 documented in note 20. The below-chance failure on nesting has an identified mechanism
 behind it only for the LSTM. [Marr:A/I] For transformers it is a zero-shot result, confined
-to some conditions, that a short prompt removed in a larger model. [Marr:C]
+to some conditions, that a short prompt removed in a larger model on the stimuli tested;
+on deeper centre-embeddings a preprint (not peer reviewed) finds it in most of 12 models,
+with prompting bringing the best two to parity with humans, not beyond
+[@zhang2026humanlike]. [Marr:C]
 
 **The computational-level profile, briefly.** Chapter 10 reviews the behavioural record.
 LSTMs tracked subject–verb agreement across intervening material when trained with explicit
@@ -624,21 +627,49 @@ participants of the 2021 study had instructions and substantial training while t
 were evaluated zero-shot, and re-tested the long-nested stimuli of the transformer study
 with the same likelihood scoring. Evaluated zero-shot, Chinchilla (70B) was also worse than
 chance in two difficult conditions, reproducing the original pattern in a larger model.
-With a two-shot prompt of short nested sentences that shared no words with the test items,
-it beat the human error rates in every condition, and a 7B model also outperformed humans; a further plural prefix, a deeper nesting not tested in humans, raised
-the model's error in that condition but left it below the human error rate in an easier
-one. A reanalysis of the human data (55 participants) found that on first encounter after
-training humans were not clearly above chance on the hardest structures, and their learning
-over repeated trials was only marginal. Lampinen lists the limits himself: humans were
-tested in Italian and the models in English, humans flagged violations while models chose a
-verb form, and whether such models could learn these structures from a human-like amount of
-language experience "remains to be seen". The study is behavioural and reports no mechanism
-[@lampinen2024can]. [Marr:C] *Response.* No reply by Lakretz and colleagues was found.
-Critics of human-like grammatical competence in language models reply in general terms
-that trying several prompts may help models answer correctly, but that it is not clear such
-practice makes the comparison with humans fair [@dentella2025language]. The below-chance
-transformer result therefore holds for the zero-shot evaluation of the models tested, not
-for transformers as such.
+Each test sentence was then preceded by a prompt of grammatical example sentences whose
+nouns, verbs and prepositions did not occur in the test items: one of three two-shot
+prompts (two short nested sentences) or one of three eight-shot prompts (eight sentences
+of varying length, mostly nested, some simple, at most two of the long type). With the
+two-shot prompts it beat the human error rates in every condition (pooled over the three
+prompts; with single prompts, in almost every condition); with the eight-shot prompts it
+beat them in every condition with each prompt; and a 7B model also outperformed humans
+with both prompt types. Under the eight-shot prompts a further plural prefix, a deeper
+nesting not tested in humans, raised the model's error in the hardest condition to 0.39
+but left it below the human error rate in the easier condition without the prefix. A
+reanalysis of the human data (55 participants) found that on first encounter after
+training humans were not clearly above chance on the hardest structures, and their
+learning over repeated trials was only marginal. Lampinen lists the limits himself: humans
+were tested in Italian and the models in English, humans flagged violations while models
+chose a verb form, and whether such models could learn these structures from a human-like
+amount of language experience "remains to be seen". The study is behavioural and reports
+no mechanism [@lampinen2024can]. [Marr:C] *Response.* No reply by Lakretz and colleagues
+was found. Critics of human-like grammatical competence in language models reply in
+general terms that trying several prompts may help models answer correctly, but that it is
+not clear such practice makes the comparison with humans fair [@dentella2025language].
+
+*Later test (preprint, not peer reviewed).* A preprint whose authors include Lampinen took
+his eight-shot prompt (one of his three) to new synthetic centre-embedded sentences of
+total depth 1 to 10, 12 open-weight language models and 42 English-speaking online
+participants who chose between two verb forms. Where the nouns' numbers varied at random,
+humans were above chance at 56 of 65 positions (mean accuracy 0.67); zero-shot, most models
+were below chance at most intermediate depths, especially beyond total depth three, and
+the best reached 0.59. With the eight-shot prompt accuracy rose in all models but one, but
+the drop at intermediate depths persisted, and the two best models (Llama 3 70B and
+Gemma 3) were statistically indistinguishable from humans, with no significant gain over
+them [@zhang2026humanlike]. [Marr:C] The authors describe Lampinen's result as models
+outperforming humans on shallow, ecologically realistic centre-embedding and present
+their own as a test at greater depths; they do not compare the two results directly.
+The models, stimuli, human samples and tasks differ, so, on this chapter's inference,
+prompted parity here does not contradict prompted superiority on the long-nested
+stimuli. In the preprint's sentence-completion task, by contrast, proprietary
+post-trained models outperformed humans at depths 2 to 4 and converged with them from
+depth 5, a gap whose cause the authors leave open [@zhang2026humanlike]. [Marr:C] The study
+examined no mechanism, and no reply to it was found. The below-chance transformer result
+therefore holds for zero-shot evaluation of the models tested, not for transformers as
+such; prompted superiority over humans in agreement judgements holds for the long-nested
+stimuli and, on the preprint's evidence, was not found at greater depths, where
+prompting gave parity.
 
 The contrast with humans matters for Chapter 02. On this chapter's reading, above-chance
 degradation with depth is what a recursive procedure under a performance limit should
@@ -648,8 +679,13 @@ suggestive rather than decisive, and weaker for transformers than for the LSTM. 
 margin above chance was small and, on first encounter, in doubt; the human–model
 comparisons did not match instructions or training (nor, for the transformers, language);
 and for a larger transformer the below-chance profile disappeared under a short prompt
-[@lakretz2021mechanisms; @lampinen2024can]. Only for the LSTM does an identified mechanism
-stand behind the below-chance profile.
+[@lakretz2021mechanisms; @lampinen2024can]. In a different paradigm, English sentences of
+total depth 1 to 10 judged by forced choice, the human side of the contrast reappears:
+online participants were above chance at 56 of 65 positions, while most models,
+zero-shot, were below chance at most intermediate depths (on average at 23 of 65
+positions), though under Lampinen's eight-shot prompt the best two models matched them
+(preprint, not peer reviewed) [@zhang2026humanlike]. [Marr:C] Only for the LSTM does an
+identified mechanism stand behind the below-chance profile.
 
 **Why a candidate, and why only a candidate.** Two features make the LSTM mechanism a
 strong candidate. Its causal evidence uses naturally occurring units, so the worry about
@@ -676,15 +712,17 @@ transformer's serial budget, rather than its training, limits recursion in a sin
 [@merrill2024expressive]; but LSTMs, which take one serial step per word, fail in the same
 below-chance way [@lakretz2021mechanisms], so the serial budget cannot be the whole
 explanation. [Marr:C/A] Nor did the prompted transformer need added serial steps: its
-gains came from two in-context examples, with verb forms still scored by likelihood in a
-single pass [@lampinen2024can], so at the depths tested the serial budget was not what kept
+gains came from two or eight in-context example sentences, with verb forms still scored by
+likelihood in a single pass [@lampinen2024can], so at the depths tested the serial budget was not what kept
 the zero-shot Chinchilla model below chance (this inference is the chapter's own).
 [Marr:C/A] On the reading of below-chance performance given above, the LSTM profile, which
 its identified mechanism predicts, tilts toward the second reading without settling the
 question. For transformers the behavioural evidence no longer tilts clearly either way: the
 below-chance profile is a zero-shot result that a short prompt removed in a larger model,
 and the prompted success is itself behavioural and shows no recursive mechanism
-[@lakretz2022transformers; @lampinen2024can].
+[@lakretz2022transformers; @lampinen2024can]. At greater depths a preprint (not peer
+reviewed) finds the zero-shot profile in most of 12 models and prompted parity with
+humans, not superiority, again with no mechanism examined [@zhang2026humanlike]. [Marr:C]
 Deciding requires interventions that look for separate, or recursively reused, components
 for each of two nested dependencies (Open questions).
 
@@ -915,11 +953,15 @@ shown by unit ablation) and plausibly K5, and fails K8. In transformer language 
 agreement is split across construction-specific mechanisms [@finlayson2021causal], against
 the single-program clause of K6, and K8 is not shown. [Marr:A/I] Zero-shot, the
 transformers tested fell below chance on the lengthened embedded dependency in one or both
-incongruent conditions while staying above chance on the main one; a larger model given a
-two-shot prompt had lower error than the humans in every tested condition, its error rising
-at a deeper nesting yet staying below the human rate in an easier condition
-[@lakretz2022transformers; @lampinen2024can]. [Marr:C] No mechanism behind either profile
-was examined. [Marr:A/I] The verdict: continuous hardware
+incongruent conditions while staying above chance on the main one; a larger model given
+two-shot or eight-shot prompts had lower error than the humans in every tested condition,
+and under the eight-shot prompts its error rose at a deeper nesting yet stayed below the
+human rate in an easier condition [@lakretz2022transformers; @lampinen2024can]. [Marr:C]
+On synthetic centre-embeddings of total depth 1 to 10, a preprint (not peer reviewed)
+found most of 12 models below chance at intermediate depths zero-shot, and with
+Lampinen's eight-shot prompt the best two at parity with humans, not beyond
+[@zhang2026humanlike]. [Marr:C] No mechanism behind any of these profiles was examined.
+[Marr:A/I] The verdict: continuous hardware
 *can* compile a discrete symbolic circuit, as compiled models show; trained networks have
 been shown to satisfy subsets of the criteria; no mechanism in a pretrained language model
 has been shown to satisfy all ten.
@@ -950,8 +992,11 @@ dereferencing, systematic performance arrives when a shallow heuristic phase giv
 an addressable-memory mechanism [@wu2025transformers]. Where such mechanisms are missing or
 partial, networks fail where the symbolic camp predicts: below chance on nested agreement
 in LSTMs and, evaluated zero-shot and in some conditions, in transformers
-[@lakretz2021mechanisms; @lakretz2022transformers] (though a two-shot prompt lets a larger
-transformer beat the human error rates [@lampinen2024can]), without coherent world models in
+[@lakretz2021mechanisms; @lakretz2022transformers] (though a two-shot or eight-shot prompt
+lets a larger transformer beat the human error rates on those stimuli [@lampinen2024can],
+and at greater depths a preprint, not peer reviewed, finds zero-shot failure in most of 12
+models and prompted parity with humans, not superiority [@zhang2026humanlike]), without
+coherent world models in
 navigation, logic puzzles and championship-trained Othello (though the synthetic-data
 Othello model recovered the true one) [@vafa2024evaluating], and with heuristic arithmetic
 [@nikankin2025arithmetic]. [Marr:C/A] Linking inference: where the mechanism (A) is known
@@ -1063,8 +1108,10 @@ criteria of Section 12.9. Until one is, the vindication reading rests on partial
 abstractions, the challenge reading partly on preprints and on attention maps without
 causal tests, and the deflationary reading on
 documented failures that a better-trained or differently evaluated network might not show,
-as a prompted larger transformer already does not on nested agreement
-[@lampinen2024can].
+as a prompted larger transformer already does not on the long-nested agreement stimuli
+[@lampinen2024can]; at greater depths, though, a preprint (not peer reviewed) finds the
+zero-shot failure in most of 12 models and only parity with humans under Lampinen's
+eight-shot prompt [@zhang2026humanlike].
 
 ## Summary
 
@@ -1087,9 +1134,13 @@ as a prompted larger transformer already does not on nested agreement
   own failure on nested agreement. [Marr:C] Evaluated zero-shot, LSTM and transformer
   language models fall below chance on nested long-range dependencies (transformers in one
   or both incongruent conditions of the embedded dependency, while above chance on the
-  main one), where trained humans stayed narrowly above chance; with a two-shot prompt a
-  larger transformer beat the human error rates, and a reanalysis finds first-encounter
-  human performance on the hardest structures not clearly above chance. [Marr:A/I] Only
+  main one), where trained humans stayed narrowly above chance; with two-shot or
+  eight-shot prompts a larger transformer beat the human error rates on those stimuli, and
+  a reanalysis finds first-encounter human performance on the hardest structures not
+  clearly above chance; on synthetic centre-embeddings of total depth 1 to 10 a preprint
+  (not peer reviewed) finds most of 12 models below chance at intermediate depths
+  zero-shot and, with Lampinen's eight-shot prompt, the best two at parity with humans,
+  not beyond. [Marr:A/I] Only
   the LSTM failure has an identified mechanism behind it, and in the sources reviewed no
   recursive mechanism has been shown in any trained language model.
 - [Marr:A/I] The non-linear representation dilemma, interpretability illusions, parasite
@@ -1134,8 +1185,10 @@ as a prompted larger transformer already does not on nested agreement
   dependencies separate, with both predicted above chance and ablation of separate
   components (or recursive interchange on a reused one) breaking each selectively? Does
   allowing intermediate generated steps turn below-chance failure into capacity-shaped
-  degradation? When a two-shot prompt lets a larger transformer beat the human error rates
-  [@lampinen2024can], does interchange intervention find separate or reused components
+  degradation? When a two-shot or eight-shot prompt lets a larger transformer beat the
+  human error rates on the long-nested stimuli [@lampinen2024can], or brings models to
+  parity with humans at greater depths (preprint, not peer reviewed)
+  [@zhang2026humanlike], does interchange intervention find separate or reused components
   for the two dependencies, or a non-recursive mechanism? A human–model comparison matched
   for instructions, training, language and response type would show whether a human
   advantage survives.
@@ -1229,3 +1282,22 @@ as a prompted larger transformer already does not on nested agreement
 - Open questions (S05): replication question records the one independent report found and what it leaves untested (necessity, content, correspondence to the three stages).
 - Digest updated to match (claim 10, symbol-abstraction challenge, nativism debate, replication open question); no claim is rephrased as "no other group has reported such heads".
 - Adversarial check of this pass: 12.6 one-layer result scoped to the final-token task (the record notes success on variable matching); the head's attention described as going to the corresponding *next* template position, as quoted, in the induction-head comparison; 12.10 and digest no longer call the head "template-matching" as fact (the authors' reading, unlicensed without an intervention), the convergent-evidence claim is narrowed to small transformers and to heads of this kind, its limits (necessity, content) are restated, and the Marr tags are split so the evidence sentence is [Marr:A/I] and the built-ins inference [Marr:A]; the digest marks "leaves the built-ins reply untouched" as the chapter's inference.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- 12.7 (T06, check corrected): the challenge paragraph was re-checked against the published full text of Lampinen (2024) (ACL Anthology 2024.cl-4.8; arXiv 2210.15303 v3 compared). The main experiments used three two-shot and three eight-shot prompts whose nouns, verbs and prepositions do not occur in the test items ("shared no words" corrected). Chinchilla beat the human error rates in every condition with the two-shot prompts pooled (in almost every condition with single two-shot prompts) and with each eight-shot prompt; the 7B model did so with both prompt types; the deeper-nesting result is now attributed to the eight-shot prompts, under which it was run.
+- 12.7 (T06, source added): new paragraph on the preprint `zhang2026humanlike` (not peer reviewed; Lampinen is a co-author): his eight-shot prompt applied at total depths 1 to 10; zero-shot, most of 12 models below chance at intermediate depths where 42 English-speaking adults were above chance; with the prompt, the two best models at parity with humans, not superiority; the authors' reading that the two results are compatible; no mechanism and no reply. The paragraph's conclusion now scopes prompted superiority to the long-nested stimuli.
+- 12.7 (T06): thesis, human-contrast paragraph and two-readings paragraph add the preprint's qualification (charter section 4.2: in its English paradigm the human side of the contrast reappears zero-shot, and prompting gives parity); the serial-budget sentence now says two or eight in-context example sentences.
+- 12.9 (T06): K8 transformer status names both prompt types, places the deeper-nesting result under the eight-shot prompts and adds the preprint's prompted parity at depths 1 to 10.
+- 12.10 (T06): the vindication-reading parenthesis and the open-problem paragraph add the preprint's qualification.
+- Summary and Open questions (T06): the nested-agreement bullet and question name both prompt types and the preprint's prompted parity at greater depths.
+- Digest updated to match (thesis, claim 13 and its strength line, nested-agreement challenge, recursion debate, verdict rows for language models and humans, open question).
+
+### Adversarial check, round 3 (2026-12-07)
+
+- 12.7 challenge (T06): "a prompt of grammatical nested sentences" corrected to "grammatical example sentences", and the eight-shot prompts described as "mostly nested, some simple": Lampinen's section 3.3 says their examples were nested or "basic sentences with only a single noun and verb" (lampinen2024can record, adversarial-check entry).
+- 12.7 challenge (T06): the deeper-nesting sentence now names the condition ("the hardest condition", error 0.39, Table B1) and the comparison ("below the human error rate in the easier condition without the prefix"), replacing "in that condition ... in an easier one".
+- 12.7 later test (T06): "statistically indistinguishable from humans, not better" now reads "with no significant gain over them", the preprint's own finding (Llama 3 70B's estimate is above the human mean, p = 0.087).
+- 12.7 later test (T06): the reconciliation is no longer attributed to the authors; they do not compare the two results directly, and "does not contradict" is marked as the chapter's inference, with the models added to the listed differences.
+- 12.7 later test (T06, charter section 4.2): added the preprint's sentence-completion result (proprietary post-trained models outperformed humans at depths 2 to 4 and converged from depth 5, a gap whose cause the authors leave open), and the paragraph's conclusion is scoped to agreement judgements ("was not found at greater depths" rather than "not at greater depths"); quotation in the zhang2026humanlike record.
+- Digest: nested-agreement challenge updated the same way (mostly nested prompts; reconciliation marked as the chapter's inference, models added; completion-task result); the humans verdict row and the nested-agreement open question now say "preprint, not peer reviewed"; over-long thesis and strength lines rewrapped.

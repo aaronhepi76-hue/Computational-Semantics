@@ -22,10 +22,12 @@ adult thought plus language-built concepts in development, and addressability as
 algorithmic property separable from its substrate. Several supports have weakened:
 arithmetic-to-language structural priming failed a large-sample replication, leaving
 cross-domain priming contested, and no verified evidence establishes one syntax shared
-across domains; the aphasia evidence that deduction does not need language rests on two
-patients given no purely deductive task, so the necessity claim is replicated only for
-reorientation and structure-dependent arithmetic; the remaining infant evidence for
-operations over variables is three unreplicated single studies; the cell-intrinsic Purkinje
+across domains; the evidence that deduction does not need language rests on one
+stimulation study of 15 adults and, indirectly, on two aphasic patients given no purely
+deductive task, and the necessity claim for reorientation and structure-dependent
+arithmetic is convergent but thin and has not been independently replicated; the remaining infant evidence for
+operations over variables is three single studies, not independently replicated (one
+replicated within its study); the cell-intrinsic Purkinje
 timing result lacks independent replication; and a language-caused difference in spatial
 frames of reference is contested. Several research-note status lines are
 corrected against the evidence, and Table 13.3 marks each correction.
@@ -121,9 +123,13 @@ corrected against the evidence, and Table 13.3 marks each correction.
     disproportionately impaired on relational Raven's items (n = 107) [@baldo2010relational]
     [Marr:A/I], while two men with severe agrammatic aphasia matched controls on rule
     induction and exceeded age norms on matrix reasoning but were given no purely deductive
-    task [@kean2026evidence] [Marr:A/I]. The necessity claim is replicated for reorientation
-    and structure-dependent arithmetic, weaker for formal deduction, single-case for belief
-    attribution, and does not hold for reasoning in general or exact-fact retrieval; the
+    task [@kean2026evidence] [Marr:A/I]. The necessity claim is convergent but thin, and not
+    independently replicated, for reorientation (one small lesion series; dual-task evidence
+    mixed) and structure-dependent arithmetic (one lesion study of three patients; one
+    algebra case), weaker for formal deduction (one stimulation study of 15 adults, called
+    preliminary by its authors [@coetzee2022dissociating]; imaging of non-engagement,
+    contested), single-case for belief attribution (three single cases: SA, MR and PH
+    [@varley2000evidence; @varley2001severe; @apperly2006intact]; second-order in PH only), and does not hold for reasoning in general or exact-fact retrieval; the
     verbal-working-memory account is the authors' suggestion [@baldo2015impaired], and the
     replies are that fluid-intelligence loss tracks MD damage [@woolgar2018fluid] and that
     dissociations weigh more than associations [@kean2026evidence].
@@ -167,7 +173,7 @@ corrected against the evidence, and Table 13.3 marks each correction.
 | Genomic reanalysis | Hundreds of human genomes; Neanderthals | Selection scans | No recent FOXP2 sweep; derived changes predate split | [@krause2007derived; @atkinson2018evidence] | [Marr:I] |
 | KE family phenotype | Affected family members; aphasics | Broad test battery | Articulatory, praxic, intellectual deficits; no "grammar gene" | [@varghakhadem1995praxic; @watkins2002behavioural] | [Marr:A] |
 | MD lesion mapping | 80 patients | Lesion-weighted regression | MD, not language, damage predicts fluid-intelligence loss | [@woolgar2018fluid] | [Marr:I] |
-| Deduction dissociation | Adults; two aphasic patients | fMRI, TMS of BA 44; rule induction and matrix reasoning in aphasia | Inferential core spared by BA 44 inhibition, no language-network response to deductive difficulty; aphasic patients given no purely deductive task; imaging contested | [@monti2007functional; @coetzee2022dissociating; @kean2026evidence] | [Marr:A/I] |
+| Deduction dissociation | Adults (15 for stimulation); two aphasic patients | fMRI, continuous theta-burst inhibition of BA 44; rule induction and matrix reasoning in aphasia | Inferential core spared by BA 44 inhibition in one study its authors call preliminary; no language-network response to deductive difficulty (engagement, not necessity); aphasic patients given no purely deductive task; imaging contested; not independently replicated | [@monti2007functional; @coetzee2022dissociating; @kean2026evidence] | [Marr:A/I] |
 | Cross-domain priming replication | Calculus students (273, plus 108) | Arithmetic primes with the original stimuli; exponent primes | No arithmetic-to-language attachment priming | [@tooley2026lack] | [Marr:A] |
 
 ## Challenges and responses
@@ -225,9 +231,11 @@ corrected against the evidence, and Table 13.3 marks each correction.
   [@monti2012logic] (checked against the authors' revised manuscript) [Marr:A/I]. The
   prefrontal lesion data [@reverberi2009cortical], from patients with preserved language,
   show that language is not sufficient for deduction, not that deduction proceeds without
-  it; necessity rests on BA 44 inhibition [@coetzee2022dissociating] and two aphasic patients
-  given no purely deductive task [@kean2026evidence] [Marr:A/I]. Imaging contested;
-  "replicated" holds only for the inferential core, as an inference across two literatures.
+  it; necessity rests on one study of BA 44 inhibition in 15 healthy adults, called
+  preliminary by its authors [@coetzee2022dissociating], and indirectly on two aphasic
+  patients given no purely deductive task [@kean2026evidence] [Marr:A/I]. Imaging contested
+  and bearing on engagement, not necessity; neither necessity line independently replicated, so
+  "replicated" does not hold for deduction.
 - **Words and Rules.** Regular deficit vanished with matched items [@bird2003deficits];
   replies [@ullman2005neural; @tyler2002phonology]; partial survival
   [@meteyard2013lesions] [Marr:A/I]. Contested; the striatal mapping is weakened
@@ -275,7 +283,7 @@ emergent abstraction head.
 | Discreteness | Magnitude codes (ANS, heading) | Variable-discrete, not value-discrete | [Marr:A] |
 | | Grid code | Analog-valued, digit-structured if read per module | [Marr:A/I] |
 | | Human object files | Hybrid of discrete pointers and graded content fits [@buschman2011neural] | [Marr:A/I] |
-| Operations over variables | Infants | Looking-time rule learning not robust; three unreplicated single studies of identity relations [@kabdebon2019symbolic; @kovacs2014hierarchical; @hochmann2018infants] | [Marr:A]; [Marr:A/I] |
+| Operations over variables | Infants | Looking-time rule learning not robust; three single studies of identity relations, none independently replicated (the EEG study replicated within its study) [@kabdebon2019symbolic; @kovacs2014hierarchical; @hochmann2018infants] | [Marr:A]; [Marr:A/I] |
 | | Adults (inflection) | Default rule independent of type frequency [@marcus1995german] | [Marr:A] |
 | | Language models | Abstract-variable heads with token leakage, one laboratory [@yang2025emergent]; related head without causal tests in small trained-from-scratch models [@alsaeedi2025emergence] | [Marr:A/I] |
 | Role–filler binding | Human working memory | Features stored independently [@fougnie2011object] | [Marr:A] |
@@ -286,7 +294,7 @@ emergent abstraction head.
 | | Macaques, crows | Centre-embedding; crows contested [@ferrigno2020recursive; @rey2023associative] | [Marr:A] |
 | | Pirahã | Unsettled | [Marr:C] |
 | Systematic OOD generalisation | Meta-learned network | Fails slightly out of distribution [@goodale2026fodor] | [Marr:A] |
-| Truth-preserving inference | Adults, aphasia | Inferential core spared by BA 44 inhibition; no purely deductive task given in severe aphasia [@coetzee2022dissociating; @kean2026evidence] | [Marr:A/I] |
+| Truth-preserving inference | Adults, aphasia | Inferential core spared by BA 44 inhibition in one study of 15 adults; no purely deductive task given in severe aphasia [@coetzee2022dissociating; @kean2026evidence] | [Marr:A/I] |
 | | Infants, animals | Disjunctive inference contested [@carey2023nonlinguistic; @cesanaarlotti2018precursors] | [Marr:C]; [Marr:A] |
 | | Any architecture | Unrestricted revision intractable unless P = NP | [Marr:C] |
 | Addressable memory | Ferret Purkinje cells | Cell-intrinsic interval; Lund group only, network contribution unresolved [@johansson2014memory; @raymond2018computational] | [Marr:I] |
@@ -305,6 +313,7 @@ emergent abstraction head.
 - ANS exact substitution; independent feature loss in perception (§6).
 - Recursive-primitive transfer; high-powered preregistered cross-domain priming, including
   music, action and depth; a shared-code test that includes language (§7).
+- An independent, larger stimulation study of language regions beyond BA 44 (§8).
 - A non-verbal, purely deductive task in severe aphasia; late-L1 and homesigning adults on
   aphasia-tested tasks; generation versus evaluation (§8).
 - Two selected aphasic cases above norms on matrix reasoning versus a group impaired on

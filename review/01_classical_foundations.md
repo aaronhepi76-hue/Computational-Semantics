@@ -1018,7 +1018,7 @@ debate.
 | What stores a symbol? | Molecular, addressable read/write memory [@gallistel2009memory; @gallistel2017coding] | Engram connectivity or neural-circuit codes [@ryan2015engram; @kazanina2023neural] | Unresolved; no molecular code for a learned quantity demonstrated (Chapter 08) |
 | How much association? | Gallistel: none as explanatory framework, conditioning being recast as the learning of intervals and rates that drive decisions, set against the associative framework [@gallistel2000time], and LTP not explaining the properties of associative learning [@gallistel2013neuroscience]; Albright and Hayes: more rules in place of an associative lexicon [@albright2003rules]; Embick and Marantz: grammar plus memorised, similarity-organised, frequency-sensitive stem lists in place of whole-form storage of irregulars [@embick2005cognitive] (checked against the 2000 draft) | An associative memory for irregulars beside a default rule [@pinker1999words]; rules combined with learned statistics [@marcus2001algebraic] | Unresolved (Sections 4 and 6) |
 | Analog or discrete formats? | Magnitudes as symbols for reals [@gallistel2000nonverbal] | Analog, iconic or rational-number content [@carey2009origin; @clarke2021number]; perception wholly iconic [@block2023border] | Pluralism widely accepted; the border is disputed [@quiltydunn2020perceptual; @fodor2007revenge] (Chapter 13) |
-| Language and thought | A LoT prior to language [@fodor1975language; @gallistel2011prelinguistic] | Language as instrument of thought [@berwick2016why; @watumull2024language]; language as combinatorial glue [@spelke2003makes; @carruthers2002cognitive] | Adult dissociations favour a LoT independent of the language network for reorientation and structure-dependent arithmetic; for deduction the evidence is thinner and contested (imaging that other imaging contests, one stimulation study, two aphasic patients given no purely deductive task), with qualifications (below; Chapter 07) |
+| Language and thought | A LoT prior to language [@fodor1975language; @gallistel2011prelinguistic] | Language as instrument of thought [@berwick2016why; @watumull2024language]; language as combinatorial glue [@spelke2003makes; @carruthers2002cognitive] | Adult dissociations favour a LoT independent of the language network for reorientation and structure-dependent arithmetic, on convergent but thin evidence that no laboratory has independently replicated; for deduction the evidence is thinner and contested (imaging that other imaging contests, one stimulation study of 15 adults, two aphasic patients given no purely deductive task), with qualifications (below; Chapter 07) |
 | Networks: rival or implementation? | Implementation at best [@fodor1988connectionism; @fodor1990connectionism] | Integrated levels [@smolensky1988proper; @smolensky2022neurocompositional] | Turns on whether constituents are causally tokened (Chapter 12) |
 
 The language–thought row needs qualification. Three men with severe agrammatic aphasia
@@ -1030,8 +1030,11 @@ the language network in non-linguistic tasks [@fedorenko2016language] [Marr:A/I]
 logical inference alone recruited frontal "core" regions, though it shared
 frontoparietal support areas with linguistic inference [@monti2009boundaries] [Marr:I];
 in healthy adults (23 for the syllogism task) the language network did not respond to
-deductive difficulty [@kean2026evidence]; and inhibiting left BA 44 impaired linguistic
-but not deductive reasoning [@coetzee2022dissociating] [Marr:I]. The lesion evidence for
+deductive difficulty [@kean2026evidence]; and in 15 healthy adults inhibiting left BA 44
+impaired linguistic but not deductive reasoning, a result its authors call "preliminary
+causal evidence" [@coetzee2022dissociating] [Marr:I]. The imaging bears on whether the
+language network is engaged, and for deduction it is contested (below); only the
+stimulation and lesion data test whether it is needed. The lesion evidence for
 deduction is thinner: two men with severe agrammatic aphasia performed like age-matched
 controls (40 in all) on rule induction and above age norms on matrix reasoning, but no
 purely deductive task was given to people with severe aphasia, since the syllogism task
@@ -1052,20 +1055,27 @@ incidental learning but not explicit instructions, and not in a larger room
 instructions were unclear and extraneous visual information was present [@bek2013dual];
 people with severe aphasia reoriented using landmark and geometric cues like controls,
 even under a concurrent verbal task, in a small lesion series [@bek2010language]
-[Marr:A]. For belief attribution the lesion evidence is two single cases of severe
-grammatical impairment [@varley2000evidence; @apperly2006intact], and in healthy adults
+[Marr:A]. For belief attribution the lesion evidence is three single cases of severe
+grammatical impairment from two laboratories, two with first-order tasks
+[@varley2000evidence; @varley2001severe] and one, PH, with first-order and non-verbal
+second-order tasks [@apperly2006intact], and in healthy adults
 verbal interference with false-belief reasoning was matched by an equally demanding
 non-verbal load [@dungan2012matched] and had no specific effect in a non-verbal cartoon
 paradigm [@forgeotdarc2011belief] [Marr:A]. The evidence is therefore of unequal
-strength (gap note 15 withdraws an earlier note's "robust" and "most of the camp"). It
-is replicated for landmark-geometry reorientation (a small lesion series and dual-task
-studies from more than one laboratory) and for structure-dependent arithmetic (one
-lesion study of three patients, with imaging from another laboratory in which the
-mathematical content of advanced mathematical statements engaged regions outside the
-language areas [@amalric2016origins; @amalric2019distinct]); for formal deduction it
-rests on imaging that other imaging studies contest and on one stimulation study, with
-lesion support from one study of two patients given no purely deductive task; belief
-attribution (two single cases) and algebra (one case) are single-case extensions, not
+strength (gap note 15 withdraws an earlier note's "robust" and "most of the camp"), and
+no lesion, dual-task or stimulation result for necessity has been independently
+replicated. For landmark-geometry reorientation it is
+convergent but thin: one small lesion series, and dual-task evidence that is mixed, since
+the verbal-shadowing effect appeared in the original study and later only under some
+conditions, matched by non-verbal loads. For structure-dependent arithmetic it is also
+convergent but thin: one lesion study of three patients, with algebra in one further
+case, and imaging of arithmetic in general [@fedorenko2011functional], of algebraic
+syntax in one study [@monti2012thought] and of advanced mathematics, whose mathematical
+content engaged regions outside the language areas [@amalric2016origins;
+@amalric2019distinct], rather than of bracketed arithmetic as such. For formal deduction the direct test of necessity is one stimulation
+study of 15 adults, with indirect lesion support from one study of two patients given no
+purely deductive task, beside imaging that other imaging studies contest; belief
+attribution (three single cases) and algebra (one case) are single-case extensions, not
 part of the common claim. Most lesion series are small, all concern adults who had
 language before injury, and the claim extends neither to reasoning in general nor to the
 retrieval of exact arithmetic facts, which are acquired in a language-specific format
@@ -1134,12 +1144,14 @@ without this exception.
   architecture. Nativism versus bootstrapping is stalled at this level for want of a
   shared definition of expressive power and, on number, on what the initial state can
   express, which Carey concedes is open.
-- [Marr:A/I] Replicated adult dissociations show that landmark-geometry reorientation
-  and structure-dependent arithmetic do not use the language network's computations, not
-  that thought lacks language-like constituent structure or that language is unnecessary
-  for reasoning in general or for exact arithmetic facts. For formal deduction the
-  evidence is contested imaging, one stimulation study and two aphasic patients who were
-  given no purely deductive task; belief attribution rests on two single cases. Lesion
+- [Marr:A/I] Adult dissociations, convergent across lesion and dual-task or imaging
+  methods but thin in each and not independently replicated, indicate that
+  landmark-geometry reorientation and structure-dependent arithmetic do not use the
+  language network's computations, not that thought lacks language-like constituent
+  structure or that language is unnecessary for reasoning in general or for exact
+  arithmetic facts. For formal deduction the evidence is contested imaging, one
+  stimulation study of 15 adults and two aphasic patients who were given no purely
+  deductive task; belief attribution rests on three single cases. Lesion
   counter-evidence on relational reasoning and card sorting is unexplained, and the
   inner-speech account of it is untested.
 - [Marr:C/A/I] Several of the tradition's weakest inferences cross levels without a
@@ -1181,7 +1193,9 @@ without this exception.
 - Does the lesion association between left temporal cortex and relational reasoning
   survive non-verbal cueing of task goals?
 - Do people with severe aphasia perform like controls on non-verbal, purely deductive
-  tasks, and do more than two such patients match controls on matrix reasoning?
+  tasks, and do more than two such patients match controls on matrix reasoning? Does
+  inhibiting left BA 44 spare deduction in a larger sample in another laboratory, and does
+  structure-dependent calculation survive severe agrammatism in an independent series?
 
 ## Review log
 
@@ -1284,3 +1298,22 @@ without this exception.
 - Section 11 (S09): Kean et al.'s own limitation ("includes only two participants"; findings to be extended to non-verbal, purely deductive tasks) added before their reply; "like 40 age-matched controls" restated as "like age-matched controls (40 in all)", since the controls were split across rule sets; Klessinger's case stated as a patient with severe aphasia and the belief-attribution cases as severe grammatical impairment, as their records describe them.
 - Table 4: the deduction clause now lists contested imaging and the stimulation study beside the two patients.
 - Digest: claim 20 cites the arithmetic imaging and labels deduction contested on the imaging side; the two-patient challenge entry is retitled to the aphasia evidence, adds the authors' acknowledgement, and separates Monti and Osherson's reply from the contested imaging it answers; the truth-preserving verdict marks the imaging as contested; the recursion verdict says "generalise centre-embedded sequences", as the chapter does.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T02 (consistency), Section 11: "It is replicated for landmark-geometry reorientation ... and for structure-dependent arithmetic" replaced: no line has been independently replicated; reorientation rests on one small lesion series and mixed dual-task evidence (the shadowing effect appeared in the original study and later only under some conditions, matched by non-verbal loads); structure-dependent arithmetic on one lesion study of three patients, one algebra case and imaging of arithmetic in general (`fedorenko2011functional`, added) and of advanced mathematics, not of structure-dependent arithmetic as such (note 15, Round 3, T02).
+- T02, Summary and Table 4: "Replicated adult dissociations" replaced by "convergent ... but thin ... not independently replicated"; the Table 4 status says the same.
+- T01 (consistency), Section 11: the stimulation result now carries its sample (15 healthy adults) and the authors' "preliminary causal evidence"; a sentence states that the imaging shows non-engagement and only the stimulation and lesion data test necessity; the deduction tier names the stimulation study as the only direct test.
+- T04 (check), Section 11, Summary and digest: belief attribution now rests on three single cases from two laboratories (`varley2000evidence`, `varley2001severe`, added, and `apperly2006intact`), second-order in PH only, instead of "two single cases".
+- Open questions and digest: added independent, larger tests of the stimulation and agrammatic-arithmetic results.
+- Digest: claim 20's status for arithmetic and reorientation changed from "Replicated with caveats" to "Convergent but thin; not independently replicated", the stimulation sample added, and belief attribution given as three single cases.
+- Sync stage (residual of the adversarial check), digest claim 20: "imaging of advanced mathematics, not of structure-dependent arithmetic as such" now lists, as Section 11 does, imaging of arithmetic in general, of algebraic syntax in one study (`monti2012thought`) and of advanced mathematics, not of bracketed arithmetic as such.
+
+### Adversarial check, round 3 (2026-12-07)
+
+Independent check of the round-3 fix to group A (items T01, T02 and T04; LLM-assisted).
+
+- T01, Section 11: "The imaging shows that the language network is not engaged" stated contested imaging as settled; it now says the imaging bears on engagement and, for deduction, is contested, and that only stimulation and lesion data test necessity.
+- T02, Section 11: "no line has been independently replicated" was too broad, since non-engagement of the language network by arithmetic and mathematics is found across laboratories; it now says no lesion, dual-task or stimulation result for necessity has been independently replicated.
+- T02, Section 11: the arithmetic tier omitted the one imaging study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation; it is now cited, and the contrast is with bracketed arithmetic as such (no deflation of the imaging line).
+- Checked without change: the T04 count (three single cases, two laboratories; first-order theory of mind in SA and MR, first-order and non-verbal second-order false belief in PH, as Apperly et al. 2006 describe PH as "a third" case after Varley and colleagues' two); the stimulation sample and quotation against the full text of `coetzee2022dissociating` (Europe PMC PMC9856203: N = 15, "preliminary causal evidence", "larger and more diverse sample"); every key cited in the round-3 additions is verified in `references.bib`.

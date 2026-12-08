@@ -215,8 +215,9 @@ structure-dependently across constructions.
     reinflection, so only they showed a consistent hierarchical bias (McCoy et al., 2020)
     [corrected by verifier]. LSTMs and Transformers trained on about a child's quantity
     of child-directed speech also generalised yes/no questions "more consistent with an incorrect linear
-    rule" (Yedetore et al., 2023). Detailed treatment belongs to subtopic 10. [Marr:A]
-    [Evidence:computational] [@mccoy2020syntax; @yedetore2023poor]
+    rule" (Yedetore et al., 2023). Detailed treatment belongs to subtopic 10. [Marr:C]
+    [Evidence:computational] [@mccoy2020syntax; @yedetore2023poor] Linking inference: the
+    rule adopted on ambiguous data is read as the learner's inductive bias. [Marr:C/A]
 21. Acquisition research inside the generative camp now models a three-factor
     interaction. Children use Merge-built hierarchical structures from the earliest stages.
     Developmental trajectories are also sensitive to input quantities, which implies
@@ -662,7 +663,7 @@ Merge itself, or memory and control for a parser, is not settled (see Internal d
 | senghas2004children | Cohort comparison of emerging sign language | Deaf Nicaraguan signers vs Spanish-speaking gesturers | Segmentation and combination of motion events | Children impose discrete, hierarchically combined units absent from co-speech gesture | Discrete combinatorial structure created by learners | C/A | single study |
 | varley2005agrammatic | Neuropsychological case series | 3 men with severe agrammatism | Calculation, including bracket equations | Intact calculation, including recursive and structure-dependent operations | Recursive structure in mathematics survives loss of grammar | I | single study (small n) |
 | wilson2011syntactic | DTI and fMRI in primary progressive aphasia | PPA patients | Dorsal vs ventral tract damage | Dorsal tract damage predicts syntactic deficits | White-matter basis of syntax | I | single study |
-| mccoy2020syntax / yedetore2023poor | Neural-network generalisation tests | Sequence models (computational) | Training data ambiguous between linear and hierarchical rules; child-directed input | Only tree-structured models generalise hierarchically on both tasks (two sequential models do so on question formation alone); CHILDES-trained LSTMs and Transformers generalise linearly [corrected by verifier] | Computational POS: hierarchy must be in the representation | A | replicated across architectures (cross-ref 10) |
+| mccoy2020syntax / yedetore2023poor | Neural-network generalisation tests | Sequence models (computational) | Training data ambiguous between linear and hierarchical rules; child-directed input | Only tree-structured models generalise hierarchically on both tasks (two sequential models do so on question formation alone); CHILDES-trained LSTMs and Transformers generalise linearly [corrected by verifier] | Computational POS: hierarchy must be in the representation | C/A | replicated across architectures (cross-ref 10) |
 
 ## Challenges and responses
 
@@ -1063,6 +1064,16 @@ Abstracts were read. Full texts were not read because bioRxiv refused the reques
   inferior frontal region was active for both (pp. 777–778). This sharpens the KQ4
   takeaway: adults learned the unreal rules to high accuracy, but without the
   Broca's-area increase. [Marr:I] [Evidence:neuroimaging] [@musso2003broca]
+
+### Round 3, sync stage (2026-12-07)
+
+- Marr tag (round 3, item T07, proposed by the chapter 02 pass): finding 20 tagged the
+  question-formation results of McCoy et al. and Yedetore et al. [Marr:A]. They are
+  behavioural results, now tagged [Marr:C], and the step to the learners' inductive bias
+  is stated as a linking inference [Marr:C/A], as in Chapter 02 Section 3. The landmark
+  row for the two studies now gives C/A. No source was re-read for this change; the
+  yedetore2023poor record (`02_biolinguistics_merge_hierarchy_p2.json`) holds the round-3
+  full-text check of its Sections 4.1, 6.4 and 7.
 
 ## Sources
 

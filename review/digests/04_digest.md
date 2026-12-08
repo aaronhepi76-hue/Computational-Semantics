@@ -186,15 +186,16 @@ in dolphins, but not across domains, so the relational reinterpretation hypothes
   stands [Marr:A].
 - **Sea-lion and dolphin comprehension as associative learning** [@schusterman1988artificial;
   @schusterman1989please; @schusterman1997pinnipeds] (1997 text not read; reported in two
-  book chapters [@cook2021mind; @schusterman2002cognitive]): the 2002 chapter credits part
-  of the performance to *if ... then* and exclusion rules but still calls position-based
-  sign classes syntactic comprehension [@schusterman2002cognitive] [Marr:A]. Reply to the
-  1988-1989 versions: associative chains are limited for remote serial order, and symmetry is
-  an inadequate test of reference; conceded that the sea-lion evidence is "lacking or weak"
-  [@herman1988language; @herman1989procrustean]; anomalous-string data [@herman1993responses]
-  [Marr:A]. No reply to the 1997 chapter found; [@herman1999dolphin] answers a different
-  critic. Open: the defence covers the dolphin only, no source read tests the associative
-  account on the sea lion's data, and the dolphin paradigm has no post-2010 replication
+  chapters in edited volumes [@cook2021mind; @schusterman2002cognitive]): the 2002 chapter
+  credits part of the performance to *if ... then* and exclusion rules but still calls
+  position-based sign classes syntactic comprehension [@schusterman2002cognitive]
+  [Marr:A]. Reply to the 1988-1989 versions: associative chains are limited for remote
+  serial order, and symmetry is an inadequate test of reference; conceded (abstract read)
+  that the sea-lion evidence is "lacking or weak" [@herman1988language;
+  @herman1989procrustean]; anomalous-string data [@herman1993responses] [Marr:A]. No
+  reply to the 1997 chapter found; [@herman1999dolphin] answers a different critic. Open:
+  the defence covers the dolphin only, no source read tests the associative account on the
+  sea lion's data, and the dolphin paradigm has no post-2010 replication
   [@herman2010laboratory].
 - **Crow geometry** [@schmidbauer2025crows]: re-analysis, preprint [@sablemeyer2025response];
   rotation invariance [@li2026continuity]; networks out-predict the symbolic model
@@ -232,14 +233,16 @@ in dolphins, but not across domains, so the relational reinterpretation hypothes
   [Marr:C/A]; zero no exact operand [Marr:A].
 - **Role–filler binding**: met within the social domain (baboons, chimpanzees, ravens)
   [Marr:A]; dolphins and a sea lion bind arbitrary symbols to a fixed-arity template
-  [@herman1984comprehension; @gisiner1992sequence], which the sea-lion researchers read as
+  [@herman1984comprehension; @gisiner1992sequence] (for the sea lion, sign order assigned
+  transported object and goal, with no accuracy reported for reversed pairs
+  [@schusterman1988artificial] [Marr:C]), which the sea-lion researchers read as
   learned conditional discriminations [@schusterman1988artificial; @schusterman1989please]
   and in 1997 as complex associative learning [@schusterman1997pinnipeds] (text not read;
-  reported by [@cook2021mind; @schusterman2002cognitive]); Herman's replies to the 1988-1989
-  versions defend a representational reading for the dolphin and grant that the sea-lion
-  evidence is "lacking or weak" [@herman1988language; @herman1989procrustean], so the case
-  rests mainly on the dolphins [Marr:A]; no neural numerosity-to-role binding; no
-  cross-domain reuse [Marr:A].
+  reported by two edited-volume chapters [@cook2021mind; @schusterman2002cognitive]);
+  Herman's replies to the 1988-1989 versions defend a representational reading for the
+  dolphin and grant that the sea-lion evidence is "lacking or weak" [@herman1988language;
+  @herman1989procrustean], so the case rests mainly on the dolphins [Marr:A]; no neural
+  numerosity-to-role binding; no cross-domain reuse [Marr:A].
 - **Hierarchical recursion**: two-level rank-and-kin hierarchy in baboons and crow means–ends
   hierarchy [Marr:A]; no embedding tested in dolphins [Marr:A]; baboons learned geometric
   features without composing them [@dighierobrecht2026testing], while humans show additive

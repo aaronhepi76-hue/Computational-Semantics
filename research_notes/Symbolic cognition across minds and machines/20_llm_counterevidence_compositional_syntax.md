@@ -7,7 +7,7 @@ status: verified
 created: 2026-12-05
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Consensus, PubMed, alphaXiv, Crossref, OpenAlex, arXiv API, ACL Anthology, PLOS site]
-queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints", "Pass p90 (2026-12-07): Lakretz et al. 2022 full text (ACL Anthology PDF); OpenAlex works citing arXiv 2110.07240 and Lampinen 2024; transformer nested subject-verb agreement mechanism; Lampinen 2024 (ACL Anthology 2024.cl-4.8); Dentella et al. 2025 (PLOS XML)", "Pass p91 (2026-12-07): Mueller & Linzen 2023 full text (ACL Anthology 2023.acl-long.629; arXiv 2305.19905 v1); Yedetore et al. 2023 full text (ACL Anthology 2023.acl-long.521); Lakretz et al. 2022 and Lampinen 2024 full texts re-read; OpenAlex works citing Lampinen 2024; Zhang et al. 2026 (arXiv 2612.01176 v2)"]
+queries: ["compositional generalization pre-training specialized architectures", "least-to-most prompting SCAN length split", "dynamic least-to-most CFQ COGS", "latent structure data augmentation compositional generalization", "AM parser COGS", "structural generalization sequence-to-sequence", "SLOG structural generalization", "ReCOGS logical form", "uncontrolled lexical exposure compositional generalization", "taxonomy generalization NLP", "model scale compositional generalization semantic parsing", "BLiMP minimal pairs", "SyntaxGym syntactic generalization", "structural probe syntax", "number units LSTM", "causal analysis syntactic agreement", "Jabberwocky probing", "DeepSeek-R1 reinforcement learning Nature", "RLVR pass@k base model", "spurious rewards RLVR", "IMO 2025 gold natural language proofs", "Seed-Prover Aristotle Lean IMO", "Open Proof Corpus", "anthropomorphizing intermediate tokens", "reasoning models faithfulness hints", "Pass p90 (2026-12-07): Lakretz et al. 2022 full text (ACL Anthology PDF); OpenAlex works citing arXiv 2110.07240 and Lampinen 2024; transformer nested subject-verb agreement mechanism; Lampinen 2024 (ACL Anthology 2024.cl-4.8); Dentella et al. 2025 (PLOS XML)", "Pass p91 (2026-12-07): Mueller & Linzen 2023 full text (ACL Anthology 2023.acl-long.629; arXiv 2305.19905 v1); Yedetore et al. 2023 full text (ACL Anthology 2023.acl-long.521); Lakretz et al. 2022 and Lampinen 2024 full texts re-read; OpenAlex works citing Lampinen 2024; Zhang et al. 2026 (arXiv 2612.01176 v2)", "Pass p92 (2026-12-07): Lampinen 2024 published full text (ACL Anthology 2024.cl-4.8) and arXiv 2210.15303 v3, prompts and Table B1; Zhang et al. 2026 v2 Introduction and supplement S5.4; Yedetore et al. 2023 sections 4.1 and 6.4 (ACL Anthology 2023.acl-long.521)"]
 related_topics: ["09", "10", "11", "12", "13", "02", "15", "19", "21"]
 ---
 
@@ -1290,6 +1290,132 @@ result, and the zero-shot challenge.**
   representations are recursive. No mechanism was examined, so the *Nested dependencies*
   open question stands. [Marr:C] It is a preprint, not peer reviewed; the chapters may cite
   it only with that status.
+
+### Round 3
+
+Pass p92 (LLM-assisted), round 3 of the honesty and verification pass (2026-12-07),
+covering items T06, T07 and T08 of `workflows/residuals3_items_2026-12-07.json`. No new
+work is recorded. The lampinen2024can record (`_p90`) and the zhang2026humanlike record
+(`_p91`) are extended in place, and the section 6.4 check of Yedetore et al. (2023) is
+added to the three yedetore2023poor records (in the verification files of notes 02, 09
+and 10); no claim fidelity changes. Sources read on 2026-12-07: the ACL Anthology full
+texts of Lampinen (2024) and Yedetore et al. (2023); arXiv 2210.15303 v3; arXiv
+2612.01176 v2 (Introduction, the agreement experiment and supplement S5).
+
+**T06 (consistency). Lampinen (2024): which prompts the main result used, and how the
+later preprint relates to it.**
+
+- F1. *Outcome: the statement every chapter should make.* Lampinen re-tested the
+  Long-Nested stimuli of Lakretz et al. (2022), with the same verb-likelihood scoring, in
+  two decoder-only transformers, Chinchilla (70B) and a 7B model. Zero-shot, Chinchilla
+  was worse than chance in two difficult conditions. The main experiments then preceded
+  each test sentence with one of three two-shot prompts (two sentences of the short nested
+  type) or one of three eight-shot prompts (eight sentences of varying length, "only one
+  or two" of the long type), whose vocabulary "did not overlap with the test examples in
+  nouns, verbs, or prepositions". With the two-shot prompts Chinchilla "performs better
+  than humans in every condition" (pooled over the three prompts; "almost every
+  condition" with single prompts), and it outperformed humans "in every condition with
+  every eight-shot prompt"; the 7B model outperformed humans with both prompt types.
+  Under the eight-shot prompts, a further plural prefix (a deeper nesting, PPSP, not
+  tested in humans) raised the inner-dependency error to 0.39, still below the human
+  error in the easier PSP condition. The human comparison is with the 55 Italian
+  participants of Lakretz et al. (2021), tested after 40 training trials, who flagged
+  violations; the reanalysis and caveats in C3 stand [@lampinen2024can]. [Marr:C]
+  [Evidence:computational] C3 and D4 name only the two-shot prompt, and C3 leaves the
+  deeper-nesting result without its prompt; F1 supersedes them on these points. The arXiv
+  v3 preprint had one prompt of each kind and words the two-shot result more weakly
+  ("comparably or better than humans in all conditions"); the chapters cite the
+  published version.
+- F2. *Are the two-shot and eight-shot descriptions inconsistent?* No. Lampinen used both
+  kinds, and the preprint of D6 took "directly from Lampinen" the eight-shot prompt
+  printed in his paper (its supplement S5.4 reproduces the eight sentences)
+  [@zhang2026humanlike]. What differs is the test: synthetic centre-embeddings of total
+  depth 1 to 10 instead of the Long-Nested set; 12 open-weight models instead of
+  Chinchilla; and 42 English-speaking online participants choosing between two verb forms
+  instead of trained Italian participants flagging violations. With the prompt the two
+  best models (Llama 3 70B and Gemma 3) were statistically indistinguishable from humans
+  (p = 0.09 and p = 0.61); the other ten models were not compared with humans
+  individually. [Marr:C] [Evidence:computational] *Response.* Lampinen is a co-author of
+  the preprint. Its authors write that in tests of shallow centre-embedding "LMs ...
+  outperform humans", citing Lampinen (2024), and present their own study as a test at
+  greater depths; they do not compare the two results directly. That prompted superiority
+  on the Long-Nested stimuli and prompted parity at greater depths need not conflict is
+  this note's inference from that framing and from the differences listed above, not the
+  authors' statement (corrected in the adversarial check below). No reply by Lakretz and colleagues to
+  either study was found, and the preprint, not peer reviewed, examined no mechanism.
+  [Marr:C]
+- F3. *Which chapters were wrong.* Chapter 12 (section 12.7 thesis, challenge,
+  human-contrast and two-readings paragraphs; section 12.9; section 12.10; Summary; Open
+  questions) and
+  digest 12 reported only the two-shot prompt, attached the deeper-nesting result to it,
+  said the prompts "shared no words" with the test items, and did not report the
+  preprint; all are corrected. Chapter 09 section 7 and digest 09 named only the
+  two-shot prompt and did not say that the preprint used one of Lampinen's own prompts
+  or that he co-authored it; corrected. Chapter 00 section 3.5 and Chapter 10 sections 7
+  and 8, with their digests, state the two-shot result as the published version does;
+  Chapter 10 does not report the preprint (wording proposed to the sync stage).
+
+**T07 (consistency). The Marr tag of Yedetore et al. (2023).**
+
+- F4. As D2 has it, Yedetore et al.'s result is behavioural [Marr:C]. The authors'
+  conclusion, that human-like generalisation needs biases stronger than those of LSTMs
+  and Transformers, is algorithmic only through the linking inference that the rule a
+  learner adopts on data ambiguous between a linear and a hierarchical rule reveals its
+  inductive bias, by elimination over the architectures tested; no representation was
+  examined [@yedetore2023poor]. [Marr:C/A] Chapter 02 (Table 2, Section 3 and its reply to
+  Mahowald et al., Table 7, Summary) and digest 02 now tag it so, as Chapter 09 and
+  digest 09 already did, and apply the same tag to McCoy et al. (2020) and Lan et al.
+  (2024), which rest on the same inference. Chapter 10 (table C1 and digest 10) still tags
+  these results [Marr:A] (wording proposed to the sync stage).
+
+**T08 (bibliography). Yedetore et al. (2023): the 8.5-million-word figure.**
+
+- F5. Section 6.4 of the ACL Anthology full text (p. 9378) was read: "By age 3, American
+  children receive approximately 10 to 33 million words of input (Hart and Risley, 1995),
+  and the 8.5 million of our training set is near the lower end of that range." The
+  authors add that a training set nearer 33 million words "would have been ideal" but that
+  their source "did not contain enough text to make this possible". The corpus was the
+  North American English portion of CHILDES without the children's own utterances, 9.6
+  million words, of which 90% was used for training (section 4.1, p. 9372)
+  [@yedetore2023poor]. [Marr:C] [Evidence:computational] The check is now in each
+  yedetore2023poor record, with claim fidelity unchanged (supported), not only in the
+  mueller2023plant record and D2. Chapters 00, 02 and 09 state the figure correctly (8.5
+  million words, which the authors place near the lower end of a three-year-old's input);
+  8.5 million is just below the cited range's lower bound of 10 million, so "near the
+  lower end" is the authors' wording, quoted as such.
+
+**Adversarial check, round 3** (2026-12-07, LLM-assisted). The three sources were re-read
+independently (ACL Anthology 2024.cl-4.8 and arXiv 2210.15303 v3; arXiv 2612.01176 v2;
+ACL Anthology 2023.acl-long.521, sections 4.1, 6.4 and 7). F1, F4 and F5 are confirmed;
+the following were corrected.
+
+- F1 addition: Lampinen's eight-shot prompts are not all nested; section 3.3 says their
+  examples were "either sentences with at least a short nested structure, or basic
+  sentences with only a single noun and verb". Chapters 12 and 09 and digest 12 now say
+  "mostly nested" (Chapter 12: "a prompt of grammatical example sentences", no longer
+  "grammatical nested sentences"). Chapter 12 also now gives the deeper-nesting error
+  (0.39) and names the condition it stayed below (the easier one without the prefix).
+- F2 correction: the preprint does not compare its result with Lampinen's directly; that
+  the two need not conflict is an inference. Chapters 09 and 12 and digests 09 and 12 now
+  mark it as the review's inference and add that the models differ too (Chinchilla
+  against 12 open-weight models), besides stimuli, human samples and tasks.
+- F2 addition (charter §4.2): in the preprint's deep sentence-completion task, proprietary
+  post-trained models outperformed humans at depths 2 to 4 (p = 0.010) and converged with
+  them from depth 5; the authors call this a transient gap whose cause their study cannot
+  resolve [@zhang2026humanlike]. [Marr:C] [Evidence:computational] The parity finding is
+  therefore specific to agreement judgements. Chapter 12 now scopes its conclusion to
+  agreement judgements ("was not found at greater depths" rather than "not at greater
+  depths") and reports the completion result; digest 12 reports it in the
+  nested-agreement challenge. The zhang2026humanlike record holds the quotation.
+- F2 wording: "statistically indistinguishable from humans, not better" (Chapter 12) now
+  reads "with no significant gain over them", the authors' finding ("neither the zero-shot
+  nor the 8-shot evaluation conditions revealed gains relative to humans"; Llama 3 70B's
+  estimate, 0.689, is above the human mean, p = 0.087).
+- F4 follow-through: Chapter 02 tagged the Mueller and Linzen inference sentence [Marr:A]
+  after calling it "the same linking inference" that it tags [Marr:C/A] for Yedetore et
+  al.; it is now [Marr:C/A], as is the matching parenthesis in digest 02 claim 6. The Lan
+  et al. sentence no longer suggests that the authors themselves apply the review's
+  linking inference.
 
 ## Sources
 

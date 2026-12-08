@@ -193,11 +193,11 @@ Table 2. Paradigms bearing on structure dependence.
 | Crain & Nakayama 1987, elicited questions | 30 children, 3–5 years | No structure-independent rule | C | contested (Ambridge et al. 2008) |
 | Lidz et al. 2003, preferential looking and corpus | Infants of 16–18 months (22 analysed) | Anaphoric *one* read as a constituent | C | contested (Regier & Gahl 2004; Pearl & Lidz 2009) |
 | Culbertson & Adger 2014, artificial language | Adults | Structural similarity preferred to surface order | C/A | single study |
-| McCoy et al. 2020, sequence-to-sequence networks | 9 sequential models plus tree-structured models | Across architectures, only tree-structured models hierarchical on both tasks | A | single study |
-| Yedetore et al. 2023, child-directed speech | LSTMs, Transformers | Linear-rule generalisation, convergent with McCoy et al. | A | single study |
+| McCoy et al. 2020, sequence-to-sequence networks | 9 sequential models plus tree-structured models | Across architectures, only tree-structured models hierarchical on both tasks | C (to A) | single study |
+| Yedetore et al. 2023, child-directed speech | LSTMs, Transformers trained on 8.5 million words of CHILDES | Linear-rule generalisation, convergent with McCoy et al. | C (to A) | single study |
 | Mueller & Linzen 2023, child-directed pretraining | T5-style encoder–decoder Transformers of varying depth, pretrained on 5 million words of CHILDES, then fine-tuned on ambiguous examples | Question formation: a majority hierarchical preference (0.73 in the best, eight-layer model; 0.49 with two layers), which web text reached "well over 50%" only at 100 million words; passivisation near ceiling for every corpus; depth matters more than width | C (to A) | single study |
-| Wilcox, Futrell & Levy 2024, filler–gap dependencies and islands | Language models trained on adult-directed text, the smallest on 90 million tokens | Filler–gap contingency, unboundedness and islands acquired, with some failures | A | contested (Lan et al. 2024) |
-| Lan, Chemla & Katzir 2024, parasitic gaps and across-the-board movement | Networks on child-sized corpora | Wh-movement not approximated, contesting Wilcox et al. 2024 | A | single study |
+| Wilcox, Futrell & Levy 2024, filler–gap dependencies and islands | Language models trained on adult-directed text, the smallest on 90 million tokens | Filler–gap contingency, unboundedness and islands acquired, with some failures | C (to A) | contested (Lan et al. 2024) |
+| Lan, Chemla & Katzir 2024, parasitic gaps and across-the-board movement | Networks on child-sized corpora | Wh-movement not approximated, contesting Wilcox et al. 2024 | C (to A) | single study |
 
 *Evidence from learners.* Crain and Nakayama elicited questions from thirty children aged
 three to five, who "unerringly hypothesize structure-dependent rules" that are insensitive
@@ -256,51 +256,59 @@ a hierarchical rule. Most sequential architectures generalised question formatio
 linearly. Two preferred the hierarchical rule: a GRU with location-based attention and a
 simple recurrent network with content-based attention. Only the tree-structured models
 chose the hierarchical rule on both question formation and tense reinflection
-[@mccoy2020syntax] [Marr:A]. LSTMs and Transformers trained on child-directed speech
-generalised "in a way more consistent with an incorrect linear rule". The authors conclude
-that the results "suggest that human-like generalization from text alone requires stronger
-biases than the general sequence-processing biases of standard neural network
-architectures" [@yedetore2023poor]. Their 8.5 million words of child-directed speech lie,
-by the authors' estimate, "near the lower end" of the 10 to 33 million words American
-children receive by age three [@yedetore2023poor]. In deeper encoder–decoder Transformers, however,
-pretraining on child-directed speech induced a partial hierarchical bias. Mueller and
-Linzen pretrained T5-style models on 5 million words of English child-directed speech from
-CHILDES, which they call "a developmentally plausible amount of data" and which is below
-Yedetore and colleagues' figure, and then fine-tuned them on examples consistent with both
-a linear and a hierarchical rule. On question formation the best (eight-layer) model moved
-the main auxiliary in 0.73 of generalisation items and a two-layer model in 0.49; depth
-mattered more than width, and the preference is a majority, not a consistent, one. Simple Wikipedia
-and web text needed 100 million words, and Wikipedia 1 billion, to reach "well over 50%".
-On passivisation, models pretrained on every corpus were at or near ceiling from 10
-million words, so that task shows little advantage for child-directed data. Only English,
-two transformations and T5-like models were tested, and the pretraining checkpoint was the
-one at which the syntactic tasks performed best [@mueller2023plant] [Marr:C]. The linking
-inference is that the rule a pretrained model adopts on ambiguous fine-tuning data reveals
-the inductive bias that pretraining induced [Marr:A]; no representation was examined.
-Crain and Nakayama's children, by contrast, "unerringly" hypothesised structure-dependent
-rules [@crain1987structure], and both model set-ups include task training that children do
-not receive. On this chapter's inference a 0.73 majority falls short of that
-near-categorical profile, and the two child-scale studies, from overlapping authors, point
-in opposite directions [@yedetore2023poor; @mueller2023plant] [Marr:C]. No symbolic-camp
-reply specific to this study was found, so it remains a partial exception. Lan, Chemla and
+[@mccoy2020syntax] [Marr:C]. LSTMs and Transformers trained on child-directed speech
+generalised "in a way more consistent with an incorrect linear rule" [@yedetore2023poor]
+[Marr:C]. The authors conclude that the results "suggest that human-like generalization
+from text alone requires stronger biases than the general sequence-processing biases of
+standard neural network architectures" [@yedetore2023poor]. That conclusion, like McCoy
+and colleagues' contrast between tree-structured and sequential models, is algorithmic and
+rests on a linking inference: the rule a learner adopts on data ambiguous between a linear
+and a hierarchical analysis reveals its inductive bias, so, by elimination over the
+architectures Yedetore and colleagues tested, the general sequence-processing biases of
+LSTMs and Transformers did not suffice to yield the hierarchical rule from this input
+[Marr:C/A]; no representation was examined. Their 8.5 million words of child-directed
+speech lie, by the authors' estimate, "near the lower end" of the 10 to 33 million words
+American children receive by age three [@yedetore2023poor]. In deeper encoder–decoder
+Transformers, however, pretraining on child-directed speech induced a partial hierarchical
+bias. Mueller and Linzen pretrained T5-style models on 5 million words of English
+child-directed speech from CHILDES, which they call "a developmentally plausible amount of
+data" and which is below Yedetore and colleagues' figure, and then fine-tuned them on
+examples consistent with both a linear and a hierarchical rule. On question formation the
+best (eight-layer) model moved the main auxiliary in 0.73 of generalisation items and a
+two-layer model in 0.49; depth mattered more than width, and the preference is a majority,
+not a consistent, one. Simple Wikipedia and web text needed 100 million words, and
+Wikipedia 1 billion, to reach "well over 50%". On passivisation, models pretrained on
+every corpus were at or near ceiling from 10 million words, so that task shows little
+advantage for child-directed data. Only English, two transformations and T5-like models
+were tested, and the pretraining checkpoint was the one at which the syntactic tasks
+performed best [@mueller2023plant] [Marr:C]. By the same linking inference, the rule a
+pretrained model adopts on ambiguous fine-tuning data reveals the inductive bias that
+pretraining induced [Marr:C/A]; no representation was examined. Crain and Nakayama's
+children, by contrast, "unerringly" hypothesised structure-dependent rules
+[@crain1987structure], and both model set-ups include task training that children do not
+receive. On this chapter's inference a 0.73 majority falls short of that near-categorical
+profile, and the two child-scale studies, from overlapping authors, point in opposite
+directions [@yedetore2023poor; @mueller2023plant] [Marr:C]. No symbolic-camp reply
+specific to this study was found, so it remains a partial exception. Lan, Chemla and
 Katzir argue that networks trained on child-sized corpora "do not succeed in acquiring or
 even adequately approximating wh-movement" in parasitic gaps, where "an otherwise
 impossible gap inside an island is made possible by a separate gap elsewhere", and in
 across-the-board extraction, where a gap inside one conjunct becomes good "where there is
 a gap in the other conjunct as well" (glosses from the authors' manuscript). Enriched data
-helped one model, which the authors take as tentative support for the POS argument
-[@lan2024large] [Marr:A]. This answered Wilcox, Futrell and Levy, who reported that
-language models acquire filler–gap dependencies (between a displaced phrase and the
-position where it is interpreted) together with their unboundedness and island constraints
-(structures that block such dependencies), and who took this as evidence against the POS
-argument "for this particular structure" [@wilcox2024using]. Their models saw
-adult-directed text; the smallest, trained on 90 million tokens of Wikipedia, had about an
-eight-year-old's input by the authors' estimate and did about as well as far larger
-models, though the authors also report acquisition failures in some cases (checked against
-the authors' 2021 manuscript, not the journal version). No published reply by Wilcox and
-colleagues to Lan and colleagues was found, so the filler–gap case remains contested.
-Chapter 10 treats these studies as tests of models. Here they estimate what a learner
-without built-in hierarchy extracts from realistic input.
+helped one model, which the authors take as tentative support for the POS argument, a
+conclusion about the learner that rests on the same linking inference [@lan2024large]
+[Marr:C/A]. This answered Wilcox, Futrell and Levy, who reported that language models
+acquire filler–gap dependencies (between a displaced phrase and the position where it is
+interpreted) together with their unboundedness and island constraints (structures that
+block such dependencies), and who took this as evidence against the POS argument "for this
+particular structure" [@wilcox2024using]. Their models saw adult-directed text; the
+smallest, trained on 90 million tokens of Wikipedia, had about an eight-year-old's input
+by the authors' estimate and did about as well as far larger models, though the authors
+also report acquisition failures in some cases (checked against the authors' 2021
+manuscript, not the journal version). No published reply by Wilcox and colleagues to Lan
+and colleagues was found, so the filler–gap case remains contested. Chapter 10 treats
+these studies as tests of models. Here they estimate what a learner without built-in
+hierarchy extracts from realistic input.
 
 *The challenge from language models.* Mahowald and colleagues state the challenge in its
 strongest form: language models "have already overturned claims about the fundamental
@@ -315,9 +323,10 @@ it covers structure dependence, not the in-principle claim made for recursion
 "including learning from more realistic kinds and amounts of data", would allow testing
 "more general versions" of the argument [@mahowald2024dissociating]. Second, at child
 scale most results go the other way for the constructions tested [@yedetore2023poor;
-@lan2024large] [Marr:A]. The reply does not dispose of the two partial exceptions above:
-filler–gap learning from adult-directed text [@wilcox2024using], and a majority
-hierarchical preference at child scale in deeper encoder–decoder models
+@lan2024large] [Marr:C/A]: the results are behavioural, and they bear on the learner's
+biases through the linking inference stated above. The reply does not dispose of the two
+partial exceptions above: filler–gap learning from adult-directed text [@wilcox2024using],
+and a majority hierarchical preference at child scale in deeper encoder–decoder models
 [@mueller2023plant]. The learner premise therefore holds for most learners and
 constructions tested at child scale and remains contested at its edges.
 
@@ -1137,7 +1146,7 @@ Table 7. Biolinguistic claims by Marr level.
 | Claim | Level | Strength | Principal qualification |
 |-------|-------|----------|-------------------------|
 | Rules are structure-dependent | C | Strong | Data premise disputed; hierarchy vs language-specific constraint unseparated |
-| Learners need hierarchy in their representations | A | Strong for most learners and constructions tested at child scale; contested at the edges | Filler–gap and island learning by models trained on adult-directed text (Wilcox et al. 2024); a majority (0.73), not consistent, hierarchical preference on question formation in deeper networks pretrained on 5 million words of child-directed speech (Mueller & Linzen 2023); "overturned" claim from models trained at scale; developmental replications sparse |
+| Learners need hierarchy in their representations | A | Strong for most learners and constructions tested at child scale; contested at the edges | Evidence behavioural (C), bearing on A through the linking inference that the rule a learner adopts on ambiguous data reveals its inductive bias; filler–gap and island learning by models trained on adult-directed text (Wilcox et al. 2024); a majority (0.73), not consistent, hierarchical preference on question formation in deeper networks pretrained on 5 million words of child-directed speech (Mueller & Linzen 2023); "overturned" claim from models trained at scale; developmental replications sparse |
 | Comprehension builds constituents incrementally | A | Strong where models are compared | Parser varies; linear effects widespread |
 | A left fronto-temporal network computes structure | I | Strong for the network, contested for nodes | BA44 vs pMTG; no syntax-selective region per individual |
 | Frequency tagging indexes constituency | I | Weak; strong only for endogenous multi-word units | Registered null; prosody; task chunking; structure and lexical probability coded jointly in intracranial high gamma (preprint) |
@@ -1166,7 +1175,9 @@ biological story told about that fact.
   child-directed speech, which showed a majority (0.73), not a consistent, hierarchical
   preference on question formation, contest it, and the claim that language models have
   "overturned" impossibility claims about acquiring hierarchical structure is answered
-  only for the constructions tested at child scale. [Marr:C]; learner evidence [Marr:A].
+  only for the constructions tested at child scale. [Marr:C]; learner evidence [Marr:C],
+  bearing on [Marr:A] through the linking inference that the rule a learner adopts on
+  ambiguous data reveals its inductive bias.
 - Merge, binary set formation applied to its own outputs, yields hierarchy, discrete
   infinity and role–filler independence by construction. It is atemporal and fixes no
   algorithm. Chomsky now restates it over a workspace with a resource restriction built in,
@@ -1335,3 +1346,19 @@ biological story told about that fact.
 - S09: "consistent in imaging" (thesis, Table 7, Summary, digest) is scoped to imaging that localises language regions in individual participants, the studies the chapter cites; note 15 records group-level deduction studies placing left inferior frontal cortex in the deductive network, which this chapter does not review. Table 7's group counter-evidence is named as concerning relational matrix items.
 - S14: the Section 3 thesis now says the learner premise grew stronger for most learners tested at child scale, matching the reply to Mahowald et al., Table 7 and the Summary; the Yedetore et al. input estimate now carries its citation; "so depth mattered more than width" no longer presents the depth comparison alone as showing the width result; the digest no longer uses a citation as a grammatical subject.
 - S19: the human Open question (chapter and digest) said the measures (accuracy, response time, Broca's-area recruitment) were what "Hunter's test specifies"; Hunter specifies the matched comparison and names no measure, as the `hunter2025kallini` record states, so the attribution is now limited to the comparison. In Section 8 the response-time and equal-accuracy contrast is attributed to Musso et al. only (the `tettamanti2002neural` record reports activation alone), with the tag changed from [Marr:I] to [Marr:A/I], since response time is processing evidence. The Summary bullet names non-adjacent dependencies.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T07 (consistency), Section 3: Yedetore et al.'s behavioural result is retagged [Marr:C] (was untagged, and [Marr:A] in Table 2 and the reply to Mahowald et al.), matching the Mueller and Linzen result and note 20 D2; the authors' algorithmic conclusion (stronger biases needed) now carries the linking inference, stated once for the learner studies: the rule a learner adopts on ambiguous data reveals its inductive bias, so, by elimination over the architectures tested, general sequence-processing biases did not suffice [Marr:C/A]; no representation was examined.
+- T07, Section 3: for the same reason McCoy et al.'s behavioural result is retagged [Marr:C] and Lan et al.'s [Marr:C/A] (was [Marr:A]); the reply to Mahowald et al. is retagged [Marr:C/A] with the linking inference; the Mueller and Linzen sentence now says "by the same linking inference".
+- T07, Table 2: the McCoy et al., Yedetore et al., Wilcox et al. and Lan et al. rows move from A to C (to A), as the Mueller and Linzen row already reads; the Yedetore et al. row gives the training size (8.5 million words of CHILDES, checked in section 6.4 of the paper, now recorded in the yedetore2023poor records, note 20 pass p92).
+- T07, Table 7 and Summary: the learner-premise row (level A, the claim's level) and the Summary bullet now say that the learner evidence is behavioural [Marr:C] and bears on the algorithmic claim through the stated linking inference.
+- Digest updated to match (thesis, key claim 6, strongest evidence, the Mahowald et al. challenge, the hierarchical-recursion and systematic-generalisation verdicts).
+- Cross-chapter: Chapter 09 and Chapter 00 already tag these learner results [Marr:C/A] with the same linking inference; Chapter 10 (table C1 and its digest) still tags them [Marr:A], and a matching retag was proposed for it.
+
+### Adversarial check, round 3 (2026-12-07)
+
+- T07, Section 3: the Mueller and Linzen inference sentence, which says "by the same linking inference", was still tagged [Marr:A]; retagged [Marr:C/A] to match the Yedetore et al. inference it refers to. Digest claim 6's matching parenthesis retagged the same way.
+- T07, Section 3: the Lan et al. sentence read as if the authors themselves applied the review's linking inference; it now says that their conclusion about the learner rests on that inference.
+- T07, Section 3: "did not suffice" now says for what ("to yield the hierarchical rule from this input"); the Section 3 paragraphs edited in this round were rewrapped.
+- Checked without change: Table 2 (C (to A) rows; 8.5 million words of CHILDES, confirmed in Yedetore et al. sections 4.1 and 6.4), Table 7 and the Summary; Chapter 12 does not cite yedetore2023poor, and Chapter 09 already tags these results [Marr:C/A] with the linking inference; evidence-matrix sections E08.14 and E12.8 already read C/A with the inference stated.

@@ -586,23 +586,32 @@ result whose authors call the Transformers' mechanisms for syntactic processing 
 understood. [Marr:C] That comparison has been challenged: the models were tested zero-shot
 and the humans after instruction and training. On the same stimuli a 70B-parameter
 decoder-only Transformer was also worse than chance zero-shot in two difficult conditions,
-but with a two-shot prompt it beat the human error rates in every condition, while a
-reanalysis of the (Italian) human data found people not clearly above chance on the hardest
-structures at first encounter; this study, too, reports no mechanism [@lampinen2024can].
-[Marr:C] No reply by Lakretz and colleagues was located; critics of such comparisons answer
-that prompting choices can change results and need not make the comparison with humans
-fairer [@dentella2025language]. [Marr:C] A later preprint, not peer reviewed, qualifies
-both sides. Across 12 open-weight models and 42 online participants tested in English at
-total depths of 1 to 10, most models were below chance at most intermediate depths
-zero-shot, especially when total depth exceeded three, while humans were above chance at
-56 of 65 positions where the nouns' numbers varied at random (mean accuracy 0.67, against
-0.59 for the best model); with an eight-shot prompt taken from Lampinen's study, accuracy
-rose in all but one model, but the drop at intermediate depths persisted and the two best
-models reached parity with humans, not superiority. GPT-2 small fine-tuned on
-centre-embeddings of depth 1 to 5 rose from 0.49 to 0.73 mean accuracy but showed only
-"some limited capacity to generalize this improvement to untrained depths" (6 and 7)
-[@zhang2026humanlike]. [Marr:C] On the section's linking inference, that weak transfer
-gives no evidence of a depth-unbounded procedure. [Marr:C/A] The authors explain human centre-embedding difficulty by exposure rather than
+but with two-shot prompts (two short nested sentences) it beat the human error rates in
+every condition, as it did with eight-shot prompts (eight sentences of varying length,
+mostly nested, at most two of the long type), and under the eight-shot prompts a deeper
+nesting not tested in humans raised its error in the hardest condition but left it below
+the human error in an easier one; a reanalysis of the (Italian) human data found people
+not clearly above chance on the hardest structures at first encounter; this study, too,
+reports no mechanism [@lampinen2024can]. [Marr:C] No reply by Lakretz and colleagues was
+located; critics of such comparisons answer that prompting choices can change results and
+need not make the comparison with humans fairer [@dentella2025language]. [Marr:C] A later
+preprint, not peer reviewed, whose authors include Lampinen, qualifies both sides. Across
+12 open-weight models and 42 online participants tested in English at total depths of 1 to
+10, most models were below chance at most intermediate depths zero-shot, especially when
+total depth exceeded three, while humans were above chance at 56 of 65 positions where the
+nouns' numbers varied at random (mean accuracy 0.67, against 0.59 for the best model);
+with one of the eight-shot prompts from Lampinen's study, accuracy rose in all but one
+model, but the drop at intermediate depths persisted and the two best models reached
+parity with humans, not superiority. The authors describe Lampinen's result as models
+outperforming humans on shallow, ecologically realistic centre-embedding and present
+theirs as a test at greater depths, without comparing the two results directly; the
+models, stimuli, human samples and tasks differ, so, on this review's inference, prompted
+parity there does not contradict prompted superiority on the earlier stimuli. GPT-2 small
+fine-tuned on centre-embeddings of depth 1 to 5 rose from 0.49 to 0.73 mean accuracy but
+showed only "some limited capacity to generalize this improvement to untrained depths" (6
+and 7) [@zhang2026humanlike]. [Marr:C] On the section's linking inference, that weak
+transfer gives no evidence of a depth-unbounded procedure. [Marr:C/A] The authors explain
+human centre-embedding difficulty by exposure rather than
 working-memory limits, a reading reported here, not adopted, and call their results
 "largely neutral" on whether human linguistic representations are recursive; no reply was
 located, and on this review's reading the study does not target the
@@ -1413,3 +1422,17 @@ measured performance with content effects and inductive biases [@lake2019human;
 - Honesty (charter section 4.2), Section 7 response and digest challenge: the Crain and Nakayama comparison ("unerringly") was stated without its challenge, which Chapter 02 reports as contested; added that children occasionally make structure-dependence errors, which Ambridge, Rowland and Pine take as evidence against an innate constraint (ambridge2008structure, verified, note 02). The inference that a 0.73 majority falls short of a near-categorical profile is unchanged.
 - S15 (D6), Section 7: "especially beyond depth three" now reads "especially when total depth exceeded three" (the record's wording); "no reply has yet appeared" now reads "no reply was located", the review's standard wording for a search result.
 - Residual: the 8.5-million-word figure and its age-3 comparison are cited to yedetore2023poor but recorded, with locator (sec. 6.4), in the mueller2023plant record and note 20 D2, not in the yedetore2023poor records, which hold the abstract only; a later verification pass could copy the check there.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T06, Section 7 (check corrected): the Lampinen (2024) sentence was re-checked against the published full text (ACL Anthology 2024.cl-4.8; arXiv 2210.15303 v3 compared). The main experiments used both two-shot prompts (two short nested sentences) and eight-shot prompts (eight sentences, at most two of the long type), three of each; the sentence now reports both, and adds that the deeper-nesting result was run under the eight-shot prompts and stayed below the human error in an easier condition. The two-shot and eight-shot descriptions are therefore consistent: the preprint used one of Lampinen's own eight-shot prompts (the one printed in his paper), confirmed in its supplement S5.4.
+- T06, Section 7 (charter section 4.2): the Zhang et al. preprint (not peer reviewed) is now said to have Lampinen among its authors, its prompt is "one of the eight-shot prompts from Lampinen's study", and the authors' own reconciliation is reported: they describe Lampinen's result as superiority on shallow, realistic centre-embedding and theirs as a test at greater depths, with different stimuli, human samples and tasks, so prompted parity there does not contradict prompted superiority on the earlier stimuli. No reply to either study by Lakretz and colleagues was located.
+- T08 (residual of the round-2 adversarial check, resolved): the full-text check of Yedetore et al. (2023) section 6.4 (8.5 million training words "near the lower end" of the 10 to 33 million words American children receive by age 3) is now in the yedetore2023poor records (note 20, pass p92); the Section 7 wording matches it, so no text change.
+- Digest: the nested-agreement challenge and the hierarchical-recursion verdict updated to match (both prompt types; the preprint's authorship, depth range, prompt source and reconciliation; not peer reviewed).
+
+### Adversarial check, round 3 (2026-12-07)
+
+- T06, Section 7: the eight-shot prompts are now described as "mostly nested" (Lampinen's section 3.3: nested or single-verb basic sentences).
+- T06, Section 7: the reconciliation sentence no longer presents compatibility as the authors' reading; they describe Lampinen's result as superiority on shallow, "ecologically realistic" centre-embedding and test greater depths without comparing the two directly, so "does not contradict" is marked as this review's inference, and the models are added to the differences (Chinchilla against 12 open-weight models). Paragraph rewrapped.
+- Digest: the nested-agreement challenge says the same ("its authors read the two results as compatible" replaced).
+- Checked without change: the two-shot and eight-shot statements, the 7B, deeper-nesting and reanalysis clauses, and the preprint's figures (56 of 65, 0.67, 0.59, all models but one, parity of the best two) match the published Lampinen paper, arXiv 2612.01176 v2 and the records; the 8.5-million-word statement matches Yedetore et al. section 6.4 (T08).

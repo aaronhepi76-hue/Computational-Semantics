@@ -22,10 +22,13 @@ abstract variables), yet these are approximate, mixed with other pathways and de
 seed, model and training data; in the sources reviewed no recursive mechanism for nested
 dependencies has been shown in any trained language model, and the below-chance failure on
 nested agreement has an identified mechanism behind it only in the LSTM (for transformers
-it is a zero-shot result, confined to some conditions, that a two-shot prompt removed in a
-larger model). Because of the non-linear representation dilemma, illusions, parasite
-features, non-identifiability and shortcuts, an implementation claim is informative only
-relative to a stated map class with controls and generalisation tests;
+it is a zero-shot result, confined to some conditions, that two-shot or eight-shot prompts
+removed in a larger model on the stimuli tested; at greater depths a preprint, not peer
+reviewed, finds it in most of 12 models, with prompting bringing the best two to parity
+with humans, not beyond [@zhang2026humanlike]). Because of the non-linear representation
+dilemma, illusions, parasite features, non-identifiability and shortcuts, an
+implementation claim is informative only relative to a stated map class with controls and
+generalisation tests;
 the chapter derives ten criteria (K1–K10), met by compiled models by construction and by no
 pretrained-language-model mechanism jointly. Positive findings support a vindication reading
 and a challenge reading, which answer different questions and are compatible, plus a
@@ -100,15 +103,20 @@ deflationary reading.
     below chance on nested long-range dependencies (transformers only in one or both
     incongruent conditions of the lengthened embedded dependency, and above chance on the
     main one), where trained humans stayed narrowly above chance [@lakretz2021mechanisms;
-    @lakretz2022transformers]. [Marr:C] With a two-shot prompt a larger transformer beat
-    the human error rates in every condition, and a reanalysis finds first-encounter human
-    performance on the hardest structures not clearly above chance [@lampinen2024can].
-    [Marr:C] Linking inference: only the LSTM failure was predicted by an identified
+    @lakretz2022transformers]. [Marr:C] With two-shot or eight-shot prompts a larger
+    transformer beat the human error rates in every condition on those stimuli, and a
+    reanalysis finds first-encounter human performance on the hardest structures not
+    clearly above chance [@lampinen2024can]. [Marr:C] On synthetic centre-embeddings of
+    total depth 1 to 10, a preprint (not peer reviewed) finds most of 12 models below
+    chance at intermediate depths zero-shot and, with Lampinen's eight-shot prompt, the
+    best two at parity with humans, not beyond [@zhang2026humanlike]. [Marr:C] Linking
+    inference: only the LSTM failure was predicted by an identified
     mechanism, so only it bears on the algorithm (a single-slot store); the transformer
     results are behavioural. [Marr:C/A] Strength: established for the LSTM with caveats
-    (small human margin); contested for transformers (below chance zero-shot only; a
-    two-shot prompt reversed it in a larger model). The recursive-mechanism gap is a
-    documented absence in the sources reviewed. [Marr:A/I]
+    (small human margin); contested for transformers (below chance zero-shot; a few-shot
+    prompt reversed it in a larger model on the long-nested stimuli, while at greater
+    depths prompting gave parity, not superiority, in a preprint not peer reviewed). The
+    recursive-mechanism gap is a documented absence in the sources reviewed. [Marr:A/I]
 14. **Criteria verdict.** No mechanism in a pretrained language model has been shown to meet
     all of K1–K10 (the chapter's own synthesis). [Marr:A/I]
 15. **Level of activations.** Whether a continuous subspace implements a discrete variable or
@@ -170,14 +178,25 @@ deflationary reading.
   heads more than the symbol abstraction heads (the chapter's inference)
   [@alsaeedi2025emergence]. Status: open. [Marr:A/I]
 - **Nested agreement, zero-shot versus prompted.** A larger transformer was also below
-  chance zero-shot on the long-nested stimuli, but with a two-shot prompt beat the human
-  error rates in every condition; a reanalysis finds first-encounter human performance on
-  the hardest structures not clearly above chance, and the comparison was unmatched
-  (instructions and training, language, response type) [@lampinen2024can]. [Marr:C]
-  Response: no reply by Lakretz and colleagues found; critics reply in general terms that it is not clear that
-  trying several prompts makes the comparison with humans fair [@dentella2025language].
-  Status: contested; neither side reports a mechanism, so the recursive-mechanism question
-  stays open in both directions.
+  chance zero-shot on the long-nested stimuli, but with two-shot prompts (two short nested
+  sentences) beat the human error rates in every condition, as it did with eight-shot
+  prompts (eight sentences, mostly nested, at most two of the long type); a reanalysis finds
+  first-encounter human performance on the hardest structures not clearly above chance,
+  and the comparison was unmatched (instructions and training, language, response type)
+  [@lampinen2024can]. [Marr:C] Response: no reply by Lakretz and colleagues found; critics
+  reply in general terms that it is not clear that trying several prompts makes the
+  comparison with humans fair [@dentella2025language]. Qualification: a preprint (not peer
+  reviewed) whose authors include Lampinen took his eight-shot prompt to synthetic
+  centre-embeddings of total depth 1 to 10; zero-shot, most of 12 models were below chance
+  at most intermediate depths where 42 English-speaking adults were above chance at 56 of
+  65 positions, and with the prompt the two best models reached parity with humans, not
+  superiority; the authors describe the earlier result as superiority on shallow
+  centre-embedding without comparing the two directly, and since models, stimuli, human
+  samples and tasks differ, the two need not conflict (the chapter's inference); in the
+  preprint's sentence-completion task proprietary models outperformed humans at depths 2
+  to 4 and converged with them from depth 5 [@zhang2026humanlike]. [Marr:C] Status:
+  contested; no study reports a mechanism, so the recursive-mechanism question stays open
+  in both directions.
 - **Systematicity objection.** Fodor and McLaughlin deny tensor-product constituents causal
   efficacy and demand nomological necessity [@fodor1990connectionism]; Smolensky's
   programme replies [@smolensky1988proper; @smolensky1990tensor;
@@ -206,9 +225,12 @@ deflationary reading.
   algorithmic format [@davies2024cognitive; @engels2025language]; K7 decides. [Marr:A/I]
 - **Recursion.** Below-chance nested agreement versus narrowly above-chance humans is
   suggestive evidence for a non-recursive solution in the LSTM, whose mechanism predicts
-  the failure; for transformers the contrast no longer tilts clearly, since a two-shot
-  prompt removed the below-chance profile in a larger model and the human margin is itself
-  in doubt [@lakretz2021mechanisms; @lakretz2022transformers; @lampinen2024can]. [Marr:C/A]
+  the failure; for transformers the contrast no longer tilts clearly, since a few-shot
+  prompt removed the below-chance profile in a larger model on the long-nested stimuli and
+  the human margin there is itself in doubt [@lakretz2021mechanisms;
+  @lakretz2022transformers; @lampinen2024can], while at greater depths a preprint (not
+  peer reviewed) finds the zero-shot profile in most of 12 models and prompted parity with
+  humans [@zhang2026humanlike]. [Marr:C/A]
   Linking inference: a below-chance profile (C) indicates a non-recursive procedure (A)
   only where a mechanism stands behind it.
 - **One LoT versus many; what emergent circuits mean.** Table 12.4 scores mechanisms on the
@@ -228,9 +250,9 @@ deflationary reading.
 | | Pretrained LMs | Symbol abstraction heads, model specified in advance, with token leakage; single study [@yang2025emergent] | [Marr:A/I] |
 | | Infants (ABA/ABB) | Behavioural effect contested | [Marr:C] |
 | Role–filler binding | Pretrained LMs | Supported, with mixtures at scale; predicate–argument partial [@feng2024language; @prakash2026language; @wang2023interpretability] | [Marr:A/I] |
-| Hierarchical recursion | LSTM and transformer LMs | Not shown in the sources reviewed; below chance on nesting zero-shot (LSTM, as its mechanism predicts; transformers in some conditions only); a prompted larger transformer beat the human error rates, no mechanism examined [@lakretz2021mechanisms; @lakretz2022transformers; @lampinen2024can] | [Marr:C/A]; [Marr:A/I] |
+| Hierarchical recursion | LSTM and transformer LMs | Not shown in the sources reviewed; below chance on nesting zero-shot (LSTM, as its mechanism predicts; transformers in some conditions only); a larger transformer with two-shot or eight-shot prompts beat the human error rates on the long-nested stimuli [@lakretz2021mechanisms; @lakretz2022transformers; @lampinen2024can]; at depths 1 to 10, most of 12 models below chance at intermediate depths zero-shot and the best two at parity with humans with an eight-shot prompt (preprint, not peer reviewed) [@zhang2026humanlike]; no mechanism examined in either | [Marr:C/A]; [Marr:A/I] |
 | | Small trained networks | Depth-bounded tree path-finding; tree-like structure with long training [@brinkmann2024mechanistic; @murty2023grokking] | [Marr:A/I] |
-| | Humans | Narrowly above chance on nesting after training; first-encounter reanalysis not clearly above chance on the hardest structures [@lakretz2021mechanisms; @lampinen2024can] | [Marr:C] |
+| | Humans | Narrowly above chance on nesting after training; first-encounter reanalysis not clearly above chance on the hardest structures [@lakretz2021mechanisms; @lampinen2024can]; English-speaking online adults above chance at 56 of 65 positions at depths 1 to 10 (preprint, not peer reviewed) [@zhang2026humanlike] | [Marr:C] |
 | Systematic OOD generalisation | Small trained networks | Comparison yes, composition no [@wang2024grokking]; shortcuts brittle [@liu2023transformers]; zero-shot hierarchical equality [@geiger2023relational] | [Marr:A/I]; [Marr:C/A] |
 | | Pretrained LMs | Partial K4 (disjoint-token decoding, one model) | [Marr:A/I] |
 | Truth-preserving inference | Fine-tuned encoders | Partial natural-logic structure [@geiger2020neural; @geiger2021causal] | [Marr:A/I] |
@@ -251,9 +273,11 @@ deflationary reading.
 - What makes models read roles from relations rather than memorise them, and can
   interventions alone separate the two?
 - Can intervention find a mechanism keeping two nested agreement dependencies apart, do
-  intermediate steps make failure capacity-shaped, and what mechanism does a two-shot
-  prompt recruit when it lets a larger transformer beat the human error rates? Does a human
-  advantage survive a matched human–model comparison?
+  intermediate steps make failure capacity-shaped, and what mechanism does a few-shot
+  prompt recruit when it lets a larger transformer beat the human error rates on the
+  long-nested stimuli, or brings models to parity with humans at greater depths
+  (preprint, not peer reviewed)? Does a human advantage survive a matched human–model
+  comparison?
 - Do binding and abstract-variable subspaces switch fillers categorically or by graded
   distance (K7)?
 - Do modern pretrained models have aligned logical operators meeting K4–K6, reused across

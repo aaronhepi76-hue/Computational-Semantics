@@ -17,7 +17,9 @@ the poverty-of-the-stimulus argument concerns the learner: learners without buil
 hierarchy trained at child scale mostly generalised linearly or failed on wh-movement, but
 models that learned filler–gap dependencies and islands from adult-directed text, and
 deeper networks that showed a majority (not consistent) hierarchical preference after
-pretraining on child-directed speech, contest it [Marr:C]; learner evidence [Marr:A].
+pretraining on child-directed speech, contest it [Marr:C]; learner evidence [Marr:C],
+bearing on the learner's biases [Marr:A] through the linking inference that the rule a
+learner adopts on ambiguous data reveals its inductive bias.
 Comprehension builds hierarchical constituents incrementally, and hierarchical models
 generally beat sequential ones fitted to the same neural data, though linear effects are
 widespread and the parser varies [Marr:A]. A left fronto-temporal network implements
@@ -63,9 +65,12 @@ story told about it.
    is far too rare to suffice [@legate2002empirical] [Marr:C]. *Contested.*
 6. The learner premise has grown stronger for most learners tested at child scale: most
    sequential networks generalise question formation linearly and only tree-structured
-   models are hierarchical on both tasks [@mccoy2020syntax] [Marr:A]; LSTMs and Transformers on child-directed
-   speech follow a linear rule [@yedetore2023poor]; networks on child-sized corpora fail
-   parasitic-gap and across-the-board wh-movement [@lan2024large] [Marr:A]. Two results
+   models are hierarchical on both tasks [@mccoy2020syntax] [Marr:C]; LSTMs and
+   Transformers trained on 8.5 million words of child-directed speech follow a linear rule
+   [@yedetore2023poor] [Marr:C]; networks on child-sized corpora fail parasitic-gap and
+   across-the-board wh-movement [@lan2024large] [Marr:C]. On the linking inference that
+   the rule a learner adopts on ambiguous data reveals its inductive bias, these results
+   bear on the learner's biases [Marr:C/A]. Two results
    cut the other way: language models trained on adult-directed text, the smallest on
    90 million tokens (about an eight-year-old's input by the authors' estimate), acquired
    filler–gap dependencies and islands, with some failures [@wilcox2024using], and
@@ -77,7 +82,7 @@ story told about it.
    consistent, hierarchical preference, which web text reached "well over 50%" only at 100
    million words; passivisation was near ceiling for every corpus; English, two tasks, T5
    only [@mueller2023plant] [Marr:C] (the bias pretraining induced is inferred from the rule
-   adopted [Marr:A]). *Single studies, mostly convergent at child scale; the two
+   adopted, by the same linking inference [Marr:C/A]). *Single studies, mostly convergent at child scale; the two
    child-scale studies, from overlapping authors, point in opposite directions; contested
    at the edges.*
 7. Adults learning an artificial language favour structural similarity over surface order
@@ -143,7 +148,10 @@ story told about it.
 - **Learners on ambiguous data** (nine sequential architectures, tree-structured models;
   LSTMs and Transformers on child-directed speech): sequential learners mostly chose the
   linear rule; only tree-structured models were hierarchical on both tasks
-  [@mccoy2020syntax; @yedetore2023poor] [Marr:A]. Deeper Transformers pretrained on 5
+  [@mccoy2020syntax; @yedetore2023poor] [Marr:C]; on the linking inference that the
+  adopted rule reveals the learner's inductive bias, the general sequence-processing
+  biases of the sequential architectures tested did not reliably yield the hierarchical
+  rule [Marr:C/A]. Deeper Transformers pretrained on 5
   million words of child-directed speech are a partial exception: a majority (0.73), not
   consistent, hierarchical preference on question formation [@mueller2023plant] [Marr:C].
 - **Modality independence** (23 studies, 316 signers; Nicaraguan Sign Language cohorts):
@@ -190,7 +198,7 @@ story told about it.
   children's actual input, where the evidence is too rare [@legate2002empirical]
   (the chapter's reading; recursion is claimed unlearnable in principle
   [@watumull2014recursion]); on matched data, models generalise linearly or fail
-  [@yedetore2023poor; @lan2024large]. The authors themselves say that learning "from more
+  [@yedetore2023poor; @lan2024large] [Marr:C/A]. The authors themselves say that learning "from more
   realistic kinds and amounts of data" would allow testing more general versions of the
   argument. Holds for most learners tested at child scale; does not cover
   [@wilcox2024using; @mueller2023plant].
@@ -311,12 +319,13 @@ story told about it.
   [Marr:A], network strong but nodes contested [Marr:I]. Emerging sign languages: present
   [Marr:C/A]. Williams syndrome: c-command present, pronouns delayed, raising very limited
   [@perovic2007complex] [Marr:C/A]. Agrammatic patients: recursive bracket problems spared
-  [Marr:I]. Sequential networks: mostly absent; tree-structured models: present [Marr:A].
+  [Marr:I]. Sequential networks: mostly absent; tree-structured models: present
+  [Marr:C/A].
   Songbirds: share vocal learning but, per Berwick and colleagues, lack the ability
   [@berwick2013evolution] [Marr:C].
 - **Systematic OOD generalisation.** Children: structure-dependent generalisation from
   rare evidence [Marr:C], source disputed. Adults: structure over surface order, single
-  study [Marr:C/A]. LSTMs and Transformers on child-directed speech: linear [Marr:A];
+  study [Marr:C/A]. LSTMs and Transformers on child-directed speech: linear [Marr:C/A];
   filler–gap contested; deeper Transformers pretrained on 5 million words of
   child-directed speech: a majority (0.73), not consistent, hierarchical preference on
   question formation [@mueller2023plant] [Marr:C]. Impossible languages: humans fail some

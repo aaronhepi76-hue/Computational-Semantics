@@ -16,7 +16,8 @@ and reuses a structured operation whatever its content [Marr:C/A]. A public symb
 helps build particular concepts in development (explicit false belief, exact large
 cardinalities, possibly flexible spatial conjunctions), but mature thought does not run on
 the machinery of natural language: landmark–geometry reorientation and structure-dependent
-arithmetic survive the loss or blocking of language, formal deduction does so on weaker
+arithmetic survive the loss or blocking of language, on convergent evidence that is thin in
+each line and not independently replicated, formal deduction does so on weaker
 evidence (no purely deductive task has been given in severe aphasia), and belief
 attribution, algebra, event semantics and visual recursion only in single cases or single
 studies; not all reasoning survives (relational reasoning suffers in aphasia), and exact
@@ -28,8 +29,9 @@ tracks minimum description length (MDL) are well supported behaviourally as a hu
 format, but their uniqueness is graded [Marr:C/A]. The best candidates for uniquely human
 operations are an attitude-embedding format (not mentalising depth) and structured
 counterfactual inference, and for both the case rests partly on the absence of animal tests
-[Marr:A]. Cross-domain structural priming, once cited for a shared structure-building code,
-failed a large-sample replication and is contested [Marr:A].
+[Marr:A]. A structure-building code shared with language is an inference, not a result;
+cross-domain structural priming, once cited for it, failed a large-sample replication and is
+contested [Marr:A].
 
 ## Key claims
 
@@ -106,25 +108,35 @@ failed a large-sample replication and is contested [Marr:A].
     [@monti2012thought; @amalric2016origins; @fedorenko2011functional]; logic inference
     recruits regions outside the perisylvian language regions [@monti2009boundaries], and
     the individually localised language network does not respond to syllogism difficulty
-    [@kean2026evidence] [Marr:I].
-    For deduction, imaging alone is contested [@prado2011brain]; necessity rests on BA 44
-    stimulation [@coetzee2022dissociating] and on two men with severe agrammatic aphasia who
+    [@kean2026evidence] [Marr:I]. Imaging shows whether the network is engaged, not
+    whether it is needed. For deduction, imaging is contested [@prado2011brain]; necessity
+    rests on one stimulation study in which inhibiting BA 44 in 15 healthy adults spared
+    deduction, called "preliminary causal evidence" by its authors
+    [@coetzee2022dissociating], and on two men with severe agrammatic aphasia who
     performed like controls on rule induction and above age norms on matrix reasoning but
     were given no purely deductive task [@kean2026evidence] [Marr:A/I]; frontal lesions
     with spared language impair deduction, showing only that language is not sufficient
-    [@reverberi2009cortical; @monti2012logic] [Marr:A/I]. Belief attribution (two single
+    [@reverberi2009cortical; @monti2012logic] [Marr:A/I]. Belief attribution (three single
     cases), algebra (one case), event semantics (two patients) and visual recursion (one
-    dual-task study) are extensions [@varley2000evidence; @apperly2006intact;
-    @klessinger2007algebra; @ivanova2021language; @martins2015representing] [Marr:A/I].
-    *Replicated with caveats* for reorientation and structure-dependent arithmetic; *single
-    studies* for deduction (one stimulation study, one study of two patients) beside
-    contested imaging; single cases or single studies for the extensions; not for reasoning
-    in general, since relational reasoning suffers in aphasia [@baldo2010relational], or for
-    exact-fact retrieval; licenses a necessity claim, not a format claim [Marr:C].
+    dual-task study) are extensions [@varley2000evidence; @varley2001severe;
+    @apperly2006intact; @klessinger2007algebra; @ivanova2021language;
+    @martins2015representing] [Marr:A/I]. *Convergent but thin; not independently
+    replicated* for reorientation (one small lesion series; dual-task evidence mixed) and
+    structure-dependent arithmetic (one lesion study of three patients; one algebra case;
+    imaging of mathematics in general); *single study* for deduction (one stimulation study
+    of 15 adults, with indirect support from two patients) beside contested imaging; single
+    cases or single studies for the extensions; not for reasoning in general, since
+    relational reasoning suffers in aphasia [@baldo2010relational], or for exact-fact
+    retrieval; licenses a necessity claim, not a format claim [Marr:C].
 13. **Built by language: false belief.** Homesigners fail it [@gagne2017visible]; sign
     access by about age 10 predicts it [@morgan2006nicaraguan; @pyers2009language;
     @schick2007language] [Marr:A]. *Replicated with caveats*: small, schooling-confounded
-    samples.
+    samples. On the aphasia side of the crossed pattern, three single cases with severe
+    loss of grammar (SA, MR, PH; two laboratories) kept first-order belief reasoning, and
+    PH alone non-verbal second-order false belief [@varley2000evidence; @varley2001severe;
+    @apperly2006intact] [Marr:A/I]; no aphasic counter-case was found, and left
+    temporo-parietal patients who failed non-verbal false belief [@samson2004left] are not
+    counted because their aphasia status was not checked. *Single cases*.
 14. **Recursive mental programs.** Sequence and shape difficulty track MDL
     [@amalric2017language; @planton2021theory; @sablemeyer2021sensitivity], with
     additivity [@sablemeyer2022language] [Marr:A] and primitive-specific codes
@@ -138,8 +150,11 @@ failed a large-sample replication and is contested [Marr:A].
     [@martins2019recursive] [Marr:I]; agrammatic patients solve bracketed arithmetic
     [@varley2005agrammatic] [Marr:A/I]. *Single studies*, convergent on structure-building
     without language; the dual-task result does not test whether the code is shared, which
-    its authors call open [@martins2017cognitive], so a code shared with language is an
-    inference suggested by lesion overlap, not a result [Marr:A]. Cross-domain priming
+    its authors call open [@martins2017cognitive]; what bears on a code shared with
+    language is one exploratory lesion correlation [@martins2019recursive] and the
+    unretested music and action primes [@vandecavey2016domain], and regional overlap shows
+    a shared locus [Marr:I], not a shared code [Marr:A], so a shared code is an inference,
+    not a result [Marr:A]. Cross-domain priming
     of relative-clause attachment [@scheepers2011structural; @vandecavey2016domain] failed
     a large-sample replication [@tooley2026lack; @lau2023representation] [Marr:A]:
     *contested*, with no reply found; the music and action primes have not been retested.
@@ -173,10 +188,12 @@ failed a large-sample replication and is contested [Marr:A].
 - **Lesion necessity** (severe aphasia): three agrammatic men solved bracketed problems
   [@varley2005agrammatic]; a small series reoriented by landmark and geometry under verbal
   load [@bek2010language]; PH (a single case) passed non-verbal second-order false belief
-  [@apperly2006intact]; two agrammatic men performed like controls on rule induction and
+  [@apperly2006intact], and SA and MR (single cases) kept theory-of-mind reasoning
+  [@varley2000evidence; @varley2001severe]; two agrammatic men performed like controls on rule induction and
   above age norms on matrix reasoning, though no purely deductive task was given, while
   the language network did not respond to deductive difficulty in healthy adults
-  [@kean2026evidence] [Marr:A/I].
+  [@kean2026evidence] [Marr:A/I]. Each is one study or single case; none has been
+  independently replicated.
 - **Crossed false-belief pattern** (Nicaraguan homesigners and signers): four homesigners
   failed false belief while passing visual perspective taking [@gagne2017visible]; among
   22 deaf Nicaraguans, access to sign by about 10 predicted success
@@ -228,10 +245,12 @@ failed a large-sample replication and is contested [Marr:A].
   [@prado2010recomposing]) and lesion insufficiency, with the generation and effortless
   reconciliations raised and argued against, not conceded [@monti2012logic]; individual
   localisers [@fedorenko2012language], weak reverse inference [@poldrack2006cognitive]
-  [Marr:I]. Imaging alone contested; the frontal-lesion study shows non-sufficiency of
-  language, not necessity [@reverberi2009cortical]; stimulation and two-patient aphasia
-  data [@coetzee2022dissociating; @kean2026evidence] support necessity for the inferential
-  core of deduction, with indirect lesion support (no purely deductive task) [Marr:A/I].
+  [Marr:I]. Imaging, which shows engagement rather than necessity, is contested; the
+  frontal-lesion study shows non-sufficiency of language, not necessity
+  [@reverberi2009cortical]; one stimulation study of 15 adults, called preliminary by its
+  authors [@coetzee2022dissociating], and two-patient aphasia data [@kean2026evidence]
+  support necessity for the inferential core of deduction, with indirect lesion support
+  (no purely deductive task); neither line is independently replicated [Marr:A/I].
 - **Relational reasoning in aphasia** [@baldo2010relational; @baldo2005problem]
   [Marr:A/I]: verbal working memory or inner speech is the authors' untested suggestion
   [@baldo2015impaired]; reply that fluid-intelligence loss tracks multiple-demand rather
@@ -352,7 +371,8 @@ failed a large-sample replication and is contested [Marr:A].
 - Does load-matched verbal shadowing selectively disrupt adult reorientation in a
   preregistered multi-site study?
 - Do people with severe aphasia, in samples larger than two patients, solve non-verbal,
-  purely deductive tasks? Does severe aphasia impair generating deductive conclusions but
+  purely deductive tasks? Does an independent, larger stimulation study of language
+  regions spare deduction? Does severe aphasia impair generating deductive conclusions but
   spare evaluating them (a reconciliation raised and argued against, but untested)?
 - Why do two selected aphasic patients exceed age norms on matrix reasoning while aphasic
   groups are impaired on relational matrix items?

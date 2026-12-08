@@ -513,18 +513,23 @@ while staying above chance on the main dependency [@lakretz2022transformers], an
 note 20 found no causal study showing a mechanism for nested dependencies in any trained
 language model. [Marr:C/A] That failure is challenged: on the same stimuli a
 70-billion-parameter model, also below chance zero-shot, beat human error rates in every
-condition with a two-shot prompt, and a reanalysis put first-encounter human performance
-on the hardest structures not clearly above chance [@lampinen2024can]. Critics reply that
+condition with two-shot prompts, as it did with eight-shot prompts, and a reanalysis put
+first-encounter human performance on the hardest structures not clearly above chance
+[@lampinen2024can]. Critics reply that
 prompting need not make the comparison with humans fair [@dentella2025language]; no reply
 by Lakretz and colleagues was located. In its agreement experiment, a preprint (not peer
 reviewed) found most of 12 open models below chance at intermediate depths of
-centre-embedding where human participants were mostly above chance; an eight-shot prompt
-brought the best two to parity with humans, not beyond, and a small model fine-tuned on
-depths 1 to 5 rose from 0.49 to 0.73 mean accuracy but generalised only weakly to depths
-6 and 7 [@zhang2026humanlike]. [Marr:C] So the
+centre-embedding where human participants were mostly above chance; one of Lampinen's
+own eight-shot prompts brought the best two to parity with humans, not beyond (its
+authors, Lampinen among them, describe his result as superiority on shallow
+centre-embedding and theirs as a test at greater depths; that the two need not conflict
+is an inference), and a small model fine-tuned on depths 1 to 5 rose from 0.49 to 0.73
+mean accuracy but generalised only weakly to depths 6 and 7; in its sentence-completion
+task, by contrast, proprietary post-trained models outperformed humans at depths 2 to 4
+before converging with them from depth 5 [@zhang2026humanlike]. [Marr:C] So the
 below-chance result holds for zero-shot evaluation of the models tested, not for
 transformers as such, and neither failure nor superiority can be stated without naming
-the model, the prompt and the depth. Most sequential networks generalised question
+the model, the prompt, the task and the depth. Most sequential networks generalised question
 formation by a linear rule, and only tree-structured models showed a consistent
 hierarchical bias [@mccoy2020syntax]. At about a child's input, LSTMs and transformers
 trained on child-directed speech favoured a linear rule for English yes/no questions
@@ -638,10 +643,15 @@ shift under logical intervention and argument, which an associative structure do
 predict [@mandelbaum2016attitude]. [Marr:A] Implementational, in brains: a deduction
 network recruited independently of the language network. Imaging is contested. Monti and
 colleagues find connective-based inference in frontal "core" regions outside the language
-network [@monti2007functional; @monti2009boundaries], whereas a meta-analysis of 28
-studies (382 participants) finds left inferior frontal gyrus consistently recruited and
+network [@monti2007functional; @monti2009boundaries], regions that deductive but not
+non-deductive load engages [@coetzee2018core], whereas a meta-analysis of
+28 studies (382 participants) finds left inferior frontal gyrus consistently recruited and
 Monti's core regions not, while conceding that its data give no "definitive evidence" of
-syntactic processing [@prado2011brain] (Chapter 07). A frontal-lesion study shows that
+syntactic processing [@prado2011brain] (Chapter 07). Monti and Osherson attribute the
+inferior frontal activations of individual studies to baselines that do not filter
+reading and to a deep opercular site proposed for articulatory planning
+[@monti2012logic]; they do not discuss the meta-analysis. Imaging of this kind shows
+whether the language network is engaged, not whether it is needed. [Marr:I] A frontal-lesion study shows that
 language is not sufficient for deduction: patients with left lateral or medial frontal
 lesions were impaired on elementary deduction and right frontal patients were not, the left lateral
 patients only when working memory was also impaired and the medial patients regardless,
@@ -650,8 +660,9 @@ describe these patients as having preserved language and conclude that linguisti
 resources are "not sufficient" for deductive inference [@monti2012logic]. No aphasic group
 is reported, so the study does not test whether deduction proceeds without language.
 [Marr:A/I]
-The necessity claim rests on two sources. Inhibiting left BA 44 impaired linguistic
-reasoning but not deduction [@coetzee2022dissociating]; and two men with severe
+The necessity claim rests on two sources. In 15 healthy adults, inhibiting left BA 44
+impaired linguistic reasoning but not deduction, a result its authors call "preliminary
+causal evidence" that needs a larger sample [@coetzee2022dissociating]; and two men with severe
 agrammatic aphasia performed like controls on rule induction and above age norms on matrix
 reasoning, but neither was given a purely deductive task, since the syllogism task was
 used only in the authors' fMRI study of healthy adults, where the language network did not
@@ -664,7 +675,9 @@ cases is "precious and important, even if it comes from a handful of participant
 that dissociations outweigh lesion associations because stroke damage does not respect
 functional boundaries [@kean2026evidence]. [Marr:A/I] The inferential
 core of deduction therefore does not appear to require the language network, on one
-stimulation study and an indirect two-patient lesion result, with the imaging contested;
+small stimulation study, which inhibited one region of the network, and an indirect
+two-patient lesion result, with the imaging contested; neither line has been
+independently replicated;
 purely deductive reasoning in severe aphasia is untested. Language regions may still serve
 verbal encoding, content-laden reasoning and the generation of conclusions
 [@goel2000dissociation; @reverberi2007neural]. The necessity claim is an inference across
@@ -787,10 +800,11 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   exceptions: a majority (0.73), not consistent, hierarchical preference after
   pretraining on 5 million words of child-directed speech and synthetic fine-tuning, and
   filler–gap and island learning from adult-directed text at about an eight-year-old's
-  input. Zero-shot below-chance nested agreement in transformers was removed by a two-shot
-  prompt in larger models in one study; in a preprint it recurred at intermediate depths
-  in most of 12 models, and prompting brought only the best two to human parity, so it
-  holds only for the models, prompts and depths tested. [Marr:C/A]
+  input. Zero-shot below-chance nested agreement in transformers was removed by two-shot
+  or eight-shot prompts in larger models in one study; in a preprint it recurred at
+  intermediate depths in most of 12 models, and prompting brought the best two to parity
+  with humans, not beyond (the other ten were not compared individually), so it holds
+  only for the models, prompts and depths tested. [Marr:C/A]
 - No trained network has been shown to meet the nomological criterion of systematicity;
   near-ceiling benchmark successes rely on explicit compositional scaffolds, and claims
   that meta-learning meets the challenge have not survived re-testing. Aizawa argues that
@@ -799,7 +813,7 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   [Marr:C/A]
 - Guaranteed truth preservation resides in the discrete components of engineered hybrids,
   and discrete logical operators in infants and animals are unestablished. One stimulation
-  study and two aphasic patients, who were given no purely deductive task, suggest that
+  study of 15 adults and two aphasic patients, who were given no purely deductive task, suggest that
   the inferential core of deduction does not require the language network; frontal-lesion
   data show only that language is not sufficient for it, and the imaging evidence is
   contested. Fodor's globality worry is now partly formal but, given the invariance
@@ -827,9 +841,10 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
 - Do infants and monkeys use a discrete disjunctive syllogism, in four-cup designs with
   confidence measures that separate it from a "maybe A, maybe B" strategy over minimal
   representations of possibility?
-- Do people with severe aphasia solve nonverbal, purely deductive tasks? The aphasia
+- Do people with severe aphasia solve nonverbal, purely deductive tasks, and does
+  inhibiting left BA 44 spare deduction in a larger, independent sample? The aphasia
   evidence cited for the necessity claim is two patients tested on rule induction and
-  matrix reasoning only.
+  matrix reasoning only, and the stimulation evidence is one study of 15 adults.
 - Can a trained network be shown, by proof or by ablations across arbitrary changes to its
   training distribution, to be strongly systematic by architecture?
 - Which class of alignment maps, and which accuracy threshold, make "network N implements
@@ -931,3 +946,13 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
 - S09, 3.7 and digest: the challenge (two cases; the group result of `baldo2010relational`) now precedes Kean et al.'s reply, as in note 15's Challenge 12, and the reply quotes the authors on evidence from such cases rather than on the cases themselves; the fMRI study is marked as one of healthy adults.
 - S16, 3.7: "Lesion data show" narrowed to "A frontal-lesion study shows", since the non-sufficiency point rests on `reverberi2009cortical` alone.
 - Checked without change: S05, S10, S14 and S18 against notes 12, 05 and 20 and their records; every key cited in the round-2 additions is verified or corrected in `references.bib`; S06 is correctly left unchanged (not verified in round 2). Length: the body is now about 8,870 words including tables and citation keys.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T01 (consistency), 3.7: the deduction-imaging sentence now adds that deductive but not non-deductive load engages the core regions (`coetzee2018core`), gives Monti and Osherson's reply on baselines and the deep frontal operculum with the note that it does not discuss the meta-analysis (`monti2012logic`), and states that imaging shows engagement, not necessity (note 15, Round 3, T01).
+- T01, 3.7: the stimulation result now carries its sample (15 healthy adults) and the authors' "preliminary causal evidence", from the full-text check of `coetzee2022dissociating`; the conclusion now says the study inhibited one region of the network and that neither line has been independently replicated.
+- T01, Summary, Open questions and digest: the stimulation study's sample added; the open question now also asks for an independent, larger stimulation test.
+- Sync stage (T06, proposed by the group that re-read Lampinen 2024 and corrected by its adversarial check), 3.5: Chinchilla beat human error rates "with two-shot prompts, as it did with eight-shot prompts" (the published paper used three prompts of each kind; `lampinen2024can` record, pass p92); the preprint's parity result now names Lampinen's own eight-shot prompt and adds that its authors, Lampinen among them, describe his result as superiority on shallow centre-embedding and theirs as a test at greater depths, marking "the two need not conflict" as an inference rather than the authors' statement; the preprint's sentence-completion result (proprietary post-trained models above humans at depths 2 to 4, converging from depth 5) is added, and the closing clause now names the task as well as the model, the prompt and the depth (`zhang2026humanlike` record, adversarial check).
+- Sync stage (T06), Summary: "removed by a two-shot prompt" now "removed by two-shot or eight-shot prompts"; "prompting brought only the best two to human parity" now "brought the best two to parity with humans, not beyond (the other ten were not compared individually)", since the preprint compared only the top two models with humans (Table S23).
+- Sync stage (T06), digest: the language-model challenge and the hierarchical-recursion verdict carry the same corrections, with the preprint's co-authorship, its prompt and the completion-task result.
+- Sync stage (T11, proposed by the group that re-read Kabdebon and Dehaene-Lambertz 2019), digest thesis and operations-over-variables verdict: "unreplicated" replaced by "not independently replicated", with the note that the EEG study replicated its canonical-order effect within the study (experiment 2, 34 infants; `kabdebon2019symbolic` record, pass p92). The chapter body already said "none independently replicated" and needed no change.

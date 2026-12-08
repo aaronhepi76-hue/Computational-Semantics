@@ -96,16 +96,21 @@ the core claim survives partly because it is defined where sequence data cannot 
 14. **Trained comprehension.** Kanzi understood novel and reversed-order requests
     [@savagerumbaugh1993language]; dolphins distinguished reversible relational instructions
     [@herman1984comprehension], with sentences of up to five words
-    [@herman2010laboratory]; the sea lion Rocky [@cook2021mind] showed hierarchical
-    conditional relations within fixed-length instructions [@gisiner1992sequence]
-    [Marr:A]. *Single subjects or laboratories*; Kanzi failed coordinated noun phrases
+    [@herman2010laboratory]; the sea lion Rocky [@herman1989procrustean; @cook2021mind]
+    showed hierarchical conditional relations within fixed-length instructions
+    [@gisiner1992sequence] [Marr:A]; in the sea lions' language sign order assigned the
+    transported object and the goal (no accuracy reported for reversed pairs)
+    [@schusterman1988artificial], and Rocky was above chance but below 50% on four- to
+    five-sign relational instructions [@schusterman2002cognitive] [Marr:C]. *Single
+    subjects or laboratories*; Kanzi failed coordinated noun phrases
     [@truswell2017dendrophobia] [Marr:A] (*contested* on trial exclusion); the sea lion's
     investigators later offered an associative reading of the mechanism
-    [@schusterman1997pinnipeds] (1997 text unread; reported by [@cook2021mind;
-    @schusterman2002cognitive]) while still calling her position-based sign classes
-    "evidence of syntactic comprehension" [@schusterman2002cognitive], and Herman's 1989
-    reply, which defends the dolphin, called her representational evidence "lacking or
-    weak" [@herman1989procrustean] [Marr:A] (sea-lion case *contested*).
+    [@schusterman1997pinnipeds] (1997 text unread; reported by two edited-volume
+    chapters [@cook2021mind; @schusterman2002cognitive]) while still calling her
+    position-based sign classes "evidence of syntactic comprehension"
+    [@schusterman2002cognitive], and Herman's 1989 reply, which defends the dolphin,
+    called her representational evidence "lacking or weak" [@herman1989procrustean]
+    [Marr:A] (sea-lion case *contested*).
 15. **Wild role binding.** Baboons, chimpanzees and ravens bind individuals to rank roles;
     baboons classify by rank and kin at once [@cheney1995responses;
     @bergman2003hierarchical; @slocombe2010chimpanzees; @massen2014ravens] [Marr:A].
@@ -203,19 +208,25 @@ the core claim survives partly because it is defined where sequence data cannot 
   "an inadequate if not an inappropriate test of reference"; but the 1989 reply defends the
   dolphin and grants that representational evidence is "lacking or weak for the sea lion
   Rocky" (before the 1992 report) [Marr:A]. The investigators later (1997) proposed
-  complex associative learning [@schusterman1997pinnipeds] (text unread; reported by
-  [@cook2021mind; @schusterman2002cognitive]), crediting "part of the performance" to
-  simple *if ... then* and exclusion rules while still calling Rocky's position-based sign classes
-  "evidence of syntactic comprehension"; her relational-instruction accuracy was above
-  chance but below 50% [@schusterman2002cognitive] [Marr:A]. Reviews still read the
-  results as "akin to receptive syntax" [@bauer2020relevance] or conclude
+  complex associative learning [@schusterman1997pinnipeds] (text unread; reported by two
+  edited-volume chapters [@cook2021mind; @schusterman2002cognitive]), crediting "part of
+  the performance" to simple *if ... then* and exclusion rules while still calling Rocky's
+  position-based sign classes "evidence of syntactic comprehension"; her
+  relational-instruction accuracy was above chance but below 50%
+  [@schusterman2002cognitive] [Marr:A]. Reviews still read the results as "akin to
+  receptive syntax" [@bauer2020relevance] or conclude
   "syntax-relevant abilities are spread very widely" [@cook2021mind] [Marr:A]. No Herman
   reply to the 1997 chapter found; no test of the associative account against novel
   combinations. Kako's critique [@kako1999elements] drew replies, Herman's among them, and
   a response [@pepperberg1999rethinking; @herman1999dolphin; @shanker1999kanzi;
   @kako1999response]. Equivalence classes [@schusterman1998functional]
-  cannot encode theme versus goal [Marr:A], nor, by an unpublished inference, the baboon
-  two-level asymmetry.
+  cannot encode theme versus goal (the notes' inference) [Marr:C], nor, by an unpublished
+  inference, the baboon two-level asymmetry. The dolphins' role assignment by word order
+  exceeds them [Marr:A]; so does the sea lion's order-dependent assignment
+  [@schusterman1988artificial], however explained, but Herman ("lacking or weak") and the
+  sea-lion researchers (conditional discrimination) both doubt that it uses represented
+  roles [@herman1989procrustean; @schusterman1989please], so represented roles are
+  *contested* for the sea lion [Marr:A].
 - **Domain restriction** [@penn2008darwinsa] [Marr:C]: survives for spontaneous use, not
   availability of binding. **Format** [@camp2009language; @camp2007thinking] [Marr:A]:
   stands.
@@ -266,11 +277,15 @@ the core claim survives partly because it is defined where sequence data cannot 
   macaque negation over novel images "may demonstrate" composition
   [@antoun2026processing], while baboons failed beyond memorised combinations
   [@reboul2025testing] [Marr:A].
-- **Role–filler binding**: met over fixed-arity templates in dolphins, Rocky and Kanzi,
-  possibly Chaser [@pilley2013border], and in wild baboons, chimpanzees and ravens
-  [Marr:A]; humans and great apes track agent–patient relations [@wilson2022evolutionary]
-  [Marr:A]; dimension–value binding in Alex [@pepperberg1992proficient] [Marr:A]; never
-  within embeddable structure in any animal [Marr:A].
+- **Role–filler binding**: met over fixed-arity templates in dolphins and Kanzi, possibly
+  Chaser [@pilley2013border], and in wild baboons, chimpanzees and ravens [Marr:A]; in
+  Rocky only as order-dependent behaviour (above chance but below 50% on four- to
+  five-sign relational instructions, no accuracy reported for reversed pairs), whose
+  representational reading is *contested* [@schusterman1988artificial;
+  @schusterman2002cognitive; @herman1989procrustean] [Marr:A]; humans and great apes
+  track agent–patient relations [@wilson2022evolutionary] [Marr:A]; dimension–value
+  binding in Alex [@pepperberg1992proficient] [Marr:A]; never within embeddable structure
+  in any animal [Marr:A].
 - **Hierarchical recursion**: in trained macaques, baboons and crows, nested outputs with
   recursion unresolved [Marr:A]; birdsong regular [Marr:C]; call combinations single and
   binary [Marr:A]; baboon two-level classification and Rocky's sign grouping stay within

@@ -607,26 +607,33 @@ validated [@leslie1987infants; @meewis2024search]. Meewis and colleagues could n
 replicate it [@meewis2026evidence]. In the submitted version of their study (the published
 text was not available to this review, and its figures may differ), 53 of 68
 six-month-olds tested were analysed; there was no event-by-test interaction (χ² = 2.08, p
-= .149), infants dishabituated to all four test events, and neither 39 adults nor 11
-Guinea baboons trained to classify the events showed a deficit specific to the reversed
-launch [@meewis2024search]. [Marr:C] They count two earlier non-replications. Bélanger and
-Desrochers' abstract reports that 6-month-olds recognise causality in a direct launching
-event [@belanger2001infants], and Meewis and colleagues report that the study did not
-reproduce the launch-versus-gap reversal difference [@meewis2024search]; Kominsky and
-Carey found 7- to 8-month-olds insensitive to an agent–patient reversal in triggering
-events and read this, from the core-knowledge side, as infants not construing triggering
-events as causal (they argue that infants likely represent several independent causal
-event schemas), not as a failure with launching events [@kominsky2024infants]. [Marr:A]
-Meewis and colleagues read their null mainly against the paradigm rather than the
-capacity: citing their adult null and Papeo et al.'s positive result from another
-paradigm, they conclude that "it seems more likely that there is an issue with the role
-reversal method itself" and that their study alone cannot decide whether agent and patient
-are represented without language [@meewis2024search]. [Marr:A] The null does not test
-Papeo et al.'s posture and position cues, so, on the replicators' own account, the two
-results do not conflict. On their reading, which rests on the adult null, it tells against
-the launching paradigm rather than showing that infants lack role representations for
-launching events; on any reading it removes the launching evidence and leaves the
-extension of abstract roles to non-social events without consistent support.
+= .149), and infants dishabituated to all four test events. In 39 adults and 11 Guinea
+baboons trained to classify the events, the authors report no deficit specific to the
+reversed launch, the effect the role-reversal reading predicts. Adults classified mirrored
+events better than reversed ones overall (91.0% versus 73.9%), with no event-by-test
+interaction (χ² = 2.12, p = .145). The baboons did show an event-by-test interaction (χ² =
+9.72, p = .002). On reversed events their accuracy on the launch was lower than on the gap
+event by a borderline margin (60.7% versus 66.4%, z = −1.96, p = .050), which the authors
+report as equal performance; on mirrored events the launch was classified better than the
+gap event (60.1% versus 52.8%, z = 2.45, p = .014), so the mirrored gap event, not the
+reversed launch, was classified least accurately [@meewis2024search]. [Marr:C] They
+count two earlier non-replications. Bélanger and Desrochers' abstract reports that 6-month-olds recognise
+causality in a direct launching event [@belanger2001infants], and Meewis and colleagues
+report that the study did not reproduce the launch-versus-gap reversal difference
+[@meewis2024search]; Kominsky and Carey found 7- to 8-month-olds insensitive to an
+agent–patient reversal in triggering events and read this, from the core-knowledge side,
+as infants not construing triggering events as causal (they argue that infants likely
+represent several independent causal event schemas), not as a failure with launching
+events [@kominsky2024infants]. [Marr:A] Meewis and colleagues read their null mainly
+against the paradigm rather than the capacity: citing their adult null and Papeo et al.'s
+positive result from another paradigm, they conclude that "it seems more likely that there
+is an issue with the role reversal method itself" and that their study alone cannot decide
+whether agent and patient are represented without language [@meewis2024search]. [Marr:A]
+The null does not test Papeo et al.'s posture and position cues, so, on the replicators'
+own account, the two results do not conflict. On their reading, which rests on the adult
+null, it tells against the launching paradigm rather than showing that infants lack role
+representations for launching events; on any reading it removes the launching evidence and
+leaves the extension of abstract roles to non-social events without consistent support.
 
 *Social partners.* Young infants prefer to look at native-language speakers, older infants
 accept toys from them and preschoolers choose them as friends, with accent sufficing
@@ -676,8 +683,9 @@ literature is positive, but the effect failed a close four-lab replication, a
 30-laboratory registered replication and a one-laboratory follow-up to 18 months, and no
 reply by the original authors has been located. What survives is neural evidence of
 identity detection from birth and three single studies, each awaiting independent
-replication: one EEG study of label–structure binding and two behavioural studies, of a
-hierarchical repetition pattern and of a rule over *same* but not *different*. All rest
+replication: one EEG study of label–structure binding, whose canonical-order effect its
+authors replicated within the study, and two behavioural studies, of a hierarchical
+repetition pattern and of a rule over *same* but not *different*. All rest
 on identity relations, and none decides between a variable-based rule and an identity
 detector. [Marr:A]
 
@@ -728,8 +736,12 @@ variable" that can be labelled; their structure categories are defined by the po
 a repetition [@kabdebon2019symbolic]. Linking inference: an expectation that generalises
 to new tokens and to the reversed direction is what a bidirectional mapping between a
 label and a structure predicts and a unidirectional association does not [Marr:A]; it
-does not show how the structure itself is computed. The study awaits independent
-replication and is one of three single studies weighed at the end of this section.
+does not show how the structure itself is computed. Within the study, experiment 2 (34
+infants analysed for the visual label) replicated experiment 1's congruency effect on the
+same spatiotemporal cluster (t(33) = 2.06, one-tailed P = .024; no condition × experiment
+interaction), but the reversed-order result was tested in experiment 3 alone
+[@kabdebon2019symbolic]. The study has not been independently replicated and is one of
+three single studies weighed at the end of this section.
 
 *Meta-analytic profile.* A meta-analysis of 20 reports (63 experiments, 1,318 infants)
 reported an overall effect of g = 0.25 (p = .002), with learning most likely from
@@ -796,8 +808,9 @@ fit an identity primitive better than a general algebra.
 infant evidence for operations over variables is three single studies, with no independent
 replication of any located among their citing works (checked by title on 7 December 2026):
 the 5-month label–structure mapping in EEG, which on its authors' reading goes beyond a
-conditioned association and whose reversed-order result rests on one experiment of 34
-infants [@kabdebon2019symbolic] [Marr:A/I]; the 7-month repetition pattern of repetition
+conditioned association, whose canonical-order effect was replicated within the study
+(experiment 2) and whose reversed-order result rests on one experiment of 34 infants
+[@kabdebon2019symbolic] [Marr:A/I]; the 7-month repetition pattern of repetition
 patterns, with 14 infants per experiment and adjacent repetitions only
 [@kovacs2014hierarchical] [Marr:A]; and the rule over *same* but not *different* at 7 and
 12 months [@hochmann2018infants] [Marr:A]. Two of the three are behavioural (looking time
@@ -1034,7 +1047,7 @@ bites.
 | Number: ANS | D1 register, analog value | Ratio (3:1 at birth, 2:1 at 6 months); cross-modal | Replicated; newborn result one group, whose small–large split at birth admits a single-system reading | [@izard2009newborn; @xu2000large; @coubart2014dissociation] |
 | Places | D1 register, analog metric value (inferred, not diagnosed) | Distance and sense, not length or angle | Pattern replicated; encapsulation contested | [@hermer1994geometric; @lee2012navigation] |
 | Forms | Analog shape code | Blind to sense; not integrated with layout | Few studies | [@dillon2013core] |
-| Repetition rules | Variable or identity detector (contested) | Adjacent over non-adjacent; no *different* | Behavioural effect failed close and multi-lab replications and a one-laboratory follow-up to 18 months; label binding, hierarchical repetition and *same*-only rule each a single unreplicated study resting on identity relations | [@gervain2008neonate; @visser2026manybabies; @wagner2026stability; @kabdebon2019symbolic; @kovacs2014hierarchical; @hochmann2018infants] |
+| Repetition rules | Variable or identity detector (contested) | Adjacent over non-adjacent; no *different* | Behavioural effect failed close and multi-lab replications and a one-laboratory follow-up to 18 months; label binding, hierarchical repetition and *same*-only rule each a single study, not independently replicated (label binding replicated within its study), resting on identity relations | [@gervain2008neonate; @visser2026manybabies; @wagner2026stability; @kabdebon2019symbolic; @kovacs2014hierarchical; @hochmann2018infants] |
 | Logic | Logical symbols or minimal models (contested) | Exclusion at 17 to 20 months; exclusive "or" about 5 years | Infant looking single-group; search replicated | [@cesanaarlotti2018precursors; @feiman2022development] |
 | Agents and roles | Teleological structure; agent/patient roles (no format diagnostic applied) | Non-mentalistic in first year; roles shown for social events only | Goal encoding contested; helper preference failed; social roles single study; launching role reversal failed to replicate, which its replicators attribute mainly to the paradigm | [@gergely2003teleological; @papeo2024abstract; @lucca2025infants; @meewis2026evidence] |
 | External symbols | Referential construal | Words 3 to 4 months; pictures 15 to 24 months; models about 3 years | Words-versus-tones one group; verbal update single study; others replicated within groups | [@ferry2010categorization; @deloache1987rapid; @ganea2007thinking] |
@@ -1094,9 +1107,10 @@ alone do not decide (Chapter 13).
 - Algebraic rule learning failed close and 30-laboratory replications (Bayes factors
   favouring the null in ManyBabies 3) and a one-laboratory follow-up to 18 months, and no
   reply by the original authors was located (search of 7 December 2026); what remains is
-  identity detection from birth and three unreplicated single studies (label–structure
-  binding in EEG at 5 months, a hierarchical repetition pattern at 7 months, a rule over
-  *same* but not *different*), all resting on identity relations and none deciding between
+  identity detection from birth and three single studies not independently replicated
+  (label–structure binding in EEG at 5 months, whose canonical-order effect was replicated
+  within the study; a hierarchical repetition pattern at 7 months; a rule over *same* but
+  not *different*), all resting on identity relations and none deciding between
   a variable-based rule and an identity primitive. [Marr:A]
 - Pre-verbal disjunctive inference is a live debate: first-year looking and pupil data are
   argued to fit both logical operators and a minimal one-model account, while search tasks
@@ -1214,3 +1228,17 @@ alone do not decide (Chapter 13).
 - Length: prose grew by about 800 words to about 10,800 (excluding tables, headings, citation keys and Marr tags; the same count gives about 10,000 before this pass), above the 6,000 to 9,000 target, because this pass adds sample sizes, the replicators' paradigm reading, two earlier nulls and the three-study statement; a sentence in section 7's internal debate that repeated the label-mapping point and part of the dispatch description were compressed, and no evidential content was cut.
 - Digest 05: thesis, key claims 11 to 14, the registered rule-learning entry under strongest evidence, the lesion and non-social-roles challenges (the latter now with the replicators' paradigm reply), the rules-versus-primitives and language–thought debates, the operations-over-variables, role–filler and hierarchical-recursion verdicts and one open question updated to match the chapter.
 - Adversarial check of round 2 (2026-12-07): every new figure was checked against note 05's Round 2 section, note 15's S09 entry and the records (kean2026evidence, visser2026manybabies, wagner2026stability, meewis2024search, meewis2026evidence, leslie1987infants, belanger2001infants, kominsky2024infants, hafri2024cognitive, kabdebon2019symbolic, kovacs2014hierarchical, hochmann2018infants) and matches them. Corrected where the wording went beyond the sources: "attribute to the paradigm" (section 6 thesis, Table 4, digest verdict) is now "attribute mainly to the paradigm", and the Summary bullet and digest claim 12 now say the replicators think the paradigm "more likely" at fault, matching their "it seems more likely" and their statement that the study alone cannot decide; the section 6 verdict "It is evidence against the launching paradigm, not evidence that infants lack role representations" is now attributed to the replicators' reading (resting on their adult null), with the added point that on any reading the null removes the launching evidence, and the digest's matching line is likewise attributed. Added, from the meewis2024search record, Meewis et al.'s critique that Leslie and Keeble's role-reversal reading was developed to explain the results rather than directly validated, and a missing citation (meewis2024search) for their report on Bélanger and Desrochers. The section 10 thesis now lists "the remaining evidence for operations over variables" rather than "operations over variables" among mostly single-laboratory claims, because the behavioural effect itself was tested in many laboratories. A broken line in the Kovács and Endress sentence and two digest lines were reflowed. No new keys; length change negligible (about 40 words).
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T11 (consistency), Section 7 thesis, the Kabdebon and Dehaene-Lambertz passage and "What remains": the EEG label–structure study is now said to be not independently replicated, with its within-study replication noted: experiment 2 (34 infants analysed for the visual label) replicated experiment 1's congruency effect on the same electrode cluster (t(33) = 2.06, one-tailed P = .024; no condition × experiment interaction), while the reversed-order result rests on experiment 3 alone (PMC full text re-read; the kabdebon2019symbolic record extended in place).
+- T11 (consistency), Table 4 (repetition-rules row) and Summary: "single unreplicated study" and "three unreplicated single studies" replaced by "not independently replicated", with the label-binding study's within-study replication noted; the shorthand meant only that no independent replication was located among citing works checked by title on 7 December 2026.
+- T11 (check completed), Section 6, event roles: beside the replicators' conclusion of no reversal-specific deficit, the submitted version's figures are now given: adults classified mirrored events better than reversed ones overall (91.0% versus 73.9%) with no event-by-test interaction (χ² = 2.12, p = .145); the baboons showed an event-by-test interaction (χ² = 9.72, p = .002), with the reversed launch below the reversed gap event only at the conventional threshold (60.7% versus 66.4%, z = −1.96, p = .050) and the mirrored gap event lowest (52.8%). The interaction, z and accuracies other than 52.8% are in the meewis2024search record; the 52.8% figure is from note 05's round-2 reading of the same thesis text, which could not be re-opened in round 3 (HAL returned a bot-protection page and theses.fr reset the connection). The paragraph was reflowed.
+- Digest: the thesis, claim 14, the non-social-roles challenge and the operations-over-variables verdict updated to match.
+
+#### Adversarial check, round 3
+
+- Section 6, event roles: the Meewis thesis was re-opened (HAL PDF, tel-04917151, 140 pages; Chapter 3, printed pp. 70-71), so the 52.8% figure no longer rests only on note 05's round-2 reading. The same post-hoc comparisons show that the baboons' event-by-test interaction is a crossover: on reversed events the launch was lower than the gap event by a borderline margin (60.7% versus 66.4%, z = −1.96, p = .050), which the authors report as "equally good", while on mirrored events the launch was classified better than the gap event (60.1% versus 52.8%, z = 2.45, p = .014). The patch's "fell below ... only at the conventional threshold" and "which the authors do not count as a deficit" are replaced by "lower ... by a borderline margin" and "which the authors report as equal performance", and the mirrored comparison is added, so the interaction is not read as support for the role-reversal prediction it does not fit (the reversed launch was not the worst-classified event).
+- Section 7, Kabdebon and Dehaene-Lambertz: "the same electrode cluster" corrected to "the same spatiotemporal cluster", the authors' term in the kabdebon2019symbolic record.
+- Digest: the operations-over-variables verdict said label–structure binding was "replicated within the study" without saying that only its canonical-order effect was; it now says so. The non-social-roles challenge carries the crossover in the same terms as section 6.
+- Checked, no change: "not independently replicated" with the within-study replication now stands in the section 7 thesis, the Kabdebon passage, "What remains", Table 4 and the Summary; the adult figures (91.0% versus 73.9%; χ² = 2.12, p = .145) and the infant figures match the meewis2024search record and the thesis text.

@@ -581,14 +581,16 @@ combination changes meaning as a hierarchical rule predicts.
 
 **Thesis.** Ape production failed as evidence of sentence construction. Comprehension in
 a bonobo, two dolphins, a sea lion and possibly one dog shows arbitrary reference and
-role–filler independence over templates of fixed arity. No language-trained animal has
-shown constituency that can be embedded as an argument of a further combination, or
-productive combination; the nearest case is a sea lion's hierarchical relations among
-subsets of signs within fixed-length instructions, which her investigators later suggested
-complex associative learning could explain, although they still called her position-based
-sign classes evidence of syntactic comprehension. Before the 1992 result was published,
-Herman, defending a representational reading of the dolphin work, had already granted
-that the representational evidence for the sea lion was "lacking or weak". [Marr:A]
+role–filler independence over templates of fixed arity, though for the sea lion only as
+order-dependent behaviour whose representational reading is contested. No
+language-trained animal has shown constituency that can be embedded as an argument of a
+further combination, or productive combination; the nearest case is a sea lion's
+hierarchical relations among subsets of signs within fixed-length instructions, which her
+investigators later suggested complex associative learning could explain, although they
+still called her position-based sign classes evidence of syntactic comprehension. Before
+the 1992 result was published, Herman, defending a representational reading of the
+dolphin work, had already granted that the representational evidence for the sea lion
+was "lacking or weak". [Marr:A]
 
 Note 07 can be read as saying that role–filler independence is untested in animals. Note
 17 corrects that reading, and this chapter follows it: reversible relational instructions
@@ -651,9 +653,10 @@ dolphins and sea lions rely on two phrase-structure rules and three learned skil
 including conditional sequential discrimination [@schusterman1988artificial]; Herman
 replied in defence of the syntactic reading [@herman1988language], and the exchange
 continued in 1989 [@schusterman1989please; @herman1989procrustean]. The sea lion Rocky
-(named in Herman's 1989 reply, in a 2002 chapter by Schusterman and colleagues and in a
-2021 review by researchers Schusterman mentored [@herman1989procrustean;
-@schusterman2002cognitive; @cook2021mind]) responded to reordered, deleted or added signs
+(named in Herman's 1989 reply and in two chapters in edited volumes, whose peer review is
+not established: a 2002 chapter by Schusterman and colleagues and a 2021 review chapter by
+researchers Schusterman mentored [@herman1989procrustean; @schusterman2002cognitive;
+@cook2021mind]) responded to reordered, deleted or added signs
 in ways that showed sequential conditional relations between sign classes and
 *hierarchical* conditional relations between subsets of signs within a combination
 [@gisiner1992sequence] [Marr:A]. That is hierarchical grouping inside a fixed-length
@@ -661,12 +664,13 @@ instruction; whether such a group can itself be embedded was not tested.
 
 *The researchers' own deflationary reading.* Schusterman and Gisiner returned to the
 question in a 1997 book chapter [@schusterman1997pinnipeds]. Its text could not be read
-for this review, so what it argues is known only from secondary reports. The 2021 review
-reports that they "argued that these impressive capabilities could potentially be
-explained not via specific language- or meaning-related adaptations, but through complex
-associative learning", and it summarises "a general consensus" that non-human animals
-"have not demonstrated an ability to use grammar or syntax in a systematic way", although
-some respond to the order of symbols [@cook2021mind] [Marr:A]. The 2002 chapter, which
+for this review, so what it argues is known only from secondary reports, both of them
+chapters in edited volumes. The 2021 review chapter reports that they "argued that these
+impressive capabilities could potentially be explained not via specific language- or
+meaning-related adaptations, but through complex associative learning", and it
+summarises "a general consensus" that non-human animals "have not demonstrated an ability
+to use grammar or syntax in a systematic way", although some respond to the order of
+symbols [@cook2021mind] [Marr:A]. The 2002 chapter, which
 cites the 1997 chapter among the team's language papers, states the position directly.
 Positive results "with animals that were smaller brained, shorter lived, and less social
 than apes and dolphins" led the team "to speculate that we were dealing with general
@@ -710,7 +714,7 @@ dolphin, not the sea lion: evidence for this level of representation "is lacking
 for the sea lion Rocky", and "for the dolphin, but apparently not the sea lion, gestural
 signs were attached to concepts rather than to entities" [@herman1989procrustean]
 [Marr:A]. That judgement predates the 1992 report of Rocky's responses to reordered,
-deleted and added signs. The 2021 review nonetheless concludes that sea lions'
+deleted and added signs. The 2021 review chapter nonetheless concludes that sea lions'
 appropriate responses to "novel combinations of 'word' order" suggest "that
 syntax-relevant abilities are spread very widely in the animal kingdom" [@cook2021mind]
 [Marr:A]. No source read here tests an associative account against Rocky's responses to
@@ -725,8 +729,32 @@ the dolphin, had in 1989 called the representational evidence for her "lacking o
 classes and transferred functions among members in 28 of 30 tests, and Schusterman and
 Kastak relate such substitutability to referential communication
 [@schusterman1993california; @schusterman1998functional]. Equivalence classes are symmetric
-and unordered and cannot encode which member is theme and which goal; the dolphins and
-Rocky discriminated exactly that [Marr:A].
+and unordered and cannot encode which member is theme and which goal; that is this
+review's inference, from note 17, and no published exchange on it was found [Marr:C]. The
+dolphins assigned the two roles by word order with the same object names in both
+[@herman1984comprehension] [Marr:A]. For the sea lions the evidence is thinner. Schusterman
+and Gisiner's 1988 abstract states that the order of the two object signs assigned the
+transported object and the goal, so that reversing it reversed the meaning, and lists
+reversal of the goal and transported items on successive trials among the variables that
+affected memory for the goal; it gives no accuracy for those trials
+[@schusterman1988artificial]. Rocky was above chance but below 50 per cent correct on
+four- to five-sign relational instructions [@schusterman2002cognitive]. [Marr:C] So
+the sea lion's assignment of transported object and goal by sign order is shown as
+behaviour, at modest accuracy and with no figure for reversed pairs. Both parties to the
+1988–1989 exchange doubt, for different reasons, that it rests on represented roles.
+Herman's 1989 abstract finds the representational evidence for Rocky "lacking or weak",
+with her signs attached to entities rather than concepts [@herman1989procrustean]. The
+sea-lion researchers credit "a conditional sequential discrimination" and other learned
+skills [@schusterman1988artificial; @schusterman1989please], although their 2002 chapter
+still calls her position-based sign classes syntactic comprehension
+[@schusterman2002cognitive], and the 2020 review and the 2021 review chapter read the
+sea lions' responses as akin to receptive syntax or syntax-relevant (above)
+[@bauer2020relevance; @cook2021mind]. Linking inference: an ordered
+conditional rule over sign positions is not a symmetric class, so however it is
+explained the behaviour exceeds what equivalence classes encode [Marr:C]. That it is
+computed over represented roles is Herman's reading for the dolphin, which Schusterman
+and Gisiner dispute for both species; for the sea lion it is contested and not
+established [Marr:A].
 
 **Dogs and a parrot.** The border collie Rico knew over 200 labels and selected novel
 items by exclusion [@kaminski2004word]; critics asked whether these were words rather than
@@ -761,7 +789,7 @@ replies from all three groups [@pepperberg1999rethinking; @herman1999dolphin;
 | Nim (chimpanzee) | Positional regularities | Productivity; non-imitative production |
 | Kanzi (bonobo) | Reference; role assignment by word order | Coordinated-phrase constituency |
 | Akeakamai, Phoenix (dolphins) | Role–filler independence; non-adjacent units in anomalies (Akeakamai only) | Embedding of a relational phrase |
-| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations (an associative reading of the mechanism was later offered by the researchers themselves, who still called her position-based sign classes syntactic comprehension; Herman's 1989 reply defends the dolphin and calls the representational evidence for the sea lion "lacking or weak") | Embedding of a relational phrase |
+| Rocky (sea lion) | Sequential and hierarchical conditional relations within fixed-length combinations; transported object and goal assigned by sign order, above chance but below 50% correct on four- to five-sign relational instructions, no accuracy reported for reversed pairs (an associative reading of the mechanism was later offered by the researchers themselves, who still called her position-based sign classes syntactic comprehension; Herman's 1989 reply defends the dolphin and calls the representational evidence for the sea lion "lacking or weak") | Embedding of a relational phrase |
 | Chaser (dog) | Reference; separate names and commands; possibly roles | Independent replication of role reversals |
 | Alex (parrot) | Dimension–value binding | Role reversal; embedding |
 
@@ -974,11 +1002,13 @@ embedding.
 - Trained dolphins, a sea lion and a bonobo, and wild baboons, chimpanzees and ravens, show
   role–filler independence over fixed-arity structures; no animal shows constituency
   that can be embedded in a further combination (a sea lion's hierarchical grouping of signs
-  stays within fixed-length instructions; her investigators later offered an associative
+  stays within fixed-length instructions, and her assignment of transported object and
+  goal by sign order is shown as behaviour, above chance but below 50% correct on four- to
+  five-sign relational instructions; her investigators later offered an associative
   reading of the mechanism while still calling her position-based sign classes evidence of
   syntactic comprehension, and Herman's 1989 reply, which defends the dolphin, called the
-  sea lion's representational evidence "lacking or weak"), and ape production is not
-  productive. [Marr:A]
+  sea lion's representational evidence "lacking or weak", so represented roles are
+  contested for her), and ape production is not productive. [Marr:A]
 - The uniqueness of Merge over meaning-bearing units is unrefuted, but its auxiliary claims
   have weakened and the core claim is partly protected by its definition [Marr:C].
   Berwick and Chomsky's proposed implementation, completion of a dorsal–ventral
@@ -1098,3 +1128,18 @@ embedding.
 - S07, Open questions: the associative-account question extended to non-adjacent units in anomalous strings, the remote associations Herman argued limit associative chains.
 - Digest: claims 7 and 14, the mirror-sequence evidence (the wrong ordering "after 10,000 to 25,000 trials" removed), the within-depth and marine-mammal challenges and the sea-lion open question updated to match.
 - Adversarial check of this pass: the Section 4 Jiang et al. (2018) text and the Section 8 sea-lion text were re-checked against the note 07 and note 17 round-2 addenda and the jiang2018production and p91 records. The stack caveat is now introduced as a limit on grammar class, not depth ("in a similar way" overstated the parallel). Section 8 now quotes the 2002 chapter's "part of the performance" with its "relatively simple forms of learning" (dropping "only", which set it against the same chapter's *if ... then* statement), gives "evidence of syntactic comprehension" as the 2002 chapter citing Gisiner and Schusterman (1992), and says the remote-association link is not in the abstract of Herman's 1989 reply, the only part read (its full text is closed). For balance, the Section 8 thesis and closing sentence, Table 3's Rocky row, the Summary bullet and digest claim 14 now add that the investigators still called Rocky's position-based sign classes syntactic comprehension, and quote Herman's "lacking or weak" rather than "weak"; "the main defender" became "Herman", and "the dolphins" became "the dolphin" where the 1989 reply (about Akeakamai) is meant. Digest: "a simple stack fits" became "may accommodate", following the source.
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- T12 (check qualified), Section 8, equivalence classes as target: "the dolphins and Rocky discriminated exactly that [Marr:A]" replaced. That symmetric classes cannot encode theme versus goal is now marked as the review's inference from note 17, with no published exchange [Marr:C]; the dolphins' role assignment by word order keeps [Marr:A] [@herman1984comprehension]; for the sea lions, the 1988 abstract (re-read) states that sign order assigned the transported object and the goal and lists role reversals on successive trials among the variables affecting memory for the goal, with no accuracy reported [@schusterman1988artificial], and Rocky was above chance but below 50% on four- to five-sign relational instructions [@schusterman2002cognitive] [Marr:C]; the two readings in the records are given, both doubting represented roles for the sea lion for different reasons (Herman's "lacking or weak", signs attached to entities rather than concepts; the sea-lion researchers' conditional sequential discrimination, though their 2002 chapter still calls her position-based sign classes syntactic comprehension), with the linking inference that an ordered conditional rule, however explained, already exceeds a symmetric class, and represented roles marked [Marr:A, contested].
+- T12, Section 8 thesis, Table 3 (Rocky row) and the Summary's role-structure bullet: the sea lion's role–filler independence is now stated as order-dependent behaviour (above chance, below 50% on longer relational instructions, no accuracy reported for reversed pairs) whose representational reading is contested.
+- T12 (edited-volume chapters), Section 8: where Rocky's name and the associative reading rest on Schusterman, Reichmuth Kastak and Kastak (2002) and Cook, Reichmuth and Hanke (2021), both are now identified as chapters in edited volumes whose peer review is not established (their records have peer_reviewed false); "the 2021 review" became "the 2021 review chapter".
+- T09 (check), Section 8, Table 3, Summary and digest: checked for the claim that both camps rank the sea-lion case below the dolphin case; none was found. The ranking is attributed to Herman's 1989 reply alone, and the text already says that only its abstract was read. No change.
+- Digest: claim 14 and the marine-mammal challenge updated to match.
+
+#### Adversarial check, round 3
+
+- Section 8, equivalence classes as target: "Both readings in the records doubt" narrowed to "Both parties to the 1988–1989 exchange doubt", and the sentence now adds that the 2020 review and the 2021 review chapter read the sea lions' responses as syntax-relevant (bauer2020relevance; cook2021mind, reported earlier in the section), so the records' positive readings are not dropped; the over-long line was reflowed.
+- Section 8: the non-standard tag "[Marr:A, contested]" (not a protocol tag, and not counted by the validator) replaced by "contested and not established [Marr:A]".
+- Digest: the role–filler binding verdict listed Rocky without qualification beside the dolphins and Kanzi; it now states the sea lion's case as order-dependent behaviour whose representational reading is contested, as section 8, Table 3 and the Summary do. The marine-mammal challenge's "[Marr:A, contested]" tag was replaced in the same way.
+- Checked, no change: the 1988 abstract wording (sign order assigned transported object and goal; reversing the order reversed the meaning; reversals on successive trials listed among variables influencing memory for the goal; no accuracy given), the 35-trial relational figure (above chance, below 50 per cent, read from a figure) and the edited-volume status of cook2021mind and schusterman2002cognitive match their records; no sentence says that both camps rank the sea lion below the dolphin.

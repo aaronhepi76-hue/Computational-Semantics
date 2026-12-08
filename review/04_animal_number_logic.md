@@ -797,19 +797,26 @@ of origin, and no study shows baboons applying the rank-and-kin schema to non-so
 stimuli. But in trained animals role binding operates over arbitrary symbols: dolphins
 distinguished "take the ball to the hoop" from "take the hoop to the ball" by word order
 and understood novel sentences [@herman1984comprehension], some as long as five words
-[@herman2010laboratory], and a sea lion learned role-sensitive sign combinations
-[@gisiner1992sequence] (Chapter 06). Schusterman and Gisiner, who ran the sea-lion work,
-argued in 1988 and 1989 that the dolphins' and sea lions' comprehension is most
-parsimoniously explained by connections between signs and referents, classes of signs and
-conditional discriminations about the relations between sequentially presented signs, and
-that analyses based on demonstrated cognitive skills are preferable to language metaphors
-[@schusterman1988artificial; @schusterman1989please]. In 1997, from a "bottom-up
+[@herman2010laboratory]. In the sea lions' language the order of two object signs
+assigned the transported object and the goal, and reversals of the two on successive
+trials were run, though no accuracy for them is reported in the sources read
+[@schusterman1988artificial]; a sea lion, Rocky (named in Herman's 1989 reply and the 2002
+chapter below, not in the 1992 abstract [@herman1989procrustean;
+@schusterman2002cognitive]), learned sequential and hierarchical conditional relations
+among signs [@gisiner1992sequence] (Chapter 06). [Marr:C]
+Schusterman and Gisiner, who ran the sea-lion work, argued in 1988 and 1989 that the
+dolphins' and sea lions' comprehension is most parsimoniously explained by connections
+between signs and referents, classes of signs and conditional discriminations about the
+relations between sequentially presented signs, and that analyses based on demonstrated
+cognitive skills are preferable to language metaphors [@schusterman1988artificial;
+@schusterman1989please]. In 1997, from a "bottom-up
 perspective", they argued that complex associative learning, not language- or
 meaning-related adaptations, could explain the sea lions' performance
 [@schusterman1997pinnipeds]. The 1997 chapter is verified as a work, but its text was not
 read here; its content is known from a 2021 chapter in an edited volume by three
 researchers Schusterman mentored, one of them at Long Marine Laboratory, UC Santa Cruz
-[@cook2021mind], and from Schusterman's 2002 chapter [@schusterman2002cognitive]. The
+[@cook2021mind], and from Schusterman's 2002 chapter, also in an edited volume
+[@schusterman2002cognitive]; the peer review of neither volume is established. The
 2002 chapter credits "part of the performance" to learned *if ... then* rules and a more
 general exclusion rule (given a novel sign, the sea lion went at once to the only novel
 object), yet still calls the sea lion's grouping of signs into classes by their position
@@ -823,13 +830,14 @@ links, as among the words of a sentence; that sequential conditional association
 let an animal exceed the sequences explicitly taught; that the dolphin's results suggest
 mental representations of "words" and word sequences; and that symmetry, which
 Schusterman and Gisiner proposed as the major test of reference, is "an inadequate if not
-an inappropriate test of reference" [@herman1989procrustean]. The same reply concedes
-that evidence for this level of representation is "lacking or weak" for the sea lion, and
-that for the dolphin but apparently not the sea lion signs were attached to concepts
-rather than entities [@herman1989procrustean]. So the symbolic camp's defence covers the
-dolphin, not the sea lion. No reply by Herman to the 1997 chapter was found; his 1999
-paper answers a different critic [@herman1999dolphin]. [Marr:A] Against the deflationary reading, a dolphin
-extracted non-adjacent grammatical units from anomalous strings [@herman1993responses],
+an inappropriate test of reference" [@herman1989procrustean]. The same reply, read here
+from its abstract only (the full text is closed), concedes that evidence for this level of
+representation is "lacking or weak" for the sea lion, and that for the dolphin but
+apparently not the sea lion signs were attached to concepts rather than entities
+[@herman1989procrustean]. So the symbolic camp's defence covers the dolphin, not the sea
+lion. No reply by Herman to the 1997 chapter was found; his 1999 paper answers a
+different critic [@herman1999dolphin]. [Marr:A] Against the deflationary reading, a
+dolphin extracted non-adjacent grammatical units from anomalous strings [@herman1993responses],
 which bears on the remote-association point (a link drawn in the gap research, not in
 Herman's 1989 abstract), and the sea lion showed hierarchical conditional relations
 between subsets of signs [@gisiner1992sequence]. The 2021 chapter leaves the associative
@@ -964,7 +972,7 @@ evidence by the sense of restriction. [Marr:A]
 | No cross-domain compression | Format, domain | Symmetric space–time interference in two monkeys [@merritt2010monkeys]; weak baboon geometry [@sablemeyer2026comparing] | Moderate |
 | Stimulus-category restriction | Domain | Duckling relations only for some stimuli [@langbein2017comment] | Weak |
 | Counter: within-domain generality | — | Supramodal number and rule neurons [@nieder2012supramodal; @ditz2020formatdependent; @veit2013abstract]; cross-modal rule transfer in bees [@giurfa2001concepts] | Strong |
-| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence]; associative reading by the sea-lion researchers [@schusterman1988artificial; @schusterman1989please; @schusterman1997pinnipeds] (1997 text not read); Herman's reply defends the dolphin and grants the sea-lion evidence is weak [@herman1989procrustean] | Moderate (mainly the dolphins; no post-2010 replication) |
+| Counter: role binding over arbitrary content | — | Dolphins and a sea lion [@herman1984comprehension; @gisiner1992sequence]; associative reading by the sea-lion researchers [@schusterman1988artificial; @schusterman1989please; @schusterman1997pinnipeds] (1997 text not read); Herman's reply (abstract read) defends the dolphin and grants the sea-lion evidence is "lacking or weak" [@herman1989procrustean] | Moderate (mainly the dolphins; no post-2010 replication) |
 | Counter: quantitative differences | — | Exemplar-dependent transfer [@katz2002mechanisms; @katz2006same]; graded geometry [@li2026continuity] | Moderate |
 
 Shettleworth's mosaic of modular and domain-general processes attempts a reconciliation
@@ -1163,3 +1171,16 @@ studies, not measured within subjects.
 - Adversarial check of round 2, section 4 (S04): the non-sharpening is limited to the ventral intraparietal area, as in the nieder2025neuronal record (not intraparietal cortex in general); the 2025 review is said to agree with the reassessment's untrained-network result, not with the reassessment as a whole; the commentary's evidence is from numerically naive animals (monkeys trained on other tasks), not "untrained animals"; the content/format sentence of nieder2026making is retagged [Marr:C/A] with its link (what is computed versus how it is represented); the Summary bullet's "This weakens" now names the re-tests, not the absence of a reply; Table 4 says "before numerosity training".
 - Adversarial check of round 2, section 8 (S07, S26): applied the S26 bibliography-rebuild outcome, which the patch had not: cook2021mind is no longer "a 2021 review from the laboratory where the sea-lion work was done" (its record does not support that) but a 2021 chapter in an edited volume by three researchers Schusterman mentored, one of them at Long Marine Laboratory, UC Santa Cruz, and is marked as a book chapter; later mentions say "the 2021 chapter". gisiner1992sequence now attaches only to the 2002 chapter's syntactic-comprehension claim, not to the four- to five-sign accuracy read from the 2002 figure. Removed "both camps rank the sea-lion case below the dolphin case": no record shows the sea-lion researchers ranking it lower (their 1988-1989 account covers both species, and the 2002 chapter still calls the sea lion's sign classes syntactic comprehension).
 - Adversarial check of round 2, digest: thesis scope "in the sources read"; key claim 7 limits non-sharpening to ventral intraparietal tuning and marks the source as a commentary; the sea-lion challenge marks both reporting sources as book chapters, quotes symmetry as an inadequate (not a non-) test of reference, and states the exchange as open for both species (defence covers the dolphin only; no test of the associative account on the sea lion's data; no post-2010 replication).
+
+### Honesty and verification pass, round 3 (2026-12-07)
+
+- Section 8 (T12, check qualified): the sea lion's role-sensitive combinations are now stated from the records: in the sea lions' language the order of two object signs assigned the transported object and the goal, and role reversals on successive trials were run but no accuracy for them is reported (schusterman1988artificial, Springer abstract re-read); Rocky learned sequential and hierarchical conditional relations among signs (gisiner1992sequence); tagged [Marr:C] as behaviour, with both readings of its mechanism (Herman's "lacking or weak"; conditional discriminations) kept in the text that follows.
+- Section 8 (T12, edited-volume chapters): Schusterman's 2002 chapter is now identified, like the 2021 chapter, as a chapter in an edited volume, and the text says that the peer review of neither volume is established (both records have peer_reviewed false).
+- Section 8 (T09, check): the sentence ranking the sea-lion case below the dolphin case for both camps had already been removed in round 2; no record supports it for the sea-lion researchers. The concession that the sea-lion evidence is "lacking or weak" is now marked as read from the abstract of Herman's 1989 reply only (its full text is closed).
+- Table 3: the role-binding counter-line quotes Herman's "lacking or weak" (was "weak") and marks the reply as read from its abstract; Strength stays Moderate.
+- Digest: the sea-lion associative-learning challenge marks both reporting sources as chapters in edited volumes and the concession as read from the abstract; the role-binding verdict adds the sea lions' order-based assignment of transported object and goal, with no accuracy reported for reversed pairs [Marr:C].
+
+#### Adversarial check, round 3
+
+- Section 8: the patch named the sea lion "Rocky" with gisiner1992sequence as the only citation, but the 1992 abstract does not name her (gisiner1992sequence record); the name is now cited to Herman's 1989 reply and the 2002 chapter (herman1989procrustean; schusterman2002cognitive), which the records show naming her.
+- Checked, no change: the T12 wording in section 8 (sign order assigned transported object and goal; reversals on successive trials run, no accuracy reported) matches the schusterman1988artificial record; the edited-volume and abstract-only qualifications match the cook2021mind, schusterman2002cognitive and herman1989procrustean records; no sentence in the chapter or digest says that both camps rank the sea lion below the dolphin.

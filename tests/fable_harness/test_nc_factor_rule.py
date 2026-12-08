@@ -12,7 +12,7 @@ import fable_harness.kernel.f2_a_nc_nv as f2_mod
 from fable_harness.ir import NonCircularityDefect
 from fable_harness.kernel import KernelResourceCaps, eval_noncircular
 
-from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases, background_cases, compiled, random_bg_case, random_case, two_genuine_case
+from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases, background_cases, compiled, orphan_port_cases, random_bg_case, random_case, two_genuine_case
 from tests.fable_harness.nc_reference import reference_noncircular
 
 
@@ -130,6 +130,18 @@ def test_reference_finite_and_z3_agree_on_random_background_models(seed: int, mo
         force_z3(mp)
         z3v = kernel_verdict(case)
     assert fin == z3v == ref
+
+
+@pytest.mark.parametrize("case", orphan_port_cases(), ids=lambda c: c.name)
+def test_orphan_port_cases_agree_on_both_paths(case: NcCase, monkeypatch: pytest.MonkeyPatch) -> None:
+    default = kernel_verdict(case)
+    with monkeypatch.context() as mp:
+        force_z3(mp)
+        z3v = kernel_verdict(case)
+    ref = reference_noncircular(case)
+    for status, clause, factor, clamps in (default, z3v, ref):
+        assert (status, clause) == case.expected
+        assert (factor, clamps) == case.expected_factor
 
 
 @pytest.mark.parametrize("text", [

@@ -4,8 +4,8 @@ Family T is the tide-and-bell circular account (semantics/audit/05_repro/nc_shie
 variant with a source component (semantics/audit/05_repro/v7/nc_both2.py), and family G two genuine
 factors (Case D of test_track1_m3_f2_nc_queries.py). Family B holds models whose candidate has
 subnetwork_background or assembly_background components (background_cases(), and the random background
-generator random_bg_case(seed)). Every port has sort IntRange[0, 1]; there is one
-boundary b0; D uses the component prefix j_ and E the prefix k_.
+generator random_bg_case(seed)). Family O holds models with a port in no
+component (orphan_port_cases()). Every port has sort IntRange[0, 1]; there is one boundary b0; D uses the component prefix j_ and E the prefix k_.
 """
 
 from __future__ import annotations
@@ -389,6 +389,33 @@ def background_cases() -> list[NcCase]:
                   ("certified", None), ([], []), sub_bg=("b1", "b2", "b3")),
         _assemble("B-asm-only", chain, _chain_rows(), _chain_rows(), q, set(),
                   ("certified", None), ([], []), asm_bg=("b1", "b2", "b3")),
+    ]
+
+
+# ---------------------------------------------------------------- family O (a port in no component)
+
+
+def _orphan_family(orphan: str) -> _Family:
+    return _Family(
+        ports=("a", "y", orphan),
+        comps=(("a", ("a",)), ("y", ("a", "y"))),
+        edits=(_EditSpec("set_a", "port_set", ("a",), ([(1,)],), port="a"),),
+    )
+
+
+def orphan_port_cases() -> list[NcCase]:
+    """Three hand-derived models with a port that belongs to no component (spec 03 section 4.3, NC-1)."""
+    rows = {"a": [(0,)], "y": list(EQ_ROWS)}
+    fam = _orphan_family("q")
+    fam_o = _orphan_family("o")
+    return [
+        _assemble("O-orphan-with-genuine", fam, rows, rows, _query("plain", ("q", "y")), set(),
+                  ("refuted", "NC-1"), ([], [])),
+        _assemble("O-orphan-only", fam, rows, rows, _query("single", ("q", "q")), set(),
+                  ("refuted", "NC-1"), ([], [])),
+        _assemble("O-unqueried-orphan", fam_o, rows, rows,
+                  QProd(kind="production", target_ports=["y"], partition_map=None), set(),
+                  ("certified", None), ([], [])),
     ]
 
 

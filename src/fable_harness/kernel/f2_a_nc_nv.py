@@ -942,12 +942,20 @@ def _find_queried_e_ports(
     e_comps_all: Sequence[str],
     queried_d_ports: Sequence[str],
     timeout_ms: int,
+    *,
+    scan_ports: Sequence[str] | None = None,
 ) -> list[str] | None:
-    """Identify E-ports in V_{E|Gamma} semantically dependent on V_{Q, D}; None on timeout."""
+    """Identify E-ports in V_{E|Gamma} semantically dependent on V_{Q, D}; None on timeout.
+
+    With scan_ports given, exactly those ports are scanned in place of the component ports.
+    """
     ctx = co_d.ctx
-    v_e_sub = _e_subnetwork_ports(co_e, e_comps_all)
-    if not v_e_sub:
-        v_e_sub = list(co_e.port_order)
+    if scan_ports is not None:
+        v_e_sub = list(scan_ports)
+    else:
+        v_e_sub = _e_subnetwork_ports(co_e, e_comps_all)
+        if not v_e_sub:
+            v_e_sub = list(co_e.port_order)
     _validate_pi_for_target_ports(co_d, co_e, transport, v_e_sub)
 
     q_d_set = set(queried_d_ports)
@@ -2629,6 +2637,31 @@ def eval_noncircular(
         )
     v_q_e_set = set(v_q_e)
 
+    # Queried E ports in no component of Gamma U bg: each becomes a factor without components (NC-1).
+    v_e_sub_set = set(v_e_sub)
+    orphan_ports = [p for p in co_e.port_order if p not in v_e_sub_set and p in pi_map]
+    v_q_orphan: list[str] = []
+    if orphan_ports:
+        cur_caps_orph, throttled_orph, limit_orph = _rem_nc_caps()
+        if cur_caps_orph is None:
+            return _nc_timeout_verdict(
+                "find_queried_e_ports", [], throttled_by_loop=True, limit_ms_hint=float(loop_cap)
+            )
+        v_q_orphan_res = _find_queried_e_ports(
+            co_d,
+            co_e,
+            cand.transport,
+            e_comps_all,
+            q_d_ports,
+            cur_caps_orph.per_call_timeout_ms,
+            scan_ports=orphan_ports,
+        )
+        if v_q_orphan_res is None:
+            return _nc_timeout_verdict(
+                "find_queried_e_ports", [], throttled_by_loop=throttled_orph, limit_ms_hint=limit_orph
+            )
+        v_q_orphan = v_q_orphan_res
+
     # Pre-build connected components over active_gamma U subnetwork_background U assembly_background.
     adj: dict[str, set[str]] = {k: set() for k in e_comps_all}
     fps = {k: set(co_e.comps[k].footprint) for k in e_comps_all}
@@ -2668,6 +2701,8 @@ def eval_noncircular(
     for w in v_q_e:
         if w not in covered_vq:
             factors.append(([], [w], [w]))
+    for w in v_q_orphan:
+        factors.append(([], [w], [w]))
     if not factors:
         factors.append(([], [], []))
 

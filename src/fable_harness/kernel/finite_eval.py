@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import itertools
+import time
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -38,6 +39,9 @@ from fable_harness.ir.verdicts import (
 from fable_harness.kernel.z3_compiler import CompiledOrg, canonical_ground_val_key
 
 TagVal = tuple[str, Any]
+
+# Largest number of (pair, subset) checks the finite (F1) fast path enumerates (audit L7-03).
+FINITE_F1_MAX_SUBSETS: int = 4096
 
 
 def _gv_to_tag(gv: GroundVal) -> TagVal | None:
@@ -609,9 +613,18 @@ def try_finite_verify_f1_portfolio(
     clusters: list[list[str]],
     cfs_semantics_mode: SemanticsMode,
     caps: Any,
+    *,
+    deadline: float | None = None,
 ) -> tuple[bool, F1Counterexample | None, dict[str, Any]] | None:
-    """Exact relational-join (F1) portfolio over BFS clusters; returns None if ineligible."""
+    """Exact relational-join (F1) portfolio over BFS clusters; returns None if ineligible.
+
+    Also returns None (the caller falls back to the Z3 stages) when the enumeration would
+    exceed FINITE_F1_MAX_SUBSETS checks, or when time.perf_counter() has reached
+    ``deadline`` before a subset check. It never emits a timeout verdict itself.
+    """
     if not can_use_finite_table_eval(co_d, co_e, transport, caps):
+        return None
+    if len(pairs_list) * sum(2 ** len(c) - 1 for c in clusters) > FINITE_F1_MAX_SUBSETS:
         return None
     d_port_idx_full = {p: i for i, p in enumerate(co_d.port_order)}
     v_gamma = sorted({w for k in gamma_list for w in co_e.comps[k].footprint})
@@ -627,6 +640,8 @@ def try_finite_verify_f1_portfolio(
                 if sz > len(cluster):
                     continue
                 for sub in itertools.combinations(cluster, sz):
+                    if deadline is not None and time.perf_counter() >= deadline:
+                        return None
                     checked += 1
                     res = try_finite_f1_single_subset(
                         co_d,

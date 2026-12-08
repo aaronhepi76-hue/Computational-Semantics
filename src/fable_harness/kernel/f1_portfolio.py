@@ -2047,6 +2047,7 @@ def verify_f1_portfolio(
         clusters,
         cfs_semantics_mode,
         active_caps,
+        deadline=time.perf_counter() + active_caps.per_loop_timeout_ms / 1000.0,
     )
     if res_fin_p is not None:
         ok_fin, cex_fin, details_fin = res_fin_p

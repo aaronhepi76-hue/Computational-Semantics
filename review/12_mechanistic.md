@@ -1208,6 +1208,116 @@ eight-shot prompt [@zhang2026humanlike].
   abstract-rule task? A paired study would test whether the A-to-I standard transfers
   across substrates.
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claims or citation keys. CFS "does
+not prove that any human, machine, institution or lineage belongs to the classes defined"
+(Part 0, "What this document does not claim"), so findings cannot prove or refute its
+definitions. Marr tags describe the evidence; the part–whole grain index ℓ is not a Marr
+level. Spec n and Audit n are in `semantics/spec/` and `semantics/audit/`.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part V, "Fidelity at a standard"; Part XIV, "Declared inputs".** Draws on §12.2:
+   exactness relative to intervention sets [@rubenstein2017causal]; IIA, a share with no
+   justified threshold [@geiger2025causala] [Marr:A/I]. *Analogy.* CFS fidelity is
+   likewise contract-relative; a graded claim's standard (w, 𝒦, ε) is a declared input
+   CFS does not supply, so the threshold problem stays open.
+2. **Part IV, "Representation is derived".** Draws on the non-linear representation
+   dilemma and its reply (§12.8) [@sutter2025nonlinear; @geiger2025causalb] [Marr:A/I].
+   *Shows an assumption is non-trivial.* The dilemma makes the admissible map class the
+   hard part of "N implements H". In CFS it falls between Org_ℓ(o), "supplied by the
+   physical module, not by the semantics", and the transport's maps, which CFS does not
+   bound (Tensions). (R) also needs production and directed provenance, so a fitted
+   alignment is at best the auditor's declared transport, which "does not make an
+   occurrence represent anything" (Audit 01, M2).
+3. **Part XVI, Derivations 2 and 9.** Draws on shortcuts (§12.1) [@liu2023transformers],
+   Clock and Pizza (§12.5) [@zhong2023clock], non-identifiability (§12.8)
+   [@meloux2025everything] and a verbal account of an unused carry algorithm (§12.6;
+   non-peer-reviewed) [@lindsey2025biology] [Marr:A/I]. *Test cases, idealised as exact.*
+   Derivation 9 covers one function by different routes and "attribution from emitted
+   text"; Derivation 2 calls candidates a contract cannot separate "the same answers, by
+   different parts", and a claim that they "really" differ must supply a separating
+   change.
+4. **Part XVI, Derivation 3.** Draws on fixed-role shortcuts (§12.8; preprint)
+   [@zhang2026emergent] [Marr:A/I]. *Conditional test case.* If training counts as
+   selection ("a learner that retains among candidate transports by a condition is a
+   selection process", Part IV, "Provenance"; CFS does not classify gradient training),
+   fixed-role data admit two survivors differing where roles change. Which survived varied
+   with depth and pretraining, as "a population restriction ... may already fix a value"
+   allows.
+5. **Part XIII, "Recursive capacity".** Draws on lookbacks (§12.6) [@prakash2026language]
+   and K8 (§12.9) [@lakretz2021mechanisms] [Marr:A/I]. *Analogy only.* A format with
+   places for "an agent, an attitude and a content gives breadth", and depth "only if that
+   place accepts the format's own outputs". Lookbacks show first-order breadth, depth
+   untested; (RC) concerns scrutinised targets, not syntactic embedding.
+
+### Bearing on the harness
+
+6. **`ThetaInterface` (spec 02 §2.7.1; `src/fable_harness/ir/primitives.py`, M1); Gap 4
+   deferral (spec 00 §1.3).** Draws on Table 12.3 and §12.9 [Marr:A/I]. *Motivates.*
+   The solver "never infers" Org_ℓ,β(o) "from neural weights", and DAS probing awaits
+   Slice 2; the limits support that deferral (uncited there). Slice 2 would need K1–K10.
+7. **`GradedStandardFS`, `evaluate_fs_standard` (`ir/verdicts.py`, M1); per-class (FS) in
+   spec 02 §3.3 (Tool 8) and spec 03 §6.2 (M3–M4, pending).** Draws on metric fragility
+   (§12.8) [@zhang2024best; @miller2024transformer] [Marr:A/I] and condition-specific
+   below-chance agreement (§12.7) [@lakretz2022transformers] [Marr:C]. *Motivates;
+   constrains.* Declaring the standard (metric) and the contract (corruption and ablation
+   edits) exposes the fragility without removing it; per-class error exposes failures a
+   pooled score hides. M2's `check_account` (`kernel/f2_a_nc_nv.py`) checks exact
+   fidelity only.
+8. **`ScopeAndNormalLedger`, `classify_ledger_transition` (`ir/primitives.py`, M1).**
+   Draws on the illusion dispute (§12.8) [@makelov2024subspace; @wu2024reply] [Marr:A/I].
+   *Test case; constrains.* "Restricting a claim to normal conditions fixed in
+   advance is not a narrowing after failure" (Part III, "Scope, and a question that can be
+   wrong"). Adopting K5's natural-input restriction only after an illusion appears is a
+   new index; the guard misses this when the failing pair is swapped, or an exclusion
+   added, under one contract id (Audit 05, L5-03; a spec gap too).
+9. **`verify_f1_portfolio` (`kernel/f1_portfolio.py`, M2); witness suites (spec 03 §8; W6
+   pending).** Draws on K3 (§12.9) [@geiger2025causala], intractable discovery (§12.8)
+   [@adolfi2025computational] and Tracr calibration (§12.4) [@lindner2023tracr;
+   @shi2024hypothesis] [Marr:A/I]. *Analogy.* (F1) over every grouping parallels joint
+   interchange. Deciding (F1) is Π₂ᴾ-complete per candidate CFS-S12; as with discovery,
+   cost must be bounded (cluster factorization; caps, which the finite path ignores:
+   Audit 05, L7-03). Witnesses, like Tracr, calibrate only partly: W4-01 passes a mutant
+   with a different I/O table (L8-04).
+
+### Tensions and counter-evidence
+
+- **Map class (genuine tension; the strongest).** Each π_w is "one map ... from a fixed set
+  of ports" (Part IV, "Transports"), with no stated bound; `PortMapEntry` (spec 02
+  §2.6) accepts any finite `value_map`, and `DeclaredIndices` has no map-class field.
+  Unconstrained maps trivialise IIA under stated assumptions; whether (F1) blocks this is
+  untested, and (R)'s provenance clause would deny a random network representation, not
+  fidelity. Onion and circular codes (§12.8) [@csordas2024recurrent;
+  @engels2025language] cut against fixing linearity.
+- **Illusions and parasites (constrains).** A transport is "checked only by what changes
+  when things are changed" (Part 0), yet interventions can succeed through dormant or
+  parasite pathways, even under linear maps (§12.8) [@makelov2024subspace;
+  @sutter2026parasite], with no agreed test [@wu2024reply]. Which edits a contract admits
+  is "a substantive, criticizable part of the claim" with no certifying rule (Part III),
+  so CFS inherits the dispute.
+- **Graded values (constrains).** Values are "classes of physical states" that no admitted
+  response tells apart (Part IV, "Representation is derived"); binding evidence leans
+  graded (§12.6, §12.10) [@feng2024language; @gurarieh2026mixing], and networks rarely
+  realise one exact program (§12.2) [@pislar2025combining]. Network claims would mostly be
+  graded, "a claim at a new index" (Part V).
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: trivial faithful transports from random networks under (F1)
+  and (F2); a map-class index; normal conditions for intervention contracts; a
+  Derivation 3 witness on fixed-role training.
+- `semantics/audit/`: check candidate CFS-S10's CA-2 against one abstraction definition
+  (L3-06); compare (FS) with approximate abstraction [@beckers2019approximate] and
+  switching models [@pislar2025combining].
+- `semantics/spec/`: Slice 2 with K1–K10, random-network and disjoint-filler controls,
+  per-class IIA via `GradedStandardFS`.
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1301,3 +1411,21 @@ eight-shot prompt [@zhang2026humanlike].
 - 12.7 later test (T06): the reconciliation is no longer attributed to the authors; they do not compare the two results directly, and "does not contradict" is marked as the chapter's inference, with the models added to the listed differences.
 - 12.7 later test (T06, charter section 4.2): added the preprint's sentence-completion result (proprietary post-trained models outperformed humans at depths 2 to 4 and converged from depth 5, a gap whose cause the authors leave open), and the paragraph's conclusion is scoped to agreement judgements ("was not found at greater depths" rather than "not at greater depths"); quotation in the zhang2026humanlike record.
 - Digest: nested-agreement challenge updated the same way (mostly nested prompts; reconciliation marked as the chapter's inference, models added; completion-task result); the humans verdict row and the nested-agreement open question now say "preprint, not peer reviewed"; over-long thesis and strength lines rewrapped.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08 (LLM-assisted adversarial check): item 1 dropped the claim that declaring a standard "matches" the open threshold problem; it now says the standard is a declared input CFS does not supply (Part XIV), so the problem stays open; the CFS-S10 note moved to the follow-ups.
+- Item 2: removed the claim that the dilemma puts the hard part in Org_ℓ(o) (Audit 01, M2 says a fitted alignment is not Org_ℓ); the map-class problem now falls between Org_ℓ(o) and the transport's maps, which CFS does not bound.
+- Item 3: Clock and Pizza moved here from "Checked, not found" (the claim that they do not differ at untested inputs is not made in the chapter); bearing marked as idealised to exact fidelity, which Derivation 2 assumes.
+- Item 4: "depth and pretraining decided" softened to "which survived varied with depth and pretraining" (preprint evidence).
+- Item 5: added that (RC) concerns scrutinised targets, not syntactic embedding, so the nested-agreement link is an analogy only.
+- Item 6: the Gap 4 deferral (spec 00 §1.3) is no longer presented as warranted by the chapter's limits, which the spec does not cite; the limits are now said to support keeping it.
+- Item 7: metric fragility now said to be exposed, not removed, by declaring the standard and the contract's edits; bearing "constrains" added; check_account located in kernel/f2_a_nc_nv.py.
+- Item 8: L5-03 now noted as a gap in spec 02 §2.7.2 as well as the code.
+- Item 9: CFS-S12's Π₂ᴾ-completeness is labelled as the candidate's statement; the budget point now attaches to the caps it concerns (L7-03).
+- Tensions: added "Illusions and parasites (constrains)" (dormant and parasite pathways pass change-based checks; CFS supplies no rule for which edits a contract admits); map class marked as the strongest tension; added that (R)'s provenance clause would block representation, not fidelity, for a random network; the "Checked, not found" bullet removed ("CFS claims nothing about machines" misstated Part 0; Clock and Pizza went to item 3).
+- Graded values: added the §12.10 locus for the graded-binding reading; follow-ups gained normal conditions for intervention contracts. Section kept under 1,000 words; no change outside the section and this log.

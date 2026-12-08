@@ -1197,6 +1197,119 @@ without this exception.
   inhibiting left BA 44 spare deduction in a larger sample in another laboratory, and does
   structure-dependent calculation survive severe agrammatism in an independent series?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claim and cites only keys used above.
+CFS "does not prove that any human, machine, institution or lineage belongs to the
+classes defined" (Part 0, "What this document does not claim"), so nothing here confirms
+or refutes a CFS definition. Marr tags describe the cited evidence only.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part XVI, Derivation 9, "Output descriptions do not determine accounts"; Part III,
+   "The respect is the query".** Draws on pitfall 2 (Section 2) [@griffiths2023hazards]
+   and Section 3's causal-use criterion [@fodor1990connectionism] [Marr:A]. *Analogy;
+   supplies a test case.* As fit does not fix an algorithm, "no function of the
+   projection" settles an account claim for systems sharing an input–output projection.
+   Section 1's open problem (decodable constituents whose intervention leaves behaviour
+   unchanged) splits as Part III splits identification from production: "the first
+   answer is not the second".
+2. **Part XVI, Derivation 3, corollary "what the history reaches".** Draws on Section
+   5's training-space argument [@marcus1998rethinking; @marcus2001algebraic] and Section
+   3's strong systematicity [@hadley1994systematicity] [Marr:A]. *Analogy only.* For a
+   population reading only aspects of changes, history fixes values wherever an aspect
+   occurred; what it leaves open "lies at new kinds of change", like generalisation
+   outside the training space. Neither text settles whether back-propagation is CFS
+   selection or induction (Part IV, "Provenance").
+3. **Part IV, "Representation is derived".** Draws on Section 6: what physically stores
+   a symbol is contested [@gallistel2009memory; @ryan2015engram] [Marr:C/I]. *Constrains
+   (a non-trivial assumption).* Which organization an occurrence instantiates "is
+   supplied by the physical module, not by the semantics"; Section 6 leaves that open
+   for brains, and CFS inherits the question.
+4. **Part X, "Newness".** Draws on Section 7: the Fodor–Carey dispute stalls without a
+   shared definition of expressive power [@fodor1975language; @carey2015theories]; Rey
+   allows psychological but not semantic gains [@rey2014innate] [Marr:C]. *Supplies a
+   test case.* Part X parallels Rey: a notation making known contents tractable "is not
+   new content at that grain" but can satisfy (G) at the carrier's grain. (New) measures
+   no expressive power, only whether an earlier repertoire content recodes the new one
+   at grain ℓ, so (G) does not decide between Fodor and Carey.
+5. **Part V, "Why fidelity ranges over every grouping"; candidate CFS-S12.** Draws on
+   Table 3 (Section 10): belief revision (most operators) and logic-based abduction sit
+   at the polynomial hierarchy's second level [@eiter1992complexity;
+   @eiter1995complexity] [Marr:C]. *Constrains use, not definition.* By candidate
+   CFS-S12 (awaiting author approval;
+   `semantics/spec/01_cfs_strengthening_proposals.md`), deciding (F1) is Π2P-complete,
+   the same level. "A claim about tractability carries a resource index" (Part VIII,
+   "Recoding").
+
+### Bearing on the harness
+
+6. **`connected_clusters_gamma`, `verify_f1_portfolio`
+   (`src/fable_harness/kernel/f1_portfolio.py`, M2; spec 03 §3.2–3.3, §7.3).** Draws on
+   the fixed-parameter response (Section 10) [@vanrooij2008tractable] [Marr:C].
+   *Supports (motivates a design choice), by analogy.* Cluster factoring confines
+   exponential cost to cluster size, and a timeout must "NEVER be coerced" into a
+   verdict (§7.3), though the finite fast path ignores the budget (Audit 05, L7-03). The
+   treewidth "FPT envelope" (§7.2) is an unproved sketch (Audit 05, L3-04), not
+   implemented.
+7. **`derive_roles` (`src/fable_harness/kernel/roles.py`, M1), interventional masking of
+   candidate CFS-S04 (spec 03 §2.3).** Draws on Sections 1 and 3 (intervention over
+   decoding) and pitfall 3 [@jonas2017could] [Marr:I/A]. *Supports; constrains.* This
+   follows that preference, yet on its own Collider Trap the rule misses a genuine
+   dependence when no edit sets the masking port (Audit 05, L4-03); as with the
+   microprocessor (analogy only), available interventions bound what a test finds.
+8. **CFS-IR (`src/fable_harness/ir/`, M1; spec 02 §2.1–2.2) and the 12-tool driver
+   protocol (spec 02 §3; MCP server pending, M5).** Draws on Sections 1–3 [Marr:A].
+   *Supports (motivates a design choice).* By analogy with Section 1, closed sorts and
+   node types are processed by form ("closed structural dispatch", spec 03 §1.1).
+   Training-dependent systematicity [@lake2018generalization; @goodale2026fodor] and
+   Marcus's preprint [@marcus2020next] motivate checking structure outside the model; by
+   Derivation 9 ("attribution from emitted text"), a certified IR shows what the model
+   emitted, not how it computed.
+
+### Tensions and counter-evidence
+
+- **Complexity (the strongest constraint).** By the unproven Invariance thesis, Section
+  10's results bind every architecture [@frixione2001tractable] [Marr:C], the harness
+  kernel included. Under candidate CFS-S12, an account whose active components form one
+  large coupled cluster (analogy only to Fodor's globality [@fodor2000mind]) may end in
+  "timeout" (item 6).
+- **Induced systematicity (cuts against).** Metalearning and evidence of symbolic
+  structure in large models [@lake2023human; @russin2024frege; @pavlick2023symbols]
+  [Marr:A] weaken item 8's motivation; the classical reply (Section 3) concerns
+  architecture, not external checking.
+- **Relevance (constrains).** Isotropy lacks a formal definition; the frame problem's
+  epistemological form threatens classicists [@shanahan2016frame] [Marr:C]. CFS takes
+  "what makes a restriction appropriate" as a declared input (Part XIV) and "supplies no
+  rule that certifies it" (Part III, "Scope, and a question that can be wrong");
+  `ScopeExclusion` (`src/fable_harness/ir/question.py`) stores an uncertified rationale,
+  and a post-failure exclusion passes the narrowing guard (Audit 05, L5-03): relevance
+  is relocated, not solved.
+- **Description length (constrains unclaimed uses).** Description length predicts errors
+  and judged complexity (Section 8) [@amalric2017language; @planton2021theory;
+  @sablemeyer2022language] [Marr:A], though by pitfall 2 such fits fix an inductive
+  bias. CFS separates encoding from content ("Preserving content is not preserving
+  tractability", Part VIII, "Recoding"), so a CFS model of human performance would need
+  a declared resource index.
+- **Clean edits (constrains).** CFS edits replace specified sets of components (Part II,
+  "Organizations"); the aphasia confound dispute [@bird2003deficits; @ullman2005neural]
+  [Marr:A/I] contests whether a lesion struck one component, so lesions do not map
+  cleanly onto edits.
+- **False friends.** CFS's derived roles (Part II, "Roles are derived") are input,
+  output and observation roles, not role–filler binding [@hummel2011getting;
+  @martin2020tensors]; its kinds are edit-signature classes, not Marcus's; ℓ resembles
+  levels of organisation [@churchland1988perspectives] (analogy only), not Marr levels.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: test whether (New) expresses Fodor's and Carey's positions once
+  expressive power is defined.
+- `semantics/audit/`: research 02 §6.1 cites [@bylander1991computational;
+  @nordh2008what], abduction results in Section 10, for "single-step constraint
+  satisfaction" (L3-05); resolve L3-04 and L3-05 before CFS-S12 reaches the author.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1317,3 +1430,23 @@ Independent check of the round-3 fix to group A (items T01, T02 and T04; LLM-ass
 - T02, Section 11: "no line has been independently replicated" was too broad, since non-engagement of the language network by arithmetic and mathematics is found across laboratories; it now says no lesion, dual-task or stimulation result for necessity has been independently replicated.
 - T02, Section 11: the arithmetic tier omitted the one imaging study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation; it is now cited, and the contrast is with bracketed arithmetic as such (no deflation of the imaging line).
 - Checked without change: the T04 count (three single cases, two laboratories; first-order theory of mind in SA and MR, first-order and non-verbal second-order false belief in PH, as Apperly et al. 2006 describe PH as "a third" case after Varley and colleagues' two); the stimulation sample and quotation against the full text of `coetzee2022dissociating` (Europe PMC PMC9856203: N = 15, "preliminary causal evidence", "larger and more diverse sample"); every key cited in the round-3 additions is verified in `references.bib`.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+Adversarial check of the relation section, 2026-12-08 (LLM-assisted).
+
+- Item 1: Section 1's decode-versus-intervene problem re-anchored to Part III, "The respect is the query" (identification versus production), which fits it better than Derivation 9's two-system case; the reaction-time aside dropped.
+- Item 2: the phrase "a population that reads aspects of its inputs" is Part 0's (grievance 3), not Derivation 3's; replaced by a paraphrase of the corollary.
+- Item 4: the Rey parallel now quotes Part X, "Newness" (a tractability-making notation is "not new content at that grain" but can satisfy (G) at the carrier's grain).
+- Item 5: the Π2P-completeness of deciding (F1) attributed to candidate CFS-S12 in spec 01; the Invariance clause moved to Tensions.
+- Item 6: spec sections corrected to spec 03 §3.2–3.3 and §7.3; L7-03 (the finite fast path in `verify_f1_portfolio` ignores the budget) now cited here; the treewidth envelope marked as not implemented (L3-04).
+- Item 8: "model-driven kernel" replaced by the 12-tool driver protocol (spec 02 §3; MCP server pending, M5); the metalearning counter-evidence moved to Tensions; Derivation 9's "attribution from emitted text" added as a limit on what a certified IR shows.
+- Tensions: new first item names the strongest constraint (Section 10's complexity results under the Invariance thesis, with candidate CFS-S12); the induced-systematicity counter-evidence gets its own item.
+- Tensions, relevance: Audit 05 L5-03 cited (a post-failure `ScopeExclusion` passes the narrowing guard).
+- Tensions, description length: the claim about "a model of human explanation" overreached (Section 8 concerns sequence and shape encoding); restated as a constraint on uses CFS does not claim, anchored to Part VIII, "Recoding".
+- Tensions, clean edits: "(K) presupposes declared edits" replaced by Part II's replaced-component sets and stated consequence; tag for `ullman2005neural` aligned with the evidential part ([Marr:A/I]).
+- Follow-ups: the Derivation 3 item dropped for length; the closing sentence dropped. The section stays within 1,000 words; nothing outside the section and this log changed.

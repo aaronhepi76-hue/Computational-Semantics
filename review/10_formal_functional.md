@@ -1303,6 +1303,116 @@ that empirical case must contain.
   combinations (agent and patient, scope, binding) stay stable across repetitions and
   read-outs, and match children's interpretations of the same items?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): no new empirical claim or citation key. CFS "does not prove
+that any human, machine, institution or lineage belongs to the classes defined" (Part 0,
+"What this document does not claim") and makes no claim about linguistic competence, so
+this evidence can test or constrain uses of CFS, not confirm or refute a definition. Marr
+tags describe the evidence; the grain ℓ is a part–whole index, not a Marr level.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part III, "The respect is the query".** Draws on Sections 8.2–8.3: decodable is not
+   necessarily used; removing a property tests use [@hewitt2019designing;
+   @belinkov2022probing; @elazar2021amnesic] [Marr:A]. *Test case.* A measure that
+   identifies an outcome "answers the identification question; whether the measured part
+   also produces the outcome is the production question". Probes ask the first;
+   interventions [@ravfogel2021counterfactual], the second.
+2. **Part 0, "What this document does not claim"; Part XVI, Derivation 9.** Draws on
+   Section 10: strings can match weak without strong generative capacity [Marr:A/I]; "a
+   model could be very different from us and still make the same distinctions"
+   [@katzir2023large] [Marr:C]. *Analogy.* "Fidelity is over component structure under
+   change, not over outputs"; equal input–output projections cannot settle an account
+   claim, "attribution from emitted text" included.
+3. **Part XVI, Derivation 2, "Consequence".** Draws on Section 8.4's two open readings,
+   bounded approximation to a grammar or a non-recursive solution coinciding with it on
+   common constructions [@ravfogel2021counterfactual; @finlayson2021causal] [Marr:A].
+   *Test case, under a reading.* If both fit, "the contract does not contain the
+   distinction. The remedy is a finer contract"; the open questions on nesting and
+   resources name such contracts.
+4. **Part XVI, Derivation 3; Part IV, "Provenance".** Draws on Section 6: on data
+   consistent with linear and hierarchical rules, the rule adopted reveals the learner's
+   bias [@yedetore2023poor; @mccoy2020syntax; @mueller2023plant] [Marr:C/A]. *Test case,
+   under a reading.* Where the population admits no differing survivor, "the population
+   fixes it"; the poverty-of-stimulus design has this shape. Part IV does not say
+   whether network training is selection.
+5. **Part VIII, "Recoding".** Draws on Section 5.2: on perturbed versions of one corpus,
+   NoHop was learned earlier and more robustly than hop rules [@kallini2024mission];
+   reverse and hop gaps narrowed with size [@jia2026scaling] (preprint) [Marr:A].
+   *Analogy.* Recodings of one content can differ in "which can be learned"; a
+   tractability claim "carries a resource index". Calling them recodings is
+   this section's reading.
+
+### Bearing on the harness
+
+6. **`check_account` (`src/fable_harness/kernel/f2_a_nc_nv.py`, M2); baseline sanity echo
+   (`validate_and_echo_organization`, `kernel/algebra_checks.py`, M1; Tool 4, spec 02
+   §3.3–3.4, server M4 pending).** Draws on unstable, read-out-dependent judgements
+   (Section 7) [@dentella2023systematic; @hu2024language] [Marr:C]. *Motivates;
+   constrains.* The kernel, not model judgement, gives verdicts, but on whatever IR the
+   model writes. The echo returns baseline solutions without comparing IR and problem, and
+   misses dead mechanism replacements (Audit 05, L5-01); spec 00 §1.1 overstates
+   Planetarium (L9-05); the default finite NC++ path certifies a multi-factor "bell beside
+   tide" when π is a value map (L7-01).
+7. **`infer_respect` (`src/fable_harness/kernel/roles.py`, M1; spec 02 §2.5).** Draws on
+   Section 8.2 [@elazar2021amnesic] [Marr:A]. *Motivates rule 1(b), constrains rule 1(a).*
+   A port-setting edit counts toward production only if it "actually varies" the target; a
+   mechanism-replacing edit counts unchecked, even a dead one (L5-01).
+8. **Metamorphic relabelling gate (spec 02 §3.3, Tool 8, and §3.4; M4 pending).** Draws
+   on condition C6 (Section 10) and Jabberwocky probes (Section 8.3)
+   [@maudslay2021syntactic] [Marr:A]. *Constrains.* Motivated by model label-sensitivity,
+   the gate relabels finished IR, testing kernel equivariance (Derivation 8), not a
+   model's translation of relabelled input. Only trial-count fields and
+   `RelabellingInvarianceError` exist; `check_account` runs no trials.
+
+### Tensions and counter-evidence
+
+- **Translation into IR (strongest constraint on the harness).** Sentence-to-logical-form
+  mapping failed on unseen structures: 0–5.3% on structural cases, 0% on deeper
+  centre embedding with standard forms [@kim2022uncontrolled; @li2023slog] (the first a
+  preprint), partly owing to logical-form features [@wu2023recogs] [Marr:C]. Writing
+  CFS-IR is such a mapping, and the kernel checks the IR, not its fidelity to the problem,
+  so a consistent mistranslation can be certified. Against this, a transformer-expressible
+  procedure exists [@bruns2025exploring] (preprint), and the evidence concerns
+  trained parsers, not prompted drivers.
+- **Interpretability (genuine tension for CFS).** For Kodner et al. and Rawski and Baumont
+  (neither peer reviewed), a predictive artefact is no theory [@kodner2023linguistics;
+  @rawski2023modern] [Marr:C]. Part V ("What (E) excludes") counts a table that "genuinely
+  encodes an organization's response to every admitted change" as "an account". A model
+  meeting (E) on linguistic edits would count without a separately stated theory. Attack A
+  (Part XV) needs more: a case that "plainly provides no account".
+- **C5 versus (F1) (constrains).** C5 asks for an abstraction map via causal abstraction
+  [@milliere2026keeping]. Candidate CFS-S10 (spec 01 §5, awaiting approval) holds that
+  whole-model abstraction lacks (F1)'s every-grouping condition, unchecked mechanically
+  (Audit 05, L3-06). If so, a C5 map alone is no faithful transport in CFS's sense, and
+  bounded mechanisms [@lakretz2019emergence] [Marr:A] support only scoped claims.
+- **Form and meaning (unresolved).** CFS derives reference from "matter plus a history
+  directed at a target" (Part 0), reaching the carrier "only through its inputs" (Part IV,
+  "Targets and directed provenance"). It does not exclude textual inputs, so it settles
+  neither [@bender2020climbing] nor the replies [@sogaard2023grounding;
+  @coelhomollo2026vector] [Marr:C].
+- **Checked, not found.** Causal mediation and prompted parity on nested agreement
+  [@finlayson2021causal; @lampinen2024can; @zhang2026humanlike] (the last a preprint)
+  [Marr:C/A] cut against a kernel rationale of model syntactic incompetence, which spec
+  00 §1.1 does not give. A missing "unified concept of number agreement"
+  [@mitchell2020priorless] [Marr:A] is a mechanism claim a finer contract tests, not
+  Attack C.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: the poverty-of-stimulus design as a Derivation 3 witness;
+  whether interpretability (C7) lies outside (E).
+- `semantics/spec/`: a W-suite pair separated by a nested-dependency contract; relabelling
+  of driver input (C6); translation tests on novel structures, including deep
+  `ExprDAG` formulas (I-06).
+- `semantics/audit/`: a measured effect in `infer_respect` rule 1(a); dead-entry rejection
+  (L5-01).
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1467,3 +1577,19 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T01, §2 thesis and digest thesis: "imaging that shows non-engagement and is contested" stated contested imaging as settled; now "reports non-engagement".
 - T02, §2.3 lesion counter-evidence: the arithmetic imaging now includes the one study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation, and the contrast is with bracketed calculation as such.
 - Checked without change: the stimulation sample and quotation against the full text of `coetzee2022dissociating`; the deduction paragraph's separation of engagement (imaging), necessity (stimulation, lesion) and sufficiency (frontal lesions); three single cases for belief attribution.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08, CFS: opening no longer says CFS "is no theory of linguistic competence" (a claim the baseline does not make); it now says CFS makes no claim about it.
+- 2026-12-08, item 1: draws on Sections 8.2–8.3 (`elazar2021amnesic` and `ravfogel2021counterfactual` are cited in 8.2); Part VII locus dropped for length; bearing relabelled "test case".
+- 2026-12-08, item 4: "does not classify network training" now says only that Part IV does not say whether network training is selection.
+- 2026-12-08, item 5: removed "learns deterministic, invertible shuffles better" (no comparator in Section 5.2); now uses Section 5.2's NoHop-versus-hop result and states that treating perturbations as recodings is this section's reading.
+- 2026-12-08, item 6: the baseline sanity echo is implemented (`validate_and_echo_organization`, `kernel/algebra_checks.py`, M1); only the Tool 4 server is M4 pending. Added L5-01 (dead replacements pass the echo); L9-05 located at spec 00 §1.1; L7-01 scoped to multi-factor instances with π as a value map; section numbers added.
+- 2026-12-08, items 7–8: `elazar2021amnesic` located in Section 8.2; "supports" rule 1(b) changed to "motivates"; item 8 says trial-count fields (plural) exist and that spec 02 §3.4 motivates the gate by model label-sensitivity, and gives C6 and Jabberwocky their sections.
+- 2026-12-08, symmetry: added "Translation into IR" as the strongest constraint on the harness (Section 8.4: `kim2022uncontrolled`, `li2023slog`, `wu2023recogs`, with `bruns2025exploring` as counter-evidence); folded the `ExprDAG` item into it and the follow-ups.
+- 2026-12-08, tensions: interpretability item now states the bearing (a model meeting (E) would count without a separately stated theory), drops the speculative Part X placement and "the baseline is silent", and keeps Attack A's requirement; C5 item labels CFS-S10 a candidate awaiting approval; form-and-meaning item cites Part IV's "only through its inputs"; "Models use hierarchy" moved under "Checked, not found" because spec 00 §1.1 does not rely on the rationale it cuts against; the (RC) check dropped for length.
+- 2026-12-08, checked without change: all CFS quotations against the baseline (Parts 0, III, IV, V, VIII, XV; Part XVI, Derivations 2, 3, 8, 9); `rawski2023modern` is Rawski and Baumont in `bibliography/references.bib`; every key in the section is cited in the evidential part; L7-01 code paths still present (`f2_a_nc_nv.py` lines 3491 and 3791); nothing outside the section and Review log changed.

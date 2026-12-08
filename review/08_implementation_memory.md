@@ -1158,6 +1158,117 @@ offers a stored quantity, a bound role and an address together.
   formal-isomorphism conditions together with the constraints of stability, density and
   energetic cost?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): no new empirical claims or keys. CFS "does not prove that any
+human, machine, institution or lineage belongs to the classes defined" (Part 0, "What
+this document does not claim"), so nothing here confirms or refutes a definition. Marr
+tags describe the evidence; the grain index ℓ is part–whole, not a Marr level.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part III, "The respect is the query"; Part IV, "Representation is derived".** Draws
+   on sections 8.5 and 8.9: decoding [@frankland2015architecture] does not show use
+   (8.5, citing [@jonas2017could]); most links are correlational [@embick2015towards]
+   [Marr:A/I]. *Supplies a test case.* Of identification and production, "the first
+   answer is not the second". Two states are one value "when no admitted response of the
+   containing organization tells them apart"; the declared boundary fixes which responses
+   count, so an experimenter's decoder counts only if declared inside it. Untested
+   module-by-module grid read-out [@fiete2008grid; @sreenivasan2011grid] is the missing
+   datum.
+2. **Part II, "Roles are derived".** Draws on section 8.8: barcodes are unique and
+   reactivated at retrieval, apparently by place; keyed retrieval is untested
+   [@chettih2024barcoding] [Marr:A/I]. *Supplies a test case.* Direction "is read from
+   what moves under intervention": w is downstream of u when setting u changes w and
+   setting w leaves u unchanged. Reactivating one barcode to see whether search moves to
+   its cache (the chapter's open problem) is the first comparison only.
+3. **Part XIII, "Recursion and universality", (RC).** Draws on section 8.8's demands
+   [@gallistel2009memory] and Table 8.6: no candidate has shown indirection
+   [@chettih2024barcoding; @thyer2022storage] [Marr:A/I]. *Analogy; a test case for depth
+   only.* A format "gives depth only if that place accepts the format's own outputs" or
+   uses an external notation; an address stored in another record would be such a case
+   (this section's reading). (RC) also needs criticism and operative return: a self-rewriting processor
+   supplies "the depth, given memory, and nothing about criticism". The chapter offers no
+   witness; CFS claims none.
+4. **Part IV, "The primitive layer and the simulation layer".** Draws on section 8.8: an
+   index survives loss of its features [@kibbe2011infants; @kibbe2013object] [Marr:A].
+   *Analogy only.* CFS allows "persistence and re-identification" to be "carried by
+   separate components that fail separately" (lost shape memory as failed
+   re-identification is this section's reading), fixes "the form of this layer, not its
+   inventory", and presupposes it in no "particular physical system". The paradigm comes
+   from one group.
+5. **Part IV, "Representation is derived"; Part XII, "System boundary and continuity".**
+   Draws on section 8.4: retrieval without potentiation [@ryan2015engram], the joint
+   accessibility reading [@queenan2017research], turnover and volatility
+   [@mongillo2017intrinsic; @tsokas2024kibra] [Marr:I]. *Analogy; shows an assumption is
+   non-trivial.* "Content is fixed by production", and a carrier "keeps its provenance
+   when present access to it is lost", as on the accessibility reading. A part replaced
+   under the declared continuity "leaves the same system"; CFS takes continuity as
+   declared, and what maintains memory through turnover is contested.
+
+### Bearing on the harness
+
+6. **Spec 02 §3.2 handles; `compute_ir_handle` (`src/fable_harness/ir/schema_adapters.py`,
+   M1); `OccurrenceThetaRecord.occ_id` (`src/fable_harness/ir/primitives.py`).** Draws on
+   section 8.8 [@gallistel2009memory; @chettih2024barcoding]. *Analogy only.* As
+   specified, artifacts are indexed by digest and handles passed between tools; the
+   registry (`mcp/handles.py`) is pending (M4, spec 00 §4.2). Content hashes individuate
+   contents, not write events as barcodes do; an in-place edit changes a model's handle
+   (Audit 05, L5-13, minor). `occ_id`s, assigned like barcodes, are not checked for
+   uniqueness (L5-02, minor).
+7. **`derive_roles` (`src/fable_harness/kernel/roles.py`, M1), interventional masking
+   under candidate CFS-S04 (spec 01 §3; default in `strengthened_v1`).** Draws on
+   sections 8.9 and 8.10: correlation does not settle use [@embick2015towards;
+   @jonas2017could]. *Motivates a design choice; constrains.* Interventions, not
+   conditioning, fit that lesson, but when no contract edit sets the masking port a real
+   dependence is omitted from `DerivedRolesResult.downstream` (Audit 05, L4-03, major),
+   treating untested as null.
+
+### Tensions and counter-evidence
+
+- **No content-changing intervention (constrains; the strongest).** No link has yet been
+  secured by an intervention that changes stored or bound content in a predicted way;
+  most evidence is correlational (sections 8.1, 8.9, 8.10) [@embick2015towards]
+  [Marr:A/I]. CFS checks transports "only by what changes when things are changed" (Part
+  0, "What this document claims"), so contracts with content-changing edits cannot yet be
+  checked here; items 1, 2 and 5 stay untested. This limits application, not the
+  definitions.
+- **Distributional discriminations (constrains).** Disputes in sections 8.3 and 8.8 turn
+  on correlations, ROC slopes and error distributions [@gallistel2022quantitative;
+  @rouder2008assessment; @adam2017clear; @bays2008dynamic; @vandenberg2012variability]
+  [Marr:A/I]. CFS relations are sets of valuations (Part II, "Organizations"); graded
+  information needs "a measure over the admitted states, which the semantics takes as a
+  declared input" (Part VII, "Identification"). Without one, candidates differing only in
+  frequencies stay unseparated; the IR has no such field (`PairWeight` in `verdicts.py`
+  weights contract pairs, not states).
+- **Information is not representation (framework difference).** Gallistel's engram carries
+  information to later computation [@gallistel2021physical]; for CFS "carrying
+  information and fidelity come apart in both directions" (Part VII, "Identification"),
+  and (R) needs directed provenance. Whether a cell-learned interval
+  [@johansson2014memory] is selected or induced turns on an unknown mechanism (this
+  section's reading); `evaluate_provenance` (`primitives.py`) marks every induced
+  transport `"directed": False`, though Part IV, "Targets and directed provenance", lets
+  either kind be directed. Spec 02 §2.7.3 is silent; no Audit 05 finding covers this.
+- **Checked, not found.** CFS's derived roles (Part II) are not thematic roles and CFS
+  defines no role–filler independence, so the binding dispute [@martin2020tensors] bears
+  on neither. Port values may be "paths, functions, fields" (Part II), so neural
+  computation *sui generis* [@piccinini2013neural] leaves "Substrate independence with
+  physical obligations" (Part I) standing. Item 5's reading is contested [@abdou2018synapsespecific]; CFS needs
+  neither side.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/audit/`: induced-transport directedness in `evaluate_provenance`; what
+  `derive_roles` reports when no edit sets a masking port.
+- `semantics/spec/`: an addressable-store witness with keyed retrieval and indirection as
+  admitted edits.
+- `semantics/research/`: a declared measure over admitted states for distributional
+  claims, beside (FS).
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1268,3 +1379,24 @@ Applied the outcome of `workflows/residuals2_verify_outcomes_2026-12-07.json` fo
 - Open questions (S02): added questions on wing-beat locking and the speed-proportional frequency difference in flying bats, and on planar periodicity and the read-out of 3D position.
 - Digest: matching changes to the thesis, key claims 12 and 13, the bat-theta challenge, a new 3D-periodicity challenge, the discreteness verdict and the open questions.
 - Checker corrections (round 2, LLM-assisted), aligned with the Chapter 03 checker: yartsev2013representation's 3.6% noted as no more than chance, with the speed-up stated relative to crawling; Eliav et al.'s null rhythmicity result stated as "by both of two methods", with phase-locking fractions noted as lower than in rodent CA1; the modellers' response separated by source (orchard2015oscillatorinterference quoted; horiuchi2015grid as a nonoscillatory model sharing their features, not an interference modeller's reply; bush2019neural as an abstract-level claim, not a simulation; bush2020advantages as the simulation; hasselmo2014grid as a range of resonance frequencies including bats' low ones); the wing-beat result given as 45% of locked cells with precession; killian2012map limited to head-fixed monkeys exploring images (fields in visual space) and courellis2019spatial noted as recording no grid cells; grieves2021irregular's irregularity stated to hold even for floor fields, so the digit-structured reading is limited to open surfaces; klukas2020efficient stated as a proposal with a qualitative match, not a reply; qi2026twodimensional's sample (three bats) given; Table 8.5 cites grieves2021irregular and labels the preprint in the citation; the Summary grid bullet adds the wing-beat rhythm and the modellers' theta-like reading. Outside S02, from the rebuild outcome of S23: §8.3 quotation of abraham2019plasticity corrected to the verbatim "still without conclusive proof that memories reside at synapses".
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+Adversarial check of the relation section (2026-12-08; LLM-assisted). Changes:
+
+- Opening: Part 0 quotation restored to the baseline's full sentence ("belongs to the classes defined").
+- Item 1: "Consistent" removed; the decoder point now follows Part IV (the declared boundary fixes which responses count) instead of asserting that a decoder never counts; the jonas2017could point is attributed to section 8.5's reading.
+- Item 2: the barcode-reactivation test is now "the first comparison only" of Part II's two-clause downstream test, not "that edit".
+- Item 3: Part XIII's "only if" restored (the writer had turned a necessary condition into a sufficient one); "constrains both ways" replaced by "analogy; a test case for depth only"; (RC)'s criticism and operative return stated.
+- Item 4: relabelled "analogy only"; the mapping to re-identification marked as this section's reading; Part IV's "any particular physical system" added.
+- Item 5: the turnover clause now says CFS takes continuity as declared and what maintains memory through turnover is contested.
+- Item 6 (Part XVI, Derivation 2) deleted for length after the additions below; it was an analogy only.
+- Harness item on handles: locus narrowed to `OccurrenceThetaRecord.occ_id`; registry milestone corrected to M4 (spec 00 §4.2); Audit 05 L5-13 (in-place edits change handles) cited.
+- Harness item on `derive_roles`: draws on sections 8.9 and 8.10 instead of "item 1"; states that the missed dependence is omitted from `DerivedRolesResult.downstream`, treating untested as null.
+- Tensions: added the strongest constraint (no content-changing intervention yet, sections 8.1, 8.9, 8.10, against CFS's edit-response checks).
+- Tensions: `evaluate_provenance` now contrasted with Part IV, "Targets and directed provenance", for induced transports of either kind; spec 02 §2.7.3 noted as silent.
+- Tensions: the formal-isomorphism "checked, not found" sentence removed for length.

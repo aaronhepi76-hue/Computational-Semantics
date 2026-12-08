@@ -1055,6 +1055,109 @@ embedding.
   leave the arcuate–superior-temporal-sulcus gap the book draws for the macaque?
   (Chapter 02)
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claim or citation key. CFS defines classes
+and "does not prove that any human, machine, institution or lineage belongs to" them
+(Part 0, "What this document does not claim"); it is not a theory of animal cognition.
+Evidence can constrain its uses or supply test cases, not confirm or refute definitions.
+Marr tags describe the evidence, not the CFS grain ℓ.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part XVI, Derivations 9 and 3.** Draws on Sections 4 and 10: success within
+   trained depths does not diagnose recursion, and the decisive test, depth well beyond
+   training, has not been run [@lakretz2021recursive; @dehaene2015neural] [Marr:C/A].
+   *Supplies a test case, by analogy.* Restricted to trained depths, a recursive
+   procedure and bounded sequence memory share a projection, so "no function of the
+   projection agrees with the claim on both" (Derivation 9). With training as the
+   history, Derivation 3 leaves deeper values "underdetermined" unless every candidate's
+   value at a composite is "fixed by its values at the factors", the generalisation at
+   issue.
+2. **Part XVI, Derivation 2, "Consequence".** Draws on Table 1 and Section 2:
+   discriminating A^n^B^n^ from (AB)^n^ does not separate counting from pairing
+   [@jager2012formal; @corballis2007recursion] [Marr:C/A]. *Supplies a test case, by
+   analogy.* CFS reads such underdetermination as "the contract does not contain the
+   distinction", remedied by "a finer contract, which is a new question"; Table 1's false
+   positives give "the same answers, by different parts" on a coarser test.
+3. **Part XIII, the (RC) paragraph and "Barriers".** Draws on Sections 8 to 10: no
+   composed unit re-enters a further combination [@herman1984comprehension;
+   @truswell2017dendrophobia], trained animals produce nested sequences, and ten Cate
+   warns against inferring limits [@jiang2018production; @tencate2017assessing]
+   [Marr:A]. *Analogy only.* A format "gives depth only if that place accepts the format's
+   own outputs"; fixed-arity templates give breadth without depth. "A finite list of
+   failures is not a barrier proof; a bypass refutes a proposed barrier." (RC) concerns
+   scrutiny chains, not syntax.
+4. **Part IV, "Representation is derived".** Draws on Section 6: listeners'
+   representation of referents is inferred from behavioural tests, and whether primate
+   calls are largely innate and affective is disputed [@cheney1988assessment;
+   @fischer2017meaning] [Marr:A]. *Constrains uses of CFS.* (R) needs a faithful transport
+   with directed provenance, "a classification by history, not a causal power"; where
+   history "cannot be recovered" CFS "supplies no default". These tests do not settle (R).
+
+### Bearing on the harness
+
+5. **`ExprDAG`, `ExprFiniteForAll` (`src/fable_harness/ir/expr_dag.py`) and
+   `EditCompositeTag` (`ir/organization.py`); M1; spec 02 §1.2 (I-06), §2.2.** Draws on
+   Sections 1 and 10: Merge reapplies to its outputs [@everaert2015structures], and
+   recursion is not fixed by embedding in outputs [@watumull2014recursion] [Marr:C].
+   *Analogy; clarifies a design choice.* Nodes have fixed arity, but
+   `_acyclic_topological` lets a later node take any earlier node's value, so composed
+   units re-enter further combinations, the rung the chapter finds in no animal.
+   Quantifier bodies admit no nested quantifier, and `EditCompositeTag.sub_tags` only
+   atomic tags. This answers provider schema limits (I-06), not this literature; Audit 05,
+   lane L5, found the validators exact.
+6. **Suites W3 and W4 (spec 03 §8.3–8.4; `tests/fable_harness/`; implemented rows,
+   M1–M2).** Draws on Table 1 and Section 2: a diagnostic must be failed by weaker
+   properties, and acoustic confounds affected every stimulus set in one audited sample
+   [@beckers2017animals] [Marr:A]. *Supports a design choice; by analogy, a warning.*
+   W3's non-accounts and W4-06's XOR and collider traps play the role of Table 1's false
+   positives. Audit 05 finds faulty controls: W4-01's same-I/O check never touches the two
+   organizations (L8-04); the default finite path certifies bell-beside-tide, which
+   W3-03b misses (L7-01, critical); strict_baseline certifies W3-03a and W3-03b, which CFS
+   Part V rejects (L4-01); and W4-06 expects interventional masking to drop a genuine
+   dependence (L4-03).
+
+### Tensions and counter-evidence
+
+- **Recursion defined beyond behaviour (potential tension, open).** The core Merge claim
+  survives "partly because it is defined where sequence data cannot reach" (Section 10)
+  [@watumull2014recursion] [Marr:C]. CFS agrees that outputs do not settle internal
+  routes (Derivation 9), but a claim that candidates "really" differ "must supply" a
+  separating admitted change (Derivation 2), and has "content exactly when the contract
+  contains" one (Derivation 10). A recursion claim that no behavioural or neural change
+  could reach would lack content in CFS; if explanatory all the same, it would approach
+  Part XV, Attack C. Not met: the chapter names untested separators (depth beyond
+  training [@dehaene2015neural]; last-in, first-out codes, Open questions).
+- **Strongest constraint on the harness (constrains).** Networks can pass the bracket
+  task non-recursively and fail beyond the trained depth (Section 4)
+  [@lakretz2021recursive] [Marr:A]; Table 1 puts transfer to novel element categories a
+  rung below generalisation to unseen depths. The metamorphic relabelling gate (spec 02
+  §3.4; pending, M5) checks that `check_account` verdicts survive relabelling, the lower
+  rung; no spec tests a driver writing CFS-IR deeper than its examples.
+- **Tightened criteria (constrains).** After counting could explain animal AGL successes,
+  the camp "kept the hypothesis and tightened the criteria" [@ojima2014nonhierarchical]
+  [Marr:C/A]. A post-failure narrowing is "a new claim at a new index", and CFS "supplies
+  no rule that certifies" it (Part III, "Scope, and a question that can be wrong"); it
+  can demand the record (Derivation 7), not judge the tightening.
+- **Checked, no bearing.** Human speed and compression [@sablemeyer2022language]
+  [Marr:A] do not map onto selected versus constructed provenance (Part IV,
+  "Provenance"); the chapter's thematic roles are not CFS's derived roles (Part II).
+  Model fit failing to separate codes [@pajot2026neural] fits Part 0 ("It does not say
+  prediction is explanation") but tests no definition.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/spec/03` §8.4: a witness whose organizations agree at shallow depths and part
+  at deeper ones, scored by per-depth contrast classes (Part V, (FS)); repair W4-01
+  (L8-04) and W4-06 (L4-03).
+- `semantics/research/`: a driver evaluation beyond the depth of its examples, apart from
+  relabelling transfer (cf. [@spierings2016budgerigars]).
+- `semantics/audit/`: whether the one-level limits on `ExprFiniteForAll` and
+  `EditCompositeTag` lose any CFS edit or query.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1143,3 +1246,20 @@ embedding.
 - Section 8: the non-standard tag "[Marr:A, contested]" (not a protocol tag, and not counted by the validator) replaced by "contested and not established [Marr:A]".
 - Digest: the role–filler binding verdict listed Rocky without qualification beside the dolphins and Kanzi; it now states the sea lion's case as order-dependent behaviour whose representational reading is contested, as section 8, Table 3 and the Summary do. The marine-mammal challenge's "[Marr:A, contested]" tag was replaced in the same way.
 - Checked, no change: the 1988 abstract wording (sign order assigned transported object and goal; reversing the order reversed the meaning; reversals on successive trials listed among variables influencing memory for the goal; no accuracy given), the 35-trial relational figure (above chance, below 50 per cent, read from a figure) and the edited-volume status of cook2021mind and schusterman2002cognitive match their records; no sentence says that both camps rank the sea lion below the dolphin.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" (ADR-0006), after Open questions; the evidential part is unchanged.
+
+### Relation check
+
+- Item 1: Derivation 9 now applied only to the projection restricted to trained depths (the two hypotheses do not share the full projection), and the Derivation 3 corollary stated as the exception it is (every candidate's value at a composite fixed by its factors), which presupposes the generalisation at issue; bearing marked as by analogy; watumull2014recursion dropped from this item.
+- Item 2: marked as by analogy, because the chapter does not model counting and pairing as CFS candidates; ojima2014nonhierarchical kept only under Tensions.
+- Item 4: the chapter's "represent" (listeners' representation inferred from behavioural tests) is now kept apart from CFS's (R); macedonia1993variation dropped.
+- Item 5: the one-level limits stated as the code has them (`ExprFiniteForAll` bodies admit no nested quantifier; `EditCompositeTag.sub_tags` admits only atomic tags); Audit 05 lane L5 cited for the validators' exactness.
+- Item 6: W1-03a (L8-05) removed from an item about W3 and W4; W4-06 restated as L4-03 has it (it expects interventional masking to drop the genuine dependence), not as filing that dependence as a false positive; "counts against present tests" replaced by an analogy, since the defects are Audit 05 findings, not evidence in this chapter; scope limited to implemented rows (W4-02 to W4-05 are pending, M3).
+- Tensions, first item: relabelled a potential tension; Derivation 9 added (CFS agrees that outputs do not settle internal routes); the "content" clause now cited to Derivation 10, which states it, rather than Derivation 2; "at any grain" replaced by behavioural or neural change; Part XV, Attack C stated as approached, since it also requires shared anchors.
+- Tensions: added the strongest constraint on the harness (Section 4, lakretz2021recursive): the pending metamorphic relabelling gate (spec 02 §3.4, M5) tests the lower rung of Table 1, and no spec tests a driver beyond the depth of its examples.
+- Tensions, tightened criteria: "after AGL failures" corrected to after counting could explain animal AGL successes (Section 2); corballis2007recursion moved to item 2.
+- Checked, no bearing, and follow-ups: compressed; the second follow-up now separates a driver depth evaluation from the relabelling gate, which checks verdict invariance, not a driver.
+- Checked, no change: every CFS quotation (Part 0; Part III, "Scope, and a question that can be wrong"; Part IV, "Representation is derived"; Part XIII; Derivations 2, 3, 7, 9 and 10), spec 02 I-06 and §2.2, `_acyclic_topological`, and Audit 05 L4-01, L4-03, L7-01 and L8-04; every key is cited in the evidential part; git diff shows no change outside the section and the Review log; length 998 words.

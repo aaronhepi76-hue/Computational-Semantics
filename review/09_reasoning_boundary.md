@@ -1327,6 +1327,119 @@ measured performance with content effects and inductive biases [@lake2019human;
 - What fraction of gold-claimed natural-language IMO 2025 proofs pass the Lean kernel once
   formalised?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006), adds no empirical claim and cites only keys used above. CFS
+defines classes and "does not prove that any human, machine, institution or lineage
+belongs to the classes defined" (Part 0, "What this document does not claim"), so nothing
+below tests it as a theory of minds or models. Marr tags describe the evidence; the grain
+index ℓ is part–whole, not a Marr level.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part XVI, Derivation 2, "Consequence".** Draws on configuration effects invisible
+   on random splits [@csordas2021devil] [Marr:C]. *Analogy only.* Where a contract does
+   not separate candidates, "The remedy is a finer contract"; an OOD split plays that
+   part. Trained networks are not shown to meet (F1), (F2) and (A), so are not CFS
+   candidates.
+2. **Part XVI, Derivation 3 and corollary; Part IV, "Provenance".** Draws on the training
+   space [@marcus1998rethinking], distribution-bound interpolants
+   [@abbe2023generalization; @liu2023transformers], index embeddings and stacks
+   [@mcleish2024transformers; @deletang2023neural] and lexical exposure
+   [@kim2022uncontrolled] [Marr:C/A]. *Constrains application.* Failures outside the
+   training space resemble what a history leaves open "at new kinds of change" for
+   populations that read aspects or compose; index and stack designs resemble a
+   population restriction that "may already fix a value that the history never tested".
+   But "the population T is part of the claim", H is uncontrolled for pretrained models,
+   and CFS does not classify gradient training (nearest case: a selecting "hill-climber").
+3. **Part III, "The respect is the query"; Derivation 10.** Draws on accurate state
+   probes beside incoherent implied maps [@vafa2024evaluating] [Marr:C/A], belief
+   representations whose manipulation changes answers [@zhu2024language] and Othello
+   [@li2023emergent] [Marr:A]. *Shows a distinction is non-trivial.* Identifying an
+   outcome "answers the identification question; whether the measured part also produces
+   the outcome is the production question": probes answer the first, interventions bear
+   on the second. The taxi and Othello models are analogues, not instances, of
+   Derivation 10's occupancy-only population and of one that adds a component.
+4. **Part X, "Ownership"; Part XII, "System boundary and continuity".** Draws on
+   Section 5's residual challenge [@zhou2023least] and code-executing models
+   [@webb2025evidence] [Marr:C/A]. *Analogy only.* Supplied work "remains an outside
+   contribution however it is executed inside"; "where the boundary is drawn decides".
+   It concerns owned construction, not systematicity, but makes "somewhere in the
+   system" (Section 13) boundary-relative.
+5. **Part IX, "Receipts" and "Reason use".** Draws on 59.5% of one model's correct
+   answers having correct proofs [@dekoninck2025open] [Marr:C] and explanations omitting
+   answer-driving factors [@turpin2023language] [Marr:C/A]. *Supplies test cases.* Test
+   and derivation receipts: "neither stands in for the other"; a reason with "no active
+   route" into a response "reports on that response".
+6. **Part V, "Fidelity at a standard"; candidate CFS-S08.** Draws on T5's 40.6% SLOG
+   aggregate against 0% on deeper centre embedding [@li2023slog] [Marr:C]. *Motivates.*
+   Per-class scoring "stops a rare contrast from being bought with a common one";
+   CFS-S08 (awaiting approval) would also report the uncovered measure.
+
+### Bearing on the harness
+
+7. **`check_account` (`src/fable_harness/kernel/f2_a_nc_nv.py`, M2, implemented).** Draws
+   on Section 10 [@hubert2025olympiad; @trinh2024solving] and Section 13, debate (3)
+   [@kambhampati2024large] [Marr:C/A]. *Motivates; constrains.* Where guarantees exist
+   they come from symbolic checkers, for AlphaProof over hand-formalised statements; the
+   kernel checks whatever IR the LLM writes. Its default finite NC++ path certifies a
+   joint "bell beside tide" account that its Z3 path refutes (Audit 05, L7-01).
+8. **`derive_roles`, `infer_respect` (`src/fable_harness/kernel/roles.py`,
+   implemented).** Draws on CLadder's near-perfect graph extraction beside query-type
+   F1 50.65 [@jin2023cladder] and CounterBench's imposed procedure
+   [@chen2025counterbench] [Marr:C/A]. *Motivates; constrains.* Roles are solver-derived,
+   yet the LLM writes edits, contract and query. For a production query `infer_respect`
+   returns "production" whenever C contains any relation replacement or deletion (Audit
+   05, L5-01); interventional masking (candidate CFS-S04, an unapproved default, L4-10)
+   misses a dependence on its Collider Trap (L4-03).
+9. **Metamorphic relabelling gate (spec 02 §3.4; `mcp/metamorphic.py`, M4, not
+   implemented).** Draws on Mystery Blocksworld [@valmeekam2023planbench;
+   @valmeekam2023planning] and Corr2Cause renaming [@jin2024large] [Marr:C/A].
+   *Motivates; constrains.* Of (E)'s conjuncts, "None inspects a label" (Part V); the LLM
+   does. Only unused trial-count fields and the `RelabellingInvarianceError` type exist
+   (§3.4's other grounding is overgeneralised, Audit 05, L9-05). The specified gate
+   permutes finished IR; the chapter's failures arise when a model reads renamed content.
+
+### Tensions and counter-evidence
+
+- **Proposals are the weak side (genuine tension; strongest against the harness).** The
+  chapter locates failure in what the LLM must write: proof planning and composition
+  [@saparov2023language; @dziri2023faith], query types and estimands [@jin2023cladder]
+  [Marr:C/A]. The kernel refutes bad proposals but does not make good ones, and a
+  mistyped production query can pass `infer_respect` (L5-01).
+- **Failures at old kinds of change (constrains item 2).** Accuracy fell when only
+  numbers changed [@mirzadeh2025gsmsymbolic], tracked output probability
+  [@mccoy2024embers] and failed under a new sampling distribution over the same problems
+  [@zhang2023paradox] [Marr:C/A]; the corollary's hypothesis, dependence "only through an
+  aspect", cannot be assumed for trained models.
+- **Performance without a checker (cuts against).** A natural-language model scored 35
+  of 42 at IMO 2025, certified only afterwards (company blog) [@luong2025advanced]
+  [Marr:C]: checkers supply guarantees, not necessarily performance.
+- **Networks acquire some structure (cuts against strong readings).** Structural grokking
+  [@murty2023grokking], MLC [@lake2023human] (contested [@goodale2026fodor]) and reversal
+  mitigations [@wang2025reversal] [Marr:C/A] tell against reading Derivations 3 or 10 as
+  barriers, as does Part XIII, "Barriers".
+- **Mechanism evidence is not (F1) (constrains).** Interventions aligned with a pointer
+  model [@prakash2026language] [Marr:A/I] test chosen variables; candidate CFS-S10's
+  claim that whole-model abstraction lacks (F1)'s every-grouping condition is unchecked
+  mechanically (Audit 05, L3-06); neural probing is deferred (spec 00 §1.3).
+- **Checked, not found.** Attack A: no candidate here meets (E). Attack D:
+  seed-dependent generalisation [@kim2020cogs; @zhou2024transformers] shows differing
+  survivors that Derivation 3 allows.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: classify gradient- and RLVR-trained transports under Part IV;
+  state H, T and aspects for a pretrained model; compare (F1) with interchange
+  interventions.
+- `semantics/spec/`: a W-suite pair separated only by a finer contract; relabelling of
+  the driver's input.
+- `semantics/audit/`: `infer_respect` on mistyped production queries.
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1436,3 +1549,21 @@ measured performance with content effects and inductive biases [@lake2019human;
 - T06, Section 7: the reconciliation sentence no longer presents compatibility as the authors' reading; they describe Lampinen's result as superiority on shallow, "ecologically realistic" centre-embedding and test greater depths without comparing the two directly, so "does not contradict" is marked as this review's inference, and the models are added to the differences (Chinchilla against 12 open-weight models). Paragraph rewrapped.
 - Digest: the nested-agreement challenge says the same ("its authors read the two results as compatible" replaced).
 - Checked without change: the two-shot and eight-shot statements, the 7B, deeper-nesting and reanalysis clauses, and the preprint's figures (56 of 65, 0.67, 0.59, all models but one, parity of the best two) match the published Lampinen paper, arXiv 2612.01176 v2 and the records; the 8.5-million-word statement matches Yedetore et al. section 6.4 (T08).
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08: adversarial check of the relation section (ADR-0006; LLM-assisted). Changes:
+- Opening: "it is no theory of how minds or models reason" (not a CFS statement) replaced by the consequence of Part 0's "does not prove" clause.
+- Derivation 9 analogy dropped for length; Derivation 2 item relabelled "analogy only" (trained networks are not shown to meet (F1), (F2), (A)); T5 example dropped.
+- Derivation 3 item relabelled "constrains application"; unsupported "where the failures cluster" removed; Part IV's "hill-climber" clause named as the nearest case for gradient training.
+- Ownership item relabelled "analogy only" ("reframes" is not a bearing kind); noted that Part X concerns owned construction, not systematicity.
+- Kernel item: "None inspects a label" re-attributed to CFS's (E), not to the kernel; "a trial-count field" corrected to unused trial-count fields; Audit 05 L4-10 cited for the unapproved default mode.
+- `infer_respect` statement made precise (production queries, any replacement or deletion), per Audit 05 L5-01's verifier note.
+- `check_account` item: "where guarantees exist" restored from the chapter's wording; Section 13, debate (3), located.
+- Two-phase scratchpad item removed: "consistent" is not a bearing kind, its "Sections 9–10" citation was mislocated (Section 9 only), and the spec's own rationale differs.
+- Tensions: the strongest constraint on the harness (CLadder query-type and estimand failures, the very IR the LLM writes) placed first; added "Failures at old kinds of change" (number, probability and sampling-distribution failures) against assuming Derivation 3's aspect hypothesis for trained models; Attack A check restated.
+- Candidate follow-ups merged and shortened; section length kept under 1,000 words. Nothing outside the section and this log changed.

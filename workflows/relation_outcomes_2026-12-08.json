@@ -1,0 +1,493 @@
+{
+ "chapters": [
+  {
+   "id": "00",
+   "written": {
+    "file": "review/00_introduction_framework.md",
+    "word_count": 992,
+    "n_supports": 3,
+    "n_constrains": 4,
+    "n_cuts_against": 3,
+    "residual_concerns": [
+     "Length: the chapter's own Review log puts the body at about 8,870 words (tables and citation keys included), well above the 3500-5000 target_words for id 00 in workflows/chapters.json.",
+     "Cosmetic hard-wrap irregularities in the evidential body: line 419 in section 3.4 ('...selectivity weaker. Among 3,109 human medial temporal neurons, largely separate stimulus') and line 472 in section 3.5 ('...attainable accuracy. [Marr:I] A system that builds constituents predicts') are much longer than surrounding lines; in section 3.7, line 686 ('Implementational, in engineered systems: ...') is followed by a very short line ('11, guaranteed truth-preserving'). Rendering is unaffected; left unfixed.",
+     "make validate reports framing-term warnings for this file ('bayesian', 'predictive processing', 'free-energy', 'next-token', one each). They lie in the evidential part, not the new section, and need a human check that each occurs in a refutation or exclusion context (charter 4.1)."
+    ]
+   },
+   "check": {
+    "n_issues": 9,
+    "types": {
+     "cfs_fidelity": 2,
+     "harness_fidelity": 3,
+     "asymmetry": 1,
+     "overclaim": 1,
+     "new_claim": 1,
+     "style": 1
+    },
+    "residual": [
+     "The writer's notes on the evidential part still apply and were left unfixed under rule 1. The body runs well over the 3,500 to 5,000-word target. The hard-wrap irregularities at lines 419, 472 and 686 remain. I checked the four framing-term warnings: all four terms occur in section 4's exclusion sentence (lines 725 to 727), which is an exclusion context.",
+     "Audit 05's additional verifier note on L3 says Theorem C-1's 'arity <= 3' qualifier is too strong. The section states Theorem C-1 without that qualifier and so does not cite the note. If the section ever restates the qualifier, it should cite the note.",
+     "Spec 00 and Spec 02 still say that no src/ code exists (audit 05 L4-02). The section relies on CHANGELOG.md and the code for which milestones (M1 and M2) are built, not on those spec statements.",
+     "The question of whether Clock and Pizza fit Derivation 9 assumes both circuits compute the same input-output function. The chapter says they are trained realisations of modular addition but does not report their accuracies."
+    ]
+   }
+  },
+  {
+   "id": "01",
+   "written": {
+    "file": "review/01_classical_foundations.md",
+    "word_count": 996,
+    "n_supports": 3,
+    "n_constrains": 5,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "The validator gives a framing-term warning ('bayesian' x1) for the existing key kwisthout2011bayesian in Section 10 (about line 948). A human should confirm that it sits in a limit-on-rivals or refutation context, as charter §4.1 requires. It is not from the relation section.",
+     "Two Marr tags in the evidential part (about lines 524 and 1128) use the form [Marr:C→I]. Protocol §3.1 specifies the combined form [Marr:A/I], with the link stated in words. The validator accepts the arrow form, so the evidential part was left unchanged. Only the tag inside the relation section was changed to [Marr:C/I].",
+     "The chapter prose runs to about 11,900 words, against the 6,000–9,000 target. The Review log already acknowledges this, and the evidential part was not trimmed."
+    ]
+   },
+   "check": {
+    "n_issues": 11,
+    "types": {
+     "cfs_fidelity": 4,
+     "harness_fidelity": 3,
+     "asymmetry": 2,
+     "overclaim": 1,
+     "style": 1
+    },
+    "residual": [
+     "Pre-existing framing-term warning ('bayesian' x1) comes from the key kwisthout2011bayesian in the evidential part of Section 10, where it is a limit on rivals. A human should still confirm the context, as charter §4.1 requires.",
+     "The evidential part uses the arrow tag form [Marr:C→I] (Section 6 and the Summary), not protocol §3.1's combined form. It was left unchanged under rule 1.",
+     "The chapter prose runs to about 11,900 words, against the 6,000–9,000 target. The Review log already notes this.",
+     "Item 5 and the Complexity tension rest on candidate CFS-S12 (deciding (F1) is Π2P-complete). Audit 05 L3-04/L3-05 qualify parts of that complexity material. If CFS-S12 is revised or rejected, both statements need updating.",
+     "semantics/research/02 §6.1 (line 266) already compares (F1) with abduction and belief revision using the same keys. If later semantics work cites this chapter's relation section for that comparison, the circularity ADR-0006 warns against would arise.",
+     "The section is at the length limit (999 words by wc, list markers included), so any further addition needs an equal cut."
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/02_biolinguistics.md",
+    "word_count": 984,
+    "n_supports": 2,
+    "n_constrains": 2,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "Section 8 (Musso et al. paragraph, around line 880) describes four unreal rules: negation after the third word, string reversal, last-noun agreement and past tense on the second word from the right. The next sentence says 'Only three of the six count word positions'. A reader cannot recover the six rules or check the count of three from the text. A later review should list all six rules or rephrase the sentence.",
+     "Formatting only: some lines in the evidential part are not wrapped. Examples are the Section 5 sentence beginning 'The lesion arm of the same study is narrower' (around line 460) and the Summary bullet on language as an instrument of thought (around line 1217). The text is unaffected."
+    ]
+   },
+   "check": {
+    "n_issues": 12,
+    "types": {
+     "cfs_fidelity": 2,
+     "overclaim": 3,
+     "asymmetry": 3,
+     "harness_fidelity": 2,
+     "new_claim": 1,
+     "style": 1
+    },
+    "residual": [
+     "Evidential part, Section 8 (around line 882-885): the Musso et al. paragraph lists four unreal rules, then says 'Only three of the six count word positions'. A reader cannot recover the six rules or check the count. A later review should list all six or rephrase. Not fixed here, because the relation stage may not edit evidential text.",
+     "Evidential part formatting: some lines are not wrapped, for example the Section 5 sentence 'The lesion arm of the same study is narrower' (around line 460) and the Summary bullet on language as an instrument of thought (around line 1217). Formatting only.",
+     "Item 5 says Audit 05 has no finding on the node-order sensitivity of compute_ir_handle. That is correct, but the related handle findings L5-11 (schema-valid and schema-invalid payloads get the same handle) and L5-13 (mutable models change handles) are not cited, for length. A semantics audit could log node-order canonicalisation as a new item.",
+     "Item 7's remark that Aspects 'long predates' the dissociation studies is inferred from the citation years in the evidential part, not stated there in so many words.",
+     "Item 4 condenses audit/03's judgement: audit/03 says competence-performance 'loosely parallels Part XII's distinction between possibility, grades and usability'. The section says only 'loose by audit/03'."
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/03_animal_calculators.md",
+    "word_count": 998,
+    "n_supports": 3,
+    "n_constrains": 5,
+    "n_cuts_against": 1,
+    "residual_concerns": []
+   },
+   "check": {
+    "n_issues": 8,
+    "types": {
+     "harness_fidelity": 2,
+     "cfs_fidelity": 2,
+     "asymmetry": 1,
+     "overclaim": 1,
+     "style": 2
+    },
+    "residual": [
+     "The section is 999 words by wc, right at the 1,000-word limit; any later addition needs a matching cut.",
+     "Item 6's claim that an order-isomorphic route for a circle (for example t = tan(θ/2)) needs a cut that rotation crosses is the checker's own mathematical inference. The specs do not state it, so it should be checked when the proposed semantics/spec follow-up is written.",
+     "Item 4's separating-edit analogy uses the stilts, slopes and clock-shift experiments from Sections 2 and 5. Their keys are cited in the evidential part but not repeated in the item, which cites only muller1988path and vickerstaff2010coordinate for Section 2.",
+     "No problems were found in the evidential part. The git diff shows changes only in the relation section and the Review log (a 'Relation stage' line and a 'Relation check' list), and validate_repo.py reports 0 errors."
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "written": {
+    "file": "review/04_animal_number_logic.md",
+    "word_count": 991,
+    "n_supports": 2,
+    "n_constrains": 6,
+    "n_cuts_against": 1,
+    "residual_concerns": [
+     "Section 3.4 grounds the primate parallel-individuation parallel only in rhesus studies co-authored by Hauser [@hauser2000spontaneous; @barner2008evidence; @flombaum2005rhesus]. It hedges with 'If the rhesus results hold' but does not point back to the Section 3.2 caveat that no independent replication of the semi-free-ranging paradigms was found."
+    ]
+   },
+   "check": {
+    "n_issues": 11,
+    "types": {
+     "overclaim": 2,
+     "cfs_fidelity": 2,
+     "new_claim": 1,
+     "harness_fidelity": 3,
+     "asymmetry": 2,
+     "style": 1
+    },
+    "residual": [
+     "Evidential part (not changed): Section 3.4 relies on rhesus studies co-authored by Hauser [@hauser2000spontaneous; @barner2008evidence; @flombaum2005rhesus] and hedges with 'If the rhesus results hold', but does not point back to Section 3.2's note that no independent replication of the semi-free-ranging paradigms was found.",
+     "Tension 1 rests on this section's reading that CFS's set-valued component relations (Part II) record which responses occur, not how often. The baseline's author should confirm that reading.",
+     "Holding the section to 1,000 words meant dropping the aside in item 6 that the harness's 'roles' (input/output/downstream) are not role–filler bindings. Readers of Section 8 could confuse the two.",
+     "The mismatch between evaluate_provenance (every Induced record undirected) and CFS Part IV ('Targets and directed provenance') is not recorded in semantics/audit/05; it may need an audit entry."
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/05_infant_core_knowledge.md",
+    "word_count": 990,
+    "n_supports": 1,
+    "n_constrains": 4,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "Section 6 (event roles), around line 620: the sentence beginning 'They count two earlier non-replications. Bélanger and Desrochers' abstract reports...' is on one long unwrapped line, unlike the rest of the prose. This is formatting only; the content was not checked or changed.",
+     "Section 7: the Endress and colleagues perceptual-primitives debate ('Internal debate: variables or perceptual primitives?') comes after the replication-failure and 'Responses available to the camp' material, but section 8's open problem points back to it as section 7 material. The order is valid, but a reader expecting the theory debate before the replication record may find it out of place. No change was made."
+    ]
+   },
+   "check": {
+    "n_issues": 12,
+    "types": {
+     "cfs_fidelity": 3,
+     "overclaim": 3,
+     "harness_fidelity": 3,
+     "asymmetry": 2,
+     "style": 1
+    },
+    "residual": [
+     "The W1-08 tunnel-grain point ('feature binding at ℓ_1 reads as refinement at one level') is an interpretation of CFS Part XIV marked 'read here as'. It should go to semantics/audit/ for a decision, not be treated as settled.",
+     "The evaluate_provenance observation is a code/spec gap that is not in Audit 05: every induced transport is returned with directed: False, although Part IV allows directed selected-induced and constructed-induced transports. It is listed only as a candidate follow-up and needs an audit entry.",
+     "The section says W1-03b and W1-04a/b are implemented. Because of the word cap it does not cite Audit 05, L1-01 and L4-02, which say this code landed before the required human sign-off on the specs.",
+     "The section is at 998 of 1,000 words, so any later additions need matching cuts.",
+     "Evidential part (not changed, per ADR-0006): the writer's note stands. Around line 620 the Bélanger and Desrochers sentence is one long unwrapped line, and section 7's ordering of the Endress debate after the replication record may read oddly."
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/06_comparative_syntax.md",
+    "word_count": 990,
+    "n_supports": 1,
+    "n_constrains": 2,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "Section 4, 'Challenges and responses': 'The continuity side cites the crows' performance at a raised depth [@liao2022recursive]' sits next to 'The crow and pooled studies did not test beyond the trained depth'. 'Raised depth' appears to mean the trained three-pair lists, but readers may take it as transfer beyond training; the wording should be clarified in a later review."
+    ]
+   },
+   "check": {
+    "n_issues": 9,
+    "types": {
+     "cfs_fidelity": 3,
+     "harness_fidelity": 2,
+     "overclaim": 1,
+     "asymmetry": 1,
+     "new_claim": 1,
+     "style": 1
+    },
+    "residual": [
+     "Section 4, 'Challenges and responses' (evidential part, not edited): 'the crows' performance at a raised depth [@liao2022recursive]' sits next to 'The crow and pooled studies did not test beyond the trained depth'. 'Raised depth' seems to mean the trained three-pair lists, but readers may take it as transfer beyond training. A later review should clarify the wording (the writer also flagged this).",
+     "The claim that no spec tests a driver beyond the depth of its examples rests on a search of specs 00 to 03 and research/01 for depth and nesting. A future spec revision could change it.",
+     "The chapter's wording that counting 'can explain' the starling result is the basis for the tension 'after counting could explain animal AGL successes'. Whether the tightening counts as a post-failure narrowing in CFS's Part III sense, or as a move to a finer contract (Derivation 2), is debatable; the section covers both readings (item 2 and the Tensions bullet)."
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/07_human_singularity.md",
+    "word_count": 982,
+    "n_supports": 2,
+    "n_constrains": 4,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "Section 8.1, Table 4's last row and the Summary's candidate-operations bullet say that human adults meet all five counterfactual diagnostics across separate studies, multi-step propagation included, and call that diagnostic only 'least tested'. Section 8.3 says that no adult study located varies the number of steps between antecedent and consequence, and that the diamond-structure results were read as 'local' processing rather than updating of the whole model. On that evidence, saying the multi-step diagnostic is met may overstate the record. 'Not yet shown' may be the more accurate status. A later evidential review should check this; it was left unchanged here."
+    ]
+   },
+   "check": {
+    "n_issues": 11,
+    "types": {
+     "cfs_fidelity": 4,
+     "level_confusion": 1,
+     "new_claim": 1,
+     "asymmetry": 2,
+     "harness_fidelity": 1,
+     "overclaim": 1,
+     "style": 1
+    },
+    "residual": [
+     "Writer's concern confirmed and left for evidential review: section 8.1, Table 4's last row and the Summary's candidate-operations bullet say that human adults meet all five counterfactual diagnostics, multi-step propagation included. Section 8.3 says that no adult study located varies the number of steps, and it reads the diamond-structure results as local processing. 'Not yet shown' may be the accurate status for multi-step propagation.",
+     "The new bootstrapping-as-selection tension reads 'compose a preselected set of primitives' (sections 3.4 and 2.3) as retention within a fixed population. The chapter treats the integer model's inference engine as out of scope (charter 4.1), so the reading is hedged ('read as') and should be checked against CFS Part IV's clause on constructed restrictions of a population.",
+     "The section is at the 1,000-word limit. Further additions need cuts."
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/08_implementation_memory.md",
+    "word_count": 994,
+    "n_supports": 3,
+    "n_constrains": 4,
+    "n_cuts_against": 1,
+    "residual_concerns": [
+     "Section 8.5 (and 8.9) cites [@jonas2017could] for the claim that an experimenter's classifier recovering a variable does not show the brain uses it; as the chapter itself reports in 8.9, the source's result is that standard analyses applied to a microprocessor did not recover its known algorithm. This is a related but broader point, and a later citation-fidelity check may want to confirm the fit. The relation section's item 1 inherits this attribution."
+    ]
+   },
+   "check": {
+    "n_issues": 11,
+    "types": {
+     "cfs_fidelity": 4,
+     "overclaim": 2,
+     "harness_fidelity": 3,
+     "asymmetry": 1,
+     "style": 1
+    },
+    "residual": [
+     "Inherited from the writer: section 8.5 cites [@jonas2017could] for 'a classifier recovering a variable does not show the brain uses it'. The source's result, as 8.9 reports it, is that standard analyses applied to a microprocessor did not recover its known algorithm. The relation section now attributes the point to 8.5's reading, but the evidential attribution should be checked for citation fidelity.",
+     "Harness gap not covered by any Audit 05 finding: evaluate_provenance (src/fable_harness/ir/primitives.py) returns directed=False for every induced transport. InductionThetaRecord has no field that could record tracking-dependent retention or a represented target, yet CFS Part IV allows induced transports of either kind to be directed. Spec 02 §2.7.3 does not specify Dir for induced transports. This belongs in semantics/audit/ (listed as a follow-up).",
+     "DerivedRolesResult (src/fable_harness/kernel/roles.py) has no field that separates 'no admissible edit to test' from 'tested, no dependence'. downstream_clause1_only covers only the case where clause 2 cannot be checked. This is a design question for semantics/spec/ beyond L4-03."
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/09_reasoning_boundary.md",
+    "word_count": 995,
+    "n_supports": 7,
+    "n_constrains": 5,
+    "n_cuts_against": 3,
+    "residual_concerns": [
+     "Chapter prose length remains well above the 7,000-10,000-word target (the Review log already records about 11,600 words and defers condensation to a later editorial pass); not addressed here.",
+     "Introduction, 'Marr-level convention' paragraph (around line 53): the methodological convention statement ends with a [Marr:C/A] tag, although it states a tagging rule rather than a substantive claim about cognition; minor, left unchanged.",
+     "Section 10 (around lines 935-939): Wu's method is reported as solving 21 'with that engine and no learned component', next to AlphaGeometry's 25 of 30 hand-translated problems. The denominator for the 21 is implicit (the same 30) and could be stated explicitly; left unchanged."
+    ]
+   },
+   "check": {
+    "n_issues": 12,
+    "types": {
+     "cfs_fidelity": 3,
+     "overclaim": 2,
+     "asymmetry": 2,
+     "style": 2,
+     "harness_fidelity": 2,
+     "citation": 1
+    },
+    "residual": [
+     "Writer's residual concerns about the evidential part remain open and fall outside the relation stage: the prose is about 11,600 words, above the 7,000–10,000 target; the Marr-level convention paragraph carries a [Marr:C/A] tag; and the denominator for Wu's 21 in Section 10 is implicit.",
+     "The section is at 996 words, so any further addition needs an equal cut.",
+     "roles.py: spec 00 §4.2 assigns it to M2, but it landed in the M1 commit (c1e07b2). The section says only 'implemented'.",
+     "As specified, the spec 02 §3.4 metamorphic gate permutes finished IR, so it tests kernel equivariance, not the LLM label-sensitivity its Mystery Blocksworld grounding concerns. This is listed as a candidate semantics/spec follow-up.",
+     "Audit 05 L4-01 (strict_baseline certifies 'p because p' and bell-beside-tide) is not cited, because the revised section no longer discusses strict_baseline."
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/10_formal_functional.md",
+    "word_count": 998,
+    "n_supports": 3,
+    "n_constrains": 4,
+    "n_cuts_against": 2,
+    "residual_concerns": [
+     "Section 6 thesis and Table 4 row C1 list yes/no questions as 'not met' and also list question formation as 'contested' by Mueller and Linzen's 0.73 majority hierarchical preference. Both labels apply to the same construction, so the status cell and the thesis should be made consistent.",
+     "Section 5.2 (Milway paragraph) says Kallini et al. 'report that GPT-2 learns deterministic, invertible shuffles better' without saying better than what. The comparator should be stated from the source.",
+     "Section 3 says 'The call for modularity converges with the symbolic camp's architectural proposals' with no citation and no marking as the chapter's own inference.",
+     "Rawski and Baumont (rawski2023modern) is cited in Section 6 next to Rawski and Heinz material. The first Review log records a correction from 'Heinz objects' to 'Heinz and Rawski'. A reviewer should check that the Section 6 and Table 3 author attributions match the bibliography (rawski2023modern is Rawski and Baumont; rawski2019free should be checked separately)."
+    ]
+   },
+   "check": {
+    "n_issues": 11,
+    "types": {
+     "cfs_fidelity": 2,
+     "harness_fidelity": 3,
+     "citation": 1,
+     "new_claim": 1,
+     "asymmetry": 1,
+     "overclaim": 2,
+     "style": 1
+    },
+    "residual": [
+     "Evidential part, Section 5.2 (Milway paragraph): \"they themselves report that GPT-2 learns deterministic, invertible shuffles better\" names no comparator. A later review should take the comparator from kallini2024mission. The relation section no longer relies on this sentence.",
+     "Evidential part, Section 6 thesis and Table 4 row C1: yes/no questions are listed as \"not met\", while question formation is listed as \"contested\" because of mueller2023plant's 0.73 majority. The two labels need to be made consistent (writer's concern, not checked further here).",
+     "Evidential part, Section 3: \"The call for modularity converges with the symbolic camp's architectural proposals\" has no citation and is not marked as the chapter's own inference (writer's concern).",
+     "Table 3's Interpretable-theory row lists @rawski2019free (Rawski and Heinz in references.bib) as proponent, while Section 6 attributes the \"useless as theories\" quotation to rawski2023modern (Rawski and Baumont). The section text is consistent with the bibliography; Table 3 should be checked by a reviewer.",
+     "Items 6 and 7 and the C5 tension depend on Audit 05 findings L5-01, L7-01, L9-05 and L3-06, all still open (L7-01's divergent code paths are still at f2_a_nc_nv.py lines 3491 and 3791). If the owner fixes them, these items need updating.",
+     "Item 5 relies on a reading under which the Kallini-style perturbations (hop rules included) count as recodings in Part VIII's sense. The chapter does not state that the hop transformations are invertible.",
+     "The section is at 996 words. Any further addition by a later stage will need a matching cut."
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/11_neurosymbolic.md",
+    "word_count": 998,
+    "n_supports": 3,
+    "n_constrains": 6,
+    "n_cuts_against": 3,
+    "residual_concerns": [
+     "Section 4 says 'Fast Downward solved every instance with a guarantee', in the same paragraph as the unsolvable Blocksworld and randomised-Mystery instances. If those instances belong to the same set, the source may mean 'solved or proved unsolvable'. I did not check this against valmeekam2024llms. It is minor wording, not a confirmed error."
+    ]
+   },
+   "check": {
+    "n_issues": 14,
+    "types": {
+     "cfs_fidelity": 4,
+     "harness_fidelity": 4,
+     "citation": 1,
+     "overclaim": 2,
+     "level_confusion": 1,
+     "asymmetry": 1,
+     "style": 1
+    },
+    "residual": [
+     "Evidential part, Section 4: 'Fast Downward solved every instance with a guarantee' appears next to the unsolvable Blocksworld and randomised-Mystery instances. The source may mean 'solved or proved unsolvable'. This was not checked against valmeekam2024llms. The writer flagged it too. It is left unchanged under rule 1.",
+     "spec 00 §§1.1 and 3, spec 02 §3.4 and semantics/research/01 §6.3 give Mystery Blocksworld as 0.16% vs 34.6%. Chapter Section 2's counts (1/600 and 210/600) give about 0.17% and 35%. The follow-up asks for a check. The source of 34.6% was not traced.",
+     "Audit 05 L7-01's verifier notes that the Z3 non-separable NC++ branch is itself unsound for multi-factor queries. Item 6 cites only the finite-path certification, so the harness's soundness gap may be larger than the section states.",
+     "The section is at 999 words by wc, at the 1,000-word cap. To fit, the separate tension bullet on unchecked translation links was folded into items 4 and 7 and the sound-checker bullet."
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/12_mechanistic.md",
+    "word_count": 996,
+    "n_supports": 2,
+    "n_constrains": 2,
+    "n_cuts_against": 1,
+    "residual_concerns": []
+   },
+   "check": {
+    "n_issues": 14,
+    "types": {
+     "cfs_fidelity": 3,
+     "new_claim": 1,
+     "asymmetry": 2,
+     "overclaim": 3,
+     "harness_fidelity": 2,
+     "level_confusion": 2,
+     "style": 1
+    },
+    "residual": [
+     "The section is at 999 words, so any further addition needs an equal cut.",
+     "Item 4 holds only if gradient training counts as selection under Part IV, 'Provenance'. CFS does not classify gradient training, so the author should settle this before a Derivation 3 witness is built on it.",
+     "Whether (F1)'s every-grouping condition blocks the non-linear-dilemma trivialisation is untested and is listed as a semantics/research follow-up. Until it is settled, the map-class tension stands."
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "written": {
+    "file": "/home/user/Computational-Semantics/review/13_internal_debates.md",
+    "word_count": 996,
+    "n_supports": 5,
+    "n_constrains": 4,
+    "n_cuts_against": 1,
+    "residual_concerns": [
+     "The chapter's prose runs to about 12,200 words, above the 7,000-10,000 target; its own Review log acknowledges the overrun.",
+     "Section 1.2 says relevance has no agreed formal definition, but that sentence carries no citation key.",
+     "The Review log claims the Summary still has eight bullets; this relation stage did not re-check that count.",
+     "The validator warns of one occurrence of the framing term 'bayesian' in the evidential part. This stage did not check whether it sits in a refutation or exclusion context (charter 4.1)."
+    ]
+   },
+   "check": {
+    "n_issues": 10,
+    "types": {
+     "cfs_fidelity": 3,
+     "harness_fidelity": 3,
+     "asymmetry": 1,
+     "overclaim": 2,
+     "style": 1
+    },
+    "residual": [
+     "The validator reports 'bayesian' once in the evidential part. It comes from the key kwisthout2011bayesian in §1.2, which the text frames as a limit on probabilistic rivals ('stated here only as a limit on those rivals'). That looks like a valid refutation context, but this check did not change the evidential text.",
+     "The section measures 999 words by wc -w, so it sits at the 1,000-word cap. Any later addition needs an equal cut.",
+     "The writer's other concerns still stand and are outside this stage: the chapter runs to about 12,200 words, §1.2's sentence that relevance has no agreed formal definition has no citation key, and the Summary bullet count was not rechecked.",
+     "Item 2 reads meta-learning as a 'selection process' using CFS's Part IV clause on learners. The section does not settle whether gradient training counts as retaining among candidate transports. A semantics/research note could test this.",
+     "Spec 03 §7.3 labels KernelResourceCaps 'Normative configuration contract (not repo code)', but the class exists in f1_portfolio.py:56. The spec text is stale, not the section."
+    ]
+   }
+  }
+ ],
+ "docs": [
+  {
+   "target": "report",
+   "written": {
+    "file": "/home/user/Computational-Semantics/reports/Symbolic cognition across minds and machines.md",
+    "word_count": 2453,
+    "n_supports": 8,
+    "n_constrains": 5,
+    "n_cuts_against": 3,
+    "residual_concerns": [
+     "Executive summary ('Mechanistic tests'): 'unconstrained alignment maps make the implementation relation nearly trivial [@sutter2025nonlinear]' drops the qualifiers Section 6 gives for the same result: 'under stated assumptions', and no alignment was found with disjoint training and test names. The summary therefore reads stronger than the body.",
+     "Minor citation inconsistency: the Blocksworld drop from 210 of 600 to 1 of 600 cites [@valmeekam2023planning; @valmeekam2023planbench] in Section 5.5 but only [@valmeekam2023planning] in the Executive summary.",
+     "Method and review note, 'Final check (2026-12-08)' bullet: 'all 34 major issues confirmed applied' cannot be checked from the report. There is no review log or list of the 34 issues to trace it to."
+    ]
+   },
+   "check": {
+    "n_issues": 19,
+    "residual": [
+     "The evidential Executive summary drops Sutter's qualifiers. The Blocksworld drop is cited with one key in the summary and two in §5.5. The Method note's claim that 'all 34 major issues were applied' cannot be checked from the file. All three sit outside the section and were left unchanged.",
+     "Report Section 6 says that with disjoint training and test names 'no alignment was found' for Sutter, but chapters 12 and 13 report that the trained model still aligned. CFS item 5 follows the report's wording, which may weaken the reply to the dilemma.",
+     "Spec 00 §1.1 and spec 02 §3.4 give Mystery Blocksworld as '0.16% vs 34.6%', whereas 210/600 is 35%. Flagged as an audit follow-up only.",
+     "evaluate_provenance marks every induced transport undirected, although Part IV allows directed induced provenance. No audit 05 finding covers this; the section flags it as a follow-up.",
+     "Chapter 12 labels Tool 8 'M3–M4'. That concerns a different tool, so the M4/M5 disagreement bullet leaves it out."
+    ]
+   }
+  },
+  {
+   "target": "agenda",
+   "written": {
+    "file": "/home/user/Computational-Semantics/agenda/research_agenda.md",
+    "word_count": 1500,
+    "n_supports": 3,
+    "n_constrains": 5,
+    "n_cuts_against": 4,
+    "residual_concerns": [
+     "The agenda's last section is '## Review note', not '## Review log', so no review-log line was added. The relation section therefore comes after '## Review note': the validator allows only review log, method and review note, or references headings after the relation section, so it cannot go before it.",
+     "The 'Key citations' lists under each agenda question (for example Q-37, Q-39 and Q-34) do not say which key supports which sentence. Where the relation section ties a claim to a key, it relies on the paper's title and the question text, not on a mapping stated in the evidential part.",
+     "Q-33 reports Mystery Blocksworld results as counts (1 and 210 of 600). The section does not convert these to percentages. The figures '0.16% vs 34.6%' in spec 02 §3.4 are on the semantics side and are flagged there as an audit follow-up, not changed in the agenda.",
+     "The n_supports count of 3 includes two items labelled 'motivates' (items 7 and 9: check_account and the metamorphic gate). Only item 11 is labelled outright 'supports a design choice'. The remaining items are labelled 'analogy', 'supplies test cases', or 'shows an assumption is non-trivial', and none of the three counts includes them."
+    ]
+   },
+   "check": {
+    "n_issues": 17,
+    "residual": [
+     "The agenda ends with '## Review note', not '## Review log', so no review-log line was added. The relation section sits after it at the end of the file; the validator accepts this placement.",
+     "Each question's 'Key citations' list in the evidential part is not mapped sentence by sentence. Ties such as guan2023leveraging to model-written domain models rest on paper titles. The 'model-writer study' datum is cited by question (Q-34), with no key.",
+     "Spec 02 §3.4 gives '0.16% vs 34.6%'. Q-33 reports 1 and 210 of 600 (about 0.17% and 35%). The discrepancy is listed as an audit follow-up and is not resolved here.",
+     "L7-01 shows the finite NC++ path certifying 'bell beside tide' under one specific π encoding (value_map). The section states it as the audit does, but the exposure is narrower than a general default failure.",
+     "The Q-31 link (Part IX 'Reason use', Derivation 9, attribution from emitted text) was cut for length and could be restored if the word cap allows.",
+     "The section is at 1,499 words by wc, so any later addition needs an equal cut."
+    ]
+   }
+  }
+ ],
+ "provenance": "LLM-assisted. Outcomes of workflows/relation.js run 2026-12-08 (ADR-0006 relation stage): per document, the writer report and the adversarial checker summary."
+}

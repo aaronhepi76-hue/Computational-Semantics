@@ -851,6 +851,113 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
   algorithm H" non-trivial? A theorem or tests on compiled ground-truth models could
   decide.
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and to the harness (`semantics/spec/`,
+`src/fable_harness/`). It is non-evidential (ADR-0006): it adds no empirical claim and
+cites only keys cited above. CFS "does not prove that any human, machine, institution or
+lineage belongs to the classes defined" (Part 0, "What this document does not claim"),
+so evidence can motivate, test or constrain a definition, not confirm or refute it.
+"Spec NN" and "Research NN" are the files numbered NN in `semantics/spec/` and
+`semantics/research/`; CFS-S01 to CFS-S12 (Spec 01) are candidates awaiting author
+approval. The CFS grain ℓ "indexes the part–whole level at which an organization is
+read" (Part XIV, "Indices, not primitives"); it is not a Marr level, and CFS maps it to
+none.
+
+### Bearing on the Claude Fable Semantics
+
+- **Part IV, "Transports"; Part V, (F1) and (F2); Part III, "Scope, and a question that
+  can be wrong".** Draws on section 2, pitfall 5 [@sutter2025nonlinear;
+  @geiger2025causalb]. *Non-trivial assumption.* CFS constrains each port map π_w only
+  in its inputs (ports "exposed by the anchor"), not its form, and for a contract's
+  restriction "supplies no rule that certifies it". Pitfall 5 makes the admissible map
+  class part of the hypothesis, so a CFS fidelity claim about a network is only as
+  informative as the maps and contract it admits. Candidate CFS-S10's claim that (F1) is
+  strictly stronger than whole-model causal abstraction (unchecked, audit 05 L3-06)
+  would not make it non-trivial.
+- **Part XVI, Derivation 9, "Output descriptions do not determine accounts".** Draws on
+  section 3.2 [@zhong2023clock]. *Test case.* The Clock and Pizza circuits are one
+  function learned as different algorithms, an instance of Part 0's "Two systems with
+  identical outputs and different internal routes are different organizations here".
+  Its proof is one line, so the case illustrates it without supporting it.
+- **Part IV, "The primitive layer and the simulation layer"; Part XVI, Derivation 10.**
+  Draws on section 3.1 [@kibbe2011infants; @feigenson2005limits]. *Analogy only.* CFS
+  fixes "the form of this layer, not its inventory" and says Derivation 10 "is not a
+  claim that any actual infant, animal, or program has been shown to instantiate it".
+  The D1 evidence illustrates that form; the contested D2 evidence concerns inventory,
+  which CFS does not fix.
+
+### Bearing on the harness
+
+- **Spec 00 §1.2 (an LLM proposes CFS-IR, a solver kernel decides); `check_account` in
+  `src/fable_harness/kernel/f2_a_nc_nv.py`.** Draws on section 3.7
+  [@kambhampati2024position; @hubert2025olympiad]. *Motivates; non-trivial assumption.*
+  The kernel (M1–M2) is implemented, ahead of the specs' required sign-off (audit 05
+  L4-02); the MCP driver is pending (M4). As the chapter says of hybrids,
+  `check_account` certifies the IR it is given, not that IR's match to the problem. Of
+  Spec 02 §3.4's mitigations, the baseline echo exists as
+  `validate_and_echo_organization` (`kernel/algebra_checks.py`); the relabelling gate
+  (`mcp/metamorphic.py`, M4) is unbuilt beyond configuration fields such as
+  `random_relabelling_trials` in `KernelResourceCaps`. Audit 05 L9-05 finds two results
+  cited for them overstated.
+- **Spec 02 §2.6; `PortMapEntry` in `src/fable_harness/ir/transport.py` (M1).** Draws on
+  section 2, pitfall 5 [@sutter2025nonlinear]. *Non-trivial assumption.* A finite
+  `value_map` can encode any function, so π is unconstrained in pitfall 5's sense; only
+  the exposure check limits its inputs (L5-02: conflicting entries pass the IR). The
+  solver "never infers Org_{ℓ,β}(o) from neural weights" (Spec 00 §1.3); neural
+  probing is deferred to Slice 2 (Gap 4).
+- **Spec 02 §1.2 typed IR (`StrictModel`, `ExprDAG_FlatSSA`; M1).** Draws on section 3.6
+  [@qiu2022improving; @zhou2023least; @fodor1990connectionism]. *Motivates; constrains
+  interpretation.* Near-ceiling compositional generalisation came only with explicit
+  scaffolds; the IR is one, though `StrictModel` coerces some ill-typed input (L5-11).
+  By the nomological criterion, the combined system's systematic behaviour is owed to
+  the scaffold, not evidence that the driving model is systematic.
+- **Spec 03 §7; `KernelResourceCaps` in `kernel/f1_portfolio.py` (M2; candidate
+  CFS-S12).** Draws on section 3.7 [@frixione2001tractable; @vanrooij2003tractable].
+  *Motivates.* Research 02's Theorem C-1 (a reduction audit 05's L3 lane found sound)
+  makes deciding finite-domain (F1) Π₂ᴾ-complete. By the invariance argument, that
+  limit binds any driver, so budgets ending in "timeout" are apt; L7-03 (a fast path
+  ignores the budget), L3-04 and L3-05 qualify the envelope.
+
+### Tensions and counter-evidence
+
+- *Strongest constraint on CFS.* Under pitfall 5 [@sutter2025nonlinear] it is open
+  whether (F1) over every grouping blocks trivial alignments, and whether an
+  analyst-fitted alignment is the "non-declared transport" that Attack A (Part XV)
+  requires.
+- *Constrains the rationale.* Checker-free natural-language olympiad proofs
+  [@luong2025advanced] (not peer reviewed) cut against any claim that a discrete
+  verifier is needed for capability. The harness's case rests on guarantees, whose value
+  the proof-validity gap [@dekoninck2025open] illustrates.
+- *Genuine tension.* The guarantee the chapter locates in discrete components needs a
+  sound verifier. Audit 05 L7-01 (critical): the default finite path of candidate
+  CFS-S01's NC++ check in `check_account` certifies a joint "bell beside tide" account
+  that CFS Part V ("What (E) excludes") rejects, and the verdict changes when π is
+  rewritten equivalently. L7-02: an edit that empties one factor lets a circular factor
+  pass NC-2b'. L4-01: `strict_baseline` certifies both "p because p" and bell beside
+  tide. Until fixed, M2 non-circularity verdicts carry no such guarantee.
+- *Genuine tension.* Research 03 §2.5 has a 3-slot tracker, a Slice 2 template
+  "Mirroring the ~3-item infant object-file limit"; the chapter reports that slot (D2)
+  reading as contested [@bays2011storage; @williams2022count].
+- Checked, no tension: failed infant rule-learning replications [@visser2026manybabies]
+  (CFS claims nothing about infants) and the level-autonomy challenge (CFS pairs
+  substrate independence with "physical obligations", Part I).
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: settle both pitfall-5 questions, testing whether arbitrary port
+  maps let an untrained target satisfy (E).
+- `semantics/spec/`: before Gap 4, declare the admissible class of π, with prediction
+  on unobserved inputs as one candidate [@geiger2025causalb]; add compiled models
+  [@lindner2023tracr] as witnesses with known transports.
+- Spec 03, Suite W4: add a Clock/Pizza-style Derivation 9 witness; W4-01 cannot detect
+  differing I/O tables (audit 05 L8-04).
+- Research 03 §2.5: mark the tracker as the slot reading; add a graded-precision
+  variant.
+- `semantics/audit/`: probe whether the driver's IR stays invariant under irrelevant
+  content changes [@saparov2023language; @mirzadeh2025gsmsymbolic] (M4 gate).
+
 ## Review log
 
 ### Evidence and honesty review
@@ -956,3 +1063,21 @@ Table 3. Roadmap: each chapter's question, the criteria most at stake and the ma
 - Sync stage (T06), Summary: "removed by a two-shot prompt" now "removed by two-shot or eight-shot prompts"; "prompting brought only the best two to human parity" now "brought the best two to parity with humans, not beyond (the other ten were not compared individually)", since the preprint compared only the top two models with humans (Table S23).
 - Sync stage (T06), digest: the language-model challenge and the hierarchical-recursion verdict carry the same corrections, with the preprint's co-authorship, its prompt and the completion-task result.
 - Sync stage (T11, proposed by the group that re-read Kabdebon and Dehaene-Lambertz 2019), digest thesis and operations-over-variables verdict: "unreplicated" replaced by "not independently replicated", with the note that the EEG study replicated its canonical-order effect within the study (experiment 2, 34 infants; `kabdebon2019symbolic` record, pass p92). The chapter body already said "none independently replicated" and needed no change.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" (ADR-0006); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08, CFS, Part IV "Transports": "requires only that each port map π_w read ports the anchors expose" replaced by a closer paraphrase (π_w is constrained in its inputs, the ports "exposed by the anchor", not its form).
+- 2026-12-08, CFS, Derivation 10 item: dropped the "fail separately" quotation, which the cited evidence did not bear on; "how many things a layer holds, which CFS leaves to the system" replaced by "inventory, which CFS does not fix"; heading now names Part XVI.
+- 2026-12-08, CFS, Derivation 9 item and opening: shortened; the Churchland and Sejnowski comparison for the grain ℓ removed as an interpretive claim CFS does not make (ℓ is stated to be no Marr level).
+- 2026-12-08, harness, kernel item: added that M1–M2 were built ahead of the specs' required sign-off (audit 05 L4-02); the relabelling gate is marked as unbuilt (`mcp/metamorphic.py`, M4) beyond configuration fields.
+- 2026-12-08, harness, `PortMapEntry` item: added that only the exposure check limits π_w's inputs and that conflicting `value_map` entries pass the IR (audit 05 L5-02).
+- 2026-12-08, harness, typed-IR item: added that `StrictModel` coerces some ill-typed input (audit 05 L5-11).
+- 2026-12-08, harness, complexity item: reworded so that Theorem C-1 is attributed to Research 02 and its soundness to audit 05's L3 lane.
+- 2026-12-08, tensions: added pitfall 5 as the strongest constraint on CFS, with the two open questions it raises ((F1) over every grouping; whether a fitted alignment is a "non-declared transport" under Attack A).
+- 2026-12-08, tensions: the olympiad-proof item relabelled from "genuine tension" to "constrains the rationale" and marked as not peer reviewed, as the chapter reports it.
+- 2026-12-08, tensions, NC++ item: added audit 05 L4-01 (`strict_baseline` certifies "p because p" and bell beside tide).
+- 2026-12-08, follow-ups: the first item points to the two pitfall-5 questions; the Attack A clause moved to the tensions.

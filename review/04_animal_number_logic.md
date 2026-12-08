@@ -1094,6 +1094,118 @@ studies, not measured within subjects.
 - Does silencing number-tuned neurons in numerically naive crows or chicks impair their
   numerosity judgments, the causal test that network ablations apply to tuned units?
 
+## Relation to the semantics and harness (non-evidential)
+
+This non-evidential section (ADR-0006) relates the chapter's evidence to the Claude Fable
+Semantics (CFS, `semantics/claude_fable_semantics.md`) and the harness
+(`src/fable_harness/`); it adds no empirical claim and cites only keys used above. CFS
+"does not prove that any human, machine, institution or lineage belongs to the classes
+defined" (Part 0, "What this document does not claim"), so nothing here confirms or
+refutes its definitions. Marr tags describe the cited evidence; the grain index ℓ is not
+a Marr level.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part IV, "Representation is derived".** Draws on Section 4's tuned units in
+   untrained networks [@kim2021visual; @chapalain2025encoding] and naive animals
+   [@viswanathan2013neuronal; @wagener2018neurons] [Marr:A/I]. *Analogy only;
+   constrains.* For CFS, representation is "a classification by history, not a causal
+   power"; the chapter's verdict that tuning alone does not diagnose a symbolic code
+   rests instead on readout and image statistics. Recordings supply no history; without
+   one, "whether o represents is unknown".
+2. **Part V, "Fidelity at a standard".** Draws on Section 2's confound debate
+   [@leibovich2017sense; @clarke2021number; @maboudi2021nonnumerical] [Marr:A].
+   *Supplies a test case.* "Scoring each contrast class separately is what stops a rare
+   contrast from being bought with a common one": number claims would be scored on pairs
+   where number and continuous magnitudes dissociate.
+3. **Part II, "Kinds are edit-signatures"; Part VII, "Constitutive rules".** Draws on
+   Section 4's rule neurons [@wallis2001single; @bongard2010basic; @veit2013abstract]
+   [Marr:A/I]. *Supplies a test case; constrains.* An operand-invariant rule state
+   resembles a rule application, "invariant under interventions on the world and variable
+   under edits to the rule", but in crows codes which rule, not whether stimuli match.
+   Recordings give covariation, not relations under replacement: a partial,
+   contract-bound signature.
+4. **Part XVI, Derivation 2, "Indistinguishable on the contract"; Derivation 9, "Output
+   descriptions do not determine accounts".** Draws on list linking (Section 6.1)
+   [@gazes2012cognitive], the four-cup converse (6.3) [@gautam2021monkeys;
+   @jones2025contrasting], response competition (7) [@dwyer2009causal] and model
+   comparison (9) [@li2026continuity] [Marr:A]. *Supplies test cases.* Rival routes
+   agreeing on standard tasks are where "the contract does not contain the
+   distinction"; decisive manipulations supply "a finer contract". Derivation 9 needs a
+   shared input–output projection; Section 9's fits differ, so it is an analogue only.
+   The proofs gain no support.
+5. **Part XIII, "Barriers"; Part X, "Construction".** Draws on Section 10's verdict
+   [@penn2008darwinsa] and Section 8's social role binding [@cheney1995responses;
+   @bergman2003hierarchical] [Marr:A]. *Analogy only.* That verdict (unrefuted
+   on reuse, eroded on relational representation) fits "A finite list of failures is not
+   a barrier proof; a bypass refutes a proposed barrier." Social role binding resembles
+   filling "a selected or induced format with a value of the kind it was built to take",
+   "not by itself a nontrivial binding construction"; no study above tests for
+   construction's represented target.
+
+### Bearing on the harness
+
+6. **`derive_roles` (`src/fable_harness/kernel/roles.py`, M1; interventional masking
+   from candidate CFS-S04, spec 01 §3).** Draws on Section 7's seeing versus doing
+   [@blaisdell2006causal; @leising2008special; @dwyer2009causal] [Marr:A]. *Supplies a
+   candidate witness.* A lever press setting the tone "replaces the component assigning
+   that port" (Part II, "Organizations"); with a response-competition rival it could join
+   Suite W4 (spec 03 §8.4). But W4-01 cannot detect differing I/O tables (Audit 05,
+   L8-04), and interventional masking misses a real dependence on its own Collider Trap
+   (L4-03).
+7. **`PortSort` (`src/fable_harness/ir/sorts.py`); `GradedStandardFS`
+   (`src/fable_harness/ir/verdicts.py`), M1.** Draws on Table 1 (Section 1) and Section
+   3.1 [@maley2011analog; @beck2015analogue] [Marr:A]. *Motivates a design choice; shows
+   a gap.* Per-port sorts separate a register from its values' discreteness, as Table 1
+   does. But the standard carries only (w, K, ε): neither spec 02 §2.7.5 nor the code
+   offers a value tolerance "under a declared metric on port values" (Part V, "Fidelity at
+   a standard").
+8. **`evaluate_provenance`, `SelectionThetaRecord` (`src/fable_harness/ir/primitives.py`,
+   implemented; spec 02 §2.7.3).** Draws on Section 4's spontaneity and training effects
+   [@nieder2025neuronal] [Marr:I]. *Constrains.* Directedness is a boolean
+   (`retention_depended_on_tracking`) this evidence does not fix; Selected records are
+   reported `"theta_given"`, never stipulated; Induced records are always undirected,
+   though Part IV, "Targets and directed provenance", allows directed selected-induced
+   provenance.
+
+### Tensions and counter-evidence
+
+- **Graded discrimination against exact, set-valued fidelity (genuine tension;
+  strongest constraint).** The chapter's format diagnostic is ratio-dependent against
+  ratio-independent discrimination (3.1–3.2) [@cantlon2006shared;
+  @agrillo2012evidence]. In CFS fidelity "is exact unless a standard is declared", and
+  "two states are one value when no admitted response ... tells them apart under its
+  normal conditions" (Part IV, "Representation is derived"). Component relations are sets
+  (Part II, "Organizations"); on this section's reading they record which responses occur,
+  not how often, so error rates need a measure, "a declared input" (Part VII,
+  "Identification", "Information").
+- **Non-surgical interventions (constrains).** An input needs an edit that "sets v alone"
+  (Part II, "Roles are derived"), which `derive_roles` takes as declared, unchecked
+  (spec 03 §2.3); the lever press may also compete with food-well approach, leaving the
+  causal reading contested (Section 7) [@dwyer2009causal].
+- **No named slot for the magnitude system (constrains).** The primitive layer "may also
+  carry ... small numerosities" and its ports are "persistent things" (Part IV, "The
+  primitive layer and the simulation layer"); the chapter's number also covers auditory
+  pulses and actions (Section 4) [@nieder2012supramodal; @sawamura2002numerical]. CFS
+  posits "at least two organizations": a modelling gap, not a counterexample.
+- **Different axes (limits bearing).** CFS's load-bearing claims (Part XV) are not about
+  symbolic versus associative formats. A builder that "returns a transport" from "the
+  carrier's own history" may be selected (Part IV, "Provenance"), so defeating value
+  transfer (6.1) [@gazes2012cognitive] does not show construction. Derivation 10 claims
+  no animal "has been shown to instantiate it"; the primate evidence it resembles
+  [@flombaum2004dynamic; @hauser2003spontaneous] is narrow, and Section 3.2 found no
+  independent replication of the semi-free-ranging rhesus paradigms.
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: encode items 4 and 6 as paired W4 organizations once L8-04 and
+  L4-03 are fixed; make the tracking template of `03_witnesses_and_part_xv_workbench.md`
+  §2.5 task-dependent (Section 3.2).
+- `semantics/audit/`: can (FS) or a ratio-metric value tolerance express ratio-dependent
+  discrimination? Audit the provenance defaults of item 8.
+- `semantics/spec/`: once `find_kind_correspondence` (spec 03 §5.2, M3, pending) exists,
+  test a social rank schema against a formally identical arbitrary ordering (Section 10).
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1184,3 +1296,21 @@ studies, not measured within subjects.
 
 - Section 8: the patch named the sea lion "Rocky" with gisiner1992sequence as the only citation, but the 1992 abstract does not name her (gisiner1992sequence record); the name is now cited to Herman's 1989 reply and the 2002 chapter (herman1989procrustean; schusterman2002cognitive), which the records show naming her.
 - Checked, no change: the T12 wording in section 8 (sign order assigned transported object and goal; reversals on successive trials run, no accuracy reported) matches the schusterman1988artificial record; the edited-volume and abstract-only qualifications match the cook2021mind, schusterman2002cognitive and herman1989procrustean records; no sentence in the chapter or digest says that both camps rank the sea lion below the dolphin.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- Item 1: "Supports" relabelled "Analogy only; constrains": the chapter's tuning verdict rests on readout and image statistics, not history; retagged [Marr:A/I].
+- Item 3: the rule state "resembles" (was "realizes") a CFS rule application; added the chapter's caveat that the crow rule state codes which rule, not whether stimuli match.
+- Item 4: section numbers added; Derivation 9 limited to rivals sharing an input–output projection, so Section 9's model comparison is an analogue, not an instance.
+- Item 5: the missing-test claim limited to the studies the chapter reports.
+- Item 6: the response-competition rival is no longer called "of equal outputs" (Dwyer et al.'s control conditions part the accounts); derive_roles marked M1; role–filler aside cut for length.
+- Item 7: Table 1 located in Section 1.
+- Item 8: marked implemented; added that evaluate_provenance returns every Induced record undirected, although CFS Part IV allows directed selected-induced provenance (no Audit 05 finding covers this).
+- Tensions: "CFS fidelity is exact" corrected to "exact unless a standard is declared" (Part IV); added the set-valued-relations reading and named this the strongest constraint.
+- Tensions: added non-surgical interventions (Part II "sets v alone"; derive_roles takes declared edits unchecked; Section 7 response competition).
+- Tensions: the Derivation 10 point now cites Section 3.2's finding of no independent replication of the semi-free-ranging rhesus paradigms; the magnitude-slot item trimmed.
+- Follow-ups: the value-tolerance item no longer implies spec 02 §2.7.5 offers one; the research 03 §2.5 item merged into the research follow-up; section kept at 1,000 words.

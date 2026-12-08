@@ -991,6 +991,114 @@ disavowal makes explicit for his own design [@kautz2022third]. [Marr:I]
   instances its base model never solves at any k, and does causal analysis (Chapter 12)
   show a new mechanism rather than reweighting?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claim and cites only keys used above. CFS
+defines classes and "does not prove that any human, machine, institution or lineage
+belongs to the classes defined" (Part 0, "What this document does not claim"); evidence
+cannot prove or refute its definitions. Marr tags describe the evidence; the grain index ℓ
+is part–whole, not a Marr level. "Spec" and "Audit" name files in `semantics/spec/` and
+`semantics/audit/`.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part IX, "Bearing".** Draws on Section 3 [@stechly2025self] [Marr:C/A]. *Supplies a
+   test case.* A representation "only *that* a ground tells against a target, without how,
+   is a signal with a target". A sound accept/reject verdict is such a signal; on a
+   natural reading of (K1), the LLM critic's violations "that were not there" lack
+   bearing. Resampling against the bare signal kept most of the gain; first-error detail
+   added 27 points only in Blocksworld. CFS claims nothing about which helps.
+2. **Part IX, "Reason use"; Part XVI, Derivation 9, "Output descriptions do not determine
+   accounts".** Draws on content-insensitive ReAct traces [@verma2024brittle] (Section 3),
+   corrupted traces [@valmeekam2025beyond] and unacknowledged hints [@chen2025reasoning]
+   (Section 4) [Marr:C/A]. *Analogy; candidate test cases.* A response that "stays as it
+   was when the represented connection is reversed, has not used the reason, whatever
+   reasons are reported for it"; Derivation 9 covers "attribution from emitted text". Text
+   and dependence come apart here, but these manipulations only approximate the clause's
+   per-response edits of represented objections.
+3. **Part IX, "Receipts".** Draws on Table 4 (Section 11): unit-tested code
+   [@cao2026automating], programs fitting demonstrations [@li2025combining],
+   kernel-checked proofs [@hubert2025olympiad] [Marr:C/A]. *Supplies test cases.* "A
+   receipt from tests covers the pairs tested; a receipt from a derivation ... covers the
+   contract within the derivation's stated scope; neither stands in for the other."
+4. **Part III, "Scope, and a question that can be wrong".** Draws on Planetarium's 24.8%
+   semantic correctness [@zuo2025planetarium], goal-translation failures
+   [@guan2023leveraging] and solver-invisible mistranslation [@pan2023logiclm]
+   (Sections 6, 8, 11) [Marr:C]. *Shows an assumption is non-trivial.* A question "may
+   fail to pick out its alleged target", and exposing that "is another question with its
+   own contract". The evidence locates much error there; an Account verdict concerns the
+   encoded question.
+5. **Part X, "Ownership"; Part III, "Contracts have provenance".** Draws on keeping humans
+   out of LLM-Modulo's loop against "Clever Hans" effects [@kambhampati2024position;
+   @valmeekam2023planning] and expert-formalised IMO statements [@hubert2025olympiad]
+   (Sections 5, 7) [Marr:A]. *Analogy; supplies test cases.* "a decisive question ...
+   remains an outside contribution"; a found question needs a constructed contract "with
+   the witness". On a boundary excluding the formalisers, the provers' target questions
+   were supplied, not found.
+
+### Bearing on the harness
+
+6. **`check_account` (`src/fable_harness/kernel/f2_a_nc_nv.py`, M2); "certified" (spec 02
+   §2.7.6).** Draws on LLM-Modulo's stated guarantee [@kambhampati2024position]
+   (Section 5) [Marr:C/A]. *Motivates; constrains.* The guarantee sits in a symbolic
+   checker, as in every high-performing hybrid reviewed; "certified" holds "relative to
+   declared indices". But soundness is "inherited" from the checker, and the default
+   finite NC++ path certifies a joint "bell beside tide" account (π as a value map) that
+   Part V, "What (E) excludes, and what it does not", rejects (Audit 05, L7-01, critical;
+   L4-12); `strict_baseline`, spec 01 §6's mode without candidate CFS-S01, certifies
+   "p because p", which Part V also rejects (L4-01).
+7. **`define_organization`, `pose_question`, `propose_account` (spec 02 §3.3; models in
+   `src/fable_harness/ir/mcp_schemas.py`, M1; server M4, pending);
+   `validate_and_echo_organization` (`src/fable_harness/kernel/algebra_checks.py`, M1).**
+   Draws on Section 11: network errors cost "completeness or efficiency, not soundness,
+   except where it writes the formal object" [@zuo2025planetarium; @liu2023llmp] [Marr:A].
+   *Constrains; cuts against a spec claim.* Here the LLM writes D, C, the query and the
+   candidate. Spec 02 §3.4 says the baseline echo "closes" the Planetarium gap; echoing
+   Sol_D(1, b0) exposes the encoding but checks it against no intended target, leaving
+   that to its LLM author (Section 3). L9-05 flags spec 00's Planetarium overstatement.
+8. **Typed counterexamples (spec 02 §3.4, item 3; `F1Counterexample` in
+   `src/fable_harness/ir/verdicts.py`, M1; `extract_minimal_failing_subset` in
+   `src/fable_harness/kernel/f1_portfolio.py`, M2).** Draws on Section 3
+   [@stechly2025self] [Marr:C]. *Constrains.* The MUST cites "proved ... (`87%` vs `60%`)"
+   without item 1's scope (Blocksworld only; resampling kept most of the gain) (L9-05).
+   Typed payloads suit diagnosis; the evidence credits accuracy to the check's soundness.
+   Lax coercion silently repairs some input type errors (L5-11).
+9. **Metamorphic relabelling gate (spec 02 §3.4, item 2; `mcp/metamorphic.py`, M4,
+   pending; M1/M2 store a trial count but run no relabelling).** Draws on Section 2
+   [@valmeekam2023planning] [Marr:C/A]. *Motivates; constrains.* Name-dependence arose in
+   a generator reading renamed domains; the specified gate re-checks a relabelled finished
+   candidate, testing the kernel's equivariance (Derivation 8), not the LLM's.
+
+### Tensions and counter-evidence
+
+- **Performance without a checker (strongest; cuts against a performance rationale).** A
+  coordinator-certified 35 of 42 at IMO 2025 [@luong2025advanced], learned
+  self-verification [@huang2025winning] and verifier-free AoT+ [@sel2025llms], mostly not
+  peer-reviewed [Marr:C], challenge the claim that the model does not verify (Sections 2,
+  10), on which spec 02 §3.4, item 3, leans. The harness's warrant rests on guarantees,
+  which no learned verifier supplied.
+- **A sound checker cannot create success (genuine tension).** With VAL, GPT-4 solved 10%
+  of previously failed Mystery instances [@valmeekam2023planning] [Marr:A]. No harness
+  tool searches for accounts (spec 02 §3.3); where proposals fail, the kernel only
+  prevents error, and only as far as it is sound (item 6).
+- **Checked, not found.** RLVR (Section 10) rewrites no construction witness as selection
+  "without loss" (Part XV, Attack D); expressivity results [@merrill2024expressive] bound
+  capacity, not use, and Part XIII's (RC) also asks for "criticism and operative return".
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/audit/`: an erratum to spec 02 §3.4, items 1 and 3, extending L9-05; check
+  the Mystery Blocksworld percentages in specs 00 and 02 and
+  `semantics/research/01_cfs_ir_and_llm_protocol.md` §6.3 against Section 2's counts.
+- `semantics/spec/`: generator-side relabelling; semantic-equivalence checks of
+  LLM-written `OrganizationIR` and `QuestionIR` against hand-formalised references; an
+  accept/reject-only arm in M4 evaluation.
+- `semantics/research/`: whether a validator's first-error message meets (K1).
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1071,3 +1179,22 @@ LLM-assisted check of the pass above against note 11's addendum and the `11_neur
 - Summary, reading of the hybrids (R54): "not excluded for performance alone" attached grammatically to "needed"; rewritten so that the dichotomy is the review's, the verdict carries "on the evidence reviewed", and absorption is the reading not excluded for performance.
 - Digest: thesis tag for intermediate tokens changed to [Marr:C/A] with the link, as in thesis 2 (R57); key claim 8 heading limited to complete solvers, the Guan et al. guarantee stated as soundness because no configuration is reported and no completeness claimed (the pass had written that the paper "claims soundness"), and the head-to-head caveat corrected (R56); the AoT+ challenge now says "not shown to be like for like", attributes exemplar–query similarity to the ReAct test, and carries tags and a link (R55); the Compile-or-accrete entry marks the preprint and the non-peer-reviewed report, and the Necessity-or-convenience verdict regains "on the evidence reviewed" with the Kautz qualification (R54).
 - Length: about 8,950 words by the same count (tables, citation keys, tags and link parentheticals excluded), above the 8,000-word target for the reasons given in the pass.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08, LLM-assisted adversarial check of the relation section (ADR-0006); changes, one per line:
+- Opening: removed "it is no theory of minds or models", which Part 0 does not say; kept the quoted Part 0 disclaimer.
+- Item 1: hedged the (K1) reading ("on a natural reading") and made clear that resampling used the bare accept/reject signal.
+- Item 2: ReAct traces moved to Section 3 (they are not in Section 4); kind changed from "supplies test cases" to "analogy", because the Reason-use clause concerns represented objections edited response by response; named the Derivation 9 heading.
+- Item 3: kind stated as "supplies test cases" (was "consistent").
+- Item 4: dropped the Part III quotation about certifying restrictions (it concerns scope, not translation) for "exposing the defect is another question with its own contract"; replaced "most error" by "much error", since the chapter leaves the share in solver-backed logic open; kind changed to "shows an assumption is non-trivial".
+- Item 5: Part X quotation restored to its wording ("a decisive question ... remains an outside contribution").
+- Item 6: `strict_baseline` corrected: it is spec 01 §6's mode without candidate CFS-S01, not the mode for it; named the Part V heading for bell-beside-tide and "p because p"; L7-01 limited to π written as a value map; added L4-12.
+- Item 8: added Audit 05 L5-11 (lax input coercion undercuts typed diagnostics); shortened by reference to item 1's scope.
+- Item 9: corrected "`random_relabelling_trials` ... only": M1 also has `CheckAccountInput.run_metamorphic_relabelling_trials`; neither runs relabelling.
+- Tensions: the olympiad, learned-self-verification and AoT+ results are now named as the strongest counter-evidence, against the premise that spec 02 §3.4, item 3, leans on; the separate "dominant error" bullet folded into items 4 and 7 and the sound-checker bullet.
+- Follow-ups: erratum items aligned with spec 02 §3.4 item numbers; section trimmed to 999 words.

@@ -1705,3 +1705,155 @@ one per line:
 - Section 3: selection criteria stated so the list follows from the entries.
 - Section 3: items 2, 3, 6, 8 and 10 no longer claim that a null or a failure would "confirm" or "remove" a claim; item 7 carries Q-28's [Marr:I] tag; items 1, 4 and 5 restated to match their entries.
 - Section 4: completion note added for three bullets.
+
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the questions above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claim and cites only keys cited above. CFS
+defines "a structural class of explanatory creativity" (its subtitle) and "does not prove
+that any human, machine, institution or lineage belongs to the classes defined" (Part 0,
+"What this document does not claim"), so no answer here can prove or refute a definition.
+Marr tags describe the cited evidence; the grain index ℓ is part–whole, not a Marr level.
+CFS-S01 to CFS-S12 (spec 01) are candidates awaiting author approval; harness items name
+their milestone (M1 and M2 implemented, M3 to M5 pending).
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part IV, "Transports" and "Representation is derived"; candidate CFS-S10.** Draws on
+   Q-37 [@geiger2025causala; @geiger2025causalb; @sutter2025nonlinear] [Marr:A/I].
+   *Shows an assumption is non-trivial.* A transport's translations are "assembled port by
+   port", with no stated limit on the maps, and which organization an occurrence
+   instantiates is "supplied by the physical module, not by the semantics". Q-37 reports
+   that unconstrained non-linear alignment can map any network to any algorithm under
+   stated assumptions, and that implementation claims explain only under further
+   constraints on admissible maps. Whether power-set (F1) and anchoring supply such a
+   constraint is unproved; CFS-S10 separates (F1) from exact causal abstraction and does
+   not discuss the non-linear result.
+2. **Part V, "Fidelity at a standard"; Part VIII, "Approximate transport".** Draws on Q-39
+   [@feng2024language; @gurarieh2026mixing; @beckers2019approximate] [Marr:A/I]. *Supplies
+   a test case.* "Fidelity as defined is exact", and "a claim at a standard is a claim at a
+   new index". A categorical switch would fit exact fidelity to a discrete variable;
+   confusions graded by distance would not. CFS then offers per-class counting of failing
+   pairs (FS) or "a value tolerance ... under a declared metric", which "bounds
+   accumulated error only with a declared modulus". Only the second uses the distance Q-39
+   measures.
+3. **Part IV, "Provenance"; Derivation 3 and its corollary.** Draws on Q-07, Q-08 and Q-32
+   [@kamil1997seedstoring; @biegler1999how; @dyer1994development; @yue2025does]
+   [Marr:C/A]. *Supplies test cases (Q-07, Q-08); analogy (Q-32).* For populations that
+   read aspects, "interpolation within what the history contained is fixed by it"; Q-07
+   likewise holds that interpolation does not diagnose an operation over a variable. Q-08
+   bears on whether a calculator's inherited part is a selected builder of an induced
+   transport or the transport itself, kinds told apart "by their histories, not their
+   outputs" (Part 0). Read as selection, Q-32 asks whether retention left the base
+   population: "what H leaves open about t is what T leaves open".
+4. **Part X, "Newness".** Draws on Q-17 and Q-19 [@fodor1975language; @carey2009origin;
+   @rey2014innate; @davidson2012learning] [Marr:C/A]. *Constrains the reading of (G).*
+   (New) asks only that no ≡_ℓ-equivalent content be in the earlier repertoire of
+   deployable contents, not that expressive power increase, so no answer to Q-17 alone
+   settles an Origin attribution. Q-19 supplies cases for the clause that "a notation that
+   makes known contents tractable is not new content at that grain".
+5. **Part XIII, "Recursive capacity".** Draws on Q-24 [@wilson2023recursive] [Marr:A] and
+   Q-40 [@prakash2026language] [Marr:A/I]. *Analogy; supplies test cases.* A format "with
+   places for an agent, an attitude and a content gives breadth", and depth "only if that
+   place accepts the format's own outputs" or an external notation is written and read
+   back. Q-24 names an attitude-embedding format as the best candidate for a uniquely human
+   operation; Q-40 asks whether belief pointers recurse. (RC) also needs criticism and
+   operative return.
+
+### Bearing on the harness
+
+6. **`check_account` (`src/fable_harness/kernel/f2_a_nc_nv.py`, M2); "certified" (spec 02
+   §3.3, Tool 8).** Draws on Q-34 [@kambhampati2024position] and Q-35 [Marr:C/A].
+   *Motivates; constrains.* LLM-Modulo is "sound relative to its critics' models", and
+   only formally specified components supplied guarantees (Q-35); the harness puts verdicts
+   in a solver kernel, whose guarantee is the checker's: the default finite NC++ path
+   certifies a joint "bell beside tide" account that Part V rejects (Audit 05, L7-01,
+   critical), and `strict_baseline` certifies "p because p" (L4-01).
+7. **Baseline echo (spec 02 §3.4, item 1; `validate_and_echo_organization` in
+   `kernel/algebra_checks.py`, M1; the MCP tools, M4, pending).** Draws on Q-34
+   [@guan2023leveraging; @zuo2025planetarium; @pan2023logiclm] [Marr:C/A]. *Cuts against a
+   spec claim.* Q-34 calls the translation to a formal statement unverified (in the
+   model-writer study every planner failure came from the goal translation) and asks what
+   fraction of its errors validators miss; here the LLM writes it. Spec 02 says the echo
+   "Closes" the Planetarium gap; up to five sampled Sol_D(1, b0) valuations expose the
+   encoding but check it against no intended target (L9-05 flags the Planetarium
+   overstatement in spec 00).
+8. **Metamorphic relabelling gate (spec 02 §3.4, item 2; Tool 8, step 7;
+   `mcp/metamorphic.py`, M4, pending).** Draws on Q-30 and Q-33 [@valmeekam2023planbench;
+   @valmeekam2023planning] [Marr:C/A]. *Motivates; constrains.* The IR declares the trial
+   count and `RelabellingInvarianceError`, but no harness code relabels yet: kernel
+   `check_account` certifies without the gate Tool 8 requires. The agenda's diagnostic
+   concerns the generator; the gate relabels a finished candidate, testing the kernel's
+   equivariance (Derivation 8), not the LLM's.
+9. **Typed first-error diagnostics (spec 02 §3.4, item 3; `F1Counterexample` in
+   `ir/verdicts.py`, M1).** Draws on Q-34 [@stechly2025self] [Marr:C/A]. *Cuts against the
+   stated rationale.* Spec 02 says the study "proved" first-error feedback beats binary
+   feedback and makes typed payloads a MUST; Q-34 credits gains "mostly" to sound tests and
+   leaves open how much survives accept/reject feedback. L9-05 confirms this and proposes
+   diagnosability as the rationale.
+10. **Timeout contract and caps (spec 03 §7; `KernelResourceCaps`, `verify_f1_portfolio`
+    in `kernel/f1_portfolio.py`, M2).** Draws on Q-42 [@eiter1992complexity;
+    @vanrooij2008tractable] [Marr:C]. *Motivates a design choice, by analogy.* Conditional
+    intractability binds every architecture (on the invariance thesis), so exact checks
+    need parameter bounds; spec 03 places deciding (F1) at Π₂ᴾ and never coerces a timeout
+    into a verdict. But the finite (F1) fast path ignores its budget (L7-03), and the
+    "exact FPT" bound is unproved and misattributed (L3-04).
+
+### Tensions and counter-evidence
+
+- **Cheap fidelity (genuine, open; the strongest).** Without a bound of the kind Q-37
+  seeks, CFS accounts of a network's algorithm (Gap 4, deferred in spec 02 §1.1) risk the
+  triviality Q-37 describes. A held-out-name test separating trained from random networks
+  is the reported counterweight; nothing shows that (F1) escapes.
+- **Graded codes (constrains).** If binding is graded (Q-39), exact fidelity to a
+  discrete-variable algorithm fails; a standard is a new index, not a refutation.
+- **Translation and soundness (cuts against harness claims).** The agenda locates
+  guarantees relative to a formal statement whose translation is unverified; here the LLM
+  writes it, the echo checks it against no target, and NC++ is not yet sound (L7-01,
+  L7-02).
+- **Performance without a checker (cuts against a performance rationale).** The 2025
+  olympiad proofs [@luong2025advanced; @huang2025winning], largely non-peer-reviewed,
+  challenge the unreliability of learned self-verification (Q-32), and for performance
+  alone absorption "cannot be excluded" (Q-35); the harness's case rests on guarantees.
+- **Relevance (constrains).** Q-42 leaves isotropy unformalised; CFS records a contract's
+  restriction and "supplies no rule that certifies it" (Part III, "Scope, and a question
+  that can be wrong"): its analogue of relevance is a declared input.
+- **Checked, not found.** Contested object files (Q-03) and failed infant rule learning
+  (Q-14) do not reach Part XV, Attack D: Part IV fixes "the form of this layer, not its
+  inventory", and Derivation 10 is only "a relative-consistency witness".
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: whether power-set (F1) and anchoring bar the non-linear triviality
+  result (extending CFS-S10); (New) versus expressive power on the integer case (Q-17,
+  Q-18).
+- `semantics/spec/`: generator-side relabelling; an accept/reject-only arm in M4
+  evaluation; a declared bound on π before Gap 4.
+- `semantics/audit/`: an erratum to spec 02 §3.4, items 1 to 3, extending L9-05; check its
+  "0.16% vs 34.6%" against Q-33's 1 and 210 of 600.
+
+Proposals cite primary sources, not this section.
+
+### Agenda questions that bear on the semantics and harness
+
+- **Q-37** (Part IV, "Transports"; CFS-S10; Gap 4): a bound would fix which maps count.
+- **Q-39** (Part V, "Fidelity at a standard"): which graded option fits binding.
+- **Q-34** (`define_organization`, `check_account`): how far a verdict on an LLM-written
+  organization reaches its target.
+- **Q-33, Q-30** (metamorphic gate): whether generator-side relabelling is needed.
+- **Q-32** (Derivation 3, by item 3's analogy): whether retention left the base
+  population.
+- **Q-17, Q-19; Q-24, Q-40** (Part X, "Newness"; Part XIII): whether (New) fits
+  constructed notations; cases of depth.
+- **SP-1 (raised by the semantics project).** Under a description-length bound on π, does
+  (F1) to a fixed algorithm, on single-component interventions, hold for a trained network
+  and fail for a randomly initialised one?
+- **SP-2 (raised by the semantics project).** Does power-set (F1) reject any published
+  alignment that whole-model interchange accuracy accepts (Q-36)?
+- **SP-3 (raised by the semantics project).** On CFS-IR tasks, does accept/reject feedback
+  with resampling match typed first-error feedback in accuracy?
+- **SP-4 (raised by the semantics project).** What fraction of LLM-written organizations
+  that pass the echo are equivalent to hand-formalised references?
+- **SP-5 (raised by the semantics project).** Do an LLM's proposed accounts change under
+  random relabelling of the target organization?

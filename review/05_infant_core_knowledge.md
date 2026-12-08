@@ -1155,6 +1155,112 @@ alone do not decide (Chapter 13).
   3- to 4-month words-versus-tones effect survive a preregistered multi-laboratory
   replication?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness. It is non-evidential (ADR-0006)
+and cites only keys cited above. CFS "does not prove that any human, machine, institution
+or lineage belongs to the classes defined" (Part 0, "What this document does not claim"),
+so it is not read as a theory of infant cognition. D1 to D3 and Marr tags
+describe evidence, not the grain index ℓ.
+
+### Bearing on the Claude Fable Semantics
+
+- **Part IV, "The primitive layer and the simulation layer".** Section 3.2: indexes
+  individuate without identifying [@leslie1998indexing]; infants keep an object without its
+  features, and identity or location without their binding [@kibbe2011infants;
+  @mareschal2003what]. *Supplies a test case.* Part IV allows that "persistence and
+  re-identification may be carried by separate components that fail separately". The
+  index data (one research group) are a candidate instance.
+- **Part IV, "Expectation, surprise, violation"; Part XVI, Derivation 4.** Section 1:
+  inferring violated expectation from looking rests on a premise the motor-development
+  challenge targets [@margoni2024violation; @blumberg2023protracted]. *Analogy only.* CFS
+  surprise is a violation outside the history H of a transport selected directly or by
+  induction. Reading it off looking needs that premise and an infant provenance claim.
+- **Part IV, "Provenance"; Part XVI, Derivation 3.** Section 2: chick permanence developed
+  without occlusion events but failed with temporally non-smooth objects
+  [@prasad2019using], and in a preprint survived thousands of contrary events
+  [@wood2024object]. *Supplies a test case.* Permanence without occlusion in the chick's
+  own history fits Derivation 3's caveat that "a population restriction ... may already fix
+  a value that the history never tested". The reports differ on whether that history
+  shapes it; where history is unrecoverable CFS "supplies no default" ("Representation is
+  derived").
+- **Part XVI, Derivation 10, "A two-layer episode, in exact form"; Part II, "Kinds are
+  edit-signatures".** Section 3.3: 10-month-olds individuate by spatiotemporal but not kind
+  contrasts, and in rhesus monkeys continuity overrides features [@xu1996infants;
+  @flombaum2004dynamic]. *Analogy only.* "Identity, at that grain, is exhausted by
+  trajectory" concerns what sensory changes separate between models, not what perceivers
+  recruit. A CFS kind is "an equivalence class of components", not a sortal.
+- **Part IX, "What a test refutes" (K3); Part III, "Scope, and a question that can be
+  wrong".** Section 7: rule learning failed close, multi-laboratory and follow-up tests
+  [@geambasu2023robustness; @visser2026manybabies; @wagner2026stability], whose authors
+  leave open an "unidentified property of our stimuli or design" or an unreliable assay.
+  *Supplies a test case.* (K3) refutes theory, background and set-up jointly "and nothing
+  narrower", and the replicators leave open which failed. A later restriction would be "a
+  new claim at a new index".
+- **Part XVI, Derivations 2 ("Indistinguishable on the contract") and 9 ("Output
+  descriptions do not determine accounts").** Sections 7 and 8: logical operators and a
+  minimal model are argued to predict the same 12-month looking [@feiman2022development],
+  and repetition results do not separate an identity detector from a variable rule
+  [@endress2009perceptual]. *Supplies test cases* for rival models. Derivation 2's remedy
+  is "a finer contract", as in Table 3's last row.
+
+### Bearing on the harness
+
+- **spec 03 §8.1, W1-03b and W1-04a/b (implemented, M2).** Section 3.1: a video model's
+  expectations depended on object-level representations supplied by segmentation masks
+  [@piloto2022intuitive]. *Analogy* motivating occupancy-only prediction (W1-03b) versus
+  persistence components (W1-04a/b), not support: the masks are nearer
+  Part IV's Declared ("entered into a model by its author") than Induced, and W1-04's
+  components are author-written too, so W1 checks a supplied object format, not its
+  acquisition. W1-04b's test skips its BitVec `unsat` check (Audit 05, L8-06).
+- **spec 03 §8.1, W1-08 (pending, M3;
+  `semantics/research/03_witnesses_and_part_xv_workbench.md` §2.5).** Section 3.2.
+  *Constrains* §2.5's claim to mirror the infant limit [@feigenson2005limits] (Tensions).
+  Its tunnel sketch puts feature binding at a second grain ℓ_1, whereas section 3.2 binds
+  features to one index, read here as refinement at one level; "Refining a model at a level
+  and changing level are two operations" (Part XIV, "Indices, not primitives").
+- **`tests/fable_harness/test_w1_deriv10.py::test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat`
+  and `tests/fable_harness/test_w4_kernel.py::test_w4_01_derivation9_parallel_vs_priority_or_wiring`
+  (M2).** *Supply test cases.* The W1-03a surprise is asserted, not derived (Audit 05,
+  L8-05), and W4-01 never checks that the wirings' outputs agree (L8-04). Infant occlusion
+  (section 3.1) and Table 3's shared predictions (section 8) supply a case for each fix.
+- **`src/fable_harness/ir/primitives.py`, `classify_ledger_transition`.** Section 7.
+  *Supplies a test case.* A hypothetical restatement of the rule claim with a post-failure
+  scope exclusion under the same `contract_id` is case (ii) of Audit 05, L5-03, classified
+  `CONSISTENT`. The verifier places the gap in spec 02 §2.7.2 too.
+- **spec 02 §2.7.5 (candidates CFS-S08, CFS-S09); `src/fable_harness/ir/verdicts.py`.**
+  Section 4: the ANS holds analog, ratio-limited values [@xu2000large]. *Supplies a test
+  case.* Part V, "Fidelity at a standard", calls a value tolerance, "closeness under a
+  declared metric on port values", "a further option". Neither `GradedStandardFS` nor
+  `TrajectoryBoundT2` types it.
+
+### Tensions and counter-evidence
+
+- Strongest: W1-08's 3-slot tracker builds in the slot reading of D2, which in infants
+  rests on the limit alone and in adults is contested by resource accounts
+  [@bays2008dynamic; @schurgin2020psychophysical]; with four contrasting objects,
+  13-month-olds kept searching after retrieving two but not three [@zosh2015array], so
+  failure is not always catastrophic; and the tunnel sketch cites a one-group signature
+  [@kibbe2011infants]. *Constrains.*
+- Derivation 10's persistence components carry "position and velocity through occlusion",
+  an inertial assumption, whereas early physical reasoning accorded with continuity and
+  solidity but not inertia [@spelke1992origins]. This *cuts against* extending Suite W1 as
+  an infant model; the derivation disclaims one.
+- Small numerosities, which a primitive layer "may also carry" (Part IV, "The primitive
+  layer and the simulation layer"), would in infants lack a cardinal symbol and be
+  task-dependent (sections 3.2 and 4) [@feigenson2002representations]. *Constrains.*
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/spec/03` §8.1, W1-08: a resource-model rival, a heterogeneous array, the
+  tunnel sketch at one grain.
+- `semantics/spec/02` §2.7.5: a value-tolerance standard.
+- `semantics/audit/`: `evaluate_provenance` (`src/fable_harness/ir/primitives.py`) marks
+  every induced transport `directed: False`, though Part IV, "Targets and directed
+  provenance", allows directed induced ones; not in Audit 05.
+- `semantics/spec/02` §2.7.2: an L5-03 regression case from section 7.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1242,3 +1348,23 @@ alone do not decide (Chapter 13).
 - Section 7, Kabdebon and Dehaene-Lambertz: "the same electrode cluster" corrected to "the same spatiotemporal cluster", the authors' term in the kabdebon2019symbolic record.
 - Digest: the operations-over-variables verdict said label–structure binding was "replicated within the study" without saying that only its canonical-order effect was; it now says so. The non-social-roles challenge carries the crossover in the same terms as section 6.
 - Checked, no change: "not independently replicated" with the within-study replication now stands in the section 7 thesis, the Kabdebon passage, "What remains", Table 4 and the Summary; the adult figures (91.0% versus 73.9%; χ² = 2.12, p = .145) and the infant figures match the meewis2024search record and the thesis text.
+
+### Relation stage
+
+- 2026-12-08: Added the section "Relation to the semantics and harness (non-evidential)" after Open questions (ADR-0006); the evidential part was not changed.
+
+### Relation check
+
+- 2026-12-08: Part IV surprise item relabelled from "constrains" to "analogy only"; CFS surprise now paraphrased as a violation outside H of a transport selected directly or by induction.
+- 2026-12-08: Provenance item now links chick permanence without occlusion to Derivation 3's caveat that a population restriction may fix an untested value; the unclear "bears on the clause" removed.
+- 2026-12-08: Derivation 10 item now names its heading and states the analogy (what sensory changes separate between models, not what perceivers recruit).
+- 2026-12-08: (K3) item: the role-reversal clause dropped for length; the failed-conjunct sentence clarified.
+- 2026-12-08: Derivations 2 and 9 item limited to rival models.
+- 2026-12-08: W1-03b/W1-04 item relabelled from "supports" to "analogy"; added that W1-04's persistence components are author-written, so W1 checks a supplied object format, and that W1-04b's test skips its BitVec check (Audit 05, L8-06).
+- 2026-12-08: W1-08 item relabelled from "cuts against" to "constrains"; the slot-reading argument moved to Tensions.
+- 2026-12-08: Tests item now says what each infant case would test (L8-05, L8-04).
+- 2026-12-08: classify_ledger_transition item marked hypothetical (no reply by the original authors located) and notes the verifier places the L5-03 gap in spec 02 §2.7.2 too.
+- 2026-12-08: ANS item relabelled from "constrains" to "supplies a test case".
+- 2026-12-08: Tensions: the strongest constraint now named (W1-08's slot reading of D2, contested; heterogeneous arrays avoid catastrophic failure [zosh2015array]; one-group index signature); the generic single-laboratory bullet and the "checked, no tension" bullet removed; the small-numerosities item moved here.
+- 2026-12-08: Follow-ups: W1-08 adds a heterogeneous-array case; the evaluate_provenance note now covers constructed-induced transports.
+- 2026-12-08: Section trimmed to under 1,000 words; nothing outside the section and the Review log was changed.

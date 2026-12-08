@@ -1255,6 +1255,117 @@ biological story told about that fact.
   and individuals with Williams syndrome show a crossed pattern on structure dependence and
   c-command?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006) and adds no empirical claim or citation key. CFS "does not
+prove that any human, machine, institution or lineage belongs to the classes defined"
+(Part 0, "What this document does not claim"): evidence can test or constrain uses of
+CFS, not confirm or refute a definition. Marr tags describe the evidence, not the CFS
+grain ℓ.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part III, "The respect is the query"; Part XVI, Derivation 2.** Draws on Sections
+   6.7 and 7: model comparisons are at most integrated links [@embick2015towards;
+   @nelson2017neurophysiological; @coopmans2025language] [Marr:A/I]. *Supplies a test
+   case.* Of identification and production, "the first answer is not the second".
+   Whether BA44 builds or only anticipates structure has the shape of a production
+   question, which correlational evidence leaves open. Derivation 2's remedy for
+   underdetermination is "a finer contract"; the focal-stimulation open problem proposes
+   one, though Derivation 2 presupposes candidates satisfying (F1), (F2) and (A).
+2. **Part XVI, Derivation 9.** Draws on Table 1 (weak versus strong generation) and
+   Section 8: unreal rules learned to equal accuracy, answered more slowly, without the
+   Broca's-area increase [@musso2003broca; @hunter2025kallini] [Marr:A/I]. *Analogy
+   only.* With one input–output projection, "no function of the projection agrees with
+   the claim on both"; Table 1 is the close counterpart. Musso fits less exactly: equal
+   accuracy is a summary, and response time and recruitment, not an edit, told routes
+   apart.
+3. **Part X, "Construction".** Draws on Section 3: structure-dependent rules despite rare
+   distinguishing input, the dispute concerning "the constraint's source, not its
+   existence" [@legate2002empirical; @ambridge2008structure; @yang2017growth;
+   @berwick2011poverty] [Marr:C/A]. *Shows an assumption is non-trivial.* Reconstruction
+   responds to changes of the source's constraints as the source does, "including at
+   changes the demonstration or message did not encode"; rare-input generalisation tests
+   only the last part. Filling "a selected or induced format" with a value of its kind is
+   "not by itself a nontrivial binding construction". Which applies turns on the
+   disputed source.
+4. **Part III, "Scope, and a question that can be wrong"; Part XII, "Grades".** Draws on
+   Section 1: no agreed procedure classifies a failure as performance or competence
+   independently of the theory tested [@chomsky1965aspects; @watumull2014recursion]
+   [Marr:C]. *Analogy only*, loose by `semantics/audit/03_repo_crosswalk.md`. Normal
+   conditions state a scope when "fixed before any failure"; *Aspects* fixed the
+   distinction, not which failures fall under it, and CFS "supplies no rule that
+   certifies" a restriction, so it shares the open problem.
+
+### Bearing on the harness
+
+5. **`TupleSort`, `FiniteSetSort` (`src/fable_harness/ir/sorts.py`, M1; spec 02 §2.1,
+   candidate CFS-S11); `compute_ir_handle` (`ir/schema_adapters.py`; spec 02 §1.2,
+   I-06).** Draws on Section 2: Merge yields unordered sets nested to unbounded depth
+   [@everaert2015structures] [Marr:C]. *Test case; constrains scope.* Port values cannot
+   nest (tuple fields are scalars; set universes hold at most 64), so a Merge-built
+   object is spread over ports or encoded; Part II, "Organizations", admits "paths,
+   functions, fields, proofs or histories", so the limit is the harness's. By analogy
+   only, the `ExprDAG` node list adds an order: `compute_ir_handle` gives two orderings
+   of one expression different handles (checked in code; no Audit 05 finding; registry
+   pending, M5).
+6. **Witness W4-01 (spec 03 §8.4; `tests/fable_harness/test_w4_kernel.py`, implemented).**
+   Draws on Table 1. *Test case, by analogy.* It separates two wirings with one I/O table
+   by an internal edit; Audit 05 L8-04 finds its same-I/O check never touches them.
+7. **`ScopeAndNormalLedger.append`, `classify_ledger_transition`
+   (`src/fable_harness/ir/primitives.py`, M1; spec 02 §2.7.2).** Draws on Section 5's
+   reply that dissociation studies test performance, not competence
+   [@watumull2024language] [Marr:C]. *Test case.* A performance exclusion added after an
+   adverse result, pairs unchanged, is a post-failure scope exclusion; the guard compares
+   only pairs and classes it CONSISTENT under the same `contract_id` (Audit 05 L5-03, a
+   spec 02 gap per its verifier). The chapter does not call the reply post hoc, and
+   *Aspects* long predates Section 5's studies.
+8. **`infer_respect`, `derive_roles` (`src/fable_harness/kernel/roles.py`, M1; spec 02
+   §2.5; candidate CFS-S04 for masking).** Draws on Sections 5 and 6.7: necessity needs
+   focal interventions; stroke damage "does not respect functional boundaries"
+   [@kean2026evidence] [Marr:I]. *Analogy; test case.* Respect is read from query and
+   contract, as in item 1, but spec 02 §2.5 returns "production" whenever the
+   contract holds a mechanism-replacing edit, even one that changes nothing (Audit 05
+   L5-01), and interventional masking misses a real dependence when no edit sets the
+   masking port (L4-03).
+
+### Tensions and counter-evidence
+
+- **The linking problem (strongest constraint on applying CFS).** CFS checks a transport
+  "only by what changes when things are changed" (Part 0) and anchors active components
+  in the target (Part IV, "Transports"). Section 7 finds neural evidence correlational,
+  Merge atemporal, and linguistic primitives possibly without neural counterparts
+  [@poeppel2005defining; @embick2015towards] [Marr:C/I]; lesions were large or cases few
+  [@varley2005agrammatic; @kean2026evidence] [Marr:I]. No account anchoring Merge in
+  neural components is yet assessable. This constrains applications, not definitions.
+  Item 5 is the harness counterpart.
+- **Language models (cuts against a tempting harness rationale).** Network failures
+  [@mccoy2020syntax; @yedetore2023poor; @lan2024large] might motivate external
+  structure checks, but the chapter also reports filler–gap and island learning
+  [@wilcox2024using], a majority hierarchical preference at child scale
+  [@mueller2023plant] and the "overturned" claim [@mahowald2024dissociating]
+  [Marr:C/A]. None tests a driver; spec 02 §3.4 cites other sources, two overstated
+  (Audit 05 L9-05).
+- **Checked, not a tension: dissociation logic.** Subtraction and transparency
+  assumptions, module-free double dissociations and violated Residual Normality
+  [@shallice1988neuropsychology; @plaut1995double; @thomas2002developmental] [Marr:A]
+  leave critical blocks (Part VI) intact: criticality is relative to a declared
+  restriction, not modularity.
+- **Checked, not a tension: External versus Internal Merge (Part XV, Attack C).** Only
+  linguistic argument separates them (Section 2), but Attack C needs a distinction "that
+  no admitted change distinguishes", and linguistic edits can be admitted formal changes
+  (Part 0, grievance 7).
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/audit/`: verdict invariance under `ExprDAG` reordering; canonical handles.
+- `semantics/spec/`: post-failure scope exclusions as narrowing (L5-03); W4-01 repair
+  (L8-04); L9-05's spec 02 §3.4 erratum.
+- `semantics/research/`: which Part X clause governs acquisition from a selected
+  hypothesis space; checking unbounded hierarchies under candidate CFS-S11.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1362,3 +1473,22 @@ biological story told about that fact.
 - T07, Section 3: the Lan et al. sentence read as if the authors themselves applied the review's linking inference; it now says that their conclusion about the learner rests on that inference.
 - T07, Section 3: "did not suffice" now says for what ("to yield the hierarchical rule from this input"); the Section 3 paragraphs edited in this round were rewrapped.
 - Checked without change: Table 2 (C (to A) rows; 8.5 million words of CHILDES, confirmed in Yedetore et al. sections 4.1 and 6.4), Table 7 and the Summary; Chapter 12 does not cite yedetore2023poor, and Chapter 09 already tags these results [Marr:C/A] with the linking inference; evidence-matrix sections E08.14 and E12.8 already read C/A with the inference stated.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" (ADR-0006), after Open questions; the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08, item 1: "is a production question" softened to "has the shape of"; added that Derivation 2 presupposes candidates satisfying (F1), (F2) and (A).
+- Item 2: relabelled "Analogy only"; Musso et al.'s design does not have Derivation 9's shape (equal accuracy is a summary, and response time and recruitment told the routes apart); Derivation 9 now quoted exactly.
+- Item 3: "they meet the reconstruction test" (overclaim) replaced: rare-input generalisation tests only the last part of Part X's reconstruction clause.
+- Item 4: added that *Aspects* fixed the distinction but not which failures fall under it; the Part XIII remark was cut for length.
+- Item 5: port-sort locus corrected from spec 02 §1.2 (I-06) to §2.1 (candidate CFS-S11); "Constrains" restated as a test case that constrains scope, since the Part II baseline admits structured port values; the handle-order claim was re-run against `compute_ir_handle` and holds.
+- Item 6: "Draws on item 2" replaced by Table 1; "Supports a repair" (not a listed bearing, and an overclaim) relabelled a test case by analogy; W4-01 marked implemented.
+- Item 7: states that the guard compares only contract pairs; Audit 05 L5-03 kept.
+- Item 8: "Supports, with caveats" relabelled "Analogy; test case"; notes that spec 02 §2.5 itself sets the production rule behind Audit 05 L5-01.
+- Tensions: the correlational bullet became the linking problem of Section 7 (atemporal Merge; primitives possibly without neural counterparts), named as the strongest constraint, no longer called a genuine tension with CFS itself.
+- Tensions, language models: McCoy et al. no longer called child scale; Lan et al. and Mueller and Linzen added; spec 02 §3.4's sources tied to Audit 05 L9-05.
+- Tensions: added the checked candidate External versus Internal Merge against Part XV, Attack C.
+- Follow-ups: added the L9-05 erratum. Checked without change: all keys are cited in the evidential part; the diff outside the section is only the Review log; one section, placed after Open questions.

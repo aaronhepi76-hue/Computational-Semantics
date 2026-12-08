@@ -1,0 +1,168 @@
+{
+ "report": {
+  "file": "/home/user/Computational-Semantics/reports/Symbolic cognition across minds and machines.md",
+  "word_count": 13434,
+  "summary": "I wrote the integrated synthesis; the validator reports no errors or warnings for it, and all 418+ cited keys are verified or corrected. Main finding: discrete symbols are real but unevenly spread. 8 of 11 positive A-grade biological findings come from animals, whose specialised calculators keep variables discrete but mostly analog in value, with no cross-domain or recursive composition. Humans add composition: hierarchy, cross-domain reuse, structured counterfactuals and an attitude-embedding format. Shared symbols help build some concepts in childhood, but adult thought does not run on natural language, and the evidence for that is thin. Six necessary conditions (N1–N6) mark the reasoning boundary. LLMs meet them partially, and every guarantee comes from a discrete component in hybrids, relative to an unverified translation. This supports the weaker symbolic thesis. The report includes tables for criteria by Marr level, strongest proofs, associative failures, language and thought, debates, and a 5×7 system comparison, plus limitations: abstract-only sources, open items S01, S06 and S08, and over-length chapters."
+ },
+ "review_counts": [
+  {
+   "lens": "framing-honesty",
+   "n": 27,
+   "major": 10
+  },
+  {
+   "lens": "citation-fidelity",
+   "n": 25,
+   "major": 10
+  },
+  {
+   "lens": "argument-completeness",
+   "n": 29,
+   "major": 14
+  }
+ ],
+ "revised": {
+  "applied": 75,
+  "not_applied": [
+   "No issue was rejected outright. All 75 were checked against the chapters, the evidence matrix and the verification records, and applied. The items below were applied in modified form where the proposed wording conflicted with those sources.",
+   "Table 7, bird path integration: graded C, not B as one reviewer proposed. Matrix row E01-21 is graded C (contested), and the report adds that no odometer manipulation exists for birds.",
+   "'No animal shows D2 (discrete values)': softened rather than stated flatly. Referential alarm-call states and rule-neuron states are arguably discrete-valued, so the report says the values are 'mostly analog' and that no language-like discrete vocabulary is shown.",
+   "Role–filler (RF) coverage: credited to language-learning children (together with D, V and H), not to 'humans' in general. The matrix enters E06-21 under children.",
+   "Language-of-thought commentaries: Block's objection is worded as Chapter 00 words it (object files concern perceptual working memory, not perception, which Block holds is iconic), not as the reviewer paraphrased it. Also added mcgrath2023properties on diagnostic versus constitutive properties.",
+   "Geometric reorientation: written as 'strict encapsulation does not survive', following the Chapter 03 thesis, rather than the proposed 'contested'. The associative model appears only as a refutation target (charter section 4.1), with the camp's responses cited.",
+   "'After thousands of trials': replaced by 'after extensive training'. Chapter 06 is ambiguous about when the trial count applies.",
+   "Proposed tag '[Marr:I -> C]' for the fluent-text argument: written as [Marr:C/I] with an explicit linking-inference sentence, because the protocol's tag set has no arrow form.",
+   "Object-tracking signature in animals: put in its own paragraph in Section 3.2 rather than merged into the number paragraph. balakhonov2017crows was added, and flombaum2005rhesus carries the misconduct caveat [@ori2012findings].",
+   "AoT+ [@sel2025llms]: cited once among the Section 5.5 qualifications, not repeated in Section 5.4, to avoid duplicating the same counter-evidence.",
+   "Adult role–filler binding: placed in a new Section 4.6 rather than added to Section 4.3, because it is evidence about the binding format, not about cross-domain composition.",
+   "zhang2026humanlike: added with a preprint qualifier, as charter section 5.1 requires, in addition to the change the reviewer asked for.",
+   "Infant arithmetic challenge: cohen2002infants added alongside the requested failed replication (wakeley2000young, with the reply in wynn2000findings).",
+   "Table 2 'logic' label: removed in the language-network row as well as the requested arithmetic fix, because deduction is contested there [@monti2009boundaries; @prado2011brain]."
+  ],
+  "word_count": 17354
+ },
+ "finalCheck": {
+  "file": "/home/user/Computational-Semantics/reports/Symbolic cognition across minds and machines.md",
+  "issues": [
+   "Check (1): all 34 major issues were applied. I checked the reviser's modified forms against the sources and they hold: bird path integration graded C (matrix E01-21 is C); 'strict encapsulation does not survive' (Chapter 03 Section 8 thesis); the object-tracking signature in animals is in its own paragraph with the Hauser misconduct caveat (Chapter 04 Section 3.2; E02-07 and E04-29 are C, E04-30 is B); 'after extensive training' (Chapter 06 is ambiguous about when the trial count applies); AoT+ cited once, in Section 5.5 (Chapter 11). No issue needed re-applying.",
+   "Opening paragraph: 'generalise nesting beyond one or two levels past training' misstated the macaque result, which concerns sequence items, not nesting levels. Changed to 'extend nested sequences more than one or two items beyond training' (Chapter 06; Jiang et al. 2018).",
+   "Section 2, criteria coverage: after issue 19 gave infants an A-grade row (E04-08, criteria D and V), this paragraph still left infants out, which contradicted Table 7. Added: infants have A-grade coverage only for discreteness of variables and operations over analog magnitudes, through the approximate number row [@xu2005number; @mccrink2004large].",
+   "Section 3.1, birds: 'which path integration cannot account for' stated the shearwater study's conclusion as fact. It is now attributed to the authors ('which the authors conclude ...'), as Chapter 03 has it.",
+   "Section 3.1, reorientation: [@twyman2010five] was cited as if it reported the fish rearing result. The text now separates the rearing result [@brown2007growing] from Twyman and Newcombe's 'five reasons' review, which lists experience effects among its reasons.",
+   "Section 4.5, last paragraph: 'the dissociations show that adult thought does not require the language network' still made the universal claim that issue 2 removed elsewhere. Narrowed to 'the adult abilities tested'.",
+   "Section 4.6, adult role–filler binding: added the counter-evidence that Chapters 00 and 08 report and that the 'role codes contested' cell in Table 7 depends on. The internal replication found the agent region's selectivity weaker, and a preprint reanalysis reads the bindings as distributed and overlapping, not register-like [@lalisse2021distributed] (verified; preprint).",
+   "Section 7: the quoted Pinker thesis ('a naturally selected system of organs of computation') comes from his 2005 summary (note 01; Chapter 01 cites both works). Added [@pinker2005mind] next to [@pinker1997mind].",
+   "Section 8, profile text: 'Animals have ... but no hierarchy or cross-domain reuse' contradicted the 'not shown' wording that issue 3 introduced. Changed to 'neither hierarchy nor cross-domain reuse has been shown'.",
+   "Check (3): the executive summary, Table 2, Table 7 and the section text agree after these changes. The A-row tally adds up (3+2+1+1+4+11=22), the memory, infant and recursion statements match across sections, and the matrix percentages match Section 2.",
+   "Check (4): there is no reference to the semantics project, the harness or semantics/ paths. The only hit on 'semantics' is the linguistic term 'event semantics'.",
+   "Added a final-check line to '## Method and review note' that lists these changes. python3 scripts/validate_repo.py reports 0 errors, and no warning names the report."
+  ],
+  "residual_concerns": [
+   "The report is untracked in git, so no diff was available. I checked the revision through the sections named in the Method note and by spot-checking new claims and figures against Chapters 00, 01, 03, 04, 05, 06, 07, 08, 09, 10, 11 and 13 and the evidence matrix. Unchanged passages were not re-verified line by line.",
+   "Section 3.2 cites [@cho2026learning] among the 're-tests' that weaken the untrained-network challenge. Chapter 04 describes it as a reply that re-finds such units and defends them; 'weaken without removing' covers both readings, but the wording could be sharper.",
+   "The Section 2 tally counts the infant approximate-number A row as 'a limit or a method', while the criteria-coverage paragraph and Table 7 credit it with A-grade D and V coverage. This follows the matrix, but readers may see a tension in counting one row both ways.",
+   "The report runs to about 17,400 words, long for a synthesis that the protocol says should not repeat the chapters."
+  ]
+ },
+ "agenda": {
+  "written": {
+   "file": "/home/user/Computational-Semantics/agenda/research_agenda.md",
+   "word_count": 14610,
+   "summary": "I wrote the research agenda (status: draft, sources: chapters 00 to 13). It has 50 questions, Q-01 to Q-50, grouped under RQ1 to RQ6. 44 are open and 6 are partly answered (Q-14, Q-20, Q-26, Q-27, Q-42, Q-46). Each question has:\n- a decidable one-sentence statement;\n- its status;\n- a Marr tag with the linking inference;\n- why it matters;\n- a paradigm or method;\n- current evidence, as matrix rows with the strength and status shown in the matrix, including failed replications and contested results;\n- key citations and chapters;\n- merged sub-questions.\n\nSection 1 sets out the four statuses, the rules for adding and linking questions, and that ids are never reused. Section 3 lists the top ten priorities. Section 4 maps all 184 chapter open-question bullets to agenda ids; bullet counts were checked against each chapter. All 365 citation keys are verified or corrected. The validator reports 0 errors and no agenda warnings, and there are no references to the semantics or harness. No relation section was written."
+  },
+  "check": {
+   "file": "/home/user/Computational-Semantics/agenda/research_agenda.md",
+   "issues": [
+    "Coverage (1): all 184 bullets from the chapters' 'Open questions' sections checked one by one against Section 4; every mapping is correct. No new question ids were added. Three entries were completed so they cover their bullets in full: Ch06 bullet 7 (the 33% deviant, Q-23), Ch07 bullet 11 (when question order makes adults backtrack, Q-25 Also covers), Ch09 bullet 7 (reasoning-trained models without an imposed procedure, Q-30 question). A note listing these was added to Section 4.",
+    "Decidability (2): Q-18 rephrased from 'which resources' to a testable inventory plus a proof of sufficiency.",
+    "Decidability (2): Q-22 rephrased from a 'why' question to a test of the group deficit under cueing, working-memory removal, matched items and network-weighted lesions.",
+    "Decidability (2): Q-42's 'how many' clause rephrased as whether the number of incoherence constraints stays in the fixed-parameter-tractable range.",
+    "Decidability (2): Q-31 'Why it matters' now names the debate it decides (collapse as algorithmic failure versus output-token limits); Q-40 now states the claim it decides.",
+    "Evidence status (3): every matrix row cited (about 250) was compared mechanically with the matrix's strength and status; all match.",
+    "Evidence status (3): Q-28 'the gap shrinks with scale' was overstated. Corrected to: the reverse and hop gaps narrow with model size and the shuffle gap persists (preprint). Added the twelve-language study's partial support.",
+    "Evidence status (3): Q-02 'best biological case' replaced by Chapter 13's wording; the error-correction rationale is marked as a gap-note inference.",
+    "Evidence status (3): Q-01's 'no A row for role-filler independence in adults or infants' now cites the matrix's criteria-coverage table and notes that E06-21 (A, RF) is filed under children but includes adult deaf signers.",
+    "Honesty, charter 4.2 (3): Q-14 now gives the positive meta-analysis (g = 0.25) and the replicating teams' concessions.",
+    "Honesty, charter 4.2 (3): Q-20 now gives the proponents' response (recast as a developmental claim; no direct reply to the room-size failures).",
+    "Honesty, charter 4.2 (3): Q-37 now gives the causal-abstraction authors' reply to the triviality result (added geiger2025causalb).",
+    "Honesty, charter 4.2 (3): Q-29 scopes prompted superiority to the long-nested stimuli and adds the reanalysis of the human data.",
+    "Honesty, charter 4.2 (3): Q-26's 'partly answered' is qualified (one model; one peer-reviewed re-test plus a preprint; matrix rows rated contested).",
+    "Citations (4): all 370 keys (365 plus 5 added) are verified or corrected in references.bib, and each is cited in a chapter the entry lists.",
+    "Citations (4): Q-26 attributed Hadley's 'too strict' reply to hadley1994systematicity; added hadley1997explaining and corrected the wording.",
+    "Citations (4): Q-12 stated the untrained-network challenge without a supporting key; added kim2021visual and chapalain2025encoding.",
+    "Citations (4): Q-31 added dellibardavarela2025rethinking for the replication it describes.",
+    "Citations (4): 12 preprint or non-peer-reviewed keys were unmarked (charter 5.1): schuwerk2025action, chomsky2023noam, kim2022uncontrolled, ullman2023large, lawsen2025comment, huang2025winning, petrov2025proof, valmeekam2024llms, sinha2024wus, davis2019use, chollet2024arc, wu2024reply. All are now marked.",
+    "Marr levels (5): crossing tags lacked the linking inference the protocol requires in Q-08, Q-11, Q-15, Q-22, Q-25, Q-32, Q-34, Q-38 and Q-40; inferences added. Q-14 gained [Marr:A/I] for its EEG version with a link. Tags otherwise match the chapters and matrix.",
+    "Priority list (6): selection criteria added, so the list follows from the entries' fields.",
+    "Priority list (6): items 2, 3, 6, 8 and 10 claimed that a null or a failure would 'confirm' or 'remove' a claim; reworded to 'support' or 'leave without support' (Ch03 itself says 'support'). Item 7 now carries Q-28's [Marr:I] tag; items 1, 4 and 5 now match their entries.",
+    "Framing and blind stage (7): no framing terms used other than as targets; no CFS, harness or semantics/ tokens; no relation section was written or read.",
+    "Front matter status set to reviewed; Section 1.2 now says 'this version'; '## Review note' added at the end (LLM-assisted, independently checked, one line per change).",
+    "Validation: python3 scripts/validate_repo.py (also with --require-pandoc) reports 0 errors and no agenda warnings."
+   ],
+   "residual_concerns": [
+    "Citation fidelity was checked by relevance: every key is cited in a listed chapter, titles were scanned, and about 25 specific claims were checked against chapter text. The primary sources were not re-read.",
+    "The research notes' 'Open questions' sections were not swept exhaustively against the agenda. Section 4 names three notes-only candidates (duckling relational imprinting, SLOG, Jabberwocky island/NPI tests) but gives them no entries.",
+    "Q-26 and Q-46 are 'partly answered' on contested rows or a single failed replication; a later reviewer may prefer 'open' under a stricter reading of 'settled' in Section 1.2.",
+    "The priority list's selection criteria are now explicit, but choosing ten from the questions that meet them is still a judgement and is not ranked within research questions.",
+    "The agenda grew to about 16,200 words. The relation section (ADR-0006) is not written; a later stage writes it.",
+    "Changes are not committed; the agenda/ directory is still untracked in git."
+   ]
+  }
+ },
+ "glossary": {
+  "written": {
+   "file": "/home/user/Computational-Semantics/docs/02_glossary.md",
+   "word_count": 10524,
+   "summary": "Alphabetical glossary of 100 defined terms plus 11 cross-references, drawn from review chapters 00-13 and the research notes. Terms run from Algebraic rule to Words and rules, followed by an abbreviations table. Each entry gives a short definition in the review's sense, a Marr tag with the linking inference stated for combined tags, key citations, a Status note and chapter pointers. Status notes cover challenges and failed replications under the honesty clause, for example frequency tagging, number neurons, poverty of the stimulus, PKMzeta, the LoT cluster and Mystery Blocksworld. Closely related terms are folded into parent entries: frame problem and invariance thesis, hierarchical generalisation, c-command, cardinal principle, logical operators. The intro sets out the conventions and separates the criterion labels D1-D3, D1-D11, T1-T4, C1-C8 and K1-K10. All 259 citation keys are verified or corrected, and pandoc resolves them with no warnings. There are no framing terms and no relation section. The validator reports no glossary errors; its one error is the empty agenda/ directory, which a later stage fills."
+  },
+  "check": {
+   "file": "/home/user/Computational-Semantics/docs/02_glossary.md",
+   "issues": [
+    "Conventions: said D1–D3 were labelled in chapters that do not use the labels. Fixed: labelled in 00, 03, 05 and 08; Chapters 04 and 13 draw the distinction without them.",
+    "How-to-read text promised definitions of one to three sentences and one-sentence status notes, which many entries exceed. Fixed: both now say 'short'.",
+    "Algebraic rule: the 18-month follow-up was missing. Added [@wagner2026stability].",
+    "14 entries with combined Marr tags gave no linking inference (Artificial grammar learning, Bootstrapping, Computational theory of mind, Counterfactual inference, Ephemeris function, Global neuronal workspace, Indirection, Mental program/MDL, Nomological necessity, Non-linear representation dilemma, Probe, Reasoning model, Tensor-product representation, Variable binding). Fixed: a link clause added to each.",
+    "Bootstrapping: implied an implemented algorithm for the whole mechanism. Fixed: an algorithm exists only for the analogical step and the integer case.",
+    "Built by versus run in language: chapter pointer wrong. Fixed to 07, 13 (also 10); cross-reference to Verbal interference added.",
+    "Centre-embedding: status left out the monkey, crow and transformer results and their limits. Rewritten with jiang2018production, ferrigno2020recursive, liao2022recursive, lakretz2022transformers, lampinen2024can and zhang2026humanlike (marked preprint); notes that no mechanism has been shown.",
+    "Cognitive map: gave one usage as if uncontested. Fixed: the two usages are given, with the challenge [@bennett1996animals].",
+    "Compositional generalisation benchmarks: ReCOGS, the near-ceiling results and the lexical-exposure objection were missing. Added [@wu2023recogs; @kim2022uncontrolled] (the latter marked preprint).",
+    "Compositionality: no rival usage given. Added van Gelder's functional compositionality, the machine-learning usage and a link to Call combination.",
+    "Engram: only the engram camp's reading was given. Added the synaptic-plasticity camp's dissent and a cross-reference.",
+    "Generality Constraint: attributed to Beck as if it were his own. Corrected to Evans's constraint in the form Beck applies.",
+    "Geometric regularity: status was out of date. Added sablemeyer2025response (preprint), li2026continuity and pajot2026neural.",
+    "Global neuronal workspace: the adversarial-test result was given without the proponents' reply. Added [@naccache2025gnw].",
+    "Impossible language: the earlier learning study and the Broca's area link were missing. Added [@smith1993learning].",
+    "Language network: the counter-evidence from 107 stroke patients was missing. Added [@baldo2010relational].",
+    "Massive modularity: the cheater-detection evidence and its challenges were missing. Added [@cosmides1989logic; @sperber1995relevance; @fiddick2000interpretation].",
+    "Modularity: no rival usage given. Added Coltheart's domain-specificity usage and the weaker massive-modularity usage [@coltheart1999modularity; @barrett2006modularity].",
+    "Mystery Blocksworld: status lacked the missing human baseline and the reasoning-model result. Added both; the result is marked preprint [@valmeekam2024llms].",
+    "Out-of-distribution generalisation: gave only Marcus's sense, and cited a preprint without marking it. Added the machine-learning usage and marked kim2022uncontrolled as a preprint.",
+    "Object tracking system: status left out evidence against a small-number discontinuity. Added [@cantlon2006shared; @hanus2007discrete].",
+    "Poverty of the stimulus: the pretraining and structural-grokking challenges were missing. Added [@mueller2022coloring; @murty2023grokking].",
+    "Reasoning model: covered only part of the chapters' usage and its status leaned one way. Retitled to include large reasoning models and RLVR, definition broadened, and the extended-boundary results added [@liu2025prorl; @wen2026reinforcement].",
+    "Recursion, Structural priming and Symbol: rival usages, or the replicators' view, were missing. Added (Symbol now includes Gallistel's functional usage and Smolensky's subsymbolic usage).",
+    "Chapter pointers corrected after checking the chapters: Central complex, Discrete infinity, Discreteness, Functioning homomorphism, Geometric regularity, Globality and isotropy (now 01, 13, also 00), Indirection (also notes it is untested in Chapter 03), Ring attractor, Signature limit, Specialised calculator, Symbol.",
+    "Coverage: 23 technical terms used in two or more chapters had no entry. Added Analogy; Associative learning (as a target); Broca's area; Call combination; Chain of thought; Conjunctive coding; Connectionism; Dissociation; False-belief task; Grokking; Incommensurability (both senses); Inductive bias; Interfaces (with Jackendoff's rival usage); Mechanistic interpretability; Mental logic and mental models; Meta-learning for compositionality (with the Goodale and Mascarenhas re-test and the woydt2025fodor preprint); Neurosymbolic architecture; Same/different relations; Soundness and completeness; Synaptic plasticity hypothesis; Tractable-cognition thesis; Verbal interference (with load-matched failures); World model.",
+    "Coverage: synonyms and abbreviations used in the chapters had no lookup. Added 13 cross-reference headwords: Count list, External symbol, Fixed-parameter tractability, Head-direction cell, Identity detector, Intermediate tokens, Large reasoning model, Long-term potentiation, Pointer, Recursive mentalising, Relational matching, Theory of mind, Weak and strong generative capacity.",
+    "While I drafted the new entries, details were checked against the chapters and fixed: Grokking wrongly cited stander2024grokking for 'different algorithms across runs' (it reports disagreeing analyses); Same/different said 'display variability' instead of display entropy; Verbal interference left out the original Hermer-Vazquez result, the cartoon-paradigm null and the 'at least as much' wording; World model now notes that the Othello result depends on the training data.",
+    "Associative learning: Chapter 03 cites a second Rescorla source that the entry lacked. Added [@rescorla1988pavlovian].",
+    "Dissociation: cross-reference '*Modularity*' did not match the headword. Fixed to the full Modularity headword.",
+    "Globality and isotropy: no cross-reference to the new Tractable-cognition thesis entry. Added.",
+    "Abbreviations table was missing BA, LLM, LRM, LTP and MLC. Added in alphabetical order.",
+    "22 entries had lines over 100 characters after editing. Reflowed to 96 columns.",
+    "Checks run: all 362 cited keys exist with verification verified or corrected; 147 headwords are in alphabetical order in the right letter sections; every 'See' and '(see' cross-reference resolves; no framing terms and no references to the excluded project areas.",
+    "Front matter status set to reviewed. A '## Review note' (LLM-assisted, independently checked, one line per change) was appended after the Abbreviations table. validate_repo.py reports 0 errors (12 warnings, none for the glossary)."
+   ],
+   "residual_concerns": [
+    "Bootstrapping cites piantadosi2012bootstrapping, whose model is a probabilistic language-of-thought learner. The glossary cites it only to show that an algorithm exists for the integer case and does not take up its inference framing. A charter §4.1 reviewer may still want to check the citation.",
+    "The Generality Constraint is attributed to Evans, but no verified Evans (1982) key exists in references.bib, so the attribution rests on Beck's and the chapters' report.",
+    "Chapter 04 notes the 2012 Hauser research-misconduct findings (ori2012findings). The Object tracking system status cites hauser2000spontaneous without that caveat. The cited study is not among those named in the findings, but a reader may want the context.",
+    "Some chapter pointers, and the ordering of main versus 'also' chapters, rest on term counts plus spot reading rather than a full read of every passage. Borderline pointers include Chapter 10 for Built by versus run in language, Inductive bias, and Mechanistic interpretability.",
+    "Several new entries (Incommensurability, Interfaces, Inductive bias) have two or three distinct senses. Entries this long may be better split into separate headwords in a later pass.",
+    "Linking-inference clauses were added for combined tags the heuristic scan flagged. Combined tags whose surrounding text already contains words like 'inference' or 'link' were not each re-read to confirm the link is stated."
+   ]
+  }
+ },
+ "provenance": "LLM-assisted. Outcomes of workflows/report.js run 2026-12-08: report, agenda and glossary writers and checkers; per-lens review issue counts (framing-honesty, citation-fidelity, argument-completeness); the reviser applied/not-applied record; and the final check. The individual review issues are recorded in the run journal, not here."
+}

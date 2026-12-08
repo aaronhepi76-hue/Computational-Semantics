@@ -1420,6 +1420,120 @@ feasible designs.
   with constrained alignment and role-swapping controls, selectively abolish generalisation to
   novel role–filler combinations (§11)?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006) and cites only keys used above. CFS "does not prove that any
+human, machine, institution or lineage belongs to the classes defined" (Part 0, "What this document does not claim"), so this evidence cannot confirm or
+refute its definitions. Marr tags describe the evidence; the grain index ℓ is not a Marr
+level. CFS-S01 to CFS-S12 are candidates awaiting author approval. Finding ids are from
+`semantics/audit/05_owner_additions_audit.md`.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part XVI, Derivations 2 ("Indistinguishable on the contract") and 9 ("Output
+   descriptions do not determine accounts").** Draws on §2.1's double dissociation without
+   modules [@plaut1995double] and §11's findings that several circuits fit one behaviour
+   [@meloux2025everything] and a memorised-role solution passed standard intervention
+   tests [@zhang2026emergent] [Marr:A/I]. *Supplies test cases.* The several-circuits
+   finding instantiates Derivation 9 ("no function of the projection agrees with the claim
+   on both"). The lesion and intervention cases, behaviour under edits, fall under
+   Derivation 2: "the contract does not contain the distinction. The remedy is a finer
+   contract", such as §11's role-swapping controls.
+2. **Part IV, "Provenance"; Part XVI, Derivation 3 ("Selected transports are
+   underdetermined ...").** Draws on §11: meta-learned systematicity [@lake2023human]
+   "struggles to learn rules that are even slightly out of distribution" and is
+   unsystematic on many within-distribution problems [@goodale2026fodor] [Marr:A].
+   *Supplies a test case.* "A learner that retains among candidate transports by a
+   condition is a selection process", and for a population that reads aspects or
+   composes, what a history leaves open "lies at new kinds of change". The
+   out-of-distribution failures fit this; the within-distribution ones bear instead on
+   what the population reads and on a retention condition that "need not require
+   fidelity".
+3. **Part X, "Deployment", "Construction" and "Newness".** Draws on §5: Fodor's argument
+   [@fodor1975language], Rey's psychological versus semantic expressive power
+   [@rey2014innate] and Carey's conditional concession [@carey2009origin;
+   @carey2015theories, p. 134] [Marr:C/A]. *Shows an assumption is non-trivial.* (New)
+   asks only that c not be ≡_ℓ to a content in RepSet_{<e}, those "deployable in some
+   nontrivial use respect"; the baseline never uses expressive power, so (New) could hold
+   if Fodor and Rey are right. Rey's claim that bootstrapping selects among already
+   expressible hypotheses bears on Build instead, since "Construction is not selection".
+4. **Part II, "Kinds are edit-signatures".** Draws on §10's default rule, applying where
+   memory access fails, whatever its type frequency [@marcus1995german;
+   @pinker1999words] [Marr:A]. *Supplies a test case.* "A rule application has a signature
+   invariant under interventions on the world and variable under edits to the rule";
+   edits blocking retrieval probe this, with contested neuropsychological support (§10).
+
+### Bearing on the harness
+
+5. **Complexity envelope and timeout contract
+   (`semantics/spec/03_verification_kernel_and_witness_spec.md` §7.1–7.3;
+   `KernelResourceCaps`, `verify_f1_portfolio` in
+   `src/fable_harness/kernel/f1_portfolio.py`, M2).** Draws on Table 13.1
+   [@eiter1995complexity; @eiter1992complexity] and the invariance and tractable-cognition
+   theses [@frixione2001tractable; @vanrooij2003tractable; @vanrooij2008tractable;
+   @vanrooij2019cognition] [Marr:C]. *Motivates a design choice and constrains it.*
+   `semantics/research/02_solver_algorithms_z3_clingo.md` §6.1 (Theorem C-1, outside the
+   baseline) puts deciding (F1) at the second level of the polynomial hierarchy, with
+   abduction and belief revision; unless P = NP no solver removes the worst case, so only
+   small parameters help. This motivates the "timeout" that "MUST NEVER be coerced" into a
+   verdict, and cluster factorization (candidate CFS-S12). Audit lanes L6 and L7 found no
+   unknown-to-verdict path, but `try_finite_verify_f1_portfolio`
+   (`src/fable_harness/kernel/finite_eval.py`) ignores the budget (L7-03), and the §7.2
+   treewidth bound is an unproved sketch (L3-04).
+6. **`PortMapEntry` (`semantics/spec/02_cfs_ir_and_driver_protocol_spec.md` §2.6;
+   `src/fable_harness/ir/transport.py`, M1) and `check_account`
+   (`src/fable_harness/kernel/f2_a_nc_nv.py`, M2).** Draws on §11 [@geiger2021causal;
+   @geiger2025causala; @sutter2025nonlinear] [Marr:A/I]. *Constrains.* Each π_w is any
+   `value_map` or `expr_map` over exposed anchor ports, so §11's limits on alignment maps
+   apply. `evaluate_provenance` (`src/fable_harness/ir/primitives.py`) marks declared
+   transports, which that spec's §2.7.3 bars from (R), (G) and (EK); `CandidateAccountIR`
+   carries no provenance, so Account verdicts, like (E), ignore how π was produced. The
+   default finite NC++ verdict also changes under an equivalent rewrite of π (L7-01,
+   critical).
+7. **W4-01 (`semantics/spec/03_verification_kernel_and_witness_spec.md` §8.4;
+   `tests/fable_harness/test_w4_kernel.py`).** *Supplies a test case* for Derivation 9,
+   which §11's several-circuits finding instantiates [@meloux2025everything] [Marr:A/I].
+   The test checks only the intervention half and passes a mutant whose I/O table differs
+   (L8-04).
+
+### Tensions and counter-evidence
+
+- **(E) does not bound π (genuine, open; the strongest constraint).** Part IV,
+  "Transports", lets each π_w be any map from exposed anchor ports; Attack A (Part XV)
+  counts only counterexamples "with a non-declared transport". §11
+  reports that unconstrained non-linear alignment can map any network to any algorithm
+  under stated assumptions, though with held-out names an alignment was found for the
+  trained network and not a random one [@sutter2025nonlinear]. CFS's resource is
+  provenance ("A declared transport does not make an occurrence represent anything", Part
+  IV, "Representation is derived"), not a bound, so Account verdicts under declared maps
+  may come cheap. Candidate CFS-S10, that (F1) is stricter than causal abstraction, is
+  unchecked on its abstraction side (L3-06).
+- **Lesions as deletion edits (constrains).** "A deleted component imposes the full
+  relation on its ports" (Part II, "Organizations"); a reassigned component "belongs to a
+  new candidate" (Part VI, "Redundant routes"). Reading a lesion so presupposes
+  subtraction without new processes, which §2.1–2.2 report as contested
+  [@shallice1988neuropsychology; @thomas2002developmental] [Marr:A]. This limits
+  application, not definitions.
+- **Relevance stays declared (constrains).** The epistemological frame problem is unsolved
+  (§1.2) [@shanahan2016frame] [Marr:C]; CFS "records the restriction and supplies no rule
+  that certifies it" (Part III, "Scope, and a question that can be wrong"). The kernel
+  checks fidelity on the contract it is given (`QuestionIR.contract_pairs`,
+  `src/fable_harness/ir/question.py`, M1) and leaves choosing it to the driver (MCP server
+  pending, M5), analogous only to the relocation in [@rich2020how].
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: does (F1) over all groupings block unconstrained alignment, or
+  must a bound on π be declared? How do (New) and Build relate to expressive power
+  (Carey's integer case)?
+- `semantics/spec/`: a Derivation 2 witness separating memorised from variable-bound roles
+  only under a role-swap contract; tie the W4-01 I/O check to both organizations (L8-04).
+- `semantics/audit/`: prove or relabel the §7.2 treewidth bound of
+  `semantics/spec/03_verification_kernel_and_witness_spec.md` (L3-04); recheck the finite
+  (F1) path against its §7.3 deadline (L7-03).
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1528,3 +1642,22 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T01, §8 thesis and Summary: "imaging that shows non-engagement and is contested" now "reports non-engagement".
 - T02, §8 corrections paragraph: "no line has been independently replicated" now "no necessity result", since the cross-laboratory convergence the sentence grants is real.
 - Digest: the deduction challenge's "no line independently replicated" now "neither necessity line independently replicated".
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+Independent adversarial check of the relation section, 2026-12-08 (LLM-assisted).
+
+- Item 1: separated the cases; the several-circuits finding instantiates Derivation 9, while the lesion and intervention cases (behaviour under edits) fall under Derivation 2.
+- Item 2: quoted §11's out-of-distribution finding exactly and replaced "within-distribution failures fall outside it" with what those failures bear on (population, retention condition).
+- Item 3: (G) also needs Build, so "(G) could hold" became "(New) could hold"; replaced "CFS takes no side" with "the baseline never uses expressive power"; tied Rey's objection to Build.
+- Item 5: the no-unknown-to-verdict result is from audit lanes L6 and L7, not L6 alone; added "unless P = NP"; marked the treewidth bound and budget defects with L3-04 and L7-03.
+- Item 6: stated that `CandidateAccountIR` carries no provenance, so Account verdicts ignore how π was produced; kept L7-01.
+- Item 7: shortened; named the test file and L8-04.
+- Tension 1: added §11's held-out-names qualification of the alignment result, rephrased Attack A by quotation, and marked it as the strongest constraint.
+- Tension 3: the kernel checks fidelity on a supplied contract, not relevance; named `QuestionIR.contract_pairs` and marked the MCP server pending (M5).
+- Removed "Checked, not tensions" to keep the section under 1,000 words; genuine tensions are listed, and ℓ versus Marr is stated in the opening.
+- Replaced "Spec", "Research" and "Audit" shorthands with full `semantics/` paths; labelled CFS-S01 to CFS-S12 as candidates in the opening.

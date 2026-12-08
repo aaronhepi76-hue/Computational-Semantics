@@ -1424,6 +1424,115 @@ for that code, failed a large-sample replication and is now contested (section 6
   learned causal structure, or transfer a learned structured operation across core domains
   without retraining?
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the evidence above to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): no new empirical claim, and only keys cited above. CFS "does not
+prove that any human, machine, institution or lineage belongs to the classes defined"
+(Part 0, "What this document does not claim"), so human cases serve only as test cases or
+analogies. Marr tags describe evidence; the CFS grain index ℓ is not a Marr level. CFS-S01
+to CFS-S12 (`semantics/spec/01_cfs_strengthening_proposals.md`) are candidates awaiting
+author approval.
+
+### Bearing on the Claude Fable Semantics
+
+- **Part X, "Understanding, construction, and origin", "Construction".** Sections 2.3 and
+  2.4: the count list is learned as a placeholder; successor knowledge comes about two years
+  after the cardinal-principle transition, predicted by the list's productive morphology
+  [@cheung2017infinity; @schneider2020children; @carey2019ontogenetic]. *Supplies a test
+  case.* Acquisition is reconstruction when the acquired organization responds to changes
+  as the source's does, "including at changes the demonstration or message did not encode",
+  relay "when everything the acquired organization answers factors through the content
+  received". If received content includes a generative morphology, successor
+  generalisation may factor through it.
+- **Part X, "Newness"; Part VIII, "Recoding".** Section 2.6: Carey grants that whether
+  bootstrapping raises expressive power turns partly on the initial state
+  [@carey2015theories]; Rey grants a psychological, not semantic, gain [@rey2014innate].
+  *Supplies a test case that (New) does not decide.* (New) compares a content, up to
+  recoding at grain ℓ, with RepSet_{<e}, contents *deployable* before e, not with what the
+  initial state could express. "A notation that makes known contents tractable is not new
+  content at that grain" (Part X): on section 2.6's internal-generator reading the count
+  list would be such a notation; on Carey's it carries new content. "Preserving content is
+  not preserving tractability" (Part VIII) fits opaque and transparent count lists (section
+  2.4).
+- **Part X, "Construction", last sentence.** Section 4.2: the non-spatial sentence effect
+  favours a reading on which language directs attention to dimensions an existing format can
+  already bind [@shusterman2011cognitive; @dessalegn2008more]. *Supplies a test case.*
+  "Filling a selected or induced format with a value of the kind it was built to take" is
+  "not by itself a nontrivial binding construction"; the favoured reading falls under it
+  only if that format is selected or induced, which the evidence leaves open.
+- **Part II, "Organizations"; Part III, "The respect is the query".** Section 8.1's
+  operation resembles a CFS edit: "a component that a does not replace keeps its
+  baseline relation". Adults sometimes backtrack; answers depend on whether a component
+  "had not operated" or "had failed" [@rips2010two; @rips2013inference;
+  @gerstenberg2013back]. *Supplies a test case* (CFS claims nothing about human judgement): "Two
+  questions with the same D and different (C,Q) are different questions", so the wording
+  may mark different questions.
+
+### Bearing on the harness
+
+- **`src/fable_harness/kernel/z3_compiler.py`, `CompiledOrg.sol_formula` (M1,
+  implemented); driver protocol, `semantics/spec/02_cfs_ir_and_driver_protocol_spec.md` §3
+  (M4, pending).** Section 8.3: most language models were near chance on formal
+  counterfactual queries; an imposed stepwise procedure raised the best to about 90 per
+  cent, in one benchmark [@chen2025counterbench]. *Motivates* computing Sol_D under edits in
+  the kernel, not the model. It does not test the model's formalisation step; faulty IR can
+  silently change replacement semantics (Audit 05, L5-01, L6-02).
+- **`src/fable_harness/ir/primitives.py`, `ConstructionWitness` and
+  `evaluate_provenance` (spec 02 §2.7; implemented).** Provenance comes from
+  caller-supplied records, not present behaviour; that built-by and run-in evidence come
+  apart for false belief (sections 1 and 5.6) [@apperly2006intact; @gagne2017visible] is
+  an *analogy* only. *Constrains*: `evaluate_provenance` returns `Constructed` only if the
+  caller sets `nontrivial_binding_beyond_slot_fill`, which section 4.2 leaves open.
+- **`check_relay_vs_reconstruction`,
+  `semantics/spec/03_verification_kernel_and_witness_spec.md` §5.3 (M3, specified, not
+  implemented).** *Supplies a test case*: it classifies on caller-supplied encoded and
+  unencoded pairs; for the count list these are open (section 2.6).
+
+### Tensions and counter-evidence
+
+- **Strongest, for the harness: backtracking (section 8.3).** Answers shift with wording
+  and question order, sometimes reaching back to causes [@rips2013inference;
+  @gerstenberg2013back], though they stay structure-sensitive. For every edit,
+  `CompiledOrg.get_effective_rel_spec` keeps each unreplaced component's baseline relation;
+  a backtracking reading may be a different question (`ir/question.py`, `QId` rather than
+  `QProd`). The baseline sanity echo (spec 02 §3.4; M4, pending) shows the inferred respect,
+  which can be wrong (Audit 05, L5-01), not the reading meant. *Shows a non-trivial
+  assumption*: that a counterfactual sentence fixes one question.
+- **For CFS: bootstrapping as construction (sections 2.3, 3.4, 3.5).** The implemented
+  models compose a preselected set of primitives [@piantadosi2012bootstrapping;
+  @rips2013statistical]; read as retention within a fixed population, Part IV
+  ("Provenance") classes their output as selected: "A learner that retains among candidate
+  transports by a condition is a selection process". Carey's computational account
+  does not specify whether the target is available to another process, as
+  "Constructed" requires, or when a placeholder counts as filled [@beck2017bootstrapping];
+  coordinated belief change leaves meaning versus belief open [@rips2011rebooting].
+  *Constrains*: the paradigm case supplies no construction witness yet; a test case for
+  Attack D (Part XV), not a refutation.
+- **Part XIII, "Recursive capacity".** A format with agent, attitude and content places
+  gives depth "only if that place accepts the format's own outputs, or if the system can
+  write targets into an external notation and read them back". The chapter's candidate
+  format (sections 7.1, 7.2), one attitude taking another as argument, has such a place,
+  yet depth is capacity-limited (level-5 accuracy 17 and 15 per cent
+  on strict tasks [@wilson2023recursive]). *Analogy only*: (RC) concerns targets of
+  scrutiny, not mentalising.
+- Checked, no tension: whether thought runs in natural language (section 10) bears on no
+  clause, since "Any carrier may bear an organization" (Part I).
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/research/`: a count-list relay witness varying the encoded pairs;
+  how Part IV classes learners over preselected primitives (Attack D).
+- `semantics/research/`: weight–density differentiation (section 3.3) as a finer contract
+  (Part II, "Kinds are edit-signatures"), probing Attack E; candidate CFS-S07's gate is
+  undefined (Audit 05, L4-08).
+- `semantics/spec/03_verification_kernel_and_witness_spec.md` §8: a backtracking-contrast
+  witness (`QProd` versus `QId`), expectations derived from definitions (Audit 05, L4-05 to
+  L4-07, found some that do not).
+- `semantics/audit/`: whether `nontrivial_binding_beyond_slot_fill` can be checked, not
+  declared.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1553,3 +1662,23 @@ Independent check of the round-3 fix to group A (items T01 to T04; LLM-assisted)
 - T01, §5.3 tier sentence and §10 Table 6 (b) row: "imaging that shows non-engagement and is contested" stated contested imaging as settled; now "reports non-engagement".
 - T02, §5.3 tier sentence: the arithmetic imaging now includes the one study of algebraic syntax (`monti2012thought`), the closest imaging test of structure-dependent calculation, and the contrast is with bracketed arithmetic; Table 6 (b) row says "imaging of arithmetic and mathematics in general".
 - Checked without change: §5.6 crossed pattern (T04) against the varley2000evidence, varley2001severe and apperly2006intact records and PubMed abstracts (Apperly et al. call PH "a third" case of retained first-order theory of mind after severe loss of grammar); §6.2 (T03) against the martins2015representing, martins2017cognitive, martins2019recursive and vandecavey2016domain records; the chapter does not call the shared-code reading parsimonious.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+Adversarial check of the relation section, 2026-12-08 (LLM-assisted).
+
+- Part X relay/reconstruction: "tracks the source" (a Part IV technical term) replaced by the baseline's own wording, responding to changes as the source's organization does.
+- (New) item: the claim that (New) "would register a gain like the one Rey grants" removed; added Part X's "A notation that makes known contents tractable is not new content at that grain" with section 2.6's internal-generator reading as the test case.
+- Part X Construction item: the slot-filling clause now applies only if the existing format is selected or induced, which section 4.2 leaves open; the Ownership sentence dropped.
+- Part IV "Representation is derived" item relabelled analogy only and merged into the `evaluate_provenance` item; Part XIII item moved to Tensions with its full "only if" quotation, section numbers, and the point that the chapter's candidate format has a place accepting the format's own outputs.
+- Part II item: Part III, "The respect is the query", added, so backtracking is read as a possibly different question, not a refutation.
+- Tensions: the oracle bullet (spec 03 §8 uses no human or model oracle) replaced by backtracking as the strongest harness tension (`get_effective_rel_spec`, `QId` versus `QProd`, spec 02 §3.4 echo; Audit 05, L5-01).
+- Tensions: added bootstrapping as construction, the strongest tension for CFS (implemented models compose preselected primitives, which Part IV would class as selected; Attack D test case), merged with the placeholder-filling item, whose "Outside number" misstated section 3.4.
+- Tensions: the (RC) item no longer says an attribution "would rest on the external-notation clause"; the relational-complexity clause dropped.
+- Harness: the L5-02 clause (no bearing on the chapter's evidence) dropped; the false-belief analogy attached to `evaluate_provenance`; Audit 05 L4-07 added beside L4-05 and L4-06 in the follow-ups.
+- Follow-ups: added a Part IV classification study of learners over preselected primitives; spec 03 path spelled out.
+- Checked without change: every quotation against the baseline; every key against the evidential part; M1/M2 versus M3/M4 status; Audit 05 L5-01, L6-02 and L4-08. Section is 1,000 words; nothing outside the section and this log changed.

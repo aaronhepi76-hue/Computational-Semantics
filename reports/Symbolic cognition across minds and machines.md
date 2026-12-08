@@ -1507,6 +1507,250 @@ humans and models, multi-laboratory tests of the infant claims that remain singl
 and a mechanism in a trained network that meets all ten conditions for compiling a
 discrete circuit. [Marr:C/A/I]
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the report to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and to the symbolic harness (`semantics/spec/`,
+`src/fable_harness/`). Under ADR-0006 it is non-evidential: written after Sections 1 to 10
+were final, it adds no empirical claim, cites only works cited above and synthesises the
+fourteen chapters' relation sections. CFS is a definitional semantics, not a theory of
+human or animal cognition: it "does not prove that any human, machine, institution or
+lineage belongs to the classes defined. It defines the classes" (Part 0, "What this
+document does not claim"). Evidence can bear on its definitions, never prove or refute
+them. The candidates CFS-S01 to CFS-S12
+(`semantics/spec/01_cfs_strengthening_proposals.md`) await author approval and are kept
+apart from the baseline. Harness milestones M1 (CFS-IR, Z3 compiler) and M2 (kernel core)
+are implemented, ahead of the specs' required sign-off (audit 05, L1-01); M3 to M5 are
+only specified. Marr tags describe the cited evidence, never the CFS grain index ℓ. Specs
+00 to 03 are in `semantics/spec/`; audit 05 and audit 03 are
+`semantics/audit/05_owner_additions_audit.md` and `semantics/audit/03_repo_crosswalk.md`.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Value individuation.** *Locus:* Part IV, "Representation is derived"; Part II,
+   "Organizations". *Report claim:* Executive summary, Section 3.1: format is fixed by
+   the state differences downstream operations are sensitive to, and the heading register
+   is D1 without D2 [@lyu2022building; @seelig2015neural; @kim2017ring]. *Bearing:*
+   analogy only. *Argument:* CFS individuates values alike: "two states are one value when
+   no admitted response of the containing organization tells them apart under its normal
+   conditions". Port values may be "paths, functions, fields" (Part
+   II), so CFS neither requires D2 nor excludes analog values. [Marr:A]
+2. **Decisive manipulations.** *Locus:* Part 0, "What this document does not claim";
+   Derivation 9. *Report claim:* Section 3.4, Table 3: associative accounts fail when a
+   manipulation changes the computed variable with reinforcement history held constant
+   [@wittlinger2006ant; @schmidtkoenig1960sun; @jensen2019reward; @balsam2009temporal],
+   and survive for array same/different tasks and infant rule learning [@young1997entropy;
+   @visser2026manybabies]. *Bearing:* supplies a test case. *Argument:* By Derivation 9,
+   when two systems share an input–output projection and differ on an account claim, "no
+   function of the projection agrees with the claim on both". Stilts and clock shifts play
+   the part of its separating edit, an edit to an internal port; the survivors are test
+   cases too.
+3. **Selection histories and novel inputs.** *Locus:* Part IV, "Provenance"; Derivation 3,
+   corollary and "Consequence". *Report claim:* Section 5.4: SCAN 99.8% against 20.8% and
+   1.2% [@lake2018generalization]; failures from one irrelevant clause or a less probable
+   output under a fixed rule [@mirzadeh2025gsmsymbolic; @mccoy2024embers]. *Bearing:*
+   constrains. *Argument:* Derivation 3 puts what a history leaves open "at new kinds of
+   change" only for populations that depend on pairs "only through an aspect" or compose.
+   Length and composition splits fit; failures under a fixed rule show that the rule
+   cannot be assumed to be the aspect trained models read, and "The population ... is part
+   of the claim". Chapters 09, 10 and 12 agree that CFS does not classify gradient
+   training, so the derivation reaches trained networks only conditionally.
+4. **Identification versus production.** *Locus:* Part III, "The respect is the query";
+   Part VII, "Identification". *Report claim:* Section 6: probes decode properties a
+   network does not use [@hewitt2019designing; @elazar2021amnesic]. *Bearing:* analogy
+   only. *Argument:* Of identification and production, "the first answer is not the
+   second"; information and fidelity "come apart in both directions".
+5. **The class of maps.** *Locus:* Part IV, "Transports"; Part V, (E); Part XV, Attack A;
+   candidate CFS-S10. *Report claim:* Sections 1 (third linking rule) and 6:
+   implementation claims are informative only relative to a stated class of alignment
+   maps; under stated assumptions non-linear maps aligned a random model perfectly, though
+   not with disjoint names [@putnam1988representation; @geiger2025causala;
+   @geiger2025causalb; @sutter2025nonlinear]. *Bearing:* genuine tension (cuts against).
+   *Argument:* Each port is computed by "one map π_w from a fixed set of ports of D", with
+   no bound on the map. By the third rule, an Account under an unrestricted declared map
+   may come cheap. The baseline guards with provenance, not (E): "A declared transport
+   does not make an occurrence represent anything" (Part IV), and Attack A admits only a
+   counterexample "with a non-declared transport". Neither (E) nor (R) bounds the map
+   class. CFS-S10's claim that (F1) is strictly stronger than whole-model causal
+   abstraction is unchecked on its abstraction side (audit 05, L3-06).
+6. **Newness and bootstrapping.** *Locus:* Part X, "Newness"; Part IV, "Provenance"; Part
+   XV, Attack D. *Report claim:* Section 4.2: the Fodor–Carey dispute "turns on a
+   definition of expressive power the two sides do not share" [@fodor1975language;
+   @rey2014innate; @carey2015theories]; a model learns the cardinal principle as a
+   recursive program over symbolic primitives [@piantadosi2012bootstrapping]. *Bearing:*
+   supplies a test case. *Argument:* "A notation that makes known contents tractable is
+   not new content at that grain" resembles Carey's conditional concession and moves the
+   dispute to a declared grain without settling it. If the model retains a program among
+   candidates, Part IV classes the output as selected, so the episode tests, without
+   refuting, Attack D's rewriting of construction as selection (chapter 07).
+7. **Ownership in hybrids.** *Locus:* Part X, "Ownership"; Part XII, "System boundary and
+   continuity". *Report claim:* Sections 5.4 and 5.6: every method near ceiling on
+   structural splits contains an explicit grammar, parser, decomposition or executor
+   [@zhou2023least]; the weaker thesis puts structure "somewhere in the system".
+   *Bearing:* constrains. *Argument:* Outside work "remains an outside contribution
+   however it is executed inside", and "where the boundary is drawn decides". Boundaries
+   are "declared before the attribution", but CFS gives no rule for drawing them, so
+   attributions to hybrids are only as good as the declared boundary.
+8. **Reason use and emitted text.** *Locus:* Part IX, "Reason use"; Derivation 9. *Report
+   claim:* Section 5.5: answers survive corrupted reasoning traces [@valmeekam2025beyond];
+   Section 5.2: fluent text alone does not show reasoning [@mahowald2024dissociating].
+   *Bearing:* shows an assumption is non-trivial. *Argument:* A response unchanged when
+   the represented connection is reversed "has not used the reason, whatever reasons are
+   reported for it", and Derivation 9 extends this to "attribution from emitted text".
+   This shows the distinction is non-empty, not that any model meets or fails it.
+9. **Post-hoc narrowing.** *Locus:* Part III, "Scope, and a question that can be wrong";
+   Part XIII, "Barriers". *Report claim:* Section 5.6: the weaker thesis is testable only
+   if structure is identified mechanistically; the stronger is not licensed, as networks
+   acquire some structure [@murty2023grokking; @goodale2026fodor]. *Bearing:* supports, on
+   method only. *Argument:* "a narrowing adopted after a failure is a new claim at a new
+   index" bars reading every success as acquired structure and every failure as a need for
+   it, and "A finite list of failures is not a barrier proof".
+10. **Scoring by class.** *Locus:* Part V, "Fidelity at a standard"; candidate CFS-S08.
+    *Report claim:* Section 5.4: near-ceiling random splits beside length and composition
+    splits far below them [@lake2018generalization; @kim2020cogs]. *Bearing:* motivates.
+    *Argument:* A pooled score would hide this pattern, the hazard behind the rule that
+    "Scoring each contrast class separately is what stops a rare contrast from being
+    bought with a common one". The splits illustrate the rule; they do not test (FS).
+
+### Bearing on the harness
+
+1. **Solver-decided design.** *Locus:* spec 00 §1.2; `check_account` in
+   `src/fable_harness/kernel/f2_a_nc_nv.py` (M2, implemented). *Report claim:* Section
+   5.5: guaranteed inference comes from a discrete component relative to a formal
+   statement; LLM-Modulo is sound relative to its critics and incomplete
+   [@kambhampati2024position; @valmeekam2023planning; @pan2023logiclm]. *Bearing:*
+   motivates the design. *Argument:* The language model writes CFS-IR and a kernel decides
+   (Z3; Clingo is M3, pending), placing guarantees where the report finds them. The design
+   inherits the limits: soundness relative to the encoding (a derivation's receipt "covers
+   the contract within the derivation's stated scope", Part IX, "Receipts") and no
+   completeness: a sound critic "cannot create success where the generator has no useful
+   prior" (Mystery Blocksworld, 10%).
+2. **Baseline echo.** *Locus:* spec 02 §3.4, item 1; `validate_and_echo_organization` in
+   `src/fable_harness/kernel/algebra_checks.py` (implemented; its MCP tool is M4,
+   pending). *Report claim:* Section 5.5: 96.1% of generated problems parsed but 24.8%
+   were semantically correct [@zuo2025planetarium]; in a model-writer design every planner
+   failure came from translation [@guan2023leveraging]. *Bearing:* cuts against.
+   *Argument:* Spec 02 says the echo "Closes the Planetarium/Logic-LM autoformalization
+   gap", but it echoes the model's own organization against no independent target. Audit
+   05 calls this overstated (L9-05) and finds that an empty replacement edit flips the
+   inferred respect to "production" (L5-01); audit 03 (Challenge 1) asks for equivalence
+   checks against hand-formalised references.
+3. **Metamorphic relabelling gate.** *Locus:* spec 02 §3.4, item 2 (M4;
+   `mcp/metamorphic.py` not built); the `run_metamorphic_relabelling_trials` field of
+   `CheckAccountInput` (`src/fable_harness/ir/mcp_schemas.py`). *Report claim:* Section
+   5.5: Blocksworld success fell from 210 of 600 to 1 of 600 when names were replaced
+   [@valmeekam2023planning]. *Bearing:* constrains. *Argument:* The evidence concerns the
+   language model's sensitivity to names, but the gate permutes finished IR, so it tests
+   the kernel's equivariance (Derivation 8), not the driver's translation. Audit 03
+   (Challenge 5) asks for the language-model component to be tested. The trial count is
+   stored; no trial runs.
+4. **Typed counterexamples.** *Locus:* spec 02 §3.4, item 3; `VerdictEnvelope`
+   (`src/fable_harness/ir/verdicts.py`) and `extract_minimal_failing_subset`
+   (`src/fable_harness/kernel/f1_portfolio.py`). *Report claim:* Section 5.5:
+   self-critique lowered accuracy in three of four domains [@stechly2025self]; a solver
+   returned the unsatisfiable core of infeasible queries [@hao2025large]. *Bearing:*
+   constrains. *Argument:* The report favours external checking over self-critique, and a
+   minimal failing subset parallels an unsatisfiable core. It does not report that typed
+   feedback raises accuracy; audit 05 (L9-05) finds spec 02's "proved ... (87% vs 60%)"
+   generalises a single-domain contrast. Their case is diagnosability.
+5. **Timeouts and caps.** *Locus:* spec 03 §7.3 (a timeout "MUST NEVER be coerced" into a
+   verdict); `KernelResourceCaps` in `src/fable_harness/kernel/f1_portfolio.py`; candidate
+   CFS-S12. *Report claim:* Section 7: coherence maximisation is intractable in general on
+   any architecture unless parameters are small [@thagard1998coherence;
+   @vanrooij2003tractable]. *Bearing:* analogy only. *Argument:*
+   `semantics/research/02_solver_algorithms_z3_clingo.md` §§6.1 and 6.3 put deciding (F1)
+   at Π2P-completeness and seek tractability in small parameters, as the report does for
+   coherence; CFS says a tractability claim "carries a resource index" (Part VIII,
+   "Recoding"). Audit 05: the finite (F1) path ignores the time budget (L7-03), and the
+   asserted fixed-parameter bound is unproved (L3-04).
+6. **No organizations from weights.** *Locus:* spec 00 §1.3 (Gap 4 deferred);
+   `evaluate_provenance` in `src/fable_harness/ir/primitives.py` (an M3 item, built
+   early), which returns "unsettled" without a `ThetaInterface`. *Report claim:* Section
+   6: no mechanism in a pretrained language model meets all of K1–K10, and several
+   mechanisms can fit one behaviour [@meloux2025everything]. *Bearing:* motivates the
+   design. *Argument:* Declining to infer organizations from weights fits this evidence.
+   But `PortMapEntry` (`src/fable_harness/ir/transport.py`) accepts any finite value table
+   or IR expression over its source ports, so the map-class tension reaches the harness.
+7. **Narrowing guard.** *Locus:* spec 02 §2.7.2, `ScopeAndNormalLedger`; the `ledger`
+   argument of `check_account`. *Report claim:* Section 5.6, the testability condition on
+   the weaker thesis. *Bearing:* analogy only. *Argument:* Requiring a new `contract_id`
+   after a post-failure narrowing enforces the same discipline, but audit 05 finds the
+   guard bypassable (L5-03).
+8. **Graded standards.** *Locus:* spec 02 §2.7.5 (CFS-S08); `GradedStandardFS` and
+   `evaluate_fs_standard` in `src/fable_harness/ir/verdicts.py`. *Report claim:* the
+   Section 5.4 splits [@lake2018generalization; @kim2020cogs]. *Bearing:* motivates.
+   *Argument:* Per-split reporting needs per-class standards, but `check_account` checks
+   exact fidelity only and never calls `evaluate_fs_standard`.
+9. **Accuracy without a checker at inference.** *Locus:* spec 02 §3.4, "Grounding
+   Empirical Literature Mitigations". *Report claim:* Sections 5.4 and 5.5: RLVR, whose
+   checker supplies only the training reward [@guo2025deepseekr1]; gold-level proofs
+   (company blog, no guarantee) [@luong2025advanced]; AoT+ prompting [@sel2025llms]; a
+   search-trained Transformer [@lehnert2024beyond]. *Bearing:* cuts against an accuracy
+   rationale. *Argument:* Though contested, these leave the guarantee (Section 5.5) as the
+   rationale for an external kernel.
+10. **Slot-tracker witness.** *Locus:*
+    `semantics/research/03_witnesses_and_part_xv_workbench.md` §2.5; spec 03 §8.1, row
+    W1-08 (M3, pending). *Report claim:* Section 3.3: the infant three-item limit supports
+    discrete index values, contested by continuous-resource accounts
+    [@feigenson2003tracking; @bays2008dynamic; @schurgin2020psychophysical]. *Bearing:*
+    constrains. *Argument:* The note's tracker is "Mirroring the ~3-item infant
+    object-file limit"; given the contest it is a formal stress test, not an infant model.
+    Derivation 10 "is not a claim that any actual infant, animal, or program has been
+    shown to instantiate it".
+
+### Tensions and counter-evidence
+
+- **Strongest against CFS: the map class (genuine tension, open).** CFS item 5 and harness
+  item 6, as chapters 00, 12 and 13 also judge. Other chapters' strongest constraints
+  (complexity, 01; neural linking, 02 and 08; graded discrimination, 04; the slot reading,
+  05) limit applications; this one bears on (E).
+- **Strongest against the harness: translation (cuts against; chapters 09 and 10 agree).**
+  Every hybrid's weak point is the unverified translation into the formal statement
+  (Section 5.5) [@zuo2025planetarium; @guan2023leveraging]. Writing CFS-IR is such a
+  translation; the kernel checks the IR, not its fidelity to the problem (chapters 09 and
+  10), and cannot supply proposals the generator lacks (harness items 1 and 2).
+- **Graded formats (constrains).** Number neurons and the infant approximate number system
+  have analog values with ratio-dependent precision [@nieder2002representation;
+  @xu2005number], and binding leans graded under K7 [@feng2024language]. CFS relations are
+  sets; graded information needs "a measure over the admitted states, which the semantics
+  takes as a declared input" (Part VII, "Identification"); "A claim at a standard is a
+  claim at a new index" (Part V). `PairWeight` weights contract pairs, not states
+  (chapters 04 and 08).
+- **The checker is not yet sound against CFS (genuine tension).** Audit 05: the default
+  finite NC++ path certifies a "bell beside tide" account the Z3 path refutes, and flips
+  when π is rewritten from `value_map` to `expr_map` (L7-01, critical); emptying one
+  factor lets a circular factor pass (L7-02); `strict_baseline` certifies "p because p"
+  (L4-01); CFS-S04 masking in `derive_roles` misses a real dependence (L4-03); the default
+  `strengthened_v1` awaits decision (L4-10).
+- **Networks acquire structure (against strong readings only).** Reverse training, the
+  Othello board state and meta-learning, within limits [@golovneva2024reverse;
+  @li2023emergent; @lake2023human; @goodale2026fodor], bar reading Derivations 3 and 10 as
+  barriers; so does Part XIII, "Barriers".
+- **Disagreements among chapters.** Chapters 00, 07, 08, 09, 10 and 11 put the MCP modules
+  in M4, with spec 00 §4.2; chapters 01, 02, 06 and 13 say M5, with audit 05 (lane L5);
+  the CHANGELOG says "M3–M5". This section follows spec 00. Chapters 03, 04, 05 and 08
+  note that `evaluate_provenance` marks every induced transport undirected, though Part
+  IV, "Targets and directed provenance", allows directed induced provenance; no audit 05
+  finding covers this.
+- **Checked, no tension.** Infant non-replications [@visser2026manybabies] and the
+  language–thought dispute [@varley2000evidence; @dungan2012matched] bear on no CFS claim:
+  CFS claims no system's membership (Part 0), and "Any carrier may bear an organization"
+  (Part I).
+
+### Candidate follow-ups for the semantics area
+
+- *Research:* does (F1) under declared maps block alignments like those in
+  [@sutter2025nonlinear], and what does CFS-S10 need on its abstraction side?
+- *Research:* classify gradient training and RLVR under Part IV; whether ratio-dependent
+  formats need a declared measure over states.
+- *Spec:* driver-side relabelling tests on natural-language input; echo equivalence checks
+  against hand-formalised references.
+- *Spec:* wire `evaluate_fs_standard` into `check_account`; driver evaluations on unseen
+  depths and disjoint names (Section 5.4).
+- *Audit:* an erratum for spec 02 §3.4 items 1 and 3 (L9-05); induced directedness in
+  `evaluate_provenance`; consistent M4/M5 labels; spec 02's Mystery Blocksworld
+  percentages against 210/600 and 1/600; research 03 §2.5's "Mirroring" wording.
+
 ## Method and review note
 
 This report is LLM-assisted. It was synthesised from the fourteen reviewed chapters, their
@@ -1515,8 +1759,10 @@ entries whose verification status is verified or corrected. The draft was then r
 independently through three lenses: framing and honesty, citation fidelity, and argument
 and completeness. Each reviewer's findings were checked against the chapters, the evidence
 matrix and the verification records before being applied, and a few were applied in
-modified form where the chapters or matrix differed from the proposed wording. Major
-changes made in revision:
+modified form where the chapters or matrix differed from the proposed wording. The
+section "Relation to the semantics and harness (non-evidential)" was added afterwards by a
+separate stage under ADR-0006, is non-evidential, and was then independently checked by an
+adversarial checking stage. Major changes made in revision:
 
 - The animal-versus-human headline now says that the matrix does not rate human language's own structure, that A grades favour manipulable paradigms, and that the animal lead concerns variables and operations, not a discrete vocabulary.
 - The claim that adult thought does not run on natural language is limited to the abilities tested, on thin and unreplicated evidence.

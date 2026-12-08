@@ -1225,6 +1225,116 @@ required and D2 as optional, a mark of notational formats.
   trained durations faster than pigeons trained on a fixed landmark vector? Savings would refute
   the domain-restriction claim; equal learning would support it.
 
+## Relation to the semantics and harness (non-evidential)
+
+This section relates the chapter's evidence to the Claude Fable Semantics (CFS,
+`semantics/claude_fable_semantics.md`) and the harness (`src/fable_harness/`). It is
+non-evidential (ADR-0006): it adds no empirical claim and cites only keys used above. CFS
+"does not prove that any human, machine, institution or lineage belongs to the classes
+defined" (Part 0, "What this document does not claim"); it is no theory of animal
+cognition, and nothing here confirms or refutes a CFS definition. Marr tags describe the
+evidence; the part–whole grain index ℓ is not a Marr level.
+
+### Bearing on the Claude Fable Semantics
+
+1. **Part IV, "Provenance", Induced clause.** Draws on Section 5's star compass
+   [@emlen1970celestial; @emlen1967migratory; @mouritsen2001migrating] [Marr:C/A].
+   *Supplies a test case.* CFS's example of a builder computing "without retaining among
+   candidates" is "a rule ... that takes for its reference point whatever point the night
+   sky is seen to turn around". Buntings orienting to a fictitious rotation axis fit it
+   (one study; a second species consistent); a learner retaining among candidates
+   (selection) is not excluded.
+2. **Part IV, "Representation is derived"; Part X, "Construction".** Draws on Section 1's
+   functioning homomorphism [@gallistel2017learning; @gallistel1990organization] and
+   Section 11's innate forms with experience-set parameters [@gallistel2000replacement]
+   [Marr:C]. *Constrains.* With fidelity and a directed selection history the calculators
+   would represent "in this minimal sense", like a retained regulator; but filling a
+   selected or induced format with a value "is not by itself a nontrivial binding
+   construction": experience-set parameters are not construction.
+3. **Part XVI, Derivation 3, consequence and corollary.** Draws on bees dancing unseen
+   azimuths [@dyer1994development], nutcracker transfer that vector averaging also yields
+   [@kamil1999how] and one species' magnetic extrapolation [@kishkinev2021navigation]
+   (Sections 5–7) [Marr:C/A]. *Supplies test cases.* "A population restriction ... may
+   already fix a value that the history never tested" fits the ephemeris template; for
+   populations that read aspects, what a history leaves open "lies at new kinds of
+   change", which the chapter's 20 and 160 cm test would probe. Their provenance is open.
+4. **Part 0, "What this document does not claim"; Derivation 9.** Draws on Section 2's
+   error signature [@muller1988path; @vickerstaff2010coordinate] and Section 10's
+   method-dependent curve classification [@harris2026information;
+   @nihei2026interpretation] [Marr:A]. *Analogy; supplies test cases.* "Two systems with
+   identical outputs and different internal routes are different organizations here."
+   Stilts, slopes and clock shifts act as separating edits; curves fixing no mechanism
+   illustrate, not support, the derivation.
+5. **Part II, "Organizations"; Part IV, "Representation is derived".** Draws on Section
+   4's analog-valued, digit-structured grid code [@fiete2008grid; @sreenivasan2011grid;
+   @gardner2022toroidal] and Section 11's advice to require D1 but not D2 [Marr:A].
+   *Supplies a test case.* Ports may take "paths, functions, fields", and states are one
+   value when "no admitted response of the containing organization tells them apart", so
+   CFS asks for no D2 (the review's inference; 2D only).
+
+### Bearing on the harness
+
+All are M1 code committed without recorded spec sign-off (Audit 05, L1-01, L4-02).
+
+6. **`PortSort`, `ExprDAG` (`src/fable_harness/ir/sorts.py`, `expr_dag.py`); candidate
+   CFS-S11 (spec 02 §2.3).** Draws on Section 3's phasors and ring attractor
+   [@lyu2022building; @kim2017ring] [Marr:A/I]. *Supplies a test case; constrains.*
+   Cartesian phasor addition is linear, but `ExprDAG` has no sine or cosine and `mod`
+   takes only integers with a constant divisor (`kernel/z3_compiler.py`), so an angle can
+   be neither wrapped onto the ring nor turned into a summable vector; an integer ring
+   would discretize a value the chapter reads as analog. A unit-vector heading rotates
+   polynomially, but CFS-S11 names only "order-isomorphic" reparameterization (or graded
+   or external routes), which a circle admits only with a cut that rotation crosses.
+7. **`evaluate_provenance` (`src/fable_harness/ir/primitives.py`; spec 02 §2.7.3).**
+   Draws on Section 5's star compass (item 1). *Supports; constrains.* Implemented ahead
+   of its M3 slot (spec 00 §4.2), it returns "unsettled" without a `ThetaInterface`, as
+   Part IV requires. But it sets `"directed": False` for every induced transport, and
+   `InductionThetaRecord` cannot record whether retention depended on tracking, which
+   Part IV, "Targets and directed provenance", makes decisive for selected-induced
+   transports. No Audit 05 finding covers this.
+8. **`GradedStandardFS`, `evaluate_fs_standard`, `TrajectoryBoundT2`
+   (`src/fable_harness/ir/verdicts.py`).** Draws on approximate summation
+   [@muller1988path], scalar variability [@gibbon1977scalar] and attractor models needing
+   resets [@burak2009accurate] [Marr:A]. *Constrains.* Under Part IV, error that o as
+   produced would show is "designed error" inside normal conditions, not lost content.
+   (FS) (Part V) counts only exact pairs; closeness needs Part V's value tolerance or
+   (T2) (Part VIII). The IR lacks a value tolerance; evaluators run only in tests (kernel
+   integration: M3, pending); `compute_bound` overflows on long trajectories (Audit 05,
+   L5-06).
+
+### Tensions and counter-evidence
+
+- **Two criteria of representation (genuine tension between frameworks).** Gallistel's
+  criterion (Section 1) names no history; (R) requires one: "two carriers with the same
+  organization and different histories ... differ in what they represent" (Part IV). The
+  chapter recovers no directed history for the path integrators or the central complex
+  (innateness untested, Section 11), so (R) leaves "unknown" what Gallistel's criterion
+  counts as representing. Neither verdict refutes the other.
+- **Harness gaps (constrain).** Items 6–8, sharpest item 7: CFS's own induction example
+  could never be directed.
+- **Informativeness is an input (constrains).** The anti-associationist argument rests on
+  informativeness [@balsam2009temporal; @gallistel2019contingency] [Marr:C]; graded
+  information needs "a measure over the admitted states, which the semantics takes as a
+  declared input" (Part VII, "Identification"), and `PairWeight` weights contract pairs,
+  not states.
+- **Checked, not found.** Attack D (Part XV) needs representation "that no directed
+  history underwrites"; the chapter leaves histories unknown, not absent. Weighted
+  combination [@wehner2016steering; @legge2014combining] [Marr:A] passes outputs, not a
+  transport or its target, "as input to some process ... other than the one that exploits
+  it" (Part IV, Constructed clause). Nor does the chapter show that the primitive layer
+  "is not what explanation operates on" (Part IV: "Neither layer is presupposed").
+
+### Candidate follow-ups for the semantics area
+
+- `semantics/audit/`: induced-transport directedness in `evaluate_provenance` (item 7).
+- `semantics/spec/`: a ring heading-integrator witness; CFS-S11 wording admitting
+  polynomial, non-order-isomorphic encodings (item 6); a value tolerance (item 8).
+- `semantics/research/`: the functioning homomorphism versus (F1)–(F2); what Θ must
+  supply for (R) on a selected-induced regulator; a declared measure for graded
+  information.
+
+Proposals cite primary sources, not this section.
+
 ## Review log
 
 ### Evidence and honesty review
@@ -1318,3 +1428,20 @@ Applied the outcomes of `workflows/residuals2_verify_outcomes_2026-12-07.json` f
 - Open questions (S03, S02): the naive-insect question now cites the early-use studies, states that no controlled first-trip accuracy study was located (search of 2026-12-07) and is narrowed to a test with prior experience controlled; added a question on wing-beat locking of bat grid cells in flight and the speed-proportional frequency difference that theta-independent interference models are argued to require.
 - Digest (S02, S03): thesis notes early use of the insect integrator; claim 1 adds early use in desert ants with innateness untested and muller2010path limited to experienced ants; claim 5 adds the later bat evidence, the modellers' reply and the wing-beat reading, keeping the revised class contested; claim 6 limits the established structure to two dimensions with 3D periodicity contested (preprint flagged); the bat-theta challenge is expanded and a 3D-periodicity challenge added; the Modularity and nativism debate, the Discreteness verdict and the open questions are aligned.
 - Checker corrections (round 2, LLM-assisted): learning walks attributed to *C. fortis* (three to seven), not the genus; the gaze inference attributed to the authors and a later review; the first-feeder-visit difference qualified (five of six comparisons; direction not quantified); bumblebee count (32 of 33) and the UV requirement for plasticity added; the early-use conclusion limited to desert ants, with the learning-walk evidence marked as resting on the authors' linking inference; the 1.6 to 3.0 Hz resonance attributed to Eliav et al.'s description of heys2013bat and a 2016 follow-up not read; Eliav et al.'s null rhythmicity result stated as 'by both of two methods', with phase-locking fractions noted as lower than in rodent CA1; yartsev2013representation's 3.6% noted as no more than chance; the modellers' response separated by source (orchard2015oscillatorinterference quoted, horiuchi2015grid as a nonoscillatory model sharing their features, bush2019neural as an abstract-level claim, bush2020advantages as the simulation); the wing-beat result given as 45% of locked cells with precession; Summary mammal bullet and digest claim 5 add the modellers' theta-like reading of wing-beat locking; the open question gives the first-trip run-off as medians of 3.8 to 4.6 m of 5 m, not 'almost the whole' vector; digest claim 1 cites grob2024importance for loss of the gaze without the horizontal field and fleischmann2018geomagnetic for the rotation; the digest's Modularity and nativism item cites grob2017role, not only fleischmann2018early, for use from the first excursions.
+
+### Relation stage
+
+- 2026-12-08: added the section "Relation to the semantics and harness (non-evidential)" between Open questions and this log (ADR-0006; LLM-assisted); the evidential part is unchanged.
+
+### Relation check
+
+- 2026-12-08 (adversarial relation check, LLM-assisted): CFS quotations in items 1–5 and the tensions checked against Parts 0, II, IV, V, VII, X, XV and XVI; all keys confirmed as cited in the evidential part; nothing outside the section and this log changed.
+- Item 1: noted that the star-compass learner is not shown to compute without retaining among candidates (selection not excluded).
+- Item 2: removed the duplicated "unknown" quotation (kept in Tensions) and stated the Part X consequence: experience-set parameters are not construction.
+- Item 5: bearing relabelled from "Consistent" (not an admitted kind) to "Supplies a test case".
+- Harness: added that M1 code was committed without recorded spec sign-off (Audit 05, L1-01, L4-02).
+- Item 6: replaced "ring heading needs trigonometry" with the checked facts (no sine or cosine in `ExprDAG`; `mod` only on integers with a constant divisor); unwrapped angles add exactly, so the gap is wrapping and vector conversion; replaced "a circle has no order isomorphism" with the cut that an order-isomorphic route needs, and noted that a unit-vector encoding is polynomial but outside CFS-S11's wording; dropped the W-suite sentence.
+- Item 7: draws-on now names Section 5; "no Audit 05 finding" retained after checking (L5-15 concerns only extra parameters).
+- Item 8: corrected the conflation of target error with fidelity failure: under Part IV systematic error within normal conditions is designed error, not lost content; (FS) counts exact pairs, so closeness needs Part V's value tolerance or (T2), which the IR lacks; bearing changed to "Constrains".
+- Tensions: first bullet now says "no directed history" (the chapter reports early use and learning walks, not retention by tracking); added a harness-gaps bullet naming item 7 as the sharpest harness tension; the access bullet moved under "Checked, not found" (outputs passed between calculators are not a represented target).
+- Follow-ups: added CFS-S11 wording for non-order-isomorphic polynomial encodings and a value-tolerance standard; merged the research items. Section length 999 words.

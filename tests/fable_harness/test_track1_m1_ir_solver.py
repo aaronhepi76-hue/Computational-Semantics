@@ -3740,10 +3740,27 @@ def test_r5_qe_project_enum_and_module_deadline_compliance(
     bv_chain: z3.BoolRef = z3.And(u10, z3.Extract(0, 0, bv10) == 1)
     for _ in range(20000):
         bv_chain = z3.Not(bv_chain)
+    # Deterministic: a clock that advances 30 ms per read passes the 50 ms deadline at the
+    # third read on any machine (measured: TimeoutError after 3 reads).
+    step_state = {"t": 1000.0, "reads": 0}
+
+    def _stepping_perf() -> float:
+        step_state["reads"] += 1
+        step_state["t"] += 0.030
+        return step_state["t"]
+
+    with monkeypatch.context() as mp:
+        mp.setattr(roles_mod.time, "perf_counter", _stepping_perf)
+        with pytest.raises(TimeoutError):
+            projections_equal(co_bv10, ["u"], bv_chain, bv_chain, max_qf_proj_enum=0, timeout_ms=50)
+    assert step_state["reads"] <= 6
+
+    # Real clock: either outcome is correct; the call must stay bounded.
     t_bv = time.perf_counter()
-    with pytest.raises(TimeoutError):
-        projections_equal(co_bv10, ["u"], bv_chain, bv_chain, max_qf_proj_enum=0, timeout_ms=50)
-    # 20k Not-node Python/Z3 overhead takes ~60-72ms unloaded on timeout_ms=50; <500ms*scale avoids contention flakes.
+    try:
+        assert projections_equal(co_bv10, ["u"], bv_chain, bv_chain, max_qf_proj_enum=0, timeout_ms=50) is True
+    except TimeoutError:
+        pass
     assert (time.perf_counter() - t_bv) * 1000.0 < 500.0 * scale
 
 

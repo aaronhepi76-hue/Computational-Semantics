@@ -1,13 +1,16 @@
-"""Model families T, T-empty, C and G for the non-circularity factor rule NC-F (spec 03 section 4.3).
+"""Model families T, T-empty, C, G and B for the non-circularity factor rule NC-F (spec 03 section 4.3).
 
 Family T is the tide-and-bell circular account (semantics/audit/05_repro/nc_shield3.py), family C its
 variant with a source component (semantics/audit/05_repro/v7/nc_both2.py), and family G two genuine
-factors (Case D of test_track1_m3_f2_nc_queries.py). Every port has sort IntRange[0, 1]; there is one
+factors (Case D of test_track1_m3_f2_nc_queries.py). Family B holds models whose candidate has
+subnetwork_background or assembly_background components (background_cases(), and the random background
+generator random_bg_case(seed)). Every port has sort IntRange[0, 1]; there is one
 boundary b0; D uses the component prefix j_ and E the prefix k_.
 """
 
 from __future__ import annotations
 
+import itertools
 import random
 from dataclasses import dataclass
 
@@ -155,6 +158,9 @@ def _assemble(
     table_ports: set[str],
     expected: tuple[str, str | None],
     expected_factor: tuple[list[str], list[str]],
+    *,
+    sub_bg: tuple[str, ...] = (),
+    asm_bg: tuple[str, ...] = (),
 ) -> NcCase:
     d = _org(f"D_{name}", "j_", fam, rows_d)
     e = _org(f"E_{name}", "k_", fam, rows_e)
@@ -185,9 +191,9 @@ def _assemble(
         question_handle=question.question_id,
         model_org=e,
         transport=transport,
-        active_gamma=[f"k_{c}" for c, _ in fam.comps],
-        subnetwork_background=[],
-        assembly_background=[],
+        active_gamma=[f"k_{c}" for c, _ in fam.comps if c not in sub_bg and c not in asm_bg],
+        subnetwork_background=[f"k_{c}" for c, _ in fam.comps if c in sub_bg],
+        assembly_background=[f"k_{c}" for c, _ in fam.comps if c in asm_bg],
         boundary_ans_ports_e=[],
         author_boundary_tag="inside_beta",
         cfs_semantics_mode="strengthened_v1",
@@ -345,6 +351,47 @@ def two_genuine_case(*, edits: str, query: str, pi_form: str) -> NcCase:
     return _two_genuine(edits, query, pi_form, _genuine_rows(), _genuine_rows(), name)
 
 
+# ---------------------------------------------------------------- family B (background components)
+
+
+def _chain_family() -> _Family:
+    return _Family(
+        ports=("q", "d", "e", "f"),
+        comps=(("tide", ("q", "d")), ("b1", ("d", "e")), ("b2", ("e",)), ("b3", ("e", "f"))),
+        edits=(_EditSpec("del_tide", "comp_delete", ("tide",)),),
+    )
+
+
+def _chain_rows() -> dict[str, Rows]:
+    return {"tide": list(EQ_ROWS), "b1": list(EQ_ROWS), "b2": [(1,)], "b3": [(1, 0), (1, 1)]}
+
+
+def background_cases() -> list[NcCase]:
+    """Four hand-derived models with background components (see the hand-derivations in the task hand-off)."""
+    chain = _chain_family()
+    q = _query("single", ("q", "q"))
+    frees = _chain_rows()
+    frees["b2"] = [(0,), (1,)]
+    frees["b3"] = list(ALL_PAIRS)
+    direct = _Family(
+        ports=("q", "d"),
+        comps=(("tide", ("q", "d")), ("b1", ("d",))),
+        edits=(_EditSpec("del_tide", "comp_delete", ("tide",)),),
+    )
+    direct_rows = {"tide": list(EQ_ROWS), "b1": [(1,)]}
+    clamp = (["k_tide"], ["k_tide"])
+    return [
+        _assemble("B-chain-clamp", chain, _chain_rows(), _chain_rows(), q, set(),
+                  ("refuted", "NC-2b"), clamp, sub_bg=("b1", "b2", "b3")),
+        _assemble("B-direct-clamp", direct, direct_rows, direct_rows, q, set(),
+                  ("refuted", "NC-2b"), clamp, sub_bg=("b1",)),
+        _assemble("B-chain-frees", chain, frees, _chain_rows(), q, set(),
+                  ("certified", None), ([], []), sub_bg=("b1", "b2", "b3")),
+        _assemble("B-asm-only", chain, _chain_rows(), _chain_rows(), q, set(),
+                  ("certified", None), ([], []), asm_bg=("b1", "b2", "b3")),
+    ]
+
+
 # ---------------------------------------------------------------- collections
 
 
@@ -406,6 +453,54 @@ def random_case(seed: int) -> NcCase:
     else:
         case = _two_genuine(edits, query, pi_form, rows_d, rows_e, name)
     return NcCase(case.name, case.d, case.e, case.question, case.cand, ("unset", None), ([], []))
+
+
+def _bg_rows(rng: random.Random, arity: int) -> Rows:
+    all_rows = list(itertools.product((0, 1), repeat=arity))
+    k = rng.randint(1, len(all_rows))
+    return sorted(rng.sample(all_rows, k))
+
+
+def random_bg_case(seed: int) -> NcCase:
+    """Random model with subnetwork_background components; its expected fields are placeholders."""
+    rng = random.Random(seed)
+    ports = [f"p{i}" for i in range(rng.randint(3, 5))]
+    n_comps = rng.randint(2, 4)
+    names = [f"c{i}" for i in range(n_comps)]
+    fps: dict[str, list[str]] = {}
+    for c in names:
+        fps[c] = sorted(rng.sample(ports, rng.choice([1, 2, 2])), key=ports.index)
+    for p in ports:
+        if not any(p in fps[c] for c in names):
+            c = names[rng.randrange(n_comps)]
+            fps[c] = sorted([*fps[c], p], key=ports.index)
+    roles = ["gamma", *(rng.choice(["gamma", "sub", "sub", "asm"]) for _ in names[1:])]
+    if "sub" not in roles:
+        roles[rng.randrange(1, n_comps)] = "sub"
+    rows_e = {c: _bg_rows(rng, len(fps[c])) for c in names}
+    if seed % 2 == 0:
+        rows_d = {c: list(r) for c, r in rows_e.items()}
+    else:
+        rows_d = {c: _bg_rows(rng, len(fps[c])) for c in names}
+    edits: list[_EditSpec] = []
+    for j in range(rng.randint(1, 2)):
+        comp = rng.choice(names)
+        kind = rng.choice(["comp_delete", "rel_replace", "port_set"])
+        if kind == "port_set" and len(fps[comp]) > 1:
+            kind = "rel_replace"
+        if kind == "port_set":
+            edits.append(_EditSpec(f"x{j}", "port_set", (comp,), ([(rng.randint(0, 1),)],), port=fps[comp][0]))
+        elif kind == "rel_replace":
+            edits.append(_EditSpec(f"x{j}", "rel_replace", (comp,), (_bg_rows(rng, len(fps[comp])),)))
+        else:
+            edits.append(_EditSpec(f"x{j}", "comp_delete", (comp,)))
+    family = _Family(tuple(ports), tuple((c, tuple(fps[c])) for c in names), tuple(edits))
+    query = QProd(kind="production", target_ports=rng.sample(ports, rng.randint(1, 2)), partition_map=None)
+    return _assemble(
+        f"random-bg-{seed}", family, rows_d, rows_e, query, set(), ("unset", None), ([], []),
+        sub_bg=tuple(c for c, r in zip(names, roles) if r == "sub"),
+        asm_bg=tuple(c for c, r in zip(names, roles) if r == "asm"),
+    )
 
 
 def compiled(case: NcCase) -> tuple[CompiledOrg, CompiledOrg]:

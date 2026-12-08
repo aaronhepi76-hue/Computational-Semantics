@@ -221,7 +221,16 @@ def reference_noncircular(case: NcCase) -> Verdict:
 
         clamps_i: list[str] = []                                           # 6.3
         for k in gamma_i:
-            bg_k = [c for c in sub_bg if fps[c] & fps[k]]
+            bg_k: list[str] = []                       # connected background: reachable through shared ports
+            reach = set(fps[k])
+            grew = True
+            while grew:
+                grew = False
+                for c in sub_bg:
+                    if c not in bg_k and fps[c] & reach:
+                        bg_k.append(c)
+                        reach |= fps[c]
+                        grew = True
             comps_k = list(dict.fromkeys([k, *bg_k, *outside_i]))
             ports_k = sorted({p for c in comps_k for p in fps[c]} | set(v_q_e))
             s_k = _sol(co_e, at(t1), sigma[b0], comps_k, ports_k)

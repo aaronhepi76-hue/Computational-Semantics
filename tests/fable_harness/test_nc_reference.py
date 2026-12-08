@@ -6,13 +6,20 @@ from pathlib import Path
 
 import pytest
 
-from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases
+from tests.fable_harness.nc_factor_models import NcCase, all_fixed_cases, background_cases
 from tests.fable_harness.nc_reference import reference_noncircular
 import tests.fable_harness.nc_reference as nc_reference
 
 
 @pytest.mark.parametrize("case", all_fixed_cases(), ids=lambda c: c.name)
 def test_reference_matches_hand_derived_verdicts(case: NcCase) -> None:
+    status, clause, factor, clamps = reference_noncircular(case)
+    assert (status, clause) == case.expected
+    assert (factor, clamps) == case.expected_factor
+
+
+@pytest.mark.parametrize("case", background_cases(), ids=lambda c: c.name)
+def test_reference_matches_expected_on_background_cases(case: NcCase) -> None:
     status, clause, factor, clamps = reference_noncircular(case)
     assert (status, clause) == case.expected
     assert (factor, clamps) == case.expected_factor

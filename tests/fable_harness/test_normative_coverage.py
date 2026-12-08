@@ -245,7 +245,6 @@ def test_docs_links_and_llm_attribution_hygiene() -> None:
             )
 
 
-
 def test_resolve_doc_link_decodes_percent_escapes(tmp_path: Path) -> None:
     doc = tmp_path / "README.md"
     doc.write_text("x", encoding="utf-8")

@@ -4,6 +4,68 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-08
 
+### Verification kernel fixes after audit 05
+LLM-assisted fixes to the verification kernel in `src/fable_harness/`, following
+`semantics/audit/05_owner_additions_audit.md` (commits `dc9c517` to `409f825`).
+
+**Fixed**
+- L5-01 (in part): CFS-IR now rejects a relation entry for a component outside the edit's
+  `repl`, which the kernel would have ignored. The other half of L5-01 (a `rel_replace` edit with
+  empty `repl` stays accepted; three witnesses use it on purpose) is not fixed and goes to the
+  decision brief.
+- L6-01 / L8-01: the r5 section-8 deadline test uses a deterministic stepping clock instead of
+  a 50 ms coin flip.
+- L7-03: the finite (F1) fast path has an enumeration cap and honours the deadline, falling
+  back to the Z3 stages.
+- L7-01 and its verifier extension, L7-02, L4-12: rule `NC-F` (one factor at a time; approved
+  by the owner on 2026-12-08), written into `semantics/spec/03_verification_kernel_and_witness_spec.md`
+  section 4.3 with a pointer in `CFS-S01` of `semantics/spec/01_cfs_strengthening_proposals.md`,
+  and implemented in both the Z3 and the finite evaluator. A brute-force reference evaluator in
+  the test tree (`tests/fable_harness/nc_reference.py`, with the model families in
+  `tests/fable_harness/nc_factor_models.py`) is written from the rule, not from the kernel; the
+  reference, finite and Z3 paths agree on the fixed families and the random cases.
+- L7-09: one non-circularity driver parameterised by the answer oracle replaces the two
+  near-copies.
+- L8-04: W4-01 derives the I/O tables from both organizations and has a mutant control; the
+  W4-01 row of `tests/fable_harness/normative_coverage.json` now describes this.
+- The README link check decodes percent-escapes.
+- Small cleanups: the W4-01 manifest row, the spacing in `src/fable_harness/ir/organization.py`
+  and an extra blank line in `tests/fable_harness/test_normative_coverage.py`.
+
+**Two defects closed by `NC-F`** (found on 2026-12-08): (i) an edit that empties another part
+of the model counted as an answer change, which defeated even the one-port circular account;
+(ii) when the question is asked through labels, or a queried port's map is written as a value
+table, the component that restates the answer was never recognised. Before the fix the kernel
+certified 26 of the 36 circular variants; after it all 36 are refuted, while the genuine
+two-factor family G stays certified.
+
+**Test-suite result**: 388 passed, 2 failed (three consecutive full runs of
+`tests/fable_harness`). The two failures are
+`test_validate_repo.py::test_current_repo_passes_default_and_strict_notes` and
+`test_validate_repo.py::test_cli_require_bib_and_require_synthesis_flags`. They assert the live
+repository's warning count; their fix is draft pull request #1, which is not merged, by the
+owner's decision. The suite is therefore not fully green.
+
+**Not fixed**
+- For the decision brief: empty-`repl` `rel_replace` and L6-02; whether "restating" is judged
+  against the model's own baseline or the target's; hard or soft deadlines (`CFS-S12`); L4-01,
+  L4-03, L4-04, L4-05/L4-06, L4-10, L5-03, L6-03, L7-06, L7-07, L7-08, L9-05; and the
+  relation-stage items.
+- For a later witness-suite plan: L8-03, L8-05, L8-06, L7-04, L8-09.
+- The candidate strengthenings `CFS-S01` to `CFS-S12` remain unapproved; adopting `NC-F` amends
+  the wording of `CFS-S01` only and does not approve it.
+
+**Known limitations**
+- The n=12 case in `tests/fable_harness/test_f1_finite_budget.py` has about a 20 percent timing
+  margin against the 500 ms loop budget (measured 345 to 420 ms), so it may fail on a slower or
+  loaded machine.
+- The finite-oracle decline-and-rerun path in `eval_noncircular` (the finite oracle declining
+  and the check re-running on the Z3 driver from the start) has no dedicated test; it was
+  checked only by reading against the pre-refactor code.
+- `NC-F` judges "restating" against the target's baseline answer, so a standalone
+  non-circularity call on a model that already fails question fidelity (A) at the baseline can
+  miss a restating component; the full account check still refutes it through (A) and (F2).
+
 ### Integrated report, research agenda and glossary (layer 4)
 - `reports/Symbolic cognition across minds and machines.md`: the integrated synthesis (about
   17,400 words), written blind to `semantics/` and `src/fable_harness/` (ADR-0006). Three

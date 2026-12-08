@@ -447,7 +447,7 @@ class OrganizationIR(StrictModel):
                     boundary_id=rel.boundary_id,
                     details={"repl": list(edit_map[rel.edit_id].repl)},
                 )
-            rkey =(rel.comp_id, rel.edit_id, rel.boundary_id)
+            rkey = (rel.comp_id, rel.edit_id, rel.boundary_id)
             if rkey in seen_rel:
                 raise CFSIRError(
                     f"Duplicate relation entry for (comp_id={rel.comp_id!r}, "

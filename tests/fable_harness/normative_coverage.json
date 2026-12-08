@@ -279,7 +279,7 @@
       "milestone": "M2",
       "status": "present",
       "waiver_reason": null,
-      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); I/O difference unsat, projections_equal True, hold_u1_false separates par=True vs pri=False.",
+      "required_assertions": "<= 100 ms (FABLE_SLA_SCALE); I/O difference unsat; the I/O tables derived from both organizations (parallel and priority) equal the expected OR table, with a mutant control (the audit mutant that rewires cu1 so y becomes NOT x1 gives a different table) in test_w4_01_io_table_detects_a_mutant; hold_u1_false separates par=True vs pri=False.",
       "required_in_ci": true
     },
     {

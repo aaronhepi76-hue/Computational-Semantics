@@ -16,6 +16,7 @@ const TITLE = A.title
 const SKILL = A.skill
 const NOTES = `${ROOT}/research_notes/${TITLE}`
 const REPORT = `${ROOT}/reports/${TITLE}.md`
+const DATE = A.date || '2026-12-08'
 
 const DOC_SCHEMA = {
   type: 'object',
@@ -74,7 +75,7 @@ ${READ_FIRST}
 
 Sources: the "## Open questions" and "## Summary" sections of every chapter in ${ROOT}/review/, chapter 13 (internal debates) in full, the "Open questions" sections of the notes in "${NOTES}/" (quote the path), and ${ROOT}/bibliography/evidence_matrix.md.
 
-Write ${ROOT}/agenda/research_agenda.md with front matter (title, status: draft, date: 2026-12-07, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Content:
+Write ${ROOT}/agenda/research_agenda.md with front matter (title, status: draft, date: ${DATE}, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Content:
 1. How to use and extend the agenda (statuses: open, in progress, partly answered, answered; how to add a question; link every question to evidence).
 2. Open questions grouped by research question RQ1 to RQ6 of the charter. Each question gets an id (Q-01, Q-02, ...), a one-sentence statement phrased so that an experiment, proof or formal analysis could settle it, the Marr level, why it matters (which claim or debate it would decide), the most promising paradigm or method, the key citations, and the chapter that discusses it. Deduplicate across chapters; aim for 30 to 50 questions.
 3. A short priority list: the ten questions whose answers would most change the overall picture, with one sentence each on why.
@@ -94,7 +95,7 @@ ${READ_FIRST}
 
 Sources: the chapters in ${ROOT}/review/ and the notes in "${NOTES}/" (quote the path).
 
-Write ${ROOT}/docs/02_glossary.md with front matter (title, status: draft, date: 2026-12-07, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Define, alphabetically, every technical term the review relies on (aim for 60 to 100), for example: algebraic rule, approximate number system, assembly calculus, bootstrapping (Quinian), causal abstraction, central complex, core knowledge, discrete infinity, distributed alignment search, ephemeris function, externalisation, FLN/FLB, formal vs functional competence, I-language, impossible language, inferential promiscuity, interchange intervention, language of thought, LLM-Modulo, Marr's levels, Merge (external, internal), object file, path integration, poverty of the stimulus, productivity, read/write memory, role-filler independence, structure dependence, systematicity, tensor-product representation, variable binding. Each entry: a precise one- to three-sentence definition as used in this review, the Marr level(s) it concerns where relevant, a key citation, and the chapter(s) where it matters. ${CITE_RULES}
+Write ${ROOT}/docs/02_glossary.md with front matter (title, status: draft, date: ${DATE}, sources: [chapter ids], method: LLM-assisted, see workflows/report.js). Define, alphabetically, every technical term the review relies on (aim for 60 to 100), for example: algebraic rule, approximate number system, assembly calculus, bootstrapping (Quinian), causal abstraction, central complex, core knowledge, discrete infinity, distributed alignment search, ephemeris function, externalisation, FLN/FLB, formal vs functional competence, I-language, impossible language, inferential promiscuity, interchange intervention, language of thought, LLM-Modulo, Marr's levels, Merge (external, internal), object file, path integration, poverty of the stimulus, productivity, read/write memory, role-filler independence, structure dependence, systematicity, tensor-product representation, variable binding. Each entry: a precise one- to three-sentence definition as used in this review, the Marr level(s) it concerns where relevant, a key citation, and the chapter(s) where it matters. ${CITE_RULES}
 Return the structured object.`, { label: 'glossary', phase: 'Write', schema: DOC_SCHEMA })
   .then(w => w && agent(`You are an independent adversarial checker of the glossary of an academic literature review in the git repository at ${ROOT}. Assume it contains errors until you have checked; fix what you find directly in the file.
 
@@ -116,7 +117,7 @@ Sources: (1) the fourteen chapter digests in ${ROOT}/review/digests/ (read all i
 Save the report to exactly: ${REPORT}
 
 The report synthesises across chapters; it does not repeat them. Whatever structure report-writer.md asks for, the report must contain:
-- YAML front matter: title, status: draft, date: 2026-12-07, sources: [chapter ids and note ids], method: LLM-assisted synthesis, see workflows/report.js.
+- YAML front matter: title, status: draft, date: ${DATE}, sources: [chapter ids and note ids], method: LLM-assisted synthesis, see workflows/report.js.
 - An executive summary that answers the question directly.
 - The criteria for symbolhood (brief; refer to Chapter 00) and how they map onto Marr's levels.
 - The strongest empirical proofs for discrete symbolic representation, graded by strength and organised by Marr level, with exact papers, authors and paradigms (draw on the evidence matrix).
@@ -126,7 +127,7 @@ The report synthesises across chapters; it does not repeat them. Whatever struct
 - Mechanistic tests: the conditions under which continuous hardware demonstrably compiles a discrete symbolic circuit, and what the current evidence does and does not establish.
 - A map of the unresolved internal debates of the symbolic camp, as a table with positions, proponents, decisive evidence and status.
 - An integrated comparison table: rows = systems (adult humans, pre-linguistic infants, non-human animals, LLMs, LLM-Modulo/neurosymbolic systems); columns = the criteria (discreteness, operations over variables, role-filler binding, hierarchical recursion, systematic OOD generalisation, truth-preserving inference, addressable memory); cells = verdict, Marr level and evidence strength.
-- Limitations of this review (effects of the framing exclusions, LLM-assisted method, verification limits, literature cut-off).
+- Limitations of this review (effects of the framing exclusions, LLM-assisted method, verification limits, literature cut-off). For the verification limits, read the "## Honesty and verification pass (2026-12-07)" section of ${ROOT}/bibliography/README.md and the residual concerns in ${ROOT}/workflows/residuals3_outcomes_2026-12-07.json (round 3, the final round of that pass), and state the main ones plainly: sources known only from abstracts or never read in full; the three items on neural implementation and memory (round 2 items S01, S06 and S08 in ${ROOT}/workflows/residuals2_triage_2026-12-07.json: a rejoinder by the PKMzeta-knockout authors, the network-model critiques of Gallistel and King, and whether Raymond and Medina's review is independent of the laboratory whose work it assesses) that the pass did not complete; and chapters longer than the brief's targets (an accepted deviation).
 ${CITE_RULES}
 Length: roughly 9,000 to 14,000 words. When the file is written, run python3 ${ROOT}/scripts/validate_repo.py and fix every ERROR that names the report.
 

@@ -1,11 +1,11 @@
 ---
-title: "Notation probe (spike): client, pilot, panel, cost model, elicitation grid, coding and encodings"
+title: "Notation probe (spike): client, pilot, panel, cost model, elicitation grid, coding, encodings and findings"
 date: 2026-12-09
 status: spike
 method: "LLM-assisted throwaway spike under docs/superpowers/plans/2026-12-09-notation-probe.md. Models under test are named as experimental subjects."
 ---
 
-# Notation probe (spike): client, pilot, panel, cost model, elicitation grid, coding and encodings
+# Notation probe (spike): client, pilot, panel, cost model, elicitation grid, coding, encodings and findings
 
 ## 1 Purpose
 
@@ -173,6 +173,40 @@ Interpretations fixed by the hand-off:
 - D7 The JSON `could_not_express` holds list (1) only; lists (2) and (3) are in the notes only.
 - D8 Under each list item the notes give one or more quote lines (an indented blockquote, one line, copied from the response's `content`); a `check` subcommand verifies each is a substring of that response after whitespace is collapsed. Where the reading is silent, the nearest defining line is quoted and the item says "silent".
 - D9 The account-check result says only whether the reading's own candidate explanation passes the kernel's account check on the reading's own system as encoded; it is not a judgement on the question.
+
+### 9.4 Task 5 interpretations
+
+Recorded 2026-12-09T13:16:20Z, before any table was produced.
+
+Task 5 makes no call to the model service and sends nothing to any outside service. Nothing under `src/`, `tests/` or `semantics/` changes, and the harness suite is not run.
+
+Orchestrator rulings:
+
+- T-a The reliability classes are those of 14.7. Reliable: R3d, R3e, R5, R5d. Borderline: R3g. Dominant-valued, described only: R1, R3a, R3f, R4n. Not reliable: R2, R3b, R3c, R3h, R3i, R4, R6, R8. Only the four reliable codes get breakdown tables by question, variant and size class, with cut-off responses included and excluded; R3g gets the same tables under a borderline heading. Dominant-valued codes get one line of overall counts per judge. Not-reliable codes get overall counts per judge side by side in one appendix table with no breakdown, and no sentence of the findings compares questions, variants, size classes or models on them. This narrows the plan's Step 1.
+- T-b Two judges, one table. A yes/no code gives both judges yes, judges differ, both judges no. R5 gives one, two or three, four or more, judges differ. R5d gives structure, wording, not applicable, judges differ. The four responses with a judge failure form their own column and are never dropped. Counts carry denominators; percentages only stand beside counts.
+- T-c All tables come from `probe/make_tables.py`, which writes them as markdown into `data/`. The report includes them unchanged, and a `check` subcommand confirms that the tables in `report.md` equal the script's output.
+- T-d The mechanical measures (output tokens, answer characters, thinking characters, answer share, fenced blocks, fence language tags) are tabulated by model, variant and size class. They depend on no judge.
+- T-e The plan's Step 2 questions are answered in plain sentences, each naming its table. Where only a not-reliable code supports a sentence, the sentence says the probe did not measure it reliably and gives descriptive counts. Notation family (R2) is shown from three views side by side (judge 1, judge 2, the hand codes over the 30 audited) with the fenced-block measures, and the text says R2 failed the audit. Invented specifics rest on R4n as a description; the difference between parameters and open (R4) and any effect of the guard paragraph on it is reported as not measured. A count of three readings under G is compliance with "up to three readings", not a discovery.
+- T-f Verbatim excerpts are chosen by a rule, not by hand (H8); the script prints the nine choices.
+- T-g The six encodings are reported from `data/encodings.jsonl` and `data/encoding_notes.md`: pool sizes, sizes, times, which evaluator answered, and what the format could not say or had to be told, with counts. All six returned `refuted`; this is reported as in section 15, as the result of running each reading's own candidate on the reading as encoded, not as a judgement on the question, and the probe did not isolate why (38 of 43 parts carry no stated behaviour; whether that causes the result was not tested).
+- T-h The limitations are those of the plan's Step 3 plus: only 4 of 17 codes passed the audit; the audit is 30 responses hand-coded once by one LLM-assisted coder; the judges disagree on most codes; the six encodings are the best-specified responses, all from S and G, written by hand by an LLM-assisted agent; the questions carry placeholders.
+- T-i The report describes what the models wrote and makes no claim about how any model works internally. It ends with questions for the interface design, as questions only.
+- T-j `report.md` has front matter in the form of this README, says LLM-assisted, and names the models under test as experimental subjects.
+
+Decisions fixed by the hand-off:
+
+- H1 Subsets. Cut-off included is every line of the relevant file; cut-off excluded is the lines whose grid `truncated` is false (codes: 323 and 321; mechanical: 324 and 321). The response with no answer within the cap is not coded and appears only in table D1 and the mechanical included tables.
+- H2 Pair classification. A judge failure on either judge gives the column "judge failure". Otherwise each judge's value is mapped to a class and the classes are compared; R5 classes are compared, not raw integers, so 2 against 3 is agreement. Both judges giving the same `unclear` class on a reliable or borderline code, or an R5 value of 0, is an error.
+- H3 One table per code and subset; rows all, Q1 to Q3, F, S, G, big, small; n counts every response in the row, failures included.
+- H4 Count cells are `k/n (p%)` with p rounded to a whole number; means and medians of tokens and characters to a whole number; answer share to three places.
+- H5 The dominant-valued table has one row per code and judge, values in enumeration order, ending with the judge-failure count.
+- H6 The not-reliable appendix lists every value of every code, zeros included, then a judge-failure row.
+- H7 R2 three views: judge 1 over all coded, judge 2 over all coded, hand codes over the 30 audited, each value with its rubric label. A caption says R2 did not pass the audit.
+- H8 Excerpts. For each question and variant, among non-cut-off responses, the response whose answer length is the lower median (ties by smallest `cell_id`); the excerpt is its first 12 non-empty lines, cut to 700 characters, quoted unchanged.
+- H9 Mechanical tables by model (panel order), variant and size class, with an `all` row, for both subsets.
+- H10 Encoding tables E-pool, E-runs and E-lists, from the codes files, `encodings.jsonl` and `encoding_notes.md`.
+- H11 Table D1 gives the denominators.
+- H12 Each table and excerpt is a marked block; `check` compares `report.md` with the regenerated blocks, finds no hand-made table, and verifies each excerpt is a substring of its response.
 
 ## 10 Cost estimate for the grid and the coding
 
@@ -420,3 +454,7 @@ Discards: none. Each chosen response was read in full before encoding. The readi
 `ms` is wall-clock time from the first validation call to the end of the account check, in one run of `run`; it varies from run to run (an earlier run of the same encodings gave 108 to 619 ms for the solver readings). In all six the account check returned `refuted` with the non-circularity clause NC-2b failing (F1 also false in three). This is the answer to "does the reading's own mirror candidate pass the check on the reading's own system as encoded"; it is not a judgement on the question (D9). The finite evaluator answered, with no solver call, only in the reading whose relations are all `full_rel`; in the five readings with an expression relation the solver was used. This is an observation of six encodings, not a finding about the evaluator in general.
 
 What the format most often could not say, and most often had to be told. Counting the three lists across the six readings, the format could not say: statements that quantify over structures or over all inputs (existence of a model, a derivation of falsum, a universal over a block, an optimum over parameters); quantities that exist only as a difference or an estimate (a gap between two arms, a robust estimate over runs, an approximate equation with an error term); what makes a test fair (four readings state fairness criteria in list (1), a fifth lists unfair moves in list (3), and the format has no place for them); and a request to find or attribute something (a mechanism, a minimal set of parts, an obstruction certificate), which is not one of the five query kinds. All six queries were encoded as `production` over the observed or asked-for outcome, with the explanation task carried by the candidate. The format most often had to be told: a sort for every quantity the response leaves open (twenty ports got the two-valued stand-in `int_range [0, 1]`), a baseline relation for every part (all but five of the 43 parts of the six systems have only `full_rel`, since the responses give a rule for at most one part each), a replacement relation for every changed part (also `full_rel`, because a response says a part is replaced but seldom by what), an exogenous input component for every setting edit, which part counts as doing the work and which as background (never stated as such), and the fixed fields of the question and of the candidate. Only five behaviours could be stated at all (one each in five readings, none in the sixth); none was a table (`ext_rel`), all were one-line equivalences or threshold rules written as expressions.
+
+## 16 Task 5: findings
+
+`probe/make_tables.py` (standard library only) has the subcommands `selftest`, `build` and `check`. `build` writes `data/report_tables.md` (26 table blocks) and `data/report_excerpts.md` (9 excerpt blocks); neither is edited by hand. `check` confirms that both files equal the regenerated text, that every block occurs in `report.md` exactly once and unchanged, that every marker belongs to a generated block, that no table in `report.md` is hand-made, and that every excerpt is verbatim from its response; it returned `check: ok`. The findings are in `report.md`, restricted to the reliability classes of 14.7 as fixed in 9.4. Task 5 made no model call and spent nothing; the protocol spend total is unchanged at 14.68 USD of 30 (14.4).

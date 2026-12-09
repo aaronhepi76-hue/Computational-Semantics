@@ -1,15 +1,15 @@
 ---
-title: "Notation probe (spike): client, pilot, panel, cost model and elicitation grid"
+title: "Notation probe (spike): client, pilot, panel, cost model, elicitation grid and coding"
 date: 2026-12-09
 status: spike
 method: "LLM-assisted throwaway spike under docs/superpowers/plans/2026-12-09-notation-probe.md. Models under test are named as experimental subjects."
 ---
 
-# Notation probe (spike): client, pilot, panel, cost model and elicitation grid
+# Notation probe (spike): client, pilot, panel, cost model, elicitation grid and coding
 
 ## 1 Purpose
 
-Task 1 of the notation probe builds a minimal client for the cloud model service, runs one pilot prompt (question Q1, variant S) against every model the service lists as modified in 2026, applies the fixed panel rule, and estimates the cost of the 324-call grid and of coding it twice. The protocol is in `docs/superpowers/plans/2026-12-09-notation-probe.md`; this folder holds throwaway scripts and data only. Task 2 runs the 324-call elicitation grid and reports its integrity.
+Task 1 of the notation probe builds a minimal client for the cloud model service, runs one pilot prompt (question Q1, variant S) against every model the service lists as modified in 2026, applies the fixed panel rule, and estimates the cost of the 324-call grid and of coding it twice. The protocol is in `docs/superpowers/plans/2026-12-09-notation-probe.md`; this folder holds throwaway scripts and data only. Task 2 runs the 324-call elicitation grid and reports its integrity. Task 3 codes the responses with two judges and draws a blind audit sample.
 
 ## 2 Service and request format
 
@@ -112,6 +112,40 @@ Interpretations fixed for Task 2 before any grid data:
 - D9 Breakers: a result with HTTP status 401 or 403 is not written and stops the run; five consecutive errors are written and stop the run.
 - D11 Fence rule: a line that starts, after at most three spaces, with three or more backticks or tildes opens a block; it closes at the next line that after at most three spaces consists only of at least as many of the same character; an unclosed block runs to the end and is flagged. Mechanical measures are taken on `content` only.
 - D12 Usage: the usage API is read with `range=7d&group_by=model`; grid usage is the difference between the snapshot after the run (two consecutive snapshots agreeing, at least 10 minutes after the last call) and the one before.
+
+### 9.2 Task 3 interpretations
+
+Recorded 2026-12-09T09:35:51Z, before any judge call.
+
+Orchestrator rulings:
+
+- R-a The judge prompt includes the verbatim question text (Q1, Q2 or Q3 only, never the variant instruction), because R4 cannot be coded without knowing what the question left unstated; it contains no model name, size class, variant label or cell id.
+- R-b Every code is returned as a fixed enumerated value (plus `unclear`); R3a to R3i are nine separate yes/no/unclear fields; R4n and R5 are integers (or `unclear`); R5d is `na` when R5 is below 2.
+- R-c At most 8 calls in flight and at most 4 per judge model, halved on HTTP 429; cost guard 10 US dollars (raised to 13 by A7 below) with worst-case reservation for in-flight calls, peak prices, `eval_count` only.
+- R-d Judge order and qualifying trial as A3; judge calls use a cap of 8,000 tokens; a cut-off or invalid reply is re-asked once and then recorded as a judge failure, never dropped.
+- R-e The hand audit is blind: `data/audit_sample.jsonl` holds only `audit_id`, question text and answer text for 30 sampled responses; `data/audit_sample_key.jsonl` maps `audit_id` to `cell_id`; `data/audit_sample_codes.jsonl` holds the two judges' codes by `audit_id`.
+
+Interpretations of the hand-off:
+
+- D1 The judge prompt is the fixed template of the hand-off, with `{question}` and `{answer}` replaced by `str.replace`; template SHA-256 `85b76fdee3efd17eed6ed3c4e615f399da2fc8a372d83b40da352e45ee8d392a`.
+- D2 A re-ask is the identical prompt sent again as a new independent call; at most two calls per (response, judge).
+- D3 A reply is invalid if: client error, `done_reason` `length`, empty content, unparsable, a key missing, a value outside its set, R5d inconsistent with R5, or `R4_quote` not a non-empty string; extra keys are ignored and listed.
+- D4 R4n and R5 accept a non-negative JSON integer (not a boolean) or `unclear`; R5d must be `na` if R5 is below 2, one of `structure`, `wording`, `unclear` if R5 is 2 or more, any of the four if R5 is `unclear`.
+- D5 Enumerated strings are compared after `strip()` and `lower()`; the normalised key is stored.
+- D6 `quote_found` = the quote, whitespace collapsed, is a substring of the answer, whitespace collapsed; recorded only.
+- D7 Each attempt stores the judge's content verbatim and only the character count of its thinking.
+- D8 Responses coded are grid lines with no error and non-empty stripped content: 323; `Q3-F-glm-5.3-flash-1` (empty answer) is not sent; the two non-empty cut-off responses are coded and flagged `response_cut_off`.
+- D9 Family is the leading run of lowercase letters of the model name.
+- D10 Candidates are trialled one at a time in the A3 order, skipping a family that already has a passing judge; a candidate of a panel family is never trialled, and a failed candidate stops the trial for a report.
+- D11 A trial passes if all six pilot responses (Q1, variant S, first six panel models) get a valid reply after at most one re-ask each; judge 1 is the first passing candidate, judge 2 the second.
+- D12 The coding ceiling (10 USD, raised to 13 by A7 below) covers every Task 3 call (trial, coding, re-asks); the running estimate is the sum of `cost_usd_est` over the trial and both codes files.
+- D13 Worst case per call is ceil(prompt characters / 2) input tokens plus 8,000 output tokens at peak prices; a coding job reserves two worst cases while in flight.
+- D14 A (cell_id, judge) pair present in its codes file (ok or failure) is final on resume; a job killed in flight runs again.
+- D15 401/403: not written, stop; five consecutive judge failures: written, stop; cost guard: dispatch nothing more, let in-flight calls finish.
+- D16 Agreement is over responses for which both judges have status `ok`; per code n, agreements, percent, Cohen's kappa with `unclear` and `na` as categories and each integer as its own category; null kappa with note `pe = 1`; computed for all pairs and for pairs whose response was not cut off; `R4_quote` has no agreement figure.
+- D17 Audit sample seed `20261209`; strata are (variant, size class); drawing with one `random.Random(seed)`.
+- D18 (executor, found while writing the self-test, before any judge call) The hand-off's allocation rule (the first non-heavy variant gets one more big, the second one more small, in every question) gives 5 big and 5 small per question and 10 per variant, but 6 / 4 / 5 / 5 / 4 / 6 for the strata F-big, F-small, S-big, S-small, G-big, G-small, not the 5 per stratum the same section demands. To meet the stated totals the direction is reversed for Q2 only (the first non-heavy variant gets one more small, the second one more big); Q1 and Q3 follow the rule as written. Totals then are 5 per (variant, size class) stratum, 10 per question, 10 per variant. The coding does not depend on this choice; only the blind audit sample does.
+- A7 (orchestrator, plan amendment commit cd0d021; recorded 2026-12-09T09:41:41Z, after the qualifying trial and before the first coding call) The coding ceiling is raised from 10 to 13 US dollars and the pre-run stop threshold from 9 to 12, because the pre-run estimate for the first-choice pair was 11.16 USD (muse-spark-open uses about 5,200 output tokens per reply). The judges stay nemotron-3-ultra (judge 1) and muse-spark-open (judge 2) with judge cap 8,000; nothing else in A3 changes. The 13 USD ceiling covers the 0.19 USD already spent on the trial. The script constants are `CEILING_USD = 13.00` and `STOP_THRESHOLD_USD = 12.00`. Interpretation D18 (audit allocation) accepted by the orchestrator.
 
 ## 10 Cost estimate for the grid and the coding
 

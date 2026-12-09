@@ -648,21 +648,28 @@ def cmd_report(args):
     def gd(m, k):
         return ((g1.get(m) or {}).get(k) or 0) - ((g0.get(m) or {}).get(k) or 0)
 
+    def gd_cell(m, k, fmt):
+        # The usage API returns only its top groups per snapshot; a difference is valid
+        # only for a model present in both snapshots.
+        if m not in g0 or m not in g1:
+            return "n/a"
+        return fmt % gd(m, k)
+
     print("\n| model | own calls | own prompt tokens | own output tokens | own estimate | usage request_count | usage output_tokens | usage usage_usd |")
     print("|---|---|---|---|---|---|---|---|")
     for m, _ in models:
         rs = [r for r in recs if r["model"] == m]
         print(
-            "| %s | %d | %d | %d | %.5f | %s | %s | %.5f |"
+            "| %s | %d | %d | %d | %.5f | %s | %s | %s |"
             % (
                 m,
                 len(rs),
                 sum(r["prompt_tokens"] for r in rs if _is_int(r.get("prompt_tokens"))),
                 sum(r["output_tokens"] for r in rs if _is_int(r.get("output_tokens"))),
                 sum(float(r.get("cost_usd_est") or 0.0) for r in rs),
-                gd(m, "request_count"),
-                gd(m, "output_tokens"),
-                gd(m, "usage_usd"),
+                gd_cell(m, "request_count", "%s"),
+                gd_cell(m, "output_tokens", "%s"),
+                gd_cell(m, "usage_usd", "%.5f"),
             )
         )
     print("\n## 5 Not measured (more than %d of 27 calls cut off)\n" % NOT_MEASURED_CUTOFFS)

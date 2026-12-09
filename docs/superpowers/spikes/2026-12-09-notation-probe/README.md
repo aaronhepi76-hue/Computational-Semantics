@@ -232,20 +232,20 @@ Balance difference (before minus after, from `GET /api/balance`): 0.3107 USD. Us
 | ergo | 27 | 4644 | 151509 | 0.50509 | 27 | 151509 | 0.50522 |
 | kimi-k3.1-pro | 27 | 6669 | 143178 | 1.44512 | 28 | 151097 | 1.51615 |
 | mistral-large-4 | 27 | 3258 | 194120 | 0.40993 | 27 | 194120 | 0.41008 |
-| mimo-v2.6-pro | 27 | 3006 | 118976 | 0.10482 | 28 | 124423 | 0.10970 |
-| deepseek-v4-pro:0813 | 27 | 2898 | 107786 | 0.43066 | 28 | 111503 | 0.22288 |
+| mimo-v2.6-pro | 27 | 3006 | 118976 | 0.10482 | n/a | n/a | n/a |
+| deepseek-v4-pro:0813 | 27 | 2898 | 107786 | 0.43066 | n/a | n/a | n/a |
 | kimi-k3 | 27 | 6669 | 161813 | 2.44720 | 27 | 161813 | 2.44735 |
-| inkling-2-small | 27 | 3402 | 82038 | 0.08306 | 28 | 83494 | 0.08469 |
-| minimax-m3.1-flash | 27 | 7938 | 204489 | 0.12388 | 28 | 212489 | 0.12790 |
-| deepseek-v4.1-flash:1017 | 27 | 3600 | 100355 | 0.12151 | 29 | 108247 | 0.06568 |
-| mimo-v2.6-flash | 27 | 3006 | 84754 | 0.02415 | 0 | 0 | 0.00000 |
-| glm-5.3-flash | 27 | 3141 | 289919 | 0.14543 | 30 | 320616 | 0.16098 |
-| gemma4:31b | 27 | 3213 | 9544 | 0.00427 | 0 | 0 | 0.00000 |
+| inkling-2-small | 27 | 3402 | 82038 | 0.08306 | n/a | n/a | n/a |
+| minimax-m3.1-flash | 27 | 7938 | 204489 | 0.12388 | n/a | n/a | n/a |
+| deepseek-v4.1-flash:1017 | 27 | 3600 | 100355 | 0.12151 | n/a | n/a | n/a |
+| mimo-v2.6-flash | 27 | 3006 | 84754 | 0.02415 | n/a | n/a | n/a |
+| glm-5.3-flash | 27 | 3141 | 289919 | 0.14543 | n/a | n/a | n/a |
+| gemma4:31b | 27 | 3213 | 9544 | 0.00427 | n/a | n/a | n/a |
 
 ### 13.6 Not measured (more than 9 of 27 calls cut off)
 
 none
 
-Notes on the figures above. The one line flagged in the Authorization/Bearer check (`Q3-S-kimi-k3-2`) contains the word 'Bearer' inside the model's thinking text, in a list of parts of a theory; it is model text, not a header. Four calls (`Q2-F-glm-5.3-flash-3`, `Q2-G-kimi-k3.1-pro-3`, `Q2-S-glm-5.3-flash-3`, `Q3-G-gemma4:31b-3`) had `attempt_statuses` `[null, 200]`: a first attempt ended without an HTTP status (connection error or timeout) and the client's second attempt succeeded. The usage API counts 328 requests and 1,680,504 output tokens for the grid against 324 calls and 1,648,481 own output tokens; the surplus of 4 requests and 32,023 tokens corresponds to those four first attempts having been billed. The usage API lists only ten model groups (`mimo-v2.6-flash` and `gemma4:31b` are absent from the groups although they are in the totals), so the per-model usage columns are 0 for those two and cannot be reconciled for them; the totals are complete. The estimate uses peak prices; the measured spend is lower, partly because the two `deepseek` models have off-peak prices.
+Notes on the figures above. The one line flagged in the Authorization/Bearer check (`Q3-S-kimi-k3-2`) contains the word 'Bearer' inside the model's thinking text, in a list of parts of a theory; it is model text, not a header. Four calls (`Q2-F-glm-5.3-flash-3`, `Q2-G-kimi-k3.1-pro-3`, `Q2-S-glm-5.3-flash-3`, `Q3-G-gemma4:31b-3`) had `attempt_statuses` `[null, 200]`: a first attempt ended without an HTTP status (connection error or timeout) and the client's second attempt succeeded. The usage API counts 328 requests and 1,680,504 output tokens for the grid against 324 calls and 1,648,481 own output tokens; the surplus of 4 requests and 32,023 tokens corresponds to those four first attempts having been billed. The usage API returns only the top 10 groups by `usage_usd` in each snapshot; six panel models were outside the top 10 before the grid and two (`mimo-v2.6-flash`, `gemma4:31b`) are outside it after, so per-model usage can be reconciled only for the four models in the top 10 of both snapshots (`kimi-k3.1-pro` shows 28 = 27 calls + 1 failed first attempt); the totals are complete and reconcile. The estimate uses peak prices; the measured spend is lower, partly because the two `deepseek` models have off-peak prices.
 
 Ceiling for the grid: 12.00 USD; every spend figure above is under it.

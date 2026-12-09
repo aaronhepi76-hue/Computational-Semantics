@@ -299,7 +299,7 @@ First `started_utc` 2026-12-09T09:41:46Z (smoke run of 4 jobs, then the full run
 | nemotron-3-ultra | 322 | 1 | bad_json 1 (`Q1-F-minimax-m3.1-flash-2`) | 3 | 170 |
 | muse-spark-open | 320 | 3 | cut_off 3 (`Q3-S-minimax-m3.1-flash-1`, `Q1-F-minimax-m3.1-flash-3`, `Q3-F-minimax-m3.1-flash-3`) | 8 | 6 |
 
-Judge failures are recorded, not dropped, and are 0.3 and 0.9 percent of the jobs. Judge 1's `R4_quote` is a verbatim substring of the answer (after whitespace collapse) in only 153 of 323 replies, so its `R4_quote` field is a paraphrase in more than half of the cases; this is recorded and does not affect the codes themselves, but the quote is not evidence that the quoted sentence exists.
+Judge failures are recorded, not dropped, and are 0.3 and 0.9 percent of the jobs. Judge 1's `R4_quote` is a verbatim substring of the answer (after whitespace collapse) in only 152 of its 322 ok replies (170 false; the failure line has no quote), so its `R4_quote` field is a paraphrase in more than half of the cases; this is recorded and does not affect the codes themselves, but the quote is not evidence that the quoted sentence exists.
 
 ### 14.3 Integrity
 
@@ -338,3 +338,37 @@ Several codes have high percent agreement but kappa near zero (R1, R3a, R4n) bec
 ### 14.6 Audit sample
 
 Seed 20261209; strata are (variant, size class); 10 responses per question, 5 per (variant, size class) over the three questions (allocation of section 9.2, with D18). Strata counts (Q1: F-big 2, F-small 2, S-big 2, S-small 1, G-big 1, G-small 2; Q2: 1, 2, 2, 2, 2, 1; Q3: 2, 1, 1, 2, 2, 2). Files: `data/audit_sample.jsonl` (30 lines: audit id, question text, answer text), `data/audit_sample_key.jsonl` (30 lines), `data/audit_sample_codes.jsonl` (30 lines). The hand audit follows.
+
+
+### 14.7 Hand audit
+
+The judging agent for Task 3 (LLM-assisted) hand-coded the 30 sampled responses from `data/audit_sample.jsonl` alone, with the rubric and the judges' value keys, before opening the key, the judges' codes or the agreement figures. Its codes are in `data/audit_hand_codes.jsonl` (SHA-256 `8f33fb19bec6354913956d2071c7361e8d314568a5968740a4dc5cab80cb75fa`, written 2026-12-09T12:40:16Z). Working rules it applied where the rubric is loose: R3b `yes` when a variable is declared with a domain or value set; R3h `yes` when the text labels something as given or observed versus assumed, open or hypothetical; R6 `yes` when the response says the question as given is not well-posed, ill-formed or underdetermined (not merely that slots are open); R8 `some` only for a symbol used in a behaviour, test or rule that is never defined and is not conventional.
+
+Agreement on the 30 (percent, nominal Cohen's kappa; `-` means a single value throughout, kappa undefined). The last column is the inter-judge kappa over all 319 pairs (14.5).
+
+| code | hand vs judge 1 | hand vs judge 2 | judge 1 vs judge 2 (30) | judge 1 vs judge 2 (319) |
+|---|---|---|---|---|
+| R1 | 100.0, - | 100.0, - | 100.0, - | 0.000 |
+| R2 | 80.0, 0.167 | 80.0, 0.118 | 93.3, 0.318 | 0.197 |
+| R3a | 100.0, - | 100.0, - | 100.0, - | 0.000 |
+| R3b | 66.7, 0.189 | 90.0, 0.526 | 70.0, 0.220 | 0.417 |
+| R3c | 93.3, 0.474 | 100.0, 1.000 | 93.3, 0.474 | 0.161 |
+| R3d | 90.0, 0.757 | 90.0, 0.757 | 93.3, 0.814 | 0.903 |
+| R3e | 96.7, 0.918 | 93.3, 0.830 | 90.0, 0.754 | 0.917 |
+| R3f | 100.0, - | 100.0, - | 100.0, - | - |
+| R3g | 86.7, 0.595 | 90.0, 0.734 | 90.0, 0.672 | 0.698 |
+| R3h | 80.0, 0.286 | 86.7, 0.595 | 86.7, 0.630 | 0.515 |
+| R3i | 70.0, 0.372 | 76.7, 0.516 | 86.7, 0.586 | 0.524 |
+| R4 | 80.0, 0.609 | 86.7, 0.752 | 86.7, 0.736 | 0.305 |
+| R4n | 100.0, - | 100.0, - | 100.0, - | 0.000 |
+| R5 | 90.0, 0.826 | 93.3, 0.884 | 90.0, 0.831 | 0.844 |
+| R5d | 93.3, 0.866 | 100.0, 1.000 | 93.3, 0.866 | 0.843 |
+| R6 | 76.7, 0.286 | 96.7, 0.918 | 80.0, 0.328 | 0.264 |
+| R8 | 76.7, 0.132 | 70.0, -0.116 | 86.7, -0.071 | 0.270 |
+
+Threshold: a code is reliable enough to report if kappa is at least 0.60 for the hand codes against each judge and for the two judges over all 319 pairs. With 30 responses a kappa near the threshold is not distinguishable from it.
+
+- **Reliable:** R3d (changes or interventions), R3e (a list of tests), R5 (number of readings), R5d (how readings differ).
+- **Borderline, not reported as reliable:** R3g (0.595 against judge 1; 0.734 and 0.698 otherwise).
+- **Single value in the audit sample and dominant overall** (R1 all `formal`, R3a and R3f all `yes`, R4n all 0): every coder agrees, but kappa is undefined or 0. These may be reported only as descriptive frequencies ("almost every response ..."), not as codes that discriminate between models or variants.
+- **Not reliable:** R2, R3b, R3c, R3h, R3i, R4, R6, R8. R4 agrees fairly well with the hand codes on the sample (0.609, 0.752) but the judges agree with each other only at kappa 0.305 over all pairs. R6 tracks judge 2 (0.918) but not judge 1 (0.286), which codes `yes` far less often. R8 is below chance on the sample.

@@ -97,6 +97,7 @@ The pilot (Task 1, commit `67d8e63`) showed several things the protocol had not 
 - **A4 Thinking tokens.** The service returns no separate thinking count. The mechanical measures are: `output_tokens` (thinking and answer together), characters of thinking, characters of answer, and the answer's share of characters.
 - **A5 Run order and concurrency.** The grid runs sample 1 of every cell before sample 2 of any cell, so a stop at the ceiling leaves a balanced grid. Calls may run concurrently, at most six at a time and at most two to any one model; on HTTP 429 the concurrency is halved.
 - **A6 Task split.** The elicitation run and the coding are separate tasks (2 and 3), so the spend and the integrity report are read before coding starts. The former Tasks 3 and 4 are now 4 and 5.
+- **A7 Coding ceiling (2026-12-09, after the qualifying trial, before any coding call).** Both first-choice judges passed the trial, but `muse-spark-open` used about 5,200 output tokens per reply, which puts the coding estimate at 11.16 US dollars against the ceiling of 10 in A1. The judges and the judge cap stay as A3 fixes them; the coding ceiling is raised to 13 and the pre-run stop threshold to 12. The protocol cap of 30 is unchanged (about 17.4 expected in all).
 
 ---
 
@@ -135,7 +136,7 @@ The pilot (Task 1, commit `67d8e63`) showed several things the protocol had not 
 - Produces: `data/codes_judge{1,2}.jsonl`, one line per coded response with every rubric code and a one-sentence quote from the response justifying R4. `data/agreement.json` with per-code agreement between the two judges. `data/audit_sample.jsonl` with 30 responses and no codes; `data/audit_sample_codes.jsonl` with the two judges' codes for the same 30, in a separate file.
 
 - [ ] **Step 1:** `probe/code_responses.py` sends each response's answer text (never its thinking) with the rubric table and asks for the codes as one JSON object; a reply that is not valid JSON with every code is re-asked once, then recorded as a judge failure. The judge prompt contains the answer text and the rubric only: no model name, size class, variant label or cell id. Run the qualifying trial of A3 and record it in `data/judge_trial.jsonl` and the choice of judges in `README.md`.
-- [ ] **Step 2:** Code every grid response that has a non-empty answer with both judges. Ceiling: 10 US dollars. Expected: one line per judge for each such response, judge failures counted.
+- [ ] **Step 2:** Code every grid response that has a non-empty answer with both judges. Ceiling: 13 US dollars (amendment A7). Expected: one line per judge for each such response, judge failures counted.
 - [ ] **Step 3:** Agreement per code (percent agreement and Cohen's kappa) in `data/agreement.json`. Draw a stratified sample of 30 coded responses (10 per question, across variants and both size classes, seeded) into `data/audit_sample.jsonl`, with the judges' codes for them in `data/audit_sample_codes.jsonl`.
 - [ ] **Step 4:** Key check, `validate_repo`, commit and push. Message: `Notation probe: coded responses and agreement (spike)`.
 

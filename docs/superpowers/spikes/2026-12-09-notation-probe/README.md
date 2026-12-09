@@ -1,15 +1,15 @@
 ---
-title: "Notation probe (spike): client, pilot, panel and cost model"
+title: "Notation probe (spike): client, pilot, panel, cost model and elicitation grid"
 date: 2026-12-09
 status: spike
 method: "LLM-assisted throwaway spike under docs/superpowers/plans/2026-12-09-notation-probe.md. Models under test are named as experimental subjects."
 ---
 
-# Notation probe (spike): client, pilot, panel and cost model
+# Notation probe (spike): client, pilot, panel, cost model and elicitation grid
 
 ## 1 Purpose
 
-Task 1 of the notation probe builds a minimal client for the cloud model service, runs one pilot prompt (question Q1, variant S) against every model the service lists as modified in 2026, applies the fixed panel rule, and estimates the cost of the 324-call grid and of coding it twice. The protocol is in `docs/superpowers/plans/2026-12-09-notation-probe.md`; this folder holds throwaway scripts and data only.
+Task 1 of the notation probe builds a minimal client for the cloud model service, runs one pilot prompt (question Q1, variant S) against every model the service lists as modified in 2026, applies the fixed panel rule, and estimates the cost of the 324-call grid and of coding it twice. The protocol is in `docs/superpowers/plans/2026-12-09-notation-probe.md`; this folder holds throwaway scripts and data only. Task 2 runs the 324-call elicitation grid and reports its integrity.
 
 ## 2 Service and request format
 
@@ -89,6 +89,30 @@ Exclusions (13): empty content (3: `glm-5.4`, `hy4`, `glm-5.3`); pilot error (1:
 5. The usage check was first made about 20 seconds after the last pilot call by the session clock, and already agreed in full; it was repeated after more than ten minutes and gave identical totals. The reconciliation numbers come from the second call.
 6. No fallback to `mimo-v2.6-flash` was needed in the self-test.
 
+### 9.1 Amendments after the pilot and Task 2 interpretations
+
+Recorded 2026-12-09T07:55:34Z, before any grid call.
+
+Amendments A1 to A6 of the plan (commit `a6f462e`):
+
+- A1 Budget: the cap of the protocol is raised from 20 to 30 US dollars; ceilings are 12 for the grid and 10 for the coding; cost is estimated from peak prices and `eval_count` only.
+- A2 Output cap: every grid call uses a cap of 16,000 tokens (thinking and answer together); a cut-off response is kept and flagged, with no retry; a cut-off response with empty content is "no answer within the cap" and is not sent to judges; tables are given with cut-off responses included and excluded; a model cut off in more than 9 of its 27 calls is "not measured" and left out of the size comparison; the panel was selected at the 8,000 cap, so `glm-5.4`, `hy4` and `glm-5.3` (which spent that cap on thinking) are absent.
+- A3 Judges: no judge codes output of its own family; the two judges are the first two candidates of different families, in a fixed order, that pass a qualifying trial on the pilot responses (Task 3, not part of this run).
+- A4 Thinking tokens: the service returns no separate thinking count; the mechanical measures are `output_tokens` (thinking and answer together), characters of thinking, characters of answer, and the answer's share of characters.
+- A5 Run order and concurrency: sample 1 of every cell runs before sample 2 of any cell; at most six calls at a time and at most two to any one model; on HTTP 429 the concurrency is halved.
+- A6 Task split: elicitation (Task 2) and coding (Task 3) are separate; the former Tasks 3 and 4 are now 4 and 5.
+
+Interpretations fixed for Task 2 before any grid data:
+
+- D1 Cells: 3 questions x 3 variants x 12 models (big list, then small list, in `panel.json` order) x 3 samples = 324; `cell_id` is `<question>-<variant>-<model>-<sample>` with the model name verbatim.
+- D3 Barrier: the run has three waves, one per sample number; no sample-(k+1) call starts before every sample-k call has returned and been written.
+- D4 429: the client retries 429 internally, so a 429 followed by a success is invisible to the caller; the client therefore records the HTTP status of every attempt in a new field `attempt_statuses`, and the global concurrency limit is halved (floor 1) once per result in which any attempt had status 429.
+- D6 Cost guard: the ceiling of 12 US dollars is enforced by reserving the worst case (450 prompt tokens, 16,000 output tokens, peak prices) for every call in flight plus the call to be dispatched, on top of the running estimate from the file.
+- D8 Resume: cells already in `grid.jsonl`, errors included, are skipped; a call killed in flight is absent and is run again on resume (it may have been billed twice).
+- D9 Breakers: a result with HTTP status 401 or 403 is not written and stops the run; five consecutive errors are written and stop the run.
+- D11 Fence rule: a line that starts, after at most three spaces, with three or more backticks or tildes opens a block; it closes at the next line that after at most three spaces consists only of at least as many of the same character; an unclosed block runs to the end and is flagged. Mechanical measures are taken on `content` only.
+- D12 Usage: the usage API is read with `range=7d&group_by=model`; grid usage is the difference between the snapshot after the run (two consecutive snapshots agreeing, at least 10 minutes after the last call) and the one before.
+
 ## 10 Cost estimate for the grid and the coding
 
 Peak prices; billed output per call equals the model's pilot `eval_count` (thinking included); input tokens scaled by the prompt-length ratio over the nine prompts (mean ratio 1.012). Point estimate: output as in the pilot. Upper bound: output of max(8,000, pilot) tokens on every call. Coding: 324 responses by 2 judges, judge input 1,000 tokens plus the mean pilot output of the panel, judge output equal to that judge's pilot `eval_count`, plus 10 percent for re-asks; the upper judges are the two most expensive big models by output price from different families, the lower judges the two cheapest.
@@ -118,3 +142,110 @@ Against the ceilings: the grid point estimate (4.59 USD) is under the ceiling of
 ## 11 Spend in Task 1
 
 Balance difference (before minus after, from `GET /api/balance`): 0.3107 USD. Usage API total (`usage_usd`, 24 h): 0.31074 USD. Own estimate with the pre-reconciliation overcounting formula: 0.636 USD; with `eval_count` only: about 0.31 USD. All three are under the 2.00 USD ceiling.
+
+## 12 Task 2: elicitation run
+
+`probe/run_grid.py` has the subcommands `selftest`, `dry-run`, `run`, `account` and `report`; the client gained one field, `attempt_statuses`, the HTTP status of every attempt. Every call used `max_tokens` 16,000 and `think` omitted; the 324 cells were run in three waves (one per sample number) with a barrier between waves, at most 6 calls in flight and at most 2 per model. The cost guard (ceiling 12.00 USD, worst case reserved for calls in flight) never fired.
+
+- Run start (first `started_utc`): 2026-12-09T07:57:33Z; run end (last `finished_utc`): 2026-12-09T09:00:26Z. No restarts.
+- Final global concurrency limit: 6. Events with a 429 among the attempts: 0.
+- Errors after retries: 0 of 324 calls.
+- Cut-off responses (`done_reason` length): 3, all of `glm-5.3-flash`; of these, 1 had an empty answer (no answer within the cap); in total 1 non-error response had an empty answer.
+- Balance and usage were read before the run (2026-12-09T07:57:25Z) and after it (two consecutive snapshots, 09:11:27Z and 09:16:36Z, identical).
+
+## 13 Integrity report
+
+### 13.1 Integrity checks
+
+- line count 324: ok (324 lines)
+- distinct cell_ids 324: ok (324 distinct)
+- no duplicate cell_id: ok
+- cell_ids are exactly the planned cells: ok
+- 27 lines per model: ok (ergo=27, kimi-k3.1-pro=27, mistral-large-4=27, mimo-v2.6-pro=27, deepseek-v4-pro:0813=27, kimi-k3=27, inkling-2-small=27, minimax-m3.1-flash=27, deepseek-v4.1-flash:1017=27, mimo-v2.6-flash=27, glm-5.3-flash=27, gemma4:31b=27)
+- every prompt_sha256 equals the expected hash: ok (0 mismatches)
+- every max_tokens is 16000: ok (0 mismatches)
+- lines containing 'Authorization' or 'Bearer ' (expected 0): FAIL (1: Q3-S-kimi-k3-2)
+- first started_utc: 2026-12-09T07:57:33Z; last finished_utc: 2026-12-09T09:00:26Z
+
+### 13.2 Table A: calls, errors, cut-off, empty answers
+
+| model | class | calls | errors | cut-off | empty answers (non-error) | no answer within cap | more than one attempt | with a 429 | not measured |
+|---|---|---|---|---|---|---|---|---|---|
+| ergo | big | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| kimi-k3.1-pro | big | 27 | 0 | 0 | 0 | 0 | 1 | 0 | no |
+| mistral-large-4 | big | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| mimo-v2.6-pro | big | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| deepseek-v4-pro:0813 | big | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| kimi-k3 | big | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| inkling-2-small | small | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| minimax-m3.1-flash | small | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| deepseek-v4.1-flash:1017 | small | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| mimo-v2.6-flash | small | 27 | 0 | 0 | 0 | 0 | 0 | 0 | no |
+| glm-5.3-flash | small | 27 | 0 | 3 | 1 | 1 | 2 | 0 | no |
+| gemma4:31b | small | 27 | 0 | 0 | 0 | 0 | 1 | 0 | no |
+| total | | 324 | 0 | 3 | 1 | 1 | 4 | 0 | 0 model(s) |
+
+### 13.3 Table B: non-error calls, cut-off included
+
+| model | class | n | mean output_tokens | mean thinking chars | mean answer chars | mean answer share |
+|---|---|---|---|---|---|---|
+| ergo | big | 27 | 5611 | 131 | 3527 | 0.953 |
+| kimi-k3.1-pro | big | 27 | 5303 | 19113 | 3957 | 0.173 |
+| mistral-large-4 | big | 27 | 7190 | 21782 | 4638 | 0.195 |
+| mimo-v2.6-pro | big | 27 | 4407 | 9349 | 6446 | 0.425 |
+| deepseek-v4-pro:0813 | big | 27 | 3992 | 12613 | 2785 | 0.174 |
+| kimi-k3 | big | 27 | 5993 | 18821 | 4852 | 0.219 |
+| inkling-2-small | small | 27 | 3038 | 4267 | 6022 | 0.597 |
+| minimax-m3.1-flash | small | 27 | 7574 | 18948 | 11236 | 0.386 |
+| deepseek-v4.1-flash:1017 | small | 27 | 3717 | 11429 | 3472 | 0.236 |
+| mimo-v2.6-flash | small | 27 | 3139 | 5170 | 6235 | 0.591 |
+| glm-5.3-flash | small | 27 | 10738 | 36401 | 5100 | 0.129 |
+| gemma4:31b | small | 27 | 353 | 0 | 1234 | 1.000 |
+
+### 13.4 Table C: non-error calls, cut-off excluded
+
+| model | class | n | mean output_tokens | mean thinking chars | mean answer chars | mean answer share |
+|---|---|---|---|---|---|---|
+| ergo | big | 27 | 5611 | 131 | 3527 | 0.953 |
+| kimi-k3.1-pro | big | 27 | 5303 | 19113 | 3957 | 0.173 |
+| mistral-large-4 | big | 27 | 7190 | 21782 | 4638 | 0.195 |
+| mimo-v2.6-pro | big | 27 | 4407 | 9349 | 6446 | 0.425 |
+| deepseek-v4-pro:0813 | big | 27 | 3992 | 12613 | 2785 | 0.174 |
+| kimi-k3 | big | 27 | 5993 | 18821 | 4852 | 0.219 |
+| inkling-2-small | small | 27 | 3038 | 4267 | 6022 | 0.597 |
+| minimax-m3.1-flash | small | 27 | 7574 | 18948 | 11236 | 0.386 |
+| deepseek-v4.1-flash:1017 | small | 27 | 3717 | 11429 | 3472 | 0.236 |
+| mimo-v2.6-flash | small | 27 | 3139 | 5170 | 6235 | 0.591 |
+| glm-5.3-flash | small | 24 | 10080 | 34167 | 5344 | 0.138 |
+| gemma4:31b | small | 27 | 353 | 0 | 1234 | 1.000 |
+
+### 13.5 Spend
+
+- own estimate (peak prices, eval_count): 5.84511 USD (under 12.00: yes)
+- balance before 59.68926, after 54.03666, difference 5.65260 USD (under 12.00: yes)
+- usage API difference of totals: request_count 328, usage_usd 5.65260 (under 12.00: yes), input_tokens 52108, output_tokens 1680504
+- sum of own prompt_tokens 51444, own output_tokens 1648481; usage output_tokens difference minus own: 32023
+- measured spend minus own estimate (balance): -0.19251 USD
+
+| model | own calls | own prompt tokens | own output tokens | own estimate | usage request_count | usage output_tokens | usage usage_usd |
+|---|---|---|---|---|---|---|---|
+| ergo | 27 | 4644 | 151509 | 0.50509 | 27 | 151509 | 0.50522 |
+| kimi-k3.1-pro | 27 | 6669 | 143178 | 1.44512 | 28 | 151097 | 1.51615 |
+| mistral-large-4 | 27 | 3258 | 194120 | 0.40993 | 27 | 194120 | 0.41008 |
+| mimo-v2.6-pro | 27 | 3006 | 118976 | 0.10482 | 28 | 124423 | 0.10970 |
+| deepseek-v4-pro:0813 | 27 | 2898 | 107786 | 0.43066 | 28 | 111503 | 0.22288 |
+| kimi-k3 | 27 | 6669 | 161813 | 2.44720 | 27 | 161813 | 2.44735 |
+| inkling-2-small | 27 | 3402 | 82038 | 0.08306 | 28 | 83494 | 0.08469 |
+| minimax-m3.1-flash | 27 | 7938 | 204489 | 0.12388 | 28 | 212489 | 0.12790 |
+| deepseek-v4.1-flash:1017 | 27 | 3600 | 100355 | 0.12151 | 29 | 108247 | 0.06568 |
+| mimo-v2.6-flash | 27 | 3006 | 84754 | 0.02415 | 0 | 0 | 0.00000 |
+| glm-5.3-flash | 27 | 3141 | 289919 | 0.14543 | 30 | 320616 | 0.16098 |
+| gemma4:31b | 27 | 3213 | 9544 | 0.00427 | 0 | 0 | 0.00000 |
+
+### 13.6 Not measured (more than 9 of 27 calls cut off)
+
+none
+
+Notes on the figures above. The one line flagged in the Authorization/Bearer check (`Q3-S-kimi-k3-2`) contains the word 'Bearer' inside the model's thinking text, in a list of parts of a theory; it is model text, not a header. Four calls (`Q2-F-glm-5.3-flash-3`, `Q2-G-kimi-k3.1-pro-3`, `Q2-S-glm-5.3-flash-3`, `Q3-G-gemma4:31b-3`) had `attempt_statuses` `[null, 200]`: a first attempt ended without an HTTP status (connection error or timeout) and the client's second attempt succeeded. The usage API counts 328 requests and 1,680,504 output tokens for the grid against 324 calls and 1,648,481 own output tokens; the surplus of 4 requests and 32,023 tokens corresponds to those four first attempts having been billed. The usage API lists only ten model groups (`mimo-v2.6-flash` and `gemma4:31b` are absent from the groups although they are in the totals), so the per-model usage columns are 0 for those two and cannot be reconciled for them; the totals are complete. The estimate uses peak prices; the measured spend is lower, partly because the two `deepseek` models have off-peak prices.
+
+Ceiling for the grid: 12.00 USD; every spend figure above is under it.

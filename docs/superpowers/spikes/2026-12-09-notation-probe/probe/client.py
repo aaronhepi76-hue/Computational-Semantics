@@ -38,6 +38,7 @@ def _result(model: str) -> dict:
         "attempts": 0,
         "http_status": None,
         "think_sent": None,
+        "attempt_statuses": [],
     }
 
 
@@ -87,6 +88,7 @@ def chat(model: str, prompt: str, *, max_tokens: int = 8000, think: bool | None 
         kind, status, payload = _attempt(model, prompt, key, max_tokens, think)
         dt = time.monotonic() - t0
         out["http_status"] = status
+        out["attempt_statuses"].append(status)
         if kind == "ok":
             try:
                 data = json.loads(payload)

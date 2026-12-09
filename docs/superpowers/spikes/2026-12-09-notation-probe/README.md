@@ -283,3 +283,58 @@ none
 Notes on the figures above. The one line flagged in the Authorization/Bearer check (`Q3-S-kimi-k3-2`) contains the word 'Bearer' inside the model's thinking text, in a list of parts of a theory; it is model text, not a header. Four calls (`Q2-F-glm-5.3-flash-3`, `Q2-G-kimi-k3.1-pro-3`, `Q2-S-glm-5.3-flash-3`, `Q3-G-gemma4:31b-3`) had `attempt_statuses` `[null, 200]`: a first attempt ended without an HTTP status (connection error or timeout) and the client's second attempt succeeded. The usage API counts 328 requests and 1,680,504 output tokens for the grid against 324 calls and 1,648,481 own output tokens; the surplus of 4 requests and 32,023 tokens corresponds to those four first attempts having been billed. The usage API returns only the top 10 groups by `usage_usd` in each snapshot; eight of the twelve panel models were outside the top 10 before the grid (six of them entered it after the grid; `mimo-v2.6-flash` and `gemma4:31b` are outside it in both snapshots), so per-model usage can be reconciled only for the four models in the top 10 of both snapshots (`kimi-k3.1-pro` shows 28 = 27 calls + 1 failed first attempt); the totals are complete and reconcile. The estimate uses peak prices; the measured spend is lower, partly because the two `deepseek` models have off-peak prices.
 
 Ceiling for the grid: 12.00 USD; every spend figure above is under it.
+
+## 14 Task 3: coding
+
+### 14.1 Judges and qualifying trial
+
+Candidates trialled in the A3 order: `nemotron-3-ultra` (family `nemotron`) and `muse-spark-open` (family `muse`). Each coded the six pilot responses (Q1, variant S, first six panel models); both returned a valid reply for all six on the first call (6 of 6 valid first time, 0 after re-ask, 0 failed), so both passed and no further candidate was trialled. Judge 1 is `nemotron-3-ultra`, judge 2 is `muse-spark-open`. `data/judge_trial.jsonl` has 12 lines. Template SHA-256 `85b76fdee3efd17eed6ed3c4e615f399da2fc8a372d83b40da352e45ee8d392a`.
+
+### 14.2 Run
+
+First `started_utc` 2026-12-09T09:41:46Z (smoke run of 4 jobs, then the full run resumed it); last `finished_utc` 2026-12-09T12:20:28Z (judge 1) and 2026-12-09T11:41:08Z (judge 2). One start of the full run after the smoke run; no restarts; no HTTP 429 events; the concurrency limit stayed at 8 (4 per judge). Jobs: 323 per judge. 323 responses sent; 1 not sent (`Q3-F-glm-5.3-flash-1`, empty answer); the two non-empty cut-off responses were coded and flagged.
+
+| judge | ok | judge failures | failure reasons | re-asks | `quote_found` false |
+|---|---|---|---|---|---|
+| nemotron-3-ultra | 322 | 1 | bad_json 1 (`Q1-F-minimax-m3.1-flash-2`) | 3 | 170 |
+| muse-spark-open | 320 | 3 | cut_off 3 (`Q3-S-minimax-m3.1-flash-1`, `Q1-F-minimax-m3.1-flash-3`, `Q3-F-minimax-m3.1-flash-3`) | 8 | 6 |
+
+Judge failures are recorded, not dropped, and are 0.3 and 0.9 percent of the jobs. Judge 1's `R4_quote` is a verbatim substring of the answer (after whitespace collapse) in only 153 of 323 replies, so its `R4_quote` field is a paraphrase in more than half of the cases; this is recorded and does not affect the codes themselves, but the quote is not evidence that the quoted sentence exists.
+
+### 14.3 Integrity
+
+`probe/code_responses.py check` returned `check: ok`: 323 lines per codes file, no duplicate `cell_id`, cell ids equal the 323 coded responses, `Q3-F-glm-5.3-flash-1` absent, all line shapes valid, judge failures under 5 percent of each judge, 6 trial lines per trialled candidate, 0 hits of `Authorization` or `Bearer ` in every data file of this task, recomputed spend 8.8346 USD under the 13.00 ceiling.
+
+### 14.4 Spend
+
+Own estimate (eval_count only, peak prices): trial 0.1863, coding 8.6483, total 8.8346 USD, of which judge 1 2.1535 and judge 2 6.4948 (coding). Balance before 54.03666 (2026-12-09T09:35:56Z), after 45.32005 (two snapshots 2026-12-09T12:31:34Z and 12:36:38Z, identical), difference 8.71661 USD. Usage API difference of totals: 8.71661 USD, 682 requests, 1,464,488 input tokens, 2,095,682 output tokens. All under the 13.00 ceiling (A7). Protocol total so far: Task 1 0.3107 + Task 2 5.65260 + Task 3 8.71661 = 14.68 USD of the 30 USD cap.
+
+### 14.5 Inter-judge agreement
+
+Pairs are responses for which both judges have status ok: 319 (317 of them not cut off). Percent agreement and nominal Cohen's kappa (`unclear` and `na` are categories; `-` means pe = 1). Aggregates only.
+
+| code | n (all) | percent (all) | kappa (all) | n (not cut off) | percent (not cut off) | kappa (not cut off) |
+|---|---|---|---|---|---|---|
+| R1 | 319 | 98.4 | 0.000 | 317 | 98.4 | 0.000 |
+| R2 | 319 | 95.3 | 0.197 | 317 | 95.3 | 0.197 |
+| R3a | 319 | 99.7 | 0.000 | 317 | 99.7 | 0.000 |
+| R3b | 319 | 77.1 | 0.417 | 317 | 77.0 | 0.415 |
+| R3c | 319 | 90.6 | 0.161 | 317 | 90.5 | 0.160 |
+| R3d | 319 | 96.2 | 0.903 | 317 | 96.2 | 0.902 |
+| R3e | 319 | 96.2 | 0.917 | 317 | 96.2 | 0.916 |
+| R3f | 319 | 100.0 | - | 317 | 100.0 | - |
+| R3g | 319 | 90.0 | 0.698 | 317 | 90.2 | 0.702 |
+| R3h | 319 | 80.3 | 0.515 | 317 | 80.1 | 0.514 |
+| R3i | 319 | 82.4 | 0.524 | 317 | 82.3 | 0.523 |
+| R4 | 319 | 69.0 | 0.305 | 317 | 69.1 | 0.308 |
+| R4n | 319 | 99.7 | 0.000 | 317 | 99.7 | 0.000 |
+| R5 | 319 | 91.2 | 0.844 | 317 | 91.5 | 0.848 |
+| R5d | 319 | 92.2 | 0.843 | 317 | 92.4 | 0.848 |
+| R6 | 319 | 85.6 | 0.264 | 317 | 85.5 | 0.264 |
+| R8 | 319 | 90.6 | 0.270 | 317 | 90.5 | 0.270 |
+
+Several codes have high percent agreement but kappa near zero (R1, R3a, R4n) because one value dominates; the percent figure is then uninformative and the kappa is unstable. R4 (69.0 percent, kappa 0.305), R2, R3c, R6 and R8 show weak agreement.
+
+### 14.6 Audit sample
+
+Seed 20261209; strata are (variant, size class); 10 responses per question, 5 per (variant, size class) over the three questions (allocation of section 9.2, with D18). Strata counts (Q1: F-big 2, F-small 2, S-big 2, S-small 1, G-big 1, G-small 2; Q2: 1, 2, 2, 2, 2, 1; Q3: 2, 1, 1, 2, 2, 2). Files: `data/audit_sample.jsonl` (30 lines: audit id, question text, answer text), `data/audit_sample_key.jsonl` (30 lines), `data/audit_sample_codes.jsonl` (30 lines). The hand audit follows.

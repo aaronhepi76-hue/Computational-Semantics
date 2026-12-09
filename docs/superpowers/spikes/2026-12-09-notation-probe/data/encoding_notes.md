@@ -125,6 +125,8 @@ The kernel result of each reading is in its section. In all six the account chec
   > n_S, noise σ_S, structural content, train/test correspondence
 6. The budget, the initial parameter and the seeds.
   > identical ⟨Θ, Ω, X, b, θ₀, seeds⟩
+7. The measurement's dependence on the system's test data: `measure` connects only `fhat` and `perf`, but the reading's metric also takes the test split of the system's data.
+  > Performance: *p(S, θ) = M(f̂_θ, D_te,S)*.
 
 ### Kernel result
 
@@ -197,6 +199,8 @@ Validated true. Check status: refuted; false: NonCircular; nc_failed_clause NC-2
   > \(q_s\), determined mainly by \(C_s\) and the resulting executable
 6. The caution that the observation is not yet a validated causal effect.
   > it is not yet assumed to be a validated causal effect.
+7. The toolchain's input on the untreated arm: `toolchain` connects `kx`, `sys` and `exe` only, but the reading has C map K (when z = 0) or K_X (when z = 1); `k` and `z` are not in its footprint.
+  > Maps \(K\) or \(K_X\) to executable code \(E_s^z\).
 
 ### Kernel result
 
@@ -335,6 +339,8 @@ Validated true. Check status: refuted; false: F1,NonCircular; nc_failed_clause N
   > **Correctness reading.** $X$ returns wrong output / raises / times out on $[a,b]$.
 7. Reading 3, the measurement or readout reading.
   > **Measurement/readout reading.** $X$ behaves continuously across $[a,b]$
+8. The arguments of the outcome measure: `measurement` connects only `out` and `mu_ok`, but the reading's measure takes the interval I and the condition set C as arguments.
+  > an outcome measure on interval $I$ under condition set $C$
 
 ### Kernel result
 
@@ -361,6 +367,8 @@ Validated true. Check status: refuted; false: NonCircular; nc_failed_clause NC-2
   > (∈ {logical, metaphysical, nomological-under-our-laws, actual})
 6. The fairness criteria of a test (one parameter varied, other axioms preserved).
   > F3: exactly one parameter is varied (isolation)
+  > F2: F_Y remains evaluable in Σ′;
+  > F4: neither spec rejects the description of p itself
 
 ### (2) Required but not stated
 
@@ -413,6 +421,9 @@ Validated true. Check status: refuted; false: NonCircular; nc_failed_clause NC-2
   > O1** — identity of X (hence content of AX, grain x₄, whether agent-causation is in Dom(C)). Not given.
 9. The falsification condition of the candidate.
   > some fair test T_k flips the verdict while isolating a component outside {x₂↓G_A, SRC, b₁/b₂}
+10. The other components of X's axiom set, x₁ (scope), x₃ (what grounds C) and x₄ (grain), which have no port, although the candidate makes the conflict conditional on x₁ and x₄ and tests T5 and T6 probe x₃, x₄ and x₁; only x₂ is a port (`x_nec`).
+  > conflict with ALT arises only if x₂ is (a) universal in scope (x₁), (b) necessitarian in strength, and (c) fine-grained (x₄).
+  > x₃ what grounds C (regularity / counterfactual–intervention / production / powers)
 
 ### Kernel result
 

@@ -410,11 +410,11 @@ Discards: none. Each chosen response was read in full before encoding. The readi
 
 | cell_id | variant | model | size | ports | max_domain | parts | changes | tests | question kind | behaviour forms | validated | check status | path | ms | items (1)/(2)/(3) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Q1-S-glm-5.3-flash-2 | S | glm-5.3-flash | small | 9 | 2 | 8 | 4 | 4 | production | expression | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | z3 | 254.3 | 4/15/6 |
-| Q1-S-kimi-k3.1-pro-3 | S | kimi-k3.1-pro | big | 11 | 2 | 10 | 6 | 6 | production | expression | true | refuted; false: F1,NonCircular; nc_failed_clause=NC-2b | z3 | 237.6 | 5/15/6 |
+| Q1-S-glm-5.3-flash-2 | S | glm-5.3-flash | small | 9 | 2 | 8 | 4 | 4 | production | expression | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | z3 | 254.3 | 4/15/7 |
+| Q1-S-kimi-k3.1-pro-3 | S | kimi-k3.1-pro | big | 11 | 2 | 10 | 6 | 6 | production | expression | true | refuted; false: F1,NonCircular; nc_failed_clause=NC-2b | z3 | 237.6 | 5/15/7 |
 | Q2-G-deepseek-v4-pro:0813-3 | G | deepseek-v4-pro:0813 | big | 9 | 2 | 9 | 3 | 3 | production | expression | true | refuted; false: F1,NonCircular; nc_failed_clause=NC-2b | z3 | 385.2 | 4/14/8 |
-| Q2-G-mimo-v2.6-flash-3 | G | mimo-v2.6-flash | small | 7 | 2 | 6 | 6 | 6 | production | (none: all full_rel) | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | finite | 76.8 | 3/13/7 |
-| Q3-G-glm-5.3-flash-1 | G | glm-5.3-flash | small | 7 | 2 | 4 | 3 | 3 | production | expression | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | z3 | 75.3 | 6/14/9 |
+| Q2-G-mimo-v2.6-flash-3 | G | mimo-v2.6-flash | small | 7 | 2 | 6 | 6 | 6 | production | (none: all full_rel) | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | finite | 76.8 | 3/13/8 |
+| Q3-G-glm-5.3-flash-1 | G | glm-5.3-flash | small | 7 | 2 | 4 | 3 | 3 | production | expression | true | refuted; false: NonCircular; nc_failed_clause=NC-2b | z3 | 75.3 | 6/14/10 |
 | Q3-G-kimi-k3-3 | G | kimi-k3 | big | 6 | 3 | 6 | 4 | 4 | production | expression | true | refuted; false: F1,NonCircular; nc_failed_clause=NC-2b | z3 | 71.7 | 5/13/8 |
 
 `ms` is wall-clock time from the first validation call to the end of the account check, in one run of `run`; it varies from run to run (an earlier run of the same encodings gave 108 to 619 ms for the solver readings). In all six the account check returned `refuted` with the non-circularity clause NC-2b failing (F1 also false in three). This is the answer to "does the reading's own mirror candidate pass the check on the reading's own system as encoded"; it is not a judgement on the question (D9). The finite evaluator answered, with no solver call, only in the reading whose relations are all `full_rel`; in the five readings with an expression relation the solver was used. This is an observation of six encodings, not a finding about the evaluator in general.

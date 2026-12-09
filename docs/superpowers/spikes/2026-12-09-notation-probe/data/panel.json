@@ -1,0 +1,205 @@
+{
+ "big": [
+  "ergo",
+  "kimi-k3.1-pro",
+  "mistral-large-4",
+  "mimo-v2.6-pro",
+  "deepseek-v4-pro:0813",
+  "kimi-k3"
+ ],
+ "small": [
+  "inkling-2-small",
+  "minimax-m3.1-flash",
+  "deepseek-v4.1-flash:1017",
+  "mimo-v2.6-flash",
+  "glm-5.3-flash",
+  "gemma4:31b"
+ ],
+ "excluded": [
+  {
+   "model": "glm-5.4",
+   "reason": "empty content"
+  },
+  {
+   "model": "hy4",
+   "reason": "empty content"
+  },
+  {
+   "model": "clef:27b",
+   "reason": "pilot error: HTTP 400: clef:27b is a decision model and only supports /v1/systemone (ref: 0e8d9e89-9888-4bec-a69b-e9c4e774795c)"
+  },
+  {
+   "model": "deepseek-v4.1-flash",
+   "reason": "older tag of the same model: deepseek-v4.1-flash:1017"
+  },
+  {
+   "model": "glm-5.3",
+   "reason": "empty content"
+  },
+  {
+   "model": "beam",
+   "reason": "unclassifiable: no listed size and no tier word"
+  },
+  {
+   "model": "muse-spark-open",
+   "reason": "unclassifiable: no listed size and no tier word"
+  },
+  {
+   "model": "glm-5.2",
+   "reason": "unclassifiable: no listed size and no tier word"
+  },
+  {
+   "model": "minimax-m3",
+   "reason": "unclassifiable: no listed size and no tier word"
+  },
+  {
+   "model": "kimi-k2.7-code",
+   "reason": "class full"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "reason": "class full"
+  },
+  {
+   "model": "kimi-k2.6",
+   "reason": "class full"
+  },
+  {
+   "model": "nemotron-3-super",
+   "reason": "class full"
+  }
+ ],
+ "rule": "Plan rule: from the listed models last modified in 2026 that answer the pilot prompt, class by listed size or, without size, by tier words in name or documentation; six big and six small, at most two per family, preferring the most recently modified. Interpretations: (1) candidates = listed models with modified_at in 2026; (2) tags of one base name count as one model, the most recently modified tag is kept; (3) answers = pilot line with error null and non-empty stripped content (truncated non-empty counts); (4) models with size > 0 are big if size >= median of the eligible sized models, else small; size beats tier words; size 0 or absent: tier words in the name (flash/small/mini small; pro/ultra/large big), else the library page description, else excluded as unclassifiable; (5) family = leading run of letters of the name, cap of two across the whole panel; (6) walk classified eligible models by modified_at descending (ties by name), add to class if class has <6 and family <2, else exclude (class full / family cap); (7) a class under six stops the process.",
+ "median_size_bytes": 542177872920,
+ "classification": [
+  {
+   "model": "ergo",
+   "modified_at": "2026-12-01T09:00:00-08:00",
+   "size": 626061868552,
+   "family": "ergo",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "inkling-2-small",
+   "modified_at": "2026-11-12T09:00:00-08:00",
+   "size": 383072987216,
+   "family": "inkling",
+   "class": "small",
+   "basis": "size"
+  },
+  {
+   "model": "kimi-k3.1-pro",
+   "modified_at": "2026-11-04T08:00:00-08:00",
+   "size": 1561293160568,
+   "family": "kimi",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "minimax-m3.1-flash",
+   "modified_at": "2026-10-19T09:00:00-07:00",
+   "size": 0,
+   "family": "minimax",
+   "class": "small",
+   "basis": "name tier word: flash"
+  },
+  {
+   "model": "deepseek-v4.1-flash:1017",
+   "modified_at": "2026-10-17T03:00:00-07:00",
+   "size": 486723007816,
+   "family": "deepseek",
+   "class": "small",
+   "basis": "size"
+  },
+  {
+   "model": "mistral-large-4",
+   "modified_at": "2026-10-06T06:00:00-07:00",
+   "size": 0,
+   "family": "mistral",
+   "class": "big",
+   "basis": "name tier word: large"
+  },
+  {
+   "model": "mimo-v2.6-flash",
+   "modified_at": "2026-09-22T09:00:00-07:00",
+   "size": 168268709272,
+   "family": "mimo",
+   "class": "small",
+   "basis": "size"
+  },
+  {
+   "model": "mimo-v2.6-pro",
+   "modified_at": "2026-09-22T09:00:00-07:00",
+   "size": 542177872920,
+   "family": "mimo",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "glm-5.3-flash",
+   "modified_at": "2026-08-26T07:00:00-07:00",
+   "size": 328250014584,
+   "family": "glm",
+   "class": "small",
+   "basis": "size"
+  },
+  {
+   "model": "deepseek-v4-pro:0813",
+   "modified_at": "2026-08-13T08:00:00-07:00",
+   "size": 892744322880,
+   "family": "deepseek",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "kimi-k3",
+   "modified_at": "2026-07-27T08:00:00-07:00",
+   "size": 1560860324864,
+   "family": "kimi",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "kimi-k2.7-code",
+   "modified_at": "2026-06-12T00:00:00Z",
+   "size": 595148192736,
+   "family": "kimi",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "nemotron-3-ultra",
+   "modified_at": "2026-06-04T00:00:00Z",
+   "size": 0,
+   "family": "nemotron",
+   "class": "big",
+   "basis": "name tier word: ultra"
+  },
+  {
+   "model": "kimi-k2.6",
+   "modified_at": "2026-04-20T00:00:00Z",
+   "size": 595148192736,
+   "family": "kimi",
+   "class": "big",
+   "basis": "size"
+  },
+  {
+   "model": "gemma4:31b",
+   "modified_at": "2026-04-02T09:00:00-08:00",
+   "size": 62546177752,
+   "family": "gemma",
+   "class": "small",
+   "basis": "size"
+  },
+  {
+   "model": "nemotron-3-super",
+   "modified_at": "2026-03-11T00:00:00Z",
+   "size": 230500000000,
+   "family": "nemotron",
+   "class": "small",
+   "basis": "size"
+  }
+ ],
+ "listed_at_utc": "2026-12-09T07:30:58Z"
+}

@@ -4,6 +4,16 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-10
 
+### CFS revision: the owner's first decision
+- The owner confirmed the role the later text gives a single reasoner (it may propose,
+  criticise itself, own its work and create explanatory knowledge alone; help from others
+  is recorded and not required) and decided that the partly institutional character of
+  knowledge creation is not to be written into the semantics.
+- Ledger (`semantics/spec/04_decision_brief.md`): the end of section 8 now lists the
+  decisions the owner has taken, with the owner's words and a reading of what they settle.
+  For the choices of theory this decides T-02 and T-08 (the theory stays); the rest of
+  Y1 to Y5 is open.
+
 ### CFS revision: audit of the later text
 - `semantics/audit/12_later_text_audit/` (start with `00_index.md`): four auditors checked
   the later text of the semantics (`semantics/claude_fable_semantics_later_text.md`), one

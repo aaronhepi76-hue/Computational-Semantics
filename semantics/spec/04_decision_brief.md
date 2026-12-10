@@ -111,7 +111,7 @@ the design conversation, except the two that A4 and A9 cover.
 
 Section 7 lists candidate additions X1 to X20 from the external review of 2026-12-10 (audit 08); they are not yet worked up and are not part of this table.
 
-Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps, a later text of the semantics and the audit of that text) and lists five decisions, Y1 to Y5; they are not part of this table either.
+Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps, a later text of the semantics and the audit of that text) and lists five decisions, Y1 to Y5; they are not part of this table either. Decisions the owner has taken since 2026-12-10 are recorded at the end of section 8.
 
 ## 3. Group A: decisions needed before the notation's design document
 
@@ -547,3 +547,38 @@ Added on 2026-12-10, after the audit of the later text. It approves nothing.
   intent (C-01). Whether Build already rejects padding is still untested.
 - **G-04.** The audit corrects the register's status for G-04 in the later text from
   partly closed to open (report 03, section 8).
+
+### Decisions the owner has taken (from 2026-12-10)
+
+Each entry gives the owner's words and then the orchestrating session's reading of what
+they settle. The reading is a reading: the owner corrects it if it is wrong. Only what is
+listed here is decided.
+
+**Decision 1, 2026-12-10: the role of a single reasoner.** The owner was told what the
+audit found the later text to say: one reasoner may propose, criticise itself, own its
+work and create explanatory knowledge alone; help from others has to be recorded and
+credited to the setting it happened in, but nothing requires it; and the text takes no
+side on whether criticism by others is necessary. Asked what a single reasoner can and
+cannot do alone, the owner answered:
+
+> Your position on a single reasoner in the previous reply is correct. The only difference
+> is knowledge creation, beyond natural selection, is partially institutional. But upon
+> reconsideration, that does not need to go into the semantics.
+
+Reading:
+
+- The role the later text gives a single reasoner is the one the owner intends. The
+  revision does not change what the theory claims there.
+- The owner holds that the creation of knowledge, other than by natural selection, is
+  partly institutional, and has decided that this is not to be written into the semantics.
+- For Y4: the theory stays where it is on T-02 (no critic independent of the criticised
+  history is required), and nothing is added for T-08 (traditions of criticism and
+  institutions). T-06 (objectivity) was not addressed by name. The other thirteen choices
+  of theory are untouched.
+- For groups 9 and 10 of the audit's index: the social clauses the later text already has
+  are repaired as they stand (undefined names, the rules for recording contributions, the
+  setting index), and no new social or institutional requirement is added. Three questions
+  in those groups still need the owner's word when the groups are reached: whether a
+  license is a status a lone system can hold (C-11), whether deployment and newness are
+  relative to the setting (C-05), and what the exception for groups licenses (C-13).
+- Y1, Y2, Y3 and Y5 are untouched.

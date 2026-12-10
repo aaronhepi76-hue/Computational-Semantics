@@ -60,7 +60,7 @@ File: `research_notes/Symbolic cognition across minds and machines/NN_slug.md`.
 id: "NN"
 slug: slug
 title: Full subtopic title
-cluster: A | B | C | D
+cluster: A | B | C | D | E
 status: draft            # draft -> verified (set by the verifier)
 created: YYYY-MM-DD
 method: LLM-assisted literature search; see workflows/

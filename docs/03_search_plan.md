@@ -1,8 +1,8 @@
 ---
 title: Search plan and chapter map
 project: Symbolic cognition across minds and machines
-version: 1.1
-date: 2026-12-05
+version: 1.2
+date: 2026-12-10
 status: active
 ---
 
@@ -16,6 +16,16 @@ notes and chapters; the gap plan, including the gaps deferred, is in `workflows/
 key questions, seed landmarks) are in `workflows/topics.json`, which is also the input to
 the research workflow. Subtopics are grouped into clusters only so that the work can run
 in parallel; the clusters carry no theoretical meaning.
+
+On 2026-12-10 five further subtopics (22 to 26, cluster E) were added under `ADR-0005`.
+They ask what is known about turning an informally stated question into a checkable formal
+problem: the accuracy of machine-written behavioural models, the construction of checking
+methods, problem formulation and theory revision, the transfer of known methods to novel
+problems, and the formalisation of philosophical claims. Each question is worded so that
+a negative answer is as reportable as a positive one, and the notes are evidential
+content under `ADR-0006`: researchers and verifiers do not read `semantics/` or
+`src/fable_harness/`. The briefs are in `workflows/topics.json`. Cluster E has no chapter
+yet; it is run one subtopic at a time.
 
 ## Subtopics
 
@@ -42,6 +52,11 @@ in parallel; the clusters carry no theoretical meaning.
 | 19 | Gap: causal-counterfactual inference and recursive mentalising across animals, humans and LLMs | D | RQ3, RQ4 |
 | 20 | Gap: counter-evidence for the symbolic camp: solved compositional benchmarks, syntax in LMs, verifier-trained reasoning models | D | RQ4, RQ5 |
 | 21 | Gap: conceptual bootstrapping beyond number, infants and external symbols, classical accounts of human uniqueness | D | RQ3 |
+| 22 | Accuracy of machine-written behavioural models of systems, and detection of their errors without a reference | E | RQ4 |
+| 23 | Automatic construction of checking methods: the test-oracle problem, specification mining, machine-written tests and verifiers | E | RQ4 |
+| 24 | Problem formulation, hypothesis generation and theory revision: how ill-defined problems are made well defined | E | RQ3, RQ6 |
+| 25 | Adapting known methods to verifiably novel problems: analogical transfer in people; models and hybrid systems on contamination-controlled tasks | E | RQ3, RQ4 |
+| 26 | Formal readings of philosophical and conceptual claims: formalisms, plurality of formalisations, machine and expert agreement | E | RQ1, RQ6 |
 
 In the chapter map, notes in parentheses are secondary sources: chapter writers read only
 their relevant sections.

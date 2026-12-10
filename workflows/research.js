@@ -1,7 +1,7 @@
 export const meta = {
   name: 'symbolic-cognition-research',
   description: 'Research a set of review subtopics, then adversarially verify every citation in each subtopic',
-  whenToUse: 'Layer-1 research for the symbolic-cognition literature review; args = {root, title, skill, topics, all_topics}',
+  whenToUse: 'Layer-1 research for the symbolic-cognition literature review; args = {root, title, skill, topics, all_topics}; optional: model, verify_model, created, depth, extra, extra_verify',
   phases: [
     { title: 'Research', detail: 'one researcher per subtopic writes notes and returns its citation list' },
     { title: 'Verify', detail: 'verifiers check each citation against authoritative records and the claim it supports' },
@@ -16,6 +16,14 @@ const NOTES = `${ROOT}/research_notes/${TITLE}`
 const ALL = A.all_topics || []
 const TOPICS = (A.topics || []).map(id => ALL.find(o => o.id === id)).filter(Boolean)
 const CHUNK = 25
+// Optional settings (added 2026-12-10 for cluster E). Defaults reproduce the original runs.
+const MODEL = A.model
+const VERIFY_MODEL = A.verify_model || A.model
+const CREATED = A.created || '2026-12-05'
+const DEPTH = A.depth || 'This is an exhaustive review, so aim for roughly 40 to 80 distinct real sources and notes of roughly 5,000 to 9,000 words.'
+const EXTRA = A.extra ? `\n\nADDITIONAL RULES FOR THIS RUN. ${A.extra}` : ''
+const EXTRA_VERIFY = A.extra_verify ? `\n\nADDITIONAL RULES FOR THIS RUN. ${A.extra_verify}` : ''
+const withModel = (o, m) => (m ? { ...o, model: m } : o)
 
 const CITATION = {
   type: 'object',
@@ -89,13 +97,13 @@ Use them to confirm DOIs, years, venues and abstracts. The Semantic Scholar API 
 
 OUTPUT FILE. Write your notes to exactly this path (the directory exists; quote the path in shell commands because it contains spaces):
   ${path}
-Write only that one file. Set front matter status: draft and created: 2026-12-05.
+Write only that one file. Set front matter status: draft and created: ${CREATED}.
 
-DEPTH AND QUALITY. This is an exhaustive review, so aim for roughly 40 to 80 distinct real sources and notes of roughly 5,000 to 9,000 words. Prefer primary experimental papers and peer-reviewed reviews or target articles. For each landmark experiment or result, record the paradigm, the species or population, the key manipulation, the key result, what it shows about symbolic representation, its Marr level, and its replication status, in the protocol's landmark table. Give exact bibliographic details. Tag every numbered finding with a Marr level and an evidence type. Map the debates relevant to your subtopic with the positions and exact citations on each side. Mark preprints as preprints and non-peer-reviewed items as such.
+DEPTH AND QUALITY. ${DEPTH} Prefer primary experimental papers and peer-reviewed reviews or target articles. For each landmark experiment or result, record the paradigm, the species or population, the key manipulation, the key result, what it shows about symbolic representation, its Marr level, and its replication status, in the protocol's landmark table. Give exact bibliographic details. Tag every numbered finding with a Marr level and an evidence type. Map the debates relevant to your subtopic with the positions and exact citations on each side. Mark preprints as preprints and non-peer-reviewed items as such.
 
 FRAMING (charter section 4). Do not frame any intelligence as Bayesian inference, predictive processing, free-energy minimisation, connectionist pattern matching or next-token prediction, and do not adopt scaling narratives or autocomplete deflationism. Statistical or associationist models appear only as targets of symbolic-camp refutations, in one or two sentences, with the weight on the refutation. Honesty clause: report notable challenges and failed replications of symbolic-camp claims, with the camp's response where one exists.
 
-RETURN. Your final output is the structured object. citations must list EVERY source cited anywhere in your notes, with exactly the keys used in the notes, so that a verifier can check each one.`
+RETURN. Your final output is the structured object. citations must list EVERY source cited anywhere in your notes, with exactly the keys used in the notes, so that a verifier can check each one.${EXTRA}`
 }
 
 function verifyPrompt(t, chunk, part, nparts, allKeys) {
@@ -122,14 +130,14 @@ For each citation:
 4. Edit the notes file in place, changing nothing else: fix wrong bibliographic fields in the Sources section and in the text; mark each source line with its status (verified, corrected, unverifiable); for unverifiable, append [UNVERIFIED] after each use of the key in the text; for not_found, replace the key in the text with [REMOVED: citation not found] and rewrite or delete the claim it supported; for partially or misrepresented, rewrite the claim so it matches the source and append [corrected by verifier]. ${last ? 'When you are done, set the front-matter status to verified.' : ''}
 5. Write the JSON file ${jsonPath} containing a JSON array with one record per citation you checked, with exactly the fields given in the protocol, section 4 (key, entry_type, authors as "Family, Given" strings, year as a number, title, venue, volume, issue, pages, publisher, doi, url, peer_reviewed, status, claim_fidelity, evidence_url, note). Use the corrected values. Make sure the file is valid JSON (check it with python3 -m json.tool).
 
-Return the structured object: json_path, and one result per citation checked.`
+Return the structured object: json_path, and one result per citation checked.${EXTRA_VERIFY}`
 }
 
 log(`Researching ${TOPICS.length} subtopics: ${TOPICS.map(t => t.id).join(', ')}`)
 
 const results = await pipeline(
   TOPICS,
-  t => agent(researchPrompt(t), { label: `research:${t.id}_${t.slug}`, phase: 'Research', schema: RESEARCH_SCHEMA }),
+  t => agent(researchPrompt(t), withModel({ label: `research:${t.id}_${t.slug}`, phase: 'Research', schema: RESEARCH_SCHEMA }, MODEL)),
   async (r, t) => {
     if (!r) { log(`research ${t.id} returned nothing`); return { id: t.id, slug: t.slug, failed: true } }
     const cites = r.citations || []
@@ -140,7 +148,7 @@ const results = await pipeline(
     const verdicts = []
     const jsonPaths = []
     for (let k = 0; k < chunks.length; k++) {
-      const v = await agent(verifyPrompt(t, chunks[k], k + 1, chunks.length, allKeys), { label: `verify:${t.id}_p${k + 1}`, phase: 'Verify', schema: VERIFY_SCHEMA })
+      const v = await agent(verifyPrompt(t, chunks[k], k + 1, chunks.length, allKeys), withModel({ label: `verify:${t.id}_p${k + 1}`, phase: 'Verify', schema: VERIFY_SCHEMA }, VERIFY_MODEL))
       if (v) { verdicts.push(...(v.results || [])); jsonPaths.push(v.json_path) }
       else log(`verifier ${t.id} part ${k + 1} returned nothing`)
     }

@@ -866,5 +866,163 @@
       "13",
       "00"
     ]
+  },
+  {
+    "id": "22",
+    "slug": "machine_written_behavioural_models",
+    "cluster": "E",
+    "title": "Accuracy of machine-written behavioural models of systems, and detection of their errors without a reference",
+    "objective": "Establish what is known empirically about how often language models are wrong when they write formal or semi-formal descriptions of how the components of a system behave (rules, equations, tables, planning domain models, simulators, specifications extracted from code or documents), what kinds of error occur, and which methods detect such errors when no ground-truth reference is available. Cover how facts of different provenance (measured data, supplied documents, the model's own knowledge) are kept apart and combined. Report results in both directions. Extends note 11; cite and build on it, do not repeat it.",
+    "key_questions": [
+      "Where a language model writes a domain model, simulator or specification and experts or equivalence checks supply ground truth, what are the error rates and error types, by domain and by size of task? Start from the planning-domain-model line in note 11 and follow it forward to 2026.",
+      "How accurate are behavioural descriptions extracted from supplied documents or source code (specification mining, invariant extraction, behavioural claims in code summaries), compared with descriptions written from the model's own knowledge?",
+      "Which methods detect errors without a reference (agreement across samples, round-trip or back-translation checks, disagreement between models, execution against observations, formal equivalence or satisfiability checks), and what hit rates and false-alarm rates have been measured? Include negative results on self-critique.",
+      "How do existing systems keep facts of different provenance apart and combine them (provenance tracking, truth maintenance, assumption-based reasoning), and is there evidence that marking provenance changes outcomes?",
+      "Is there evidence that the error problem cannot be solved without an expert in the loop, and how strong is it?"
+    ],
+    "seeds": [
+      "Guan, Valmeekam, Sreedharan & Kambhampati 2023 Leveraging pre-trained large language models to construct and utilize world models for model-based task planning NeurIPS (already verified in this repository as guan2023leveraging)",
+      "Kambhampati et al. 2024 LLMs can't plan, but can help planning in LLM-Modulo frameworks ICML (unverified seed)",
+      "Stechly, Valmeekam & Kambhampati 2024 On the self-verification limitations of large language models on reasoning and planning tasks (unverified seed)",
+      "Oswald et al. 2024 Large language models as planning domain generators ICAPS (unverified seed)",
+      "Wu et al. 2022 Autoformalization with large language models NeurIPS (unverified seed)",
+      "Pan et al. 2023 Logic-LM EMNLP Findings (unverified seed)",
+      "Olausson et al. 2023 LINC EMNLP (unverified seed)",
+      "Manakul, Liusie & Gales 2023 SelfCheckGPT EMNLP (unverified seed)",
+      "Doyle 1979 A truth maintenance system Artificial Intelligence (unverified seed)",
+      "de Kleer 1986 An assumption-based TMS Artificial Intelligence (unverified seed)"
+    ],
+    "chapters": [
+      "11"
+    ]
+  },
+  {
+    "id": "23",
+    "slug": "checking_methods_oracle_problem",
+    "cluster": "E",
+    "title": "Automatic construction of checking methods: the test-oracle problem, specification mining, and machine-written tests and verifiers",
+    "objective": "Establish what is known about whether an automated system, given an informally stated question or requirement, can produce a checking procedure (a test, metric, verifier, invariant or formal specification) whose correctness can itself be established, and about the limits of doing so: from the software-testing literature on the oracle problem, through specification mining and program synthesis, to recent work in which language models write tests, verifiers, evaluators or reward functions. Report results in both directions. Extends note 11; cite and build on it, do not repeat it.",
+    "key_questions": [
+      "What does the software-testing literature establish about the test-oracle problem: which kinds of oracle can be derived automatically (implicit oracles, metamorphic relations, differential testing, mined specifications), and what remains dependent on a reference written by a person?",
+      "When language models write unit tests, assertions, property-based tests, invariants, formal specifications or verifiers, how often do the generated checkers accept wrong behaviour or reject correct behaviour, as measured by mutation testing, formal checking or expert review?",
+      "In systems where a model proposes and an evaluator selects (program search, evaluator-guided discovery, generated reward or metric functions), who wrote the evaluator? Is there any demonstrated case in which the evaluator itself was machine-constructed and independently shown to be correct?",
+      "What methods exist for certifying a generated checker without a reference written by a person (cross-checking independent checkers, proof-carrying results, checking against a formal semantics, metamorphic properties), and what are their known limits, including theoretical ones?",
+      "How do human experts choose or construct a method of checking for a problem of an unfamiliar kind, and is there empirical work on that process (choice of methodology, operationalisation, construct validity)?"
+    ],
+    "seeds": [
+      "Barr, Harman, McMinn, Shahbaz & Yoo 2015 The oracle problem in software testing: a survey IEEE Transactions on Software Engineering (unverified seed)",
+      "Weyuker 1982 On testing non-testable programs The Computer Journal (unverified seed)",
+      "Chen, Cheung & Yiu 1998 Metamorphic testing: a new approach for generating next test cases (HKUST technical report) (unverified seed)",
+      "Ernst, Cockrell, Griswold & Notkin 2001 Dynamically discovering likely program invariants to support program evolution IEEE TSE (unverified seed)",
+      "Ammons, Bodik & Larus 2002 Mining specifications POPL (unverified seed)",
+      "Claessen & Hughes 2000 QuickCheck ICFP (unverified seed)",
+      "Chen et al. 2023 CodeT: code generation with generated tests ICLR (unverified seed)",
+      "Romera-Paredes et al. 2024 Mathematical discoveries from program search with large language models Nature (unverified seed)",
+      "Ma et al. 2024 Eureka: human-level reward design via coding large language models ICLR (unverified seed)",
+      "Kambhampati et al. 2024 LLMs can't plan, but can help planning in LLM-Modulo frameworks ICML (unverified seed)"
+    ],
+    "chapters": [
+      "11"
+    ]
+  },
+  {
+    "id": "24",
+    "slug": "problem_formulation_theory_revision",
+    "cluster": "E",
+    "title": "Problem formulation, hypothesis generation and theory revision: how ill-defined problems are made well defined",
+    "objective": "Establish what cognitive science and computing know about how ill-defined problems are turned into well-defined ones, how hypotheses and explanations are generated (abduction), how theories are revised when new data arrives, and what these operations cost computationally. Give the symbolic accounts (problem spaces, representation change, model-based reasoning, abductive and inductive logic programming, belief revision) and the evidence that challenges them. Extends notes 13 and 21; cite and build on them, do not repeat them.",
+    "key_questions": [
+      "What do classical and current accounts say about ill-structured problems and problem finding (Reitman; Simon; Newell and Simon's problem-space theory; Getzels and Csikszentmihalyi; representational change in insight), and what experimental evidence supports or challenges them?",
+      "What have computational scientific-discovery systems achieved and failed at (BACON and its successors, equation discovery, robot scientists, recent language-model-driven discovery systems), specifically at formulating a problem as opposed to solving one already formulated?",
+      "What is established about abduction and hypothesis generation: formal accounts, complexity results, implemented systems such as abductive logic programming, and human performance?",
+      "What is established about theory and belief revision: the AGM postulates and their critics, implemented revision and truth-maintenance systems, complexity results including parameterised ones, and psychological evidence on conceptual change (cross-reference note 21)?",
+      "How do mixed-initiative systems elicit and refine a problem statement with a person (requirements elicitation, clarification questions, problem-structuring methods), and what evidence is there that they improve outcomes?",
+      "Is there evidence that problem formulation depends on knowledge that cannot be made explicit, or that realistic revision problems fall outside the tractable ranges?"
+    ],
+    "seeds": [
+      "Simon 1973 The structure of ill structured problems Artificial Intelligence (unverified seed)",
+      "Reitman 1965 Cognition and Thought (Wiley) (unverified seed)",
+      "Newell & Simon 1972 Human Problem Solving (Prentice-Hall) (unverified seed)",
+      "Getzels & Csikszentmihalyi 1976 The Creative Vision (Wiley) (unverified seed)",
+      "Langley, Simon, Bradshaw & Zytkow 1987 Scientific Discovery: Computational Explorations of the Creative Processes (MIT Press) (unverified seed)",
+      "King et al. 2004 Functional genomic hypothesis generation and experimentation by a robot scientist Nature (unverified seed)",
+      "King et al. 2009 The automation of science Science (unverified seed)",
+      "Schmidt & Lipson 2009 Distilling free-form natural laws from experimental data Science (unverified seed)",
+      "Alchourron, Gardenfors & Makinson 1985 On the logic of theory change Journal of Symbolic Logic (unverified seed)",
+      "Bylander, Allemang, Tanner & Josephson 1991 The computational complexity of abduction Artificial Intelligence (unverified seed)",
+      "Eiter & Gottlob 1995 The complexity of logic-based abduction Journal of the ACM (unverified seed)",
+      "Kakas, Kowalski & Toni 1992 Abductive logic programming Journal of Logic and Computation (unverified seed)",
+      "Knoblich, Ohlsson, Haider & Rhenius 1999 Constraint relaxation and chunk decomposition in insight problem solving JEP: Learning, Memory, and Cognition (unverified seed)",
+      "van Rooij 2008 The tractable cognition thesis Cognitive Science (unverified seed)",
+      "Nersessian 2008 Creating Scientific Concepts (MIT Press) (see note 21)"
+    ],
+    "chapters": [
+      "07",
+      "13"
+    ]
+  },
+  {
+    "id": "25",
+    "slug": "method_transfer_novel_problems",
+    "cluster": "E",
+    "title": "Adapting known methods to verifiably novel problems: analogical transfer in people, and language models and hybrid systems on contamination-controlled tasks",
+    "objective": "Establish how well people, language models and hybrid systems (a model working with a symbolic checker or solver) adapt a known method to a problem unlike those previously met, when novelty is verified rather than assumed; what helps; and whether feedback from a sound checker closes the gap. Report results in both directions. Extends notes 09 and 20; cite and build on them, do not repeat them.",
+    "key_questions": [
+      "What does the analogical-transfer literature establish about spontaneous and prompted transfer of a solution method to a structurally similar but superficially different problem (Gick and Holyoak; structure mapping; expert and novice differences; far transfer), including failed replications and critiques?",
+      "On procedurally generated, counterfactual, renamed or post-cutoff tasks, how far does language-model performance fall relative to familiar versions, by task family, and has this changed with later models up to 2026?",
+      "Do hybrid systems with external verification or tool feedback (propose-and-check loops, solver-backed pipelines, counterexample-guided refinement) recover performance on verified-novel problems, and where do they still fail?",
+      "Is there evidence of models or hybrid systems constructing a new method by modifying or combining known ones (algorithm adaptation, synthesis by analogy, library learning), as distinct from applying a known method?",
+      "How is novelty verified in these studies, and how sound are those verifications?"
+    ],
+    "seeds": [
+      "Gick & Holyoak 1980 Analogical problem solving Cognitive Psychology (unverified seed)",
+      "Gick & Holyoak 1983 Schema induction and analogical transfer Cognitive Psychology (unverified seed)",
+      "Gentner 1983 Structure-mapping: a theoretical framework for analogy Cognitive Science (unverified seed)",
+      "Chi, Feltovich & Glaser 1981 Categorization and representation of physics problems by experts and novices Cognitive Science (unverified seed)",
+      "Detterman 1993 The case for the prosecution: transfer as an epiphenomenon (in Detterman & Sternberg, Transfer on Trial) (unverified seed)",
+      "Barnett & Ceci 2002 When and where do we apply what we learn? A taxonomy for far transfer Psychological Bulletin (unverified seed)",
+      "Wu et al. 2024 Reasoning or reciting? Exploring the capabilities and limitations of language models through counterfactual tasks NAACL (unverified seed)",
+      "Mirzadeh et al. 2025 GSM-Symbolic ICLR (unverified seed)",
+      "Valmeekam et al. 2023 PlanBench NeurIPS Datasets and Benchmarks (unverified seed)",
+      "Chollet 2019 On the measure of intelligence (arXiv preprint) (unverified seed)",
+      "Moskvichev, Odouard & Mitchell 2023 The ConceptARC benchmark TMLR (unverified seed)",
+      "Webb, Holyoak & Lu 2023 Emergent analogical reasoning in large language models Nature Human Behaviour (unverified seed)",
+      "Lewis & Mitchell 2024 Using counterfactual tasks to evaluate the generality of analogical reasoning in large language models (unverified seed)",
+      "Ellis et al. 2021 DreamCoder PLDI (unverified seed)"
+    ],
+    "chapters": [
+      "09"
+    ]
+  },
+  {
+    "id": "26",
+    "slug": "formalising_philosophical_claims",
+    "cluster": "E",
+    "title": "Formal readings of philosophical and conceptual claims: formalisms, plurality of formalisations, and agreement between machine and expert formalisations",
+    "objective": "Establish what is known about formalising philosophical positions for automated consistency checking or proof: which formalisms are used, how many defensible formalisations one informally stated position has, how far experts agree, and how well machine-produced formalisations match expert ones. Take causation and free will as the worked case. Give the objections to the enterprise as fully as its results.",
+    "key_questions": [
+      "Which formalisms have been used to formalise philosophical positions for automated consistency checking or proof (classical and higher-order logic, modal and deontic logics, structural causal models, branching-time and agency logics, argumentation frameworks), and what have the landmark projects shown?",
+      "How many defensible formalisations does a single informally stated position or argument have, and what evidence exists on agreement among experts formalising the same text (studies of formalisation, criteria of adequate formalisation)?",
+      "How well do machine-produced formalisations of natural-language arguments match expert ones (translation of natural language into first-order logic, autoformalisation of arguments, argument mining into logic), and how is faithfulness measured?",
+      "For causation and free will specifically: what formal models exist (interventionist and structural-equation accounts of causation; formal treatments of determinism, alternative possibilities, agency and compatibilism), and has any question of consistency between such positions been settled by formal means?",
+      "What are the main objections to the enterprise (formalisation as interpretation, logical pluralism, loss of content), and what are the responses?"
+    ],
+    "seeds": [
+      "Fitelson & Zalta 2007 Steps toward a computational metaphysics Journal of Philosophical Logic (unverified seed)",
+      "Oppenheimer & Zalta 2011 A computationally-discovered simplification of the ontological argument Australasian Journal of Philosophy (unverified seed)",
+      "Benzmuller & Woltzenlogel Paleo 2014 Automating Goedel's ontological proof of God's existence with higher-order automated theorem provers ECAI (unverified seed)",
+      "Dutilh Novaes 2012 Formal Languages in Logic (Cambridge University Press) (unverified seed)",
+      "Baumgartner & Lampert 2008 Adequate formalization Synthese (unverified seed)",
+      "Peregrin & Svoboda 2017 Reflective Equilibrium and the Principles of Logical Analysis (Routledge) (unverified seed)",
+      "Brun 2004 Die richtige Formel (Ontos) (unverified seed)",
+      "Woodward 2003 Making Things Happen (Oxford University Press) (unverified seed)",
+      "Halpern & Pearl 2005 Causes and explanations: a structural-model approach British Journal for the Philosophy of Science (unverified seed)",
+      "Belnap, Perloff & Xu 2001 Facing the Future (Oxford University Press) (unverified seed)",
+      "List 2014 Free will, determinism, and the possibility of doing otherwise Nous (unverified seed)",
+      "Han et al. 2024 FOLIO: natural language reasoning with first-order logic EMNLP (unverified seed)"
+    ],
+    "chapters": [
+      "13"
+    ]
   }
 ]

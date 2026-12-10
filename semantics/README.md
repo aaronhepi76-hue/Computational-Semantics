@@ -12,6 +12,16 @@ supersedes the firewall in [ADR-0004](../docs/decisions/ADR-0004-semantics-area.
 2. **Design and build a symbolic harness for LLMs to drive**, grounded in CFS and
    informed by the symbolic-cognition and neurosymbolic literature corpus.
 
+## Open decisions: one ledger
+
+Every decision that is waiting for the repository owner is kept in one place:
+[`spec/04_decision_brief.md`](spec/04_decision_brief.md). Its section 2 is the summary
+table: A1–A17 are needed before the notation's design document, B1–B12 concern the
+baseline, the candidate strengthenings and settings, and C1–C10 are corrections that go
+ahead unless the owner objects. Nothing in it is approved until the owner says so. Read it
+before proposing a change to CFS, the specs or the harness, and record new open decisions
+there, not in a new file.
+
 ## Governance and evidential hygiene (ADR-0005)
 
 - **No gag firewall:** The `ADR-0004` reference ban and one-way reading restriction are
@@ -50,10 +60,13 @@ supersedes the firewall in [ADR-0004](../docs/decisions/ADR-0004-semantics-area.
 | [`audit/03_repo_crosswalk.md`](audit/03_repo_crosswalk.md) | Crosswalk mapping verified repository findings and tooling to the Google Doc and CFS. | LLM-assisted (`status: verified`). |
 | [`audit/04_build_proposal_audit.md`](audit/04_build_proposal_audit.md) | Two-lens adversarial audit of `spec/00_–03_` (CFS mathematical fidelity & strengthening soundness; cross-spec consistency, empirical grounding & guardrails). | LLM-assisted two-lens adversarial audit (`status: verified`). |
 | [`audit/05_owner_additions_audit.md`](audit/05_owner_additions_audit.md) | Audit of the ten owner commits e47735c to 610d6a1 (governance, validator, semantics research and specs, `src/fable_harness`, tests, CI): 112 findings that verifiers confirmed (77) or partly confirmed (35), 1 critical and 28 major, each with a proposed fix, plus 22 issues the verifiers found, with reproduction scripts in [`audit/05_repro/`](audit/05_repro/). | LLM-assisted: nine audit lanes, each checked by an independent adversarial verifier (`status: reviewed`; not yet reviewed by the owner). |
+| [`audit/06_reader_guide_comparison_and_kernel_check.md`](audit/06_reader_guide_comparison_and_kernel_check.md) | Comparison of the owner's reader's guide with the baseline (17 points confirmed, 13 corrected in wording, none refuted), six loose spots in the baseline (L1–L6) and three doubts about the kernel (K1–K3), with reproduction scripts in [`audit/06_repro/`](audit/06_repro/). | LLM-assisted (`status: reviewed`). |
+| [`audit/07_kernel_followup_fidelity_and_clamp.md`](audit/07_kernel_followup_fidelity_and_clamp.md) | Follow-up on the kernel doubts: the fidelity failures in the notation probe came from how the probe was encoded, and the clamp test of `CFS-S01` compares answers only, which is a defect in that candidate's wording; reproduction scripts in [`audit/07_repro/`](audit/07_repro/). | LLM-assisted (`status: reviewed`). |
 | [`spec/00_build_proposal_overview.md`](spec/00_build_proposal_overview.md) | Build Proposal Overview (Slice 1: Gaps 1, 2, 5): pre-implementation blueprint and proposed target layout (`NOT YET BUILT` snapshot; Track-2 §5 8-item human checklist remains pending — see Harness implementation status below for M1/M2 code), R1–R3 decision table, M1–M5 plan. | LLM-assisted specification (pre-code human audit). |
 | [`spec/01_cfs_strengthening_proposals.md`](spec/01_cfs_strengthening_proposals.md) | Canonical reconciliation of 18 Track R1–R3 findings into `CFS-S01`–`CFS-S12` (Tiers 1–3), CFS loci/lines, and `strengthened_v1` vs. `strict_baseline` mode contracts. | LLM-assisted specification (pre-code human audit). |
 | [`spec/02_cfs_ir_and_driver_protocol_spec.md`](spec/02_cfs_ir_and_driver_protocol_spec.md) | Normative `CFS-IR` v1.0 type grammar (`I-01`–`I-08`, `ExprDAG_FlatSSA`, external `Θ`/`𝒩`, `VerdictEnvelope`) and 12-tool MCP driver protocol. | LLM-assisted specification (pre-code human audit). |
 | [`spec/03_verification_kernel_and_witness_spec.md`](spec/03_verification_kernel_and_witness_spec.md) | Normative Z3 `5.5.0` / Clingo `5.8.3` verification kernel (`derive_roles`, 4-stage `(F1)`, `NC++`, `(K)`/`≡_ℓ`, `(S)`/`(K2)/(K3)`, complexity envelope) and golden Suites `W1–W6`. | LLM-assisted specification (pre-code human audit). |
+| [`spec/04_decision_brief.md`](spec/04_decision_brief.md) | **The decisions ledger.** Every open decision for the owner on the baseline, the candidate strengthenings, the kernel and the notation, with options and a recommendation for each; summary table in its section 2. | LLM-assisted (`status: reviewed`; not yet reviewed by the owner). |
 
 ## Harness implementation status (Slice 1)
 

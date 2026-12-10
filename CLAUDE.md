@@ -89,3 +89,7 @@ LLM agents under human direction. These rules apply to every agent session.
 
 The research title contains spaces: quote paths in shell commands, for example
 `"research_notes/Symbolic cognition across minds and machines/01_lot_ctm_foundations.md"`.
+
+The decisions ledger is `semantics/spec/04_decision_brief.md`: every decision waiting for
+the repository owner, with a summary table in its section 2. Read it before proposing a
+change to CFS, the specs or the harness. Nothing in it is approved until the owner says so.

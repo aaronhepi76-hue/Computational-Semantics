@@ -4,6 +4,18 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-10
 
+### CFS revision: design for repair by group
+- The owner chose to repair the later text group by group, in four batches, over an
+  amendment list and a fresh restatement ("2 for now").
+- `docs/superpowers/specs/2026-12-10-cfs-revision-design.md`: the design. Four batches in
+  the order the theory depends on the audit's twelve groups; in each, an analysis that
+  re-checks the findings no sceptic judged and works out the options, the owner's answers
+  to the questions that change what the theory claims, drafting as exact old and new
+  paragraphs, a sceptic, and the owner's approval; a generated draft; a final check. A
+  fresh reviewer read it as a builder, and its three questions are answered in the text.
+  It is a draft until the owner approves it. Nothing has been drafted.
+- Ledger: decision 2 recorded with the owner's words.
+
 ### CFS revision: the owner's first decision
 - The owner confirmed the role the later text gives a single reasoner (it may propose,
   criticise itself, own its work and create explanatory knowledge alone; help from others

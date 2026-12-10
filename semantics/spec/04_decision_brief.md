@@ -582,3 +582,21 @@ Reading:
   license is a status a lone system can hold (C-11), whether deployment and newness are
   relative to the setting (C-05), and what the exception for groups licenses (C-13).
 - Y1, Y2, Y3 and Y5 are untouched.
+
+**Decision 2, 2026-12-10: the way to revise.** The owner was offered three ways: an
+amendment list with one amendment per finding; repair by group in four batches, in the
+order the theory depends on the groups, with the owner asked only the questions that
+change what the theory claims; and a fresh restatement. The owner answered:
+
+> 2 for now. I don't mind the reading.
+
+Reading:
+
+- The later text is repaired group by group, in four batches. This settles the way Y5 is
+  carried out; it settles no repair.
+- "For now" leaves a later restatement, or a move in the theory, open.
+- The design is `docs/superpowers/specs/2026-12-10-cfs-revision-design.md`. It is a draft
+  until the owner approves it, and it contains calls the owner has not made (its section
+  14): among them that the fourteen undecided choices of theory default to "the theory
+  stays", that the register's gaps are taken up inside the batches, and that the draft
+  becomes the baseline only at a final approval (Y1).

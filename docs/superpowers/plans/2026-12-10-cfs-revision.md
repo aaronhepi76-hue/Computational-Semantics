@@ -1,7 +1,7 @@
 ---
 title: "CFS revision: stock-take, gap register and gated drafting"
 date: 2026-12-10
-status: "phases 1, 2 and 2b (reading and reporting) are done; phase 2b, an audit of the later text, was added on 2026-12-10 after the owner chose the later text as the starting point; the next step is the owner's decisions (Gate 1); phases 3 to 5 are an outline and are not approved"
+status: "phases 1, 2 and 2b (reading and reporting) are done; phase 2b, an audit of the later text, was added on 2026-12-10 after the owner chose the later text as the starting point; the owner has taken two decisions at Gate 1 and a design for repair by group awaits approval (docs/superpowers/specs/2026-12-10-cfs-revision-design.md); phases 3 to 5 are an outline and are not approved"
 method: "LLM-assisted plan. Written after reading the decisions ledger, the baseline and the layout of the repository. The owner asked on 2026-12-10 for the revision to take account of the code and of what every body of research shows and limits, to use several readers at a time, and to be planned."
 ---
 
@@ -109,6 +109,8 @@ Since 2026-12-10 the amendments are made against the later text, not against Rev
 
 ## Phases 3 to 5 (outline, not approved)
 
+On 2026-12-10 the owner chose repair by group in four batches. The design for it is `docs/superpowers/specs/2026-12-10-cfs-revision-design.md`. Once the owner approves that design, it replaces the outline below, and a new plan is written from it.
+
 - **Phase 3, amendments.** For each gap the owner chose: amendment wording against the baseline's lines, the formal statement, its effect on Derivations 1 to 11, on Part XV and on the dependence order of Part XIV, a witness and a near-neighbour control, and its cost in the IR and the kernel. Independent reviewers check formal consistency, fidelity to the evidence, and whether every clause of the amendment does work.
 - **Phase 4, draft revision.** The approved-in-principle amendments assembled as a draft revision in `semantics/spec/`, beside a line-by-line difference from the baseline, with the ledger updated.
 - **Gate 2.** The owner approves item by item.
@@ -127,4 +129,5 @@ Since 2026-12-10 the amendments are made against the later text, not against Rev
 - **Cost of phase 2b.** The eight agents used 1.75 million tokens, against the estimate of 2 to 2.5 million. The revision has used 8.69 million tokens so far.
 - **Check scripts.** The auditors and sceptics wrote nine short scripts for finite cases in the working folder, which is not tracked. They were copied unchanged into `semantics/audit/12_later_text_audit/scripts/` and re-run, so that every figure in the reports can be reproduced from the repository.
 - **Gate 1, first decision.** On 2026-12-10 the owner confirmed the role the later text gives a single reasoner and decided that the partly institutional character of knowledge creation is not to be written into the semantics. The ledger records the owner's words and a reading of them at the end of its section 8. The social part of the revision is therefore limited to repairing the clauses the later text already has. The next step is the owner's choice of the way to revise.
+- **Gate 1, the way to revise.** On 2026-12-10 the owner chose repair by group in four batches over an amendment list and a fresh restatement ("2 for now"). The design was written, read by a fresh reviewer as a builder, and handed to the owner for approval. Nothing is drafted until the owner approves it.
 - **Left unchecked, for phase 3.** Forty-seven findings were not put to a sceptic. Whether the Build step already rejects a padded question was not tested. The kernel was not run against the later text; report 04 lists six short runs that would settle open points. No line citation was re-keyed. A finding that an amendment would rest on is checked first.

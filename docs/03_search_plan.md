@@ -26,6 +26,7 @@ a negative answer is as reportable as a positive one, and the notes are evidenti
 content under `ADR-0006`: researchers and verifiers do not read `semantics/` or
 `src/fable_harness/`. The briefs are in `workflows/topics.json`. Cluster E has no chapter
 yet; it is run one subtopic at a time.
+Subtopic 27 was added to cluster E on the same day at the project owner's request.
 
 ## Subtopics
 
@@ -57,6 +58,7 @@ yet; it is run one subtopic at a time.
 | 24 | Problem formulation, hypothesis generation and theory revision: how ill-defined problems are made well defined | E | RQ3, RQ6 |
 | 25 | Adapting known methods to verifiably novel problems: analogical transfer in people; models and hybrid systems on contamination-controlled tasks | E | RQ3, RQ4 |
 | 26 | Formal readings of philosophical and conceptual claims: formalisms, plurality of formalisations, machine and expert agreement | E | RQ1, RQ6 |
+| 27 | Category theory and related structural mathematics as a means of extending what language models have learned to new problem classes | E | RQ1, RQ4 |
 
 In the chapter map, notes in parentheses are secondary sources: chapter writers read only
 their relevant sections.

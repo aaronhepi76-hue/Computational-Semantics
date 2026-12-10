@@ -1024,5 +1024,43 @@
     "chapters": [
       "13"
     ]
+  },
+  {
+    "id": "27",
+    "slug": "category_theory_generalisation",
+    "cluster": "E",
+    "title": "Category theory and related structural mathematics as a means of extending what language models have learned to problem classes beyond their training targets",
+    "objective": "Establish how category theory and neighbouring structural mathematics (type theory, universal algebra, sheaf and topos theory, operads, equivariance and symmetry) are being used to make learning systems, and language models in particular, carry a learned way of solving one class of problem over to problem classes they were not trained or tuned on; what each approach claims; what has been measured; and what has not. Cover use during training (architectures and constraints), use at the point of use (prompts, task decomposition, agent workflows, structure-preserving mappings between problem domains, knowledge representation handed to a model) and the cognitive-science use of category theory to explain systematicity and analogy. Report results in both directions, and separate measured gains from position papers. Extends notes 09, 20 and 25; cite and build on them, do not repeat them.",
+    "key_questions": [
+      "Which category-theoretic and neighbouring structural frameworks have been proposed for learning systems and for language models specifically, and what does each claim about generalisation beyond the training targets?",
+      "Which of these have measured results: studies in which a categorical or algebraic construction (a functorial mapping between domains, equivariance or compositional constraints, algorithmic alignment, prompting or decomposition schemes derived from category theory) produced measured gains on out-of-distribution, compositional or cross-domain transfer tasks, and with what controls? Which reported no gain, and which have no empirical test at all?",
+      "How is category theory used at the point of use rather than in training: as a language for prompts, task decomposition and agent workflows, as an explicit structure-preserving mapping (analogy as functor) from a solved problem class to a new one, or as knowledge representation (ologs, functorial data migration) handed to a language model? What evidence is there that this carries a learned solution method over to a new problem class?",
+      "What does the cognitive-science use of category theory claim (categorial compositionality as an explanation of systematicity; analogy and comparison as functors and universal constructions), and how has it been received and criticised?",
+      "What are the main criticisms (that the categorical description redescribes without predicting, that results do not scale, that any gain comes from the constraint and could be had without the formalism), and what are the responses?",
+      "Up to 2026, is there a demonstrated case of a language model applying a learned solution method to a problem class verifiably outside its training, made possible by an explicit structure-preserving mapping? How was novelty verified?"
+    ],
+    "seeds": [
+      "Phillips & Wilson 2010 Categorial compositionality: a category theory explanation for the systematicity of human cognition PLoS Computational Biology (unverified seed)",
+      "Phillips & Wilson 2011 Categorial compositionality II: universal constructions and a general theory of (quasi-)systematicity in human cognition PLoS Computational Biology (unverified seed)",
+      "Coecke, Sadrzadeh & Clark 2010 Mathematical foundations for a compositional distributional model of meaning Linguistic Analysis (unverified seed)",
+      "Bradley, Terilla & Vlassopoulos 2022 An enriched category theory of language: from syntax to semantics La Matematica (unverified seed)",
+      "Fong, Spivak & Tuyeras 2019 Backprop as functor: a compositional perspective on supervised learning LICS (unverified seed)",
+      "Cruttwell, Gavranovic, Ghani, Wilson & Zanasi 2022 Categorical foundations of gradient-based learning ESOP (unverified seed)",
+      "Shiebler, Gavranovic & Wilson 2021 Category theory in machine learning (survey, arXiv) (unverified seed)",
+      "Gavranovic, Lessard, Dudzik, von Glehn, Araujo & Velickovic 2024 Position: categorical deep learning is an algebraic theory of all architectures ICML (unverified seed)",
+      "Bronstein, Bruna, Cohen & Velickovic 2021 Geometric deep learning: grids, groups, graphs, geodesics, and gauges (arXiv) (unverified seed)",
+      "Dudzik & Velickovic 2022 Graph neural networks are dynamic programmers NeurIPS (unverified seed)",
+      "Velickovic & Blundell 2021 Neural algorithmic reasoning Patterns (unverified seed)",
+      "Spivak & Kent 2012 Ologs: a categorical framework for knowledge representation PLoS ONE (unverified seed)",
+      "Brown & Porter 2006 Category theory: an abstract setting for analogy and comparison (unverified seed)",
+      "Yuan 2023 On the power of foundation models ICML (unverified seed)",
+      "Zhang, Yuan & Yao 2023 Meta prompting for AI systems (arXiv) (unverified seed)",
+      "de Wynter, Wang, Mi & Chen 2023 On meta-prompting (arXiv) (unverified seed)",
+      "Gentner 1983 Structure-mapping: a theoretical framework for analogy Cognitive Science (see subtopic 25) (unverified seed)"
+    ],
+    "chapters": [
+      "09",
+      "13"
+    ]
   }
 ]

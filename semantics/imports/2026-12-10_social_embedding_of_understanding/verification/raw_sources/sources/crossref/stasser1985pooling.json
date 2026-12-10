@@ -1,0 +1,198 @@
+{
+  "query": {
+    "key": "stasser1985pooling",
+    "title": "Pooling of unshared information in group decision making: Biased information sampling during discussion",
+    "year": 1985,
+    "domain": "group_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T23:12:08Z",
+      "timestamp": 1796857928401,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "American Psychological Association (APA)",
+    "issue": "6",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Personality and Social Psychology"
+    ],
+    "DOI": "10.1037/0022-3514.48.6.1467",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          9,
+          15
+        ]
+      ],
+      "date-time": "2005-09-15T07:53:19Z",
+      "timestamp": 1126770799000
+    },
+    "page": "1467-1478",
+    "source": "Crossref",
+    "is-referenced-by-count": 1250,
+    "title": [
+      "Pooling of unshared information in group decision making: Biased information sampling during discussion."
+    ],
+    "prefix": "10.1037",
+    "volume": "48",
+    "author": [
+      {
+        "given": "Garold",
+        "family": "Stasser",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "William",
+        "family": "Titus",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Personality and Social Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://psycnet.apa.org/journals/psp/48/6/1467.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          6
+        ]
+      ],
+      "date-time": "2024-02-06T21:27:35Z",
+      "timestamp": 1707254855000
+    },
+    "score": 72.82442,
+    "resource": {
+      "primary": {
+        "URL": "https://doi.apa.org/doi/10.1037/0022-3514.48.6.1467"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    },
+    "references-count": 0,
+    "aliases": [
+      "10.1037//0022-3514.48.6.1467"
+    ],
+    "journal-issue": {
+      "issue": "6",
+      "published-online": {
+        "date-parts": [
+          [
+            1985,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "1985-28037-001"
+    ],
+    "URL": "https://doi.org/10.1037/0022-3514.48.6.1467",
+    "ISSN": [
+      "1939-1315",
+      "0022-3514"
+    ],
+    "issn-type": [
+      {
+        "value": "1939-1315",
+        "type": "electronic"
+      },
+      {
+        "value": "0022-3514",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.9488372093023256,
+      "title": [
+        "Reading 13 Pooling of Unshared Information in Group Decision Making: Biased Information Sampling During Discussion"
+      ],
+      "DOI": "10.4324/9780203647585-24"
+    },
+    {
+      "score": 0.6408839779005525,
+      "title": [
+        "Mood and Pooling of Unshared Information in Group Decision Making"
+      ],
+      "DOI": "10.1037/e518632013-336"
+    },
+    {
+      "score": 0.6179775280898876,
+      "title": [
+        "Mood and pooling unshared information in group decision making"
+      ],
+      "DOI": "10.1037/e518442013-285"
+    },
+    {
+      "score": 0.6166666666666667,
+      "title": [
+        "Positive Mood and Pooling Unshared Information in Group Decision Making - A Study of Decision Making in the Group Including Northeast Asians -"
+      ],
+      "DOI": "10.17949/jneac.1.19.200906.024"
+    }
+  ]
+}

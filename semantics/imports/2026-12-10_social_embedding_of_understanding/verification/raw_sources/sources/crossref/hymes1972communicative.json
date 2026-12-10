@@ -1,0 +1,153 @@
+{
+  "query": {
+    "key": "hymes1972communicative",
+    "title": "On communicative competence",
+    "year": 1972,
+    "domain": "sociolinguistics_theory"
+  },
+  "match_score": 0.7878787878787878,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          16
+        ]
+      ],
+      "date-time": "2026-11-16T08:49:17Z",
+      "timestamp": 1794818957548,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "Multilingual Matters",
+    "isbn-type": [
+      {
+        "value": "9781800418172",
+        "type": "electronic"
+      },
+      {
+        "value": "9780585259154",
+        "type": "print"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1992,
+          4,
+          22
+        ]
+      ]
+    },
+    "DOI": "10.2307/jj.33169501.9",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          9,
+          6
+        ]
+      ],
+      "date-time": "2025-09-06T20:17:39Z",
+      "timestamp": 1757189859000
+    },
+    "page": "37-47",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Linguistic and Communicative Competence"
+    ],
+    "prefix": "10.2307",
+    "member": "1121",
+    "container-title": [
+      "Linguistic and Communicative Competence"
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          9,
+          6
+        ]
+      ],
+      "date-time": "2025-09-06T20:17:42Z",
+      "timestamp": 1757189862000
+    },
+    "score": 25.650084,
+    "resource": {
+      "primary": {
+        "URL": "http://www.jstor.org/stable/10.2307/jj.33169501.9"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1992,
+          4,
+          22
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781800418172",
+      "9780585259154"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.2307/jj.33169501.9",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.2307/jj.33169501",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          1992,
+          4,
+          22
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7647058823529411,
+      "title": [
+        "5 Linguistic and Communicative Competence"
+      ],
+      "DOI": "10.21832/9781800418172-008"
+    },
+    {
+      "score": 0.7123287671232876,
+      "title": [
+        "Prelinguistic communicative competence and the"
+      ],
+      "DOI": "10.4324/9781315835945-11"
+    },
+    {
+      "score": 0.6835443037974683,
+      "title": [
+        "2 A Model for Intercultural Communicative Competence"
+      ],
+      "DOI": "10.21832/9781800410251-006"
+    },
+    {
+      "score": 0.5842696629213483,
+      "title": [
+        "Defining and Describing Intercultural Communicative Competence"
+      ],
+      "DOI": "10.2307/jj.22730614.7"
+    }
+  ]
+}

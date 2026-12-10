@@ -1,0 +1,786 @@
+{
+  "query": {
+    "key": "lucy1997linguistic",
+    "title": "Linguistic relativity",
+    "year": 1997,
+    "domain": "linguistic_relativity_review"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2026-12-02T11:46:35Z",
+      "timestamp": 1796211995952,
+      "version": "4.11.3"
+    },
+    "reference-count": 119,
+    "publisher": "Annual Reviews",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Annu. Rev. Anthropol."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1997,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>The linguistic relativity hypothesis, the proposal that the particular language we speak influences the way we think about reality, forms one part of the broader question of how language influences thought. Despite long-standing historical interest in the hypothesis, there is relatively little empirical research directly addressing it. Existing empirical approaches are classified into three types. 1. Structure-centered approaches begin with language differences and ask about their implications for thought. 2. Domain-centered approaches begin with experienced reality and ask how different languages encode it. 3. Behavior-centered approaches begin with some practical concern and seek an explanation in language. These approaches are compared, and recent methodological improvements highlighted. Despite empirical advances, a theoretical account needs to articulate exactly how languages interpret experiences and how those interpretations influence thought. This will entail integrating theory and data concerning both the general relation of language and thought and the shaping influence of specific discursive structures and practices.</jats:p>",
+    "DOI": "10.1146/annurev.anthro.26.1.291",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          7,
+          27
+        ]
+      ],
+      "date-time": "2002-07-27T07:49:00Z",
+      "timestamp": 1027756140000
+    },
+    "page": "291-312",
+    "source": "Crossref",
+    "is-referenced-by-count": 302,
+    "title": [
+      "Linguistic Relativity"
+    ],
+    "prefix": "10.1146",
+    "volume": "26",
+    "author": [
+      {
+        "given": "John A.",
+        "family": "Lucy",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Committee on Human Development, The University of Chicago, Chicago, Illinois 60637;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "22",
+    "reference": [
+      {
+        "key": "b1",
+        "volume-title": "From Locke to Saussure: Essays on the Study of Language and Intellectual History.",
+        "author": "Aarsleff H",
+        "year": "1982"
+      },
+      {
+        "key": "b2",
+        "unstructured": "Aarsleff H. 1988. Introduction. SeeHumboldt 1988, pp. vii-lxv"
+      },
+      {
+        "key": "b3",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(83)90038-0"
+      },
+      {
+        "key": "b4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(84)90012-X"
+      },
+      {
+        "key": "b5",
+        "volume-title": "Human Memory.",
+        "author": "Baddeley A",
+        "year": "1990"
+      },
+      {
+        "key": "b6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/468449"
+      },
+      {
+        "key": "b7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.24.100195.002105"
+      },
+      {
+        "key": "b8",
+        "volume-title": "Basic Color Terms: Their Universality and Evolution.",
+        "author": "Berlin B",
+        "year": "1969"
+      },
+      {
+        "key": "b9",
+        "volume-title": "Relating Events in Narrative: A Crosslinguistic Developmental Study.",
+        "author": "Berman RA",
+        "year": "1994"
+      },
+      {
+        "key": "b10",
+        "volume-title": "Classes, Codes and Control, Vol. 1, Theoretical Studies Toward a Sociology of Language.",
+        "author": "Bernstein B",
+        "year": "1971"
+      },
+      {
+        "key": "b11",
+        "volume-title": "The Linguistic Shaping of Thought: A Study in the Impact of Language on Thinking in China and the West.",
+        "author": "Bloom AH",
+        "year": "1981"
+      },
+      {
+        "key": "b12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(84)90011-8"
+      },
+      {
+        "key": "b13",
+        "unstructured": "Boas F. 1966. (1911).\n                      Introduction.\n                      Handbook of American Indian Languages, ed. F Boas (reprint ed. P Holder), pp. 1–79. Lincoln, NE: Univ. Nebr. Press"
+      },
+      {
+        "key": "b14",
+        "unstructured": "Bowerman M. 1996. The origins of children'as spatial semantic categories: cognitive versus linguistic determinants. SeeGumperz & Levinson 1996, pp. 145–76"
+      },
+      {
+        "key": "b15",
+        "volume-title": "Work. Pap. 24.",
+        "author": "Brown P",
+        "year": "1993"
+      },
+      {
+        "key": "b16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1993.3.1.46"
+      },
+      {
+        "key": "b17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0057814"
+      },
+      {
+        "key": "b18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0166-4115(08)61668-4"
+      },
+      {
+        "key": "b19",
+        "volume-title": "Language, Thought, and Reality: Selected Writings of Benjamin Lee Whorf",
+        "author": "Carroll JB",
+        "year": "1956"
+      },
+      {
+        "key": "b20",
+        "unstructured": "Carroll JB, Casagrande JB. 1958.\n                      The function of language classifications in behavior.\n                      In\n                      Readings in Social Psychology\n                      , ed. E Maccoby, T Newcomb, E Hartley, pp. 18–31. New York: Holt"
+      },
+      {
+        "key": "b21",
+        "unstructured": "Danziger E. 1997. Cross-cultural studies in language and thought: Is there a metalanguage? In\n                      The Psychology of Cultural Experience\n                      , ed. C Moore, H Mathews. Cambridge: Cambridge Univ. Press. In press"
+      },
+      {
+        "key": "b22",
+        "volume-title": "Work. Pap. 4.",
+        "author": "de León L",
+        "year": "1991"
+      },
+      {
+        "key": "b23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/bs.3830050407"
+      },
+      {
+        "key": "b24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500009015"
+      },
+      {
+        "key": "b25",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7560/746503",
+        "volume-title": "The Language Parallax: Linguistic Relativism and Poetic Indeterminacy.",
+        "author": "Friedrich P",
+        "year": "1986"
+      },
+      {
+        "key": "b26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511983689"
+      },
+      {
+        "key": "b27",
+        "volume-title": "The Linguistic Construction of Reality.",
+        "author": "Grace GW",
+        "year": "1987"
+      },
+      {
+        "key": "b28",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511611834"
+      },
+      {
+        "key": "b29",
+        "volume-title": "Rethinking Linguistic Relativity.",
+        "author": "Gumperz JJ",
+        "year": "1996"
+      },
+      {
+        "key": "b30",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511519819"
+      },
+      {
+        "key": "b31",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1993.3.1.3"
+      },
+      {
+        "key": "b32",
+        "unstructured": "Haviland JB. 1996. Projections, transpositions, and relativity. SeeGumperz & Levinson 1996, pp. 271–323"
+      },
+      {
+        "key": "b33",
+        "unstructured": "Havránek B. 1964. (1932).\n                      The functional differentiation of the standard language.\n                      In\n                      A Prague School Reader on Esthetics, Literary Structure, and Style\n                      , ed./transl. P Garvin, pp. 3–16. Washington, DC: Georgetown Univ. Press"
+      },
+      {
+        "key": "b34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0032606"
+      },
+      {
+        "key": "b35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/ae.1985.12.4.02a00080"
+      },
+      {
+        "key": "b36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.21.100192.002121"
+      },
+      {
+        "key": "b37",
+        "volume-title": "On Language: The Diversity of Human Language-Structure and Its Influence on the Mental Development of Mankind.",
+        "author": "Humboldt W von",
+        "year": "1988"
+      },
+      {
+        "key": "b38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.98.3.377"
+      },
+      {
+        "key": "b39",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hymes D. 1966.\n                      Two types of linguistic relativity (with examples from Amerindian ethnography).\n                      In\n                      Sociolinguistics, Proceedings of the UCLA Sociolinguistics Conference, 1964\n                      , ed. W Bright, pp. 114–57. The Hague: Mouton",
+        "DOI": "10.1515/9783110856507-009"
+      },
+      {
+        "key": "b40",
+        "volume-title": "Semantics and Cognition.",
+        "author": "Jackendoff R",
+        "year": "1983"
+      },
+      {
+        "key": "b41",
+        "unstructured": "Johansson A, Salminen S. 1996.\n                      Different languages: different information processing systems?\n                      Part I: Why can we expect differences in occupational accidents between language groups\n                      . Presented at Int. Symp. Work Inf. Soc., Helsinki"
+      },
+      {
+        "key": "b42",
+        "unstructured": "Johansson A, Strømnes FJ. 1995.\n                      Cultural differences in occupational accidents\n                      .\n                      Part I: Theoretical background\n                      . Presented at Nord. Meet. Work Environ., 44th, Nantali, Finland"
+      },
+      {
+        "key": "b43",
+        "unstructured": "Kay P. 1996. Intra-speaker relativity. SeeGumperz & Levinson 1996, pp. 97–114"
+      },
+      {
+        "key": "b44",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kay P, Berlin B, Maffi L, Merrifield W. 1997. Color naming across languages. SeeHardin & Maffi 1997, pp. 320–46",
+        "DOI": "10.1017/CBO9780511519819.002"
+      },
+      {
+        "key": "b45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1991.1.1.12"
+      },
+      {
+        "key": "b46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1984.86.1.02a00050"
+      },
+      {
+        "key": "b47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/412789"
+      },
+      {
+        "key": "b48",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1992.2.2.173"
+      },
+      {
+        "key": "b49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226471013.001.0001"
+      },
+      {
+        "key": "b50",
+        "volume-title": "Foundations of Cognitive Grammar, Vol. 1, Theoretical Prerequisites.",
+        "author": "Langacker RW",
+        "year": "1987"
+      },
+      {
+        "key": "b51",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lee B. 1985. Peirce, Frege, Saussure, and Whorf: the semiotic mediation of ontology. SeeMertz & Parmentier 1985, pp. 99–128",
+        "DOI": "10.1016/B978-0-12-491280-9.50011-X"
+      },
+      {
+        "key": "b52",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lee B. 1993. Metalanguages and subjectivities. SeeLucy 1993b, pp. 365–92",
+        "DOI": "10.1017/CBO9780511621031.019"
+      },
+      {
+        "key": "b53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/cogl.1991.2.2.123"
+      },
+      {
+        "key": "b54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/sihols.81"
+      },
+      {
+        "key": "b55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/409956"
+      },
+      {
+        "key": "b56",
+        "first-page": "Part",
+        "volume": "22",
+        "author": "Lenneberg EH",
+        "year": "1956",
+        "journal-title": "Int. J. Am. Linguist."
+      },
+      {
+        "key": "b57",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511813313"
+      },
+      {
+        "key": "b58",
+        "volume-title": "Work. Pap. 13.",
+        "author": "Levinson SC",
+        "year": "1992"
+      },
+      {
+        "key": "b59",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.25.1.353"
+      },
+      {
+        "key": "b60",
+        "unstructured": "Levinson SC. 1996b. Relativity in spatial conception and description. SeeGumperz & Levinson 1996, pp. 177–202"
+      },
+      {
+        "key": "b61",
+        "volume-title": "Work. Pap. 38.",
+        "author": "Levinson SC",
+        "year": "1996"
+      },
+      {
+        "key": "b62",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson SC. 1997.\n                      From outer to inner space: linguistic categories and non-linguistic thinking.\n                      In\n                      The Relationship between Linguistic and Conceptual Representation\n                      , ed. J Nuyts, E Pederson, pp. 13–45. Cambridge: Cambridge Univ. Press",
+        "DOI": "10.1017/CBO9781139086677.002"
+      },
+      {
+        "key": "b63",
+        "volume-title": "Language Acquisition and Conceptual Development.",
+        "author": "Levinson SC",
+        "year": "1997"
+      },
+      {
+        "key": "b64",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/eth.1994.22.1.02a00010"
+      },
+      {
+        "key": "b65",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(85)90026-5"
+      },
+      {
+        "key": "b66",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy JA. 1985. Whorf's view of the linguistic mediation of thought. SeeMertz & Parmentier 1985, pp. 73–97",
+        "DOI": "10.1016/B978-0-12-491280-9.50010-8"
+      },
+      {
+        "key": "b67",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620843"
+      },
+      {
+        "key": "b68",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620713"
+      },
+      {
+        "key": "b69",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy JA. 1993a. Reflexive language and the human disciplines. SeeLucy 1993b, pp. 1–32",
+        "DOI": "10.1017/CBO9780511621031.003"
+      },
+      {
+        "key": "b70",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511621031"
+      },
+      {
+        "key": "b71",
+        "unstructured": "Lucy JA. 1996. The scope of linguistic relativity: an analysis and review of empirical research. SeeGumperz & Levinson 1996, pp. 37–69"
+      },
+      {
+        "key": "b72",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy JA. 1997. The linguistics of “color.” SeeHardin & Maffi 1997, pp. 320–46",
+        "DOI": "10.1017/CBO9780511519819.015"
+      },
+      {
+        "key": "b73",
+        "unstructured": "Lucy JA, Gaskins S. 1997. Grammatical categories and the development of classification preferences: a comparative approach. SeeLevinson & Bowerman 1997. In press"
+      },
+      {
+        "key": "b74",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1979.81.3.02a00040"
+      },
+      {
+        "key": "b75",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1988.90.4.02a00100"
+      },
+      {
+        "key": "b76",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/204049"
+      },
+      {
+        "key": "b77",
+        "volume-title": "Color and Cognition in Mesoamerica. Constructing Categories as Vantages.",
+        "author": "MacLaury RE",
+        "year": "1997"
+      },
+      {
+        "key": "b78",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1525/9780520324077",
+        "volume-title": "The Selected Writings of Edward Sapir in Language, Culture, and Personality.",
+        "author": "Mandelbaum DG",
+        "year": "1949"
+      },
+      {
+        "key": "b79",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/cilt.39.11mar"
+      },
+      {
+        "key": "b80",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.23.100194.002251"
+      },
+      {
+        "key": "b81",
+        "volume-title": "Semiotic Mediation: Sociocultural and Psychological Perspectives.",
+        "author": "Mertz E",
+        "year": "1985"
+      },
+      {
+        "key": "b82",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0043158"
+      },
+      {
+        "key": "b83",
+        "unstructured": "Ochs E. 1996. Linguistic resources for socializing humanity. SeeGumperz & Levinson 1996, pp. 407–37"
+      },
+      {
+        "key": "b84",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/3-540-57207-4_20"
+      },
+      {
+        "key": "b85",
+        "doi-asserted-by": "crossref",
+        "first-page": "333",
+        "DOI": "10.1515/cogl.1995.6.1.33",
+        "volume": "6",
+        "author": "Pederson E",
+        "year": "1995",
+        "journal-title": "Cogn. Linguist."
+      },
+      {
+        "key": "b86",
+        "volume-title": "Work. Pap. 40.",
+        "author": "Pederson E",
+        "year": "1997"
+      },
+      {
+        "key": "b87",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1990.92.2.02a00060"
+      },
+      {
+        "key": "b88",
+        "unstructured": "Salminen S, Hiltunen E. 1993.\n                      Accident frequency of Finnish- and Swedish-speaking workers in Finland\n                      . Presented at Nord. Sem. Safety Res., 15th, Espoo, Finland"
+      },
+      {
+        "key": "b89",
+        "unstructured": "Salminen S, Hiltunen E. 1995.\n                      Cultural differences in occupational accidents. Part II: A case study of Finnish- and Swedish-speaking workers in Finland\n                      . Presented at Nord. Meet. Work Environ., 44th, Naantali, Finland"
+      },
+      {
+        "key": "b90",
+        "unstructured": "Salminen S, Johansson A. 1996.\n                      Different languages—different information processing systems? Part II: A case study of occupational accidents\n                      . Presented at Int. Symp. Work Inf. Soc. Helsinki"
+      },
+      {
+        "key": "b91",
+        "unstructured": "Sapir E. 1949a. (1924). The grammarian and his language. SeeMandelbaum 1949, pp. 150–59"
+      },
+      {
+        "key": "b92",
+        "unstructured": "Sapir E. 1949b. (1929). The status of linguistics as a science. SeeMandelbaum 1949, pp. 160–66"
+      },
+      {
+        "key": "b93",
+        "unstructured": "Sapir E. 1964. (1931).\n                      Conceptual categories in primitive languages.\n                      Language in Culture and Society: A Reader in Linguistics and Anthropology\n                      , ed. DH Hymes, p. 128. New York: Harper & Row"
+      },
+      {
+        "key": "b94",
+        "unstructured": "Saunders B. 1992.\n                      The invention of basic colour terms\n                      . PhD thesis. Univ. Utrecht"
+      },
+      {
+        "key": "b95",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X97001428"
+      },
+      {
+        "key": "b96",
+        "volume-title": "Dialogue at the Margins. Whorf, Bakhtin, and Linguistic Relativity.",
+        "author": "Schultz EA",
+        "year": "1990"
+      },
+      {
+        "key": "b97",
+        "first-page": "98",
+        "volume": "25",
+        "author": "Senft G",
+        "year": "1994",
+        "journal-title": "Lang. Linguist. Melanesia"
+      },
+      {
+        "key": "b98",
+        "unstructured": "Silverstein M. 1976.\n                      Shifters, linguistic categories, and cultural description.\n                      In\n                      Meaning in Anthropology\n                      , ed. K Basso, H Selby, pp. 11–55. Albuquerque, NM: Univ. N. M. Press"
+      },
+      {
+        "key": "b99",
+        "unstructured": "Silverstein M. 1979.\n                      Language structure and linguistic ideology.\n                      In\n                      The Elements: A Parasession on Linguistic Units and Levels\n                      , ed. P Clyne, W Hanks, C Hofbauer, pp. 193–247. Chicago: Chicago Linguist. Soc."
+      },
+      {
+        "key": "b100",
+        "volume-title": "Work. Pap. Sociolinguist., No. 84.",
+        "author": "Silverstein M",
+        "year": "1981"
+      },
+      {
+        "key": "b101",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Silverstein M. 1985. Language and the culture of gender: at the intersection of structure, usage, and ideology. SeeMertz & Parentier 1985, pp. 219–59",
+        "DOI": "10.1016/B978-0-12-491280-9.50016-9"
+      },
+      {
+        "key": "b102",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Silverstein M. 1993. Metapragmatic discourse and metapragmatic function. SeeLucy 1993b, pp. 33–58",
+        "DOI": "10.1017/CBO9780511621031.004"
+      },
+      {
+        "key": "b103",
+        "unstructured": "Silverstein M. 1997. Whorfianism and the linguistic imagination of nationality. In\n                      Regimes of Language\n                      , ed. P Kroskrity. Santa Fe, NM: Sch. Am. Res. In press"
+      },
+      {
+        "key": "b104",
+        "unstructured": "Simon HA. 1986.\n                      The parameters of human memory.\n                      In\n                      Human Memory and Cognitive Capabilities\n                      , ed. F Klix, H Hagendorf, pp. 299–310. Amsterdam: North Holland"
+      },
+      {
+        "key": "b105",
+        "unstructured": "Slobin DI. 1996a. From “thought and language” to “thinking for speaking.” SeeGumperz & Levinson 1996, pp. 70–96"
+      },
+      {
+        "key": "b106",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Slobin DI. 1996b. Two ways to travel: verbs of motion in English and Spanish. In\n                      Grammatical Constructions: Their Form and Meaning\n                      , ed. M Shibitani, SA Thompson, pp. 195–220",
+        "DOI": "10.1093/oso/9780198235392.003.0008"
+      },
+      {
+        "key": "b107",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9450.1973.tb00122.x"
+      },
+      {
+        "key": "b108",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9450.1974.tb00592.x"
+      },
+      {
+        "key": "b109",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9450.1974.tb00560.x"
+      },
+      {
+        "key": "b110",
+        "volume-title": "A New Physics of Inner Worlds.",
+        "author": "Strømnes FJ",
+        "year": "1976"
+      },
+      {
+        "key": "b111",
+        "volume-title": "Plan. Res. Dep. Rep. No. 21.",
+        "author": "Strømnes FJ",
+        "year": "1982"
+      },
+      {
+        "key": "b112",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(89)90021-8"
+      },
+      {
+        "key": "b113",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/bjps/45.2.770"
+      },
+      {
+        "key": "b114",
+        "unstructured": "Vygotsky LS. 1987. (1934).\n                      Thinking and speech.\n                      In\n                      The Collected Works of L. S. Vygotsky\n                      , Vol. 1,\n                      Problems of General Psychology\n                      , ed./transl. N Minnick, pp. 39–285. New York: Plenum"
+      },
+      {
+        "key": "b115",
+        "unstructured": "Whorf BL. 1956a. (1939). The relation of habitual thought and behavior to language. SeeCarroll 1956, pp. 134–59"
+      },
+      {
+        "key": "b116",
+        "unstructured": "Whorf BL. 1956b. (1940). Science and linguistics. SeeCarroll 1956, pp. 207–19"
+      },
+      {
+        "key": "b117",
+        "unstructured": "Whorf BL. 1956c. (1945). Grammatical categories. SeeCarroll 1956, pp. 87–101"
+      },
+      {
+        "key": "b118",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195073256.001.0001",
+        "volume-title": "Semantics, Culture, and Cognition. Universal Human Concepts in Culture-Specific Configurations.",
+        "author": "Wierzbicka A",
+        "year": "1992"
+      },
+      {
+        "key": "b119",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.23.100194.000415"
+      }
+    ],
+    "container-title": [
+      "Annual Review of Anthropology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.annualreviews.org/doi/pdf/10.1146/annurev.anthro.26.1.291",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          6
+        ]
+      ],
+      "date-time": "2024-01-06T00:27:43Z",
+      "timestamp": 1704500863000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.annualreviews.org/doi/10.1146/annurev.anthro.26.1.291"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1997,
+          10
+        ]
+      ]
+    },
+    "references-count": 119,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            1997,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1146/annurev.anthro.26.1.291"
+    ],
+    "URL": "https://doi.org/10.1146/annurev.anthro.26.1.291",
+    "relation": {},
+    "ISSN": [
+      "0084-6570",
+      "1545-4290"
+    ],
+    "issn-type": [
+      {
+        "value": "0084-6570",
+        "type": "print"
+      },
+      {
+        "value": "1545-4290",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1997,
+          10
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

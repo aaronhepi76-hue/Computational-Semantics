@@ -1,0 +1,166 @@
+{
+  "query": {
+    "key": "bourdieu1990logic",
+    "title": "The Logic of Practice",
+    "year": 1990,
+    "domain": "practice_book"
+  },
+  "match_score": 0.9545454545454546,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T23:03:05Z",
+      "timestamp": 1794697385949,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "Stanford University Press",
+    "isbn-type": [
+      {
+        "value": "9781503621749",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1990,
+          6,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1515/9781503621749-007",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          1,
+          22
+        ]
+      ],
+      "date-time": "2022-01-22T08:38:50Z",
+      "timestamp": 1642840730000
+    },
+    "page": "80-97",
+    "source": "Crossref",
+    "is-referenced-by-count": 6,
+    "title": [
+      "5 The Logic of Practice"
+    ],
+    "prefix": "10.1515",
+    "member": "374",
+    "container-title": [
+      "The Logic of Practice"
+    ],
+    "link": [
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9781503621749-007/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9781503621749-007/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          4,
+          10
+        ]
+      ],
+      "date-time": "2024-04-10T11:28:53Z",
+      "timestamp": 1712748533000
+    },
+    "score": 18.430328,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9781503621749-007/html"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1990,
+          6,
+          1
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781503621749"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9781503621749-007",
+      "10.1515/9781503621749"
+    ],
+    "URL": "https://doi.org/10.1515/9781503621749-007",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781503621749",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          1990,
+          6,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.43333333333333335,
+      "title": [
+        "From Logic to Functional Logic Programs"
+      ],
+      "DOI": "10.1017/s1471068422000187"
+    },
+    {
+      "score": 0.40625,
+      "title": [
+        "Conflict-Driven Inductive Logic Programming"
+      ],
+      "DOI": "10.1017/s1471068422000011"
+    },
+    {
+      "score": 0.3880597014925373,
+      "title": [
+        "Programming in logic without logic programming"
+      ],
+      "DOI": "10.1017/s1471068416000041"
+    },
+    {
+      "score": 0.3333333333333333,
+      "title": [
+        "Set-like Operations on Propositional Logic Programs"
+      ],
+      "DOI": "10.1017/s1471068426100696"
+    }
+  ]
+}

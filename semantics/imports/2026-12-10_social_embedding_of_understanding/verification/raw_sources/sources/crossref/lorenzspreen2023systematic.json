@@ -1,0 +1,199 @@
+{
+  "query": {
+    "key": "lorenzspreen2023systematic",
+    "title": "A systematic review of worldwide causal and correlational evidence on digital media and democracy",
+    "year": 2023,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          22
+        ]
+      ],
+      "date-time": "2026-09-22T21:14:25Z",
+      "timestamp": 1790111665058,
+      "version": "4.0.1"
+    },
+    "posted": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          22
+        ]
+      ]
+    },
+    "group-title": "SocArXiv",
+    "reference-count": 0,
+    "publisher": "Center for Open Science",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              11,
+              22
+            ]
+          ],
+          "date-time": "2021-11-22T00:00:00Z",
+          "timestamp": 1637539200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "abstract": "<p>One of today's most controversial and consequential issues is whether the global uptake of digital media is causally related to a decline in democracy. We conducted a systematic review of causal and correlational evidence (N=496 articles) on the link between digital media use and different political variables. Some associations, such as increasing political participation and information consumption, are likely to be beneficial for democracy and were often observed in autocracies and emerging democracies. Other associations, such as declining political trust, increasing populism, and growing polarization, are likely to be detrimental to democracy and were more pronounced in established democracies. While the impact of digital media on political systems depends on the specific variable and system in question, several variables show clear directions of associations. The evidence calls for research efforts and vigilance by governments and civil societies to better understand, design and regulate the interplay of digital media and democracy.</p>",
+    "DOI": "10.31235/osf.io/p3z9v",
+    "type": "posted-content",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          22
+        ]
+      ],
+      "date-time": "2021-11-22T16:52:17Z",
+      "timestamp": 1637599937000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 10,
+    "title": [
+      "A Systematic Review of Worldwide Causal and Correlational Evidence on Digital Media and Democracy"
+    ],
+    "prefix": "10.31235",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6319-4154",
+        "authenticated-orcid": true,
+        "given": "Philipp",
+        "family": "Lorenz-Spreen",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8418-282X",
+        "authenticated-orcid": true,
+        "given": "Lisa",
+        "family": "Oswald",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephan",
+        "family": "Lewandowsky",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ralph",
+        "family": "Hertwig",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15934",
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          11,
+          27
+        ]
+      ],
+      "date-time": "2025-11-27T03:09:05Z",
+      "timestamp": 1764212945000
+    },
+    "score": 60.57494,
+    "resource": {
+      "primary": {
+        "URL": "https://osf.io/p3z9v_v1"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          22
+        ]
+      ]
+    },
+    "references-count": 0,
+    "URL": "https://doi.org/10.31235/osf.io/p3z9v",
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          22
+        ]
+      ]
+    },
+    "subtype": "preprint"
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "A systematic review of worldwide causal and correlational evidence on digital media and democracy"
+      ],
+      "DOI": "10.1038/s41562-022-01460-1"
+    },
+    {
+      "score": 0.3870967741935484,
+      "title": [
+        "Whether and how will using social media induce social anxiety? The correlational and causal evidence from Chinese society"
+      ],
+      "DOI": "10.3389/fpsyg.2023.1217415"
+    },
+    {
+      "score": 0.3669724770642202,
+      "title": [
+        "On the Causal Nature of the Relationship between Internet Access and Political Engagement"
+      ],
+      "DOI": "10.1017/cbo9781139108881.009"
+    },
+    {
+      "score": 0.0,
+      "title": null,
+      "DOI": "10.3030/101094752"
+    }
+  ]
+}

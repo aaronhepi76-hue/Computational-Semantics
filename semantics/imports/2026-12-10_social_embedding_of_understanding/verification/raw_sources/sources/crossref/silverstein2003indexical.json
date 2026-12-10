@@ -1,0 +1,497 @@
+{
+  "query": {
+    "key": "silverstein2003indexical",
+    "title": "Indexical order and the dialectics of sociolinguistic life",
+    "year": 2003,
+    "domain": "sociolinguistics_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T21:12:20Z",
+      "timestamp": 1796677940385,
+      "version": "4.11.3"
+    },
+    "reference-count": 35,
+    "publisher": "Elsevier BV",
+    "issue": "3-4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2003,
+              7,
+              1
+            ]
+          ],
+          "date-time": "2003-07-01T00:00:00Z",
+          "timestamp": 1057017600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Language &amp; Communication"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1016/s0271-5309(03)00013-2",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2003,
+          5,
+          27
+        ]
+      ],
+      "date-time": "2003-05-27T20:56:30Z",
+      "timestamp": 1054068990000
+    },
+    "page": "193-229",
+    "source": "Crossref",
+    "is-referenced-by-count": 2063,
+    "title": [
+      "Indexical order and the dialectics of sociolinguistic life"
+    ],
+    "prefix": "10.1016",
+    "volume": "23",
+    "author": [
+      {
+        "given": "Michael",
+        "family": "Silverstein",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB1",
+        "doi-asserted-by": "crossref",
+        "first-page": "131",
+        "DOI": "10.1525/jlin.1993.3.2.131",
+        "article-title": "Grammatical and indexical convention in honorific discourse",
+        "volume": "3",
+        "author": "Agha",
+        "year": "1993",
+        "journal-title": "Journal of Linguistic Anthropology"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB2",
+        "doi-asserted-by": "crossref",
+        "first-page": "277",
+        "DOI": "10.1146/annurev.an.23.100194.001425",
+        "article-title": "Honorification",
+        "volume": "23",
+        "author": "Agha",
+        "year": "1994",
+        "journal-title": "Annual Review of Anthropology"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB3",
+        "doi-asserted-by": "crossref",
+        "first-page": "151",
+        "DOI": "10.1017/S0047404598002012",
+        "article-title": "Stereotypes and registers of honorific language",
+        "volume": "27",
+        "author": "Agha",
+        "year": "1998",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB4",
+        "series-title": "Directions in Sociolinguistics: The Ethnography of Communication",
+        "first-page": "407",
+        "article-title": "Social meaning in linguistic structure: code-switching in Norway",
+        "author": "Blom",
+        "year": "1972"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB5",
+        "doi-asserted-by": "crossref",
+        "first-page": "129",
+        "DOI": "10.1017/S0047404500004607",
+        "article-title": "Androcentrism in prescriptive grammar",
+        "volume": "4",
+        "author": "Bodine",
+        "year": "1975",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB6",
+        "series-title": "Distinction: a social critique of the judgement of taste (Nice, R., Transl)",
+        "author": "Bourdieu",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB7",
+        "series-title": "The Great Vintage Wine Book",
+        "author": "Broadbent",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB8",
+        "series-title": "Style in Language",
+        "first-page": "253",
+        "article-title": "The pronouns of power and solidarity",
+        "author": "Brown",
+        "year": "1960"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB9",
+        "series-title": "Feminism and Linguistic Theory, second ed",
+        "author": "Cameron",
+        "year": "1992"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB10",
+        "series-title": "Language and Social Change in Java: Linguistic Reflexes of Modernization in a Traditional Royal Polity",
+        "author": "Errington",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB11",
+        "series-title": "Semiotic Mediation: Sociocultural and Psychological Perspectives",
+        "first-page": "287",
+        "article-title": "On the nature of the sociolinguistic sign: describing the Javanese speech levels",
+        "author": "Errington",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB12",
+        "series-title": "Structure and Style in Javanese: a Semiotic View of Linguistic Etiquette",
+        "author": "Errington",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB13",
+        "series-title": "Advances in the Sociology of Language, Vol. 1",
+        "first-page": "15",
+        "article-title": "Sociolinguistics",
+        "author": "Ervin-Tripp",
+        "year": "1971"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB14",
+        "series-title": "Sociolinguistics",
+        "first-page": "214",
+        "article-title": "Structural implications of Russian pronominal usage",
+        "author": "Friedrich",
+        "year": "1966"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB15",
+        "doi-asserted-by": "crossref",
+        "first-page": "257",
+        "DOI": "10.1017/S0047404500007156",
+        "article-title": "Replies and responses",
+        "volume": "5",
+        "author": "Goffman",
+        "year": "1976",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB16",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1086/227833",
+        "article-title": "Felicity’s condition",
+        "volume": "89",
+        "author": "Goffman",
+        "year": "1983",
+        "journal-title": "American Journal of Sociology"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB17",
+        "series-title": "International Encyclopedia of the Social Sciences, Vol. 9",
+        "first-page": "381",
+        "article-title": "The speech community",
+        "author": "Gumperz",
+        "year": "1968"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB18",
+        "series-title": "Advances in the Sociology of Language, Vol. 1",
+        "first-page": "152",
+        "article-title": "The study of language in its social context",
+        "author": "Labov",
+        "year": "1971"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB19",
+        "series-title": "Sociolinguistic Patterns",
+        "author": "Labov",
+        "year": "1972"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB20",
+        "doi-asserted-by": "crossref",
+        "first-page": "901",
+        "DOI": "10.2307/412700",
+        "article-title": "Talking about wine",
+        "volume": "51",
+        "author": "Lehrer",
+        "year": "1975",
+        "journal-title": "Language"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB21",
+        "series-title": "Wine and Conversation",
+        "author": "Lehrer",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB22",
+        "series-title": "Pragmatics",
+        "author": "Levinson",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB34",
+        "doi-asserted-by": "crossref",
+        "first-page": "315",
+        "DOI": "10.1017/S0047404500007168",
+        "article-title": "On questions following questions in service encounters",
+        "volume": "5",
+        "author": "Merritt",
+        "year": "1976",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB23",
+        "doi-asserted-by": "crossref",
+        "first-page": "447",
+        "DOI": "10.1017/S0047404500015529",
+        "article-title": "Pronominal disagreements",
+        "volume": "21",
+        "author": "Newman",
+        "year": "1992",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB24",
+        "doi-asserted-by": "crossref",
+        "first-page": "143",
+        "DOI": "10.5344/ajev.1987.38.2.143",
+        "article-title": "Modification of a standardized system of wine aroma terminology",
+        "volume": "38",
+        "author": "Noble",
+        "year": "1987",
+        "journal-title": "American Journal of Enology and Viticulture"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB25",
+        "series-title": "Philosophical Papers, Vol. 2, Mind, Language, and Reality",
+        "first-page": "215",
+        "article-title": "The meaning of ‘meaning’",
+        "author": "Putnam",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB26",
+        "series-title": "Solo in the New Order: Language and Hierarchy in an Indonesian City",
+        "author": "Siegel",
+        "year": "1986"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB27",
+        "series-title": "The Elements: a Parasession on Linguistic Units and Levels",
+        "first-page": "193",
+        "article-title": "Language structure and linguistic ideology",
+        "author": "Silverstein",
+        "year": "1979"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB28",
+        "doi-asserted-by": "crossref",
+        "first-page": "227",
+        "DOI": "10.1080/07268608108599275",
+        "article-title": "Case marking and the nature of language",
+        "volume": "1",
+        "author": "Silverstein",
+        "year": "1981",
+        "journal-title": "Australian Journal of Linguistics"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB29",
+        "series-title": "Semiotic Mediation: Sociocultural and Psychological Perspectives",
+        "first-page": "219",
+        "article-title": "Language and the culture of gender: at the intersection of structure, usage, and ideology",
+        "author": "Silverstein",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB30",
+        "series-title": "The Contextualization of Language",
+        "first-page": "55",
+        "article-title": "The indeterminacy of contextualization: when is enough enough?",
+        "author": "Silverstein",
+        "year": "1992"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB31",
+        "series-title": "Reflexive Language: Reported Speech and Metapragmatics",
+        "first-page": "33",
+        "article-title": "Metapragmatic discourse and metapragmatic function",
+        "author": "Silverstein",
+        "year": "1993"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB32",
+        "series-title": "Creativity in Performance",
+        "first-page": "265",
+        "article-title": "The improvisational performance of culture in realtime discursive practice",
+        "author": "Silverstein",
+        "year": "1998"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB35",
+        "series-title": "Linguistic Anthropology: A Reader",
+        "first-page": "382",
+        "article-title": "The limits of awareness",
+        "author": "Silverstein",
+        "year": "2001"
+      },
+      {
+        "key": "10.1016/S0271-5309(03)00013-2_BIB33",
+        "series-title": "On Dialect: Social and Geographical Perspectives",
+        "author": "Trudgill",
+        "year": "1983"
+      }
+    ],
+    "container-title": [
+      "Language &amp; Communication"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0271530903000132?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0271530903000132?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          26
+        ]
+      ],
+      "date-time": "2023-04-26T05:41:10Z",
+      "timestamp": 1682487670000
+    },
+    "score": 46.355812,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0271530903000132"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    },
+    "references-count": 35,
+    "journal-issue": {
+      "issue": "3-4",
+      "published-print": {
+        "date-parts": [
+          [
+            2003,
+            7
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0271530903000132"
+    ],
+    "URL": "https://doi.org/10.1016/s0271-5309(03)00013-2",
+    "ISSN": [
+      "0271-5309"
+    ],
+    "issn-type": [
+      {
+        "value": "0271-5309",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.65,
+      "title": [
+        "Indexical borders: the sociolinguistic scales of the shibboleth"
+      ],
+      "DOI": "10.1515/ijsl-2020-0095"
+    },
+    {
+      "score": 0.47191011235955055,
+      "title": [
+        "Dialectics of Constituent Power"
+      ],
+      "DOI": "10.1057/9781137383006.0009"
+    },
+    {
+      "score": 0.44155844155844154,
+      "title": [
+        "Dialectics and Life"
+      ],
+      "DOI": "10.5040/9781472546067.ch-004"
+    },
+    {
+      "score": 0.3853211009174312,
+      "title": [
+        "6. Codeswitching as indexical of social negotiations"
+      ],
+      "DOI": "10.1515/9783110849615.151"
+    }
+  ]
+}

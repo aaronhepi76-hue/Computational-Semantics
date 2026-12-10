@@ -1,0 +1,767 @@
+{
+  "query": {
+    "key": "bhakuni2021epistemic",
+    "title": "Epistemic injustice in academic global health",
+    "year": 2021,
+    "domain": "power_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T20:31:54Z",
+      "timestamp": 1796848314742,
+      "version": "4.11.3"
+    },
+    "reference-count": 48,
+    "publisher": "Elsevier BV",
+    "issue": "10",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2021-10-01T00:00:00Z",
+          "timestamp": 1633046400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2021-10-01T00:00:00Z",
+          "timestamp": 1633046400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/legal/tdmrep-license"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              6,
+              21
+            ]
+          ],
+          "date-time": "2021-06-21T00:00:00Z",
+          "timestamp": 1624233600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "clinicalkey.com",
+        "clinicalkey.com.au",
+        "clinicalkey.es",
+        "clinicalkey.fr",
+        "clinicalkey.jp",
+        "thelancet.com",
+        "elsevier.com",
+        "sciencedirect.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "The Lancet Global Health"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          10
+        ]
+      ]
+    },
+    "DOI": "10.1016/s2214-109x(21)00301-6",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          8,
+          9
+        ]
+      ],
+      "date-time": "2021-08-09T18:31:07Z",
+      "timestamp": 1628533867000
+    },
+    "page": "e1465-e1470",
+    "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 432,
+    "title": [
+      "Epistemic injustice in academic global health"
+    ],
+    "prefix": "10.1016",
+    "volume": "9",
+    "author": [
+      {
+        "given": "Himani",
+        "family": "Bhakuni",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Seye",
+        "family": "Abimbola",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib1",
+        "doi-asserted-by": "crossref",
+        "first-page": "1627",
+        "DOI": "10.1016/S0140-6736(20)32417-X",
+        "article-title": "Will global health survive its decolonisation?",
+        "volume": "396",
+        "author": "Abimbola",
+        "year": "2020",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib2",
+        "first-page": "1",
+        "article-title": "Community engagement and ethical global health research",
+        "volume": "31",
+        "author": "Adhikari",
+        "year": "2019",
+        "journal-title": "Glob Bioet"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib3",
+        "doi-asserted-by": "crossref",
+        "first-page": "9",
+        "DOI": "10.1186/s12961-018-0284-2",
+        "article-title": "A research utilisation framework for informing global health and development policies and programmes",
+        "volume": "16",
+        "author": "Kim",
+        "year": "2018",
+        "journal-title": "Health Res Policy Syst"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib4",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pntd.0006537",
+        "article-title": "Towards a science of global health delivery: a socio-anthropological framework to improve the effectiveness of neglected tropical disease interventions",
+        "volume": "12",
+        "author": "Bardosh",
+        "year": "2018",
+        "journal-title": "PLoS Negl Trop Dis"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib5",
+        "doi-asserted-by": "crossref",
+        "first-page": "47",
+        "DOI": "10.1186/s12961-020-00560-6",
+        "article-title": "Exploring why global health needs are unmet by research efforts: the potential influences of geography, industry and publication incentives",
+        "volume": "18",
+        "author": "Yegros-Yegros",
+        "year": "2020",
+        "journal-title": "Health Res Policy Syst"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib6",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2019-002068",
+        "article-title": "The foreign gaze: authorship in academic global health",
+        "volume": "4",
+        "author": "Abimbola",
+        "year": "2019",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib7",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2020-003164",
+        "article-title": "How (not) to write about global health",
+        "volume": "5",
+        "author": "Jumbam",
+        "year": "2020",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib8",
+        "series-title": "Epistemic injustice: power and the ethics of knowing",
+        "author": "Fricker",
+        "year": "2007"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib9",
+        "doi-asserted-by": "crossref",
+        "first-page": "36",
+        "DOI": "10.1590/S0034-89102006000400006",
+        "article-title": "North–south relations in scientific publications: editorial racism?",
+        "volume": "40",
+        "author": "Victora",
+        "year": "2006",
+        "journal-title": "Rev Saude Publica"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib10",
+        "doi-asserted-by": "crossref",
+        "first-page": "163",
+        "DOI": "10.1080/02691728.2011.652211",
+        "article-title": "Epistemic justice as a virtue of social institutions",
+        "volume": "26",
+        "author": "Anderson",
+        "year": "2012",
+        "journal-title": "Soc Epistemol"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib11",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2019-001638",
+        "article-title": "Realist evaluations in low- and middle-income countries: reflections and recommendations from the experiences of a foreign researcher",
+        "volume": "4",
+        "author": "Gilmore",
+        "year": "2019",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib12",
+        "doi-asserted-by": "crossref",
+        "first-page": "73",
+        "DOI": "10.1111/hypa.12384",
+        "article-title": "Hermeneutical dissent and the species of hermeneutical injustice",
+        "volume": "33",
+        "author": "Goetze",
+        "year": "2018",
+        "journal-title": "Hypatia"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib13",
+        "doi-asserted-by": "crossref",
+        "first-page": "15",
+        "DOI": "10.1080/02691728.2010.534568",
+        "article-title": "The relevance of credibility excess in a proportional view of epistemic injustice: differential epistemic authority and the social imaginary",
+        "volume": "25",
+        "author": "Medina",
+        "year": "2011",
+        "journal-title": "Soc Epistemol"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib14",
+        "first-page": "42",
+        "article-title": "Can the subaltern speak?",
+        "volume": "14",
+        "author": "Spivak",
+        "year": "1988",
+        "journal-title": "Die Philos"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib15",
+        "doi-asserted-by": "crossref",
+        "first-page": "253",
+        "DOI": "10.1080/05568641.2020.1779602",
+        "article-title": "Towards a plausible account of epistemic decolonisation",
+        "volume": "49",
+        "author": "Tobi",
+        "year": "2020",
+        "journal-title": "Philos Pap"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib16",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2020-002947",
+        "article-title": "Decolonising global (public) health: from western universalism to global pluriversalities",
+        "volume": "5",
+        "author": "Affun-Adegbulu",
+        "year": "2020",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib17",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2020-003394",
+        "article-title": "Decolonising global health: if not now, when?",
+        "volume": "5",
+        "author": "Büyüm",
+        "year": "2020",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib18",
+        "doi-asserted-by": "crossref",
+        "first-page": "761",
+        "DOI": "10.17157/mat.6.4.761",
+        "article-title": "On the coloniality of global public health",
+        "volume": "6",
+        "author": "Richardson",
+        "year": "2019",
+        "journal-title": "Med Anthropol Theory"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib19",
+        "doi-asserted-by": "crossref",
+        "first-page": "593",
+        "DOI": "10.1080/17441691003762108",
+        "article-title": "Understanding global health governance as a complex adaptive system",
+        "volume": "6",
+        "author": "Hill",
+        "year": "2011",
+        "journal-title": "Glob Public Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib20",
+        "doi-asserted-by": "crossref",
+        "first-page": "2602",
+        "DOI": "10.1016/S0140-6736(17)31267-9",
+        "article-title": "The need for a complex systems model of evidence for public health",
+        "volume": "390",
+        "author": "Rutter",
+        "year": "2017",
+        "journal-title": "Lancet"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib21",
+        "doi-asserted-by": "crossref",
+        "first-page": "23",
+        "DOI": "10.1207/S15327000EM0201_03",
+        "article-title": "What can we learn from a theory of complexity?",
+        "volume": "2",
+        "author": "Cilliers",
+        "year": "2000",
+        "journal-title": "Emergence"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib22",
+        "author": "de Savigny"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib23",
+        "doi-asserted-by": "crossref",
+        "first-page": "257",
+        "DOI": "10.15171/ijhpm.2015.42",
+        "article-title": "Revealing power in truth: comment on “Knowledge, moral claims and the exercise of power in global health.”",
+        "volume": "4",
+        "author": "Lee",
+        "year": "2015",
+        "journal-title": "Int J Health Policy Manag"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib24",
+        "first-page": "19",
+        "article-title": "Complexity, ethics and justice",
+        "volume": "5",
+        "author": "Cilliers",
+        "year": "2004",
+        "journal-title": "J Humanist (Tijdschrift voor Humanistiek)"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib25",
+        "series-title": "As if: idealization and ideals",
+        "author": "Appiah",
+        "year": "2017"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib26",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2021-005802",
+        "article-title": "The uses of knowledge in global health",
+        "volume": "6",
+        "author": "Abimbola",
+        "year": "2021",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib27",
+        "doi-asserted-by": "crossref",
+        "first-page": "781",
+        "DOI": "10.2307/259354",
+        "article-title": "Views from inside and outside: integrating emic and etic insights about culture and justice judgment",
+        "volume": "24",
+        "author": "Morris",
+        "year": "1999",
+        "journal-title": "Acad Manage Rev"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib28",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2020-003858",
+        "article-title": "The compatibility of reductionistic and complexity approaches in a sociomedical innovation perspective",
+        "volume": "5",
+        "author": "Naaldenberg",
+        "year": "2020",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib29",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0163579",
+        "article-title": "Good and bad research collaborations: researchers' views on science and ethics in global health research",
+        "volume": "11",
+        "author": "Parker",
+        "year": "2016",
+        "journal-title": "PLoS One"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib30",
+        "article-title": "Epistemic governance and the colonial epistemic structure: towards epistemic humility and transformed south–north relations",
+        "author": "Walker",
+        "year": "2020",
+        "journal-title": "Crit Stud Educ"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib31",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2019-001853",
+        "article-title": "Stuck in the middle: a systematic review of authorship in collaborative health research in Africa, 2014–2016",
+        "volume": "4",
+        "author": "Hedt-Gauthier",
+        "year": "2019",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib32",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2018-000797",
+        "article-title": "Patterns of authorship on community health workers in low-and-middle-income countries: an analysis of publications (2012–2016)",
+        "volume": "3",
+        "author": "Schneider",
+        "year": "2018",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib33",
+        "doi-asserted-by": "crossref",
+        "first-page": "56",
+        "DOI": "10.1126/science.159.3810.56",
+        "article-title": "The Matthew effect in science—the reward and communication systems of science are considered",
+        "volume": "159",
+        "author": "Merton",
+        "year": "1968",
+        "journal-title": "Science"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib34",
+        "doi-asserted-by": "crossref",
+        "first-page": "554",
+        "DOI": "10.1136/jme.2004.010553",
+        "article-title": "The White Bull effect: abusive coauthorship and publication parasitism",
+        "volume": "31",
+        "author": "Kwok",
+        "year": "2005",
+        "journal-title": "J Med Ethics"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib35",
+        "doi-asserted-by": "crossref",
+        "first-page": "2",
+        "DOI": "10.1186/s41073-019-0088-0",
+        "article-title": "The role of geographic bias in knowledge diffusion: a systematic review and narrative synthesis",
+        "volume": "5",
+        "author": "Skopec",
+        "year": "2020",
+        "journal-title": "Res Integr Peer Rev"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib36",
+        "author": "Lauer"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib37",
+        "series-title": "Invisible women: data bias in a world designed for men",
+        "author": "Criado-Perez",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib38",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1111/j.1527-2001.2006.tb01110.x",
+        "article-title": "The Speculum of ignorance: the women's health movement and epistemologies of ignorance",
+        "volume": "21",
+        "author": "Tuana",
+        "year": "2006",
+        "journal-title": "Hypatia"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib39",
+        "series-title": "The “racial” economy of science: toward a democratic future",
+        "year": "1993"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib40",
+        "doi-asserted-by": "crossref",
+        "first-page": "341",
+        "DOI": "10.1177/1049732319880538",
+        "article-title": "From global rights to local relationships: exploring disconnects in respectful maternity care in Malawi",
+        "volume": "30",
+        "author": "de Kok",
+        "year": "2020",
+        "journal-title": "Qual Health Res"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib41",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1136/bmjgh-2019-002126",
+        "article-title": "Estimating maternal mortality: what have we learned from 16 years of surveys in Afghanistan?",
+        "volume": "5",
+        "author": "Alba",
+        "year": "2020",
+        "journal-title": "BMJ Glob Health"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib42",
+        "doi-asserted-by": "crossref",
+        "first-page": "78",
+        "DOI": "10.1080/03085147.2021.1841933",
+        "article-title": "Does economics have an ‘Africa problem’?",
+        "volume": "50",
+        "author": "Chelwa",
+        "year": "2021",
+        "journal-title": "Econ Soc"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib43",
+        "doi-asserted-by": "crossref",
+        "first-page": "270",
+        "DOI": "10.1080/13696815.2019.1630261",
+        "article-title": "Caught between a rock and a hard place: navigating global research partnerships in the global south as an indigenous researcher",
+        "volume": "31",
+        "author": "Kalinga",
+        "year": "2019",
+        "journal-title": "J Afr Cult Stud"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib44",
+        "doi-asserted-by": "crossref",
+        "first-page": "69",
+        "DOI": "10.1017/S1358246118000553",
+        "article-title": "Understanding epistemic trust injustices and their harms",
+        "volume": "84",
+        "author": "Grasswick",
+        "year": "2018",
+        "journal-title": "R Inst Philos Suppl"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib45",
+        "series-title": "The equal society: essays on equality in theory and practice",
+        "first-page": "73",
+        "article-title": "Epistemic contribution as a central human capability",
+        "author": "Fricker",
+        "year": "2015"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib46",
+        "series-title": "Health justice: an argument from the capabilities approach",
+        "author": "Venkatapuram",
+        "year": "2011"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib47",
+        "doi-asserted-by": "crossref",
+        "first-page": "387",
+        "DOI": "10.1111/bioe.12009",
+        "article-title": "A framework to link international clinical research to the promotion of justice in global health",
+        "volume": "28",
+        "author": "Pratt",
+        "year": "2014",
+        "journal-title": "Bioethics"
+      },
+      {
+        "key": "10.1016/S2214-109X(21)00301-6_bib48",
+        "series-title": "Health and social justice",
+        "author": "Ruger",
+        "year": "2009"
+      }
+    ],
+    "updated-by": [
+      {
+        "DOI": "10.1016/s2214-109x(23)00250-4",
+        "type": "erratum",
+        "label": "Erratum",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2023,
+              8,
+              1
+            ]
+          ],
+          "date-time": "2023-08-01T00:00:00Z",
+          "timestamp": 1690848000000
+        }
+      }
+    ],
+    "container-title": [
+      "The Lancet Global Health"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S2214109X21003016?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S2214109X21003016?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          11,
+          1
+        ]
+      ],
+      "date-time": "2025-11-01T10:49:22Z",
+      "timestamp": 1761994162000
+    },
+    "score": 40.012947,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S2214109X21003016"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          10
+        ]
+      ]
+    },
+    "references-count": 48,
+    "journal-issue": {
+      "issue": "10",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S2214109X21003016"
+    ],
+    "URL": "https://doi.org/10.1016/s2214-109x(21)00301-6",
+    "ISSN": [
+      "2214-109X"
+    ],
+    "issn-type": [
+      {
+        "value": "2214-109X",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          10
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "Elsevier",
+        "name": "publisher",
+        "label": "This article is maintained by"
+      },
+      {
+        "value": "Epistemic injustice in academic global health",
+        "name": "articletitle",
+        "label": "Article Title"
+      },
+      {
+        "value": "The Lancet Global Health",
+        "name": "journaltitle",
+        "label": "Journal Title"
+      },
+      {
+        "value": "https://doi.org/10.1016/S2214-109X(21)00301-6",
+        "name": "articlelink",
+        "label": "CrossRef DOI link to publisher maintained version"
+      },
+      {
+        "value": "article",
+        "name": "content_type",
+        "label": "Content Type"
+      },
+      {
+        "value": "© 2021 The Author(s). Published by Elsevier Ltd.",
+        "name": "copyright",
+        "label": "Copyright"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.7659574468085106,
+      "title": [
+        "Decolonising Epistemic Injustice in Global Health"
+      ],
+      "DOI": "10.31235/osf.io/s2e8q_v1"
+    },
+    {
+      "score": 0.4470588235294118,
+      "title": [
+        "Academic Freedom and Epistemic Injustice"
+      ],
+      "DOI": "10.3986/alternator.2022.16"
+    },
+    {
+      "score": 0.3050847457627119,
+      "title": [
+        "The role of bibliometric research assessment in a global order of epistemic injustice: a case study of humanities research in Denmark"
+      ],
+      "DOI": "10.4324/9781003536116-4"
+    },
+    {
+      "score": 0.24836601307189543,
+      "title": [
+        "Mistaking Linguistic Privilege for Epistemic Privilege"
+      ],
+      "DOI": "10.1093/9780197776353.003.0006"
+    }
+  ]
+}

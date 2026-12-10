@@ -1,0 +1,1373 @@
+{
+  "query": {
+    "key": "bang2017making",
+    "title": "Making better decisions in groups",
+    "year": 2017,
+    "domain": "group_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T07:18:12Z",
+      "timestamp": 1796800692340,
+      "version": "4.11.3"
+    },
+    "reference-count": 203,
+    "publisher": "The Royal Society",
+    "issue": "8",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2017,
+              8,
+              1
+            ]
+          ],
+          "date-time": "2017-08-01T00:00:00Z",
+          "timestamp": 1501545600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://royalsociety.org/journals/ethics-policies/data-sharing-mining/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/100004440",
+        "name": "Wellcome Trust",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "091593/Z/10/Z"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "091593/Z/10/Z"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100004440",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "royalsocietypublishing.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "R. Soc. open sci."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2017,
+          8
+        ]
+      ]
+    },
+    "abstract": "<jats:p>We review the literature to identify common problems of decision-making in individuals and groups. We are guided by a Bayesian framework to explain the interplay between past experience and new evidence, and the problem of exploring the space of hypotheses about all the possible states that the world could be in and all the possible actions that one could take. There are strong biases, hidden from awareness, that enter into these psychological processes. While biases increase the efficiency of information processing, they often do not lead to the most appropriate action. We highlight the advantages of group decision-making in overcoming biases and searching the hypothesis space for good models of the world and good solutions to problems. Diversity of group members can facilitate these achievements, but diverse groups also face their own problems. We discuss means of managing these pitfalls and make some recommendations on how to make better group decisions.</jats:p>",
+    "DOI": "10.1098/rsos.170193",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2017,
+          8,
+          16
+        ]
+      ],
+      "date-time": "2017-08-16T09:10:18Z",
+      "timestamp": 1502874618000
+    },
+    "page": "170193",
+    "update-policy": "https://doi.org/10.1098/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 154,
+    "title": [
+      "Making better decisions in groups"
+    ],
+    "prefix": "10.1098",
+    "volume": "4",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7446-7090",
+        "authenticated-orcid": false,
+        "given": "Dan",
+        "family": "Bang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Wellcome Trust Centre for Neuroimaging, University College London, London WC1N 3BG, UK"
+          },
+          {
+            "name": "Interacting Minds Centre, Aarhus University, 8000 Aarhus, Denmark"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chris D.",
+        "family": "Frith",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Wellcome Trust Centre for Neuroimaging, University College London, London WC1N 3BG, UK"
+          },
+          {
+            "name": "Institute of Philosophy, University of London, London WC1E 7HU, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "175",
+    "published-online": {
+      "date-parts": [
+        [
+          2017,
+          8,
+          16
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_7_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2008.10.002"
+      },
+      {
+        "key": "e_1_3_7_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2005.1733"
+      },
+      {
+        "key": "e_1_3_7_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1225883"
+      },
+      {
+        "key": "e_1_3_7_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1185718"
+      },
+      {
+        "key": "e_1_3_7_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2014.01.006"
+      },
+      {
+        "key": "e_1_3_7_7_2",
+        "volume-title": "The cognitive neuroscience of metacognition",
+        "author": "Bang D",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_3_7_8_2",
+        "volume-title": "Groupthink: psychological studies of policy decisions and fiascoes",
+        "author": "Janis I",
+        "year": "1982"
+      },
+      {
+        "key": "e_1_3_7_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2010.05.004"
+      },
+      {
+        "key": "e_1_3_7_10_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2167702614562040"
+      },
+      {
+        "key": "e_1_3_7_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nn.3495"
+      },
+      {
+        "key": "e_1_3_7_12_2",
+        "first-page": "1219",
+        "article-title": "The incidence of tonsillectomy in school children",
+        "volume": "31",
+        "author": "Glover JA",
+        "year": "1938",
+        "journal-title": "Proc. R. Soc. Med."
+      },
+      {
+        "key": "e_1_3_7_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jama.1987.03400180077030"
+      },
+      {
+        "key": "e_1_3_7_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jama.286.12.1461"
+      },
+      {
+        "key": "e_1_3_7_15_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF01040618"
+      },
+      {
+        "key": "e_1_3_7_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2016.10.003"
+      },
+      {
+        "key": "e_1_3_7_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.humov.2007.05.005"
+      },
+      {
+        "key": "e_1_3_7_18_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2006.05.002"
+      },
+      {
+        "key": "e_1_3_7_19_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-psych-122414-033625"
+      },
+      {
+        "key": "e_1_3_7_20_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2016.04.036"
+      },
+      {
+        "key": "e_1_3_7_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2015.12.007"
+      },
+      {
+        "key": "e_1_3_7_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2010.01.003"
+      },
+      {
+        "key": "e_1_3_7_23_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2016.09.038"
+      },
+      {
+        "key": "e_1_3_7_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.185.4157.1124"
+      },
+      {
+        "key": "e_1_3_7_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2016.07.001"
+      },
+      {
+        "key": "e_1_3_7_26_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn2357"
+      },
+      {
+        "key": "e_1_3_7_27_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jpubeco.2004.07.004"
+      },
+      {
+        "key": "e_1_3_7_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2007.2098"
+      },
+      {
+        "key": "e_1_3_7_29_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nature04766"
+      },
+      {
+        "key": "e_1_3_7_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.121208.131628"
+      },
+      {
+        "key": "e_1_3_7_31_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.82.1.62"
+      },
+      {
+        "key": "e_1_3_7_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0012960"
+      },
+      {
+        "key": "e_1_3_7_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/nc/niw005"
+      },
+      {
+        "key": "e_1_3_7_34_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1140/epjh/e2013-40037-6"
+      },
+      {
+        "key": "e_1_3_7_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/27757605"
+      },
+      {
+        "key": "e_1_3_7_36_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/scientificamerican0203-31"
+      },
+      {
+        "key": "e_1_3_7_37_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0022790"
+      },
+      {
+        "key": "e_1_3_7_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/002182867400500302"
+      },
+      {
+        "key": "e_1_3_7_39_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2009.09.004"
+      },
+      {
+        "key": "e_1_3_7_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1914185"
+      },
+      {
+        "key": "e_1_3_7_41_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2012.0021"
+      },
+      {
+        "key": "e_1_3_7_42_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S1364-6613(97)01014-0"
+      },
+      {
+        "key": "e_1_3_7_43_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2014.00443"
+      },
+      {
+        "key": "e_1_3_7_44_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.98.4.506"
+      },
+      {
+        "key": "e_1_3_7_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.115.2.502"
+      },
+      {
+        "key": "e_1_3_7_46_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.concog.2014.05.012"
+      },
+      {
+        "key": "e_1_3_7_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2015.10.006"
+      },
+      {
+        "key": "e_1_3_7_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1745-6916.2008.00058.x"
+      },
+      {
+        "key": "e_1_3_7_49_2",
+        "volume-title": "Algorithms to live by: the computer science of human decisions",
+        "author": "Christian B",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_3_7_50_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Nabi Z. 2014 Censorship is futile. First Monday 19. (http://arxiv.org/abs/1411.0225v1 [cs.CY])",
+        "DOI": "10.5210/fm.v19i11.5525"
+      },
+      {
+        "key": "e_1_3_7_51_2",
+        "first-page": "16",
+        "article-title": "The Streisand effect and censorship backfire",
+        "volume": "9",
+        "author": "Jansen SC",
+        "year": "2015",
+        "journal-title": "Int. J. Commun."
+      },
+      {
+        "key": "e_1_3_7_52_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13415-014-0277-8"
+      },
+      {
+        "key": "e_1_3_7_53_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797616639301"
+      },
+      {
+        "key": "e_1_3_7_54_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2013.08.009"
+      },
+      {
+        "key": "e_1_3_7_55_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/obhd.2001.2982"
+      },
+      {
+        "key": "e_1_3_7_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17470218.2015.1049622"
+      },
+      {
+        "key": "e_1_3_7_57_2",
+        "volume-title": "Expert political judgment: how good is it? How can we know?",
+        "author": "Tetlock PE",
+        "year": "2005"
+      },
+      {
+        "key": "e_1_3_7_58_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2013.10.018"
+      },
+      {
+        "key": "e_1_3_7_59_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cub.2011.10.030"
+      },
+      {
+        "key": "e_1_3_7_60_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.2000638"
+      },
+      {
+        "key": "e_1_3_7_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2008.0233"
+      },
+      {
+        "key": "e_1_3_7_62_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.55.090902.141918"
+      },
+      {
+        "key": "e_1_3_7_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1027/1864-9335/a000177"
+      },
+      {
+        "key": "e_1_3_7_64_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1076-898X.6.2.130"
+      },
+      {
+        "key": "e_1_3_7_65_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/bdm.369"
+      },
+      {
+        "key": "e_1_3_7_66_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/075450a0"
+      },
+      {
+        "key": "e_1_3_7_67_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jmp.2013.01.002"
+      },
+      {
+        "key": "e_1_3_7_68_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tree.2009.06.016"
+      },
+      {
+        "key": "e_1_3_7_69_2",
+        "volume-title": "The wisdom of crowds",
+        "author": "Surowiecki J",
+        "year": "2004"
+      },
+      {
+        "key": "e_1_3_7_70_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1102081"
+      },
+      {
+        "key": "e_1_3_7_71_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nature21054"
+      },
+      {
+        "key": "e_1_3_7_72_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1601827113"
+      },
+      {
+        "key": "e_1_3_7_73_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jamadermatol.2015.3149"
+      },
+      {
+        "key": "e_1_3_7_74_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0134269"
+      },
+      {
+        "key": "e_1_3_7_75_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/obhd.1999.2854"
+      },
+      {
+        "key": "e_1_3_7_76_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00085"
+      },
+      {
+        "key": "e_1_3_7_77_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(82)90073-7"
+      },
+      {
+        "key": "e_1_3_7_78_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.51.1.83"
+      },
+      {
+        "key": "e_1_3_7_79_2",
+        "first-page": "228",
+        "article-title": "Assessing member expertise in groups: an expertise dependence perspective",
+        "volume": "4",
+        "author": "Barton MA",
+        "year": "2014",
+        "journal-title": "Organ. Psychol. Rev."
+      },
+      {
+        "key": "e_1_3_7_80_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3556637"
+      },
+      {
+        "key": "e_1_3_7_81_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511760525.014"
+      },
+      {
+        "key": "e_1_3_7_82_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.concog.2014.02.002"
+      },
+      {
+        "key": "e_1_3_7_83_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1216549"
+      },
+      {
+        "key": "e_1_3_7_84_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(86)90022-3"
+      },
+      {
+        "key": "e_1_3_7_85_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jesp.1997.1326"
+      },
+      {
+        "key": "e_1_3_7_86_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2011.0420"
+      },
+      {
+        "key": "e_1_3_7_87_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797612436816"
+      },
+      {
+        "key": "e_1_3_7_88_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijforecast.2010.05.004"
+      },
+      {
+        "key": "e_1_3_7_89_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1504048112"
+      },
+      {
+        "key": "e_1_3_7_90_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/13546783.2014.981582"
+      },
+      {
+        "key": "e_1_3_7_91_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167211410436"
+      },
+      {
+        "key": "e_1_3_7_92_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0037099"
+      },
+      {
+        "key": "e_1_3_7_93_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/mnsc.1120.1668"
+      },
+      {
+        "key": "e_1_3_7_94_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/135467898394148"
+      },
+      {
+        "key": "e_1_3_7_95_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1468-0297.2004.00966.x"
+      },
+      {
+        "key": "e_1_3_7_96_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.90.4.644"
+      },
+      {
+        "key": "e_1_3_7_97_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327809jls0403_3"
+      },
+      {
+        "key": "e_1_3_7_98_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2011.12.025"
+      },
+      {
+        "key": "e_1_3_7_99_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nn.2342"
+      },
+      {
+        "key": "e_1_3_7_100_2",
+        "volume-title": "Honeybee democracy",
+        "author": "Seeley TD",
+        "year": "2010"
+      },
+      {
+        "key": "e_1_3_7_101_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.92.4.585"
+      },
+      {
+        "key": "e_1_3_7_102_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.111.3.781"
+      },
+      {
+        "key": "e_1_3_7_103_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0029717"
+      },
+      {
+        "key": "e_1_3_7_104_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.93.6.973"
+      },
+      {
+        "key": "e_1_3_7_105_2",
+        "first-page": "209",
+        "article-title": "Kraftleistungen bei Einzel-und Gruppenabeit",
+        "volume": "4",
+        "author": "Köhler O",
+        "year": "1926",
+        "journal-title": "Industrielle Psychotechnik"
+      },
+      {
+        "key": "e_1_3_7_106_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.79.4.580"
+      },
+      {
+        "key": "e_1_3_7_107_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0030-5073(76)90059-3"
+      },
+      {
+        "key": "e_1_3_7_108_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "572",
+        "DOI": "10.2307/30040650",
+        "article-title": "Cooperation, competition, and team performance: toward a contingency approach",
+        "volume": "46",
+        "author": "Beersma B",
+        "year": "2003",
+        "journal-title": "Acad. Manage. J."
+      },
+      {
+        "key": "e_1_3_7_109_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnins.2014.00150"
+      },
+      {
+        "key": "e_1_3_7_110_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.soc.27.1.415"
+      },
+      {
+        "key": "e_1_3_7_111_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10676-013-9321-6"
+      },
+      {
+        "key": "e_1_3_7_112_2",
+        "volume-title": "The filter bubble: what the Internet is hiding from you",
+        "author": "Pariser E",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_3_7_113_2",
+        "volume-title": "Repulic.com",
+        "author": "Sunstein CR",
+        "year": "2001"
+      },
+      {
+        "key": "e_1_3_7_114_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn1888"
+      },
+      {
+        "key": "e_1_3_7_115_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.55.090902.142015"
+      },
+      {
+        "key": "e_1_3_7_116_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2009.08.002"
+      },
+      {
+        "key": "e_1_3_7_117_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2015.07.007"
+      },
+      {
+        "key": "e_1_3_7_118_2",
+        "first-page": "177",
+        "volume-title": "Groups, leadership and men",
+        "author": "Asch SE",
+        "year": "1951"
+      },
+      {
+        "key": "e_1_3_7_119_2",
+        "first-page": "847",
+        "article-title": "Information cascades in the laboratory",
+        "volume": "87",
+        "author": "Anderson LR",
+        "year": "1997",
+        "journal-title": "Am. Econ. Rev."
+      },
+      {
+        "key": "e_1_3_7_120_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/261849"
+      },
+      {
+        "key": "e_1_3_7_121_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2013.07.003"
+      },
+      {
+        "key": "e_1_3_7_122_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.55.090902.142009"
+      },
+      {
+        "key": "e_1_3_7_123_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/reseval/rvu017"
+      },
+      {
+        "key": "e_1_3_7_124_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.48.6.1467"
+      },
+      {
+        "key": "e_1_3_7_125_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.103.2.263"
+      },
+      {
+        "key": "e_1_3_7_126_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.77.5.967"
+      },
+      {
+        "key": "e_1_3_7_127_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2466/pr0.1988.62.3.807"
+      },
+      {
+        "key": "e_1_3_7_128_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.83.4.602"
+      },
+      {
+        "key": "e_1_3_7_129_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0044376"
+      },
+      {
+        "key": "e_1_3_7_130_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/ejsp.2420010103"
+      },
+      {
+        "key": "e_1_3_7_131_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/014616727600200114"
+      },
+      {
+        "key": "e_1_3_7_132_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00224545.1973.9923044"
+      },
+      {
+        "key": "e_1_3_7_133_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.103.4.687"
+      },
+      {
+        "key": "e_1_3_7_134_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3094912"
+      },
+      {
+        "key": "e_1_3_7_135_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.76.6.893"
+      },
+      {
+        "key": "e_1_3_7_136_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2014.12.033"
+      },
+      {
+        "key": "e_1_3_7_137_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1600092113"
+      },
+      {
+        "key": "e_1_3_7_138_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2011.09.008"
+      },
+      {
+        "key": "e_1_3_7_139_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pcbi.1004965"
+      },
+      {
+        "key": "e_1_3_7_140_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167285111004"
+      },
+      {
+        "key": "e_1_3_7_141_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1197/j.aem.2004.07.005"
+      },
+      {
+        "key": "e_1_3_7_142_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0951-8320(98)00074-X"
+      },
+      {
+        "key": "e_1_3_7_143_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.125.2.255"
+      },
+      {
+        "key": "e_1_3_7_144_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.57.4.632"
+      },
+      {
+        "key": "e_1_3_7_145_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.50.5.936"
+      },
+      {
+        "key": "e_1_3_7_146_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.65.4.681"
+      },
+      {
+        "key": "e_1_3_7_147_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2224/sbp.1998.26.4.329"
+      },
+      {
+        "key": "e_1_3_7_148_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1089-2699.3.2.118"
+      },
+      {
+        "key": "e_1_3_7_149_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0403723101"
+      },
+      {
+        "key": "e_1_3_7_150_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.0956-7976.2004.00710.x"
+      },
+      {
+        "key": "e_1_3_7_151_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/orsc.1120.0761"
+      },
+      {
+        "key": "e_1_3_7_152_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.respol.2010.11.004"
+      },
+      {
+        "key": "e_1_3_7_153_2",
+        "first-page": "296",
+        "article-title": "Capitalizing on diversity: interpersonal congruence in small work groups",
+        "volume": "47",
+        "author": "Polzer JT",
+        "year": "2002",
+        "journal-title": "Acad. Manage. Proc. Membership Dir."
+      },
+      {
+        "key": "e_1_3_7_154_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.hrmr.2009.09.002"
+      },
+      {
+        "key": "e_1_3_7_155_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jesp.1995.1012"
+      },
+      {
+        "key": "e_1_3_7_156_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1468-2958.2003.tb00859.x"
+      },
+      {
+        "key": "e_1_3_7_157_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1521/soco.1995.13.3.319"
+      },
+      {
+        "key": "e_1_3_7_158_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amj.2012.0589"
+      },
+      {
+        "key": "e_1_3_7_159_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10816-011-9124-1"
+      },
+      {
+        "key": "e_1_3_7_160_2",
+        "volume-title": "The superorganism: the beauty, elegance, and strangeness of insect societies",
+        "author": "Hölldobler B",
+        "year": "2008"
+      },
+      {
+        "key": "e_1_3_7_161_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.ne.18.030195.001205"
+      },
+      {
+        "key": "e_1_3_7_162_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.neuro.24.1.167"
+      },
+      {
+        "key": "e_1_3_7_163_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.69.5.877"
+      },
+      {
+        "key": "e_1_3_7_164_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1089-2699.1.4.324"
+      },
+      {
+        "key": "e_1_3_7_165_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1211286109"
+      },
+      {
+        "key": "e_1_3_7_166_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01621459.1989.10478758"
+      },
+      {
+        "key": "e_1_3_7_167_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.77.6.1121"
+      },
+      {
+        "key": "e_1_3_7_168_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/bdm.475"
+      },
+      {
+        "key": "e_1_3_7_169_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/003355301556400"
+      },
+      {
+        "key": "e_1_3_7_170_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/002075998400213"
+      },
+      {
+        "key": "e_1_3_7_171_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167211402094"
+      },
+      {
+        "key": "e_1_3_7_172_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/026540758800500201"
+      },
+      {
+        "key": "e_1_3_7_173_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "3835",
+        "DOI": "10.1073/pnas.1421692112",
+        "article-title": "Equality bias impairs collective decision-making across cultures",
+        "volume": "112",
+        "author": "Mahmoodi A",
+        "year": "2015",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "e_1_3_7_174_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41562-017-0117"
+      },
+      {
+        "key": "e_1_3_7_175_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797615619200"
+      },
+      {
+        "key": "e_1_3_7_176_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167202281005"
+      },
+      {
+        "key": "e_1_3_7_177_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jeth.2000.2709"
+      },
+      {
+        "key": "e_1_3_7_178_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1407301111"
+      },
+      {
+        "key": "e_1_3_7_179_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1210280"
+      },
+      {
+        "key": "e_1_3_7_180_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ijforecast.2010.05.009"
+      },
+      {
+        "key": "e_1_3_7_181_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X15000618"
+      },
+      {
+        "key": "e_1_3_7_182_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.40.2.303"
+      },
+      {
+        "key": "e_1_3_7_183_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15324834basp1001_7"
+      },
+      {
+        "key": "e_1_3_7_184_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.56.6.934"
+      },
+      {
+        "key": "e_1_3_7_185_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0025902"
+      },
+      {
+        "key": "e_1_3_7_186_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10726-006-9030-1"
+      },
+      {
+        "key": "e_1_3_7_187_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9280.2009.02284.x"
+      },
+      {
+        "key": "e_1_3_7_188_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0266267115000498"
+      },
+      {
+        "key": "e_1_3_7_189_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rsta.2014.0454"
+      },
+      {
+        "key": "e_1_3_7_190_2",
+        "unstructured": "Kent S. 1994 Sherman Kent and the Board of National Estimates: Collected Essays (DP Steury ed.). Washington DC: History Staff Center for the Study of Intelligence Central Intelligence Agency."
+      },
+      {
+        "key": "e_1_3_7_191_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rsos.160760"
+      },
+      {
+        "key": "e_1_3_7_192_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1046496498292001"
+      },
+      {
+        "key": "e_1_3_7_193_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.37.6.822"
+      },
+      {
+        "key": "e_1_3_7_194_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5465/amr.1977.4406749"
+      },
+      {
+        "key": "e_1_3_7_195_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1076-898X.12.1.31"
+      },
+      {
+        "key": "e_1_3_7_196_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0749-5978(02)00001-8"
+      },
+      {
+        "key": "e_1_3_7_197_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1023/A:1018802521676"
+      },
+      {
+        "key": "e_1_3_7_198_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0001839212439994"
+      },
+      {
+        "key": "e_1_3_7_199_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0261927X950144003"
+      },
+      {
+        "key": "e_1_3_7_200_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.67.3.446"
+      },
+      {
+        "key": "e_1_3_7_201_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1287/mnsc.9.3.458"
+      },
+      {
+        "key": "e_1_3_7_202_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0169-2070(99)00018-7"
+      },
+      {
+        "key": "e_1_3_7_203_2",
+        "first-page": "9020",
+        "article-title": "The power of social influence on estimation accuracy",
+        "volume": "261",
+        "author": "Gürçay B",
+        "year": "2014",
+        "journal-title": "J. Behav. Decis. Making"
+      },
+      {
+        "key": "e_1_3_7_204_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0001-6918(80)90046-3"
+      }
+    ],
+    "container-title": [
+      "Royal Society Open Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://royalsocietypublishing.org/doi/pdf/10.1098/rsos.170193",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/doi/full-xml/10.1098/rsos.170193",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/doi/pdf/10.1098/rsos.170193",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2023-08-25T02:52:54Z",
+      "timestamp": 1692931974000
+    },
+    "score": 28.377802,
+    "resource": {
+      "primary": {
+        "URL": "https://royalsocietypublishing.org/doi/10.1098/rsos.170193"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2017,
+          8
+        ]
+      ]
+    },
+    "references-count": 203,
+    "journal-issue": {
+      "issue": "8",
+      "published-print": {
+        "date-parts": [
+          [
+            2017,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1098/rsos.170193"
+    ],
+    "URL": "https://doi.org/10.1098/rsos.170193",
+    "ISSN": [
+      "2054-5703"
+    ],
+    "issn-type": [
+      {
+        "value": "2054-5703",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2017,
+          8
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2017-03-01",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2017-07-10",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2017-08-16",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.7088607594936709,
+      "title": [
+        "Making Better Decisions Using Systems Thinking"
+      ],
+      "DOI": "10.1007/978-3-319-63880-5_1"
+    },
+    {
+      "score": 0.6571428571428571,
+      "title": [
+        "The Secret to Making Better Decisions"
+      ],
+      "DOI": "10.4135/9781526475589"
+    },
+    {
+      "score": 0.45161290322580644,
+      "title": [
+        "The Military Decision Making Process: Making Better Decisions Versus Making Decisions Better"
+      ],
+      "DOI": "10.21236/ada392009"
+    },
+    {
+      "score": 0.43661971830985913,
+      "title": [
+        "Making better decisions by better managing information"
+      ],
+      "DOI": "10.1002/pfi.20117"
+    }
+  ]
+}

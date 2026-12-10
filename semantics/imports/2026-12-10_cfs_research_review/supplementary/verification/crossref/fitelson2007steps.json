@@ -1,0 +1,113 @@
+{
+  "key": "fitelson2007steps",
+  "query_title": "Steps toward a computational metaphysics",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2007,
+          3,
+          14
+        ]
+      ]
+    },
+    "DOI": "10.1007/s10992-006-9038-7",
+    "type": "journal-article",
+    "page": "227-247",
+    "title": [
+      "Steps Toward a Computational Metaphysics"
+    ],
+    "volume": "36",
+    "author": [
+      {
+        "given": "Branden",
+        "family": "Fitelson",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Edward N.",
+        "family": "Zalta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          2,
+          15
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Philosophical Logic"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          2,
+          15
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s10992-006-9038-7",
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          2,
+          15
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7529411764705882,
+      "DOI": "10.31234/osf.io/z675e",
+      "title": [
+        "Steps Toward Quantum Computational Creativity"
+      ]
+    },
+    {
+      "score": 0.5057471264367817,
+      "DOI": "10.1017/cbo9780511498268.012",
+      "title": [
+        "Final steps toward the mature philosophy, 1672–79"
+      ]
+    },
+    {
+      "score": 0.43243243243243246,
+      "DOI": "10.7758/9781610448802.4",
+      "title": [
+        "Toward Social Reporting:"
+      ]
+    },
+    {
+      "score": 0.28378378378378377,
+      "DOI": "10.1093/oxfordhb/9780190845667.013.2",
+      "title": [
+        "The Metaphysics of Russell’s\n                    <i>Foundations of Geometry</i>"
+      ]
+    }
+  ]
+}

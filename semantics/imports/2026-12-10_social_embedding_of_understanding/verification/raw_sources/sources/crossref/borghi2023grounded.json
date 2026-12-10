@@ -1,0 +1,522 @@
+{
+  "query": {
+    "key": "borghi2023grounded",
+    "title": "Grounded cognition, linguistic relativity, and abstract concepts",
+    "year": 2023,
+    "domain": "linguistic_relativity_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          1
+        ]
+      ],
+      "date-time": "2026-10-01T01:16:12Z",
+      "timestamp": 1790817372395,
+      "version": "4.1.0"
+    },
+    "reference-count": 46,
+    "publisher": "Wiley",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              5,
+              10
+            ]
+          ],
+          "date-time": "2023-05-10T00:00:00Z",
+          "timestamp": 1683676800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>Kemmerer's paper convincingly claims that the grounded cognition model (GCM) entails linguistic relativity. Here, we underline that tackling linguistic relativity and cultural differences is vital for GCM. First, it allows GCM to focus more on flexible rather than stable aspects of cognition. Second, it highlights the centrality of linguistic experience for human cognition. While GCM‐inspired research underscored the similarity between linguistic and nonlinguistic concepts, it is now paramount to understand when and how language(s) influence knowledge. To this aim, we argue that linguistic variation might be particularly relevant for more abstract concepts—which are more debatable and open to revisions.</jats:p>",
+    "DOI": "10.1111/tops.12663",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2023-05-11T06:15:21Z",
+      "timestamp": 1683785721000
+    },
+    "page": "662-667",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 15,
+    "title": [
+      "Grounded Cognition, Linguistic Relativity, and Abstract Concepts"
+    ],
+    "prefix": "10.1111",
+    "volume": "15",
+    "author": [
+      {
+        "given": "Anna M.",
+        "family": "Borghi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Dynamic and Clinical Psychology, and Health Studies Sapienza University of Rome"
+          },
+          {
+            "name": "Institute of Cognitive Sciences and Technologies Italian National Research Council"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Claudia",
+        "family": "Mazzuca",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Dynamic and Clinical Psychology, and Health Studies Sapienza University of Rome"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          10
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_2_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/bul0000021"
+      },
+      {
+        "key": "e_1_2_2_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2021.0366"
+      },
+      {
+        "key": "e_1_2_2_4_1",
+        "volume-title": "Concepts and conceptual development: Ecological and intellectual factors in categorization",
+        "author": "Barsalou L. W.",
+        "year": "1987"
+      },
+      {
+        "issue": "3",
+        "key": "e_1_2_2_5_1",
+        "first-page": "429",
+        "article-title": "Linguistic relativity and abstract words",
+        "volume": "37",
+        "author": "Borghi A. M.",
+        "year": "2019",
+        "journal-title": "Paradigmi"
+      },
+      {
+        "key": "e_1_2_2_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5334/joc.134"
+      },
+      {
+        "key": "e_1_2_2_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/09637214221079625"
+      },
+      {
+        "key": "e_1_2_2_8_1",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/9781108913294",
+        "volume-title": "The freedom of words: On abstractness and the power of language",
+        "author": "Borghi A.M.",
+        "year": "2023"
+      },
+      {
+        "key": "e_1_2_2_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.plrev.2018.12.001"
+      },
+      {
+        "key": "e_1_2_2_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2015.00351"
+      },
+      {
+        "key": "e_1_2_2_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tins.2018.08.004"
+      },
+      {
+        "key": "e_1_2_2_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xge0000314"
+      },
+      {
+        "key": "e_1_2_2_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423-020-01760-5"
+      },
+      {
+        "key": "e_1_2_2_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9922.2008.00462.x"
+      },
+      {
+        "key": "e_1_2_2_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2017.0143"
+      },
+      {
+        "key": "e_1_2_2_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2019.1710124"
+      },
+      {
+        "key": "e_1_2_2_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2021.0369"
+      },
+      {
+        "key": "e_1_2_2_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2019.1637338"
+      },
+      {
+        "key": "e_1_2_2_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780190061975.001.0001"
+      },
+      {
+        "key": "e_1_2_2_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23273798.2018.1501501"
+      },
+      {
+        "key": "e_1_2_2_21_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Fini C. Falcinelli I. Cuomo G. Era V. Candidi M. Tummolini L. Mazzuca C.&Borghi A. M.(2023).Breaking the ice in a conversation: abstract words prompt dialogues more easily than concrete words.Language and Cognition. Advanced online publication.https://doi.org/10.1017/langcog.2023.3",
+        "DOI": "10.1017/langcog.2023.3"
+      },
+      {
+        "key": "e_1_2_2_22_1",
+        "volume-title": "The ecological approach to visual perception",
+        "author": "Gibson J. J.",
+        "year": "1979"
+      },
+      {
+        "key": "e_1_2_2_23_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kemmerer D.(2023).Grounded cognition entails linguistic relativity: A neglected implication of a major semantic theory. Topics in Cognitive Science 15 615–647.",
+        "DOI": "10.1111/tops.12687"
+      },
+      {
+        "key": "e_1_2_2_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2021.104622"
+      },
+      {
+        "key": "e_1_2_2_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2020.08.005"
+      },
+      {
+        "key": "e_1_2_2_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2008.08.009"
+      },
+      {
+        "key": "e_1_2_2_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1720419115"
+      },
+      {
+        "key": "e_1_2_2_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2017.0139"
+      },
+      {
+        "key": "e_1_2_2_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2013.08.003"
+      },
+      {
+        "key": "e_1_2_2_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9280.2008.02074.x"
+      },
+      {
+        "key": "e_1_2_2_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jmla.1998.2593"
+      },
+      {
+        "key": "e_1_2_2_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423-015-0842-3"
+      },
+      {
+        "key": "e_1_2_2_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/langcog.2020.15"
+      },
+      {
+        "key": "e_1_2_2_34_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mazzuca C. Borghi A. M. vanPutten S. Lugli L. Nicoletti R. &Majid A.(2020).Gender is conceptualized in different ways across cultures.https://doi.org/10.31234/osf.io/dpa8s",
+        "DOI": "10.31234/osf.io/dpa8s"
+      },
+      {
+        "key": "e_1_2_2_35_1",
+        "first-page": "1",
+        "article-title": "Making it abstract, making it contestable: Politicization at the intersection of political and cognitive science",
+        "author": "Mazzuca C.",
+        "year": "2022",
+        "journal-title": "Review of Philosophy and Psychology"
+      },
+      {
+        "key": "e_1_2_2_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00426-021-01633-z"
+      },
+      {
+        "key": "e_1_2_2_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2012.00275"
+      },
+      {
+        "key": "e_1_2_2_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/desc.12549"
+      },
+      {
+        "key": "e_1_2_2_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2012.00315"
+      },
+      {
+        "key": "e_1_2_2_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/cog-2021-0007"
+      },
+      {
+        "key": "e_1_2_2_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2020.104173"
+      },
+      {
+        "key": "e_1_2_2_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-022-20785-5"
+      },
+      {
+        "key": "e_1_2_2_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0142716403000201"
+      },
+      {
+        "key": "e_1_2_2_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0701644104"
+      },
+      {
+        "key": "e_1_2_2_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2021.0368"
+      },
+      {
+        "key": "e_1_2_2_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780195311129.003.0001"
+      },
+      {
+        "key": "e_1_2_2_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2017.0138"
+      }
+    ],
+    "container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/tops.12663",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          18
+        ]
+      ],
+      "date-time": "2023-10-18T11:47:05Z",
+      "timestamp": 1697629625000
+    },
+    "score": 44.114025,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/tops.12663"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          10
+        ]
+      ]
+    },
+    "references-count": 46,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/tops.12663"
+    ],
+    "URL": "https://doi.org/10.1111/tops.12663",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "1756-8757",
+      "1756-8765"
+    ],
+    "issn-type": [
+      {
+        "value": "1756-8757",
+        "type": "print"
+      },
+      {
+        "value": "1756-8765",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          10
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2023-02-03",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-04-24",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2023-05-10",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.3564356435643564,
+      "title": [
+        "Abstract Concepts in Grounded Cognition"
+      ],
+      "DOI": "10.31237/osf.io/hvu7g_v1"
+    },
+    {
+      "score": 0.3564356435643564,
+      "title": [
+        "Abstract Concepts in Grounded Cognition"
+      ],
+      "DOI": "10.31237/osf.io/hvu7g"
+    },
+    {
+      "score": 0.2748091603053435,
+      "title": [
+        "Abstract Concepts and the Embodied Mind"
+      ],
+      "DOI": "10.1093/oso/9780190061975.001.0001"
+    },
+    {
+      "score": 0.02857142857142857,
+      "title": [
+        "Metaphor"
+      ],
+      "DOI": "10.1093/oso/9780190061975.003.0009"
+    }
+  ]
+}

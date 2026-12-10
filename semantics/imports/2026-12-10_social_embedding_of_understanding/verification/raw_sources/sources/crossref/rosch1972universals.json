@@ -1,0 +1,175 @@
+{
+  "query": {
+    "key": "rosch1972universals",
+    "title": "Universals in color naming and memory",
+    "year": 1972,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          2
+        ]
+      ],
+      "date-time": "2026-11-02T23:33:36Z",
+      "timestamp": 1793662416185,
+      "version": "4.5.1"
+    },
+    "reference-count": 0,
+    "publisher": "American Psychological Association (APA)",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Experimental Psychology"
+    ],
+    "DOI": "10.1037/h0032606",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          6,
+          8
+        ]
+      ],
+      "date-time": "2006-06-08T01:30:32Z",
+      "timestamp": 1149730232000
+    },
+    "page": "10-20",
+    "source": "Crossref",
+    "is-referenced-by-count": 483,
+    "title": [
+      "Universals in color naming and memory."
+    ],
+    "prefix": "10.1037",
+    "volume": "93",
+    "author": [
+      {
+        "given": "Eleanor R.",
+        "family": "Heider",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Experimental Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://psycnet.apa.org/journals/xge/93/1/10.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          6
+        ]
+      ],
+      "date-time": "2024-02-06T21:59:06Z",
+      "timestamp": 1707256746000
+    },
+    "score": 35.47331,
+    "resource": {
+      "primary": {
+        "URL": "https://doi.apa.org/doi/10.1037/h0032606"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "1",
+      "published-online": {
+        "date-parts": [
+          [
+            1972
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "1972-27181-001",
+      "5013326"
+    ],
+    "URL": "https://doi.org/10.1037/h0032606",
+    "ISSN": [
+      "0022-1015"
+    ],
+    "issn-type": [
+      {
+        "value": "0022-1015",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1972
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5333333333333333,
+      "title": [
+        "Color-matching, color-naming and color-memory in split-brain patients"
+      ],
+      "DOI": "10.1016/0028-3932(81)90019-1"
+    },
+    {
+      "score": 0.49230769230769234,
+      "title": [
+        "Sparse coding of chromatic natural images recovers universals in color naming and unique hues"
+      ],
+      "DOI": "10.1167/jov.25.9.2734"
+    },
+    {
+      "score": 0.45517241379310347,
+      "title": [
+        "Universals and variability of color naming in Icelandic,\n                                Icelandic Sign Language, and North American Icelandic"
+      ],
+      "DOI": "10.1075/sfsl.78.14bec"
+    },
+    {
+      "score": 0.425,
+      "title": [
+        "Color naming universals: The case of Berinmo"
+      ],
+      "DOI": "10.1016/j.cognition.2005.12.008"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "key": "kakas1992abductive",
+  "query_title": "direct DOI lookup",
+  "status": "authoritative_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          18
+        ]
+      ],
+      "date-time": "2026-11-18T16:56:33Z",
+      "timestamp": 1795020993837,
+      "version": "4.10.1"
+    },
+    "reference-count": 0,
+    "publisher": "Oxford University Press (OUP)",
+    "issue": "6",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "J Logic Computation"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "DOI": "10.1093/logcom/2.6.719",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          1,
+          4
+        ]
+      ],
+      "date-time": "2007-01-04T21:44:54Z",
+      "timestamp": 1167947094000
+    },
+    "page": "719-770",
+    "source": "Crossref",
+    "is-referenced-by-count": 458,
+    "title": [
+      "Abductive Logic Programming"
+    ],
+    "prefix": "10.1093",
+    "volume": "2",
+    "author": [
+      {
+        "given": "A. C.",
+        "family": "KAKAS",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "R. A.",
+        "family": "KOWALSKI",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "F.",
+        "family": "TONI",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "container-title": [
+      "Journal of Logic and Computation"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://academic.oup.com/logcom/article-pdf/2/6/719/2776092/2-6-719.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2017,
+          8,
+          23
+        ]
+      ],
+      "date-time": "2017-08-23T11:30:26Z",
+      "timestamp": 1503487826000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/logcom/article-lookup/doi/10.1093/logcom/2.6.719"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "6",
+      "published-print": {
+        "date-parts": [
+          [
+            1992
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1093/logcom/2.6.719",
+    "relation": {},
+    "ISSN": [
+      "0955-792X",
+      "1465-363X"
+    ],
+    "issn-type": [
+      {
+        "value": "0955-792X",
+        "type": "print"
+      },
+      {
+        "value": "1465-363X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1992
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,991 @@
+{
+  "title": "The Social Embedding of Human Understanding",
+  "created": "2026-12-10",
+  "entry_point": "START_HERE.md",
+  "main_report": "Social_Embedding_of_Human_Understanding.md",
+  "bibliography_entries": 156,
+  "evidence_claims": 81,
+  "research_questions": 22,
+  "files": [
+    {
+      "path": "START_HERE.md",
+      "bytes": 3489,
+      "sha256": "f9ae6e91a3d1d4cd8892de883a1df974ba518e78515080210cd16b753991a53c"
+    },
+    {
+      "path": "Social_Embedding_of_Human_Understanding.md",
+      "bytes": 34361,
+      "sha256": "20748a982bd3389b9553f396882c999a3d7e179b3382d4a09cb3ba3dfe01ddb0"
+    },
+    {
+      "path": "evidence/evidence_matrix.md",
+      "bytes": 19913,
+      "sha256": "ed432c9f9a22cac7104ce31b4117723f20ed60c69f3d4a7bb36529a3dcee1b60"
+    },
+    {
+      "path": "glossary.md",
+      "bytes": 10420,
+      "sha256": "e642ab01772f096759e1dcc5d10b739f53b5da03c1a0a987c508129259877fd2"
+    },
+    {
+      "path": "methodology.md",
+      "bytes": 4002,
+      "sha256": "5892453dfa052219cd30d8d1454def7facc6c72a32a4722cf1cc1d180b81dbd0"
+    },
+    {
+      "path": "notes/01_cognitive_sciences.md",
+      "bytes": 12067,
+      "sha256": "9306e12bde18a8c9ca6223951fe02b169bf5455550625c0f43a0c64970fdbca0"
+    },
+    {
+      "path": "notes/02_linguistics.md",
+      "bytes": 13507,
+      "sha256": "791e75f016ad481eee0867ddbaa580ed7aa0f40d246b2bb6bed130611c19ed53"
+    },
+    {
+      "path": "notes/03_sociology.md",
+      "bytes": 15116,
+      "sha256": "869fe8b9ab3ae56d73600bd75fc97346b8005c826b0edf5273d87270265c2e2d"
+    },
+    {
+      "path": "notes/04_integration_and_methods.md",
+      "bytes": 11006,
+      "sha256": "ae5142813fc8cb4fe439d24c5db4d18353b8ed08e7be1337157ab7ca15fc392a"
+    },
+    {
+      "path": "references/references.bib",
+      "bytes": 67802,
+      "sha256": "65086d22875400d995b3dbc37d7b78d067a3043fc115f3b14ea6f948bf60d521"
+    },
+    {
+      "path": "references/source_register.md",
+      "bytes": 20897,
+      "sha256": "bb15928a263202efd50ea451578461cc5d1387a31cfe5dfd737c803c0547281a"
+    },
+    {
+      "path": "research_agenda.md",
+      "bytes": 8237,
+      "sha256": "80f4c9a9ccbdde47e83913b4d46e0718a879f28ecdbefc9fa71c5b530d4478fb"
+    },
+    {
+      "path": "searches/collaborative_reasoning.csv",
+      "bytes": 17589,
+      "sha256": "b93d72f12354423f8865b375089dda1d5a8313e8e318524b36f112c2af68c368"
+    },
+    {
+      "path": "searches/collective_intelligence.csv",
+      "bytes": 16570,
+      "sha256": "4c5dcebce863b103fa4bf2e990f03ff033daf5fd9605cd0ed07f7e7a54bc77ed"
+    },
+    {
+      "path": "searches/common_ground.csv",
+      "bytes": 16385,
+      "sha256": "5318061253659bac398303888600337f2cea7adc8612d9ade2d8c3efbe08415f"
+    },
+    {
+      "path": "searches/conversation_analysis.csv",
+      "bytes": 18102,
+      "sha256": "8fbd023a5960cad33a662af87ae564c772ec863e39b342ec11a8c028e256e51d"
+    },
+    {
+      "path": "searches/cultural_development.csv",
+      "bytes": 16945,
+      "sha256": "fe0c6fa2dac8c050e65315e29a9b96600a15eafaf40aa9d9d6bcf64cefd168e2"
+    },
+    {
+      "path": "searches/distributed_situated.csv",
+      "bytes": 16526,
+      "sha256": "fed8f2a06a6510d79c4fc8b1752cb2a3cddb123743455b777715de7deb75ab04"
+    },
+    {
+      "path": "searches/epistemic_power.csv",
+      "bytes": 16309,
+      "sha256": "86ac526e57dceddb95fff476673912fb7ac343ec088b759fed3d011437d92781"
+    },
+    {
+      "path": "searches/group_failures.csv",
+      "bytes": 17187,
+      "sha256": "f234cc3256bd3f0c57efb8b918b854ba0d68328402bf85d2b4fefcd289dad0b6"
+    },
+    {
+      "path": "searches/linguistic_relativity.csv",
+      "bytes": 16197,
+      "sha256": "4b20a5dafc61a59764a4f465635a805a1a0af4ed7596aec4ff83e35b47f9d737"
+    },
+    {
+      "path": "searches/online_context.csv",
+      "bytes": 17947,
+      "sha256": "7c1a5859d297bcb41c3d0362da54e77143fd95d22a3b5112d85b75c86c787d9b"
+    },
+    {
+      "path": "searches/science_sociology.csv",
+      "bytes": 15760,
+      "sha256": "7a91c099b3b5c18bf548ba70a3085330ac3d795a98cf91aa6f54ad01d1586eaa"
+    },
+    {
+      "path": "searches/sociolinguistics.csv",
+      "bytes": 17354,
+      "sha256": "4ea753e5ebb02d8539c4e495d56680185f92d5fd352d3f491d8af1cf862439da"
+    },
+    {
+      "path": "verification/bibliography_register.json",
+      "bytes": 70783,
+      "sha256": "61b464c19d4010303eed02ef5cf8204d5e6864b634002c9c5ab51cbfde614cba"
+    },
+    {
+      "path": "verification/corrections.md",
+      "bytes": 4694,
+      "sha256": "7be5372f7855fd4e945af1ee19d99da5e2f1437925c4eac7e853e9b87e598ab1"
+    },
+    {
+      "path": "verification/curated_sources.txt",
+      "bytes": 15908,
+      "sha256": "e874423c61c9a5602de581f61408610b4b6f28cb47a597f6988b689a1c458b59"
+    },
+    {
+      "path": "verification/package_validation.json",
+      "bytes": 232,
+      "sha256": "3283e0bf2bb83e7e27e7ee2695b89e55fe35cf7b5d1d1a14a09bbffecb320e78"
+    },
+    {
+      "path": "verification/primary_reading_notes.md",
+      "bytes": 8177,
+      "sha256": "1d19333410681a2b41370ff662a4170c4721ac53f71c2f79f832dac0f51e80bf"
+    },
+    {
+      "path": "verification/raw_sources/sources/additional_summary.json",
+      "bytes": 2137,
+      "sha256": "2a5336148001e75e0ec7795b8f1f05559ee1c957ebd6a2b213c3af0292a2fa45"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/adams2001bounds.json",
+      "bytes": 3435,
+      "sha256": "b142460278f276337af7c3aab10adbb6fd36cd6a1d647d8d81f6a252d02f1060"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/agha2005voice.json",
+      "bytes": 9964,
+      "sha256": "c3f7ae0091fa44bb36186e1fce908a2b4c7551216d556bac899e1c4202cb7e4f"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/albert2018repair.json",
+      "bytes": 27076,
+      "sha256": "80ed7b38527742b171611162a7790fee3ecf696d7aa8cd706eb6a22ce5d29602"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/allcott2017social.json",
+      "bytes": 3318,
+      "sha256": "4e71cfd0e89c145014113715fa735327b65f10a8ad5cbc3952ec45bd0f2e873c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/anderson2012epistemic.json",
+      "bytes": 7906,
+      "sha256": "640f635566b0314a21af9936dd0da88a3c70857d154372c6eb33f48cb56a2a40"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/apicella2020beyond.json",
+      "bytes": 52853,
+      "sha256": "1ed460b2074fbe2347288fd192747399a60def6b1346069c9ecf4432d9320c42"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bacevic2023epistemic.json",
+      "bytes": 25118,
+      "sha256": "800d19a4d828c57c16efa5b7a27eebd23c60db16ee56dd5ef7fc08f46e071944"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bang2017making.json",
+      "bytes": 36827,
+      "sha256": "0fbc67de4ab7fc29faf58b345521733ecfce8bcac3418d01f81c7c7080026820"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/berger1966social.json",
+      "bytes": 4189,
+      "sha256": "823ece06aac3fb416acaacdcc9da1221ee6529c93044ac3e8b88ace2c60fb3ee"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/berlin1969basic.json",
+      "bytes": 3936,
+      "sha256": "bb1329d7a2dc7570e39bd082a3d423fdb9e0bf607e2a30f48337e647b6736fda"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/berman2021denaturalizing.json",
+      "bytes": 23975,
+      "sha256": "de33873329fdc08cb2145654411ec8fbe0d7f976a634273ba11a4a6d1e306567"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bhakuni2021epistemic.json",
+      "bytes": 23998,
+      "sha256": "38b37ca68edcdaadf8a18077ad085146ae360a6c4c21cb96f39708f285a363d3"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bird2010social.json",
+      "bytes": 17970,
+      "sha256": "9b689235aaa0271555bd8ca4d001cba8238508dea5fe45a4628f3378fd459a35"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bohn2018common.json",
+      "bytes": 20762,
+      "sha256": "e9a07ea3b0316bcf28314563bb37de217b85c3dbe11c50a45e0df8e8f706b48c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/borghi2023grounded.json",
+      "bytes": 13965,
+      "sha256": "fe6127413a4d6e8ef3b62ec325f95a8f7722940aafe3aa10f9f49c901a87473b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/boroditsky2001does.json",
+      "bytes": 17875,
+      "sha256": "ec0c0f2f9ba9557a1704b20b8b8ae41a8428a2216cca978ed9b410e3845b36f0"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bourdieu1990logic.json",
+      "bytes": 3513,
+      "sha256": "e8fe820814329962b1f28eebe9e1fe980ebb883519f243b1fad6dbe69f122278"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/brown2014language.json",
+      "bytes": 4017,
+      "sha256": "e8bf3dae0c2e9764e0d4f617386790aa9b63859f4265d7968475c771dcbd6f62"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/brownschmidt2016memory.json",
+      "bytes": 19908,
+      "sha256": "c307c87d4a355dff7c2cd4f541338f23fe8ad38792b8e1df516c1360a54e2d03"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bruner1990acts.json",
+      "bytes": 3460,
+      "sha256": "da1de158ee795b5e97665754b4f115d3569e260516859be55e02f3dc41c1198b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/bucholtz2005identity.json",
+      "bytes": 26380,
+      "sha256": "c6e6e1b76ac974745d6ef6b5d822e61ec5a9903b507029385f73ab359059d564"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/buckwalter2019epistemic.json",
+      "bytes": 15165,
+      "sha256": "84052e8a285bc78bd6e27b14581161fc133f8524dfba129fee2d9554dc7f6620"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/budak2024misunderstanding.json",
+      "bytes": 68767,
+      "sha256": "92e6ff261b30c3b26f79bf16dcb6c4178f5b9a2dc40bab4fef9e9afac9f84342"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/callaghan2011early.json",
+      "bytes": 4796,
+      "sha256": "5c665f6965a0b111d969d2b6294a17296d3aa386f8466866bd418ecc8b1c1666"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/casillas2023learning.json",
+      "bytes": 25730,
+      "sha256": "11ea0a66ffae24a7e0442006840e7f7c7354f1198e9e529650f2ae2261f3b15e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/clark1989contributing.json",
+      "bytes": 13603,
+      "sha256": "36efa29317b3dbacd3464b3fbd4423e70cc8dd666dd85ecdf0f0551d102eea65"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/clark1991grounding.json",
+      "bytes": 3274,
+      "sha256": "b63047661c1a1fb455bc8f971beee63a0a9bf63f10a8974e46fe77429a40777b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/clark1996using.json",
+      "bytes": 2824,
+      "sha256": "ca6ea77b3f20659cd1d5dddf8ac6be33d58f92e011f8a54883d3c5bc2cb773c8"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/clark1998extended.json",
+      "bytes": 2648,
+      "sha256": "d4b0ec1a83bde2515ce829d2987621082e03c8501b0f1f8616eebef490e0acc2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/cole1996cultural.json",
+      "bytes": 3559,
+      "sha256": "ff16421cf0e95000238c8898c68c4e1846344fcf712224ff12f9cc1d853042df"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/collins1990black.json",
+      "bytes": 4336,
+      "sha256": "7f31c9c578ba114278308da99273e04d1ddd8b27f1f3c7aba22197ade6a00deb"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/collins2004interaction.json",
+      "bytes": 5866,
+      "sha256": "c111c8b12fe8394c8168db09e25dec0df624a487779c8fda7dbab76928cae736"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/deridder2014epistemic.json",
+      "bytes": 18851,
+      "sha256": "0a8108c9e11872303482bc7f24773162c8be87dde130548dccebdfffe2c9d03c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/dotson2011tracking.json",
+      "bytes": 15567,
+      "sha256": "5bb2819d14e8b456c399fba1626e52b061b59373bc0a926f0d22dc3f78ba1d77"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/duff2007second.json",
+      "bytes": 5606,
+      "sha256": "742a6e85a0262f88669ad0e1ed961fa0a028fda687e19620faf566d1ef1dfe4b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/durkheim1912elementary.json",
+      "bytes": 4995,
+      "sha256": "bd2e8ae8eb63e4f44da642801cba9e440f6e1b347f7cfd2375bb36e639adeee9"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/enfield2006roots.json",
+      "bytes": 6222,
+      "sha256": "ba16e96e6cabf77f6136e165d920d04b68bbc86bc40d5a0e86ec0d34d7972a49"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/epley2004perspective.json",
+      "bytes": 15282,
+      "sha256": "010a5d50224e1c6c6f4e33f6ea458c750a44e8112123e9f01c9f190aff07c2d1"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/everett2005cultural.json",
+      "bytes": 4204,
+      "sha256": "bdfd08d5f8ad36efe911085126e3beec9e28c8e31f26c17d095783ce2017926c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/farr1984social.json",
+      "bytes": 3067,
+      "sha256": "6e0f961727d4085f60375d1ec6617f306ea00583c692d0dfc1228dddddeea293"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/frank2008number.json",
+      "bytes": 13524,
+      "sha256": "3f2833e85988e71ffb04a03fc5760d3487fe69b8d705f0d2b05a3b11edce8701"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/fricker2007epistemic.json",
+      "bytes": 36321,
+      "sha256": "b685970f4861e1fc77e99c6384bca7464158426b7084cc1d424054be21f030e6"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gandolfi2022mechanisms.json",
+      "bytes": 25276,
+      "sha256": "95821f44b31253b207ecab71a6a60ac3a83d38dbeffd3297064ec0542a924afd"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/garfinkel1967studies.json",
+      "bytes": 3109,
+      "sha256": "7a194421d18615597cdc2665b5e526884cf4c9614bd868341dabebaca7c10e4e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/garrett2002language.json",
+      "bytes": 36396,
+      "sha256": "0764f183fd02fa70e0273008f1da20d233a2e758725b58de8edfd252077e41d2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/garrod2004why.json",
+      "bytes": 4502,
+      "sha256": "ebd62ef2ad37b0a9a73dc3d6e8fa89c6783077886f6a8973b2573f607050d67f"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gentner2003language.json",
+      "bytes": 7986,
+      "sha256": "15fcefc27e73709113824f9f97f31cdecdbf028df5eda8df4c4f0f6456778825"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/giere2007distributed.json",
+      "bytes": 5680,
+      "sha256": "da7419f4ec7d44e65ff345d9212f7ff284d0ccebdcc3ec755b0104fe8a9113e5"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gilbert1987modelling.json",
+      "bytes": 8756,
+      "sha256": "1faa17b48ccc8fdca7b81e8213c4378c1d4d7d71fe0d6e2b732a368672a0b529"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/goffman1974frame.json",
+      "bytes": 7835,
+      "sha256": "54f85bbab278b8ecb200344f3e83136b9505cb6d67dc0be9e8985f6707b50992"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/goldman1999knowledge.json",
+      "bytes": 107236,
+      "sha256": "3f7a62a293f823f69497a6d399ca66fa22cdfad08cbef968e109d63e2787076b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/goodwin1990conversation.json",
+      "bytes": 3501,
+      "sha256": "696dc41f427188897a4cad8b5a47493b27ac1c22b2015dc38bf16283a9ed3974"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gordon2004numerical.json",
+      "bytes": 10592,
+      "sha256": "5c3c9072ecd3d325edd58e3379b08786cf991bdcba8f3e772ef4e6c3c505871e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/grice1975logic.json",
+      "bytes": 3240,
+      "sha256": "dfa9e72ed16e78ed649d52d0af0936c2da75926af0d245e467ff00483a21ede2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/grinberg2019fake.json",
+      "bytes": 23867,
+      "sha256": "5e5aa3b63d10a1c4e7c35ca8e888da19c2b2d72ea76b9b021d5dcbc5f752d8de"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/guess2019less.json",
+      "bytes": 15329,
+      "sha256": "f2f839441505525d1de642c715479c2b129f903c3cf1bbafd217ab3e95104bd1"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gumperz1982discourse.json",
+      "bytes": 6596,
+      "sha256": "b06722bd4feed198d7f50ebf2f15dcc7d77c7b4bacf5b3ee46f5009bbf69174a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gumperz1992contextualization.json",
+      "bytes": 3455,
+      "sha256": "555f092318a99f9cc296534763b7b7d46c18e8fe068c4c5b057c04cb943b6f37"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gumperz1992rethinking.json",
+      "bytes": 4133,
+      "sha256": "8731fe4ff52ae6336b3a63322d820e2ee225517b92b9c730bffba68ccb0e1564"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/gumperz1996rethinking.json",
+      "bytes": 7166,
+      "sha256": "9219996635f1393778e3c2039bc34967e05738291415ab8769807c0ab8abb6ff"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/habermas1984theory.json",
+      "bytes": 4077,
+      "sha256": "bcb24b1dfa597f5c7d0013c04f452af8f7c608ead210797ce2417524f2d91466"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hanna2003effects.json",
+      "bytes": 21571,
+      "sha256": "712e7a73d19ecb571b97e8d44ab3a29fb5f64768e3296827144ed73d4d658c51"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/haraway1988situated.json",
+      "bytes": 3439,
+      "sha256": "9d53ba3da0e493d3e8dd7d43f75c73617f1b4ad37e75ddb705531a72ccfdd0ed"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/harding1991whose.json",
+      "bytes": 5390,
+      "sha256": "9831187fa5f8d777e3648aab20e5c146e9d6f07e3f258635e7156b81e560ceb5"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hardwig1985epistemic.json",
+      "bytes": 2646,
+      "sha256": "4f75eebb44e8d628c9d72045300d8ccfba043947cfe3378a886b25907e78eab6"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hardwig1991role.json",
+      "bytes": 2860,
+      "sha256": "f41d8c330ec77ed3d8d6cf66dad7bd4425f38cf287f62086fde006e87587a6ce"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/heesen2018why.json",
+      "bytes": 3942,
+      "sha256": "e85ab0c249508ea6f5a72f049fbd03f358f58b9525dd66c128fda1c2f84fb7c0"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/henrich2010weirdest.json",
+      "bytes": 112781,
+      "sha256": "e856bd14672de89de33e7617b70afd51ab61b2257d586ebfca0309ab344d99af"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hollingshead1998communication.json",
+      "bytes": 12812,
+      "sha256": "f5111d9977acedb51b640e2c82d2355f45ababe9352e06e3a47f4875998ce829"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hong2004groups.json",
+      "bytes": 8083,
+      "sha256": "3bdbc349d9d815a0a63f4ac0d03ba49b56fd73f1facfec3f7a903a1814fadbd4"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/horton2016revisiting.json",
+      "bytes": 15109,
+      "sha256": "a73b80d14279bdf3cba4150695fe6165f2007c254e7716f19babb7cd56348441"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hutchins1995cognition.json",
+      "bytes": 7325,
+      "sha256": "2fb5de52f2fa44c4baa75646da4537217af0f5cd2fafb00d29f09b45cd7142cc"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/hymes1972communicative.json",
+      "bytes": 3089,
+      "sha256": "11a7296d7b32f33f4e21e0e1a14f19fa949998e9f4afc011ed13018236460271"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/jovchelovitch2007knowledge.json",
+      "bytes": 4041,
+      "sha256": "01830e86c0b22da35861623b2d2b6de90afda8d3c4a92df9d503a6cc0d7a5e6b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kemmerer2023grounded.json",
+      "bytes": 42895,
+      "sha256": "bc4ec96fd111d3e693fa6be79caae2fa50f232083dbfaa859f60d47099ffd7f1"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kerr2004group.json",
+      "bytes": 43084,
+      "sha256": "18523c30692cb443245336330575446899ebcefeb356882fa496b1b8a9f4bccb"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kidd2017routledge.json",
+      "bytes": 8638,
+      "sha256": "44c19f924cc1bb628665096e5b25a936386a88532207cf0b24595f5693291ac7"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kitcher1993advancement.json",
+      "bytes": 82870,
+      "sha256": "b1c124119bef5ad70f6e64dec522b6f79f0888821110873c207d211ff5566acd"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/knorr1981manufacture.json",
+      "bytes": 4493,
+      "sha256": "9affdca109672cf7f4938c74acf45bca9fbe5bc6faa3d1330acc05ae053ab98e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kohn2008trust.json",
+      "bytes": 7593,
+      "sha256": "da822375b7e60bc8b3921da048dbf9dfa544074709427b9a91cb50f25f14305e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kronmuller2015referential.json",
+      "bytes": 28357,
+      "sha256": "637b26749b66f6b5bc4451f6069e97cbad30d203893b33b4558c7ddd78dfc61a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/kubin2021role.json",
+      "bytes": 19821,
+      "sha256": "9b89704454c12eaf578ab7008c82fda0f03d447ef06ecbcda0743443878ead59"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/latour1979laboratory.json",
+      "bytes": 6119,
+      "sha256": "915a83c4ddf05a6516904573cd6045122f1578c2e499420df2d73fb7538979de"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/lave1991situated.json",
+      "bytes": 5361,
+      "sha256": "5c188334b06bccef1c50d80caa747cf2f7356686f3c120a5d73d3ad985b3a6ac"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/lazer2018science.json",
+      "bytes": 13123,
+      "sha256": "e3c952d799c50680faa5ed64eb74873d78b5bb75f33f8f6665bfbdb1dd1e80d8"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/levine1993social.json",
+      "bytes": 3825,
+      "sha256": "b66a0dec46572cabefc77e442a5e98942d6aeb448b4f5ae56e5b8482fc85cb1a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/levinson2003space.json",
+      "bytes": 111637,
+      "sha256": "c74e240d69686208ff54879e7942fb60da35004ef04ba30cdb0343de9c1ca153"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/li2002turning.json",
+      "bytes": 26892,
+      "sha256": "34399752029b82d8b9b4bf6bd3ccb71091c30d8832ce4d84ba7ecab10c0c60f5"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/longino1990science.json",
+      "bytes": 5388,
+      "sha256": "763c9c64d9ae94e311dc186e5d54d8edb92187fe687bf771ac442da95088184f"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/longino2002fate.json",
+      "bytes": 5174,
+      "sha256": "7713549c3e50842ef6784bb95d6802d14b797e7bd4f67fb62cf3bf3eb1973866"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/lorenzspreen2023systematic.json",
+      "bytes": 5475,
+      "sha256": "731fd8a1ccf151af52be7636453521b51c52c879eecb6a90c058ea3a44ed781a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/lucy1997linguistic.json",
+      "bytes": 27012,
+      "sha256": "34337a3bbc2c7e388d58ddd61af699205af6bf9c8490111fd4d16327765a6ac2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/luria1976cognitive.json",
+      "bytes": 3670,
+      "sha256": "d1e0cd00c291c8892cda4a04db4a7b76217035e5bbb55ba150bdba936157f416"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/lynch1985art.json",
+      "bytes": 5231,
+      "sha256": "698f1f603e59ebe11440a14673f59442ea53fd2efe1109dfaf4c819c4c50acfb"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/mahmoudi2024echo.json",
+      "bytes": 15148,
+      "sha256": "3ca01104014c700c736b37b8be01ac60369cee8dbbc79bf5d5635ffac0a726d8"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/majid2004can.json",
+      "bytes": 29255,
+      "sha256": "1c96499b616013b2f03aeec83c3a04394f6d1813eadb06acd03fa6dc5adb6adc"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/mannheim1936ideology.json",
+      "bytes": 3100,
+      "sha256": "714053b9490ae70e6d574341e378b6faef061f41c1fb7383a36e74101f87dc11"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/markova2003dialogicality.json",
+      "bytes": 3339,
+      "sha256": "d91222ca2092c3855037323ad3b4b925624e9842168e5c6650dc771f2ecb05c7"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/mead1934mind.json",
+      "bytes": 3573,
+      "sha256": "ea0aa1514ccb9cc3a6c3d241874e5516a36b3a40d394ea3c0e09d3b9e85ac49e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/medina2011relevance.json",
+      "bytes": 10018,
+      "sha256": "d023a0361ae844a2e0376fb9fbed7f03d57f12afbe9a69c65e6abe54f130c208"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/medina2013epistemology.json",
+      "bytes": 3680,
+      "sha256": "2b717caf44bc50cca4dff932552f04e8655f76c7907f4835215a299be6fdf7c9"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/menary2007cognitive.json",
+      "bytes": 4518,
+      "sha256": "6289dc3c607f223c9c4b1f08d4b91750dc56cf9f99a1e1d255058512d6fc7f37"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/menary2010cognitive.json",
+      "bytes": 4273,
+      "sha256": "103053ef66a78b20429b3fc1614de6d985b21db9c11f316d5fe48101b0c43f48"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/mercier2011why.json",
+      "bytes": 29486,
+      "sha256": "5e42552db9a420ddcfe773fd9dbcafb65d610bd16b50f4c290fec98775ff2b9a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/mercier2017enigma.json",
+      "bytes": 3639,
+      "sha256": "0c54a02b85143281b7b7e1bbd95153eada36215e58eb5c03cbb5d99a9a6003b4"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/merton1973sociology.json",
+      "bytes": 4554,
+      "sha256": "cc8e72eab456262da70dd38805ea0dc09d6660dabf63b10a81a2a4e85201a830"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/moscovici1984phenomenon.json",
+      "bytes": 4766,
+      "sha256": "1cd9f5887e72b85f910ea045e49eba79945b80925c56f67b913739ae3cffc6c3"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/moshman1998collaborative.json",
+      "bytes": 12470,
+      "sha256": "fffe943dadb3fd14dba8d4834e34fafacc280d7a56e171fa13f3e011eb382cca"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/munaf2017manifesto.json",
+      "bytes": 47735,
+      "sha256": "4a33da0a4eddf7fb3f8db0effc418e149a33b72db764274c7b97703453c70736"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/nosek2018preregistration.json",
+      "bytes": 17712,
+      "sha256": "0776b1e75d5f13bf966686aba94338f38146a692142d2f57cc02a2ab9d228bff"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/ochs1990indexicality.json",
+      "bytes": 4189,
+      "sha256": "984a9bf0b6364fea25afb5332031c98a1238c08c0939ec37f20124730e0e5c9d"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/osmundsen2021partisan.json",
+      "bytes": 16677,
+      "sha256": "f8c4f3360683cf78dfda68db3efca03d7032eec6082a01ddfab11607a5303035"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/page2007difference.json",
+      "bytes": 5531,
+      "sha256": "1d388cded318857ffff325038455518d88023aada7917a70eaf2b634d5732249"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/pennycook2026consensus.json",
+      "bytes": 5604,
+      "sha256": "fee240cbad35fdc8ffb0c2e2f8c97f3860a7c7ff7a22bccadfd336e8eefdce14"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/pickering2004toward.json",
+      "bytes": 5933,
+      "sha256": "ddaa5fc3a1edf18bba1b100fed513363c1dcff48f46395b59e8d82b74982396b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/pickering2021understanding.json",
+      "bytes": 3994,
+      "sha256": "aabc4e97aa9f0ba23afbb4108f7af868860f418cf9041b00c484d0d7196c992c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/pinch1984social.json",
+      "bytes": 6168,
+      "sha256": "22bf091a3b7cca7d3e01c096b6b70ac3a4e3a8ba07031eb6466a75b274b21427"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/regier2005focal.json",
+      "bytes": 10017,
+      "sha256": "f9f05e9201e99211f2c089d9091ab058124dc789760a27a06ed3d83f1b47390f"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/riedl2021quantifying.json",
+      "bytes": 18956,
+      "sha256": "96a2f286ce64640da56ff37d452d12a834a8948c3fd0044997c6707fd2406ab3"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/roberson2000color.json",
+      "bytes": 4566,
+      "sha256": "256e6b63004581561f32a5a319d59757c9f31f6e458e04bdc6081564bc4ab6dd"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/rogoff1990apprenticeship.json",
+      "bytes": 6326,
+      "sha256": "c0d3510162e1b61a804cfece73f460c0909f78800a0a0047dafbf24b5b884af8"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/rosch1972universals.json",
+      "bytes": 3719,
+      "sha256": "62623ece8ce4bc7e0f2140df6434aae5c21f323594aaf31b0c6bfe028037d133"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/rubiofernandez2024cultural.json",
+      "bytes": 4529,
+      "sha256": "f21d0270e460764c33fe6c850ca0ce3f30ffabc3ab6aac7822bc72954231ec8b"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/rubiofernandez2026common.json",
+      "bytes": 36302,
+      "sha256": "86e8c2ddcf39730d15b814b1be26efeee16b2147dc77a09dc723815928a3912f"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sacks1974simplest.json",
+      "bytes": 12405,
+      "sha256": "7ab88dc39e17c6e6987f260163f50001e13f271f6eab08b7f4bc503d4e3e5af5"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/schegloff1977preference.json",
+      "bytes": 9496,
+      "sha256": "3a8724401d70117080468fb8ab104281b037ae8f251bab2b55f495f5d7ced164"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/schegloff1992repair.json",
+      "bytes": 3732,
+      "sha256": "6a4208998b5ae29486396cb1ef9b78b675ee9025233ce37f139e8ed585780d74"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/schieffelin1986language.json",
+      "bytes": 3356,
+      "sha256": "be9496966ead6a6cc3a25e4291b87c39e78d92423a8ae54e021396ace4c44088"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/schutz1962collected.json",
+      "bytes": 3595,
+      "sha256": "6b2eaaa32b39791b8afaef715cd356e5ebe5e8984a4d755db3ba629e8afe941e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/scribner1981psychology.json",
+      "bytes": 5163,
+      "sha256": "4fa0158aa3708e893513dcd40ccc39053e2563c3be9d6db63e76a02120100b16"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/semin2013socially.json",
+      "bytes": 18294,
+      "sha256": "25f2af940ac60876030b39ad8a0ef7fdfe86e85ad4bba7923db53d491a3b1030"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/shapin1985leviathan.json",
+      "bytes": 6024,
+      "sha256": "cad573b3ac139087b7a83a280df52ab3e3a51c5ebb679307e48875106253bf14"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sidnell2013handbook.json",
+      "bytes": 9840,
+      "sha256": "2124f53b1d253017ba96fdcf6157c0f21173aface4a5c1fc4d21307b75f8014e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/silverstein2003indexical.json",
+      "bytes": 14695,
+      "sha256": "ec4ddf27fd95441689245f6d0a5ad85f8cb10f09b1d61a14bee529ea53424472"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sismondo1993some.json",
+      "bytes": 5444,
+      "sha256": "e2064de437f50838857aade8e0c21aed5157016da2da6010a7e485e21c8ce154"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/smaldino2016natural.json",
+      "bytes": 22708,
+      "sha256": "98b74e133613ec54fa0761003c128df3b00c0200764966465133526a1a169900"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/smith2004socially.json",
+      "bytes": 90007,
+      "sha256": "8b4183b63e6fd5ed768a8a786aeb9db2aaaf3586e873d7142cf035342274d9a3"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/smith2009contextualizing.json",
+      "bytes": 4429,
+      "sha256": "416e2f791e3b5d01bca3302ce16e7cb3d6d8f07a485deedd84f659d39de433b7"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/solomon2001social.json",
+      "bytes": 3125,
+      "sha256": "7635a9a903110848d5558d1d2dd521c2fa4894b36a35485ac20ac01900b5d6f2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/spaepen2011number.json",
+      "bytes": 9828,
+      "sha256": "58e50f5c70b964c7c349c31244b09c759330127a0cee6ce875da0f9995de240e"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sperber1995relevance.json",
+      "bytes": 5086,
+      "sha256": "2268217b6481be824ecda3163fb87deda8e87c2a145b01d74ebec897b33c81fd"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/stasser1985pooling.json",
+      "bytes": 4380,
+      "sha256": "5997f23c93219541abb780222506ee885fa4cb3fc791909afb68de91c510d14a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/suchman1987plans.json",
+      "bytes": 23084,
+      "sha256": "eea866e1e714437bd6b82f4da71152c402c5e08a597231bee93950c321f16614"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sunstein2015wiser.json",
+      "bytes": 4937,
+      "sha256": "b64c6b81352b01c3673314c21038c429989c4288b96d398cb511ec46114a4fe8"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/swidler1994new.json",
+      "bytes": 4944,
+      "sha256": "0a35b574b6827a6fe4450aa4944b4243dea834a23676f96ec68d9d67aeb465b7"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/sztompka1999trust.json",
+      "bytes": 3552,
+      "sha256": "c66ad64b12dff9497cf1247a8af992cad2b6062fec77b787932a22b9459f22aa"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/thibodeau2011metaphors.json",
+      "bytes": 16434,
+      "sha256": "309fe610ed4f714fdda19488e2d8e0401d0836cfedc4c570f9e0f5e8df58eb38"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/thompson1999socially.json",
+      "bytes": 33356,
+      "sha256": "5759c8133e434276f75726322a2b235242a894c6c6f6f4830cc838c0fc5932d4"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/tomasello1993cultural.json",
+      "bytes": 2562,
+      "sha256": "6b522a1e1c002d54f7ee446bfbc96c21c07c8358461b8757945cc1ce8eb6db27"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/tomasello2005understanding.json",
+      "bytes": 7125,
+      "sha256": "06aaa1a914cd4dd6834cb1e161eb1d35854de7e025b8a8150189d22d4aeb8c59"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/valsiner2007culture.json",
+      "bytes": 4407,
+      "sha256": "37b4ad5f102108fd4a246a7f3bd4ea25f00c84c83217bc9cb89156e0c821a1b4"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/vygotsky1978mind.json",
+      "bytes": 2939,
+      "sha256": "abdbcff33c1a6cdedfae554f8daf115e6262c0ecf21e8cd56d164c8553b61db4"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/wagner2005everyday.json",
+      "bytes": 5529,
+      "sha256": "d671d599d3e6235c8e571b68bf2bd0bcb986223b0a22b763682ce85fcf4ec408"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/wegner1987transactive.json",
+      "bytes": 14898,
+      "sha256": "9d8a64a33b657821ac09c8b6b32ff85cffe663d5c15dc1a5331aa686c953555c"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/winawer2007russian.json",
+      "bytes": 12990,
+      "sha256": "fb5c9eba1ce647ade0a0186d02a82a2a5cbffda36d11c96bb39664f65d58772d"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/woolley2010evidence.json",
+      "bytes": 10925,
+      "sha256": "5b00c26f444a7d0637453d4f3f5a09df453e26b9a7268fee08f7a60809cbf22d"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/zagzebski2012epistemic.json",
+      "bytes": 4595,
+      "sha256": "3f2a8f0dae9d4dad681f64e6316e8ac5956f1aeb846e413d30e0b7839229b36a"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref/zollman2010epistemic.json",
+      "bytes": 19353,
+      "sha256": "dc23e549f8e801da2fdee6dde0fd3005815ca35f01be572de24cc42deb5fe5a2"
+    },
+    {
+      "path": "verification/raw_sources/sources/crossref_summary.json",
+      "bytes": 55601,
+      "sha256": "fe4d18dc79e235dccf58dee43e58c6def6fc768e34d0cfdc59c0aea2e4adddda"
+    },
+    {
+      "path": "verification/raw_sources/sources/direct_doi_summary.json",
+      "bytes": 7221,
+      "sha256": "0c5ffae7ad87cbc47db3debacf438b9ff8be16eaaa2a02abb1ceb896f7ddf508"
+    },
+    {
+      "path": "verification/raw_sources/sources/verification_summary.json",
+      "bytes": 43706,
+      "sha256": "aef5eb27711d70175a2e7e5c800b34d083464c8c591d0b34bb822a27a1cc18eb"
+    },
+    {
+      "path": "verification/validate_review.py",
+      "bytes": 2322,
+      "sha256": "831de44dba202ead756148ad8c6d04a2a657d887fe1ebecd2276a6cc0656d95b"
+    },
+    {
+      "path": "verification/verify_additional.py",
+      "bytes": 1601,
+      "sha256": "403315e2d74827d465409504810d683af01fb943d4ba6c41cba99d04f07c65c5"
+    },
+    {
+      "path": "verification/verify_crossref.py",
+      "bytes": 2697,
+      "sha256": "c71f3c2198ff8008978fe87762248511233386cd14f11706869359e5db3766ce"
+    },
+    {
+      "path": "verification/verify_direct_dois.py",
+      "bytes": 3151,
+      "sha256": "6ebc6fcd96647bf542fae09210e52d34ae638bce57788f060770b4ddb66d6afa"
+    },
+    {
+      "path": "verification/verify_sources.py",
+      "bytes": 3197,
+      "sha256": "ab422478e353ca239cf97953364d4c014eae8698071de6a77e54e9455c63d56c"
+    }
+  ]
+}

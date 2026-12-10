@@ -1,0 +1,225 @@
+{
+  "query": {
+    "key": "scribner1981psychology",
+    "title": "The Psychology of Literacy",
+    "year": 1981,
+    "domain": "development_book"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2026-11-28T18:41:51Z",
+      "timestamp": 1795891311108,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Harvard University Press",
+    "isbn-type": [
+      {
+        "value": "9780674433007",
+        "type": "print"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          1981,
+          12,
+          31
+        ]
+      ]
+    },
+    "DOI": "10.4159/harvard.9780674433014",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2014,
+          3,
+          31
+        ]
+      ],
+      "date-time": "2014-03-31T20:16:45Z",
+      "timestamp": 1396297005000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1455,
+    "title": [
+      "The Psychology of Literacy"
+    ],
+    "prefix": "10.4159",
+    "author": [
+      {
+        "given": "Sylvia",
+        "family": "Scribner",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael",
+        "family": "Cole",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "2652",
+    "published-online": {
+      "date-parts": [
+        [
+          1981,
+          12,
+          31
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://hup.degruyter.com/view/title/321848",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.4159/harvard.9780674433014/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          4,
+          23
+        ]
+      ],
+      "date-time": "2021-04-23T03:01:10Z",
+      "timestamp": 1619146870000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyter.com/document/doi/10.4159/harvard.9780674433014/html"
+      }
+    },
+    "subtitle": [
+      ""
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1981,
+          12,
+          31
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780674433007"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.4159/harvard.9780674433014"
+    ],
+    "URL": "https://doi.org/10.4159/harvard.9780674433014",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c5",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.toc",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c3",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c7",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c6",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.fm",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c8",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c2",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c4",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.prf",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4159/harvard.9780674433014.c9",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1981,
+          12,
+          31
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

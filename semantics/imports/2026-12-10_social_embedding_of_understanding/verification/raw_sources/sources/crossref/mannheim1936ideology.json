@@ -1,0 +1,146 @@
+{
+  "query": {
+    "key": "mannheim1936ideology",
+    "title": "Ideology and Utopia: An Introduction to the Sociology of Knowledge",
+    "year": 1936,
+    "domain": "sociology_knowledge_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2024,
+          3,
+          27
+        ]
+      ],
+      "date-time": "2024-03-27T09:29:41Z",
+      "timestamp": 1711531781901
+    },
+    "reference-count": 0,
+    "publisher": "Oxford University Press (OUP)",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1937,
+          5,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.2307/2603547",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          6,
+          18
+        ]
+      ],
+      "date-time": "2006-06-18T02:57:17Z",
+      "timestamp": 1150599437000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Ideology and Utopia: an Introduction to the Sociology of Knowledge"
+    ],
+    "prefix": "10.1093",
+    "member": "286",
+    "container-title": [
+      "International Affairs"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://academic.oup.com/ia/article-pdf/16/3/454/13125402/ia-16-3-454.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2017,
+          8,
+          25
+        ]
+      ],
+      "date-time": "2017-08-25T01:22:33Z",
+      "timestamp": 1503624153000
+    },
+    "score": 41.947884,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/ia/article/16/3/454/2692171/Ideology-and-Utopia-an-Introduction-to-the"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1937,
+          5,
+          1
+        ]
+      ]
+    },
+    "references-count": 0,
+    "URL": "https://doi.org/10.2307/2603547",
+    "ISSN": [
+      "1468-2346"
+    ],
+    "issn-type": [
+      {
+        "value": "1468-2346",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1937,
+          5,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Ideology and Utopia; An Introduction to the Sociology of Knowledge"
+      ],
+      "DOI": "10.2307/2785270"
+    },
+    {
+      "score": 1.0,
+      "title": [
+        "Ideology and Utopia: An Introduction to the Sociology of Knowledge."
+      ],
+      "DOI": "10.2307/2017449"
+    },
+    {
+      "score": 0.5736434108527132,
+      "title": [
+        "Woman, Utopia and Ideology: A Case Study in Sociology of Knowledge"
+      ],
+      "DOI": "10.23860/thesis-vanderbroek-margaret-1981"
+    },
+    {
+      "score": 0.43564356435643564,
+      "title": [
+        "Sociology of Knowledge: Some Problems"
+      ],
+      "DOI": "10.1163/9789004452114_005"
+    }
+  ]
+}

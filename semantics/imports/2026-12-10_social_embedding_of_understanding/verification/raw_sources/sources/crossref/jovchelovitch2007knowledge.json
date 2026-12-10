@@ -1,0 +1,193 @@
+{
+  "query": {
+    "key": "jovchelovitch2007knowledge",
+    "title": "Knowledge in Context: Representations, Community and Culture",
+    "year": 2007,
+    "domain": "social_representations_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          23
+        ]
+      ],
+      "date-time": "2026-11-23T21:54:59Z",
+      "timestamp": 1795470899263,
+      "version": "4.11.0"
+    },
+    "edition-number": "1",
+    "reference-count": 0,
+    "publisher": "Routledge",
+    "isbn-type": [
+      {
+        "value": "9781315173368",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "DOI": "10.4324/9781315173368",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          4,
+          8
+        ]
+      ],
+      "date-time": "2019-04-08T17:47:19Z",
+      "timestamp": 1554745639000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 48,
+    "title": [
+      "Knowledge in Context"
+    ],
+    "prefix": "10.4324",
+    "author": [
+      {
+        "given": "Sandra",
+        "family": "Jovchelovitch",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          11
+        ]
+      ]
+    },
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          4,
+          3
+        ]
+      ],
+      "date-time": "2021-04-03T20:15:37Z",
+      "timestamp": 1617480937000
+    },
+    "score": 39.264763,
+    "resource": {
+      "primary": {
+        "URL": "https://www.taylorfrancis.com/books/9781351700627"
+      }
+    },
+    "subtitle": [
+      "Representations, Community and Culture"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          11
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781315173368"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.4324/9781315173368",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-7",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-6",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-3",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-4",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-2",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-5",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781315173368-1",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          11
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5625,
+      "title": [
+        "Knowledge, community and public spheres"
+      ],
+      "DOI": "10.4324/9781315173368-4"
+    },
+    {
+      "score": 0.4864864864864865,
+      "title": [
+        "Social representations and the diversity of knowledge"
+      ],
+      "DOI": "10.4324/9781315173368-3"
+    },
+    {
+      "score": 0.4222222222222222,
+      "title": [
+        "Knowledge, affect and interaction"
+      ],
+      "DOI": "10.4324/9781315173368-2"
+    },
+    {
+      "score": 0.2,
+      "title": [
+        "Introduction"
+      ],
+      "DOI": "10.4324/9781315173368-1"
+    }
+  ]
+}

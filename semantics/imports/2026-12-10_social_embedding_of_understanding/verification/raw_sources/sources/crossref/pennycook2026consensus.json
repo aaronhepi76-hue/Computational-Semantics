@@ -1,0 +1,190 @@
+{
+  "query": {
+    "key": "pennycook2026consensus",
+    "title": "Consensus, disagreements, and open questions in the psychology of misinformation",
+    "year": 2026,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ],
+      "date-time": "2026-10-16T22:40:29Z",
+      "timestamp": 1792190429268,
+      "version": "4.4.0"
+    },
+    "reference-count": 0,
+    "publisher": "Annual Reviews",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Research on misinformation has expanded rapidly over the past decade. This review examines areas of consensus and contention within the literature on misinformation, with particular attention to conceptual definitions, measurement approaches, and theoretical explanations. We outline views on what it means to be susceptible to misinformation and advocate for assessing susceptibility by focusing on the ability to discern true from false claims. Although exposure to fake news is less common online than many think, we argue that misinformation—more broadly construed—continues to be a major problem. We review evidence on cognitive and socio-affective mechanisms underlying susceptibility to misinformation, including repetition effects, lack of analytic reasoning, political identity, and information environments. We also evaluate interventions such as fact-checking, prebunking, psychological inoculation, and accuracy prompts. Overall, the literature reveals several robust findings but also significant methodological limitations and theoretical disagreements that suggest fruitful future directions for misinformation research.</jats:p>",
+    "DOI": "10.1146/annurev-psych-031626-100451",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ],
+      "date-time": "2026-10-16T21:41:09Z",
+      "timestamp": 1792186869000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Consensus, Disagreements, and Open Questions in the Psychology of Misinformation"
+    ],
+    "prefix": "10.1146",
+    "author": [
+      {
+        "given": "Gordon",
+        "family": "Pennycook",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "1Department of Psychology, Cornell University, Ithaca, New York, USA; email: gordon.pennycook@cornell.edu"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David G.",
+        "family": "Rand",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "1Department of Psychology, Cornell University, Ithaca, New York, USA; email: gordon.pennycook@cornell.edu"
+          },
+          {
+            "name": "2Department of Information Sciences and Department of Marketing, Cornell University, Ithaca, New York, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "22",
+    "container-title": [
+      "Annual Review of Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.annualreviews.org/content/journals/10.1146/annurev-psych-031626-100451?crawler=true&mimetype=application/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ],
+      "date-time": "2026-10-16T21:41:09Z",
+      "timestamp": 1792186869000
+    },
+    "score": 51.960182,
+    "resource": {
+      "primary": {
+        "URL": "https://www.annualreviews.org/content/journals/10.1146/annurev-psych-031626-100451"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ]
+    },
+    "references-count": 0,
+    "URL": "https://doi.org/10.1146/annurev-psych-031626-100451",
+    "ISSN": [
+      "0066-4308",
+      "1545-2085"
+    ],
+    "issn-type": [
+      {
+        "value": "0066-4308",
+        "type": "print"
+      },
+      {
+        "value": "1545-2085",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          16
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.9069767441860465,
+      "title": [
+        "&lt;p&gt;Consensus, Disagreements, and Open Questions in the Psychology of Misinformation&lt;/p&gt;"
+      ],
+      "DOI": "10.2139/ssrn.6752858"
+    },
+    {
+      "score": 0.4166666666666667,
+      "title": [
+        "Political Liberalism: The Burdens of Judgement and Moral Psychology"
+      ],
+      "DOI": "10.1515/9783110537369-019"
+    },
+    {
+      "score": 0.37988826815642457,
+      "title": [
+        "Disrupting the Encoding of Misinformation Delivered in Closed Specific and Open Presumptive Questions"
+      ],
+      "DOI": "10.1080/13218719.2014.960035"
+    },
+    {
+      "score": 0.35555555555555557,
+      "title": [
+        "Open Questions in Scientific Consensus Messaging Research"
+      ],
+      "DOI": "10.31219/osf.io/7cjvn"
+    }
+  ]
+}

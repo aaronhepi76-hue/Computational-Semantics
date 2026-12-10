@@ -1,0 +1,1039 @@
+{
+  "query": {
+    "key": "fricker2007epistemic",
+    "title": "Epistemic Injustice: Power and the Ethics of Knowing",
+    "year": 2007,
+    "domain": "power_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T23:21:26Z",
+      "timestamp": 1796858486890,
+      "version": "4.11.3"
+    },
+    "edition-number": "1",
+    "reference-count": 119,
+    "publisher": "Oxford University PressOxford",
+    "isbn-type": [
+      {
+        "value": "0198237901",
+        "type": "print"
+      },
+      {
+        "value": "9780198237907",
+        "type": "print"
+      },
+      {
+        "value": "9780191706844",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2007,
+          6,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Justice is one of the oldest and most central themes of philosophy, but sometimes we would do well to focus instead on injustice. In epistemology, the very idea that there is a first-order ethical dimension to our epistemic practices — the idea that there is such a thing as epistemic justice — remains obscure until we adjust the philosophical lens so that we see through to the negative space that is epistemic injustice. This book argues that there is a distinctively epistemic genus of injustice, in which someone is wronged specifically in their capacity as a knower, wronged therefore in a capacity essential to human value. The book identifies two forms of epistemic injustice: testimonial injustice and hermeneutical injustice. In doing so, it charts the ethical dimension of two fundamental epistemic practices: gaining knowledge by being told and making sense of our social experiences. As the account unfolds, the book travels through a range of philosophical problems. Thus, the book finds an analysis of social power; an account of prejudicial stereotypes; a characterization of two hybrid intellectual-ethical virtues; a revised account of the State of Nature used in genealogical explanations of the concept of knowledge; a discussion of objectification and ‘silencing’; and a framework for a virtue epistemological account of testimony. The book reveals epistemic injustice as a potent yet largely silent dimension of discrimination, analyses the wrong it perpetrates, and constructs two hybrid ethical-intellectual virtues of epistemic justice which aim to forestall it.</jats:p>",
+    "DOI": "10.1093/acprof:oso/9780198237907.001.0001",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          18
+        ]
+      ],
+      "date-time": "2007-09-18T06:06:31Z",
+      "timestamp": 1190095591000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 8635,
+    "title": [
+      "Epistemic Injustice"
+    ],
+    "prefix": "10.1093",
+    "author": [
+      {
+        "given": "Miranda",
+        "family": "Fricker",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Birkbeck College, University of London"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-144",
+        "volume-title": "Women of Color and Philosophy",
+        "author": "Alcoff,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-145",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.5840/philtopics19952322",
+        "article-title": "Sisters, Please, I'd Rather Do It Myself: A Defense of Individualism in Feminist Epistemology",
+        "author": "Antony,",
+        "year": "1995",
+        "journal-title": "Philosophical Topics: Feminist Perspectives on Language, Knowledge, and Reality"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-146",
+        "volume-title": "The Ethics of Aristotle: The Nicomachean Ethics",
+        "author": "Aristotle",
+        "year": "1976"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-147",
+        "volume-title": "Unprincipled Virtue: An Inquiry into Moral Agency",
+        "author": "Arpaly,",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-148",
+        "volume-title": "Epistemology: A Contemporary Introduction to the Theory of Knowledge",
+        "author": "Audi,",
+        "year": "1998"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-149",
+        "volume-title": "Femininity and Domination: Studies in the Phenomenology of Oppression",
+        "author": "Bartky,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-152",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2026823",
+        "article-title": "Epistemic Tit for Tat",
+        "author": "Blais,",
+        "year": "1987",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-153",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2653426",
+        "article-title": "Virtue Epistemology and the Epistemology of Virtue",
+        "author": "Bloomfield,",
+        "year": "2000",
+        "journal-title": "Philosophy and Phenomenological Research"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-154",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/05568640409485143",
+        "article-title": "Stereotypes and Stereotyping: A Moral Analysis",
+        "author": "Blum,",
+        "year": "2004"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-155",
+        "volume-title": "Bayesian Epistemology",
+        "author": "Bovens,",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-156",
+        "volume-title": "Ethics with Aristotle",
+        "author": "Broadie,",
+        "year": "1991"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-157",
+        "volume-title": "Prejudice: Its Social Psychology",
+        "author": "Brown,",
+        "year": "1995"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-158",
+        "volume-title": "In Our Time: Memoir of a Revolution",
+        "author": "Brownmiller,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-159",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185680",
+        "article-title": "Content Preservation",
+        "author": "Burge,",
+        "year": "1992",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-160",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1023/A:1004261628340",
+        "article-title": "Interlocution, Perception, and Memory",
+        "year": "1997",
+        "journal-title": "Philosophical Studies"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-161",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1515/9781503622531",
+        "volume-title": "World in Fragments: Writings on Politics, Society, Psychoanalysis, and the Imagination",
+        "author": "Castoriadis,",
+        "year": "1997"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-162",
+        "volume-title": "Testimony: A Philosophical Study",
+        "author": "Coady,",
+        "year": "1992"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-163",
+        "volume-title": "Knowledge and the State of Nature: An Essay in Conceptual Synthesis",
+        "author": "Craig,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-164",
+        "volume-title": "The Cambridge Companion to Wittgenstein",
+        "author": "Diamond,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-165",
+        "volume-title": "Moral and Epistemic Virtues",
+        "author": "Driver,",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-166",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1468-0114.00065",
+        "article-title": "David Hume's Reductionist Epistemology of Testimony",
+        "author": "Faulkner,",
+        "year": "1998",
+        "journal-title": "Pacific Philosophical Quarterly"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-167",
+        "volume-title": "A Defense of Hume On Miracles",
+        "author": "Fogelin,",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-170",
+        "volume-title": "Michel Foucault; Power/Knowledge; Selected Interviews and Other Writings 1972–1977",
+        "year": "1980"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-171",
+        "volume-title": "Michel Foucault: Beyond Structuralism and Hermeneutics",
+        "year": "1982"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-172",
+        "volume-title": "Knowing from Words: Western and Indian Philosophical Analysis of Understanding and Testimony",
+        "author": "Fricker,",
+        "year": "1994"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-173",
+        "article-title": "Second‐hand Knowledge",
+        "journal-title": "Philosophy and Phenomenological Research"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-174",
+        "article-title": "Reason and Emotion",
+        "author": "Fricker,",
+        "year": "1991",
+        "journal-title": "Radical Philosophy"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-175",
+        "doi-asserted-by": "publisher",
+        "year": "1995",
+        "journal-title": "Women: A Cultural Review",
+        "DOI": "10.1080/09574049508578239"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-176",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2220414",
+        "article-title": "Intuition and Reason",
+        "year": "1995",
+        "journal-title": "Philosophical Quarterly"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-177",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9264.00030",
+        "article-title": "Rational Authority and Social Power: Towards a Truly Social Epistemology",
+        "year": "1998",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-178",
+        "volume-title": "Morality, Reflection, and Ideology",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-179",
+        "volume-title": "The Cambridge Companion to Feminism in Philosophy",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-180",
+        "volume-title": "The Cambridge Companion to Simone de Beauvoir",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-181",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3366/epi.2006.3.1-2.96",
+        "article-title": "Powerlessness and Social Interpretation",
+        "author": "Fricker,",
+        "year": "2006",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-182",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4324/9780203489123",
+        "volume-title": "Good and Evil: An Absolute Conception",
+        "author": "Gaita,",
+        "year": "2004"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-183",
+        "volume-title": "Imaginary Bodies: Ethics, Power and Corporeality",
+        "author": "Gatens,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-184",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/09608780600965226",
+        "article-title": "Kant on Testimony",
+        "author": "Gelfert,",
+        "year": "2006",
+        "journal-title": "British Journal for the History of Philosophy"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-185",
+        "volume-title": "Elizabethan Lyrics",
+        "author": "Gifford,",
+        "year": "1960"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-186",
+        "volume-title": "In a Different Voice: Psychological Theory and Women's Development",
+        "author": "Gilligan,",
+        "year": "1982"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-187",
+        "volume-title": "The Emotions: A Philosophical Exploration",
+        "author": "Goldie,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-188",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0198238207.001.0001",
+        "volume-title": "Knowledge in a Social World",
+        "author": "Goldman,",
+        "year": "1999"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-189",
+        "volume-title": "Censorship and Silencing: Practices of Cultural Regulation",
+        "author": "Green,",
+        "year": "1998"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-190",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3178066",
+        "article-title": "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective",
+        "author": "Haraway,",
+        "year": "1988",
+        "journal-title": "Feminist Studies"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-191",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2027007",
+        "article-title": "The Role of Trust in Knowledge",
+        "author": "Hardwig,",
+        "year": "1991",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-192",
+        "volume-title": "The Feminist Standpoint Revisited and Other Essays",
+        "author": "Hartsock,",
+        "year": "1998"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-193",
+        "volume-title": "A Mind of One's Own: Feminist Essays on Reason and Objectivity",
+        "author": "Haslanger,",
+        "year": "1993"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-194",
+        "article-title": "Ontology and Social Construction",
+        "year": "1995",
+        "journal-title": "Philosophical Topics: Feminist Perspectives on Language, Knowledge, and Reality"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-195",
+        "volume-title": "Leviathan",
+        "author": "Hobbes,",
+        "year": "1991"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-196",
+        "volume-title": "Virtue Epistemology: Essays on Epistemic Virtue and Responsibility",
+        "author": "Hookway,",
+        "year": "2001"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-197",
+        "volume-title": "The Problem of Pornography",
+        "author": "Hornsby,",
+        "year": "1995"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-198",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1352325200000902",
+        "article-title": "Free Speech and Illocution",
+        "year": "1998",
+        "journal-title": "Legal Theory"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-199",
+        "volume-title": "An Enquiry Concerning Human Understanding",
+        "author": "Hume,",
+        "year": "1975"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-200",
+        "volume-title": "A Treatise of Human Nature",
+        "year": "1975"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-201",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1088-4963.1995.tb00022.x",
+        "article-title": "Freedom of Speech Acts? A Response to Langton",
+        "author": "Jacobson,",
+        "year": "1995",
+        "journal-title": "Philosophy and Public Affairs"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-202",
+        "volume-title": "Women, Knowledge, and Reality: Explorations in Feminist Philosophy",
+        "author": "Jaggar,",
+        "year": "1989"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-203",
+        "volume-title": "Visible Women: Essays on Feminist Legal Theory and Political Philosophy",
+        "author": "James,",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-204",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/233694",
+        "article-title": "Trust as an Affective Attitude",
+        "author": "Jones,",
+        "year": "1996",
+        "journal-title": "Ethics"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-205",
+        "volume-title": "A Mind of One's Own: Feminist Essays on Reason and Objectivity",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-206",
+        "volume-title": "Stereotypes and Stereotyping",
+        "author": "Jussim,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-207",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0034747",
+        "article-title": "On the Psychology of Predication",
+        "author": "Kahneman,",
+        "year": "1973",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-208",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780198751458.001.0001",
+        "volume-title": "Feminism and Science",
+        "author": "Keller,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-209",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0199251223.001.0001",
+        "volume-title": "Knowledge by Agreement: The Programme of Communitarian Epistemology",
+        "author": "Kusch,",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-210",
+        "volume-title": "Censorship and Silencing: Practices of Cultural Regulation",
+        "author": "Langton,",
+        "year": "1998"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-211",
+        "volume-title": "To Kill a Mockingbird",
+        "author": "Lee,",
+        "year": "1960"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-212",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/acprof:oso/9780198236658.001.0001",
+        "volume-title": "Self‐Trust: A Study of Reason, Knowledge, and Autonomy",
+        "author": "Lehrer,",
+        "year": "1997"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-213",
+        "volume-title": "Stereotypes and Social Cognition",
+        "author": "Leyens,",
+        "year": "1994"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-214",
+        "volume-title": "Public Opinion",
+        "author": "Lippmann,",
+        "year": "1965"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-215",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0039-3681(97)00022-8",
+        "article-title": "The Epistemology of Testimony",
+        "author": "Lipton,",
+        "year": "1998",
+        "journal-title": "Studies in History and Philosophy of Science"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-216",
+        "volume-title": "Realism and Imagination in Ethics",
+        "author": "Lovibond,",
+        "year": "1983"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-217",
+        "volume-title": "Ethical Formation",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-218",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-349-02248-9",
+        "volume-title": "Power: A Radical View",
+        "author": "Lukes,",
+        "year": "1974"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-219",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00048409712347771",
+        "article-title": "Testimony, Induction and Folk Psychology",
+        "author": "Lyons,",
+        "year": "1997",
+        "journal-title": "Australasian Journal of Philosophy"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-220",
+        "volume-title": "After Virtue: A Study in Moral Theory",
+        "author": "MacIntyre,",
+        "year": "1981"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-221",
+        "volume-title": "Feminism Unmodified: Discourses on Life and Law",
+        "author": "MacKinnon,",
+        "year": "1987"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-222",
+        "volume-title": "Stereotypes and Stereotyping",
+        "author": "Macrae,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-223",
+        "volume-title": "Mind and World",
+        "author": "McDowell,",
+        "year": "1994"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-230",
+        "volume-title": "Enduring Love",
+        "author": "McEwan,",
+        "year": "1998"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-231",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511489877",
+        "volume-title": "Sterotypes as Explanations: The Formation of Meaningful Beliefs about Social Groups",
+        "author": "McGarty,",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-232",
+        "volume-title": "The Talented Mr Ripley—Based on Patricia Highsmith's Novel",
+        "author": "Minghella,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-233",
+        "article-title": "Epistemic Virtue",
+        "author": "Montmarquet,",
+        "year": "1986",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-234",
+        "volume-title": "Epistemic Virtue and Doxastic Responsibility",
+        "year": "1993"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-235",
+        "volume-title": "The Sovereignty of Good",
+        "author": "Murdoch,",
+        "year": "1970"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-236",
+        "volume-title": "Mortal Questions",
+        "author": "Nagel,",
+        "year": "1979"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-237",
+        "volume-title": "Human Inference: Strategies and Shortcomings of Social Judgement",
+        "author": "Nisbett,",
+        "year": "1980"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-238",
+        "volume-title": "Love's Knowledge: Essays on Philosophy and Literature",
+        "author": "Nussbaum,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-239",
+        "volume-title": "Sex and Social Justice",
+        "year": "1999"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-240",
+        "volume-title": "Upheavals of Thought: The Intelligence of the Emotions",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-241",
+        "volume-title": "Constructions of Reason: Explorations of Kant's Practical Philosophy",
+        "author": "O'Neill,",
+        "year": "1989"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-242",
+        "volume-title": "The Cambridge Companion to Kant",
+        "year": "1992"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-243",
+        "volume-title": "Inquiry into the Human Mind",
+        "year": "1970"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-244",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/BF02322211",
+        "volume-title": "Pygmalion in the Classroom: Teacher Expectation and Pupils' Intellectual Development",
+        "author": "Rosenthal,",
+        "year": "1968"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-245",
+        "volume-title": "Maternal Thinking: Towards a Politics of Peace",
+        "author": "Ruddick,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-246",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139173438",
+        "volume-title": "Speech Acts: An Essay in the Philosophy of Language",
+        "author": "Searle,",
+        "year": "1969"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-247",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226148847.001.0001",
+        "volume-title": "A Social History of Truth: Civility and Science in Seventeenth‐Century England",
+        "author": "Shapin,",
+        "year": "1994"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-248",
+        "volume-title": "Intellectual Virtue: Perspectives from Ethics and Epistemology",
+        "author": "Sherman,",
+        "year": "2003"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-249",
+        "volume-title": "The Faces of Injustice",
+        "author": "Shklar,",
+        "year": "1990"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-250",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.35.9.656",
+        "article-title": "Social Perception and Interpersonal Behavior: On the Self‐fulfilling Nature of Social Stereotypes",
+        "author": "Snyder",
+        "year": "1977",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-251",
+        "volume-title": "Women, Knowledge, and Reality: Explorations In Feminist Philosophy",
+        "author": "Spelman,",
+        "year": "1989"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-252",
+        "volume-title": "Stereotypes and Prejudice: Essential Readings",
+        "author": "Stangor,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-253",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9329.1991.tb00036.x",
+        "article-title": "Moral and Epistemic Luck",
+        "author": "Statman,",
+        "year": "1991",
+        "journal-title": "Ratio"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-254",
+        "volume-title": "Stereotypes and Prejudice: Essential Readings",
+        "author": "Steele,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-255",
+        "volume-title": "Judgement under Uncertainty: Heuristics and Biases",
+        "author": "Taylor,",
+        "year": "1982"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-256",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.185.4157.1124",
+        "article-title": "Judgment under Uncertainty: Heuristic and Biases",
+        "author": "Tversky,",
+        "year": "1974",
+        "journal-title": "Science"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-257",
+        "volume-title": "Rethinking Power",
+        "author": "Wartenberg,",
+        "year": "1992"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-258",
+        "volume-title": "The Community of Knowledge",
+        "author": "Welbourne,",
+        "year": "1986"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-259",
+        "volume-title": "Knowledge",
+        "year": "2001"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-260",
+        "volume-title": "A Boy's Own Story",
+        "author": "White,",
+        "year": "1983"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-261",
+        "volume-title": "Morality: An Introduction to Ethics",
+        "author": "Williams,",
+        "year": "1972"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-262",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Problems of the Self: Philosophical Papers 1956–1972",
+        "year": "1973",
+        "DOI": "10.1017/CBO9780511621253"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-263",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Moral Luck: Philosophical Papers 1973–1980",
+        "year": "1981",
+        "DOI": "10.1017/CBO9781139165860"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-264",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Moral Luck: Philosophical Papers 1973–1980",
+        "year": "1981",
+        "DOI": "10.1017/CBO9781139165860"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-265",
+        "volume-title": "Shame and Necessity",
+        "year": "1993"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-266",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Making Sense of Humanity and Other Philosophical Papers",
+        "year": "1995",
+        "DOI": "10.1017/CBO9780511621246"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-267",
+        "volume-title": "Truth and Truthfulness: An Essay in Genealogy",
+        "year": "2002"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-268",
+        "volume-title": "Knowledge and its Limits",
+        "author": "Williamson,",
+        "year": "2000"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-269",
+        "volume-title": "Rethinking Power",
+        "author": "Young,",
+        "year": "1992"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-270",
+        "volume-title": "The Anatomy of Prejudices",
+        "author": "Young‐Bruehl,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-271",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139174763",
+        "volume-title": "Virtues of the Mind: An Inquiry into the Nature of Virtue and the Ethical Foundations of Knowledge",
+        "author": "Zagzebski,",
+        "year": "1996"
+      },
+      {
+        "key": "2025050711531326200_acprof-9780198237907-bibItem-272",
+        "doi-asserted-by": "publisher",
+        "year": "2000",
+        "journal-title": "Virtues of the Mind, Philosophy and Phenomenological Research",
+        "DOI": "10.2307/2653437"
+      }
+    ],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          5,
+          7
+        ]
+      ],
+      "date-time": "2025-05-07T12:07:27Z",
+      "timestamp": 1746619647000
+    },
+    "score": 47.648193,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/book/32817"
+      }
+    },
+    "subtitle": [
+      "Power and the Ethics of Knowing"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          6,
+          1
+        ]
+      ]
+    },
+    "ISBN": [
+      "0198237901",
+      "9780198237907",
+      "9780191706844"
+    ],
+    "references-count": 119,
+    "URL": "https://doi.org/10.1093/acprof:oso/9780198237907.001.0001",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.002.0004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.002.0005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.002.0003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.002.0006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/acprof:oso/9780198237907.003.0002",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          6,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.4166666666666667,
+      "title": [
+        "Testimonial Injustice"
+      ],
+      "DOI": "10.1093/acprof:oso/9780198237907.003.0002"
+    },
+    {
+      "score": 0.3783783783783784,
+      "title": [
+        "Hermeneutical Injustice"
+      ],
+      "DOI": "10.1093/acprof:oso/9780198237907.003.0008"
+    },
+    {
+      "score": 0.1694915254237288,
+      "title": [
+        "Epigraph"
+      ],
+      "DOI": "10.1093/acprof:oso/9780198237907.002.0005"
+    },
+    {
+      "score": 0.10344827586206896,
+      "title": [
+        "Preface"
+      ],
+      "DOI": "10.1093/acprof:oso/9780198237907.002.0006"
+    }
+  ]
+}

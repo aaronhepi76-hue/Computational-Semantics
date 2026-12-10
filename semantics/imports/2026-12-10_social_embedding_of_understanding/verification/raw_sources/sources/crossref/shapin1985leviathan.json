@@ -1,0 +1,257 @@
+{
+  "query": {
+    "key": "shapin1985leviathan",
+    "title": "Leviathan and the Air-Pump: Hobbes, Boyle, and the Experimental Life",
+    "year": 1985,
+    "domain": "science_studies_book"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T06:04:28Z",
+      "timestamp": 1794636268741,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "Princeton University Press",
+    "isbn-type": [
+      {
+        "value": "9781400838493",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          12,
+          31
+        ]
+      ]
+    },
+    "DOI": "10.1515/9781400838493",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          6,
+          29
+        ]
+      ],
+      "date-time": "2019-06-29T05:05:04Z",
+      "timestamp": 1561784704000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 106,
+    "title": [
+      "Leviathan and the Air-Pump"
+    ],
+    "prefix": "10.1515",
+    "author": [
+      {
+        "given": "Steven",
+        "family": "Shapin",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simon",
+        "family": "Schaffer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "374",
+    "published-online": {
+      "date-parts": [
+        [
+          2019,
+          6,
+          27
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://princetonup.degruyter.com/view/title/563164",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9781400838493/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          9,
+          11
+        ]
+      ],
+      "date-time": "2026-09-11T12:32:51Z",
+      "timestamp": 1789129971000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyterbrill.com/document/doi/10.1515/9781400838493/html"
+      }
+    },
+    "subtitle": [
+      "Hobbes, Boyle, and the Experimental Life"
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2011,
+          12,
+          31
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781400838493"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9781400838493"
+    ],
+    "URL": "https://doi.org/10.1515/9781400838493",
+    "relation": {
+      "is-identical-to": [
+        {
+          "id-type": "doi",
+          "id": "10.2307/j.ctt7sv46",
+          "asserted-by": "subject"
+        }
+      ],
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-fm",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-014",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-012",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-toc",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-013",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9781400838493-006",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          12,
+          31
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

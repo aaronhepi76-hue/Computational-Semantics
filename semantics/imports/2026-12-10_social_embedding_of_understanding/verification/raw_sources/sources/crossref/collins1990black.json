@@ -1,0 +1,192 @@
+{
+  "query": {
+    "key": "collins1990black",
+    "title": "Black Feminist Thought: Knowledge, Consciousness, and the Politics of Empowerment",
+    "year": 1990,
+    "domain": "standpoint_book"
+  },
+  "match_score": 0.44,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T09:22:55Z",
+      "timestamp": 1796894575389,
+      "version": "4.11.3"
+    },
+    "edition-number": "0",
+    "reference-count": 0,
+    "publisher": "Routledge",
+    "isbn-type": [
+      {
+        "value": "9781135960148",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "DOI": "10.4324/9780203900055",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2014,
+          3,
+          14
+        ]
+      ],
+      "date-time": "2014-03-14T05:16:31Z",
+      "timestamp": 1394774191000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1269,
+    "title": [
+      "Black Feminist Thought"
+    ],
+    "prefix": "10.4324",
+    "author": [
+      {
+        "given": "Patricia",
+        "family": "Hill Collins",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2002,
+          6,
+          1
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          4,
+          6
+        ]
+      ],
+      "date-time": "2021-04-06T11:07:25Z",
+      "timestamp": 1617707245000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.taylorfrancis.com/books/9781135960148"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2002,
+          6,
+          1
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781135960148"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.4324/9780203900055",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-11",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-17",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-12",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-13",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-18",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-16",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-14",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-10",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-19",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-8",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-9",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203900055-15",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          6,
+          1
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

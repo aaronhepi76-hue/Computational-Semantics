@@ -1,0 +1,67 @@
+{
+  "id": "https://openalex.org/W1968266296",
+  "doi": "https://doi.org/10.1037/0278-7393.14.3.510",
+  "title": "Analogical transfer, problem similarity, and expertise.",
+  "publication_year": 1988,
+  "authors": [
+    "Laura R. Novick"
+  ],
+  "primary_location": {
+    "id": "doi:10.1037/0278-7393.14.3.510",
+    "doi": "https://doi.org/10.1037/0278-7393.14.3.510",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1037/0278-7393.14.3.510",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S18666220",
+      "display_name": "Journal of Experimental Psychology Learning Memory and Cognition",
+      "issn_l": "0278-7393",
+      "issn": [
+        "0278-7393",
+        "1939-1285"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "abdc-a",
+        "anvur-class-a",
+        "cwts-core",
+        "dongbi-b",
+        "erih-plus",
+        "jufo-2",
+        "ki-jl-1",
+        "medline",
+        "norway-1",
+        "poland-140",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320262",
+      "host_organization_name": "American Psychological Association",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320262"
+      ],
+      "host_organization_lineage_names": [
+        "American Psychological Association"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "When we encounter a new problem, we are often reminded of similar problems solved earlier and may use the solution procedure from an old problem to solve a new one. Such analogical transfer, however, has been difficult to demonstrate empirically, even within a single experimental session. This article proposes a framework for conceptualizing analogical problem solving that can account for the conflicting findings in the literature. In addition, the framework leads to two predictions concerning the transfer behavior of experts and novices. These predictions concern both positive and negative transfer and are based on the different types of features included in the problem representations of experts and novices. First, when two problems share structural features but not surface features, spontaneous positive transfer should be more likely in experts than in novices. Second, when two problems share surface but not structural features, spontaneous negative transfer should be stronger for novices than for experts. These predictions were supported by the results of three experiments involving college students solving a complex arithmetic word problem.",
+  "type": "article"
+}

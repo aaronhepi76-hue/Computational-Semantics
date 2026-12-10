@@ -1,0 +1,228 @@
+{
+  "query": {
+    "key": "rogoff1990apprenticeship",
+    "title": "Apprenticeship in Thinking: Cognitive Development in Social Context",
+    "year": 1990,
+    "domain": "development_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T07:25:32Z",
+      "timestamp": 1796887532454,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Oxford University PressNew York, NY",
+    "isbn-type": [
+      {
+        "value": "9780195059731",
+        "type": "print"
+      },
+      {
+        "value": "9780197734681",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1990,
+          1,
+          11
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>Defining the process of learning as an apprenticeship--a social activity that is mediated by parents and peers who support and challenge the child's understanding and skills--Rogoff here explores the mental development of children. She draws from and expands on the work of Vygotsky in her examination of the dynamic relationship between thinking processes and the cultural context and gathers evidence from various areas--cognitive and developmental psychology, cultural psychology, anthropology, infancy studies, and communications research. By integrating available evidence and her own research, Rogoff provides a coherent and broadly based account of cognitive development in the sociocultural context. Written in a provocative and engaging style and supplemented by photographs and original drawings by the author, this book will be used by students as well as researchers in developmental, cognitive, and social psychology, and those in the related disciplines of communication, anthropology, and education.</jats:p>",
+    "DOI": "10.1093/oso/9780195059731.001.0001",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          2
+        ]
+      ],
+      "date-time": "2023-11-02T20:24:36Z",
+      "timestamp": 1698956676000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 4418,
+    "title": [
+      "Apprenticeship in Thinking"
+    ],
+    "prefix": "10.1093",
+    "author": [
+      {
+        "given": "Barbara",
+        "family": "Rogoff",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          23
+        ]
+      ],
+      "date-time": "2025-10-23T19:01:12Z",
+      "timestamp": 1761246072000
+    },
+    "score": 46.907356,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/book/53473"
+      }
+    },
+    "subtitle": [
+      "Cognitive Development in Social Context"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990,
+          1,
+          11
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780195059731",
+      "9780197734681"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1093/oso/9780195059731.001.0001",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.002.0003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.002.0001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.002.0002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/oso/9780195059731.003.0001",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          1990,
+          1,
+          11
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6964285714285714,
+      "title": [
+        "Cognitive Development in Sociocultural Context"
+      ],
+      "DOI": "10.1093/oso/9780195059731.003.0001"
+    },
+    {
+      "score": 0.5370370370370371,
+      "title": [
+        "Peer Interaction and Cognitive Development"
+      ],
+      "DOI": "10.1093/oso/9780195059731.003.0009"
+    },
+    {
+      "score": 0.3333333333333333,
+      "title": [
+        "The Cultural Context of Cognitive Activity"
+      ],
+      "DOI": "10.1093/oso/9780195059731.003.0003"
+    },
+    {
+      "score": 0.13157894736842105,
+      "title": [
+        "Dedication"
+      ],
+      "DOI": "10.1093/oso/9780195059731.002.0002"
+    }
+  ]
+}

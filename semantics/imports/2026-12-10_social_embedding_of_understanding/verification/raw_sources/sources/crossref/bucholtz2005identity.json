@@ -1,0 +1,913 @@
+{
+  "query": {
+    "key": "bucholtz2005identity",
+    "title": "Identity and interaction: a sociocultural linguistic approach",
+    "year": 2005,
+    "domain": "sociolinguistics_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T11:00:00Z",
+      "timestamp": 1796900400787,
+      "version": "4.11.3"
+    },
+    "reference-count": 115,
+    "publisher": "SAGE Publications",
+    "issue": "4-5",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2005,
+              10,
+              1
+            ]
+          ],
+          "date-time": "2005-10-01T00:00:00Z",
+          "timestamp": 1128124800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Discourse Studies"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>The article proposes a framework for the analysis of identity as produced in linguistic interaction, based on the following principles: (1) identity is the product rather than the source of linguistic and other semiotic practices and therefore is a social and cultural rather than primarily internal psychological phenomenon; (2) identities encompass macro-level demographic categories, temporary and interactionally specific stances and participant roles, and local, ethnographically emergent cultural positions; (3) identities may be linguistically indexed through labels, implicatures, stances, styles, or linguistic structures and systems; (4) identities are relationally constructed through several, often overlapping, aspects of the relationship between self and other, including similarity/difference, genuineness/artifice and authority/ delegitimacy; and (5) identity may be in part intentional, in part habitual and less than fully conscious, in part an outcome of interactional negotiation, in part a construct of others’ perceptions and representations, and in part an outcome of larger ideological processes and structures. The principles are illustrated through examination of a variety of linguistic interactions.</jats:p>",
+    "DOI": "10.1177/1461445605054407",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          10,
+          4
+        ]
+      ],
+      "date-time": "2005-10-04T07:18:10Z",
+      "timestamp": 1128410290000
+    },
+    "page": "585-614",
+    "source": "Crossref",
+    "is-referenced-by-count": 2253,
+    "title": [
+      "Identity and interaction: a sociocultural linguistic approach"
+    ],
+    "prefix": "10.1177",
+    "volume": "7",
+    "author": [
+      {
+        "given": "Mary",
+        "family": "Bucholtz",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of California, Santa Barbara"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kira",
+        "family": "Hall",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Colorado"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "published-online": {
+      "date-parts": [
+        [
+          2005,
+          10,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "atypb1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.30.1.109"
+      },
+      {
+        "key": "atypb2",
+        "volume-title": "Identities in Talk",
+        "author": "Antaki, C.",
+        "year": "1998"
+      },
+      {
+        "key": "atypb3",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi3101_5"
+      },
+      {
+        "key": "atypb4",
+        "volume-title": "Code-Switching in Conversation: Language, Interaction, and Identity",
+        "author": "Auer, P.",
+        "year": "1998"
+      },
+      {
+        "key": "atypb5",
+        "volume-title": "How to Do Things with Words",
+        "author": "Austin, J.L.",
+        "year": "1962"
+      },
+      {
+        "key": "atypb6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500004036"
+      },
+      {
+        "key": "atypb7",
+        "volume-title": "third International Gender and Language Association Conference",
+        "author": "Bakht-Rofheart, M."
+      },
+      {
+        "key": "atypb8",
+        "volume-title": "The Dialogic Imagination",
+        "author": "Bakhtin, M.M.",
+        "year": "1981"
+      },
+      {
+        "key": "atypb9",
+        "doi-asserted-by": "crossref",
+        "first-page": "313",
+        "DOI": "10.1093/oso/9780195126297.003.0017",
+        "volume-title": "Reinventing Identities: The Gendered Self in Discourse",
+        "author": "Barrett, R.",
+        "year": "1999"
+      },
+      {
+        "key": "atypb10",
+        "unstructured": "Bauman, R.                  (1977) ‘Verbal Art as Performance’, in                     Verbal Art as Performance, pp. 3–58.                      Prospect Heights, IL: Waveland Press                 ."
+      },
+      {
+        "key": "atypb11",
+        "first-page": "125",
+        "volume-title": "Rethinking Context: Language as an Interactive Phenomenon",
+        "author": "Bauman, R.",
+        "year": "1992"
+      },
+      {
+        "key": "atypb12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.19.100190.000423"
+      },
+      {
+        "key": "atypb13",
+        "volume-title": "Women Writing Culture",
+        "author": "Behar, R.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S004740450001037X"
+      },
+      {
+        "key": "atypb15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9780470756942.ch12"
+      },
+      {
+        "key": "atypb16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/anq.2004.0002"
+      },
+      {
+        "key": "atypb17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/455910"
+      },
+      {
+        "key": "atypb18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/053901847701600601"
+      },
+      {
+        "key": "atypb19",
+        "volume-title": "Outline of a Theory of Practice",
+        "author": "Bourdieu, P.",
+        "year": "1972"
+      },
+      {
+        "key": "atypb20",
+        "volume-title": "Distinction: A Social Critique of the Judgment of Taste",
+        "author": "Bourdieu, P.",
+        "year": "1984"
+      },
+      {
+        "key": "atypb21",
+        "volume-title": "Competence in Performance: The Creativity of Tradition in Mexicano Verbal Art",
+        "author": "Briggs, C.L.",
+        "year": "1988"
+      },
+      {
+        "key": "atypb22",
+        "first-page": "351",
+        "volume-title": "Gender Articulated: Language and the Socially Constructed Self",
+        "author": "Bucholtz, M.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00090"
+      },
+      {
+        "key": "atypb24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404599002043"
+      },
+      {
+        "key": "atypb25",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00232"
+      },
+      {
+        "key": "atypb26",
+        "first-page": "369",
+        "volume-title": "A Companion to Linguistic Anthropology",
+        "author": "Bucholtz, M.",
+        "year": "2004"
+      },
+      {
+        "key": "atypb27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404504334020"
+      },
+      {
+        "key": "atypb28",
+        "volume-title": "Gender Trouble: Feminism and the Subversion of Identity",
+        "author": "Butler, J.",
+        "year": "1990"
+      },
+      {
+        "key": "atypb29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.45"
+      },
+      {
+        "key": "atypb30",
+        "volume-title": "annual meeting of the Conference on New Ways of Analyzing Variation",
+        "author": "California Style Collective"
+      },
+      {
+        "key": "atypb31",
+        "first-page": "47",
+        "volume-title": "Language and Masculinity",
+        "author": "Cameron, D.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb32",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.2001.11.1.52"
+      },
+      {
+        "key": "atypb33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/9780520946286"
+      },
+      {
+        "key": "atypb34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500007752"
+      },
+      {
+        "key": "atypb35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00089"
+      },
+      {
+        "key": "atypb36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00103"
+      },
+      {
+        "key": "atypb37",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1468-5914.1990.tb00174.x"
+      },
+      {
+        "key": "atypb38",
+        "volume-title": "annual meeting of the American Anthropological Association",
+        "author": "Du Bois, J.W."
+      },
+      {
+        "key": "atypb39",
+        "volume-title": "A Companion to Linguistic Anthropology",
+        "author": "Duranti, A.",
+        "year": "2004"
+      },
+      {
+        "key": "atypb40",
+        "volume-title": "Language Variation as Social Practice",
+        "author": "Eckert, P.",
+        "year": "2000"
+      },
+      {
+        "key": "atypb41",
+        "volume-title": "third International Gender and Language Association Conference",
+        "author": "Eckert, P."
+      },
+      {
+        "key": "atypb42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.21.100192.002333"
+      },
+      {
+        "key": "atypb43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511791147"
+      },
+      {
+        "key": "atypb44",
+        "volume-title": "Style and Sociolinguistic Variation",
+        "author": "Eckert, P.",
+        "year": "2001"
+      },
+      {
+        "key": "atypb45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9780203459034"
+      },
+      {
+        "key": "atypb46",
+        "volume-title": "Doing Gender, Doing Difference: Social Inequality, Power, and Resistance",
+        "author": "Fenstermaker, S.",
+        "year": "2002"
+      },
+      {
+        "key": "atypb47",
+        "volume-title": "Advances in the Sociology of Language",
+        "author": "Fishman, J.A.",
+        "year": "1971"
+      },
+      {
+        "key": "atypb48",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195124897.001.0001",
+        "volume-title": "The Language of Turn and Sequence",
+        "author": "Ford, C.E.",
+        "year": "2002"
+      },
+      {
+        "key": "atypb49",
+        "first-page": "967",
+        "volume": "62",
+        "author": "Gal, S.",
+        "year": "1995",
+        "journal-title": "Social Research"
+      },
+      {
+        "key": "atypb50",
+        "volume-title": "Studies in Ethnomethodology",
+        "author": "Garfinkel, H.",
+        "year": "1967"
+      },
+      {
+        "key": "atypb51",
+        "doi-asserted-by": "crossref",
+        "first-page": "416",
+        "DOI": "10.1093/oso/9780195104707.003.0025",
+        "volume-title": "Queerly Phrased: Language, Gender, and Sexuality",
+        "author": "Gaudio, R.P.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb52",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511663673"
+      },
+      {
+        "key": "atypb53",
+        "volume-title": "Frame Analysis",
+        "author": "Goffman, E.",
+        "year": "1974"
+      },
+      {
+        "key": "atypb54",
+        "volume-title": "Forms of Talk",
+        "author": "Goffman, E.",
+        "year": "1981"
+      },
+      {
+        "key": "atypb55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2803_4"
+      },
+      {
+        "key": "atypb56",
+        "volume-title": "He-Said-She-Said: Talk as Social Organization among Black Children",
+        "author": "Goodwin, M.H.",
+        "year": "1990"
+      },
+      {
+        "key": "atypb57",
+        "first-page": "147",
+        "volume-title": "Rethinking Context: Language as an Interactive Phenomenon",
+        "author": "Goodwin, C.",
+        "year": "1992"
+      },
+      {
+        "key": "atypb58",
+        "volume-title": "Selections from the Prison Notebooks",
+        "author": "Gramsci, A.",
+        "year": "1971"
+      },
+      {
+        "key": "atypb59",
+        "doi-asserted-by": "crossref",
+        "first-page": "430",
+        "DOI": "10.1093/oso/9780195104707.003.0026",
+        "volume-title": "Queerly Phrased: Language, Gender, and Sexuality",
+        "author": "Hall, K.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb60",
+        "volume-title": "Workshop on Language, Gender, and Political Economy",
+        "author": "Hall, K."
+      },
+      {
+        "key": "atypb61",
+        "first-page": "228",
+        "volume-title": "Rethinking Language and Gender Research: Theory and Practice",
+        "author": "Hall, K.",
+        "year": "1996"
+      },
+      {
+        "key": "atypb62",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/019027250506800103"
+      },
+      {
+        "key": "atypb63",
+        "volume-title": "White Talk Black Talk: Inter-Racial Friendship and Communication amongst Adolescents",
+        "author": "Hewitt, R.",
+        "year": "1986"
+      },
+      {
+        "key": "atypb64",
+        "unstructured": "Hodges, A. (n.d.) ‘“The Battle of Iraq”: The                 Adequation of Saddam Hussein and Osama Bin Laden in the Bush War on Terror                 Narrative’, unpublished manuscript."
+      },
+      {
+        "key": "atypb65",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3765/bls.v13i0.1834"
+      },
+      {
+        "key": "atypb66",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780198238546.001.0001",
+        "volume-title": "Evaluation in Text: Authorial Stance and the Construction of Discourse",
+        "author": "Hunston, S.",
+        "year": "2000"
+      },
+      {
+        "key": "atypb67",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7551/mitpress/1881.001.0001"
+      },
+      {
+        "key": "atypb68",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110880229.11"
+      },
+      {
+        "key": "atypb69",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.2004.14.1.39"
+      },
+      {
+        "key": "atypb70",
+        "first-page": "35",
+        "volume-title": "Regimes of Language: Ideologies, Polities, and Identities",
+        "author": "Irvine, J.T.",
+        "year": "2000"
+      },
+      {
+        "key": "atypb71",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/prag.10.1.02jaf"
+      },
+      {
+        "key": "atypb72",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195101843.001.0001",
+        "volume-title": "The Linguistic Individual: Self-Expression in Language and Linguistics",
+        "author": "Johnstone, B.",
+        "year": "1996"
+      },
+      {
+        "key": "atypb73",
+        "unstructured": "Kitzinger, C. (n.d.) ‘Speaking as a Heterosexual: (How) Does                 Sexuality Matter for Talk-in-Interaction?’ unpublished manuscript."
+      },
+      {
+        "key": "atypb74",
+        "volume-title": "Regimes of Language: Ideologies, Polities, and Identities",
+        "author": "Kroskrity, P.V.",
+        "year": "2000"
+      },
+      {
+        "key": "atypb75",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1997.99.3.574"
+      },
+      {
+        "key": "atypb76",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00437956.1963.11659799"
+      },
+      {
+        "key": "atypb77",
+        "volume-title": "The Social Stratification of English in New York City",
+        "author": "Labov, W.",
+        "year": "1966"
+      },
+      {
+        "key": "atypb78",
+        "unstructured": "Labov, W.                  (1972) ‘The Isolation of Contextual                     Styles’, in Sociolinguistic Patterns, pp.                 70–109.                      Philadelphia: University of Pennsylvania Press                 ."
+      },
+      {
+        "key": "atypb79",
+        "volume-title": "Acts of Identity: Creole-Based Approaches to Language and Ethnicity",
+        "author": "Le Page, R.B.",
+        "year": "1985"
+      },
+      {
+        "key": "atypb80",
+        "doi-asserted-by": "crossref",
+        "first-page": "293",
+        "DOI": "10.1093/oso/9780195126297.003.0016",
+        "volume-title": "Reinventing Identities",
+        "author": "Liang, A.C.",
+        "year": "1999"
+      },
+      {
+        "key": "atypb81",
+        "doi-asserted-by": "crossref",
+        "first-page": "3",
+        "DOI": "10.1093/oso/9780195104707.003.0001",
+        "volume-title": "Queerly Phrased: Language, Gender, and Sexuality",
+        "author": "Livia, A.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb82",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00091"
+      },
+      {
+        "key": "atypb83",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1215/9780822385172"
+      },
+      {
+        "key": "atypb84",
+        "first-page": "1",
+        "volume-title": "The Dialogic Emergence of Culture",
+        "author": "Mannheim, B.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb85",
+        "first-page": "35",
+        "volume-title": "Language, Gender, and Professional Writing: Theoretical Approaches and Guidelines for Nonsexist Usage",
+        "author": "McConnell-Ginet, S.",
+        "year": "1989"
+      },
+      {
+        "key": "atypb86",
+        "first-page": "137",
+        "volume-title": "Language and Sexuality: Contesting Meaning in Theory and Practice",
+        "author": "McConnell-Ginet, S.",
+        "year": "2002"
+      },
+      {
+        "key": "atypb87",
+        "first-page": "475",
+        "volume-title": "The Handbook of Language Variation and Change",
+        "author": "Mendoza-Denton, N.",
+        "year": "2002"
+      },
+      {
+        "key": "atypb88",
+        "doi-asserted-by": "crossref",
+        "volume-title": "Homegirls: Symbolic Practices in the Making of Latina Youth Styles",
+        "author": "Mendoza-Denton, N.",
+        "DOI": "10.1002/9780470693728"
+      },
+      {
+        "key": "atypb89",
+        "first-page": "202",
+        "volume-title": "Rethinking Language and Gender Research: Theory and Practice",
+        "author": "Meyerhoff, M.",
+        "year": "1996"
+      },
+      {
+        "key": "atypb90",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0271-5309(94)90024-8"
+      },
+      {
+        "key": "atypb91",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2601_4"
+      },
+      {
+        "key": "atypb92",
+        "doi-asserted-by": "crossref",
+        "first-page": "35",
+        "DOI": "10.1093/oso/9780195104707.003.0003",
+        "volume-title": "Queerly Phrased: Language, Gender, and Sexuality",
+        "author": "Murphy, M.L.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb93",
+        "first-page": "335",
+        "volume-title": "Rethinking Context: Language as an Interactive Phenomenon",
+        "author": "Ochs, E.",
+        "year": "1992"
+      },
+      {
+        "key": "atypb94",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2603_3"
+      },
+      {
+        "key": "atypb95",
+        "volume-title": "Living Narrative: Creating Lives in Everyday Storytelling",
+        "author": "Ochs, E.",
+        "year": "2001"
+      },
+      {
+        "key": "atypb96",
+        "first-page": "97",
+        "volume-title": "Gender Articulated: Language and the Socially Constructed Self",
+        "author": "Ochs, E.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb97",
+        "volume-title": "Pragmatics 10(1). Special issue: Art and the Expression of Complex Identities: Imagining and Contesting Ethnicity in Performance",
+        "author": "Pagliai, V.",
+        "year": "2000"
+      },
+      {
+        "key": "atypb98",
+        "unstructured": "Park, J.S.Y. (2004) ‘Globalization, Language, and Social Order:                 Ideologies of English in South Korea’, unpublished dissertation,                 University of California, Santa Barbara."
+      },
+      {
+        "key": "atypb99",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00184"
+      },
+      {
+        "key": "atypb100",
+        "first-page": "57",
+        "volume-title": "Structures of Social Action: Studies in Conversation Analysis",
+        "author": "Pomerantz, A.",
+        "year": "1984"
+      },
+      {
+        "key": "atypb101",
+        "volume-title": "Crossing: Language and Ethnicity among Adolescents",
+        "author": "Rampton, B.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb102",
+        "volume-title": "Language, Interaction, and Social Organization Research Focus Group",
+        "author": "Rauniomaa, M."
+      },
+      {
+        "key": "atypb103",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781444328301"
+      },
+      {
+        "key": "atypb104",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195105612.001.0001",
+        "volume-title": "Language Ideologies: Practice and Theory",
+        "author": "Schieffelin, B.B.",
+        "year": "1998"
+      },
+      {
+        "key": "atypb105",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9841.2004.00257.x"
+      },
+      {
+        "key": "atypb106",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9780470756942.ch14"
+      },
+      {
+        "key": "atypb107",
+        "first-page": "11",
+        "volume-title": "Meaning in Anthropology",
+        "author": "Silverstein, M.",
+        "year": "1976"
+      },
+      {
+        "key": "atypb108",
+        "first-page": "193",
+        "volume-title": "The Elements: A Parasession on Linguistic Units and Levels",
+        "author": "Silverstein, M.",
+        "year": "1979"
+      },
+      {
+        "key": "atypb109",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B978-0-12-491280-9.50016-9"
+      },
+      {
+        "key": "atypb110",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9481.00199"
+      },
+      {
+        "key": "atypb111",
+        "first-page": "33",
+        "volume-title": "The Social Psychology of Intergroup Relations",
+        "author": "Tajfel, H.",
+        "year": "1979"
+      },
+      {
+        "key": "atypb112",
+        "volume-title": "Fictions of Feminist Ethnography",
+        "author": "Visweswaran, K.",
+        "year": "1994"
+      },
+      {
+        "key": "atypb113",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1215/00031283-76-2-128"
+      },
+      {
+        "key": "atypb114",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0891243287001002002"
+      },
+      {
+        "key": "atypb115",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1998.8.1.3"
+      }
+    ],
+    "container-title": [
+      "Discourse Studies"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/1461445605054407",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/1461445605054407",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          28
+        ]
+      ],
+      "date-time": "2026-04-28T17:53:06Z",
+      "timestamp": 1777398786000
+    },
+    "score": 34.994892,
+    "resource": {
+      "primary": {
+        "URL": "https://journals.sagepub.com/doi/10.1177/1461445605054407"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    },
+    "references-count": 115,
+    "journal-issue": {
+      "issue": "4-5",
+      "published-print": {
+        "date-parts": [
+          [
+            2005,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1177/1461445605054407"
+    ],
+    "URL": "https://doi.org/10.1177/1461445605054407",
+    "ISSN": [
+      "1461-4456",
+      "1461-7080"
+    ],
+    "issn-type": [
+      {
+        "value": "1461-4456",
+        "type": "print"
+      },
+      {
+        "value": "1461-7080",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6064516129032258,
+      "title": [
+        "Political socialization on Xbox Live: a sociocultural linguistic approach to adolescent identity"
+      ],
+      "DOI": "10.1080/13676261.2019.1636009"
+    },
+    {
+      "score": 0.5094339622641509,
+      "title": [
+        "A Sociocultural Activity Approach:"
+      ],
+      "DOI": "10.2307/jj.27710846.5"
+    },
+    {
+      "score": 0.43283582089552236,
+      "title": [
+        "On Spanglish: Denominator of Linguistic Hybridity or Sociocultural Identity?"
+      ],
+      "DOI": "10.1353/hpn.2018.0007"
+    },
+    {
+      "score": 0.2553191489361702,
+      "title": [
+        "Linguistic Resources in Complaints"
+      ],
+      "DOI": "10.5040/9781666987294.ch-3"
+    }
+  ]
+}

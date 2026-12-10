@@ -1,0 +1,186 @@
+{
+  "query": {
+    "key": "everett2005cultural",
+    "title": "Cultural constraints on grammar and cognition in Pirahã: Another look at the design features of human language",
+    "year": 2005,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          13
+        ]
+      ],
+      "date-time": "2026-11-13T17:38:16Z",
+      "timestamp": 1794591496042,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "De Gruyter",
+    "isbn-type": [
+      {
+        "value": "9783110588972",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          18
+        ]
+      ]
+    },
+    "DOI": "10.1515/9783110588972-072",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          7
+        ]
+      ],
+      "date-time": "2019-03-07T04:01:27Z",
+      "timestamp": 1551931287000
+    },
+    "page": "1038-1071",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Cultural Constraints on Grammar and Cognition in Pirahã Another Look at the Design Features of Human Language"
+    ],
+    "prefix": "10.1515",
+    "author": [
+      {
+        "given": "Daniel L.",
+        "family": "Everett",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "374",
+    "container-title": [
+      "Sprachwissenschaft"
+    ],
+    "link": [
+      {
+        "URL": "https://www.degruyter.com/view/book/9783110588972/10.1515/9783110588972-072.xml",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110588972-072/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110588972-072/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          1,
+          12
+        ]
+      ],
+      "date-time": "2023-01-12T18:18:18Z",
+      "timestamp": 1673547498000
+    },
+    "score": 81.42408,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110588972-072/html"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          18
+        ]
+      ]
+    },
+    "ISBN": [
+      "9783110588972"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9783110588972-072",
+      "10.1515/9783110588972"
+    ],
+    "URL": "https://doi.org/10.1515/9783110588972-072",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9783110588972",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          18
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Cultural Constraints on Grammar and Cognition in Pirahã"
+      ],
+      "DOI": "10.1086/431525"
+    },
+    {
+      "score": 0.41333333333333333,
+      "title": [
+        "On Cultural Constraints on Pirahã Grammar"
+      ],
+      "DOI": "10.1086/498952"
+    },
+    {
+      "score": 0.32727272727272727,
+      "title": [
+        "Pirahã culture and grammar: A response to some criticisms"
+      ],
+      "DOI": "10.1353/lan.0.0104"
+    },
+    {
+      "score": 0.31868131868131866,
+      "title": [
+        "Another look at the universal grammar hypothesis: Commentary on Evans 2014"
+      ],
+      "DOI": "10.1353/lan.2016.0018"
+    }
+  ]
+}

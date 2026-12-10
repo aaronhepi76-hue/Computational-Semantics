@@ -1,0 +1,86 @@
+{
+  "key": "novick1988analogical",
+  "query_title": "Analogical transfer, problem similarity, and expertise",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "American Psychological Association (APA)",
+    "issue": "3",
+    "DOI": "10.1037/0278-7393.14.3.510",
+    "type": "journal-article",
+    "page": "510-520",
+    "title": [
+      "Analogical transfer, problem similarity, and expertise."
+    ],
+    "volume": "14",
+    "author": [
+      {
+        "given": "Laura R.",
+        "family": "Novick",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Experimental Psychology: Learning, Memory, and Cognition"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1037/0278-7393.14.3.510",
+    "published": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.4489795918367347,
+      "DOI": "10.1017/cbo9780511529863.019",
+      "title": [
+        "Analogical learning and transfer: What develops?"
+      ]
+    },
+    {
+      "score": 0.42718446601941745,
+      "DOI": "10.1017/cbo9780511529863.012",
+      "title": [
+        "A computational model of analogical problem solving"
+      ]
+    },
+    {
+      "score": 0.25136612021857924,
+      "DOI": "10.1037//0012-1649.30.5.724",
+      "title": [
+        "Surface similarity and relational similarity in the development of analogical problem solving: Isomorphic and nonisomorphic transfer."
+      ]
+    },
+    {
+      "score": 0.25136612021857924,
+      "DOI": "10.1037/0012-1649.30.5.724",
+      "title": [
+        "Surface similarity and relational similarity in the development of analogical problem solving: Isomorphic and nonisomorphic transfer."
+      ]
+    }
+  ]
+}

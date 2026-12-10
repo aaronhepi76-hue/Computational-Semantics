@@ -1,0 +1,69 @@
+{
+  "id": "https://openalex.org/W2149420462",
+  "doi": "https://doi.org/10.2307/2274239",
+  "title": "On the logic of theory change: Partial meet contraction and revision functions",
+  "publication_year": 1985,
+  "authors": [
+    "Carlos E. Alchourrón",
+    "Peter Gärdenfors",
+    "David Makinson"
+  ],
+  "primary_location": {
+    "id": "doi:10.2307/2274239",
+    "doi": "https://doi.org/10.2307/2274239",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.2307/2274239",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S177675236",
+      "display_name": "Journal of Symbolic Logic",
+      "issn_l": "0022-4812",
+      "issn": [
+        "0022-4812",
+        "1943-5886"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-c",
+        "cwts-core",
+        "dongbi-c",
+        "erih-plus",
+        "jufo-2",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-2"
+      ],
+      "host_organization": "https://openalex.org/P4310311721",
+      "host_organization_name": "Cambridge University Press",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310311721",
+        "https://openalex.org/P4310311702"
+      ],
+      "host_organization_lineage_names": [
+        "Cambridge University Press",
+        "University of Cambridge"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Symbolic Logic",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "This paper extends earlier work by its authors on formal aspects of the processes of contracting a theory to eliminate a proposition and revising a theory to introduce a proposition. In the course of the earlier work, Gärdenfors developed general postulates of a more or less equational nature for such processes, whilst Alchourrón and Makinson studied the particular case of contraction functions that are maximal, in the sense of yielding a maximal subset of the theory (or alternatively, of one of its axiomatic bases), that fails to imply the proposition being eliminated. In the present paper, the authors study a broader class, including contraction functions that may be less than maximal. Specifically, they investigate “partial meet contraction functions”, which are defined to yield the intersection of some nonempty family of maximal subsets of the theory that fail to imply the proposition being eliminated. Basic properties of these functions are established: it is shown in particular that they satisfy the Gärdenfors postulates, and moreover that they are sufficiently general to provide a representation theorem for those postulates. Some special classes of partial meet contraction functions, notably those that are “relational” and “transitively relational”, are studied in detail, and their connections with certain “supplementary postulates” of Gàrdenfors investigated, with a further representation theorem established.",
+  "type": "article"
+}

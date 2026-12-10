@@ -1,0 +1,648 @@
+{
+  "query": {
+    "key": "hanna2003effects",
+    "title": "The effects of common ground and perspective on domains of referential interpretation",
+    "year": 2003,
+    "domain": "dialogue_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          20
+        ]
+      ],
+      "date-time": "2026-10-20T05:56:53Z",
+      "timestamp": 1792475813639,
+      "version": "4.5.0"
+    },
+    "reference-count": 47,
+    "publisher": "Elsevier BV",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2003,
+              7,
+              1
+            ]
+          ],
+          "date-time": "2003-07-01T00:00:00Z",
+          "timestamp": 1057017600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Memory and Language"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1016/s0749-596x(03)00022-6",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2003,
+          6,
+          2
+        ]
+      ],
+      "date-time": "2003-06-02T20:12:50Z",
+      "timestamp": 1054584770000
+    },
+    "page": "43-61",
+    "source": "Crossref",
+    "is-referenced-by-count": 270,
+    "title": [
+      "The effects of common ground and perspective on domains of referential interpretation"
+    ],
+    "prefix": "10.1016",
+    "volume": "49",
+    "author": [
+      {
+        "given": "Joy E",
+        "family": "Hanna",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael K",
+        "family": "Tanenhaus",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "John C",
+        "family": "Trueswell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB1",
+        "doi-asserted-by": "crossref",
+        "first-page": "137",
+        "DOI": "10.1207/S15326950DP3102_02",
+        "article-title": "The effect of thematic roles on pronoun use and frequency of reference continuation",
+        "volume": "31",
+        "author": "Arnold",
+        "year": "2001",
+        "journal-title": "Discourse Processes"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB2",
+        "unstructured": "Arnold, J.E., Trueswell, J.C., & Lawentmann, S.M. (1999, November). Using common ground to resolve referential ambiguity. Paper presented at the 40th Annual Meeting of the Psychonomic Society. Los Angeles, CA"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB3",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1006/jmla.1999.2667",
+        "article-title": "Controlling the intelligibility of referring expressions in dialogue",
+        "volume": "42",
+        "author": "Bard",
+        "year": "2000",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB4",
+        "series-title": "The situation in logic",
+        "author": "Barwise",
+        "year": "1989"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB5",
+        "series-title": "Situations and attitudes",
+        "author": "Barwise",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB6",
+        "unstructured": "Brennan, S.E. (1990) Seeking and providing evidence for mutual understanding. Unpublished doctoral dissertation, Stanford University"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB7",
+        "doi-asserted-by": "crossref",
+        "first-page": "482",
+        "DOI": "10.1037/0278-7393.22.6.1482",
+        "article-title": "Conceptual pacts and lexical choice in conversation",
+        "volume": "22",
+        "author": "Brennan",
+        "year": "1996",
+        "journal-title": "Journal of Experimental Psychology: Learning, Memory and Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB8",
+        "doi-asserted-by": "crossref",
+        "first-page": "441",
+        "DOI": "10.1016/0010-0285(87)90015-6",
+        "article-title": "Adapting production to comprehension: The explicit mention of instruments",
+        "volume": "19",
+        "author": "Brown",
+        "year": "1987",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB9",
+        "doi-asserted-by": "crossref",
+        "first-page": "30",
+        "DOI": "10.1006/jmla.2001.2832",
+        "article-title": "Circumscribing referential domains in real time language comprehension",
+        "volume": "47",
+        "author": "Chambers",
+        "year": "2002",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB10",
+        "doi-asserted-by": "crossref",
+        "first-page": "430",
+        "DOI": "10.2307/412745",
+        "article-title": "When nouns surface as verbs",
+        "volume": "55",
+        "author": "Clark",
+        "year": "1979",
+        "journal-title": "Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB11",
+        "series-title": "Arenas of language use",
+        "author": "Clark",
+        "year": "1992"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB12",
+        "series-title": "Using language",
+        "author": "Clark",
+        "year": "1996"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB13",
+        "doi-asserted-by": "crossref",
+        "first-page": "567",
+        "DOI": "10.1080/01638539709545003",
+        "article-title": "Dogmas of understanding",
+        "volume": "23",
+        "author": "Clark",
+        "year": "1997",
+        "journal-title": "Discourse Processes"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB14",
+        "series-title": "Perspectives on socially shared cognition",
+        "article-title": "Grounding in communication",
+        "author": "Clark",
+        "year": "1989"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB15",
+        "series-title": "Explaining linguistic phenomena",
+        "article-title": "Comprehension and the given-new contract",
+        "author": "Clark",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB16",
+        "series-title": "Elements of discourse understanding",
+        "first-page": "10",
+        "article-title": "Definite reference and mutual knowledge",
+        "author": "Clark",
+        "year": "1981"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB17",
+        "doi-asserted-by": "crossref",
+        "first-page": "19",
+        "DOI": "10.1080/01690968708406350",
+        "article-title": "Collaborating on contributions to conversations",
+        "volume": "2",
+        "author": "Clark",
+        "year": "1987",
+        "journal-title": "Language and Cognitive Processes"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB18",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/0010-0277(86)90010-7",
+        "article-title": "Referring as a collaborative process",
+        "volume": "22",
+        "author": "Clark",
+        "year": "1986",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB19",
+        "doi-asserted-by": "crossref",
+        "first-page": "409",
+        "DOI": "10.1007/BF02143160",
+        "article-title": "Eye movements as a window into spoken language comprehension in natural contexts",
+        "volume": "24",
+        "author": "Eberhard",
+        "year": "1995",
+        "journal-title": "Journal of Psycholinguistic Research"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB20",
+        "doi-asserted-by": "crossref",
+        "first-page": "189",
+        "DOI": "10.1075/pc.6.1-2.10eps",
+        "article-title": "Reference and definite referring expressions",
+        "volume": "6",
+        "author": "Epstein",
+        "year": "1998",
+        "journal-title": "Pragmatics & Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB21",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1016/0010-0277(87)90018-7",
+        "article-title": "Saying what you mean in dialogue: A study in conceptual and semantic co-ordination",
+        "volume": "27",
+        "author": "Garrod",
+        "year": "1987",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB22",
+        "doi-asserted-by": "crossref",
+        "first-page": "262",
+        "DOI": "10.1016/S1364-6613(98)01187-5",
+        "article-title": "Constraints on sentence comprehension",
+        "volume": "2",
+        "author": "Gibson",
+        "year": "1998",
+        "journal-title": "Trends in Cognitive Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB23",
+        "unstructured": "Hanna, J. E., Tanenhaus, M. K., & Spivey, M. J. (2000). Integrating contextual and sentential constraints in ambiguity resolution. Manuscript submitted for publication"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB24",
+        "doi-asserted-by": "crossref",
+        "first-page": "589",
+        "DOI": "10.1016/S0749-596X(02)00019-0",
+        "article-title": "Speakers’ experiences and audience design: Knowing when and knowing how to adjust utterances to addressees",
+        "volume": "47",
+        "author": "Horton",
+        "year": "2002",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB25",
+        "doi-asserted-by": "crossref",
+        "first-page": "91",
+        "DOI": "10.1016/0010-0277(96)81418-1",
+        "article-title": "When do speakers take into account common ground?",
+        "volume": "59",
+        "author": "Horton",
+        "year": "1996",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB26",
+        "doi-asserted-by": "crossref",
+        "first-page": "137",
+        "DOI": "10.1207/s15516709cog2002_1",
+        "article-title": "A probabilistic model of lexical and syntactic disambiguation",
+        "volume": "20",
+        "author": "Jurafsky",
+        "year": "1996",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB27",
+        "unstructured": "Keysar, B., Barr, D.J., Balin, J.A., & Brauner, J.S. (1996, November). Common ground: An error correction mechanism in comprehension. Paper presented at the 37th Annual Meeting of the Psychonomic Society. Chicago, IL"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB28",
+        "doi-asserted-by": "crossref",
+        "first-page": "32",
+        "DOI": "10.1111/1467-9280.00211",
+        "article-title": "Taking perspective in conversation: The role of mutual knowledge in comprehension",
+        "volume": "11",
+        "author": "Keysar",
+        "year": "2000",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB29",
+        "doi-asserted-by": "crossref",
+        "first-page": "46",
+        "DOI": "10.1111/1467-8721.ep13175613",
+        "article-title": "The egocentric basis of language use: Insights from a processing approach",
+        "volume": "7",
+        "author": "Keysar",
+        "year": "1998",
+        "journal-title": "Current Directions in Psychological Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB30",
+        "unstructured": "Keysar, B., Barr, D.J., & Lim, S. (2002, November). Satisficing in language processing: The adaptive theory of language use. Paper presented at the 43rd Annual Meeting of the Psychonomic Society. Kansas City, MO"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB31",
+        "doi-asserted-by": "crossref",
+        "first-page": "343",
+        "DOI": "10.1037/h0023705",
+        "article-title": "Concurrent feedback, confirmation, and the encoding of referents in verbal communication",
+        "volume": "4",
+        "author": "Krauss",
+        "year": "1966",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB32",
+        "doi-asserted-by": "crossref",
+        "first-page": "550",
+        "DOI": "10.3758/BF03196312",
+        "article-title": "Addressees’ needs influence speaker’s early syntactic choices",
+        "volume": "9",
+        "author": "Lockridge",
+        "year": "2002",
+        "journal-title": "Psychonomic Bulletin and Review"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB33",
+        "doi-asserted-by": "crossref",
+        "first-page": "157",
+        "DOI": "10.1080/01690969408402115",
+        "article-title": "Probabilistic constraints and syntactic ambiguity resolution",
+        "volume": "9",
+        "author": "MacDonald",
+        "year": "1994",
+        "journal-title": "Language and Cognitive Processes"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB34",
+        "doi-asserted-by": "crossref",
+        "first-page": "283",
+        "DOI": "10.1006/jmla.1997.2543",
+        "article-title": "Modeling the influence of thematic fit (and other constraints) in on-line sentence comprehension",
+        "volume": "38",
+        "author": "McRae",
+        "year": "1998",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB35",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Metzing, C. A., Brennan, S. E. (in press). When conceptual pacts are broken: Partner-specific effects on the comprehension of referring expressions. Journal of Memory and Language",
+        "DOI": "10.1016/S0749-596X(03)00028-7"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB36",
+        "doi-asserted-by": "crossref",
+        "first-page": "329",
+        "DOI": "10.1111/j.0956-7976.2002.00460.x",
+        "article-title": "Evidence of perspective-taking constraints in children’s on-line reference resolution",
+        "volume": "13",
+        "author": "Nadig",
+        "year": "2002",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB37",
+        "series-title": "Social and cognitive psychological approaches to interpersonal communication",
+        "article-title": "Different kinds of conversational perspective-taking",
+        "author": "Schober",
+        "year": "1998"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB38",
+        "unstructured": "Schober, M.F., Brennan, S.E. (in press). Processes of interactive spoken discourse: The role of the partner. In A.C. Graesser, M.A. Gernsbacher, S.R. Goldman (Eds.), Handbook of discourse processes. Hillsdale, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB39",
+        "series-title": "Speech acts. An essay in the philosophy of language",
+        "author": "Searle",
+        "year": "1969"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB40",
+        "doi-asserted-by": "crossref",
+        "first-page": "109",
+        "DOI": "10.1016/S0010-0277(99)00025-6",
+        "article-title": "Achieving incremental processing through contextual representation: Evidence from the processing of adjectives",
+        "volume": "71",
+        "author": "Sedivy",
+        "year": "1998",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB41",
+        "series-title": "Mutual Knowledge",
+        "year": "1982"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB42",
+        "doi-asserted-by": "crossref",
+        "first-page": "1521",
+        "DOI": "10.1037/0278-7393.24.6.1521",
+        "article-title": "Syntactic ambiguity resolution in discourse: Modeling the effects of referential context and lexical frequency",
+        "volume": "24",
+        "author": "Spivey",
+        "year": "1998",
+        "journal-title": "Journal of Experimental Psychology: Learning Memory and Cognition"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB43",
+        "doi-asserted-by": "crossref",
+        "first-page": "276",
+        "DOI": "10.1037/h0078826",
+        "article-title": "Context effects in syntactic ambiguity resolution: Discourse and semantic influences in parsing reduced relative clauses",
+        "volume": "37",
+        "author": "Spivey-Knowlton",
+        "year": "1993",
+        "journal-title": "Canadian Journal of Experimental Psychology"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB44",
+        "doi-asserted-by": "crossref",
+        "first-page": "632",
+        "DOI": "10.1126/science.7777863",
+        "article-title": "Integration of visual and linguistic information in spoken language comprehension",
+        "volume": "268",
+        "author": "Tanenhaus",
+        "year": "1995",
+        "journal-title": "Science"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB45",
+        "series-title": "Handbook of cognition and perception",
+        "article-title": "Sentence comprehension",
+        "author": "Tanenhaus",
+        "year": "1995"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB46",
+        "doi-asserted-by": "crossref",
+        "first-page": "597",
+        "DOI": "10.1016/0749-596X(88)90011-3",
+        "article-title": "Constituent attachment and thematic role assignment in sentence processing: Influences of context-based expectations",
+        "volume": "27",
+        "author": "Taraban",
+        "year": "1988",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1016/S0749-596X(03)00022-6_BIB47",
+        "doi-asserted-by": "crossref",
+        "first-page": "566",
+        "DOI": "10.1006/jmla.1996.0030",
+        "article-title": "The role of lexical frequency in syntactic ambiguity resolution",
+        "volume": "35",
+        "author": "Trueswell",
+        "year": "1996",
+        "journal-title": "Journal of Memory and Language"
+      }
+    ],
+    "container-title": [
+      "Journal of Memory and Language"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0749596X03000226?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0749596X03000226?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          20
+        ]
+      ],
+      "date-time": "2019-03-20T19:55:26Z",
+      "timestamp": 1553111726000
+    },
+    "score": 43.36331,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0749596X03000226"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    },
+    "references-count": 47,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2003,
+            7
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0749596X03000226"
+    ],
+    "URL": "https://doi.org/10.1016/s0749-596x(03)00022-6",
+    "ISSN": [
+      "0749-596X"
+    ],
+    "issn-type": [
+      {
+        "value": "0749-596X",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2003,
+          7
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6805555555555556,
+      "title": [
+        "The Effects of Perspective-taking on Referential Intuitions"
+      ],
+      "DOI": "10.4324/9781003047292-6"
+    },
+    {
+      "score": 0.5443786982248521,
+      "title": [
+        "Children's use of the common ground in interpreting ambiguous referential utterances."
+      ],
+      "DOI": "10.1037/0012-1649.26.2.234"
+    },
+    {
+      "score": 0.5258215962441315,
+      "title": [
+        "Common ground without copresence: Preschoolers apply indirect cues about shared knowledge in real-time referential interpretation"
+      ],
+      "DOI": "10.1016/j.cogdev.2025.101573"
+    },
+    {
+      "score": 0.37158469945355194,
+      "title": [
+        "Intention, common ground, and the availability of\n      semantic content: a relevance-theoretic perspective"
+      ],
+      "DOI": "10.1515/9783110211474.1.105"
+    }
+  ]
+}

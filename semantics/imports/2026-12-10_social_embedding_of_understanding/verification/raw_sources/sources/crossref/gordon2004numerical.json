@@ -1,0 +1,365 @@
+{
+  "query": {
+    "key": "gordon2004numerical",
+    "title": "Numerical cognition without words: Evidence from Amazonia",
+    "year": 2004,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          13
+        ]
+      ],
+      "date-time": "2026-11-13T13:53:54Z",
+      "timestamp": 1794578034962,
+      "version": "4.9.1"
+    },
+    "reference-count": 33,
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "issue": "5695",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          10,
+          15
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Members of the Pirahã tribe use a “one-two-many” system of counting. I ask whether speakers of this innumerate language can appreciate larger numerosities without the benefit of words to encode them. This addresses the classic Whorfian question about whether language can determine thought. Results of numerical tasks with varying cognitive demands show that numerical cognition is clearly affected by the lack of a counting system in the language. Performance with quantities greater than three was remarkably poor, but showed a constant coefficient of variation, which is suggestive of an analog estimation process.</jats:p>",
+    "DOI": "10.1126/science.1094492",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2004,
+          8,
+          19
+        ]
+      ],
+      "date-time": "2004-08-19T23:10:16Z",
+      "timestamp": 1092957016000
+    },
+    "page": "496-499",
+    "source": "Crossref",
+    "is-referenced-by-count": 643,
+    "title": [
+      "Numerical Cognition Without Words: Evidence from Amazonia"
+    ],
+    "prefix": "10.1126",
+    "volume": "306",
+    "author": [
+      {
+        "given": "Peter",
+        "family": "Gordon",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Biobehavioral Sciences, Columbia University, 525 West 120th Street, New York, NY 10027, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "221",
+    "reference": [
+      {
+        "key": "e_1_3_1_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1997.7.1.98"
+      },
+      {
+        "key": "e_1_3_1_3_2",
+        "first-page": "83",
+        "volume": "3",
+        "year": "2002",
+        "unstructured": "P. Li, L. Gleitman, Cognition3, 83 (2002).",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "e_1_3_1_4_2",
+        "first-page": "84",
+        "volume": "4",
+        "year": "2002",
+        "unstructured": "S. C. Levinson, S. Kita, D. B. M. Haun, B. H. Rasch, Cognition4, 84 (2002).",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "e_1_3_1_5_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "J. A. Lucy Grammatical Categories and Cognition. (Cambridge Univ. Press Cambridge 1992).",
+        "DOI": "10.1017/CBO9780511620713"
+      },
+      {
+        "key": "e_1_3_1_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0057814"
+      },
+      {
+        "key": "e_1_3_1_7_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "K. Menninger Number Words and Number Symbols: A Cultural History of Numbers (MIT Press Cambridge MA 1969).",
+        "DOI": "10.2307/2799719"
+      },
+      {
+        "key": "e_1_3_1_8_2",
+        "unstructured": "C. Zaslavsky Africa Counts: Number and Pattern in African Culture (Prindle Weber and Schmidt Boston 1973)."
+      },
+      {
+        "key": "e_1_3_1_9_2",
+        "unstructured": "R. Gelman C. R. Gallistel The Child's Understanding of Number (Harvard Univ. Press Cambridge MA 1978)."
+      },
+      {
+        "key": "e_1_3_1_10_2",
+        "unstructured": "Materials and methods are available as supporting material on Science Online."
+      },
+      {
+        "key": "e_1_3_1_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1468-0017.00155"
+      },
+      {
+        "key": "e_1_3_1_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00427"
+      },
+      {
+        "key": "e_1_3_1_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(00)00152-9"
+      },
+      {
+        "key": "e_1_3_1_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0885-2014(97)90008-3"
+      },
+      {
+        "key": "e_1_3_1_15_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.101.1.80"
+      },
+      {
+        "key": "e_1_3_1_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0885-2014(99)80016-1"
+      },
+      {
+        "key": "e_1_3_1_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(03)00050-7"
+      },
+      {
+        "key": "e_1_3_1_18_2",
+        "unstructured": "P. Gordon paper presented at the biennial meeting of the Society for Research in Child Development New Orleans LA 25 to 28 March 1993."
+      },
+      {
+        "key": "e_1_3_1_19_2",
+        "unstructured": "P. Gordon paper presented at the European Society for Philosophy and Psychology Paris France 1 to 4 September 1994."
+      },
+      {
+        "key": "e_1_3_1_20_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0097-7403.9.3.320"
+      },
+      {
+        "key": "e_1_3_1_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(02)00178-6"
+      },
+      {
+        "key": "e_1_3_1_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03196206"
+      },
+      {
+        "key": "e_1_3_1_23_2",
+        "unstructured": "C. R. Gallistel The Organization of Learning (MIT Press Cambridge MA 1990)."
+      },
+      {
+        "key": "e_1_3_1_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00120"
+      },
+      {
+        "key": "e_1_3_1_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03196206"
+      },
+      {
+        "key": "e_1_3_1_26_2",
+        "unstructured": "S. Dehaene The Number Sense (Oxford Univ. Press New York 1997)."
+      },
+      {
+        "key": "e_1_3_1_27_2",
+        "unstructured": "B. Butterworth What Counts (Simon & Schuster New York 1999)."
+      },
+      {
+        "key": "e_1_3_1_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.01453"
+      },
+      {
+        "key": "e_1_3_1_29_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rspb.2003.2414"
+      },
+      {
+        "key": "e_1_3_1_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.284.5416.970"
+      },
+      {
+        "key": "e_1_3_1_31_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0023-9690(71)90020-8"
+      },
+      {
+        "key": "e_1_3_1_32_2",
+        "unstructured": "Cordes et al . ( 24 ) suggest that analog representations exist even for n = 2 because subjects made errors on a task in which counting was suppressed during rapid button pressing. However errors in this range also occurred when subjects counted and might have been the result of perseveration errors rather than reflecting numerical representations."
+      },
+      {
+        "key": "e_1_3_1_33_2",
+        "unstructured": "One can safely rule out that the Pirahã are mentally retarded. Their hunting spatial categorization and linguistic skills are remarkable and they show no clinical signs of retardation."
+      },
+      {
+        "key": "e_1_3_1_34_2",
+        "unstructured": "I thank D. Everett and K. Everett for making this research possible; SIL in Porto Velho and E. Ramos for logistical support; and S. Carey L. Feigenson D. Everett C. Tamis-LeMonda M. Miozzo G. Marcus F. Xu and K. Adolph for comments on the paper."
+      }
+    ],
+    "container-title": [
+      "Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.science.org/doi/pdf/10.1126/science.1094492",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          9
+        ]
+      ],
+      "date-time": "2024-01-09T21:12:17Z",
+      "timestamp": 1704834737000
+    },
+    "score": 50.960384,
+    "resource": {
+      "primary": {
+        "URL": "https://www.science.org/doi/10.1126/science.1094492"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          10,
+          15
+        ]
+      ]
+    },
+    "references-count": 33,
+    "journal-issue": {
+      "issue": "5695",
+      "published-print": {
+        "date-parts": [
+          [
+            2004,
+            10,
+            15
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1126/science.1094492"
+    ],
+    "URL": "https://doi.org/10.1126/science.1094492",
+    "relation": {
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.3410/f.1021860.247747",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "0036-8075",
+      "1095-9203"
+    ],
+    "issn-type": [
+      {
+        "value": "0036-8075",
+        "type": "print"
+      },
+      {
+        "value": "1095-9203",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          10,
+          15
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7619047619047619,
+      "title": [
+        "Faculty Opinions recommendation of Numerical cognition without words: evidence from Amazonia."
+      ],
+      "DOI": "10.3410/f.1021860.247747"
+    },
+    {
+      "score": 0.5555555555555556,
+      "title": [
+        "Processing compound words: Evidence from synaesthesia"
+      ],
+      "DOI": "10.1016/j.cognition.2016.01.007"
+    },
+    {
+      "score": 0.48175182481751827,
+      "title": [
+        "The representation of Hebrew words: Evidence from the obligatory contour principle"
+      ],
+      "DOI": "10.1016/s0010-0277(97)00016-4"
+    },
+    {
+      "score": 0.3950617283950617,
+      "title": [
+        "On thoughts without words"
+      ],
+      "DOI": "10.1016/0010-0277(82)90013-0"
+    }
+  ]
+}

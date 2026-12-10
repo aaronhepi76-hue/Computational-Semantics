@@ -1,0 +1,353 @@
+{
+  "query": {
+    "key": "spaepen2011number",
+    "title": "Number without a language model",
+    "year": 2011,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          5
+        ]
+      ],
+      "date-time": "2026-10-05T10:58:16Z",
+      "timestamp": 1791197896814,
+      "version": "4.1.0"
+    },
+    "reference-count": 17,
+    "publisher": "National Academy of Sciences",
+    "issue": "8",
+    "content-domain": {
+      "domain": [
+        "www.pnas.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Proc. Natl. Acad. Sci. U.S.A."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          22
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Cross-cultural studies suggest that access to a conventional language containing words that can be used for counting is essential to develop representations of large exact numbers. However, cultures that lack a conventional counting system typically differ from cultures that have such systems, not only in language but also in many other ways. As a result, it is difficult to isolate the effects of language on the development of number representations. Here we examine the numerical abilities of individuals who lack conventional language for number (deaf individuals who do not have access to a usable model for language, spoken or signed) but who live in a numerate culture (Nicaragua) and thus have access to other aspects of culture that might foster the development of number. These deaf individuals develop their own gestures, called homesigns, to communicate. We show that homesigners use gestures to communicate about number. However, they do not consistently extend the correct number of fingers when communicating about sets greater than three, nor do they always correctly match the number of items in one set to a target set when that target set is greater than three. Thus, even when integrated into a numerate society, individuals who lack input from a conventional language do not spontaneously develop representations of large exact numerosities.</jats:p>",
+    "DOI": "10.1073/pnas.1015975108",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          8
+        ]
+      ],
+      "date-time": "2011-02-08T00:35:23Z",
+      "timestamp": 1297125323000
+    },
+    "page": "3163-3168",
+    "update-policy": "https://doi.org/10.1073/pnas.cm10313",
+    "source": "Crossref",
+    "is-referenced-by-count": 131,
+    "title": [
+      "Number without a language model"
+    ],
+    "prefix": "10.1073",
+    "volume": "108",
+    "author": [
+      {
+        "given": "Elizabet",
+        "family": "Spaepen",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, IL 60637; and"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marie",
+        "family": "Coppola",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, IL 60637; and"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Elizabeth S.",
+        "family": "Spelke",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, Harvard University, Cambridge, MA 02138"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Susan E.",
+        "family": "Carey",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, Harvard University, Cambridge, MA 02138"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Susan",
+        "family": "Goldin-Meadow",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, IL 60637; and"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "341",
+    "published-online": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          7
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_1_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1102085"
+      },
+      {
+        "key": "e_1_3_3_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1094492"
+      },
+      {
+        "key": "e_1_3_3_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2008.04.007"
+      },
+      {
+        "key": "e_1_3_3_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780195367638.001.0001"
+      },
+      {
+        "key": "e_1_3_3_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.55.11.1233"
+      },
+      {
+        "key": "e_1_3_3_6_2",
+        "volume-title": "Language and Number: The Emergence of a Cognitive System",
+        "author": "Hurford J",
+        "year": "1987",
+        "unstructured": "J Hurford Language and Number: The Emergence of a Cognitive System (Blackwell Press, Oxford, UK, 1987)."
+      },
+      {
+        "key": "e_1_3_3_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1105144"
+      },
+      {
+        "key": "e_1_3_3_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2004.11.004"
+      },
+      {
+        "key": "e_1_3_3_9_2",
+        "first-page": "295",
+        "volume-title": "Linguistics and Anthropology: In Honor of C.F. Voegelin",
+        "author": "Hale K",
+        "year": "1975",
+        "unstructured": "K Hale, Gaps in grammar and culture. Linguistics and Anthropology: In Honor of C.F. Voegelin, eds K Hale, O Werner (Peter De Ridder Press, Lisse, The Netherlands), pp. 295–313 (1975)."
+      },
+      {
+        "key": "e_1_3_3_10_2",
+        "volume-title": "The Resilience of Language",
+        "author": "Goldin-Meadow S",
+        "year": "2003",
+        "unstructured": "S Goldin-Meadow The Resilience of Language (Psychology Press, New York, 2003)."
+      },
+      {
+        "key": "e_1_3_3_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.877567"
+      },
+      {
+        "key": "e_1_3_3_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.6867713"
+      },
+      {
+        "key": "e_1_3_3_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/34646"
+      },
+      {
+        "key": "e_1_3_3_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0509306102"
+      },
+      {
+        "key": "e_1_3_3_15_2",
+        "first-page": "61",
+        "volume-title": "Learning and Motivation",
+        "author": "Gelman R",
+        "year": "1993",
+        "unstructured": "R Gelman Learning and Motivation, ed D Medin (Academic Press, New York) 30, 61–96 (1993)."
+      },
+      {
+        "key": "e_1_3_3_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cogpsych.2005.07.002"
+      },
+      {
+        "key": "e_1_3_3_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2004.09.013"
+      }
+    ],
+    "container-title": [
+      "Proceedings of the National Academy of Sciences"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://pnas.org/doi/pdf/10.1073/pnas.1015975108",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          4,
+          12
+        ]
+      ],
+      "date-time": "2022-04-12T19:29:21Z",
+      "timestamp": 1649791761000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://pnas.org/doi/full/10.1073/pnas.1015975108"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          7
+        ]
+      ]
+    },
+    "references-count": 17,
+    "journal-issue": {
+      "issue": "8",
+      "published-print": {
+        "date-parts": [
+          [
+            2011,
+            2,
+            22
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1073/pnas.1015975108"
+    ],
+    "URL": "https://doi.org/10.1073/pnas.1015975108",
+    "relation": {},
+    "ISSN": [
+      "0027-8424",
+      "1091-6490"
+    ],
+    "issn-type": [
+      {
+        "value": "0027-8424",
+        "type": "print"
+      },
+      {
+        "value": "1091-6490",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          7
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2011-02-07",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

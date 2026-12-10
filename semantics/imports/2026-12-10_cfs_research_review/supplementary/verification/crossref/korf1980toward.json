@@ -1,0 +1,89 @@
+{
+  "key": "korf1980toward",
+  "query_title": "Toward a model of representation changes",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Elsevier BV",
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          1980,
+          8
+        ]
+      ]
+    },
+    "DOI": "10.1016/0004-3702(80)90033-8",
+    "type": "journal-article",
+    "page": "41-78",
+    "title": [
+      "Toward a model of representation changes"
+    ],
+    "volume": "14",
+    "author": [
+      {
+        "given": "Richard E.",
+        "family": "Korf",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Artificial Intelligence"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1980,
+          8
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/0004-3702(80)90033-8",
+    "published": {
+      "date-parts": [
+        [
+          1980,
+          8
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5806451612903226,
+      "DOI": "10.1016/j.biosystems.2022.104612",
+      "title": [
+        "Toward the biological model of the hippocampus as the successor representation agent"
+      ]
+    },
+    {
+      "score": 0.5555555555555556,
+      "DOI": "10.4324/9781315135625-11",
+      "title": [
+        "The Representation of Creativity"
+      ]
+    },
+    {
+      "score": 0.4424778761061947,
+      "DOI": "10.5194/egusphere-egu21-9735",
+      "title": [
+        "Floodplains representation in Land Surface Model : toward higher resolution"
+      ]
+    },
+    {
+      "score": 0.39080459770114945,
+      "DOI": "10.1101/2020.08.06.239749",
+      "title": [
+        "Moving toward versus away from another: how body motion direction changes the representation of bodies and actions in the visual cortex"
+      ]
+    }
+  ]
+}

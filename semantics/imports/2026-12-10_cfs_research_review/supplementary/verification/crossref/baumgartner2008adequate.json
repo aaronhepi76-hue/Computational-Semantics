@@ -1,0 +1,112 @@
+{
+  "key": "baumgartner2008adequate",
+  "query_title": "Adequate formalization",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          2008,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.1007/s11229-007-9218-1",
+    "type": "journal-article",
+    "page": "93-115",
+    "title": [
+      "Adequate formalization"
+    ],
+    "volume": "164",
+    "author": [
+      {
+        "given": "Michael",
+        "family": "Baumgartner",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Timm",
+        "family": "Lampert",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          8,
+          18
+        ]
+      ]
+    },
+    "container-title": [
+      "Synthese"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          8,
+          18
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s11229-007-9218-1",
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          8,
+          18
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6470588235294118,
+      "DOI": "10.1163/9789401208338_017",
+      "title": [
+        "ADEQUATE FORMALIZATION AND DE MORGAN’S ARGUMENT"
+      ]
+    },
+    {
+      "score": 0.5714285714285714,
+      "DOI": "10.48106/dial.v74.i2.05",
+      "title": [
+        "Holistic Inferential Criteria of Adequate Formalization"
+      ]
+    },
+    {
+      "score": 0.5641025641025641,
+      "DOI": "10.2478/disp-2020-0010",
+      "title": [
+        "Logical Form, Truth Conditions, and Adequate Formalization"
+      ]
+    },
+    {
+      "score": 0.5365853658536586,
+      "DOI": "10.1080/03740463.1973.10416036",
+      "title": [
+        "Towards an adequate formalization of linguistic descriptions"
+      ]
+    }
+  ]
+}

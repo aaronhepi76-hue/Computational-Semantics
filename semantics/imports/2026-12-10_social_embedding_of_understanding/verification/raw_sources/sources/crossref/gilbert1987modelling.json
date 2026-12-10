@@ -1,0 +1,324 @@
+{
+  "query": {
+    "key": "gilbert1987modelling",
+    "title": "Modelling collective belief",
+    "year": 1987,
+    "domain": "collective_epistemology"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          20
+        ]
+      ],
+      "date-time": "2026-10-20T03:13:19Z",
+      "timestamp": 1792465999521,
+      "version": "4.5.0"
+    },
+    "reference-count": 14,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1987,
+              10,
+              1
+            ]
+          ],
+          "date-time": "1987-10-01T00:00:00Z",
+          "timestamp": 560044800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://www.springer.com/tdm"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Synthese"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1987,
+          10
+        ]
+      ]
+    },
+    "DOI": "10.1007/bf00485446",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          15
+        ]
+      ],
+      "date-time": "2004-11-15T03:53:52Z",
+      "timestamp": 1100490832000
+    },
+    "page": "185-204",
+    "source": "Crossref",
+    "is-referenced-by-count": 271,
+    "title": [
+      "Modelling collective belief"
+    ],
+    "prefix": "10.1007",
+    "volume": "73",
+    "author": [
+      {
+        "given": "Margaret",
+        "family": "Gilbert",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "reference": [
+      {
+        "key": "CR1",
+        "doi-asserted-by": "crossref",
+        "first-page": "1236",
+        "DOI": "10.1214/aos/1176343654",
+        "volume": "4",
+        "author": "Robert Aumann",
+        "year": "1976",
+        "unstructured": "Aumann, Robert: 1976, ?Agreeing to Disagree?, Annals of Statistics 4, 1236?39.",
+        "journal-title": "Annals of Statistics"
+      },
+      {
+        "key": "CR2",
+        "volume-title": "Linguistic Communication and Speech Acts",
+        "author": "Kent Bach",
+        "year": "1979",
+        "unstructured": "Bach, Kent and Robert M. Harnish: 1979, Linguistic Communication and Speech Acts, MIT Press, Cambridge, Massachusetts."
+      },
+      {
+        "key": "CR3",
+        "volume-title": "Les Regles de la Methode Sociologique",
+        "author": "Emile Durkheim",
+        "year": "1968",
+        "unstructured": "Durkheim, Emile: 1968, Les Regles de la Methode Sociologique, Presses Universitaires de France, Paris."
+      },
+      {
+        "key": "CR4",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-349-16939-9",
+        "volume-title": "The Rules of Sociological Method",
+        "author": "Emile Durkheim",
+        "year": "1982",
+        "unstructured": "Durkheim, Emile: 1982, The Rules of Sociological Method, W. D. Halls (trans.), Free Press, New York."
+      },
+      {
+        "key": "CR5",
+        "volume-title": "Primitive Classification",
+        "author": "Emile Durkheim",
+        "year": "1963",
+        "unstructured": "Durkheim, Emile and Marcel Mauss: 1963, Primitive Classification, Rodney Needham (trans.), University of Chicago Press, Chicago."
+      },
+      {
+        "key": "CR6",
+        "unstructured": "Gilbert, Margaret: forthcoming, On Social Facts, Routledge and Kegan Paul, London."
+      },
+      {
+        "key": "CR7",
+        "doi-asserted-by": "crossref",
+        "first-page": "116",
+        "DOI": "10.2307/2219358",
+        "volume": "28",
+        "author": "Jane Heal",
+        "year": "1978",
+        "unstructured": "Heal, Jane: 1978, ?Common Knowledge?, Philosophical Quarterly 28, 116?131.",
+        "journal-title": "Philosophical Quarterly"
+      },
+      {
+        "key": "CR8",
+        "volume-title": "Convention",
+        "author": "David Lewis",
+        "year": "1969",
+        "unstructured": "Lewis, David: 1969, Convention, Harvard University Press, Cambridge, Massachusetts."
+      },
+      {
+        "key": "CR9",
+        "first-page": "3",
+        "volume": "VII",
+        "author": "David Lewis",
+        "year": "1972",
+        "unstructured": "Lewis, David: 1972, ?Language and Language?, in Minnesota Studies for the Philosophy of Science, VII, pp. 3?35.",
+        "journal-title": "Minnesota Studies for the Philosophy of Science"
+      },
+      {
+        "key": "CR10",
+        "volume-title": "Emile Durkheim",
+        "author": "Stephen Lukes",
+        "year": "1973",
+        "unstructured": "Lukes, Stephen: 1973, Emile Durkheim, Allen Lane, London."
+      },
+      {
+        "key": "CR11",
+        "volume-title": "Gruppenexperiment-Ein Studienbericht, Frankfurter Beiträge zur Sociologie",
+        "author": "Friedrich Pollock",
+        "year": "1955",
+        "unstructured": "Pollock, Friedrich: 1955, Gruppenexperiment-Ein Studienbericht, Frankfurter Beiträge zur Sociologie, T. W. Adorno and W. Dirks (eds.), Bd. 2, Europäische Verlaganstalt, Frankfurt."
+      },
+      {
+        "key": "CR12",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1093/aristotelian/75.1.1",
+        "volume": "75",
+        "author": "Anthony Quinton",
+        "year": "1975",
+        "unstructured": "Quinton, Anthony: 1975?76, ?Social Objects?, Proceedings of the Aristotelian Society 75, 1?27.",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "CR13",
+        "volume-title": "Meaning",
+        "author": "Stephen Schiffer",
+        "year": "1972",
+        "unstructured": "Schiffer, Stephen: 1972, Meaning, Oxford University Press, Oxford."
+      },
+      {
+        "key": "CR14",
+        "volume-title": "Collective Choice and Social Welfare",
+        "author": "Amartya Sen",
+        "year": "1970",
+        "unstructured": "Sen, Amartya: 1970, Collective Choice and Social Welfare, Holden-Day, New York."
+      }
+    ],
+    "container-title": [
+      "Synthese"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/BF00485446.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/article/10.1007/BF00485446/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/BF00485446",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          4,
+          4
+        ]
+      ],
+      "date-time": "2019-04-04T11:59:46Z",
+      "timestamp": 1554379186000
+    },
+    "score": 26.019846,
+    "resource": {
+      "primary": {
+        "URL": "http://link.springer.com/10.1007/BF00485446"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1987,
+          10
+        ]
+      ]
+    },
+    "references-count": 14,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            1987,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "BF00485446"
+    ],
+    "URL": "https://doi.org/10.1007/bf00485446",
+    "ISSN": [
+      "0039-7857",
+      "1573-0964"
+    ],
+    "issn-type": [
+      {
+        "value": "0039-7857",
+        "type": "print"
+      },
+      {
+        "value": "1573-0964",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1987,
+          10
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.576271186440678,
+      "title": [
+        "Collective Belief and Acceptance"
+      ],
+      "DOI": "10.4324/9781315768571-10"
+    },
+    {
+      "score": 0.5531914893617021,
+      "title": [
+        "Collective Knowledge"
+      ],
+      "DOI": "10.23943/princeton/9780691154725.003.0024"
+    },
+    {
+      "score": 0.432,
+      "title": [
+        "The Collective Perception Alignment Model (CPAM): Applying Collective Belief Dynamics to K-12 Systems"
+      ],
+      "DOI": "10.35542/osf.io/vsu59_v1"
+    },
+    {
+      "score": 0.0,
+      "title": null,
+      "DOI": "10.13072/midss.471"
+    }
+  ]
+}

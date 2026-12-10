@@ -1,0 +1,1956 @@
+[
+  {
+    "key": "levine1993social",
+    "query_title": "Social foundations of cognition",
+    "query_year": 1993,
+    "match_title": "Foundations of Person Cognition",
+    "match_year": 2014,
+    "score": 0.774,
+    "status": "needs_review",
+    "year_difference": 21,
+    "doi": "10.4324/9780203837634-9",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "smith2004socially",
+    "query_title": "Socially situated cognition: Cognition in its social context",
+    "query_year": 2004,
+    "match_title": "Socially Situated Cognition: Cognition in its Social Context",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/s0065-2601(04)36002-8",
+    "authors": [
+      "Smith",
+      "Semin"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "semin2013socially",
+    "query_title": "Socially situated cognition in perspective",
+    "query_year": 2013,
+    "match_title": "Socially Situated Cognition in Perspective",
+    "match_year": 2013,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1521/soco.2013.31.2.125",
+    "authors": [
+      "Semin",
+      "Smith"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "smith2009contextualizing",
+    "query_title": "Contextualizing person perception: distributed social cognition",
+    "query_year": 2009,
+    "match_title": "Contextualizing person perception: Distributed social cognition.",
+    "match_year": 2009,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1037/a0015072",
+    "authors": [
+      "Smith",
+      "Collins"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "thompson1999socially",
+    "query_title": "Socially shared cognition, affect, and behavior: A review and integration",
+    "query_year": 1999,
+    "match_title": "Socially Shared Cognition, Affect, and Behavior: A Review and Integration",
+    "match_year": 1999,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1207/s15327957pspr0304_1",
+    "authors": [
+      "Thompson",
+      "Fine"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "tomasello1993cultural",
+    "query_title": "Cultural learning",
+    "query_year": 1993,
+    "match_title": "Cultural Learning",
+    "match_year": null,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": null,
+    "doi": "10.1007/springerreference_302562",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "tomasello2005understanding",
+    "query_title": "Understanding and sharing intentions: The origins of cultural cognition",
+    "query_year": 2005,
+    "match_title": "Understanding and sharing intentions: The origins of cultural cognition",
+    "match_year": 2005,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/s0140525x05000129",
+    "authors": [
+      "Tomasello",
+      "Carpenter",
+      "Call",
+      "Behne",
+      "Moll"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "callaghan2011early",
+    "query_title": "Early social cognition in three cultural contexts",
+    "query_year": 2011,
+    "match_title": "Social cognition under threat anxiety-inducing contexts",
+    "match_year": null,
+    "score": 0.673,
+    "status": "needs_review",
+    "year_difference": null,
+    "doi": "10.70675/036de6dez39e8z4267zb060z66d81110d596",
+    "authors": [
+      "Beaurenaut"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "henrich2010weirdest",
+    "query_title": "The weirdest people in the world?",
+    "query_year": 2010,
+    "match_title": "The Weirdest People in the World?",
+    "match_year": 2010,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.2139/ssrn.1601785",
+    "authors": [
+      "Henrich",
+      "Heine",
+      "Norenzayan"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "mercier2011why",
+    "query_title": "Why do humans reason? Arguments for an argumentative theory",
+    "query_year": 2011,
+    "match_title": "Why do humans reason? Arguments for an argumentative theory",
+    "match_year": 2011,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/s0140525x10000968",
+    "authors": [
+      "Mercier",
+      "Sperber"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "moshman1998collaborative",
+    "query_title": "Collaborative reasoning: Evidence for collective rationality",
+    "query_year": 1998,
+    "match_title": "Collaborative Reasoning: Evidence for Collective Rationality",
+    "match_year": 1998,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1080/135467898394148",
+    "authors": [
+      "Moshman",
+      "Geil"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "bang2017making",
+    "query_title": "Making better decisions in groups",
+    "query_year": 2017,
+    "match_title": "Making better decisions in groups",
+    "match_year": 2017,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1098/rsos.170193",
+    "authors": [
+      "Bang",
+      "Frith"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "kerr2004group",
+    "query_title": "Group performance and decision making",
+    "query_year": 2004,
+    "match_title": "Group decision making and performance",
+    "match_year": 2006,
+    "score": 0.568,
+    "status": "needs_review",
+    "year_difference": 2,
+    "doi": "10.1201/b13238-81",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "stasser1985pooling",
+    "query_title": "Pooling of unshared information in group decision making: Biased information sampling during discussion",
+    "query_year": 1985,
+    "match_title": "Pooling of unshared information in group decision making: Biased information sampling during discussion.",
+    "match_year": 1985,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1037/0022-3514.48.6.1467",
+    "authors": [
+      "Stasser",
+      "Titus"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "woolley2010evidence",
+    "query_title": "Evidence for a collective intelligence factor in the performance of human groups",
+    "query_year": 2010,
+    "match_title": "Evidence for a Collective Intelligence Factor in the Performance of Human Groups",
+    "match_year": 2010,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1126/science.1193147",
+    "authors": [
+      "Woolley",
+      "Chabris",
+      "Pentland",
+      "Hashmi",
+      "Malone"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "riedl2021quantifying",
+    "query_title": "Quantifying collective intelligence in human groups",
+    "query_year": 2021,
+    "match_title": "Quantifying collective intelligence in human groups",
+    "match_year": 2021,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1073/pnas.2005737118",
+    "authors": [
+      "Riedl",
+      "Kim",
+      "Gupta",
+      "Malone",
+      "Woolley"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "wegner1987transactive",
+    "query_title": "Transactive memory: A contemporary analysis of the group mind",
+    "query_year": 1987,
+    "match_title": "Transactive Memory: A Contemporary Analysis of the Group Mind",
+    "match_year": 1987,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1007/978-1-4612-4634-3_9",
+    "authors": [
+      "Wegner"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "hollingshead1998communication",
+    "query_title": "Communication, learning, and retrieval in transactive memory systems",
+    "query_year": 1998,
+    "match_title": "Communication, Learning, and Retrieval in Transactive Memory Systems",
+    "match_year": 1998,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1006/jesp.1998.1358",
+    "authors": [
+      "Hollingshead"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "pickering2004toward",
+    "query_title": "Toward a mechanistic psychology of dialogue",
+    "query_year": 2004,
+    "match_title": "Toward a mechanistic psychology of dialogue",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/s0140525x04000056",
+    "authors": [
+      "Pickering",
+      "Garrod"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "garrod2004why",
+    "query_title": "Why is conversation so easy?",
+    "query_year": 2004,
+    "match_title": "Why is conversation so easy?",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/j.tics.2003.10.016",
+    "authors": [
+      "Garrod",
+      "Pickering"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "clark1991grounding",
+    "query_title": "Grounding in communication",
+    "query_year": 1991,
+    "match_title": "Symbol Grounding for Communication",
+    "match_year": 2002,
+    "score": 0.8,
+    "status": "needs_review",
+    "year_difference": 11,
+    "doi": "10.1201/9781439863671-15",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "clark1989contributing",
+    "query_title": "Contributing to discourse",
+    "query_year": 1989,
+    "match_title": "Contributing to Discourse",
+    "match_year": 1989,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1207/s15516709cog1302_7",
+    "authors": [
+      "Clark",
+      "Schaefer"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "horton2016revisiting",
+    "query_title": "Revisiting the memory-based processing approach to common ground",
+    "query_year": 2016,
+    "match_title": "Revisiting the Memory‐Based Processing Approach to Common Ground",
+    "match_year": 2016,
+    "score": 0.992,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/tops.12216",
+    "authors": [
+      "Horton",
+      "Gerrig"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "brownschmidt2016memory",
+    "query_title": "Memory and common ground processes in language use",
+    "query_year": 2016,
+    "match_title": "Memory and Common Ground Processes in Language Use",
+    "match_year": 2016,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/tops.12224",
+    "authors": [
+      "Brown‐Schmidt",
+      "Duff"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "rubiofernandez2026common",
+    "query_title": "Common ground: Between formal pragmatics and psycholinguistics",
+    "query_year": 2026,
+    "match_title": "Common Ground: Between Formal Pragmatics and Psycholinguistics",
+    "match_year": 2026,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1146/annurev-linguistics-041824-032410",
+    "authors": [
+      "Rubio-Fernandez",
+      "Harris"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "kronmuller2015referential",
+    "query_title": "Referential precedents in spoken language comprehension: A review and meta-analysis",
+    "query_year": 2015,
+    "match_title": "Referential precedents in spoken language comprehension: A review and meta-analysis",
+    "match_year": 2015,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/j.jml.2015.03.008",
+    "authors": [
+      "Kronmüller",
+      "Barr"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "hanna2003effects",
+    "query_title": "The effects of common ground and perspective on domains of referential interpretation",
+    "query_year": 2003,
+    "match_title": "The effects of common ground and perspective on domains of referential interpretation",
+    "match_year": 2003,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/s0749-596x(03)00022-6",
+    "authors": [
+      "Hanna",
+      "Tanenhaus",
+      "Trueswell"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "epley2004perspective",
+    "query_title": "Perspective taking as egocentric anchoring and adjustment",
+    "query_year": 2004,
+    "match_title": "Perspective Taking as Egocentric Anchoring and Adjustment.",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1037/0022-3514.87.3.327",
+    "authors": [
+      "Epley",
+      "Keysar",
+      "Van Boven",
+      "Gilovich"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "bohn2018common",
+    "query_title": "Common ground and development",
+    "query_year": 2018,
+    "match_title": "Common Ground:  Reconsidering Contemporary Urban Development",
+    "match_year": null,
+    "score": 0.644,
+    "status": "needs_review",
+    "year_difference": null,
+    "doi": "10.22215/etd/2018-12897",
+    "authors": [
+      "Temprano"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "albert2018repair",
+    "query_title": "Repair: The interface between interaction and cognition",
+    "query_year": 2018,
+    "match_title": "Repair: The Interface Between Interaction and Cognition",
+    "match_year": 2018,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/tops.12339",
+    "authors": [
+      "Albert",
+      "de Ruiter"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "schegloff1977preference",
+    "query_title": "A preference for self-correction in the organization of repair in conversation",
+    "query_year": 1977,
+    "match_title": "The Preference for Self-Correction in the Organization of Repair in Conversation",
+    "match_year": 1977,
+    "score": 0.975,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.2307/413107",
+    "authors": [
+      "Schegloff",
+      "Jefferson",
+      "Sacks"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "schegloff1992repair",
+    "query_title": "Repair after next turn: The last structurally provided defense of intersubjectivity in conversation",
+    "query_year": 1992,
+    "match_title": "Repair After Next Turn: The Last Structurally Provided Defense of Intersubjectivity in Conversation",
+    "match_year": 1992,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1086/229903",
+    "authors": [
+      "Schegloff"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "sacks1974simplest",
+    "query_title": "The simplest systematics for the organization of turn-taking for conversation",
+    "query_year": 1974,
+    "match_title": "A Simplest Systematics for the Organization of Turn-Taking for Conversation",
+    "match_year": 2025,
+    "score": 0.974,
+    "status": "title_match",
+    "year_difference": 51,
+    "doi": "10.1353/lan.2025.a954231",
+    "authors": [
+      "Sacks",
+      "Schegloff",
+      "Jefferson"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "goodwin1990conversation",
+    "query_title": "Conversation analysis",
+    "query_year": 1990,
+    "match_title": "Conversation Analysis",
+    "match_year": 2015,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 25,
+    "doi": "10.4324/9781315751351-3",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "grice1975logic",
+    "query_title": "Logic and conversation",
+    "query_year": 1975,
+    "match_title": "Logic and  Conversation",
+    "match_year": 2002,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 27,
+    "doi": "10.7551/mitpress/3080.003.0049",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "gumperz1992contextualization",
+    "query_title": "Contextualization and understanding",
+    "query_year": 1992,
+    "match_title": "Contextualization of the Gospel and Ahn Byung Mu’s Understanding of Text and Context",
+    "match_year": 2021,
+    "score": 0.593,
+    "status": "needs_review",
+    "year_difference": 29,
+    "doi": "10.17156/bt.98.01",
+    "authors": [
+      "Jung"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "silverstein2003indexical",
+    "query_title": "Indexical order and the dialectics of sociolinguistic life",
+    "query_year": 2003,
+    "match_title": "Indexical order and the dialectics of sociolinguistic life",
+    "match_year": 2003,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/s0271-5309(03)00013-2",
+    "authors": [
+      "Silverstein"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "ochs1990indexicality",
+    "query_title": "Indexicality and socialization",
+    "query_year": 1990,
+    "match_title": "Indexicality and socialization",
+    "match_year": 1990,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/cbo9781139173728.009",
+    "authors": [
+      "Ochs"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "schieffelin1986language",
+    "query_title": "Language socialization",
+    "query_year": 1986,
+    "match_title": "Language Socialization and Autism",
+    "match_year": 2017,
+    "score": 0.8,
+    "status": "needs_review",
+    "year_difference": 31,
+    "doi": "10.1007/978-3-319-02327-4_28-1",
+    "authors": [
+      "Sterponi"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "duff2007second",
+    "query_title": "Second language socialization as sociocultural theory: Insights and issues",
+    "query_year": 2007,
+    "match_title": "Second language socialization as sociocultural theory: Insights and issues",
+    "match_year": 2007,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/s0261444807004508",
+    "authors": [
+      "Duff"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "bucholtz2005identity",
+    "query_title": "Identity and interaction: a sociocultural linguistic approach",
+    "query_year": 2005,
+    "match_title": "Identity and interaction: a sociocultural linguistic approach",
+    "match_year": 2005,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1177/1461445605054407",
+    "authors": [
+      "Bucholtz",
+      "Hall"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "agha2005voice",
+    "query_title": "Voice, footing, enregisterment",
+    "query_year": 2005,
+    "match_title": "Voice, Footing, Enregisterment",
+    "match_year": 2005,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1525/jlin.2005.15.1.38",
+    "authors": [
+      "Agha"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "lucy1997linguistic",
+    "query_title": "Linguistic relativity",
+    "query_year": 1997,
+    "match_title": "15. LINGUISTIC RELATIVITY AND ALIENATION",
+    "match_year": 1974,
+    "score": 0.7,
+    "status": "needs_review",
+    "year_difference": -23,
+    "doi": "10.1515/9783110812893-015",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "boroditsky2001does",
+    "query_title": "Does language shape thought?: Mandarin and English speakers' conceptions of time",
+    "query_year": 2001,
+    "match_title": "Does Language Shape Thought?: Mandarin and English Speakers' Conceptions of Time",
+    "match_year": 2001,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1006/cogp.2001.0748",
+    "authors": [
+      "Boroditsky"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "gordon2004numerical",
+    "query_title": "Numerical cognition without words: Evidence from Amazonia",
+    "query_year": 2004,
+    "match_title": "Numerical Cognition Without Words: Evidence from Amazonia",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1126/science.1094492",
+    "authors": [
+      "Gordon"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "everett2005cultural",
+    "query_title": "Cultural constraints on grammar and cognition in Pirahã: Another look at the design features of human language",
+    "query_year": 2005,
+    "match_title": "Cultural Constraints on Grammar and Cognition in Pirahã Another Look at the Design Features of Human Language",
+    "match_year": 2019,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 14,
+    "doi": "10.1515/9783110588972-072",
+    "authors": [
+      "Everett"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "frank2008number",
+    "query_title": "Number as a cognitive technology: Evidence from Pirahã language and cognition",
+    "query_year": 2008,
+    "match_title": "Number as a cognitive technology: Evidence from Pirahã language and cognition",
+    "match_year": 2008,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/j.cognition.2008.04.007",
+    "authors": [
+      "Frank",
+      "Everett",
+      "Fedorenko",
+      "Gibson"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "spaepen2011number",
+    "query_title": "Number without a language model",
+    "query_year": 2011,
+    "match_title": "Generating a lexicon without a language model: Do words for number count?",
+    "match_year": 2013,
+    "score": 0.549,
+    "status": "needs_review",
+    "year_difference": 2,
+    "doi": "10.1016/j.jml.2013.05.004",
+    "authors": [
+      "Spaepen",
+      "Coppola",
+      "Flaherty",
+      "Spelke",
+      "Goldin-Meadow"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "majid2004can",
+    "query_title": "Can language restructure cognition? The case for space",
+    "query_year": 2004,
+    "match_title": "Can language restructure cognition? The case for space",
+    "match_year": 2004,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/j.tics.2004.01.003",
+    "authors": [
+      "Majid",
+      "Bowerman",
+      "Kita",
+      "Haun",
+      "Levinson"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "li2002turning",
+    "query_title": "Turning the tables: language and spatial reasoning",
+    "query_year": 2002,
+    "match_title": "Turning the tables: language and spatial reasoning",
+    "match_year": 2002,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/s0010-0277(02)00009-4",
+    "authors": [
+      "Li",
+      "Gleitman"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "winawer2007russian",
+    "query_title": "Russian blues reveal effects of language on color discrimination",
+    "query_year": 2007,
+    "match_title": "Russian blues reveal effects of language on color discrimination",
+    "match_year": 2007,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1073/pnas.0701644104",
+    "authors": [
+      "Winawer",
+      "Witthoft",
+      "Frank",
+      "Wu",
+      "Wade",
+      "Boroditsky"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "roberson2000color",
+    "query_title": "Color categories are not universal: Replications and new evidence from a stone-age culture",
+    "query_year": 2000,
+    "match_title": "Color categories are not universal: Replications and new evidence from a stone-age culture.",
+    "match_year": 2000,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1037/0096-3445.129.3.369",
+    "authors": [
+      "Roberson",
+      "Davies",
+      "Davidoff"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "rosch1972universals",
+    "query_title": "Universals in color naming and memory",
+    "query_year": 1972,
+    "match_title": "Universals in color naming and memory.",
+    "match_year": 1972,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1037/h0032606",
+    "authors": [
+      "Heider"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "regier2005focal",
+    "query_title": "Focal colors are universal",
+    "query_year": 2005,
+    "match_title": "Focal colors are universal after all",
+    "match_year": 2005,
+    "score": 0.839,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.1073/pnas.0503281102",
+    "authors": [
+      "Regier",
+      "Kay",
+      "Cook"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "thibodeau2011metaphors",
+    "query_title": "Metaphors we think with: The role of metaphor in reasoning",
+    "query_year": 2011,
+    "match_title": "Metaphors We Think With: The Role of Metaphor in Reasoning",
+    "match_year": 2011,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1371/journal.pone.0016782",
+    "authors": [
+      "Thibodeau",
+      "Boroditsky"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "kemmerer2023grounded",
+    "query_title": "Grounded cognition entails linguistic relativity: A neglected implication of a major semantic theory",
+    "query_year": 2023,
+    "match_title": "Grounded Cognition Entails Linguistic Relativity: A Neglected Implication of a Major Semantic Theory",
+    "match_year": 2023,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/tops.12628",
+    "authors": [
+      "Kemmerer"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "borghi2023grounded",
+    "query_title": "Grounded cognition, linguistic relativity, and abstract concepts",
+    "query_year": 2023,
+    "match_title": "Grounded Cognition, Linguistic Relativity, and Abstract Concepts",
+    "match_year": 2023,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/tops.12663",
+    "authors": [
+      "Borghi",
+      "Mazzuca"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "pinch1984social",
+    "query_title": "The social construction of facts and artefacts: Or how the sociology of science and the sociology of technology might benefit each other",
+    "query_year": 1984,
+    "match_title": "The Social Construction of Facts and Artefacts: or How the Sociology of Science and the Sociology of Technology might Benefit Each Other",
+    "match_year": 1984,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1177/030631284014003004",
+    "authors": [
+      "Pinch",
+      "Bijker"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "sismondo1993some",
+    "query_title": "Some social constructions",
+    "query_year": 1993,
+    "match_title": "Some Social Constructions",
+    "match_year": 1993,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1177/0306312793023003004",
+    "authors": [
+      "Sismondo"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "swidler1994new",
+    "query_title": "The new sociology of knowledge",
+    "query_year": 1994,
+    "match_title": "A new paradigm for sociology of knowledge",
+    "match_year": 2020,
+    "score": 0.761,
+    "status": "needs_review",
+    "year_difference": 26,
+    "doi": "10.4337/9781786439260.00012",
+    "authors": [
+      "Cerroni"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "haraway1988situated",
+    "query_title": "Situated knowledges: The science question in feminism and the privilege of partial perspective",
+    "query_year": 1988,
+    "match_title": "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective",
+    "match_year": 2013,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 25,
+    "doi": "10.4324/9780203427415-40",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "fricker2007epistemic",
+    "query_title": "Epistemic Injustice: Power and the Ethics of Knowing",
+    "query_year": 2007,
+    "match_title": "Epistemic Injustice",
+    "match_year": 2007,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1093/acprof:oso/9780198237907.001.0001",
+    "authors": [
+      "Fricker"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "dotson2011tracking",
+    "query_title": "Tracking epistemic violence, tracking practices of silencing",
+    "query_year": 2011,
+    "match_title": "Tracking Epistemic Violence, Tracking Practices of Silencing",
+    "match_year": 2011,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1111/j.1527-2001.2011.01177.x",
+    "authors": [
+      "Dotson"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "medina2011relevance",
+    "query_title": "The relevance of credibility excess in a proportional view of epistemic injustice",
+    "query_year": 2011,
+    "match_title": "The Relevance of Credibility Excess in a Proportional View of Epistemic Injustice: Differential Epistemic Authority and the Social Imaginary",
+    "match_year": 2011,
+    "score": 0.736,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.1080/02691728.2010.534568",
+    "authors": [
+      "Medina"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "bhakuni2021epistemic",
+    "query_title": "Epistemic injustice in academic global health",
+    "query_year": 2021,
+    "match_title": "Epistemic injustice in academic global health",
+    "match_year": 2021,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1016/s2214-109x(21)00301-6",
+    "authors": [
+      "Bhakuni",
+      "Abimbola"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "bacevic2023epistemic",
+    "query_title": "Epistemic injustice and epistemic positioning: towards an intersectional political economy",
+    "query_year": 2023,
+    "match_title": "Epistemic injustice and epistemic positioning: towards an intersectional political economy",
+    "match_year": 2023,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1177/00113921211057609",
+    "authors": [
+      "Bacevic"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "buckwalter2019epistemic",
+    "query_title": "Epistemic injustice in social cognition",
+    "query_year": 2019,
+    "match_title": "Epistemic Injustice in Social Cognition",
+    "match_year": 2019,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1080/00048402.2018.1459754",
+    "authors": [
+      "Buckwalter"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "hardwig1985epistemic",
+    "query_title": "Epistemic dependence",
+    "query_year": 1985,
+    "match_title": "Epistemic/Non‐epistemic Dependence",
+    "match_year": 2018,
+    "score": 0.755,
+    "status": "needs_review",
+    "year_difference": 33,
+    "doi": "10.1111/nous.12197",
+    "authors": [
+      "Zangwill"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "hardwig1991role",
+    "query_title": "The role of trust in knowledge",
+    "query_year": 1991,
+    "match_title": "The Role of Trust in Testimonial Knowledge",
+    "match_year": 2019,
+    "score": 0.833,
+    "status": "needs_review",
+    "year_difference": 28,
+    "doi": "10.4324/9781351264884-4",
+    "authors": [
+      "Greco"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "anderson2012epistemic",
+    "query_title": "Epistemic justice as a virtue of social institutions",
+    "query_year": 2012,
+    "match_title": "Epistemic Justice as a Virtue of Social Institutions",
+    "match_year": 2012,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1080/02691728.2011.652211",
+    "authors": [
+      "Anderson"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "budak2024misunderstanding",
+    "query_title": "Misunderstanding the harms of online misinformation",
+    "query_year": 2024,
+    "match_title": "Misunderstanding the harms of online misinformation",
+    "match_year": 2024,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1038/s41586-024-07417-w",
+    "authors": [
+      "Budak",
+      "Nyhan",
+      "Rothschild",
+      "Thorson",
+      "Watts"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "pennycook2026consensus",
+    "query_title": "Consensus, disagreements, and open questions in the psychology of misinformation",
+    "query_year": 2026,
+    "match_title": "Consensus, Disagreements, and Open Questions in the Psychology of Misinformation",
+    "match_year": 2026,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1146/annurev-psych-031626-100451",
+    "authors": [
+      "Pennycook",
+      "Rand"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "kubin2021role",
+    "query_title": "The role of (social) media in political polarization: a systematic review",
+    "query_year": 2021,
+    "match_title": "The role of (social) media in political polarization: a systematic review",
+    "match_year": 2021,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1080/23808985.2021.1976070",
+    "authors": [
+      "Kubin",
+      "von Sikorski"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "osmundsen2021partisan",
+    "query_title": "Partisan polarization is the primary psychological motivation behind political fake news sharing on Twitter",
+    "query_year": 2021,
+    "match_title": "Partisan Polarization Is the Primary Psychological Motivation behind Political Fake News Sharing on Twitter",
+    "match_year": 2021,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/s0003055421000290",
+    "authors": [
+      "OSMUNDSEN",
+      "BOR",
+      "VAHLSTRUP",
+      "BECHMANN",
+      "PETERSEN"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "lorenzspreen2023systematic",
+    "query_title": "A systematic review of worldwide causal and correlational evidence on digital media and democracy",
+    "query_year": 2023,
+    "match_title": "A Systematic Review of Worldwide Causal and Correlational Evidence on Digital Media and Democracy",
+    "match_year": 2021,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": -2,
+    "doi": "10.31235/osf.io/p3z9v",
+    "authors": [
+      "Lorenz-Spreen",
+      "Oswald",
+      "Lewandowsky",
+      "Hertwig"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "guess2019less",
+    "query_title": "Less than you think: Prevalence and predictors of fake news dissemination on Facebook",
+    "query_year": 2019,
+    "match_title": "Less than you think: Prevalence and predictors of fake news dissemination on Facebook",
+    "match_year": 2019,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1126/sciadv.aau4586",
+    "authors": [
+      "Guess",
+      "Nagler",
+      "Tucker"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "grinberg2019fake",
+    "query_title": "Fake news on Twitter during the 2016 U.S. presidential election",
+    "query_year": 2019,
+    "match_title": "Fake news on Twitter during the 2016 U.S. presidential election",
+    "match_year": 2019,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1126/science.aau2706",
+    "authors": [
+      "Grinberg",
+      "Joseph",
+      "Friedland",
+      "Swire-Thompson",
+      "Lazer"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "allcott2017social",
+    "query_title": "Social media and fake news in the 2016 election",
+    "query_year": 2017,
+    "match_title": "Social Media and Fake News in the 2016 Election",
+    "match_year": 2017,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.3386/w23089",
+    "authors": [
+      "Allcott",
+      "Gentzkow"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "lazer2018science",
+    "query_title": "The science of fake news",
+    "query_year": 2018,
+    "match_title": "The Fake News about Fake News",
+    "match_year": 2021,
+    "score": 0.491,
+    "status": "needs_review",
+    "year_difference": 3,
+    "doi": "10.1093/oso/9780198863977.003.0004",
+    "authors": [
+      "Coady"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "mahmoudi2024echo",
+    "query_title": "Echo chambers in online social networks: A systematic literature review",
+    "query_year": 2024,
+    "match_title": "Echo Chambers in Online Social Networks: A Systematic Literature Review",
+    "match_year": 2024,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1109/access.2024.3353054",
+    "authors": [
+      "Mahmoudi",
+      "Jemielniak",
+      "Ciechanowski"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "vygotsky1978mind",
+    "query_title": "Mind in Society: The Development of Higher Psychological Processes",
+    "query_year": 1978,
+    "match_title": "Internalization of Higher Psychological Functions",
+    "match_year": 1980,
+    "score": 0.544,
+    "status": "needs_review",
+    "year_difference": 2,
+    "doi": "10.2307/j.ctvjf9vz4.9",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "rogoff1990apprenticeship",
+    "query_title": "Apprenticeship in Thinking: Cognitive Development in Social Context",
+    "query_year": 1990,
+    "match_title": "Apprenticeship in Thinking",
+    "match_year": 1990,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1093/oso/9780195059731.001.0001",
+    "authors": [
+      "Rogoff"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "luria1976cognitive",
+    "query_title": "Cognitive Development: Its Cultural and Social Foundations",
+    "query_year": 1976,
+    "match_title": "[Revisión del libro Cognitive development. Its cultural and social foundations, de A. R. Luria]",
+    "match_year": 2012,
+    "score": 0.781,
+    "status": "needs_review",
+    "year_difference": 36,
+    "doi": "10.33776/amc.v4i7.1492",
+    "authors": [
+      "Peiró"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "cole1996cultural",
+    "query_title": "Cultural Psychology: A Once and Future Discipline",
+    "query_year": 1996,
+    "match_title": "Cultural Psychology: A Once and Future Discipline",
+    "match_year": 2007,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 11,
+    "doi": "10.5964/ejop.v3i4.416",
+    "authors": [
+      "Glăveanu"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "scribner1981psychology",
+    "query_title": "The Psychology of Literacy",
+    "query_year": 1981,
+    "match_title": "Psychology of Literacy and Literacy Instruction",
+    "match_year": 2003,
+    "score": 0.603,
+    "status": "needs_review",
+    "year_difference": 22,
+    "doi": "10.1002/0471264385.wei0714",
+    "authors": [
+      "Pressley"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "lave1991situated",
+    "query_title": "Situated Learning: Legitimate Peripheral Participation",
+    "query_year": 1991,
+    "match_title": "Situated Learning",
+    "match_year": 1991,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/cbo9780511815355",
+    "authors": [
+      "Lave",
+      "Wenger"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "suchman1987plans",
+    "query_title": "Plans and Situated Actions: The Problem of Human-Machine Communication",
+    "query_year": 1987,
+    "match_title": "Plans and situated actions: The problem of human-machine communication",
+    "match_year": 1990,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 3,
+    "doi": "10.1016/0004-3702(90)90078-e",
+    "authors": [
+      "Agre"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "hutchins1995cognition",
+    "query_title": "Cognition in the Wild",
+    "query_year": 1995,
+    "match_title": "Cognition in the Wild",
+    "match_year": 1995,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.7551/mitpress/1881.001.0001",
+    "authors": [
+      "Hutchins"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "clark1998extended",
+    "query_title": "The extended mind",
+    "query_year": 1998,
+    "match_title": "The Extended Mind",
+    "match_year": null,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": null,
+    "doi": "10.1057/9781137412850.0005",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "adams2001bounds",
+    "query_title": "The bounds of cognition",
+    "query_year": 2001,
+    "match_title": "Inference to the Best Explanation and Extended Cognition",
+    "match_year": 2010,
+    "score": 0.481,
+    "status": "needs_review",
+    "year_difference": 9,
+    "doi": "10.1002/9781444391718.ch9",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "menary2010cognitive",
+    "query_title": "Cognitive Integration: Mind and Cognition Unbounded",
+    "query_year": 2010,
+    "match_title": "Cognitive Integration: Mind and Cognition Unbounded, by Richard Menary.",
+    "match_year": 2010,
+    "score": 0.847,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.1093/mind/fzq038",
+    "authors": [
+      "Weiskopf"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "mercier2017enigma",
+    "query_title": "The Enigma of Reason",
+    "query_year": 2017,
+    "match_title": "1. Reason on Trial",
+    "match_year": 2017,
+    "score": 0.378,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.4159/9780674977860-002",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "sperber1995relevance",
+    "query_title": "Relevance: Communication and Cognition",
+    "query_year": 1995,
+    "match_title": "Relevance. Communication and cognition",
+    "match_year": 1987,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": -8,
+    "doi": "10.1016/0028-3932(87)90070-4",
+    "authors": [
+      "Stoerig"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "gumperz1982discourse",
+    "query_title": "Discourse Strategies",
+    "query_year": 1982,
+    "match_title": "17. Discourse Strategies",
+    "match_year": 2010,
+    "score": 0.93,
+    "status": "needs_review",
+    "year_difference": 28,
+    "doi": "10.3138/9781845539597-019",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "clark1996using",
+    "query_title": "Using Language",
+    "query_year": 1996,
+    "match_title": "Using language",
+    "match_year": null,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": null,
+    "doi": "10.1017/cbo9781316534175.014",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "levinson2003space",
+    "query_title": "Space in Language and Cognition: Explorations in Cognitive Diversity",
+    "query_year": 2003,
+    "match_title": "Space in Language and Cognition",
+    "match_year": 2003,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1017/cbo9780511613609",
+    "authors": [
+      "Levinson"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "gentner2003language",
+    "query_title": "Language in Mind: Advances in the Study of Language and Thought",
+    "query_year": 2003,
+    "match_title": "Thought before Language: Do We Think Ergative?",
+    "match_year": 2003,
+    "score": 0.377,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.7551/mitpress/4117.003.0024",
+    "authors": [
+      "Goldin-Meadow"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "gumperz1996rethinking",
+    "query_title": "Rethinking Linguistic Relativity",
+    "query_year": 1996,
+    "match_title": "Rethinking linguistic relativity",
+    "match_year": 1998,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 2,
+    "doi": "10.1016/s0378-2166(97)83851-9",
+    "authors": [
+      "Singh"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "berlin1969basic",
+    "query_title": "Basic Color Terms: Their Universality and Evolution",
+    "query_year": 1969,
+    "match_title": "Basic Color Terms: Their Universality and Evolution.",
+    "match_year": 1971,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 2,
+    "doi": "10.2307/2798490",
+    "authors": [
+      "Morrill",
+      "Berlin",
+      "Kay"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "berger1966social",
+    "query_title": "The Social Construction of Reality: A Treatise in the Sociology of Knowledge",
+    "query_year": 1966,
+    "match_title": "The Social Construction of Reality: A Treatise in the Sociology of Knowledge",
+    "match_year": 1967,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 1,
+    "doi": "10.2307/3710424",
+    "authors": [
+      "Light",
+      "Berger",
+      "Luckmann"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "schutz1962collected",
+    "query_title": "Collected Papers I: The Problem of Social Reality",
+    "query_year": 1962,
+    "match_title": "Collected Papers I",
+    "match_year": 1963,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 1,
+    "doi": "10.5840/ipq19633318",
+    "authors": [
+      "Barry",
+      null
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "mannheim1936ideology",
+    "query_title": "Ideology and Utopia: An Introduction to the Sociology of Knowledge",
+    "query_year": 1936,
+    "match_title": "Ideology and Utopia: an Introduction to the Sociology of Knowledge",
+    "match_year": 1937,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 1,
+    "doi": "10.2307/2603547",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "durkheim1912elementary",
+    "query_title": "The Elementary Forms of Religious Life",
+    "query_year": 1912,
+    "match_title": "The Elementary Forms of Religious Life",
+    "match_year": 2009,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 97,
+    "doi": "10.1093/owc/9780199540129.001.0001",
+    "authors": [
+      "Durkheim"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "merton1973sociology",
+    "query_title": "The Sociology of Science: Theoretical and Empirical Investigations",
+    "query_year": 1973,
+    "match_title": "The Sociology of Science: Theoretical and Empirical Investigations",
+    "match_year": 1975,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 2,
+    "doi": "10.1177/003803857500900147",
+    "authors": [
+      "Sklair"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "bourdieu1990logic",
+    "query_title": "The Logic of Practice",
+    "query_year": 1990,
+    "match_title": "5 The Logic of Practice",
+    "match_year": 1990,
+    "score": 0.955,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.1515/9781503621749-007",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "goffman1974frame",
+    "query_title": "Frame Analysis: An Essay on the Organization of Experience",
+    "query_year": 1974,
+    "match_title": "Frame Analysis. An Essay on the Organization of Experience",
+    "match_year": 2022,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 48,
+    "doi": "10.1007/978-3-476-05871-3_45",
+    "authors": [
+      "Raab"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "garfinkel1967studies",
+    "query_title": "Studies in Ethnomethodology",
+    "query_year": 1967,
+    "match_title": "More Studies in Ethnomethodology",
+    "match_year": 2013,
+    "score": 0.915,
+    "status": "needs_review",
+    "year_difference": 46,
+    "doi": "10.1353/book23160",
+    "authors": [
+      "Liberman"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "collins2004interaction",
+    "query_title": "Interaction Ritual Chains",
+    "query_year": 2004,
+    "match_title": "Interaction Ritual Chains",
+    "match_year": 2014,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 10,
+    "doi": "10.2307/j.ctt13x0rs3",
+    "authors": [
+      "Collins"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "latour1979laboratory",
+    "query_title": "Laboratory Life: The Construction of Scientific Facts",
+    "query_year": 1979,
+    "match_title": "INTRODUCTION",
+    "match_year": 1987,
+    "score": 0.312,
+    "status": "needs_review",
+    "year_difference": 8,
+    "doi": "10.1515/9781400820412-003",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "knorr1981manufacture",
+    "query_title": "The Manufacture of Knowledge: An Essay on the Constructivist and Contextual Nature of Science",
+    "query_year": 1981,
+    "match_title": "The manufacture of knowledge. An essay on the constructivist and contextual nature of science",
+    "match_year": 1985,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 4,
+    "doi": "10.1016/0306-4573(85)90057-3",
+    "authors": [
+      "Merta"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "lynch1985art",
+    "query_title": "Art and Artifact in Laboratory Science: A Study of Shop Work and Shop Talk in a Research Laboratory",
+    "query_year": 1985,
+    "match_title": "Art and Artifact in Laboratory Science: A Study of Shop Work and Shop Talk in A Research Laboratory.",
+    "match_year": 1987,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 2,
+    "doi": "10.1111/1467-9566.ep11347044",
+    "authors": [
+      "Pinch"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "shapin1985leviathan",
+    "query_title": "Leviathan and the Air-Pump: Hobbes, Boyle, and the Experimental Life",
+    "query_year": 1985,
+    "match_title": "IV. The Trouble with Experiment: Hobbes versus Boyle",
+    "match_year": 2011,
+    "score": 0.47,
+    "status": "needs_review",
+    "year_difference": 26,
+    "doi": "10.1515/9781400838493-008",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "longino1990science",
+    "query_title": "Science as Social Knowledge: Values and Objectivity in Scientific Inquiry",
+    "query_year": 1990,
+    "match_title": "CHAPTER FOUR. Values and Objectivity",
+    "match_year": 1990,
+    "score": 0.505,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.1515/9780691209753-005",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "longino2002fate",
+    "query_title": "The Fate of Knowledge",
+    "query_year": 2002,
+    "match_title": "The Enlightenment and the fate of knowledge",
+    "match_year": 2019,
+    "score": 0.656,
+    "status": "needs_review",
+    "year_difference": 17,
+    "doi": "10.4324/9780429023774-5",
+    "authors": [
+      "Davies"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "goldman1999knowledge",
+    "query_title": "Knowledge in a Social World",
+    "query_year": 1999,
+    "match_title": "Social Space",
+    "match_year": 2019,
+    "score": 0.359,
+    "status": "needs_review",
+    "year_difference": 20,
+    "doi": "10.7551/mitpress/9767.003.0012",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "kitcher1993advancement",
+    "query_title": "The Advancement of Science: Science without Legend, Objectivity without Illusions",
+    "query_year": 1993,
+    "match_title": "The Advancement of Science",
+    "match_year": 1995,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 2,
+    "doi": "10.1093/0195096533.001.0001",
+    "authors": [
+      "Kitcher"
+    ],
+    "abstract_present": true
+  },
+  {
+    "key": "solomon2001social",
+    "query_title": "Social Empiricism",
+    "query_year": 2001,
+    "match_title": "Social Empiricism",
+    "match_year": 2001,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.7551/mitpress/6296.003.0008",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "medina2013epistemology",
+    "query_title": "The Epistemology of Resistance: Gender and Racial Oppression, Epistemic Injustice, and Resistant Imaginations",
+    "query_year": 2013,
+    "match_title": "The epistemology of resistance: gender and racial oppression, epistemic injustice, and resistant imaginations",
+    "match_year": 2013,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 0,
+    "doi": "10.5860/choice.50-6107",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "kidd2017routledge",
+    "query_title": "The Routledge Handbook of Epistemic Injustice",
+    "query_year": 2017,
+    "match_title": "Introduction to The Routledge Handbook of Epistemic Injustice",
+    "match_year": 2017,
+    "score": 0.849,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.4324/9781315212043-1",
+    "authors": [
+      "Kidd",
+      "Medina",
+      "Pohlhaus"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "harding1991whose",
+    "query_title": "Whose Science? Whose Knowledge? Thinking from Women's Lives",
+    "query_year": 1991,
+    "match_title": "Whose Science? Whose Knowledge?",
+    "match_year": 2016,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 25,
+    "doi": "10.7591/9781501712951",
+    "authors": [
+      "Harding"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "collins1990black",
+    "query_title": "Black Feminist Thought: Knowledge, Consciousness, and the Politics of Empowerment",
+    "query_year": 1990,
+    "match_title": "Toward a Politics of Empowerment",
+    "match_year": 2002,
+    "score": 0.545,
+    "status": "needs_review",
+    "year_difference": 12,
+    "doi": "10.4324/9780203900055-19",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "kohn2008trust",
+    "query_title": "Trust",
+    "query_year": 2008,
+    "match_title": "Trust, Distance and Common Ground",
+    "match_year": 2005,
+    "score": 0.27,
+    "status": "needs_review",
+    "year_difference": -3,
+    "doi": "10.4337/9781845427962.00014",
+    "authors": [
+      "Rocco"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "zagzebski2012epistemic",
+    "query_title": "Epistemic Authority: A Theory of Trust, Authority, and Autonomy in Belief",
+    "query_year": 2012,
+    "match_title": "Epistemic Authority in Communities",
+    "match_year": 2012,
+    "score": 0.481,
+    "status": "needs_review",
+    "year_difference": 0,
+    "doi": "10.1093/acprof:oso/9780199936472.003.0008",
+    "authors": [
+      "Zagzebski"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "sunstein2015wiser",
+    "query_title": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
+    "query_year": 2015,
+    "match_title": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
+    "match_year": 2020,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 5,
+    "doi": "10.1108/tlo-02-2020-251",
+    "authors": [
+      "Reese"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "enfield2006roots",
+    "query_title": "The Roots of Human Sociality: Culture, Cognition and Interaction",
+    "query_year": 2006,
+    "match_title": "Roots of Human Sociality",
+    "match_year": 2020,
+    "score": 0.967,
+    "status": "title_match",
+    "year_difference": 14,
+    "doi": "10.4324/9781003135517",
+    "authors": [],
+    "abstract_present": false
+  },
+  {
+    "key": "sidnell2013handbook",
+    "query_title": "The Handbook of Conversation Analysis",
+    "query_year": 2013,
+    "match_title": "Conversation Analysis and Anthropology",
+    "match_year": 2012,
+    "score": 0.56,
+    "status": "needs_review",
+    "year_difference": -1,
+    "doi": "10.1002/9781118325001.ch34",
+    "authors": [
+      "Clemente"
+    ],
+    "abstract_present": false
+  },
+  {
+    "key": "gumperz1992rethinking",
+    "query_title": "Rethinking Context: Language as an Interactive Phenomenon",
+    "query_year": 1992,
+    "match_title": "Rethinking Context: Language as an Interactive Phenomenon",
+    "match_year": 1993,
+    "score": 1.0,
+    "status": "title_match",
+    "year_difference": 1,
+    "doi": "10.2307/2803436",
+    "authors": [
+      "Weiner",
+      "Duranti",
+      "Goodwin"
+    ],
+    "abstract_present": false
+  }
+]

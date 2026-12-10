@@ -1,0 +1,1048 @@
+{
+  "query": {
+    "key": "garrett2002language",
+    "title": "Language socialization: Reproduction and continuity, transformation and change",
+    "year": 2002,
+    "domain": "language_socialization_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          17
+        ]
+      ],
+      "date-time": "2026-11-17T04:06:42Z",
+      "timestamp": 1794888402445,
+      "version": "4.9.1"
+    },
+    "reference-count": 152,
+    "publisher": "Annual Reviews",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Annu. Rev. Anthropol."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2002,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>▪ Abstract  While continuing to uphold the major aims set out in the first generation of language socialization studies, recent research examines the particularities of language socialization processes as they unfold in institutional contexts and in a wide variety of linguistically and culturally heterogeneous settings characterized by bilingualism, multilingualism, code-switching, language shift, syncretism, and other phenomena associated with contact between languages and cultures. Meanwhile new areas of analytic focus such as morality, narrative, and ideologies of language have proven highly productive. In the two decades since its earliest formulation, the language socialization paradigm has proven coherent and flexible enough not merely to endure, but to adapt, to rise to these new theoretical and methodological challenges, and to grow. The sources and directions of that growth are the focus of this review.</jats:p>",
+    "DOI": "10.1146/annurev.anthro.31.040402.085352",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          9,
+          11
+        ]
+      ],
+      "date-time": "2002-09-11T02:25:29Z",
+      "timestamp": 1031711129000
+    },
+    "page": "339-361",
+    "source": "Crossref",
+    "is-referenced-by-count": 420,
+    "title": [
+      "Language Socialization: Reproduction and Continuity, Transformation and Change"
+    ],
+    "prefix": "10.1146",
+    "volume": "31",
+    "author": [
+      {
+        "given": "Paul B.",
+        "family": "Garrett",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Anthropology, Temple University, Philadelphia, Pennsylvania 19122;"
+          },
+          {
+            "name": "Graduate School of Education, University of California, Berkeley, Berkeley, California 94720;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Patricia",
+        "family": "Baquedano-López",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Anthropology, Temple University, Philadelphia, Pennsylvania 19122;"
+          },
+          {
+            "name": "Graduate School of Education, University of California, Berkeley, Berkeley, California 94720;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "22",
+    "reference": [
+      {
+        "key": "b1",
+        "volume-title": "Speech Genres and Other Late Essays.",
+        "author": "Bakhtin MM",
+        "year": "1986"
+      },
+      {
+        "key": "b2",
+        "doi-asserted-by": "crossref",
+        "first-page": "27",
+        "DOI": "10.5070/L481005254",
+        "volume": "8",
+        "author": "Baquedano-López P",
+        "year": "1997",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b3",
+        "unstructured": "Baquedano-López P. 1998.Language socialization of Mexican children in a Los Angeles Catholic parish. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b4",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1075/ni.10.1.01sch",
+        "volume": "10",
+        "author": "Baquedano-López P",
+        "year": "2000",
+        "journal-title": "Narrat. Inq."
+      },
+      {
+        "key": "b5",
+        "volume-title": "Literacy: an Introduction to the Ecology of Written Language.",
+        "author": "Barton D",
+        "year": "1994"
+      },
+      {
+        "key": "b6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.19.100190.002223"
+      },
+      {
+        "key": "b7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511519864"
+      },
+      {
+        "key": "b8",
+        "doi-asserted-by": "crossref",
+        "first-page": "133",
+        "DOI": "10.5070/L482005264",
+        "volume": "8",
+        "author": "Bhimji F",
+        "year": "1997",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b9",
+        "unstructured": "Bhimji F. 2002. “Dilefamily”:socializing language skills with directives in three Mexican families in South Central Los Angeles. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b10",
+        "unstructured": "Bloom L. 1998.Language acquisition in its developmental context.InHandbook of Child Psychology, ed. W Damon, D Kuhn, RS Siegler, 2:309–70. New York: Wiley"
+      },
+      {
+        "key": "b11",
+        "volume-title": "The Logic of Practice.",
+        "author": "Bourdieu P",
+        "year": "1980"
+      },
+      {
+        "key": "b12",
+        "volume-title": "Inuit Morality Play: the Emotional Education of a Three-Year-Old.",
+        "author": "Briggs J",
+        "year": "1998"
+      },
+      {
+        "key": "b13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1998.8.2.197"
+      },
+      {
+        "key": "b14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15566935eed1203_1"
+      },
+      {
+        "key": "b15",
+        "unstructured": "Bugental DB, Goodnow JJ. 1998.Socialization processes.InHandbook of Child Psychology, ed. W Damon, N Eisenberg, 3:389–462. New York: Wiley"
+      },
+      {
+        "key": "b16",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/9780674029187",
+        "volume-title": "Constructing Panic: the Discourse of Agoraphobia.",
+        "author": "Capps L",
+        "year": "1995"
+      },
+      {
+        "key": "b17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511625510"
+      },
+      {
+        "key": "b18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3138/jcfs.31.4.463"
+      },
+      {
+        "key": "b19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0378-2166(98)00112-X"
+      },
+      {
+        "key": "b20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.24.100195.000451"
+      },
+      {
+        "key": "b21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01638539609544971"
+      },
+      {
+        "key": "b22",
+        "volume-title": "Interpretive Approaches to Children's Socialization.",
+        "author": "Corsaro WA",
+        "year": "1992"
+      },
+      {
+        "key": "b23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aeq.1993.24.3.05x0968f"
+      },
+      {
+        "key": "b24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1998.8.2.131"
+      },
+      {
+        "key": "b25",
+        "unstructured": "Duff P. 1993.Changing times, changing minds: language socialization in Hungarian English schools. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3138/cmlr.57.1.9"
+      },
+      {
+        "key": "b27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aeq.1999.30.4.451"
+      },
+      {
+        "key": "b28",
+        "unstructured": "Dunn CD. 1999b.Coming of age in Japan: language ideology and the acquisition of formal speech registers.InLanguage and Ideology: Selected Papers from the Sixth International Pragmatics Conference, ed. J Verschueren, 1:89–97. Antwerp: Int. Pragmat. Assoc."
+      },
+      {
+        "key": "b29",
+        "first-page": "239",
+        "volume": "6",
+        "author": "Duranti A",
+        "year": "1986",
+        "journal-title": "Text"
+      },
+      {
+        "key": "b30",
+        "author": "Duranti A",
+        "year": "1995",
+        "journal-title": "Educ. Found."
+      },
+      {
+        "key": "b31",
+        "unstructured": "Eckert P, McConnell-Ginet S. 1995.Constructing meaning, constructing selves: snapshots of language, gender, and class from Belten High.InGender Articulated: Language and the Socially Constructed Self, ed. K Hall, M Bucholtz, pp. 469–507. New York: Routledge"
+      },
+      {
+        "key": "b32",
+        "volume-title": "Learning by Expanding: an Activity-Theoretical Approach to Developmental Research.",
+        "author": "Engeström YE",
+        "year": "1987"
+      },
+      {
+        "key": "b33",
+        "unstructured": "Fader A. 2000.Morality, gender, and language: socialization practices in a Hasidic community. PhD thesis. New York Univ."
+      },
+      {
+        "key": "b34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0898-5898(01)00056-0"
+      },
+      {
+        "key": "b35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1991.1.2.198"
+      },
+      {
+        "key": "b36",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Feld S, Schieffelin BB. 1996 [1981].Hard words: a functional basis for Kaluli discourse.InThe Matrix of Language: Contemporary Linguistic Anthropology, ed. D Brenneis, R Macaulay, pp. 56–73. Boulder, CO: Westview",
+        "DOI": "10.4324/9780429496288-5"
+      },
+      {
+        "key": "b37",
+        "unstructured": "Field M. 1999.Maintenance of indigenous ways of speaking despite language shift: language socialization in a Navajo preschool. PhD thesis. Univ. Calif., Santa Barbara"
+      },
+      {
+        "key": "b38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404501002044"
+      },
+      {
+        "key": "b39",
+        "first-page": "180",
+        "volume": "27",
+        "author": "Fung H",
+        "year": "1999",
+        "journal-title": "Ethnos"
+      },
+      {
+        "key": "b40",
+        "unstructured": "Garrett PB. 1999.Language socialization, convergence, and shift in St. Lucia, West Indies. PhD thesis. New York Univ."
+      },
+      {
+        "key": "b41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/cll.21.04gar"
+      },
+      {
+        "key": "b42",
+        "unstructured": "Gee J. 1991.What is literacy?InRewriting Literacy: Culture and the Discourse of the Other, ed. C Mitchell, K Weiler, pp. 3–11. Westport, CT: Bergin & Garvey"
+      },
+      {
+        "key": "b43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-1-349-16161-4"
+      },
+      {
+        "key": "b44",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.2307/j.ctv1kz4h4q",
+        "volume-title": "I Am My Language: Discourses of Women and Children in the Borderlands.",
+        "author": "González N",
+        "year": "2001"
+      },
+      {
+        "key": "b45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620850.006"
+      },
+      {
+        "key": "b46",
+        "volume-title": "He-Said-She-Said: Talk as Social Organization Among Black Children.",
+        "author": "Goodwin MH",
+        "year": "1990"
+      },
+      {
+        "key": "b47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2803_5"
+      },
+      {
+        "key": "b48",
+        "first-page": "1",
+        "volume": "38",
+        "author": "Goodwin MH",
+        "year": "1997",
+        "journal-title": "Anthropol. Newsl."
+      },
+      {
+        "key": "b49",
+        "unstructured": "Gutiérrez K, Baquedano-López P, Alvarez H. 2001.Using hybridity to build literacy in urban classrooms.InThe Best for Our Children: Latina/Latino Voices in Literacy, ed. M Reyes, J Halcón, pp. 122–41. New York: Teachers Coll. Press"
+      },
+      {
+        "key": "b50",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00405849909543837"
+      },
+      {
+        "key": "b51",
+        "doi-asserted-by": "crossref",
+        "first-page": "368",
+        "DOI": "10.58680/la19973230",
+        "volume": "74",
+        "author": "Gutiérrez K",
+        "year": "1997",
+        "journal-title": "Lang. Arts"
+      },
+      {
+        "key": "b52",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17763/haer.65.3.r16146n25h4mh384"
+      },
+      {
+        "key": "b53",
+        "volume-title": "Language and Communicative Practices.",
+        "author": "Hanks WF",
+        "year": "1996"
+      },
+      {
+        "key": "b54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1998.8.2.162"
+      },
+      {
+        "key": "b55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461445601003001004"
+      },
+      {
+        "key": "b56",
+        "doi-asserted-by": "crossref",
+        "unstructured": "He AW. 2002. Speaking variedly: socialization of speech roles in Chinese heritage language classes. InLanguage Socialization and Bilingualism, ed. R Baley, S Schecter. Clevedon, UK: Multilingual Matters. In press",
+        "DOI": "10.21832/9781853596377-011"
+      },
+      {
+        "key": "b57",
+        "first-page": "183",
+        "volume": "2",
+        "author": "He AW",
+        "year": "1991",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b58",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511841057"
+      },
+      {
+        "key": "b59",
+        "unstructured": "Heritage J. 1987.Ethnomethodology.InSocial Theory Today, ed. A Giddens, JH Turner, pp. 224–51. Cambridge, UK: Polity"
+      },
+      {
+        "key": "b60",
+        "volume-title": "White Talk, Black Talk: Inter-Racial Friendship and Communication Amongst Adolescents.",
+        "author": "Hewitt R",
+        "year": "1986"
+      },
+      {
+        "key": "b61",
+        "first-page": "5",
+        "volume": "12",
+        "author": "Hirschfeld LA",
+        "year": "1999",
+        "journal-title": "Etnofoor"
+      },
+      {
+        "key": "b62",
+        "unstructured": "Irvine JT, Gal S. 2000.Language ideology and linguistic differentiation.InRegimes of Language: Ideologies, Polities, and Identities, ed. PV Kroskrity, pp. 35–83. Santa Fe, NM: Sch. Am. Res. Press"
+      },
+      {
+        "key": "b63",
+        "unstructured": "Jacobs-Huey L. 1998.“We are just like doctors, we heal sick hair”: cultural and professional discourses of hair and identity in a black hair care seminar.InSALSA V: Proc. 5th Annu. Symp. Lang. Soc. at Austin, ed. MC Chalasani, J Grocer, P Haney, pp. 213–23. Austin: Tex. Linguist. Forum"
+      },
+      {
+        "key": "b64",
+        "unstructured": "Jacobs-Huey L. 1999.Becoming cosmetologists: language socialization and identity in an African American beauty college. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b65",
+        "unstructured": "Jacobs-Huey L. 2001.Epistemological deliberations: constructing and contesting knowledge in women's cross-cultural hair testimonies.InEnGendering Rationalities, ed. N Tuana, S Morgen, pp. 335–59. Albany: State Univ. NY Press"
+      },
+      {
+        "key": "b66",
+        "unstructured": "Jacoby S. 1998.Science as performance: socializing scientific discourse through physics conference talk rehearsals. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b67",
+        "first-page": "149",
+        "volume": "2",
+        "author": "Jacoby S",
+        "year": "1991",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b68",
+        "volume-title": "Language Shift and Cultural Reproduction: Socialization, Self, and Syncretism in a Papua New Guinean Village.",
+        "author": "Kulick D",
+        "year": "1992"
+      },
+      {
+        "key": "b69",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226461014.001.0001"
+      },
+      {
+        "key": "b70",
+        "unstructured": "Larson J. 1995.Talk matters: knowledge distribution among novice writers in kindergarten. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b71",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511815355"
+      },
+      {
+        "key": "b72",
+        "first-page": "122",
+        "volume": "77",
+        "author": "Leap WL",
+        "year": "1993",
+        "journal-title": "High Sch. J."
+      },
+      {
+        "key": "b73",
+        "volume-title": "Signifying as a Scaffold for Literacy Interpretation: the Pedagogical Implications of an African-American Discourse Genre.",
+        "author": "Lee C",
+        "year": "1993"
+      },
+      {
+        "key": "b74",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10096-011"
+      },
+      {
+        "key": "b75",
+        "first-page": "47",
+        "volume": "8",
+        "author": "Lo A",
+        "year": "1997",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b76",
+        "doi-asserted-by": "crossref",
+        "first-page": "239",
+        "DOI": "10.5070/L422005144",
+        "volume": "2",
+        "author": "McKee RL",
+        "year": "1991",
+        "journal-title": "Issues Appl. Linguist."
+      },
+      {
+        "key": "b77",
+        "unstructured": "Meek BA. 2001.Kaska language socialization, acquisition and shift. PhD thesis. Univ. Ariz., Tucson"
+      },
+      {
+        "key": "b78",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00141844.1996.9981527"
+      },
+      {
+        "key": "b79",
+        "unstructured": "Mertz E. 1996.Recontextualization as socialization: text and pragmatics in the law school classroom.InNatural Histories of Discourse, ed. M Silverstein, G Urban, pp. 229–49. Chicago: Univ. Chicago Press"
+      },
+      {
+        "key": "b80",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mertz E. 1998. Linguistic ideology and praxis in U.S. law school classrooms. SeeSchieffelin et al. 1998, pp. 149–62",
+        "DOI": "10.1093/oso/9780195105612.003.0007"
+      },
+      {
+        "key": "b81",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Michaels S. 1991.The dismantling of narrative.InDeveloping Narrative Structure, ed. A McCabe, C Peterson, pp. 303–51. Hillsdale, NJ: Erlbaum",
+        "DOI": "10.1177/026565909100700313"
+      },
+      {
+        "key": "b82",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Miller P. 1994.Narrative practices: their role in socialization and self-construction.InThe Remembering Self: Construction and Accuracy in the Self-Narrative, ed. U Neisser, R Fivush, pp. 158–79. Cambridge, UK: Cambridge Univ. Press",
+        "DOI": "10.1017/CBO9780511752858.010"
+      },
+      {
+        "key": "b83",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/ae.1990.17.2.02a00060"
+      },
+      {
+        "key": "b84",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1131678"
+      },
+      {
+        "key": "b85",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3138/cmlr.56.2.329"
+      },
+      {
+        "key": "b86",
+        "unstructured": "Moore LC. 2002. Language mixing at home and school in a multilingual community (Mandara Mountains, Cameroon). InGeorgetown Univ. Round Table on Languages and Linguistics 2000: Linguistics, Language, and the Professions: Education, Journalism, Law, Medicine, and Technology, ed. JE Alatis, H Hamilton, A-H Tan. Washington, DC: Georgetown Univ. Press"
+      },
+      {
+        "key": "b87",
+        "unstructured": "Needham S. 1996.Literacy, learning and language ideology: intracommunity variation in Khmer literacy instruction. PhD thesis. Univ. Calif., Los Angeles"
+      },
+      {
+        "key": "b88",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/e596702011-008"
+      },
+      {
+        "key": "b89",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ochs E. 1985.Variation and error: a sociolinguistic study of language acquisition in Samoa.InThe Crosslinguistic Study of Language Acquisition, ed. D Slobin, 1:783–838. Hillsdale, NJ: Erlbaum",
+        "DOI": "10.4324/9781315802541-9"
+      },
+      {
+        "key": "b90",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ochs E. 1986. From feelings to grammar. SeeSchieffelin & Ochs 1986b, pp. 251–72",
+        "DOI": "10.1017/CBO9780511620898.012"
+      },
+      {
+        "key": "b91",
+        "volume-title": "Culture and Language Development: Language Acquisition and Socialization in a Samoan Village.",
+        "author": "Ochs E",
+        "year": "1988"
+      },
+      {
+        "key": "b92",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139173728.009"
+      },
+      {
+        "key": "b93",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2603_3"
+      },
+      {
+        "key": "b94",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ochs E. 1994.Stories that step into the future.InPerspectives on Register: Situating Register Variation within Sociolinguistics, ed. E Finnegan, D Biber, pp. 106–35. Oxford: Oxford Univ. Press",
+        "DOI": "10.1093/oso/9780195083644.003.0006"
+      },
+      {
+        "key": "b95",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781446221884.n7"
+      },
+      {
+        "key": "b96",
+        "doi-asserted-by": "crossref",
+        "first-page": "230",
+        "DOI": "10.1525/jlin.1999.9.1-2.230",
+        "volume": "9",
+        "author": "Ochs E",
+        "year": "2000",
+        "journal-title": "J. Linguist. Anthropol."
+      },
+      {
+        "key": "b97",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.25.1.19"
+      },
+      {
+        "key": "b98",
+        "volume-title": "Living Narrative: Creating Lives in Everyday Storytelling.",
+        "author": "Ochs E",
+        "year": "2001"
+      },
+      {
+        "key": "b99",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ochs E, Gonzales P, Jacoby S. 1996a. “When I come down I'm in the domain state”: grammar and graphic representation in the interpretive activity of physicists. SeeOchs et al. 1996b, pp. 328–69",
+        "DOI": "10.1017/CBO9780511620874.007"
+      },
+      {
+        "key": "b100",
+        "doi-asserted-by": "crossref",
+        "first-page": "479",
+        "DOI": "10.1017/S0047404500021023",
+        "volume": "26",
+        "author": "Ochs E",
+        "year": "1998",
+        "journal-title": "Lang. Soc."
+      },
+      {
+        "key": "b101",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620874"
+      },
+      {
+        "key": "b102",
+        "unstructured": "Ochs E, Schieffelin BB. 1984.Language acquisition and socialization: three developmental stories and their implications.InCulture Theory: Essays in Mind, Self and Emotion, ed. RA Shweder, RA LeVine, pp. 276–320. New York: Cambridge Univ. Press"
+      },
+      {
+        "key": "b103",
+        "first-page": "7",
+        "volume": "9",
+        "author": "Ochs E",
+        "year": "1989",
+        "journal-title": "Text"
+      },
+      {
+        "key": "b104",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ochs E, Schieffelin BB. 1995.The impact of language socialization on grammatical development.InThe Handbook of Child Language, ed. P Fletcher, B MacWhinney, pp. 73–94. Oxford: Blackwell",
+        "DOI": "10.1111/b.9780631203124.1996.00004.x"
+      },
+      {
+        "key": "b105",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/092137408900200206"
+      },
+      {
+        "key": "b106",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0957926592003003003"
+      },
+      {
+        "key": "b107",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01638539209544801"
+      },
+      {
+        "key": "b108",
+        "unstructured": "Ou Y, McAdoo HP. 1999.The ethnic socialization of Chinese American children.InFamily Ethnicity: Strength in Diversity, ed. HP McAdoo, pp. 252–76. Thousand Oaks, CA: Sage"
+      },
+      {
+        "key": "b109",
+        "unstructured": "Paugh AL. 2001. “Creole day is every day”:language socialization, shift, and ideologies in Dominica, West Indies. PhD thesis. New York Univ."
+      },
+      {
+        "key": "b110",
+        "unstructured": "Pease-Alvarez L, Vásquez O. 1994.Language socialization in ethnic minority communities.InEducating Second Language Children: the Whole Child, the Whole Curriculum, the Whole Community, ed. F Genesee, pp. 82–102. Cambridge, UK: Cambridge Univ. Press"
+      },
+      {
+        "key": "b111",
+        "unstructured": "Philips SU. 1988 [1982].The language socialization of lawyers: acquiring the “cant.”InDoing the Ethnography of Schooling: Educational Anthropology in Action, ed. G Spindler, pp. 176–209. Prospect Heights, IL: Waveland"
+      },
+      {
+        "key": "b112",
+        "unstructured": "Poole D. 1989.Everyday testing as language socialization: a study of the quiz review. PhD thesis. Univ. South. Calif."
+      },
+      {
+        "key": "b113",
+        "unstructured": "Pratt ML. 1987.Linguistic utopias.InThe Linguistics of Writing: Arguments between Language and Literature, ed. N Fabb, D Attridge, A Durant, C MacCabe, pp. 48–66. Manchester, UK: Manchester Univ. Press"
+      },
+      {
+        "key": "b114",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0305000900000313"
+      },
+      {
+        "key": "b115",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pye C. 1992.The acquisition of K'iche' Mayan.InThe Cross-Linguistic Study of Language Acquisition, ed. DI Slobin, pp. 221–308. Hillsdale, NJ: Erlbaum",
+        "DOI": "10.4324/9781315808208-6"
+      },
+      {
+        "key": "b116",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/prag.5.4.04ram"
+      },
+      {
+        "key": "b117",
+        "volume-title": "Crossing: Language and Ethnicity Among Adolescents.",
+        "author": "Rampton B",
+        "year": "1995"
+      },
+      {
+        "key": "b118",
+        "unstructured": "Riley KC. 2001.The emergence of dialogic identities: transforming heteroglossia in the Marquesas, F.P. PhD thesis. City Univ. New York"
+      },
+      {
+        "key": "b119",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195059731.001.0001",
+        "volume-title": "Apprenticeship in Thinking: Cognitive Development in Social Context.",
+        "author": "Rogoff B",
+        "year": "1990"
+      },
+      {
+        "key": "b120",
+        "unstructured": "Rogoff B. 1993.Children's guided participation and participatory appropriation in sociocultural activity.InDevelopment in Context: Acting and Thinking in Specific Environments, ed. R Wozniak, K Fischer, pp. 121–53. Hillsdale, NJ: Erlbaum"
+      },
+      {
+        "key": "b121",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00141840120095159"
+      },
+      {
+        "key": "b122",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500020625"
+      },
+      {
+        "key": "b123",
+        "first-page": "143",
+        "volume": "11",
+        "author": "Rymes B",
+        "year": "1997",
+        "journal-title": "J. Intensiv. Engl. Stud."
+      },
+      {
+        "key": "b124",
+        "volume-title": "Conversational Borderlands: Language and Identity in an Urban Alternative High School.",
+        "author": "Rymes B",
+        "year": "2001"
+      },
+      {
+        "key": "b125",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00148124"
+      },
+      {
+        "key": "b126",
+        "unstructured": "Schieffelin BB. 1983.Talking like birds: sound play in a cultural perspective.InAcquiring Conversational Competence, ed. E Ochs, BB Schieffelin, pp. 177–84. London: Routledge & Kegan Paul"
+      },
+      {
+        "key": "b127",
+        "volume-title": "The Give and Take of Everyday Life: Language Socialization of Kaluli Children.",
+        "author": "Schieffelin BB",
+        "year": "1990"
+      },
+      {
+        "key": "b128",
+        "unstructured": "Schieffelin BB. 1994.Code-switching and language socialization: some probable relationships.InPragmatics: From Theory to Practice, ed. LE Hewett, RM Sonnenmeier, JF Duchan, pp. 20–42. Englewood Cliffs, NJ: Prentice Hall"
+      },
+      {
+        "key": "b129",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Schieffelin BB. 1996. Creating evidence: making sense of written words in Bosavi. SeeOchs et al. 1996b, pp. 435–60",
+        "DOI": "10.1017/CBO9780511620874.010"
+      },
+      {
+        "key": "b130",
+        "unstructured": "Schieffelin BB. 2000.Introducing Kaluli literacy: a chronology of influences.InRegimes of Language: Ideologies, Polities, and Identities, ed. PV Kroskrity, pp. 293–327. Santa Fe, NM: Sch. Am. Res. Press"
+      },
+      {
+        "key": "b131",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.15.100186.001115"
+      },
+      {
+        "key": "b132",
+        "volume-title": "Language Socialization Across Cultures.",
+        "author": "Schieffelin BB",
+        "year": "1986"
+      },
+      {
+        "key": "b133",
+        "unstructured": "Schieffelin BB, Ochs E. 1996.The microgenesis of competence: methodology in language socialization.InSocial Interaction, Social Context, and Language, ed. DI Slobin, J Gerhardt, A Kyratzis, J Guo, pp. 251–64. Mahwah, NJ: Erlbaum"
+      },
+      {
+        "key": "b134",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195105612.001.0001",
+        "volume-title": "Language Ideologies: Practice and Theory.",
+        "author": "Schieffelin BB",
+        "year": "1998"
+      },
+      {
+        "key": "b135",
+        "unstructured": "Senghas RJ. 1997.An “unspeakable, unwriteable” language: Deaf identity, language and personhood among the first cohorts of Nicaraguan signers. PhD thesis. Univ. Rochester"
+      },
+      {
+        "key": "b136",
+        "unstructured": "Senghas RJ. 2003. New ways to be Deaf in Nicaragua: changes in language, personhood, and community. InMany Ways to be Deaf, ed. L Monaghan, K Nakamura, C Schmaling, GH Turner. Washington, DC: Gallaudet Univ. Press"
+      },
+      {
+        "key": "b137",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.31.020402.101302"
+      },
+      {
+        "key": "b138",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sheldon A. 1998.Talking power: girls, gender enculturation and discourse.InGender and Discourse, ed. R Wodak, pp. 225–44. Thousand Oaks, CA: Sage",
+        "DOI": "10.4135/9781446250204.n10"
+      },
+      {
+        "key": "b139",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1997.7.2.143"
+      },
+      {
+        "key": "b140",
+        "unstructured": "Silverstein M. 1979.Language structure and linguistic ideology.InThe Elements: a Parasession on Linguistic Units and Levels, ed. PR Clyne, WF Hanks, CL Hofbauer, pp. 193–247. Chicago: Chicago Linguist. Soc."
+      },
+      {
+        "key": "b141",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1525/9780520920866",
+        "volume-title": "Khmer American: Identity and Moral Education in a Diasporic Community.",
+        "author": "Smith-Hefner NJ",
+        "year": "1999"
+      },
+      {
+        "key": "b142",
+        "unstructured": "Sperry L, Sperry D. 2000.Verbal and nonverbal contributions to early representation: evidence from African American toddlers.InCommunication: an Arena of Development, ed. N Budwig, I Uzgiris, J Wertsch, pp. 143–65. Stamford, CT: Ablex"
+      },
+      {
+        "key": "b143",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2803_6"
+      },
+      {
+        "key": "b144",
+        "volume-title": "Gender Play: Girls and Boys in School.",
+        "author": "Thorne B",
+        "year": "1993"
+      },
+      {
+        "key": "b145",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511663970"
+      },
+      {
+        "key": "b146",
+        "volume-title": "Mind in Society: the Development of Higher Psychological Processes.",
+        "author": "Vygotsky LS",
+        "year": "1978"
+      },
+      {
+        "key": "b147",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Watson-Gegeo KA. 1992.Thick explanation in the ethnographic study of child socialization: a longitudinal study of the problem of schooling for Kwara'ae (Solomon Islands) children.InInterpretive Approaches to Children's Socialization, ed. WA Corsaro, PJ Miller, pp. 51–66. San Francisco: Jossey-Bass",
+        "DOI": "10.1002/cd.23219925805"
+      },
+      {
+        "key": "b148",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461445699001002005"
+      },
+      {
+        "key": "b149",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511803932"
+      },
+      {
+        "key": "b150",
+        "volume-title": "Culture, Communication and Cognition: Vygotskian Perspectives.",
+        "author": "Wertsch JV",
+        "year": "1985"
+      },
+      {
+        "key": "b151",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.23.100194.000415"
+      },
+      {
+        "key": "b152",
+        "volume-title": "Growing Up Bilingual: Puerto Rican Children in New York.",
+        "author": "Zentella AC",
+        "year": "1997"
+      }
+    ],
+    "container-title": [
+      "Annual Review of Anthropology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.annualreviews.org/doi/pdf/10.1146/annurev.anthro.31.040402.085352",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2024-12-09T23:25:55Z",
+      "timestamp": 1733786755000
+    },
+    "score": 40.128494,
+    "resource": {
+      "primary": {
+        "URL": "https://www.annualreviews.org/doi/10.1146/annurev.anthro.31.040402.085352"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2002,
+          10
+        ]
+      ]
+    },
+    "references-count": 152,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2002,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1146/annurev.anthro.31.040402.085352"
+    ],
+    "URL": "https://doi.org/10.1146/annurev.anthro.31.040402.085352",
+    "ISSN": [
+      "0084-6570",
+      "1545-4290"
+    ],
+    "issn-type": [
+      {
+        "value": "0084-6570",
+        "type": "print"
+      },
+      {
+        "value": "1545-4290",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          10
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.46825396825396826,
+      "title": [
+        "Digital Socialization and the Transformation of Indigenous Ethical Values: Continuity, Decline, Transformation and Revitalization in Gimba city Administration, South Wollo, Ethiopia"
+      ],
+      "DOI": "10.2139/ssrn.7616121"
+    },
+    {
+      "score": 0.4473684210526316,
+      "title": [
+        "Cultural Heterogeneity and Language Regime Transformation"
+      ],
+      "DOI": "10.1017/9781009264747.007"
+    },
+    {
+      "score": 0.4329896907216495,
+      "title": [
+        "Continuity and Change"
+      ],
+      "DOI": "10.4135/9781452220666.n7"
+    },
+    {
+      "score": 0.35294117647058826,
+      "title": [
+        "Facilitating Socialization"
+      ],
+      "DOI": "10.51644/9780889207943-011"
+    }
+  ]
+}

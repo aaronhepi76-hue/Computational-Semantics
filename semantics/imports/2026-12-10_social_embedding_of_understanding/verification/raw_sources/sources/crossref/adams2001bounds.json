@@ -1,0 +1,171 @@
+{
+  "query": {
+    "key": "adams2001bounds",
+    "title": "The bounds of cognition",
+    "year": 2001,
+    "domain": "extended_critique"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T15:15:32Z",
+      "timestamp": 1796656532340,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Informa UK Limited",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Philosophical Psychology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2001,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1080/09515080120033571",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          7,
+          26
+        ]
+      ],
+      "date-time": "2002-07-26T12:05:41Z",
+      "timestamp": 1027685141000
+    },
+    "page": "43-64",
+    "source": "Crossref",
+    "is-referenced-by-count": 380,
+    "title": [
+      "The bounds of cognition"
+    ],
+    "prefix": "10.1080",
+    "volume": "14",
+    "author": [
+      {
+        "given": "Fred",
+        "family": "Adams",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ken",
+        "family": "Aizawa",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "container-title": [
+      "Philosophical Psychology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://www.tandfonline.com/doi/pdf/10.1080/09515080120033571",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2016,
+          12,
+          17
+        ]
+      ],
+      "date-time": "2016-12-17T03:28:42Z",
+      "timestamp": 1481945322000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.tandfonline.com/doi/abs/10.1080/09515080120033571"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          3
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2001,
+            3
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/09515080120033571"
+    ],
+    "URL": "https://doi.org/10.1080/09515080120033571",
+    "relation": {},
+    "ISSN": [
+      "0951-5089",
+      "1465-394X"
+    ],
+    "issn-type": [
+      {
+        "value": "0951-5089",
+        "type": "print"
+      },
+      {
+        "value": "1465-394X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          3
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

@@ -1,0 +1,3167 @@
+{
+  "query": {
+    "key": "henrich2010weirdest",
+    "title": "The weirdest people in the world?",
+    "year": 2010,
+    "domain": "crosscultural_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ],
+      "date-time": "2026-12-04T22:36:06Z",
+      "timestamp": 1796423766778,
+      "version": "4.11.3"
+    },
+    "posted": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "group-title": "SSRN",
+    "reference-count": 308,
+    "publisher": "Elsevier BV",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "abstract": "<jats:p>Behavioral scientists routinely publish broad claims about human psychology and behavior in the world’s top journals based on samples drawn entirely from Western, Educated, Industrialized, Rich and Democratic (WEIRD) societies. Researchers - often implicitly - assume that either there is little variation across human populations, or that these “standard subjects” are as representative of the species as any other population. Are these assumptions justified? Here, our review of the comparative database from across the behavioral sciences suggests both that there is substantial variability in experimental results across populations and that WEIRD subjects are particularly unusual compared with the rest of the species - frequent outliers. The domains reviewed include visual perception, fairness, cooperation, spatial reasoning, categorization and inferential induction, moral reasoning, reasoning styles, self-concepts and related motivations, and the heritability of IQ. The findings suggest that members of WEIRD societies, including young children, are among the least representative populations one could find for generalizing about humans. Many of these findings involve domains that are associated with fundamental aspects of psychology, motivation, and behavior - hence, there are no obvious a priori grounds for claiming that a particular behavioral phenomenon is universal based on sampling from a single subpopulation. Overall, these empirical patterns suggests that we need to be less cavalier in addressing questions of human nature on the basis of data drawn from this particularly thin, and rather unusual, slice of humanity. We close by proposing ways to structurally re‐organize the behavioral sciences to best tackle these challenges.</jats:p>",
+    "DOI": "10.2139/ssrn.1601785",
+    "type": "posted-content",
+    "created": {
+      "date-parts": [
+        [
+          2012,
+          1,
+          4
+        ]
+      ],
+      "date-time": "2012-01-04T19:33:58Z",
+      "timestamp": 1325705638000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 74,
+    "title": [
+      "The Weirdest People in the World?"
+    ],
+    "prefix": "10.2139",
+    "author": [
+      {
+        "given": "Joseph",
+        "family": "Henrich",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Steven J.",
+        "family": "Heine",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ara",
+        "family": "Norenzayan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "first-page": "948",
+        "DOI": "10.1037/0022-3514.88.6.948",
+        "article-title": "The cultural grounding of personal relationships: Enemyship on West African worlds",
+        "volume": "88",
+        "author": "G Adams",
+        "year": "2005",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "first-page": "813",
+        "DOI": "10.2224/sbp.2002.30.8.813",
+        "volume": "30",
+        "author": "A J Al-Shehab",
+        "year": "2002",
+        "journal-title": "A cross-sectional examination of levels of moral reasoning in a sample of Kuwait University faculty memebers. Social Behavious and Personality"
+      },
+      {
+        "key": "ref3",
+        "doi-asserted-by": "crossref",
+        "first-page": "13",
+        "DOI": "10.1177/0022022103260382",
+        "article-title": "Toward a geography of personality traits: patterns of profiles across 36 cultures",
+        "volume": "35",
+        "author": "J Allik",
+        "year": "2004",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref4",
+        "doi-asserted-by": "publisher",
+        "first-page": "352",
+        "DOI": "10.1037/0022-3514.95.2.352",
+        "article-title": "The cultural grounding of personal relationship: The importance of attractiveness in everyday life",
+        "volume": "95",
+        "author": "S L Anderson",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref5",
+        "doi-asserted-by": "publisher",
+        "first-page": "602",
+        "DOI": "10.1037/0003-066x.63.7.602",
+        "article-title": "The neglected 95%: Why American psychology needs to become less American",
+        "volume": "63",
+        "author": "J Arnett",
+        "year": "2008",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref6",
+        "first-page": "177",
+        "article-title": "Effects of group pressure upon the modification and distortion of judgments",
+        "author": "S E Asch",
+        "year": "1951",
+        "journal-title": "Groups, Leadership and Men"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10025-016",
+        "author": "S E Asch",
+        "year": "1952",
+        "journal-title": "Effects of group pressure on the modification and distortion of judgments"
+      },
+      {
+        "issue": "3",
+        "key": "ref8",
+        "doi-asserted-by": "publisher",
+        "first-page": "429",
+        "DOI": "10.1111/1467-9655.00071",
+        "article-title": "Are we all natural dualists? A cognitive developmental approach",
+        "volume": "7",
+        "author": "R Astuti",
+        "year": "2001",
+        "journal-title": "Journal of the Royal Anthropological Institute"
+      },
+      {
+        "key": "ref9",
+        "volume": "69",
+        "author": "R Astuti",
+        "year": "2004",
+        "journal-title": "Constraints on conceptual development. Monographs of the Society for Research in Child Development"
+      },
+      {
+        "issue": "2",
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "first-page": "195",
+        "DOI": "10.1086/204162",
+        "article-title": "Ethnobiological Classification - Principles of Categorization of Plants and Animals in Traditional Societies - Berlin",
+        "volume": "34",
+        "author": "S Atran",
+        "year": "1993",
+        "journal-title": "B. Current Anthropology"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "publisher",
+        "first-page": "39",
+        "DOI": "10.1111/j.0268-1064.2005.00277.x",
+        "volume": "20",
+        "author": "S Atran",
+        "year": "2005",
+        "journal-title": "Adaptationism for human cognition: Strong, spurious or weak ? Mind & Language"
+      },
+      {
+        "issue": "1",
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "first-page": "3",
+        "DOI": "10.1163/156853701300063561",
+        "article-title": "Folkbiology doesn't come from folkpsychology: Evidence from Yukatek Maya in Cross-Cultural Perspective",
+        "volume": "1",
+        "author": "S Atran",
+        "year": "2001",
+        "journal-title": "Journal of Cognition and Culture"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "publisher",
+        "first-page": "744",
+        "DOI": "10.1037/0033-295x.112.4.744",
+        "article-title": "The cultural mind: environmental decision making and cultural modeling within and across populations",
+        "volume": "112",
+        "author": "S Atran",
+        "year": "2005",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "publisher",
+        "first-page": "373",
+        "DOI": "10.1080/0305724022000029626",
+        "article-title": "A comparative study og moral development of Korean and British children",
+        "volume": "31",
+        "author": "H Baek",
+        "year": "2002",
+        "journal-title": "Journal of Moral Education"
+      },
+      {
+        "issue": "1",
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "first-page": "37",
+        "DOI": "10.1016/j.jebo.2004.07.005",
+        "article-title": "Confusion or Fairness in the Field? Rejection in the Ultimatum Game under the Strategy Method",
+        "volume": "60",
+        "author": "D L Bahry",
+        "year": "2006",
+        "journal-title": "Journal of Economic Behavior & Organization"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "first-page": "122",
+        "DOI": "10.1037//0003-066x.37.2.122",
+        "article-title": "Self-efficacy mechanism in human agency",
+        "volume": "37",
+        "author": "A Bandura",
+        "year": "1982",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "publisher",
+        "first-page": "13868",
+        "DOI": "10.1073/pnas.0706627104",
+        "article-title": "Cultural Mosaics and Mental Models of Nature",
+        "volume": "104",
+        "author": "M Bang",
+        "year": "2007",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "key": "ref18",
+        "author": "H C Barrett",
+        "year": "2006",
+        "journal-title": "Modularity and design reincarnation"
+      },
+      {
+        "issue": "2",
+        "key": "ref19",
+        "doi-asserted-by": "publisher",
+        "first-page": "93",
+        "DOI": "10.1016/j.cognition.2004.05.004",
+        "article-title": "Children's understanding of death as the cessation of agency: a test using sleep versus death",
+        "volume": "96",
+        "author": "H C Barrett",
+        "year": "2005",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "ref20",
+        "author": "E Becker",
+        "year": "1973",
+        "journal-title": "The denial of death"
+      },
+      {
+        "key": "ref21",
+        "doi-asserted-by": "publisher",
+        "first-page": "311",
+        "DOI": "10.1038/ng1263",
+        "article-title": "Geneculture coevolution between cattle milk protein genes and human lactase genes",
+        "volume": "35",
+        "author": "A Beja-Pereira",
+        "year": "2003",
+        "journal-title": "Nature Genetics"
+      },
+      {
+        "issue": "4",
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "first-page": "815",
+        "DOI": "10.1111/j.1468-0262.2008.00860.x",
+        "article-title": "Measuring inequity aversion in a heterogeneous population using experimental decisions and subjective probabilities",
+        "volume": "76",
+        "author": "C Bellemare",
+        "year": "2008",
+        "journal-title": "Econometrica"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "publisher",
+        "first-page": "183",
+        "DOI": "10.1016/j.euroecorev.2006.03.006",
+        "article-title": "On representative social capital",
+        "volume": "51",
+        "author": "C Bellemare",
+        "year": "2007",
+        "journal-title": "European Economic Review"
+      },
+      {
+        "key": "ref24",
+        "first-page": "701",
+        "article-title": "The Big Seven factor model of personality description: Evidence for its cross-cultural generality in a Spanish sample",
+        "volume": "69",
+        "author": "V Benet-Martinez",
+        "year": "1995",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref25",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1515/9781400862597",
+        "author": "B Berlin",
+        "year": "1992",
+        "journal-title": "Ethnobiological classification : principles of categorization of plants and animals in traditional societies"
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "publisher",
+        "first-page": "207",
+        "DOI": "10.1080/00207596608247156",
+        "article-title": "Emne and Eskimo perceptual skills",
+        "volume": "1",
+        "author": "J W Berry",
+        "year": "1966",
+        "journal-title": "International Journal of Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "ref27",
+        "doi-asserted-by": "publisher",
+        "first-page": "3",
+        "DOI": "10.1086/420058",
+        "article-title": "Antimicrobial functions of spices: Why some like it hot",
+        "volume": "73",
+        "author": "J Billing",
+        "year": "1998",
+        "journal-title": "Quarterly Review of Biology"
+      },
+      {
+        "issue": "3",
+        "key": "ref28",
+        "doi-asserted-by": "publisher",
+        "first-page": "227",
+        "DOI": "10.1037/0735-7036.121.3.227",
+        "article-title": "What Makes US Human (Homo sapiens)? The Challenge of Cognitive CrossSpecies Comparision",
+        "volume": "121",
+        "author": "C Boesch",
+        "year": "2007",
+        "journal-title": "Journal of Comparative Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "ref29",
+        "doi-asserted-by": "publisher",
+        "first-page": "111",
+        "DOI": "10.1037/0033-2909.119.1.111",
+        "article-title": "Culture and conformity: a meta-analysis of studies using asch's (1952b, 1956) line judgment task",
+        "volume": "119",
+        "author": "R Bond",
+        "year": "1996",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "issue": "4",
+        "key": "ref30",
+        "doi-asserted-by": "publisher",
+        "first-page": "148",
+        "DOI": "10.1111/j.0963-7214.2004.00295.x",
+        "article-title": "Genetic influence on human psychological traits - A survey",
+        "volume": "13",
+        "author": "T J Bouchard",
+        "year": "2004",
+        "journal-title": "Current Directions in Psychological Science"
+      },
+      {
+        "key": "ref31",
+        "author": "R Boyd",
+        "year": "1985",
+        "journal-title": "Culture and the Evolutionary Process"
+      },
+      {
+        "key": "ref32",
+        "author": "D E Brown",
+        "year": "1991",
+        "journal-title": "Human Universals"
+      },
+      {
+        "key": "ref33",
+        "author": "R Brown",
+        "year": "1986",
+        "journal-title": "Social psychology: The second edition"
+      },
+      {
+        "key": "ref34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-839x.2008.00266.x",
+        "article-title": "Which should you use, intuition of logic? Cultural differences in injunctive norms about reasoning",
+        "author": "E Buchtel",
+        "year": "2008",
+        "journal-title": "Asian Journal of Social Psychology"
+      },
+      {
+        "key": "ref35",
+        "doi-asserted-by": "publisher",
+        "author": "B Burke",
+        "journal-title": "Two decades of terror management theory: A metaanalysis of mortality salience research",
+        "DOI": "10.1177/1088868309352321"
+      },
+      {
+        "key": "ref36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/e614752012-002",
+        "article-title": "The absent father and cross-sex identity",
+        "volume": "7",
+        "author": "R Burton",
+        "year": "1961",
+        "journal-title": "Merrill-Palmer Quarterly"
+      },
+      {
+        "issue": "1",
+        "key": "ref37",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1017/s0140525x00023992",
+        "article-title": "Sex-Differences in Human Mate Preferences - Evolutionary Hypothesis Tested in 37 Cultures",
+        "volume": "12",
+        "author": "D M Buss",
+        "year": "1989",
+        "journal-title": "Behavioral and Brain Sciences"
+      },
+      {
+        "issue": "5",
+        "key": "ref38",
+        "doi-asserted-by": "publisher",
+        "first-page": "378",
+        "DOI": "10.1111/j.0956-7976.2005.01544.x",
+        "article-title": "Synchrony in the onset of mental-state reasoning - Evidence from five cultures",
+        "volume": "16",
+        "author": "T Callaghan",
+        "year": "2005",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref39",
+        "author": "C Camerer",
+        "year": "2003",
+        "journal-title": "Behavior Game Theory: Experiments in Strategic Interaction"
+      },
+      {
+        "issue": "3",
+        "key": "ref40",
+        "doi-asserted-by": "publisher",
+        "first-page": "311",
+        "DOI": "10.1080/00220380701848327",
+        "article-title": "Behavioural development economics: Lessons from field labs in the developing world",
+        "volume": "44",
+        "author": "J C Cardenas",
+        "year": "2008",
+        "journal-title": "Journal of Development Studies"
+      },
+      {
+        "key": "ref41",
+        "author": "S Carey",
+        "year": "1985",
+        "journal-title": "Conceptual change in childhood"
+      },
+      {
+        "key": "ref42",
+        "article-title": "On the origins of causal understanding",
+        "author": "S Carey",
+        "year": "1995",
+        "journal-title": "Causal Cognition"
+      },
+      {
+        "key": "ref43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/s0193-2306(04)10007-0",
+        "article-title": "Comparing Students to Workers: The Effects of Social Framing on Behavior in Distribution Games",
+        "author": "J Carpenter",
+        "year": "2005",
+        "journal-title": "Field Experiments in Economics"
+      },
+      {
+        "issue": "3",
+        "key": "ref44",
+        "doi-asserted-by": "publisher",
+        "first-page": "282",
+        "DOI": "10.1007/s10683-007-9193-x",
+        "article-title": "Altruistic behavior in a representative dictator experiment",
+        "volume": "11",
+        "author": "J Carpenter",
+        "year": "2008",
+        "journal-title": "Experimental Economics"
+      },
+      {
+        "issue": "jou_issue[1].xmlText",
+        "key": "ref45",
+        "doi-asserted-by": "publisher",
+        "first-page": "171",
+        "DOI": "10.1257/jep.5.2.171",
+        "article-title": "Are Economists Different, and If So",
+        "volume": "5",
+        "author": "J R Carter",
+        "year": "1991",
+        "journal-title": "Why? Journal of Economic Perspectives"
+      },
+      {
+        "key": "ref46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.86.1.95",
+        "volume": "86",
+        "author": "C S Carver",
+        "year": "2004",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref47",
+        "author": "L L Cavalli-Sforza",
+        "year": "1994",
+        "journal-title": "The History and Geography of Human Genes"
+      },
+      {
+        "key": "ref48",
+        "doi-asserted-by": "publisher",
+        "first-page": "170",
+        "DOI": "10.1111/j.1467-9280.1995.tb00327.x",
+        "article-title": "Response style and cross-cultural comparisons of rating scales amongst East Asian and North American students",
+        "volume": "6",
+        "author": "C Chen",
+        "year": "1995",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0022022196272003",
+        "article-title": "Development of the Chinese Personality Assessment Inventory",
+        "volume": "27",
+        "author": "F M Cheung",
+        "year": "1996",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref50",
+        "doi-asserted-by": "publisher",
+        "first-page": "949",
+        "DOI": "10.1177/0146167298249003",
+        "article-title": "Situational salience and cultural differences in correspondence bias and the actor-observer bias",
+        "volume": "24",
+        "author": "I Choi",
+        "year": "1998",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "issue": "1",
+        "key": "ref51",
+        "doi-asserted-by": "publisher",
+        "first-page": "47",
+        "DOI": "10.1037//0033-2909.125.1.47",
+        "article-title": "Causal attribution across cultures: Variation and universality",
+        "volume": "125",
+        "author": "I Choi",
+        "year": "1999",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref52",
+        "doi-asserted-by": "publisher",
+        "first-page": "12629",
+        "DOI": "10.1073/pnas.0506162102",
+        "article-title": "Cultural variation in eye movements during scene perception",
+        "volume": "102",
+        "author": "H F Chua",
+        "year": "2005",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "6",
+        "key": "ref53",
+        "doi-asserted-by": "crossref",
+        "first-page": "694",
+        "DOI": "10.1177/0022022106292078",
+        "article-title": "Implicit theories and self-perceptions of traitedness across cultures: Toward Integration of Cultural and Trait Psychology Perspectives",
+        "volume": "37",
+        "author": "A T Church",
+        "year": "2006",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/s0065-2601(06)39001-6",
+        "article-title": "Culture and the structure of personal experience: Insider and outsider phenomenologies of the self and social world",
+        "volume": "39",
+        "author": "D Cohen",
+        "year": "2007",
+        "journal-title": "Advances in Experimental Social Psychology"
+      },
+      {
+        "key": "ref55",
+        "volume": "17",
+        "author": "P Cross",
+        "year": "1977",
+        "journal-title": "Not can but will college teaching be improved. New Directions for Higher Education"
+      },
+      {
+        "key": "ref56",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9781139166645",
+        "author": "R G D&apos;andrade",
+        "year": "1995",
+        "journal-title": "The development of cognitive anthropology. Cambridge"
+      },
+      {
+        "key": "ref57",
+        "author": "M Daly",
+        "year": "1988",
+        "journal-title": "Homicide"
+      },
+      {
+        "key": "ref58",
+        "doi-asserted-by": "publisher",
+        "first-page": "146",
+        "DOI": "10.3917/enf.582.0146",
+        "article-title": "D�veloppement du langage et de la cognition spatiale g�ocentrique",
+        "volume": "58",
+        "author": "P Dasen",
+        "year": "2006",
+        "journal-title": "Enfance"
+      },
+      {
+        "key": "ref59",
+        "author": "S Dehaene",
+        "year": "1997",
+        "journal-title": "The number sense : how the mind creates mathematics"
+      },
+      {
+        "key": "ref60",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037//0022-3514.69.5.851",
+        "article-title": "Factors predicting the subjective well-being of nations",
+        "volume": "69",
+        "author": "E Diener",
+        "year": "1995",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref61",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037//0003-066x.54.6.408",
+        "article-title": "The origins of sex differences in human behavior: Evolved dispositions versus social roles",
+        "volume": "54",
+        "author": "A H Eagly",
+        "year": "1999",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref62",
+        "doi-asserted-by": "publisher",
+        "first-page": "319",
+        "DOI": "10.2307/256525",
+        "article-title": "East meets West meets Mideast: Further explorations of collectivistic and individualistic work groups",
+        "volume": "36",
+        "author": "P C Earley",
+        "year": "1993",
+        "journal-title": "Academy of Management Journal"
+      },
+      {
+        "key": "ref63",
+        "doi-asserted-by": "publisher",
+        "first-page": "871",
+        "DOI": "10.1098/rspb.2007.1558",
+        "article-title": "The economics of altruistic punishment and the maintenance of cooperation",
+        "volume": "275",
+        "author": "M Egas",
+        "year": "1637",
+        "journal-title": "Proceedings of the Royal Society B-Biological Sciences"
+      },
+      {
+        "key": "ref64",
+        "doi-asserted-by": "publisher",
+        "first-page": "45",
+        "DOI": "10.1002/0470013494.ch3",
+        "article-title": "Basic Emotions",
+        "author": "P Ekman",
+        "year": "1999",
+        "journal-title": "The Handbook of Cognition and Emotion"
+      },
+      {
+        "key": "ref65",
+        "doi-asserted-by": "publisher",
+        "first-page": "301",
+        "DOI": "10.1002/0470013494.ch16",
+        "article-title": "Facial Expressions",
+        "author": "P Ekman",
+        "year": "1999",
+        "journal-title": "The Handbook of Cognition and Emotion"
+      },
+      {
+        "key": "ref66",
+        "doi-asserted-by": "publisher",
+        "first-page": "203",
+        "DOI": "10.1037//0033-2909.128.2.203",
+        "article-title": "On the universality and cultural specificity of emotion recognition: A meta-analysis",
+        "volume": "128",
+        "author": "H A Elfenbein",
+        "year": "2002",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref67",
+        "doi-asserted-by": "publisher",
+        "first-page": "505",
+        "DOI": "10.1111/1467-9280.00393",
+        "article-title": "A cross-cultural analysis of avoidance (relative to approach) personal goals",
+        "volume": "12",
+        "author": "I T Elliot",
+        "year": "2001",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref68",
+        "article-title": "Pro-social Norms among Rural and Urban Small Communities in America: Evidence from Dictator, Ultimatum, and Public Goods Games",
+        "author": "J Ensminger",
+        "journal-title": "Experimenting with Social Norms: Fairness and Punishment in CrossCultural Perspective"
+      },
+      {
+        "issue": "3",
+        "key": "ref69",
+        "doi-asserted-by": "publisher",
+        "first-page": "183",
+        "DOI": "10.1002/per.715",
+        "article-title": "Why Do Westerners Self-Enhance More than East Asians?",
+        "volume": "23",
+        "author": "C F Falk",
+        "year": "2009",
+        "journal-title": "European Journal of Personality"
+      },
+      {
+        "key": "ref70",
+        "doi-asserted-by": "publisher",
+        "first-page": "597",
+        "DOI": "10.1086/296148",
+        "article-title": "Generalizing from 'imperfect' replication",
+        "volume": "54",
+        "author": "J U Farley",
+        "year": "1981",
+        "journal-title": "Journal of Business"
+      },
+      {
+        "key": "ref71",
+        "doi-asserted-by": "publisher",
+        "first-page": "519",
+        "DOI": "10.2139/ssrn.385120",
+        "article-title": "A Nation-Wide Laboratory: Examining trust and trustworthiness by integrating behavioral experiments into representative surveys",
+        "volume": "122",
+        "author": "E Fehr",
+        "year": "2002",
+        "journal-title": "Schmoller Fahrbuch"
+      },
+      {
+        "issue": "jou_issue[1].xmlText",
+        "key": "ref72",
+        "doi-asserted-by": "publisher",
+        "first-page": "845",
+        "DOI": "10.1016/s0014-2921(97)00131-1",
+        "article-title": "Reciprocity and Economic: The economic implications of Homo reciprocans",
+        "volume": "42",
+        "author": "E Fehr",
+        "year": "1998",
+        "journal-title": "European Economic Review"
+      },
+      {
+        "key": "ref73",
+        "doi-asserted-by": "publisher",
+        "first-page": "137",
+        "DOI": "10.1038/415137a",
+        "article-title": "Altruistic Punishment in Humans",
+        "volume": "415",
+        "author": "E Fehr",
+        "year": "2002",
+        "journal-title": "Nature"
+      },
+      {
+        "issue": "5",
+        "key": "ref74",
+        "doi-asserted-by": "publisher",
+        "first-page": "743",
+        "DOI": "10.1162/1542476042782297",
+        "article-title": "The Hidden Costs and Returns of Incentives--Trust and Trustworthiness among CEOs",
+        "volume": "2",
+        "author": "E Fehr",
+        "year": "2004",
+        "journal-title": "Journal of the European Economic Association"
+      },
+      {
+        "key": "ref75",
+        "first-page": "75",
+        "article-title": "Toward an Understanding of the Universality of Second Order Emotions",
+        "author": "D M T Fessler",
+        "year": "1999",
+        "journal-title": "Beyond Nature or Nurture: Biocultural Approaches to the Emotions"
+      },
+      {
+        "issue": "2",
+        "key": "ref76",
+        "doi-asserted-by": "crossref",
+        "first-page": "207",
+        "DOI": "10.1163/1568537041725097",
+        "article-title": "Shame in two cultures",
+        "volume": "4",
+        "author": "D M T Fessler",
+        "year": "2004",
+        "journal-title": "Journal of Cognition and Culture"
+      },
+      {
+        "issue": "3",
+        "key": "ref77",
+        "doi-asserted-by": "publisher",
+        "first-page": "267",
+        "DOI": "10.1007/s10508-005-3115-9",
+        "article-title": "A cross-cultural investigation of the role of foot size in physical attractiveness",
+        "volume": "34",
+        "author": "D M T Fessler",
+        "year": "2005",
+        "journal-title": "Archives of Sexual Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "ref78",
+        "doi-asserted-by": "publisher",
+        "first-page": "463",
+        "DOI": "10.1177/0022022193244006",
+        "article-title": "Social Errors in 4 Cultures - Evidence About Universal Forms of SocialRelations",
+        "volume": "24",
+        "author": "A P Fiske",
+        "year": "1993",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref79",
+        "author": "A P Fiske",
+        "year": "1998",
+        "journal-title": "Learning A Culture The Way Informants Do: Observing, Imitating, and Participating"
+      },
+      {
+        "key": "ref80",
+        "doi-asserted-by": "publisher",
+        "first-page": "171",
+        "DOI": "10.1037/0033-2909.101.2.171",
+        "article-title": "Massive IQ gains in 14 nations: What IQ tests really measure",
+        "volume": "101",
+        "author": "J R Flynn",
+        "year": "1987",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref81",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511605253",
+        "author": "J R Flynn",
+        "year": "2007",
+        "journal-title": "What is intelligence? : beyond the Flynn effect. Cambridge"
+      },
+      {
+        "key": "ref82",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/4737.001.0001",
+        "author": "J A Fodor",
+        "year": "1983",
+        "journal-title": "The modularity of mind : an essay on faculty psychology"
+      },
+      {
+        "key": "ref83",
+        "doi-asserted-by": "publisher",
+        "first-page": "325",
+        "DOI": "10.1080/714050251",
+        "article-title": "On Being American Indian: Current and Possible Selves",
+        "volume": "2",
+        "author": "S A Fryberg",
+        "year": "2003",
+        "journal-title": "Self and Identity"
+      },
+      {
+        "issue": "5907",
+        "key": "ref84",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1164744",
+        "article-title": "The Long-Run Benefits of Punishment",
+        "volume": "322",
+        "author": "S Gachter",
+        "year": "2008",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref85",
+        "doi-asserted-by": "publisher",
+        "first-page": "75",
+        "DOI": "10.1207/s15327965pli1702_1",
+        "article-title": "Evolutionary foundations of cultural variation: Evoked culture and mate preference",
+        "volume": "17",
+        "author": "S W Gangestad",
+        "year": "2006",
+        "journal-title": "Psychological Inquiry"
+      },
+      {
+        "key": "ref86",
+        "doi-asserted-by": "publisher",
+        "first-page": "26",
+        "DOI": "10.2307/3822971",
+        "article-title": "From the native's point of view\": On the nature of anthropological understanding",
+        "volume": "28",
+        "author": "C Geertz",
+        "year": "1974",
+        "journal-title": "Bulletin of the American Academy of Arts and Sciences"
+      },
+      {
+        "key": "ref87",
+        "first-page": "4",
+        "article-title": "On the nature of anthropological understanding",
+        "volume": "63",
+        "author": "C Geertz",
+        "year": "1975",
+        "journal-title": "American Scientist"
+      },
+      {
+        "key": "ref88",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5860/choice.41-1239",
+        "author": "S A Gelman",
+        "year": "2003",
+        "journal-title": "The essential child : origins of essentialism in everyday thought"
+      },
+      {
+        "key": "ref89",
+        "doi-asserted-by": "publisher",
+        "first-page": "309",
+        "DOI": "10.1037/h0034436",
+        "article-title": "Social psychology as history",
+        "volume": "26",
+        "author": "K J Gergen",
+        "year": "1973",
+        "journal-title": "Journal of Personality and Social Psyhology"
+      },
+      {
+        "issue": "4",
+        "key": "ref90",
+        "doi-asserted-by": "publisher",
+        "first-page": "515",
+        "DOI": "10.2307/3596550",
+        "article-title": "Are ethnic groups biological 'species' to the human brain? Essentialism in our cognition of some social categories",
+        "volume": "42",
+        "author": "F Gil-White",
+        "year": "2001",
+        "journal-title": "Current Anthropology"
+      },
+      {
+        "key": "ref91",
+        "doi-asserted-by": "publisher",
+        "first-page": "21",
+        "DOI": "10.1037//0033-2909.117.1.21",
+        "article-title": "The correspondence bias",
+        "volume": "117",
+        "author": "D T Gilbert",
+        "year": "1995",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref92",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511808098",
+        "author": "T Gilovich",
+        "year": "2002",
+        "journal-title": "Heuristics and biases: The psychology of intuitive judgment"
+      },
+      {
+        "issue": "2",
+        "key": "ref93",
+        "doi-asserted-by": "publisher",
+        "first-page": "179",
+        "DOI": "10.1086/jar.60.2.3630815",
+        "article-title": "Patience in a foraging-horticultural society: A test of competing hypotheses",
+        "volume": "60",
+        "author": "R Godoy",
+        "year": "2004",
+        "journal-title": "Journal of Anthropological Research"
+      },
+      {
+        "key": "ref94",
+        "doi-asserted-by": "publisher",
+        "first-page": "496",
+        "DOI": "10.1126/science.1094492",
+        "article-title": "Numerical Cognition Without Words: Evidence from Amazonia",
+        "volume": "306",
+        "author": "P Gordon",
+        "year": "2005",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref95",
+        "doi-asserted-by": "publisher",
+        "first-page": "61",
+        "DOI": "10.1016/s0065-2601(08)60016-7",
+        "article-title": "Terror management theory of self-esteem and cultural worldviews: Empirical assessments and conceptual refinements",
+        "volume": "29",
+        "author": "J Greenberg",
+        "year": "1997",
+        "journal-title": "Advances in Experimental Social Psychology"
+      },
+      {
+        "key": "ref96",
+        "author": "I Grossmann",
+        "year": "2008",
+        "journal-title": "Russia interdependence and holistic cognition"
+      },
+      {
+        "key": "ref97",
+        "author": "I Grossmann",
+        "year": "2009",
+        "journal-title": "Unpublished raw data"
+      },
+      {
+        "key": "ref98",
+        "first-page": "194",
+        "author": "M Gurven",
+        "year": "2004",
+        "journal-title": "Does market Exposure Affect Economic Game Behavior? The Ultimatum Game and the Public Goods Game among the Tsimane of Bolivia"
+      },
+      {
+        "key": "ref99",
+        "doi-asserted-by": "publisher",
+        "first-page": "102",
+        "DOI": "10.3758/cabn.6.2.102",
+        "article-title": "Cultural differences in neural function associated with object processing",
+        "volume": "6",
+        "author": "A H Gutchess",
+        "year": "2006",
+        "journal-title": "Cognitive, Affective, & Behavioral Neuroscience"
+      },
+      {
+        "issue": "2",
+        "key": "ref100",
+        "doi-asserted-by": "publisher",
+        "first-page": "456",
+        "DOI": "10.1111/1468-0475.00081",
+        "article-title": "Fairness in the Mail and Opportunism in the Internet: A Newspaper Experiment on Ultimatum Bargaining",
+        "volume": "4",
+        "author": "W Guth",
+        "year": "2003",
+        "journal-title": "Economic Review"
+      },
+      {
+        "key": "ref101",
+        "doi-asserted-by": "publisher",
+        "first-page": "98",
+        "DOI": "10.1007/s11211-007-0034-z",
+        "article-title": "When morality opposes justice: Conservatives have moral intuitions that liberals may not recognize",
+        "volume": "20",
+        "author": "J Haidt",
+        "year": "2007",
+        "journal-title": "Social Justice Research"
+      },
+      {
+        "issue": "4",
+        "key": "ref102",
+        "doi-asserted-by": "publisher",
+        "first-page": "613",
+        "DOI": "10.1037//0022-3514.65.4.613",
+        "article-title": "Affect, Culture, and Morality, or Is It Wrong to Eat Your Dog",
+        "volume": "65",
+        "author": "J Haidt",
+        "year": "1993",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref103",
+        "doi-asserted-by": "publisher",
+        "first-page": "932",
+        "DOI": "10.1016/j.paid.2007.10.034",
+        "article-title": "Cultural differences in response styles: The role of dialectical thinking",
+        "volume": "44",
+        "author": "T Hamamura",
+        "year": "2008",
+        "journal-title": "Personality and Individual Differences"
+      },
+      {
+        "key": "ref104",
+        "doi-asserted-by": "crossref",
+        "first-page": "37",
+        "DOI": "10.1177/0022022102033001003",
+        "article-title": "Self-enhancement and attitudes toward high achievers: A bicultural view of the independent and interdependent self",
+        "volume": "33",
+        "author": "L Harrington",
+        "year": "2002",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "issue": "5",
+        "key": "ref105",
+        "doi-asserted-by": "publisher",
+        "first-page": "1606",
+        "DOI": "10.1257/000282802762024674",
+        "article-title": "Estimating Individual Discount Rates in Denmark: A Field Experiment",
+        "volume": "92",
+        "author": "G W Harrison",
+        "year": "2002",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "issue": "17",
+        "key": "ref106",
+        "doi-asserted-by": "publisher",
+        "first-page": "1736",
+        "DOI": "10.1016/j.cub.2006.07.049",
+        "article-title": "Evolutionary psychology of spatial representations in the hominidae",
+        "volume": "16",
+        "author": "D B M Haun",
+        "year": "2006",
+        "journal-title": "Current Biology"
+      },
+      {
+        "key": "ref107",
+        "doi-asserted-by": "publisher",
+        "first-page": "17568",
+        "DOI": "10.1073/pnas.0607999103",
+        "article-title": "Cognitive cladistics and cultural override in Hominid spatial cognition",
+        "volume": "103",
+        "author": "D B M Haun",
+        "year": "2006",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "key": "ref108",
+        "doi-asserted-by": "publisher",
+        "first-page": "12",
+        "DOI": "10.1111/j.1467-9280.2008.02038.x",
+        "article-title": "Cultural influences on neural substrates of attentional control",
+        "volume": "19",
+        "author": "T Hedden",
+        "year": "2008",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref109",
+        "author": "S J Heine",
+        "year": "2008",
+        "journal-title": "Cultural psychology"
+      },
+      {
+        "key": "ref110",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1177/1088868306294587",
+        "article-title": "In search of East Asian self-enhancement",
+        "volume": "11",
+        "author": "S J Heine",
+        "year": "2007",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "key": "ref111",
+        "doi-asserted-by": "publisher",
+        "first-page": "903",
+        "DOI": "10.1037//0022-3514.82.6.903",
+        "article-title": "What's wrong with cross-cultural comparisons of subjective Likert scales? The reference-group problem",
+        "volume": "82",
+        "author": "S J Heine",
+        "year": "2002",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref112",
+        "doi-asserted-by": "crossref",
+        "first-page": "158",
+        "DOI": "10.1177/0022022108326193",
+        "article-title": "Self-improving motivations and culture: The case of Chileans",
+        "volume": "40",
+        "author": "S J Heine",
+        "year": "2009",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref113",
+        "doi-asserted-by": "crossref",
+        "first-page": "373",
+        "DOI": "10.1016/j.jebo.2005.10.003",
+        "article-title": "Why People Reject Advantageous Offers: Nonmonotone Strategies in Ultimatum Bargaining: First Results from a Video Experiment in the People's Republic of China",
+        "volume": "65",
+        "author": "H Hennig-Schmidt",
+        "year": "2008",
+        "journal-title": "Journal of Economic Behavior and Organization"
+      },
+      {
+        "key": "ref114",
+        "article-title": "A cultural species",
+        "author": "J Henrich",
+        "year": "2008",
+        "journal-title": "Explaining Culture Scientifically"
+      },
+      {
+        "key": "ref115",
+        "doi-asserted-by": "publisher",
+        "first-page": "795",
+        "DOI": "10.1017/s0140525x05000142",
+        "article-title": "Economic Man' in Cross-cultural Perspective: Behavioral Experiments in 15 Small-Scale Societies",
+        "volume": "28",
+        "author": "J Henrich",
+        "year": "2005",
+        "journal-title": "Behavioral & Brain Sciences"
+      },
+      {
+        "key": "ref116",
+        "doi-asserted-by": "publisher",
+        "author": "J Henrich",
+        "journal-title": "d.). Market, religion, community size and the evolution of fairness and punishment",
+        "DOI": "10.1126/science.1182238"
+      },
+      {
+        "key": "ref117",
+        "article-title": "Fairness without punishment: behavioral experiments in the Yasawa Island, Fiji",
+        "author": "J Henrich",
+        "journal-title": "Experimenting with Social Norms: Fairness and Punishment in Cross-Cultural Perspective"
+      },
+      {
+        "issue": "1",
+        "key": "ref118",
+        "doi-asserted-by": "publisher",
+        "first-page": "172",
+        "DOI": "10.1086/338291",
+        "article-title": "Are Peasants Risk-Averse Decision Makers?",
+        "volume": "43",
+        "author": "J Henrich",
+        "year": "2002",
+        "journal-title": "Current Anthropology"
+      },
+      {
+        "key": "ref119",
+        "doi-asserted-by": "publisher",
+        "first-page": "1767",
+        "DOI": "10.1126/science.1182238",
+        "volume": "312",
+        "author": "J Henrich",
+        "year": "2006",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref120",
+        "author": "J Henrich",
+        "year": "2001",
+        "journal-title": "Culture matters in bargaining and cooperation: cross-cultural evidence from the Machiguenga, the Mapuche and Americans, Cooperation, reciprocity and punishment: experiments in fifteen small-scale societies"
+      },
+      {
+        "key": "ref121",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195300680.001.0001",
+        "author": "N Henrich",
+        "year": "2007",
+        "journal-title": "Why Humans Cooperate: A Cultural and Evolutionary Explanation Oxford"
+      },
+      {
+        "key": "ref122",
+        "doi-asserted-by": "publisher",
+        "first-page": "49",
+        "DOI": "10.1080/10478400802049936",
+        "article-title": "College sophomores in the laboratory redux: Influences of a narrow database on social psychology's view of the nature of prejudice",
+        "volume": "19",
+        "author": "P J Henry",
+        "year": "2009",
+        "journal-title": "Psychological Inquiry"
+      },
+      {
+        "key": "ref123",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1525/9780520341388",
+        "author": "G H Herdt",
+        "year": "1984",
+        "journal-title": "Ritualized Homosexuality in Melsanesia"
+      },
+      {
+        "key": "ref124",
+        "author": "G H Herdt",
+        "year": "1993",
+        "journal-title": "Ritualized Homosexuality in Melsanesia"
+      },
+      {
+        "issue": "5868",
+        "key": "ref125",
+        "doi-asserted-by": "publisher",
+        "first-page": "1362",
+        "DOI": "10.1126/science.1153808",
+        "article-title": "Antisocial punishment across Societies",
+        "author": "B Herrmann",
+        "year": "2008",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref126",
+        "doi-asserted-by": "publisher",
+        "first-page": "335",
+        "DOI": "10.1111/j.1465-7295.1998.tb01719.x",
+        "article-title": "Behavioral Foundations of Reciprocity: Experimental Economics and Evolutionary Psychology",
+        "volume": "36",
+        "author": "E Hoffman",
+        "year": "1998",
+        "journal-title": "Economic Inquiry"
+      },
+      {
+        "key": "ref127",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/017084068300400409",
+        "author": "G Hofstede",
+        "year": "1980",
+        "journal-title": "Culture's consequences: International differences in work-related values"
+      },
+      {
+        "key": "ref128",
+        "author": "G Hofstede",
+        "year": "2001",
+        "journal-title": "Culture's consequences: Comparing values, behaviors, institutions, and organizations across nations"
+      },
+      {
+        "issue": "7",
+        "key": "ref129",
+        "doi-asserted-by": "publisher",
+        "first-page": "2231",
+        "DOI": "10.1523/jneurosci.5296-08.2009",
+        "article-title": "Neural Response to Reward Anticipation under Risk Is Nonlinear in Probabilities",
+        "volume": "29",
+        "author": "M Hsu",
+        "year": "2009",
+        "journal-title": "Journal of Neuroscience"
+      },
+      {
+        "issue": "1",
+        "key": "ref130",
+        "doi-asserted-by": "publisher",
+        "first-page": "44",
+        "DOI": "10.1093/jae/13.1.44",
+        "article-title": "Decision-making under risk among small farmers in East Uganda",
+        "volume": "13",
+        "author": "S J Humphrey",
+        "year": "2004",
+        "journal-title": "Journal of African Economies"
+      },
+      {
+        "issue": "3",
+        "key": "ref131",
+        "doi-asserted-by": "publisher",
+        "first-page": "419",
+        "DOI": "10.1016/j.econlet.2004.02.015",
+        "article-title": "The probability weighting function: experimental evidence from Uganda, India and Ethiopia",
+        "volume": "84",
+        "author": "S J Humphrey",
+        "year": "2004",
+        "journal-title": "Economics Letters"
+      },
+      {
+        "key": "ref132",
+        "doi-asserted-by": "crossref",
+        "first-page": "892",
+        "DOI": "10.1037/0003-066X.36.8.892",
+        "article-title": "How large are cognitive gender differences?",
+        "volume": "36",
+        "author": "J S Hyde",
+        "year": "1981",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref133",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3998/mpub.14858",
+        "author": "R Inglehart",
+        "year": "1998",
+        "journal-title": "Human values and beliefs: A cross-cultural sourcebook"
+      },
+      {
+        "key": "ref134",
+        "article-title": "Rethinking the value of choice: Considering cultural mediators of intrinsic motivation",
+        "volume": "49",
+        "author": "S S Iyengar",
+        "year": "2003",
+        "journal-title": "Cross-cultural differences in perspectives on the self Lincoln"
+      },
+      {
+        "key": "ref135",
+        "doi-asserted-by": "publisher",
+        "first-page": "349",
+        "DOI": "10.1037//0022-3514.76.3.349",
+        "article-title": "Rethinking the value of choice: A cultural perspective on intrinsic motivation",
+        "volume": "76",
+        "author": "S S Iyengar",
+        "year": "1999",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "5847",
+        "key": "ref136",
+        "doi-asserted-by": "publisher",
+        "first-page": "107",
+        "DOI": "10.1126/science.1145850",
+        "article-title": "Chimpanzees are rational maximizers in an ultimatum game",
+        "volume": "318",
+        "author": "K Jensen",
+        "year": "2007",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref137",
+        "doi-asserted-by": "publisher",
+        "first-page": "107",
+        "DOI": "10.1007/bf02510084",
+        "article-title": "Culture wars: American moral divisions across the adult lifespan",
+        "volume": "4",
+        "author": "L A Jensen",
+        "year": "1997",
+        "journal-title": "Journal of Adult Development"
+      },
+      {
+        "key": "ref138",
+        "doi-asserted-by": "publisher",
+        "first-page": "57",
+        "DOI": "10.1037/0022-3514.87.1.57",
+        "article-title": "Is It Culture or Is It Language? Examination of Language Effects in Cross-Cultural Research on Categorization",
+        "volume": "87",
+        "author": "L Ji",
+        "year": "2004",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref139",
+        "doi-asserted-by": "publisher",
+        "first-page": "943",
+        "DOI": "10.1037//0022-3514.78.5.943",
+        "article-title": "Culture, control and perception of relationships in the environment",
+        "volume": "78",
+        "author": "L Ji",
+        "year": "2000",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref140",
+        "doi-asserted-by": "publisher",
+        "first-page": "785",
+        "DOI": "10.1037/0022-3514.77.4.785",
+        "article-title": "Deviance or uniqueness, harmony or conformity? A cultural analysis",
+        "volume": "77",
+        "author": "H S Kim",
+        "year": "1999",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref141",
+        "doi-asserted-by": "publisher",
+        "author": "H S Kim",
+        "journal-title": "Culture, serotonin receptor polymorphism (5-HTR1A), and locus of attention. Social Cognitive and Affective Neuroscience",
+        "DOI": "10.1093/scan/nsp040"
+      },
+      {
+        "issue": "3",
+        "key": "ref142",
+        "doi-asserted-by": "publisher",
+        "first-page": "291",
+        "DOI": "10.1016/s0167-4870(02)00078-8",
+        "article-title": "Correlates of delay-discount rates: Evidence from Tsimane' Amerindians of the Bolivian rain forest",
+        "volume": "23",
+        "author": "K N Kirby",
+        "year": "2002",
+        "journal-title": "Journal of Economic Psychology"
+      },
+      {
+        "key": "ref143",
+        "doi-asserted-by": "publisher",
+        "first-page": "201",
+        "DOI": "10.1111/1467-9280.02432",
+        "article-title": "Perceiving an object and its context in different cultures: A cultural look at new look",
+        "volume": "14",
+        "author": "S Kitayama",
+        "year": "2003",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref144",
+        "doi-asserted-by": "publisher",
+        "first-page": "236",
+        "DOI": "10.1037/a0015999",
+        "article-title": "A cultural task analysis of implicit independence: Comparing North America, Western Europe, and East Asia",
+        "volume": "97",
+        "author": "S Kitayama",
+        "year": "2009",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref145",
+        "author": "A Kleinman",
+        "year": "1988",
+        "journal-title": "Rethinking psychiatry : from cultural category to personal experience"
+      },
+      {
+        "key": "ref146",
+        "doi-asserted-by": "publisher",
+        "first-page": "1344",
+        "DOI": "10.1177/01461672012710010",
+        "article-title": "Culture and the process of person perception: Evidence for automaticity among East Asians in correcting for situational influences on behavior",
+        "volume": "27",
+        "author": "E D Knowles",
+        "year": "2001",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "key": "ref147",
+        "doi-asserted-by": "publisher",
+        "first-page": "151",
+        "DOI": "10.1016/b978-0-12-498640-4.50011-1",
+        "article-title": "From is to ought: How to commit the naturalistic fallacy and get away with it in the study of moral development",
+        "author": "L Kohlberg",
+        "year": "1971",
+        "journal-title": "Cognitive development and epistemology"
+      },
+      {
+        "key": "ref148",
+        "article-title": "Moral Stages and Moralization",
+        "author": "L Kohlberg",
+        "year": "1976",
+        "journal-title": "Moral Development and Behavior: Theory"
+      },
+      {
+        "key": "ref149",
+        "author": "L Kohlberg",
+        "year": "1981",
+        "journal-title": "The philosophy of moral development"
+      },
+      {
+        "key": "ref150",
+        "author": "C Kraul",
+        "year": "2008",
+        "journal-title": "Environmental pollution and encroaching narco have taken their toll on Narino's state's Afro-Columbians. The community's unique culture, and altruism, is in peril"
+      },
+      {
+        "key": "ref151",
+        "doi-asserted-by": "publisher",
+        "first-page": "416",
+        "DOI": "10.1037//0022-3514.57.3.416",
+        "article-title": "Aging and susceptibility to attitude change",
+        "volume": "57",
+        "author": "J A Krosnick",
+        "year": "1989",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref152",
+        "doi-asserted-by": "publisher",
+        "first-page": "68",
+        "DOI": "10.2307/2088175",
+        "article-title": "An empirical investigation of self-attitudes",
+        "volume": "19",
+        "author": "M H Kuhn",
+        "year": "1954",
+        "journal-title": "American Sociological Review"
+      },
+      {
+        "issue": "3",
+        "key": "ref153",
+        "doi-asserted-by": "crossref",
+        "first-page": "365",
+        "DOI": "10.1177/0022022101032003007",
+        "article-title": "Cross-cultural variations in identifying embedded figures - Comparisons from the United States",
+        "volume": "32",
+        "author": "U Kuhnen",
+        "year": "2001",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref154",
+        "doi-asserted-by": "publisher",
+        "first-page": "210",
+        "DOI": "10.1525/eth.1999.27.2.210",
+        "article-title": "De-homogenizing American individualism: Socializing hard and soft individualism in Manhatten and Queens",
+        "volume": "27",
+        "author": "A S Kusserow",
+        "year": "1999",
+        "journal-title": "Ehtos"
+      },
+      {
+        "key": "ref155",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/9780674039889",
+        "author": "M Lamont",
+        "year": "2000",
+        "journal-title": "The dignity of working men"
+      },
+      {
+        "key": "ref156",
+        "author": "D Lancy",
+        "year": "1996",
+        "journal-title": "Playing on Mother Ground: Cultural Routines for Children's Development"
+      },
+      {
+        "key": "ref157",
+        "author": "D Lancy",
+        "year": "2009",
+        "journal-title": "The Anthropology of Childhood: Cherubs, Chattel and Changlings"
+      },
+      {
+        "key": "ref158",
+        "doi-asserted-by": "publisher",
+        "first-page": "1122",
+        "DOI": "10.1037//0022-3514.78.6.1122",
+        "article-title": "The pleasures and pains of distinct selfconstruals: The role of interdependence in regulatory focus",
+        "volume": "78",
+        "author": "A Y Lee",
+        "year": "2000",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref159",
+        "article-title": "Double-Blind Dictator Games in Africa and the U.S.: Differential Experimenter Effects",
+        "author": "C Lesorogol",
+        "journal-title": "Experimenting with Social Norms"
+      },
+      {
+        "issue": "11",
+        "key": "ref160",
+        "doi-asserted-by": "publisher",
+        "first-page": "841",
+        "DOI": "10.1111/j.1467-9280.2005.01623.x",
+        "article-title": "Socioeconomic status modifies the sex difference in spatial skill",
+        "volume": "16",
+        "author": "S C Levine",
+        "year": "2005",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref161",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511613609",
+        "author": "S C Levinson",
+        "year": "2003",
+        "journal-title": "Space in Language and Cognition"
+      },
+      {
+        "key": "ref162",
+        "doi-asserted-by": "publisher",
+        "first-page": "155",
+        "DOI": "10.1016/s0010-0277(02)00045-8",
+        "article-title": "Returning the tables: Language affects spatial reasoning",
+        "volume": "84",
+        "author": "S C Levinson",
+        "year": "2002",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "ref163",
+        "author": "C C Lewis",
+        "year": "1995",
+        "journal-title": "Educating hearts and minds"
+      },
+      {
+        "key": "ref164",
+        "doi-asserted-by": "publisher",
+        "first-page": "265",
+        "DOI": "10.1016/s0010-0277(02)00009-4",
+        "article-title": "Turning the tables: Language and spatial reasoning",
+        "volume": "83",
+        "author": "P Li",
+        "year": "2002",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "ref165",
+        "doi-asserted-by": "publisher",
+        "first-page": "889",
+        "DOI": "10.1177/0146167204274094",
+        "article-title": "Attributional inference across cultures: Similar automatic attributions and different controlled corrections",
+        "volume": "31",
+        "author": "M D Lieberman",
+        "year": "2005",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "key": "ref166",
+        "author": "S M Lipset",
+        "year": "1996",
+        "journal-title": "American exceptionalism: A double-edged sword"
+      },
+      {
+        "key": "ref167",
+        "doi-asserted-by": "publisher",
+        "first-page": "615",
+        "DOI": "10.1111/j.1468-0262.2004.00502.x",
+        "article-title": "Neoclassical theory versus Prospect Theory: Evidence from the Marketplace",
+        "volume": "72",
+        "author": "J A List",
+        "year": "2004",
+        "journal-title": "Econometrica"
+      },
+      {
+        "issue": "2",
+        "key": "ref168",
+        "doi-asserted-by": "publisher",
+        "first-page": "523",
+        "DOI": "10.1037/0012-1649.44.2.523",
+        "article-title": "Theory of mind development in Chinese children: A meta-analysis of false-belief understanding across cultures and languages",
+        "volume": "44",
+        "author": "D Liu",
+        "year": "2008",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "ref169",
+        "author": "B S Low",
+        "year": "2000",
+        "journal-title": "Why Sex Matters: a Darwinian look at Human Behavior"
+      },
+      {
+        "key": "ref170",
+        "author": "A R Luria",
+        "year": "1976",
+        "journal-title": "Cognitive development: Its cultural and social foundations"
+      },
+      {
+        "issue": "3",
+        "key": "ref171",
+        "doi-asserted-by": "publisher",
+        "first-page": "108",
+        "DOI": "10.1016/j.tics.2004.01.003",
+        "article-title": "Can language restructure cognition? The case for space",
+        "volume": "8",
+        "author": "A Majid",
+        "year": "2004",
+        "journal-title": "Trends in Cognitive Sciences"
+      },
+      {
+        "key": "ref172",
+        "doi-asserted-by": "publisher",
+        "first-page": "1063",
+        "DOI": "10.1016/0028-3932(90)90141-a",
+        "article-title": "Sex differences in cognitive abilities: A cross-cultural perspective",
+        "volume": "28",
+        "author": "V A Mann",
+        "year": "1990",
+        "journal-title": "Neuropsychologia"
+      },
+      {
+        "key": "ref173",
+        "doi-asserted-by": "publisher",
+        "first-page": "224",
+        "DOI": "10.1037//0033-295x.98.2.224",
+        "article-title": "Culture and the self: Implications for cognition, emotion, and motivation",
+        "volume": "98",
+        "author": "H R Markus",
+        "year": "1991",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "issue": "4",
+        "key": "ref174",
+        "doi-asserted-by": "publisher",
+        "first-page": "365",
+        "DOI": "10.1007/s12110-004-1014-8",
+        "article-title": "Mate preferences among Hadza hunter-gatherers",
+        "volume": "15",
+        "author": "F Marlowe",
+        "year": "2004",
+        "journal-title": "Human Nature"
+      },
+      {
+        "issue": "6",
+        "key": "ref175",
+        "doi-asserted-by": "publisher",
+        "first-page": "458",
+        "DOI": "10.1016/j.evolhumbehav.2005.07.005",
+        "article-title": "Men's preferences for women's profile waist-to-hip ratio in two societies",
+        "volume": "26",
+        "author": "F Marlowe",
+        "year": "2005",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "3",
+        "key": "ref176",
+        "doi-asserted-by": "publisher",
+        "first-page": "481",
+        "DOI": "10.1016/s0191-8869(00)00039-8",
+        "article-title": "Preferred waist-to-hip ratio and ecology",
+        "volume": "30",
+        "author": "F Marlowe",
+        "year": "2001",
+        "journal-title": "Personality and Individual Differences"
+      },
+      {
+        "key": "ref177",
+        "doi-asserted-by": "publisher",
+        "first-page": "992",
+        "DOI": "10.1037//0022-3514.81.5.922",
+        "article-title": "Attending holistically versus analytically: Comparing the context sensitivity of Japanese and Americans",
+        "volume": "81",
+        "author": "T Masuda",
+        "year": "2001",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref178",
+        "doi-asserted-by": "publisher",
+        "first-page": "793",
+        "DOI": "10.1126/science.275.5301.793",
+        "article-title": "The scientific wealth of nations",
+        "volume": "275",
+        "author": "R M May",
+        "year": "1997",
+        "journal-title": "Science"
+      },
+      {
+        "issue": "1",
+        "key": "ref179",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1080/09515080500462347",
+        "article-title": "Susceptibility to the Muller-Lyer Illusion, Theory-Neutral Observation, and the Diachronic Penetrability of the Visual Input System",
+        "volume": "19",
+        "author": "R Mccauley",
+        "year": "2006",
+        "journal-title": "Philosophical Psychology"
+      },
+      {
+        "key": "ref180",
+        "doi-asserted-by": "publisher",
+        "first-page": "547",
+        "DOI": "10.1037/0022-3514.88.3.547",
+        "article-title": "Universal features of personality traits from the observer's perspective: Data from 50 cultures",
+        "volume": "88",
+        "author": "R R Mccrae",
+        "year": "2005",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "ref181",
+        "doi-asserted-by": "publisher",
+        "first-page": "960",
+        "DOI": "10.1037/0033-295x.111.4.960",
+        "article-title": "The native mind: Biological categorization and reasoning in development and across cultures",
+        "volume": "111",
+        "author": "D L Medin",
+        "year": "2004",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "ref182",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/e412902008-004",
+        "volume": "22",
+        "author": "D L Medin",
+        "year": "2008",
+        "journal-title": "Perspective Taking, Diversity and Partnerships"
+      },
+      {
+        "key": "ref183",
+        "doi-asserted-by": "publisher",
+        "first-page": "711",
+        "DOI": "10.1037/0033-2909.130.5.711",
+        "article-title": "Is there a universal positive bias in attributions?: A meta-analytic review of individual, developmental, and cultural differences in the self-serving attributional bias",
+        "volume": "130",
+        "author": "A H Mezulis",
+        "year": "2004",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref184",
+        "doi-asserted-by": "publisher",
+        "first-page": "961",
+        "DOI": "10.1037//0022-3514.46.5.961",
+        "article-title": "Culture and the development of everyday social explanation",
+        "volume": "46",
+        "author": "J G Miller",
+        "year": "1984",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref185",
+        "doi-asserted-by": "publisher",
+        "first-page": "541",
+        "DOI": "10.1037//0022-3514.62.4.541",
+        "article-title": "Culture and moral judgment: How are conflicts between justice and interpersonal responsibilities resolved?",
+        "volume": "62",
+        "author": "J G Miller",
+        "year": "1992",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref186",
+        "doi-asserted-by": "publisher",
+        "first-page": "33",
+        "DOI": "10.1037//0022-3514.58.1.33",
+        "article-title": "Perceptions of social responsibilities in India and the United States: Moral imperatives or personal decisions?",
+        "volume": "58",
+        "author": "J G Miller",
+        "year": "1990",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref187",
+        "doi-asserted-by": "publisher",
+        "first-page": "1239",
+        "DOI": "10.1037//0022-3514.83.5.1239",
+        "article-title": "Cultural variation in correspondence bias: The critical role of attitude diagnosticity of socially constrained behavior",
+        "volume": "83",
+        "author": "Y Miyamoto",
+        "year": "2002",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "ref188",
+        "doi-asserted-by": "publisher",
+        "first-page": "379",
+        "DOI": "10.1037/0003-066x.38.4.379",
+        "article-title": "In defense of external invalidity",
+        "volume": "38",
+        "author": "D G Mook",
+        "year": "1983",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "issue": "3",
+        "key": "ref189",
+        "doi-asserted-by": "publisher",
+        "first-page": "193",
+        "DOI": "10.1016/j.evolhumbehav.2005.08.003",
+        "article-title": "The effects of female control of resources on sex-differentiated mate preferences",
+        "volume": "27",
+        "author": "F R Moore",
+        "year": "2006",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "ref190",
+        "doi-asserted-by": "publisher",
+        "first-page": "199",
+        "DOI": "10.1177/1088868308318260",
+        "article-title": "Measuring culture outside the head: A meta-analysis of individualism-collectivism in cultural products",
+        "volume": "12",
+        "author": "B Morling",
+        "year": "2008",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "key": "ref191",
+        "doi-asserted-by": "publisher",
+        "first-page": "949",
+        "DOI": "10.1037//0022-3514.67.6.949",
+        "article-title": "Culture and cause: American and Chinese attributions for social and physical events",
+        "volume": "67",
+        "author": "M Morris",
+        "year": "1994",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref192",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1111/j.2044-8295.1963.tb00857.x",
+        "article-title": "The multiplicity of thought",
+        "volume": "54",
+        "author": "U Neisser",
+        "year": "1963",
+        "journal-title": "British Journal of Psychology"
+      },
+      {
+        "key": "ref193",
+        "author": "R E Nisbett",
+        "year": "2003",
+        "journal-title": "The Geography of Thought: How Asians and Westerners Think Differently...and Why"
+      },
+      {
+        "key": "ref194",
+        "author": "R E Nisbett",
+        "year": "2009",
+        "journal-title": "Intelligence and how to get it: Why schools and cultures count"
+      },
+      {
+        "key": "ref195",
+        "doi-asserted-by": "publisher",
+        "first-page": "291",
+        "DOI": "10.1037//0033-295x.108.2.291",
+        "article-title": "Culture and systems of thought: Holistic versus analytic cognition",
+        "volume": "108",
+        "author": "R E Nisbett",
+        "year": "2001",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "issue": "2",
+        "key": "ref196",
+        "first-page": "123",
+        "article-title": "Evolution and transmitted culture",
+        "volume": "17",
+        "author": "A Norenzayan",
+        "year": "2006",
+        "journal-title": "Psychological Inquiry"
+      },
+      {
+        "issue": "1",
+        "key": "ref197",
+        "doi-asserted-by": "publisher",
+        "first-page": "109",
+        "DOI": "10.1177/0146167202281010",
+        "article-title": "Cultural similarities and differences in social inference: Evidence from behavioral predictions and lay theories of behavior",
+        "volume": "28",
+        "author": "A Norenzayan",
+        "year": "2002",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "key": "ref198",
+        "first-page": "569",
+        "article-title": "Cognition and Perception",
+        "author": "A Norenzayan",
+        "year": "2007",
+        "journal-title": "Handbook of Cultural Psychology"
+      },
+      {
+        "key": "ref199",
+        "doi-asserted-by": "publisher",
+        "first-page": "763",
+        "DOI": "10.1037/0033-2909.131.5.763",
+        "article-title": "Psychological universals: What are they and how can we know?",
+        "volume": "131",
+        "author": "A Norenzayan",
+        "year": "2005",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref200",
+        "author": "A Norenzayan",
+        "journal-title": "More Chinese than the Chinese"
+      },
+      {
+        "issue": "5",
+        "key": "ref201",
+        "doi-asserted-by": "publisher",
+        "first-page": "653",
+        "DOI": "10.1207/s15516709cog2605_4",
+        "article-title": "Cultural preferences for formal versus intuitive reasoning",
+        "volume": "26",
+        "author": "A Norenzayan",
+        "year": "2002",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "issue": "5485",
+        "key": "ref202",
+        "doi-asserted-by": "publisher",
+        "first-page": "1773",
+        "DOI": "10.1126/science.289.5485.1773",
+        "article-title": "Fairness versus reason in the Ultimatum Game",
+        "volume": "289",
+        "author": "M A Nowak",
+        "year": "2000",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref203",
+        "doi-asserted-by": "publisher",
+        "first-page": "1773",
+        "DOI": "10.1037//0033-2909.128.1.3",
+        "article-title": "Rethinking individualism and collectivism: Evaluation of theoretical assumptions and meta-analyses",
+        "volume": "128",
+        "author": "D Oyserman",
+        "year": "2002",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "issue": "2",
+        "key": "ref204",
+        "doi-asserted-by": "publisher",
+        "first-page": "311",
+        "DOI": "10.1037/0033-2909.134.2.311",
+        "article-title": "Does culture influence what and how we think? Effects of priming individualism and collectivism",
+        "volume": "134",
+        "author": "D Oyserman",
+        "year": "2008",
+        "journal-title": "Psychol Bull"
+      },
+      {
+        "key": "ref205",
+        "doi-asserted-by": "publisher",
+        "first-page": "170",
+        "DOI": "10.1037//0882-7974.14.1.170",
+        "article-title": "Age differences in response to conformity pressure for emotional and nonemotional material",
+        "volume": "14",
+        "author": "M Pasupathi",
+        "year": "1999",
+        "journal-title": "Psychology and Aging"
+      },
+      {
+        "issue": "9",
+        "key": "ref206",
+        "doi-asserted-by": "publisher",
+        "first-page": "741",
+        "DOI": "10.1037//0003-066x.54.9.741",
+        "article-title": "Culture, dialectics, and reasoning about contradiction",
+        "volume": "54",
+        "author": "K Peng",
+        "year": "1999",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref207",
+        "doi-asserted-by": "publisher",
+        "first-page": "329",
+        "DOI": "10.1037/1082-989x.2.4.329",
+        "article-title": "Validity problems comparing values across cultures and possible solutions",
+        "volume": "2",
+        "author": "K Peng",
+        "year": "1997",
+        "journal-title": "Psychological Methods"
+      },
+      {
+        "key": "ref208",
+        "doi-asserted-by": "publisher",
+        "first-page": "450",
+        "DOI": "10.1086/323732",
+        "article-title": "On the use of college students in social science research: Insights from a second-order meta-analysis",
+        "volume": "28",
+        "author": "R A Peterson",
+        "year": "2001",
+        "journal-title": "Journal of Consumer Research"
+      },
+      {
+        "key": "ref209",
+        "doi-asserted-by": "publisher",
+        "first-page": "499",
+        "DOI": "10.1126/science.1102085",
+        "article-title": "Exact and approximate arithmetic in an Amazonian indigenous group",
+        "volume": "306",
+        "author": "P Pica",
+        "year": "2004",
+        "journal-title": "Science"
+      },
+      {
+        "issue": "4",
+        "key": "ref210",
+        "doi-asserted-by": "publisher",
+        "first-page": "256",
+        "DOI": "10.1016/j.evolhumbehav.2008.01.005",
+        "article-title": "Mate preferences among the Shuar of Ecuador: trait rankings and peer evaluations",
+        "volume": "29",
+        "author": "E G Pillsworth",
+        "year": "2008",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "ref211",
+        "author": "R Putnam",
+        "year": "2000",
+        "journal-title": "Bowling alone: the collapse and revival of American community"
+      },
+      {
+        "key": "ref212",
+        "doi-asserted-by": "publisher",
+        "first-page": "8386",
+        "DOI": "10.1073/pnas.0503281102",
+        "article-title": "Focal colors are universal after all",
+        "volume": "102",
+        "author": "T Regier",
+        "year": "2005",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "key": "ref213",
+        "doi-asserted-by": "publisher",
+        "first-page": "245",
+        "DOI": "10.1037//0882-7974.4.2.245",
+        "article-title": "Self-monitoring and age",
+        "volume": "4",
+        "author": "A Reifman",
+        "year": "1989",
+        "journal-title": "Psychology and Aging"
+      },
+      {
+        "key": "ref214",
+        "doi-asserted-by": "publisher",
+        "first-page": "285",
+        "DOI": "10.1002/sce.3730780309",
+        "article-title": "Gender, ethnicity, and student's perceptiosn about science and science-related careers in Fiji",
+        "volume": "78",
+        "author": "L J Rennie",
+        "year": "1994",
+        "journal-title": "Science Education"
+      },
+      {
+        "key": "ref215",
+        "author": "P Richerson",
+        "year": "2005",
+        "journal-title": "Not by Genes Alone: How Culture Transformed Human Evolution"
+      },
+      {
+        "key": "ref216",
+        "article-title": "Introduction and vision",
+        "volume": "jou_vol[1].xmlText",
+        "author": "W H R Rivers",
+        "year": "1901",
+        "journal-title": "Reports of the Cambridge anthropological expedition to the Torres Straits"
+      },
+      {
+        "issue": "3",
+        "key": "ref217",
+        "doi-asserted-by": "publisher",
+        "first-page": "369",
+        "DOI": "10.1037//0096-3445.129.3.369",
+        "article-title": "Color categories are not universal: Replications and new evidence from a stone-age culture",
+        "volume": "129",
+        "author": "D Roberson",
+        "year": "2000",
+        "journal-title": "Journal of Experimental Psychology: General"
+      },
+      {
+        "key": "ref218",
+        "author": "C R Rogers",
+        "year": "1951",
+        "journal-title": "Client-centered therapy"
+      },
+      {
+        "key": "ref219",
+        "author": "B Rogoff",
+        "year": "2003",
+        "journal-title": "The cultural nature of human development"
+      },
+      {
+        "key": "ref220",
+        "doi-asserted-by": "publisher",
+        "first-page": "485",
+        "DOI": "10.1037//0022-3514.35.7.485",
+        "article-title": "Social roles, social control, and biases in social-perception processes",
+        "volume": "35",
+        "author": "L D Ross",
+        "year": "1977",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "ref221",
+        "doi-asserted-by": "publisher",
+        "first-page": "25",
+        "DOI": "10.1016/s0885-2014(02)00142-9",
+        "article-title": "Cultural and experiential differences in the development of folkbiological induction",
+        "volume": "18",
+        "author": "N Ross",
+        "year": "2003",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "key": "ref222",
+        "doi-asserted-by": "publisher",
+        "first-page": "2",
+        "DOI": "10.1207/s15327957pspr0501_1",
+        "article-title": "Social psychology and science: Some lessons from Solomon Asch",
+        "volume": "5",
+        "author": "P Rozin",
+        "year": "2001",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "issue": "4",
+        "key": "ref223",
+        "doi-asserted-by": "publisher",
+        "first-page": "273",
+        "DOI": "10.1016/s0092-6566(02)00566-4",
+        "article-title": "Five potential principles for understanding cultural differences in relation to individual differences",
+        "volume": "37",
+        "author": "P Rozin",
+        "year": "2003",
+        "journal-title": "Journal of Research in Personality"
+      },
+      {
+        "key": "ref224",
+        "doi-asserted-by": "publisher",
+        "first-page": "435",
+        "DOI": "10.1111/j.1745-6924.2009.01151.x",
+        "article-title": "What kind of empirical research should we publish, fund, and reward? A different perspective",
+        "volume": "4",
+        "author": "P Rozin",
+        "year": "2009",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "ref225",
+        "doi-asserted-by": "publisher",
+        "first-page": "304",
+        "DOI": "10.1016/j.appet.2006.01.017",
+        "article-title": "Attitudes towards large numbers of choices in the food domain: A cross-cultural study of five countries in Europe and the USA",
+        "volume": "46",
+        "author": "P Rozin",
+        "year": "2006",
+        "journal-title": "Appetite"
+      },
+      {
+        "key": "ref226",
+        "doi-asserted-by": "crossref",
+        "first-page": "205",
+        "DOI": "10.1017/CBO9781139173728.006",
+        "article-title": "The laws of sympathetic magic: A psychological analysis of similarity and contagion",
+        "author": "P Rozin",
+        "year": "1990",
+        "journal-title": "Cultural Psychology: Essays on comparative human development"
+      },
+      {
+        "key": "ref227",
+        "doi-asserted-by": "publisher",
+        "first-page": "265",
+        "DOI": "10.1016/s0191-3085(04)26007-5",
+        "article-title": "Protestant relational ideology: The cognitive underpinnings and organizational implications of an American anomaly",
+        "volume": "26",
+        "author": "J Sanchez-Burks",
+        "year": "2005",
+        "journal-title": "Research in Organizational Behavior: An Annual Series of Analytical Essays and Critical Reviews"
+      },
+      {
+        "key": "ref228",
+        "doi-asserted-by": "publisher",
+        "first-page": "856",
+        "DOI": "10.1037/0022-3514.88.5.856",
+        "article-title": "The factor structure of Greek personality adjectives",
+        "volume": "88",
+        "author": "G Saucier",
+        "year": "2005",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref229",
+        "doi-asserted-by": "publisher",
+        "first-page": "861",
+        "DOI": "10.1037/a0011618",
+        "article-title": "Let your preference be your guid? Preferences and choices are more tightly linked for North Americans than for Indians",
+        "volume": "95",
+        "author": "K Savani",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref230",
+        "article-title": "What counts as choice? Americans are more likely than Indians to construe actions as choices",
+        "author": "K Savani",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "issue": "1",
+        "key": "ref231",
+        "doi-asserted-by": "publisher",
+        "first-page": "212",
+        "DOI": "10.1037/0022-3514.95.1.212",
+        "article-title": "Pathogens, personality, and culture: Disease prevalence predicts worldwide variability in sociosexuality, extraversion, and openness to experience",
+        "volume": "95",
+        "author": "M Schaller",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "2",
+        "key": "ref232",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/s0140525x05000051",
+        "article-title": "Sociosexuality from Argentina to Zimbabwe: A 48-nation study of sex, culture, and strategies of human mating",
+        "volume": "28",
+        "author": "D P Schmitt",
+        "year": "2005",
+        "journal-title": "Behavioral and Brain Sciences"
+      },
+      {
+        "key": "ref233",
+        "doi-asserted-by": "crossref",
+        "first-page": "173",
+        "DOI": "10.1177/0022022106297299",
+        "article-title": "The geographic distribution of big five personality traits: Patterns and profiles of human self-description across 56 nations",
+        "volume": "38",
+        "author": "D P Schmitt",
+        "year": "2007",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref234",
+        "author": "B Schwartz",
+        "year": "2004",
+        "journal-title": "The paradox of choice: Why more is less"
+      },
+      {
+        "key": "ref235",
+        "doi-asserted-by": "publisher",
+        "first-page": "878",
+        "DOI": "10.1037//0022-3514.58.5.878",
+        "article-title": "Toward a theory of the universal content and structure of values: Extensions and cross-cultural replications",
+        "volume": "58",
+        "author": "S H Schwartz",
+        "year": "1990",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref236",
+        "doi-asserted-by": "publisher",
+        "first-page": "515",
+        "DOI": "10.1037/0022-3514.51.3.515",
+        "article-title": "College sophomores in the laboratory: Influences of a narrow data base on social psychology's view of human nature",
+        "volume": "51",
+        "author": "D Sears",
+        "year": "1986",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref237",
+        "author": "M Segall",
+        "year": "1966",
+        "journal-title": "The Influence of Culture on Visual Perception"
+      },
+      {
+        "issue": "9",
+        "key": "ref238",
+        "doi-asserted-by": "crossref",
+        "first-page": "803",
+        "DOI": "10.1111/j.1467-9280.2007.01983.x",
+        "article-title": "God is watching you - Priming god concepts increases prosocial behavior in an anonymous economic game",
+        "volume": "18",
+        "author": "A F Shariff",
+        "year": "2007",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref239",
+        "doi-asserted-by": "publisher",
+        "first-page": "243",
+        "DOI": "10.1177/002224377000700213",
+        "article-title": "Are there differences in dissonance reduction behavior among students and housewives",
+        "volume": "7",
+        "author": "J N Sheth",
+        "year": "1970",
+        "journal-title": "Journal of Marketing Research"
+      },
+      {
+        "key": "ref240",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-94-010-9220-3_4",
+        "article-title": "Does the concept of the person vary cross-culturally",
+        "author": "R A Shweder",
+        "year": "1982",
+        "journal-title": "Cultural conceptions of mental health and therapy"
+      },
+      {
+        "key": "ref241",
+        "first-page": "119",
+        "article-title": "The \"big three\" of morality (autonomy, community, divinity) and the \"big three\" explanations of suffering",
+        "author": "R A Shweder",
+        "year": "1997",
+        "journal-title": "Morality and health"
+      },
+      {
+        "issue": "3",
+        "key": "ref242",
+        "doi-asserted-by": "publisher",
+        "first-page": "359",
+        "DOI": "10.1016/j.cps.2006.05.007",
+        "article-title": "Universal Allure of the Hourglass Figure: An Evolutionary Theory of Female Physical Attractiveness",
+        "volume": "33",
+        "author": "D Singh",
+        "year": "2006",
+        "journal-title": "Clinics in Plastic Surgery"
+      },
+      {
+        "key": "ref243",
+        "doi-asserted-by": "publisher",
+        "first-page": "51",
+        "DOI": "10.1007/bf02734135",
+        "article-title": "Ethnic and gender consensus for the effect of WHR on judgment of women's attractiveness",
+        "volume": "6",
+        "author": "D Singh",
+        "year": "1994",
+        "journal-title": "Human Nature"
+      },
+      {
+        "key": "ref244",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511841163",
+        "author": "E G Slingerland",
+        "year": "2008",
+        "journal-title": "What science offers the humanities : integrating body and culture"
+      },
+      {
+        "key": "ref245",
+        "doi-asserted-by": "publisher",
+        "first-page": "22",
+        "DOI": "10.1037/0033-2909.119.1.3",
+        "article-title": "The empirical case for two systems of reasoning",
+        "volume": "119",
+        "author": "S Sloman",
+        "year": "1996",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "issue": "2",
+        "key": "ref246",
+        "doi-asserted-by": "publisher",
+        "first-page": "202",
+        "DOI": "10.1037//0033-2909.97.2.202",
+        "article-title": "The cross-cultural universality of social-moral development: A critical review of Kohlbergian research",
+        "volume": "97",
+        "author": "J R Snarey",
+        "year": "1985",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "ref247",
+        "doi-asserted-by": "publisher",
+        "first-page": "703",
+        "DOI": "10.1037/0022-3514.88.4.703",
+        "article-title": "You can't always get what you want: Social class, agency, and choice",
+        "volume": "88",
+        "author": "A C Snibbe",
+        "year": "2005",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref248",
+        "doi-asserted-by": "publisher",
+        "first-page": "195",
+        "DOI": "10.1163/15685370260225099",
+        "article-title": "Essentialism and folkbiology: Evidence from Brazil",
+        "volume": "2",
+        "author": "P Sousa",
+        "year": "2002",
+        "journal-title": "Journal of Cognition and Culture"
+      },
+      {
+        "key": "ref249",
+        "doi-asserted-by": "publisher",
+        "first-page": "814",
+        "DOI": "10.1037/0022-3514.93.5.814",
+        "article-title": "Choice as an act of meaning: The case of social class",
+        "volume": "93",
+        "author": "N M Stephens",
+        "year": "2007",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "2",
+        "key": "ref250",
+        "doi-asserted-by": "publisher",
+        "first-page": "88",
+        "DOI": "10.1016/s1090-5138(02)00121-6",
+        "article-title": "Waist-hip ratio and attractiveness: New evidence and a critique of \"a critical test",
+        "volume": "24",
+        "author": "S A Streeter",
+        "year": "2003",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "ref251",
+        "doi-asserted-by": "publisher",
+        "first-page": "1070",
+        "DOI": "10.1037//0003-066x.54.12.1070",
+        "article-title": "Science, ethnicity, and bias. Where have we gone wrong?",
+        "volume": "54",
+        "author": "S Sue",
+        "year": "1999",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "issue": "1",
+        "key": "ref252",
+        "doi-asserted-by": "crossref",
+        "first-page": "51",
+        "DOI": "10.1016/S1090-5138(03)00083-7",
+        "article-title": "Is beauty in the context-sensitive adaptations of the beholder?: Shiwiar use of waist-to-hip ratio in assessments of female mate value",
+        "volume": "25",
+        "author": "L S Sugiyama",
+        "year": "2004",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "ref253",
+        "doi-asserted-by": "publisher",
+        "first-page": "11537",
+        "DOI": "10.1073/pnas.122352999",
+        "article-title": "Cross-cultural evidence of cognitive adaptations for social exchange among the Shiwiar of Ecuadorian Amazonia",
+        "volume": "99",
+        "author": "L S Sugiyama",
+        "year": "2002",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "key": "ref254",
+        "doi-asserted-by": "publisher",
+        "first-page": "1378",
+        "DOI": "10.1037//0022-3514.83.6.1378",
+        "article-title": "Culture, identity consistency, and subjective well-being",
+        "volume": "83",
+        "author": "E M Suh",
+        "year": "2002",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref255",
+        "first-page": "364",
+        "article-title": "Age and the development of trust and reciprocity",
+        "volume": "59",
+        "author": "M Sutter",
+        "year": "2007",
+        "journal-title": "Games and Economic Behavior"
+      },
+      {
+        "issue": "3",
+        "key": "ref256",
+        "doi-asserted-by": "publisher",
+        "first-page": "220",
+        "DOI": "10.1027/1016-9040.12.3.220",
+        "article-title": "Preferences for Female Body Weight and Shape in Three European Countries",
+        "volume": "12",
+        "author": "V Swami",
+        "year": "2007",
+        "journal-title": "European Psychologist"
+      },
+      {
+        "issue": "4",
+        "key": "ref257",
+        "doi-asserted-by": "publisher",
+        "first-page": "391",
+        "DOI": "10.1016/j.bodyim.2007.07.002",
+        "article-title": "The relative contribution of profile body shape and weight to judgements of women's physical attractiveness in Britain and Malaysia",
+        "volume": "4",
+        "author": "V Swami",
+        "year": "2007",
+        "journal-title": "Body Image"
+      },
+      {
+        "key": "ref258",
+        "doi-asserted-by": "publisher",
+        "first-page": "974",
+        "DOI": "10.1037//0022-3514.50.5.974",
+        "article-title": "Attributional style in depression: A metaanalytic review",
+        "volume": "50",
+        "author": "P D Sweeney",
+        "year": "1986",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref259",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1257/aer.100.1.557",
+        "article-title": "Risk and time preferences: Experimental and household survey data from Vietnam",
+        "author": "T Tanaka",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "key": "ref260",
+        "doi-asserted-by": "publisher",
+        "first-page": "181",
+        "DOI": "10.1016/s0065-2601(08)60227-0",
+        "article-title": "Toward a self-evaluation maintenance model of social behavior",
+        "volume": "21",
+        "author": "A Tesser",
+        "year": "1988",
+        "journal-title": "Advances in experimental social psychology"
+      },
+      {
+        "key": "ref261",
+        "author": "A Tocqueville",
+        "year": "1835",
+        "journal-title": "Trans.). Garden City"
+      },
+      {
+        "key": "ref262",
+        "doi-asserted-by": "crossref",
+        "first-page": "19",
+        "DOI": "10.1093/oso/9780195060232.003.0002",
+        "author": "J Tooby",
+        "year": "1992",
+        "journal-title": "The Adapted Mind: Evolutionary Psychology and the Generation of Culture"
+      },
+      {
+        "issue": "33",
+        "key": "ref263",
+        "doi-asserted-by": "publisher",
+        "first-page": "11655",
+        "DOI": "10.1073/pnas.0802686105",
+        "article-title": "The spontaneous expression of pride and shame: Evidence for biologically innate nonverbal displays",
+        "volume": "105",
+        "author": "J L Tracy",
+        "year": "2008",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "3",
+        "key": "ref264",
+        "doi-asserted-by": "publisher",
+        "first-page": "516",
+        "DOI": "10.1037/0022-3514.94.3.516",
+        "article-title": "The nonverbal expression of pride: Evidence for crosscultural recognition",
+        "volume": "94",
+        "author": "J L Tracy",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "3",
+        "key": "ref265",
+        "doi-asserted-by": "publisher",
+        "first-page": "506",
+        "DOI": "10.1037/0033-295x.96.3.506",
+        "article-title": "The Self and Social-Behavior in Differing Cultural Contexts",
+        "volume": "96",
+        "author": "H C Triandis",
+        "year": "1989",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "ref266",
+        "author": "H C Triandis",
+        "year": "1994",
+        "journal-title": "Culture and social behavior"
+      },
+      {
+        "issue": "5",
+        "key": "ref267",
+        "doi-asserted-by": "publisher",
+        "first-page": "1006",
+        "DOI": "10.1037//0022-3514.59.5.1006",
+        "article-title": "Multimethod Probes of Individualism and Collectivism",
+        "volume": "59",
+        "author": "H C Triandis",
+        "year": "1990",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref268",
+        "doi-asserted-by": "publisher",
+        "first-page": "203",
+        "DOI": "10.1080/15298860309028",
+        "article-title": "Evaluations and perceptions of self, ingroup, and outgroup: Comparisons between Mexican-American and European-American children",
+        "volume": "2",
+        "author": "L R Tropp",
+        "year": "2003",
+        "journal-title": "Self and Identity"
+      },
+      {
+        "key": "ref269",
+        "doi-asserted-by": "publisher",
+        "first-page": "242",
+        "DOI": "10.1111/j.1745-6916.2007.00043.x",
+        "article-title": "Ideal affect: Cultural causes and behavioral consequences",
+        "volume": "19",
+        "author": "J L Tsai",
+        "year": "2007",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "ref270",
+        "author": "W.-S Tseng",
+        "year": "2001",
+        "journal-title": "Handbook of cultural psychiatry"
+      },
+      {
+        "issue": "6",
+        "key": "ref271",
+        "doi-asserted-by": "publisher",
+        "first-page": "623",
+        "DOI": "10.1046/j.0956-7976.2003.psci_1475.x",
+        "article-title": "Socioeconomic status modifies heritability of IQ in young children",
+        "volume": "14",
+        "author": "E Turkheimer",
+        "year": "2003",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "issue": "4",
+        "key": "ref272",
+        "doi-asserted-by": "publisher",
+        "first-page": "321",
+        "DOI": "10.1207/s15327957pspr0504_3",
+        "article-title": "Age and birth cohort differences in self-esteem: A cross-temporal meta-analysis",
+        "volume": "5",
+        "author": "J M Twenge",
+        "year": "2001",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "key": "ref273",
+        "doi-asserted-by": "publisher",
+        "first-page": "171",
+        "DOI": "10.1016/j.jrp.2006.03.006",
+        "article-title": "Changes in the need for social approval",
+        "volume": "41",
+        "author": "J M Twenge",
+        "year": "1958",
+        "journal-title": "Journal of Research in Personality"
+      },
+      {
+        "key": "ref274",
+        "doi-asserted-by": "publisher",
+        "first-page": "12094",
+        "DOI": "10.1073/pnas.0806656105",
+        "article-title": "Ecocultural basis of cognition: Farmers and fishermen are more holistic than herders",
+        "volume": "105",
+        "author": "A K Uskul",
+        "year": "2008",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "key": "ref275",
+        "doi-asserted-by": "publisher",
+        "first-page": "1188",
+        "DOI": "10.1037/0022-3514.77.6.1188",
+        "article-title": "The perceiver as perceived: Everyday intuitions about the correspondence bias",
+        "volume": "77",
+        "author": "L Van Boven",
+        "year": "1999",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref276",
+        "author": "M Varnum",
+        "year": "2008",
+        "journal-title": "The origin of cultural differences in cognition: the social orientation hypothesis"
+      },
+      {
+        "key": "ref277",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.94.5.883",
+        "article-title": "Making choices impairs subsequent self-control: A limited-resource account of decision making, self-regulation, and active initiative",
+        "volume": "94",
+        "author": "K D Vohs",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "ref278",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037//0033-2909.117.2.250",
+        "article-title": "Magnitude of sex differences in spatial abilities: A meta-analysis and consideration of critical variables",
+        "volume": "117",
+        "author": "D Voyer",
+        "year": "1995",
+        "journal-title": "Psychol Bull"
+      },
+      {
+        "key": "ref279",
+        "doi-asserted-by": "publisher",
+        "first-page": "15631",
+        "DOI": "10.1073/pnas.0706642104",
+        "article-title": "Heritability of ultimatum game responder behavior",
+        "volume": "104",
+        "author": "B Wallace",
+        "year": "2007",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "issue": "1",
+        "key": "ref280",
+        "doi-asserted-by": "publisher",
+        "first-page": "23",
+        "DOI": "10.1159/000097681",
+        "article-title": "Experience and cultural models matter: Placing firm limits on childhood anthropocentrism",
+        "volume": "50",
+        "author": "S Waxman",
+        "year": "2007",
+        "journal-title": "Human Development"
+      },
+      {
+        "issue": "2",
+        "key": "ref281",
+        "doi-asserted-by": "publisher",
+        "first-page": "294",
+        "DOI": "10.1037/0012-1649.43.2.294",
+        "article-title": "Folk-biological reasoning-from a cross-cultural developmental perspective: Early essentialist notions are shaped by cultural beliefs",
+        "volume": "43",
+        "author": "S Waxman",
+        "year": "2007",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "ref282",
+        "doi-asserted-by": "publisher",
+        "first-page": "726",
+        "DOI": "10.1037/0003-066x.61.7.726",
+        "article-title": "The poor availability of psychological research for reanalysis",
+        "volume": "61",
+        "author": "J M Wicherts",
+        "year": "2006",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref283",
+        "doi-asserted-by": "crossref",
+        "first-page": "216",
+        "DOI": "10.1037/h0086893",
+        "article-title": "Psychologists' response to criticisms about research based on undergraduate participants: A developmental perspective",
+        "volume": "42",
+        "author": "M G Wintre",
+        "year": "2001",
+        "journal-title": "Canadian Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "ref284",
+        "doi-asserted-by": "publisher",
+        "first-page": "5",
+        "DOI": "10.1177/002202217500600102",
+        "article-title": "Psychological Differentiation in Cross-Cultural Perspective",
+        "volume": "6",
+        "author": "H A Witkin",
+        "year": "1975",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref285",
+        "doi-asserted-by": "crossref",
+        "first-page": "600",
+        "DOI": "10.1111/j.1467-9280.2007.01946.x",
+        "article-title": "Cultural effects on perspective taking",
+        "volume": "18",
+        "author": "S Wu",
+        "year": "2007",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref286",
+        "doi-asserted-by": "publisher",
+        "first-page": "79",
+        "DOI": "10.1007/978-1-4615-0763-5_5",
+        "article-title": "Relating the fivefactor model of personality to a circumplex model of affect: A five language study",
+        "author": "M S M Yik",
+        "year": "2002",
+        "journal-title": "The Five-Factor Model of Personality Across Cultures"
+      },
+      {
+        "issue": "6709",
+        "key": "ref287",
+        "doi-asserted-by": "publisher",
+        "first-page": "321",
+        "DOI": "10.1038/24512",
+        "article-title": "Is beauty in the eye of the beholder?",
+        "volume": "396",
+        "author": "D W Yu",
+        "year": "1998",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "ref288",
+        "doi-asserted-by": "publisher",
+        "first-page": "58",
+        "DOI": "10.1177/0022022101032001008",
+        "article-title": "Integrative cognitive style in Middle Eastern and Western groups",
+        "volume": "32",
+        "author": "S Zebian",
+        "year": "2001",
+        "journal-title": "Journal of Cross-Cultural Psychology"
+      },
+      {
+        "key": "ref289",
+        "journal-title": "We also use the term \"WEIRD\" throughout this paper to refer to the exceptional nature of this sample, and do not intend any negative connotations or moral judgments by the acronym"
+      },
+      {
+        "key": "ref290",
+        "article-title": ") creating university-wide subject recruiting rather than discipline-specific subject pools (most economic experiments), and (4) targeting specific samples of non-student subjects",
+        "author": "Fischbacher Fehr",
+        "year": "2002",
+        "journal-title": "Key steps include (1) establishing nationally representative experimental samples in Europe"
+      },
+      {
+        "key": "ref291",
+        "doi-asserted-by": "publisher",
+        "author": "&amp; Bellemare",
+        "year": "2002",
+        "DOI": "10.1016/j.euroecorev.2006.03.006"
+      },
+      {
+        "key": "ref292",
+        "article-title": "Comparative studies of individual decision-making processes using samples from small-scale and WEIRD populations, including explorations of risk aversion, prospect theory and inter-temporal choice, yield mixed results. Sometimes similarities, both qualitative and quantitative, are found. Other times differences emerge",
+        "author": "Krajbich Hsu",
+        "year": "2002",
+        "journal-title": "Henrich & McElreath"
+      },
+      {
+        "key": "ref293",
+        "author": "&amp; Humphrey",
+        "year": "2002",
+        "journal-title": "forthcoming). So far, we do not see how to figure out which features will vary and which will not"
+      },
+      {
+        "key": "ref294",
+        "author": "Rivers"
+      },
+      {
+        "key": "ref295",
+        "journal-title": "Fessler also emphasizes important differences in shame and guilt between Americans and Indonesians"
+      },
+      {
+        "key": "ref296",
+        "author": "Peng Ji",
+        "year": "2000",
+        "journal-title": "To illustrate the limits of inferring universality from two-population comparisons we note the finding that field independence on the Rod and Frame task is shown both for migratory foragers and Americans (Witkin & Berry, 1975), yet East Asians and sedentary foragers show evidence for field dependence"
+      },
+      {
+        "key": "ref297",
+        "article-title": "In particular, we are concerned about those populations from which most subjects in behavioral and psychological experiments are drawn. We recognize that there are important limitations and problems with this label",
+        "author": "U K France",
+        "journal-title": "and British-descent societies such as the"
+      },
+      {
+        "key": "ref298",
+        "article-title": "); but, for contrary findings see Lieberman",
+        "author": "See",
+        "year": "2001",
+        "journal-title": "Jarcho, & Obayashi"
+      },
+      {
+        "key": "ref299",
+        "author": "Moore",
+        "year": "2004",
+        "journal-title": "Interestingly, evidence indicates a somewhat different pattern in small-scale societies, see Marlowe"
+      },
+      {
+        "key": "ref300",
+        "year": "2001",
+        "journal-title": "Efforts to replicate these findings in various small-scale societies have all failed"
+      },
+      {
+        "key": "ref301",
+        "doi-asserted-by": "publisher",
+        "author": "Sugiyama",
+        "year": "2004",
+        "DOI": "10.1109/tencon.2004.1414601"
+      },
+      {
+        "key": "ref302",
+        "author": "&amp; Yu",
+        "year": "1998",
+        "journal-title": "These failures suggest a more complicated, and context-specific set of evolutionary hypotheses"
+      },
+      {
+        "key": "ref303",
+        "author": "Swami &amp; Tov�e",
+        "year": "2007"
+      },
+      {
+        "key": "ref304",
+        "article-title": "Uganda), where independent assessments revealed that the data quality was poor. Future efforts to obtain better quality data from these countries are important for demonstrating the universality of the Five Factor Model",
+        "journal-title": "The factor structure was less evident in a number of developing populations"
+      },
+      {
+        "key": "ref305",
+        "year": "1995",
+        "journal-title": "The robustness of the Five Factor Model is considerably weaker when it is derived from indigenous personality traits from other languages, although some of the five traits do still emerge"
+      },
+      {
+        "key": "ref306",
+        "author": "Cheung",
+        "year": "1996"
+      },
+      {
+        "key": "ref307",
+        "year": "1980",
+        "journal-title": "As American and Canadian researchers at a Canadian university we note that Canada is also a highly unusual population along the same lines as the US, although perhaps not quite as pronounced as the US, at least in terms of individualism"
+      },
+      {
+        "key": "ref308",
+        "year": "2007",
+        "journal-title": "Since most ape-human comparisons involve WEIRD people (or their children) as subjects, some seeming ape-human differences may not represent real species-level contrasts, but may instead reflect the psychological peculiarities of WEIRD people"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          8,
+          11
+        ]
+      ],
+      "date-time": "2026-08-11T17:52:11Z",
+      "timestamp": 1786470731000
+    },
+    "score": 30.427649,
+    "resource": {
+      "primary": {
+        "URL": "https://www.ssrn.com/abstract=1601785"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "references-count": 308,
+    "URL": "https://doi.org/10.2139/ssrn.1601785",
+    "published": {
+      "date-parts": [
+        [
+          2010
+        ]
+      ]
+    },
+    "subtype": "preprint"
+  },
+  "alternatives": [
+    {
+      "score": 0.8648648648648649,
+      "title": [
+        "Review of \"The Weirdest People in the World\""
+      ],
+      "DOI": "10.31219/osf.io/ufjya"
+    },
+    {
+      "score": 0.5765765765765766,
+      "title": [
+        "Weird Consilience: A Review of Joseph Henrich's 'The WEIRDest People in the World'"
+      ],
+      "DOI": "10.59350/fwemx-cd478"
+    },
+    {
+      "score": 0.5765765765765766,
+      "title": [
+        "Weird Consilience: A Review of Joseph Henrich's 'The WEIRDest People in the World'"
+      ],
+      "DOI": "10.59350/2jqat-kem15"
+    },
+    {
+      "score": 0.42105263157894735,
+      "title": [
+        "Joseph HENRICH, The Weirdest People in the World. How the West Became Psychologically Peculiar and Particularly Prosperous"
+      ],
+      "DOI": "10.21825/broodenrozen.90293"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "query": {
+    "key": "roberson2000color",
+    "title": "Color categories are not universal: Replications and new evidence from a stone-age culture",
+    "year": 2000,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ],
+      "date-time": "2026-12-04T07:32:36Z",
+      "timestamp": 1796369556532,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "American Psychological Association (APA)",
+    "issue": "3",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Experimental Psychology: General"
+    ],
+    "DOI": "10.1037/0096-3445.129.3.369",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          9,
+          23
+        ]
+      ],
+      "date-time": "2005-09-23T15:46:35Z",
+      "timestamp": 1127490395000
+    },
+    "page": "369-398",
+    "source": "Crossref",
+    "is-referenced-by-count": 395,
+    "title": [
+      "Color categories are not universal: Replications and new evidence from a stone-age culture."
+    ],
+    "prefix": "10.1037",
+    "volume": "129",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6778-8547",
+        "authenticated-orcid": false,
+        "given": "Debi",
+        "family": "Roberson",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ian",
+        "family": "Davies",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jules",
+        "family": "Davidoff",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Experimental Psychology: General"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://psycnet.apa.org/journals/xge/129/3/369.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          6
+        ]
+      ],
+      "date-time": "2024-02-06T20:30:50Z",
+      "timestamp": 1707251450000
+    },
+    "score": 57.839935,
+    "resource": {
+      "primary": {
+        "URL": "https://doi.apa.org/doi/10.1037/0096-3445.129.3.369"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "references-count": 0,
+    "aliases": [
+      "10.1037//0096-3445.129.3.369"
+    ],
+    "journal-issue": {
+      "issue": "3",
+      "published-online": {
+        "date-parts": [
+          [
+            2000
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "2000-05104-005",
+      "11006906"
+    ],
+    "URL": "https://doi.org/10.1037/0096-3445.129.3.369",
+    "ISSN": [
+      "1939-2222",
+      "0096-3445"
+    ],
+    "issn-type": [
+      {
+        "value": "1939-2222",
+        "type": "electronic"
+      },
+      {
+        "value": "0096-3445",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7586206896551724,
+      "title": [
+        "Color categories are not universal: new evidence from traditional and western cultures"
+      ],
+      "DOI": "10.1117/12.464602"
+    },
+    {
+      "score": 0.7039106145251397,
+      "title": [
+        "Perceptual categories are not universal: New evidence from traditional and Western cultures"
+      ],
+      "DOI": "10.1037/e537102012-570"
+    },
+    {
+      "score": 0.23529411764705882,
+      "title": [
+        "Further Evidence for Universal Color Categories"
+      ],
+      "DOI": "10.2307/413300"
+    },
+    {
+      "score": 0.2057142857142857,
+      "title": [
+        "Ontogenetic and phylogenetic evidence against universal color categories"
+      ],
+      "DOI": "10.1037/e619482011-070"
+    }
+  ]
+}

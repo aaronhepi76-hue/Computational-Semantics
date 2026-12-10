@@ -1,0 +1,601 @@
+{
+  "status": "direct_doi_match",
+  "verification_note": "Corrected direct DOI lookup after title search or edition ambiguity",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          26
+        ]
+      ],
+      "date-time": "2026-10-26T20:12:05Z",
+      "timestamp": 1793045525413,
+      "version": "4.5.0"
+    },
+    "reference-count": 49,
+    "publisher": "Wiley",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2015,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2015-09-01T00:00:00Z",
+          "timestamp": 1441065600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 1735,
+        "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2010,
+          12
+        ]
+      ]
+    },
+    "DOI": "10.1111/j.1520-8583.2010.00184.x",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          1,
+          28
+        ]
+      ],
+      "date-time": "2011-01-28T05:11:58Z",
+      "timestamp": 1296191518000
+    },
+    "page": "23-56",
+    "source": "Crossref",
+    "is-referenced-by-count": 127,
+    "title": [
+      "SOCIAL KNOWING: THE SOCIAL SENSE OF ‘SCIENTIFIC KNOWLEDGE’"
+    ],
+    "prefix": "10.1111",
+    "volume": "24",
+    "author": [
+      {
+        "given": "Alexander",
+        "family": "Bird",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2011,
+          1,
+          28
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB1|cit1",
+        "first-page": "21",
+        "volume-title": "Rationality and Relativism",
+        "author": "Barnes",
+        "year": "1982"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB2|cit2",
+        "doi-asserted-by": "crossref",
+        "first-page": "125",
+        "DOI": "10.1080/0269172032000144054",
+        "article-title": "Three conservative Kuhns",
+        "volume": "17",
+        "author": "Bird",
+        "year": "2003",
+        "journal-title": "Social Epistemology"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB3|cit3",
+        "volume-title": "Epistemology and the Psychology of Human Judgment",
+        "author": "Bishop",
+        "year": "2004"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB4|cit4",
+        "doi-asserted-by": "crossref",
+        "first-page": "123",
+        "DOI": "10.1177/095269519701000107",
+        "article-title": "The conservative constructivist",
+        "volume": "10",
+        "author": "Bloor",
+        "year": "1997",
+        "journal-title": "History of the Human Sciences"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB5|cit5",
+        "first-page": "18",
+        "volume-title": "The Extended Mind",
+        "author": "Clark",
+        "year": "2006"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB6|cit6",
+        "doi-asserted-by": "crossref",
+        "first-page": "7",
+        "DOI": "10.1111/1467-8284.00096",
+        "article-title": "The extended mind",
+        "volume": "58",
+        "author": "Clark",
+        "year": "1998",
+        "journal-title": "Analysis"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB7|cit7",
+        "volume-title": "Testimony: A Philosophical Study",
+        "author": "Coady",
+        "year": "1992"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB8|cit8",
+        "volume-title": "Analyzing Social Knowledge",
+        "author": "Corlett",
+        "year": "1996"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB9|cit9",
+        "volume-title": "De la division du travail social (The Division of Labour in Society)",
+        "author": "Durkheim",
+        "year": "1893"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB10|cit10",
+        "volume-title": "Les règles de la méthode sociologique (The Rules of Sociological Method)",
+        "author": "Durkheim",
+        "year": "1894"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB11|cit11",
+        "volume-title": "Social Epistemology",
+        "author": "Fuller",
+        "year": "2002"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB12|cit12",
+        "volume-title": "On Social Facts",
+        "author": "Gilbert",
+        "year": "1989"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB13|cit13",
+        "unstructured": "Gilbert , M. 1994 Remarks on collective belief. See Schmitt (1994c) 235 56"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB14|cit14",
+        "doi-asserted-by": "crossref",
+        "first-page": "95",
+        "DOI": "10.3366/epi.2004.1.2.95",
+        "article-title": "Collective epistemology",
+        "volume": "1",
+        "author": "Gilbert",
+        "year": "2004",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB64|cit15",
+        "doi-asserted-by": "crossref",
+        "first-page": "109",
+        "DOI": "10.1007/BF00485444",
+        "article-title": "Foundations of social epistemics",
+        "volume": "73",
+        "author": "Goldman",
+        "year": "1987",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB16|cit16",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/0198238207.001.0001",
+        "volume-title": "Knowledge in a Social World",
+        "author": "Goldman",
+        "year": "1999"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB17|cit17",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226774497.001.0001",
+        "volume-title": "On Collective Memory",
+        "author": "Halbwachs",
+        "year": "1992"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB18|cit18",
+        "doi-asserted-by": "crossref",
+        "first-page": "693",
+        "DOI": "10.2307/2027007",
+        "article-title": "The role of trust in knowledge",
+        "volume": "88",
+        "author": "Hardwig",
+        "year": "1991",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB19|cit19",
+        "doi-asserted-by": "crossref",
+        "first-page": "35",
+        "DOI": "10.1037/0003-066X.52.1.35",
+        "article-title": "The analogical mind",
+        "volume": "52",
+        "author": "Holyoak",
+        "year": "1997",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB20|cit20",
+        "doi-asserted-by": "crossref",
+        "first-page": "433",
+        "DOI": "10.1111/1467-9213.00152",
+        "article-title": "How knowledge works",
+        "volume": "49",
+        "author": "Hyman",
+        "year": "1999",
+        "journal-title": "Philosophical Quarterly"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB21|cit21",
+        "doi-asserted-by": "crossref",
+        "first-page": "85",
+        "DOI": "10.1126/science.1165620",
+        "article-title": "The automation of science",
+        "volume": "324",
+        "author": "King",
+        "year": "2009",
+        "journal-title": "Science"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB22|cit22",
+        "doi-asserted-by": "crossref",
+        "first-page": "247",
+        "DOI": "10.1038/nature02236",
+        "article-title": "Functional genomic hypothesis generation and experimentation by a robot scientist",
+        "volume": "427",
+        "author": "King",
+        "year": "2004",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB23|cit23",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/0199246319.001.0001",
+        "volume-title": "Knowledge and its Place in Nature",
+        "author": "Kornblith",
+        "year": "2002"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB24|cit24",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/0199251223.001.0001",
+        "volume-title": "Knowledge by Agreement: The Programme of Communitarian Epistemology",
+        "author": "Kusch",
+        "year": "2002"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB25|cit25",
+        "volume-title": "Convention: A Philosophical Study",
+        "author": "Lewis",
+        "year": "1969"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB26|cit26",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/S0039-3681(97)00022-8",
+        "article-title": "The epistemology of testimony",
+        "volume": "29",
+        "author": "Lipton",
+        "year": "1998",
+        "journal-title": "Studies in History and Philosophy of Science"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB27|cit27",
+        "doi-asserted-by": "crossref",
+        "first-page": "288",
+        "DOI": "10.1086/289488",
+        "article-title": "In defense of proper functions",
+        "volume": "56",
+        "author": "Millikan",
+        "year": "1989",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB28|cit28",
+        "doi-asserted-by": "crossref",
+        "first-page": "168",
+        "DOI": "10.1086/289610",
+        "article-title": "Function as selected effects: A conceptual analyst's defense",
+        "volume": "58",
+        "author": "Neander",
+        "year": "1991",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB29|cit29",
+        "first-page": "324",
+        "volume-title": "New Waves in Epistemology",
+        "author": "Neta",
+        "year": "2007"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB30|cit30",
+        "doi-asserted-by": "crossref",
+        "first-page": "37",
+        "DOI": "10.1007/978-94-009-2877-0_2",
+        "volume-title": "Relativism and Realism in Science",
+        "author": "Papineau",
+        "year": "1988"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB31|cit31",
+        "volume-title": "Socializing Metaphysics",
+        "author": "Pettit",
+        "year": "2003"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB32|cit32",
+        "volume-title": "Objective Knowledge",
+        "author": "Popper",
+        "year": "1972"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB33|cit33",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1093/aristotelian/76.1.1",
+        "article-title": "Social objects",
+        "volume": "76",
+        "author": "Quinton",
+        "year": "1976",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB34|cit34",
+        "unstructured": "Schmitt , F. 1994a The justification of group beliefs. See Schmitt (1994c) 257 87"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB35|cit35",
+        "unstructured": "Schmitt , F. 1994b Socialising epistemology: an introduction through two sample issues 1 27"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB85|cit36",
+        "volume-title": "Socializing Epistemology: The Social Dimensions of Knowledge",
+        "author": "Schmitt",
+        "year": "1994c"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB37|cit37",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226148847.001.0001",
+        "volume-title": "A Social History of Truth",
+        "author": "Shapin",
+        "year": "1994"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB38|cit38",
+        "doi-asserted-by": "crossref",
+        "first-page": "411",
+        "DOI": "10.2307/2678403",
+        "article-title": "Knowing how",
+        "volume": "98",
+        "author": "Stanley",
+        "year": "2001",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB39|cit39",
+        "doi-asserted-by": "crossref",
+        "first-page": "285",
+        "DOI": "10.1007/BF00413570",
+        "article-title": "Group beliefs",
+        "volume": "91",
+        "author": "Tuomela",
+        "year": "1992",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB40|cit40",
+        "doi-asserted-by": "crossref",
+        "first-page": "109",
+        "DOI": "10.3366/epi.2004.1.2.109",
+        "article-title": "Group knowledge analyzed",
+        "volume": "1",
+        "author": "Tuomela",
+        "year": "2004",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB41|cit41",
+        "volume-title": "The Stanford Encyclopedia of Philosophy",
+        "author": "Vanderschraaf",
+        "year": "2005"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB42|cit42",
+        "doi-asserted-by": "crossref",
+        "first-page": "553",
+        "DOI": "10.1093/bjps/47.4.553",
+        "article-title": "Fitness and function",
+        "volume": "47",
+        "author": "Walsh",
+        "year": "1996",
+        "journal-title": "British Journal for the Philosophy of Science"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB43|cit43",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1111/j.1933-1592.2010.00394.x",
+        "article-title": "Curiosity was framed",
+        "author": "Whitcomb",
+        "year": "2010",
+        "journal-title": "Philosophy and Phenomenological Research"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB44|cit44",
+        "doi-asserted-by": "crossref",
+        "first-page": "533",
+        "DOI": "10.1093/mind/104.415.533",
+        "article-title": "Is knowing a state of mind",
+        "volume": "104",
+        "author": "Williamson",
+        "year": "1995",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB45|cit45",
+        "doi-asserted-by": "crossref",
+        "first-page": "489",
+        "DOI": "10.2307/2998423",
+        "article-title": "Knowing and asserting",
+        "volume": "105",
+        "author": "Williamson",
+        "year": "1996",
+        "journal-title": "The Philosophical Review"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB46|cit46",
+        "volume-title": "Knowledge and its Limits",
+        "author": "Williamson",
+        "year": "2000"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB47|cit47",
+        "doi-asserted-by": "crossref",
+        "first-page": "227",
+        "DOI": "10.1007/s10339-005-0012-z",
+        "article-title": "Collective memory, group minds, and the extended mind thesis",
+        "volume": "6",
+        "author": "Wilson",
+        "year": "2005",
+        "journal-title": "Cognitive Processing"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB48|cit48",
+        "doi-asserted-by": "crossref",
+        "first-page": "319",
+        "DOI": "10.1023/A:1013148515033",
+        "article-title": "Collective belief and acceptance",
+        "volume": "129",
+        "author": "Wray",
+        "year": "2001",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "10.1111/j.1520-8583.2010.00184.x-BIB49|cit49",
+        "doi-asserted-by": "crossref",
+        "first-page": "139",
+        "DOI": "10.2307/2183766",
+        "article-title": "Functions",
+        "volume": "82",
+        "author": "Wright",
+        "year": "1973",
+        "journal-title": "Philosophical Review"
+      }
+    ],
+    "container-title": [
+      "Philosophical Perspectives"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.1520-8583.2010.00184.x",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://onlinelibrary.wiley.com/wol1/doi/10.1111/j.1520-8583.2010.00184.x/fullpdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          18
+        ]
+      ],
+      "date-time": "2021-11-18T00:48:24Z",
+      "timestamp": 1637196504000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/j.1520-8583.2010.00184.x"
+      }
+    },
+    "subtitle": [
+      "Social Knowing"
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2010,
+          12
+        ]
+      ]
+    },
+    "references-count": 49,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2010,
+            12
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1111/j.1520-8583.2010.00184.x",
+    "relation": {},
+    "ISSN": [
+      "1520-8583"
+    ],
+    "issn-type": [
+      {
+        "value": "1520-8583",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2010,
+          12
+        ]
+      ]
+    }
+  }
+}

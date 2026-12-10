@@ -1,0 +1,244 @@
+{
+  "status": "direct_doi_match",
+  "verification_note": "Corrected direct DOI lookup after title search or edition ambiguity",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          8
+        ]
+      ],
+      "date-time": "2026-11-08T02:28:32Z",
+      "timestamp": 1794104912214,
+      "version": "4.8.0"
+    },
+    "reference-count": 13,
+    "publisher": "Informa UK Limited",
+    "issue": "3",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Social Epistemology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2007,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1080/02691720701674197",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          11,
+          20
+        ]
+      ],
+      "date-time": "2007-11-20T12:03:34Z",
+      "timestamp": 1195560214000
+    },
+    "page": "313-320",
+    "source": "Crossref",
+    "is-referenced-by-count": 59,
+    "title": [
+      "Distributed Cognition without Distributed Knowing"
+    ],
+    "prefix": "10.1080",
+    "volume": "21",
+    "author": [
+      {
+        "given": "Ronald N.",
+        "family": "Giere",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "reference": [
+      {
+        "key": "CIT0001",
+        "volume-title": "Being there: Putting brain, body, and world together again",
+        "author": "Clark Andy",
+        "year": "1997"
+      },
+      {
+        "key": "CIT0002",
+        "volume-title": "The cognitive basis of science",
+        "author": "Giere R. N.",
+        "year": "2002"
+      },
+      {
+        "key": "CIT0003",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226292144.001.0001",
+        "volume-title": "Scientific perspectivism",
+        "author": "Giere R. N.",
+        "year": "2006"
+      },
+      {
+        "key": "CIT0004",
+        "volume-title": "On social facts",
+        "author": "Gilbert Margaret",
+        "year": "1989"
+      },
+      {
+        "key": "CIT0005",
+        "volume-title": "Epistemology and cognition",
+        "author": "Goldman Alvin",
+        "year": "1986"
+      },
+      {
+        "key": "CIT0006",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/1881.001.0001",
+        "volume-title": "Cognition in the wild",
+        "author": "Hutchins Edwin",
+        "year": "1995"
+      },
+      {
+        "key": "CIT0007",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/9780674039681",
+        "volume-title": "Epistemic cultures: How the sciences make knowledge",
+        "author": "Knorr Cetina Karin",
+        "year": "1999"
+      },
+      {
+        "key": "CIT0008",
+        "volume-title": "We have never been modern",
+        "author": "Latour Bruno",
+        "year": "1993"
+      },
+      {
+        "key": "CIT0009",
+        "volume-title": "Proceedings of the third international congress for logic, methodology and philosophy of science",
+        "author": "Popper K. R.",
+        "year": "1968"
+      },
+      {
+        "key": "CIT0010",
+        "doi-asserted-by": "crossref",
+        "first-page": "389",
+        "DOI": "10.5840/jphil2004101826",
+        "volume": "101",
+        "author": "Rupert Robert D.",
+        "year": "2004",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "CIT0011",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/3650.001.0001",
+        "volume-title": "The illusion of conscious will",
+        "author": "Wegener D.",
+        "year": "2002"
+      },
+      {
+        "key": "CIT0012",
+        "volume-title": "Public knowledge: An essay concerning the social dimension of science",
+        "author": "Ziman John",
+        "year": "1968"
+      },
+      {
+        "key": "CIT0013",
+        "volume-title": "Reliable knowledge",
+        "author": "Ziman John",
+        "year": "1978"
+      }
+    ],
+    "container-title": [
+      "Social Epistemology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://www.tandfonline.com/doi/pdf/10.1080/02691720701674197",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          1,
+          22
+        ]
+      ],
+      "date-time": "2025-01-22T18:08:35Z",
+      "timestamp": 1737569315000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.tandfonline.com/doi/abs/10.1080/02691720701674197"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          7
+        ]
+      ]
+    },
+    "references-count": 13,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            2007,
+            7
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/02691720701674197"
+    ],
+    "URL": "https://doi.org/10.1080/02691720701674197",
+    "relation": {},
+    "ISSN": [
+      "0269-1728",
+      "1464-5297"
+    ],
+    "issn-type": [
+      {
+        "value": "0269-1728",
+        "type": "print"
+      },
+      {
+        "value": "1464-5297",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          7
+        ]
+      ]
+    }
+  }
+}

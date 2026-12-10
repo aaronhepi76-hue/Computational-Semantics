@@ -1,0 +1,98 @@
+{
+  "key": "barnett2002when",
+  "query_title": "When and where do we apply what we learn? A taxonomy for far transfer",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "American Psychological Association (APA)",
+    "issue": "4",
+    "DOI": "10.1037/0033-2909.128.4.612",
+    "type": "journal-article",
+    "page": "612-637",
+    "title": [
+      "When and where do we apply what we learn?: A taxonomy for far transfer."
+    ],
+    "volume": "128",
+    "author": [
+      {
+        "given": "Susan M.",
+        "family": "Barnett",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephen J.",
+        "family": "Ceci",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "container-title": [
+      "Psychological Bulletin"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1037/0033-2909.128.4.612",
+    "published": {
+      "date-parts": [
+        [
+          2002
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.4142857142857143,
+      "DOI": "10.5089/9781513553009.001.a001",
+      "title": [
+        "Financial Inclusion: What Have We Learned So Far? What Do We Have to Learn?"
+      ]
+    },
+    {
+      "score": 0.4090909090909091,
+      "DOI": "10.3386/w27888",
+      "title": [
+        "Calculating DAF Payout and What We Learn When We Do It Correctly"
+      ]
+    },
+    {
+      "score": 0.3939393939393939,
+      "DOI": "10.20944/preprints202004.0484.v1",
+      "title": [
+        "CoVID-19: Where We Are, What We Should Do and What We Should Learn"
+      ]
+    },
+    {
+      "score": 0.37606837606837606,
+      "DOI": "10.13056/acamh.13634",
+      "title": [
+        "Autism in females: what we know and where do we go?"
+      ]
+    }
+  ]
+}

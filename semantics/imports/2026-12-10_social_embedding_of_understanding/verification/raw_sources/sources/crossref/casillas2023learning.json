@@ -1,0 +1,778 @@
+{
+  "query": {
+    "key": "casillas2023learning",
+    "title": "Learning language in vivo",
+    "year": 2023,
+    "domain": "language_socialization_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          8
+        ]
+      ],
+      "date-time": "2026-12-08T10:00:56Z",
+      "timestamp": 1796724056536,
+      "version": "4.11.3"
+    },
+    "reference-count": 47,
+    "publisher": "Oxford University Press (OUP)",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              1
+            ]
+          ],
+          "date-time": "2023-02-01T00:00:00Z",
+          "timestamp": 1675209600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://academic.oup.com/pages/standard-publication-reuse-rights"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              11,
+              2
+            ]
+          ],
+          "date-time": "2022-11-02T00:00:00Z",
+          "timestamp": 1667347200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "srcd.onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          3,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>In this article, I advocate for an enriched view of children's linguistic input, with the aim of building sustainable and tangible links between theoretical models of language development and families' everyday experiences. Children's language experiences constrain theoretical models in ways that may illuminate universal learning biases. However, more than that, these experiences provide a staggering array of test cases and demonstrate the stage-setting effects of situational, familial, and societal context on language use and uptake. Centering on activity type as an entry point into context, I outline an approach—which I refer to as language in vivo—that draws on both big- and small-data methods to generate grounded, informative, and representative descriptions of children's input. Minimally, this approach complements recent work that uses more bundled input measures. Maximally, an in vivo approach could inspire new questions, insights, and innovations to broaden the coverage and application of theoretical models to individual communities and families.</jats:p>",
+    "DOI": "10.1111/cdep.12469",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          11,
+          2
+        ]
+      ],
+      "date-time": "2022-11-02T07:11:58Z",
+      "timestamp": 1667373118000
+    },
+    "page": "10-17",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 31,
+    "title": [
+      "Learning language in vivo"
+    ],
+    "prefix": "10.1093",
+    "volume": "17",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5417-0505",
+        "authenticated-orcid": false,
+        "given": "Marisa",
+        "family": "Casillas",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Comparative Human Development, University of Chicago , Chicago, Illinois ,",
+            "place": [
+              "USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "issue": "5",
+        "key": "2026011206031440900_cdep12469-cit-0001",
+        "doi-asserted-by": "crossref",
+        "first-page": "1088",
+        "DOI": "10.1017/S0305000916000416",
+        "article-title": "Multimodal infant-directed communication: How caregivers combine tactile and linguistic cues",
+        "volume": "44",
+        "author": "Abu-Zhaya",
+        "year": "2017",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0002",
+        "first-page": "187",
+        "volume-title": "My biggest research mistake: Adventures and misadventures in psychological research",
+        "author": "Adolph",
+        "year": "2019"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0003",
+        "volume-title": "An automated classifier for child-directed speech from LENA recordings [Conference presentation]",
+        "author": "Bang",
+        "year": "2021"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0004",
+        "first-page": "29",
+        "volume-title": "The emergence of language",
+        "author": "Bates",
+        "year": "1999"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0005",
+        "doi-asserted-by": "crossref",
+        "first-page": "175",
+        "DOI": "10.1017/S0305000906007732",
+        "article-title": "Three is not always a crowd: Contexts of joint attention and language",
+        "volume": "34",
+        "author": "Benigno",
+        "year": "2007",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0006",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1111/desc.12715",
+        "article-title": "Day by day, hour by hour: Naturalistic language input to infants",
+        "volume": "22",
+        "author": "Bergelson",
+        "year": "2019",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0007",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/desc.12724",
+        "article-title": "What do North American babies hear? A large-scale cross-corpus analysis",
+        "volume": "22",
+        "author": "Bergelson",
+        "year": "2019",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0008",
+        "doi-asserted-by": "crossref",
+        "first-page": "51",
+        "DOI": "10.1075/tilar.12.07bro",
+        "volume-title": "Language in interaction: Studies in honor of Eve V. Clark",
+        "author": "Brown",
+        "year": "2014"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0009",
+        "doi-asserted-by": "publisher",
+        "first-page": "111",
+        "DOI": "10.1177/026565908500100113",
+        "article-title": "Child's talk: Learning to use language",
+        "volume": "1",
+        "author": "Bruner",
+        "year": "1985",
+        "journal-title": "Child Language Teaching and Therapy"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0010",
+        "article-title": "A cross-cultural examination of young children's everyday language experiences",
+        "author": "Bunce",
+        "year": "2022",
+        "journal-title": "PsyArXiv"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0011",
+        "doi-asserted-by": "publisher",
+        "first-page": "113",
+        "DOI": "10.1037/0000269-005",
+        "volume-title": "Gesture in language: Development across the lifespan",
+        "author": "Capirci",
+        "year": "2022"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0012",
+        "first-page": "2098",
+        "article-title": "A new workflow for semi-automatized annotations: Tests with long-form naturalistic recordings of children's language environments",
+        "volume": "2017",
+        "author": "Casillas",
+        "year": "2017",
+        "journal-title": "Proceedings of Interspeech"
+      },
+      {
+        "issue": "5",
+        "key": "2026011206031440900_cdep12469-cit-0013",
+        "doi-asserted-by": "publisher",
+        "first-page": "1819",
+        "DOI": "10.1111/cdev.13349",
+        "article-title": "Early language experience in a Tseltal Mayan village",
+        "volume": "91",
+        "author": "Casillas",
+        "year": "2020",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "4",
+        "key": "2026011206031440900_cdep12469-cit-0014",
+        "doi-asserted-by": "crossref",
+        "first-page": "792",
+        "DOI": "10.1017/S0305000920000549",
+        "article-title": "Early language experience in a Papuan community",
+        "volume": "48",
+        "author": "Casillas",
+        "year": "2021",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0015",
+        "volume-title": "Daylong infant sleep and waking annotations from three societies [Unpublished raw data]",
+        "author": "Casillas",
+        "year": "2017"
+      },
+      {
+        "issue": "3",
+        "key": "2026011206031440900_cdep12469-cit-0016",
+        "doi-asserted-by": "crossref",
+        "first-page": "759",
+        "DOI": "10.1111/cdev.12974",
+        "article-title": "Child-directed speech is infrequent in a forager-farmer population: A time allocation study",
+        "volume": "90",
+        "author": "Cristia",
+        "year": "2019",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "10",
+        "key": "2026011206031440900_cdep12469-cit-0017",
+        "doi-asserted-by": "crossref",
+        "first-page": "3843",
+        "DOI": "10.1044/2021_JSLHR-20-00755",
+        "article-title": "Efficient estimation of children's language exposure in two bilingual communities",
+        "volume": "64",
+        "author": "Cychosz",
+        "year": "2021",
+        "journal-title": "Journal of Speech, Language, and Hearing Research"
+      },
+      {
+        "issue": "3",
+        "key": "2026011206031440900_cdep12469-cit-0018",
+        "doi-asserted-by": "publisher",
+        "first-page": "444",
+        "DOI": "10.1002/dev.21831",
+        "article-title": "Automated sensing of daily activity: A new lens into development",
+        "volume": "61",
+        "author": "de Barbaro",
+        "year": "2019",
+        "journal-title": "Developmental Psychobiology"
+      },
+      {
+        "issue": "April",
+        "key": "2026011206031440900_cdep12469-cit-0019",
+        "doi-asserted-by": "crossref",
+        "first-page": "92",
+        "DOI": "10.1016/j.pragma.2018.02.006",
+        "article-title": "Playing at being bilingual: Bilingual performances, stance, and language scaling in Mayan Tzotzil siblings' play",
+        "volume": "144",
+        "author": "de León",
+        "year": "2019",
+        "journal-title": "Journal of Pragmatics"
+      },
+      {
+        "issue": "3",
+        "key": "2026011206031440900_cdep12469-cit-0020",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0151518",
+        "article-title": "Cross-cultural register differences in infant-directed speech: An initial study",
+        "volume": "11",
+        "author": "Farran",
+        "year": "2016",
+        "journal-title": "PLoS One"
+      },
+      {
+        "issue": "2",
+        "key": "2026011206031440900_cdep12469-cit-0021",
+        "doi-asserted-by": "publisher",
+        "first-page": "672",
+        "DOI": "10.1111/cdev.13495",
+        "article-title": "Comparing automatic and manual measures of parent–infant conversational turns: A word of caution",
+        "volume": "92",
+        "author": "Ferjan Ramírez",
+        "year": "2021",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "January",
+        "key": "2026011206031440900_cdep12469-cit-0022",
+        "article-title": "Self-directed learning by preschoolers in a naturalistic overhearing context",
+        "volume": "206",
+        "author": "Foushee",
+        "year": "2021",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0023",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/11577.001.0001",
+        "volume-title": "Variability and consistency in early language learning: The Wordbank project",
+        "author": "Frank",
+        "year": "2021"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0024",
+        "first-page": "279",
+        "volume-title": "Roots of human sociality: Culture, cognition and interaction",
+        "author": "Gaskins",
+        "year": "2006"
+      },
+      {
+        "issue": "4",
+        "key": "2026011206031440900_cdep12469-cit-0025",
+        "doi-asserted-by": "crossref",
+        "first-page": "633",
+        "DOI": "10.1017/cnj.2018.20",
+        "article-title": "Activity types and child-directed speech: A comparison between French, Tunisian Arabic and English",
+        "volume": "63",
+        "author": "Glas",
+        "year": "2018",
+        "journal-title": "Canadian Journal of Linguistics/Revue canadienne de linguistique"
+      },
+      {
+        "issue": "2",
+        "key": "2026011206031440900_cdep12469-cit-0026",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1177/1525740110367826",
+        "article-title": "Assessing children's home language environments using automatic speech recognition technology",
+        "volume": "32",
+        "author": "Greenwood",
+        "year": "2011",
+        "journal-title": "Communication Disorders Quarterly"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0027",
+        "doi-asserted-by": "crossref",
+        "first-page": "20",
+        "DOI": "10.1177/09637214211057836",
+        "article-title": "Toward a “standard model” of early language learning",
+        "volume": "31",
+        "author": "Kachergis",
+        "year": "2022",
+        "journal-title": "Current Directions in Psychological Science"
+      },
+      {
+        "issue": "4",
+        "key": "2026011206031440900_cdep12469-cit-0028",
+        "doi-asserted-by": "crossref",
+        "first-page": "372",
+        "DOI": "10.1016/S0163-6383(02)00086-3",
+        "article-title": "Universality and specificity in infant-directed speech: Pitch modifications as a function of infant age and sex in a tonal and non-tonal language",
+        "volume": "24",
+        "author": "Kitamura",
+        "year": "2001",
+        "journal-title": "Infant Behavior and Development"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0029",
+        "doi-asserted-by": "crossref",
+        "first-page": "465",
+        "DOI": "10.1121/1.1577560",
+        "article-title": "Production benefits of childhood overhearing",
+        "volume": "114",
+        "author": "Knightly",
+        "year": "2003",
+        "journal-title": "The Journal of the Acoustical Society of America"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0030",
+        "volume-title": "The CHILDES project: Tools for analyzing talk",
+        "author": "MacWhinney",
+        "year": "2000",
+        "edition": "3rd ed."
+      },
+      {
+        "issue": "4",
+        "key": "2026011206031440900_cdep12469-cit-0031",
+        "doi-asserted-by": "crossref",
+        "first-page": "274",
+        "DOI": "10.1111/cdep.12425",
+        "article-title": "Beyond counting words: A paradigm shift for the study of language acquisition",
+        "volume": "15",
+        "author": "Masek",
+        "year": "2021",
+        "journal-title": "Child Development Perspectives"
+      },
+      {
+        "issue": "2",
+        "key": "2026011206031440900_cdep12469-cit-0032",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1111/desc.13180",
+        "article-title": "Rethinking the phonetics of baby-talk: Differences across Canada and Vanuatu in the articulation of mothers' speech to infants",
+        "volume": "25",
+        "author": "McClay",
+        "year": "2022",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0033",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3389/fpsyg.2021.710636",
+        "article-title": "Quantifying everyday ecologies: Principles for manual annotation of many hours of infants' lives",
+        "volume": "12",
+        "author": "Mendoza",
+        "year": "2021",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0034",
+        "first-page": "3005",
+        "volume-title": "Proceedings of the 42nd annual virtual meeting of the Cognitive Science Society",
+        "author": "Montag",
+        "year": "2020"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0035",
+        "first-page": "276",
+        "volume-title": "Culture theory: Essays on mind, self, and emotion",
+        "author": "Ochs",
+        "year": "1984"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0036",
+        "doi-asserted-by": "crossref",
+        "first-page": "95",
+        "DOI": "10.1017/S0305000900012071",
+        "article-title": "Children learn from speech not addressed to them: The case of personal pronouns",
+        "volume": "15",
+        "author": "Oshima-Takane",
+        "year": "1988",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0037",
+        "doi-asserted-by": "crossref",
+        "first-page": "85",
+        "DOI": "10.1017/S0305000900000313",
+        "article-title": "Quiché Mayan speech to children",
+        "volume": "13",
+        "author": "Pye",
+        "year": "1986",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "issue": "2",
+        "key": "2026011206031440900_cdep12469-cit-0038",
+        "doi-asserted-by": "crossref",
+        "first-page": "818",
+        "DOI": "10.3758/s13428-020-01460-x",
+        "article-title": "ALICE: An open-source tool for automatic measurement of phoneme, syllable, and word counts from child-centered daylong recordings",
+        "volume": "53",
+        "author": "Räsänen",
+        "year": "2021",
+        "journal-title": "Behavior Research Methods"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0039",
+        "doi-asserted-by": "crossref",
+        "first-page": "175",
+        "DOI": "10.1146/annurev.psych.54.101601.145118",
+        "article-title": "Firsthand learning through intent participation",
+        "volume": "54",
+        "author": "Rogoff",
+        "year": "2003",
+        "journal-title": "Annual Review of Psychology"
+      },
+      {
+        "issue": "1",
+        "key": "2026011206031440900_cdep12469-cit-0040",
+        "doi-asserted-by": "publisher",
+        "first-page": "201",
+        "DOI": "10.1146/annurev-devpsych-042220-121816",
+        "article-title": "Language development in context",
+        "volume": "2",
+        "author": "Rowe",
+        "year": "2020",
+        "journal-title": "Annual Review of Developmental Psychology"
+      },
+      {
+        "issue": "5",
+        "key": "2026011206031440900_cdep12469-cit-0041",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pbio.3001630",
+        "article-title": "The function and evolution of child-directed communication",
+        "volume": "20",
+        "author": "Schick",
+        "year": "2022",
+        "journal-title": "PLoS Biology"
+      },
+      {
+        "issue": "5",
+        "key": "2026011206031440900_cdep12469-cit-0042",
+        "doi-asserted-by": "crossref",
+        "first-page": "659",
+        "DOI": "10.1111/j.1467-7687.2012.01168.x",
+        "article-title": "Language input and acquisition in a Mayan village: How important is directed speech?",
+        "volume": "15",
+        "author": "Shneidman",
+        "year": "2012",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "issue": "S1",
+        "key": "2026011206031440900_cdep12469-cit-0043",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1017/S0305000914000166",
+        "article-title": "Before the beginning: The development of tools of the trade",
+        "volume": "41",
+        "author": "Slobin",
+        "year": "2014",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "key": "2026011206031440900_cdep12469-cit-0044",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3389/fpsyg.2021.708887",
+        "article-title": "English-speaking adults' labeling of child-and adult-directed speech across languages and its relationship to perception of affect",
+        "volume": "12",
+        "author": "Soderstrom",
+        "year": "2021",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "2026011206031440900_cdep12469-cit-0045",
+        "doi-asserted-by": "crossref",
+        "first-page": "1303",
+        "DOI": "10.1111/cdev.13072",
+        "article-title": "Reexamining the verbal environments of children from different socioeconomic backgrounds",
+        "volume": "90",
+        "author": "Sperry",
+        "year": "2019",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "6",
+        "key": "2026011206031440900_cdep12469-cit-0046",
+        "doi-asserted-by": "publisher",
+        "first-page": "2135",
+        "DOI": "10.1111/cdev.13089",
+        "article-title": "Routine language: Speech directed to infants during home activities",
+        "volume": "90",
+        "author": "Tamis-LeMonda",
+        "year": "2019",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "3",
+        "key": "2026011206031440900_cdep12469-cit-0047",
+        "doi-asserted-by": "crossref",
+        "first-page": "405",
+        "DOI": "10.1037/dev0001285",
+        "article-title": "Mothers talk about infants' actions: How verbs correspond to infants' real-time behavior",
+        "volume": "58",
+        "author": "West",
+        "year": "2022",
+        "journal-title": "Developmental Psychology"
+      }
+    ],
+    "container-title": [
+      "Child Development Perspectives"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/cdep.12469",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/cdep.12469",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://academic.oup.com/cdpers/article-pdf/17/1/10/63949580/cdep12469.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "https://academic.oup.com/cdpers/article-pdf/17/1/10/63949580/cdep12469.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          1,
+          12
+        ]
+      ],
+      "date-time": "2026-01-12T11:04:59Z",
+      "timestamp": 1768215899000
+    },
+    "score": 18.332947,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/cdpers/article/17/1/10/8222242"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          1
+        ]
+      ]
+    },
+    "references-count": 47,
+    "journal-issue": {
+      "issue": "1",
+      "published-online": {
+        "date-parts": [
+          [
+            2023,
+            2,
+            1
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            3,
+            1
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1111/cdep.12469",
+    "ISSN": [
+      "1750-8592",
+      "1750-8606"
+    ],
+    "issn-type": [
+      {
+        "value": "1750-8592",
+        "type": "print"
+      },
+      {
+        "value": "1750-8606",
+        "type": "electronic"
+      }
+    ],
+    "published-other": {
+      "date-parts": [
+        [
+          2023,
+          3
+        ]
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          1
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2022-11-02",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.5555555555555556,
+      "title": [
+        "THE AIMS OF LANGUAGE LEARNING"
+      ],
+      "DOI": "10.1111/j.1467-1770.1960.tb00179.x"
+    },
+    {
+      "score": 0.5154639175257731,
+      "title": [
+        "Learning a Tonal Language by Attending to the Tone: An In Vivo Experiment"
+      ],
+      "DOI": "10.1111/j.1467-9922.2011.00673.x"
+    },
+    {
+      "score": 0.265625,
+      "title": [
+        "Second Language Acquisition, Language Learning, and Language Learning within an Intercultural Orientation"
+      ],
+      "DOI": "10.1002/9781118482070.ch3"
+    },
+    {
+      "score": 0.1951219512195122,
+      "title": [
+        "Vivo de Zamenhof"
+      ],
+      "DOI": "10.1075/lplp.32.1.11ton"
+    }
+  ]
+}

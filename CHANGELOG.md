@@ -2,6 +2,20 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-10
+
+### Two owner-supplied packages imported and verified
+- `semantics/imports/` holds two packages produced by another LLM-assisted system outside
+  this repository's pipeline: a research review of CFS against commit `d23ea42`, and a
+  literature review on the social embedding of human understanding. They are not evidential
+  content, and none of their references was merged into `bibliography/references.bib`
+  (`semantics/imports/README.md`).
+- `semantics/audit/08_imported_packages_verification.md` records nine LLM-assisted
+  verification passes: per-claim verdicts, corrections, and what was not checked.
+- `semantics/spec/04_decision_brief.md` (the decisions ledger) gained section 7 with twenty
+  candidate additions, X1–X20. They have no options or recommendations yet and nothing in
+  them is approved. `CLAUDE.md`, `README.md` and `semantics/README.md` now point to the ledger.
+
 ## 2026-12-08
 
 ### Verification kernel fixes after audit 05

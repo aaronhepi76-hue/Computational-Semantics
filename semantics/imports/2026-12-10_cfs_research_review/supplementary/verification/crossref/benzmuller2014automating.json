@@ -1,0 +1,95 @@
+{
+  "key": "benzmuller2014automating",
+  "query_title": "Automating Gödel’s ontological proof of God’s existence with higher-order automated theorem provers",
+  "match_score": 0.9463414634146341,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "IOS Press",
+    "published-print": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Kurt G&amp;ouml;del's ontological argument for God's existence has been formalized and automated on a computer with higher-order automated theorem provers. From G&amp;ouml;del's premises, the computer proved: necessarily, there exists God. On the other hand, the theorem provers have also confirmed prominent criticism on G&amp;ouml;del's ontological argument, and they found some new results about it.</jats:p>",
+    "DOI": "10.3233/978-1-61499-419-0-93",
+    "type": "book-chapter",
+    "title": [
+      "Automating G&amp;ouml;del's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers"
+    ],
+    "author": [
+      {
+        "family": "Benzm&uuml;ller Christoph",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "family": "Woltzenlogel Paleo Bruno",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Frontiers in Artificial Intelligence and Applications",
+      "ECAI 2014"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.3233/978-1-61499-419-0-93",
+    "published": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5617977528089888,
+      "DOI": "10.52843/cassyni.mzb6mh",
+      "title": [
+        "Gödel’s Ontological Proof of the Existence of God and its Consistency Consequences"
+      ]
+    },
+    {
+      "score": 0.5444444444444444,
+      "DOI": "10.12775/llp.2007.009",
+      "title": [
+        "Is the ontological proof for God’s existence an ontological proof for God’s existence?"
+      ]
+    },
+    {
+      "score": 0.4155844155844156,
+      "DOI": "10.70675/5b3981d5zd1ecz4a42za770z3ef7f54f2c8f",
+      "title": [
+        "Integrating Automated Theorem Provers in Proof Assistants"
+      ]
+    },
+    {
+      "score": 0.36507936507936506,
+      "DOI": "10.1515/9783110688962-014",
+      "title": [
+        "Kant on the Ontological Proof"
+      ]
+    }
+  ]
+}

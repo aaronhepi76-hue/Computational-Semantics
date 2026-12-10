@@ -1,0 +1,296 @@
+{
+  "query": {
+    "key": "kohn2008trust",
+    "title": "Trust",
+    "year": 2008,
+    "domain": "trust_book"
+  },
+  "match_score": 0.11764705882352941,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          11
+        ]
+      ],
+      "date-time": "2026-11-11T06:08:52Z",
+      "timestamp": 1794377332058,
+      "version": "4.9.0"
+    },
+    "edition-number": "1",
+    "reference-count": 0,
+    "publisher": "Cambridge University Press",
+    "isbn-type": [
+      {
+        "value": "9780521098380",
+        "type": "print"
+      },
+      {
+        "value": "9780521203432",
+        "type": "print"
+      },
+      {
+        "value": "9780511620966",
+        "type": "electronic"
+      }
+    ],
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2010,
+              1,
+              26
+            ]
+          ],
+          "date-time": "2010-01-26T00:00:00Z",
+          "timestamp": 1264464000000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 12801,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          1975,
+          1,
+          9
+        ]
+      ]
+    },
+    "abstract": "<jats:p>A concise but unusually comprehensive handbook for the students of Old French. Based on Dr Einhorn's very successful introductory lecture course for undergraduates, this book describes the phonology, morphology and syntax of standard Old French, paying attention also to the main dialect forms. There are numerous examples in the text; the book also gives representative passages of some length, and a glossary. Students taking university courses and scholars teaching themselves should find in this book an ideal combination of features in a handy format.</jats:p>",
+    "DOI": "10.1017/cbo9780511620966",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2010,
+          2,
+          2
+        ]
+      ],
+      "date-time": "2010-02-02T15:36:48Z",
+      "timestamp": 1265125008000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 12,
+    "title": [
+      "Old French"
+    ],
+    "prefix": "10.1017",
+    "author": [
+      {
+        "given": "E.",
+        "family": "Einhorn",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2010,
+          1,
+          26
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ],
+      "date-time": "2022-10-13T22:11:52Z",
+      "timestamp": 1665699112000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/9780511620966/type/book"
+      }
+    },
+    "subtitle": [
+      "A Concise Handbook"
+    ],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1975,
+          1,
+          9
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780521098380",
+      "9780521203432",
+      "9780511620966"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1017/cbo9780511620966",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.012",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.015",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.024",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.021",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.014",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.017",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.019",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.013",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.022",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.023",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.016",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.020",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.025",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511620966.018",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1975,
+          1,
+          9
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

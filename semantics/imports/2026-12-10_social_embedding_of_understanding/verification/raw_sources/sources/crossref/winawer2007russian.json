@@ -1,0 +1,457 @@
+{
+  "query": {
+    "key": "winawer2007russian",
+    "title": "Russian blues reveal effects of language on color discrimination",
+    "year": 2007,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ],
+      "date-time": "2026-12-04T07:32:26Z",
+      "timestamp": 1796369546536,
+      "version": "4.11.3"
+    },
+    "reference-count": 27,
+    "publisher": "National Academy of Sciences",
+    "issue": "19",
+    "content-domain": {
+      "domain": [
+        "www.pnas.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Proc. Natl. Acad. Sci. U.S.A."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2007,
+          5,
+          8
+        ]
+      ]
+    },
+    "abstract": "<jats:p>\n                    English and Russian color terms divide the color spectrum differently. Unlike English, Russian makes an obligatory distinction between lighter blues (“goluboy”) and darker blues (“siniy”). We investigated whether this linguistic difference leads to differences in color discrimination. We tested English and Russian speakers in a speeded color discrimination task using blue stimuli that spanned the siniy/goluboy border. We found that Russian speakers were faster to discriminate two colors when they fell into different linguistic categories in Russian (one siniy and the other goluboy) than when they were from the same linguistic category (both siniy or both goluboy). Moreover, this category advantage was eliminated by a verbal, but not a spatial, dual task. These effects were stronger for difficult discriminations (i.e., when the colors were perceptually close) than for easy discriminations (i.e., when the colors were further apart). English speakers tested on the identical stimuli did not show a category advantage in any of the conditions. These results demonstrate that (\n                    <jats:italic>i</jats:italic>\n                    ) categories in language affect performance on simple perceptual color tasks and (\n                    <jats:italic>ii</jats:italic>\n                    ) the effect of language is online (and can be disrupted by verbal interference).\n                  </jats:p>",
+    "DOI": "10.1073/pnas.0701644104",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          4,
+          30
+        ]
+      ],
+      "date-time": "2007-04-30T21:19:10Z",
+      "timestamp": 1177967950000
+    },
+    "page": "7780-7785",
+    "update-policy": "https://doi.org/10.1073/pnas.cm10313",
+    "source": "Crossref",
+    "is-referenced-by-count": 596,
+    "title": [
+      "Russian blues reveal effects of language on color discrimination"
+    ],
+    "prefix": "10.1073",
+    "volume": "104",
+    "author": [
+      {
+        "given": "Jonathan",
+        "family": "Winawer",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "*Department of Brain and Cognitive Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139-4307;"
+          },
+          {
+            "name": "Department of Psychology, Stanford University, Stanford, CA 94305"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nathan",
+        "family": "Witthoft",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "*Department of Brain and Cognitive Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139-4307;"
+          },
+          {
+            "name": "Department of Psychology, Stanford University, Stanford, CA 94305"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Michael C.",
+        "family": "Frank",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "*Department of Brain and Cognitive Sciences, Massachusetts Institute of Technology, Cambridge, MA 02139-4307;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lisa",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Neurology, David Geffen School of Medicine, University of California, Los Angeles, CA 90095-1769;"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alex R.",
+        "family": "Wade",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Brain Imaging Center, Smith–Kettlewell Eye Research Institute, San Francisco, CA 94115; and"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lera",
+        "family": "Boroditsky",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, Stanford University, Stanford, CA 94305"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "341",
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          5,
+          8
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_3_1_1_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0305000998003468"
+      },
+      {
+        "key": "e_1_3_3_1_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1069397104267888"
+      },
+      {
+        "key": "e_1_3_3_1_3_2",
+        "volume-title": "Basic Color Terms: Their Universality and Evolution",
+        "author": "Berlin B",
+        "year": "1969",
+        "unstructured": "B Berlin, P Kay Basic Color Terms: Their Universality and Evolution (Univ of California Press, Berkeley, CA, 1969)."
+      },
+      {
+        "key": "e_1_3_3_1_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cogpsych.2004.10.001"
+      },
+      {
+        "key": "e_1_3_3_1_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.129.3.369"
+      },
+      {
+        "key": "e_1_3_3_1_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0032606"
+      },
+      {
+        "key": "e_1_3_3_1_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00489"
+      },
+      {
+        "key": "e_1_3_3_1_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(72)90011-4"
+      },
+      {
+        "key": "e_1_3_3_1_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1979.81.3.02a00040"
+      },
+      {
+        "key": "e_1_3_3_1_10_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1984.86.1.02a00050"
+      },
+      {
+        "key": "e_1_3_3_1_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(76)90001-9"
+      },
+      {
+        "key": "e_1_3_3_1_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1348/0007126042369820"
+      },
+      {
+        "key": "e_1_3_3_1_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03196095"
+      },
+      {
+        "key": "e_1_3_3_1_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.2044-8295.1997.tb02653.x"
+      },
+      {
+        "key": "e_1_3_3_1_15_2",
+        "volume-title": "Language, Thought, and Reality: Selected Writings",
+        "author": "Whorf BL",
+        "year": "1956",
+        "unstructured": "BL Whorf Language, Thought, and Reality: Selected Writings (Technol Press of MIT, Cambridge, MA, 1956)."
+      },
+      {
+        "key": "e_1_3_3_1_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.2044-8295.1998.tb02669.x"
+      },
+      {
+        "key": "e_1_3_3_1_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.133.4.554"
+      },
+      {
+        "key": "e_1_3_3_1_18_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03209345"
+      },
+      {
+        "key": "e_1_3_3_1_19_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/e412952005-009"
+      },
+      {
+        "key": "e_1_3_3_1_20_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "113",
+        "DOI": "10.7551/mitpress/4117.003.0012",
+        "volume-title": "Language in Mind: Advances in the Study of Language and Thought",
+        "author": "Munnich E",
+        "year": "2003",
+        "unstructured": "E Munnich, B Landau Language in Mind: Advances in the Study of Language and Thought, eds D Gentner, S Goldin-Meadow (MIT Press, Cambridge, MA), pp. 113–157 (2003)."
+      },
+      {
+        "key": "e_1_3_3_1_21_2",
+        "unstructured": "N Witthoft J Winawer L Wu M Frank A Wade L Boroditsky eds R Alterman D Kirsh (Lawrence Erlbaum Mahwah NJ 2003)."
+      },
+      {
+        "key": "e_1_3_3_1_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0610132104"
+      },
+      {
+        "key": "e_1_3_3_1_23_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0509868103"
+      },
+      {
+        "key": "e_1_3_3_1_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00308884"
+      },
+      {
+        "key": "e_1_3_3_1_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.123.2.178"
+      },
+      {
+        "key": "e_1_3_3_1_26_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0926-6410(96)00039-0"
+      },
+      {
+        "key": "e_1_3_3_1_27_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0024-3841(90)90068-V"
+      }
+    ],
+    "container-title": [
+      "Proceedings of the National Academy of Sciences"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://pnas.org/doi/pdf/10.1073/pnas.0701644104",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          13
+        ]
+      ],
+      "date-time": "2024-02-13T20:07:27Z",
+      "timestamp": 1707854847000
+    },
+    "score": 40.074566,
+    "resource": {
+      "primary": {
+        "URL": "https://pnas.org/doi/full/10.1073/pnas.0701644104"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          5,
+          8
+        ]
+      ]
+    },
+    "references-count": 27,
+    "journal-issue": {
+      "issue": "19",
+      "published-print": {
+        "date-parts": [
+          [
+            2007,
+            5,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1073/pnas.0701644104"
+    ],
+    "URL": "https://doi.org/10.1073/pnas.0701644104",
+    "ISSN": [
+      "0027-8424",
+      "1091-6490"
+    ],
+    "issn-type": [
+      {
+        "value": "0027-8424",
+        "type": "print"
+      },
+      {
+        "value": "1091-6490",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          5,
+          8
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2006-09-22",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2007-05-08",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.8368794326241135,
+      "title": [
+        "Russian blues reveal the limits of language influencing colour discrimination"
+      ],
+      "DOI": "10.1016/j.cognition.2020.104281"
+    },
+    {
+      "score": 0.6243386243386243,
+      "title": [
+        "Corrigendum to ‘Russian blues reveal the limits of language influencing colour discrimination’ [Cognition 201, August 2020, 104281]"
+      ],
+      "DOI": "10.1016/j.cognition.2026.106566"
+    },
+    {
+      "score": 0.5789473684210527,
+      "title": [
+        "No effect of Italian blues on color discrimination"
+      ],
+      "DOI": "10.31234/osf.io/p54wm"
+    },
+    {
+      "score": 0.5192307692307693,
+      "title": [
+        "Russian 'blues': Controversies of basicness"
+      ],
+      "DOI": "10.1075/z.137.07par"
+    }
+  ]
+}

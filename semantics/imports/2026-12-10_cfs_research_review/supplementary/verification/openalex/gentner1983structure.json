@@ -1,0 +1,67 @@
+{
+  "id": "https://openalex.org/W2026161499",
+  "doi": "https://doi.org/10.1207/s15516709cog0702_3",
+  "title": "Structure-mapping: A theoretical framework for analogy",
+  "publication_year": 1983,
+  "authors": [
+    "Dedre Gentner"
+  ],
+  "primary_location": {
+    "id": "doi:10.1207/s15516709cog0702_3",
+    "doi": "https://doi.org/10.1207/s15516709cog0702_3",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1207/s15516709cog0702_3",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S78735424",
+      "display_name": "Cognitive Science",
+      "issn_l": "0364-0213",
+      "issn": [
+        "0364-0213",
+        "1551-6709"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "cwts-core",
+        "dongbi-c",
+        "erih-plus",
+        "jufo-2",
+        "ki-jl-2",
+        "medline",
+        "norway-2",
+        "poland-100",
+        "russia-white-list-2",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320595",
+      "host_organization_name": "Wiley",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320595"
+      ],
+      "host_organization_lineage_names": [
+        "Wiley"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Cognitive Science",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1207/s15516709cog0702_3",
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "A theory of analogy must describe how the meaning of an analogy is derived from the meanings of its parts. In the structure-mapping theory, the interpretation rules are characterized as implicit rules for mapping knowledge about a base domain into a target domain. Two important features of the theory are (a) the rules depend only on syntactic properties of the knowledge representation, and not on the specific content of the domains; and (b) the theoretical framework allows analogies to be distinguished cleanly from literal similarity statements, applications of abstractions, and other kinds of comparisons. Two mapping principles are described: (a) Relations between objects, rather than attributes of objects, are mapped from base to target; and (b) The particular relations mapped are determined by systematicity, as defined by the existence of higher-order relations.",
+  "type": "article"
+}

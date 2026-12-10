@@ -1,0 +1,175 @@
+{
+  "query": {
+    "key": "schutz1962collected",
+    "title": "Collected Papers I: The Problem of Social Reality",
+    "year": 1962,
+    "domain": "sociology_phenomenology_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2024,
+          8,
+          8
+        ]
+      ],
+      "date-time": "2024-08-08T03:15:22Z",
+      "timestamp": 1723086922973
+    },
+    "reference-count": 0,
+    "publisher": "Philosophy Documentation Center",
+    "issue": "3",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "DOI": "10.5840/ipq19633318",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2012,
+          8,
+          9
+        ]
+      ],
+      "date-time": "2012-08-09T17:52:56Z",
+      "timestamp": 1344534776000
+    },
+    "page": "465-473",
+    "source": "Crossref",
+    "is-referenced-by-count": 2,
+    "title": [
+      "Collected Papers I"
+    ],
+    "prefix": "10.5840",
+    "volume": "3",
+    "author": [
+      {
+        "given": "Robert M.",
+        "family": "Barry",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "name": "Philosophy Documentation Center",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "3884",
+    "published-online": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "container-title": [
+      "International Philosophical Quarterly"
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2020,
+          5,
+          19
+        ]
+      ],
+      "date-time": "2020-05-19T20:26:41Z",
+      "timestamp": 1589920001000
+    },
+    "score": 32.18318,
+    "resource": {
+      "primary": {
+        "URL": "http://www.pdcnet.org/oom/service?url_ver=Z39.88-2004&rft_val_fmt=&rft.imuse_id=ipq_1963_0003_0003_0465_0473&svc_id=info:www.pdcnet.org/collection"
+      }
+    },
+    "subtitle": [
+      "The Problem of Social Reality"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "3",
+      "published-online": {
+        "date-parts": [
+          [
+            1963
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "ipq_1963_0003_0003_0465_0473"
+    ],
+    "URL": "https://doi.org/10.5840/ipq19633318",
+    "ISSN": [
+      "0019-0365"
+    ],
+    "issn-type": [
+      {
+        "type": "print",
+        "value": "0019-0365"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1963
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.8888888888888888,
+      "title": [
+        "Book Review: Collected Papers, I. The Problem of Social Reality"
+      ],
+      "DOI": "10.1177/002216786300300113"
+    },
+    {
+      "score": 0.7532467532467533,
+      "title": [
+        "The Problem of Social Reality"
+      ],
+      "DOI": "10.1007/978-94-017-1077-0_6"
+    },
+    {
+      "score": 0.627906976744186,
+      "title": [
+        "Don Quixote and the Problem of Reality"
+      ],
+      "DOI": "10.1007/978-94-010-1340-6_7"
+    },
+    {
+      "score": 0.627906976744186,
+      "title": [
+        "Don Quixote and the Problem of Reality"
+      ],
+      "DOI": "10.1007/978-94-017-6854-2_7"
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "query": {
+    "key": "osmundsen2021partisan",
+    "title": "Partisan polarization is the primary psychological motivation behind political fake news sharing on Twitter",
+    "year": 2021,
+    "domain": "online_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          2
+        ]
+      ],
+      "date-time": "2026-12-02T02:27:00Z",
+      "timestamp": 1796178420424,
+      "version": "4.11.3"
+    },
+    "reference-count": 51,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              5,
+              6
+            ]
+          ],
+          "date-time": "2021-05-06T00:00:00Z",
+          "timestamp": 1620259200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Am Polit Sci Rev"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          8
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    The rise of “fake news” is a major concern in contemporary Western democracies. Yet, research on the psychological motivations behind the spread of political fake news on social media is surprisingly limited. Are citizens who share fake news\n                    <jats:italic>ignorant</jats:italic>\n                    and lazy? Are they fueled by sinister motives, seeking to\n                    <jats:italic>disrupt</jats:italic>\n                    the social status quo? Or do they seek to attack partisan opponents in an increasingly\n                    <jats:italic>polarized</jats:italic>\n                    political environment? This article is the first to test these competing hypotheses based on a careful mapping of psychological profiles of over 2,300 American Twitter users linked to behavioral sharing data and sentiment analyses of more than 500,000 news story headlines. The findings contradict the ignorance perspective but provide some support for the disruption perspective and strong support for the partisan polarization perspective. Thus, individuals who report hating their political opponents are the most likely to share political fake news and selectively share content that is useful for derogating these opponents. Overall, our findings show that fake news sharing is fueled by the same psychological motivations that drive other forms of partisan behavior, including sharing partisan news from traditional and credible news sources.\n                  </jats:p>",
+    "DOI": "10.1017/s0003055421000290",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          5,
+          6
+        ]
+      ],
+      "date-time": "2021-05-06T02:54:08Z",
+      "timestamp": 1620269648000
+    },
+    "page": "999-1015",
+    "source": "Crossref",
+    "is-referenced-by-count": 397,
+    "title": [
+      "Partisan Polarization Is the Primary Psychological Motivation behind Political Fake News Sharing on Twitter"
+    ],
+    "prefix": "10.1017",
+    "volume": "115",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6234-5624",
+        "authenticated-orcid": false,
+        "given": "MATHIAS",
+        "family": "OSMUNDSEN",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2624-9221",
+        "authenticated-orcid": false,
+        "given": "ALEXANDER",
+        "family": "BOR",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "PETER BJERREGAARD",
+        "family": "VAHLSTRUP",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5588-5155",
+        "authenticated-orcid": false,
+        "given": "ANJA",
+        "family": "BECHMANN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6782-5635",
+        "authenticated-orcid": false,
+        "given": "MICHAEL BANG",
+        "family": "PETERSEN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          5,
+          6
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "S0003055421000290_r37",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2018.06.011"
+      },
+      {
+        "key": "S0003055421000290_r10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.paid.2014.01.016"
+      },
+      {
+        "key": "S0003055421000290_r35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ajps.12234"
+      },
+      {
+        "key": "S0003055421000290_r39",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41586-021-03344-2"
+      },
+      {
+        "key": "S0003055421000290_r1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/pops.12479"
+      },
+      {
+        "key": "S0003055421000290_r7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797615594620"
+      },
+      {
+        "key": "S0003055421000290_r13",
+        "first-page": "33",
+        "article-title": "Political Cynicism: Conceptualization, Operationalization, and Explanation",
+        "volume": "3",
+        "author": "Dekker",
+        "year": "2012",
+        "journal-title": "Politics, Culture and Society"
+      },
+      {
+        "key": "S0003055421000290_r12",
+        "unstructured": "Crowell, Colin . 2017. “Our Approach to Bots and Misinformation.” Twitter (blog). June 14, 2017. https://blog.twitter.com/official/en_us/topics/company/2017/Our-Approach-Bots-Misinformation.html."
+      },
+      {
+        "key": "S0003055421000290_r40",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31234/osf.io/kaby9"
+      },
+      {
+        "key": "S0003055421000290_r43",
+        "unstructured": "Silverman, Craig . 2016. “This Analysis Shows How Fake Election News Stories Outperformed Real News on Facebook.” BuzzfeedNews (blog). https://www.buzzfeed.com/craigsilverman/viral-fake-election-news-outperformed-real-news-on-facebook."
+      },
+      {
+        "key": "S0003055421000290_r17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1065912916652503"
+      },
+      {
+        "key": "S0003055421000290_r24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41562-020-0833-x"
+      },
+      {
+        "key": "S0003055421000290_r46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1540-5907.2006.00214.x"
+      },
+      {
+        "key": "S0003055421000290_r19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aau2706"
+      },
+      {
+        "key": "S0003055421000290_r45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1460-2466.2010.01497.x"
+      },
+      {
+        "key": "S0003055421000290_r49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aap9559"
+      },
+      {
+        "key": "S0003055421000290_r8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1618923114"
+      },
+      {
+        "key": "S0003055421000290_r21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/003355305775097542"
+      },
+      {
+        "key": "S0003055421000290_r34",
+        "first-page": "214",
+        "article-title": "Uncivil Agreement: How Politics Became Our Identity",
+        "volume": "21",
+        "author": "Mason",
+        "year": "2018",
+        "journal-title": "Public Integrity"
+      },
+      {
+        "key": "S0003055421000290_r48",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/jod.2017.0064"
+      },
+      {
+        "key": "S0003055421000290_r51",
+        "unstructured": "Wojcik, Stefan , and Hughes, Adam . 2019. “Sizing Up Twitter Users.” Pew Research Center. April 24, 2019. https://www.pewresearch.org/internet/2019/04/24/sizing-up-twitter-users/."
+      },
+      {
+        "key": "S0003055421000290_r36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1806781116"
+      },
+      {
+        "key": "S0003055421000290_r25",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0894439310397146"
+      },
+      {
+        "key": "S0003055421000290_r3",
+        "article-title": "Trends in the Diffusion of Misinformation on Social Media",
+        "volume": "6",
+        "author": "Allcott",
+        "year": "2020",
+        "journal-title": "Research and Politics"
+      },
+      {
+        "key": "S0003055421000290_r31",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/15205436.2018.1429635"
+      },
+      {
+        "key": "S0003055421000290_r41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.31234/osf.io/6m4ts"
+      },
+      {
+        "key": "S0003055421000290_r22",
+        "unstructured": "Guess, Andrew , Lyons, Benjamin , Montgomery, Jacob M. , Nyhan, Brendan , and Reifler, Jason . 2019. “Fake News, Facebook Ads, and Misperceptions.” Schoolinfosystem.org. February 15, 2019. https://www.schoolinfosystem.org/2019/02/15/fake-news-facebook-ads-and-misperceptions%E2%80%A0-assessing-information-quality-in-the-2018-u-s-midterm-election-campaign/."
+      },
+      {
+        "key": "S0003055421000290_r30",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aao2998"
+      },
+      {
+        "key": "S0003055421000290_r26",
+        "volume-title": "Ethnic Groups in Conflict",
+        "author": "Horowitz",
+        "year": "2000"
+      },
+      {
+        "key": "S0003055421000290_r20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-polisci-040811-115123"
+      },
+      {
+        "key": "S0003055421000290_r2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780198835943.001.0001"
+      },
+      {
+        "key": "S0003055421000290_r14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/11503-000"
+      },
+      {
+        "key": "S0003055421000290_r29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.108.3.480"
+      },
+      {
+        "key": "S0003055421000290_r11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461444818769689"
+      },
+      {
+        "key": "S0003055421000290_r32",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/688223"
+      },
+      {
+        "key": "S0003055421000290_r4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461444820969893"
+      },
+      {
+        "key": "S0003055421000290_r18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jcom.12103"
+      },
+      {
+        "key": "S0003055421000290_r50",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21670811.2019.1653208"
+      },
+      {
+        "key": "S0003055421000290_r33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ajps.12008"
+      },
+      {
+        "key": "S0003055421000290_r28",
+        "first-page": "703",
+        "article-title": "A New Model for Industry–Academic Partnerships",
+        "volume": "53",
+        "author": "King",
+        "year": "2019",
+        "journal-title": "PS: Political Science and Politics"
+      },
+      {
+        "key": "S0003055421000290_r44",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0894439319843669"
+      },
+      {
+        "key": "S0003055421000290_r23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/sciadv.aau4586"
+      },
+      {
+        "key": "S0003055421000290_r5",
+        "first-page": "110",
+        "article-title": "In-group Love versus Out-group Hate: Which Is More Important to Partisans and When?",
+        "volume": "60",
+        "author": "Amira",
+        "year": "2019",
+        "journal-title": "Political Behavior"
+      },
+      {
+        "key": "S0003055421000290_r47",
+        "doi-asserted-by": "crossref",
+        "first-page": "99",
+        "DOI": "10.1017/S1930297500007622",
+        "article-title": "Investigating an Alternate Form of the Cognitive Reflection Test",
+        "volume": "11",
+        "author": "Thomson",
+        "year": "2016",
+        "journal-title": "Judgment and Decision Making"
+      },
+      {
+        "key": "S0003055421000290_r9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0963721413510932"
+      },
+      {
+        "key": "S0003055421000290_r38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797620939054"
+      },
+      {
+        "key": "S0003055421000290_r16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797619887896"
+      },
+      {
+        "key": "S0003055421000290_r6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aaa1160"
+      },
+      {
+        "key": "S0003055421000290_r27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/poq/nfs038"
+      },
+      {
+        "key": "S0003055421000290_r42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10999922.2017.1285540"
+      },
+      {
+        "key": "S0003055421000290_r15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2158244019832705"
+      }
+    ],
+    "container-title": [
+      "American Political Science Review"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003055421000290",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          11,
+          3
+        ]
+      ],
+      "date-time": "2023-11-03T05:17:06Z",
+      "timestamp": 1698988626000
+    },
+    "score": 70.18384,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0003055421000290/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          5,
+          6
+        ]
+      ]
+    },
+    "references-count": 51,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0003055421000290"
+    ],
+    "URL": "https://doi.org/10.1017/s0003055421000290",
+    "relation": {
+      "has-preprint": [
+        {
+          "id-type": "doi",
+          "id": "10.31234/osf.io/v45bk",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "0003-0554",
+      "1537-5943"
+    ],
+    "issn-type": [
+      {
+        "value": "0003-0554",
+        "type": "print"
+      },
+      {
+        "value": "1537-5943",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          5,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Partisan polarization is the primary psychological motivation behind political fake news sharing on Twitter"
+      ],
+      "DOI": "10.31234/osf.io/v45bk"
+    },
+    {
+      "score": 0.33540372670807456,
+      "title": [
+        "Why you should not blame polarization on partisan news"
+      ],
+      "DOI": "10.5040/9781501306266.0022"
+    },
+    {
+      "score": 0.23776223776223776,
+      "title": [
+        "Fake News and Political Polarization"
+      ],
+      "DOI": "10.2139/ssrn.4694802"
+    },
+    {
+      "score": 0.22459893048128343,
+      "title": [
+        "Fake News Known as Fake Still Changes Beliefs and Leads to Partisan Polarization"
+      ],
+      "DOI": "10.31234/osf.io/v9gax"
+    }
+  ]
+}

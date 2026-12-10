@@ -1,0 +1,232 @@
+{
+  "query": {
+    "key": "sperber1995relevance",
+    "title": "Relevance: Communication and Cognition",
+    "year": 1995,
+    "domain": "pragmatics_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2022,
+          4,
+          1
+        ]
+      ],
+      "date-time": "2022-04-01T07:25:58Z",
+      "timestamp": 1648797958609
+    },
+    "reference-count": 4,
+    "publisher": "Elsevier BV",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1987,
+              1,
+              1
+            ]
+          ],
+          "date-time": "1987-01-01T00:00:00Z",
+          "timestamp": 536457600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Neuropsychologia"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1987,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1016/0028-3932(87)90070-4",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          10,
+          9
+        ]
+      ],
+      "date-time": "2002-10-09T08:53:47Z",
+      "timestamp": 1034153627000
+    },
+    "page": "744-745",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Relevance. Communication and cognition"
+    ],
+    "prefix": "10.1016",
+    "volume": "25",
+    "author": [
+      {
+        "given": "Petra",
+        "family": "Stoerig",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/0028-3932(87)90070-4_BIB1",
+        "series-title": "Linguistic Behaviour",
+        "author": "Bennett",
+        "year": "1976"
+      },
+      {
+        "key": "10.1016/0028-3932(87)90070-4_BIB2",
+        "series-title": "Reflections on Language",
+        "author": "Chomsky",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0028-3932(87)90070-4_BIB3",
+        "doi-asserted-by": "crossref",
+        "first-page": "377",
+        "DOI": "10.2307/2182440",
+        "article-title": "Meaning",
+        "volume": "66",
+        "author": "Grice",
+        "year": "1957",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "10.1016/0028-3932(87)90070-4_BIB4",
+        "series-title": "The Mathematical Theory of Communication",
+        "author": "Shannon",
+        "year": "1949"
+      }
+    ],
+    "container-title": [
+      "Neuropsychologia"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:0028393287900704?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:0028393287900704?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          4,
+          8
+        ]
+      ],
+      "date-time": "2019-04-08T09:54:47Z",
+      "timestamp": 1554717287000
+    },
+    "score": 24.248922,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/0028393287900704"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1987,
+          1
+        ]
+      ]
+    },
+    "references-count": 4,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            1987,
+            1
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "0028393287900704"
+    ],
+    "URL": "https://doi.org/10.1016/0028-3932(87)90070-4",
+    "ISSN": [
+      "0028-3932"
+    ],
+    "issn-type": [
+      {
+        "value": "0028-3932",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1987,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.9487179487179487,
+      "title": [
+        "Relevance"
+      ],
+      "DOI": "10.1075/pc.21013.wha"
+    },
+    {
+      "score": 0.6065573770491803,
+      "title": [
+        "Translating Relevance: Communication and Cognition into Polish: challenges and pitfalls"
+      ],
+      "DOI": "10.31338/uw.9788323520450.pp.152-163"
+    },
+    {
+      "score": 0.41509433962264153,
+      "title": [
+        "Relevance Theory"
+      ],
+      "DOI": "10.4324/9781003411741-7"
+    },
+    {
+      "score": 0.2909090909090909,
+      "title": [
+        "Metaphor and the 'Emergent Property' Problem: A Relevance-Theoretic Approach"
+      ],
+      "DOI": "10.4148/biyclc.v3i0.23"
+    }
+  ]
+}

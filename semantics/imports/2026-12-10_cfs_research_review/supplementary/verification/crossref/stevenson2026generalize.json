@@ -1,0 +1,639 @@
+{
+  "key": "stevenson2026generalize",
+  "query_title": "direct DOI lookup",
+  "status": "authoritative_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          7
+        ]
+      ],
+      "date-time": "2026-11-07T20:37:50Z",
+      "timestamp": 1794083870590,
+      "version": "4.8.0"
+    },
+    "reference-count": 42,
+    "publisher": "MIT Press",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              4,
+              24
+            ]
+          ],
+          "date-time": "2026-04-24T00:00:00Z",
+          "timestamp": 1776988800000
+        },
+        "content-version": "vor",
+        "delay-in-days": 113,
+        "URL": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "direct.mit.edu"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          15
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>In people, the ability to solve analogies such as “body: feet:: table: ?” emerges in childhood, and appears to transfer easily to other domains, such as the visual domain “(: ) :: &amp;lt; : ?”. Recent research shows that large language models (LLMs) can solve various forms of analogies. However, can LLMs generalize analogy solving to other domains like people can? To investigate this, we had children, adults, and LLMs solve a series of letter-string analogies (e.g., a b : a c :: j k : ?) in the Latin alphabet, in a near transfer domain (Greek alphabet), and a far transfer domain (list of symbols). Children and adults easily generalized their knowledge to unfamiliar domains, whereas LLMs did not. This key difference between human and AI performance is evidence that these LLMs still struggle with robust human-like analogical transfer.</jats:p>",
+    "DOI": "10.1162/tacl.a.614",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          24
+        ]
+      ],
+      "date-time": "2026-04-24T16:58:31Z",
+      "timestamp": 1777049911000
+    },
+    "page": "612-626",
+    "update-policy": "https://doi.org/10.1162/mitpressjournals.corrections.policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Can Large Language Models Generalize Analogy Solving Like Children Can?"
+    ],
+    "prefix": "10.1162",
+    "volume": "14",
+    "author": [
+      {
+        "given": "Claire E.",
+        "family": "Stevenson",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Psychological Methods, University of Amsterdam, the Netherlands. c.e.stevenson@uva.nl"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alexandra",
+        "family": "Pafford",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Psychological Methods, University of Amsterdam, the Netherlands"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Han L. J.",
+        "family": "van der Maas",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Psychological Methods, University of Amsterdam, the Netherlands. h.l.j.vandermaas@uva.nl"
+          },
+          {
+            "name": "Sante Fe Institute for Complexity, Sante Fe, AZ, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Melanie",
+        "family": "Mitchell",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Sante Fe Institute for Complexity, Sante Fe, AZ, USA. mm@santafe.edu"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "281",
+    "published-online": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          15
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "2026042412582910100_bib1",
+        "article-title": "Introducing the next generation of claude",
+        "author": "Anthropic",
+        "year": "2024",
+        "journal-title": "Anthropic Preprint"
+      },
+      {
+        "issue": "4",
+        "key": "2026042412582910100_bib2",
+        "doi-asserted-by": "publisher",
+        "first-page": "612",
+        "DOI": "10.1037/0033-2909.128.4.612",
+        "article-title": "When and where do we apply what we learn?: A taxonomy for far transfer",
+        "volume": "128",
+        "author": "Barnett",
+        "year": "2002",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "2026042412582910100_bib3",
+        "doi-asserted-by": "publisher",
+        "first-page": "573730",
+        "DOI": "10.3389/fpsyg.2020.573730",
+        "article-title": "Flexibility in problem solving: Analogical transfer of tool use in toddlers is immune to delay",
+        "volume": "11",
+        "author": "Bobrowicz",
+        "year": "2020",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "issue": "3",
+        "key": "2026042412582910100_bib4",
+        "doi-asserted-by": "publisher",
+        "first-page": "410",
+        "DOI": "10.1006/jecp.1996.0037",
+        "article-title": "Children’s analogical problem solving: The effects of superficial, structural, and procedural similarity",
+        "volume": "62",
+        "author": "Chen",
+        "year": "1996",
+        "journal-title": "Journal of Experimental Child Psychology"
+      },
+      {
+        "key": "2026042412582910100_bib5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/rev0000346",
+        "article-title": "A theory of relation learning and cross-domain generalization",
+        "author": "Doumas",
+        "year": "2022",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2026042412582910100_bib6",
+        "article-title": "Gemma: Open models based on gemini research and technology",
+        "author": "Gemma Team",
+        "year": "2024",
+        "journal-title": "arXiv preprint arXiv:2403.08295"
+      },
+      {
+        "key": "2026042412582910100_bib7",
+        "article-title": "Large language models are not strong abstract reasoners",
+        "volume-title": "Proceedings of the 33rd International Joint Conference on Artificial Intelligence",
+        "author": "Gendron",
+        "year": "2024"
+      },
+      {
+        "issue": "1",
+        "key": "2026042412582910100_bib8",
+        "doi-asserted-by": "publisher",
+        "first-page": "47",
+        "DOI": "10.1111/j.1467-8624.1988.tb03194.x",
+        "article-title": "Metaphor as structure mapping: The relational shift",
+        "volume": "59",
+        "author": "Gentner",
+        "year": "1988",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "3",
+        "key": "2026042412582910100_bib9",
+        "doi-asserted-by": "publisher",
+        "first-page": "672",
+        "DOI": "10.1111/tops.12278",
+        "article-title": "Analogy and abstraction",
+        "volume": "9",
+        "author": "Gentner",
+        "year": "2017",
+        "journal-title": "Topics in Cognitive Science"
+      },
+      {
+        "issue": "3",
+        "key": "2026042412582910100_bib10",
+        "doi-asserted-by": "publisher",
+        "first-page": "277",
+        "DOI": "10.1016/S0364-0213(86)80019-2",
+        "article-title": "Systematicity and surface similarity in the development of analogy",
+        "volume": "10",
+        "author": "Gentner",
+        "year": "1986",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "issue": "6",
+        "key": "2026042412582910100_bib11",
+        "doi-asserted-by": "publisher",
+        "first-page": "1898",
+        "DOI": "10.1111/cdev.13412",
+        "article-title": "Transformations and transfer: Preschool children understand abstract relations and reason analogically in a causal task",
+        "volume": "91",
+        "author": "Goddu",
+        "year": "2020",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "1",
+        "key": "2026042412582910100_bib12",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1111/j.1467-8624.1991.tb01511.x",
+        "article-title": "Analogical reasoning: What develops? A review of research and theory",
+        "volume": "62",
+        "author": "Goswami",
+        "year": "1991",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026042412582910100_bib13",
+        "article-title": "Response to “Emergent analogical reasoning in large language models”",
+        "author": "Hodel",
+        "year": "2023",
+        "journal-title": "arXiv preprint arXiv:2308.16118"
+      },
+      {
+        "key": "2026042412582910100_bib14",
+        "article-title": "The Copycat project: An experiment in nondeterminism and creative analogies",
+        "author": "Hofstadter",
+        "year": "1984"
+      },
+      {
+        "key": "2026042412582910100_bib15",
+        "first-page": "31",
+        "article-title": "The copycat project: A model of mental fluidity and analogy-making",
+        "volume-title": "Advances in Connectionist and Neural Computation Theory",
+        "author": "Hofstadter",
+        "year": "1994"
+      },
+      {
+        "key": "2026042412582910100_bib16",
+        "doi-asserted-by": "publisher",
+        "first-page": "234",
+        "DOI": "10.1093/oxfordhb/9780199734689.013.0013",
+        "article-title": "Analogy and relational reasoning",
+        "volume-title": "The Oxford Handbook of Thinking and Reasoning",
+        "author": "Holyoak",
+        "year": "2012"
+      },
+      {
+        "key": "2026042412582910100_bib17",
+        "doi-asserted-by": "publisher",
+        "first-page": "2042",
+        "DOI": "10.2307/1129778",
+        "article-title": "Development of analogical problem-solving skill",
+        "author": "Holyoak",
+        "year": "1984",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026042412582910100_bib18",
+        "article-title": "Towards reasoning in large language models: A survey",
+        "author": "Huang",
+        "year": "2022",
+        "journal-title": "CoRR"
+      },
+      {
+        "issue": "5",
+        "key": "2026042412582910100_bib19",
+        "doi-asserted-by": "publisher",
+        "first-page": "1803",
+        "DOI": "10.3758/s13428-019-01312-3",
+        "article-title": "Verbal analogy problem sets: An inventory of testing materials",
+        "volume": "52",
+        "author": "Ichien",
+        "year": "2020",
+        "journal-title": "Behavior Research Methods"
+      },
+      {
+        "key": "2026042412582910100_bib20",
+        "doi-asserted-by": "publisher",
+        "first-page": "627",
+        "DOI": "10.18653/v1/2025.conll-1.40",
+        "article-title": "Do large language models solve verbal analogies like children do?",
+        "volume-title": "Proceedings of the 29th Conference on Computational Natural Language Learning",
+        "author": "Johnson",
+        "year": "2025"
+      },
+      {
+        "key": "2026042412582910100_bib21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423-022-02062-8",
+        "article-title": "Differential effects of semantic distance, distractor salience, and relations in verbal analogy",
+        "author": "Jones",
+        "year": "2022",
+        "journal-title": "Psychonomic Bulletin & Review"
+      },
+      {
+        "key": "2026042412582910100_bib22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-031-76646-6_4",
+        "article-title": "Evaluating the robustness of analogical reasoning in large language models",
+        "author": "Lewis",
+        "year": "2025",
+        "journal-title": "Transactions on Machine Learning Research"
+      },
+      {
+        "issue": "41",
+        "key": "2026042412582910100_bib23",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2322420121",
+        "DOI": "10.1073/pnas.2322420121",
+        "article-title": "Embers of autoregression show how large language models are shaped by the problem they are trained to solve",
+        "volume": "121",
+        "author": "Thomas McCoy",
+        "year": "2024",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "1",
+        "key": "2026042412582910100_bib24",
+        "doi-asserted-by": "publisher",
+        "first-page": "79",
+        "DOI": "10.1111/nyas.14619",
+        "article-title": "Abstraction and analogy- making in artificial intelligence",
+        "volume": "1505",
+        "author": "Mitchell",
+        "year": "2021",
+        "journal-title": "Annals of the New York Academy of Sciences"
+      },
+      {
+        "key": "2026042412582910100_bib25",
+        "article-title": "The conceptARC benchmark: Evaluating understanding and generalization in the ARC domain",
+        "author": "Moskvichev",
+        "year": "2023",
+        "journal-title": "Transactions on Machine Learning Research"
+      },
+      {
+        "issue": "2",
+        "key": "2026042412582910100_bib26",
+        "doi-asserted-by": "publisher",
+        "first-page": "252",
+        "DOI": "10.1016/0010-0285(80)90011-0",
+        "article-title": "Components of geometric analogy solution",
+        "volume": "12",
+        "author": "Mulholland",
+        "year": "1980",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "2026042412582910100_bib27",
+        "article-title": "GPT-4 technical report",
+        "author": "OpenAI",
+        "year": "2023",
+        "journal-title": "arXiv preprint arXiv:2303.08774"
+      },
+      {
+        "key": "2026042412582910100_bib28",
+        "article-title": "Analogical reasoning inside large language models: Concept vectors and the limits of abstraction",
+        "author": "Opiełka",
+        "year": "2025",
+        "journal-title": "arXiv preprint arXiv:2503.03666"
+      },
+      {
+        "key": "2026042412582910100_bib29",
+        "article-title": "Do large language models solve ARC visual analogies like people do?",
+        "volume-title": "Proceedings of the 46th Annual Conference of the Cognitive Science Society",
+        "author": "Opiełka",
+        "year": "2024"
+      },
+      {
+        "key": "2026042412582910100_bib30",
+        "doi-asserted-by": "publisher",
+        "first-page": "840",
+        "DOI": "10.18653/v1/2022.findings-emnlp.59",
+        "article-title": "Impact of pretraining term frequencies on few-shot reasoning",
+        "volume-title": "Findings of the Association for Computational Linguistics: EMNLP 2022",
+        "author": "Razeghi",
+        "year": "2022"
+      },
+      {
+        "issue": "3",
+        "key": "2026042412582910100_bib31",
+        "doi-asserted-by": "publisher",
+        "first-page": "249",
+        "DOI": "10.1016/j.jecp.2006.02.002",
+        "article-title": "Children’s development of analogical reasoning: Insights from scene analogy problems",
+        "volume": "94",
+        "author": "Richland",
+        "year": "2006",
+        "journal-title": "Journal of Experimental Child Psychology"
+      },
+      {
+        "key": "2026042412582910100_bib32",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1016/0160-2896(80)90002-1",
+        "article-title": "How much intelligence is there in artificial intelligence?",
+        "volume": "4",
+        "author": "Schank",
+        "year": "1980",
+        "journal-title": "Intelligence"
+      },
+      {
+        "issue": "10",
+        "key": "2026042412582910100_bib33",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2300963120",
+        "DOI": "10.1073/pnas.2300963120",
+        "article-title": "Probing the psychology of AI models",
+        "volume": "120",
+        "author": "Shiffrin",
+        "year": "2023",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "key": "2026042412582910100_bib34",
+        "doi-asserted-by": "publisher",
+        "first-page": "16",
+        "DOI": "10.1016/j.lindif.2018.04.010",
+        "article-title": "Learning to solve figural matrix analogies: The paths children take",
+        "volume": "66",
+        "author": "Stevenson",
+        "year": "2018",
+        "journal-title": "Learning and Individual Differences"
+      },
+      {
+        "key": "2026042412582910100_bib35",
+        "doi-asserted-by": "publisher",
+        "first-page": "10",
+        "DOI": "10.1016/j.cogdev.2015.12.002",
+        "article-title": "Analogical reasoning, control and executive functions: A developmental investigation with eye-tracking",
+        "volume": "38",
+        "author": "Thibaut",
+        "year": "2016",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "issue": "11",
+        "key": "2026042412582910100_bib36",
+        "doi-asserted-by": "publisher",
+        "first-page": "e13208",
+        "DOI": "10.1111/cogs.13208",
+        "article-title": "Understanding the what and when of analogical reasoning across analogy formats: An eye-tracking and machine learning approach",
+        "volume": "46",
+        "author": "Thibaut",
+        "year": "2022",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "key": "2026042412582910100_bib37",
+        "article-title": "Llama 2: Open foundation and fine-tuned chat models",
+        "author": "Touvron",
+        "year": "2023",
+        "journal-title": "arXiv preprint arXiv:2307.09288"
+      },
+      {
+        "issue": "9",
+        "key": "2026042412582910100_bib38",
+        "doi-asserted-by": "publisher",
+        "first-page": "1526",
+        "DOI": "10.1038/s41562-023-01659-w",
+        "article-title": "Emergent analogical reasoning in large language models",
+        "volume": "7",
+        "author": "Webb",
+        "year": "2023",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "2026042412582910100_bib39",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/pnasnexus/pgaf135",
+        "article-title": "Evidence from counterfactual tasks supports emergent analogical reasoning in large language models",
+        "author": "Webb",
+        "year": "2024",
+        "journal-title": "arXiv preprint arXiv:2404.13070"
+      },
+      {
+        "key": "2026042412582910100_bib40",
+        "article-title": "Emergent abilities of large language models",
+        "author": "Wei",
+        "year": "2022",
+        "journal-title": "Transactions on Machine Learning Research"
+      },
+      {
+        "key": "2026042412582910100_bib41",
+        "doi-asserted-by": "publisher",
+        "first-page": "1819",
+        "DOI": "10.18653/v1/2024.naacl-long.102",
+        "article-title": "Reasoning or reciting? Exploring the capabilities and limitations of language models through counterfactual tasks",
+        "volume-title": "Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics",
+        "author": "Zhaofeng",
+        "year": "2024"
+      },
+      {
+        "key": "2026042412582910100_bib42",
+        "article-title": "Kiva: Kid-inspired visual analogies for testing large multimodal models",
+        "author": "Yiu",
+        "year": "2024",
+        "journal-title": "arXiv preprint arXiv:2407.17773"
+      }
+    ],
+    "container-title": [
+      "Transactions of the Association for Computational Linguistics"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://direct.mit.edu/tacl/article-pdf/doi/10.1162/TACL.a.614/2596802/tacl.a.614.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "https://direct.mit.edu/tacl/article-pdf/doi/10.1162/TACL.a.614/2596802/tacl.a.614.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          24
+        ]
+      ],
+      "date-time": "2026-04-24T16:58:34Z",
+      "timestamp": 1777049914000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://direct.mit.edu/tacl/article/doi/10.1162/TACL.a.614/136430/Can-Large-Language-Models-Generalize-Analogy"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "references-count": 42,
+    "URL": "https://doi.org/10.1162/tacl.a.614",
+    "relation": {},
+    "ISSN": [
+      "2307-387X"
+    ],
+    "issn-type": [
+      {
+        "value": "2307-387X",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published-other": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2026
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "https://openalex.org/W6960248083",
+  "doi": "https://doi.org/10.36227/techrxiv.174352068.81462574/v1",
+  "title": "Neural-Symbolic Reasoning: Towards the Integration of Logical Reasoning with Large Language Models",
+  "publication_year": 2025,
+  "authors": [
+    "Zhe Hou"
+  ],
+  "primary_location": {
+    "id": "doi:10.36227/techrxiv.174352068.81462574/v1",
+    "doi": "https://doi.org/10.36227/techrxiv.174352068.81462574/v1",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.36227/techrxiv.174352068.81462574/v1",
+    "pdf_url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.174352068.81462574",
+    "source": {
+      "id": "https://openalex.org/S7407153859",
+      "display_name": "TechRxiv",
+      "issn_l": null,
+      "issn": null,
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": false,
+      "is_suspected_hijacked": false,
+      "listed_in": [],
+      "host_organization": null,
+      "host_organization_name": null,
+      "host_organization_lineage": [],
+      "host_organization_lineage_names": [],
+      "type": "repository"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "submittedVersion",
+    "is_accepted": false,
+    "is_published": false,
+    "raw_source_name": null,
+    "raw_type": "posted-content"
+  },
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "green",
+    "oa_url": "https://www.techrxiv.org/doi/pdf/10.36227/techrxiv.174352068.81462574",
+    "any_repository_has_fulltext": true
+  },
+  "abstract": "Neural-symbolic reasoning aims to deeply integrate logical automated reasoning with the flexibility of large language model (LLM) reasoning. This survey provides a comprehensive review and position on the state of the art in neural-symbolic integration, covering foundational concepts, key methodologies, existing frameworks, and open research challenges. We examine how classical symbolic techniques (e.g., theorem proving, model checking, knowledge representation) can be combined with neural networks and LLMs to achieve robust reasoning systems that leverage the strengths of both paradigms. Prior work spans diverse domains including program verification, explainable AI, robotics, security, and blockchain, reflecting the broad impact of neural-symbolic approaches. We provide rigorous technical details on representative integration architectures, inference algorithms, symbolic encodings, and training strategies proposed in the literature. We also discuss evaluation methodologies for neural-symbolic systems, comparing their performance, soundness, and interpretability. Finally, we outline future directions with concrete proposals for advancing neural-symbolic reasoning, such as enhanced neural theorem provers, neurosymbolic knowledge bases, and trustworthy AI agents, with implementation-level considerations and theoretical motivation. This paper positions neural-symbolic reasoning as a crucial research area for achieving explainable and verifiable AI in the era of powerful LLMs.",
+  "type": "preprint"
+}

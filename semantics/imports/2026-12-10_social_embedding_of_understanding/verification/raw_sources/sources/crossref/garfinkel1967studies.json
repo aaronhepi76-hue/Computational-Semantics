@@ -1,0 +1,157 @@
+{
+  "query": {
+    "key": "garfinkel1967studies",
+    "title": "Studies in Ethnomethodology",
+    "year": 1967,
+    "domain": "ethnomethodology_book"
+  },
+  "match_score": 0.9152542372881356,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          13
+        ]
+      ],
+      "date-time": "2026-10-13T12:06:07Z",
+      "timestamp": 1791893167919,
+      "version": "4.3.4"
+    },
+    "reference-count": 0,
+    "publisher": "State University of New York Press",
+    "isbn-type": [
+      {
+        "value": "9781438446202",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "DOI": "10.1353/book23160",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          15
+        ]
+      ],
+      "date-time": "2023-06-15T14:08:51Z",
+      "timestamp": 1686838131000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 109,
+    "title": [
+      "More Studies in Ethnomethodology"
+    ],
+    "prefix": "10.1353",
+    "author": [
+      {
+        "given": "Kenneth",
+        "family": "Liberman",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "147",
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          15
+        ]
+      ],
+      "date-time": "2023-06-15T14:10:04Z",
+      "timestamp": 1686838204000
+    },
+    "score": 23.118128,
+    "resource": {
+      "primary": {
+        "URL": "https://muse.jhu.edu/book/23160"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781438446202"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1353/book23160",
+    "relation": {
+      "is-identical-to": [
+        {
+          "id-type": "doi",
+          "id": "10.1515/9781438446202",
+          "asserted-by": "object"
+        },
+        {
+          "id-type": "doi",
+          "id": "10.2307/jj.18252791",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2013
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7441860465116279,
+      "title": [
+        "Ethnomethodology"
+      ],
+      "DOI": "10.1017/cbo9780511625473.002"
+    },
+    {
+      "score": 0.47058823529411764,
+      "title": [
+        "Conclusion: Ethnomethodology and Constructionist Studies of"
+      ],
+      "DOI": "10.4324/9781315580586-21"
+    },
+    {
+      "score": 0.47058823529411764,
+      "title": [
+        "Ethnomethodology &amp; Organisation Studies"
+      ],
+      "DOI": "10.4324/9780429323904-38"
+    },
+    {
+      "score": 0.24390243902439024,
+      "title": [
+        "Acknowledgment"
+      ],
+      "DOI": "10.1515/9781438446202-001"
+    }
+  ]
+}

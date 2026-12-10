@@ -1,0 +1,80 @@
+{
+  "key": "mirzadeh2025gsm",
+  "query_title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
+  "match_score": 0.7157894736842105,
+  "status": "needs_review",
+  "crossref": {
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "abstract": "<jats:p>Neural-symbolic reasoning aims to deeply integrate logical automated reasoning with the flexibility of large language model (LLM) reasoning. This survey provides a comprehensive review and position on the state of the art in neural-symbolic integration, covering foundational concepts, key methodologies, existing frameworks, and open research challenges. We examine how classical symbolic techniques (e.g., theorem proving, model checking, knowledge representation) can be combined with neural networks and LLMs to achieve robust reasoning systems that leverage the strengths of both paradigms. Prior work spans diverse domains including program verification, explainable AI, robotics, security, and blockchain, reflecting the broad impact of neural-symbolic approaches. We provide rigorous technical details on representative integration architectures, inference algorithms, symbolic encodings, and training strategies proposed in the literature. We also discuss evaluation methodologies for neural-symbolic systems, comparing their performance, soundness, and interpretability. Finally, we outline future directions with concrete proposals for advancing neural-symbolic reasoning, such as enhanced neural theorem provers, neurosymbolic knowledge bases, and trustworthy AI agents, with implementation-level considerations and theoretical motivation. This paper positions neural-symbolic reasoning as a crucial research area for achieving explainable and verifiable AI in the era of powerful LLMs.</jats:p>",
+    "DOI": "10.36227/techrxiv.174352068.81462574/v1",
+    "type": "posted-content",
+    "title": [
+      "Neural-Symbolic Reasoning: Towards the Integration of Logical Reasoning with Large Language Models"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7164-0580",
+        "authenticated-orcid": false,
+        "given": "Zhe",
+        "family": "Hou",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          1
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.36227/techrxiv.174352068.81462574/v1",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6878980891719745,
+      "DOI": "10.2139/ssrn.4943448",
+      "title": [
+        "Understanding Logical Reasoning Ability of Large Language Models"
+      ]
+    },
+    {
+      "score": 0.4444444444444444,
+      "DOI": "10.2139/ssrn.5436314",
+      "title": [
+        "Complexity or Patterns? Designing Neuro-Symbolic Reasoning with Large Language Models and Knowledge Graphs"
+      ]
+    },
+    {
+      "score": 0.37362637362637363,
+      "DOI": "10.15760/etd.4098",
+      "title": [
+        "Reasoning in Large Language Models Across Multilingual, Long-Context, and Symbolic Settings"
+      ]
+    },
+    {
+      "score": 0.23204419889502761,
+      "DOI": "10.22541/au.177368412.20342074/v1",
+      "title": [
+        "Large Language Models for Graph Reasoning: Capabilities, Limitations and Future Directions"
+      ]
+    }
+  ]
+}

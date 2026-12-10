@@ -1,0 +1,156 @@
+{
+  "query": {
+    "key": "haraway1988situated",
+    "title": "Situated knowledges: The science question in feminism and the privilege of partial perspective",
+    "year": 1988,
+    "domain": "standpoint_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T14:45:21Z",
+      "timestamp": 1794667521667,
+      "version": "4.9.1"
+    },
+    "edition-number": "0",
+    "reference-count": 1,
+    "publisher": "Routledge",
+    "isbn-type": [
+      {
+        "value": "9780203427415",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2013,
+          9,
+          11
+        ]
+      ]
+    },
+    "DOI": "10.4324/9780203427415-40",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          3,
+          5
+        ]
+      ],
+      "date-time": "2021-03-05T12:46:10Z",
+      "timestamp": 1614948370000
+    },
+    "page": "489-506",
+    "source": "Crossref",
+    "is-referenced-by-count": 12,
+    "title": [
+      "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective"
+    ],
+    "prefix": "10.4324",
+    "member": "301",
+    "reference": [
+      {
+        "key": "ref27",
+        "unstructured": "suggest themselves when the parallels are drawn."
+      }
+    ],
+    "container-title": [
+      "Women, Science, and Technology"
+    ],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          3,
+          5
+        ]
+      ],
+      "date-time": "2021-03-05T12:47:38Z",
+      "timestamp": 1614948458000
+    },
+    "score": 65.55293,
+    "resource": {
+      "primary": {
+        "URL": "https://www.taylorfrancis.com/books/9781135055424/chapters/10.4324/9780203427415-40"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          9,
+          11
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780203427415"
+    ],
+    "references-count": 1,
+    "URL": "https://doi.org/10.4324/9780203427415-40",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9780203427415",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2013,
+          9,
+          11
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective"
+      ],
+      "DOI": "10.2307/3178066"
+    },
+    {
+      "score": 1.0,
+      "title": [
+        "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective"
+      ],
+      "DOI": "10.22394/0869-5377-2022-1-237-268"
+    },
+    {
+      "score": 1.0,
+      "title": [
+        "Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective"
+      ],
+      "DOI": "10.5040/9798216417880.ch-1"
+    },
+    {
+      "score": 0.93,
+      "title": [
+        "Donna Haraway, “Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective”"
+      ],
+      "DOI": "10.4324/9781315680675-68"
+    }
+  ]
+}

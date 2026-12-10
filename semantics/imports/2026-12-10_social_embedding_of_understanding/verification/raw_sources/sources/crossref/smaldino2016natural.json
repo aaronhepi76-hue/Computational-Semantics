@@ -1,0 +1,802 @@
+{
+  "query": {
+    "key": "smaldino2016natural",
+    "title": "The natural selection of bad science",
+    "year": 2016,
+    "domain": "institutions_model"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T03:20:50Z",
+      "timestamp": 1796872850102,
+      "version": "4.11.3"
+    },
+    "reference-count": 95,
+    "publisher": "The Royal Society",
+    "issue": "9",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2016,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2016-09-01T00:00:00Z",
+          "timestamp": 1472688000000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://royalsociety.org/journals/ethics-policies/data-sharing-mining/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "royalsocietypublishing.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "R. Soc. open sci."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          9
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Poor research design and data analysis encourage false-positive findings. Such poor methods persist despite perennial calls for improvement, suggesting that they result from something more than just misunderstanding. The persistence of poor methods results partly from incentives that favour them, leading to the natural selection of bad science. This dynamic requires no conscious strategizing—no deliberate cheating nor loafing—by scientists, only that publication is a principal factor for career advancement. Some normative methods of analysis have almost certainly been selected to further publication instead of discovery. In order to improve the culture of science, a shift must be made away from correcting misunderstandings and towards rewarding understanding. We support this argument with empirical evidence and computational modelling. We first present a 60-year meta-analysis of statistical power in the behavioural sciences and show that power has not improved despite repeated demonstrations of the necessity of increasing power. To demonstrate the logical consequences of structural incentives, we then present a dynamic model of scientific communities in which competing laboratories investigate novel or previously published hypotheses using culturally transmitted research methods. As in the real world, successful labs produce more ‘progeny,’ such that their methods are more often copied and their students are more likely to start labs of their own. Selection for high output leads to poorer methods and increasingly high false discovery rates. We additionally show that replication slows but does not stop the process of methodological deterioration. Improving the quality of research requires change at the institutional level.</jats:p>",
+    "DOI": "10.1098/rsos.160384",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2016,
+          9,
+          21
+        ]
+      ],
+      "date-time": "2016-09-21T05:08:44Z",
+      "timestamp": 1474434524000
+    },
+    "page": "160384",
+    "update-policy": "https://doi.org/10.1098/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 713,
+    "title": [
+      "The natural selection of bad science"
+    ],
+    "prefix": "10.1098",
+    "volume": "3",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7133-5620",
+        "authenticated-orcid": false,
+        "given": "Paul E.",
+        "family": "Smaldino",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Cognitive and Information Sciences, University of California, Merced, CA 95343, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0387-5377",
+        "authenticated-orcid": false,
+        "given": "Richard",
+        "family": "McElreath",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Human Behavior, Ecology, and Culture, Max Planck Institute for Evolutionary Anthropology, Leipzig, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "175",
+    "published-online": {
+      "date-parts": [
+        [
+          2016,
+          9
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_8_2_2",
+        "volume-title": "Assessing the impact of planned social change",
+        "author": "Campbell DT",
+        "year": "1976"
+      },
+      {
+        "key": "e_1_3_8_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00031305.2016.1154108"
+      },
+      {
+        "key": "e_1_3_8_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/288135"
+      },
+      {
+        "key": "e_1_3_8_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.49.12.997"
+      },
+      {
+        "key": "e_1_3_8_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.338.6112.1270"
+      },
+      {
+        "key": "e_1_3_8_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1745-6924.2009.01125.x"
+      },
+      {
+        "key": "e_1_3_8_8_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1177/2378023115625071",
+        "article-title": "The baby factory: difficult research objects, disciplinary standards, and the production of statistical significance",
+        "volume": "2",
+        "author": "Peterson D",
+        "year": "2016",
+        "journal-title": "Socius"
+      },
+      {
+        "key": "e_1_3_8_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327957pspr0203_4"
+      },
+      {
+        "key": "e_1_3_8_10_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797611430953"
+      },
+      {
+        "key": "e_1_3_8_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s00134-013-3100-z"
+      },
+      {
+        "key": "e_1_3_8_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797611417632"
+      },
+      {
+        "key": "e_1_3_8_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0140-6736(15)60696-1"
+      },
+      {
+        "key": "e_1_3_8_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pmed.0020124"
+      },
+      {
+        "key": "e_1_3_8_15_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691612463401"
+      },
+      {
+        "key": "e_1_3_8_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0136088"
+      },
+      {
+        "key": "e_1_3_8_17_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jama.294.2.218"
+      },
+      {
+        "key": "e_1_3_8_18_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691612464056"
+      },
+      {
+        "key": "e_1_3_8_19_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0068397"
+      },
+      {
+        "key": "e_1_3_8_20_2",
+        "unstructured": "Campbell DT. 1965 Variation and selective retention in socio-cultural evolution. In Social change in developing areas: a reinterpretation of evolutionary theory (eds H Barringer G Blanksten R Mack) pp. 19–49. Cambridge MA: Schenkman."
+      },
+      {
+        "key": "e_1_3_8_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.7244649"
+      },
+      {
+        "key": "e_1_3_8_22_2",
+        "volume-title": "Culture and the evolutionary process",
+        "author": "Boyd R",
+        "year": "1985"
+      },
+      {
+        "key": "e_1_3_8_23_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226520452.001.0001"
+      },
+      {
+        "key": "e_1_3_8_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2010.0372"
+      },
+      {
+        "key": "e_1_3_8_25_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X13001544"
+      },
+      {
+        "key": "e_1_3_8_26_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10539-015-9490-2"
+      },
+      {
+        "key": "e_1_3_8_27_2",
+        "volume-title": "Objective knowledge: an evolutionary approach",
+        "author": "Popper K",
+        "year": "1979"
+      },
+      {
+        "key": "e_1_3_8_28_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226360492.001.0001"
+      },
+      {
+        "key": "e_1_3_8_29_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11192-010-0202-z"
+      },
+      {
+        "key": "e_1_3_8_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/asi.23329"
+      },
+      {
+        "key": "e_1_3_8_31_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11192-014-1385-5"
+      },
+      {
+        "key": "e_1_3_8_32_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevE.91.012825"
+      },
+      {
+        "key": "e_1_3_8_33_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11192-015-1534-5"
+      },
+      {
+        "key": "e_1_3_8_34_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/472276a"
+      },
+      {
+        "key": "e_1_3_8_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nbt.2706"
+      },
+      {
+        "key": "e_1_3_8_36_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/520144a"
+      },
+      {
+        "key": "e_1_3_8_37_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nm0195-14"
+      },
+      {
+        "key": "e_1_3_8_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/sciadv.1400005"
+      },
+      {
+        "key": "e_1_3_8_39_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0101698"
+      },
+      {
+        "key": "e_1_3_8_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmj.h6467"
+      },
+      {
+        "key": "e_1_3_8_41_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0507655102"
+      },
+      {
+        "key": "e_1_3_8_42_2",
+        "unstructured": "Goodhart C. 1975 Problems of monetary management: the UK experience. In Papers in monetary economics volume I . Sydney Australia: Reserve Bank of Australia."
+      },
+      {
+        "key": "e_1_3_8_43_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucas RE. 1976 Econometric policy evaluation: a critique. In Carnegie-Rochester conference series on public policy vol. 1 pp. 19–46. Amsterdam The Netherlands: Elsevier.",
+        "DOI": "10.1016/S0167-2231(76)80003-6"
+      },
+      {
+        "key": "e_1_3_8_44_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11192-010-0306-5"
+      },
+      {
+        "key": "e_1_3_8_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/asi.23056"
+      },
+      {
+        "key": "e_1_3_8_46_2",
+        "article-title": "Journal rejects studies contradicting precognition",
+        "author": "Aldhous P",
+        "year": "2011",
+        "journal-title": "New Sci."
+      },
+      {
+        "key": "e_1_3_8_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.1255484"
+      },
+      {
+        "key": "e_1_3_8_48_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/pan/mpv006"
+      },
+      {
+        "key": "e_1_3_8_49_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0015108"
+      },
+      {
+        "key": "e_1_3_8_50_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691612460688"
+      },
+      {
+        "key": "e_1_3_8_51_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/503333a"
+      },
+      {
+        "key": "e_1_3_8_52_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1027/1864-9335/a000204"
+      },
+      {
+        "key": "e_1_3_8_53_2",
+        "first-page": "310",
+        "article-title": "A new etiquette for replication",
+        "volume": "45",
+        "author": "Kahneman D",
+        "year": "2014",
+        "journal-title": "Soc. Psychol."
+      },
+      {
+        "key": "e_1_3_8_54_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/35042753"
+      },
+      {
+        "key": "e_1_3_8_55_2",
+        "unstructured": "Aschwanden C. 2015 Science isn’t broken. FiveThirtyEight . See http://fivethirtyeight.com/features/science-isnt-broken/."
+      },
+      {
+        "key": "e_1_3_8_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S1053-8119(09)71202-9"
+      },
+      {
+        "key": "e_1_3_8_57_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0022790"
+      },
+      {
+        "key": "e_1_3_8_58_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0959354398082006"
+      },
+      {
+        "key": "e_1_3_8_59_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1511/2014.111.460"
+      },
+      {
+        "key": "e_1_3_8_60_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-8721.ep10768783"
+      },
+      {
+        "key": "e_1_3_8_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1089-2680.7.4.331"
+      },
+      {
+        "key": "e_1_3_8_62_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0021-9010.90.1.94"
+      },
+      {
+        "key": "e_1_3_8_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0105825"
+      },
+      {
+        "key": "e_1_3_8_64_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn3475"
+      },
+      {
+        "key": "e_1_3_8_65_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691614528520"
+      },
+      {
+        "key": "e_1_3_8_66_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0045186"
+      },
+      {
+        "key": "e_1_3_8_67_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.105.2.309"
+      },
+      {
+        "key": "e_1_3_8_68_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-006X.58.5.646"
+      },
+      {
+        "key": "e_1_3_8_69_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17470218.2014.885986"
+      },
+      {
+        "key": "e_1_3_8_70_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691612459058"
+      },
+      {
+        "key": "e_1_3_8_71_2",
+        "first-page": "300",
+        "article-title": "Theory development with agent-based models",
+        "volume": "5",
+        "author": "Smaldino PE",
+        "year": "2015",
+        "journal-title": "Organ. Psychol. Rev."
+      },
+      {
+        "key": "e_1_3_8_72_2",
+        "unstructured": "Wimsatt WC. 1987 False models as means to truer theories. In Neutral models in biology (eds M Nitecki A Hoffman) pp. 23–55. Oxford UK: Oxford University Press."
+      },
+      {
+        "key": "e_1_3_8_73_2",
+        "first-page": "12",
+        "article-title": "Why model?",
+        "volume": "11",
+        "author": "Epstein JM",
+        "year": "2008",
+        "journal-title": "J. Artif. Soc. Soc. Simul."
+      },
+      {
+        "key": "e_1_3_8_74_2",
+        "volume-title": "Detection theory: a user’s guide",
+        "author": "MacMillan NA",
+        "year": "1991"
+      },
+      {
+        "key": "e_1_3_8_75_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cub.2013.11.014"
+      },
+      {
+        "key": "e_1_3_8_76_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/487427a"
+      },
+      {
+        "key": "e_1_3_8_77_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pbio.1001675"
+      },
+      {
+        "key": "e_1_3_8_78_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep03146"
+      },
+      {
+        "key": "e_1_3_8_79_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/scitranslmed.aaf5003"
+      },
+      {
+        "key": "e_1_3_8_80_2",
+        "volume-title": "The Darwin economy: liberty, competition, and the common good",
+        "author": "Frank RH",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_3_8_81_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X13001593"
+      },
+      {
+        "key": "e_1_3_8_82_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1027/1864-9335/a000192"
+      },
+      {
+        "key": "e_1_3_8_83_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pmed.1001747"
+      },
+      {
+        "key": "e_1_3_8_84_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tree.2012.08.009"
+      },
+      {
+        "key": "e_1_3_8_85_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fnhum.2013.00291"
+      },
+      {
+        "key": "e_1_3_8_86_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/525025a"
+      },
+      {
+        "key": "e_1_3_8_87_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/526187a"
+      },
+      {
+        "key": "e_1_3_8_88_2",
+        "first-page": "421",
+        "article-title": "Surrogate science: the idol of a universal method for scientific inference",
+        "volume": "41",
+        "author": "Gigerenzer G",
+        "year": "2015",
+        "journal-title": "J. Manag."
+      },
+      {
+        "key": "e_1_3_8_89_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.352.6281.28"
+      },
+      {
+        "key": "e_1_3_8_90_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/533147a"
+      },
+      {
+        "key": "e_1_3_8_91_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2013.06.003"
+      },
+      {
+        "key": "e_1_3_8_92_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511808678"
+      },
+      {
+        "key": "e_1_3_8_93_2",
+        "first-page": "1",
+        "article-title": "Endogenizing institutions and institutional changes",
+        "volume": "3",
+        "author": "Aoki M",
+        "year": "2007",
+        "journal-title": "J. Inst. Econ."
+      },
+      {
+        "key": "e_1_3_8_94_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.respol.2015.09.001"
+      },
+      {
+        "key": "e_1_3_8_95_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0000005"
+      },
+      {
+        "key": "e_1_3_8_96_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1128/IAI.05661-11"
+      }
+    ],
+    "updated-by": [
+      {
+        "DOI": "10.1098/rsos.231026",
+        "type": "correction",
+        "label": "Correction",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2023,
+              9,
+              6
+            ]
+          ],
+          "date-time": "2023-09-06T00:00:00Z",
+          "timestamp": 1693958400000
+        }
+      }
+    ],
+    "container-title": [
+      "Royal Society Open Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://royalsocietypublishing.org/doi/pdf/10.1098/rsos.160384",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/doi/full-xml/10.1098/rsos.160384",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/doi/pdf/10.1098/rsos.160384",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          19
+        ]
+      ],
+      "date-time": "2021-02-19T07:29:56Z",
+      "timestamp": 1613719796000
+    },
+    "score": 24.986477,
+    "resource": {
+      "primary": {
+        "URL": "https://royalsocietypublishing.org/doi/10.1098/rsos.160384"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          9
+        ]
+      ]
+    },
+    "references-count": 95,
+    "journal-issue": {
+      "issue": "9",
+      "published-print": {
+        "date-parts": [
+          [
+            2016,
+            9
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1098/rsos.160384"
+    ],
+    "URL": "https://doi.org/10.1098/rsos.160384",
+    "ISSN": [
+      "2054-5703"
+    ],
+    "issn-type": [
+      {
+        "value": "2054-5703",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          9
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2016-06-01",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2016-08-17",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2016-09-01",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.8275862068965517,
+      "title": [
+        "Replication of the natural selection of bad science"
+      ],
+      "DOI": "10.31222/osf.io/sjyp3"
+    },
+    {
+      "score": 0.7640449438202247,
+      "title": [
+        "The Natural Selection of Bad Psychological Scientists"
+      ],
+      "DOI": "10.2139/ssrn.4176925"
+    },
+    {
+      "score": 0.7640449438202247,
+      "title": [
+        "The natural selection of bad psychological scientists"
+      ],
+      "DOI": "10.31234/osf.io/jfwsm"
+    },
+    {
+      "score": 0.5669291338582677,
+      "title": [
+        "Open science and modified funding lotteries can impede the natural selection of bad science"
+      ],
+      "DOI": "10.31219/osf.io/zvkwq"
+    }
+  ]
+}

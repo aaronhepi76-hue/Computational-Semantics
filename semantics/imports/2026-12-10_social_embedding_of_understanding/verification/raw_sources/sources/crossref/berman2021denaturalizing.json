@@ -1,0 +1,854 @@
+{
+  "query": {
+    "key": "berman2021denaturalizing",
+    "title": "De-naturalizing the novice: A critique of the theory of language socialization",
+    "year": 2021,
+    "domain": "language_socialization_critique"
+  },
+  "match_score": 0.9934640522875817,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          9
+        ]
+      ],
+      "date-time": "2026-11-09T04:59:49Z",
+      "timestamp": 1794200389320,
+      "version": "4.8.0"
+    },
+    "reference-count": 98,
+    "publisher": "Wiley",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              7,
+              5
+            ]
+          ],
+          "date-time": "2021-07-05T00:00:00Z",
+          "timestamp": 1625443200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "anthrosource.onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "American Anthropologist"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          9
+        ]
+      ]
+    },
+    "abstract": "<jats:title>ABSTRACT</jats:title><jats:p>This article critiques the concept “novice” in the language socialization paradigm. Although rarely theorized, the concept “novice” has framed what is seen as an event of language socialization: it must include at least one person who has not yet acquired some socially valuable characteristic or skill. Conversely, we propose that novicehood is not a natural category: agents who appear as “novices” only do so relative to ideological worlds in which they are made to appear relatively incapable. We then go on to consider three consequences of this reformulation: agents and objects of socialization do not have to be human, socialization does not necessarily lead “upward” towards expertise, and the linguistic mediation of these processes does not always summon agents towards maturity. This critique leads us to propose a theory that both includes a broader range of socializable agents and connects socialization to questions of power and exclusion. [<jats:italic>language socialization, novice, ideology, life course, race</jats:italic>]</jats:p>",
+    "DOI": "10.1111/aman.13624",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          5
+        ]
+      ],
+      "date-time": "2021-07-05T09:59:21Z",
+      "timestamp": 1625479161000
+    },
+    "page": "590-602",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 13,
+    "title": [
+      "De‐Naturalizing the Novice: A Critique of the Theory of Language Socialization"
+    ],
+    "prefix": "10.1111",
+    "volume": "123",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4540-4626",
+        "authenticated-orcid": false,
+        "given": "Elise",
+        "family": "Berman",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Anthropology University of North Carolina at Charlotte Charlotte NC 28223 USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Benjamin",
+        "family": "Smith",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Human Development Program Sonoma State University Rohnert Park CA 94928 USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          5
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_10_2_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jola.12071"
+      },
+      {
+        "key": "e_1_2_10_3_1",
+        "first-page": "245",
+        "volume-title": "Companion to Linguistic Anthropology",
+        "author": "Baquedano‐López Patricia",
+        "year": "2004"
+      },
+      {
+        "key": "e_1_2_10_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781444396713.ch12"
+      },
+      {
+        "key": "e_1_2_10_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3102/0091732X12459718"
+      },
+      {
+        "issue": "1",
+        "key": "e_1_2_10_6_1",
+        "first-page": "16",
+        "article-title": "Enabling the Autumn Seed: Toward a Decolonized Approach to Aboriginal Knowledge, Language, and Education",
+        "volume": "22",
+        "author": "Battiste Marie",
+        "year": "1998",
+        "journal-title": "Canadian Journal of Native Education"
+      },
+      {
+        "key": "e_1_2_10_7_1",
+        "first-page": "17",
+        "volume-title": "The Disability Studies Reader",
+        "author": "Baynton Douglas",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_10_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jola.12044"
+      },
+      {
+        "key": "e_1_2_10_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jola.12175"
+      },
+      {
+        "key": "e_1_2_10_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780190876975.001.0001"
+      },
+      {
+        "key": "e_1_2_10_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/708068"
+      },
+      {
+        "key": "e_1_2_10_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511490088"
+      },
+      {
+        "key": "e_1_2_10_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226058504.001.0001"
+      },
+      {
+        "key": "e_1_2_10_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.2007.109.2.241"
+      },
+      {
+        "key": "e_1_2_10_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.012809.104948"
+      },
+      {
+        "key": "e_1_2_10_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.linged.2019.01.003"
+      },
+      {
+        "key": "e_1_2_10_17_1",
+        "first-page": "220",
+        "volume-title": "The Routledge Handbook of Linguistic Anthropology",
+        "author": "Chun Elaine",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_10_18_1",
+        "first-page": "81",
+        "volume-title": "The Handbook of Language Socialization",
+        "author": "De León Lourdes",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_10_19_1",
+        "first-page": "51",
+        "volume-title": "Language Socialization across Cultures",
+        "author": "Demuth Katherine",
+        "year": "1986"
+      },
+      {
+        "key": "e_1_2_10_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1468794114543400"
+      },
+      {
+        "key": "e_1_2_10_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3588073"
+      },
+      {
+        "key": "e_1_2_10_22_1",
+        "first-page": "95",
+        "volume-title": "Alternative Approaches to Second Language Acquisition",
+        "author": "Duff Patricia",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_2_10_23_1",
+        "volume-title": "Childhood and Society",
+        "author": "Erikson Erik",
+        "year": "1950"
+      },
+      {
+        "key": "e_1_2_10_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315722245"
+      },
+      {
+        "key": "e_1_2_10_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9781400830992"
+      },
+      {
+        "key": "e_1_2_10_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-02255-0_11"
+      },
+      {
+        "key": "e_1_2_10_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.17763/0017-8055.85.2.149"
+      },
+      {
+        "key": "e_1_2_10_28_1",
+        "volume-title": "Case Histories 2",
+        "author": "Freud Sigmund",
+        "year": "1988"
+      },
+      {
+        "key": "e_1_2_10_29_1",
+        "volume-title": "Translanguaging for Emergent Bilinguals: Inclusive Teaching in the Linguistically Diverse Classroom",
+        "author": "Fu D.",
+        "year": "2019"
+      },
+      {
+        "key": "e_1_2_10_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/19313152.2016.1258190"
+      },
+      {
+        "key": "e_1_2_10_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/prag.20.4.03gar"
+      },
+      {
+        "key": "e_1_2_10_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118323939"
+      },
+      {
+        "key": "e_1_2_10_33_1",
+        "first-page": "159",
+        "volume-title": "The Routledge Handbook of Linguistic Anthropology",
+        "author": "García‐Sánchez Inmaculada M",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_10_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/9780230596047_11"
+      },
+      {
+        "key": "e_1_2_10_35_1",
+        "first-page": "515",
+        "volume-title": "The Handbook of Language Socialization",
+        "author": "Garrett Paul",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_10_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.31.040402.085352"
+      },
+      {
+        "key": "e_1_2_10_37_1",
+        "volume-title": "Funds of Knowledge: Theorizing Practices in Households, Communities, and Classrooms",
+        "author": "González Norma",
+        "year": "2005"
+      },
+      {
+        "key": "e_1_2_10_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351810701471260"
+      },
+      {
+        "key": "e_1_2_10_39_1",
+        "volume-title": "The Afterlife Is Where We Come From: The Culture of Infancy in West Africa",
+        "author": "Gottlieb Alma",
+        "year": "2004"
+      },
+      {
+        "key": "e_1_2_10_40_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "502",
+        "DOI": "10.58680/rte20065110",
+        "article-title": "At Last: The ‘Problem’ of English Learners: Constructing Genres of Difference",
+        "volume": "40",
+        "author": "Gutiérrez Kris D.",
+        "year": "2006",
+        "journal-title": "Research in the Teaching of English"
+      },
+      {
+        "key": "e_1_2_10_41_1",
+        "first-page": "93",
+        "volume-title": "Linguistic Anthropology of Education",
+        "author": "He Agnes Weiyun",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_10_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.21832/9781853596377-011"
+      },
+      {
+        "key": "e_1_2_10_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511841057"
+      },
+      {
+        "key": "e_1_2_10_44_1",
+        "volume-title": "The Handbook of Language Socialization",
+        "author": "Howard Kathryn",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_10_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/sce.20289"
+      },
+      {
+        "key": "e_1_2_10_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/09548960009365140"
+      },
+      {
+        "key": "e_1_2_10_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780195304169.001.0001"
+      },
+      {
+        "key": "e_1_2_10_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5070/L422005141"
+      },
+      {
+        "key": "e_1_2_10_49_1",
+        "volume-title": "Constructing and Reconstructing Childhood",
+        "author": "James Allison",
+        "year": "1997"
+      },
+      {
+        "key": "e_1_2_10_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.2002.104.3.865"
+      },
+      {
+        "key": "e_1_2_10_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0271-5309(02)00043-5"
+      },
+      {
+        "key": "e_1_2_10_52_1",
+        "first-page": "349",
+        "volume-title": "A Companion to Linguistic Anthropology",
+        "author": "Kulick Don",
+        "year": "2004"
+      },
+      {
+        "key": "e_1_2_10_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511815355"
+      },
+      {
+        "key": "e_1_2_10_54_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118531242.ch19"
+      },
+      {
+        "key": "e_1_2_10_55_1",
+        "volume-title": "We Are Our Language: An Ethnography of Language Revitalization in a Northern Athabaskan Community",
+        "author": "Meek Barbra",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_2_10_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-anthro-102317-050041"
+      },
+      {
+        "issue": "2",
+        "key": "e_1_2_10_57_1",
+        "first-page": "217",
+        "article-title": "The Socialization and Acquisition of Emotional Meanings, with Special Reference to Language: A Reply to Saarni",
+        "volume": "34",
+        "author": "Miller Peggy",
+        "year": "1988",
+        "journal-title": "Merrill‐Palmer Quarterly"
+      },
+      {
+        "key": "e_1_2_10_58_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/S15327973RLSI34-2_2"
+      },
+      {
+        "key": "e_1_2_10_59_1",
+        "first-page": "209",
+        "volume-title": "The Handbook of Language Socialization",
+        "author": "Moore Leslie",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_10_60_1",
+        "first-page": "114",
+        "volume-title": "The Meanings of Age: Selected Papers of Bernice L. Neugarten",
+        "author": "Neugarten Bernice",
+        "year": "1996"
+      },
+      {
+        "key": "e_1_2_10_61_1",
+        "volume-title": "Culture and Language Development: Language Acquisition and Language Socialization in a Samoan Village",
+        "author": "Ochs Elinor",
+        "year": "1988"
+      },
+      {
+        "key": "e_1_2_10_62_1",
+        "first-page": "335",
+        "volume-title": "Rethinking Context: Language as an Interactive Phenomenon",
+        "author": "Ochs Elinor",
+        "year": "1992"
+      },
+      {
+        "key": "e_1_2_10_63_1",
+        "first-page": "142",
+        "volume-title": "Rethinking Linguistic Relativity",
+        "author": "Ochs Elinor",
+        "year": "1996"
+      },
+      {
+        "key": "e_1_2_10_64_1",
+        "first-page": "276",
+        "volume-title": "Culture Theory: Essays on Mind, Self, and Emotion",
+        "author": "Ochs Elinor",
+        "year": "1994"
+      },
+      {
+        "key": "e_1_2_10_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-02255-0_1"
+      },
+      {
+        "key": "e_1_2_10_66_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461445605054406"
+      },
+      {
+        "key": "e_1_2_10_67_1",
+        "first-page": "61",
+        "volume-title": "Linguistic Anthropology of Education",
+        "author": "O'Connor Kevin",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_10_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.36019/9780813548630"
+      },
+      {
+        "key": "e_1_2_10_69_1",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3167/9780857457608",
+        "volume-title": "Playing with Languages: Children and Change in a Caribbean Village",
+        "author": "Paugh Amy",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_10_70_1",
+        "volume-title": "The Invisible Culture: Communication in Classroom and Community on the Warm Springs Indian Reservation",
+        "author": "Philips Susan",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_10_71_1",
+        "first-page": "127",
+        "volume-title": "Language Socialization across Cultures",
+        "author": "Platt Martha",
+        "year": "1986"
+      },
+      {
+        "key": "e_1_2_10_72_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1159/000046155"
+      },
+      {
+        "key": "e_1_2_10_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0012-1649.27.3.381"
+      },
+      {
+        "key": "e_1_2_10_74_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1548-1395.2008.00005.x"
+      },
+      {
+        "key": "e_1_2_10_75_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0267190510000127"
+      },
+      {
+        "key": "e_1_2_10_76_1",
+        "volume-title": "The Cultural Nature of Human Development",
+        "author": "Rogoff Barbara",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_10_77_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.54.101601.145118"
+      },
+      {
+        "key": "e_1_2_10_78_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404517000562"
+      },
+      {
+        "key": "e_1_2_10_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-02255-0_20"
+      },
+      {
+        "key": "e_1_2_10_80_1",
+        "volume-title": "The Give and Take of Everyday Life: Language Socialization of Kaluli Children",
+        "author": "Schieffelin Bambi",
+        "year": "1990"
+      },
+      {
+        "key": "e_1_2_10_81_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.an.15.100186.001115"
+      },
+      {
+        "key": "e_1_2_10_82_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/aman.12004"
+      },
+      {
+        "key": "e_1_2_10_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1548-1395.2010.01059.x"
+      },
+      {
+        "key": "e_1_2_10_84_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1548-1425.2012.01366.x"
+      },
+      {
+        "key": "e_1_2_10_85_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.linged.2013.09.010"
+      },
+      {
+        "key": "e_1_2_10_86_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.langcom.2015.10.008"
+      },
+      {
+        "key": "e_1_2_10_87_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jola.12203"
+      },
+      {
+        "issue": "3",
+        "key": "e_1_2_10_88_1",
+        "first-page": "384",
+        "article-title": "Semiosis, Time‐Scales, Self‐Fashioning: An Introduction",
+        "volume": "28",
+        "author": "Smith Benjamin",
+        "year": "2016",
+        "journal-title": "Language and Communication"
+      },
+      {
+        "key": "e_1_2_10_89_1",
+        "volume-title": "Children and the Politics of Culture",
+        "author": "Stephens Sharon",
+        "year": "1995"
+      },
+      {
+        "key": "e_1_2_10_90_1",
+        "first-page": "205",
+        "volume-title": "De Compétences en Performances",
+        "author": "Sterponi Laura",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_10_91_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/multi-2016-0014"
+      },
+      {
+        "key": "e_1_2_10_92_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/applin/amn011"
+      },
+      {
+        "key": "e_1_2_10_93_1",
+        "volume-title": "Dawn of Humanity",
+        "author": "Townsley Graham",
+        "year": "2015"
+      },
+      {
+        "key": "e_1_2_10_94_1",
+        "volume-title": "Primitive Culture",
+        "author": "Tylor Edward",
+        "year": "1913"
+      },
+      {
+        "key": "e_1_2_10_95_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9780203853214"
+      },
+      {
+        "key": "e_1_2_10_96_1",
+        "volume-title": "The Evolution of Morality",
+        "author": "Wake Staniland",
+        "year": "1878"
+      },
+      {
+        "key": "e_1_2_10_97_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/eth.2004.32.2.164"
+      },
+      {
+        "key": "e_1_2_10_98_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.2005.15.1.95"
+      },
+      {
+        "key": "e_1_2_10_99_1",
+        "volume-title": "Building on Strength: Language and Literacy in Latino Families and Communities",
+        "author": "Zentella Ana Celia",
+        "year": "2005"
+      }
+    ],
+    "container-title": [
+      "American Anthropologist"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/aman.13624",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/aman.13624",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://anthrosource.onlinelibrary.wiley.com/doi/pdf/10.1111/aman.13624",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          9,
+          3
+        ]
+      ],
+      "date-time": "2024-09-03T09:53:07Z",
+      "timestamp": 1725357187000
+    },
+    "score": 51.632675,
+    "resource": {
+      "primary": {
+        "URL": "https://anthrosource.onlinelibrary.wiley.com/doi/10.1111/aman.13624"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          5
+        ]
+      ]
+    },
+    "references-count": 98,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            9
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/aman.13624"
+    ],
+    "URL": "https://doi.org/10.1111/aman.13624",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "0002-7294",
+      "1548-1433"
+    ],
+    "issn-type": [
+      {
+        "value": "0002-7294",
+        "type": "print"
+      },
+      {
+        "value": "1548-1433",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          5
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2019-07-08",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2021-02-11",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2021-07-05",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.6371681415929203,
+      "title": [
+        "The Theory of Language Socialization"
+      ],
+      "DOI": "10.1002/9781444342901.ch1"
+    },
+    {
+      "score": 0.4126984126984127,
+      "title": [
+        "Novice Teachers’ Socialization Into Unions Measure"
+      ],
+      "DOI": "10.1037/t47576-000"
+    },
+    {
+      "score": 0.37714285714285717,
+      "title": [
+        "An activity theory inquiry into the interplay between novice language teachers' agency and autonomy"
+      ],
+      "DOI": "10.4324/9781003493235-14"
+    },
+    {
+      "score": 0.31654676258992803,
+      "title": [
+        "Language Socialization and Multiparty Participation Frameworks"
+      ],
+      "DOI": "10.1002/9781444342901.ch4"
+    }
+  ]
+}

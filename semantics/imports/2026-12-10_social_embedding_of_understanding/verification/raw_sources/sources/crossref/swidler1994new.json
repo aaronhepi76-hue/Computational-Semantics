@@ -1,0 +1,180 @@
+{
+  "query": {
+    "key": "swidler1994new",
+    "title": "The new sociology of knowledge",
+    "year": 1994,
+    "domain": "sociology_knowledge_review"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          7
+        ]
+      ],
+      "date-time": "2026-10-07T23:47:21Z",
+      "timestamp": 1791416841087,
+      "version": "4.3.3"
+    },
+    "reference-count": 0,
+    "publisher": "Annual Reviews",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Annu. Rev. Sociol."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1994,
+          8
+        ]
+      ]
+    },
+    "abstract": "<jats:p> The new sociology of knowledge examines how kinds of social organization make whole orderings of knowledge possible, rather than focussing on the differing social locations and interests of individuals or groups. The review begins with the effects on knowledge of the media through which it is preserved, organized, and transmitted. We then analyze collective memory, examining social conditions that shape how knowledge is transmitted through time. The review then examines how patterns of authority located in organizations shape both the content and structure of knowledge, looking at how authority affects the scope, generality, and authoritativeness of knowledge. We then review recent work on how social power, particularly that embodied in institutional practices, shapes knowledge. We examine how knowledge reinforces social hierarchies and how the boundaries and categories of systems of knowledge are constituted. Looking at power, gender, and knowledge, we discuss new versions of the standpoint theories that characterized the traditional sociology of knowledge. Finally, we briefly review recent work on informal knowledge. </jats:p>",
+    "DOI": "10.1146/annurev.so.20.080194.001513",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2003,
+          7,
+          2
+        ]
+      ],
+      "date-time": "2003-07-02T09:13:05Z",
+      "timestamp": 1057137185000
+    },
+    "page": "305-329",
+    "source": "Crossref",
+    "is-referenced-by-count": 174,
+    "title": [
+      "The New Sociology of Knowledge"
+    ],
+    "prefix": "10.1146",
+    "volume": "20",
+    "author": [
+      {
+        "given": "Ann",
+        "family": "Swidler",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Sociology, University of California, Berkeley, California 94720"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jorge",
+        "family": "Arditi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Sociology, University of California, Berkeley, California 94720"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "22",
+    "container-title": [
+      "Annual Review of Sociology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.annualreviews.org/doi/pdf/10.1146/annurev.so.20.080194.001513",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          10,
+          18
+        ]
+      ],
+      "date-time": "2021-10-18T00:31:23Z",
+      "timestamp": 1634517083000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.annualreviews.org/doi/10.1146/annurev.so.20.080194.001513"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1994,
+          8
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            1994,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1146/annurev.so.20.080194.001513"
+    ],
+    "URL": "https://doi.org/10.1146/annurev.so.20.080194.001513",
+    "relation": {},
+    "ISSN": [
+      "0360-0572",
+      "1545-2115"
+    ],
+    "issn-type": [
+      {
+        "value": "0360-0572",
+        "type": "print"
+      },
+      {
+        "value": "1545-2115",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1994,
+          8
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

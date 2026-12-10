@@ -1,0 +1,229 @@
+{
+  "query": {
+    "key": "sunstein2015wiser",
+    "title": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
+    "year": 2015,
+    "domain": "group_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          2
+        ]
+      ],
+      "date-time": "2025-08-02T17:23:17Z",
+      "timestamp": 1754155397881,
+      "version": "3.41.2"
+    },
+    "reference-count": 2,
+    "publisher": "Emerald",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              2,
+              3
+            ]
+          ],
+          "date-time": "2020-02-03T00:00:00Z",
+          "timestamp": 1580688000000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.emerald.com/insight/site-policies"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "TLO"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          2,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1108/tlo-02-2020-251",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          4,
+          17
+        ]
+      ],
+      "date-time": "2020-04-17T05:23:14Z",
+      "timestamp": 1587100994000
+    },
+    "page": "181-184",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "Wiser: Getting Beyond Groupthink to Make Groups Smarter"
+    ],
+    "prefix": "10.1108",
+    "volume": "27",
+    "author": [
+      {
+        "given": "Simon R.",
+        "family": "Reese",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "140",
+    "reference": [
+      {
+        "issue": "1",
+        "key": "key2020092215011160600_ref001",
+        "doi-asserted-by": "crossref",
+        "first-page": "14",
+        "DOI": "10.1287/orsc.5.1.14",
+        "article-title": "A dynamic theory of organizational knowledge creation",
+        "volume": "5",
+        "year": "1994",
+        "journal-title": "Organization Science"
+      },
+      {
+        "volume-title": "Wiser: Getting beyond Groupthink to Make Groups Smarter",
+        "year": "2015",
+        "key": "key2020092215011160600_ref002"
+      }
+    ],
+    "container-title": [
+      "The Learning Organization"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.emerald.com/insight/content/doi/10.1108/TLO-02-2020-251/full/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.emerald.com/insight/content/doi/10.1108/TLO-02-2020-251/full/html",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          7,
+          24
+        ]
+      ],
+      "date-time": "2025-07-24T21:37:22Z",
+      "timestamp": 1753393042000
+    },
+    "score": 66.323586,
+    "resource": {
+      "primary": {
+        "URL": "http://www.emerald.com/tlo/article/27/2/181-184/381006"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          2,
+          3
+        ]
+      ]
+    },
+    "references-count": 2,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2020,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1108/TLO-02-2020-251"
+    ],
+    "URL": "https://doi.org/10.1108/tlo-02-2020-251",
+    "ISSN": [
+      "0969-6474",
+      "0969-6474"
+    ],
+    "issn-type": [
+      {
+        "type": "print",
+        "value": "0969-6474"
+      },
+      {
+        "type": "print",
+        "value": "0969-6474"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.49411764705882355,
+      "title": [
+        "Do Video Games Make You Smarter?"
+      ],
+      "DOI": "10.5040/9798216403067.ch-0015"
+    },
+    {
+      "score": 0.4444444444444444,
+      "title": [
+        "Moving Beyond Polls and Focus Groups"
+      ],
+      "DOI": "10.2307/j.ctv17vf70s.10"
+    },
+    {
+      "score": 0.3392857142857143,
+      "title": [
+        "Beyond The Big Crew Change, Dumbing Down Or Getting Smarter?"
+      ],
+      "DOI": "10.2118/99885-ms"
+    },
+    {
+      "score": 0.3392857142857143,
+      "title": [
+        "Beyond The Big Crew Change, Dumbing Down Or Getting Smarter?"
+      ],
+      "DOI": "10.2523/99885-ms"
+    }
+  ]
+}

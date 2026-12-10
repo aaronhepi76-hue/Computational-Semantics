@@ -1,0 +1,320 @@
+{
+  "query": {
+    "key": "regier2005focal",
+    "title": "Focal colors are universal",
+    "year": 2005,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 0.8387096774193549,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T00:00:08Z",
+      "timestamp": 1796860808073,
+      "version": "4.11.3"
+    },
+    "reference-count": 19,
+    "publisher": "National Academy of Sciences",
+    "issue": "23",
+    "content-domain": {
+      "domain": [
+        "www.pnas.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Proc. Natl. Acad. Sci. U.S.A."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2005,
+          6,
+          7
+        ]
+      ]
+    },
+    "abstract": "<jats:p>\n                    It is widely held that named color categories in the world's languages are organized around universal focal colors and that these focal colors tend to be chosen as the best examples of color terms across languages. However, this notion has been supported primarily by data from languages of industrialized societies. In contrast, recent research on a language from a nonindustrialized society has called this idea into question. We examine color-naming data from languages of 110 nonindustrialized societies and show that (\n                    <jats:italic>i</jats:italic>\n                    ) best-example choices for color terms in these languages cluster near the prototypes for English\n                    <jats:italic>white</jats:italic>\n                    ,\n                    <jats:italic>black</jats:italic>\n                    ,\n                    <jats:italic>red</jats:italic>\n                    ,\n                    <jats:italic>green</jats:italic>\n                    ,\n                    <jats:italic>yellow</jats:italic>\n                    , and\n                    <jats:italic>blue</jats:italic>\n                    , and (\n                    <jats:italic>ii</jats:italic>\n                    ) best-example choices cluster more tightly across languages than do the centers of category extensions, suggesting that universal best examples (foci) may be the source of universal tendencies in color naming.\n                  </jats:p>",
+    "DOI": "10.1073/pnas.0503281102",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          5,
+          27
+        ]
+      ],
+      "date-time": "2005-05-27T22:06:04Z",
+      "timestamp": 1117231564000
+    },
+    "page": "8386-8391",
+    "update-policy": "https://doi.org/10.1073/pnas.cm10313",
+    "source": "Crossref",
+    "is-referenced-by-count": 190,
+    "title": [
+      "Focal colors are universal after all"
+    ],
+    "prefix": "10.1073",
+    "volume": "102",
+    "author": [
+      {
+        "given": "Terry",
+        "family": "Regier",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, 5848 South University Avenue, Chicago, IL 60637; and International Computer Science Institute, 1947 Center Street, Berkeley, CA 94704"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Paul",
+        "family": "Kay",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, 5848 South University Avenue, Chicago, IL 60637; and International Computer Science Institute, 1947 Center Street, Berkeley, CA 94704"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Richard S.",
+        "family": "Cook",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Chicago, 5848 South University Avenue, Chicago, IL 60637; and International Computer Science Institute, 1947 Center Street, Berkeley, CA 94704"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "341",
+    "published-online": {
+      "date-parts": [
+        [
+          2005,
+          5,
+          27
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_2_1_2",
+        "unstructured": "Berlin B. & Kay P. (1969) Basic Color Terms: Their Universality and Evolution (Univ. of California Press Berkeley)."
+      },
+      {
+        "key": "e_1_3_2_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1978.0035"
+      },
+      {
+        "key": "e_1_3_2_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1999.101.4.743"
+      },
+      {
+        "key": "e_1_3_2_4_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0032606"
+      },
+      {
+        "key": "e_1_3_2_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(72)90011-4"
+      },
+      {
+        "key": "e_1_3_2_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.129.3.369"
+      },
+      {
+        "key": "e_1_3_2_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/18335"
+      },
+      {
+        "key": "e_1_3_2_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1532837100"
+      },
+      {
+        "key": "e_1_3_2_9_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kay P. Berlin B. Maffi L. & Merrifield W. (1997) in Color Categories in Thought and Language eds. Hardin C. L. & Maffi L. (Cambridge Univ. Press Cambridge U.K.) pp. 21-56.",
+        "DOI": "10.1017/CBO9780511519819.002"
+      },
+      {
+        "key": "e_1_3_2_10_2",
+        "unstructured": "Cook R. S. Kay P. & Regier T (2005) in Handbook of Categorization in Cognitive Science eds. Cohen H. & Lefebvre C. (Elsevier London) in press."
+      },
+      {
+        "key": "e_1_3_2_11_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X97401425"
+      },
+      {
+        "key": "e_1_3_2_12_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X97391420"
+      },
+      {
+        "key": "e_1_3_2_13_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "409",
+        "DOI": "10.2352/J.ImagingSci.Technol.2001.45.5.art00001",
+        "volume": "45",
+        "year": "2001",
+        "unstructured": "Yendrikhovskij, S. N. (2001) J. Imaging Sci. Technol. 45, 409-417.",
+        "journal-title": "J. Imaging Sci. Technol."
+      },
+      {
+        "key": "e_1_3_2_14_2",
+        "unstructured": "Shepard R. N. (1992) in The Adapted Mind eds. Barkow J. Cosmides L. & Tooby J. (Oxford Univ. Press Oxford) pp. 495-532."
+      },
+      {
+        "key": "e_1_3_2_15_2",
+        "unstructured": "Jameson K. & D'Andrade R. G. (1997) in Color Categories in Thought and Language eds. Hardin C. L. & Maffi L. (Cambridge Univ. Press Cambridge U.K.) pp. 295-319."
+      },
+      {
+        "key": "e_1_3_2_16_2",
+        "unstructured": "Steels L. & Belpaeme T. (2005) Behav. Brain Sci . in press."
+      },
+      {
+        "key": "e_1_3_2_17_2",
+        "unstructured": "Webster M. A. & Kay P. (2005) in The Anthropology of Color eds. MacLaury R. E. Paramei G. V. & Dedrick D. (John Benjamins Amsterdam) in press."
+      },
+      {
+        "key": "e_1_3_2_18_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1984.86.1.02a00050"
+      },
+      {
+        "key": "e_1_3_2_19_2",
+        "unstructured": "Witthoft N. Winawer J. Wu L. Frank M. Wade A. & Boroditsky L. (2003) in Proceedings of the 25th Annual Meeting of the Cognitive Science Society (book on CD-ROM) eds. Alterman R. & Kirsh D. (Lawrence Erlbaum Mahwah NJ)."
+      }
+    ],
+    "container-title": [
+      "Proceedings of the National Academy of Sciences"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://pnas.org/doi/pdf/10.1073/pnas.0503281102",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          26
+        ]
+      ],
+      "date-time": "2024-01-26T01:12:46Z",
+      "timestamp": 1706231566000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://pnas.org/doi/full/10.1073/pnas.0503281102"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2005,
+          5,
+          27
+        ]
+      ]
+    },
+    "references-count": 19,
+    "journal-issue": {
+      "issue": "23",
+      "published-print": {
+        "date-parts": [
+          [
+            2005,
+            6,
+            7
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1073/pnas.0503281102"
+    ],
+    "URL": "https://doi.org/10.1073/pnas.0503281102",
+    "relation": {},
+    "ISSN": [
+      "0027-8424",
+      "1091-6490"
+    ],
+    "issn-type": [
+      {
+        "value": "0027-8424",
+        "type": "print"
+      },
+      {
+        "value": "1091-6490",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          5,
+          27
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2005-05-27",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

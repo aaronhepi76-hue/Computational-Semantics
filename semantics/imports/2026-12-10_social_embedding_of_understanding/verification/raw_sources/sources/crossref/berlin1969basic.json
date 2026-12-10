@@ -1,0 +1,189 @@
+{
+  "query": {
+    "key": "berlin1969basic",
+    "title": "Basic Color Terms: Their Universality and Evolution",
+    "year": 1969,
+    "domain": "linguistic_relativity_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          30
+        ]
+      ],
+      "date-time": "2025-10-30T06:54:06Z",
+      "timestamp": 1761807246974
+    },
+    "reference-count": 0,
+    "publisher": "JSTOR",
+    "issue": "1",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Man"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1971,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.2307/2798490",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          6,
+          16
+        ]
+      ],
+      "date-time": "2006-06-16T14:36:34Z",
+      "timestamp": 1150468594000
+    },
+    "page": "151",
+    "source": "Crossref",
+    "is-referenced-by-count": 3,
+    "title": [
+      "Basic Color Terms: Their Universality and Evolution."
+    ],
+    "prefix": "10.2307",
+    "volume": "6",
+    "author": [
+      {
+        "given": "W. T.",
+        "family": "Morrill",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Brent",
+        "family": "Berlin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Paul",
+        "family": "Kay",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "1121",
+    "container-title": [
+      "Man"
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          8
+        ]
+      ],
+      "date-time": "2018-05-08T19:42:42Z",
+      "timestamp": 1525808562000
+    },
+    "score": 39.47367,
+    "resource": {
+      "primary": {
+        "URL": "https://www.jstor.org/stable/2798490?origin=crossref"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1971,
+          3
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            1971,
+            3
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.2307/2798490",
+    "ISSN": [
+      "0025-1496"
+    ],
+    "issn-type": [
+      {
+        "value": "0025-1496",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1971,
+          3
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7936507936507936,
+      "title": [
+        "<i>Basic Color Terms: Their Universality and Evolution</i>. Brent Berlin , Paul Kay"
+      ],
+      "DOI": "10.1086/465174"
+    },
+    {
+      "score": 0.6242038216560509,
+      "title": [
+        "Color and culture: Innovations and insights since <i>Basic Color Terms—Their Universality and Evolution</i> (1969)"
+      ],
+      "DOI": "10.1002/col.22438"
+    },
+    {
+      "score": 0.5151515151515151,
+      "title": [
+        "Color language universality and evolution: On the explanation for basic color terms"
+      ],
+      "DOI": "10.1080/09515089608573197"
+    },
+    {
+      "score": 0.4784688995215311,
+      "title": [
+        "Basic Color Terms, Their Universality and Evolution, by Brent Berlin and Paul Kay, University of California, Berkeley, 1969; reprinted in paperback, 1991, 209 pp. $12.95"
+      ],
+      "DOI": "10.1002/col.5080170514"
+    }
+  ]
+}

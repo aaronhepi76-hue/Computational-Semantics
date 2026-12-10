@@ -1,0 +1,223 @@
+{
+  "query": {
+    "key": "pickering2004toward",
+    "title": "Toward a mechanistic psychology of dialogue",
+    "year": 2004,
+    "domain": "dialogue_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T22:15:47Z",
+      "timestamp": 1796854547780,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2004,
+              4,
+              1
+            ]
+          ],
+          "date-time": "2004-04-01T00:00:00Z",
+          "timestamp": 1080777600000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Behav Brain Sci"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          4
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n\t  <jats:p>Traditional mechanistic accounts of language processing derive almost entirely from the study of monologue. Yet, the most natural and basic form of language use is dialogue. As a result, these accounts may only offer limited theories of the mechanisms that underlie language processing in general. We propose a mechanistic account of dialogue, <jats:italic>the interactive alignment account,</jats:italic> and use it to derive a number of predictions about basic language processes. The account assumes that, in dialogue, the linguistic representations employed by the interlocutors become aligned at many levels, as a result of a largely automatic process. This process greatly simplifies production and comprehension in dialogue. After considering the evidence for the interactive alignment model, we concentrate on three aspects of processing that follow from it. It makes use of a simple interactive inference mechanism, enables the development of local dialogue routines that greatly simplify language processing, and explains the origins of self-monitoring in production. We consider the need for a grammatical framework that is designed to deal with language in dialogue rather than monologue, and discuss a range of implications of the account.</jats:p>",
+    "DOI": "10.1017/s0140525x04000056",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2008,
+          4,
+          21
+        ]
+      ],
+      "date-time": "2008-04-21T10:51:25Z",
+      "timestamp": 1208775085000
+    },
+    "page": "169-190",
+    "source": "Crossref",
+    "is-referenced-by-count": 1565,
+    "title": [
+      "Toward a mechanistic psychology of dialogue"
+    ],
+    "prefix": "10.1017",
+    "volume": "27",
+    "author": [
+      {
+        "given": "Martin J.",
+        "family": "Pickering",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simon",
+        "family": "Garrod",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2004,
+          4,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Behavioral and Brain Sciences"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0140525X04000056",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          6,
+          20
+        ]
+      ],
+      "date-time": "2025-06-20T17:11:40Z",
+      "timestamp": 1750439500000
+    },
+    "score": 27.443851,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0140525X04000056/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          4
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2004,
+            2
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0140525X04000056"
+    ],
+    "URL": "https://doi.org/10.1017/s0140525x04000056",
+    "ISSN": [
+      "0140-525X",
+      "1469-1825"
+    ],
+    "issn-type": [
+      {
+        "value": "0140-525X",
+        "type": "print"
+      },
+      {
+        "value": "1469-1825",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          4
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6451612903225806,
+      "title": [
+        "Toward a Mechanistic Account of Extended Cognition"
+      ],
+      "DOI": "10.1080/09515089.2021.2023123"
+    },
+    {
+      "score": 0.48148148148148145,
+      "title": [
+        "Clinical psychology and evolutionary psychology: Toward a dialogue."
+      ],
+      "DOI": "10.1037//1089-2680.6.3.235"
+    },
+    {
+      "score": 0.4731182795698925,
+      "title": [
+        "Social Cognition 2.0: Toward Mechanistic Theorizing"
+      ],
+      "DOI": "10.3389/fpsyg.2019.02643"
+    },
+    {
+      "score": 0.2616822429906542,
+      "title": [
+        "Dialogue and Dialogue Theatre: Processes Toward Decolonial Praxis"
+      ],
+      "DOI": "10.1007/978-3-030-75201-9_7"
+    }
+  ]
+}

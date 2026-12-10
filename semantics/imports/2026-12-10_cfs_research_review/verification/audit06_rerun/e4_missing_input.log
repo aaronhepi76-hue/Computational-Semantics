@@ -1,0 +1,117 @@
+====================================================================================================
+START: 2a in fallback form (all four pairs) 
+check_account: status=certified Account=True ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=None
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4base, question_id=q_4base"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+====================================================================================================
+4a pair (del_w, b0) removed from the contract; del_w stays an admitted edit of D and E; no scope exclusion
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=False nc_failed_clause=None nv_defect_kind=silent_exclusions cex_kind=non_vacuity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4a, question_id=q_4a"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+infer_respect: production
+====================================================================================================
+4b as 4a, plus ScopeExclusion(del_w, formal_scope, non-empty rationale)
+check_account: status=certified Account=True ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=None
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4b, question_id=q_4b"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+infer_respect: production
+====================================================================================================
+4c as 4a, check_account(..., require_scope_exclusions=False)
+check_account: status=certified Account=True ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=None
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4c, question_id=q_4c"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+infer_respect: production
+====================================================================================================
+4d as 4a, plus a direct eval_nonvacuous call with defaults
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=False nc_failed_clause=None nv_defect_kind=silent_exclusions cex_kind=non_vacuity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4d, question_id=q_4d"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+infer_respect: production
+eval_nonvacuous: {"status": "refuted", "defect_kind": "silent_exclusions", "missing_edits": ["del_w"], "reason": "Admitted edit(s) ['del_w'] excluded from C without stated ScopeExclusion.", "given": [{"source_kind": "declared_input", "field_path": "candidate", "summary": "question_id=q_4d, baseline=b0"}], "unsettled_reasons": [], "details": {"defect_kind": "silent_exclusions", "nonvacuous": false}}
+====================================================================================================
+4e scope_exclusions field left out -> {
+ "constructed": false,
+ "exception_type": "ValidationError",
+ "first_line": "1 validation error for QuestionIR",
+ "full_message": "1 validation error for QuestionIR\nscope_exclusions\n  Field required [type=missing, input_value={'question_id': 'q_4e', '..._O': ['explain_answer']}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+}
+====================================================================================================
+4e obligations_O field left out -> {
+ "constructed": false,
+ "exception_type": "ValidationError",
+ "first_line": "1 validation error for QuestionIR",
+ "full_message": "1 validation error for QuestionIR\nobligations_O\n  Field required [type=missing, input_value={'question_id': 'q_4e', '... 'scope_exclusions': []}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+}
+====================================================================================================
+4f k_cu left out of Gamma and out of both background lists (E still declares k_cu)
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=False A=False NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=f2_tau_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_4f, question_id=q_4f"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+====================================================================================================
+SUMMARY
+start_2a_fallback_form status=certified NonVacuous=True nv_defect_kind=None NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]
+4a status=refuted NonVacuous=False nv_defect_kind=silent_exclusions NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]
+4b status=certified NonVacuous=True nv_defect_kind=None NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]
+4c status=certified NonVacuous=True nv_defect_kind=None NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]
+4d status=refuted NonVacuous=False nv_defect_kind=silent_exclusions NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]
+4e scope_exclusions field left out False ValidationError 1 validation error for QuestionIR
+4e obligations_O field left out False ValidationError 1 validation error for QuestionIR
+4f status=refuted NonVacuous=True nv_defect_kind=None NonCircular=True nc_clause=None unsettled_reasons=[] errors=[]

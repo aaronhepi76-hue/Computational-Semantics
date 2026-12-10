@@ -1,0 +1,414 @@
+{
+  "query": {
+    "key": "hollingshead1998communication",
+    "title": "Communication, learning, and retrieval in transactive memory systems",
+    "year": 1998,
+    "domain": "group_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          1
+        ]
+      ],
+      "date-time": "2026-12-01T23:14:45Z",
+      "timestamp": 1796166885058,
+      "version": "4.11.3"
+    },
+    "reference-count": 22,
+    "publisher": "Elsevier BV",
+    "issue": "5",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1998,
+              9,
+              1
+            ]
+          ],
+          "date-time": "1998-09-01T00:00:00Z",
+          "timestamp": 904608000000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Experimental Social Psychology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1998,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.1006/jesp.1998.1358",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          10,
+          7
+        ]
+      ],
+      "date-time": "2002-10-07T07:40:17Z",
+      "timestamp": 1033976417000
+    },
+    "page": "423-442",
+    "source": "Crossref",
+    "is-referenced-by-count": 321,
+    "title": [
+      "Communication, Learning, and Retrieval in Transactive Memory Systems"
+    ],
+    "prefix": "10.1006",
+    "volume": "34",
+    "author": [
+      {
+        "given": "Andrea B.",
+        "family": "Hollingshead",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF1",
+        "doi-asserted-by": "crossref",
+        "first-page": "199",
+        "DOI": "10.1002/acp.2350090303",
+        "article-title": "Recall suffers from collaboration: Joint recall effects of friendship and task complexity",
+        "volume": "9",
+        "author": "Andersson",
+        "year": "1995",
+        "journal-title": "Applied Cognitive Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF2",
+        "first-page": "1176",
+        "article-title": "A comparison of group and individual remembering: Does collaboration disrupt retrieval strategies",
+        "volume": "23",
+        "author": "Basden",
+        "year": "1997",
+        "journal-title": "Journal of Experimental Psychology: Learning, Memory, & Cognition"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF3",
+        "series-title": "Current issues in individual and group decision making",
+        "article-title": "Shared mental models in expert team decision making",
+        "author": "Cannon-Bowers",
+        "year": "1993"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF4",
+        "doi-asserted-by": "crossref",
+        "first-page": "497",
+        "DOI": "10.1037/0022-3514.53.3.497",
+        "article-title": "Productivity loss in brainstorming groups: Toward the solution of a riddle",
+        "volume": "53",
+        "author": "Diehl",
+        "year": "1987",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF5",
+        "series-title": "Perspectives on socially shared cognition",
+        "first-page": "331",
+        "article-title": "Sharing cognition through collective comprehension activity",
+        "author": "Hatano",
+        "year": "1991"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF6",
+        "doi-asserted-by": "crossref",
+        "first-page": "190",
+        "DOI": "10.1006/obhd.1995.1042",
+        "article-title": "Improving group judgment accuracy: Information sharing and determining the best member",
+        "volume": "62",
+        "author": "Henry",
+        "year": "1995",
+        "journal-title": "Organizational Behavior and Human Decision Processes"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF7",
+        "doi-asserted-by": "crossref",
+        "first-page": "705",
+        "DOI": "10.1037/0022-3514.59.4.705",
+        "article-title": "Cognitive and consensus processes in group recognition memory performance",
+        "volume": "59",
+        "author": "Hinsz",
+        "year": "1990",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF8",
+        "doi-asserted-by": "crossref",
+        "first-page": "43",
+        "DOI": "10.1037/0033-2909.121.1.43",
+        "article-title": "The emerging conceptualization of groups as information processors",
+        "volume": "121",
+        "author": "Hinsz",
+        "year": "1997",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF9",
+        "series-title": "Research on managing groups and teams",
+        "article-title": "Distributed knowledge and transactive processes in groups",
+        "author": "Hollingshead",
+        "year": "1998"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF10",
+        "doi-asserted-by": "crossref",
+        "first-page": "659",
+        "DOI": "10.1037/0022-3514.74.3.659",
+        "article-title": "Retrieval processes in transactive memory systems",
+        "volume": "74",
+        "author": "Hollingshead",
+        "year": "1998",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF11",
+        "doi-asserted-by": "crossref",
+        "first-page": "254",
+        "DOI": "10.1177/1046496498292006",
+        "article-title": "Group and individual training: The impact of practice on performance",
+        "volume": "29",
+        "author": "Hollingshead",
+        "year": "1998",
+        "journal-title": "Small Group Research"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF12",
+        "doi-asserted-by": "crossref",
+        "first-page": "384",
+        "DOI": "10.1177/0146167295214009",
+        "article-title": "Group versus individual training and group performance: The mediating role of transactive memory",
+        "volume": "21",
+        "author": "Liang",
+        "year": "1995",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF13",
+        "doi-asserted-by": "crossref",
+        "first-page": "133",
+        "DOI": "10.1006/obhd.1997.2677",
+        "article-title": "Effects of task experience and group experience on group performance, member ability, and recognition of expertise",
+        "volume": "69",
+        "author": "Littlepage",
+        "year": "1997",
+        "journal-title": "Organizational Behavior and Human Decision Processes"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF14",
+        "series-title": "What's social about social cognition? Research on socially shared cognition in small groups",
+        "first-page": "57",
+        "article-title": "Social shared cognition at work: Transactive memory and group performance",
+        "author": "Moreland",
+        "year": "1996"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF15",
+        "series-title": "Decision making in action: Models and methods",
+        "article-title": "Team decision making in complex environments",
+        "author": "Oransanu",
+        "year": "1993"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF16",
+        "series-title": "Perspectives on socially shared cognition",
+        "year": "1991"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF17",
+        "doi-asserted-by": "crossref",
+        "first-page": "349",
+        "DOI": "10.5465/AMBPP.1997.4988849",
+        "article-title": "Examining the encoding process of transactive memory in group training",
+        "author": "Rulke",
+        "year": "1997",
+        "journal-title": "Academy of Management Proceedings"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF18",
+        "doi-asserted-by": "crossref",
+        "first-page": "244",
+        "DOI": "10.1006/jesp.1995.1012",
+        "article-title": "Expert roles and information exchange during discussion: The importance of knowing who knows what",
+        "volume": "31",
+        "author": "Stasser",
+        "year": "1995",
+        "journal-title": "Journal of Experimental Social Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF19",
+        "series-title": "Theories of group behavior",
+        "first-page": "185",
+        "article-title": "Transactive memory: A contemporary analysis of the group mind",
+        "author": "Wegner",
+        "year": "1987"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF20",
+        "doi-asserted-by": "crossref",
+        "first-page": "319",
+        "DOI": "10.1521/soco.1995.13.3.319",
+        "article-title": "A computer network model of human transactive memory",
+        "volume": "13",
+        "author": "Wegner",
+        "year": "1995",
+        "journal-title": "Social Cognition"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF21",
+        "doi-asserted-by": "crossref",
+        "first-page": "923",
+        "DOI": "10.1037/0022-3514.61.6.923",
+        "article-title": "Transactive memory in close relationships",
+        "volume": "61",
+        "author": "Wegner",
+        "year": "1991",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1006/jesp.1998.1358_JS981358RF22",
+        "first-page": "1160",
+        "article-title": "Collective memory: Collaborative and individual processes in remembering",
+        "volume": "23",
+        "author": "Weldon",
+        "year": "1997",
+        "journal-title": "Journal of Experimental Psychology: Learning, Memory, & Cognition"
+      }
+    ],
+    "container-title": [
+      "Journal of Experimental Social Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0022103198913580?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0022103198913580?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          6
+        ]
+      ],
+      "date-time": "2019-05-06T19:55:53Z",
+      "timestamp": 1557172553000
+    },
+    "score": 38.562073,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0022103198913580"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1998,
+          9
+        ]
+      ]
+    },
+    "references-count": 22,
+    "journal-issue": {
+      "issue": "5",
+      "published-print": {
+        "date-parts": [
+          [
+            1998,
+            9
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0022103198913580"
+    ],
+    "URL": "https://doi.org/10.1006/jesp.1998.1358",
+    "ISSN": [
+      "0022-1031"
+    ],
+    "issn-type": [
+      {
+        "value": "0022-1031",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1998,
+          9
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7272727272727273,
+      "title": [
+        "Organizing for Information Retrieval in Transactive Memory Systems"
+      ],
+      "DOI": "10.1177/0093650205281056"
+    },
+    {
+      "score": 0.49523809523809526,
+      "title": [
+        "Transactive Memory Systems and Learning"
+      ],
+      "DOI": "10.4324/9781003227458-16"
+    },
+    {
+      "score": 0.42780748663101603,
+      "title": [
+        "How do teams learn? shared mental models and transactive memory systems as determinants of team learning and effectiveness"
+      ],
+      "DOI": "10.17077/etd.upgvsg29"
+    },
+    {
+      "score": 0.36065573770491804,
+      "title": [
+        "The Nature of Transactive Memory Systems in Emergency Medicine Teams Based on Observations and Communication Analysis"
+      ],
+      "DOI": "10.22215/etd/2014-10225"
+    }
+  ]
+}

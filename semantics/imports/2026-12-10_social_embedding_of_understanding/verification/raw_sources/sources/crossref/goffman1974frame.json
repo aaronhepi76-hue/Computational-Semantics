@@ -1,0 +1,290 @@
+{
+  "query": {
+    "key": "goffman1974frame",
+    "title": "Frame Analysis: An Essay on the Organization of Experience",
+    "year": 1974,
+    "domain": "frame_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          15
+        ]
+      ],
+      "date-time": "2026-11-15T03:17:51Z",
+      "timestamp": 1794712671819,
+      "version": "4.9.1"
+    },
+    "publisher-location": "Stuttgart",
+    "reference-count": 11,
+    "publisher": "J.B. Metzler",
+    "isbn-type": [
+      {
+        "value": "9783476058706",
+        "type": "print"
+      },
+      {
+        "value": "9783476058713",
+        "type": "electronic"
+      }
+    ],
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2022-01-01T00:00:00Z",
+          "timestamp": 1640995200000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.springer.com/tdm"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2022-01-01T00:00:00Z",
+          "timestamp": 1640995200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://www.springer.com/tdm"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-3-476-05871-3_45",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          7,
+          18
+        ]
+      ],
+      "date-time": "2022-07-18T16:02:54Z",
+      "timestamp": 1658160174000
+    },
+    "page": "331-338",
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 3,
+    "title": [
+      "Frame Analysis. An Essay on the Organization of Experience"
+    ],
+    "prefix": "10.1007",
+    "author": [
+      {
+        "given": "Jürgen",
+        "family": "Raab",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          7,
+          19
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "45_CR1",
+        "unstructured": "Bateson, Gregory: Eine Theorie des Spiels und der Phantasie [1955]. In: Ders.: Ökologie des Geistes. Anthropologische, psychologische, biologische und epistemologische Perspektiven. Frankfurt/Main 1981, 241–261 (engl. 1972)."
+      },
+      {
+        "key": "45_CR2",
+        "doi-asserted-by": "publisher",
+        "first-page": "52",
+        "DOI": "10.2307/2067803",
+        "volume": "10",
+        "author": "Norman K Denzin",
+        "year": "1981",
+        "unstructured": "Denzin, Norman K./Keller, Charles M.: Frame analysis reconsidered. In: Contemporary Sociology 10 (1981), 52–60.",
+        "journal-title": "Contemporary Sociology"
+      },
+      {
+        "key": "45_CR3",
+        "unstructured": "Eberle, Thomas S.: Rahmenanalyse und Lebensweltanalyse. In: Ders.: Lebensweltanalyse und Handlungstheorie. Beiträge zur Verstehenden Soziologie. Konstanz 2000, 81–126."
+      },
+      {
+        "key": "45_CR4",
+        "unstructured": "Hettlage, Robert: Erving Goffman. In: Dirk Kaesler (Hg.): Klassiker der Soziologie Band 2. München 2000, 188–205."
+      },
+      {
+        "key": "45_CR5",
+        "unstructured": "Knoblauch, Hubert: Erving Goffman: Frame Analysis. In: Dirk Kaesler/Ludgera Vogt (Hg.): Hauptwerke der Soziologie. Stuttgart 2000, 171–176."
+      },
+      {
+        "key": "45_CR6",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Mote, Jonathon E.: From Schütz to Goffman: The search for social order. In: The Review of Austrian Economics 14/2,3 (2001), 219–231.",
+        "DOI": "10.1023/A:1011116318224"
+      },
+      {
+        "key": "45_CR7",
+        "volume-title": "Framing social interaction",
+        "author": "Anders Persson",
+        "year": "2019",
+        "unstructured": "Persson, Anders: Framing social interaction. Continuities and cracks in Goffman’s frame analysis. London, New York 2019."
+      },
+      {
+        "key": "45_CR8",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Raab, Jürgen: Erving Goffman. From the perspective of the new sociology of knowledge. London, New York 2019 (dt. 2014).",
+        "DOI": "10.4324/9780429431326"
+      },
+      {
+        "key": "45_CR9",
+        "unstructured": "Schütz, Alfred: Über die mannigfaltigen Wirklichkeiten [1945]. In: Ders.: Theorie der Lebenswelt 1. Die pragmatische Schichtung der Lebenswelt. Alfred Schütz Werkausgabe V.1. Konstanz 2003, 181–247."
+      },
+      {
+        "key": "45_CR10",
+        "unstructured": "Soeffner, Hans-Georg: Handlung – Szene – Inszenierung. Zur Problematik des ‚Rahmen‘-Konzepts bei der Analyse von Interaktionsprozessen [1989]. In: Ders.: Auslegung des Alltags – der Alltag der Auslegung. Konstanz 22004, 160–179."
+      },
+      {
+        "key": "45_CR11",
+        "unstructured": "Willems, Herbert: Rahmen und Habitus. Zum theoretischen und methodischen Ansatz Erving Goffmans. Frankfurt/Main 1997."
+      }
+    ],
+    "container-title": [
+      "Goffman-Handbuch"
+    ],
+    "language": "de",
+    "link": [
+      {
+        "URL": "https://link.springer.com/content/pdf/10.1007/978-3-476-05871-3_45",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          7,
+          18
+        ]
+      ],
+      "date-time": "2022-07-18T16:18:55Z",
+      "timestamp": 1658161135000
+    },
+    "score": 35.155193,
+    "resource": {
+      "primary": {
+        "URL": "https://link.springer.com/10.1007/978-3-476-05871-3_45"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "ISBN": [
+      "9783476058706",
+      "9783476058713"
+    ],
+    "references-count": 11,
+    "URL": "https://doi.org/10.1007/978-3-476-05871-3_45",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1007/978-3-476-05871-3",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "19 July 2022",
+        "order": 1,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ChapterHistory",
+          "label": "Chapter History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Frame Analysis: An Essay on the Organization of Experience."
+      ],
+      "DOI": "10.2307/2064022"
+    },
+    {
+      "score": 1.0,
+      "title": [
+        "Frame Analysis: An Essay on the Organization of Experience."
+      ],
+      "DOI": "10.2307/2064021"
+    },
+    {
+      "score": 0.8837209302325582,
+      "title": [
+        "Goffman, Erving: Frame Analysis"
+      ],
+      "DOI": "10.1007/978-3-476-05728-0_9767-1"
+    },
+    {
+      "score": 0.8028169014084507,
+      "title": [
+        "Frame Analysis Reconsidered",
+        "Frame Analysis: An Essay on the Organization of Experience."
+      ],
+      "DOI": "10.2307/2067803"
+    }
+  ]
+}

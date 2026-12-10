@@ -1,0 +1,641 @@
+{
+  "status": "direct_doi_match",
+  "verification_note": "Corrected direct DOI lookup after title search or edition ambiguity",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ],
+      "date-time": "2026-12-04T04:00:59Z",
+      "timestamp": 1796356859008,
+      "version": "4.11.3"
+    },
+    "reference-count": 40,
+    "publisher": "Oxford University Press (OUP)",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2018,
+              5,
+              7
+            ]
+          ],
+          "date-time": "2018-05-07T00:00:00Z",
+          "timestamp": 1525651200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://academic.oup.com/pages/standard-publication-reuse-rights"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2018,
+          6,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>Language and other forms of communication are inherently ambiguous and therefore require some form of common ground to specify the intended meanings of utterances. Theoretical accounts usually focus on interactions between adults and consider recursive mindreading a prerequisite to establishing common ground. Contrasting these accounts, in this article, we offer a developmental perspective on common ground. We propose that instead of using recursive mindreading, infants rely initially on the expectation that communicative partners act rationally in light of previous interactions, which serves as a starting point for common ground to develop. We describe the changing role of common ground across development. Initially, common ground constrains the meaning of ambiguous communicative acts and facilitates children's acquisition of language. Later in development, common ground makes communication efficient by helping speakers coordinate their actions and intentions, and eventually arrive at recursive mindreading.</jats:p>",
+    "DOI": "10.1111/cdep.12269",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2017,
+          11,
+          9
+        ]
+      ],
+      "date-time": "2017-11-09T04:28:40Z",
+      "timestamp": 1510201720000
+    },
+    "page": "104-108",
+    "source": "Crossref",
+    "is-referenced-by-count": 54,
+    "title": [
+      "Common Ground and Development"
+    ],
+    "prefix": "10.1093",
+    "volume": "12",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6006-1348",
+        "authenticated-orcid": false,
+        "given": "Manuel",
+        "family": "Bohn",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Max Planck Institute for Evolutionary Anthropology"
+          },
+          {
+            "name": "Stanford University"
+          },
+          {
+            "name": "Leipzig University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bahar",
+        "family": "Köymen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Manchester"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          7
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "2026011206050460500_cdep12269-cit-0001",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511620539",
+        "volume-title": "Using language",
+        "author": "Clark",
+        "year": "1996"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0002",
+        "volume-title": "Relevance: Communication and cognition",
+        "author": "Sperber",
+        "year": "2001",
+        "edition": "2nd ed."
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0003",
+        "doi-asserted-by": "crossref",
+        "first-page": "705",
+        "DOI": "10.1111/j.1467-8624.2007.01025.x",
+        "article-title": "A new look at infant pointing",
+        "volume": "78",
+        "author": "Tomasello",
+        "year": "2007",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0004",
+        "volume-title": "Child's talk: Learning to use language",
+        "author": "Bruner",
+        "year": "1985"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0005",
+        "doi-asserted-by": "crossref",
+        "first-page": "328",
+        "DOI": "10.1002/9781118346136.ch15",
+        "volume-title": "The handbook of language emergence",
+        "author": "Clark",
+        "year": "2015"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0006",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/7551.001.0001",
+        "volume-title": "Origins of human communication",
+        "author": "Tomasello",
+        "year": "2008"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0007",
+        "doi-asserted-by": "crossref",
+        "first-page": "701",
+        "DOI": "10.1023/A:1020867916902",
+        "article-title": "Common ground",
+        "volume": "25",
+        "author": "Stalnaker",
+        "year": "2002",
+        "journal-title": "Linguistics and Philosophy"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0008",
+        "doi-asserted-by": "crossref",
+        "first-page": "21",
+        "DOI": "10.1016/S0378-2166(99)00128-9",
+        "article-title": "Mutual knowledge, background knowledge and shared beliefs: Their roles in establishing common ground",
+        "volume": "33",
+        "author": "Lee",
+        "year": "2001",
+        "journal-title": "Journal of Pragmatics"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0009",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1080/13869791003759963",
+        "article-title": "The simplicity of mutual knowledge",
+        "volume": "13",
+        "author": "Wilby",
+        "year": "2010",
+        "journal-title": "Philosophical Explorations"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0010",
+        "doi-asserted-by": "crossref",
+        "first-page": "117",
+        "DOI": "10.1016/j.cognition.2015.11.002",
+        "article-title": "Perceiving referential intent: Dynamics of reference in natural parent–child interactions",
+        "volume": "148",
+        "author": "Trueswell",
+        "year": "2016",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0011",
+        "doi-asserted-by": "crossref",
+        "first-page": "451",
+        "DOI": "10.1037/0012-1649.41.3.451",
+        "article-title": "The principles of conventionality and contrast in word learning: An empirical examination",
+        "volume": "41",
+        "author": "Diesendruck",
+        "year": "2005",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0012",
+        "volume-title": "Studies in the way of words",
+        "author": "Grice",
+        "year": "1989"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0013",
+        "doi-asserted-by": "crossref",
+        "first-page": "264",
+        "DOI": "10.1111/j.1467-7687.2008.00758.x",
+        "article-title": "Infants use shared experience to interpret pointing gestures",
+        "volume": "12",
+        "author": "Liebal",
+        "year": "2009",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0014",
+        "doi-asserted-by": "crossref",
+        "first-page": "80",
+        "DOI": "10.1016/j.cogpsych.2014.08.002",
+        "article-title": "Inferring word meanings by assuming that speakers are informative",
+        "volume": "75",
+        "author": "Frank",
+        "year": "2014",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0015",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/9780262029209.001.0001",
+        "volume-title": "Thinking about oneself: From nonconceptual content to the concept of a self",
+        "author": "Musholt",
+        "year": "2015"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0016",
+        "doi-asserted-by": "crossref",
+        "first-page": "749",
+        "DOI": "10.1037/a0016854",
+        "article-title": "Children's understanding of second-order mental states",
+        "volume": "135",
+        "author": "Miller",
+        "year": "2009",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0017",
+        "doi-asserted-by": "crossref",
+        "first-page": "859",
+        "DOI": "10.1111/j.1467-7687.2010.01034.x",
+        "article-title": "What's mine is mine: Twelve-month-olds use possessive pronouns to identify referents",
+        "volume": "14",
+        "author": "Saylor",
+        "year": "2011",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0018",
+        "doi-asserted-by": "crossref",
+        "first-page": "696",
+        "DOI": "10.1037/0012-1649.43.3.696",
+        "article-title": "Infants interpret ambiguous requests for absent objects",
+        "volume": "43",
+        "author": "Saylor",
+        "year": "2007",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0019",
+        "doi-asserted-by": "crossref",
+        "first-page": "826",
+        "DOI": "10.1111/j.1467-7687.2007.00615.x",
+        "article-title": "Fourteen-month-olds know what others experience only in joint engagement",
+        "volume": "10",
+        "author": "Moll",
+        "year": "2007",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0020",
+        "doi-asserted-by": "crossref",
+        "first-page": "248",
+        "DOI": "10.1111/j.1532-7078.2010.00044.x",
+        "article-title": "Social engagement leads 2-year-olds to overestimate others’ knowledge",
+        "volume": "16",
+        "author": "Moll",
+        "year": "2011",
+        "journal-title": "Infancy"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0021",
+        "doi-asserted-by": "crossref",
+        "first-page": "545",
+        "DOI": "10.1111/j.1532-7078.2009.00028.x",
+        "article-title": "Infants’ use of shared experience in declarative pointing",
+        "volume": "15",
+        "author": "Liebal",
+        "year": "2010",
+        "journal-title": "Infancy"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0022",
+        "doi-asserted-by": "crossref",
+        "first-page": "659",
+        "DOI": "10.2307/1131839",
+        "article-title": "Two-year-old children's sensitivity to a parent's knowledge state when making requests",
+        "volume": "67",
+        "author": "O'Neill",
+        "year": "1996",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0023",
+        "doi-asserted-by": "crossref",
+        "first-page": "63",
+        "DOI": "10.1016/j.cognition.2015.08.009",
+        "article-title": "Communication about absent entities in great apes and human infants",
+        "volume": "145",
+        "author": "Bohn",
+        "year": "2015",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0024",
+        "doi-asserted-by": "crossref",
+        "first-page": "654",
+        "DOI": "10.1111/j.1467-9280.2009.02346.x",
+        "article-title": "Prelinguistic infants, but not chimpanzees, communicate about absent entities",
+        "volume": "20",
+        "author": "Liszkowski",
+        "year": "2009",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0025",
+        "doi-asserted-by": "crossref",
+        "first-page": "907",
+        "DOI": "10.1111/j.1467-7687.2009.00946.x",
+        "article-title": "Seventeen-month-olds appeal to false beliefs to interpret others referential communication",
+        "volume": "13",
+        "author": "Southgate",
+        "year": "2010",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0026",
+        "doi-asserted-by": "crossref",
+        "first-page": "635",
+        "DOI": "10.2307/1131837",
+        "article-title": "The role of discourse novelty in early word learning",
+        "volume": "67",
+        "author": "Akhtar",
+        "year": "1996",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0027",
+        "doi-asserted-by": "crossref",
+        "first-page": "125",
+        "DOI": "10.1016/j.cogdev.2008.12.003",
+        "article-title": "Preschoolers use speakers’ preferences to learn words",
+        "volume": "24",
+        "author": "Saylor",
+        "year": "2009",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0028",
+        "doi-asserted-by": "crossref",
+        "first-page": "434",
+        "DOI": "10.1111/1467-8624.00416",
+        "article-title": "Preschoolers are sensitive to the speaker's knowledge when learning proper names",
+        "volume": "73",
+        "author": "Birch",
+        "year": "2002",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0029",
+        "doi-asserted-by": "crossref",
+        "first-page": "127",
+        "DOI": "10.1037/10096-006",
+        "volume-title": "Perspectives on socially shared cognition",
+        "author": "Clark",
+        "year": "1991"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0030",
+        "doi-asserted-by": "crossref",
+        "first-page": "749",
+        "DOI": "10.1037/a0019657",
+        "article-title": "What's in a manner of speaking? Children's sensitivity to partner-specific referential precedents",
+        "volume": "46",
+        "author": "Matthews",
+        "year": "2010",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0031",
+        "doi-asserted-by": "crossref",
+        "first-page": "146",
+        "DOI": "10.1016/j.cogdev.2009.01.003",
+        "article-title": "Normativity and context in young children's pretend play",
+        "volume": "24",
+        "author": "Wyman",
+        "year": "2009",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0032",
+        "article-title": "Fitting the message to the listener: Children selectively mention general and specific facts",
+        "author": "Baer",
+        "year": "2017",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0033",
+        "doi-asserted-by": "crossref",
+        "first-page": "423",
+        "DOI": "10.1037/dev0000089",
+        "article-title": "Preschoolers use common ground in their justificatory reasoning with peers",
+        "volume": "52",
+        "author": "Köymen",
+        "year": "2016",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0034",
+        "doi-asserted-by": "crossref",
+        "first-page": "74",
+        "DOI": "10.1016/j.cogdev.2014.09.001",
+        "article-title": "Reasoning during joint decision-making by preschool peers",
+        "volume": "32",
+        "author": "Köymen",
+        "year": "2014",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0035",
+        "doi-asserted-by": "crossref",
+        "first-page": "93",
+        "DOI": "10.1016/j.jecp.2015.02.005",
+        "article-title": "Teaching versus enforcing game rules in preschoolers’ peer interactions",
+        "volume": "135",
+        "author": "Köymen",
+        "year": "2015",
+        "journal-title": "Journal of Experimental Child Psychology"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0036",
+        "doi-asserted-by": "crossref",
+        "first-page": "495",
+        "DOI": "10.1111/desc.12224",
+        "article-title": "Children use salience to solve coordination problems",
+        "volume": "18",
+        "author": "Grueneisen",
+        "year": "2015",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0037",
+        "article-title": "Children's capacity to use cultural focal points in coordination problems",
+        "volume": "95–103",
+        "author": "Goldvicht-Bacon",
+        "year": "2016",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0038",
+        "doi-asserted-by": "crossref",
+        "first-page": "287",
+        "DOI": "10.1111/cdev.12264",
+        "article-title": "“I know you don't know I know…” Children use second-order false-belief reasoning for peer coordination",
+        "volume": "86",
+        "author": "Grueneisen",
+        "year": "2015",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0039",
+        "doi-asserted-by": "crossref",
+        "first-page": "61",
+        "DOI": "10.1017/CBO9780511565526.007",
+        "volume-title": "Self-awareness in animals and humans: Developmental perspectives",
+        "author": "Gomez",
+        "year": "1994",
+        "edition": "1st ed."
+      },
+      {
+        "key": "2026011206050460500_cdep12269-cit-0040",
+        "first-page": "303",
+        "article-title": "Gricean communication and cognitive development",
+        "volume": "67",
+        "author": "Moore",
+        "year": "2017",
+        "journal-title": "The Philosophical Quarterly"
+      }
+    ],
+    "container-title": [
+      "Child Development Perspectives"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fcdep.12269",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://academic.oup.com/cdpers/article-pdf/12/2/104/64016721/cdep12269.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "https://academic.oup.com/cdpers/article-pdf/12/2/104/64016721/cdep12269.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          1,
+          12
+        ]
+      ],
+      "date-time": "2026-01-12T11:08:44Z",
+      "timestamp": 1768216124000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/cdpers/article/12/2/104/8231528"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          7
+        ]
+      ]
+    },
+    "references-count": 40,
+    "journal-issue": {
+      "issue": "2",
+      "published-online": {
+        "date-parts": [
+          [
+            2018,
+            5,
+            7
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            6,
+            1
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1111/cdep.12269",
+    "relation": {},
+    "ISSN": [
+      "1750-8592",
+      "1750-8606"
+    ],
+    "issn-type": [
+      {
+        "value": "1750-8592",
+        "type": "print"
+      },
+      {
+        "value": "1750-8606",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published-other": {
+      "date-parts": [
+        [
+          2018,
+          6
+        ]
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          7
+        ]
+      ]
+    }
+  }
+}

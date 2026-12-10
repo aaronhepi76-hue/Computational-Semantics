@@ -1,0 +1,154 @@
+====================================================================================================
+CELL Q1-S-glm-5.3-flash-2
+run_kernel check_status : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 7 ['data_src', 'kernel', 'learner', 'measure', 'objective', 'optimizer', 'sys_in']
+gamma: ['k_kernel', 'k_objective', 'k_optimizer'] background: ['k_sys_in', 'k_data_src', 'k_learner', 'k_measure', 'k_works_def']
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q1glm, question_id=q_Q1glm"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_kernel', 'k_objective', 'k_optimizer'] clamping_comps=['k_kernel', 'k_objective', 'k_optimizer']
+  reason: Factor ['k_kernel', 'k_objective', 'k_optimizer'] lacks answer variation outside standalone clamping component(s) ['k_kernel', 'k_objective', 'k_optimizer'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_kernel', 'k_objective', 'k_optimizer'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "T1_S_is_A,b0": [["A", false], ["A", true]], "T1_S_is_B,b0": [["B", false], ["B", true]], "T2_ceiling,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "T4_data_surgery,b0": [["A", false], ["A", true], ["B", false], ["B", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T1_S_is_A,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+  pair T1_S_is_B,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+  pair T2_ceiling,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_optimizer'] noop=True
+  pair T4_data_surgery,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+infer_respect: production
+F1 info: {"source": "verify_f1_portfolio", "status": "certified", "subset_U": null, "edit_id": null, "boundary_id": null, "direction": null}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+CELL Q1-S-kimi-k3.1-pro-3
+run_kernel check_status : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 9 ['base_kernel', 'measurement', 'method_X', 'platform', 'runtime', 'sys_in', 'toolchain', 'workload', 'z_in']
+gamma: ['k_method_X', 'k_toolchain', 'k_workload', 'k_runtime', 'k_platform'] background: ['k_sys_in', 'k_z_in', 'k_base_kernel', 'k_measurement', 'k_works_def']
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q1kimi, question_id=q_Q1kimi"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_method_X', 'k_platform', 'k_runtime', 'k_toolchain', 'k_workload'] clamping_comps=['k_method_X', 'k_platform', 'k_runtime', 'k_toolchain', 'k_workload']
+  reason: Factor ['k_method_X', 'k_platform', 'k_runtime', 'k_toolchain', 'k_workload'] lacks answer variation outside standalone clamping component(s) ['k_method_X', 'k_platform', 'k_runtime', 'k_toolchain', 'k_workload'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_method_X', 'k_toolchain', 'k_workload', 'k_runtime', 'k_platform'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "do_z0,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "do_z1,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "sub_workload,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "sub_toolchain,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "sub_runtime,b0": [["A", false], ["A", true], ["B", false], ["B", true]], "sub_platform,b0": [["A", false], ["A", true], ["B", false], ["B", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair do_z0,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair do_z1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair sub_workload,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_workload'] noop=True
+  pair sub_toolchain,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_toolchain'] noop=True
+  pair sub_runtime,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_runtime'] noop=True
+  pair sub_platform,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_platform'] noop=True
+infer_respect: production
+F1 info: {"source": "check_account", "subset_U": ["k_method_X"], "edit_id": "do_z0", "boundary_id": "b0", "direction": "forward"}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+CELL Q2-G-deepseek-v4-pro:0813-3
+run_kernel check_status : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 8 ['accept', 'blk_in', 'budget1', 'budget2', 'guard1', 'guard2', 'step1', 'step2']
+gamma: ['k_step1', 'k_step2', 'k_guard1', 'k_guard2', 'k_budget1', 'k_budget2'] background: ['k_blk_in', 'k_accept', 'k_success_rule']
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] clamping_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2']
+  reason: Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_step1', 'k_step2', 'k_guard1', 'k_guard2', 'k_budget1', 'k_budget2'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "replace_step1_guard,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "replace_step2_guard,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "swap_block_for_rest,b0": [["rest", false], ["rest", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair replace_step1_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard1'] noop=False
+  pair replace_step2_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard2'] noop=False
+  pair swap_block_for_rest,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+infer_respect: production
+F1 info: {"source": "check_account", "subset_U": ["k_budget1"], "edit_id": "swap_block_for_rest", "boundary_id": "b0", "direction": "forward"}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+CELL Q2-G-mimo-v2.6-flash-3
+run_kernel check_status : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 6 ['encoding', 'environment', 'implementation', 'inputs', 'measurement', 'verifier']
+gamma: ['k_encoding', 'k_implementation'] background: ['k_inputs', 'k_environment', 'k_measurement', 'k_verifier']
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q2mimo, question_id=q_Q2mimo"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_encoding', 'k_implementation'] clamping_comps=['k_encoding', 'k_implementation']
+  reason: Factor ['k_encoding', 'k_implementation'] lacks answer variation outside standalone clamping component(s) ['k_encoding', 'k_implementation'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_encoding', 'k_implementation'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T1_equivalent_impl,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T2_vary_environment,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T4_shift_boundaries,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T5_vary_representation,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T6_extend_domain,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]], "T7_independent_verifier,b0": [["inside_ab", false], ["inside_ab", true], ["other", false], ["other", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T1_equivalent_impl,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_implementation'] noop=True
+  pair T2_vary_environment,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T4_shift_boundaries,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T5_vary_representation,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_encoding'] noop=True
+  pair T6_extend_domain,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T7_independent_verifier,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+infer_respect: production
+F1 info: {"source": "verify_f1_portfolio", "status": "certified", "subset_U": null, "edit_id": null, "boundary_id": null, "direction": null}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+CELL Q3-G-glm-5.3-flash-1
+run_kernel check_status : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 3 ['node_n', 'spec_Y', 'verdict']
+gamma: ['k_spec_X', 'k_spec_Y'] background: ['k_node_n', 'k_verdict']
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=['k_spec_X', 'k_spec_Y']
+  reason: Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [[false], [true]], "T2_inject_chance,b0": [[false], [true]], "T5_rewire_cause,b0": [[false], [true]], "T6_restrict_F,b0": [[false], [true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T2_inject_chance,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T5_rewire_cause,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_X'] noop=False
+  pair T6_restrict_F,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_Y'] noop=True
+infer_respect: production
+F1 info: {"source": "verify_f1_portfolio", "status": "certified", "subset_U": null, "edit_id": null, "boundary_id": null, "direction": null}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+CELL Q3-G-kimi-k3-3
+run_kernel check_status : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+probe encodings.jsonl   : 'refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+character-for-character match: True
+n components with baseline full_rel in D: 5 ['causal_C', 'freedom_Y', 'verdict', 'volition_d', 'ycond_in']
+gamma: ['k_causal_C', 'k_freedom_Y'] background: ['k_ycond_in', 'k_omega_P', 'k_volition_d', 'k_verdict']
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q3kimi, question_id=q_Q3kimi"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_causal_C', 'k_freedom_Y'] clamping_comps=['k_causal_C', 'k_freedom_Y']
+  reason: Factor ['k_causal_C', 'k_freedom_Y'] lacks answer variation outside standalone clamping component(s) ['k_causal_C', 'k_freedom_Y'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_causal_C', 'k_freedom_Y'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["SAT"], ["UNSAT"]], "T1_axiom_isolation,b0": [["SAT"], ["UNSAT"]], "T2_leeway,b0": [["SAT"], ["UNSAT"]], "T2_sourcehood,b0": [["SAT"], ["UNSAT"]], "T2_reasons,b0": [["SAT"], ["UNSAT"]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T1_axiom_isolation,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_causal_C'] noop=True
+  pair T2_leeway,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair T2_sourcehood,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair T2_reasons,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+infer_respect: production
+F1 info: {"source": "check_account", "subset_U": ["k_causal_C", "k_freedom_Y"], "edit_id": "id", "boundary_id": "b0", "direction": "forward"}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+SUMMARY TABLE
+Q1-S-glm-5.3-flash-2: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=7 F1=True
+Q1-S-kimi-k3.1-pro-3: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=9 F1=False
+Q2-G-deepseek-v4-pro:0813-3: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=8 F1=False
+Q2-G-mimo-v2.6-flash-3: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=6 F1=True
+Q3-G-glm-5.3-flash-1: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=3 F1=True
+Q3-G-kimi-k3-3: match=True strengthened=refuted/NC-2b/(iv) strict_baseline=refuted/NC-3 n_full_rel=5 F1=False

@@ -1,0 +1,196 @@
+{
+  "query": {
+    "key": "valsiner2007culture",
+    "title": "Culture in Minds and Societies: Foundations of Cultural Psychology",
+    "year": 2007,
+    "domain": "cultural_psychology_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          21
+        ]
+      ],
+      "date-time": "2026-11-21T00:37:26Z",
+      "timestamp": 1795221446972,
+      "version": "4.10.3"
+    },
+    "publisher-location": "B-42, Panchsheel Enclave, New Delhi 110 017 India ",
+    "reference-count": 0,
+    "publisher": "SAGE Publications India Pvt Ltd",
+    "isbn-type": [
+      {
+        "value": "9780761935827",
+        "type": "print"
+      },
+      {
+        "value": "9788132108504",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "DOI": "10.4135/9788132108504",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2012,
+          5,
+          15
+        ]
+      ],
+      "date-time": "2012-05-15T20:00:20Z",
+      "timestamp": 1337112020000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 612,
+    "title": [
+      "Culture in Minds and Societies: Foundations of Cultural Psychology"
+    ],
+    "prefix": "10.4135",
+    "author": [
+      {
+        "given": "Jaan",
+        "family": "Valsiner",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          4,
+          21
+        ]
+      ],
+      "date-time": "2022-04-21T18:15:49Z",
+      "timestamp": 1650564949000
+    },
+    "score": 49.285873,
+    "resource": {
+      "primary": {
+        "URL": "https://sk.sagepub.com/books/culture-in-minds-and-societies"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780761935827",
+      "9788132108504"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.4135/9788132108504"
+    ],
+    "URL": "https://doi.org/10.4135/9788132108504",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n1",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n4",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n6",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n7",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n8",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n2",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n3",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4135/9788132108504.n5",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2007
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.608,
+      "title": [
+        "Approaches to Culture: Semiotic Bases for Cultural Psychology"
+      ],
+      "DOI": "10.4135/9788132108504.n1"
+    },
+    {
+      "score": 0.42105263157894735,
+      "title": [
+        "Thinking as a Cultural Process"
+      ],
+      "DOI": "10.4135/9788132108504.n6"
+    },
+    {
+      "score": 0.3795620437956204,
+      "title": [
+        "Methodology for Cultural Psychology: Systemic, Qualitative, and Idiographic"
+      ],
+      "DOI": "10.4135/9788132108504.n8"
+    },
+    {
+      "score": 0.358974358974359,
+      "title": [
+        "Society and Community: Interdependence of Social Webs"
+      ],
+      "DOI": "10.4135/9788132108504.n2"
+    }
+  ]
+}

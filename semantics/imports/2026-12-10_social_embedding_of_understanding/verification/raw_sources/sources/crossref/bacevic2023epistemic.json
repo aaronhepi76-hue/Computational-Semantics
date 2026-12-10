@@ -1,0 +1,839 @@
+{
+  "query": {
+    "key": "bacevic2023epistemic",
+    "title": "Epistemic injustice and epistemic positioning: towards an intersectional political economy",
+    "year": 2023,
+    "domain": "power_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          20
+        ]
+      ],
+      "date-time": "2026-11-20T17:59:09Z",
+      "timestamp": 1795197549222,
+      "version": "4.10.3"
+    },
+    "reference-count": 113,
+    "publisher": "SAGE Publications",
+    "issue": "6",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              11,
+              25
+            ]
+          ],
+          "date-time": "2021-11-25T00:00:00Z",
+          "timestamp": 1637798400000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "journals.sagepub.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Current Sociology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>This article introduces the concept of epistemic positioning to theorize the relationship between identity-based epistemic judgements and the reproduction of social inequalities, including those of gender and ethnicity/race, in the academia. Acts of epistemic positioning entail the evaluation of knowledge claims based on the speaker’s stated or inferred identity. These judgements serve to limit the scope of the knowledge claim, making it more likely speakers will be denied recognition or credit. The four types of epistemic positioning – bounding (reducing a knowledge claim to elements of personal identity), domaining (reducing a knowledge claim to discipline or field associated with identity), non-attribution (using the claim without recognizing the author) and appropriation (presenting the claim as one’s own) – are mutually reinforcing. Given the growing importance of visibility and recognition in the context of increasing competition and insecurity in academic employment, these practices play a role in the ability of underrepresented groups to remain in the academic profession.</jats:p>",
+    "DOI": "10.1177/00113921211057609",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          26
+        ]
+      ],
+      "date-time": "2021-11-26T00:31:35Z",
+      "timestamp": 1637886695000
+    },
+    "page": "1122-1140",
+    "update-policy": "https://doi.org/10.1177/sage-journals-update-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 73,
+    "title": [
+      "Epistemic injustice and epistemic positioning: towards an intersectional political economy"
+    ],
+    "prefix": "10.1177",
+    "volume": "71",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-1801-5222",
+        "authenticated-orcid": false,
+        "given": "Jana",
+        "family": "Bacevic",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Durham University, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          25
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "bibr1-00113921211057609",
+        "volume-title": "The Chaos of Disciplines",
+        "author": "Abbott A",
+        "year": "2001"
+      },
+      {
+        "key": "bibr2-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1215/9780822395324"
+      },
+      {
+        "key": "bibr3-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1215/9780822373377"
+      },
+      {
+        "key": "bibr4-00113921211057609",
+        "volume-title": "Feminist Epistemologies",
+        "author": "Alcoff L",
+        "year": "1993"
+      },
+      {
+        "key": "bibr5-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics199523213"
+      },
+      {
+        "key": "bibr6-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2011.652211"
+      },
+      {
+        "key": "bibr7-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10734-017-0117-1"
+      },
+      {
+        "key": "bibr8-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23793406.2019.1574211"
+      },
+      {
+        "key": "bibr9-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10734-020-00636-w"
+      },
+      {
+        "key": "bibr10-00113921211057609",
+        "volume-title": "Philosophical Papers",
+        "author": "Austin JL",
+        "year": "1961"
+      },
+      {
+        "key": "bibr11-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198245537.001.0001"
+      },
+      {
+        "key": "bibr12-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14767724.2018.1498323"
+      },
+      {
+        "key": "bibr13-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2019.1638990"
+      },
+      {
+        "key": "bibr14-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1368431017717368"
+      },
+      {
+        "key": "bibr15-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1468-5914.2012.00492.x"
+      },
+      {
+        "key": "bibr16-00113921211057609",
+        "unstructured": "BBC (2003) ‘Irresponsible’ hodge under fire, 14 January. Available at: http://news.bbc.co.uk/1/hi/education/2655127.stm"
+      },
+      {
+        "key": "bibr17-00113921211057609",
+        "volume-title": "Academic Tribes and Territories: Intellectual Enquiry and the Cultures of Disciplines",
+        "author": "Becher T",
+        "year": "2001",
+        "edition": "2"
+      },
+      {
+        "key": "bibr18-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0891243210383142"
+      },
+      {
+        "key": "bibr19-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5040/9781472544377"
+      },
+      {
+        "key": "bibr20-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01425692.2011.596387"
+      },
+      {
+        "key": "bibr21-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01425692.2017.1281648"
+      },
+      {
+        "key": "bibr22-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jpubeco.2016.11.006"
+      },
+      {
+        "key": "bibr23-00113921211057609",
+        "volume-title": "Homo Academicus",
+        "author": "Bourdieu P",
+        "year": "1984"
+      },
+      {
+        "key": "bibr24-00113921211057609",
+        "volume-title": "The Field of Cultural Production",
+        "author": "Bourdieu P",
+        "year": "1993"
+      },
+      {
+        "key": "bibr25-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9781503615427"
+      },
+      {
+        "key": "bibr26-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2139/ssrn.3056627"
+      },
+      {
+        "key": "bibr27-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0263276416689028"
+      },
+      {
+        "key": "bibr28-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10670-016-9826-6"
+      },
+      {
+        "key": "bibr29-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2332649218809968"
+      },
+      {
+        "key": "bibr30-00113921211057609",
+        "unstructured": "Chisholm J (2018) I’m a Black academic – That doesn’t mean I want to be an expert on race. The Guardian, 14 March. Available at: https://www.theguardian.com/higher-education-network/2018/mar/14/black-academic-expert-race-university"
+      },
+      {
+        "key": "bibr31-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-soc-073014-112142"
+      },
+      {
+        "key": "bibr32-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/231125"
+      },
+      {
+        "key": "bibr33-00113921211057609",
+        "volume-title": "Southern Theory",
+        "author": "Connell RW",
+        "year": "2007"
+      },
+      {
+        "key": "bibr34-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/511799"
+      },
+      {
+        "key": "bibr35-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2011.01177.x"
+      },
+      {
+        "key": "bibr36-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/fro.2012.a472779"
+      },
+      {
+        "issue": "1",
+        "key": "bibr37-00113921211057609",
+        "first-page": "3",
+        "volume": "3",
+        "author": "Dotson K",
+        "year": "2013",
+        "journal-title": "Comparative Philosophy"
+      },
+      {
+        "key": "bibr38-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2013.782585"
+      },
+      {
+        "key": "bibr39-00113921211057609",
+        "first-page": "245",
+        "volume-title": "Cyborgs and Citadels: Anthropological Interventions in Emerging Sciences and Technologies",
+        "author": "Downey GL",
+        "year": "1997"
+      },
+      {
+        "key": "bibr40-00113921211057609",
+        "volume-title": "She Figures 2018",
+        "author": "European Commission (EC)",
+        "year": "2019"
+      },
+      {
+        "key": "bibr41-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199859948.001.0001"
+      },
+      {
+        "key": "bibr42-00113921211057609",
+        "volume-title": "The Rise and Decline of Patriarchal Systems: An Intersectional Political Economy",
+        "author": "Folbre N",
+        "year": "2020"
+      },
+      {
+        "key": "bibr43-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198237907.001.0001"
+      },
+      {
+        "key": "bibr44-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2095325"
+      },
+      {
+        "key": "bibr45-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/socpro/spx002"
+      },
+      {
+        "key": "bibr46-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/000312240206700103"
+      },
+      {
+        "key": "bibr47-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.geoforum.2018.06.018"
+      },
+      {
+        "key": "bibr48-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.poetic.2016.02.005"
+      },
+      {
+        "key": "bibr49-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0306312719880017"
+      },
+      {
+        "key": "bibr50-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/s41290-019-00078-7"
+      },
+      {
+        "key": "bibr51-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1108/AJIM-01-2017-0006"
+      },
+      {
+        "key": "bibr52-00113921211057609",
+        "volume-title": "Simians, Cyborgs, and Women: The Reinvention of Nature",
+        "author": "Haraway D",
+        "year": "1991"
+      },
+      {
+        "key": "bibr53-00113921211057609",
+        "volume-title": "Whose Science? Whose Knowledge?",
+        "author": "Harding S",
+        "year": "1991"
+      },
+      {
+        "key": "bibr54-00113921211057609",
+        "volume-title": "Discovering Reality: Feminist Perspectives on Epistemology, Metaphysics, Methodology, and Philosophy of Science",
+        "author": "Harding S",
+        "year": "1983"
+      },
+      {
+        "key": "bibr55-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oxfordhb/9780195396430.013.0010"
+      },
+      {
+        "key": "bibr56-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199892631.001.0001"
+      },
+      {
+        "key": "bibr57-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/07294360.2015.1011093"
+      },
+      {
+        "key": "bibr58-00113921211057609",
+        "unstructured": "Hengel E (2017) Publishing while Female. Are women held to higher standards? Evidence from peer review. Cambridge Working Papers in Economics 1753. Cambridge: Faculty of Economics, University of Cambridge."
+      },
+      {
+        "key": "bibr59-00113921211057609",
+        "first-page": "187",
+        "volume-title": "Foundations of Speech Act Theory",
+        "author": "Hornsby J",
+        "year": "1994"
+      },
+      {
+        "key": "bibr60-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics199523211"
+      },
+      {
+        "key": "bibr61-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315212043"
+      },
+      {
+        "key": "bibr62-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2378023117738903"
+      },
+      {
+        "key": "bibr63-00113921211057609",
+        "unstructured": "Kitchener C (2019) A female historian wrote a book. Two male historians went on NPR to talk about it. They never mentioned her name. It’s Sarah Milov. The Lily, 14 July. Available at: https://www.thelily.com/a-female-historian-wrote-a-book-two-male-historians-went-on-npr-to-talk-about-it-they-never-mentioned-her-name/"
+      },
+      {
+        "key": "bibr64-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.euroecorev.2016.02.017"
+      },
+      {
+        "key": "bibr65-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/228790"
+      },
+      {
+        "key": "bibr66-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4159/9780674054158"
+      },
+      {
+        "key": "bibr67-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-soc-070308-120022"
+      },
+      {
+        "key": "bibr68-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.soc.28.110601.141107"
+      },
+      {
+        "key": "bibr69-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jtsb.12126"
+      },
+      {
+        "key": "bibr70-00113921211057609",
+        "unstructured": "Lindsay J, Boghossian P, Plucrose H (2018) Academic Grievance Studies and the Corruption of Scholarship. Areo 12/10/2018, https://areomagazine.com/2018/10/02/academic-grievance-studies-and-the-corruption-of-scholarship/"
+      },
+      {
+        "key": "bibr71-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315712802"
+      },
+      {
+        "key": "bibr72-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9780691187013"
+      },
+      {
+        "key": "bibr73-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0277-5395(83)90019-5"
+      },
+      {
+        "key": "bibr74-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/phc3.12336"
+      },
+      {
+        "key": "bibr75-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10755-014-9313-4"
+      },
+      {
+        "key": "bibr76-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0020818313000209"
+      },
+      {
+        "key": "bibr77-00113921211057609",
+        "volume-title": "Down Girl: The Logic of Misogyny",
+        "author": "Manne K",
+        "year": "2018"
+      },
+      {
+        "key": "bibr78-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1049096507070199"
+      },
+      {
+        "key": "bibr79-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199929023.001.0001"
+      },
+      {
+        "key": "bibr80-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/jeea/jvx057"
+      },
+      {
+        "key": "bibr81-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.159.3810.56"
+      },
+      {
+        "key": "bibr82-00113921211057609",
+        "volume-title": "The Sociology of Science",
+        "author": "Merton R",
+        "year": "1973"
+      },
+      {
+        "key": "bibr83-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/354848"
+      },
+      {
+        "key": "bibr84-00113921211057609",
+        "volume-title": "The Racial Contract",
+        "author": "Mills C",
+        "year": "1999"
+      },
+      {
+        "key": "bibr85-00113921211057609",
+        "first-page": "11",
+        "volume-title": "Race and Epistemologies of Ignorance",
+        "author": "Mills C",
+        "year": "2007"
+      },
+      {
+        "key": "bibr86-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4159/9780674242883"
+      },
+      {
+        "key": "bibr87-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/insp.12026"
+      },
+      {
+        "key": "bibr88-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S104909651000017X"
+      },
+      {
+        "key": "bibr89-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0018093"
+      },
+      {
+        "key": "bibr90-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/scipol/scv052"
+      },
+      {
+        "key": "bibr91-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/insp.12025"
+      },
+      {
+        "key": "bibr92-00113921211057609",
+        "volume-title": "Feminist Challenges: Social and Political Theory",
+        "author": "Pateman C",
+        "year": "1986"
+      },
+      {
+        "key": "bibr93-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0162243918795043"
+      },
+      {
+        "key": "bibr94-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2011.01222.x"
+      },
+      {
+        "key": "bibr95-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0038026119890254"
+      },
+      {
+        "key": "bibr96-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0003122417739294"
+      },
+      {
+        "key": "bibr97-00113921211057609",
+        "volume-title": "Staying Power: The Career Experiences and Strategies of UK Black Female Professors",
+        "author": "Rollock N",
+        "year": "2019"
+      },
+      {
+        "key": "bibr98-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/030631293023002004"
+      },
+      {
+        "key": "bibr99-00113921211057609",
+        "volume-title": "Epistemologies of the South: Justice against Ignorance",
+        "author": "Santos BDS",
+        "year": "2014"
+      },
+      {
+        "key": "bibr100-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s10734-017-0114-4"
+      },
+      {
+        "key": "bibr101-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0038038517690681"
+      },
+      {
+        "key": "bibr102-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:osobl/9780195396171.001.0001"
+      },
+      {
+        "key": "bibr103-00113921211057609",
+        "unstructured": "UNESCO Institute for Statistics (2019) UNESCO eAtlas of Gender Inequality in Education. Montreal, QC, Canada: UNESCO Institute for Statistics. Available at: https://www.tellmaps.com/uis/gender/#!/info/terms"
+      },
+      {
+        "key": "bibr104-00113921211057609",
+        "volume-title": "The Position of Women and BME Staff in Professorial Roles in UK HEIs",
+        "author": "University College Union (UCU)",
+        "year": "2012"
+      },
+      {
+        "key": "bibr105-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.econedurev.2016.06.004"
+      },
+      {
+        "key": "bibr106-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0066212"
+      },
+      {
+        "key": "bibr107-00113921211057609",
+        "volume-title": "Double Jeopardy? Gender Bias against Women of Color in Science",
+        "author": "Williams JC",
+        "year": "2015"
+      },
+      {
+        "key": "bibr108-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/soc4.12372"
+      },
+      {
+        "key": "bibr109-00113921211057609",
+        "volume-title": "Philosophical Investigations",
+        "author": "Wittgenstein L",
+        "year": "1953"
+      },
+      {
+        "key": "bibr110-00113921211057609",
+        "first-page": "26",
+        "volume-title": "Philosophical Explorations of Science, Technology, and Diversity",
+        "author": "Wylie A",
+        "year": "2003"
+      },
+      {
+        "key": "bibr111-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-1-4020-6835-5_8"
+      },
+      {
+        "key": "bibr112-00113921211057609",
+        "volume-title": "Scientific Elite: Nobel Laureates in the United States",
+        "author": "Zuckerman H",
+        "year": "1977"
+      },
+      {
+        "key": "bibr113-00113921211057609",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9786155053429-014"
+      }
+    ],
+    "container-title": [
+      "Current Sociology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://journals.sagepub.com/doi/pdf/10.1177/00113921211057609",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://journals.sagepub.com/doi/full-xml/10.1177/00113921211057609",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://journals.sagepub.com/doi/pdf/10.1177/00113921211057609",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          4,
+          28
+        ]
+      ],
+      "date-time": "2026-04-28T17:09:24Z",
+      "timestamp": 1777396164000
+    },
+    "score": 71.678085,
+    "resource": {
+      "primary": {
+        "URL": "http://journals.sagepub.com/doi/10.1177/00113921211057609"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          25
+        ]
+      ]
+    },
+    "references-count": 113,
+    "journal-issue": {
+      "issue": "6",
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1177/00113921211057609"
+    ],
+    "URL": "https://doi.org/10.1177/00113921211057609",
+    "relation": {
+      "has-preprint": [
+        {
+          "id-type": "doi",
+          "id": "10.31235/osf.io/pzsf8",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "0011-3921",
+      "1461-7064"
+    ],
+    "issn-type": [
+      {
+        "value": "0011-3921",
+        "type": "print"
+      },
+      {
+        "value": "1461-7064",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          11,
+          25
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Epistemic injustice and epistemic positioning: towards an intersectional political economy"
+      ],
+      "DOI": "10.31235/osf.io/pzsf8"
+    },
+    {
+      "score": 0.45,
+      "title": [
+        "Epistemic and Political Freedom"
+      ],
+      "DOI": "10.4324/9781315212043-26"
+    },
+    {
+      "score": 0.358974358974359,
+      "title": [
+        "Processual epistemic burdens and the struggles for recognition: Epistemic injustice in the platform economy"
+      ],
+      "DOI": "10.1177/14748851261438075"
+    },
+    {
+      "score": 0.2982456140350877,
+      "title": [
+        "Towards Epistemic Justice"
+      ],
+      "DOI": "10.4324/9781003281863-17"
+    }
+  ]
+}

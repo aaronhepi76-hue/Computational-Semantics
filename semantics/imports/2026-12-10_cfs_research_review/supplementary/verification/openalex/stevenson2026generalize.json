@@ -1,0 +1,65 @@
+{
+  "id": "https://openalex.org/W7155542076",
+  "doi": "https://doi.org/10.1162/tacl.a.614",
+  "title": "Can Large Language Models Generalize Analogy Solving Like Children Can?",
+  "publication_year": 2026,
+  "authors": [
+    "Claire E. Stevenson",
+    "Alexandra Pafford",
+    "Han L. J. van der Maas",
+    "Melanie Mitchell"
+  ],
+  "primary_location": {
+    "id": "doi:10.1162/tacl.a.614",
+    "doi": "https://doi.org/10.1162/tacl.a.614",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1162/tacl.a.614",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S2729999759",
+      "display_name": "Transactions of the Association for Computational Linguistics",
+      "issn_l": "2307-387X",
+      "issn": [
+        "2307-387X"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "ccf-b",
+        "cwts-core",
+        "doaj",
+        "dongbi-b",
+        "jufo-1",
+        "norway-2",
+        "poland-20",
+        "russia-white-list-1"
+      ],
+      "host_organization": "https://openalex.org/P4310320244",
+      "host_organization_name": "Association for Computational Linguistics",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320244"
+      ],
+      "host_organization_lineage_names": [
+        "Association for Computational Linguistics"
+      ],
+      "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Transactions of the Association for Computational Linguistics",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://doi.org/10.1162/tacl.a.614",
+    "any_repository_has_fulltext": true
+  },
+  "abstract": "In people, the ability to solve analogies such as “body: feet:: table: ?” emerges in childhood, and appears to transfer easily to other domains, such as the visual domain “(: ) :: < : ?”. Recent research shows that large language models (LLMs) can solve various forms of analogies. However, can LLMs generalize analogy solving to other domains like people can? To investigate this, we had children, adults, and LLMs solve a series of letter-string analogies (e.g., a b : a c :: j k : ?) in the Latin alphabet, in a near transfer domain (Greek alphabet), and a far transfer domain (list of symbols). Children and adults easily generalized their knowledge to unfamiliar domains, whereas LLMs did not. This key difference between human and AI performance is evidence that these LLMs still struggle with robust human-like analogical transfer.",
+  "type": "article"
+}

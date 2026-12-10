@@ -1,0 +1,368 @@
+{
+  "query": {
+    "key": "schegloff1977preference",
+    "title": "A preference for self-correction in the organization of repair in conversation",
+    "year": 1977,
+    "domain": "conversation_analysis"
+  },
+  "match_score": 0.9746835443037974,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T22:48:05Z",
+      "timestamp": 1796856485400,
+      "version": "4.11.3"
+    },
+    "reference-count": 20,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              3,
+              12
+            ]
+          ],
+          "date-time": "2026-03-12T00:00:00Z",
+          "timestamp": 1773273600000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 17816,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Language"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1977,
+          6
+        ]
+      ]
+    },
+    "abstract": "<jats:p>An ‘organization of repair’ operates in conversation, addressed to recurrent problems in speaking, hearing, and understanding. Several features of that organization are introduced to explicate the mechanism which produces a strong empirical skewing in which self-repair predominates over other-repair, and to show the operation of a preference for self-repair in the organization of repair. Several consequences of the preference for self-repair for conversational interaction are sketched.</jats:p>",
+    "DOI": "10.2307/413107",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2006-05-11T10:42:30Z",
+      "timestamp": 1147344150000
+    },
+    "page": "361-382",
+    "source": "Crossref",
+    "is-referenced-by-count": 3145,
+    "title": [
+      "The Preference for Self-Correction in the Organization of Repair in Conversation"
+    ],
+    "prefix": "10.1017",
+    "volume": "53",
+    "author": [
+      {
+        "given": "Emanuel A.",
+        "family": "Schegloff",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gail",
+        "family": "Jefferson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Harvey",
+        "family": "Sacks",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          12
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "S009785077702150X_bib5",
+        "first-page": "70",
+        "article-title": "The linguistic evidence of speech errors",
+        "volume": "8",
+        "author": "Fry",
+        "year": "1969",
+        "journal-title": "Brno Studies in English"
+      },
+      {
+        "key": "S009785077702150X_bib13",
+        "volume-title": "Work in Progress 3",
+        "author": "Laver",
+        "year": "1969"
+      },
+      {
+        "key": "S009785077702150X_bib14",
+        "volume-title": "The structure of social action",
+        "author": "Parsons",
+        "year": "1937"
+      },
+      {
+        "key": "S009785077702150X_bib17",
+        "first-page": "696",
+        "article-title": "A simplest systematics for the organization of turn-taking for conversation",
+        "volume": "50",
+        "author": "Sacks",
+        "year": "1974",
+        "journal-title": "Lg."
+      },
+      {
+        "key": "S009785077702150X_bib19",
+        "volume-title": "Some questions and ambiguities in conversation",
+        "author": "Schegloff",
+        "year": "1976"
+      },
+      {
+        "key": "S009785077702150X_bib2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/9780520329331"
+      },
+      {
+        "key": "S009785077702150X_bib16",
+        "unstructured": "Sacks, H. , and Schegloff, E. 1977. Two preferences in the organization of reference to persons in conversation and their interaction. To appear in Papers from the Boston University Conference on Ethnomethodology, ed. by Psathas, George ."
+      },
+      {
+        "key": "S009785077702150X_bib11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1975.13.1.11"
+      },
+      {
+        "key": "S009785077702150X_bib1",
+        "article-title": "The life and death of words",
+        "volume": "22",
+        "author": "Bolinger",
+        "year": "1953",
+        "journal-title": "American Scholar"
+      },
+      {
+        "key": "S009785077702150X_bib3",
+        "first-page": "III.1",
+        "volume-title": "Berkeley studies in syntax and semantics, I",
+        "author": "Dubois",
+        "year": "1974"
+      },
+      {
+        "key": "S009785077702150X_bib20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.8.4.289"
+      },
+      {
+        "key": "S009785077702150X_bib7",
+        "volume-title": "To honor Roman Jakobson",
+        "author": "Hockett",
+        "year": "1967"
+      },
+      {
+        "key": "S009785077702150X_bib8",
+        "first-page": "294",
+        "volume-title": "Studies in social interaction",
+        "author": "Jefferson",
+        "year": "1972"
+      },
+      {
+        "key": "S009785077702150X_bib18",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1968.70.6.02a00030"
+      },
+      {
+        "key": "S009785077702150X_bib4",
+        "volume-title": "Speech errors as linguistic evidence",
+        "author": "Fromkin",
+        "year": "1973"
+      },
+      {
+        "key": "S009785077702150X_bib15",
+        "volume-title": "Second assessments: a study of some features of agreements/ disagreements",
+        "author": "Pomerantz",
+        "year": "1975"
+      },
+      {
+        "key": "S009785077702150X_bib6",
+        "volume-title": "Johns Hopkins University, Department of Psychology",
+        "author": "Garvey",
+        "year": "1975"
+      },
+      {
+        "key": "S009785077702150X_bib9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.9.1.47"
+      },
+      {
+        "key": "S009785077702150X_bib12",
+        "first-page": "30",
+        "article-title": "The study of language in its social context",
+        "volume": "23",
+        "author": "Labov",
+        "year": "1970",
+        "journal-title": "Studium Generale"
+      },
+      {
+        "key": "S009785077702150X_bib10",
+        "article-title": "Error correction as an interactional resource",
+        "volume": "3",
+        "author": "Jefferson",
+        "year": "1975",
+        "journal-title": "Language in Society"
+      }
+    ],
+    "container-title": [
+      "Language"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S009785077702150X",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          16
+        ]
+      ],
+      "date-time": "2026-03-16T12:13:04Z",
+      "timestamp": 1773663184000
+    },
+    "score": 40.275726,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S009785077702150X/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1977,
+          6
+        ]
+      ]
+    },
+    "references-count": 20,
+    "aliases": [
+      "10.1353/lan.1977.0041"
+    ],
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            1977,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S009785077702150X"
+    ],
+    "URL": "https://doi.org/10.2307/413107",
+    "ISSN": [
+      "0097-8507",
+      "1535-0665"
+    ],
+    "issn-type": [
+      {
+        "value": "0097-8507",
+        "type": "print"
+      },
+      {
+        "value": "1535-0665",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1977,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.46601941747572817,
+      "title": [
+        "4. Preference organization"
+      ],
+      "DOI": "10.1075/pbns.118.07pre"
+    },
+    {
+      "score": 0.4647887323943662,
+      "title": [
+        "Storytelling, repair, preference organization, and person reference."
+      ],
+      "DOI": "10.1037/0000251-005"
+    },
+    {
+      "score": 0.4262295081967213,
+      "title": [
+        "The organization of preference/dispreference"
+      ],
+      "DOI": "10.1017/cbo9780511791208.006"
+    },
+    {
+      "score": 0.4132231404958678,
+      "title": [
+        "Adjacency pairs and preference organization"
+      ],
+      "DOI": "10.5040/9781350090675.0009"
+    }
+  ]
+}

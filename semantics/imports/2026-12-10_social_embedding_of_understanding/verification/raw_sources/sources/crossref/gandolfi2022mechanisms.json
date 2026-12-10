@@ -1,0 +1,843 @@
+{
+  "query": {
+    "key": "gandolfi2022mechanisms",
+    "title": "Mechanisms of alignment: shared control, social cognition and metacognition",
+    "year": 2022,
+    "domain": "dialogue_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          3
+        ]
+      ],
+      "date-time": "2026-12-03T08:18:04Z",
+      "timestamp": 1796285884491,
+      "version": "4.11.3"
+    },
+    "reference-count": 37,
+    "publisher": "The Royal Society",
+    "issue": "1870",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              9
+            ]
+          ],
+          "date-time": "2025-09-09T00:00:00Z",
+          "timestamp": 1757376000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 988,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              9
+            ]
+          ],
+          "date-time": "2025-09-09T00:00:00Z",
+          "timestamp": 1757376000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 988,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2025,
+              9,
+              9
+            ]
+          ],
+          "date-time": "2025-09-09T00:00:00Z",
+          "timestamp": 1757376000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 988,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              12,
+              26
+            ]
+          ],
+          "date-time": "2022-12-26T00:00:00Z",
+          "timestamp": 1672012800000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://royalsociety.org/journals/ethics-policies/data-sharing-mining/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000275",
+        "name": "Leverhulme Trust",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "EM-2020-038\\10"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "EM-2020-038\\10"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000275",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100010665",
+        "name": "H2020 Marie Skłodowska-Curie Actions",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "859588"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "859588"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100010665",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000275",
+        "name": "Leverhulme Trust",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "EM-2020-038\\10"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "EM-2020-038\\10"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000275",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/100010665",
+        "name": "H2020 Marie Skłodowska-Curie Actions",
+        "doi-asserted-by": "crossref",
+        "award": [
+          "859588"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "859588"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100010665",
+            "id-type": "DOI",
+            "asserted-by": "crossref"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "royalsocietypublishing.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          2,
+          13
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>In dialogue, speakers process a great deal of information, take and give the floor to each other, and plan and adjust their contributions on the fly. Despite the level of coordination and control that it requires, dialogue is the easiest way speakers possess to come to similar conceptualizations of the world. In this paper, we show how speakers align with each other by mutually controlling the flow of the dialogue and constantly monitoring their own and their interlocutors' way of representing information. Through examples of conversation, we introduce the notions of shared control, meta-representations of alignment and commentaries on alignment, and show how they support mutual understanding and the collaborative creation of abstract concepts. Indeed, whereas speakers can share similar representations of concrete concepts just by mutually attending to a tangible referent or by recalling it, they are likely to need more negotiation and mutual monitoring to build similar representations of abstract concepts.</jats:p>\n                  <jats:p>This article is part of the theme issue ‘Concepts in interaction: social engagement and inner experiences’.</jats:p>",
+    "DOI": "10.1098/rstb.2021.0362",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          26
+        ]
+      ],
+      "date-time": "2022-12-26T03:45:05Z",
+      "timestamp": 1672026305000
+    },
+    "update-policy": "https://doi.org/10.1098/crossmark-policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 29,
+    "title": [
+      "Mechanisms of alignment: shared control, social cognition and metacognition"
+    ],
+    "prefix": "10.1098",
+    "volume": "378",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-0690-4214",
+        "authenticated-orcid": true,
+        "given": "Greta",
+        "family": "Gandolfi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology 1 , ,"
+          },
+          {
+            "name": "The University of Edinburgh 1 , ,"
+          },
+          {
+            "name": "7 George Square, Edinburgh EH8 9JZ, UK 1 , ,"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2005-049X",
+        "authenticated-orcid": true,
+        "given": "Martin J.",
+        "family": "Pickering",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology 1 , ,"
+          },
+          {
+            "name": "The University of Edinburgh 1 , ,"
+          },
+          {
+            "name": "7 George Square, Edinburgh EH8 9JZ, UK 1 , ,"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simon",
+        "family": "Garrod",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Neuroscience and Psychology 2 , ,"
+          },
+          {
+            "name": "University of Glasgow 2 , ,"
+          },
+          {
+            "name": "Glasgow G12 9YR, UK 2 , ,"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "175",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          26
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "2026010106092600300_RSTB20210362C1",
+        "doi-asserted-by": "crossref",
+        "first-page": "8",
+        "DOI": "10.1016/j.tics.2003.10.016",
+        "article-title": "Why is conversation so easy?",
+        "volume": "8",
+        "author": "Garrod",
+        "year": "2004",
+        "journal-title": "Trends Cogn. Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C2",
+        "doi-asserted-by": "crossref",
+        "first-page": "169",
+        "DOI": "10.1017/S0140525X04000056",
+        "article-title": "Toward a mechanistic psychology of dialogue",
+        "volume": "27",
+        "author": "Pickering",
+        "year": "2004",
+        "journal-title": "Behav. Brain Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C3",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/9781108610728",
+        "volume-title": "Understanding dialogue: language use and social interaction",
+        "author": "Pickering",
+        "year": "2021"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C4",
+        "doi-asserted-by": "crossref",
+        "first-page": "263",
+        "DOI": "10.1037/bul0000089",
+        "article-title": "The challenge of abstract concepts",
+        "volume": "143",
+        "author": "Borghi",
+        "year": "2017",
+        "journal-title": "Psychol. Bull."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C5",
+        "doi-asserted-by": "crossref",
+        "first-page": "696",
+        "DOI": "10.1353/lan.1974.0010",
+        "article-title": "A simplest systematics for the organization of turn-taking for conversation",
+        "volume": "50",
+        "author": "Sacks",
+        "year": "1974",
+        "journal-title": "Language"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C6",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1016/0010-0277(87)90018-7",
+        "article-title": "Saying what you mean in dialogue: a study in conceptual and semantic co-ordination",
+        "volume": "27",
+        "author": "Garrod",
+        "year": "1987",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C7",
+        "doi-asserted-by": "crossref",
+        "first-page": "203",
+        "DOI": "10.1007/s11168-006-9004-0",
+        "article-title": "Alignment as the basis for successful communication",
+        "volume": "4",
+        "author": "Pickering",
+        "year": "2006",
+        "journal-title": "Res. Lang. Comput."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C8",
+        "doi-asserted-by": "crossref",
+        "first-page": "1482",
+        "DOI": "10.1037/0278-7393.22.6.1482",
+        "article-title": "Conceptual pacts and lexical choice in conversation",
+        "volume": "22",
+        "author": "Brennan",
+        "year": "1996",
+        "journal-title": "J. Exp. Psychol. Learn. Mem. Cogn."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C9",
+        "doi-asserted-by": "crossref",
+        "first-page": "355",
+        "DOI": "10.1016/0010-0285(86)90004-6",
+        "article-title": "Syntactic persistence in language production",
+        "volume": "18",
+        "author": "Bock",
+        "year": "1986",
+        "journal-title": "Cognit. Psychol."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C10",
+        "doi-asserted-by": "crossref",
+        "first-page": "746",
+        "DOI": "10.1017/S1366728921000092",
+        "article-title": "Lexical alignment is affected by addressee but not speaker nativeness",
+        "volume": "24",
+        "author": "Suffill",
+        "year": "2021",
+        "journal-title": "Biling. Lang. Cogn."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C11",
+        "doi-asserted-by": "crossref",
+        "first-page": "41",
+        "DOI": "10.1016/j.cognition.2011.05.011",
+        "article-title": "The role of beliefs in lexical alignment: evidence from dialogs with humans and computers",
+        "volume": "121",
+        "author": "Branigan",
+        "year": "2011",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C12",
+        "doi-asserted-by": "crossref",
+        "first-page": "260",
+        "DOI": "10.1093/oso/9780198862536.003.0013",
+        "article-title": "The shared-workspace framework for dialogue and other cooperative joint activities",
+        "volume-title": "Human-like machine intelligence",
+        "author": "Pickering",
+        "year": "2021"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C13",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/0010-0277(86)90010-7",
+        "article-title": "Referring as a collaborative process",
+        "volume": "22",
+        "author": "Clark",
+        "year": "1986",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C14",
+        "doi-asserted-by": "crossref",
+        "first-page": "161",
+        "DOI": "10.1017/S0047404500004322",
+        "article-title": "On the structure of speaker–auditor interaction during speaking turns",
+        "volume": "3",
+        "author": "Duncan",
+        "year": "1974",
+        "journal-title": "Lang. Soc."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C15",
+        "doi-asserted-by": "crossref",
+        "first-page": "941",
+        "DOI": "10.1037/0022-3514.79.6.941",
+        "article-title": "Listeners as co-narrators",
+        "volume": "79",
+        "author": "Bavelas",
+        "year": "2000",
+        "journal-title": "J. Pers. Soc. Psychol."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C16",
+        "doi-asserted-by": "crossref",
+        "first-page": "195",
+        "DOI": "10.1207/s15516709cog2702_3",
+        "article-title": "Navigating joint projects with dialogue",
+        "volume": "27",
+        "author": "Bangerter",
+        "year": "2003",
+        "journal-title": "Cogn. Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C17",
+        "doi-asserted-by": "crossref",
+        "first-page": "728",
+        "DOI": "10.1037/0022-3514.37.5.728",
+        "article-title": "Smiles can be back channels",
+        "volume": "37",
+        "author": "Brunner",
+        "year": "1979",
+        "journal-title": "J. Pers. Soc. Psychol."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C18",
+        "doi-asserted-by": "crossref",
+        "first-page": "23",
+        "DOI": "10.1353/lan.1977.0041",
+        "article-title": "The preference for self-correction in the organization of repair in conversation",
+        "volume": "53",
+        "author": "Schegloff",
+        "year": "1977",
+        "journal-title": "Language"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C19",
+        "doi-asserted-by": "crossref",
+        "first-page": "279",
+        "DOI": "10.1111/tops.12339",
+        "article-title": "Repair: the interface between interaction and cognition",
+        "volume": "10",
+        "author": "Albert",
+        "year": "2018",
+        "journal-title": "Top. Cogn. Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C20",
+        "author": "Dideriksen",
+        "year": "2019"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C21",
+        "doi-asserted-by": "crossref",
+        "first-page": "e0136100",
+        "DOI": "10.1371/journal.pone.0136100",
+        "article-title": "Universal principles in the repair of communication problems",
+        "volume": "10",
+        "author": "Dingemanse",
+        "year": "2015",
+        "journal-title": "PLOS ONE"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C22",
+        "author": "DuBois",
+        "year": "2004"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C23",
+        "doi-asserted-by": "crossref",
+        "first-page": "259",
+        "DOI": "10.1207/s15516709cog1302_7",
+        "article-title": "Contributing to discourse",
+        "volume": "13",
+        "author": "Clark",
+        "year": "1989",
+        "journal-title": "Cogn. Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C24",
+        "doi-asserted-by": "crossref",
+        "first-page": "e78273",
+        "DOI": "10.1371/journal.pone.0078273",
+        "article-title": "Is ‘huh?’ a universal word? Conversational infrastructure and the convergent evolution of linguistic items",
+        "volume": "8",
+        "author": "Dingemanse",
+        "year": "2013",
+        "journal-title": "PLoS ONE"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C25",
+        "doi-asserted-by": "crossref",
+        "first-page": "499",
+        "DOI": "10.1016/0749-596X(88)90022-8",
+        "article-title": "Context availability and lexical decisions for abstract and concrete words",
+        "volume": "27",
+        "author": "Schwanenflugel",
+        "year": "1988",
+        "journal-title": "J. Mem. Lang."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C26",
+        "doi-asserted-by": "crossref",
+        "first-page": "96",
+        "DOI": "10.3758/BF03208259",
+        "article-title": "Context availability and the recall of abstract and concrete words",
+        "volume": "20",
+        "author": "Schwanenflugel",
+        "year": "1992",
+        "journal-title": "Mem. Cognit."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C27",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1037/h0025327",
+        "article-title": "Concreteness, imagery, and meaningfulness values for 925 nouns",
+        "volume": "76",
+        "author": "Paivio",
+        "year": "1968",
+        "journal-title": "J. Exp. Psychol."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C28",
+        "article-title": "Words have a weight: language as a source of inner grounding and flexibility in abstract concepts",
+        "author": "Dove",
+        "year": "2020",
+        "journal-title": "Psychol. Res."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C29",
+        "doi-asserted-by": "crossref",
+        "first-page": "120",
+        "DOI": "10.1016/j.plrev.2018.12.001",
+        "article-title": "Words as social tools: language, sociality and inner grounding in abstract concepts",
+        "volume": "29",
+        "author": "Borghi",
+        "year": "2019",
+        "journal-title": "Phys. Life Rev."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C30",
+        "doi-asserted-by": "crossref",
+        "first-page": "20170133",
+        "DOI": "10.1098/rstb.2017.0133",
+        "article-title": "Metacognition and abstract concepts",
+        "volume": "373",
+        "author": "Shea",
+        "year": "2018",
+        "journal-title": "Phil. Trans. R. Soc. B"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C31",
+        "author": "Mazzuca",
+        "year": "2020"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C32",
+        "doi-asserted-by": "crossref",
+        "first-page": "197",
+        "DOI": "10.1007/978-3-030-78471-3_9",
+        "article-title": "Abstract concepts and metacognition: searching for meaning in self and others",
+        "volume-title": "Handbook of embodied psychology",
+        "author": "Borghi",
+        "year": "2021"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C33",
+        "doi-asserted-by": "crossref",
+        "first-page": "186",
+        "DOI": "10.1016/j.tics.2014.01.006",
+        "article-title": "Supra-personal cognitive control and metacognition",
+        "volume": "18",
+        "author": "Shea",
+        "year": "2014",
+        "journal-title": "Trends Cogn. Sci."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C34",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1016/0010-0277(94)90048-5",
+        "article-title": "Conversation, co-ordination and convention: an empirical investigation of how groups establish linguistic conventions",
+        "volume": "53",
+        "author": "Garrod",
+        "year": "1994",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C35",
+        "doi-asserted-by": "crossref",
+        "first-page": "327",
+        "DOI": "10.1038/s41467-020-20037-y",
+        "article-title": "Experimental evidence for scale-induced category convergence across populations",
+        "volume": "12",
+        "author": "Guilbeault",
+        "year": "2021",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C36",
+        "doi-asserted-by": "crossref",
+        "first-page": "362",
+        "DOI": "10.1111/j.1468-2486.2010.00943.x",
+        "article-title": "Democracy and conceptual contestability: reconsidering conceptions of democracy in democracy promotion",
+        "volume": "12",
+        "author": "Kurki",
+        "year": "2010",
+        "journal-title": "Int. Stud. Rev."
+      },
+      {
+        "key": "2026010106092600300_RSTB20210362C37",
+        "author": "Žižek",
+        "year": "2019"
+      }
+    ],
+    "container-title": [
+      "Philosophical Transactions of the Royal Society B"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://royalsocietypublishing.org/doi/pdf/10.1098/rstb.2021.0362",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/doi/full-xml/10.1098/rstb.2021.0362",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/rstb/article-pdf/doi/10.1098/rstb.2021.0362/1278538/rstb.2021.0362.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "syndication"
+      },
+      {
+        "URL": "https://royalsocietypublishing.org/rstb/article-pdf/doi/10.1098/rstb.2021.0362/1278538/rstb.2021.0362.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          1,
+          1
+        ]
+      ],
+      "date-time": "2026-01-01T11:09:37Z",
+      "timestamp": 1767265777000
+    },
+    "score": 46.30428,
+    "resource": {
+      "primary": {
+        "URL": "https://royalsocietypublishing.org/rstb/article/378/1870/20210362/109029/Mechanisms-of-alignment-shared-control-social"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          26
+        ]
+      ]
+    },
+    "references-count": 37,
+    "journal-issue": {
+      "issue": "1870",
+      "published-online": {
+        "date-parts": [
+          [
+            2022,
+            12,
+            26
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            2,
+            13
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1098/rstb.2021.0362",
+    "ISSN": [
+      "0962-8436",
+      "1471-2970"
+    ],
+    "issn-type": [
+      {
+        "value": "0962-8436",
+        "type": "print"
+      },
+      {
+        "value": "1471-2970",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          12,
+          26
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2021-11-01",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-02-25",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-12-26",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ],
+    "article-number": "20210362"
+  },
+  "alternatives": [
+    {
+      "score": 0.6306306306306306,
+      "title": [
+        "From Social Cognition to Metacognition"
+      ],
+      "DOI": "10.4135/9781446279212.n1"
+    },
+    {
+      "score": 0.5483870967741935,
+      "title": [
+        "Social Cognition and Metacognition in Schizophrenia"
+      ],
+      "DOI": "10.1016/b978-0-12-405172-0.00019-3"
+    },
+    {
+      "score": 0.5483870967741935,
+      "title": [
+        "Social Cognition and Metacognition in Schizophrenia"
+      ],
+      "DOI": "10.1016/c2012-0-01201-x"
+    },
+    {
+      "score": 0.4942528735632184,
+      "title": [
+        "Neurobiologic Underpinnings of Social Cognition and Metacognition in Schizophrenia Spectrum Disorders"
+      ],
+      "DOI": "10.1016/b978-0-12-405172-0.00001-6"
+    }
+  ]
+}

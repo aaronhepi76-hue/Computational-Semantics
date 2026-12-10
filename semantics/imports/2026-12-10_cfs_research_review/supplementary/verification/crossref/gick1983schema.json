@@ -1,0 +1,101 @@
+{
+  "key": "gick1983schema",
+  "query_title": "Schema induction and analogical transfer",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Elsevier BV",
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          1983,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1016/0010-0285(83)90002-6",
+    "type": "journal-article",
+    "page": "1-38",
+    "title": [
+      "Schema induction and analogical transfer"
+    ],
+    "volume": "15",
+    "author": [
+      {
+        "given": "Mary L.",
+        "family": "Gick",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Keith J.",
+        "family": "Holyoak",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Cognitive Psychology"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1983,
+          1
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/0010-0285(83)90002-6",
+    "published": {
+      "date-parts": [
+        [
+          1983,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6804123711340206,
+      "DOI": "10.1037//0022-0663.91.4.703",
+      "title": [
+        "Schema induction in children's analogical problem solving."
+      ]
+    },
+    {
+      "score": 0.6804123711340206,
+      "DOI": "10.1037/0022-0663.91.4.703",
+      "title": [
+        "Schema induction in children's analogical problem solving."
+      ]
+    },
+    {
+      "score": 0.38095238095238093,
+      "DOI": "10.4324/9780203926697-16",
+      "title": [
+        "Domain general processes in higher cognition Analogical reasoning, schema induction and capacity limitations"
+      ]
+    },
+    {
+      "score": 0.3619047619047619,
+      "DOI": "10.3758/bf03334970",
+      "title": [
+        "Analogical transfer: The roles of schema abstraction and awareness"
+      ]
+    }
+  ]
+}

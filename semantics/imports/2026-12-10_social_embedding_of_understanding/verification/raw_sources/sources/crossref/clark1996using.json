@@ -1,0 +1,139 @@
+{
+  "query": {
+    "key": "clark1996using",
+    "title": "Using Language",
+    "year": 1996,
+    "domain": "dialogue_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          13
+        ]
+      ],
+      "date-time": "2026-11-13T10:54:11Z",
+      "timestamp": 1794567251154,
+      "version": "4.9.1"
+    },
+    "edition-number": "3",
+    "reference-count": 0,
+    "publisher": "Cambridge University Press",
+    "isbn-type": [
+      {
+        "value": "9781107143005",
+        "type": "print"
+      },
+      {
+        "value": "9781316534175",
+        "type": "electronic"
+      },
+      {
+        "value": "9781316507605",
+        "type": "print"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "DOI": "10.1017/cbo9781316534175.014",
+    "type": "book-part",
+    "created": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          30
+        ]
+      ],
+      "date-time": "2018-05-30T07:19:13Z",
+      "timestamp": 1527664753000
+    },
+    "page": "315-316",
+    "source": "Crossref",
+    "is-referenced-by-count": 2,
+    "title": [
+      "Using language"
+    ],
+    "prefix": "10.1017",
+    "member": "56",
+    "container-title": [
+      "First Language Acquisition"
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          8,
+          26
+        ]
+      ],
+      "date-time": "2021-08-26T17:57:00Z",
+      "timestamp": 1630000620000
+    },
+    "score": 13.2465,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/highereducation/books/first-language-acquisition/9102F98D8CDC8BC5CA80E5D8AB832DAB?chapterId=CBO9781316534175A021#contents"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          null
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781107143005",
+      "9781316534175",
+      "9781316507605"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1017/cbo9781316534175.014",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9781316534175",
+          "asserted-by": "object"
+        }
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Using language"
+      ],
+      "DOI": "10.1017/cbo9780511806698.014"
+    },
+    {
+      "score": 0.8,
+      "title": [
+        "USING SPOKEN LANGUAGE"
+      ],
+      "DOI": "10.4324/9781315148861-10"
+    },
+    {
+      "score": 0.717948717948718,
+      "title": [
+        "Using Language Skillfully"
+      ],
+      "DOI": "10.4135/9781526457691"
+    },
+    {
+      "score": 0.6153846153846154,
+      "title": [
+        "Language use"
+      ],
+      "DOI": "10.1017/cbo9780511620539.002"
+    }
+  ]
+}

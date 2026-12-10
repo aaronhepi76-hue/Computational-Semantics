@@ -1,0 +1,301 @@
+{
+  "query": {
+    "key": "hong2004groups",
+    "title": "Groups of diverse problem solvers can outperform groups of high-ability problem solvers",
+    "year": 2004,
+    "domain": "diversity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T07:45:31Z",
+      "timestamp": 1796888731020,
+      "version": "4.11.3"
+    },
+    "reference-count": 11,
+    "publisher": "National Academy of Sciences",
+    "issue": "46",
+    "content-domain": {
+      "domain": [
+        "www.pnas.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Proc. Natl. Acad. Sci. U.S.A."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          16
+        ]
+      ]
+    },
+    "abstract": "<jats:p>We introduce a general framework for modeling functionally diverse problem-solving agents. In this framework, problem-solving agents possess representations of problems and algorithms that they use to locate solutions. We use this framework to establish a result relevant to group composition. We find that when selecting a problem-solving team from a diverse population of intelligent agents, a team of randomly selected agents outperforms a team comprised of the best-performing agents. This result relies on the intuition that, as the initial pool of problem solvers becomes large, the best-performing agents necessarily become similar in the space of problem solvers. Their relatively greater ability is more than offset by their lack of problem-solving diversity.</jats:p>",
+    "DOI": "10.1073/pnas.0403723101",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          8
+        ]
+      ],
+      "date-time": "2004-11-08T20:25:16Z",
+      "timestamp": 1099945516000
+    },
+    "page": "16385-16389",
+    "update-policy": "https://doi.org/10.1073/pnas.cm10313",
+    "source": "Crossref",
+    "is-referenced-by-count": 1532,
+    "title": [
+      "Groups of diverse problem solvers can outperform groups of high-ability problem solvers"
+    ],
+    "prefix": "10.1073",
+    "volume": "101",
+    "author": [
+      {
+        "given": "Lu",
+        "family": "Hong",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Michigan Business School and Complex Systems, University of Michigan, Ann Arbor, MI 48109-1234; and Department of Finance, Loyola University, Chicago, IL 60611"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Scott E.",
+        "family": "Page",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Michigan Business School and Complex Systems, University of Michigan, Ann Arbor, MI 48109-1234; and Department of Finance, Loyola University, Chicago, IL 60611"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "341",
+    "published-online": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          8
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_3_2_1_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0167-2789(90)90065-W"
+      },
+      {
+        "key": "e_1_3_2_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.254.5035.1181"
+      },
+      {
+        "key": "e_1_3_2_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3094807"
+      },
+      {
+        "key": "e_1_3_2_4_2",
+        "unstructured": "Nisbett R. & Ross L. (1980) Human Inference: Strategies and Shortcomings of Social Judgment (Prentice-Hall Englewood Cliffs NJ)."
+      },
+      {
+        "key": "e_1_3_2_5_2",
+        "unstructured": "Robbins S. (1994) Organizational Behavior (Prentice-Hall Saddle River NJ)."
+      },
+      {
+        "key": "e_1_3_2_6_2",
+        "unstructured": "Thomas D. A. & Ely R. J. (1996) Harvard Bus. Rev. September-October 1996 no. 96510."
+      },
+      {
+        "key": "e_1_3_2_7_2",
+        "unstructured": "Newell A. & Simon H. (1972) Human Problem Solving (Prentice-Hall Englewood Cliffs NJ)."
+      },
+      {
+        "key": "e_1_3_2_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jeth.2000.2709"
+      },
+      {
+        "key": "e_1_3_2_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/136215"
+      },
+      {
+        "key": "e_1_3_2_10_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ruderman M. Hughes-James M. & Jackson S. eds. (1996) Selected Research on Work Team Diversity (Am. Psychol. Assoc. Washington DC).",
+        "DOI": "10.1037/10507-000"
+      },
+      {
+        "key": "e_1_3_2_11_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "590",
+        "DOI": "10.2307/256593",
+        "volume": "36",
+        "year": "1993",
+        "unstructured": "Watson, W., Kumar, K. & Michaelsen, L. (1993) Acad. Manage. J. 36, 590-602.",
+        "journal-title": "Acad. Manage. J."
+      }
+    ],
+    "container-title": [
+      "Proceedings of the National Academy of Sciences"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://pnas.org/doi/pdf/10.1073/pnas.0403723101",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          4,
+          29
+        ]
+      ],
+      "date-time": "2023-04-29T22:15:18Z",
+      "timestamp": 1682806518000
+    },
+    "score": 87.50902,
+    "resource": {
+      "primary": {
+        "URL": "https://pnas.org/doi/full/10.1073/pnas.0403723101"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          8
+        ]
+      ]
+    },
+    "references-count": 11,
+    "journal-issue": {
+      "issue": "46",
+      "published-print": {
+        "date-parts": [
+          [
+            2004,
+            11,
+            16
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1073/pnas.0403723101"
+    ],
+    "URL": "https://doi.org/10.1073/pnas.0403723101",
+    "ISSN": [
+      "0027-8424",
+      "1091-6490"
+    ],
+    "issn-type": [
+      {
+        "value": "0027-8424",
+        "type": "print"
+      },
+      {
+        "value": "1091-6490",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          11,
+          8
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2004-05-25",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2004-11-08",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.5057471264367817,
+      "title": [
+        "Problem Solvers: Problem and Problem Solvers: Solutions: Traveling the world bonus problem"
+      ],
+      "DOI": "10.5951/tcm.16.9.516a"
+    },
+    {
+      "score": 0.42857142857142855,
+      "title": [
+        "Problem Solvers: Problem And Problem Solvers: Solutions"
+      ],
+      "DOI": "10.5951/tcm.16.9.508"
+    },
+    {
+      "score": 0.37593984962406013,
+      "title": [
+        "BUILDING ELLIPTIC PROBLEM SOLVERS WITH ELLPACK"
+      ],
+      "DOI": "10.1016/b978-0-12-100560-3.50006-8"
+    },
+    {
+      "score": 0.32558139534883723,
+      "title": [
+        "ON SOME TRENDS IN ELLIPTIC PROBLEM SOLVERS"
+      ],
+      "DOI": "10.1016/b978-0-12-632620-8.50010-3"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "key": "knoblich1999constraint",
+  "query_title": "Constraint relaxation and chunk decomposition in insight problem solving",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "American Psychological Association (APA)",
+    "issue": "6",
+    "DOI": "10.1037/0278-7393.25.6.1534",
+    "type": "journal-article",
+    "page": "1534-1555",
+    "title": [
+      "Constraint relaxation and chunk decomposition in insight problem solving."
+    ],
+    "volume": "25",
+    "author": [
+      {
+        "given": "Günther",
+        "family": "Knoblich",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stellan",
+        "family": "Ohlsson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hilde",
+        "family": "Haider",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Detlef",
+        "family": "Rhenius",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Experimental Psychology: Learning, Memory, and Cognition"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1037/0278-7393.25.6.1534",
+    "published": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6357615894039735,
+      "DOI": "10.1080/13546783.2012.742852",
+      "title": [
+        "Multiple paths to transfer and constraint relaxation in insight problem solving"
+      ]
+    },
+    {
+      "score": 0.5798816568047337,
+      "DOI": "10.1101/2022.05.09.491105",
+      "title": [
+        "Brain Activity During Constraint Relaxation in the Insight Problem-Solving Process: An fNIRS Study"
+      ]
+    },
+    {
+      "score": 0.5742574257425742,
+      "DOI": "10.1016/j.bbr.2025.115813",
+      "title": [
+        "Neural dynamics of constraint relaxation and problem representation changes in single-trial insight problem solving: An fNIRS study"
+      ]
+    },
+    {
+      "score": 0.28307692307692306,
+      "DOI": "10.3724/sp.j.1041.2013.01061",
+      "title": [
+        "The Mechanism of Constraint Relaxation and Chunk Decomposition and the Related Prototype Elicitation Effect in Logogriph Tasks"
+      ]
+    }
+  ]
+}

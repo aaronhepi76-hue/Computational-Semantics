@@ -1,0 +1,268 @@
+{
+  "query": {
+    "key": "tomasello2005understanding",
+    "title": "Understanding and sharing intentions: The origins of cultural cognition",
+    "year": 2005,
+    "domain": "development_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T07:12:40Z",
+      "timestamp": 1796886760803,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "5",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2005,
+              10,
+              25
+            ]
+          ],
+          "date-time": "2005-10-25T00:00:00Z",
+          "timestamp": 1130198400000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 24,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Behav Brain Sci"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>We propose that the crucial difference between human cognition and that of other species is the ability to participate with others in collaborative activities with shared goals and intentions: shared intentionality. Participation in such activities requires not only especially powerful forms of intention reading and cultural learning, but also a unique motivation to share psychological states with others and unique forms of cognitive representation for doing so. The result of participating in these activities is species-unique forms of cultural cognition and evolution, enabling everything from the creation and use of linguistic symbols to the construction of social norms and individual beliefs to the establishment of social institutions. In support of this proposal we argue and present evidence that great apes (and some children with autism) understand the basics of intentional action, but they still do not participate in activities involving joint intentions and attention (shared intentionality). Human children's skills of shared intentionality develop gradually during the first 14 months of life as two ontogenetic pathways intertwine: (1) the general ape line of understanding others as animate, goal-directed, and intentional agents; and (2) a species-unique motivation to share emotions, experience, and activities with other persons. The developmental outcome is children's ability to construct dialogic cognitive representations, which enable them to participate in earnest in the collectivity that is human cognition.</jats:p>",
+    "DOI": "10.1017/s0140525x05000129",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          11,
+          1
+        ]
+      ],
+      "date-time": "2005-11-01T12:27:10Z",
+      "timestamp": 1130848030000
+    },
+    "page": "675-691",
+    "source": "Crossref",
+    "is-referenced-by-count": 3093,
+    "title": [
+      "Understanding and sharing intentions: The origins of cultural cognition"
+    ],
+    "prefix": "10.1017",
+    "volume": "28",
+    "author": [
+      {
+        "given": "Michael",
+        "family": "Tomasello",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Malinda",
+        "family": "Carpenter",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Josep",
+        "family": "Call",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tanya",
+        "family": "Behne",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Henrike",
+        "family": "Moll",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2005,
+          10,
+          25
+        ]
+      ]
+    },
+    "container-title": [
+      "Behavioral and Brain Sciences"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0140525X05000129",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          3
+        ]
+      ],
+      "date-time": "2019-05-03T16:06:28Z",
+      "timestamp": 1556899588000
+    },
+    "score": 38.511196,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0140525X05000129/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "5",
+      "published-print": {
+        "date-parts": [
+          [
+            2005,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0140525X05000129"
+    ],
+    "URL": "https://doi.org/10.1017/s0140525x05000129",
+    "relation": {
+      "has-review": [
+        {
+          "id-type": "doi",
+          "id": "10.3410/f.1030238.357505",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "ISSN": [
+      "0140-525X",
+      "1469-1825"
+    ],
+    "issn-type": [
+      {
+        "value": "0140-525X",
+        "type": "print"
+      },
+      {
+        "value": "1469-1825",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          10
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.8,
+      "title": [
+        "Faculty Opinions recommendation of Understanding and sharing intentions: the origins of cultural cognition."
+      ],
+      "DOI": "10.3410/f.1030238.357505"
+    },
+    {
+      "score": 0.4222222222222222,
+      "title": [
+        "7 Cultural Cognition"
+      ],
+      "DOI": "10.4159/9780674044371-008"
+    },
+    {
+      "score": 0.41379310344827586,
+      "title": [
+        "5 Linguistic Constructions and Event Cognition"
+      ],
+      "DOI": "10.4159/9780674044371-006"
+    },
+    {
+      "score": 0.4090909090909091,
+      "title": [
+        "CULTURAL COGNITION"
+      ],
+      "DOI": "10.2307/j.ctvjsf4jc.9"
+    }
+  ]
+}

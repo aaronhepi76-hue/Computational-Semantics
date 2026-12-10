@@ -1,0 +1,1542 @@
+{
+  "query": {
+    "key": "kemmerer2023grounded",
+    "title": "Grounded cognition entails linguistic relativity: A neglected implication of a major semantic theory",
+    "year": 2023,
+    "domain": "linguistic_relativity_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          26
+        ]
+      ],
+      "date-time": "2026-11-26T00:31:13Z",
+      "timestamp": 1795653073548,
+      "version": "4.11.3"
+    },
+    "reference-count": 240,
+    "publisher": "Wiley",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              10,
+              13
+            ]
+          ],
+          "date-time": "2022-10-13T00:00:00Z",
+          "timestamp": 1665619200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>According to the popular Grounded Cognition Model (GCM), the sensory and motor features of concepts, including word meanings, are stored directly within neural systems for perception and action. More precisely, the core claim is that these concrete conceptual features reuse some of the same modality‐specific representations that serve to categorize experiences involving the relevant kinds of objects and events. Research in semantic typology, however, has shown that word meanings vary significantly across the roughly 6500 languages in the world. I argue that this crosslinguistic semantic diversity has significant yet previously unrecognized theoretical consequences for the GCM. In particular, to accommodate the typological data, the GCM must assume that the concrete features of word meanings are not merely stored within sensory/motor brain systems, but are represented there in ways that are, to a nontrivial degree, language‐specific. Moreover, it must assume that these conceptual representations are also activated during the nonlinguistic processing of the relevant kinds of objects and events (e.g., during visual perception and action planning); otherwise, they would not really be grounded, which is to say, embedded inside sensory/motor systems. Crucially, however, such activations would constitute what is traditionally called linguistic relativity—that is, the influence of language‐specific semantic structures on other forms of cognition. The overarching aim of this paper is to elaborate this argument more fully and explore its repercussions. To that end, I discuss in greater detail the key aspects of the GCM, the evidence for crosslinguistic semantic diversity, pertinent work on linguistic relativity, the central claim that the GCM entails linguistic relativity, some initial supporting results, and some important limitations and future directions.</jats:p>",
+    "DOI": "10.1111/tops.12628",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ],
+      "date-time": "2022-10-13T18:29:41Z",
+      "timestamp": 1665685781000
+    },
+    "page": "615-647",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 35,
+    "title": [
+      "Grounded Cognition Entails Linguistic Relativity: A Neglected Implication of a Major Semantic Theory"
+    ],
+    "prefix": "10.1111",
+    "volume": "15",
+    "author": [
+      {
+        "given": "David",
+        "family": "Kemmerer",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Speech, Language, and Hearing Sciences, Purdue University"
+          },
+          {
+            "name": "Department of Psychological Sciences Purdue University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_8_2_1",
+        "volume-title": "Classifiers: A typology of noun categorization devices",
+        "author": "Aikhenvald A.Y.",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_8_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B0-08-044854-2/01111-1"
+      },
+      {
+        "key": "e_1_2_8_4_1",
+        "first-page": "361",
+        "volume-title": "The Cambridge handbook of linguistic typology",
+        "author": "Aikhenvald A.Y.",
+        "year": "2020"
+      },
+      {
+        "key": "e_1_2_8_5_1",
+        "first-page": "429",
+        "article-title": "Palikur and the typology of classifiers",
+        "volume": "40",
+        "author": "Aikhenvald A.Y.",
+        "year": "1998",
+        "journal-title": "Anthropological Linguistics"
+      },
+      {
+        "key": "e_1_2_8_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/bul0000021"
+      },
+      {
+        "key": "e_1_2_8_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2007.01.006"
+      },
+      {
+        "key": "e_1_2_8_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuroimage.2017.03.029"
+      },
+      {
+        "key": "e_1_2_8_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.bandl.2011.09.007"
+      },
+      {
+        "key": "e_1_2_8_10_1",
+        "volume-title": "The architecture of cognition",
+        "author": "Anderson J. R.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_8_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2010.05.010"
+      },
+      {
+        "key": "e_1_2_8_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41583‐021‐00490‐4"
+      },
+      {
+        "key": "e_1_2_8_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2010.05.016"
+      },
+      {
+        "key": "e_1_2_8_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2020.1769050"
+      },
+      {
+        "key": "e_1_2_8_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797614567509"
+      },
+      {
+        "key": "e_1_2_8_16_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0911‐6044(02)00011‐8"
+      },
+      {
+        "key": "e_1_2_8_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0093‐934X(03)00357‐2"
+      },
+      {
+        "key": "e_1_2_8_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2020.05.007"
+      },
+      {
+        "key": "e_1_2_8_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.psych.59.103006.093639"
+      },
+      {
+        "key": "e_1_2_8_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1756‐8765.2010.01115.x"
+      },
+      {
+        "key": "e_1_2_8_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐016‐1028‐3"
+      },
+      {
+        "key": "e_1_2_8_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5334/joc.116"
+      },
+      {
+        "key": "e_1_2_8_23_1",
+        "first-page": "519",
+        "volume-title": "The Oxford handbook of neurolinguistics",
+        "author": "Bauer A.J.",
+        "year": "2019"
+      },
+      {
+        "key": "e_1_2_8_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010‐9452(08)70470‐2"
+      },
+      {
+        "key": "e_1_2_8_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1749-6632.2011.06013.x"
+      },
+      {
+        "key": "e_1_2_8_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2012.713342"
+      },
+      {
+        "key": "e_1_2_8_27_1",
+        "first-page": "213",
+        "volume-title": "The psychology of human thought: An introduction",
+        "author": "Bender A.",
+        "year": "2019"
+      },
+      {
+        "key": "e_1_2_8_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/tops.12449"
+      },
+      {
+        "key": "e_1_2_8_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9781400862597"
+      },
+      {
+        "key": "e_1_2_8_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.3709‐14.2015"
+      },
+      {
+        "key": "e_1_2_8_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐015‐0909‐1"
+      },
+      {
+        "key": "e_1_2_8_32_1",
+        "article-title": "Over‐reliance on English hinders the cognitive sciences",
+        "author": "Blasi D.",
+        "journal-title": "Trends in Cognitive Sciences"
+      },
+      {
+        "key": "e_1_2_8_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/cogs.12265"
+      },
+      {
+        "key": "e_1_2_8_34_1",
+        "volume-title": "Ten lectures on field semantics and semantic typology",
+        "author": "Bohnemeyer J.",
+        "year": "2021"
+      },
+      {
+        "key": "e_1_2_8_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuropsychologia.2017.06.026"
+      },
+      {
+        "key": "e_1_2_8_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.plrev.2018.12.001"
+      },
+      {
+        "key": "e_1_2_8_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/bul0000089"
+      },
+      {
+        "key": "e_1_2_8_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/scientificamerican0211-62"
+      },
+      {
+        "key": "e_1_2_8_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139029377.042"
+      },
+      {
+        "key": "e_1_2_8_40_1",
+        "volume-title": "7,000 universes: How the languages we speak shape the ways we think",
+        "author": "Boroditsky L."
+      },
+      {
+        "key": "e_1_2_8_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cogbrainres.2004.11.001"
+      },
+      {
+        "key": "e_1_2_8_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_00415"
+      },
+      {
+        "key": "e_1_2_8_43_1",
+        "first-page": "33",
+        "volume-title": "Building object categories in developmental time",
+        "author": "Bowerman M.",
+        "year": "2005"
+      },
+      {
+        "key": "e_1_2_8_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620669"
+      },
+      {
+        "key": "e_1_2_8_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.019"
+      },
+      {
+        "issue": "2",
+        "key": "e_1_2_8_46_1",
+        "article-title": "Special collection called “Language and landscape: Geographical ontology in crosslinguistic perspective",
+        "volume": "30",
+        "author": "Burenhult N.",
+        "year": "2008",
+        "journal-title": "Language Sciences"
+      },
+      {
+        "key": "e_1_2_8_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/lang.12080"
+      },
+      {
+        "key": "e_1_2_8_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/717564"
+      },
+      {
+        "key": "e_1_2_8_49_1",
+        "first-page": "158",
+        "volume-title": "Routledge handbook of semantics",
+        "author": "Casasanto D.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_8_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/13217"
+      },
+      {
+        "key": "e_1_2_8_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/nimg.2000.0631"
+      },
+      {
+        "key": "e_1_2_8_52_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/cercor/bhx120"
+      },
+      {
+        "key": "e_1_2_8_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41562‐016‐0039"
+      },
+      {
+        "key": "e_1_2_8_54_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/1047840X.2013.752715"
+      },
+      {
+        "key": "e_1_2_8_55_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315751979"
+      },
+      {
+        "key": "e_1_2_8_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.13128/Phe_Mi‐23628"
+      },
+      {
+        "key": "e_1_2_8_57_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/tops.12097"
+      },
+      {
+        "key": "e_1_2_8_58_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2017.0143"
+      },
+      {
+        "key": "e_1_2_8_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139206983"
+      },
+      {
+        "key": "e_1_2_8_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/wcs.1555"
+      },
+      {
+        "key": "e_1_2_8_61_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/702470"
+      },
+      {
+        "key": "e_1_2_8_62_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1098/rstb.2017.0122"
+      },
+      {
+        "key": "e_1_2_8_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199217274.001.0001"
+      },
+      {
+        "key": "e_1_2_8_64_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.3809‐13.2013"
+      },
+      {
+        "key": "e_1_2_8_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110822939"
+      },
+      {
+        "key": "e_1_2_8_66_1",
+        "volume-title": "Basic linguistic theory. Vol. 2: Grammatical topics",
+        "author": "Dixon R.M.W.",
+        "year": "2010"
+      },
+      {
+        "key": "e_1_2_8_67_1",
+        "volume-title": "Basic linguistic theory. Vol. 3: Further grammatical topics",
+        "author": "Dixon R.M.W.",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_8_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2019.1637338"
+      },
+      {
+        "key": "e_1_2_8_69_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780190061975.001.0001"
+      },
+      {
+        "key": "e_1_2_8_70_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuropsychologia.2020.107384"
+      },
+      {
+        "key": "e_1_2_8_71_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_01778"
+      },
+      {
+        "key": "e_1_2_8_72_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.016"
+      },
+      {
+        "key": "e_1_2_8_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev‐anthro‐102214‐014053"
+      },
+      {
+        "key": "e_1_2_8_74_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.011"
+      },
+      {
+        "key": "e_1_2_8_75_1",
+        "first-page": "504",
+        "volume-title": "The Oxford handbook of linguistic typology",
+        "author": "Evans N.",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_2_8_76_1",
+        "volume-title": "Words of wonder: Endangered languages and what they have to tell us",
+        "author": "Evans N.",
+        "year": "2022"
+      },
+      {
+        "key": "e_1_2_8_77_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110308143"
+      },
+      {
+        "key": "e_1_2_8_78_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1523/JNEUROSCI.0051‐13.2013"
+      },
+      {
+        "key": "e_1_2_8_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/nyas.13046"
+      },
+      {
+        "key": "e_1_2_8_80_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/cercor/bhv020"
+      },
+      {
+        "key": "e_1_2_8_81_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.2108091119"
+      },
+      {
+        "key": "e_1_2_8_82_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/slcs.91"
+      },
+      {
+        "key": "e_1_2_8_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1367006911403062"
+      },
+      {
+        "key": "e_1_2_8_84_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1023/A:1021204802485"
+      },
+      {
+        "key": "e_1_2_8_85_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315751962"
+      },
+      {
+        "key": "e_1_2_8_86_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17470210701623605"
+      },
+      {
+        "key": "e_1_2_8_87_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2015.04.006"
+      },
+      {
+        "key": "e_1_2_8_88_1",
+        "volume-title": "The language of thought",
+        "author": "Fodor J.A.",
+        "year": "1975"
+      },
+      {
+        "key": "e_1_2_8_89_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.014"
+      },
+      {
+        "key": "e_1_2_8_90_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2014.01.009"
+      },
+      {
+        "key": "e_1_2_8_91_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neubiorev.2015.02.004"
+      },
+      {
+        "key": "e_1_2_8_92_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2013.02.002"
+      },
+      {
+        "key": "e_1_2_8_93_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ejn.13145"
+      },
+      {
+        "key": "e_1_2_8_94_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/s0010‐0277(01)00166‐4"
+      },
+      {
+        "key": "e_1_2_8_95_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7551/mitpress/4117.001.0001"
+      },
+      {
+        "key": "e_1_2_8_96_1",
+        "volume-title": "Embodiment and cognitive science",
+        "author": "Gibbs R.W.",
+        "year": "2006"
+      },
+      {
+        "key": "e_1_2_8_97_1",
+        "first-page": "633",
+        "volume-title": "Cambridge handbook of thinking and reasoning",
+        "author": "Gleitman L.",
+        "year": "2005"
+      },
+      {
+        "key": "e_1_2_8_98_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/hcp.20.07gri"
+      },
+      {
+        "key": "e_1_2_8_99_1",
+        "first-page": "21",
+        "volume-title": "Rethinking linguistic relativity",
+        "author": "Gumperz J.J.",
+        "year": "1996"
+      },
+      {
+        "key": "e_1_2_8_100_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1745691619861372"
+      },
+      {
+        "key": "e_1_2_8_101_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/jole/lzw002"
+      },
+      {
+        "key": "e_1_2_8_102_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev‐psych‐071112‐054629"
+      },
+      {
+        "key": "e_1_2_8_103_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2011.12.007"
+      },
+      {
+        "key": "e_1_2_8_104_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B978-0-12-407794-2.00062-6"
+      },
+      {
+        "key": "e_1_2_8_105_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2013.00050"
+      },
+      {
+        "key": "e_1_2_8_106_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuron.2015.05.025"
+      },
+      {
+        "key": "e_1_2_8_107_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1460-9568.2008.06143.x"
+      },
+      {
+        "key": "e_1_2_8_108_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/anl.0.0001"
+      },
+      {
+        "key": "e_1_2_8_109_1",
+        "volume-title": "The WEIRDest people in the world: How the West became psychologically peculiar and particularly prosperous",
+        "author": "Henrich J.",
+        "year": "2020"
+      },
+      {
+        "key": "e_1_2_8_110_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X0999152X"
+      },
+      {
+        "key": "e_1_2_8_111_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02687030500473262"
+      },
+      {
+        "key": "e_1_2_8_112_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2018.01.015"
+      },
+      {
+        "key": "e_1_2_8_113_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1814733115"
+      },
+      {
+        "key": "e_1_2_8_114_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/lingty‐2021‐2090"
+      },
+      {
+        "key": "e_1_2_8_115_1",
+        "unstructured": "Ibáñez A. Kühne K. Miklashevsky A. Monaco E. Muraki E. Ranzini M. Speed L.J. &Tuena C.(submitted). Ecological meanings: A consensus paper on individual differences and contextual influences in embodied language."
+      },
+      {
+        "key": "e_1_2_8_116_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuroimage.2014.11.024"
+      },
+      {
+        "key": "e_1_2_8_117_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuroimage.2017.10.039"
+      },
+      {
+        "key": "e_1_2_8_118_1",
+        "volume-title": "The world color survey",
+        "author": "Kay P.",
+        "year": "2009"
+      },
+      {
+        "key": "e_1_2_8_119_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐014‐0784‐1"
+      },
+      {
+        "key": "e_1_2_8_120_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/nc/niv006"
+      },
+      {
+        "key": "e_1_2_8_121_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-10112-5_9"
+      },
+      {
+        "key": "e_1_2_8_122_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23273798.2016.1198819"
+      },
+      {
+        "key": "e_1_2_8_123_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23273798.2016.1274414"
+      },
+      {
+        "key": "e_1_2_8_124_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oso/9780190682620.001.0001"
+      },
+      {
+        "key": "e_1_2_8_125_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jneuroling.2019.100861"
+      },
+      {
+        "key": "e_1_2_8_126_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781138318427"
+      },
+      {
+        "key": "e_1_2_8_127_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2010.11.001"
+      },
+      {
+        "key": "e_1_2_8_128_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0020507"
+      },
+      {
+        "key": "e_1_2_8_129_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/psych‐2020‐0104"
+      },
+      {
+        "key": "e_1_2_8_130_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2011.04.006"
+      },
+      {
+        "key": "e_1_2_8_131_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev‐psych‐010213‐115040"
+      },
+      {
+        "key": "e_1_2_8_132_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.100"
+      },
+      {
+        "key": "e_1_2_8_133_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110292022-022"
+      },
+      {
+        "key": "e_1_2_8_134_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.107"
+      },
+      {
+        "key": "e_1_2_8_135_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuropsychologia.2015.02.030"
+      },
+      {
+        "key": "e_1_2_8_136_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev‐neuro‐080317‐061906"
+      },
+      {
+        "key": "e_1_2_8_137_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2013.06.007"
+      },
+      {
+        "key": "e_1_2_8_138_1",
+        "first-page": "99",
+        "volume-title": "Directions in cognitive anthropology",
+        "author": "Kronenfeld D.",
+        "year": "1985"
+      },
+      {
+        "key": "e_1_2_8_139_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/cercor/bhaa010"
+      },
+      {
+        "key": "e_1_2_8_140_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/cercor/bhab026"
+      },
+      {
+        "key": "e_1_2_8_141_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn.2016.150"
+      },
+      {
+        "key": "e_1_2_8_142_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐015‐0870‐z"
+      },
+      {
+        "key": "e_1_2_8_143_1",
+        "volume-title": "English verb classes and alternations",
+        "author": "Levin B.",
+        "year": "1993"
+      },
+      {
+        "key": "e_1_2_8_144_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.009"
+      },
+      {
+        "key": "e_1_2_8_145_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511486753"
+      },
+      {
+        "key": "e_1_2_8_146_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/cogs.12174"
+      },
+      {
+        "key": "e_1_2_8_147_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620843"
+      },
+      {
+        "key": "e_1_2_8_148_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.013"
+      },
+      {
+        "key": "e_1_2_8_149_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/B978-0-12-394293-7.00007-8"
+      },
+      {
+        "key": "e_1_2_8_150_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/lang.12155"
+      },
+      {
+        "key": "e_1_2_8_151_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2020.08.005"
+      },
+      {
+        "key": "e_1_2_8_152_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781119684527.ch6"
+      },
+      {
+        "key": "e_1_2_8_153_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "25",
+        "DOI": "10.7551/mitpress/4117.003.0007",
+        "volume-title": "Language in mind: Advances in the study of language and thought",
+        "author": "Levinson S.C.",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_8_154_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐015‐0878‐4"
+      },
+      {
+        "key": "e_1_2_8_155_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/cep0000060"
+      },
+      {
+        "key": "e_1_2_8_156_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23273798.2014.987791"
+      },
+      {
+        "key": "e_1_2_8_157_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797618782181"
+      },
+      {
+        "key": "e_1_2_8_158_1",
+        "first-page": "364",
+        "volume-title": "The Oxford handbook of the word",
+        "author": "Majid A.",
+        "year": "2015"
+      },
+      {
+        "key": "e_1_2_8_159_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2020.11.005"
+      },
+      {
+        "key": "e_1_2_8_160_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2008.08.009"
+      },
+      {
+        "key": "e_1_2_8_161_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.005"
+      },
+      {
+        "issue": "2",
+        "key": "e_1_2_8_162_1",
+        "article-title": "Special collection called “Parts of the body: crosslinguistic categorisation",
+        "volume": "28",
+        "author": "Majid A.",
+        "year": "2006",
+        "journal-title": "Language Sciences"
+      },
+      {
+        "key": "e_1_2_8_163_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.langsci.2014.11.002"
+      },
+      {
+        "key": "e_1_2_8_164_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2019.1599335"
+      },
+      {
+        "key": "e_1_2_8_165_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2013.08.003"
+      },
+      {
+        "key": "e_1_2_8_166_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467‐9280.2008.02074.x"
+      },
+      {
+        "key": "e_1_2_8_167_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/wcs.1251"
+      },
+      {
+        "key": "e_1_2_8_168_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0749‐596X(03)00021‐4"
+      },
+      {
+        "key": "e_1_2_8_169_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jmla.1998.2593"
+      },
+      {
+        "key": "e_1_2_8_170_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/cne.23408"
+      },
+      {
+        "key": "e_1_2_8_171_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐015‐0842‐3"
+      },
+      {
+        "key": "e_1_2_8_172_1",
+        "volume-title": "The language hoax: Why the world looks the same in any language",
+        "author": "McWhorter J.H.",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_8_173_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41562‐017‐0088"
+      },
+      {
+        "key": "e_1_2_8_174_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2010.11.002"
+      },
+      {
+        "key": "e_1_2_8_175_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tins.2009.04.002"
+      },
+      {
+        "key": "e_1_2_8_176_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/lingvan-2015-1004"
+      },
+      {
+        "key": "e_1_2_8_177_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐021‐01927‐8"
+      },
+      {
+        "key": "e_1_2_8_178_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xlm0001039"
+      },
+      {
+        "key": "e_1_2_8_179_1",
+        "first-page": "548",
+        "volume-title": "The Oxford handbook of neurolinguistics",
+        "author": "Musz E.",
+        "year": "2019"
+      },
+      {
+        "key": "e_1_2_8_180_1",
+        "volume-title": "Unified theories of cognition",
+        "author": "Newell A.",
+        "year": "1990"
+      },
+      {
+        "key": "e_1_2_8_181_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.36"
+      },
+      {
+        "key": "e_1_2_8_182_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.84"
+      },
+      {
+        "key": "e_1_2_8_183_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/hbm.25633"
+      },
+      {
+        "key": "e_1_2_8_184_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5334/joc.139"
+      },
+      {
+        "key": "e_1_2_8_185_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0963721419866441"
+      },
+      {
+        "key": "e_1_2_8_186_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2014.10.007"
+      },
+      {
+        "key": "e_1_2_8_187_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S136672891000026X"
+      },
+      {
+        "key": "e_1_2_8_188_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511499968"
+      },
+      {
+        "key": "e_1_2_8_189_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/langcog‐2012‐0012"
+      },
+      {
+        "key": "e_1_2_8_190_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/e412952005-009"
+      },
+      {
+        "key": "e_1_2_8_191_1",
+        "volume-title": "The stuff of thought: Language as a window into human nature",
+        "author": "Pinker S.",
+        "year": "2007"
+      },
+      {
+        "key": "e_1_2_8_192_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s41809‐017‐0001‐7"
+      },
+      {
+        "key": "e_1_2_8_193_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2013.06.004"
+      },
+      {
+        "key": "e_1_2_8_194_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pneurobio.2017.07.001"
+      },
+      {
+        "key": "e_1_2_8_195_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/tops.12367"
+      },
+      {
+        "key": "e_1_2_8_196_1",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/2004.001.0001",
+        "volume-title": "Computation and cognition",
+        "author": "Pylyshyn Z.",
+        "year": "1984"
+      },
+      {
+        "key": "e_1_2_8_197_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/wcs.1440"
+      },
+      {
+        "key": "e_1_2_8_198_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_01495"
+      },
+      {
+        "key": "e_1_2_8_199_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1747‐9991.2009.00260.x"
+      },
+      {
+        "key": "e_1_2_8_200_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1721165115"
+      },
+      {
+        "key": "e_1_2_8_201_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/cercor/bhv024"
+      },
+      {
+        "key": "e_1_2_8_202_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_00576"
+      },
+      {
+        "key": "e_1_2_8_203_1",
+        "volume-title": "The structure and use of shape‐based noun classes in Miraña (North West Amazon)",
+        "author": "Seifart F.",
+        "year": "2005"
+      },
+      {
+        "key": "e_1_2_8_204_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1749‐818X.2010.00194.x"
+      },
+      {
+        "key": "e_1_2_8_205_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511805837"
+      },
+      {
+        "key": "e_1_2_8_206_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315775845"
+      },
+      {
+        "key": "e_1_2_8_207_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315180380"
+      },
+      {
+        "key": "e_1_2_8_208_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuroimage.2010.10.042"
+      },
+      {
+        "key": "e_1_2_8_209_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/cilt.198.10slo"
+      },
+      {
+        "key": "e_1_2_8_210_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "157",
+        "DOI": "10.7551/mitpress/4117.003.0013",
+        "volume-title": "Language in mind: advances in the study of language and thought",
+        "author": "Slobin D.I.",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_8_211_1",
+        "first-page": "219",
+        "volume-title": "Relating events in narrative: Typological and contextual perspectives",
+        "author": "Slobin D.I.",
+        "year": "2004"
+      },
+      {
+        "key": "e_1_2_8_212_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/tsl.66.05slo"
+      },
+      {
+        "key": "e_1_2_8_213_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/cog‐2014‐0061"
+      },
+      {
+        "key": "e_1_2_8_214_1",
+        "volume-title": "Handbook of learning and cognitive processes",
+        "author": "Smith E.E.",
+        "year": "1978"
+      },
+      {
+        "key": "e_1_2_8_215_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4159/harvard.9780674866270"
+      },
+      {
+        "key": "e_1_2_8_216_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2019.1623188"
+      },
+      {
+        "key": "e_1_2_8_217_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/amp0000622"
+      },
+      {
+        "key": "e_1_2_8_218_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/lang.12186"
+      },
+      {
+        "key": "e_1_2_8_219_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0811155106"
+      },
+      {
+        "key": "e_1_2_8_220_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4159/9780674726369"
+      },
+      {
+        "key": "e_1_2_8_221_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.neuropsychologia.2016.07.004"
+      },
+      {
+        "key": "e_1_2_8_222_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fncom.2018.00088"
+      },
+      {
+        "key": "e_1_2_8_223_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643290342000627"
+      },
+      {
+        "key": "e_1_2_8_224_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_00473"
+      },
+      {
+        "key": "e_1_2_8_225_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/383254a0"
+      },
+      {
+        "key": "e_1_2_8_226_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02643294.2016.1186615"
+      },
+      {
+        "key": "e_1_2_8_227_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/COG.2007.017"
+      },
+      {
+        "key": "e_1_2_8_228_1",
+        "volume-title": "The embodied mind: Cognitive science and human experience",
+        "author": "Varela F.J.",
+        "year": "2016"
+      },
+      {
+        "key": "e_1_2_8_229_1",
+        "first-page": "1",
+        "article-title": "Thinking through other minds: A variational approach to cognition and culture",
+        "volume": "43",
+        "author": "Veissière S.P.L.",
+        "year": "2020",
+        "journal-title": "Behavioral and Brain Sciences"
+      },
+      {
+        "key": "e_1_2_8_230_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110682588-009"
+      },
+      {
+        "key": "e_1_2_8_231_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn_a_00244"
+      },
+      {
+        "key": "e_1_2_8_232_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.langsci.2014.07.014"
+      },
+      {
+        "key": "e_1_2_8_233_1",
+        "volume-title": "Imprisoned in English: The hazards of English as a default language",
+        "author": "Wierzbicka A.",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_8_234_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2011.00116"
+      },
+      {
+        "key": "e_1_2_8_235_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0701644104"
+      },
+      {
+        "key": "e_1_2_8_236_1",
+        "volume-title": "Language, thought, and reality",
+        "author": "Whorf B.L.",
+        "year": "1956"
+      },
+      {
+        "key": "e_1_2_8_237_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/wcs.104"
+      },
+      {
+        "key": "e_1_2_8_238_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110422658-012"
+      },
+      {
+        "key": "e_1_2_8_239_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐015‐0948‐7"
+      },
+      {
+        "key": "e_1_2_8_240_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/psyp.12294"
+      },
+      {
+        "key": "e_1_2_8_241_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5334/joc.151"
+      }
+    ],
+    "container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/tops.12628",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/full-xml/10.1111/tops.12628",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/tops.12628",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          10,
+          5
+        ]
+      ],
+      "date-time": "2024-10-05T15:44:26Z",
+      "timestamp": 1728143066000
+    },
+    "score": 77.19672,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/tops.12628"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ]
+    },
+    "references-count": 240,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            2023,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/tops.12628"
+    ],
+    "URL": "https://doi.org/10.1111/tops.12628",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "1756-8757",
+      "1756-8765"
+    ],
+    "issn-type": [
+      {
+        "value": "1756-8757",
+        "type": "print"
+      },
+      {
+        "value": "1756-8765",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2022-02-10",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-10-22",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2022-10-13",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.6627906976744186,
+      "title": [
+        "Grounded Cognition Entails Linguistic Relativity: Response to Commentators"
+      ],
+      "DOI": "10.1111/tops.12687"
+    },
+    {
+      "score": 0.5070422535211268,
+      "title": [
+        "Linguistic Relativity and Semantic Research"
+      ],
+      "DOI": "10.1075/cilt.73.20dim"
+    },
+    {
+      "score": 0.46153846153846156,
+      "title": [
+        "Semantic change as linguistic interpretation of the world"
+      ],
+      "DOI": "10.1075/cilt.198.07gyo"
+    },
+    {
+      "score": 0.40993788819875776,
+      "title": [
+        "Tonal perception and its implication for linguistic relativity"
+      ],
+      "DOI": "10.5353/th_b3984897"
+    }
+  ]
+}

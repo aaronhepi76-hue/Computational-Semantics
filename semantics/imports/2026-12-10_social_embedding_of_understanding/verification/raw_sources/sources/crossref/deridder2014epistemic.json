@@ -1,0 +1,598 @@
+{
+  "query": {
+    "key": "deridder2014epistemic",
+    "title": "Epistemic dependence and collective scientific knowledge",
+    "year": 2014,
+    "domain": "collective_epistemology"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          4
+        ]
+      ],
+      "date-time": "2026-10-04T19:34:22Z",
+      "timestamp": 1791142462343,
+      "version": "4.1.0"
+    },
+    "reference-count": 41,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2013,
+              6,
+              15
+            ]
+          ],
+          "date-time": "2013-06-15T00:00:00Z",
+          "timestamp": 1371254400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "http://www.springer.com/tdm"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Synthese"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2014,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1007/s11229-013-0283-3",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2013,
+          6,
+          14
+        ]
+      ],
+      "date-time": "2013-06-14T08:34:55Z",
+      "timestamp": 1371198895000
+    },
+    "page": "37-53",
+    "source": "Crossref",
+    "is-referenced-by-count": 62,
+    "title": [
+      "Epistemic dependence and collective scientific knowledge"
+    ],
+    "prefix": "10.1007",
+    "volume": "191",
+    "author": [
+      {
+        "given": "Jeroen",
+        "family": "de Ridder",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2013,
+          6,
+          15
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "283_CR1",
+        "doi-asserted-by": "crossref",
+        "first-page": "257",
+        "DOI": "10.2307/2214077",
+        "volume": "2",
+        "author": "WP Alston",
+        "year": "1988",
+        "unstructured": "Alston, W. P. (1988). The deontological conception of epistemic justification. Philosophical Perspectives, 2, 257–299.",
+        "journal-title": "Philosophical Perspectives"
+      },
+      {
+        "key": "283_CR2",
+        "doi-asserted-by": "crossref",
+        "first-page": "23",
+        "DOI": "10.1111/j.1520-8583.2010.00184.x",
+        "volume": "24",
+        "author": "A Bird",
+        "year": "2010",
+        "unstructured": "Bird, A. (2010). Social knowing: The social sense of ‘scientific knowledge’. Philosophical Perspectives, 24, 23–56.",
+        "journal-title": "Philosophical Perspectives"
+      },
+      {
+        "key": "283_CR3",
+        "unstructured": "BonJour, L. (2010). Externalism/internalism. In J. Dancy, E. Sosa, & M. Steup (Eds.), A companion to epistemology (pp. 364–368). Oxford: Wiley-Blackwell."
+      },
+      {
+        "issue": "391",
+        "key": "283_CR4",
+        "doi-asserted-by": "crossref",
+        "first-page": "367",
+        "DOI": "10.1093/mind/XCVIII.391.367",
+        "volume": "98",
+        "author": "J Cohen",
+        "year": "1989",
+        "unstructured": "Cohen, J. (1989). Belief and acceptance. Mind, 98(391), 367–389.",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "283_CR5",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.5771/9781461718635",
+        "volume-title": "Analyzing social knowledge",
+        "author": "JA Corlett",
+        "year": "1996",
+        "unstructured": "Corlett, J. A. (1996). Analyzing social knowledge. Lanham, MD: Rowman and Littlefield."
+      },
+      {
+        "issue": "243",
+        "key": "283_CR6",
+        "doi-asserted-by": "crossref",
+        "first-page": "247",
+        "DOI": "10.1111/j.1467-9213.2010.676.x",
+        "volume": "61",
+        "author": "MB Fagan",
+        "year": "2011",
+        "unstructured": "Fagan, M. B. (2011). Is there collective scientific knowledge? Arguments from explanation. The Philosophical Quarterly, 61(243), 247–269.",
+        "journal-title": "The Philosophical Quarterly"
+      },
+      {
+        "key": "283_CR7",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/acprof:oso/9780199589784.001.0001",
+        "volume-title": "Knowledge on trust",
+        "author": "P Faulkner",
+        "year": "2011",
+        "unstructured": "Faulkner, P. (2011). Knowledge on trust. Oxford: Oxford University Press."
+      },
+      {
+        "key": "283_CR8",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226292144.001.0001",
+        "volume-title": "Scientific perspectivism",
+        "author": "R Giere",
+        "year": "2006",
+        "unstructured": "Giere, R. (2006). Scientific perspectivism. Chicago: University of Chicago Press."
+      },
+      {
+        "issue": "3",
+        "key": "283_CR9",
+        "doi-asserted-by": "crossref",
+        "first-page": "313",
+        "DOI": "10.1080/02691720701674197",
+        "volume": "21",
+        "author": "R Giere",
+        "year": "2007",
+        "unstructured": "Giere, R. (2007). Distributed cognition without distributed knowing. Social Epistemology, 21(3), 313–320.",
+        "journal-title": "Social Epistemology"
+      },
+      {
+        "issue": "1",
+        "key": "283_CR10",
+        "doi-asserted-by": "crossref",
+        "first-page": "185",
+        "DOI": "10.1007/BF00485446",
+        "volume": "73",
+        "author": "M Gilbert",
+        "year": "1987",
+        "unstructured": "Gilbert, M. (1987). Modelling collective belief. Synthese, 73(1), 185–204.",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "283_CR11",
+        "volume-title": "On social facts",
+        "author": "M Gilbert",
+        "year": "1989",
+        "unstructured": "Gilbert, M. (1989). On social facts. London: Routledge."
+      },
+      {
+        "key": "283_CR12",
+        "unstructured": "Gilbert, M. (1994). Remarks on collective belief. In Schmitt 1994a (pp. 235–256)."
+      },
+      {
+        "key": "283_CR13",
+        "unstructured": "Gilbert, M. (2000). Collective belief and scientific change. In Sociality and responsibility: New essays in plural subject theory (pp. 37–49). Lanham, MD: Rowman & Littlefield."
+      },
+      {
+        "issue": "2",
+        "key": "283_CR14",
+        "doi-asserted-by": "crossref",
+        "first-page": "95",
+        "DOI": "10.3366/epi.2004.1.2.95",
+        "volume": "1",
+        "author": "M Gilbert",
+        "year": "2004",
+        "unstructured": "Gilbert, M. (2004). Collective Epistemology. Episteme, 1(2), 95–107.",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "283_CR15",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/acprof:oso/9780199593248.001.0001",
+        "volume-title": "Relying on others: An essay in epistemology",
+        "author": "S Goldberg",
+        "year": "2010",
+        "unstructured": "Goldberg, S. (2010). Relying on others: An essay in epistemology. New York: Oxford University Press."
+      },
+      {
+        "key": "283_CR16",
+        "doi-asserted-by": "crossref",
+        "first-page": "51",
+        "DOI": "10.2307/2214068",
+        "volume": "2",
+        "author": "A Goldman",
+        "year": "1988",
+        "unstructured": "Goldman, A. (1988). Strong and weak justification. Philosophical Perspectives, 2, 51–69.",
+        "journal-title": "Philosophical Perspectives"
+      },
+      {
+        "key": "283_CR17",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/0198238207.001.0001",
+        "volume-title": "Knowledge in a social world",
+        "author": "A Goldman",
+        "year": "1999",
+        "unstructured": "Goldman, A. (1999). Knowledge in a social world. New York: Oxford University Press."
+      },
+      {
+        "key": "283_CR18",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511844645",
+        "volume-title": "Achieving knowledge",
+        "author": "J Greco",
+        "year": "2010",
+        "unstructured": "Greco, J. (2010). Achieving knowledge. Cambridge: Cambridge University Press."
+      },
+      {
+        "issue": "7",
+        "key": "283_CR19",
+        "doi-asserted-by": "crossref",
+        "first-page": "335",
+        "DOI": "10.2307/2026523",
+        "volume": "82",
+        "author": "J Hardwig",
+        "year": "1985",
+        "unstructured": "Hardwig, J. (1985). Epistemic dependence. Journal of Philosophy, 82(7), 335–349.",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "issue": "12",
+        "key": "283_CR20",
+        "doi-asserted-by": "crossref",
+        "first-page": "693",
+        "DOI": "10.2307/2027007",
+        "volume": "88",
+        "author": "J Hardwig",
+        "year": "1991",
+        "unstructured": "Hardwig, J. (1991). The role of trust in knowledge. Journal of Philosophy, 88(12), 693–708.",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "283_CR21",
+        "unstructured": "Kitcher, P. (1994). Contrasting conceptions of social epistemology. In Schmitt 1994a (pp. 111–134)."
+      },
+      {
+        "key": "283_CR22",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kvanvig, J. (2003). The value of knowledge and the Pursuit of understanding. Cambridge: Cambridge University Press.",
+        "DOI": "10.1017/CBO9780511498909"
+      },
+      {
+        "key": "283_CR23",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/acprof:oso/9780199591565.001.0001",
+        "volume-title": "Group agency: The possibility, design, and status of corporate agents",
+        "author": "C List",
+        "year": "2011",
+        "unstructured": "List, C., & Pettit, P. (2011). Group agency: The possibility, design, and status of corporate agents. Oxford: Oxford University Press."
+      },
+      {
+        "key": "283_CR24",
+        "unstructured": "Nickles, T. (1992). Good science as bad history: From order of knowing to order of being. In E. McMullin (Ed.), The social dimensions of science (pp. 85–129). Notre Dame, ID: University of Notre Dame Press."
+      },
+      {
+        "key": "283_CR25",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/019928038X.001.0001",
+        "volume-title": "Epistemic luck",
+        "author": "D Pritchard",
+        "year": "2005",
+        "unstructured": "Pritchard, D. (2005). Epistemic luck. Oxford: Oxford University Press."
+      },
+      {
+        "key": "283_CR26",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pritchard, D. (2012). Anti-luck virtue epistemology. Journal of Philosophy, 109(3), 247–279.",
+        "DOI": "10.5840/jphil201210939"
+      },
+      {
+        "key": "283_CR27",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1093/aristotelian/76.1.1",
+        "volume": "75",
+        "author": "A Quinton",
+        "year": "1976",
+        "unstructured": "Quinton, A. (1976). Social objects. Proceedings of the Aristotelian Society, 75, 1–27.",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "283_CR28",
+        "volume-title": "Serendipity: Accidental discoveries in science",
+        "author": "B Roberts",
+        "year": "1989",
+        "unstructured": "Roberts, B. (1989). Serendipity: Accidental discoveries in science. New York: Wiley."
+      },
+      {
+        "issue": "1–2",
+        "key": "283_CR29",
+        "doi-asserted-by": "crossref",
+        "first-page": "115",
+        "DOI": "10.1016/j.cogsys.2007.07.007",
+        "volume": "9",
+        "author": "K Rolin",
+        "year": "2008",
+        "unstructured": "Rolin, K. (2008). Science as collective knowledge. Cognitive Systems Research, 9(1–2), 115–124.",
+        "journal-title": "Cognitive Systems Research"
+      },
+      {
+        "issue": "3",
+        "key": "283_CR30",
+        "doi-asserted-by": "crossref",
+        "first-page": "215",
+        "DOI": "10.3366/epi.2010.0204",
+        "volume": "7",
+        "author": "K Rolin",
+        "year": "2010",
+        "unstructured": "Rolin, K. (2010). Group justification in science. Episteme, 7(3), 215–231.",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "283_CR31",
+        "unstructured": "Schmitt, Frederick (Ed.). (1994a). Socializing epistemology: The social dimensions of knowledge. Lanham, MD: Rowman & Littlefield."
+      },
+      {
+        "key": "283_CR32",
+        "unstructured": "Schmitt, F. (1994b). The justification of group beliefs. In Schmitt 1994a (pp. 257–287)."
+      },
+      {
+        "key": "283_CR33",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sosa, E. (2007). A vrtue epistemology: Apt belief and reflective knowledge (Vol. I). Oxford: Clarendon Press.",
+        "DOI": "10.1093/acprof:oso/9780199297023.001.0001"
+      },
+      {
+        "key": "283_CR34",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sosa, E. (2009). Reflective knowledge: Apt belief and reflective knowledge (Vol. II). Oxford: Clarendon Press.",
+        "DOI": "10.1093/acprof:oso/9780199217250.001.0001"
+      },
+      {
+        "issue": "2",
+        "key": "283_CR35",
+        "doi-asserted-by": "crossref",
+        "first-page": "242",
+        "DOI": "10.1111/0029-4624.00044",
+        "volume": "31",
+        "author": "P Thagard",
+        "year": "1997",
+        "unstructured": "Thagard, P. (1997). Collaborative knowledge. Noûs, 31(2), 242–261.",
+        "journal-title": "Noûs"
+      },
+      {
+        "issue": "3",
+        "key": "283_CR36",
+        "doi-asserted-by": "crossref",
+        "first-page": "66",
+        "DOI": "10.3366/epi.2010.0207",
+        "volume": "7",
+        "author": "P Thagard",
+        "year": "2010",
+        "unstructured": "Thagard, P. (2010). Explaining economic crises: Are there collective representations? Episteme, 7(3), 66–83.",
+        "journal-title": "Episteme"
+      },
+      {
+        "issue": "3",
+        "key": "283_CR37",
+        "doi-asserted-by": "crossref",
+        "first-page": "285",
+        "DOI": "10.1007/BF00413570",
+        "volume": "91",
+        "author": "R Tuomela",
+        "year": "1992",
+        "unstructured": "Tuomela, R. (1992). Group beliefs. Synthese, 91(3), 285–318.",
+        "journal-title": "Synthese"
+      },
+      {
+        "issue": "2",
+        "key": "283_CR38",
+        "doi-asserted-by": "crossref",
+        "first-page": "109",
+        "DOI": "10.3366/epi.2004.1.2.109",
+        "volume": "1",
+        "author": "R Tuomela",
+        "year": "2004",
+        "unstructured": "Tuomela, R. (2004). Group knowledge analyzed. Episteme, 1(2), 109–127.",
+        "journal-title": "Episteme"
+      },
+      {
+        "key": "283_CR39",
+        "doi-asserted-by": "crossref",
+        "first-page": "157",
+        "DOI": "10.2307/2024203",
+        "volume": "65",
+        "author": "P Unger",
+        "year": "1968",
+        "unstructured": "Unger, P. (1968). An analysis of factual knowledge. Journal of Philosophy, 65, 157–170.",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "283_CR40",
+        "doi-asserted-by": "crossref",
+        "first-page": "319",
+        "DOI": "10.1023/A:1013148515033",
+        "volume": "129",
+        "author": "KB Wray",
+        "year": "2001",
+        "unstructured": "Wray, K. B. (2001). Collective belief and acceptance. Synthese, 129, 319–333.",
+        "journal-title": "Synthese"
+      },
+      {
+        "issue": "3",
+        "key": "283_CR41",
+        "doi-asserted-by": "crossref",
+        "first-page": "337",
+        "DOI": "10.1080/02691720701674288",
+        "volume": "21",
+        "author": "KB Wray",
+        "year": "2007",
+        "unstructured": "Wray, K. B. (2007). Who has scientific knowledge? Social Epistemology, 21(3), 337–347.",
+        "journal-title": "Social Epistemology"
+      }
+    ],
+    "container-title": [
+      "Synthese"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/s11229-013-0283-3.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/article/10.1007/s11229-013-0283-3/fulltext.html",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/s11229-013-0283-3",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          4,
+          30
+        ]
+      ],
+      "date-time": "2025-04-30T12:12:46Z",
+      "timestamp": 1746015166000
+    },
+    "score": 37.91087,
+    "resource": {
+      "primary": {
+        "URL": "http://link.springer.com/10.1007/s11229-013-0283-3"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          6,
+          15
+        ]
+      ]
+    },
+    "references-count": 41,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2014,
+            1
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "283"
+    ],
+    "URL": "https://doi.org/10.1007/s11229-013-0283-3",
+    "ISSN": [
+      "0039-7857",
+      "1573-0964"
+    ],
+    "issn-type": [
+      {
+        "value": "0039-7857",
+        "type": "print"
+      },
+      {
+        "value": "1573-0964",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2013,
+          6,
+          15
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5904761904761905,
+      "title": [
+        "Scientific Collaboration and Collective Knowledge"
+      ],
+      "DOI": "10.1093/oso/9780190680534.001.0001"
+    },
+    {
+      "score": 0.42016806722689076,
+      "title": [
+        "Collective versus Distributive Knowledge and Knower Limitedness"
+      ],
+      "DOI": "10.2307/j.ctt6wrbnm.11"
+    },
+    {
+      "score": 0.37383177570093457,
+      "title": [
+        "Robust Virtue Epistemology and Epistemic Dependence"
+      ],
+      "DOI": "10.4324/9780203098486-15"
+    },
+    {
+      "score": 0.25225225225225223,
+      "title": [
+        "Knowledge attributions and relevant epistemic standards"
+      ],
+      "DOI": "10.1515/9783110227772.3.225"
+    }
+  ]
+}

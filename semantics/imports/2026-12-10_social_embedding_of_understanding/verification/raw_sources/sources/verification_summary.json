@@ -1,0 +1,891 @@
+[
+  {
+    "key": "levine1993social",
+    "query_title": "Social foundations of cognition",
+    "query_year": 1993,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Social+foundations+of+cognition&per-page=5"
+  },
+  {
+    "key": "smith2004socially",
+    "query_title": "Socially situated cognition: Cognition in its social context",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Socially+situated+cognition%3A+Cognition+in+its+social+context&per-page=5"
+  },
+  {
+    "key": "semin2013socially",
+    "query_title": "Socially situated cognition in perspective",
+    "query_year": 2013,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Socially+situated+cognition+in+perspective&per-page=5"
+  },
+  {
+    "key": "smith2009contextualizing",
+    "query_title": "Contextualizing person perception: distributed social cognition",
+    "query_year": 2009,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Contextualizing+person+perception%3A+distributed+social+cognition&per-page=5"
+  },
+  {
+    "key": "thompson1999socially",
+    "query_title": "Socially shared cognition, affect, and behavior: A review and integration",
+    "query_year": 1999,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Socially+shared+cognition%2C+affect%2C+and+behavior%3A+A+review+and+integration&per-page=5"
+  },
+  {
+    "key": "tomasello1993cultural",
+    "query_title": "Cultural learning",
+    "query_year": 1993,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cultural+learning&per-page=5"
+  },
+  {
+    "key": "tomasello2005understanding",
+    "query_title": "Understanding and sharing intentions: The origins of cultural cognition",
+    "query_year": 2005,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Understanding+and+sharing+intentions%3A+The+origins+of+cultural+cognition&per-page=5"
+  },
+  {
+    "key": "callaghan2011early",
+    "query_title": "Early social cognition in three cultural contexts",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Early+social+cognition+in+three+cultural+contexts&per-page=5"
+  },
+  {
+    "key": "henrich2010weirdest",
+    "query_title": "The weirdest people in the world?",
+    "query_year": 2010,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+weirdest+people+in+the+world%3F&per-page=5"
+  },
+  {
+    "key": "mercier2011why",
+    "query_title": "Why do humans reason? Arguments for an argumentative theory",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Why+do+humans+reason%3F+Arguments+for+an+argumentative+theory&per-page=5"
+  },
+  {
+    "key": "moshman1998collaborative",
+    "query_title": "Collaborative reasoning: Evidence for collective rationality",
+    "query_year": 1998,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Collaborative+reasoning%3A+Evidence+for+collective+rationality&per-page=5"
+  },
+  {
+    "key": "bang2017making",
+    "query_title": "Making better decisions in groups",
+    "query_year": 2017,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Making+better+decisions+in+groups&per-page=5"
+  },
+  {
+    "key": "kerr2004group",
+    "query_title": "Group performance and decision making",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Group+performance+and+decision+making&per-page=5"
+  },
+  {
+    "key": "stasser1985pooling",
+    "query_title": "Pooling of unshared information in group decision making: Biased information sampling during discussion",
+    "query_year": 1985,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Pooling+of+unshared+information+in+group+decision+making%3A+Biased+information+sampling+during+discussion&per-page=5"
+  },
+  {
+    "key": "woolley2010evidence",
+    "query_title": "Evidence for a collective intelligence factor in the performance of human groups",
+    "query_year": 2010,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Evidence+for+a+collective+intelligence+factor+in+the+performance+of+human+groups&per-page=5"
+  },
+  {
+    "key": "riedl2021quantifying",
+    "query_title": "Quantifying collective intelligence in human groups",
+    "query_year": 2021,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Quantifying+collective+intelligence+in+human+groups&per-page=5"
+  },
+  {
+    "key": "wegner1987transactive",
+    "query_title": "Transactive memory: A contemporary analysis of the group mind",
+    "query_year": 1987,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Transactive+memory%3A+A+contemporary+analysis+of+the+group+mind&per-page=5"
+  },
+  {
+    "key": "hollingshead1998communication",
+    "query_title": "Communication, learning, and retrieval in transactive memory systems",
+    "query_year": 1998,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Communication%2C+learning%2C+and+retrieval+in+transactive+memory+systems&per-page=5"
+  },
+  {
+    "key": "pickering2004toward",
+    "query_title": "Toward a mechanistic psychology of dialogue",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Toward+a+mechanistic+psychology+of+dialogue&per-page=5"
+  },
+  {
+    "key": "garrod2004why",
+    "query_title": "Why is conversation so easy?",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Why+is+conversation+so+easy%3F&per-page=5"
+  },
+  {
+    "key": "clark1991grounding",
+    "query_title": "Grounding in communication",
+    "query_year": 1991,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Grounding+in+communication&per-page=5"
+  },
+  {
+    "key": "clark1989contributing",
+    "query_title": "Contributing to discourse",
+    "query_year": 1989,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Contributing+to+discourse&per-page=5"
+  },
+  {
+    "key": "horton2016revisiting",
+    "query_title": "Revisiting the memory-based processing approach to common ground",
+    "query_year": 2016,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Revisiting+the+memory-based+processing+approach+to+common+ground&per-page=5"
+  },
+  {
+    "key": "brownschmidt2016memory",
+    "query_title": "Memory and common ground processes in language use",
+    "query_year": 2016,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Memory+and+common+ground+processes+in+language+use&per-page=5"
+  },
+  {
+    "key": "rubiofernandez2026common",
+    "query_title": "Common ground: Between formal pragmatics and psycholinguistics",
+    "query_year": 2026,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Common+ground%3A+Between+formal+pragmatics+and+psycholinguistics&per-page=5"
+  },
+  {
+    "key": "kronmuller2015referential",
+    "query_title": "Referential precedents in spoken language comprehension: A review and meta-analysis",
+    "query_year": 2015,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Referential+precedents+in+spoken+language+comprehension%3A+A+review+and+meta-analysis&per-page=5"
+  },
+  {
+    "key": "hanna2003effects",
+    "query_title": "The effects of common ground and perspective on domains of referential interpretation",
+    "query_year": 2003,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+effects+of+common+ground+and+perspective+on+domains+of+referential+interpretation&per-page=5"
+  },
+  {
+    "key": "epley2004perspective",
+    "query_title": "Perspective taking as egocentric anchoring and adjustment",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Perspective+taking+as+egocentric+anchoring+and+adjustment&per-page=5"
+  },
+  {
+    "key": "bohn2018common",
+    "query_title": "Common ground and development",
+    "query_year": 2018,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Common+ground+and+development&per-page=5"
+  },
+  {
+    "key": "albert2018repair",
+    "query_title": "Repair: The interface between interaction and cognition",
+    "query_year": 2018,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Repair%3A+The+interface+between+interaction+and+cognition&per-page=5"
+  },
+  {
+    "key": "schegloff1977preference",
+    "query_title": "A preference for self-correction in the organization of repair in conversation",
+    "query_year": 1977,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=A+preference+for+self-correction+in+the+organization+of+repair+in+conversation&per-page=5"
+  },
+  {
+    "key": "schegloff1992repair",
+    "query_title": "Repair after next turn: The last structurally provided defense of intersubjectivity in conversation",
+    "query_year": 1992,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Repair+after+next+turn%3A+The+last+structurally+provided+defense+of+intersubjectivity+in+conversation&per-page=5"
+  },
+  {
+    "key": "sacks1974simplest",
+    "query_title": "The simplest systematics for the organization of turn-taking for conversation",
+    "query_year": 1974,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+simplest+systematics+for+the+organization+of+turn-taking+for+conversation&per-page=5"
+  },
+  {
+    "key": "goodwin1990conversation",
+    "query_title": "Conversation analysis",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Conversation+analysis&per-page=5"
+  },
+  {
+    "key": "grice1975logic",
+    "query_title": "Logic and conversation",
+    "query_year": 1975,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Logic+and+conversation&per-page=5"
+  },
+  {
+    "key": "gumperz1992contextualization",
+    "query_title": "Contextualization and understanding",
+    "query_year": 1992,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Contextualization+and+understanding&per-page=5"
+  },
+  {
+    "key": "silverstein2003indexical",
+    "query_title": "Indexical order and the dialectics of sociolinguistic life",
+    "query_year": 2003,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Indexical+order+and+the+dialectics+of+sociolinguistic+life&per-page=5"
+  },
+  {
+    "key": "ochs1990indexicality",
+    "query_title": "Indexicality and socialization",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Indexicality+and+socialization&per-page=5"
+  },
+  {
+    "key": "schieffelin1986language",
+    "query_title": "Language socialization",
+    "query_year": 1986,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Language+socialization&per-page=5"
+  },
+  {
+    "key": "duff2007second",
+    "query_title": "Second language socialization as sociocultural theory: Insights and issues",
+    "query_year": 2007,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Second+language+socialization+as+sociocultural+theory%3A+Insights+and+issues&per-page=5"
+  },
+  {
+    "key": "bucholtz2005identity",
+    "query_title": "Identity and interaction: a sociocultural linguistic approach",
+    "query_year": 2005,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Identity+and+interaction%3A+a+sociocultural+linguistic+approach&per-page=5"
+  },
+  {
+    "key": "agha2005voice",
+    "query_title": "Voice, footing, enregisterment",
+    "query_year": 2005,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Voice%2C+footing%2C+enregisterment&per-page=5"
+  },
+  {
+    "key": "lucy1997linguistic",
+    "query_title": "Linguistic relativity",
+    "query_year": 1997,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Linguistic+relativity&per-page=5"
+  },
+  {
+    "key": "boroditsky2001does",
+    "query_title": "Does language shape thought?: Mandarin and English speakers' conceptions of time",
+    "query_year": 2001,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Does+language+shape+thought%3F%3A+Mandarin+and+English+speakers%27+conceptions+of+time&per-page=5"
+  },
+  {
+    "key": "gordon2004numerical",
+    "query_title": "Numerical cognition without words: Evidence from Amazonia",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Numerical+cognition+without+words%3A+Evidence+from+Amazonia&per-page=5"
+  },
+  {
+    "key": "everett2005cultural",
+    "query_title": "Cultural constraints on grammar and cognition in Pirahã: Another look at the design features of human language",
+    "query_year": 2005,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cultural+constraints+on+grammar+and+cognition+in+Pirah%C3%A3%3A+Another+look+at+the+design+features+of+human+language&per-page=5"
+  },
+  {
+    "key": "frank2008number",
+    "query_title": "Number as a cognitive technology: Evidence from Pirahã language and cognition",
+    "query_year": 2008,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Number+as+a+cognitive+technology%3A+Evidence+from+Pirah%C3%A3+language+and+cognition&per-page=5"
+  },
+  {
+    "key": "spaepen2011number",
+    "query_title": "Number without a language model",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Number+without+a+language+model&per-page=5"
+  },
+  {
+    "key": "majid2004can",
+    "query_title": "Can language restructure cognition? The case for space",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Can+language+restructure+cognition%3F+The+case+for+space&per-page=5"
+  },
+  {
+    "key": "li2002turning",
+    "query_title": "Turning the tables: language and spatial reasoning",
+    "query_year": 2002,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Turning+the+tables%3A+language+and+spatial+reasoning&per-page=5"
+  },
+  {
+    "key": "winawer2007russian",
+    "query_title": "Russian blues reveal effects of language on color discrimination",
+    "query_year": 2007,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Russian+blues+reveal+effects+of+language+on+color+discrimination&per-page=5"
+  },
+  {
+    "key": "roberson2000color",
+    "query_title": "Color categories are not universal: Replications and new evidence from a stone-age culture",
+    "query_year": 2000,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Color+categories+are+not+universal%3A+Replications+and+new+evidence+from+a+stone-age+culture&per-page=5"
+  },
+  {
+    "key": "rosch1972universals",
+    "query_title": "Universals in color naming and memory",
+    "query_year": 1972,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Universals+in+color+naming+and+memory&per-page=5"
+  },
+  {
+    "key": "regier2005focal",
+    "query_title": "Focal colors are universal",
+    "query_year": 2005,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Focal+colors+are+universal&per-page=5"
+  },
+  {
+    "key": "thibodeau2011metaphors",
+    "query_title": "Metaphors we think with: The role of metaphor in reasoning",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Metaphors+we+think+with%3A+The+role+of+metaphor+in+reasoning&per-page=5"
+  },
+  {
+    "key": "kemmerer2023grounded",
+    "query_title": "Grounded cognition entails linguistic relativity: A neglected implication of a major semantic theory",
+    "query_year": 2023,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Grounded+cognition+entails+linguistic+relativity%3A+A+neglected+implication+of+a+major+semantic+theory&per-page=5"
+  },
+  {
+    "key": "borghi2023grounded",
+    "query_title": "Grounded cognition, linguistic relativity, and abstract concepts",
+    "query_year": 2023,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Grounded+cognition%2C+linguistic+relativity%2C+and+abstract+concepts&per-page=5"
+  },
+  {
+    "key": "pinch1984social",
+    "query_title": "The social construction of facts and artefacts: Or how the sociology of science and the sociology of technology might benefit each other",
+    "query_year": 1984,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+social+construction+of+facts+and+artefacts%3A+Or+how+the+sociology+of+science+and+the+sociology+of+technology+might+benefit+each+other&per-page=5"
+  },
+  {
+    "key": "sismondo1993some",
+    "query_title": "Some social constructions",
+    "query_year": 1993,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Some+social+constructions&per-page=5"
+  },
+  {
+    "key": "swidler1994new",
+    "query_title": "The new sociology of knowledge",
+    "query_year": 1994,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+new+sociology+of+knowledge&per-page=5"
+  },
+  {
+    "key": "haraway1988situated",
+    "query_title": "Situated knowledges: The science question in feminism and the privilege of partial perspective",
+    "query_year": 1988,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Situated+knowledges%3A+The+science+question+in+feminism+and+the+privilege+of+partial+perspective&per-page=5"
+  },
+  {
+    "key": "fricker2007epistemic",
+    "query_title": "Epistemic Injustice: Power and the Ethics of Knowing",
+    "query_year": 2007,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+Injustice%3A+Power+and+the+Ethics+of+Knowing&per-page=5"
+  },
+  {
+    "key": "dotson2011tracking",
+    "query_title": "Tracking epistemic violence, tracking practices of silencing",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Tracking+epistemic+violence%2C+tracking+practices+of+silencing&per-page=5"
+  },
+  {
+    "key": "medina2011relevance",
+    "query_title": "The relevance of credibility excess in a proportional view of epistemic injustice",
+    "query_year": 2011,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+relevance+of+credibility+excess+in+a+proportional+view+of+epistemic+injustice&per-page=5"
+  },
+  {
+    "key": "bhakuni2021epistemic",
+    "query_title": "Epistemic injustice in academic global health",
+    "query_year": 2021,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+injustice+in+academic+global+health&per-page=5"
+  },
+  {
+    "key": "bacevic2023epistemic",
+    "query_title": "Epistemic injustice and epistemic positioning: towards an intersectional political economy",
+    "query_year": 2023,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+injustice+and+epistemic+positioning%3A+towards+an+intersectional+political+economy&per-page=5"
+  },
+  {
+    "key": "buckwalter2019epistemic",
+    "query_title": "Epistemic injustice in social cognition",
+    "query_year": 2019,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+injustice+in+social+cognition&per-page=5"
+  },
+  {
+    "key": "hardwig1985epistemic",
+    "query_title": "Epistemic dependence",
+    "query_year": 1985,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+dependence&per-page=5"
+  },
+  {
+    "key": "hardwig1991role",
+    "query_title": "The role of trust in knowledge",
+    "query_year": 1991,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+role+of+trust+in+knowledge&per-page=5"
+  },
+  {
+    "key": "anderson2012epistemic",
+    "query_title": "Epistemic justice as a virtue of social institutions",
+    "query_year": 2012,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+justice+as+a+virtue+of+social+institutions&per-page=5"
+  },
+  {
+    "key": "budak2024misunderstanding",
+    "query_title": "Misunderstanding the harms of online misinformation",
+    "query_year": 2024,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Misunderstanding+the+harms+of+online+misinformation&per-page=5"
+  },
+  {
+    "key": "pennycook2026consensus",
+    "query_title": "Consensus, disagreements, and open questions in the psychology of misinformation",
+    "query_year": 2026,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Consensus%2C+disagreements%2C+and+open+questions+in+the+psychology+of+misinformation&per-page=5"
+  },
+  {
+    "key": "kubin2021role",
+    "query_title": "The role of (social) media in political polarization: a systematic review",
+    "query_year": 2021,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+role+of+%28social%29+media+in+political+polarization%3A+a+systematic+review&per-page=5"
+  },
+  {
+    "key": "osmundsen2021partisan",
+    "query_title": "Partisan polarization is the primary psychological motivation behind political fake news sharing on Twitter",
+    "query_year": 2021,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Partisan+polarization+is+the+primary+psychological+motivation+behind+political+fake+news+sharing+on+Twitter&per-page=5"
+  },
+  {
+    "key": "lorenzspreen2023systematic",
+    "query_title": "A systematic review of worldwide causal and correlational evidence on digital media and democracy",
+    "query_year": 2023,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=A+systematic+review+of+worldwide+causal+and+correlational+evidence+on+digital+media+and+democracy&per-page=5"
+  },
+  {
+    "key": "guess2019less",
+    "query_title": "Less than you think: Prevalence and predictors of fake news dissemination on Facebook",
+    "query_year": 2019,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Less+than+you+think%3A+Prevalence+and+predictors+of+fake+news+dissemination+on+Facebook&per-page=5"
+  },
+  {
+    "key": "grinberg2019fake",
+    "query_title": "Fake news on Twitter during the 2016 U.S. presidential election",
+    "query_year": 2019,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Fake+news+on+Twitter+during+the+2016+U.S.+presidential+election&per-page=5"
+  },
+  {
+    "key": "allcott2017social",
+    "query_title": "Social media and fake news in the 2016 election",
+    "query_year": 2017,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Social+media+and+fake+news+in+the+2016+election&per-page=5"
+  },
+  {
+    "key": "lazer2018science",
+    "query_title": "The science of fake news",
+    "query_year": 2018,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+science+of+fake+news&per-page=5"
+  },
+  {
+    "key": "mahmoudi2024echo",
+    "query_title": "Echo chambers in online social networks: A systematic literature review",
+    "query_year": 2024,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Echo+chambers+in+online+social+networks%3A+A+systematic+literature+review&per-page=5"
+  },
+  {
+    "key": "vygotsky1978mind",
+    "query_title": "Mind in Society: The Development of Higher Psychological Processes",
+    "query_year": 1978,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Mind+in+Society%3A+The+Development+of+Higher+Psychological+Processes&per-page=5"
+  },
+  {
+    "key": "rogoff1990apprenticeship",
+    "query_title": "Apprenticeship in Thinking: Cognitive Development in Social Context",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Apprenticeship+in+Thinking%3A+Cognitive+Development+in+Social+Context&per-page=5"
+  },
+  {
+    "key": "luria1976cognitive",
+    "query_title": "Cognitive Development: Its Cultural and Social Foundations",
+    "query_year": 1976,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cognitive+Development%3A+Its+Cultural+and+Social+Foundations&per-page=5"
+  },
+  {
+    "key": "cole1996cultural",
+    "query_title": "Cultural Psychology: A Once and Future Discipline",
+    "query_year": 1996,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cultural+Psychology%3A+A+Once+and+Future+Discipline&per-page=5"
+  },
+  {
+    "key": "scribner1981psychology",
+    "query_title": "The Psychology of Literacy",
+    "query_year": 1981,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Psychology+of+Literacy&per-page=5"
+  },
+  {
+    "key": "lave1991situated",
+    "query_title": "Situated Learning: Legitimate Peripheral Participation",
+    "query_year": 1991,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Situated+Learning%3A+Legitimate+Peripheral+Participation&per-page=5"
+  },
+  {
+    "key": "suchman1987plans",
+    "query_title": "Plans and Situated Actions: The Problem of Human-Machine Communication",
+    "query_year": 1987,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Plans+and+Situated+Actions%3A+The+Problem+of+Human-Machine+Communication&per-page=5"
+  },
+  {
+    "key": "hutchins1995cognition",
+    "query_title": "Cognition in the Wild",
+    "query_year": 1995,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cognition+in+the+Wild&per-page=5"
+  },
+  {
+    "key": "clark1998extended",
+    "query_title": "The extended mind",
+    "query_year": 1998,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+extended+mind&per-page=5"
+  },
+  {
+    "key": "adams2001bounds",
+    "query_title": "The bounds of cognition",
+    "query_year": 2001,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+bounds+of+cognition&per-page=5"
+  },
+  {
+    "key": "menary2010cognitive",
+    "query_title": "Cognitive Integration: Mind and Cognition Unbounded",
+    "query_year": 2010,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Cognitive+Integration%3A+Mind+and+Cognition+Unbounded&per-page=5"
+  },
+  {
+    "key": "mercier2017enigma",
+    "query_title": "The Enigma of Reason",
+    "query_year": 2017,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Enigma+of+Reason&per-page=5"
+  },
+  {
+    "key": "sperber1995relevance",
+    "query_title": "Relevance: Communication and Cognition",
+    "query_year": 1995,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Relevance%3A+Communication+and+Cognition&per-page=5"
+  },
+  {
+    "key": "gumperz1982discourse",
+    "query_title": "Discourse Strategies",
+    "query_year": 1982,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Discourse+Strategies&per-page=5"
+  },
+  {
+    "key": "clark1996using",
+    "query_title": "Using Language",
+    "query_year": 1996,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Using+Language&per-page=5"
+  },
+  {
+    "key": "levinson2003space",
+    "query_title": "Space in Language and Cognition: Explorations in Cognitive Diversity",
+    "query_year": 2003,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Space+in+Language+and+Cognition%3A+Explorations+in+Cognitive+Diversity&per-page=5"
+  },
+  {
+    "key": "gentner2003language",
+    "query_title": "Language in Mind: Advances in the Study of Language and Thought",
+    "query_year": 2003,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Language+in+Mind%3A+Advances+in+the+Study+of+Language+and+Thought&per-page=5"
+  },
+  {
+    "key": "gumperz1996rethinking",
+    "query_title": "Rethinking Linguistic Relativity",
+    "query_year": 1996,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Rethinking+Linguistic+Relativity&per-page=5"
+  },
+  {
+    "key": "berlin1969basic",
+    "query_title": "Basic Color Terms: Their Universality and Evolution",
+    "query_year": 1969,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Basic+Color+Terms%3A+Their+Universality+and+Evolution&per-page=5"
+  },
+  {
+    "key": "berger1966social",
+    "query_title": "The Social Construction of Reality: A Treatise in the Sociology of Knowledge",
+    "query_year": 1966,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Social+Construction+of+Reality%3A+A+Treatise+in+the+Sociology+of+Knowledge&per-page=5"
+  },
+  {
+    "key": "schutz1962collected",
+    "query_title": "Collected Papers I: The Problem of Social Reality",
+    "query_year": 1962,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Collected+Papers+I%3A+The+Problem+of+Social+Reality&per-page=5"
+  },
+  {
+    "key": "mannheim1936ideology",
+    "query_title": "Ideology and Utopia: An Introduction to the Sociology of Knowledge",
+    "query_year": 1936,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Ideology+and+Utopia%3A+An+Introduction+to+the+Sociology+of+Knowledge&per-page=5"
+  },
+  {
+    "key": "durkheim1912elementary",
+    "query_title": "The Elementary Forms of Religious Life",
+    "query_year": 1912,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Elementary+Forms+of+Religious+Life&per-page=5"
+  },
+  {
+    "key": "merton1973sociology",
+    "query_title": "The Sociology of Science: Theoretical and Empirical Investigations",
+    "query_year": 1973,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Sociology+of+Science%3A+Theoretical+and+Empirical+Investigations&per-page=5"
+  },
+  {
+    "key": "bourdieu1990logic",
+    "query_title": "The Logic of Practice",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Logic+of+Practice&per-page=5"
+  },
+  {
+    "key": "goffman1974frame",
+    "query_title": "Frame Analysis: An Essay on the Organization of Experience",
+    "query_year": 1974,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Frame+Analysis%3A+An+Essay+on+the+Organization+of+Experience&per-page=5"
+  },
+  {
+    "key": "garfinkel1967studies",
+    "query_title": "Studies in Ethnomethodology",
+    "query_year": 1967,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Studies+in+Ethnomethodology&per-page=5"
+  },
+  {
+    "key": "collins2004interaction",
+    "query_title": "Interaction Ritual Chains",
+    "query_year": 2004,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Interaction+Ritual+Chains&per-page=5"
+  },
+  {
+    "key": "latour1979laboratory",
+    "query_title": "Laboratory Life: The Construction of Scientific Facts",
+    "query_year": 1979,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Laboratory+Life%3A+The+Construction+of+Scientific+Facts&per-page=5"
+  },
+  {
+    "key": "knorr1981manufacture",
+    "query_title": "The Manufacture of Knowledge: An Essay on the Constructivist and Contextual Nature of Science",
+    "query_year": 1981,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Manufacture+of+Knowledge%3A+An+Essay+on+the+Constructivist+and+Contextual+Nature+of+Science&per-page=5"
+  },
+  {
+    "key": "lynch1985art",
+    "query_title": "Art and Artifact in Laboratory Science: A Study of Shop Work and Shop Talk in a Research Laboratory",
+    "query_year": 1985,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Art+and+Artifact+in+Laboratory+Science%3A+A+Study+of+Shop+Work+and+Shop+Talk+in+a+Research+Laboratory&per-page=5"
+  },
+  {
+    "key": "shapin1985leviathan",
+    "query_title": "Leviathan and the Air-Pump: Hobbes, Boyle, and the Experimental Life",
+    "query_year": 1985,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Leviathan+and+the+Air-Pump%3A+Hobbes%2C+Boyle%2C+and+the+Experimental+Life&per-page=5"
+  },
+  {
+    "key": "longino1990science",
+    "query_title": "Science as Social Knowledge: Values and Objectivity in Scientific Inquiry",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Science+as+Social+Knowledge%3A+Values+and+Objectivity+in+Scientific+Inquiry&per-page=5"
+  },
+  {
+    "key": "longino2002fate",
+    "query_title": "The Fate of Knowledge",
+    "query_year": 2002,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Fate+of+Knowledge&per-page=5"
+  },
+  {
+    "key": "goldman1999knowledge",
+    "query_title": "Knowledge in a Social World",
+    "query_year": 1999,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Knowledge+in+a+Social+World&per-page=5"
+  },
+  {
+    "key": "kitcher1993advancement",
+    "query_title": "The Advancement of Science: Science without Legend, Objectivity without Illusions",
+    "query_year": 1993,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Advancement+of+Science%3A+Science+without+Legend%2C+Objectivity+without+Illusions&per-page=5"
+  },
+  {
+    "key": "solomon2001social",
+    "query_title": "Social Empiricism",
+    "query_year": 2001,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Social+Empiricism&per-page=5"
+  },
+  {
+    "key": "medina2013epistemology",
+    "query_title": "The Epistemology of Resistance: Gender and Racial Oppression, Epistemic Injustice, and Resistant Imaginations",
+    "query_year": 2013,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Epistemology+of+Resistance%3A+Gender+and+Racial+Oppression%2C+Epistemic+Injustice%2C+and+Resistant+Imaginations&per-page=5"
+  },
+  {
+    "key": "kidd2017routledge",
+    "query_title": "The Routledge Handbook of Epistemic Injustice",
+    "query_year": 2017,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Routledge+Handbook+of+Epistemic+Injustice&per-page=5"
+  },
+  {
+    "key": "harding1991whose",
+    "query_title": "Whose Science? Whose Knowledge? Thinking from Women's Lives",
+    "query_year": 1991,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Whose+Science%3F+Whose+Knowledge%3F+Thinking+from+Women%27s+Lives&per-page=5"
+  },
+  {
+    "key": "collins1990black",
+    "query_title": "Black Feminist Thought: Knowledge, Consciousness, and the Politics of Empowerment",
+    "query_year": 1990,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Black+Feminist+Thought%3A+Knowledge%2C+Consciousness%2C+and+the+Politics+of+Empowerment&per-page=5"
+  },
+  {
+    "key": "kohn2008trust",
+    "query_title": "Trust",
+    "query_year": 2008,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Trust&per-page=5"
+  },
+  {
+    "key": "zagzebski2012epistemic",
+    "query_title": "Epistemic Authority: A Theory of Trust, Authority, and Autonomy in Belief",
+    "query_year": 2012,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Epistemic+Authority%3A+A+Theory+of+Trust%2C+Authority%2C+and+Autonomy+in+Belief&per-page=5"
+  },
+  {
+    "key": "sunstein2015wiser",
+    "query_title": "Wiser: Getting Beyond Groupthink to Make Groups Smarter",
+    "query_year": 2015,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Wiser%3A+Getting+Beyond+Groupthink+to+Make+Groups+Smarter&per-page=5"
+  },
+  {
+    "key": "enfield2006roots",
+    "query_title": "The Roots of Human Sociality: Culture, Cognition and Interaction",
+    "query_year": 2006,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Roots+of+Human+Sociality%3A+Culture%2C+Cognition+and+Interaction&per-page=5"
+  },
+  {
+    "key": "sidnell2013handbook",
+    "query_title": "The Handbook of Conversation Analysis",
+    "query_year": 2013,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=The+Handbook+of+Conversation+Analysis&per-page=5"
+  },
+  {
+    "key": "gumperz1992rethinking",
+    "query_title": "Rethinking Context: Language as an Interactive Phenomenon",
+    "query_year": 1992,
+    "status": "error",
+    "error": "HTTPError: 429 Client Error: Too Many Requests for url: https://api.openalex.org/works?search=Rethinking+Context%3A+Language+as+an+Interactive+Phenomenon&per-page=5"
+  }
+]

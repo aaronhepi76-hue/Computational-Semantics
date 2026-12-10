@@ -1,0 +1,64 @@
+{
+  "id": "https://openalex.org/W2318568705",
+  "doi": "https://doi.org/10.1111/nous.12019",
+  "title": "Free Will, Determinism, and the Possibility of Doing Otherwise",
+  "publication_year": 2013,
+  "authors": [
+    "Christian List"
+  ],
+  "primary_location": {
+    "id": "doi:10.1111/nous.12019",
+    "doi": "https://doi.org/10.1111/nous.12019",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1111/nous.12019",
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/nous.12019",
+    "source": {
+      "id": "https://openalex.org/S170801797",
+      "display_name": "Noûs",
+      "issn_l": "0029-4624",
+      "issn": [
+        "0029-4624",
+        "1468-0068"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "cwts-core",
+        "erih-plus",
+        "jufo-3",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320595",
+      "host_organization_name": "Wiley",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320595"
+      ],
+      "host_organization_lineage_names": [
+        "Wiley"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Noûs",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/nous.12019",
+    "any_repository_has_fulltext": true
+  },
+  "abstract": "I argue that free will and determinism are compatible, even when we take free will to require the ability to do otherwise and even when we interpret that ability modally, as the possibility of doing otherwise, and not just conditionally or dispositionally. My argument draws on a distinction between physical and agential possibility. Although in a deterministic world only one future sequence of events is physically possible for each state of the world, the more coarsely defined state of an agent and his or her environment can be consistent with more than one such sequence, and thus different actions can be “agentially possible”. The agential perspective is supported by our best theories of human behaviour, and so we should take it at face value when we refer to what an agent can and cannot do. On the picture I defend, free will is not a physical phenomenon, but a higher‐level one on a par with other higher‐level phenomena such as agency and intentionality.",
+  "type": "article"
+}

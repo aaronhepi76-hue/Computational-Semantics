@@ -1,0 +1,142 @@
+{
+  "query": {
+    "key": "hardwig1991role",
+    "title": "The role of trust in knowledge",
+    "year": 1991,
+    "domain": "trust_theory"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T08:41:33Z",
+      "timestamp": 1796892093414,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Philosophy Documentation Center",
+    "issue": "12",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "The Journal of Philosophy"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1991,
+          12
+        ]
+      ]
+    },
+    "DOI": "10.2307/2027007",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          5,
+          10
+        ]
+      ],
+      "date-time": "2006-05-10T10:21:04Z",
+      "timestamp": 1147256464000
+    },
+    "page": "693",
+    "source": "Crossref",
+    "is-referenced-by-count": 535,
+    "title": [
+      "The Role of Trust in Knowledge"
+    ],
+    "prefix": "10.5840",
+    "volume": "88",
+    "author": [
+      {
+        "given": "John",
+        "family": "Hardwig",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "3884",
+    "container-title": [
+      "The Journal of Philosophy"
+    ],
+    "original-title": [],
+    "deposited": {
+      "date-parts": [
+        [
+          2020,
+          5,
+          19
+        ]
+      ],
+      "date-time": "2020-05-19T20:19:15Z",
+      "timestamp": 1589919555000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.pdcnet.org/oom/service?url_ver=Z39.88-2004&rft_val_fmt=&rft.imuse_id=jphil_1991_0088_0012_0693_0708&svc_id=info:www.pdcnet.org/collection"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1991,
+          12
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "12",
+      "published-print": {
+        "date-parts": [
+          [
+            1991,
+            12
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.2307/2027007",
+    "relation": {},
+    "ISSN": [
+      "0022-362X"
+    ],
+    "issn-type": [
+      {
+        "value": "0022-362X",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1991,
+          12
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

@@ -1,0 +1,194 @@
+{
+  "query": {
+    "key": "durkheim1912elementary",
+    "title": "The Elementary Forms of Religious Life",
+    "year": 1912,
+    "domain": "sociology_classic_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          5
+        ]
+      ],
+      "date-time": "2026-12-05T11:35:28Z",
+      "timestamp": 1796470528263,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Oxford University Press",
+    "isbn-type": [
+      {
+        "value": "9780199540129",
+        "type": "print"
+      },
+      {
+        "value": "9780191989841",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2009,
+          5,
+          28
+        ]
+      ]
+    },
+    "abstract": "<p>‘If religion generated everything that is essential in society, this is because the idea of society is the soul of religion.’</p>\n               <p>In <italic>The Elementary Forms of Religious Life</italic> (1912), Émile Durkheim set himself the task of discovering the enduring source of human social identity. He investigated what he considered to be the simplest form of documented religion - totemism among the Aborigines of Australia. Aboriginal religion was an avenue ‘to yield an understanding of the religious nature of man, by showing us an essential and permanent aspect of humanity’. The need and capacity of men and women to relate socially lies at the heart of Durkheim's exploration, in which religion embodies the beliefs that shape our moral universe.</p>\n               <p>\n                  <italic>The Elementary Forms</italic> has been applauded and debated by sociologists, anthropologists, ethnographers, philosophers, and theologians, and continues to speak to new generations about the origin and nature of religion and society. This new, lightly abridged edition provides an excellent introduction to Durkheim's ideas.</p>",
+    "DOI": "10.1093/owc/9780199540129.001.0001",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          12
+        ]
+      ],
+      "date-time": "2023-06-12T08:49:57Z",
+      "timestamp": 1686559797000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 140,
+    "title": [
+      "The Elementary Forms of Religious Life"
+    ],
+    "prefix": "10.1093",
+    "author": [
+      {
+        "given": "Émile",
+        "family": "Durkheim",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          25
+        ]
+      ]
+    },
+    "original-title": [
+      "The Elementary Forms of Religious Life"
+    ],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          6,
+          12
+        ]
+      ],
+      "date-time": "2023-06-12T08:49:58Z",
+      "timestamp": 1686559798000
+    },
+    "score": 37.42419,
+    "resource": {
+      "primary": {
+        "URL": "https://oxfordworldsclassics.com/view/10.1093/owc/9780199540129.001.0001/isbn-9780199540129"
+      }
+    },
+    "editor": [
+      {
+        "given": "Carol",
+        "family": "Cosman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      },
+      {
+        "given": "Mark S.",
+        "family": "Cladis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009,
+          5,
+          28
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780199540129",
+      "9780191989841"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1093/owc/9780199540129.001.0001",
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          5,
+          28
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6086956521739131,
+      "title": [
+        "Totemism as Elementary Religion"
+      ],
+      "DOI": "10.1093/owc/9780199540129.003.0007"
+    },
+    {
+      "score": 0.5238095238095238,
+      "title": [
+        "The Leading Conceptions of Elementary Religion"
+      ],
+      "DOI": "10.1093/owc/9780199540129.003.0005"
+    },
+    {
+      "score": 0.2545454545454545,
+      "title": [
+        "The Positive Cult"
+      ],
+      "DOI": "10.1093/owc/9780199540129.003.0020"
+    },
+    {
+      "score": 0.24,
+      "title": [
+        "Introduction"
+      ],
+      "DOI": "10.1093/owc/9780199540129.003.0002"
+    }
+  ]
+}

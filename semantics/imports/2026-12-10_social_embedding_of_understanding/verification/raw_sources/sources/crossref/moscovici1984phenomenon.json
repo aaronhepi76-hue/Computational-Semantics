@@ -1,0 +1,219 @@
+{
+  "query": {
+    "key": "moscovici1984phenomenon",
+    "title": "The phenomenon of social representations",
+    "year": 1984,
+    "domain": "social_representations_theory"
+  },
+  "match_score": 0.7207207207207207,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          1,
+          6
+        ]
+      ],
+      "date-time": "2026-01-06T13:27:18Z",
+      "timestamp": 1767706038696,
+      "version": "build-2065373602"
+    },
+    "reference-count": 0,
+    "publisher": "Wiley",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2011,
+              6,
+              6
+            ]
+          ],
+          "date-time": "2011-06-06T00:00:00Z",
+          "timestamp": 1307318400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 9501,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "British J Social Psychol"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1111/j.2044-8309.1985.tb00666.x",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          6,
+          13
+        ]
+      ],
+      "date-time": "2011-06-13T15:30:12Z",
+      "timestamp": 1307979012000
+    },
+    "page": "93-94",
+    "source": "Crossref",
+    "is-referenced-by-count": 7,
+    "title": [
+      "The ‘phenomenon of social representations’: A comment on Potter &amp; Litton"
+    ],
+    "prefix": "10.1111",
+    "volume": "24",
+    "author": [
+      {
+        "given": "G. R.",
+        "family": "Semin",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2011,
+          6,
+          6
+        ]
+      ]
+    },
+    "container-title": [
+      "British Journal of Social Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.2044-8309.1985.tb00666.x",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://bpspsychub.onlinelibrary.wiley.com/doi/pdf/10.1111/j.2044-8309.1985.tb00666.x",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          29
+        ]
+      ],
+      "date-time": "2025-10-29T13:54:06Z",
+      "timestamp": 1761746046000
+    },
+    "score": 21.236845,
+    "resource": {
+      "primary": {
+        "URL": "https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8309.1985.tb00666.x"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            1985,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/j.2044-8309.1985.tb00666.x"
+    ],
+    "URL": "https://doi.org/10.1111/j.2044-8309.1985.tb00666.x",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "0144-6665",
+      "2044-8309"
+    ],
+    "issn-type": [
+      {
+        "type": "print",
+        "value": "0144-6665"
+      },
+      {
+        "type": "electronic",
+        "value": "2044-8309"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1985,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.43283582089552236,
+      "title": [
+        "TRANSFORMATION OF TEACHERS' REPRESENTATIONS OF THE PHENOMENON OF SOCIAL AND PEDAGOGICAL NEGLECT"
+      ],
+      "DOI": "10.18384/2224-0209-2023-2-1291"
+    },
+    {
+      "score": 0.4,
+      "title": [
+        "1. The Social Credit Phenomenon"
+      ],
+      "DOI": "10.3138/9781442682382-003"
+    },
+    {
+      "score": 0.3728813559322034,
+      "title": [
+        "Social Representations of the “Génie Tchatcheur” Phenomenon in Schools in Zinder"
+      ],
+      "DOI": "10.59384/uirtus.2021.2619"
+    },
+    {
+      "score": 0.3619047619047619,
+      "title": [
+        "Representations, Concepts and Social Change: The phenomenon of AIDS"
+      ],
+      "DOI": "10.1111/j.1468-5914.1987.tb00105.x"
+    }
+  ]
+}

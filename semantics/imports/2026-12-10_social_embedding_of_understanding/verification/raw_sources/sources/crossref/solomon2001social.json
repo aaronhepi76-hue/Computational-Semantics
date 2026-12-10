@@ -1,0 +1,157 @@
+{
+  "query": {
+    "key": "solomon2001social",
+    "title": "Social Empiricism",
+    "year": 2001,
+    "domain": "social_epistemology_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          13
+        ]
+      ],
+      "date-time": "2026-11-13T15:37:12Z",
+      "timestamp": 1794584232069,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "The MIT Press",
+    "isbn-type": [
+      {
+        "value": "9780262284028",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2001,
+          9,
+          14
+        ]
+      ]
+    },
+    "DOI": "10.7551/mitpress/6296.003.0008",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2018,
+          12,
+          13
+        ]
+      ],
+      "date-time": "2018-12-13T20:31:28Z",
+      "timestamp": 1544733088000
+    },
+    "page": "117-136",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Social Empiricism"
+    ],
+    "prefix": "10.7551",
+    "member": "281",
+    "container-title": [
+      "Social Empiricism"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://direct.mit.edu/books/monograph/chapter-pdf/2450376/9780262284028_cag.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          28
+        ]
+      ],
+      "date-time": "2024-06-28T19:42:29Z",
+      "timestamp": 1719603749000
+    },
+    "score": 24.76038,
+    "resource": {
+      "primary": {
+        "URL": "https://direct.mit.edu/books/book/2060/chapter/55685/Social-Empiricism"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          9,
+          14
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780262284028"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.7551/mitpress/6296.003.0008",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.7551/mitpress/6296.001.0001",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          9,
+          14
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5714285714285714,
+      "title": [
+        "Empiricism, abstracted empiricism"
+      ],
+      "DOI": "10.4135/9780857020024.n32"
+    },
+    {
+      "score": 0.23076923076923078,
+      "title": [
+        "Consensus"
+      ],
+      "DOI": "10.7551/mitpress/6296.003.0007"
+    },
+    {
+      "score": 0.09090909090909091,
+      "title": [
+        "Notes"
+      ],
+      "DOI": "10.7551/mitpress/6296.003.0010"
+    },
+    {
+      "score": 0.07407407407407407,
+      "title": [
+        "References"
+      ],
+      "DOI": "10.7551/mitpress/6296.003.0011"
+    }
+  ]
+}

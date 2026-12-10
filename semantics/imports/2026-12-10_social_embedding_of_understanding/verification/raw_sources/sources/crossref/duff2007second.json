@@ -1,0 +1,213 @@
+{
+  "query": {
+    "key": "duff2007second",
+    "title": "Second language socialization as sociocultural theory: Insights and issues",
+    "year": 2007,
+    "domain": "language_socialization_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2026-11-28T14:28:17Z",
+      "timestamp": 1795876097068,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2007,
+              9,
+              7
+            ]
+          ],
+          "date-time": "2007-09-07T00:00:00Z",
+          "timestamp": 1189123200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Lang. Teach."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2007,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:p>In this paper, I describe the relationship between language socialization and sociocultural theory (SCT) and the implications of this connection for second language socialization (SLS) studies. I first describe the theoretical compatibility of language socialization and SCT by examining the basic tenets of each and then also explore how language socialization scholars have explicitly or implicitly drawn on SCT and how SCT scholars, in turn, have positioned research on socialization with respect to their theory. Second, I illustrate two common current theoretical and analytic approaches to research in SLS that exemplify: (1) a focus on indexicality in language learning, and (2) a community of practice orientation to SLS, which also embraces sociocultural theory (Lave &amp; Wenger 1991; Wenger 1998). Third, I illustrate how the community-of-practice approach, combined with SLS, helps account for findings in a sociocultural study of Korean exchange students' experiences of language and literacy socialization at a Canadian university. I conclude by suggesting future directions for SLS studies.</jats:p>",
+    "DOI": "10.1017/s0261444807004508",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          7
+        ]
+      ],
+      "date-time": "2007-09-07T15:12:50Z",
+      "timestamp": 1189177970000
+    },
+    "page": "309-319",
+    "source": "Crossref",
+    "is-referenced-by-count": 218,
+    "title": [
+      "Second language socialization as sociocultural theory: Insights and issues"
+    ],
+    "prefix": "10.1017",
+    "volume": "40",
+    "author": [
+      {
+        "given": "Patricia A.",
+        "family": "Duff",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          7
+        ]
+      ]
+    },
+    "container-title": [
+      "Language Teaching"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0261444807004508",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          1
+        ]
+      ],
+      "date-time": "2019-05-01T20:09:48Z",
+      "timestamp": 1556741388000
+    },
+    "score": 49.94514,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0261444807004508/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          7
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            2007,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0261444807004508"
+    ],
+    "URL": "https://doi.org/10.1017/s0261444807004508",
+    "ISSN": [
+      "0261-4448",
+      "1475-3049"
+    ],
+    "issn-type": [
+      {
+        "value": "0261-4448",
+        "type": "print"
+      },
+      {
+        "value": "1475-3049",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2007,
+          9,
+          7
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.42038216560509556,
+      "title": [
+        "Vygotskian Sociocultural Theory and Transformative Second Language Teacher Education"
+      ],
+      "DOI": "10.4324/9781003505143-1"
+    },
+    {
+      "score": 0.41025641025641024,
+      "title": [
+        "Vygotskian Second Language Literacy Pedagogy"
+      ],
+      "DOI": "10.2307/jj.22679708.8"
+    },
+    {
+      "score": 0.3902439024390244,
+      "title": [
+        "Sociocultural Theory, Second Language Discourse, and Teaching: An Interview with James Lantolf"
+      ],
+      "DOI": "10.5070/l462005221"
+    },
+    {
+      "score": 0.3582089552238806,
+      "title": [
+        "A Sociocultural Approach to Second Language Literacy Pedagogy"
+      ],
+      "DOI": "10.4324/9781315624747-24"
+    }
+  ]
+}

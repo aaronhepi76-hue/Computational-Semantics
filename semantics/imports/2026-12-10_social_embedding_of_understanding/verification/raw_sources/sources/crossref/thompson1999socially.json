@@ -1,0 +1,1273 @@
+{
+  "query": {
+    "key": "thompson1999socially",
+    "title": "Socially shared cognition, affect, and behavior: A review and integration",
+    "year": 1999,
+    "domain": "cognitive_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          24
+        ]
+      ],
+      "date-time": "2026-11-24T17:54:12Z",
+      "timestamp": 1795542852942,
+      "version": "4.11.0"
+    },
+    "reference-count": 180,
+    "publisher": "SAGE Publications",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1999,
+              11,
+              1
+            ]
+          ],
+          "date-time": "1999-11-01T00:00:00Z",
+          "timestamp": 941414400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Pers Soc Psychol Rev"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    },
+    "abstract": "<jats:p> In this article, we review 4 classes of models of socially shared cognition and behavior: supraindividual models, information-processing models, communication models, and social interaction models. Our review draws on research and theory in social psychology, sociology, and organization behavior. We conclude that these innovative perspectives on socially shared behavior represent a new approach to the study of groups and are distinct from traditional models of the group mind and crowd behavior. The key processes implicated in these models focus on the potency of immediate interaction, reciprocal influence processes between individuals and groups, goal-directed behavior, negotiated processing of information and ideas, and the maintenance and enhancement of social identity. This approach to socially shared understanding is not antagonistic toward the analysis of individual-level processes but rather maintains that individual-level processes are necessary but not sufficient to build a social psychology of shared understanding. </jats:p>",
+    "DOI": "10.1207/s15327957pspr0304_1",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          1,
+          14
+        ]
+      ],
+      "date-time": "2005-01-14T15:59:48Z",
+      "timestamp": 1105718388000
+    },
+    "page": "278-302",
+    "source": "Crossref",
+    "is-referenced-by-count": 208,
+    "title": [
+      "Socially Shared Cognition, Affect, and Behavior: A Review and Integration"
+    ],
+    "prefix": "10.1177",
+    "volume": "3",
+    "author": [
+      {
+        "given": "Leigh",
+        "family": "Thompson",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Organization Behavior Department, Northwestern University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gary Alan",
+        "family": "Fine",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Sociology, Northwestern University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "published-online": {
+      "date-parts": [
+        [
+          1999,
+          11,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "atypb1",
+        "volume-title": "Social psychology",
+        "author": "Allport, F.",
+        "year": "1924"
+      },
+      {
+        "key": "atypb2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/006615"
+      },
+      {
+        "key": "atypb3",
+        "volume-title": "The nature of prejudice",
+        "author": "Allport, G.",
+        "year": "1954"
+      },
+      {
+        "key": "atypb4",
+        "volume-title": "Cognitive psychology and its implications",
+        "author": "Anderson, J. R.",
+        "year": "1995",
+        "edition": "4"
+      },
+      {
+        "key": "atypb5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10025-000"
+      },
+      {
+        "key": "atypb6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/scientificamerican1155-31"
+      },
+      {
+        "issue": "9",
+        "key": "atypb7",
+        "volume": "70",
+        "author": "Asch, S. E.",
+        "year": "1956",
+        "journal-title": "Psychological Monographs"
+      },
+      {
+        "key": "atypb8",
+        "first-page": "93",
+        "volume-title": "Handbook of motivation and cognition",
+        "author": "Bargh, J.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb9",
+        "volume-title": "Outsiders",
+        "author": "Becker, H. S.",
+        "year": "1963"
+      },
+      {
+        "key": "atypb10",
+        "volume-title": "The social construction of reality",
+        "author": "Berger, P.",
+        "year": "1966"
+      },
+      {
+        "key": "atypb11",
+        "volume-title": "Images of issues",
+        "author": "Best, J.",
+        "year": "1989"
+      },
+      {
+        "key": "atypb12",
+        "volume-title": "Ideology and opinions: Studies in rhetorical psychology",
+        "author": "Billig, M.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb13",
+        "volume-title": "Symbolic interactionism: Perspective and method",
+        "author": "Blumer, H.",
+        "year": "1969"
+      },
+      {
+        "key": "atypb14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167291175001"
+      },
+      {
+        "key": "atypb15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.71.1.83"
+      },
+      {
+        "key": "atypb16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/bs.3830030103"
+      },
+      {
+        "key": "atypb17",
+        "volume-title": "Masks of god",
+        "author": "Campbell, J.",
+        "year": "1959"
+      },
+      {
+        "key": "atypb18",
+        "first-page": "221",
+        "volume-title": "Individual and group decision making",
+        "author": "Cannon-Bowers, J. A.",
+        "year": "1993"
+      },
+      {
+        "key": "atypb19",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327957pspr0104_1"
+      },
+      {
+        "key": "atypb20",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0060600"
+      },
+      {
+        "key": "atypb21",
+        "first-page": "179",
+        "volume-title": "Handbook of social psychology",
+        "author": "Clark, H. H.",
+        "year": "1985",
+        "edition": "3"
+      },
+      {
+        "key": "atypb22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10096-006"
+      },
+      {
+        "key": "atypb23",
+        "first-page": "10",
+        "volume-title": "Elements of discourse understanding",
+        "author": "Clark, H. H.",
+        "year": "1981"
+      },
+      {
+        "key": "atypb24",
+        "first-page": "357",
+        "volume-title": "Psychology of group influence",
+        "author": "Clark, N. K.",
+        "year": "1989"
+      },
+      {
+        "key": "atypb25",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2392088"
+      },
+      {
+        "key": "atypb26",
+        "volume-title": "Deviance and medicalization: From badness to sickness",
+        "author": "Conrad, P.",
+        "year": "1980"
+      },
+      {
+        "key": "atypb27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1984.7.1.1"
+      },
+      {
+        "key": "atypb28",
+        "volume-title": "Social processes and relationship: A formal approach",
+        "author": "Couch, C. J.",
+        "year": "1989"
+      },
+      {
+        "key": "atypb29",
+        "first-page": "117",
+        "volume": "15",
+        "author": "Couch, C. J.",
+        "year": "1992",
+        "journal-title": "Social Interaction"
+      },
+      {
+        "key": "atypb30",
+        "volume-title": "Constructing social life",
+        "author": "Couch, C. J.",
+        "year": "1975"
+      },
+      {
+        "key": "atypb31",
+        "volume-title": "Studies in symbolic interaction: A research annual: The Iowa School, supplement 2",
+        "author": "Couch, C. J.",
+        "year": "1986"
+      },
+      {
+        "key": "atypb32",
+        "volume-title": "Studies in symbolic interaction: A research annual: The Iowa School, supplement 2",
+        "author": "Couch, C. J.",
+        "year": "1986"
+      },
+      {
+        "key": "atypb33",
+        "volume-title": "Yearning for yesterday",
+        "author": "Davis, F.",
+        "year": "1979"
+      },
+      {
+        "key": "atypb34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-5978(92)90044-8"
+      },
+      {
+        "key": "atypb35",
+        "first-page": "1",
+        "volume-title": "The new institutionalism in organizational analysis",
+        "author": "Dimaggio, P.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb36",
+        "volume-title": "The rules of the sociological method",
+        "author": "Durkheim, E.",
+        "year": "1964"
+      },
+      {
+        "key": "atypb37",
+        "volume-title": "Suicide: A study in sociology",
+        "author": "Durkheim, E.",
+        "year": "1965"
+      },
+      {
+        "key": "atypb38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-1-349-17729-5"
+      },
+      {
+        "key": "atypb39",
+        "volume-title": "Wayward puritans",
+        "author": "Erikson, K.",
+        "year": "1963"
+      },
+      {
+        "key": "atypb40",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0056932"
+      },
+      {
+        "key": "atypb41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0057906"
+      },
+      {
+        "key": "atypb42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2094525"
+      },
+      {
+        "key": "atypb43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.so.10.080184.001323"
+      },
+      {
+        "key": "atypb44",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/sf/69.1.95"
+      },
+      {
+        "key": "atypb45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1991.14.4.375"
+      },
+      {
+        "key": "atypb46",
+        "first-page": "3",
+        "volume-title": "Perspectives on the development of memory and cognition",
+        "author": "Flavell, J. H.",
+        "year": "1977"
+      },
+      {
+        "key": "atypb47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1521/soco.1991.9.1.25"
+      },
+      {
+        "key": "atypb48",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.2044-8309.1981.tb00478.x"
+      },
+      {
+        "key": "atypb49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/11327-000"
+      },
+      {
+        "key": "atypb50",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(89)90019-X"
+      },
+      {
+        "key": "atypb51",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/ejsp.2420190603"
+      },
+      {
+        "key": "atypb52",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/ejsp.2420210507"
+      },
+      {
+        "key": "atypb53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/256496"
+      },
+      {
+        "key": "atypb54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2095325"
+      },
+      {
+        "key": "atypb55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.65.5.959"
+      },
+      {
+        "key": "atypb56",
+        "volume-title": "Behavior in public places",
+        "author": "Goffman, E.",
+        "year": "1963"
+      },
+      {
+        "key": "atypb57",
+        "volume-title": "Strategic interaction",
+        "author": "Goffman, E.",
+        "year": "1969"
+      },
+      {
+        "key": "atypb58",
+        "volume-title": "Frame analysis: An essay on the organization of experience",
+        "author": "Goffman, E.",
+        "year": "1974"
+      },
+      {
+        "key": "atypb59",
+        "first-page": "276",
+        "volume-title": "Group process and productivity",
+        "author": "Goodman, P. S.",
+        "year": "1992"
+      },
+      {
+        "key": "atypb60",
+        "first-page": "331",
+        "volume-title": "The English poets",
+        "author": "Gray, T.",
+        "year": "1892"
+      },
+      {
+        "key": "atypb61",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2095151"
+      },
+      {
+        "key": "atypb62",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1988.11.2.213"
+      },
+      {
+        "key": "atypb63",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1986.9.2.179"
+      },
+      {
+        "key": "atypb64",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1046496493243006"
+      },
+      {
+        "key": "atypb65",
+        "first-page": "28",
+        "volume-title": "Handbook of motivation and cognition: Foundations of social behavior",
+        "author": "Hardin, C.",
+        "year": "1995",
+        "edition": "3"
+      },
+      {
+        "key": "atypb66",
+        "first-page": "172",
+        "volume-title": "Practical aspects of memory",
+        "author": "Harris, J. E.",
+        "year": "1978"
+      },
+      {
+        "key": "atypb67",
+        "first-page": "41",
+        "volume-title": "Improving group decision making in organizations",
+        "author": "Hartwick, J.",
+        "year": "1982"
+      },
+      {
+        "key": "atypb68",
+        "volume-title": "Emotional contagion",
+        "author": "Hatfield, E.",
+        "year": "1994"
+      },
+      {
+        "issue": "4",
+        "key": "atypb69",
+        "first-page": "15",
+        "volume": "15",
+        "author": "Hayes, P. J.",
+        "year": "1994",
+        "journal-title": "AI Magazine"
+      },
+      {
+        "key": "atypb70",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10628-000"
+      },
+      {
+        "key": "atypb71",
+        "first-page": "343",
+        "volume-title": "Social cognition: The Ontario symposium",
+        "author": "Higgins, E. T.",
+        "year": "1981"
+      },
+      {
+        "issue": "2",
+        "key": "atypb72",
+        "first-page": "141",
+        "volume": "13",
+        "author": "Higgins, E. T.",
+        "year": "1992",
+        "journal-title": "Journal of Language and Social Psychology"
+      },
+      {
+        "key": "atypb73",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.47.1.26"
+      },
+      {
+        "key": "atypb74",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(78)90032-X"
+      },
+      {
+        "key": "atypb75",
+        "volume-title": "Handbook of motivation and cognition: Foundations of social behavior",
+        "author": "Higgins, E. T.",
+        "year": "1990"
+      },
+      {
+        "key": "atypb76",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/228951"
+      },
+      {
+        "key": "atypb77",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.91.3.517"
+      },
+      {
+        "key": "atypb78",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.59.4.705"
+      },
+      {
+        "key": "atypb79",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.121.1.43"
+      },
+      {
+        "key": "atypb80",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/089124191020001003"
+      },
+      {
+        "key": "atypb81",
+        "volume-title": "Constructionist controversies",
+        "author": "Holstein, J. A.",
+        "year": "1993"
+      },
+      {
+        "key": "atypb82",
+        "first-page": "4",
+        "volume": "8",
+        "author": "Hood, T. C.",
+        "year": "1984",
+        "journal-title": "Quarterly Journal of Ideology"
+      },
+      {
+        "key": "atypb83",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10096-012"
+      },
+      {
+        "key": "atypb84",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1046496494252008"
+      },
+      {
+        "key": "atypb85",
+        "volume-title": "The observational method: Studying the interaction of minds and bodies",
+        "author": "Ickes, W.",
+        "year": "1988"
+      },
+      {
+        "key": "atypb86",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.51.1.66"
+      },
+      {
+        "key": "atypb87",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.59.4.730"
+      },
+      {
+        "key": "atypb88",
+        "volume-title": "Victims of groupthink",
+        "author": "Janis, I. L.",
+        "year": "1972"
+      },
+      {
+        "key": "atypb89",
+        "volume-title": "Mental models",
+        "author": "Johnson-Laird, P. N.",
+        "year": "1983"
+      },
+      {
+        "key": "atypb90",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2094601"
+      },
+      {
+        "key": "atypb91",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1992.15.1.25"
+      },
+      {
+        "key": "atypb92",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/obhd.1995.1106"
+      },
+      {
+        "key": "atypb93",
+        "unstructured": "King, A. & Fine. G. (1998). Ford on the line. Unpublished manuscript, Northwestern University."
+      },
+      {
+        "key": "atypb94",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/014920639402000206"
+      },
+      {
+        "key": "atypb95",
+        "first-page": "200",
+        "volume-title": "The message of social psychology: Perspectives on mind and society",
+        "author": "Latané, B.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb96",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.70.6.1218"
+      },
+      {
+        "key": "atypb97",
+        "volume-title": "Psychology of Crowds",
+        "author": "LeBon, G.",
+        "year": "1960"
+      },
+      {
+        "key": "atypb98",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.ps.44.020193.003101"
+      },
+      {
+        "key": "atypb99",
+        "volume-title": "American sociology and pragmatism",
+        "author": "Lewis, J. D.",
+        "year": "1980"
+      },
+      {
+        "key": "atypb100",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167295214009"
+      },
+      {
+        "key": "atypb101",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/14716-000"
+      },
+      {
+        "key": "atypb102",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2095102"
+      },
+      {
+        "key": "atypb103",
+        "volume-title": "The group mind: A sketch of the principles of collective psychology with some attempt to apply them to the interpretation of national life and character",
+        "author": "McDougall, W.",
+        "year": "1920"
+      },
+      {
+        "key": "atypb104",
+        "volume-title": "Groups interacting with technology",
+        "author": "McGrath, J. E.",
+        "year": "1994"
+      },
+      {
+        "key": "atypb105",
+        "volume-title": "The myth of the madding crowd",
+        "author": "McPhail, C.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb106",
+        "volume-title": "Mind, self, and society",
+        "author": "Mead, G. H.",
+        "year": "1934"
+      },
+      {
+        "key": "atypb107",
+        "first-page": "329",
+        "volume-title": "International social movement research",
+        "author": "Melucci, A.",
+        "year": "1988"
+      },
+      {
+        "key": "atypb108",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1533-8525.1975.tb00964.x"
+      },
+      {
+        "key": "atypb109",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/219350"
+      },
+      {
+        "key": "atypb110",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781410603227-1"
+      },
+      {
+        "key": "atypb111",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4135/9781483327648.n3"
+      },
+      {
+        "key": "atypb112",
+        "first-page": "3",
+        "volume-title": "Social representations",
+        "author": "Moscovici, S.",
+        "year": "1984"
+      },
+      {
+        "key": "atypb113",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog1701_1"
+      },
+      {
+        "key": "atypb114",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.soc.24.1.105"
+      },
+      {
+        "key": "atypb115",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.so.11.080185.002325"
+      },
+      {
+        "key": "atypb116",
+        "volume-title": "The crowd and the public, and other essays",
+        "author": "Park, R.",
+        "year": "1972"
+      },
+      {
+        "key": "atypb117",
+        "first-page": "1",
+        "volume-title": "Research in organizational behavior",
+        "author": "Pfeffer, J.",
+        "year": "1981"
+      },
+      {
+        "key": "atypb118",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/800083"
+      },
+      {
+        "key": "atypb119",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0891241687163002"
+      },
+      {
+        "key": "atypb120",
+        "volume-title": "Rediscovering the social group: A self-categorization theory",
+        "author": "Reicher, S. D.",
+        "year": "1987"
+      },
+      {
+        "key": "atypb121",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14792779443000049"
+      },
+      {
+        "key": "atypb122",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10096-000"
+      },
+      {
+        "key": "atypb123",
+        "volume-title": "Meaning and modernity",
+        "author": "Rochberg-Halton, E.",
+        "year": "1987"
+      },
+      {
+        "key": "atypb124",
+        "volume-title": "On message structure: A framework for the study of language and communication",
+        "author": "Rommetveit, R.",
+        "year": "1974"
+      },
+      {
+        "key": "atypb125",
+        "first-page": "93",
+        "volume-title": "Studies of language, thought, and verbal communication",
+        "author": "Rommetveit, R.",
+        "year": "1979"
+      },
+      {
+        "key": "atypb126",
+        "first-page": "108",
+        "volume-title": "The structure action",
+        "author": "Rommetveit, R.",
+        "year": "1980"
+      },
+      {
+        "key": "atypb127",
+        "volume-title": "Studies of language, thought, and verbal communication",
+        "author": "Rommetveit, R.",
+        "year": "1979"
+      },
+      {
+        "key": "atypb128",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2136426"
+      },
+      {
+        "key": "atypb129",
+        "volume-title": "The person and the situation",
+        "author": "Ross, L.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb130",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.100.3.349"
+      },
+      {
+        "key": "atypb131",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0003055400262291"
+      },
+      {
+        "key": "atypb132",
+        "volume-title": "The strategy of conflict",
+        "author": "Schelling, T.",
+        "year": "1960"
+      },
+      {
+        "key": "atypb133",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.ps.42.020191.002523"
+      },
+      {
+        "key": "atypb134",
+        "volume-title": "Collected papers",
+        "author": "Schutz, A.",
+        "year": "1962"
+      },
+      {
+        "key": "atypb135",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1533-8525.1997.tb00488.x"
+      },
+      {
+        "key": "atypb136",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.58.3.397"
+      },
+      {
+        "key": "atypb137",
+        "volume-title": "Group dynamics: The psychology of small group behavior",
+        "author": "Shaw, M. E.",
+        "year": "1976",
+        "edition": "2"
+      },
+      {
+        "issue": "187",
+        "key": "atypb138",
+        "volume": "27",
+        "author": "Sherif, M.",
+        "year": "1935",
+        "journal-title": "Archives of Psychology"
+      },
+      {
+        "key": "atypb139",
+        "volume-title": "The psychology of social norms",
+        "author": "Sherif, M.",
+        "year": "1936"
+      },
+      {
+        "key": "atypb140",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1884852"
+      },
+      {
+        "key": "atypb141",
+        "volume-title": "The theory of moral sentiments",
+        "author": "Smith, A.",
+        "year": "1976"
+      },
+      {
+        "key": "atypb142",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/000276484027006011"
+      },
+      {
+        "key": "atypb143",
+        "volume-title": "Constructing social problems",
+        "author": "Spector, M.",
+        "year": "1977"
+      },
+      {
+        "key": "atypb144",
+        "first-page": "48",
+        "volume-title": "Group processes and productivity",
+        "author": "Stasser, G.",
+        "year": "1992"
+      },
+      {
+        "key": "atypb145",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781410603227-3"
+      },
+      {
+        "key": "atypb146",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.63.3.426"
+      },
+      {
+        "key": "atypb147",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.48.6.1467"
+      },
+      {
+        "key": "atypb148",
+        "first-page": "86",
+        "volume-title": "Human behavior and social processes",
+        "author": "Stone, G. P.",
+        "year": "1962"
+      },
+      {
+        "key": "atypb149",
+        "volume-title": "Negotiations",
+        "author": "Strauss, A.",
+        "year": "1978"
+      },
+      {
+        "key": "atypb150",
+        "volume-title": "Continual permutations of action",
+        "author": "Strauss, A.",
+        "year": "1994"
+      },
+      {
+        "key": "atypb151",
+        "first-page": "147",
+        "volume-title": "The hospital in modern society",
+        "author": "Strauss, A.",
+        "year": "1963"
+      },
+      {
+        "key": "atypb152",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226789798.001.0001"
+      },
+      {
+        "key": "atypb153",
+        "volume-title": "The child in America: Behavior problems and programs",
+        "author": "Thomas, W. I.",
+        "year": "1928"
+      },
+      {
+        "key": "atypb154",
+        "volume-title": "The mind and heart of the negotiator",
+        "author": "Thompson, L.",
+        "year": "1998"
+      },
+      {
+        "key": "atypb155",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327965pli0104_1"
+      },
+      {
+        "key": "atypb156",
+        "volume-title": "Understanding group behavior: Consensual action by small groups",
+        "author": "Tindale, S."
+      },
+      {
+        "key": "atypb157",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-5978(89)90040-X"
+      },
+      {
+        "key": "atypb158",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/11193-000"
+      },
+      {
+        "key": "atypb159",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/229783"
+      },
+      {
+        "key": "atypb160",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-1-4612-4634-3_9"
+      },
+      {
+        "key": "atypb161",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.61.6.923"
+      },
+      {
+        "key": "atypb162",
+        "first-page": "253",
+        "volume-title": "Compatible and incompatible relationships",
+        "author": "Wegner, D. M.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb163",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2391875"
+      },
+      {
+        "key": "atypb164",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1533-8525.1986.tb00255.x"
+      },
+      {
+        "key": "atypb165",
+        "volume-title": "City: Rediscovering the center",
+        "author": "Whyte, W. H.",
+        "year": "1988"
+      },
+      {
+        "key": "atypb166",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/si.1991.14.2.139"
+      },
+      {
+        "key": "atypb167",
+        "volume-title": "Group performance",
+        "author": "Wilke, H. A. M.",
+        "year": "1994"
+      },
+      {
+        "key": "atypb168",
+        "first-page": "53",
+        "author": "Wilson, E. O.",
+        "year": "1998",
+        "journal-title": "Atlantic Monthly"
+      },
+      {
+        "key": "atypb169",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/001872088903100601"
+      },
+      {
+        "issue": "4",
+        "key": "atypb170",
+        "first-page": "7",
+        "volume": "18",
+        "author": "Wineburg, S.",
+        "year": "1989",
+        "journal-title": "Educational Researcher"
+      },
+      {
+        "key": "atypb171",
+        "first-page": "35",
+        "volume-title": "People in places",
+        "author": "Wolff, M.",
+        "year": "1973"
+      },
+      {
+        "key": "atypb172",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/800680"
+      },
+      {
+        "key": "atypb173",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1046496494252004"
+      },
+      {
+        "key": "atypb174",
+        "first-page": "7",
+        "volume-title": "The cognitive bases of interpersonal communication",
+        "author": "Wyer, R. S.",
+        "year": "1995"
+      },
+      {
+        "key": "atypb175",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0047987"
+      },
+      {
+        "key": "atypb176",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/053901887026001001"
+      },
+      {
+        "key": "atypb177",
+        "volume-title": "Hidden rhythms",
+        "author": "Zerubavel, E.",
+        "year": "1981"
+      },
+      {
+        "key": "atypb178",
+        "volume-title": "The fine line",
+        "author": "Zerubavel, E.",
+        "year": "1991"
+      },
+      {
+        "key": "atypb179",
+        "volume-title": "Social mindscapes: An invitation to cognitive sociology",
+        "author": "Zerubavel, E.",
+        "year": "1997"
+      },
+      {
+        "key": "atypb180",
+        "volume-title": "The mutable self",
+        "author": "Zucker, L.",
+        "year": "1977"
+      }
+    ],
+    "container-title": [
+      "Personality and Social Psychology Review"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1207/s15327957pspr0304_1",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1207/s15327957pspr0304_1",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          10
+        ]
+      ],
+      "date-time": "2025-03-10T18:27:50Z",
+      "timestamp": 1741631270000
+    },
+    "score": 44.369347,
+    "resource": {
+      "primary": {
+        "URL": "https://journals.sagepub.com/doi/10.1207/s15327957pspr0304_1"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    },
+    "references-count": 180,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            1999,
+            11
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1207/s15327957pspr0304_1"
+    ],
+    "URL": "https://doi.org/10.1207/s15327957pspr0304_1",
+    "ISSN": [
+      "1088-8683",
+      "1532-7957"
+    ],
+    "issn-type": [
+      {
+        "value": "1088-8683",
+        "type": "print"
+      },
+      {
+        "value": "1532-7957",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1999,
+          11
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.45871559633027525,
+      "title": [
+        "Discourse and Socially Shared Cognition"
+      ],
+      "DOI": "10.1007/springerreference_60048"
+    },
+    {
+      "score": 0.4166666666666667,
+      "title": [
+        "Problems of direction in socially shared cognition."
+      ],
+      "DOI": "10.1037/10096-017"
+    },
+    {
+      "score": 0.4132231404958678,
+      "title": [
+        "Conversation analysis and socially shared cognition."
+      ],
+      "DOI": "10.1037/10096-007"
+    },
+    {
+      "score": 0.4065040650406504,
+      "title": [
+        "A sociocultural approach to socially shared cognition."
+      ],
+      "DOI": "10.1037/10096-004"
+    }
+  ]
+}

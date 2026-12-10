@@ -1,0 +1,129 @@
+{
+  "key": "poszler2025formalizing",
+  "query_title": "Formalizing ethical principles within AI systems: experts’ opinions on why (not) and how to do it",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          4
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>AI systems are increasingly put into contexts where computed decisions must be guided by ethical considerations. To develop ethically grounded algorithms and technologies, scholars have suggested computational ethics as an essential frontier, which aims to translate ethical principles into computer code. However, computational ethics has received little attention in academic literature so far, with existing work mainly focusing on its technical implementation, while many open questions concerning its (societal and ethical) implications still need to be resolved. Therefore, in this study, we interviewed 12 experts from philosophy, AI and cognitive sciences to shed light on computational ethics beyond a technical perspective. Findings suggest that indicated supporting and opposing arguments can be clustered into pragmatic/practical, societal and epistemic reasons, all of which need to be contemplated when engaging in computational ethics and developing resulting artificial moral agents. Furthermore, the mentioned recommendations for companies’ technological design and development, for industry’s governance measures and academia’s research endeavors are recapitulated and summarized in a holistic framework that aims to facilitate a reflected implementation of ‘ethics in and by design’ in the future.</jats:p>",
+    "DOI": "10.1007/s43681-024-00425-6",
+    "type": "journal-article",
+    "page": "937-965",
+    "title": [
+      "Formalizing ethical principles within AI systems: experts’ opinions on why (not) and how to do it"
+    ],
+    "volume": "5",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8135-6062",
+        "authenticated-orcid": false,
+        "given": "Franziska",
+        "family": "Poszler",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6079-1348",
+        "authenticated-orcid": false,
+        "given": "Edy",
+        "family": "Portmann",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Christoph",
+        "family": "Lütge",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          19
+        ]
+      ]
+    },
+    "container-title": [
+      "AI and Ethics"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          19
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/s43681-024-00425-6",
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          19
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.475,
+      "DOI": "10.3389/frobt.2025.1544272",
+      "title": [
+        "“All things equal”: ethical principles governing why autonomous vehicle experts change or retain their opinions in trolley problems—a qualitative study"
+      ]
+    },
+    {
+      "score": 0.3888888888888889,
+      "DOI": "10.1007/979-8-8688-0983-5_11",
+      "title": [
+        "Maintaining Privacy Within Your AI Governance Model"
+      ]
+    },
+    {
+      "score": 0.2893081761006289,
+      "DOI": "10.1007/s43681-025-00762-0",
+      "title": [
+        "Why do experts disagree on existential risk? A survey of AI experts"
+      ]
+    },
+    {
+      "score": 0.1518987341772152,
+      "DOI": "10.1007/979-8-8688-0983-5_3",
+      "title": [
+        "How to Sound like an AI Governance and Model Risk Management Guru"
+      ]
+    }
+  ]
+}

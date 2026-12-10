@@ -1,0 +1,86 @@
+{
+  "key": "simon1973structure",
+  "query_title": "The structure of ill structured problems",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Elsevier BV",
+    "issue": "3-4",
+    "published-print": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "DOI": "10.1016/0004-3702(73)90011-8",
+    "type": "journal-article",
+    "page": "181-201",
+    "title": [
+      "The structure of ill structured problems"
+    ],
+    "volume": "4",
+    "author": [
+      {
+        "given": "Herbert A.",
+        "family": "Simon",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Artificial Intelligence"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1016/0004-3702(73)90011-8",
+    "published": {
+      "date-parts": [
+        [
+          1973
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7272727272727273,
+      "DOI": "10.1007/s10648-015-9343-1",
+      "title": [
+        "The Structure of Ill-Structured (and Well-Structured) Problems Revisited"
+      ]
+    },
+    {
+      "score": 0.6857142857142857,
+      "DOI": "10.1201/b21883-16",
+      "title": [
+        "Structuring the Ill-Structured"
+      ]
+    },
+    {
+      "score": 0.5882352941176471,
+      "DOI": "10.1201/b21883",
+      "title": [
+        "Software Design"
+      ]
+    },
+    {
+      "score": 0.48739495798319327,
+      "DOI": "10.21236/ada545117",
+      "title": [
+        "Stability Operations: Ill-Structured Problems, Stakeholders, and Gaining Consensus"
+      ]
+    }
+  ]
+}

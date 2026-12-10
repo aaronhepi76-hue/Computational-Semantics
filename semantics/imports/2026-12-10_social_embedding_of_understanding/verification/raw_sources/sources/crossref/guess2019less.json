@@ -1,0 +1,459 @@
+{
+  "query": {
+    "key": "guess2019less",
+    "title": "Less than you think: Prevalence and predictors of fake news dissemination on Facebook",
+    "year": 2019,
+    "domain": "online_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T07:17:07Z",
+      "timestamp": 1796800627024,
+      "version": "4.11.3"
+    },
+    "reference-count": 27,
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "issue": "1",
+    "funder": [
+      {
+        "DOI": "10.13039/100000001",
+        "name": "National Science Foundation",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "SES-1248077"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "SES-1248077"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/100000001",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Sci. Adv."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          4
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Fake news sharing in 2016 was rare but significantly more common among older Americans.</jats:p>",
+    "DOI": "10.1126/sciadv.aau4586",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          9
+        ]
+      ],
+      "date-time": "2019-01-09T19:15:24Z",
+      "timestamp": 1547061324000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1201,
+    "title": [
+      "Less than you think: Prevalence and predictors of fake news dissemination on Facebook"
+    ],
+    "prefix": "10.1126",
+    "volume": "5",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2974-7848",
+        "authenticated-orcid": true,
+        "given": "Andrew",
+        "family": "Guess",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Politics and Woodrow Wilson School, Princeton University, Fisher Hall, Princeton, NJ 08544, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6918-9428",
+        "authenticated-orcid": true,
+        "given": "Jonathan",
+        "family": "Nagler",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Wilf Family Department of Politics and Social Media and Political Participation (SMaPP) Lab, New York University, 19 West 4th Street, New York, NY 10012, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1321-8650",
+        "authenticated-orcid": true,
+        "given": "Joshua",
+        "family": "Tucker",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Wilf Family Department of Politics and Social Media and Political Participation (SMaPP) Lab, New York University, 19 West 4th Street, New York, NY 10012, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "221",
+    "reference": [
+      {
+        "key": "e_1_3_2_2_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aao2998"
+      },
+      {
+        "key": "e_1_3_2_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1257/jep.31.2.211"
+      },
+      {
+        "key": "e_1_3_2_4_2",
+        "unstructured": "A. Guess B. Nyhan J. Reifler “Selective exposure to misinformation: Evidence from the consumption of fake news during the 2016 U.S. presidential campaign” (2016)."
+      },
+      {
+        "key": "e_1_3_2_5_2",
+        "unstructured": "G. Pennycook T. D. Cannon D. G. Rand Prior exposure increases perceived accuracy of fake news. J. Exp. Psychol. Gen. in press."
+      },
+      {
+        "key": "e_1_3_2_6_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "159",
+        "DOI": "10.1017/XPS.2017.32",
+        "article-title": "Sex trafficking, Russian infiltration, birth certificates, and pedophilia: A survey experiment correcting fake news",
+        "volume": "5",
+        "author": "Porter E.",
+        "year": "2018",
+        "unstructured": "E. Porter, T. J. Wood, D. Kirby, Sex trafficking, Russian infiltration, birth certificates, and pedophilia: A survey experiment correcting fake news. J. Exp. Polit. Sci. 5, 159–164 (2018).",
+        "journal-title": "J. Exp. Polit. Sci."
+      },
+      {
+        "key": "e_1_3_2_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aap9559"
+      },
+      {
+        "key": "e_1_3_2_8_2",
+        "unstructured": "C. Silverman “This analysis shows how fake election news stories outperformed real news on facebook” (BuzzFeed 2016); www.buzzfeed.com/craigsilverman/viral-fake-election-news-outperformed-real-news-on-facebook."
+      },
+      {
+        "key": "e_1_3_2_9_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "59",
+        "DOI": "10.1093/pan/mpu010",
+        "article-title": "Measure for measure: An experimental test of online political media exposure",
+        "volume": "23",
+        "author": "Guess A. M.",
+        "year": "2015",
+        "unstructured": "A. M. Guess, Measure for measure: An experimental test of online political media exposure. Polit. Anal. 23, 59–75 (2015).",
+        "journal-title": "Polit. Anal."
+      },
+      {
+        "key": "e_1_3_2_10_2",
+        "first-page": "1",
+        "article-title": "How accurate are survey responses on social media and politics?",
+        "author": "Guess A.",
+        "year": "2018",
+        "unstructured": "A. Guess, K. Munger, J. Nagler, J. Tucker, How accurate are survey responses on social media and politics? Polit. Commun. 1–18 (2018).",
+        "journal-title": "Polit. Commun."
+      },
+      {
+        "key": "e_1_3_2_11_2",
+        "unstructured": "A. Campbell P. E. Converse W. E. Miller The American Voter (Wiley 1960)."
+      },
+      {
+        "key": "e_1_3_2_12_2",
+        "unstructured": "D. Green B. Palmquist E. Schickler Partisan Hearts and Minds (Yale Univ. Press 2002)."
+      },
+      {
+        "key": "e_1_3_2_13_2",
+        "unstructured": "C. A. Klofstad The sociological bases of political preferences and behavior in The Future of Political Science: 100 Perspectives (Routledge 2009)."
+      },
+      {
+        "key": "e_1_3_2_14_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "29",
+        "DOI": "10.2304/rcie.2007.2.1.29",
+        "article-title": "The digital literacy of seniors",
+        "volume": "2",
+        "author": "Schäffer B.",
+        "year": "2007",
+        "unstructured": "B. Schäffer, The digital literacy of seniors. Res. Comp. Int. Educ. 2, 29–42 (2007).",
+        "journal-title": "Res. Comp. Int. Educ."
+      },
+      {
+        "key": "e_1_3_2_15_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.15353/joci.v8i1.3061",
+        "article-title": "Too old for technology? How the elderly of lisbon use and perceive ICT",
+        "volume": "8",
+        "author": "Neves B. B.",
+        "year": "2012",
+        "unstructured": "B. B. Neves, F. Amaro, Too old for technology? How the elderly of lisbon use and perceive ICT. J. Community Inform. 8, 1–12 (2012).",
+        "journal-title": "J. Community Inform."
+      },
+      {
+        "key": "e_1_3_2_16_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "3",
+        "DOI": "10.1080/10714420490280152",
+        "article-title": "Media literacy and the challenge of new information and communication technologies",
+        "volume": "7",
+        "author": "Livingstone S.",
+        "year": "2004",
+        "unstructured": "S. Livingstone, Media literacy and the challenge of new information and communication technologies. Commun. Rev. 7, 3–14 (2004).",
+        "journal-title": "Commun. Rev."
+      },
+      {
+        "key": "e_1_3_2_17_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "371",
+        "DOI": "10.1177/0894439305275911",
+        "article-title": "Survey measures of web-oriented digital literacy",
+        "volume": "23",
+        "author": "Hargittai E.",
+        "year": "2005",
+        "unstructured": "E. Hargittai, Survey measures of web-oriented digital literacy. Soc. Sci. Comput. Rev. 23, 371–379 (2005).",
+        "journal-title": "Soc. Sci. Comput. Rev."
+      },
+      {
+        "key": "e_1_3_2_18_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "130",
+        "DOI": "10.1177/0894439308318213",
+        "article-title": "An update on survey measures of web-oriented digital literacy",
+        "volume": "27",
+        "author": "Hargittai E.",
+        "year": "2009",
+        "unstructured": "E. Hargittai, An update on survey measures of web-oriented digital literacy. Soc. Sci. Comput. Rev. 27, 130–137 (2009).",
+        "journal-title": "Soc. Sci. Comput. Rev."
+      },
+      {
+        "key": "e_1_3_2_19_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "775",
+        "DOI": "10.1111/j.1467-8535.2007.00793.x",
+        "article-title": "The ‘digital natives’ debate: A critical review of the evidence",
+        "volume": "39",
+        "author": "Bennett S.",
+        "year": "2008",
+        "unstructured": "S. Bennett, K. Maton, L. Kervin, The ‘digital natives’ debate: A critical review of the evidence. Br. J. Educ. Technol. 39, 775–786 (2008).",
+        "journal-title": "Br. J. Educ. Technol."
+      },
+      {
+        "key": "e_1_3_2_20_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1042",
+        "DOI": "10.1177/0093650212466406",
+        "article-title": "Selective exposure in the age of social media: Endorsements trump partisan source affiliation when selecting news online",
+        "volume": "41",
+        "author": "Messing S.",
+        "year": "2012",
+        "unstructured": "S. Messing, S. J. Westwood, Selective exposure in the age of social media: Endorsements trump partisan source affiliation when selecting news online. Commun. Res. 41, 1042–1063 (2012).",
+        "journal-title": "Commun. Res."
+      },
+      {
+        "key": "e_1_3_2_21_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1131",
+        "DOI": "10.1037/0278-7393.27.5.1131",
+        "article-title": "Source memory in older adults: An encoding or retrieval problem?",
+        "volume": "27",
+        "author": "Glisky E. L.",
+        "year": "2001",
+        "unstructured": "E. L. Glisky, S. R. Rubin, P. S. R. Davidson, Source memory in older adults: An encoding or retrieval problem? J. Exp. Psychol. Learn. Mem. Cogn. 27, 1131–1146 (2001).",
+        "journal-title": "J. Exp. Psychol. Learn. Mem. Cogn."
+      },
+      {
+        "key": "e_1_3_2_22_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/426605"
+      },
+      {
+        "key": "e_1_3_2_23_2",
+        "doi-asserted-by": "crossref",
+        "first-page": "1948",
+        "DOI": "10.1037/xlm0000422",
+        "article-title": "The role of familiarity in correcting inaccurate information",
+        "volume": "43",
+        "author": "Swire B.",
+        "year": "2017",
+        "unstructured": "B. Swire, U. K. H. Ecker, S. Lewandowsky, The role of familiarity in correcting inaccurate information. J. Exp. Psychol. Learn. Mem. Cogn. 43, 1948–1961 (2017).",
+        "journal-title": "J. Exp. Psychol. Learn. Mem. Cogn."
+      },
+      {
+        "key": "e_1_3_2_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aaa1160"
+      },
+      {
+        "key": "e_1_3_2_25_2",
+        "unstructured": "G. King N. Persily “A new model for industry-academic partnerships” (2018); https://gking.harvard.edu/files/gking/files/partnerships.pdf."
+      },
+      {
+        "key": "e_1_3_2_26_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "J. A. Tucker A. Guess P. Barberá C. Vaccari A. Siegel S. Sanovich D. Stukal B. Nyhan Social Media Political Polarization and Political Disinformation: A Review of the Scientific Literature (William and Flora Hewlett Foundation 2018).",
+        "DOI": "10.2139/ssrn.3144139"
+      },
+      {
+        "key": "e_1_3_2_27_2",
+        "unstructured": "C. Silverman Here are 50 of the biggest fake news hits on facebook from 2016 (BuzzFeed 2016); www.buzzfeed.com/craigsilverman/top-fake-news-of-2016."
+      },
+      {
+        "key": "e_1_3_2_28_2",
+        "unstructured": "D. Rivers Sample Matching: Representative Sampling from Internet Panels (Polimetrix White Paper Series 2006)."
+      }
+    ],
+    "container-title": [
+      "Science Advances"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.science.org/doi/pdf/10.1126/sciadv.aau4586",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          9
+        ]
+      ],
+      "date-time": "2024-01-09T12:36:38Z",
+      "timestamp": 1704803798000
+    },
+    "score": 76.54229,
+    "resource": {
+      "primary": {
+        "URL": "https://www.science.org/doi/10.1126/sciadv.aau4586"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          4
+        ]
+      ]
+    },
+    "references-count": 27,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            1,
+            4
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1126/sciadv.aau4586"
+    ],
+    "URL": "https://doi.org/10.1126/sciadv.aau4586",
+    "ISSN": [
+      "2375-2548"
+    ],
+    "issn-type": [
+      {
+        "value": "2375-2548",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          4
+        ]
+      ]
+    },
+    "article-number": "eaau4586"
+  },
+  "alternatives": [
+    {
+      "score": 0.2550335570469799,
+      "title": [
+        "If you don’t like Facebook, you can leave – it’s easier than you think"
+      ],
+      "DOI": "10.64628/aa.gvan9pyvx"
+    },
+    {
+      "score": 0.25,
+      "title": [
+        "How Much Do Aging Runners Really Slow Down? Maybe Less Than You Think"
+      ],
+      "DOI": "10.1287/orms.2018.12.20"
+    },
+    {
+      "score": 0.24516129032258063,
+      "title": [
+        "You make decisions quicker and based on less information than you think"
+      ],
+      "DOI": "10.64628/aai.nsjgvsrpd"
+    },
+    {
+      "score": 0.24324324324324326,
+      "title": [
+        "Identifying a fake picture online is harder than you might think"
+      ],
+      "DOI": "10.64628/aai.arvtwpvta"
+    }
+  ]
+}

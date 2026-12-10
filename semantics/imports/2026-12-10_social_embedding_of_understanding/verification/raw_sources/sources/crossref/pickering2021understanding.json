@@ -1,0 +1,185 @@
+{
+  "query": {
+    "key": "pickering2021understanding",
+    "title": "Understanding Dialogue: Language Use and Social Interaction",
+    "year": 2021,
+    "domain": "dialogue_book"
+  },
+  "match_score": 0.7631578947368421,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T13:42:07Z",
+      "timestamp": 1794663727965,
+      "version": "4.9.1"
+    },
+    "edition-number": "1",
+    "reference-count": 0,
+    "publisher": "Cambridge University Press",
+    "isbn-type": [
+      {
+        "value": "9781108610728",
+        "type": "electronic"
+      },
+      {
+        "value": "9781108473613",
+        "type": "print"
+      },
+      {
+        "value": "9781108461931",
+        "type": "print"
+      }
+    ],
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              2,
+              11
+            ]
+          ],
+          "date-time": "2021-02-11T00:00:00Z",
+          "timestamp": 1613001600000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 35,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          1,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1017/9781108610728.002",
+    "type": "other",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          10
+        ]
+      ],
+      "date-time": "2021-02-10T19:19:49Z",
+      "timestamp": 1612984789000
+    },
+    "page": "xv-xviii",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Preface to\n                    <i>Understanding Dialogue: Language Use and Social Interaction</i>\n                    (Pickering &amp; Garrod)"
+    ],
+    "prefix": "10.1017",
+    "member": "56",
+    "container-title": [
+      "Understanding Dialogue"
+    ],
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6860648E05AE1531E992A8532B05D868",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          15
+        ]
+      ],
+      "date-time": "2022-06-15T04:00:26Z",
+      "timestamp": 1655265626000
+    },
+    "score": 46.09124,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/9781108610728%23FMT-prf-1/type/book_part"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          1,
+          7
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781108610728",
+      "9781108473613",
+      "9781108461931"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1017/9781108610728.002",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/9781108610728",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          1,
+          7
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.43902439024390244,
+      "title": [
+        "Culture and Language Use"
+      ],
+      "DOI": "10.1017/9781108610728.013"
+    },
+    {
+      "score": 0.41509433962264153,
+      "title": [
+        "Producing, Controlling and Understanding Dialogue"
+      ],
+      "DOI": "10.1017/9781108610728.007"
+    },
+    {
+      "score": 0.3488372093023256,
+      "title": [
+        "Alignment of Dialogue Models"
+      ],
+      "DOI": "10.1017/9781108610728.009"
+    },
+    {
+      "score": 0.3132530120481928,
+      "title": [
+        "The Challenge of Dialogue"
+      ],
+      "DOI": "10.1017/9781108610728.003"
+    }
+  ]
+}

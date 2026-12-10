@@ -1,0 +1,429 @@
+{
+  "query": {
+    "key": "sacks1974simplest",
+    "title": "The simplest systematics for the organization of turn-taking for conversation",
+    "year": 1974,
+    "domain": "conversation_analysis"
+  },
+  "match_score": 0.9736842105263158,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T22:48:02Z",
+      "timestamp": 1796856482128,
+      "version": "4.11.3"
+    },
+    "reference-count": 40,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2026,
+              3,
+              12
+            ]
+          ],
+          "date-time": "2026-03-12T00:00:00Z",
+          "timestamp": 1773273600000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 18729,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Language"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1974,
+          12
+        ]
+      ]
+    },
+    "abstract": "<jats:p>The organization of taking turns to talk is fundamental to conversation, as well as to other speech-exchange systems. A model for the turn-taking organization for conversation is proposed, and is examined for its compatibility with a list of grossly observable facts about conversation. The results of the examination suggest that, at least, a model for turn-taking in conversation will be characterized as locally managed, party-administered, interactionally controlled, and sensitive to recipient design. Several general consequences of the model are explicated, and contrasts are sketched with turn-taking organizations for other speech-exchange systems.</jats:p>",
+    "DOI": "10.2307/412243",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2006-05-11T10:33:41Z",
+      "timestamp": 1147343621000
+    },
+    "page": "696-735",
+    "source": "Crossref",
+    "is-referenced-by-count": 9317,
+    "title": [
+      "A simplest systematics for the organization of turn-taking for conversation"
+    ],
+    "prefix": "10.1017",
+    "volume": "50",
+    "author": [
+      {
+        "given": "Harvey",
+        "family": "Sacks",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Emanuel A.",
+        "family": "Schegloff",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gail",
+        "family": "Jefferson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          12
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "S0097850774121670_bib19",
+        "volume-title": "Rhythms of dialogue",
+        "author": "Jaffe",
+        "year": "1970"
+      },
+      {
+        "key": "S0097850774121670_bib6",
+        "volume-title": "The lost ones",
+        "author": "Beckett",
+        "year": "1972"
+      },
+      {
+        "key": "S0097850774121670_bib5",
+        "volume-title": "Village Japan",
+        "author": "Beardsley",
+        "year": "1959"
+      },
+      {
+        "key": "S0097850774121670_bib37",
+        "volume-title": "Issues in conversational analysis",
+        "author": "Schenkein"
+      },
+      {
+        "key": "S0097850774121670_bib39",
+        "volume-title": "Studies in social interaction",
+        "author": "Sudnow",
+        "year": "1972"
+      },
+      {
+        "key": "S0097850774121670_bib24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0001-6918(67)90005-4"
+      },
+      {
+        "key": "S0097850774121670_bib15",
+        "volume-title": "Relations in public",
+        "author": "Goffman",
+        "year": "1971"
+      },
+      {
+        "key": "S0097850774121670_bib20",
+        "unstructured": "Jefferson, G. 1972. Side sequences. In Sudnow, 294–338."
+      },
+      {
+        "key": "S0097850774121670_bib4",
+        "volume-title": "One boy's day",
+        "author": "Barker",
+        "year": "1951"
+      },
+      {
+        "key": "S0097850774121670_bib13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00332747.1955.11023008"
+      },
+      {
+        "key": "S0097850774121670_bib27",
+        "volume-title": "The Yao village",
+        "author": "Mitchell",
+        "year": "1956"
+      },
+      {
+        "key": "S0097850774121670_bib36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.8.4.289"
+      },
+      {
+        "key": "S0097850774121670_bib28",
+        "unstructured": "Moerman, M. 1972. Analysis of Lue conversation: providing accounts, finding breaches, and taking sides. In Sudnow, 170–228."
+      },
+      {
+        "key": "S0097850774121670_bib8",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0033031"
+      },
+      {
+        "key": "S0097850774121670_bib23",
+        "unstructured": "Jordan, S. , and Fuller, N. , MS. The non-fatal nature of trouble: sense-making and trouble managing in lingua franca talk. To appear in Semiotica."
+      },
+      {
+        "key": "S0097850774121670_bib14",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Goffman, E. 1964. The neglected situation. In Gumperz & Hymes, 133–6.",
+        "DOI": "10.1525/aa.1964.66.suppl_3.02a00090"
+      },
+      {
+        "key": "S0097850774121670_bib31",
+        "volume-title": "To appear in Explorations in the ethnography of speaking",
+        "author": "Sacks",
+        "year": "1974"
+      },
+      {
+        "key": "S0097850774121670_bib40",
+        "unstructured": "Yngve, V. 1970. On getting a word in edgewise. Papers from the 6th Regional Meeting, Chicago Linguistic Society, 567–77."
+      },
+      {
+        "key": "S0097850774121670_bib33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1968.70.6.02a00030"
+      },
+      {
+        "key": "S0097850774121670_bib22",
+        "unstructured": "Jefferson, G. , and Schenkein, J. MS. Some sequential negotiations in conversation: unexpanded and expanded versions of projected action sequences. To appear in Schenkein et al."
+      },
+      {
+        "key": "S0097850774121670_bib35",
+        "unstructured": "Schegloff, E. MS. On some questions and ambiguities in conversation. In Schenkein, et al."
+      },
+      {
+        "key": "S0097850774121670_bib9",
+        "unstructured": "Duncan, S. D. Jr. . 1972b. Distribution of auditor back-channel behaviors in dyadic conversation. To appear in Journal of Psycholinguistic Research."
+      },
+      {
+        "key": "S0097850774121670_bib29",
+        "unstructured": "Moerman, M. , and Sacks, H. , MS. On understanding in conversation."
+      },
+      {
+        "key": "S0097850774121670_bib32",
+        "volume-title": "To appear in Ethnomethodology, labelling theory, and deviant behavior",
+        "author": "Sacks",
+        "year": "1974"
+      },
+      {
+        "key": "S0097850774121670_bib11",
+        "volume-title": "Studies in ethnomethodology",
+        "author": "Garfinkel",
+        "year": "1967"
+      },
+      {
+        "key": "S0097850774121670_bib38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2088227"
+      },
+      {
+        "key": "S0097850774121670_bib16",
+        "unstructured": "Goldberg, J. MS. A system for the transfer of instructions in natural settings. To appear in Semiotica."
+      },
+      {
+        "key": "S0097850774121670_bib18",
+        "volume-title": "Social development in young children",
+        "author": "Isaacs",
+        "year": "1933"
+      },
+      {
+        "key": "S0097850774121670_bib2",
+        "volume-title": "Interaction process analysis",
+        "author": "Bales",
+        "year": "1950"
+      },
+      {
+        "key": "S0097850774121670_bib7",
+        "first-page": "7",
+        "volume-title": "Mathematical thinking in the measurement of behavior: small groups, utility, factor analysis",
+        "author": "Coleman",
+        "year": "1960"
+      },
+      {
+        "key": "S0097850774121670_bib1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Albert, E. 1964. ‘ Rhetoric’, ‘logic’, and ‘poetics’ in Burundi:, culture patterning of speech behavior. In Gumperz & Hymes, 35–54.",
+        "DOI": "10.1525/aa.1964.66.suppl_3.02a00020"
+      },
+      {
+        "key": "S0097850774121670_bib3",
+        "volume-title": "Personality and interpersonal behavior",
+        "author": "Bales",
+        "year": "1970"
+      },
+      {
+        "key": "S0097850774121670_bib10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.9.1.29"
+      },
+      {
+        "key": "S0097850774121670_bib12",
+        "first-page": "337",
+        "volume-title": "Theoretical sociology",
+        "author": "Garfinkel",
+        "year": "1970"
+      },
+      {
+        "key": "S0097850774121670_bib34",
+        "unstructured": "Schegloff, E. 1972. Notes on a conversational practice: formulating place. In Sudnow, 75–119."
+      },
+      {
+        "key": "S0097850774121670_bib25",
+        "volume-title": "The interview: research on its anatomy and structure",
+        "author": "Matarazzo",
+        "year": "1972"
+      },
+      {
+        "key": "S0097850774121670_bib17",
+        "first-page": "6",
+        "article-title": "The ethnography of communication",
+        "volume": "66",
+        "author": "Gumperz",
+        "year": "1964",
+        "journal-title": "American Anthropologist"
+      },
+      {
+        "key": "S0097850774121670_bib26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/007084"
+      },
+      {
+        "key": "S0097850774121670_bib30",
+        "unstructured": "Sacks, H. 1972. An initial investigation of the usability of conversational data for doing sociology. In Sudnow, 31–74."
+      },
+      {
+        "key": "S0097850774121670_bib21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.9.1.47"
+      }
+    ],
+    "container-title": [
+      "Language"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0097850774121670",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          3,
+          16
+        ]
+      ],
+      "date-time": "2026-03-16T12:14:59Z",
+      "timestamp": 1773663299000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0097850774121670/type/journal_article"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1974,
+          12
+        ]
+      ]
+    },
+    "references-count": 40,
+    "aliases": [
+      "10.1353/lan.1974.0010"
+    ],
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            1974,
+            12
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0097850774121670"
+    ],
+    "URL": "https://doi.org/10.2307/412243",
+    "relation": {},
+    "ISSN": [
+      "0097-8507",
+      "1535-0665"
+    ],
+    "issn-type": [
+      {
+        "value": "0097-8507",
+        "type": "print"
+      },
+      {
+        "value": "1535-0665",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1974,
+          12
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

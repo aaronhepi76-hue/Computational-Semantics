@@ -1,0 +1,392 @@
+{
+  "key": "gick1980analogical",
+  "query_title": "direct DOI lookup",
+  "status": "authoritative_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T11:55:37Z",
+      "timestamp": 1796817337798,
+      "version": "4.11.3"
+    },
+    "reference-count": 27,
+    "publisher": "Elsevier BV",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1980,
+              7,
+              1
+            ]
+          ],
+          "date-time": "1980-07-01T00:00:00Z",
+          "timestamp": 331257600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Cognitive Psychology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1980,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.1016/0010-0285(80)90013-4",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2004,
+          8,
+          31
+        ]
+      ],
+      "date-time": "2004-08-31T16:11:14Z",
+      "timestamp": 1093968674000
+    },
+    "page": "306-355",
+    "source": "Crossref",
+    "is-referenced-by-count": 1552,
+    "title": [
+      "Analogical problem solving"
+    ],
+    "prefix": "10.1016",
+    "volume": "12",
+    "author": [
+      {
+        "given": "Mary L.",
+        "family": "Gick",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Keith J.",
+        "family": "Holyoak",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB1",
+        "series-title": "Representation and understanding: Studies in cognitive science",
+        "article-title": "Concepts for representing mundane reality in plans",
+        "author": "Abelson",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB2",
+        "author": "Bishop",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB27",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Black, J., & Bower, G. H. Story understanding as problem-solving. Poetics, in press.",
+        "DOI": "10.1016/0304-422X(80)90021-2"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB3",
+        "author": "Boden",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB4",
+        "series-title": "Cognition and categorization",
+        "article-title": "Nonanalytic concept formation and memory for instances",
+        "author": "Brooks",
+        "year": "1978"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB5",
+        "series-title": "Representation and understanding: Studies in cognitive science",
+        "article-title": "Reasoning from incomplete knowledge",
+        "author": "Collins",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB6",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1037/h0093599",
+        "article-title": "On problem solving",
+        "volume": "58",
+        "author": "Duncker",
+        "year": "1945",
+        "journal-title": "Psychological Monographs"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB7",
+        "author": "Gordon",
+        "year": "1961"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB8",
+        "author": "Hadamard",
+        "year": "1945"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB9",
+        "article-title": "Psychological differences among problem isomorphs",
+        "volume": "Vol. 2",
+        "author": "Hayes",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB10",
+        "author": "Kintsch",
+        "year": "1974"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB11",
+        "doi-asserted-by": "crossref",
+        "first-page": "363",
+        "DOI": "10.1037/0033-295X.85.5.363",
+        "article-title": "Toward a model of text comprehension and production",
+        "volume": "85",
+        "author": "Kintsch",
+        "year": "1978",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB12",
+        "doi-asserted-by": "crossref",
+        "first-page": "115",
+        "DOI": "10.1037/h0073232",
+        "article-title": "Reasoning in humans. I. On direction",
+        "volume": "10",
+        "author": "Maier",
+        "year": "1930",
+        "journal-title": "Journal of Comparative Psychology"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB13",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1037/h0071361",
+        "article-title": "Reasoning in humans. II. The solution of a problem and its appearance in consciousness",
+        "volume": "12",
+        "author": "Maier",
+        "year": "1931",
+        "journal-title": "Journal of Comparative Psychology"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB14",
+        "doi-asserted-by": "crossref",
+        "first-page": "207",
+        "DOI": "10.1037/0033-295X.85.3.207",
+        "article-title": "Context theory of classification learning",
+        "volume": "85",
+        "author": "Medin",
+        "year": "1978",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB15",
+        "series-title": "The psychology of computer vision",
+        "article-title": "A framework for representing knowledge",
+        "author": "Minsky",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB16",
+        "author": "Polya",
+        "year": "1957"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB17",
+        "doi-asserted-by": "crossref",
+        "first-page": "436",
+        "DOI": "10.1016/0010-0285(74)90020-6",
+        "article-title": "The role of analogy in transfer between similar problem states",
+        "volume": "6",
+        "author": "Reed",
+        "year": "1974",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB18",
+        "series-title": "Human judgment and optimality",
+        "article-title": "Heuristic decision procedures, open constraints, and the structure of illdefined problems",
+        "author": "Reitman",
+        "year": "1964"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB19",
+        "series-title": "Representation and understanding: Studies in cognitive science",
+        "article-title": "Notes on a schema for stories",
+        "author": "Rumelhart",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB20",
+        "author": "Schank",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB21",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1016/0004-3702(73)90011-8",
+        "article-title": "The structure of ill-structured problems",
+        "volume": "4",
+        "author": "Simon",
+        "year": "1973",
+        "journal-title": "Artificial Intelligence"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB22",
+        "author": "Sternberg",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB23",
+        "doi-asserted-by": "crossref",
+        "first-page": "353",
+        "DOI": "10.1037/0033-295X.84.4.353",
+        "article-title": "Component processes in analogical reasoning",
+        "volume": "84",
+        "author": "Sternberg",
+        "year": "1977",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB24",
+        "doi-asserted-by": "crossref",
+        "first-page": "77",
+        "DOI": "10.1016/0010-0285(77)90005-6",
+        "article-title": "Cognitive structures in comprehension and memory of narrative discourse",
+        "volume": "9",
+        "author": "Thorndyke",
+        "year": "1977",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB25",
+        "series-title": "The psychology of computer vision",
+        "article-title": "Learning structural descriptions from examples",
+        "author": "Winston",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0010-0285(80)90013-4_BIB26",
+        "article-title": "The role of analogical models in learning scientific topics",
+        "author": "Gentner",
+        "year": "1979"
+      }
+    ],
+    "container-title": [
+      "Cognitive Psychology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:0010028580900134?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:0010028580900134?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          2,
+          4
+        ]
+      ],
+      "date-time": "2019-02-04T03:57:45Z",
+      "timestamp": 1549252665000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/0010028580900134"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1980,
+          7
+        ]
+      ]
+    },
+    "references-count": 27,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            1980,
+            7
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "0010028580900134"
+    ],
+    "URL": "https://doi.org/10.1016/0010-0285(80)90013-4",
+    "relation": {},
+    "ISSN": [
+      "0010-0285"
+    ],
+    "issn-type": [
+      {
+        "value": "0010-0285",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1980,
+          7
+        ]
+      ]
+    }
+  }
+}

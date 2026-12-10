@@ -1,0 +1,70 @@
+{
+  "id": "https://openalex.org/W2113605117",
+  "doi": "https://doi.org/10.1037/0278-7393.25.6.1534",
+  "title": "Constraint relaxation and chunk decomposition in insight problem solving.",
+  "publication_year": 1999,
+  "authors": [
+    "Günther Knoblich",
+    "Stellan Ohlsson",
+    "Hilde Haider",
+    "Detlef Rhenius"
+  ],
+  "primary_location": {
+    "id": "doi:10.1037/0278-7393.25.6.1534",
+    "doi": "https://doi.org/10.1037/0278-7393.25.6.1534",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1037/0278-7393.25.6.1534",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S18666220",
+      "display_name": "Journal of Experimental Psychology Learning Memory and Cognition",
+      "issn_l": "0278-7393",
+      "issn": [
+        "0278-7393",
+        "1939-1285"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "abdc-a",
+        "anvur-class-a",
+        "cwts-core",
+        "dongbi-b",
+        "erih-plus",
+        "jufo-2",
+        "ki-jl-1",
+        "medline",
+        "norway-1",
+        "poland-140",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310320262",
+      "host_organization_name": "American Psychological Association",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310320262"
+      ],
+      "host_organization_lineage_names": [
+        "American Psychological Association"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "Insight problem solving is characterized by impasses, states of mind in which the thinker does not know what to do next. The authors hypothesized that impasses are broken by changing the problem representation, and 2 hypothetical mechanisms for representational change are described: the relaxation of constraints on the solution and the decomposition of perceptual chunks. These 2 mechanisms generate specific predictions about the relative difficulty of individual problems and about differential transfer effects. The predictions were tested in 4 experiments using matchstick arithmetic problems. The results were consistent with the predictions. Representational change is a more powerful explanation for insight than alternative hypotheses, if the hypothesized change processes are specified in detail. Overcoming impasses in insight is a special case of the general need to override the imperatives of past experience in the face of novel conditions.",
+  "type": "article"
+}

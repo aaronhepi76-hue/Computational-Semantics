@@ -1,0 +1,590 @@
+{
+  "query": {
+    "key": "thibodeau2011metaphors",
+    "title": "Metaphors we think with: The role of metaphor in reasoning",
+    "year": 2011,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T18:14:51Z",
+      "timestamp": 1796667291550,
+      "version": "4.11.3"
+    },
+    "reference-count": 40,
+    "publisher": "Public Library of Science (PLoS)",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2011,
+              2,
+              23
+            ]
+          ],
+          "date-time": "2011-02-23T00:00:00Z",
+          "timestamp": 1298419200000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.plosone.org"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "PLoS ONE"
+    ],
+    "DOI": "10.1371/journal.pone.0016782",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          23
+        ]
+      ],
+      "date-time": "2011-02-23T20:12:56Z",
+      "timestamp": 1298491976000
+    },
+    "page": "e16782",
+    "update-policy": "https://doi.org/10.1371/journal.pone.corrections_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 629,
+    "title": [
+      "Metaphors We Think With: The Role of Metaphor in Reasoning"
+    ],
+    "prefix": "10.1371",
+    "volume": "6",
+    "author": [
+      {
+        "given": "Paul H.",
+        "family": "Thibodeau",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lera",
+        "family": "Boroditsky",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "340",
+    "published-online": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          23
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "ref1"
+      },
+      {
+        "key": "ref2",
+        "article-title": "World prison population list (eighth edition)",
+        "author": "R Walmsley",
+        "year": "2009"
+      },
+      {
+        "key": "ref3",
+        "article-title": "Inmate count in U.S. dwarfs other nations&apos;.",
+        "author": "A Liptak",
+        "year": "2008"
+      },
+      {
+        "key": "ref4",
+        "article-title": "Metaphors We Live By",
+        "author": "G Lakoff",
+        "year": "1980"
+      },
+      {
+        "key": "ref5",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226471006.001.0001",
+        "article-title": "Moral Politics: How Liberals and Conservatives Think",
+        "author": "G Lakoff",
+        "year": "2002"
+      },
+      {
+        "key": "ref6",
+        "article-title": "Flowing waters and teeming crowds: mental models of electricity.",
+        "author": "D Gentner",
+        "year": "1983"
+      },
+      {
+        "key": "ref7",
+        "article-title": "The poetics of mind: Figurative thought, language, and understanding",
+        "author": "R Gibbs",
+        "year": "1994"
+      },
+      {
+        "key": "ref8",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/S0010-0277(99)00073-6",
+        "article-title": "Metaphoric Structuring: Understanding time through spatial metaphors.",
+        "volume": "75",
+        "author": "L Boroditsky",
+        "year": "2000",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1006/cogp.2001.0748",
+        "article-title": "Does language shape thought? English and Mandarin speakers&apos; conceptions of time.",
+        "volume": "43",
+        "author": "L Boroditsky",
+        "year": "2001",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "crossref",
+        "first-page": "185",
+        "DOI": "10.1111/1467-9280.00434",
+        "article-title": "The Roles of Body and Mind in Abstract Thought.",
+        "volume": "13",
+        "author": "L Boroditsky",
+        "year": "2002",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "crossref",
+        "first-page": "537",
+        "DOI": "10.1080/01690960143000317",
+        "article-title": "As time goes by: Evidence for two systems in processing space time metaphors.",
+        "volume": "17",
+        "author": "D Gentner",
+        "year": "2002",
+        "journal-title": "Language and Cognitive Processes"
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "crossref",
+        "first-page": "1124",
+        "DOI": "10.1126/science.185.4157.1124",
+        "article-title": "Judgment under uncertainty: Heuristics and biases.",
+        "volume": "185",
+        "author": "A Tversky",
+        "year": "1974",
+        "journal-title": "Science"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "crossref",
+        "first-page": "717",
+        "DOI": "10.1016/S0022-5371(72)80006-9",
+        "article-title": "Contextual prerequisites for understanding: Some investigations of comprehension and recall.",
+        "volume": "11",
+        "author": "JD Bransford",
+        "year": "1972",
+        "journal-title": "Journal of Verbal Learning and Verbal Behavior"
+      },
+      {
+        "key": "ref14",
+        "article-title": "The stuff of thought: Language as a window in human nature",
+        "author": "S Pinker",
+        "year": "2007"
+      },
+      {
+        "key": "ref15"
+      },
+      {
+        "key": "ref16",
+        "first-page": "52",
+        "article-title": "Is urban violence a virus?",
+        "author": "A Kotlowitz",
+        "year": "2008",
+        "journal-title": "New York Times Magazine"
+      },
+      {
+        "key": "ref17",
+        "article-title": "Crime and metaphor: Toward a new concept of policing.",
+        "volume": "1",
+        "author": "G Kelling",
+        "year": "1991",
+        "journal-title": "City Journal"
+      },
+      {
+        "key": "ref18",
+        "article-title": "Amazon&apos;s Mechanical Turk: A new source of inexpensive, yet high-quality, data?",
+        "author": "MD Buhrmester",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "ref19",
+        "doi-asserted-by": "crossref",
+        "first-page": "53",
+        "DOI": "10.1207/s15516709cog0201_4",
+        "article-title": "Remembering, understanding, and representation.",
+        "volume": "2",
+        "author": "A Ortony",
+        "year": "1978",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "key": "ref20",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/B978-0-12-108550-6.50013-6",
+        "article-title": "Notes on a schema for stories.",
+        "author": "DE Rumelhart",
+        "year": "1975"
+      },
+      {
+        "key": "ref21",
+        "article-title": "The representation of knowledge in memory.",
+        "author": "DE Rumelhart",
+        "year": "1977"
+      },
+      {
+        "key": "ref22",
+        "first-page": "151",
+        "article-title": "Scripts, plans and knowledge.",
+        "author": "RC Schank",
+        "year": "1975"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "crossref",
+        "first-page": "715",
+        "DOI": "10.1037/0003-066X.36.7.715",
+        "article-title": "Psychological status of the script concept.",
+        "volume": "36",
+        "author": "RP Abelson",
+        "year": "1981",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "ref24",
+        "article-title": "A framework for representing knowledge.",
+        "author": "M Minsky",
+        "year": "1975"
+      },
+      {
+        "key": "ref25",
+        "article-title": "Remembering: A study in experimental and social psychology",
+        "author": "FC Bartlett",
+        "year": "1932"
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "crossref",
+        "first-page": "465",
+        "DOI": "10.1016/S0022-5371(78)90283-9",
+        "article-title": "Interpreting metaphors and idioms: Some effects of context on comprehension.",
+        "volume": "17",
+        "author": "A Ortony",
+        "year": "1978",
+        "journal-title": "Journal of Verbal Learning and Verbal Behavior"
+      },
+      {
+        "key": "ref27",
+        "doi-asserted-by": "crossref",
+        "first-page": "1175",
+        "DOI": "10.1177/0146167204264004",
+        "article-title": "The name of the game: Predictive power of reputations versus situational labels in determining prisoner&apos;s dilemma game moves.",
+        "volume": "30",
+        "author": "V Liberman",
+        "year": "2004",
+        "journal-title": "Personality and Social Psychology Bulletin"
+      },
+      {
+        "key": "ref28",
+        "article-title": "Some problems with the notion of literal meanings.",
+        "author": "DE Rumelhart",
+        "year": "1979"
+      },
+      {
+        "key": "ref29",
+        "doi-asserted-by": "crossref",
+        "first-page": "301",
+        "DOI": "10.1016/j.tics.2004.05.003",
+        "article-title": "An alternative view of the mental lexicon.",
+        "volume": "8",
+        "author": "JL Elman",
+        "year": "2004",
+        "journal-title": "Trends in Cognitive Science"
+      },
+      {
+        "key": "ref30",
+        "doi-asserted-by": "crossref",
+        "first-page": "353",
+        "DOI": "10.1037/0033-295X.84.4.353",
+        "article-title": "Component processes in analogical reasoning.",
+        "volume": "84",
+        "author": "RJ Sternberg",
+        "year": "1977",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "ref31",
+        "doi-asserted-by": "crossref",
+        "first-page": "306",
+        "DOI": "10.1016/0010-0285(80)90013-4",
+        "article-title": "Analogical problem solving.",
+        "volume": "12",
+        "author": "ML Gick",
+        "year": "1980",
+        "journal-title": "Cognitive psychology"
+      },
+      {
+        "key": "ref32",
+        "doi-asserted-by": "crossref",
+        "first-page": "155",
+        "DOI": "10.1207/s15516709cog0702_3",
+        "article-title": "Structure-mapping: A theoretical framework for analogy.",
+        "volume": "7",
+        "author": "D Gentner",
+        "year": "1983",
+        "journal-title": "Cognitive Science"
+      },
+      {
+        "key": "ref33",
+        "first-page": "607",
+        "article-title": "Analogical reminding: A good match is hard to find.",
+        "author": "D Gentner",
+        "year": "1985",
+        "journal-title": "Proceedings of the international conference on systems, man and cybernetics"
+      },
+      {
+        "key": "ref34",
+        "first-page": "199",
+        "article-title": "Metaphor is like analogy.",
+        "author": "D Gentner",
+        "year": "2001"
+      },
+      {
+        "key": "ref35",
+        "doi-asserted-by": "crossref",
+        "first-page": "193",
+        "DOI": "10.1037/0033-295X.112.1.193",
+        "article-title": "The career of metaphor.",
+        "volume": "112",
+        "author": "BF Bowdle",
+        "year": "2005",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "ref36",
+        "doi-asserted-by": "crossref",
+        "first-page": "175",
+        "DOI": "10.1111/0162-895X.00141",
+        "article-title": "Personality profiles and political parties.",
+        "volume": "20",
+        "author": "GV Caprara",
+        "year": "1999",
+        "journal-title": "Political Psychology"
+      },
+      {
+        "key": "ref37",
+        "doi-asserted-by": "crossref",
+        "first-page": "143",
+        "DOI": "10.1016/0304-422X(89)90026-0",
+        "article-title": "What are the cognitive and conceptual components of humorous texts?",
+        "volume": "18",
+        "author": "A Graesser",
+        "year": "1989",
+        "journal-title": "Poetics"
+      },
+      {
+        "key": "ref38",
+        "doi-asserted-by": "crossref",
+        "first-page": "45",
+        "DOI": "10.1111/j.1741-5446.1975.tb00666.x",
+        "article-title": "Why metaphors are necessary and not just nice.",
+        "volume": "25",
+        "author": "A Ortony",
+        "year": "1975",
+        "journal-title": "Educational Theory"
+      },
+      {
+        "key": "ref39",
+        "article-title": "The Political Mind: Why you can&apos;t understand 21<sup>st</sup> century politics with an 18<sup>th</sup> century brain",
+        "author": "G Lakoff",
+        "year": "2008"
+      },
+      {
+        "key": "ref40",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9781139173865.011",
+        "article-title": "Generative metaphor: A perspective on problem-setting in social policy.",
+        "author": "D Schön",
+        "year": "1993"
+      }
+    ],
+    "container-title": [
+      "PLoS ONE"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://dx.plos.org/10.1371/journal.pone.0016782",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2018,
+          10,
+          22
+        ]
+      ],
+      "date-time": "2018-10-22T14:00:49Z",
+      "timestamp": 1540216849000
+    },
+    "score": 46.881145,
+    "resource": {
+      "primary": {
+        "URL": "https://dx.plos.org/10.1371/journal.pone.0016782"
+      }
+    },
+    "editor": [
+      {
+        "given": "Jan",
+        "family": "Lauwereyns",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          23
+        ]
+      ]
+    },
+    "references-count": 40,
+    "journal-issue": {
+      "issue": "2",
+      "published-online": {
+        "date-parts": [
+          [
+            2011,
+            2,
+            23
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1371/journal.pone.0016782",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0016782.g001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0016782.g002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0016782.g003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1371/journal.pone.0016782.t001",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "ISSN": [
+      "1932-6203"
+    ],
+    "issn-type": [
+      {
+        "value": "1932-6203",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          2,
+          23
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5631067961165048,
+      "title": [
+        "How Students Think: The Role of Representations"
+      ],
+      "DOI": "10.4324/9780203053485-10"
+    },
+    {
+      "score": 0.4966442953020134,
+      "title": [
+        "Metaphors We Travel by: A Corpus-Assisted Study of Metaphors in Promotional Tourism Discourse"
+      ],
+      "DOI": "10.1080/10926488.2017.1338018"
+    },
+    {
+      "score": 0.4888888888888889,
+      "title": [
+        "Metaphors We Die By? Geoengineering, Metaphors, and the Argument From Catastrophe"
+      ],
+      "DOI": "10.1080/10926488.2012.665795"
+    },
+    {
+      "score": 0.4881889763779528,
+      "title": [
+        "Children's Mathematical Reasoning With the Turtle Programming Metaphor"
+      ],
+      "DOI": "10.4324/9780203053485-20"
+    }
+  ]
+}

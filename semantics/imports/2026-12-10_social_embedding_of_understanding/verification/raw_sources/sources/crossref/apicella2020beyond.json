@@ -1,0 +1,1497 @@
+{
+  "query": {
+    "key": "apicella2020beyond",
+    "title": "Beyond WEIRD: A review of the last decade and a look ahead to the global laboratory",
+    "year": 2020,
+    "domain": "crosscultural_review"
+  },
+  "match_score": 0.9213483146067416,
+  "status": "needs_review",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          6
+        ]
+      ],
+      "date-time": "2026-12-06T20:52:07Z",
+      "timestamp": 1796590327278,
+      "version": "4.11.3"
+    },
+    "reference-count": 117,
+    "publisher": "Elsevier BV",
+    "issue": "5",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2020-09-01T00:00:00Z",
+          "timestamp": 1598918400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2020-09-01T00:00:00Z",
+          "timestamp": 1598918400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/legal/tdmrep-license"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "clinicalkey.com",
+        "clinicalkey.com.au",
+        "clinicalkey.es",
+        "clinicalkey.fr",
+        "clinicalkey.jp",
+        "elsevier.com",
+        "sciencedirect.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Evolution and Human Behavior"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          9
+        ]
+      ]
+    },
+    "DOI": "10.1016/j.evolhumbehav.2020.07.015",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          13
+        ]
+      ],
+      "date-time": "2020-08-13T21:53:51Z",
+      "timestamp": 1597355631000
+    },
+    "page": "319-329",
+    "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 205,
+    "title": [
+      "Beyond WEIRD: A review of the last decade and a look ahead to the global laboratory of the future"
+    ],
+    "prefix": "10.1016",
+    "volume": "41",
+    "author": [
+      {
+        "given": "Coren",
+        "family": "Apicella",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ara",
+        "family": "Norenzayan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Joseph",
+        "family": "Henrich",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0005",
+        "doi-asserted-by": "crossref",
+        "first-page": "207",
+        "DOI": "10.1016/j.cognition.2009.12.007",
+        "article-title": "Mayan morality: An exploration of permissible harms",
+        "volume": "115",
+        "author": "Abarbanell",
+        "year": "2010",
+        "journal-title": "Cognition"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0010",
+        "doi-asserted-by": "crossref",
+        "first-page": "469",
+        "DOI": "10.1093/qje/qjt005",
+        "article-title": "On the origins of gender roles: Women and the plough",
+        "volume": "128",
+        "author": "Alesina",
+        "year": "2013",
+        "journal-title": "The Quarterly Journal of Economics"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0015",
+        "doi-asserted-by": "crossref",
+        "first-page": "650",
+        "DOI": "10.1037/xge0000675",
+        "article-title": "The developmental origins of risk and time preferences across diverse societies",
+        "volume": "149",
+        "author": "Amir",
+        "year": "2020",
+        "journal-title": "Journal of Experimental Psychology: General"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0020",
+        "first-page": "41",
+        "article-title": "Cross-cultural, developmental psychology: Integrating approaches and key insights",
+        "author": "Amir",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb6008",
+        "doi-asserted-by": "crossref",
+        "first-page": "602",
+        "DOI": "10.1037/0003-066X.63.7.602",
+        "article-title": "The neglected 95%: Why American psychology needs to become less American",
+        "volume": "63",
+        "author": "Arnett",
+        "year": "2008",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0025",
+        "doi-asserted-by": "crossref",
+        "first-page": "3",
+        "DOI": "10.1016/j.tpb.2013.10.004",
+        "article-title": "Evolution of learning strategies in temporally and spatially variable environments: A review of theory",
+        "volume": "91",
+        "author": "Aoki",
+        "year": "2014",
+        "journal-title": "Theoretical Population Biology"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0030",
+        "doi-asserted-by": "crossref",
+        "first-page": "1793",
+        "DOI": "10.1257/aer.104.6.1793",
+        "article-title": "Evolutionary origins of the endowment effect: Evidence from hunter-gatherers",
+        "volume": "104",
+        "author": "Apicella",
+        "year": "2014",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0035",
+        "doi-asserted-by": "crossref",
+        "first-page": "92",
+        "DOI": "10.1016/j.copsyc.2015.08.015",
+        "article-title": "Cross-cultural evolutionary psychology",
+        "volume": "7",
+        "author": "Apicella",
+        "year": "2016",
+        "journal-title": "Current Opinion in Psychology"
+      },
+      {
+        "issue": "7382",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0040",
+        "doi-asserted-by": "crossref",
+        "first-page": "497",
+        "DOI": "10.1038/nature10736",
+        "article-title": "Social networks and cooperation in hunter-gatherers",
+        "volume": "481",
+        "author": "Apicella",
+        "year": "2012",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0045",
+        "doi-asserted-by": "crossref",
+        "first-page": "286",
+        "DOI": "10.1016/j.paid.2016.08.029",
+        "article-title": "The Big Five personality dimensions and mate retention behaviors in Iran",
+        "volume": "104",
+        "author": "Atari",
+        "year": "2017",
+        "journal-title": "Personality and Individual Differences"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0050",
+        "first-page": "41",
+        "article-title": "Foundations of morality in Iran",
+        "author": "Atari",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0055",
+        "doi-asserted-by": "crossref",
+        "first-page": "744",
+        "DOI": "10.1037/0033-295X.112.4.744",
+        "article-title": "The cultural mind: Environmental decision making and cultural modeling within and across populations",
+        "volume": "112",
+        "author": "Atran",
+        "year": "2005",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "issue": "7729",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0060",
+        "doi-asserted-by": "crossref",
+        "first-page": "59",
+        "DOI": "10.1038/s41586-018-0637-6",
+        "article-title": "The moral machine experiment",
+        "volume": "563",
+        "author": "Awad",
+        "year": "2018",
+        "journal-title": "Nature"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0065",
+        "doi-asserted-by": "crossref",
+        "first-page": "2332",
+        "DOI": "10.1073/pnas.1911517117",
+        "article-title": "Universals and variations in moral decisions made in 42 countries by 70,000 participants",
+        "volume": "117",
+        "author": "Awad",
+        "year": "2020",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0070",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0059325",
+        "article-title": "Heritability and fitness correlates of personality in the ache, a natural-fertility population in Paraguay",
+        "volume": "8",
+        "author": "Bailey",
+        "year": "2013",
+        "journal-title": "PLoS One"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0075",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.05.006",
+        "article-title": "Deciding what to observe: Thoughts for a post-WEIRD generation",
+        "volume": "41",
+        "author": "Barrett",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "17",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0080",
+        "doi-asserted-by": "crossref",
+        "first-page": "4688",
+        "DOI": "10.1073/pnas.1522070113",
+        "article-title": "Small-scale societies exhibit fundamental variation in the role of intentions in moral judgment",
+        "volume": "113",
+        "author": "Barrett",
+        "year": "2016",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0085",
+        "doi-asserted-by": "crossref",
+        "first-page": "249",
+        "DOI": "10.1257/jep.30.3.249",
+        "article-title": "Can war foster cooperation?",
+        "volume": "30",
+        "author": "Bauer",
+        "year": "2016",
+        "journal-title": "Journal of Economic Perspectives"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0090",
+        "doi-asserted-by": "crossref",
+        "first-page": "47",
+        "DOI": "10.1177/0956797613493444",
+        "article-title": "War’s enduring effects on the development of egalitarian motivations and in-group biases",
+        "volume": "25",
+        "author": "Bauer",
+        "year": "2014",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0095",
+        "series-title": "On the economic origins of restrictions on women’s sexuality",
+        "first-page": "7770",
+        "author": "Becker",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0100",
+        "author": "Becker"
+      },
+      {
+        "issue": "42",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0105",
+        "doi-asserted-by": "crossref",
+        "first-page": "17671",
+        "DOI": "10.1073/pnas.0903232106",
+        "article-title": "Culture rather than genes provides greater scope for the evolution of large-scale human prosociality",
+        "volume": "106",
+        "author": "Bell",
+        "year": "2009",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "issue": "7581",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0110",
+        "doi-asserted-by": "crossref",
+        "first-page": "258",
+        "DOI": "10.1038/nature15703",
+        "article-title": "The ontogeny of fairness in seven societies",
+        "volume": "528",
+        "author": "Blake",
+        "year": "2015",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0115",
+        "series-title": "Social learning: Psychological and biological perspectives",
+        "first-page": "29",
+        "article-title": "An evolutionary model of social learning: The effects of spatial and temporal variation",
+        "author": "Boyd",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0120",
+        "series-title": "Culture and the evolutionary process",
+        "author": "Boyd",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0125",
+        "series-title": "Navigating cross-cultural research: Methodological and ethical considerations",
+        "author": "Broesch",
+        "year": "2020"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0130",
+        "series-title": "Evolutionary psychology: The new science of the mind",
+        "author": "Buss",
+        "year": "2007"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0135",
+        "doi-asserted-by": "crossref",
+        "first-page": "251",
+        "DOI": "10.1111/j.1467-9280.1992.tb00038.x",
+        "article-title": "Sex differences in jealousy: Evolution, physiology, and psychology",
+        "volume": "3",
+        "author": "Buss",
+        "year": "1992",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0140",
+        "doi-asserted-by": "crossref",
+        "first-page": "169",
+        "DOI": "10.1146/annurev-anthro-102218-011133",
+        "article-title": "Soylent is people, and WEIRD is white: Biological anthropology, whiteness, and the limits of the WEIRD",
+        "volume": "48",
+        "author": "Clancy",
+        "year": "2019",
+        "journal-title": "Annual Review of Anthropology"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0145",
+        "doi-asserted-by": "crossref",
+        "first-page": "125",
+        "DOI": "10.1034/j.1600-0420.2002.800203.x",
+        "article-title": "An evolutionary analysis of the aetiology and pathogenesis of juvenile-onset myopia",
+        "volume": "80",
+        "author": "Cordain",
+        "year": "2002",
+        "journal-title": "Acta Ophthalmologica Scandinavica"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0150",
+        "doi-asserted-by": "crossref",
+        "first-page": "322",
+        "DOI": "10.1037/0022-3514.81.2.322",
+        "article-title": "Gender differences in personality traits across cultures: Robust and surprising findings",
+        "volume": "81",
+        "author": "Costa",
+        "year": "2001",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0155",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.002",
+        "article-title": "Kinship intensity and the use of mental states in moral judgment across societies",
+        "volume": "41",
+        "author": "Curtin",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0160",
+        "doi-asserted-by": "crossref",
+        "first-page": "599",
+        "DOI": "10.1086/676531",
+        "article-title": "Why is polygyny more prevalent in Western Africa?: An African slave trade perspective",
+        "volume": "62",
+        "author": "Dalton",
+        "year": "2014",
+        "journal-title": "Economic Development and Cultural Change"
+      },
+      {
+        "issue": "408–423",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0165",
+        "doi-asserted-by": "crossref",
+        "first-page": "408",
+        "DOI": "10.1037/0003-066X.54.6.408",
+        "article-title": "The origins of sex differences in human behavior: Evolved dispositions versus social roles",
+        "volume": "54",
+        "author": "Eagly",
+        "year": "1999",
+        "journal-title": "American Psychologist"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0170",
+        "series-title": "Advances in experimental social psychology",
+        "doi-asserted-by": "crossref",
+        "first-page": "259",
+        "DOI": "10.1016/bs.aesp.2016.10.004",
+        "article-title": "Sex differences in jealousy",
+        "author": "Edlund",
+        "year": "2017"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0175",
+        "doi-asserted-by": "crossref",
+        "first-page": "953",
+        "DOI": "10.1093/qje/qjz001",
+        "article-title": "Kinship, cooperation, and the evolution of moral systems",
+        "volume": "134",
+        "author": "Enke",
+        "year": "2019",
+        "journal-title": "The Quarterly Journal of Economics"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0180",
+        "first-page": "335",
+        "article-title": "Global evidence on economic preferences",
+        "volume": "91",
+        "author": "Falk",
+        "year": "2018",
+        "journal-title": "Quarterly Journal of Economics"
+      },
+      {
+        "issue": "9–10",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0185",
+        "doi-asserted-by": "crossref",
+        "first-page": "1144",
+        "DOI": "10.1016/j.jpubeco.2011.05.013",
+        "article-title": "A field study on cooperativeness and impatience in the tragedy of the commons",
+        "volume": "95",
+        "author": "Fehr",
+        "year": "2011",
+        "journal-title": "Journal of Public Economics"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0190",
+        "doi-asserted-by": "crossref",
+        "first-page": "58",
+        "DOI": "10.1016/j.jdeveco.2015.06.005",
+        "article-title": "African polygamy: Past and present",
+        "volume": "117",
+        "author": "Fenske",
+        "year": "2015",
+        "journal-title": "Journal of Development Economics"
+      },
+      {
+        "issue": "7595",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0195",
+        "doi-asserted-by": "crossref",
+        "first-page": "496",
+        "DOI": "10.1038/nature17160",
+        "article-title": "Intrinsic honesty and the prevalence of rule violations across societies",
+        "volume": "531",
+        "author": "Gächter",
+        "year": "2016",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0200",
+        "first-page": "41",
+        "article-title": "Universal and variable leadership dimensions across human societies",
+        "author": "Garfield",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0205",
+        "article-title": "Investigating evolutionary models of leadership among recently settled Ethiopian hunter-gatherers",
+        "author": "Garfield",
+        "year": "2019",
+        "journal-title": "The Leadership Quarterly"
+      },
+      {
+        "issue": "6033",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0210",
+        "doi-asserted-by": "crossref",
+        "first-page": "1100",
+        "DOI": "10.1126/science.1197754",
+        "article-title": "Differences between tight and loose cultures: A 33-nation study",
+        "volume": "332",
+        "author": "Gelfand",
+        "year": "2011",
+        "journal-title": "Science"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0215",
+        "doi-asserted-by": "crossref",
+        "first-page": "1225",
+        "DOI": "10.1037/0021-9010.91.6.1225",
+        "article-title": "On the nature and importance of cultural tightness-looseness",
+        "volume": "91",
+        "author": "Gelfand",
+        "year": "2006",
+        "journal-title": "Journal of Applied Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0220",
+        "doi-asserted-by": "crossref",
+        "first-page": "211",
+        "DOI": "10.1177/0963721417746794",
+        "article-title": "Universality reconsidered: Diversity in making meaning of facial expressions",
+        "volume": "27",
+        "author": "Gendron",
+        "year": "2018",
+        "journal-title": "Current Directions in Psychological Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0225",
+        "article-title": "Understanding cultural persistence and change",
+        "author": "Giuliano",
+        "year": "2020",
+        "journal-title": "Review of Economics & Statistics"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0230",
+        "first-page": "41",
+        "article-title": "WEIRD bodies: Mismatch, medicine and missing diversity",
+        "author": "Gurven",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0235",
+        "doi-asserted-by": "crossref",
+        "first-page": "354",
+        "DOI": "10.1037/a0030841",
+        "article-title": "How universal is the Big Five? Testing the five-factor model of personality variation among forager–farmers in the Bolivian Amazon",
+        "volume": "104",
+        "author": "Gurven",
+        "year": "2013",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0240",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.006",
+        "article-title": "Greater humility can help expand evolutionary social science",
+        "volume": "41",
+        "author": "Gurven",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0245",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1038/s41467-020-14416-8",
+        "article-title": "Human large-scale cooperation as a product of competition between cultural groups",
+        "volume": "11",
+        "author": "Handley",
+        "year": "2020",
+        "journal-title": "Nature Communications"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0250",
+        "doi-asserted-by": "crossref",
+        "first-page": "7990",
+        "DOI": "10.1073/pnas.1317937111",
+        "article-title": "Tightness–looseness across the 50 United States",
+        "volume": "111",
+        "author": "Harrington",
+        "year": "2014",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0255",
+        "series-title": "Moral minds: How nature designed our universal sense of right and wrong",
+        "author": "Hauser",
+        "year": "2006"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0260",
+        "doi-asserted-by": "crossref",
+        "first-page": "369",
+        "DOI": "10.1146/annurev.psych.60.110707.163655",
+        "article-title": "Personality: The universal and the culturally specific",
+        "volume": "60",
+        "author": "Heine",
+        "year": "2009",
+        "journal-title": "Annual Review of Psychology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0265",
+        "series-title": "The WEIRDest people in the world: How the West became psychologically peculiar and particularly prosperous",
+        "author": "Henrich",
+        "year": "2020"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0270",
+        "series-title": "Foundations of human sociality: Economic experiments and ethnographic evidence from fifteen small-scale societies",
+        "article-title": "Foundations of human sociality: Economic experiments and ethnographic evidence from fifteen small-scale societies",
+        "author": "Henrich",
+        "year": "2004"
+      },
+      {
+        "issue": "2–3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0275",
+        "article-title": "Beyond WEIRD: Towards a broad-based behavioral science",
+        "volume": "33",
+        "author": "Henrich",
+        "year": "2010",
+        "journal-title": "Behavioral and Brain Sciences"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0280",
+        "doi-asserted-by": "crossref",
+        "first-page": "1292",
+        "DOI": "10.1037/emo0000501",
+        "article-title": "Context facilitates performance on a classic cross-cultural emotion perception task",
+        "volume": "19",
+        "author": "Hoemann",
+        "year": "2018",
+        "journal-title": "Emotion"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0285",
+        "doi-asserted-by": "crossref",
+        "first-page": "1036",
+        "DOI": "10.1016/j.ophtha.2016.01.006",
+        "article-title": "Global prevalence of myopia and high myopia and temporal trends from 2000 through 2050",
+        "volume": "123",
+        "author": "Holden",
+        "year": "2016",
+        "journal-title": "Ophthalmology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0290",
+        "doi-asserted-by": "crossref",
+        "first-page": "14586",
+        "DOI": "10.1073/pnas.1221217110",
+        "article-title": "Ontogeny of prosocial behavior across diverse societies",
+        "volume": "110",
+        "author": "House",
+        "year": "2013",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0295",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1111/desc.12466",
+        "article-title": "Diverse ontogenies of reciprocal and prosocial behavior: Cooperative development in Fiji and the United States",
+        "volume": "20",
+        "author": "House",
+        "year": "2017",
+        "journal-title": "Developmental Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0300",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1038/s41562-019-0734-z",
+        "article-title": "Universal norm psychology leads to societal diversity in prosocial behaviour and development",
+        "author": "House",
+        "year": "2019",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0305",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.011",
+        "article-title": "“What we look with” is as important as “what we look at”",
+        "volume": "41",
+        "author": "Hruschka",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0310",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0063642",
+        "article-title": "Institutions, parasites and the persistence of in-group preferences",
+        "volume": "8",
+        "author": "Hruschka",
+        "year": "2013",
+        "journal-title": "Plos One"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0315",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.3389/fnhum.2013.00559",
+        "article-title": "Economic and evolutionary hypotheses for cross-population variation in parochialism",
+        "volume": "7",
+        "author": "Hruschka",
+        "year": "2013",
+        "journal-title": "Frontiers in Human Neuroscience"
+      },
+      {
+        "issue": "45",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0320",
+        "doi-asserted-by": "crossref",
+        "first-page": "11366",
+        "DOI": "10.1073/pnas.1814733115",
+        "article-title": "Pressing questions in the study of psychological and behavioral diversity",
+        "volume": "115",
+        "author": "Hruschka",
+        "year": "2018",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0325",
+        "doi-asserted-by": "crossref",
+        "first-page": "253",
+        "DOI": "10.1016/j.evolhumbehav.2020.04.002",
+        "article-title": "Predicting variation in endowment effect magnitudes",
+        "volume": "41",
+        "author": "Jaeger",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0330",
+        "doi-asserted-by": "crossref",
+        "first-page": "443",
+        "DOI": "10.1177/2515245918810225",
+        "article-title": "Many labs 2: Investigating variation in replicability across samples and settings",
+        "volume": "1",
+        "author": "Klein",
+        "year": "2018",
+        "journal-title": "Advances in Methods and Practices in Psychological Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0335",
+        "author": "Kröll"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0340",
+        "doi-asserted-by": "crossref",
+        "first-page": "eaaw5226",
+        "DOI": "10.1126/sciadv.aaw5226",
+        "article-title": "Challenges to capture the big five personality traits in non-WEIRD populations",
+        "volume": "5",
+        "author": "Laajaj",
+        "year": "2019",
+        "journal-title": "Science Advances"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0345",
+        "doi-asserted-by": "crossref",
+        "first-page": "e261",
+        "DOI": "10.1111/cdev.12847",
+        "article-title": "Waiting for the second treat: Developing culture-specific modes of self-regulation",
+        "volume": "89",
+        "author": "Lamm",
+        "year": "2018",
+        "journal-title": "Child Development"
+      },
+      {
+        "issue": "1898",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0350",
+        "article-title": "Moralizing gods, impartiality and religious parochialism across 15 societies",
+        "volume": "286",
+        "author": "Lang",
+        "year": "2019",
+        "journal-title": "Proceedings of the Royal Society B: Biological Sciences"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0355",
+        "first-page": "22",
+        "article-title": "No evidence that polygynous marriage is a harmful cultural practice in northern Tanzania",
+        "volume": "25",
+        "author": "Lawson",
+        "year": "2015",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0360",
+        "doi-asserted-by": "crossref",
+        "first-page": "1065",
+        "DOI": "10.3982/ECTA14139",
+        "article-title": "The evolution of culture and institutions: Evidence from the Kuba Kingdom",
+        "volume": "85",
+        "author": "Lowes",
+        "year": "2017",
+        "journal-title": "Econometrica"
+      },
+      {
+        "issue": "8",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0365",
+        "doi-asserted-by": "crossref",
+        "first-page": "943",
+        "DOI": "10.1177/1948550617697175",
+        "article-title": "What explains personality covariation? A test of the socioecological complexity hypothesis",
+        "volume": "8",
+        "author": "Lukaszewski",
+        "year": "2017",
+        "journal-title": "Social Psychological and Personality Science"
+      },
+      {
+        "issue": "12",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0370",
+        "doi-asserted-by": "crossref",
+        "first-page": "1910",
+        "DOI": "10.1177/0956797610388818",
+        "article-title": "For whom is parting with possessions more painful? Cultural differences in the endowment effect",
+        "volume": "21",
+        "author": "Maddux",
+        "year": "2010",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0375",
+        "doi-asserted-by": "crossref",
+        "first-page": "409",
+        "DOI": "10.1016/j.cub.2017.12.014",
+        "article-title": "Hunter-gatherer olfaction is special",
+        "volume": "28",
+        "author": "Majid",
+        "year": "2018",
+        "journal-title": "Current Biology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0380",
+        "doi-asserted-by": "crossref",
+        "first-page": "244",
+        "DOI": "10.1037/0033-295X.98.2.224",
+        "article-title": "Culture and the self: Implications for cognition, emotion, and motivation",
+        "volume": "98",
+        "author": "Markus",
+        "year": "1991",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0385",
+        "article-title": "An evolutionary theory of moral injury with insight from Turkana warriors",
+        "volume": "41",
+        "author": "Matthew",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0390",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1080/09515080500462347",
+        "article-title": "Susceptibility to the Muller-Lyer illusion, theory-neutral observation, and the diachronic penetrability of the visual input system",
+        "volume": "19",
+        "author": "McCauley",
+        "year": "2006",
+        "journal-title": "Philosophical Psychology"
+      },
+      {
+        "issue": "6338",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0395",
+        "doi-asserted-by": "crossref",
+        "first-page": "eaam7263",
+        "DOI": "10.1126/science.aam7263",
+        "article-title": "Poor human olfaction is a 19th-century myth",
+        "volume": "356",
+        "author": "McGann",
+        "year": "2017",
+        "journal-title": "Science"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0400",
+        "doi-asserted-by": "crossref",
+        "first-page": "143",
+        "DOI": "10.1016/j.tics.2006.12.007",
+        "article-title": "Universal moral grammar: Theory, evidence and the future",
+        "volume": "11",
+        "author": "Mikhail",
+        "year": "2007",
+        "journal-title": "Trends in Cognitive Sciences"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0405",
+        "doi-asserted-by": "crossref",
+        "first-page": "565",
+        "DOI": "10.1257/aer.p20171088",
+        "article-title": "Keeping it in the family: Lineage organizations and the scope of trust in Sub-Saharan Africa",
+        "volume": "107",
+        "author": "Moscona",
+        "year": "2017",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "issue": "6",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb6006",
+        "doi-asserted-by": "crossref",
+        "first-page": "678",
+        "DOI": "10.1177/0956797620916782",
+        "article-title": "Beyond Western, Educated, Industrial, Rich, and Democratic (WEIRD) Psychology: Measuring and Mapping Scales of Cultural and Psychological Distance",
+        "volume": "31",
+        "author": "Muthukrishna",
+        "year": "2020",
+        "journal-title": "Psychological Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0410",
+        "article-title": "Psychology as a historical science",
+        "author": "Muthukrishna",
+        "year": "2020",
+        "journal-title": "Annual Review of Psychology"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0415",
+        "doi-asserted-by": "crossref",
+        "first-page": "386",
+        "DOI": "10.1007/s12110-012-9151-y",
+        "article-title": "Adaptive social learning strategies in temporally and spatially varying environments",
+        "volume": "23",
+        "author": "Nakahashi",
+        "year": "2012",
+        "journal-title": "Human Nature"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0420",
+        "doi-asserted-by": "crossref",
+        "first-page": "763",
+        "DOI": "10.1037/0033-2909.131.5.763",
+        "article-title": "Psychological universals: What are they and how can we know?",
+        "volume": "131",
+        "author": "Norenzayan",
+        "year": "2005",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0425",
+        "doi-asserted-by": "crossref",
+        "first-page": "465",
+        "DOI": "10.1146/annurev-psych-122414-033426",
+        "article-title": "Theodiversity",
+        "volume": "67",
+        "author": "Norenzayan",
+        "year": "2016",
+        "journal-title": "Annual Review of Psychology"
+      },
+      {
+        "issue": "5",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0430",
+        "doi-asserted-by": "crossref",
+        "first-page": "582",
+        "DOI": "10.1257/aer.p20171091",
+        "article-title": "Why being wrong can be right: Magical warfare technologies and the persistence of false beliefs",
+        "volume": "107",
+        "author": "Nunn",
+        "year": "2017",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0435",
+        "doi-asserted-by": "crossref",
+        "first-page": "2114",
+        "DOI": "10.1073/pnas.0810016106",
+        "article-title": "Market forces affect patterns of polygyny in Uganda",
+        "volume": "106",
+        "author": "Pollet",
+        "year": "2009",
+        "journal-title": "Proceedings of the National Academy of Sciences of the United States of America"
+      },
+      {
+        "issue": "3",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0440",
+        "doi-asserted-by": "crossref",
+        "first-page": "357",
+        "DOI": "10.1007/s40806-019-00192-2",
+        "article-title": "How diverse are the samples used in the journals “Evolution & Human Behavior” and “Evolutionary Psychology”?",
+        "volume": "5",
+        "author": "Pollet",
+        "year": "2019",
+        "journal-title": "Evolutionary Psychological Science"
+      },
+      {
+        "issue": "2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0445",
+        "doi-asserted-by": "crossref",
+        "first-page": "101",
+        "DOI": "10.1080/2153599X.2016.1267027",
+        "article-title": "The evolution of religion and morality: A synthesis of ethnographic and experimental evidence from eight societies",
+        "volume": "8",
+        "author": "Purzycki",
+        "year": "2017",
+        "journal-title": "Religion, Brain & Behavior"
+      },
+      {
+        "issue": "45",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb6005",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1073/pnas.1721165115",
+        "article-title": "Toward a psychology of Homo sapiens: Making psychological science more representative of the human population",
+        "volume": "115",
+        "author": "Rad",
+        "year": "2018",
+        "journal-title": "Proceedings of the National Academy of Sciences"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb9000",
+        "series-title": "Who we are and how we got here: Ancient DNA and the new science of the human past",
+        "author": "Reich",
+        "year": "2018"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb6007",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1098/rstb.2019.0258",
+        "article-title": "Human olfactory communication: current challenges and future prospects",
+        "volume": "375",
+        "author": "Roberts",
+        "year": "2020",
+        "journal-title": "Philosophical Transactions of the Royal Society B"
+      },
+      {
+        "issue": "4",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0450",
+        "doi-asserted-by": "crossref",
+        "first-page": "819",
+        "DOI": "10.1525/aa.1988.90.4.02a00030",
+        "article-title": "Does biology constrain culture",
+        "volume": "90",
+        "author": "Rogers",
+        "year": "1988",
+        "journal-title": "American Anthropologist"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0455",
+        "article-title": "Greater wealth inequality, less polygyny: Rethinking the polygyny threshold model",
+        "volume": "15",
+        "author": "Ross",
+        "year": "2018",
+        "journal-title": "Journal of the Royal Society Interface"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0460",
+        "doi-asserted-by": "crossref",
+        "first-page": "2",
+        "DOI": "10.1207/S15327957PSPR0501_1",
+        "article-title": "Social psychology and science: Some lessons from Solomon Asch",
+        "volume": "5",
+        "author": "Rozin",
+        "year": "2001",
+        "journal-title": "Personality and Social Psychology Review"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0465",
+        "first-page": "41",
+        "article-title": "Expanding on Barrett: The value of valleys",
+        "author": "Rozin",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0470",
+        "series-title": "Handbook of the psychology of religion and spirituality",
+        "first-page": "330",
+        "article-title": "Cultural and cross-cultural psychology of religion",
+        "author": "Saroglou",
+        "year": "2013"
+      },
+      {
+        "issue": "7",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb6000",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1371/journal.pone.0069203",
+        "article-title": "Olfaction and environment: Tsimane’ of Bolivian rainforest have lower threshold of odor detection than industrialized German people",
+        "volume": "8",
+        "author": "Sorokowska",
+        "year": "2013",
+        "journal-title": "PloS one"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0475",
+        "doi-asserted-by": "crossref",
+        "first-page": "20",
+        "DOI": "10.1038/s41562-019-0654-y",
+        "article-title": "Patterns of paternal investment predict cross-cultural variation in jealous response",
+        "volume": "4",
+        "author": "Scelza",
+        "year": "2020",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0480",
+        "doi-asserted-by": "crossref",
+        "first-page": "168",
+        "DOI": "10.1037/0022-3514.94.1.168",
+        "article-title": "Why can’t a man be more like a woman? Sex differences in Big Five personality traits across 55 cultures",
+        "volume": "94",
+        "author": "Schmitt",
+        "year": "2008",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "issue": "6466",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0485",
+        "doi-asserted-by": "crossref",
+        "first-page": "eaau5141",
+        "DOI": "10.1126/science.aau5141",
+        "article-title": "The Church, intensive kinship, and global psychological variation",
+        "volume": "366",
+        "author": "Schulz",
+        "year": "2019",
+        "journal-title": "Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0490",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.010",
+        "article-title": "Strengthening the evolutionary social sciences with more data, less “theory-worship”",
+        "volume": "41",
+        "author": "Sear",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0495",
+        "series-title": "Cultural psychology: Essays on comparative human development",
+        "first-page": "1",
+        "article-title": "Cultural psychology: What is it?",
+        "author": "Shweder",
+        "year": "1990"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb9116",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1177/1745691617708630",
+        "article-title": "Constraints on generality (COG): A proposed addition to all empirical papers",
+        "author": "Simons",
+        "year": "2017",
+        "journal-title": "Perspectives on Psychological Science"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0500",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.06.004",
+        "article-title": "Evolutionary social science needs programmatic training in how models work",
+        "volume": "41",
+        "author": "Smaldino",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "12",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0505",
+        "doi-asserted-by": "crossref",
+        "first-page": "1276",
+        "DOI": "10.1038/s41562-019-0730-3",
+        "article-title": "Niche diversity can explain cross-cultural differences in personality structure",
+        "volume": "3",
+        "author": "Smaldino",
+        "year": "2019",
+        "journal-title": "Nature Human Behaviour"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0510",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.009",
+        "article-title": "Partner choice in human evolution: The role of cooperation, foraging ability, and culture in Hadza campmate preferences",
+        "volume": "41",
+        "author": "Smith",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "issue": "1–2",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0515",
+        "doi-asserted-by": "crossref",
+        "first-page": "181",
+        "DOI": "10.1163/156853706776931349",
+        "article-title": "Is morality an elegant machine or a kludge?",
+        "volume": "6",
+        "author": "Stich",
+        "year": "2006",
+        "journal-title": "Journal of Cognition and Culture"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0520",
+        "doi-asserted-by": "crossref",
+        "first-page": "557",
+        "DOI": "10.1257/aer.100.1.557",
+        "article-title": "Risk and time preferences: Linking experimental and household survey data from Vietnam",
+        "volume": "100",
+        "author": "Tanaka",
+        "year": "2010",
+        "journal-title": "American Economic Review"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0525",
+        "series-title": "World population prospects",
+        "author": "United Nations, D. of E. and S. A. (Population D)",
+        "year": "2019"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0530",
+        "first-page": "315",
+        "article-title": "Leadership in an egalitarian human society",
+        "volume": "156",
+        "author": "Von Rueden",
+        "year": "2015",
+        "journal-title": "American Journal of Physical Anthropology"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0535",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.jesp.2019.03.008",
+        "article-title": "Supernatural norm enforcement: Thinking about karma and god reduces selfishness among believers",
+        "author": "White",
+        "year": "2019",
+        "journal-title": "Journal of Experimental Social Psychology."
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0540",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.07.001",
+        "article-title": "Rewarding the good and punishing the bad: The role of karma and afterlife beliefs in shaping moral norms",
+        "volume": "41",
+        "author": "Willard",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0545",
+        "series-title": "Shocks, norms, and cooperation",
+        "first-page": "63",
+        "author": "Winkler",
+        "year": "2020"
+      },
+      {
+        "key": "10.1016/j.evolhumbehav.2020.07.015_bb0550",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/j.evolhumbehav.2020.06.005",
+        "article-title": "We don’t make WEIRD faces: A brief history of emotion expression research in small-scale societies",
+        "volume": "41",
+        "author": "Witkower",
+        "year": "2020",
+        "journal-title": "Evolution and Human Behavior"
+      }
+    ],
+    "container-title": [
+      "Evolution and Human Behavior"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S1090513820300957?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S1090513820300957?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          10,
+          21
+        ]
+      ],
+      "date-time": "2025-10-21T18:45:17Z",
+      "timestamp": 1761072317000
+    },
+    "score": 55.905106,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S1090513820300957"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          9
+        ]
+      ]
+    },
+    "references-count": 117,
+    "journal-issue": {
+      "issue": "5",
+      "published-print": {
+        "date-parts": [
+          [
+            2020,
+            9
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S1090513820300957"
+    ],
+    "URL": "https://doi.org/10.1016/j.evolhumbehav.2020.07.015",
+    "ISSN": [
+      "1090-5138"
+    ],
+    "issn-type": [
+      {
+        "value": "1090-5138",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          9
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "Elsevier",
+        "name": "publisher",
+        "label": "This article is maintained by"
+      },
+      {
+        "value": "Beyond WEIRD: A review of the last decade and a look ahead to the global laboratory of the future",
+        "name": "articletitle",
+        "label": "Article Title"
+      },
+      {
+        "value": "Evolution and Human Behavior",
+        "name": "journaltitle",
+        "label": "Journal Title"
+      },
+      {
+        "value": "https://doi.org/10.1016/j.evolhumbehav.2020.07.015",
+        "name": "articlelink",
+        "label": "CrossRef DOI link to publisher maintained version"
+      },
+      {
+        "value": "simple-article",
+        "name": "content_type",
+        "label": "Content Type"
+      },
+      {
+        "value": "© 2020 Elsevier Inc. All rights reserved.",
+        "name": "copyright",
+        "label": "Copyright"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.42592592592592593,
+      "title": [
+        "The last word: A look ahead"
+      ],
+      "DOI": "10.1080/02783198509552915"
+    },
+    {
+      "score": 0.36764705882352944,
+      "title": [
+        "Petrochemical makers look ahead to an uncertain decade"
+      ],
+      "DOI": "10.1021/cen-09810-feature1"
+    },
+    {
+      "score": 0.27751196172248804,
+      "title": [
+        "Stepping ahead with rolling forecast: Can Bangladesh look beyond? Stepping ahead with rolling forecast: Can Bangladesh look beyond?"
+      ],
+      "DOI": "10.20474/jahss2.1.4"
+    },
+    {
+      "score": 0.2698412698412698,
+      "title": [
+        "Australia, India must look beyond lost decade"
+      ],
+      "DOI": "10.64628/aa.ysghwrh67"
+    }
+  ]
+}

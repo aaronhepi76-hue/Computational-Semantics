@@ -1,0 +1,523 @@
+{
+  "query": {
+    "key": "clark1989contributing",
+    "title": "Contributing to discourse",
+    "year": 1989,
+    "domain": "dialogue_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          1
+        ]
+      ],
+      "date-time": "2026-12-01T17:36:16Z",
+      "timestamp": 1796146576343,
+      "version": "4.11.3"
+    },
+    "reference-count": 45,
+    "publisher": "Wiley",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2010,
+              2,
+              11
+            ]
+          ],
+          "date-time": "2010-02-11T00:00:00Z",
+          "timestamp": 1265846400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 7621,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Cognitive Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1989,
+          4
+        ]
+      ]
+    },
+    "abstract": "<jats:p>For people to contribute to discourse, they must do more than utter the right sentence at the right time. The basic requirement is that they add to their common ground in an orderly way. To do this, we argue, they try to establish for each utterance the mutual belief that the addressees have understood what the speaker meant well enough for current purposes. This is accomplished by the collective actions of the current contributor and his or her partners, and these result in units of conversation called contributions. We present a model of contributions and show how it accounts for a variety of features of everyday conversations.</jats:p>",
+    "DOI": "10.1207/s15516709cog1302_7",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          8,
+          6
+        ]
+      ],
+      "date-time": "2005-08-06T01:08:24Z",
+      "timestamp": 1123290504000
+    },
+    "page": "259-294",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 949,
+    "title": [
+      "Contributing to Discourse"
+    ],
+    "prefix": "10.1111",
+    "volume": "13",
+    "author": [
+      {
+        "given": "Herbert H.",
+        "family": "Clark",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Edward F.",
+        "family": "Schaefer",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2010,
+          2,
+          11
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_1_2_1",
+        "volume-title": "How to do things with words.",
+        "author": "Austin J.L.",
+        "year": "1962"
+      },
+      {
+        "key": "e_1_2_1_3_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "332",
+        "DOI": "10.1353/lan.1982.0042",
+        "article-title": "Hearers and speech acts",
+        "volume": "58",
+        "author": "Clark H.H.",
+        "year": "1982",
+        "journal-title": "Language"
+      },
+      {
+        "key": "e_1_2_1_4_1",
+        "volume-title": "Explaining linguistic phenomena.",
+        "author": "Clark H.H.",
+        "year": "1974"
+      },
+      {
+        "key": "e_1_2_1_5_1",
+        "first-page": "1",
+        "volume-title": "Discourse production and comprehension",
+        "author": "Clark H.H.",
+        "year": "1977"
+      },
+      {
+        "key": "e_1_2_1_6_1",
+        "first-page": "10",
+        "volume-title": "Elements of discourse understanding",
+        "author": "Clark H.H.",
+        "year": "1981"
+      },
+      {
+        "key": "e_1_2_1_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01690968708406350"
+      },
+      {
+        "key": "e_1_2_1_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(86)90010-7"
+      },
+      {
+        "key": "e_1_2_1_9_1",
+        "volume-title": "On knowing what to say: Planning speech acts",
+        "author": "Cohen P.R.",
+        "year": "1978"
+      },
+      {
+        "key": "e_1_2_1_10_1",
+        "first-page": "97",
+        "article-title": "The pragmatics of referring, and the modality of communication",
+        "volume": "10",
+        "author": "Cohen P.R.",
+        "year": "1984",
+        "journal-title": "Computational Linguistics"
+      },
+      {
+        "key": "e_1_2_1_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500007156"
+      },
+      {
+        "key": "e_1_2_1_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1975.14.3.269"
+      },
+      {
+        "key": "e_1_2_1_13_1",
+        "volume-title": "Conversational organization: Interaction between speakers and hearers.",
+        "author": "Goodwin C.",
+        "year": "1981"
+      },
+      {
+        "key": "e_1_2_1_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00148127"
+      },
+      {
+        "key": "e_1_2_1_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2182440"
+      },
+      {
+        "key": "e_1_2_1_16_1",
+        "first-page": "175",
+        "article-title": "Attention, intentions, and the structure of discourse",
+        "volume": "12",
+        "author": "Grosz B. J.",
+        "year": "1986",
+        "journal-title": "Computational Linguistics"
+      },
+      {
+        "key": "e_1_2_1_17_1",
+        "volume-title": "Intentions in communication.",
+        "author": "Grosz B.J.",
+        "year": "1989"
+      },
+      {
+        "key": "e_1_2_1_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110852820.164"
+      },
+      {
+        "key": "e_1_2_1_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.116.1.26"
+      },
+      {
+        "key": "e_1_2_1_20_1",
+        "first-page": "294",
+        "volume-title": "Studies in social interaction",
+        "author": "Jefferson G.",
+        "year": "1972"
+      },
+      {
+        "key": "e_1_2_1_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.9.1.47"
+      },
+      {
+        "key": "e_1_2_1_22_1",
+        "volume-title": "Mental models: Towards a cognitive science of language, inference, and consciousness.",
+        "author": "Johnson‐Laird P.N.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_1_23_1",
+        "first-page": "177",
+        "volume-title": "Formal methods in the study of language, Part 1",
+        "author": "Kamp J.A.W.",
+        "year": "1981"
+      },
+      {
+        "key": "e_1_2_1_24_1",
+        "volume-title": "Collaborative turn sequences: Sentence construction and social action",
+        "author": "Lerner G. H.",
+        "year": "1987"
+      },
+      {
+        "key": "e_1_2_1_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(83)90026-4"
+      },
+      {
+        "key": "e_1_2_1_26_1",
+        "volume-title": "Convention: A philosophical study.",
+        "author": "Lewis D.K.",
+        "year": "1969"
+      },
+      {
+        "key": "e_1_2_1_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00258436"
+      },
+      {
+        "key": "e_1_2_1_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog1102_4"
+      },
+      {
+        "key": "e_1_2_1_29_1",
+        "volume-title": "Turn‐taking in English conversation.",
+        "author": "Oreström B.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_1_30_1",
+        "volume-title": "The structure of discourse.",
+        "author": "Polanyi L.",
+        "year": "1985"
+      },
+      {
+        "key": "e_1_2_1_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog0204_1"
+      },
+      {
+        "key": "e_1_2_1_32_1",
+        "first-page": "15",
+        "volume-title": "Everyday language: Studies in ethnomethodology",
+        "author": "Sacks H.",
+        "year": "1979"
+      },
+      {
+        "key": "e_1_2_1_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1974.0010"
+      },
+      {
+        "key": "e_1_2_1_34_1",
+        "volume-title": "Studies in social interaction.",
+        "author": "Schegloff E.A.",
+        "year": "1972"
+      },
+      {
+        "key": "e_1_2_1_35_1",
+        "first-page": "71",
+        "volume-title": "Analyzing discourse: Text and talk. 32nd Georgetown University Roundtable on Languages and Linguistics 1981",
+        "author": "Schegloff E.A.",
+        "year": "1982"
+      },
+      {
+        "key": "e_1_2_1_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1977.0041"
+      },
+      {
+        "key": "e_1_2_1_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.8.4.289"
+      },
+      {
+        "key": "e_1_2_1_38_1",
+        "volume-title": "Meaning.",
+        "author": "Schiffer S.",
+        "year": "1972"
+      },
+      {
+        "key": "e_1_2_1_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139173438"
+      },
+      {
+        "key": "e_1_2_1_40_1",
+        "volume-title": "Intentions in communication.",
+        "author": "Searle J.R.",
+        "year": "1989"
+      },
+      {
+        "key": "e_1_2_1_41_1",
+        "first-page": "315",
+        "volume-title": "Syntax and semantics: Pragmatics 9",
+        "author": "Stalnaker R.C.",
+        "year": "1978"
+      },
+      {
+        "key": "e_1_2_1_42_1",
+        "volume-title": "Questions and responses in English conversation.",
+        "author": "Stenström A.‐B.",
+        "year": "1984"
+      },
+      {
+        "key": "e_1_2_1_43_1",
+        "volume-title": "A corpus of English conversation.",
+        "author": "Svartvik J.",
+        "year": "1980"
+      },
+      {
+        "key": "e_1_2_1_44_1",
+        "volume-title": "Referential pronouns in English conversation.",
+        "author": "Thavenius C.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_1_45_1",
+        "volume-title": "Strategies of discourse comprehension.",
+        "author": "Dijk T.A.",
+        "year": "1983"
+      },
+      {
+        "key": "e_1_2_1_46_1",
+        "volume-title": "Collaborative processes of language use in conversation",
+        "author": "Wilkes‐Gibbs D.",
+        "year": "1986"
+      }
+    ],
+    "container-title": [
+      "Cognitive Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1207%2Fs15516709cog1302_7",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1207/s15516709cog1302_7",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          10,
+          21
+        ]
+      ],
+      "date-time": "2023-10-21T17:04:24Z",
+      "timestamp": 1697907864000
+    },
+    "score": 17.565083,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1302_7"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1989,
+          4
+        ]
+      ]
+    },
+    "references-count": 45,
+    "aliases": [
+      "10.1016/0364-0213(89)90008-6"
+    ],
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            1989,
+            4
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1207/s15516709cog1302_7"
+    ],
+    "URL": "https://doi.org/10.1207/s15516709cog1302_7",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "0364-0213",
+      "1551-6709"
+    ],
+    "issn-type": [
+      {
+        "value": "0364-0213",
+        "type": "print"
+      },
+      {
+        "value": "1551-6709",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1989,
+          4
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2010-02-11",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.7555555555555555,
+      "title": [
+        "Contributing Authors"
+      ],
+      "DOI": "10.1108/978-1-62396-081-020251022"
+    },
+    {
+      "score": 0.5681818181818182,
+      "title": [
+        "Effective Participation: Contributing to Discourse and Artefacts"
+      ],
+      "DOI": "10.1007/978-1-4471-0355-4_5"
+    },
+    {
+      "score": 0.47619047619047616,
+      "title": [
+        "The contributing influence of speech and interaction on human discourse patterns"
+      ],
+      "DOI": "10.1145/107215.128692"
+    },
+    {
+      "score": 0.34285714285714286,
+      "title": [
+        "Critically Speaking: ‘Is it Critical?’"
+      ],
+      "DOI": "10.5040/9781350392489.ch-014"
+    }
+  ]
+}

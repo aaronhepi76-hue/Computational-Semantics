@@ -1,0 +1,337 @@
+{
+  "query": {
+    "key": "agha2005voice",
+    "title": "Voice, footing, enregisterment",
+    "year": 2005,
+    "domain": "sociolinguistics_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T07:41:23Z",
+      "timestamp": 1796888483316,
+      "version": "4.11.3"
+    },
+    "reference-count": 26,
+    "publisher": "Wiley",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2015,
+              9,
+              1
+            ]
+          ],
+          "date-time": "2015-09-01T00:00:00Z",
+          "timestamp": 1441065600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 3744,
+        "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Linguistic Anthropology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2005,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1525/jlin.2005.15.1.38",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2005,
+          5,
+          23
+        ]
+      ],
+      "date-time": "2005-05-23T13:02:04Z",
+      "timestamp": 1116853324000
+    },
+    "page": "38-59",
+    "source": "Crossref",
+    "is-referenced-by-count": 825,
+    "title": [
+      "Voice, Footing, Enregisterment"
+    ],
+    "prefix": "10.1111",
+    "volume": "15",
+    "author": [
+      {
+        "given": "Asif",
+        "family": "Agha",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "reference": [
+      {
+        "key": "p_65_138",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404598002012"
+      },
+      {
+        "key": "p_66_139",
+        "unstructured": "Agha, Asif2002Honorific Registers. In Culture, Interaction and Language. Kuniyoshi Kataoka and Sachiko Ide, eds. Pp. 21-63. Tokyo: Hituzisyobo."
+      },
+      {
+        "key": "p_67_140",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0271-5309(03)00012-0"
+      },
+      {
+        "key": "p_68_141",
+        "unstructured": "Agha, Asif2004Registers of Language. In A Companion to Linguistic Anthropology. Alessandro Duranti, ed. Pp. 23-45. Oxford: Blackwell. In press. Language and Social Relations. Cambridge: Cambridge University Press."
+      },
+      {
+        "key": "p_70_142",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0378-2166(85)90057-8"
+      },
+      {
+        "key": "p_72_143",
+        "unstructured": "Bakhtin, Mikhail M.1981Discourse in the Novel. In The Dialogic Imagination: Four Essays. Michael Holquist, ed. Caryl Emerson and Michael Holquist, trans. Pp. 259-422. Austin: University of Texas Press."
+      },
+      {
+        "key": "p_73_144",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bakhtin, Mikhail M.1984Problems of Dostoevsky's Poetics. Caryl Emerson, ed. and trans. Minneapolis: University of Minneapolis Press.",
+        "DOI": "10.5749/j.ctt22727z1"
+      },
+      {
+        "key": "p_75_145",
+        "unstructured": "Banfield, Ann1982Unspeakable Sentences. London: Routledge and Kegan Paul."
+      },
+      {
+        "key": "p_77_146",
+        "doi-asserted-by": "crossref",
+        "first-page": "153",
+        "DOI": "10.1017/S0047404500009787",
+        "volume": "12",
+        "author": "Ferguson Charles A",
+        "year": "1983",
+        "journal-title": "Language in Society"
+      },
+      {
+        "key": "p_79_147",
+        "unstructured": "Goffman, Erving1974Frame Analysis. Cambridge, MA: Harvard University Press."
+      },
+      {
+        "key": "p_80_148",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1515/semi.1979.25.1-2.1",
+        "volume": "25",
+        "author": "Goffman Erving",
+        "year": "1979",
+        "journal-title": "Semiotica"
+      },
+      {
+        "key": "p_82_149",
+        "unstructured": "Haas, Mary1964Men's and Women's Speech in Koasati. In Language in Culture and Society. Dell Hymes, ed. Pp. 228-233. New York: Harper and Row."
+      },
+      {
+        "key": "p_84_150",
+        "unstructured": "Hanks, William F.1996Exorcism and the Description of Participant Roles. In Natural Histories of Discourse. Michael Silverstein and Greg Urban, eds. Pp. 160-200. Chicago: University of Chicago Press."
+      },
+      {
+        "key": "p_86_151",
+        "unstructured": "Hill, Jane1995The Voices of Don Gabriel: Responsibility and Self in a Modern Mexicano Narrative. In The Dialogic Emergence of Culture. Bruce Mannheim and Dennis Tedlock, eds. Pp. 97-147. Urbana: University of Illinois Press."
+      },
+      {
+        "key": "p_88_152",
+        "unstructured": "Honey, John1989Does Accent Matter? The Pygmalion Factor. London: Faber and Faber."
+      },
+      {
+        "key": "p_90_153",
+        "unstructured": "Hoyle, Susan M.1993Participation Frameworks in Sportscasting Play: Imaginary and Literal Footings. In Framing in Discourse. Deborah Tannen, ed. Pp. 114-145. New York: Oxford."
+      },
+      {
+        "key": "p_92_154",
+        "unstructured": "Irvine, Judith T.1990Registering Affect: Heteroglossia in the Linguistic Expression of Emotion. In Language and the Politics of Emotion. Lila Abu-Lughod and Catherine A. Lutz, eds. Pp. 126-161. Cambridge: Cambridge University Press."
+      },
+      {
+        "key": "p_93_155",
+        "unstructured": "Irvine, Judith T.1996Shadow Conversations: The Indeterminacy of Participant Roles. In Natural Histories of Discourse. Michael Silverstein and Greg Urban, eds. Pp. 131-159. Chicago: University of Chicago Press. Lee, Benjamin"
+      },
+      {
+        "key": "p_94_156",
+        "unstructured": "Irvine, Judith T.1997Talking Heads: Language, Metalanguage and the Semiotics of Subjectivity. Durham: Duke University Press. Lutz, William"
+      },
+      {
+        "key": "p_95_157",
+        "unstructured": "Irvine, Judith T.1990Doublespeak. New York: Harper Collins. Mannheim, Bruce"
+      },
+      {
+        "key": "p_96_158",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1997.7.2.216"
+      },
+      {
+        "key": "p_97_159",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1997.7.1.3"
+      },
+      {
+        "key": "p_98_160",
+        "unstructured": "Irvine, Judith T.1937Principes et Usages de Bonne Education Moderne. Paris: Editions Flammarion. Silverstein, Michael"
+      },
+      {
+        "key": "p_99_161",
+        "unstructured": "Irvine, Judith T.1996Indexical Order and the Dialectics of Sociolinguistic Life. In SALSA, vol. 3. Risako Ide, Rebecca Parker, and Yukako Sunaoshi, eds. Pp. 266-295. Austin, TX: Department of Linguistics, University of Texas. Trechter, Sara"
+      },
+      {
+        "issue": "1",
+        "key": "p_100_162",
+        "first-page": "5",
+        "volume": "6",
+        "author": "Irvine Judith T",
+        "year": "1995",
+        "journal-title": "Issues in Applied Linguistics"
+      },
+      {
+        "key": "p_101_163",
+        "unstructured": "Irvine, Judith T.1973Marxism and the Philosophy of Language. Ladislav Matejka and I. R. Titunik, trans. Cambridge, MA: Harvard University Press."
+      }
+    ],
+    "container-title": [
+      "Journal of Linguistic Anthropology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1525%2Fjlin.2005.15.1.38",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "http://onlinelibrary.wiley.com/wol1/doi/10.1525/jlin.2005.15.1.38/fullpdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          2,
+          4
+        ]
+      ],
+      "date-time": "2021-02-04T23:55:51Z",
+      "timestamp": 1612482951000
+    },
+    "score": 35.52689,
+    "resource": {
+      "primary": {
+        "URL": "http://doi.wiley.com/10.1525/jlin.2005.15.1.38"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2005,
+          6
+        ]
+      ]
+    },
+    "references-count": 26,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2005,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1525/jlin.2005.15.1.38"
+    ],
+    "URL": "https://doi.org/10.1525/jlin.2005.15.1.38",
+    "ISSN": [
+      "1055-1360",
+      "1548-1395"
+    ],
+    "issn-type": [
+      {
+        "value": "1055-1360",
+        "type": "print"
+      },
+      {
+        "value": "1548-1395",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6666666666666666,
+      "title": [
+        "Enregisterment"
+      ],
+      "DOI": "10.3726/978-3-653-07095-8"
+    },
+    {
+      "score": 0.449438202247191,
+      "title": [
+        "In the Wake of Brands: De-Enregisterment and Re-Enregisterment"
+      ],
+      "DOI": "10.1017/sas.2026.10070"
+    },
+    {
+      "score": 0.4307692307692308,
+      "title": [
+        "Enregisterment in historical contexts"
+      ],
+      "DOI": "10.4324/9781003424925-3"
+    },
+    {
+      "score": 0.35555555555555557,
+      "title": [
+        "Footing, positioning, voice. Are we talking about the same things?"
+      ],
+      "DOI": "10.1017/cbo9780511584459.004"
+    }
+  ]
+}

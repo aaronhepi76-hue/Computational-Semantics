@@ -1,0 +1,257 @@
+[
+  {
+    "key": "levine1993social",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Social Foundations of Cognition",
+    "doi": "10.1146/annurev.ps.44.020193.003101"
+  },
+  {
+    "key": "callaghan2011early",
+    "score": 0.308,
+    "status": "needs_review",
+    "title": "II. STUDY 1—CONCEPTUAL UNDERSTANDING OF AMBIGUOUS FIGURES",
+    "doi": "10.1111/j.1540-5834.2011.00591.x"
+  },
+  {
+    "key": "kerr2004group",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Group Performance and Decision Making",
+    "doi": "10.1146/annurev.psych.55.090902.142009"
+  },
+  {
+    "key": "clark1991grounding",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Grounding in communication.",
+    "doi": "10.1037/10096-006"
+  },
+  {
+    "key": "bohn2018common",
+    "score": 0.283,
+    "status": "needs_review",
+    "title": "Leveraging Developmental Insights to Improve Early Childhood Education",
+    "doi": "10.1111/cdep.12266"
+  },
+  {
+    "key": "gumperz1992contextualization",
+    "score": 0.2,
+    "status": "needs_review",
+    "title": "Notes",
+    "doi": "10.1017/CBO9780511519253.011"
+  },
+  {
+    "key": "schieffelin1986language",
+    "status": "error",
+    "error": "404 Client Error: Not Found for url: https://api.crossref.org/works/10.1146/annurev.an.15.100186.001155",
+    "doi": "10.1146/annurev.an.15.100186.001155"
+  },
+  {
+    "key": "lucy1997linguistic",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Linguistic Relativity",
+    "doi": "10.1146/annurev.anthro.26.1.291"
+  },
+  {
+    "key": "spaepen2011number",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Number without a language model",
+    "doi": "10.1073/pnas.1015975108"
+  },
+  {
+    "key": "regier2005focal",
+    "score": 0.839,
+    "status": "needs_review",
+    "title": "Focal colors are universal after all",
+    "doi": "10.1073/pnas.0503281102"
+  },
+  {
+    "key": "swidler1994new",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The New Sociology of Knowledge",
+    "doi": "10.1146/annurev.so.20.080194.001513"
+  },
+  {
+    "key": "medina2011relevance",
+    "score": 0.736,
+    "status": "needs_review",
+    "title": "The Relevance of Credibility Excess in a Proportional View of Epistemic Injustice: Differential Epistemic Authority and the Social Imaginary",
+    "doi": "10.1080/02691728.2010.534568"
+  },
+  {
+    "key": "hardwig1985epistemic",
+    "score": 0.234,
+    "status": "needs_review",
+    "title": "Thinking Matter: Materialism in Eighteenth-Century Britain.",
+    "doi": "10.2307/2026407"
+  },
+  {
+    "key": "hardwig1991role",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The Role of Trust in Knowledge",
+    "doi": "10.2307/2027007"
+  },
+  {
+    "key": "lazer2018science",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The science of fake news",
+    "doi": "10.1126/science.aao2998"
+  },
+  {
+    "key": "scribner1981psychology",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The Psychology of Literacy ",
+    "doi": "10.4159/harvard.9780674433014"
+  },
+  {
+    "key": "adams2001bounds",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The bounds of cognition",
+    "doi": "10.1080/09515080120033571"
+  },
+  {
+    "key": "menary2010cognitive",
+    "status": "error",
+    "error": "404 Client Error: Not Found for url: https://api.crossref.org/works/10.1057/9780230270866",
+    "doi": "10.1057/9780230270866"
+  },
+  {
+    "key": "mercier2017enigma",
+    "status": "error",
+    "error": "404 Client Error: Not Found for url: https://api.crossref.org/works/10.4159/9780674977846",
+    "doi": "10.4159/9780674977846"
+  },
+  {
+    "key": "gumperz1982discourse",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Discourse Strategies",
+    "doi": "10.1017/CBO9780511611834"
+  },
+  {
+    "key": "gentner2003language",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Language in Mind Advances in the Study of Language and Thought",
+    "doi": "10.7551/mitpress/4117.001.0001"
+  },
+  {
+    "key": "latour1979laboratory",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Laboratory Life The Construction of Scientific Facts",
+    "doi": "10.1515/9781400820412"
+  },
+  {
+    "key": "shapin1985leviathan",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Leviathan and the Air-Pump Hobbes, Boyle, and the Experimental Life",
+    "doi": "10.1515/9781400838493"
+  },
+  {
+    "key": "longino1990science",
+    "status": "error",
+    "error": "404 Client Error: Not Found for url: https://api.crossref.org/works/10.1515/9780691216346",
+    "doi": "10.1515/9780691216346"
+  },
+  {
+    "key": "longino2002fate",
+    "score": 0.289,
+    "status": "needs_review",
+    "title": "Rehearsals of Manhood Athenian Drama as Social Practice",
+    "doi": "10.1515/9780691213729"
+  },
+  {
+    "key": "goldman1999knowledge",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Knowledge in a Social World",
+    "doi": "10.1093/0198238207.001.0001"
+  },
+  {
+    "key": "kidd2017routledge",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The Routledge Handbook of Epistemic Injustice",
+    "doi": "10.4324/9781315212043"
+  },
+  {
+    "key": "collins1990black",
+    "score": 0.44,
+    "status": "needs_review",
+    "title": "Black Feminist Thought",
+    "doi": "10.4324/9780203900055"
+  },
+  {
+    "key": "kohn2008trust",
+    "score": 0.118,
+    "status": "needs_review",
+    "title": "Old French A Concise Handbook",
+    "doi": "10.1017/CBO9780511620966"
+  },
+  {
+    "key": "zagzebski2012epistemic",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Epistemic Authority A Theory of Trust, Authority, and Autonomy in Belief",
+    "doi": "10.1093/acprof:oso/9780199936472.001.0001"
+  },
+  {
+    "key": "sidnell2013handbook",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The Handbook of Conversation Analysis",
+    "doi": "10.1002/9781118325001"
+  },
+  {
+    "key": "sacks1974simplest",
+    "score": 0.974,
+    "status": "direct_doi_match",
+    "title": "A simplest systematics for the organization of turn-taking for conversation",
+    "doi": "10.1353/lan.1974.0010"
+  },
+  {
+    "key": "goodwin1990conversation",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Conversation Analysis",
+    "doi": "10.1146/annurev.an.19.100190.001435"
+  },
+  {
+    "key": "grice1975logic",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Logic and Conversation",
+    "doi": "10.1163/9789004368811_003"
+  },
+  {
+    "key": "collins2004interaction",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Interaction Ritual Chains ",
+    "doi": "10.1515/9781400851744"
+  },
+  {
+    "key": "kitcher1993advancement",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "The Advancement of Science Science Without Legend, Objectivity Without Illusions",
+    "doi": "10.1093/0195096533.001.0001"
+  },
+  {
+    "key": "harding1991whose",
+    "score": 1.0,
+    "status": "direct_doi_match",
+    "title": "Whose Science? Whose Knowledge? Thinking from Women's Lives",
+    "doi": "10.7591/9781501712951"
+  }
+]

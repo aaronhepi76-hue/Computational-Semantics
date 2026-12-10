@@ -1,0 +1,185 @@
+====================================================================================================
+main condition 2a: unconstrained=() rep_f_full=False gamma=('cf', 'ch', 'cw', 'cv') sub_bg=('cu',)
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_2a, question_id=q_2a"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+main condition 2b: unconstrained=('cw', 'cv') rep_f_full=False gamma=('cf', 'ch', 'cw', 'cv') sub_bg=('cu',)
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_2b, question_id=q_2b"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=True
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+main condition 2c: unconstrained=('ch',) rep_f_full=False gamma=('cf', 'ch', 'cw', 'cv') sub_bg=('cu',)
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_2c, question_id=q_2c"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_cf', 'k_ch', 'k_cw', 'k_cv'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[0], [1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+main condition 2d: unconstrained=('cf',) rep_f_full=False gamma=('cf', 'ch', 'cw', 'cv') sub_bg=('cu',)
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_2d, question_id=q_2d"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: ["BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"]
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+main condition 2e: unconstrained=('cf', 'ch', 'cw', 'cv') rep_f_full=True gamma=('cf', 'ch', 'cw', 'cv') sub_bg=('cu',)
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_2e, question_id=q_2e"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_cf', 'k_ch', 'k_cw', 'k_cv'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[0], [1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=[] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=True
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=True
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: True
+
+2a is not certified; fallback (allowed once): move k_cu from subnetwork_background into Gamma
+
+====================================================================================================
+fb_ condition 2a: unconstrained=() rep_f_full=False gamma=('cu', 'cf', 'ch', 'cw', 'cv') sub_bg=()
+check_account: status=certified Account=True ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=None
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_fb_2a, question_id=q_fb_2a"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+fb_ condition 2b: unconstrained=('cw', 'cv') rep_f_full=False gamma=('cu', 'cf', 'ch', 'cw', 'cv') sub_bg=()
+check_account: status=certified Account=True ExposureComplete=True F1=True F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=None
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_fb_2b, question_id=q_fb_2b"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"1,b0": [[0]], "set_u1,b0": [[1]], "rep_f,b0": [[1]], "del_w,b0": [[0]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=True
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+fb_ condition 2c: unconstrained=('ch',) rep_f_full=False gamma=('cu', 'cf', 'ch', 'cw', 'cv') sub_bg=()
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_fb_2c, question_id=q_fb_2c"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_cu', 'k_cf', 'k_ch', 'k_cw', 'k_cv'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[0], [1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+fb_ condition 2d: unconstrained=('cf',) rep_f_full=False gamma=('cu', 'cf', 'ch', 'cw', 'cv') sub_bg=()
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_fb_2d, question_id=q_fb_2d"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: ["BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"]
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=False
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=False
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+fb_ condition 2e: unconstrained=('cf', 'ch', 'cw', 'cv') rep_f_full=True gamma=('cu', 'cf', 'ch', 'cw', 'cv') sub_bg=()
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_fb_2e, question_id=q_fb_2e"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] clamping_comps=['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw']
+  reason: Factor ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_cu', 'k_cf', 'k_ch', 'k_cw', 'k_cv'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"1,b0": [[0], [1]], "set_u1,b0": [[0], [1]], "rep_f,b0": [[0], [1]], "del_w,b0": [[0], [1]]}
+  pair 1,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair set_u1,b0: kind=port_set sets_queried=False tau_replaces_gamma=['k_cu'] noop=False
+  pair rep_f,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_cf'] noop=True
+  pair del_w,b0: kind=comp_delete sets_queried=False tau_replaces_gamma=['k_cw'] noop=True
+infer_respect: production
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+SUMMARY
+main 2a: status=refuted NonCircular=True nc_clause=None branch=None strict_baseline=certified/None
+main 2b: status=refuted NonCircular=True nc_clause=None branch=None strict_baseline=certified/None
+main 2c: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=refuted/NC-3
+main 2d: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=certified/None
+main 2e: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=refuted/NC-3
+fallback 2a: status=certified NonCircular=True nc_clause=None branch=None strict_baseline=certified/None
+fallback 2b: status=certified NonCircular=True nc_clause=None branch=None strict_baseline=certified/None
+fallback 2c: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=refuted/NC-3
+fallback 2d: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=certified/None
+fallback 2e: status=refuted NonCircular=False nc_clause=NC-2b branch=(iv) strict_baseline=refuted/NC-3

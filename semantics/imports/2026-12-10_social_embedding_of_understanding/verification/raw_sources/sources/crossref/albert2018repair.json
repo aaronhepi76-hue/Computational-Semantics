@@ -1,0 +1,963 @@
+{
+  "query": {
+    "key": "albert2018repair",
+    "title": "Repair: The interface between interaction and cognition",
+    "year": 2018,
+    "domain": "conversation_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          5
+        ]
+      ],
+      "date-time": "2026-12-05T18:04:48Z",
+      "timestamp": 1796493888689,
+      "version": "4.11.3"
+    },
+    "reference-count": 117,
+    "publisher": "Wiley",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2018,
+              5,
+              10
+            ]
+          ],
+          "date-time": "2018-05-10T00:00:00Z",
+          "timestamp": 1525910400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 39,
+        "URL": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100000266",
+        "name": "Engineering and Physical Sciences Research Council",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/501100000266",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      },
+      {
+        "DOI": "10.13039/501100000690",
+        "name": "Research Councils UK",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "EP/G03723X/1"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "EP/G03723X/1"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100000690",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2018,
+          4
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    Conversational repair is the process people use to detect and resolve problems of speaking, hearing, and understanding. Through repair, participants in social interaction display how they establish and maintain communication and mutual understanding. We argue that repair provides a crucial theoretical interface for research between diverse approaches to studying human interaction. We provide an overview of conversation analytic findings about repair in order to encourage further cross‐disciplinary research involving both detailed inductive inquiry and more theory‐driven experimental approaches. We outline\n                    <jats:styled-content style=\"fixed-case\">CA</jats:styled-content>\n                    's main typologies of repair and its methodological rationale, and we provide transcripts and examples that readers can explore for themselves using open data from online corpora. Since participants in interaction use repair to deal with problems as they emerge at the surface level of talk, we conclude that repair can be a point of convergence for studying mis/communication from multiple methodological perspectives.\n                  </jats:p>",
+    "DOI": "10.1111/tops.12339",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          10
+        ]
+      ],
+      "date-time": "2018-05-10T22:27:47Z",
+      "timestamp": 1525991267000
+    },
+    "page": "279-313",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 106,
+    "title": [
+      "Repair: The Interface Between Interaction and Cognition"
+    ],
+    "prefix": "10.1111",
+    "volume": "10",
+    "author": [
+      {
+        "given": "Saul",
+        "family": "Albert",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering and Computer Science Queen Mary University of London"
+          },
+          {
+            "name": "Department of Psychology Tufts University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "J. P.",
+        "family": "de Ruiter",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Department of Psychology Tufts University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          10
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_6_2_1",
+        "first-page": "399",
+        "article-title": "Rhythmical coordination of performers and audience in partner dance. Delineating improvised and choreographed interaction",
+        "volume": "3",
+        "author": "Albert S.",
+        "year": "2015",
+        "journal-title": "Etnografia e ricerca qualitativa"
+      },
+      {
+        "key": "e_1_2_6_3_1",
+        "unstructured": "Albert S. De Ruiter J. P. &De Ruiter L.(2015).The CABNC. Available athttps://saulalbert.github.io/CABNC/. Accessed March 21 2018."
+      },
+      {
+        "key": "e_1_2_6_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/002383099103400404"
+      },
+      {
+        "key": "e_1_2_6_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2016.1234614"
+      },
+      {
+        "key": "e_1_2_6_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2012.646742"
+      },
+      {
+        "key": "e_1_2_6_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1460-2466.2006.00314.x"
+      },
+      {
+        "key": "e_1_2_6_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0190272513498398"
+      },
+      {
+        "key": "e_1_2_6_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461445617734346"
+      },
+      {
+        "key": "e_1_2_6_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/00238309010440020101"
+      },
+      {
+        "key": "e_1_2_6_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jmla.2000.2753"
+      },
+      {
+        "key": "e_1_2_6_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/10096-006"
+      },
+      {
+        "key": "e_1_2_6_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(02)00017-3"
+      },
+      {
+        "key": "e_1_2_6_14_1",
+        "volume-title": "Elements of discourse understanding",
+        "author": "Clark H. H.",
+        "year": "1981"
+      },
+      {
+        "key": "e_1_2_6_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/9781139022767"
+      },
+      {
+        "key": "e_1_2_6_16_1",
+        "volume-title": "Audio BNC: The audio edition of the Spoken British National Corpus",
+        "author": "Coleman J.",
+        "year": "2012"
+      },
+      {
+        "key": "e_1_2_6_17_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14417040600667285"
+      },
+      {
+        "key": "e_1_2_6_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/ais.6.02rui"
+      },
+      {
+        "key": "e_1_2_6_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2017.1262050"
+      },
+      {
+        "key": "e_1_2_6_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2478/opli-2014-0007"
+      },
+      {
+        "key": "e_1_2_6_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/opli-2016-0002"
+      },
+      {
+        "key": "e_1_2_6_22_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0136100"
+      },
+      {
+        "key": "e_1_2_6_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0078273"
+      },
+      {
+        "key": "e_1_2_6_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0378-2166(97)89759-7"
+      },
+      {
+        "key": "e_1_2_6_25_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.26530/OAPEN_630828"
+      },
+      {
+        "key": "e_1_2_6_26_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0163853X.2014.992680"
+      },
+      {
+        "key": "e_1_2_6_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pragma.2010.02.006"
+      },
+      {
+        "key": "e_1_2_6_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511635670.004"
+      },
+      {
+        "key": "e_1_2_6_29_1",
+        "volume-title": "Studies in ethnomethodology",
+        "author": "Garfinkel H.",
+        "year": "1967"
+      },
+      {
+        "key": "e_1_2_6_30_1",
+        "volume-title": "Ethnomethodology's program: Working out Durkheim's aphorism",
+        "author": "Garfinkel H.",
+        "year": "2002"
+      },
+      {
+        "key": "e_1_2_6_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-94-010-0572-2_14"
+      },
+      {
+        "key": "e_1_2_6_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3765/sp.7.9"
+      },
+      {
+        "key": "e_1_2_6_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1475-682X.1980.tb00024.x"
+      },
+      {
+        "key": "e_1_2_6_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00148127"
+      },
+      {
+        "key": "e_1_2_6_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0378-2166(99)00096-X"
+      },
+      {
+        "issue": "1",
+        "key": "e_1_2_6_36_1",
+        "first-page": "51",
+        "article-title": "Gesture and coparticipation in the activity of searching for a word",
+        "volume": "62",
+        "author": "Goodwin M.",
+        "year": "1986",
+        "journal-title": "Semiotica"
+      },
+      {
+        "key": "e_1_2_6_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5087/dad.2011.109"
+      },
+      {
+        "key": "e_1_2_6_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110291278.3"
+      },
+      {
+        "key": "e_1_2_6_39_1",
+        "unstructured": "Hamblen D.(1986).Only the limits of our imagination: An exclusive interview with rear admiral grace m. hopper. Available at:http://www.doncio.navy.mil/chips/ArticleDetails.aspx?id=3563. Accessed 02/27/2018."
+      },
+      {
+        "key": "e_1_2_6_40_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/tops.12336"
+      },
+      {
+        "key": "e_1_2_6_41_1",
+        "volume-title": "2015 aaai spring symposium series: Turn‐taking and coordination in human‐machine interaction",
+        "author": "Healey P. G. T.",
+        "year": "2015"
+      },
+      {
+        "key": "e_1_2_6_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0098598"
+      },
+      {
+        "key": "e_1_2_6_43_1",
+        "first-page": "539",
+        "volume-title": "Proceedings of the 25th Annual Conference of the Cognitive Science Society, July 31 ‐ August 2 2003, Boston, Massachusetts",
+        "author": "Healey P. G. T.",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_6_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.wocn.2010.08.002"
+      },
+      {
+        "key": "e_1_2_6_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118325001.ch4"
+      },
+      {
+        "key": "e_1_2_6_46_1",
+        "first-page": "299",
+        "volume-title": "Structures of social action: Studies in conversation analysis",
+        "author": "Heritage J.",
+        "year": "1984"
+      },
+      {
+        "key": "e_1_2_6_47_1",
+        "volume-title": "Garfinkel and ethnomethodology",
+        "author": "Heritage J.",
+        "year": "1984"
+      },
+      {
+        "key": "e_1_2_6_48_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "255",
+        "DOI": "10.1017/CBO9780511486746.012",
+        "volume-title": "Person reference in interaction: Linguistic, cultural and social perspectives",
+        "author": "Heritage J.",
+        "year": "2007"
+      },
+      {
+        "key": "e_1_2_6_49_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pragma.2009.09.008"
+      },
+      {
+        "key": "e_1_2_6_50_1",
+        "first-page": "151",
+        "volume-title": "Research methods in psycholinguistics: A practical guide",
+        "author": "Hoey E. M.",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_6_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-319-50422-3_8"
+      },
+      {
+        "key": "e_1_2_6_52_1",
+        "first-page": "106",
+        "volume-title": "Embodied interaction: Language and body in the material world",
+        "author": "Iwasaki S.",
+        "year": "2011"
+      },
+      {
+        "key": "e_1_2_6_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500004334"
+      },
+      {
+        "key": "e_1_2_6_54_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "86",
+        "DOI": "10.21832/9781800418226-006",
+        "volume-title": "Talk and social organization",
+        "author": "Jefferson G.",
+        "year": "1987"
+      },
+      {
+        "key": "e_1_2_6_55_1",
+        "first-page": "107",
+        "volume-title": "Repairing the broken surface of talk: Managing problems in speaking, hearing, and understanding in conversation",
+        "author": "Jefferson G.",
+        "year": "2017"
+      },
+      {
+        "key": "e_1_2_6_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2010.518065"
+      },
+      {
+        "issue": "250",
+        "key": "e_1_2_6_57_1",
+        "article-title": "The intersection of turn‐taking and repair: The timing of other‐initiations of repair in conversation",
+        "volume": "6",
+        "author": "Kendrick K. H.",
+        "year": "2015",
+        "journal-title": "Frontiers in Psychology"
+      },
+      {
+        "key": "e_1_2_6_58_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2478/opli-2014-0009"
+      },
+      {
+        "key": "e_1_2_6_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2017.1267911"
+      },
+      {
+        "key": "e_1_2_6_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0163853X.2014.955997"
+      },
+      {
+        "key": "e_1_2_6_61_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2016.1201737"
+      },
+      {
+        "key": "e_1_2_6_62_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/9781118325001.ch12"
+      },
+      {
+        "key": "e_1_2_6_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198524519.003.0006"
+      },
+      {
+        "key": "e_1_2_6_64_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pragma.2009.09.004"
+      },
+      {
+        "key": "e_1_2_6_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620874.005"
+      },
+      {
+        "key": "e_1_2_6_66_1",
+        "first-page": "95",
+        "volume-title": "Conversational repair and human understanding",
+        "author": "Lerner G. H.",
+        "year": "2013"
+      },
+      {
+        "key": "e_1_2_6_67_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(83)90026-4"
+      },
+      {
+        "key": "e_1_2_6_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511813313"
+      },
+      {
+        "key": "e_1_2_6_69_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2015.00731"
+      },
+      {
+        "key": "e_1_2_6_70_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/text.1.2000.20.4.517"
+      },
+      {
+        "key": "e_1_2_6_71_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pragma.2008.12.006"
+      },
+      {
+        "key": "e_1_2_6_72_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/opli-2016-0001"
+      },
+      {
+        "key": "e_1_2_6_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2015.01326"
+      },
+      {
+        "key": "e_1_2_6_74_1",
+        "first-page": "173",
+        "volume-title": "Handbook of symbolic interactionism",
+        "author": "Maynard D. W.",
+        "year": "2003"
+      },
+      {
+        "key": "e_1_2_6_75_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pragma.2017.03.001"
+      },
+      {
+        "key": "e_1_2_6_76_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1750481313510815"
+      },
+      {
+        "key": "e_1_2_6_77_1",
+        "first-page": "122",
+        "volume-title": "Proceedings of Brandial06 The 10th Workshop on the Semantics and Pragmatics of Dialogue (SEMDIAL)",
+        "author": "Mills G.",
+        "year": "2006"
+      },
+      {
+        "key": "e_1_2_6_78_1",
+        "unstructured": "Mondada L.(2014a).Conventions for multimodal transcription. Available at:https://franz.unibas.ch/fileadmin/franz/user_upload/redaktion/Mondada_conv_multimodality.pdf. Accessed March 22 2018."
+      },
+      {
+        "key": "e_1_2_6_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1461445613515325"
+      },
+      {
+        "key": "e_1_2_6_80_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/josl.1_12177"
+      },
+      {
+        "key": "e_1_2_6_81_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2015.1025499"
+      },
+      {
+        "key": "e_1_2_6_82_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2015.993840"
+      },
+      {
+        "key": "e_1_2_6_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/csla.1995.0002"
+      },
+      {
+        "key": "e_1_2_6_84_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X04000056"
+      },
+      {
+        "key": "e_1_2_6_85_1",
+        "first-page": "227",
+        "volume-title": "A body and its involvements: Adjusting action for multiactivity in social interaction: Beyond multitasking",
+        "author": "Raymond G.",
+        "year": "2014"
+      },
+      {
+        "key": "e_1_2_6_86_1",
+        "first-page": "261",
+        "volume-title": "Conversational repair and human understanding",
+        "author": "Robinson J. D.",
+        "year": "2013"
+      },
+      {
+        "key": "e_1_2_6_87_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2014.900214"
+      },
+      {
+        "key": "e_1_2_6_88_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780190210557.001.0001"
+      },
+      {
+        "key": "e_1_2_6_89_1",
+        "first-page": "413",
+        "volume-title": "Structures of social action: Studies in conversation analysis",
+        "author": "Sacks H.",
+        "year": "1984"
+      },
+      {
+        "key": "e_1_2_6_90_1",
+        "doi-asserted-by": "crossref",
+        "first-page": "54",
+        "DOI": "10.21832/9781800418226-004",
+        "volume-title": "Talk and social organization",
+        "author": "Sacks H.",
+        "year": "1987"
+      },
+      {
+        "key": "e_1_2_6_91_1",
+        "first-page": "ix",
+        "volume-title": "Harvey Sacks: Lectures on Conversation",
+        "author": "Schegloff E. A.",
+        "year": "1995"
+      },
+      {
+        "key": "e_1_2_6_92_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1974.0010"
+      },
+      {
+        "key": "e_1_2_6_93_1",
+        "first-page": "261",
+        "volume-title": "Syntax and semantics 12",
+        "author": "Schegloff E. A.",
+        "year": "1979"
+      },
+      {
+        "key": "e_1_2_6_94_1",
+        "first-page": "71",
+        "volume-title": "Analyzing discourse: Text and talk",
+        "author": "Schegloff E. A.",
+        "year": "1982"
+      },
+      {
+        "key": "e_1_2_6_95_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/ling.1987.25.1.201"
+      },
+      {
+        "key": "e_1_2_6_96_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/229903"
+      },
+      {
+        "key": "e_1_2_6_97_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi2601_5"
+      },
+      {
+        "key": "e_1_2_6_98_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/230911"
+      },
+      {
+        "key": "e_1_2_6_99_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/applin/21.2.205"
+      },
+      {
+        "key": "e_1_2_6_100_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511791208"
+      },
+      {
+        "key": "e_1_2_6_101_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351810903471282"
+      },
+      {
+        "key": "e_1_2_6_102_1",
+        "first-page": "41",
+        "volume-title": "Conversational repair and human understanding",
+        "author": "Schegloff E. A.",
+        "year": "2013"
+      },
+      {
+        "key": "e_1_2_6_103_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1977.0041"
+      },
+      {
+        "key": "e_1_2_6_104_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/semi.1973.8.4.289"
+      },
+      {
+        "key": "e_1_2_6_105_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/S15327973RLSI3603_02"
+      },
+      {
+        "key": "e_1_2_6_106_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/obo/9780199772810-0062"
+      },
+      {
+        "key": "e_1_2_6_107_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2015.993838"
+      },
+      {
+        "key": "e_1_2_6_108_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15327973rlsi3802_1"
+      },
+      {
+        "key": "e_1_2_6_109_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2015.993837"
+      },
+      {
+        "key": "e_1_2_6_110_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0903616106"
+      },
+      {
+        "key": "e_1_2_6_111_1",
+        "first-page": "1",
+        "volume-title": "Person Reference in Interaction: Linguistic, Cultural and Social Perspectives",
+        "author": "Stivers T.",
+        "year": "2007"
+      },
+      {
+        "key": "e_1_2_6_112_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/pbns.196"
+      },
+      {
+        "key": "e_1_2_6_113_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00142993"
+      },
+      {
+        "key": "e_1_2_6_114_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2011.544136"
+      },
+      {
+        "key": "e_1_2_6_115_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/sls.2014.0014"
+      },
+      {
+        "key": "e_1_2_6_116_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01638538609544649"
+      },
+      {
+        "key": "e_1_2_6_117_1",
+        "first-page": "567",
+        "volume-title": "Papers from the 6th Regional Meeting of the Chicago Linguistic Society",
+        "author": "Yngve V. H.",
+        "year": "1970"
+      },
+      {
+        "key": "e_1_2_6_118_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08351813.2016.1196551"
+      }
+    ],
+    "container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Ftops.12339",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/tops.12339",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          13
+        ]
+      ],
+      "date-time": "2023-09-13T16:44:28Z",
+      "timestamp": 1694623468000
+    },
+    "score": 29.836311,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/tops.12339"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          4
+        ]
+      ]
+    },
+    "references-count": 117,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            4
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/tops.12339"
+    ],
+    "URL": "https://doi.org/10.1111/tops.12339",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "1756-8757",
+      "1756-8765"
+    ],
+    "issn-type": [
+      {
+        "value": "1756-8757",
+        "type": "print"
+      },
+      {
+        "value": "1756-8765",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          4
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2017-09-07",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2018-02-23",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2018-05-10",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.6722689075630253,
+      "title": [
+        "New players at the interface between transcription and DNA repair"
+      ],
+      "DOI": "10.70675/cc1e96b9ze648z4edbzabccz5daa0423cd5f"
+    },
+    {
+      "score": 0.6476190476190476,
+      "title": [
+        "Interface between folk mind and intuitive cognition"
+      ],
+      "DOI": "10.4324/9781003377757-8"
+    },
+    {
+      "score": 0.4942528735632184,
+      "title": [
+        "The interface between intrapsychic and interpersonal processes: Cognition, emotion, and self as adaptations to other people."
+      ],
+      "DOI": "10.1037/10286-004"
+    },
+    {
+      "score": 0.3619047619047619,
+      "title": [
+        "Between Intuition and Interface: The Directorial Cognition–HCI (DC-HCI) Framework for Designing Applied AI Interaction Systems in Contemporary Theatre Rehearsal"
+      ],
+      "DOI": "10.2139/ssrn.7519000"
+    }
+  ]
+}

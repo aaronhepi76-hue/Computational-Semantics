@@ -31,6 +31,7 @@ sources:
   - semantics/audit/05_owner_additions_audit.md
   - semantics/audit/06_reader_guide_comparison_and_kernel_check.md
   - semantics/audit/07_kernel_followup_fidelity_and_clamp.md
+  - semantics/audit/08_imported_packages_verification.md
   - review/11_neurosymbolic.md
   - bibliography/verification/11_neurosymbolic_planning_p1.json
   - src/fable_harness/
@@ -107,6 +108,8 @@ the design conversation, except the two that A4 and A9 cover.
 | B10 | Is ReasonUse's recoding clause relative to resources? (CP-L5) | B | Take up; evidence does not pick the form |
 | B11 | Is the user-supplied reader's guide a reliable guide to the baseline? | B | Use it with audit 06's list of differences |
 | B12 | Which default time and size limits should the kernel use? | B | Record current values as provisional; revisit after A15 |
+
+Section 7 lists candidate additions X1 to X20 from the external review of 2026-12-10 (audit 08); they are not yet worked up and are not part of this table.
 
 ## 3. Group A: decisions needed before the notation's design document
 
@@ -458,3 +461,34 @@ Whether the kernel already applies each without approval (checked in `src/fable_
 - **Spec 00 Decision 3** (schema rules for the twelve-tool form): treated as overtaken by the interface redesign the plan sets out ("After this plan", item 1), which the notation's design document will settle. No sign-off was found. Its sub-question on how pairs are written (L5-07) goes to that design.
 - **Spec 00 Decision 8, second half** (approve the package layout for kickoff): overtaken; `src/fable_harness/` and `tests/fable_harness/` exist (audit 05 L4-02), without a recorded sign-off. The first half is A3.
 - **Spec 00 Decision 5, timeout part** (a timeout is never turned into another verdict): implemented in spec 03 §7.3 and in the kernel's clean timeouts (CHANGELOG, L7-03), without a recorded sign-off. The open questions are A15, A17 and B12.
+
+## 7. Candidate additions after the external review of 2026-12-10 (not yet worked up)
+
+These items come from audit 08 (`semantics/audit/08_imported_packages_verification.md`,
+section 6), which verified two owner-supplied packages. They have no options or
+recommendations yet, and nothing here is approved. "P1" is the CFS research review
+(`semantics/imports/2026-12-10_cfs_research_review/`) and "P2" the review of the social
+embedding of understanding (`semantics/imports/2026-12-10_social_embedding_of_understanding/`).
+
+| Id | Decision in one plain sentence | Source (audit 08 section; package file) | Touches |
+|---|---|---|---|
+| X1 | Decide CFS-S02 on its own: full value bijections, replacement and port-setting alignment, a proof of the Derivation 1 corollary, hypothesis-drop controls. | audit 08 §3.1, §5 rec 1.1; P1 `review/07` §1.1 | B1 |
+| X2 | After A7, state Derivation 11's conditions: compatibility, nonempty anchors (empty-anchor case unanalysed), exposure, scope inclusion in the category sentence (line 234). | audit 08 §3.1, §5 rec 1.2; P1 `review/07` §1.2 | A7, A8, B1 |
+| X3 | Split CFS-S09 so the (I2) domain clause and dropping redundant metric/Lipschitz clauses are decided apart from the (CT2) change L4-09 rejects. | audit 08 §3.1, §5 recs 1.3, 4.3; P1 `review/07` §1.3, §4 | B1 |
+| X4 | Withdraw or replace CFS-S07, after testing whether `Build` already rejects padding; give any new clause a witness and a near-neighbour control. | audit 08 §3.1, §5 rec 2; P1 `review/07` §2 | B1 |
+| X5 | Encode CFS-S10's CA-2 witness under one named causal-abstraction definition before calling it verified (L3-06). | audit 08 §5 rec 4.4; P1 `review/07` §4 | B1 |
+| X6 | Make CFS-S12 separate proved, cited and conjectured complexity results and withdraw "exact FPT" (L3-04, L3-05). | audit 08 §5 rec 4.5; P1 `review/07` §4 | B1, A15, B12 |
+| X7 | Record who wrote an account's evaluator, and keep evaluator ids after failure or narrowing as contract ids are kept. | audit 08 §3.3, §5 rec 5.7; P1 `review/07` §5, `review/05` §5 | A13 |
+| X8 | Declare or restrict the translation maps admitted in fidelity, against arbitrary-map triviality, and test this (experiment 7A). | audit 08 §3.3, §5 rec 7A; P1 `review/07` §7A, `review/05` §2 | none |
+| X9 | Give informal requirements a place, since targets and transports are defined only between organizations. | audit 08 §3.3; P1 `review/05` §5 | none |
+| X10 | Decide whether to run any of experiments 7B–7E (translation fidelity, method construction, interactive criticism, evaluator revision). | audit 08 §5 recs 7B–7E; P1 `review/07` §7 | B10 (7D) |
+| X11 | Define `ProducesVia` (line 553) and the license Lic in (K2) (line 495), which the baseline uses but never defines. | audit 08 §3.3, §4.5; P1 `review/05` §3; P2 `notes/04` §7 | none |
+| X12 | Record provenance as a layered history of distinct events, including institutional authorization (in tension with line 89 unless modelled as Lic); pass 4 calls layered provenance new, while pass 9 finds four of its five kinds already in the baseline. | audit 08 §3.4, §4.5; P1 `review/04`; P2 `notes/04` §7 (I2) | B7, C6 |
+| X13 | Distinguish joint commitment, a group attitude, from the sum of members' states. | audit 08 §4.5; P2 `notes/04` §7 (I5) | none |
+| X14 | Count receipts sharing an upstream source once, with a rule for counting receipts, without which independence changes no verdict. | audit 08 §4.5; P2 `notes/04` §7 (I6) | none |
+| X15 | Record which rival each added job rules out, beyond line 409. | audit 08 §3.4; P1 `review/04` §1 | none |
+| X16 | Require a mechanistic justification for what Θ supplies. | audit 08 §3.4; P1 `review/04` §2 | none |
+| X17 | Synthesise cluster E (notes 22, 23, 27) into chapters, matrix, report and agenda, under ADR-0006. | audit 08 §3.3, §5 recs 6.1–6.5; P1 `review/07` §6 | none (evidential layers) |
+| X18 | Decide whether any package reference enters `bibliography/references.bib` through the normal pipeline, after settling key clashes and removing review DOIs. | audit 08 §3.4, §4.1; P1 `supplementary/references.bib`; P2 `references/references.bib` | none |
+| X19 | Check claims resting on package 1's books (for example interactive reasoning and post-hoc reasons from *The Enigma of Reason*) against the books before any use. | audit 08 §3.2–§3.4, §4.5; P1 `review/04` §4; P2 `notes/04` §7 (I4) | none |
+| X20 | Take up the review's consolidated formal amendment as a milestone, and name it so as not to clash with audit 07. | audit 08 §3.2, §5 row M; P1 `review/07`, "Suggested single next milestone" | B1, B2 |

@@ -1,0 +1,63 @@
+{
+  "id": "https://openalex.org/W4391942149",
+  "doi": "https://doi.org/10.1007/s43681-024-00425-6",
+  "title": "Formalizing ethical principles within AI systems: experts’ opinions on why (not) and how to do it",
+  "publication_year": 2024,
+  "authors": [
+    "Franziska Poszler",
+    "Edy Portmann",
+    "Christoph Lütge"
+  ],
+  "primary_location": {
+    "id": "doi:10.1007/s43681-024-00425-6",
+    "doi": "https://doi.org/10.1007/s43681-024-00425-6",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1007/s43681-024-00425-6",
+    "pdf_url": "https://link.springer.com/content/pdf/10.1007/s43681-024-00425-6.pdf",
+    "source": {
+      "id": "https://openalex.org/S4210170699",
+      "display_name": "AI and Ethics",
+      "issn_l": "2730-5953",
+      "issn": [
+        "2730-5953",
+        "2730-5961"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "cwts-core",
+        "jufo-1",
+        "norway-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319965",
+      "host_organization_name": "Springer Nature",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+        "Springer Nature"
+      ],
+      "type": "journal"
+    },
+    "license": "cc-by",
+    "license_id": "https://openalex.org/licenses/cc-by",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "AI and Ethics",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://link.springer.com/content/pdf/10.1007/s43681-024-00425-6.pdf",
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "AI systems are increasingly put into contexts where computed decisions must be guided by ethical considerations. To develop ethically grounded algorithms and technologies, scholars have suggested computational ethics as an essential frontier, which aims to translate ethical principles into computer code. However, computational ethics has received little attention in academic literature so far, with existing work mainly focusing on its technical implementation, while many open questions concerning its (societal and ethical) implications still need to be resolved. Therefore, in this study, we interviewed 12 experts from philosophy, AI and cognitive sciences to shed light on computational ethics beyond a technical perspective. Findings suggest that indicated supporting and opposing arguments can be clustered into pragmatic/practical, societal and epistemic reasons, all of which need to be contemplated when engaging in computational ethics and developing resulting artificial moral agents. Furthermore, the mentioned recommendations for companies’ technological design and development, for industry’s governance measures and academia’s research endeavors are recapitulated and summarized in a holistic framework that aims to facilitate a reflected implementation of ‘ethics in and by design’ in the future.",
+  "type": "article"
+}

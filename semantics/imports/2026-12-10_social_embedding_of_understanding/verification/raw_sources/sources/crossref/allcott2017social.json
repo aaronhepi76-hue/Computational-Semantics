@@ -1,0 +1,161 @@
+{
+  "query": {
+    "key": "allcott2017social",
+    "title": "Social media and fake news in the 2016 election",
+    "year": 2017,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "institution": [
+      {
+        "name": "National Bureau of Economic Research",
+        "acronym": [
+          "NBER"
+        ],
+        "place": [
+          "Cambridge, MA"
+        ]
+      }
+    ],
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T19:58:20Z",
+      "timestamp": 1796846300807,
+      "version": "4.11.3"
+    },
+    "publisher-location": "Cambridge, MA",
+    "reference-count": 0,
+    "publisher": "National Bureau of Economic Research",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "DOI": "10.3386/w23089",
+    "type": "report",
+    "created": {
+      "date-parts": [
+        [
+          2017,
+          1,
+          23
+        ]
+      ],
+      "date-time": "2017-01-23T21:53:04Z",
+      "timestamp": 1485208384000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 361,
+    "title": [
+      "Social Media and Fake News in the 2016 Election"
+    ],
+    "prefix": "10.3386",
+    "author": [
+      {
+        "given": "Hunt",
+        "family": "Allcott",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Matthew",
+        "family": "Gentzkow",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "1960",
+    "published-online": {
+      "date-parts": [
+        [
+          2017,
+          1
+        ]
+      ]
+    },
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          19
+        ]
+      ],
+      "date-time": "2026-10-19T12:15:07Z",
+      "timestamp": 1792412107000
+    },
+    "score": 45.609417,
+    "resource": {
+      "primary": {
+        "URL": "http://www.nber.org/papers/w23089.pdf"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2017,
+          1
+        ]
+      ]
+    },
+    "references-count": 0,
+    "URL": "https://doi.org/10.3386/w23089",
+    "published": {
+      "date-parts": [
+        [
+          2017,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Social Media and Fake News in the 2016 Election"
+      ],
+      "DOI": "10.1257/jep.31.2.211"
+    },
+    {
+      "score": 0.5362318840579711,
+      "title": [
+        "Twitter rants, press bashing, and fake news"
+      ],
+      "DOI": "10.5040/9798216410669.ch-11"
+    },
+    {
+      "score": 0.5285714285714286,
+      "title": [
+        "11 Twitter Rants, Press Bashing, and Fake News: The Shameful Legacyof Media in the 2016 Election"
+      ],
+      "DOI": "10.5771/9781442279407-167"
+    },
+    {
+      "score": 0.3969465648854962,
+      "title": [
+        "Impact on Fake News in Social Media and Current Technology in Detection of Fake News"
+      ],
+      "DOI": "10.1201/9781003409519-10"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "query": {
+    "key": "gumperz1982discourse",
+    "title": "Discourse Strategies",
+    "year": 1982,
+    "domain": "sociolinguistics_book"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T23:20:12Z",
+      "timestamp": 1796858412114,
+      "version": "4.11.3"
+    },
+    "edition-number": "1",
+    "reference-count": 0,
+    "publisher": "Cambridge University Press",
+    "isbn-type": [
+      {
+        "value": "9780521246910",
+        "type": "print"
+      },
+      {
+        "value": "9780521288965",
+        "type": "print"
+      },
+      {
+        "value": "9780511611834",
+        "type": "electronic"
+      }
+    ],
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2009,
+              11,
+              9
+            ]
+          ],
+          "date-time": "2009-11-09T00:00:00Z",
+          "timestamp": 1257724800000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 9902,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          1982,
+          9,
+          30
+        ]
+      ]
+    },
+    "abstract": "<jats:p>To understand the role of language in public life and the social process in general, we need first a closer understanding of how linguistic knowledge and social factors interact in discourse interpretation. This volume is a major advance towards that understanding. Professor Gumperz here synthesizes fundamental research on communication from a wide variety of disciplines - linguistics, sociolinguistics, anthropology and non-verbal communication - and develops an original and broadly based theory of conversational inference which shows how verbal communication can serve either between individuals of different social and ethnic backgrounds. The urgent need to overcome such barriers to effective communication is also a central concern of the book. Examples of conversational exchanges as well as of longer encounters, recorded in the urban United States, village Austria, South Asia and Britain, and analyzed to illustrate all aspects of the analytical approach, and to show how subconscious cultural presuppositions can damagingly affect interpretation of intent and judgement of interspeaker attitude. The volume will be of central interest to anyone concerned with communication, whether from a more academic viewpoint or as a professional working, for example, in the fields of interethnic or industrial relations.</jats:p>",
+    "DOI": "10.1017/cbo9780511611834",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2009,
+          12,
+          24
+        ]
+      ],
+      "date-time": "2009-12-24T05:21:24Z",
+      "timestamp": 1261632084000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 4042,
+    "title": [
+      "Discourse Strategies"
+    ],
+    "prefix": "10.1017",
+    "author": [
+      {
+        "given": "John J.",
+        "family": "Gumperz",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2009,
+          11,
+          9
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          10,
+          13
+        ]
+      ],
+      "date-time": "2022-10-13T20:29:14Z",
+      "timestamp": 1665692954000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/9780511611834/type/book"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1982,
+          9,
+          30
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780521246910",
+      "9780521288965",
+      "9780511611834"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.1017/cbo9780511611834",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.013",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.012",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511611834.003",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1982,
+          9,
+          30
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

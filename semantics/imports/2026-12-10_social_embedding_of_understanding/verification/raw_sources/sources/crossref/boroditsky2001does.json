@@ -1,0 +1,555 @@
+{
+  "query": {
+    "key": "boroditsky2001does",
+    "title": "Does language shape thought?: Mandarin and English speakers' conceptions of time",
+    "year": 2001,
+    "domain": "linguistic_relativity_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          8
+        ]
+      ],
+      "date-time": "2026-12-08T22:06:24Z",
+      "timestamp": 1796767584722,
+      "version": "4.11.3"
+    },
+    "reference-count": 39,
+    "publisher": "Elsevier BV",
+    "issue": "1",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2001,
+              8,
+              1
+            ]
+          ],
+          "date-time": "2001-08-01T00:00:00Z",
+          "timestamp": 996624000000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Cognitive Psychology"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2001,
+          8
+        ]
+      ]
+    },
+    "DOI": "10.1006/cogp.2001.0748",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          9,
+          16
+        ]
+      ],
+      "date-time": "2002-09-16T11:45:11Z",
+      "timestamp": 1032176711000
+    },
+    "page": "1-22",
+    "source": "Crossref",
+    "is-referenced-by-count": 951,
+    "title": [
+      "Does Language Shape Thought?: Mandarin and English Speakers' Conceptions of Time"
+    ],
+    "prefix": "10.1006",
+    "volume": "43",
+    "author": [
+      {
+        "given": "Lera",
+        "family": "Boroditsky",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1006/cogp.2001.0748_RF1",
+        "doi-asserted-by": "crossref",
+        "first-page": "567",
+        "DOI": "10.1006/jmla.1994.1027",
+        "article-title": "Input vs constraints: Early word acquisition in Korean and English",
+        "volume": "33",
+        "author": "Au",
+        "year": "1994",
+        "journal-title": "Journal of Memory and Language"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF2",
+        "series-title": "Advances in analogy research: Integration of theory and data from the cognitive, computational, and neural sciences",
+        "article-title": "Evidence for metaphoric representation: Understanding time",
+        "author": "Boroditsky",
+        "year": "1998"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF3",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/S0010-0277(99)00073-6",
+        "article-title": "Metaphoric structuring: Understanding time through spatial metaphors",
+        "volume": "75",
+        "author": "Boroditsky",
+        "year": "2000",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF4",
+        "unstructured": "Boroditsky, L. (in preparation), Which way to the present? Cross-linguistic differences in thinking about time."
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF5",
+        "series-title": "Rethinking linguistic relativity",
+        "first-page": "145",
+        "article-title": "The origins of children's spatial semantic categories: cognitive versus linguistic determinants",
+        "author": "Bowerman",
+        "year": "1996"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF6",
+        "doi-asserted-by": "crossref",
+        "first-page": "83",
+        "DOI": "10.1016/0010-0277(91)90033-Z",
+        "article-title": "Learning to express motion events in English and Korean: The influence of language-specific lexicalization patterns. Special Issue: Lexical and conceptual semantics",
+        "volume": "41",
+        "author": "Choi",
+        "year": "1991",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF7",
+        "doi-asserted-by": "crossref",
+        "first-page": "497",
+        "DOI": "10.1017/S0305000900009934",
+        "article-title": "Early acquisition of verbs in Korean: A cross-linguistic study",
+        "volume": "22",
+        "author": "Choi",
+        "year": "1995",
+        "journal-title": "Journal of Child Language"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF8",
+        "series-title": "Research degree progress report for Hong Kong Polytechnic University",
+        "article-title": "A cognitive approach to UP metaphors in English and Chinese: What do they reveal about the English mind and the Chinese mind?",
+        "author": "Chun",
+        "year": "1997"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF9",
+        "series-title": "Proceedings of the 19th Annual Meeting of the Cognitive Science Society",
+        "article-title": "Conceptualizing the world through spatial metaphors: An analysis of UP/DOWN vs. SHANG/XIA metaphor",
+        "author": "Chun",
+        "year": "1997"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF10",
+        "series-title": "Cognitive development and the acquisition of language",
+        "article-title": "Space, time semantics, and the child",
+        "author": "Clark",
+        "year": "1973"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF11",
+        "series-title": "Proceedings of the Twenty-Ninth Annual Child Language Research Forum",
+        "article-title": "Acquisition of nouns and verbs in Mandarin and English",
+        "author": "Gelman",
+        "year": "1998"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF12",
+        "series-title": "Language development: Language, thought, and culture",
+        "first-page": "301",
+        "article-title": "Why nouns are learned before verbs: Linguistic relativity versus natural partitioning",
+        "author": "Gentner",
+        "year": "1982"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF13",
+        "series-title": "Language acquisition and conceptual development",
+        "article-title": "Individuation, relational relativity and early word learning",
+        "author": "Gentner",
+        "year": "2001"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF14",
+        "unstructured": "Gentner, D. &, Boronat, C. 1992, May, Metaphor as mapping. Paper presented at the Workshop on Metaphor, Tel Aviv, Israel."
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF15",
+        "series-title": "The analogical mind: Theory and phenomena",
+        "article-title": "Metaphor is like analogy",
+        "author": "Gentner",
+        "year": "2001"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF16",
+        "doi-asserted-by": "crossref",
+        "first-page": "169",
+        "DOI": "10.1016/S0010-0277(96)00784-6",
+        "article-title": "A cross-linguistic study of early word meaning: Universal ontology and linguistic influence",
+        "volume": "62",
+        "author": "Gentner",
+        "year": "1997",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF17",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1016/S0010-0277(99)00036-0",
+        "article-title": "Human simulations of vocabulary learning",
+        "author": "Gillette",
+        "year": "1999",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF18",
+        "series-title": "Beyond names for things: Young children's acquisition of verbs",
+        "first-page": "63",
+        "article-title": "Names, relational words, and cognitive development in English and Korean Speakers: Nouns are not always learned before verbs",
+        "author": "Gopnik",
+        "year": "1995"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF19",
+        "doi-asserted-by": "crossref",
+        "first-page": "10",
+        "DOI": "10.1037/h0032606",
+        "article-title": "Universals in color naming and memory",
+        "volume": "93",
+        "author": "Heider",
+        "year": "1972",
+        "journal-title": "Journal of Experimental Psychology"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF20",
+        "doi-asserted-by": "crossref",
+        "first-page": "377",
+        "DOI": "10.1037/0033-295X.98.3.377",
+        "article-title": "The Whorfian hypothesis: A cognitive psychology perspective",
+        "volume": "98",
+        "author": "Hunt",
+        "year": "1991",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF21",
+        "doi-asserted-by": "crossref",
+        "first-page": "60",
+        "DOI": "10.1016/0010-0285(89)90003-0",
+        "article-title": "Critical period effects in second language learning: The influence of maturational state on the acquisition of English as a second language",
+        "volume": "21",
+        "author": "Johnson",
+        "year": "1989",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF22",
+        "doi-asserted-by": "crossref",
+        "first-page": "65",
+        "DOI": "10.1525/aa.1984.86.1.02a00050",
+        "article-title": "What is the Sapir–Whorf hypothesis?",
+        "volume": "86",
+        "author": "Kay",
+        "year": "1984",
+        "journal-title": "American Anthropologist"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF23",
+        "doi-asserted-by": "crossref",
+        "first-page": "207",
+        "DOI": "10.1515/cogl.1990.1.2.207",
+        "article-title": "Polysemy, conventionality, and the structure of the lexicon",
+        "volume": "1",
+        "author": "Lehrer",
+        "year": "1990",
+        "journal-title": "Cognitive Linguistics"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF24",
+        "series-title": "Language and space",
+        "first-page": "109",
+        "article-title": "Frames of reference and Molyneux's question: Crosslinguistic evidence",
+        "author": "Levinson",
+        "year": "1996"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF25",
+        "series-title": "Grammatical categories and cognition: A case study of the linguistic relativity hypothesis",
+        "author": "Lucy",
+        "year": "1992"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF26",
+        "doi-asserted-by": "crossref",
+        "first-page": "581",
+        "DOI": "10.1525/aa.1979.81.3.02a00040",
+        "article-title": "Whorf and his critics: Linguistic and nonlinguistic influences on color memory",
+        "volume": "81",
+        "author": "Lucy",
+        "year": "1979",
+        "journal-title": "American Anthropologist"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF27",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1037/h0031901",
+        "article-title": "Cognitive basis of language learning in infants",
+        "volume": "79",
+        "author": "Macnamara",
+        "year": "1972",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF28",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1016/0010-0285(84)90002-1",
+        "article-title": "Children's sensitivity to constraints on word meaning: Taxonomic versus thematic relations",
+        "volume": "16",
+        "author": "Markman",
+        "year": "1984",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF29",
+        "first-page": "21",
+        "article-title": "Some evidence for the cognitive primacy of categorization and its functional basis",
+        "volume": "19",
+        "author": "Nelson",
+        "year": "1973",
+        "journal-title": "Merrill-Palmer Quarterly"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF30",
+        "doi-asserted-by": "crossref",
+        "first-page": "192",
+        "DOI": "10.1037/0096-3445.104.3.192",
+        "article-title": "Cognitive representations of semantic categories",
+        "volume": "104",
+        "author": "Rosch",
+        "year": "1975",
+        "journal-title": "Journal of Experimental Psychology: General"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF31",
+        "series-title": "Cognition and categorization",
+        "article-title": "Principles of categorization",
+        "author": "Rosch",
+        "year": "1978"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF32",
+        "doi-asserted-by": "crossref",
+        "first-page": "295",
+        "DOI": "10.1080/07268608908599424",
+        "article-title": "The vertical dimension and time in Mandarin",
+        "volume": "9",
+        "author": "Scott",
+        "year": "1989",
+        "journal-title": "Australian Journal of Linguistics"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF33",
+        "doi-asserted-by": "crossref",
+        "first-page": "261",
+        "DOI": "10.1016/0885-2014(94)90007-8",
+        "article-title": "Grammatical and conceptual forces in the attribution of gender by English and Spanish speakers",
+        "volume": "9",
+        "author": "Sera",
+        "year": "1994",
+        "journal-title": "Cognitive Development"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF34",
+        "doi-asserted-by": "crossref",
+        "first-page": "435",
+        "DOI": "10.3765/bls.v13i0.1826",
+        "article-title": "Thinking for speaking",
+        "volume": "13",
+        "author": "Slobin",
+        "year": "1987",
+        "journal-title": "Proceedings of the Berkeley Linguistic Society"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF35",
+        "series-title": "Rethinking linguistic relativity",
+        "first-page": "70",
+        "article-title": "From “thought and language” to “thinking for speaking.”",
+        "author": "Slobin",
+        "year": "1996"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF36",
+        "doi-asserted-by": "crossref",
+        "first-page": "492",
+        "DOI": "10.1037/0012-1649.32.3.492",
+        "article-title": "Nouns are not always learned before verbs, but why? Evidence from Mandarin Chinese",
+        "volume": "32",
+        "author": "Tardif",
+        "year": "1996",
+        "journal-title": "Developmental Psychology"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF37",
+        "series-title": "Universals of human language: Word structure",
+        "first-page": "369",
+        "article-title": "On the expression of spatiotemporal relations in language",
+        "author": "Traugott",
+        "year": "1978"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF38",
+        "doi-asserted-by": "crossref",
+        "first-page": "1461",
+        "DOI": "10.2307/1130756",
+        "article-title": "Nouns mark category relations: Toddlers' and Preschoolers' word-learning biases",
+        "volume": "61",
+        "author": "Waxman",
+        "year": "1990",
+        "journal-title": "Child Development"
+      },
+      {
+        "key": "10.1006/cogp.2001.0748_RF39",
+        "series-title": "Language, thought, and reality: Selected writings of Benjamin Lee Whorf",
+        "author": "Whorf",
+        "year": "1956"
+      }
+    ],
+    "container-title": [
+      "Cognitive Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0010028501907480?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:S0010028501907480?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          8
+        ]
+      ],
+      "date-time": "2019-05-08T06:52:46Z",
+      "timestamp": 1557298366000
+    },
+    "score": 66.93568,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0010028501907480"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          8
+        ]
+      ]
+    },
+    "references-count": 39,
+    "journal-issue": {
+      "issue": "1",
+      "published-print": {
+        "date-parts": [
+          [
+            2001,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0010028501907480"
+    ],
+    "URL": "https://doi.org/10.1006/cogp.2001.0748",
+    "ISSN": [
+      "0010-0285"
+    ],
+    "issn-type": [
+      {
+        "value": "0010-0285",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          8
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7282608695652174,
+      "title": [
+        "First-Language Thinking for Second-Language Understanding: Mandarin and English Speakers’ Conceptions of Time"
+      ],
+      "DOI": "10.4324/9781410603494-20"
+    },
+    {
+      "score": 0.4782608695652174,
+      "title": [
+        "Do English and Mandarin Speakers Think Differently About Time?"
+      ],
+      "DOI": "10.1037/e527342012-221"
+    },
+    {
+      "score": 0.44871794871794873,
+      "title": [
+        "Speech perception of English as a foreign language by Mandarin Chinese speakers"
+      ],
+      "DOI": "10.5353/th_b5328030"
+    },
+    {
+      "score": 0.41025641025641024,
+      "title": [
+        "English and Mandarin speakers’ mental representations of time"
+      ],
+      "DOI": "10.1075/rcl.14.2.05yan"
+    }
+  ]
+}

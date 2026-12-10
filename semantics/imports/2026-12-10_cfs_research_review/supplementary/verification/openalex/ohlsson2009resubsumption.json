@@ -1,0 +1,68 @@
+{
+  "id": "https://openalex.org/W2085893799",
+  "doi": "https://doi.org/10.1080/00461520802616267",
+  "title": "Resubsumption: A Possible Mechanism for Conceptual Change and Belief Revision",
+  "publication_year": 2009,
+  "authors": [
+    "Stellan Ohlsson"
+  ],
+  "primary_location": {
+    "id": "doi:10.1080/00461520802616267",
+    "doi": "https://doi.org/10.1080/00461520802616267",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1080/00461520802616267",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S168863630",
+      "display_name": "Educational Psychologist",
+      "issn_l": "0046-1520",
+      "issn": [
+        "0046-1520",
+        "1532-6985"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "dongbi-a",
+        "erih-plus",
+        "jufo-3",
+        "ki-jl-2",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319847",
+      "host_organization_name": "Routledge",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319847",
+        "https://openalex.org/P4310320547",
+        "https://openalex.org/P4310320449"
+      ],
+      "host_organization_lineage_names": [
+        "Routledge",
+        "Taylor & Francis",
+        "Informa"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Educational Psychologist",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "Successful learning sometimes requires that the learner abandons or rejects one or more prior concepts, beliefs, or intuitive theories. Such nonmonotonic changes are widely believed to have a low probability of occurring spontaneously and to be difficult to promote with instruction. A theory of nonmonotonic cognitive change should explain both why such changes are difficult and why they are possible. The purpose of this article is to develop the idea that nonmonotonic change happens when the learner resubsumes a domain of experience under a conceptual system originally developed for some other domain. The resubsumption theory is built on three main cognitive processes: In the course of routine knowledge formation, people grow informal theories for different domains of experience in parallel, maintaining local but not global coherence. The trigger for conceptual change is bisociation, the realization that an informal theory developed to make sense of one domain also applies to some other domain, giving the learner two alternative ways of thinking about the latter. The conflict between the two alternative ways of thinking is settled through competitive evaluation of their cognitive utility. The pedagogical implications of the resubsumption theory differ from those of prior theories but are as yet untested.",
+  "type": "article"
+}

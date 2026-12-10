@@ -1,0 +1,270 @@
+{
+  "query": {
+    "key": "enfield2006roots",
+    "title": "The Roots of Human Sociality: Culture, Cognition and Interaction",
+    "year": 2006,
+    "domain": "interaction_book"
+  },
+  "match_score": 0.9666666666666667,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          14
+        ]
+      ],
+      "date-time": "2026-11-14T16:35:55Z",
+      "timestamp": 1794674155230,
+      "version": "4.9.1"
+    },
+    "edition-number": "1",
+    "reference-count": 0,
+    "publisher": "Routledge",
+    "isbn-type": [
+      {
+        "value": "9781003135517",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "DOI": "10.4324/9781003135517",
+    "type": "book",
+    "created": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          20
+        ]
+      ],
+      "date-time": "2020-08-20T08:03:22Z",
+      "timestamp": 1597910602000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 14,
+    "title": [
+      "Roots of Human Sociality"
+    ],
+    "prefix": "10.4324",
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          21
+        ]
+      ]
+    },
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          4,
+          3
+        ]
+      ],
+      "date-time": "2021-04-03T00:52:32Z",
+      "timestamp": 1617411152000
+    },
+    "score": 49.24047,
+    "resource": {
+      "primary": {
+        "URL": "https://www.taylorfrancis.com/books/9781000325423"
+      }
+    },
+    "subtitle": [
+      "Culture, Cognition and Interaction"
+    ],
+    "editor": [
+      {
+        "given": "N. J.",
+        "family": "Enfield",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      },
+      {
+        "given": "Stephen C.",
+        "family": "Levinson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "editor"
+          }
+        ]
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          21
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781003135517"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.4324/9781003135517",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-25",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-15",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-21",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-10",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-16",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-13",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-8",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-9",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-18",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-23",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-6",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-11",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-20",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-1",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-4",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-5",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-3",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-14",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-24",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.4324/9781003135517-19",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          21
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5333333333333333,
+      "title": [
+        "The Distributed Cognition Perspective on Human Interaction"
+      ],
+      "DOI": "10.4324/9781003135517-19"
+    },
+    {
+      "score": 0.47368421052631576,
+      "title": [
+        "Cultural Perspectives on InfantCaregiver Interaction"
+      ],
+      "DOI": "10.4324/9781003135517-14"
+    },
+    {
+      "score": 0.45161290322580644,
+      "title": [
+        "On the Human \"Interaction Engine\""
+      ],
+      "DOI": "10.4324/9781003135517-3"
+    },
+    {
+      "score": 0.2682926829268293,
+      "title": [
+        "Why Don't Apes Point?"
+      ],
+      "DOI": "10.4324/9781003135517-25"
+    }
+  ]
+}

@@ -1,0 +1,524 @@
+{
+  "query": {
+    "key": "epley2004perspective",
+    "title": "Perspective taking as egocentric anchoring and adjustment",
+    "year": 2004,
+    "domain": "dialogue_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          28
+        ]
+      ],
+      "date-time": "2026-11-28T20:04:54Z",
+      "timestamp": 1795896294776,
+      "version": "4.11.3"
+    },
+    "reference-count": 51,
+    "publisher": "American Psychological Association (APA)",
+    "issue": "3",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Journal of Personality and Social Psychology"
+    ],
+    "DOI": "10.1037/0022-3514.87.3.327",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2004,
+          9,
+          21
+        ]
+      ],
+      "date-time": "2004-09-21T08:30:48Z",
+      "timestamp": 1095755448000
+    },
+    "page": "327-339",
+    "source": "Crossref",
+    "is-referenced-by-count": 904,
+    "title": [
+      "Perspective Taking as Egocentric Anchoring and Adjustment."
+    ],
+    "prefix": "10.1037",
+    "volume": "87",
+    "author": [
+      {
+        "given": "Nicholas",
+        "family": "Epley",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Boaz",
+        "family": "Keysar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Leaf",
+        "family": "Van Boven",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Thomas",
+        "family": "Gilovich",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "r1_10.1037/0022-3514.87.3.327",
+        "article-title": "Inside the mind-reader's toolkit: Projection and stereotyping in mental state inference.",
+        "author": "Ames",
+        "journal-title": "Journal of Personality and Social Psychology",
+        "ISSN": "https://id.crossref.org/issn/0022-3514",
+        "issn-type": "print"
+      },
+      {
+        "key": "r2_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Baldwin. 1998",
+        "DOI": "10.1093/acprof:oso/9780198765295.003.0001"
+      },
+      {
+        "key": "r3_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.61.3.413"
+      },
+      {
+        "key": "r4_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.84.6.1123"
+      },
+      {
+        "key": "r5_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "120",
+        "DOI": "10.1017/CBO9780511808098.008",
+        "article-title": "Incorporating the irrelevant: Anchors in judgments of belief and value.",
+        "volume-title": "Heuristics and biases: The psychology of intuitive judgment",
+        "author": "Chapman",
+        "year": "2002"
+      },
+      {
+        "key": "r6_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/209045"
+      },
+      {
+        "key": "r7_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "240",
+        "DOI": "10.1002/9780470752937.ch12",
+        "article-title": "A tale of tuned decks? Anchoring as accessibility and anchoring as adjustment.",
+        "volume-title": "The Blackwell handbook of judgment and decision making",
+        "author": "Epley",
+        "year": "2004"
+      },
+      {
+        "key": "r8_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00372"
+      },
+      {
+        "key": "r9_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0146167203261889"
+      },
+      {
+        "key": "r10_10.1037/0022-3514.87.3.327",
+        "unstructured": "Epley. 2004b"
+      },
+      {
+        "key": "r11_10.1037/0022-3514.87.3.327",
+        "article-title": "Perspective taking in children and adults: Equivalent egocentrism but differential correction.",
+        "author": "Epley",
+        "journal-title": "Journal of Experimental Social Psychology",
+        "ISSN": "https://id.crossref.org/issn/0022-1031",
+        "issn-type": "print"
+      },
+      {
+        "key": "r12_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.83.2.300"
+      },
+      {
+        "key": "r13_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.71.3.421"
+      },
+      {
+        "key": "r14_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "1419",
+        "DOI": "10.2466/pms.1997.85.3f.1419",
+        "article-title": "Motor actions in retrieval of valenced information: A motor congruence effect.",
+        "volume": "85",
+        "author": "Forster",
+        "year": "1997",
+        "journal-title": "Perceptual and Motor Skills",
+        "ISSN": "https://id.crossref.org/issn/0031-5125",
+        "issn-type": "print"
+      },
+      {
+        "key": "r15_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.78.4.708"
+      },
+      {
+        "key": "r16_10.1037/0022-3514.87.3.327",
+        "first-page": "189",
+        "article-title": "Thinking lightly about others: Automatic components of the social inference process.",
+        "volume-title": "Unintended thought",
+        "author": "Gilbert",
+        "year": "1989"
+      },
+      {
+        "key": "r17_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "167",
+        "DOI": "10.1017/CBO9780511808098.011",
+        "article-title": "Inferential correction.",
+        "volume-title": "Heuristics and biases: The psychology of intuitive judgment",
+        "author": "Gilbert",
+        "year": "2002"
+      },
+      {
+        "key": "r18_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00276"
+      },
+      {
+        "key": "r19_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.117.1.21"
+      },
+      {
+        "key": "r20_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.78.2.211"
+      },
+      {
+        "key": "r21_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.75.2.332"
+      },
+      {
+        "key": "r22_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Goldman. In defense of the simulation theory. 7 104 1992",
+        "DOI": "10.1111/j.1468-0017.1992.tb00200.x"
+      },
+      {
+        "key": "r23_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Gopnik. Why the child's theory of mind really is a theory. 7 145 1992",
+        "DOI": "10.1111/j.1468-0017.1992.tb00202.x"
+      },
+      {
+        "key": "r24_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "257",
+        "DOI": "10.1017/CBO9780511752902.011",
+        "article-title": "The theory theory.",
+        "volume-title": "Mapping the mind: Domain specificity in cognition and culture",
+        "author": "Gopnik",
+        "year": "1994"
+      },
+      {
+        "key": "r25_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Gordon. The simulation theory: Objections and misconceptions. 7 11 1992",
+        "DOI": "10.1111/j.1468-0017.1992.tb00195.x"
+      },
+      {
+        "key": "r26_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.110.3.564"
+      },
+      {
+        "key": "r27_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/cogp.1994.1006"
+      },
+      {
+        "key": "r28_10.1037/0022-3514.87.3.327",
+        "first-page": "175",
+        "article-title": "Language users as problem solvers: Just what ambiguity problem do they solve?",
+        "volume-title": "Social and cognitive psychological approaches to interpersonal communication",
+        "author": "Keysar",
+        "year": "1998"
+      },
+      {
+        "key": "r29_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "crossref",
+        "first-page": "150",
+        "DOI": "10.1017/CBO9780511808098.010",
+        "article-title": "Self-anchoring in conversation: Why language users don't do what they \"should.",
+        "volume-title": "Heuristics and biases: The psychology of intuitive judgment",
+        "author": "Keysar",
+        "year": "2002"
+      },
+      {
+        "key": "r30_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00211"
+      },
+      {
+        "key": "r31_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.67.4.596"
+      },
+      {
+        "key": "r32_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1521/soco.19.2.145.20705"
+      },
+      {
+        "key": "r33_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.125.6.737"
+      },
+      {
+        "key": "r34_10.1037/0022-3514.87.3.327",
+        "unstructured": "Piaget. 1959"
+      },
+      {
+        "key": "r35_10.1037/0022-3514.87.3.327",
+        "article-title": "Objectivity in the eye of the beholder: Divergent perceptions of bias in self versus others.",
+        "author": "Pronin",
+        "journal-title": "Psychological Review",
+        "ISSN": "https://id.crossref.org/issn/0033-295X",
+        "issn-type": "print"
+      },
+      {
+        "key": "r36_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.42.4.593"
+      },
+      {
+        "key": "r37_10.1037/0022-3514.87.3.327",
+        "unstructured": "1991"
+      },
+      {
+        "key": "r38_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9280.1996.tb00661.x"
+      },
+      {
+        "key": "r39_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.68.3.404"
+      },
+      {
+        "key": "r40_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-1523.15.2.259"
+      },
+      {
+        "key": "r41_10.1037/0022-3514.87.3.327",
+        "first-page": "103",
+        "article-title": "Naive realism in everyday life: Implications for social conflict and misunderstanding.",
+        "volume-title": "Values and knowledge",
+        "author": "Ross",
+        "year": "1996"
+      },
+      {
+        "key": "r42_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.79.3.344"
+      },
+      {
+        "key": "r43_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.185.4157.1124"
+      },
+      {
+        "key": "r44_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.101.4.547"
+      },
+      {
+        "key": "r45_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.79.1.66"
+      },
+      {
+        "key": "r46_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.40.11.1231"
+      },
+      {
+        "key": "r47_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.68.1.36"
+      },
+      {
+        "key": "r48_10.1037/0022-3514.87.3.327",
+        "unstructured": "Weingartner. 2001"
+      },
+      {
+        "key": "r49_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15324834basp0103_2"
+      },
+      {
+        "key": "r50_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.125.4.387"
+      },
+      {
+        "key": "r51_10.1037/0022-3514.87.3.327",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-5978(89)90035-6"
+      }
+    ],
+    "container-title": [
+      "Journal of Personality and Social Psychology"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://psycnet.apa.org/journals/psp/87/3/327.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          6
+        ]
+      ],
+      "date-time": "2024-02-06T15:14:58Z",
+      "timestamp": 1707232498000
+    },
+    "score": 38.122375,
+    "resource": {
+      "primary": {
+        "URL": "https://doi.apa.org/doi/10.1037/0022-3514.87.3.327"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    },
+    "references-count": 51,
+    "journal-issue": {
+      "issue": "3",
+      "published-online": {
+        "date-parts": [
+          [
+            2004
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "2004-18348-004",
+      "15382983"
+    ],
+    "URL": "https://doi.org/10.1037/0022-3514.87.3.327",
+    "ISSN": [
+      "1939-1315",
+      "0022-3514"
+    ],
+    "issn-type": [
+      {
+        "value": "1939-1315",
+        "type": "electronic"
+      },
+      {
+        "value": "0022-3514",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2004
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5354330708661418,
+      "title": [
+        "Emotion judgments viewed from the anchoring and adjustment perspective"
+      ],
+      "DOI": "10.14711/thesis-b1155640"
+    },
+    {
+      "score": 0.49645390070921985,
+      "title": [
+        "Egocentric anchoring-and-adjustment of social knowledge in the hippocampal formation"
+      ],
+      "DOI": "10.1101/2024.09.13.612825"
+    },
+    {
+      "score": 0.2875816993464052,
+      "title": [
+        "Narcissists are not more egocentric: evidence from a performance-based perspective-taking measure"
+      ],
+      "DOI": "10.31234/osf.io/rtyfm"
+    },
+    {
+      "score": 0.24324324324324326,
+      "title": [
+        "Decision letter for \"How to eliminate (and even reverse) egocentric bias in perspective taking\""
+      ],
+      "DOI": "10.1177/17470218251341289/v1/decision1"
+    }
+  ]
+}

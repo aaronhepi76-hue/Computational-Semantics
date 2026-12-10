@@ -1,0 +1,226 @@
+{
+  "status": "direct_doi_match",
+  "verification_note": "Corrected direct DOI lookup after title search or edition ambiguity",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T18:05:31Z",
+      "timestamp": 1796839531993,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Princeton University Press",
+    "isbn-type": [
+      {
+        "value": "9780691187013",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          2002,
+          12,
+          31
+        ]
+      ]
+    },
+    "DOI": "10.1515/9780691187013",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          5,
+          11
+        ]
+      ],
+      "date-time": "2019-05-11T05:13:31Z",
+      "timestamp": 1557551611000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1065,
+    "title": [
+      "The Fate of Knowledge"
+    ],
+    "prefix": "10.1515",
+    "author": [
+      {
+        "given": "Helen E.",
+        "family": "Longino",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "374",
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          11,
+          2
+        ]
+      ]
+    },
+    "container-title": [],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "https://princetonup.degruyter.com/view/title/542711",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9780691187013/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          7,
+          12
+        ]
+      ],
+      "date-time": "2024-07-12T04:34:33Z",
+      "timestamp": 1720758873000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9780691187013/html"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2002,
+          12,
+          31
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780691187013"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9780691187013"
+    ],
+    "URL": "https://doi.org/10.1515/9780691187013",
+    "relation": {
+      "is-identical-to": [
+        {
+          "id-type": "doi",
+          "id": "10.2307/j.ctv2tvzv0",
+          "asserted-by": "subject"
+        }
+      ],
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-toc",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-fm",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-012",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691187013-010",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2002,
+          12,
+          31
+        ]
+      ]
+    }
+  }
+}

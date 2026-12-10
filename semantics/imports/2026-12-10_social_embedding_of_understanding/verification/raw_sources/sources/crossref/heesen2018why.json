@@ -1,0 +1,186 @@
+{
+  "query": {
+    "key": "heesen2018why",
+    "title": "Why the reward structure of science makes reproducibility problems inevitable",
+    "year": 2018,
+    "domain": "institutions_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          29
+        ]
+      ],
+      "date-time": "2026-10-29T20:29:26Z",
+      "timestamp": 1793305766723,
+      "version": "4.5.0"
+    },
+    "reference-count": 0,
+    "publisher": "Philosophy Documentation Center",
+    "issue": "12",
+    "content-domain": {
+      "domain": [
+        "pdcnet.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "DOI": "10.5840/jphil20181151239",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          5
+        ]
+      ],
+      "date-time": "2019-01-05T06:02:13Z",
+      "timestamp": 1546668133000
+    },
+    "page": "661-674",
+    "update-policy": "https://doi.org/10.5840/pdc20121120",
+    "source": "Crossref",
+    "is-referenced-by-count": 56,
+    "title": [
+      "Why the Reward Structure of Science Makes Reproducibility Problems Inevitable"
+    ],
+    "prefix": "10.5840",
+    "volume": "115",
+    "author": [
+      {
+        "given": "Remco",
+        "family": "Heesen",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "name": "Journal of Philosophy Inc.",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "3884",
+    "published-online": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "container-title": [
+      "The Journal of Philosophy"
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2020,
+          5,
+          19
+        ]
+      ],
+      "date-time": "2020-05-19T19:34:02Z",
+      "timestamp": 1589916842000
+    },
+    "score": 59.20703,
+    "resource": {
+      "primary": {
+        "URL": "http://www.pdcnet.org/oom/service?url_ver=Z39.88-2004&rft_val_fmt=&rft.imuse_id=jphil_2018_0115_0012_0661_0674&svc_id=info:www.pdcnet.org/collection"
+      }
+    },
+    "subtitle": [
+      ""
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "12",
+      "published-online": {
+        "date-parts": [
+          [
+            2018
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "jphil_2018_0115_0012_0661_0674"
+    ],
+    "URL": "https://doi.org/10.5840/jphil20181151239",
+    "ISSN": [
+      "0022-362X"
+    ],
+    "issn-type": [
+      {
+        "value": "0022-362X",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "YES",
+        "name": "peer_reviewed",
+        "label": "Peer Reviewed"
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.49635036496350365,
+      "title": [
+        "Fakebook: why Facebook makes the fake news problem inevitable"
+      ],
+      "DOI": "10.53386/nilq.v69i4.182"
+    },
+    {
+      "score": 0.49635036496350365,
+      "title": [
+        "Fakebook: why Facebook makes the fake news problem inevitable"
+      ],
+      "DOI": "10.53386/nilq.v69i4.189"
+    },
+    {
+      "score": 0.44755244755244755,
+      "title": [
+        "Science under Societal Scrutiny: Reproducibility in Climate Science"
+      ],
+      "DOI": "10.1002/9781118865064.ch12"
+    },
+    {
+      "score": 0.4065040650406504,
+      "title": [
+        "Ancient IT makes a banking meltdown inevitable"
+      ],
+      "DOI": "10.64628/ab.xu7ec9gvf"
+    }
+  ]
+}

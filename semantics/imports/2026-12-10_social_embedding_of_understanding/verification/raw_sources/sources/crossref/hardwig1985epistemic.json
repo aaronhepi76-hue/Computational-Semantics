@@ -1,0 +1,135 @@
+{
+  "status": "direct_doi_match",
+  "verification_note": "Corrected direct DOI lookup after title search or edition ambiguity",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T08:41:30Z",
+      "timestamp": 1796892090113,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "Philosophy Documentation Center",
+    "issue": "7",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "The Journal of Philosophy"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1985,
+          7
+        ]
+      ]
+    },
+    "DOI": "10.2307/2026523",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2006,
+          5,
+          10
+        ]
+      ],
+      "date-time": "2006-05-10T05:53:13Z",
+      "timestamp": 1147240393000
+    },
+    "page": "335",
+    "source": "Crossref",
+    "is-referenced-by-count": 617,
+    "title": [
+      "Epistemic Dependence"
+    ],
+    "prefix": "10.5840",
+    "volume": "82",
+    "author": [
+      {
+        "given": "John",
+        "family": "Hardwig",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "3884",
+    "container-title": [
+      "The Journal of Philosophy"
+    ],
+    "original-title": [],
+    "deposited": {
+      "date-parts": [
+        [
+          2020,
+          5,
+          19
+        ]
+      ],
+      "date-time": "2020-05-19T15:52:35Z",
+      "timestamp": 1589903555000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "http://www.pdcnet.org/oom/service?url_ver=Z39.88-2004&rft_val_fmt=&rft.imuse_id=jphil_1985_0082_0007_0335_0349&svc_id=info:www.pdcnet.org/collection"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1985,
+          7
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "7",
+      "published-print": {
+        "date-parts": [
+          [
+            1985,
+            7
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.2307/2026523",
+    "relation": {},
+    "ISSN": [
+      "0022-362X"
+    ],
+    "issn-type": [
+      {
+        "value": "0022-362X",
+        "type": "print"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1985,
+          7
+        ]
+      ]
+    }
+  }
+}

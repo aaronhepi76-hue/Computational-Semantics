@@ -1,0 +1,128 @@
+====================================================================================================
+VARIANT Q3-G-glm-5.3-flash-1 original
+parts given behaviour: {}
+run_kernel check_status: refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=True F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=non_circularity_defect
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=['k_spec_X', 'k_spec_Y']
+  reason: Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [[false], [true]], "T2_inject_chance,b0": [[false], [true]], "T5_rewire_cause,b0": [[false], [true]], "T6_restrict_F,b0": [[false], [true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T2_inject_chance,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T5_rewire_cause,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_X'] noop=False
+  pair T6_restrict_F,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_Y'] noop=True
+infer_respect: production
+F1 info: {'source': 'verify_f1_portfolio', 'status': 'certified', 'subset_U': None, 'edit_id': None, 'boundary_id': None, 'direction': None}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+VARIANT 3A-1
+parts given behaviour: {'node_n': 'alt <-> not a_det', 'spec_Y': 'free_f <-> alt (src and rsn unconstrained)', 'verdict': 'consistent <-> free_f', 'spec_X': 'unchanged: a_det <-> x_nec (x_nec free)'}
+run_kernel check_status: refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=['k_spec_X', 'k_spec_Y']
+  reason: Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_spec_X', 'k_spec_Y'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [[false], [true]], "T2_inject_chance,b0": [[false], [true]], "T5_rewire_cause,b0": [[false], [true]], "T6_restrict_F,b0": [[false], [true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T2_inject_chance,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=False
+  pair T5_rewire_cause,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_X'] noop=False
+  pair T6_restrict_F,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_Y'] noop=False
+infer_respect: production
+F1 info: {'source': 'check_account', 'subset_U': ['k_spec_X', 'k_spec_Y'], 'edit_id': 'id', 'boundary_id': 'b0', 'direction': 'forward'}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+VARIANT 3A-2
+parts given behaviour: {'node_n': 'alt <-> not a_det', 'spec_Y': 'free_f <-> alt (src and rsn unconstrained)', 'verdict': 'consistent <-> free_f', 'spec_X': 'x_nec and (a_det <-> x_nec)'}
+run_kernel check_status: refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"id,b0": [[false]], "T2_inject_chance,b0": [[false], [true]], "T5_rewire_cause,b0": [[false], [true]], "T6_restrict_F,b0": [[false], [true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair T2_inject_chance,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=[] noop=False
+  pair T5_rewire_cause,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_X'] noop=False
+  pair T6_restrict_F,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_spec_Y'] noop=False
+infer_respect: production
+F1 info: {'source': 'check_account', 'subset_U': ['k_spec_X', 'k_spec_Y'], 'edit_id': 'id', 'boundary_id': 'b0', 'direction': 'forward'}
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+VARIANT Q2-G-deepseek-v4-pro:0813-3 original
+parts given behaviour: {}
+run_kernel check_status: refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] clamping_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2']
+  reason: Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'].
+nc_strict_baseline: status=refuted failed_clause=NC-3 branch=None factor_comps=['k_step1', 'k_step2', 'k_guard1', 'k_guard2', 'k_budget1', 'k_budget2'] clamping_comps=[]
+  reason: No contract edit replaces a block of Gamma while altering the query answer.
+  warnings: []
+answer_profile_D: {"id,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "replace_step1_guard,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "replace_step2_guard,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "swap_block_for_rest,b0": [["rest", false], ["rest", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair replace_step1_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard1'] noop=False
+  pair replace_step2_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard2'] noop=False
+  pair swap_block_for_rest,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+infer_respect: production
+F1 info: {'source': 'check_account', 'subset_U': ['k_budget1'], 'edit_id': 'swap_block_for_rest', 'boundary_id': 'b0', 'direction': 'forward'}
+profile same set at every pair whose edit sets no queried port: True
+====================================================================================================
+VARIANT 3B-1
+parts given behaviour: {'guard1': 'phi1 <-> (blk = rest)'}
+run_kernel check_status: refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=False NonVacuous=True nc_failed_clause=NC-2b nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=refuted failed_clause=NC-2b branch=(iv) factor_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] clamping_comps=['k_guard1']
+  reason: Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: ["BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"]
+answer_profile_D: {"id,b0": [["Istar", false], ["rest", false], ["rest", true]], "replace_step1_guard,b0": [["Istar", false], ["Istar", true], ["rest", false], ["rest", true]], "replace_step2_guard,b0": [["Istar", false], ["rest", false], ["rest", true]], "swap_block_for_rest,b0": [["rest", false], ["rest", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair replace_step1_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard1'] noop=False
+  pair replace_step2_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard2'] noop=False
+  pair swap_block_for_rest,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+infer_respect: production
+F1 info: {'source': 'check_account', 'subset_U': ['k_budget1'], 'edit_id': 'swap_block_for_rest', 'boundary_id': 'b0', 'direction': 'forward'}
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+VARIANT 3B-2
+parts given behaviour: {'guard1': 'phi1 <-> (blk = rest)', 'step1': 's1 = (1 if blk = Istar else 0)', 'step2': 's2 = s1', 'guard2': 'phi2 = true', 'budget1': 'ok1 = true', 'budget2': 'ok2 = true', 'accept': 'psi = true', 'blk_in': 'unchanged: full_rel (both blocks admitted)'}
+run_kernel check_status: refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None
+check_account: status=refuted Account=False ExposureComplete=True F1=False F2=True A=True NonCircular=True NonVacuous=True nc_failed_clause=None nv_defect_kind=None cex_kind=f1_counterexample
+  given=[{"source_kind": "declared_input", "field_path": "candidate", "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"}]
+  unsettled_reasons=[]
+nc_strengthened_v1: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+nc_strict_baseline: status=certified failed_clause=None branch=None factor_comps=None clamping_comps=None
+  reason: None
+  warnings: []
+answer_profile_D: {"id,b0": [["Istar", false], ["rest", true]], "replace_step1_guard,b0": [["Istar", true], ["rest", true]], "replace_step2_guard,b0": [["Istar", false], ["rest", true]], "swap_block_for_rest,b0": [["rest", true]]}
+  pair id,b0: kind=identity sets_queried=False tau_replaces_gamma=[] noop=True
+  pair replace_step1_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard1'] noop=False
+  pair replace_step2_guard,b0: kind=rel_replace sets_queried=False tau_replaces_gamma=['k_guard2'] noop=True
+  pair swap_block_for_rest,b0: kind=port_set sets_queried=True tau_replaces_gamma=[] noop=False
+infer_respect: production
+F1 info: {'source': 'check_account', 'subset_U': ['k_budget1'], 'edit_id': 'swap_block_for_rest', 'boundary_id': 'b0', 'direction': 'forward'}
+profile same set at every pair whose edit sets no queried port: False
+====================================================================================================
+SUMMARY
+Q3-G-glm-5.3-flash-1 original: check_status='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None' F1=True NC strengthened=refuted/NC-2b/(iv) strict=refuted/NC-3
+Q3-G-glm-5.3-flash-1 3A-1: check_status='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None' F1=False NC strengthened=refuted/NC-2b/(iv) strict=refuted/NC-3
+Q3-G-glm-5.3-flash-1 3A-2: check_status='refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None' F1=False NC strengthened=certified/None/None strict=certified/None
+Q2-G-deepseek-v4-pro:0813-3 original: check_status='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None' F1=False NC strengthened=refuted/NC-2b/(iv) strict=refuted/NC-3
+Q2-G-deepseek-v4-pro:0813-3 3B-1: check_status='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None' F1=False NC strengthened=refuted/NC-2b/(iv) strict=certified/None
+Q2-G-deepseek-v4-pro:0813-3 3B-2: check_status='refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None' F1=False NC strengthened=certified/None/None strict=certified/None

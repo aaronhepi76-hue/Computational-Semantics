@@ -1,0 +1,213 @@
+{
+  "query": {
+    "key": "smith2009contextualizing",
+    "title": "Contextualizing person perception: distributed social cognition",
+    "year": 2009,
+    "domain": "cognitive_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          17
+        ]
+      ],
+      "date-time": "2026-11-17T01:56:18Z",
+      "timestamp": 1794880578509,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "American Psychological Association (APA)",
+    "issue": "2",
+    "funder": [
+      {
+        "name": "National Science Foundation",
+        "award": [
+          "BCS-0527249"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "BCS-0527249"
+            ]
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Psychological Review"
+    ],
+    "DOI": "10.1037/a0015072",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2009,
+          4,
+          6
+        ]
+      ],
+      "date-time": "2009-04-06T20:18:10Z",
+      "timestamp": 1239049090000
+    },
+    "page": "343-364",
+    "source": "Crossref",
+    "is-referenced-by-count": 97,
+    "title": [
+      "Contextualizing person perception: Distributed social cognition."
+    ],
+    "prefix": "10.1037",
+    "volume": "116",
+    "author": [
+      {
+        "given": "Eliot R.",
+        "family": "Smith",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2117-6967",
+        "authenticated-orcid": false,
+        "given": "Elizabeth C.",
+        "family": "Collins",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "15",
+    "published-online": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    },
+    "container-title": [
+      "Psychological Review"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://psycnet.apa.org/journals/rev/116/2/343.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          6
+        ]
+      ],
+      "date-time": "2024-02-06T01:13:34Z",
+      "timestamp": 1707182014000
+    },
+    "score": 44.956825,
+    "resource": {
+      "primary": {
+        "URL": "https://doi.apa.org/doi/10.1037/a0015072"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "2",
+      "published-online": {
+        "date-parts": [
+          [
+            2009,
+            4
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "2009-04438-003",
+      "19348545"
+    ],
+    "URL": "https://doi.org/10.1037/a0015072",
+    "ISSN": [
+      "1939-1471",
+      "0033-295X"
+    ],
+    "issn-type": [
+      {
+        "value": "1939-1471",
+        "type": "electronic"
+      },
+      {
+        "value": "0033-295X",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          4
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5135135135135135,
+      "title": [
+        "Uncertainty Orientation and Person Perception: Individual Differences in Categorization"
+      ],
+      "DOI": "10.1521/soco.1987.5.4.369"
+    },
+    {
+      "score": 0.4742268041237113,
+      "title": [
+        "Putting A Face on Person Perception"
+      ],
+      "DOI": "10.1521/soco.2006.24.5.511"
+    },
+    {
+      "score": 0.45544554455445546,
+      "title": [
+        "Gender Processing and Person Perception"
+      ],
+      "DOI": "10.1521/soco.1990.8.2.186"
+    },
+    {
+      "score": 0.3225806451612903,
+      "title": [
+        "Rude or Rushed? Effects of Narrative and Impression Processing Objectives on Person Perception"
+      ],
+      "DOI": "10.1521/soco.2011.29.4.445"
+    }
+  ]
+}

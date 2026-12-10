@@ -1,0 +1,739 @@
+{
+  "query": {
+    "key": "kubin2021role",
+    "title": "The role of (social) media in political polarization: a systematic review",
+    "year": 2021,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T02:50:20Z",
+      "timestamp": 1796611820679,
+      "version": "4.11.3"
+    },
+    "reference-count": 89,
+    "publisher": "Oxford University Press (OUP)",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2021,
+              7,
+              3
+            ]
+          ],
+          "date-time": "2021-07-03T00:00:00Z",
+          "timestamp": 1625270400000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.tandfonline.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Annals of the International Communication Association"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1080/23808985.2021.1976070",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2021,
+          9,
+          21
+        ]
+      ],
+      "date-time": "2021-09-21T21:17:17Z",
+      "timestamp": 1632259037000
+    },
+    "page": "188-206",
+    "update-policy": "https://doi.org/10.1080/tandf_crossmark_01",
+    "source": "Crossref",
+    "is-referenced-by-count": 534,
+    "title": [
+      "The role of (social) media in political polarization: a systematic review"
+    ],
+    "prefix": "10.1093",
+    "volume": "45",
+    "author": [
+      {
+        "given": "Emily",
+        "family": "Kubin",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Koblenz-Landau, Landau, Germany"
+          },
+          {
+            "name": "Center for the Science of Moral Understanding, University of North Carolina at Chapel Hill, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Christian",
+        "family": "von Sikorski",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Psychology, University of Koblenz-Landau, Landau, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2021,
+          9,
+          21
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "CIT0001",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0022381608080493"
+      },
+      {
+        "key": "CIT0002",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1748048516656305"
+      },
+      {
+        "key": "CIT0003",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1257/aer.20190658"
+      },
+      {
+        "key": "CIT0004",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10584609.2012.737424"
+      },
+      {
+        "key": "CIT0005",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.63.7.602"
+      },
+      {
+        "key": "CIT0006",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1804840115"
+      },
+      {
+        "key": "CIT0007",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1940161220940964"
+      },
+      {
+        "key": "CIT0008",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/libri-2012-0008"
+      },
+      {
+        "key": "CIT0009",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/1369118X.2018.1444783"
+      },
+      {
+        "key": "CIT0010",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/asi.23329"
+      },
+      {
+        "key": "CIT0011",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0155112"
+      },
+      {
+        "key": "CIT0012",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1940161220940962"
+      },
+      {
+        "key": "CIT0013",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1075547019900290"
+      },
+      {
+        "key": "CIT0014",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/08838151.2020.1757365"
+      },
+      {
+        "key": "CIT0015",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0093650216644020"
+      },
+      {
+        "key": "CIT0016",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/680187"
+      },
+      {
+        "key": "CIT0017",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2130780"
+      },
+      {
+        "key": "CIT0018",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/joc/jqy051"
+      },
+      {
+        "key": "CIT0019",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/qjec.122.3.1187"
+      },
+      {
+        "key": "CIT0020",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/699912"
+      },
+      {
+        "key": "CIT0021",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.abe1715"
+      },
+      {
+        "key": "CIT0022",
+        "volume-title": "Culture War? The myth of a polarized America",
+        "author": "Fiorina M. P.",
+        "year": "2005"
+      },
+      {
+        "key": "CIT0023",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jesp.2017.04.003"
+      },
+      {
+        "key": "CIT0024",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14792779343000004"
+      },
+      {
+        "key": "CIT0025",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/hcre.12028"
+      },
+      {
+        "key": "CIT0026",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/joc/jqz028"
+      },
+      {
+        "key": "CIT0027",
+        "first-page": "30",
+        "volume": "29",
+        "author": "Gidron N.",
+        "year": "2019",
+        "journal-title": "APSA Comparative Politics Newsletter"
+      },
+      {
+        "key": "CIT0028",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0093650218819671"
+      },
+      {
+        "key": "CIT0029",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1057/pol.2014.10"
+      },
+      {
+        "key": "CIT0030",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0002764212463354"
+      },
+      {
+        "key": "CIT0031",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0003055401003045"
+      },
+      {
+        "key": "CIT0032",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/17512786.2018.1564883"
+      },
+      {
+        "key": "CIT0033",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.giq.2016.04.007"
+      },
+      {
+        "key": "CIT0034",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1077699016628820"
+      },
+      {
+        "key": "CIT0035",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/poq/nfs038"
+      },
+      {
+        "key": "CIT0036",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2019.09.031"
+      },
+      {
+        "key": "CIT0037",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/15456870.2017.1324454"
+      },
+      {
+        "key": "CIT0038",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.electstud.2015.08.008"
+      },
+      {
+        "key": "CIT0039",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/ijpor/14.2.158"
+      },
+      {
+        "key": "CIT0040",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/106591290105400107"
+      },
+      {
+        "key": "CIT0041",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/09644008.2012.716043"
+      },
+      {
+        "key": "CIT0042",
+        "unstructured": "Jurkowitz, M., Mitchell, A., Shrearer, E. & Walker, M. (2020). U.S. media polarization and the 2020 election: A nation divided.\n                      Pew Research Center.\n                      Retrieved March 26, 2021 from https://www.journalism.org/2020/01/24/u-s-media-polarization-and-the-2020-election-a-nation-divided/."
+      },
+      {
+        "issue": "3",
+        "key": "CIT0043",
+        "first-page": "459",
+        "volume": "15",
+        "author": "Kim S. Y.",
+        "year": "2015",
+        "journal-title": "Journal of Democracy and Human Rights"
+      },
+      {
+        "key": "CIT0044",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1077699015596328"
+      },
+      {
+        "key": "CIT0045",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/ijpor/edy032"
+      },
+      {
+        "key": "CIT0046",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2019.05.022"
+      },
+      {
+        "key": "CIT0047",
+        "first-page": "937",
+        "volume": "14",
+        "author": "Kim Y.",
+        "year": "2020",
+        "journal-title": "International Journal of Communication"
+      },
+      {
+        "key": "CIT0048",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/jcom.12154"
+      },
+      {
+        "issue": "2",
+        "key": "CIT0049",
+        "first-page": "84",
+        "volume": "6",
+        "author": "Koehler D.",
+        "year": "2016",
+        "journal-title": "Prism"
+      },
+      {
+        "key": "CIT0050",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.2008389118"
+      },
+      {
+        "key": "CIT0051",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11109-016-9354-8"
+      },
+      {
+        "key": "CIT0052",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-polisci-072012-113747"
+      },
+      {
+        "issue": "2",
+        "key": "CIT0053",
+        "first-page": "48",
+        "volume": "4",
+        "author": "Lee J.",
+        "year": "2008",
+        "journal-title": "Communication Theories"
+      },
+      {
+        "issue": "3",
+        "key": "CIT0054",
+        "first-page": "1",
+        "volume": "22",
+        "author": "Lee S.",
+        "year": "2017",
+        "journal-title": "Information Research"
+      },
+      {
+        "key": "CIT0055",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/poq/nfw005"
+      },
+      {
+        "key": "CIT0056",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10584609.2012.737435"
+      },
+      {
+        "key": "CIT0057",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226473673.001.0001"
+      },
+      {
+        "key": "CIT0058",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11192-017-2622-5"
+      },
+      {
+        "key": "CIT0059",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s13278-017-0479-5"
+      },
+      {
+        "key": "CIT0060",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.7208/chicago/9780226524689.001.0001"
+      },
+      {
+        "key": "CIT0061",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1027/1864-1105/a000176"
+      },
+      {
+        "key": "CIT0062",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.econlet.2014.08.008"
+      },
+      {
+        "issue": "2019",
+        "key": "CIT0063",
+        "first-page": "1",
+        "volume": "13",
+        "author": "Melki M.",
+        "year": "2019",
+        "journal-title": "Economics: The Open-Access, Open-Assessment E-Journal"
+      },
+      {
+        "key": "CIT0064",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.29152/KOIKS.2018.49.1.137"
+      },
+      {
+        "key": "CIT0065",
+        "unstructured": "Newman, N., Fletcher, R., Schulz, A., Andi, S., Robertson, C. T. & Nielsen, R. K. (2021).\n                      Reuters Institute Digital News Report 2021\n                      . https://reutersinstitute.politics.ox.ac.uk/sites/default/files/2021-06/Digital_News_Report_2021_FINAL.pdf."
+      },
+      {
+        "key": "CIT0066",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0963662518801170"
+      },
+      {
+        "key": "CIT0067",
+        "unstructured": "Pew Research Center. (2017).\n                      The partisan divide on political values grows even wider\n                      . Retrieved March 9 2021, from https://www.people-press.org/2017/10/05/the-partisan-divide-on-political-values-grows-even-wider/."
+      },
+      {
+        "key": "CIT0068",
+        "unstructured": "Pew Research Center. (2019).\n                      Share of U.S. adults using social media, including Facebook, is mostly unchanged since 2018\n                      . Retrieved March 10, 2021, from https://www.pewresearch.org/fact-tank/2019/04/10/share-of-u-s-adults-using-social-media-including-facebook-is-mostly-unchanged-since-2018/."
+      },
+      {
+        "key": "CIT0069",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-polisci-100711-135242"
+      },
+      {
+        "key": "CIT0070",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10584609.2015.1055526"
+      },
+      {
+        "key": "CIT0071",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/pops.12680"
+      },
+      {
+        "key": "CIT0072",
+        "first-page": "1",
+        "author": "Russell A.",
+        "year": "2020",
+        "journal-title": "Political Research Quarterly"
+      },
+      {
+        "key": "CIT0073",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10584609.2017.1334728"
+      },
+      {
+        "key": "CIT0074",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1460-2466.2010.01497.x"
+      },
+      {
+        "key": "CIT0075",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1940161217740697"
+      },
+      {
+        "key": "CIT0076",
+        "unstructured": "Tankovska, H. (2021a). Percentage of global population using Facebook as of January 2020, by region.\n                      Statista.\n                      https://www.statista.com/statistics/241552/share-of-global-population-using-facebook-by-region/."
+      },
+      {
+        "key": "CIT0077",
+        "unstructured": "Tankovska, H. (2021b). Most popular social networks worldwide as of January 2021, ranked by number of active users.\n                      Statista.\n                      https://www.statista.com/statistics /272014/global-social networks-ranked-by-number-of-users/."
+      },
+      {
+        "key": "CIT0078",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23808985.2020.1759443"
+      },
+      {
+        "key": "CIT0079",
+        "volume-title": "Social media, political polarization, and political disinformation: A review of the scientific literature",
+        "author": "Tucker J. A.",
+        "year": "2018"
+      },
+      {
+        "key": "CIT0080",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1532440018766907"
+      },
+      {
+        "key": "CIT0081",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21670811.2019.1693904"
+      },
+      {
+        "key": "CIT0082",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/23808985.2017.1288551"
+      },
+      {
+        "key": "CIT0083",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1940161220926931"
+      },
+      {
+        "key": "CIT0084",
+        "first-page": "3109",
+        "volume": "12",
+        "author": "von Sikorski C.",
+        "year": "2018",
+        "journal-title": "International Journal of Communication"
+      },
+      {
+        "key": "CIT0085",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1464884920987680"
+      },
+      {
+        "key": "CIT0086",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.electstud.2020.102199"
+      },
+      {
+        "key": "CIT0087",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/1077699017702836"
+      },
+      {
+        "key": "CIT0088",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/15205436.2020.1714663"
+      },
+      {
+        "key": "CIT0089",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/10584609.2020.1785067"
+      }
+    ],
+    "container-title": [
+      "Annals of the International Communication Association"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/23808985.2021.1976070",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          1,
+          8
+        ]
+      ],
+      "date-time": "2025-01-08T14:20:08Z",
+      "timestamp": 1736346008000
+    },
+    "score": 32.19531,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/anncom/article/45/3/188/7912664"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          3
+        ]
+      ]
+    },
+    "references-count": 89,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            7,
+            3
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/23808985.2021.1976070"
+    ],
+    "URL": "https://doi.org/10.1080/23808985.2021.1976070",
+    "ISSN": [
+      "2380-8985",
+      "2380-8977"
+    ],
+    "issn-type": [
+      {
+        "value": "2380-8985",
+        "type": "print"
+      },
+      {
+        "value": "2380-8977",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          7,
+          3
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "The publishing and review policy for this title is described in its Aims & Scope.",
+        "order": 1,
+        "name": "peerreview_statement",
+        "label": "Peer Review Statement"
+      },
+      {
+        "value": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rica20",
+        "URL": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rica20",
+        "order": 2,
+        "name": "aims_and_scope_url",
+        "label": "Aim & Scope"
+      },
+      {
+        "value": "2021-09-21",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.9571428571428572,
+      "title": [
+        "The Role of Social Media in Political Mobilization: A Systematic Review"
+      ],
+      "DOI": "10.25163/business.3110221"
+    },
+    {
+      "score": 0.7096774193548387,
+      "title": [
+        "Social Media, Political Polarization, and Climate Change: A Systematic Literature Review"
+      ],
+      "DOI": "10.52152/rcr.v13.s4"
+    },
+    {
+      "score": 0.5393258426966292,
+      "title": [
+        "Social Media Use and Political Polarization: the Mediating Role of Political Engagement and Political Loyalty"
+      ],
+      "DOI": "10.13187/ijmil.2021.1.34"
+    },
+    {
+      "score": 0.4148936170212766,
+      "title": [
+        "Review for \"Group polarization in social media: a systematic literature review, integrative framework, and research agenda\""
+      ],
+      "DOI": "10.1108/oir-02-2025-0078/v1/review2"
+    }
+  ]
+}

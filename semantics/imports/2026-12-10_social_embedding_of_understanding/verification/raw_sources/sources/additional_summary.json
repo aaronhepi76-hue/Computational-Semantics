@@ -1,0 +1,83 @@
+[
+  {
+    "key": "sztompka1999trust",
+    "score": 1.0,
+    "status": "title_match",
+    "match_title": [
+      "Trust: A Sociological Theory"
+    ],
+    "doi": "10.2307/3089802"
+  },
+  {
+    "key": "hymes1972communicative",
+    "score": 0.788,
+    "status": "needs_review",
+    "match_title": [
+      "Linguistic and Communicative Competence"
+    ],
+    "doi": "10.2307/jj.33169501.9"
+  },
+  {
+    "key": "garrett2002language",
+    "score": 1.0,
+    "status": "title_match",
+    "match_title": [
+      "Language Socialization: Reproduction and Continuity, Transformation and Change"
+    ],
+    "doi": "10.1146/annurev.anthro.31.040402.085352"
+  },
+  {
+    "key": "berman2021denaturalizing",
+    "score": 0.993,
+    "status": "title_match",
+    "match_title": [
+      "De‐Naturalizing the Novice: A Critique of the Theory of Language Socialization"
+    ],
+    "doi": "10.1111/aman.13624"
+  },
+  {
+    "key": "casillas2023learning",
+    "score": 1.0,
+    "status": "title_match",
+    "match_title": [
+      "Learning language in vivo"
+    ],
+    "doi": "10.1111/cdep.12469"
+  },
+  {
+    "key": "brown2014language",
+    "score": 0.979,
+    "status": "title_match",
+    "match_title": [
+      "2 Language acquisition and language socialization"
+    ],
+    "doi": "10.1515/9783110726626-002"
+  },
+  {
+    "key": "rubiofernandez2024cultural",
+    "score": 1.0,
+    "status": "title_match",
+    "match_title": [
+      "Cultural evolutionary pragmatics: Investigating the codevelopment and coevolution of language and social cognition."
+    ],
+    "doi": "10.1037/rev0000423"
+  },
+  {
+    "key": "gandolfi2022mechanisms",
+    "score": 1.0,
+    "status": "title_match",
+    "match_title": [
+      "Mechanisms of alignment: shared control, social cognition and metacognition"
+    ],
+    "doi": "10.1098/rstb.2021.0362"
+  },
+  {
+    "key": "pickering2021understanding",
+    "score": 0.763,
+    "status": "needs_review",
+    "match_title": [
+      "Preface to\n                    <i>Understanding Dialogue: Language Use and Social Interaction</i>\n                    (Pickering &amp; Garrod)"
+    ],
+    "doi": "10.1017/9781108610728.002"
+  }
+]

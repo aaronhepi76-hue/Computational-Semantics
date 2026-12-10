@@ -1,0 +1,105 @@
+{
+  "key": "ohlsson2009resubsumption",
+  "query_title": "Resubsumption: A possible mechanism for conceptual change and belief revision",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Informa UK Limited",
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          2009,
+          1,
+          23
+        ]
+      ]
+    },
+    "DOI": "10.1080/00461520802616267",
+    "type": "journal-article",
+    "page": "20-40",
+    "title": [
+      "Resubsumption: A Possible Mechanism for Conceptual Change and Belief Revision"
+    ],
+    "volume": "44",
+    "author": [
+      {
+        "given": "STELLAN",
+        "family": "OHLSSON",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Illinois at Chicago"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2009,
+          1,
+          20
+        ]
+      ]
+    },
+    "container-title": [
+      "Educational Psychologist"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2009,
+          1,
+          20
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1080/00461520802616267",
+    "published": {
+      "date-parts": [
+        [
+          2009,
+          1,
+          20
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.5112781954887218,
+      "DOI": "10.1080/00461520802616275",
+      "title": [
+        "Rethinking the Role of Resubsumption in Conceptual Change"
+      ]
+    },
+    {
+      "score": 0.4563758389261745,
+      "DOI": "10.7551/mitpress/9218.003.0009",
+      "title": [
+        "Changing Minds about Climate Change: Belief Revision, Coherence, and Emotion"
+      ]
+    },
+    {
+      "score": 0.3971631205673759,
+      "DOI": "10.4324/9781410606716-13",
+      "title": [
+        "Interest, Epistemological Belief, and Intentional Conceptual Change"
+      ]
+    },
+    {
+      "score": 0.25862068965517243,
+      "DOI": "10.1017/cbo9780511780295.011",
+      "title": [
+        "Belief Revision: The Resubsumption Theory"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "query": {
+    "key": "mahmoudi2024echo",
+    "title": "Echo chambers in online social networks: A systematic literature review",
+    "year": 2024,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T03:57:01Z",
+      "timestamp": 1796875021058,
+      "version": "4.11.3"
+    },
+    "reference-count": 68,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              1,
+              1
+            ]
+          ],
+          "date-time": "2024-01-01T00:00:00Z",
+          "timestamp": 1704067200000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://creativecommons.org/licenses/by/4.0/legalcode"
+      }
+    ],
+    "funder": [
+      {
+        "DOI": "10.13039/501100004281",
+        "name": "Narodowe Centrum Nauki",
+        "doi-asserted-by": "publisher",
+        "award": [
+          "2020/38/A/HS6/00066"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "2020/38/A/HS6/00066"
+            ]
+          }
+        ],
+        "id": [
+          {
+            "id": "10.13039/501100004281",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "IEEE Access"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "DOI": "10.1109/access.2024.3353054",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          11
+        ]
+      ],
+      "date-time": "2024-01-11T18:24:04Z",
+      "timestamp": 1704997444000
+    },
+    "page": "9594-9620",
+    "source": "Crossref",
+    "is-referenced-by-count": 51,
+    "title": [
+      "Echo Chambers in Online Social Networks: A Systematic Literature Review"
+    ],
+    "prefix": "10.1109",
+    "volume": "12",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8407-7034",
+        "authenticated-orcid": false,
+        "given": "Amin",
+        "family": "Mahmoudi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Management in Networked and Digital Societies (MINDS) Department, Kozminski University, Warsaw, Poland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3745-7931",
+        "authenticated-orcid": false,
+        "given": "Dariusz",
+        "family": "Jemielniak",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Management in Networked and Digital Societies (MINDS) Department, Kozminski University, Warsaw, Poland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4569-7222",
+        "authenticated-orcid": false,
+        "given": "Leon",
+        "family": "Ciechanowski",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Management in Networked and Digital Societies (MINDS) Department, Kozminski University, Warsaw, Poland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "263",
+    "reference": [
+      {
+        "key": "ref1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2139/ssrn.4157044"
+      },
+      {
+        "key": "ref2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/700073"
+      },
+      {
+        "key": "ref3",
+        "volume-title": "Sport Teams, Fans, Twitter: The Influence Social Media Relationships Branding",
+        "author": "Watkins",
+        "year": "2018"
+      },
+      {
+        "key": "ref4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5860/choice.52-0916"
+      },
+      {
+        "key": "ref5",
+        "volume-title": "Number of Worldwide Social Network Users 2027",
+        "year": "2023"
+      },
+      {
+        "key": "ref6",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.2023301118"
+      },
+      {
+        "key": "ref7",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1371/journal.pone.0273346"
+      },
+      {
+        "issue": "8",
+        "key": "ref8",
+        "doi-asserted-by": "crossref",
+        "first-page": "3774",
+        "DOI": "10.1080/14680777.2022.2137829",
+        "article-title": "Men not going their own way: A thick big data analysis of #MGTOW and #Feminism tweets",
+        "volume": "23",
+        "author": "Górska",
+        "year": "2023",
+        "journal-title": "Feminist Media Stud."
+      },
+      {
+        "key": "ref9",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.37016/mr-2020-82"
+      },
+      {
+        "key": "ref10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/14614448221081426"
+      },
+      {
+        "key": "ref11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-030-15512-4_9"
+      },
+      {
+        "key": "ref12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41893-021-00686-7"
+      },
+      {
+        "key": "ref13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-981-16-5268-4_8"
+      },
+      {
+        "key": "ref14",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.25300/MISQ/2020/16371"
+      },
+      {
+        "key": "ref15",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/spsr.12532"
+      },
+      {
+        "key": "ref16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/19401612211057068"
+      },
+      {
+        "key": "ref17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/14614448211009504"
+      },
+      {
+        "key": "ref18",
+        "article-title": "A survey on echo chambers on social media: Description, detection and mitigation",
+        "author": "Alatawi",
+        "year": "2021",
+        "journal-title": "arXiv:2112.05084"
+      },
+      {
+        "key": "ref19",
+        "first-page": "1",
+        "article-title": "Why echo chambers are useful",
+        "author": "Jann",
+        "year": "2018"
+      },
+      {
+        "key": "ref20",
+        "first-page": "1",
+        "article-title": "Echo chambers, filter bubbles, and polarisation: A literature review",
+        "author": "Arguedas",
+        "year": "2021",
+        "journal-title": "Reuters Inst. Study Journalism"
+      },
+      {
+        "key": "ref21",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/itor.13224"
+      },
+      {
+        "key": "ref22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.12840/ISSN.2255-4165.028"
+      },
+      {
+        "key": "ref23",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1136/bmj.n71"
+      },
+      {
+        "key": "ref24",
+        "article-title": "Systematic approaches to a successful literature review",
+        "author": "Booth",
+        "year": "2016"
+      },
+      {
+        "key": "ref25",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.dss.2010.08.006"
+      },
+      {
+        "key": "ref26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3341161.3343689"
+      },
+      {
+        "key": "ref27",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3442442.3458613"
+      },
+      {
+        "key": "ref28",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3511808.3557253"
+      },
+      {
+        "key": "ref29",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TCSS.2021.3073064"
+      },
+      {
+        "key": "ref30",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s13278-021-00779-3"
+      },
+      {
+        "key": "ref31",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3308560.3317589"
+      },
+      {
+        "key": "ref32",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3397271.3401431"
+      },
+      {
+        "key": "ref33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-019-43830-2"
+      },
+      {
+        "key": "ref34",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-019-56191-7"
+      },
+      {
+        "key": "ref35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-022-13343-6"
+      },
+      {
+        "key": "ref36",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-018-25558-7"
+      },
+      {
+        "key": "ref37",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nclimate2666"
+      },
+      {
+        "key": "ref38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep31834"
+      },
+      {
+        "key": "ref39",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.ins.2021.12.069"
+      },
+      {
+        "key": "ref40",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.physa.2022.127423"
+      },
+      {
+        "key": "ref41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1186/s40649-019-0076-z"
+      },
+      {
+        "key": "ref42",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11229-022-03880-y"
+      },
+      {
+        "key": "ref43",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s42001-020-00084-7"
+      },
+      {
+        "key": "ref44",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/mlsd49919.2020.9247720"
+      },
+      {
+        "key": "ref45",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/SCIS-ISIS.2018.00204"
+      },
+      {
+        "key": "ref46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/scisisis50064.2020.9322696"
+      },
+      {
+        "key": "ref47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TCSS.2021.3091168"
+      },
+      {
+        "key": "ref48",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TNSE.2022.3162789"
+      },
+      {
+        "key": "ref49",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/srep37825"
+      },
+      {
+        "key": "ref50",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-021-86750-w"
+      },
+      {
+        "key": "ref51",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-020-62085-w"
+      },
+      {
+        "key": "ref52",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.pubrev.2020.101882"
+      },
+      {
+        "key": "ref53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1140/epjds/s13688-019-0213-9"
+      },
+      {
+        "key": "ref54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41598-019-57272-3"
+      },
+      {
+        "key": "ref55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/MLSD.2018.8551823"
+      },
+      {
+        "issue": "1",
+        "key": "ref56",
+        "first-page": "19",
+        "article-title": "Clonus: Definition, mechanism, treatment",
+        "volume": "12",
+        "author": "Boyraz",
+        "year": "2015",
+        "journal-title": "Med. Glas."
+      },
+      {
+        "key": "ref57",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/(SICI)1098-2736(199708)34:6<655::AID-TEA7>3.0.CO;2-M"
+      },
+      {
+        "key": "ref58",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0022250X.2018.1517761"
+      },
+      {
+        "key": "ref59",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2285509"
+      },
+      {
+        "key": "ref60",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3369026"
+      },
+      {
+        "key": "ref61",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511818691"
+      },
+      {
+        "key": "ref62",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/3140565"
+      },
+      {
+        "key": "ref63",
+        "volume-title": "Approximating Graph Conductance: From Global to Local",
+        "author": "Zhang",
+        "year": "2023"
+      },
+      {
+        "key": "ref64",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3389/fpsyg.2013.00700"
+      },
+      {
+        "key": "ref65",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/slcs.149"
+      },
+      {
+        "key": "ref66",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev-economics-080218-030343"
+      },
+      {
+        "key": "ref67",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.chb.2021.107088"
+      },
+      {
+        "key": "ref68",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.artint.2022.103773"
+      }
+    ],
+    "container-title": [
+      "IEEE Access"
+    ],
+    "link": [
+      {
+        "URL": "http://xplorestaging.ieee.org/ielx7/6287639/10380310/10388309.pdf?arnumber=10388309",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          2,
+          1
+        ]
+      ],
+      "date-time": "2024-02-01T08:39:28Z",
+      "timestamp": 1706776768000
+    },
+    "score": 47.25125,
+    "resource": {
+      "primary": {
+        "URL": "https://ieeexplore.ieee.org/document/10388309/"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "references-count": 68,
+    "URL": "https://doi.org/10.1109/access.2024.3353054",
+    "ISSN": [
+      "2169-3536"
+    ],
+    "issn-type": [
+      {
+        "value": "2169-3536",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7153284671532847,
+      "title": [
+        "Echo Chambers on Social Media: A Systematic Review of the Literature"
+      ],
+      "DOI": "10.12840/issn.2255-4165.028"
+    },
+    {
+      "score": 0.40764331210191085,
+      "title": [
+        "Mathematical Modeling of Opinion Polarization: Emergent Echo Chambers in Social Networks"
+      ],
+      "DOI": "10.2139/ssrn.5264278"
+    },
+    {
+      "score": 0.3878787878787879,
+      "title": [
+        "De-sounding echo chambers: Simulation-based analysis of polarization dynamics in social networks"
+      ],
+      "DOI": "10.1016/j.osnem.2023.100275"
+    },
+    {
+      "score": 0.3516483516483517,
+      "title": [
+        "From Echo Chambers to Resonance Chambers: How Offline Political Events Enter and Are Amplified In Online Networks"
+      ],
+      "DOI": "10.31234/osf.io/vzu4q"
+    }
+  ]
+}

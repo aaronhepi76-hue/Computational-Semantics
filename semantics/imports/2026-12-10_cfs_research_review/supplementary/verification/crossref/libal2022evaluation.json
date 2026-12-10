@@ -1,0 +1,110 @@
+{
+  "key": "libal2022evaluation",
+  "query_title": "An Evaluation of Methodologies for Legal Formalization",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Springer International Publishing",
+    "published-print": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-3-031-15565-9_12",
+    "type": "book-chapter",
+    "page": "189-203",
+    "title": [
+      "An Evaluation of Methodologies for Legal Formalization"
+    ],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-1426-4547",
+        "authenticated-orcid": false,
+        "given": "Tereza",
+        "family": "Novotná",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3261-0180",
+        "authenticated-orcid": false,
+        "given": "Tomer",
+        "family": "Libal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2022,
+          9,
+          23
+        ]
+      ]
+    },
+    "container-title": [
+      "Lecture Notes in Computer Science",
+      "Explainable and Transparent AI and Multi-Agent Systems"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1007/978-3-031-15565-9_12",
+    "published": {
+      "date-parts": [
+        [
+          2022
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.4791666666666667,
+      "DOI": "10.2307/jj.37252706.9",
+      "title": [
+        "Decolonizing Methodologies in ASM Research"
+      ]
+    },
+    {
+      "score": 0.42105263157894735,
+      "DOI": "10.4324/9781315540368-8",
+      "title": [
+        "A Dual Legal System in Australia: The Formalization of Shari’a"
+      ]
+    },
+    {
+      "score": 0.24528301886792453,
+      "DOI": "10.4018/978-1-61350-456-7.ch710",
+      "title": [
+        "Formalization Studies in Functional Size Measurement"
+      ]
+    },
+    {
+      "score": 0.20481927710843373,
+      "DOI": "10.2307/jj.37252706.8",
+      "title": [
+        "Against ‘Paper’ Formalization in Ghana:"
+      ]
+    }
+  ]
+}

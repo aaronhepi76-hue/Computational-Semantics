@@ -1,0 +1,250 @@
+{
+  "query": {
+    "key": "page2007difference",
+    "title": "The Difference: How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies",
+    "year": 2007,
+    "domain": "diversity_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          16
+        ]
+      ],
+      "date-time": "2026-11-16T07:41:06Z",
+      "timestamp": 1794814866132,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "Princeton University Press",
+    "isbn-type": [
+      {
+        "value": "9780691271750",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          12,
+          31
+        ]
+      ]
+    },
+    "DOI": "10.1515/9780691271750",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          21
+        ]
+      ],
+      "date-time": "2025-03-21T01:05:07Z",
+      "timestamp": 1742519107000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 3,
+    "title": [
+      "The Difference"
+    ],
+    "prefix": "10.1515",
+    "author": [
+      {
+        "given": "Scott",
+        "family": "Page",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "374",
+    "published-online": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          17
+        ]
+      ]
+    },
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          14
+        ]
+      ],
+      "date-time": "2026-07-14T12:43:37Z",
+      "timestamp": 1784033017000
+    },
+    "score": 80.33524,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyterbrill.com/document/doi/10.1515/9780691271750/html"
+      }
+    },
+    "subtitle": [
+      "How the Power of Diversity Creates Better Groups, Firms, Schools, and Societies"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          17
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780691271750"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9780691271750"
+    ],
+    "URL": "https://doi.org/10.1515/9780691271750",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-008",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-013",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-012",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-toc",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-fm",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9780691271750-010",
+          "asserted-by": "subject"
+        }
+      ],
+      "is-identical-to": [
+        {
+          "id-type": "doi",
+          "id": "10.2307/jj.25197187",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          3,
+          17
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.11764705882352941,
+      "title": [
+        "Frontmatter"
+      ],
+      "DOI": "10.1515/9780691271750-fm"
+    },
+    {
+      "score": 0.11320754716981132,
+      "title": [
+        "Acknowledgments"
+      ],
+      "DOI": "10.1515/9780691271750-003"
+    },
+    {
+      "score": 0.10416666666666667,
+      "title": [
+        "Notes"
+      ],
+      "DOI": "10.1515/9780691271750-012"
+    },
+    {
+      "score": 0.10101010101010101,
+      "title": [
+        "Prologue"
+      ],
+      "DOI": "10.1515/9780691271750-004"
+    }
+  ]
+}

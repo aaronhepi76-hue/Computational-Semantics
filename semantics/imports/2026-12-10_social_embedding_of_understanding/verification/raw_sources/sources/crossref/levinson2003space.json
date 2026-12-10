@@ -1,0 +1,2145 @@
+{
+  "query": {
+    "key": "levinson2003space",
+    "title": "Space in Language and Cognition: Explorations in Cognitive Diversity",
+    "year": 2003,
+    "domain": "linguistic_relativity_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          5
+        ]
+      ],
+      "date-time": "2026-12-05T19:58:46Z",
+      "timestamp": 1796500726518,
+      "version": "4.11.3"
+    },
+    "edition-number": "1",
+    "reference-count": 373,
+    "publisher": "Cambridge University Press",
+    "isbn-type": [
+      {
+        "value": "9780521011969",
+        "type": "print"
+      },
+      {
+        "value": "9780521812627",
+        "type": "print"
+      },
+      {
+        "value": "9780511613609",
+        "type": "electronic"
+      }
+    ],
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2009,
+              12,
+              3
+            ]
+          ],
+          "date-time": "2009-12-03T00:00:00Z",
+          "timestamp": 1259798400000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 2450,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2003,
+          3,
+          20
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Languages differ in how they describe space, and such differences between languages can be used to explore the relation between language and thought. This 2003 book shows that even in a core cognitive domain like spatial thinking, language influences how people think, memorize and reason about spatial relations and directions. After outlining a typology of spatial coordinate systems in language and cognition, it is shown that not all languages use all types, and that non-linguistic cognition mirrors the systems available in the local language. The book reports on collaborative, interdisciplinary research, involving anthropologists, linguists and psychologists, conducted in many languages and cultures around the world, which establishes this robust correlation. The overall results suggest that thinking in the cognitive sciences underestimates the transformative power of language on thinking. The book will be of interest to linguists, psychologists, anthropologists and philosophers, and especially to students of spatial cognition.</jats:p>",
+    "DOI": "10.1017/cbo9780511613609",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2009,
+          12,
+          24
+        ]
+      ],
+      "date-time": "2009-12-24T10:12:38Z",
+      "timestamp": 1261649558000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 958,
+    "title": [
+      "Space in Language and Cognition"
+    ],
+    "prefix": "10.1017",
+    "author": [
+      {
+        "given": "Stephen C.",
+        "family": "Levinson",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2009,
+          12,
+          3
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib362",
+        "unstructured": "Whorf, B. L. 1956, Language, thought and reality, Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib334",
+        "unstructured": "Talmy, L. 1985, Lexicalization patterns: Semantic structure in lexical forms, in T. Shopen (ed.), Language typology and syntactic description, Vol. III: Grammatical categories and the lexicon, pp. 56–149. Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib371",
+        "unstructured": "Woodward, D. 1987, Medieval Mappaemundi, in J. B. Harley and D. Woodward (eds.), The history of cartography, Vol. I, pp. 286–370. Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib339",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0075798"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib323",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Stassen, L. 1997, Intransitive predication (Oxford studies in typology and linguistic theory), Oxford: Clarendon Press",
+        "DOI": "10.1093/oso/9780198236931.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib367",
+        "unstructured": "Wilkins, D. P. 1989, Mparntwe Arrente (Aranda): Studies in the structure and semantics of grammar. PhD dissertation, The Australian National University, Canberra, Australia"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib363",
+        "unstructured": "Widlok, T. 1994, The social relationships of changing Hai//om hunter/gatherers in Northern Namibia, 1990–1994. PhD dissertation, University of London"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib336",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Talmy, L. 2000, Toward a cognitive semantics, Vols. I and II, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/6848.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib326",
+        "unstructured": "Stephens, D. 1983, Hemispheric language dominance and gesture hand preference. Unpublished PhD dissertation, University of Chicago"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib350",
+        "unstructured": "Ungerer, F. and Schmid, H. 1996, An introduction to cognitive linguistics, London: Longman"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib353",
+        "unstructured": "Vandeloise, C. 1991, Spatial prepositions: A case study from French, Chicago: University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib325",
+        "unstructured": "Steinhauer, H. 1991, Demonstratives in the Blagar language of Dolap, in T. Dutton (ed.), Papers in papuan linguistics, Vol. I, pp. 177–221. Canberra: Pacific Linguistics A73"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib333",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Talmy, L. 1983, How language structures space, in H. Pick and L. Acredolo (eds.), Spatial orientation: Theory, research and application, pp. 225–82. New York: Plenum Press",
+        "DOI": "10.1007/978-1-4615-9325-6_11"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib365",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3035022"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib354",
+        "unstructured": "Vygotsky, L. S. 1986, Thought and language (rev. edn), Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib342",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Tooby, J. and Cosmides, L. 1992, The psychological foundations of culture, in J. H. Barkow, L. Cosmides and J. Tooby (eds.), The adapted mind, pp. 19–136. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780195060232.003.0002"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib358",
+        "unstructured": "Weissenborn, J. 1984, La genèse de la référence spatiale en langue maternelle et en langue seconde: Similarités et différences, in G. Extra and M. Mittner (eds.), Studies in second language acquisition by adult immigrants, Proceedings of the ESF/AILA symposium, pp. 262–72. Tilburg: Tilburg University"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib347",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Tversky, B. and Taylor, H. A. 1998, Acquiring spatial and temporal knowledge from language, in M. J. Egenhofer and R. G. Golledge (eds.), Spatial and temporal reasoning in geographic information systems, pp. 155–66. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780195103427.003.0012"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib356",
+        "unstructured": "Waterman, T. H. 1989, Animal navigation, Scientific American Library. Houndmills, UK: Palgrave MacMillan"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib343",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(81)90016-5"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib330",
+        "unstructured": "Sutton, P. 1998, Aboriginal maps and plans, in D. Woodward and G. M. Lewis (eds.), Cartography in the traditional African, American, Arctic, Australian and Pacific societies, Vol. II(3), pp. 387–418. Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib344",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Tversky, B. 1991, Spatial mental models, in G. H. Bower (ed.), The psychology of learning and motivation: Advances in research and theory, Vol. XXVII, pp. 109–45. New York: Academic Press",
+        "DOI": "10.1016/S0079-7421(08)60122-X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib324",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X00072605"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib361",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0163-6383(84)80022-3"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib352",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Van Cleve, J. and Frederick, R. 1991, The philosophy of right and left, Dordrecht: Kluwer",
+        "DOI": "10.1007/978-94-011-3736-2"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib273",
+        "unstructured": "O'Keefe, J. and Nadel, L. 1978, The hippocampus as a cognitive map, Oxford: Clarendon Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib340",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0061626"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib229",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/466380"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib308",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s001970050012"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib303",
+        "unstructured": "Schultze-Berndt, E. 2000, Simple and complex verbs in Jaminjung (Max Planck Institute Series, Doctoral Dissertations in Psycholinguistics), Nijmegen: Max Planck Institute"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib282",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Peterson, M., Nadel, L., Bloom, P. and Garrett, M. 1996, Space and language. In P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 553–77. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0017"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib245",
+        "unstructured": "Marr, D. 1982, Vision, New York: Freeman"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib327",
+        "unstructured": "Stolz, C. 1996, Spatial dimensions and orientation of objects in Yucatec Maya. PhD dissertation, University of Bielefeld"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib293",
+        "unstructured": "Quirk, R., Greenbaum, S., Leech, G. and Svartvik, J. 1991, A comprehensive grammar of the English language (rev. edn), London: Longman"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib254",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Meltzoff, A. N. 1993, Molyneux's babies: Cross-modal perception, imitation and the mind of the preverbal infant, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation, pp. 219–35. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0013"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib224",
+        "unstructured": "Levinson, S. C. in press, The body in space: Cultural differences in the use of body-schema for spatial thinking and gesture, in G. Lewis and F. Sigaut (eds.), Culture and the body, Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib220",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 2000a, Presumptive meanings, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/5526.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib341",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Tomasello, M. and Call, J. 1997, Primate cognition, New York: Oxford University Press",
+        "DOI": "10.1093/oso/9780195106237.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib218",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 1997b, From outer to inner space: Linguistic categories and non-linguistic thinking, in E. Pederson and J. Nuyts (eds.), Language and conceptualization, pp. 13–45. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9781139086677.002"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib211",
+        "unstructured": "Levinson, S. C. 1992b, Language and cognition: The cognitive consequences of spatial descriptions in Guugu Yimithirr. Working Paper No. 13, Cognitive Anthropology Research Group, Max Planck Institute for Psycholinguistics, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib368",
+        "unstructured": "Wilkins, D. P. 1997, Alternative representations of space: Arrernte narratives in sand and sign, in M. Biemans and J. v.d. Weijer (eds.), Proceedings of the CLS Opening Academic Year '97–'98, pp. 133–62. Nijmegen: Centre for Language Studies"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib208",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 1987a, Minimization and conversational inference, in M. Pappi and J. Verschueren (eds.), The pragmatic perspective, pp. 61–129. Amsterdam: Benjamins",
+        "DOI": "10.1075/pbcs.5.10lev"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib207",
+        "unstructured": "Levinson, S. C. 1984/1986, The semantics/pragmatics/kinesics of space in Guugu Yimidhirr. Talk given to the International Conference of the Sociology of Language, Plymouth, June 1984, and to the University of Bamberg psychology department, 1986"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib309",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/sl.25.3.05sen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib345",
+        "first-page": "3010",
+        "article-title": "Language and spatial cognition",
+        "volume": "31",
+        "author": "Tversky",
+        "year": "1996",
+        "journal-title": "International Journal of Psychology"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib298",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(89)90007-8"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib210",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/prag.2.1.02lev"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib364",
+        "unstructured": "Widlok, T. 1996, Topographical gossip and the indexicality of Hai//om environmental knowledge. Working Paper No. 37, Cognitive Anthropology Research Group, Max Planck Institute, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib360",
+        "first-page": "113",
+        "article-title": "Das Verstehen von Missverständnissen: Eine ontogenetische Studie",
+        "author": "Weissenborn",
+        "year": "1984",
+        "journal-title": "Zeitschrift für Literaturwissenschaft und Linguistik"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib199",
+        "unstructured": "León, L. de 1993, Shape, geometry and location: The case of Tzotzil body part terms, in K. Beals et al. (eds.), CLS 29: Papers from the parasession on conceptual representations, pp. 77–90. Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib291",
+        "unstructured": "Potter, M. 1990, Remembering, in D. N. Osherson and E. S. Smith (eds.), Thinking: An invitation to cognitive science, Vol. III, pp. 3–32. Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib247",
+        "unstructured": "McCullough, K.-E. 1993, Spatial information and cohesion in the gesticulation of English and Chinese speakers. Paper presented to the American Psychological Society, Chicago"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib217",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1997.7.1.98"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib335",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog1201_2"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib216",
+        "unstructured": "Levinson, S. C. 1996d, The role of language in everyday human navigation. Working Paper No. 38, Cognitive Anthropology Research Group, Max Planck Institute for Psycholinguistics, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib267",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Neumann, S. and Widlok, T. 1996, Rethinking some universals of spatial language using controlled comparison, in R. Dirven and M. Pütz (eds.), The construal of space in language and thought, pp. 345–72. Berlin: de Gruyter",
+        "DOI": "10.1515/9783110821611.345"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib227",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(02)00045-8"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib261",
+        "first-page": "615",
+        "article-title": "Word familiarity predicts temporal asychrony of hand gestures and speech",
+        "volume": "18",
+        "author": "Morrel-Samuels",
+        "year": "1992",
+        "journal-title": "Journal of Experimental Psychology: Learning, Memory and Cognition"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib251",
+        "unstructured": "McNeill, D. (ed.) 2000, Language and gesture: Window into thought and action, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib226",
+        "unstructured": "Levinson, S. C. and Wilkins, D. P. in preparation, Grammars of space"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib301",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Schegloff, E. 1984, On some gestures' relation to speech, in J. Atkinson and J. Heritage (eds.), Structures of social action: Studies in conversation analysis, pp. 266–96. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511665868.018"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib332",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(89)90002-9"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib219",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3765/bls.v25i1.1188"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib313",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.171.3972.701"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib272",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O'Keefe, J. 1996, The spatial preposition in English, Vector grammar, and the cognitive map theory, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 277–316. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0009"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib270",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O'Keefe, J. 1991, The hippocampal cognitive map and navigational strategies, in J. Paillard (ed.), Brain and space, pp. 273–95. Oxford: Oxford Science Publications",
+        "DOI": "10.1093/oso/9780198542841.003.0016"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib348",
+        "unstructured": "Tye, M. 1991, The imagery debate: Representation and mind, Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib230",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lewis, D. 1972, We, the navigators, Canberra: ANU Press",
+        "DOI": "10.1515/9780824895396"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib312",
+        "unstructured": "Senghas, A. 2000, Differences between first and second cohort signers in communicating orientation. Poster session at the 7th International Conference on Theoretical Issues in Sign Language Research, Amsterdam, 23–7 July"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib269",
+        "unstructured": "Nunberg, G. 1978, The pragmatics of reference. PhD dissertation, University of New York"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib259",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03213464"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib244",
+        "unstructured": "Marascuilo, L. A. and Serlin, R. C. 1988, Statistical methods for the social and behavioral sciences, New York: Freeman"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib320",
+        "unstructured": "Sperber, D. 1996, Explaining culture: A naturalistic approach, Oxford: Blackwell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib202",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levelt, W. J. M. 1984, Some perceptual limitations on talking about space, in A. J. van Doorn, W. A. van der Grind and J. J. Koenderink (eds.), Limits in perception, pp. 323–58. Utrecht: VNU Science Press",
+        "DOI": "10.1201/9780367813819-15"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib280",
+        "unstructured": "Pederson, E. and Roelofs, A. (eds.) 1995, Max Planck Institute for Psycholinguistics annual report 1994. Nijmegen: Max Planck Institute"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib271",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O'Keefe, J. 1993, Kant and the sea-horse: An essay in the neurophilosophy of space, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation, pp. 43–64. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0004"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib248",
+        "unstructured": "McDonough, L., Choi, S. and Mandler, J. in press, Understanding spatial relations: Flexible infants, lexical adults. Cognitive Psychology"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib319",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Spelke, E. and Tsivkin, S. 2001, Initial knowledge and conceptual change: Space and number, in M. Bowerman and S. C. Levinson (eds.), Language acquisition and conceptual development, pp. 70–97. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.005"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib317",
+        "unstructured": "Slobin, D. I. (ed.) 1985, The crosslinguistic study of language acquisition, Vol. II: The data, Hillsdale, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib266",
+        "unstructured": "Needham, R. 1973, Left and right, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib265",
+        "unstructured": "Nash, D. 1993, Notes on way-finding in Australia's deserts by Warlpiri and their neighbours. Paper presented at the Conference on Spatial Representation, Max Planck Institute for Psycholinguistics, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib237",
+        "unstructured": "Lyons, J. 1977, Semantics, Vols. I and II, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib346",
+        "unstructured": "Tversky, B. 1998, Three dimensions of spatial cognition, in M. A. Conway, S. E. Gathercole and C. Cornoldi (eds.), Theories of memory, pp. 259–76. Hove: Psychology Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib232",
+        "unstructured": "Li, P. and Gleitman, L. 1999, Language and spatial reasoning. MS, University of Pennsylvania"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib228",
+        "unstructured": "Levy, P. 1994, La base verbal en Totonaco, in Carolyn J. MacKay and Veronica Vazquez (eds.), Investigaciones linguisticas en mesoamerica, Estudios sobre lenguas americanas 1, Mexico City: Seminario de Lenguas"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib288",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pinker, S. 1994, The language instinct, New York: Morrow",
+        "DOI": "10.1037/e412952005-009"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib231",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0373463300043307"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib249",
+        "first-page": "191",
+        "article-title": "‘Dead reckoning’, landmark learning and the sense of direction: A neurophysiological and computational hypothesis",
+        "volume": "3",
+        "author": "McNaughton",
+        "year": "1990",
+        "journal-title": "Journal of Cognitive Neuroscience"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib212",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 1994, Vision, shape and linguistic description: Tzeltal body-part terminology and object description, in J. B. Haviland and S. C. Levinson (eds.), Space in Mayan Languages, Special issue of Linguistics 32(4): 791–855",
+        "DOI": "10.1515/ling.1994.32.4-5.791"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib349",
+        "unstructured": "Ulltan, R. 1978, Some general characteristics of interrogative systems, in J. Greenberg (ed.), Universals of human language, Vol. IV, pp. 211–48. Stanford, CA: Stanford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib198",
+        "unstructured": "León, L. de 1991, Space games in Tzotzil: Creating a context for spatial reference. Working Paper No. 4, Cognitive Anthropology Research Group, Max Planck Institute, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib314",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Sherry, D. and Healy, S. 1998, Neural mechanisms of spatial representation, in S. Healy (ed.), Spatial representation in animals, pp. 133–58. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.003.0008"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib225",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/eth.1994.22.1.02a00010"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib287",
+        "unstructured": "Pinker, S. 1989, Learnability and cognition: The acquisition of argument structure, Cambridge, MA: Bradford/MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib276",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Özyürek, A. and Kita, S. 1999, Expressing manner and path in English and Turkish: Differences in speech, gesture, and conceptualization, in M. Hahn and S. C. Stoness (eds.), Proceedings of the twenty-first annual conference of the Cognitive Science Society, pp. 507–12. Mahwah, NJ and London: Lawrence Erlbaum",
+        "DOI": "10.4324/9781410603494-94"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib268",
+        "unstructured": "Norman, J. 1988, Chinese, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib263",
+        "first-page": "525",
+        "article-title": "The hidden spiral: Systematic search and path integration in desert ants, Cataglyphis fortis",
+        "volume": "A175",
+        "author": "Müller",
+        "year": "1994",
+        "journal-title": "Journal of Comparative Physiology"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib204",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levelt, W. J. M. 1996, Perspective taking and ellipsis in spatial descriptions, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 77–108. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0005"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib295",
+        "unstructured": "Renzi, E. de 1982, Disorders of space exploration and cognition, New York: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib331",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Svorou, S. 1994, The grammar of space, Amsterdam: Benjamins",
+        "DOI": "10.1075/tsl.25"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib302",
+        "unstructured": "Schöne, H. 1984, Spatial orientation, Princeton, NJ: Princeton University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib278",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pederson, E. 1993, Geographic and manipulable space in two Tamil linguistic systems, in A. U. Frank and I. Campari (eds.), Spatial information theory, pp. 294–311. Berlin: Springer",
+        "DOI": "10.1007/3-540-57207-4_20"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib275",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ozanne-Rivièrre, F. 1997, Spatial reference in New Caledonian languages, in G. Senft (ed.), Referring to space: Studies in Austronesian and Papuan languages, pp. 83–100. Oxford: Clarendon Press",
+        "DOI": "10.1093/oso/9780198236474.003.0004"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib239",
+        "unstructured": "MacDonald, J. 1998, The arctic sky, Toronto: Nunuavut Research Institute, Royal Ontario Museum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib299",
+        "unstructured": "Ruiter, J. P. A. de and Wilkins, D. P. 1998, The synchronization of gesture and speech in Dutch and Arrernte, in S. Santi, I. Guaïtella, C. Cavé and G. Konopczynski (eds.), Oralité et gestualité: Communication multimodale, interaction, pp. 603–7. Paris: L'Harmattan"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib127",
+        "unstructured": "Haviland, J. B. 1996, Projections, transpositions, and relativity, in J. J. Gumperz and S. C. Levinson (eds.), Rethinking linguistic relativity, pp. 269–323. Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib066",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(86)90010-7"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib110",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Goddard, C. and Wierzbicka, A. 1994, Semantic and lexical universals, Amsterdam: Benjamins",
+        "DOI": "10.1075/slcs.25"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib321",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn.1992.4.3.232"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib001",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Acredolo, L. 1988, Infant mobility and spatial development, in J. Stiles-Davis, M. Kritchevsky and U. Bellugi (eds.), Spatial cognition: Brain bases and development, pp. 157–66. Hillsdale, NJ: Lawrence Erlbaum",
+        "DOI": "10.4324/9781315785462-9"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib099",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Friedrich, P. 1971, The Tarascan suffixes of locative space: Meaning and morphotactics, Bloomington, IN: Indiana University Press",
+        "DOI": "10.1515/9783111346786"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib074",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/wll.1.2.02dan"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib284",
+        "unstructured": "Piaget, J. and Inhelder, B. 1956 [1948], The child's conception of space, London: Routledge and Kegan Paul"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib163",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kari, J. 1989, Some principles of Alaskan Athabaskan toponymic knowledge, in M. R. Key and H. Hoenigswald (eds.), General and Amerindian ethnolinguistics, pp. 129–50. Berlin: Mouton",
+        "DOI": "10.1515/9783110862799-014"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib076",
+        "unstructured": "Dawkins, R. 1976, The selfish gene, Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib373",
+        "unstructured": "Zee, E. van der 1996, Spatial knowledge and spatial language: A theoretical and empirical investigation (Ruimtelijke kennis en ruimtelijk taalgebruik: Een empirisch onderzoek). PhD dissertation, University of Utrecht"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib149",
+        "unstructured": "Jackendoff, R. 1983, Semantics and cognition, Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib108",
+        "unstructured": "Gillner, S. and Mallot, H. 1997, Navigation and acquisition of spatial knowledge in a virtual maze. Technical Report 45, Max-Planck-Institut für biologische Kybernetik, Tübingen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib180",
+        "unstructured": "Kornfilt, J. 1997, Turkish, ‘Croom Helm Descriptive Grammars’, London: Routledge"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib101",
+        "first-page": "1",
+        "article-title": "Garawa compass directions",
+        "volume": "3",
+        "author": "Furby",
+        "year": "1976",
+        "journal-title": "Talanya"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib213",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.anthro.25.1.353"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib093",
+        "unstructured": "Fillmore, C. 1982, Towards a descriptive framework for spatial deixis, in R. J. Jarvella and W. Klein (eds.), Speech, place and action: Studies in deixis and related topics, pp. 31–59. New York: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib097",
+        "first-page": "3",
+        "article-title": "Eskimo orientation systems",
+        "volume": "11",
+        "author": "Fortescue",
+        "year": "1988",
+        "journal-title": "Meddr Gr⊘nland: Man and Society"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib019",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Berthoz, A. 1991, Reference frames for the perception and control of movement, in J. Paillard (ed.), Brain and space, pp. 81–111. Oxford: Oxford Science Publications",
+        "DOI": "10.1093/oso/9780198542841.003.0006"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib161",
+        "first-page": "21",
+        "article-title": "Adpositions and locationals: typology and diachronic development",
+        "volume": "19",
+        "author": "Kahr",
+        "year": "1975",
+        "journal-title": "Working Papers on Language Universals"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib359",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Weissenborn, J. and Klein, W. (eds.) 1982, Here and there: Cross-linguistic studies on deixis and demonstration, Amsterdam: Benjamins",
+        "DOI": "10.1075/pb.iii.2-3"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib175",
+        "unstructured": "Kita, S. (ed.) in press b, Pointing: Where language, culture and cognition meet, Mahwah, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib223",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 2001, Covariation between language and cognition, and its implications for language learning, in M. Bowerman and S. Levinson (eds.), Language acquisition and conceptual development, pp. 566–88. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.021"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib088",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Etienne, A. S., Berlie, J., Georgakopoulos, J. and Maurer, R. 1998, Role of dead reckoning in navigation, in S. Healy (ed.), Spatial representation in animals, pp. 54–68. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.003.0003"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib315",
+        "unstructured": "Slobin, D. I. 1996, From ‘thought and language’ to ‘thinking for speaking’, in J. Gumperz and S. Levinson (eds.), Rethinking linguistic relativity, pp. 70–96. Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib069",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Collett, T. S. and Zeil, J. 1998, Places and landmarks: An Arthropod perspective, in S. Healy (ed.), Spatial representations in animals, pp. 18–53. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.003.0002"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib165",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1984.86.1.02a00050"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib351",
+        "unstructured": "Ungerleider, L. G. and Mishkin, M. 1982, Two cortical visual systems, in D. J. Ingle, M. A. Goodale and R. J. W. Mansfield (eds.), Analysis of visual behavior, pp. 549–86. Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib274",
+        "first-page": "129",
+        "article-title": "L'expression linguistique de l'espace: Quelques exemples oceaniens",
+        "volume": "2",
+        "author": "Ozanne-Rivièrre",
+        "year": "1987",
+        "journal-title": "Cahiers du Lacito"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib196",
+        "unstructured": "Leech, G. 1969, Towards a semantic description of English, London: Longmans"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib047",
+        "unstructured": "Brown, P., Senft, G. and Wheeldon, L. (eds.) 1993, Annual Report of the Max Planck Institute for Psycholinguistics 1992. Nijmegen: Max Planck Institute for Psycholinguistics"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib185",
+        "unstructured": "Landau, B. and Gleitman, L. 1985, Language and experience: Evidence from the blind child, Cambridge, MA: Harvard University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib234",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy, J. 1992a, Language diversity and thought: A reformulation of the linguistic relativity hypothesis, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620843"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib030",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bourdieu, P. 1977, Outline of a theory of practice, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511812507"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib065",
+        "unstructured": "Clark, H. H. 1973, Space, time, semantics, and the child, in T. E. Moore (ed.), Cognitive development and the acquisition of language, pp. 28–64. New York: Academic Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib370",
+        "unstructured": "Wilkins, D. P. in press, Why pointing with the index finger is not a universal, in S. Kita (ed.), Pointing: Where language, culture and cognition meet, pp. 171–215. Mahwah, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib028",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/cogl.1998.9.3.239"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib150",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(91)90031-X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib038",
+        "unstructured": "Brewer, B. and Pears, J. 1993, Frames of reference, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation: Problems in philosophy and psychology, pp. 25–30. Oxford: Blackwell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib285",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pick, H. L., Jr 1988, Perceptual aspects of spatial cognitive development, in J. Stiles-Davis, M. Kritchevsky and U. Bellugi (eds.), Spatial cognition: Brain bases and development, pp. 145–56. Hillsdale, NJ: Lawrence Erlbaum",
+        "DOI": "10.4324/9781315785462-8"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib125",
+        "unstructured": "Haviland, J. B. 1986, Complex referential gestures. Unpublished MS"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib060",
+        "unstructured": "Cassirer, E. 1923, Das Erkenntnisproblem in der Philosophie und Wissenschaft der neueren Zeit, Berlin: Cassirer"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib007",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0054121"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib054",
+        "unstructured": "Calbris, G. 1990, The semiotics of French gesture, Bloomington: University of Indiana Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib061",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Cavalli-Sforza, L. L. and Feldman, M. W. 1981, Cultural transmission and evolution: A quantitative approach, Monographs in population biology, 16. Princeton, NJ: Princeton University Press",
+        "DOI": "10.1515/9780691209357"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib082",
+        "unstructured": "Durham, W. 1991, Coevolution, Stanford, CA: Stanford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib119",
+        "unstructured": "Harley, J. B. and Woodward, D. (eds.) 1987, The history of cartography, Vol. 1, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib214",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levinson, S. C. 1996b, Frames of reference and Molyneux's question: Cross-linguistic evidence, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 109–69. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0006"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib235",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy, J. 1992b, Grammatical categories and cognition: A case study of the linguistic relativity hypothesis, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620713"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib283",
+        "unstructured": "Piaget, J. 1928, Judgment and reasoning in the child, London: Routledge"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib105",
+        "unstructured": "Gallistel, C. R. 1996, Insect navigation: The brain as symbol processing organ or knowledge and purpose as the mechanisms of habit. Talk given at the 3rd Annual CBR Workshop on ‘Mental Representations in Navigation’. Cambridge, MA"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib041",
+        "first-page": "713",
+        "article-title": "Children's first verbs in Tzeltal: Evidence for an early verb category",
+        "volume": "36",
+        "author": "Brown",
+        "journal-title": "Linguistics"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib122",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Haviland, J. B. 1979a, Guugu Yimidhirr, in R. M. W. Dixon and B. Blake (eds.), Handbook of Australian languages, Vol. I, pp. 27–182. Canberra: Australian National University Press",
+        "DOI": "10.1075/z.hal1.06hav"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib014",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Berg, R. van den 1997, Spatial deixis in Muna (Sulawesi), in G. Senft (ed.), Referring to space, pp. 197–220. Oxford: Clarendon Press",
+        "DOI": "10.1093/oso/9780198236474.003.0009"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib164",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Karmiloff-Smith, A. 1992, Beyond modularity: A developmental perspective on cognitive science, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/1579.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib255",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0043158"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib025",
+        "unstructured": "Blake, B. J. 1994, Case, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib020",
+        "unstructured": "Beusmans, J. 1996, Two strategies for route learning in a driving simulator. Talk given at the 3rd Annual CBR Workshop on ‘Mental Representations in Navigation’. Cambridge Basic Research, Cambridge, MA"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib004",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0040-5809(91)90029-F"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib128",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/eth.1998.26.1.25"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib262",
+        "unstructured": "Müller, C. 1998, Redebegleitende Gesten: Kulturgeschichte – Theorie Sprachvergleich, Berlin: Arno Spitz Verlag"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib073",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Danziger, E. 1999, Language, space and sociolect: Cognitive correlates of gendered speech in Mopan Maya, in C. Fuchs and S. Robert (eds.), Language diversity and cognitive representations, pp. 85–106. Amsterdam: Benjamins",
+        "DOI": "10.1075/hcp.3.09dan"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib032",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bowerman, M. 1996, Learning how to structure space for language: A cross-linguistic perspective, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 385–436. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0012"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib046",
+        "unstructured": "Brown, P. and Levinson, S. C. in preparation, Tilted worlds: The language and cognition of space in a Mayan community"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib068",
+        "unstructured": "Colby, C. 1999, Spatial perception. Entry in MIT Encyclopedia of the cognitive sciences, pp. 784–7. Boston, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib121",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hauser, M. 1997, The evolution of communication, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/2867.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib006",
+        "unstructured": "Argyle, M. and Trower, P. 1979, Person to person: Ways of communicating, London: Harper and Row"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib052",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Burgess, N., Jeffery, K. and O'Keefe, J. 1999, The hippocampal and parietal foundations of spatial cognition, Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198524533.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib338",
+        "unstructured": "Tindale, N. 1974, Aboriginal tribes of Australia: Their terrain, environmental controls, distributions, limits and proper names, Berkeley, CA: University of California Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib003",
+        "unstructured": "Anderson, S. and Keenan, E. 1985, Deixis, in T. Shopen (ed.), Language typology and syntactic description, Vol. III: Grammatical categories and the lexicon, pp. 259–307. Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib240",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/466110"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib200",
+        "doi-asserted-by": "crossref",
+        "unstructured": "León, L. de 1994, Exploration in the acquisition of location and trajectory in Tzotzil, in J. B. Haviland and S. C. Levinson (eds.), Space in Mayan Languages, Special issue of Linguistics 32(4/5): 857–84",
+        "DOI": "10.1515/ling.1994.32.4-5.857"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib094",
+        "unstructured": "Fodor, J. 1975, The language of thought, New York: Crowell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib005",
+        "unstructured": "Argyle, M. 1967, The psychology of interpersonal behaviour, Harmondsworth: Penguin"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib369",
+        "unstructured": "Wilkins, D. P. 1999, Spatial deixis in Arrernte speech and gesture: On the analysis of a species of composite signal as used by a Central Australian Aboriginal group, in E. Andre, M. Poesio and H. Riser (eds.), Proceedings of the Workshop on Deixis, Demonstration and Deictic Belief in Multimedia Contexts, pp. 30–42. Utrecht: ESSLLI XI/FOLLI"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib008",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00133684"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib009",
+        "unstructured": "Baayen, H. and Danziger, E. (eds.) 1994, Annual Report of the Max Planck Institute for Psycholinguistics 1993, Nijmegen: Max Planck Institute for Psycholinguistics"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib162",
+        "unstructured": "Kant, E. 1991 [1768], Von dem ersten Grunde des Unterschiedes der Gegenden im Raume. [Translated as: ‘On the first ground of the distinction of regions in space’.] In J. van Cleve and R. E. Frederick (eds.), The philosophy of right and left: Incongruent counterparts and the nature of space, pp. 27–34. Dordrecht: Kluwer"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib022",
+        "first-page": "1",
+        "article-title": "Some semantic universals of German adjectivals",
+        "volume": "3",
+        "author": "Bierwisch",
+        "year": "1967",
+        "journal-title": "Foundations of Language"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib203",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Levelt, W. J. M. 1989, Speaking: From intention to articulation, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/6393.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib017",
+        "unstructured": "Berlin, B. and Kay, P. 1969, Basic color terms: Their universality and evolution, Berkeley: University of California Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib174",
+        "unstructured": "Kita, S. in press a, Interplay of gaze, hand, torso orientation and language in pointing, in Kita in press b, pp. 307–28"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib307",
+        "first-page": "413",
+        "article-title": "Ein Vorschlag, wie man standardisiert Daten zum Thema ‘Sprache, Kognition und Konzepte des Raumes’ in verschiedenen Kulturen erheben kann",
+        "volume": "154",
+        "author": "Senft",
+        "year": "1994b",
+        "journal-title": "Linguistische Berichte"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib062",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Cheng, K. and Spetch, M. 1998, Mechanisms of landmark use in mammals and birds, in S. Healy (ed.), Spatial representation in animals, pp. 1–17. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.003.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib297",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096-3445.121.4.404"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib015",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Berlin, B. 1968, Tzeltal numeral classifiers, Berkeley: University of California Press",
+        "DOI": "10.1515/9783111584232"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib042",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Brown, P. 2001, Learning to talk about motion UP and DOWN in Tzeltal: Is there a language-specific bias for verb learning, in M. Bowerman and S. Levinson (eds.), Language acquisition and conceptual development, pp. 512–43. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.019"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib252",
+        "unstructured": "McNeill, D. and Levy, E. 1982, Conceptual representations in language activity and gesture, in R. Jarvella and W. Klein (eds.), Speech, place, and action, pp. 271–95. Chichester: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib179",
+        "article-title": "Local prepositions and serial verb constructions in Thai",
+        "volume": "56",
+        "author": "Kölver",
+        "year": "1984",
+        "journal-title": "Arbeiten des Kölner universalien Projekts"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib366",
+        "unstructured": "Widlok, T. 1999, Living in Mangetti, Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib034",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bowerman, M. and Choi, S. 2001, Shaping meanings for language: Universal and language-specific in the acquisition of spatial semantic categories, in M. Bowerman and S. Levinson (eds.), Language acquisition and conceptual development, pp. 475–511. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.018"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib051",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bülthoff, H. H. 1991, Shape from X: Psychophysics and computation, in M. S. Landy and J. A. Movshon (eds.), Computational models of visual processing, pp. 305–30. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/2002.003.0029"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib053",
+        "unstructured": "Cablitz, G. H. 2002, The acquisition of an absolute system: learning to talk about space in Marquesan (Oceanic, French Polynesia). In the Proceedings of the 31st Child Language Research Forum, Stanford, 2002, pp. 40–9. http://csli-publications.stanford.edu"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib194",
+        "unstructured": "Laughren, M. 1978, Directional terminology in Warlpiri, in Th. Le and M. McCausland (eds.), Working papers in language and linguistics, 8: 1–16. Launceston: Tasmanian College of Advanced Education"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib045",
+        "unstructured": "Brown, P. and Levinson, S. C. 2000, Frames of spatial reference and their acquisition in Tenejapan Tzeltal, in L. Nucci, G. Saxe and E. Turiel (eds.), Culture, thought, and development, pp. 167–98. Mahwah, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib059",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/pc.7.1.03cas"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib012",
+        "unstructured": "Batschelet, E. 1981, Circular statistics, New York: Academic Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib084",
+        "unstructured": "Eilan, N., McCarthy, R. and Brewer, B. (eds.) 1993, Spatial representation: Problems in philosophy and psychology, Oxford: Blackwell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib040",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Brown, P. 1994, The INs and ONs of Tzeltal locative expressions: The semantics of static descriptions of location, in J. B. Haviland and S. C. Levinson (eds.), Space in Mayan languages, Special issue of Linguistics 32(4/5): 743–90",
+        "DOI": "10.1515/ling.1994.32.4-5.743"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib010",
+        "unstructured": "Baddeley, A. 1990, Human memory: Theory and practice, Needham Heights, MA: Allyn and Bacon"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib304",
+        "unstructured": "Schultze-Berndt, E. in preparation, Sketch of Jaminjung grammar of space, in S. C. Levinson and D. Wilkins (in preparation), Grammars of space"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib058",
+        "unstructured": "Casey, E. 1997, The fate of place, Berkeley: University of California Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib173",
+        "unstructured": "Kita, S. 1998, Expressing a turn at an invisible location in route direction, in E. Hess-Lüttich, J. Müller and A. van Zoest (eds.), Signs and space; Raum und Zeichen, pp. 160–72. Tübingen: Gunter Narr"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib033",
+        "unstructured": "Bowerman, M. 2000, Where do children's word meanings come from? Rethinking the role of cognition in early semantic development, in L. Nucci, G. Saxe and E. Turiel (eds.), Culture, thought, and development, pp. 199–230. Mahwah, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib049",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3765/bls.v12i0.3179"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib243",
+        "unstructured": "Mallot, H. A. 1996, Action-perception learning: A scheme for learning cognitive maps from sequences of movements and views. Talk given at the 3rd Annual CBR Workshop on ‘Mental Representations in Navigation’. Cambridge, MA: Cambridge Basic Research"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib091",
+        "unstructured": "Fillmore, C. 1971, Towards a theory of deixis. Paper read at the Pacific Conference on Contrastive Linguistics and Language Universals, University of Hawaii"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib281",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/lan.1998.0074"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib141",
+        "unstructured": "Hill, D. 1994, Spatial configurations and evidential propositions. Working Paper No. 25, Cognitive Anthropology Research Group, Max Planck Institute, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib050",
+        "unstructured": "Bühler, K. 1982 [1934], The deictic field of language and deictic words, in R. J. Jarvella and W. Klein (eds.), Speech, place and action, pp. 9–30. New York: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib124",
+        "first-page": "170",
+        "article-title": "The evolution of a speech community: Guugu Yimidhirr at Hopevale",
+        "volume": "9",
+        "author": "Haviland",
+        "year": "1985",
+        "journal-title": "Aboriginal History"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib152",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jackendoff, R. 1996, The architecture of the linguistic-spatial interface, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 1–30. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0003"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib311",
+        "unstructured": "Senft, G. and Wilkins, D. P. 1994, A man, a tree, and forget about the pigs: Space games, spatial reference and an attempt to identify functional equivalents across languages. Talk given at the 19th LAUD Conference, Duisburg, March"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib036",
+        "unstructured": "Bowerman, M., de León, L. and Choi, S. 1995, Verbs, particles and spatial semantics. Learning to talk about spatial actions in typologically different languages, in E. V. Clark (ed.), Proceedings of the 27th Child Language Research Forum, pp. 101–10. Stanford: CSLI"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib086",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Elman, J. L., Bates, E. A., Johnson, M. H., Karmiloff-Smith, A., Parisi, D. and Plunkett, K. 1996, Rethinking innateness: A connectionist perspective on development, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/5929.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib079",
+        "unstructured": "Dennett, D. 1995, Darwin's dangerous idea, London: Penguin"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib300",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Save, E., Poucet, B. and Thinus-Blanc, C. 1998, Landmark use and the cognitive map in the rat, in S. Healy (ed.), Spatial representation in animals, pp. 119–32. Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.003.0007"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib142",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hill, D. 1997, Finding your way in Longgu: geographical reference in a Solomons Islands language, in G. Senft (ed.), Referring to space: Studies in Austronesian and Papuan languages, pp. 101–26. Oxford: Clarendon Press",
+        "DOI": "10.1093/oso/9780198236474.003.0005"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib023",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bierwisch, M. and Lang, E. 1989, Somewhat longer – much deeper – further and further. Epilogue to the Dimension Adjective Project, in M. Bierwisch and E. Lang (eds.), Dimensional adjectives: Grammatical structure and conceptual interpretation, pp. 471–514. Berlin: Springer",
+        "DOI": "10.1007/978-3-642-74351-1_7"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib193",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Laughlin, R. 1975, The great Tzotzil dictionary of San Lorenzo Zinacantán, Washington, DC: Smithsonian",
+        "DOI": "10.5479/si.00810223.19.1"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib002",
+        "unstructured": "Ameka, F. and Levinson, S. C. in preparation, Positional verbs and locative predicates, Special issue of Linguistics"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib026",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bloom, P., Peterson, M., Nadel, L. and Garrett, M. (eds.) 1996, Language and space, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib102",
+        "unstructured": "Gage, J. 1999, Colour and meaning, London: Thames and Hudson"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib306",
+        "first-page": "98",
+        "article-title": "Spatial reference in Kilivila: The Tinkertoy matching games– A case study",
+        "volume": "25",
+        "author": "Senft",
+        "year": "1994a",
+        "journal-title": "Language and Linguistics in Melanesia"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib233",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(02)00009-4"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib192",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00221309.1948.9711780"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib310",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Senft, G. (ed.) 1997, Referring to space: Studies in Austronesian and Papuan languages, Oxford: Clarendon Press",
+        "DOI": "10.1093/oso/9780198236474.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib043",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1993.3.1.46"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib197",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Leer, J. 1989, Directional systems in Athabaskan and Na-Dene, in E. Cook and K. D. Rice (eds.), Trends in linguistics, Vol. 15, pp. 575–622. Berlin: Mouton",
+        "DOI": "10.1515/9783110852394-016"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib055",
+        "unstructured": "Campbell, A. 1987, Portolan charts from the late thirteenth century to 1500, in J. B. Harley and D. Woodward (eds.), The history of cartography, vol. 1, pp. 371–463. Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib294",
+        "unstructured": "Reichenbach, H. 1958, The philosophy of space and time, New York: Dover"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib221",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.2000.10.1.3"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib021",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bickel, B. 1997, Spatial operations in deixis, cognition, and culture: Where to orient oneself in Belhare, in J. Nuyts and E. Pederson (eds.), Language and conceptualization, pp. 46–83. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9781139086677.003"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib037",
+        "unstructured": "Boyd, R. and Richerson, P. J. 1985, Culture and the evolutionary process, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib107",
+        "first-page": "1",
+        "article-title": "Deep play: Notes on the Balinese cockfight",
+        "volume": "101",
+        "author": "Geertz",
+        "year": "1972",
+        "journal-title": "Daedalus"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib092",
+        "unstructured": "Fillmore, C. 1975, Santa Cruz lectures on deixis. Mimeo, Indiana University Linguistics Club"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib039",
+        "first-page": "121",
+        "article-title": "Where do cardinal direction terms come from?",
+        "volume": "25",
+        "author": "Brown",
+        "year": "1983",
+        "journal-title": "Anthropological Linguistics"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib135",
+        "unstructured": "Heine, B., Claudi, U. and Hünnemeyer, F. 1991, Grammaticalization: A conceptual framework, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib337",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(89)90009-1"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib056",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Campbell, J. 1993, The role of physical objects in spatial thinking. In N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation: Problems in philosophy and psychology, pp. 65–95. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0005"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib195",
+        "unstructured": "Lee, D. N. and Thompson, J. 1982, Vision in action: The control of locomotion, in D. Ingle, M. A. Goodale and R. J. W. Mansfield (eds.), Analysis of visual behavior, pp. 411–36. Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib241",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Maddieson, I. 1984, Patterns of sounds, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511753459"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib100",
+        "unstructured": "Frisch, K. von 1967, The dance language and orientation of bees, Cambridge, MA: Harvard University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib242",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.070039597"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib031",
+        "unstructured": "Bowden, J. 1991, Grammaticalization of locatives in Oceanic languages. MA thesis, University of Auckland"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib027",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0047-2484(84)80055-X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib087",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Emmorey, K. 2001, Language, cognition and the brain: Insights from sign language research, Mahwah, NJ: Lawrence Erlbaum",
+        "DOI": "10.4324/9781410603982"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib103",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0191-8869(93)90174-2"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib064",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Chomsky, N. 1965, Aspects of the theory of syntax, Cambridge, MA: MIT Press",
+        "DOI": "10.21236/AD0616323"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib157",
+        "unstructured": "Johnson-Laird, P. N. 1983, Mental models: Towards a cognitive science of language, inference, and consciousness, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib277",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Paillard, J. (ed.) 1991, Brain and space, Oxford: Oxford Science Publications",
+        "DOI": "10.1093/oso/9780198542841.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib011",
+        "unstructured": "Baker, R. R. 1989, Human navigation and magnetoreception, Manchester: University of Manchester Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib258",
+        "unstructured": "Mithun, M. 1999, The languages of native North America, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib029",
+        "unstructured": "Bohnemeyer, J. and Stolz, C. in preparation, The expression of spatial reference in Yukatek Maya: A survey, in S. C. Levinson and D. P. Wilkins (eds.), Grammars of space"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib077",
+        "unstructured": "Deacon, T. 1997, The symbolic species: The co-evolution of language and the brain, New York: Norton"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib357",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Wehner, R. 1983, Celestial and terrestrial navigation: Human strategies – insect strategies, in F. Huber and H. Markl (eds.), Neuroethology and behavioral physiology, pp. 366–81. Berlin: Springer",
+        "DOI": "10.1007/978-3-642-69271-0_26"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib238",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lyons, J. 1995, Linguistic semantics: An introduction, London and New York: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511810213"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib071",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Danziger, E. 1994, Out of sight, out of mind: Person, perception and function in Mopan Maya spatial deixis, in J. B. Haviland and S. C. Levinson (eds.), Space in Mayan languages, Special issue of Linguistics 32(4): 885–907",
+        "DOI": "10.1515/ling.1994.32.4-5.885"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib016",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Berlin, B. 1992, Ethnobiological classification: Principles of categorization of plants and animals in traditional societies, Princeton, NJ: Princeton University Press",
+        "DOI": "10.1515/9781400862597"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib067",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/cogp.1993.1009"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib057",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(93)90011-J"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib072",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3034633"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib215",
+        "unstructured": "Levinson, S. C. 1996c, The body in space: Cultural differences in the use of body-schema for spatial thinking and gesture. Working Paper No. 39, Cognitive Anthropology Research Group, Max Planck Institute, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib081",
+        "unstructured": "Duhem, P. 1985, Medieval cosmology, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib063",
+        "unstructured": "Choi, S., McDonough, L., Mandler, J. and Bowerman, M. in preparation, Development of language-specific semantic categories of spatial relations: From prelinguistic to linguistic stage. Paper presented at the Workshop ‘Finding the Words’. Stanford University, May 2000"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib095",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Fodor, J. 1983, The modularity of mind, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4737.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib171",
+        "unstructured": "Kenesei, I., Vago, R. M. and Fenyvesi, A. 1997, Hungarian, London: Routledge"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib292",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Putnam, H. 1988, Representation and reality, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/5891.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib114",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/410665"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib118",
+        "unstructured": "Hanks, W. 1990, Referential practice: Language and lived space in a Maya community, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib123",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0047404500007600"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib104",
+        "unstructured": "Gallistel, C. R. 1990, The organization of learning, Cambridge, MA: MIT Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib113",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0272-4944(05)80252-X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib106",
+        "unstructured": "Gardner, H. 1985, The mind's new science, New York: Basic Books"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib083",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Eilan, N. 1993, Molyneux's question and the idea of an external world, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation: Problems in philosophy and psychology, pp. 236–55. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0014"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib115",
+        "unstructured": "Gregory, R. L. 1987, Oxford companion to the mind, Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib112",
+        "first-page": "134",
+        "article-title": "Acquiring spatial knowledge – Survey versus route-based knowledge in unfamiliar environments",
+        "volume": "85",
+        "author": "Golledge",
+        "year": "1995",
+        "journal-title": "Annals of the Association of American Geographers"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib279",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/cogl.1995.6.1.33"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib098",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03205000"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib090",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Evans, N. 1995, A grammar of Kayardild, Berlin: Mouton Grammar Library",
+        "DOI": "10.1515/9783110873733"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib160",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.92.2.137"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib120",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hatfield, G. 1990, The natural and the normative: Theories of spatial perception from Kant to Helmholtz, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4852.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib328",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1991.1.1.97"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib289",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Pinker, S. and Bloom, P. 1992, Natural language and natural selection, in J. H. Barkow, L. Cosmides and J. Tooby (eds.), The adapted mind: Evolutionary psychology and the generation of culture, pp. 451–94. New York: Oxford University Press",
+        "DOI": "10.1093/oso/9780195060232.003.0013"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib187",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(84)90029-5"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib318",
+        "unstructured": "Sorabji, R. 1988, Matter, space and motion: Theories in antiquity and their sequel, London: Duckworth"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib144",
+        "unstructured": "Howard, I. P. 1987, Spatial coordination of the senses, in R. L. Gregory (ed.), The Oxford companion to the mind, pp. 727–32. Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib109",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Gladwin, T. 1970, East is a big bird: Navigation and logic on Puluwat Atoll, Cambridge, MA: Harvard University Press",
+        "DOI": "10.4159/9780674037625"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib305",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Searle, J. 1969, Speech acts: An essay in the philosophy of language, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9781139173438"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib222",
+        "unstructured": "Levinson, S. C. 2000c, Language as nature and language as art, in R. Hide, J. Mittelstrass and W. Singer (eds.), Changing concepts of nature at the turn of the millennium, pp. 257–87. Vatican City: Pontifical Academy of Science"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib116",
+        "unstructured": "Gumperz, J. J. and Levinson, S. C. (eds.) 1996, Rethinking linguistic relativity, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib290",
+        "unstructured": "Poincaré, H. 1946, The foundations of science (Trans. G. B. Halsted), Lancaster, PA: Science Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib048",
+        "first-page": "235",
+        "article-title": "The use of body-part terms as locatives in Chalcatongo Mixtec",
+        "volume": "4",
+        "author": "Brugman",
+        "year": "1983",
+        "journal-title": "Survey of California and Other Indian Languages"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib085",
+        "unstructured": "Einstein, A. 1954, Foreword, in M. Jammer (ed.), Concepts of space: The history of theories of space in physics, Cambridge, MA: Harvard University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib168",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0378-2166(94)00037-F"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib126",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1993.3.1.3"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib236",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lucy, J. and Gaskins, S. 2001, Grammatical categories and the development of classification preferences: a comparative approach, in M. Bowerman and S. Levinson (eds.), Language acquisition and conceptual development, pp. 257–83. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.011"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib117",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Haiman, J. 1980, Hua: A Papuan language of the Eastern Highlands, Papua New Guinea, Amsterdam: Benjamins",
+        "DOI": "10.1075/slcs.5"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib139",
+        "unstructured": "Hertz, R. 1960 [1909], La prééminence de la main droite: Etude sur la polarité religieuse, in R. Needham and C. Needham (eds.), ‘Death’ and ‘the right hand’, pp. 89–113. London: Cohen and West"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib136",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/370057a0"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib260",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/14640748208400850"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib131",
+        "first-page": "118",
+        "article-title": "‘How much food will there be in Heaven?’ Aborigines and Lutherans around Cooktown before 1900",
+        "volume": "4",
+        "author": "Haviland",
+        "year": "1980",
+        "journal-title": "Aboriginal History"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib181",
+        "unstructured": "Kosslyn, S. M. 1980, Image and mind, Cambridge, MA: Harvard University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib166",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/aa.1999.101.4.743"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib018",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Berlin, B., Breedlove, D. and Raven, P. 1974, Principles of Tzeltal plant classification, New York: Academic Press",
+        "DOI": "10.1016/B978-0-12-785047-4.50012-X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib148",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0026748"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib130",
+        "unstructured": "Haviland, J. B. and Hart, R. 1998, Old man fog and the last Aborigines of Barrow Point, Washington, DC: Smithsonian Institution Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib256",
+        "unstructured": "Miller, G. A. 1982, Some problems in the theory of demonstrative reference, in R. Jarvella and W. Klein (eds.), Speech, place and action, pp. 61–72. New York: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib137",
+        "first-page": "117",
+        "article-title": "Vor, hinter, rechts und links: Das 6H-Modell",
+        "volume": "78",
+        "author": "Herrmann",
+        "year": "1990",
+        "journal-title": "Zeitschrift für Literatur und Linguistik"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib177",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Klatsky, R. and Lederman, S. 1993, Spatial and non-spatial avenues to object recognition by the human haptic system, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation, pp. 191–205. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0011"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib322",
+        "unstructured": "Staden, M. van 2000, Tidore: a linguistic description of a language of the North Moluccas. Unpublished PhD thesis, University of Leiden"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib111",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Golledge, R. G. 1995, Path selection and route preference in human navigation: A progress report, in A. U. Frank and W. Kuhn (eds.), Spatial information theory, pp. 207–22. Berlin: Springer",
+        "DOI": "10.1007/3-540-60392-1_14"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib188",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lang, E. 1989, The semantics of dimensional designation of spatial objects, in M. Bierwisch and E. Lang (eds.), Dimensional adjectives: Grammatical structure and conceptual interpretation, pp. 263–417. Berlin: Springer",
+        "DOI": "10.1007/978-3-642-74351-1_4"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib132",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Healy, S. (ed.) 1998, Spatial representation in animals, Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780198500070.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib182",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.61.5.743"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib153",
+        "first-page": "185",
+        "article-title": "Semantics and morphology of demonstratives in Central Yup'ik Eskimo",
+        "volume": "8",
+        "author": "Jacobson",
+        "year": "1984",
+        "journal-title": "Etudes/Inuit/Studies"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib096",
+        "first-page": "515",
+        "article-title": "The unreality of semantic representations",
+        "volume": "4",
+        "author": "Fodor",
+        "year": "1975",
+        "journal-title": "Linguistic Inquiry"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib178",
+        "unstructured": "Kolb, B. and Whishaw, I. 1990, Fundamentals of human neuropsychology, New York: Freeman"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib176",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kita, S., Danziger, E. and Stolz, C. 2001, Cultural specificity of spatial schemas, as manifested in spontaneous gestures, in M. Gattis (ed.), Spatial schemas and abstract thought, pp. 115–46. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/6392.003.0008"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib372",
+        "unstructured": "Yates, F. A. 1966, The art of memory, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib146",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1525/jlin.1996.6.1.3"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib355",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3034828"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib156",
+        "unstructured": "Jeannerod, M. 1997, The cognitive neuroscience of action, Oxford: Blackwell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib329",
+        "first-page": "1",
+        "article-title": "Raumkonzepte in Produktions-prozessen",
+        "volume": "3",
+        "author": "Stutterheim",
+        "year": "1993",
+        "journal-title": "Kognitionswissenschaft"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib205",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0305000900004955"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib151",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jackendoff, R. 1992, Languages of the mind: Essays on mental representation, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4129.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib169",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kendon, A. 2000, Language and gesture: Unity or duality?, in D. McNeill (ed.), Language and gesture: Window into thought and action, pp. 47–63. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620850.004"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib158",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Johnson-Laird, P. N. 1996, Space to think, in P. Bloom, M. Peterson, L. Nadel and M. Garrett (eds.), Language and space, pp. 437–62. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/4107.003.0013"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib250",
+        "unstructured": "McNeill, D. 1992, Hand and mind: What gestures reveal about thought, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib134",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Heine, B. 1997, Cognitive foundations of grammar, Oxford: Oxford University Press",
+        "DOI": "10.1093/oso/9780195102512.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib167",
+        "unstructured": "Kempson, R. 1977, Semantic theory, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib257",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Miller, G. A. and Johnson-Laird, P. N. 1976, Language and perception, Cambridge, MA: Harvard University Press",
+        "DOI": "10.4159/harvard.9780674421288"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib044",
+        "unstructured": "Brown, P. and Levinson, S. C. 1993b, Explorations in Mayan cognition. Working paper 24, Cognitive Anthropology Research Group, Max Planck Institute for Psycholinguistics, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib183",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Kuhl, P. 1991, Perception, cognition and the ontogenetic and phylogenetic emergence of human speech, in S. E. Brauth, W. S. Hall and R. J. Dooling (eds.), Plasticity of development, pp. 73–106. Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/5415.003.0007"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib078",
+        "unstructured": "Dennett, D. 1991, Consciousness explained, Boston, MA: Little Brown"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib140",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hill, C. 1982, Up/down, front/back, left/right: A contrastive study of Hausa and English, in J. Weissenborn and W. Klein (eds.), Here and there: Cross-linguistic studies on deixis and demonstration, pp. 11–42. Amsterdam: Benjamins",
+        "DOI": "10.1075/pb.iii.2-3.02hil"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib201",
+        "unstructured": "León, L. de 1996, The development of geocentric location in young speakers of Guugu Yimithirr. Working Paper No. 33, Cognitive Anthropology Research Group, Max Planck Institute, Nijmegen"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib154",
+        "unstructured": "Jammer, M. 1954, Concepts of space: The history of theories of space in physics, Cambridge, MA: Harvard University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib246",
+        "doi-asserted-by": "crossref",
+        "unstructured": "McCarthy, R. 1993, Assembling routines and addressing representations: An alternative conceptualization of ‘what’ and ‘where’ in the human brain, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation: Problems in philosophy and psychology, pp. 373–99. Oxford: Blackwell",
+        "DOI": "10.1093/oso/9780198238874.003.0023"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib035",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bowerman, M. and Levinson, S. C. (eds.) 2001, Language acquisition and conceptual development, Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib155",
+        "unstructured": "Jarvella, R. and Klein, W. (eds.) 1982, Speech, place and action: Studies in deixis and related topics, New York: Wiley"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib080",
+        "unstructured": "Dilke, O. A. W. 1987, Itineraries and geographical maps in the early and late Roman empires, in J. B. Harley and D. Woodward (eds.), The history of cartography, vol. 1, pp. 234–57. Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib170",
+        "unstructured": "Kendon, A. and Versante, L. in press, Pointing by hand, in S. Kita (ed.), Pointing: Where language, culture and cognition meet, pp. 109–37. Mahwah, NJ: Lawrence Erlbaum"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib138",
+        "unstructured": "Herskovits, A. 1986, Language and spatial cognition: An interdisciplinary study of the prepositions in English, Studies in natural language processing, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib209",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0022226700011324"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib145",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hughes, H. C. 1999, Sensory exotica: A world beyond human experience, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/6182.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib147",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hutchins, E. 1995, Cognition in the wild, Cambridge, MA: MIT Press",
+        "DOI": "10.7551/mitpress/1881.001.0001"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib316",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Slobin, D. I. 2001, Form-function relations: How do children find out what they are?, in M. Bowerman and S. Levinson (eds.), Language acquisition and conceptual development, pp. 406–49. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620669.016"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib189",
+        "unstructured": "Lang, E. 1995, Basic dimension terms: A first look at universal features and typological variation. Fachbereich Allgemeine Sprachwissenschaft Working paper No. 1, Berlin"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib013",
+        "unstructured": "Beattie, G. 1983, Talk: An analysis of speech and non-verbal behaviour in conversation, Stony Stratford: Open University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib184",
+        "unstructured": "Lahiri, T. K. 1965, Tracking techniques of Australian Aborigines. MS, Australian Institute for Aboriginal Studies, Canberra"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib070",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X01003922"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib186",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X00029733"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib129",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Haviland, J. B. 2000, Pointing, gesture spaces, and mental maps, in D. McNeill (ed.), Language and gesture, pp. 13–46. Cambridge: Cambridge University Press",
+        "DOI": "10.1017/CBO9780511620850.003"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib133",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Heeschen, V. 1982, Some systems of spatial deixis in Papuan languages, in J. Weissenborn and W. Klein (eds.), Here and there: Cross-linguistic studies on deixis and demonstration, pp. 81–110. Amsterdam: Benjamins",
+        "DOI": "10.1075/pb.iii.2-3.05hee"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib253",
+        "unstructured": "Meira, S. in preparation, Approaching space in Tiriyó grammar, in S. C. Levinson and D. Wilkins (in preparation), Grammars of space"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib191",
+        "unstructured": "Langacker, R. W. 1991, Foundations of cognitive grammar, Vol. II: Descriptive application, Stanford, CA: Stanford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib143",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/scientificamerican0960-88"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib172",
+        "unstructured": "Kita, S. 1993, Language and thought interface: A study of spontaneous gestures and Japanese mimetics. Unpublished PhD dissertation, University of Chicago"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib159",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S030500090000252X"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib206",
+        "unstructured": "Levinson, S. C. 1983, Pragmatics, Cambridge: Cambridge University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib089",
+        "unstructured": "Ettlinger, G. 1987, Cross-model sensory integration, in R. Gregory (ed.), The Oxford companion to the mind, pp. 173–4. Oxford: Oxford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib264",
+        "unstructured": "Munn, N. 1986, Walbiri iconography, Chicago: The University of Chicago Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib075",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/18335"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib024",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-9452(78)80016-1"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib190",
+        "unstructured": "Langacker, R. W. 1987, Foundations of cognitive grammar, Vol. I: Theoretical perspectives, Stanford, CA: Stanford University Press"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib286",
+        "unstructured": "Pick, H. L., Jr 1993, Organization of spatial knowledge in children, in N. Eilan, R. McCarthy and B. Brewer (eds.), Spatial representation, pp. 31–42. Oxford: Blackwell"
+      },
+      {
+        "key": "9780511613609.CBO9780511613609A054_CBO9780511613609bib296",
+        "unstructured": "Rock, I. 1990, The frame of reference, in I. Rock (ed.), The legacy of Soloman Asch, pp. 243–68. Hillsdale, NJ: Lawrence Erlbaum"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2025,
+          2,
+          16
+        ]
+      ],
+      "date-time": "2025-02-16T01:57:34Z",
+      "timestamp": 1739671054000
+    },
+    "score": 45.620045,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/9780511613609/type/book"
+      }
+    },
+    "subtitle": [
+      "Explorations in Cognitive Diversity"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003,
+          3,
+          20
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780521011969",
+      "9780521812627",
+      "9780511613609"
+    ],
+    "references-count": 373,
+    "URL": "https://doi.org/10.1017/cbo9780511613609",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1017/cbo9780511613609.008",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2003,
+          3,
+          20
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.41379310344827586,
+      "title": [
+        "Linguistic diversity"
+      ],
+      "DOI": "10.1017/cbo9780511613609.004"
+    },
+    {
+      "score": 0.367816091954023,
+      "title": [
+        "Language and thought"
+      ],
+      "DOI": "10.1017/cbo9780511613609.008"
+    },
+    {
+      "score": 0.10810810810810811,
+      "title": [
+        "Preface"
+      ],
+      "DOI": "10.1017/cbo9780511613609.001"
+    },
+    {
+      "score": 0.027777777777777776,
+      "title": [
+        "Notes"
+      ],
+      "DOI": "10.1017/cbo9780511613609.009"
+    }
+  ]
+}

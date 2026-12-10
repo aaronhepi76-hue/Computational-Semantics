@@ -1,0 +1,173 @@
+{
+  "key": "king2004functional",
+  "query_title": "Functional genomic hypothesis generation and experimentation by a robot scientist",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "6971",
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          1
+        ]
+      ]
+    },
+    "DOI": "10.1038/nature02236",
+    "type": "journal-article",
+    "page": "247-252",
+    "title": [
+      "Functional genomic hypothesis generation and experimentation by a robot scientist"
+    ],
+    "volume": "427",
+    "author": [
+      {
+        "given": "Ross D.",
+        "family": "King",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kenneth E.",
+        "family": "Whelan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ffion M.",
+        "family": "Jones",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Philip G. K.",
+        "family": "Reiser",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Christopher H.",
+        "family": "Bryant",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephen H.",
+        "family": "Muggleton",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Douglas B.",
+        "family": "Kell",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Stephen G.",
+        "family": "Oliver",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Nature"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2004,
+          1
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1038/nature02236",
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          1
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.8223350253807107,
+      "DOI": "10.3410/f.1017011.202498",
+      "title": [
+        "Faculty Opinions recommendation of Functional genomic hypothesis generation and experimentation by a robot scientist."
+      ]
+    },
+    {
+      "score": 0.8223350253807107,
+      "DOI": "10.3410/f.1017011.202412",
+      "title": [
+        "Faculty Opinions recommendation of Functional genomic hypothesis generation and experimentation by a robot scientist."
+      ]
+    },
+    {
+      "score": 0.8223350253807107,
+      "DOI": "10.3410/f.1017011.201846",
+      "title": [
+        "Faculty Opinions recommendation of Functional genomic hypothesis generation and experimentation by a robot scientist."
+      ]
+    },
+    {
+      "score": 0.5095541401273885,
+      "DOI": "10.1093/oso/9780190881481.003.0015",
+      "title": [
+        "The Future of the Hypothesis"
+      ]
+    }
+  ]
+}

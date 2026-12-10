@@ -1,0 +1,101 @@
+{
+  "key": "oppenheimer2011computationally",
+  "query_title": "A computationally-discovered simplification of the ontological argument",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Informa UK Limited",
+    "issue": "2",
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1080/00048401003674482",
+    "type": "journal-article",
+    "page": "333-349",
+    "title": [
+      "A Computationally-Discovered Simplification of the Ontological Argument"
+    ],
+    "volume": "89",
+    "author": [
+      {
+        "given": "Paul E.",
+        "family": "Oppenheimer",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Edward N.",
+        "family": "Zalta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Australasian Journal of Philosophy"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2011,
+          6
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1080/00048401003674482",
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6506024096385542,
+      "DOI": "10.1515/opphil-2019-0012",
+      "title": [
+        "A Computationally Assisted Reconstruction of an Ontological Argument in Spinoza’s <i>The Ethics</i>"
+      ]
+    },
+    {
+      "score": 0.5052631578947369,
+      "DOI": "10.1093/oso/9780190842215.003.0008",
+      "title": [
+        "The Ontological Argument"
+      ]
+    },
+    {
+      "score": 0.48484848484848486,
+      "DOI": "10.1007/978-3-031-41535-7_3",
+      "title": [
+        "Anselm’s Ontological Argument"
+      ]
+    },
+    {
+      "score": 0.46,
+      "DOI": "10.1093/oso/9780195307771.003.0003",
+      "title": [
+        "Spinoza’s “Ontological” Argument"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,732 @@
+{
+  "query": {
+    "key": "brownschmidt2016memory",
+    "title": "Memory and common ground processes in language use",
+    "year": 2016,
+    "domain": "dialogue_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          1
+        ]
+      ],
+      "date-time": "2026-12-01T10:42:04Z",
+      "timestamp": 1796121724118,
+      "version": "4.11.3"
+    },
+    "reference-count": 83,
+    "publisher": "Wiley",
+    "issue": "4",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2016,
+              10,
+              31
+            ]
+          ],
+          "date-time": "2016-10-31T00:00:00Z",
+          "timestamp": 1477872000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 30,
+        "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      }
+    ],
+    "funder": [
+      {
+        "name": "National Institutes of Health/National Institute on Deafness and Other Communication Disorders",
+        "award": [
+          "RO1 DC011755"
+        ],
+        "award-info": [
+          {
+            "award-number": [
+              "RO1 DC011755"
+            ]
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "onlinelibrary.wiley.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          10
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title><jats:p>During communication, we form assumptions about what our communication partners know and believe. Information that is mutually known between the discourse partners—their common ground—serves as a backdrop for successful communication. Here we present an introduction to the focus of this topic, which is the role of memory in common ground and language use. Two types of questions emerge as central to understanding the relationship between memory and common ground, specifically questions having to do with the representation of common ground in memory, and the use of common ground during language processing.</jats:p>",
+    "DOI": "10.1111/tops.12224",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2016,
+          10,
+          31
+        ]
+      ],
+      "date-time": "2016-10-31T09:19:19Z",
+      "timestamp": 1477905559000
+    },
+    "page": "722-736",
+    "update-policy": "https://doi.org/10.1002/crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 49,
+    "title": [
+      "Memory and Common Ground Processes in Language Use"
+    ],
+    "prefix": "10.1111",
+    "volume": "8",
+    "author": [
+      {
+        "given": "Sarah",
+        "family": "Brown‐Schmidt",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Psychology and Human Development Vanderbilt University"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Melissa C.",
+        "family": "Duff",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Hearing and Speech Sciences Vanderbilt University Medical Center"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "311",
+    "published-online": {
+      "date-parts": [
+        [
+          2016,
+          10,
+          31
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "e_1_2_8_2_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Arnold J. E.(2016).Explicit and emergent mechanisms of information status.Topics in Cognitive Sciencedoi:10.1111/tops.12220.",
+        "DOI": "10.1111/tops.12220"
+      },
+      {
+        "key": "e_1_2_8_3_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2009.12.006"
+      },
+      {
+        "key": "e_1_2_8_4_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2006.12.003"
+      },
+      {
+        "key": "e_1_2_8_5_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2008.07.005"
+      },
+      {
+        "key": "e_1_2_8_6_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0031813"
+      },
+      {
+        "key": "e_1_2_8_7_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jmla.2001.2815"
+      },
+      {
+        "key": "e_1_2_8_8_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X01000139"
+      },
+      {
+        "key": "e_1_2_8_9_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0278-7393.22.6.1482"
+      },
+      {
+        "key": "e_1_2_8_10_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1756-8765.2009.01019.x"
+      },
+      {
+        "key": "e_1_2_8_11_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2009.04.003"
+      },
+      {
+        "key": "e_1_2_8_12_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01690965.2010.543363"
+      },
+      {
+        "key": "e_1_2_8_13_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2007.11.005"
+      },
+      {
+        "key": "e_1_2_8_14_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.tics.2006.11.004"
+      },
+      {
+        "key": "e_1_2_8_15_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511620539"
+      },
+      {
+        "key": "e_1_2_8_16_1",
+        "first-page": "57",
+        "volume-title": "Theoretical issues in natural language processing",
+        "author": "Clark H. H.",
+        "year": "1978"
+      },
+      {
+        "key": "e_1_2_8_17_1",
+        "first-page": "10",
+        "volume-title": "Elements of discourse understanding",
+        "author": "Clark H. H.",
+        "year": "1981"
+      },
+      {
+        "key": "e_1_2_8_18_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0166-4115(09)60059-5"
+      },
+      {
+        "key": "e_1_2_8_19_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog1302_7"
+      },
+      {
+        "key": "e_1_2_8_20_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(86)90010-7"
+      },
+      {
+        "key": "e_1_2_8_21_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1540-5907.2012.00608.x"
+      },
+      {
+        "key": "e_1_2_8_22_1",
+        "first-page": "1",
+        "article-title": "The hippocampus and the flexible use and processing of language",
+        "volume": "6",
+        "author": "Duff M. C.",
+        "year": "2012",
+        "journal-title": "Frontiers in Cognitive Science"
+      },
+      {
+        "key": "e_1_2_8_23_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797611404897"
+      },
+      {
+        "key": "e_1_2_8_24_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nn1601"
+      },
+      {
+        "key": "e_1_2_8_25_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Duran N. Dale R. &Galati A.Towards integrative dynamic models for adaptive perspective‐taking Topics in Cognitive Science 8 761–779.",
+        "DOI": "10.1111/tops.12219"
+      },
+      {
+        "key": "e_1_2_8_26_1",
+        "volume-title": "From conditioning to conscious recollection: Memory systems of the brain",
+        "author": "Eichenbaum H.",
+        "year": "2001"
+      },
+      {
+        "key": "e_1_2_8_27_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0882-7974.7.3.443"
+      },
+      {
+        "key": "e_1_2_8_28_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xap0000046"
+      },
+      {
+        "key": "e_1_2_8_29_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2009.09.002"
+      },
+      {
+        "key": "e_1_2_8_30_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0029467"
+      },
+      {
+        "key": "e_1_2_8_31_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0749‐596X(03)00022‐6"
+      },
+      {
+        "key": "e_1_2_8_32_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2013.09.008"
+      },
+      {
+        "key": "e_1_2_8_33_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1756‐8765.2012.01182.x"
+      },
+      {
+        "key": "e_1_2_8_34_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2008.04.008"
+      },
+      {
+        "key": "e_1_2_8_35_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2015.12.008"
+      },
+      {
+        "key": "e_1_2_8_36_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/nrn2850"
+      },
+      {
+        "key": "e_1_2_8_37_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01690960701402933"
+      },
+      {
+        "key": "e_1_2_8_38_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15326950dp4001_1"
+      },
+      {
+        "key": "e_1_2_8_39_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2004.07.001"
+      },
+      {
+        "key": "e_1_2_8_40_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Horton W. S. &Gerrig R. J. (2016).Revisiting the memory‐based processing approach to common ground.Topics in Cognitive Science 8 780‐795.",
+        "DOI": "10.1111/tops.12216"
+      },
+      {
+        "key": "e_1_2_8_41_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010‐0277(96)81418‐1"
+      },
+      {
+        "key": "e_1_2_8_42_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13421-011-0135-7"
+      },
+      {
+        "key": "e_1_2_8_43_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0882‐7974.22.2.281"
+      },
+      {
+        "key": "e_1_2_8_44_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0096‐3445.116.1.26"
+      },
+      {
+        "key": "e_1_2_8_45_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0278-7393.11.1.22"
+      },
+      {
+        "key": "e_1_2_8_46_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1467-9280.00211"
+      },
+      {
+        "key": "e_1_2_8_47_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jmla.1998.2563"
+      },
+      {
+        "key": "e_1_2_8_48_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0010-0277(03)00064-7"
+      },
+      {
+        "key": "e_1_2_8_49_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.75.5.1155"
+      },
+      {
+        "key": "e_1_2_8_50_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2012.06.001"
+      },
+      {
+        "key": "e_1_2_8_51_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423-014-0620-7"
+      },
+      {
+        "key": "e_1_2_8_52_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Knutsen D. Ros C. &Le Bigot L.(2016).Generating references in naturalistic face‐to‐face and phone‐mediated dialogue settings.Topics in Cognitive Science 8 796‐818.",
+        "DOI": "10.1111/tops.12218"
+      },
+      {
+        "key": "e_1_2_8_53_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jml.2006.05.002"
+      },
+      {
+        "key": "e_1_2_8_54_1",
+        "article-title": "Atomic priesthoods, thorn landscapes, and Munchian pictograms",
+        "author": "Lapidos J.",
+        "year": "2009",
+        "journal-title": "Slate"
+      },
+      {
+        "key": "e_1_2_8_55_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.jesp.2009.12.019"
+      },
+      {
+        "key": "e_1_2_8_56_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/BF03196409"
+      },
+      {
+        "key": "e_1_2_8_57_1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Masson‐Carro I. Goudbeek M. &Krahmer E.Imposing cognitive constraints on reference production: The interplay between speech and gesture during grounding.Topics in Cognitive Science 8 819‐836.",
+        "DOI": "10.1111/tops.12217"
+      },
+      {
+        "key": "e_1_2_8_58_1",
+        "unstructured": "McKinley G. L. Brown‐Schmidt S. &Benjamin A.(2015).Common ground in conversation: Evidence from item and context memory. Poster presented at the annual meeting of the Psychonomic Society Chicago IL."
+      },
+      {
+        "key": "e_1_2_8_59_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0749-596X(03)00028-7"
+      },
+      {
+        "key": "e_1_2_8_60_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.0956‐7976.2002.00460.x"
+      },
+      {
+        "key": "e_1_2_8_61_1",
+        "unstructured": "NASA(2007).The Pioneer Missions. Retrieved January 19 2015 fromhttp://www.nasa.gov/centers/ames/missions/archive/pioneer.html."
+      },
+      {
+        "key": "e_1_2_8_62_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X04000056"
+      },
+      {
+        "key": "e_1_2_8_63_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0028-3932(02)00157-4"
+      },
+      {
+        "key": "e_1_2_8_64_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.85.2.59"
+      },
+      {
+        "key": "e_1_2_8_65_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1207/s15516709cog0000_29"
+      },
+      {
+        "key": "e_1_2_8_66_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9280.2007.01914.x"
+      },
+      {
+        "key": "e_1_2_8_67_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.37.3.322"
+      },
+      {
+        "key": "e_1_2_8_68_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0956797611418245"
+      },
+      {
+        "key": "e_1_2_8_69_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xge0000093"
+      },
+      {
+        "key": "e_1_2_8_70_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(89)90008-X"
+      },
+      {
+        "key": "e_1_2_8_71_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1756-8765.2009.01018.x"
+      },
+      {
+        "key": "e_1_2_8_72_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1468-2958.1984.tb00024.x"
+      },
+      {
+        "key": "e_1_2_8_73_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1163/9789004368873_013"
+      },
+      {
+        "key": "e_1_2_8_74_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1023/A:1020867916902"
+      },
+      {
+        "key": "e_1_2_8_75_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1162/jocn.1993.5.1.79"
+      },
+      {
+        "key": "e_1_2_8_76_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2172/10117359"
+      },
+      {
+        "key": "e_1_2_8_77_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cortex.2014.01.015"
+      },
+      {
+        "issue": "3",
+        "key": "e_1_2_8_78_1",
+        "first-page": "196",
+        "article-title": "More than a feeling: Pervasive influences of memory without awareness of retrieval",
+        "volume": "3",
+        "author": "Voss J.",
+        "year": "2012",
+        "journal-title": "Cognitive Neuroscience"
+      },
+      {
+        "key": "e_1_2_8_79_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐013‐0396‐1"
+      },
+      {
+        "key": "e_1_2_8_80_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0013353"
+      },
+      {
+        "key": "e_1_2_8_81_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0749-596X(92)90010-U"
+      },
+      {
+        "key": "e_1_2_8_82_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2016.05.011"
+      },
+      {
+        "key": "e_1_2_8_83_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/a0036161"
+      },
+      {
+        "key": "e_1_2_8_84_1",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3758/s13423‐012‐0262‐6"
+      }
+    ],
+    "container-title": [
+      "Topics in Cognitive Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Ftops.12224",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Ftops.12224",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/tops.12224",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2023,
+          9,
+          29
+        ]
+      ],
+      "date-time": "2023-09-29T11:54:55Z",
+      "timestamp": 1695988495000
+    },
+    "score": 33.72525,
+    "resource": {
+      "primary": {
+        "URL": "https://onlinelibrary.wiley.com/doi/10.1111/tops.12224"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          10
+        ]
+      ]
+    },
+    "references-count": 83,
+    "journal-issue": {
+      "issue": "4",
+      "published-print": {
+        "date-parts": [
+          [
+            2016,
+            10
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1111/tops.12224"
+    ],
+    "URL": "https://doi.org/10.1111/tops.12224",
+    "archive": [
+      "Portico"
+    ],
+    "ISSN": [
+      "1756-8757",
+      "1756-8765"
+    ],
+    "issn-type": [
+      {
+        "value": "1756-8757",
+        "type": "print"
+      },
+      {
+        "value": "1756-8765",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          10
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2016-01-23",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2016-07-29",
+        "order": 1,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2016-10-31",
+        "order": 2,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.6721311475409836,
+      "title": [
+        "Conversational Common Ground and Memory Processes in Language Production"
+      ],
+      "DOI": "10.1207/s15326950dp4001_1"
+    },
+    {
+      "score": 0.5068493150684932,
+      "title": [
+        "Beyond common and privileged: Gradient representations of common ground in real-time language use"
+      ],
+      "DOI": "10.1080/01690965.2010.543363"
+    },
+    {
+      "score": 0.42857142857142855,
+      "title": [
+        "Metaphoric Processes"
+      ],
+      "DOI": "10.4324/9780203072318-9"
+    },
+    {
+      "score": 0.3883495145631068,
+      "title": [
+        "Field Teory, the “talking Cure,” and Metaphoric processes"
+      ],
+      "DOI": "10.4324/9780203072318-19"
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "query": {
+    "key": "wegner1987transactive",
+    "title": "Transactive memory: A contemporary analysis of the group mind",
+    "year": 1987,
+    "domain": "group_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T21:49:39Z",
+      "timestamp": 1796852979488,
+      "version": "4.11.3"
+    },
+    "publisher-location": "New York, NY",
+    "reference-count": 29,
+    "publisher": "Springer New York",
+    "isbn-type": [
+      {
+        "value": "9781461290926",
+        "type": "print"
+      },
+      {
+        "value": "9781461246343",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "DOI": "10.1007/978-1-4612-4634-3_9",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          9,
+          22
+        ]
+      ],
+      "date-time": "2011-09-22T18:40:34Z",
+      "timestamp": 1316716834000
+    },
+    "page": "185-208",
+    "source": "Crossref",
+    "is-referenced-by-count": 1277,
+    "title": [
+      "Transactive Memory: A Contemporary Analysis of the Group Mind"
+    ],
+    "prefix": "10.1007",
+    "author": [
+      {
+        "given": "Daniel M.",
+        "family": "Wegner",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "reference": [
+      {
+        "key": "9_CR1",
+        "first-page": "385",
+        "volume-title": "Levels of processing in human memory",
+        "author": "J Anderson",
+        "year": "1979",
+        "unstructured": "Anderson, J., & Reder, L. (1979). Elaborative processing explanation of depth of processing. In L. S. Cermak & F. I. M Craik (Eds.), Levels of processing in human memory (pp. 385–403). Hillsdale, NJ: Erlbaum."
+      },
+      {
+        "key": "9_CR2",
+        "first-page": "183",
+        "volume-title": "The self in social psychology",
+        "author": "RL Archer",
+        "year": "1980",
+        "unstructured": "Archer, R. L. (1980). Self-disclosure. In D. M. Wegner & R. R. Vallacher (Eds.), The self in social psychology (pp. 183–205). New York: Oxford University Press."
+      },
+      {
+        "key": "9_CR3",
+        "doi-asserted-by": "publisher",
+        "first-page": "330",
+        "DOI": "10.1037/0022-3514.46.2.330",
+        "volume": "46",
+        "author": "J Atkinson",
+        "year": "1984",
+        "unstructured": "Atkinson, J., & Huston, T. (1984). Sex role orientation and division of labor early in marriage. Journal of Personality and Social Psychology, 46, 330–345.",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "9_CR4",
+        "volume-title": "Remembering",
+        "author": "FC Bartlett",
+        "year": "1932",
+        "unstructured": "Bartlett, F. C. (1932). Remembering. Cambridge: Cambridge University Press."
+      },
+      {
+        "key": "9_CR5",
+        "volume-title": "Behavior in response to physical symptoms",
+        "author": "GD Bishop",
+        "year": "1985",
+        "unstructured": "Bishop, G. D., Sikes, L., Schroeder, D., McGregor, U. K., & Holub, D. (1985, August). Behavior in response to physical symptoms. Paper presented at the meeting of the American Psychological Association, Los Angeles."
+      },
+      {
+        "key": "9_CR6",
+        "volume-title": "Mass psychogenic illness",
+        "year": "1982",
+        "unstructured": "Colligan, M. J., Pennebaker, J. W., & Murphy, L. (Eds). (1982). Mass psychogenic illness. Hillsdale, NJ: Erlbaum."
+      },
+      {
+        "key": "9_CR7",
+        "doi-asserted-by": "publisher",
+        "first-page": "241",
+        "DOI": "10.1086/208639",
+        "volume": "2",
+        "author": "HL Davis",
+        "year": "1976",
+        "unstructured": "Davis, H. L. (1976). Decision making within the household. Journal of Consumer Research, 2, 241–260.",
+        "journal-title": "Journal of Consumer Research"
+      },
+      {
+        "key": "9_CR8",
+        "first-page": "3",
+        "volume-title": "Perspectives on the development of memory and cognition",
+        "author": "JH Flavell",
+        "year": "1977",
+        "unstructured": "Flavell, J. H., & Wellman, H. M. (1977). Metamemory. In R. V. Kail & J. W. Hagen (Eds.), Perspectives on the development of memory and cognition (pp. 3–33). Hillsdale, NJ: Erlbaum."
+      },
+      {
+        "key": "9_CR9",
+        "volume-title": "The operation of transactive memory in intimate couples",
+        "author": "T Giuliano",
+        "year": "1985",
+        "unstructured": "Giuliano, T., & Wegner, D. M. (1985). [The operation of transactive memory in intimate couples]. Unpublished research data."
+      },
+      {
+        "key": "9_CR10",
+        "doi-asserted-by": "publisher",
+        "first-page": "501",
+        "DOI": "10.1037/0278-7393.11.3.501",
+        "volume": "11",
+        "author": "P Graf",
+        "year": "1985",
+        "unstructured": "Graf, P., & Schacter, D. L. (1985). Implicit and explicit memory for new associations in normal and amnesic subjects. Journal of Experimental Psychology: Learning Memory, and Cognition, 11, 501–518.",
+        "journal-title": "Journal of Experimental Psychology: Learning Memory, and Cognition"
+      },
+      {
+        "key": "9_CR11",
+        "first-page": "172",
+        "volume-title": "Practical aspects of memory",
+        "author": "JE Harris",
+        "year": "1978",
+        "unstructured": "Harris, J. E. (1978). External memory aids. In M. M. Gruneberg, P. E. Morris, & R. N. Sykes (Eds.), Practical aspects of memory (pp. 172–180). London: Academic Press."
+      },
+      {
+        "key": "9_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "685",
+        "DOI": "10.1016/S0022-5371(67)80072-0",
+        "volume": "6",
+        "author": "JT Hart",
+        "year": "1967",
+        "unstructured": "Hart, J. T. (1967). Memory and the memory monitoring process. Journal of Verbal Learning and Verbal Behavior, 6, 685–691.",
+        "journal-title": "Journal of Verbal Learning and Verbal Behavior"
+      },
+      {
+        "key": "9_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "91",
+        "DOI": "10.1016/S0022-5371(79)90594-2",
+        "volume": "18",
+        "author": "B Hayes-Roth",
+        "year": "1979",
+        "unstructured": "Hayes-Roth, B., & Thorndyke, P. W. (1979). Integration of knowledge from text. Journal of Verbal Learning and Verbal Behavior, 18, 91–108.",
+        "journal-title": "Journal of Verbal Learning and Verbal Behavior"
+      },
+      {
+        "key": "9_CR14",
+        "unstructured": "Hegel, P. T. (1807/1910). The phenomenology of mind (Transl.). London: Allen and Unwin."
+      },
+      {
+        "key": "9_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "23",
+        "DOI": "10.1111/j.1460-2466.1981.tb01201.x",
+        "volume": "31",
+        "author": "R Hopper",
+        "year": "1981",
+        "unstructured": "Hopper, R., Knapp, M. L., & Scott, L. (1981). Couple’s personal idioms: Exploring intimate talk. Journal of Communication, 31, 23–33.",
+        "journal-title": "Journal of Communication"
+      },
+      {
+        "key": "9_CR16",
+        "volume-title": "Victims of groupthink",
+        "author": "I Janis",
+        "year": "1983",
+        "unstructured": "Janis, I. (1983). Victims of groupthink. Boston, MA: Houghton Mifflin."
+      },
+      {
+        "key": "9_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "67",
+        "DOI": "10.1037/0033-295X.88.1.67",
+        "volume": "88",
+        "author": "MK Johnson",
+        "year": "1981",
+        "unstructured": "Johnson, M. K., & Raye, C. L. (1981). Reality monitoring. Psychological Review, 88, 67–85.",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "9_CR18",
+        "volume-title": "Collected papers on analytical psychology",
+        "author": "CG Jung",
+        "year": "1922",
+        "unstructured": "Jung, C. G. (1922). Collected papers on analytical psychology (2nd ed.). London: Bailliere, Tindall, and Cox.",
+        "edition": "2"
+      },
+      {
+        "key": "9_CR19",
+        "doi-asserted-by": "publisher",
+        "first-page": "38",
+        "DOI": "10.1037/h0057189",
+        "volume": "46",
+        "author": "HJ Leavitt",
+        "year": "1951",
+        "unstructured": "Leavitt, H. J. (1951). Some effects of certain communication patterns on group performance. Journal of Abnormal and Social Psychology, 46, 38–50.",
+        "journal-title": "Journal of Abnormal and Social Psychology"
+      },
+      {
+        "key": "9_CR20",
+        "doi-asserted-by": "publisher",
+        "first-page": "19",
+        "DOI": "10.1037/0278-7393.4.1.19",
+        "volume": "4",
+        "author": "EF Loftus",
+        "year": "1978",
+        "unstructured": "Loftus, E. F., Miller, D. G., & Burns, H. J. (1978). Semantic integration of verbal information into a visual memory. Journal of Experimental Psychology: Human Learning and Memory, 4, 19–31.",
+        "journal-title": "Journal of Experimental Psychology: Human Learning and Memory"
+      },
+      {
+        "key": "9_CR21",
+        "first-page": "327",
+        "volume-title": "Memory observed",
+        "author": "JA Meacham",
+        "year": "1982",
+        "unstructured": "Meacham, J. A., & Leiman, B. (1982). Remembering to perform future actions. In U. Neisser (Ed.), Memory observed (pp. 327–336). San Francisco: Freeman."
+      },
+      {
+        "key": "9_CR22",
+        "volume-title": "The mind and society",
+        "author": "V Pareto",
+        "year": "1935",
+        "unstructured": "Pareto, V. (1935). The mind and society. New York: Harcourt-Brace."
+      },
+      {
+        "key": "9_CR23",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-4613-8196-9",
+        "volume-title": "The psychology of physical symptoms",
+        "author": "JW Pennebaker",
+        "year": "1982",
+        "unstructured": "Pennebaker, J. W. (1982). The psychology of physical symptoms. New York: Springer-Verlag."
+      },
+      {
+        "key": "9_CR24",
+        "volume-title": "The family’s construction of reality",
+        "author": "D Reiss",
+        "year": "1981",
+        "unstructured": "Reiss, D. (1981). The family’s construction of reality. Cambridge, MA: Harvard University Press."
+      },
+      {
+        "key": "9_CR25",
+        "volume-title": "A treatise on the social contract",
+        "author": "JJ Rousseau",
+        "year": "1767",
+        "unstructured": "Rousseau, J. J. (1767). A treatise on the social contract. London: Beckett and DeHondt."
+      },
+      {
+        "key": "9_CR26",
+        "first-page": "11",
+        "volume-title": "Compliance in health care",
+        "author": "DL Sackett",
+        "year": "1979",
+        "unstructured": "Sackett, D. L., & Snow, J. C. (1979). The magnitude of compliance and noncompliance. In R. B. Haynes, D. W. Taylor, & D. L. Sackett (Eds.), Compliance in health care (pp. 11–22). Baltimore, MD: Johns Hopkins University Press."
+      },
+      {
+        "key": "9_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "592",
+        "DOI": "10.1037/0278-7393.4.6.592",
+        "volume": "4",
+        "author": "NJ Slamecka",
+        "year": "1978",
+        "unstructured": "Slamecka, N. J., & Graf, P. (1978). The generation effect: Delineation of a phenomenon. Journal of Experimental Psychology: Human Learning and Memory, 4, 592–604.",
+        "journal-title": "Journal of Experimental Psychology: Human Learning and Memory"
+      },
+      {
+        "key": "9_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "253",
+        "DOI": "10.1007/978-1-4612-5044-9_12",
+        "volume-title": "Compatible and incompatible relationships",
+        "author": "DM Wegner",
+        "year": "1985",
+        "unstructured": "Wegner, D. M., Giuliano, T., & Hertel, P. (1985). Cognitive interdependence in close relationships. In W. J. Ickes (Ed.), Compatible and incompatible relationships (pp. 253–276). New York: Springer-Verlag."
+      },
+      {
+        "key": "9_CR29",
+        "first-page": "280",
+        "volume-title": "The social foundations of language and thought",
+        "author": "DJ Wood",
+        "year": "1980",
+        "unstructured": "Wood, D. J. (1980). Teaching the young child: Some relationships between social interaction, language, and thought. In D. R. Olson (Ed.), The social foundations of language and thought (pp. 280–296). New York: Norton."
+      }
+    ],
+    "container-title": [
+      "Theories of Group Behavior"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "http://link.springer.com/content/pdf/10.1007/978-1-4612-4634-3_9.pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2021,
+          4,
+          30
+        ]
+      ],
+      "date-time": "2021-04-30T21:43:23Z",
+      "timestamp": 1619819003000
+    },
+    "score": 45.70877,
+    "resource": {
+      "primary": {
+        "URL": "http://link.springer.com/10.1007/978-1-4612-4634-3_9"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781461290926",
+      "9781461246343"
+    ],
+    "references-count": 29,
+    "URL": "https://doi.org/10.1007/978-1-4612-4634-3_9",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1007/978-1-4612-4634-3",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          1987
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6716417910447762,
+      "title": [
+        "Transactive Memory Systems: A Mechanistic Analysis of Emergent Group Memory"
+      ],
+      "DOI": "10.1007/s13164-012-0128-x"
+    },
+    {
+      "score": 0.5858585858585859,
+      "title": [
+        "Transactive Memory Systems and Learning"
+      ],
+      "DOI": "10.4324/9781003227458-16"
+    },
+    {
+      "score": 0.5348837209302325,
+      "title": [
+        "Transactive Memory Systems"
+      ],
+      "DOI": "10.4135/9781412972017.n289"
+    },
+    {
+      "score": 0.4316546762589928,
+      "title": [
+        "DEVELOPMENTS OF TRANSACTIVE MEMORY SYSTEMS AND COLLECTIVE MIND IN VIRTUAL TEAMS"
+      ],
+      "DOI": "10.1108/eb028933"
+    }
+  ]
+}

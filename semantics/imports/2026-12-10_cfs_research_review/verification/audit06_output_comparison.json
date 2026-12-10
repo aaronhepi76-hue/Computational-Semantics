@@ -1,0 +1,17 @@
+{
+  "e1_reproduce.json": {
+    "equal_after_removing_timing_fields": true
+  },
+  "e2_contrast.json": {
+    "equal_after_removing_timing_fields": true
+  },
+  "e3_probe_stated.json": {
+    "equal_after_removing_timing_fields": true
+  },
+  "e4_missing_input.json": {
+    "equal_after_removing_timing_fields": true
+  },
+  "e5_query_sweep.json": {
+    "equal_after_removing_timing_fields": true
+  }
+}

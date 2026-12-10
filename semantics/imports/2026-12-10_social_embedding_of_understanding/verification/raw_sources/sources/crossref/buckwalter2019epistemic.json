@@ -1,0 +1,625 @@
+{
+  "query": {
+    "key": "buckwalter2019epistemic",
+    "title": "Epistemic injustice in social cognition",
+    "year": 2019,
+    "domain": "power_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          6,
+          24
+        ]
+      ],
+      "date-time": "2026-06-24T05:21:37Z",
+      "timestamp": 1782278497073,
+      "version": "3.54.5"
+    },
+    "reference-count": 62,
+    "publisher": "Informa UK Limited",
+    "issue": "2",
+    "funder": [
+      {
+        "DOI": "10.13039/501100000155",
+        "name": "Social Sciences and Humanities Research Council of Canada",
+        "doi-asserted-by": "publisher",
+        "id": [
+          {
+            "id": "10.13039/501100000155",
+            "id-type": "DOI",
+            "asserted-by": "publisher"
+          }
+        ]
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "www.tandfonline.com"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "Australasian Journal of Philosophy"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          4,
+          3
+        ]
+      ]
+    },
+    "DOI": "10.1080/00048402.2018.1459754",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          16
+        ]
+      ],
+      "date-time": "2018-05-16T10:45:52Z",
+      "timestamp": 1526467552000
+    },
+    "page": "294-308",
+    "update-policy": "https://doi.org/10.1080/tandf_crossmark_01",
+    "source": "Crossref",
+    "is-referenced-by-count": 7,
+    "title": [
+      "Epistemic Injustice in Social Cognition"
+    ],
+    "prefix": "10.1080",
+    "volume": "97",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6222-5083",
+        "authenticated-orcid": false,
+        "given": "Wesley",
+        "family": "Buckwalter",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Pittsburgh"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "301",
+    "published-online": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          15
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "cit0001",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3366/epi.2010.0003"
+      },
+      {
+        "key": "cit0002",
+        "volume-title": "Illocutionary Acts and Sentence Meaning",
+        "author": "Alston William P.",
+        "year": "2000"
+      },
+      {
+        "key": "cit0003",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2011.652211"
+      },
+      {
+        "key": "cit0004",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/aristotelian/70.1.21"
+      },
+      {
+        "key": "cit0005",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198245537.001.0001"
+      },
+      {
+        "key": "cit0006",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/1468-0114.00137"
+      },
+      {
+        "key": "cit0007",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/nous.12090"
+      },
+      {
+        "key": "cit0008",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s13164-010-0030-3"
+      },
+      {
+        "key": "cit0009",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315745275-4"
+      },
+      {
+        "key": "cit0010",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/nous.12048"
+      },
+      {
+        "key": "cit0011",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/nous.12017"
+      },
+      {
+        "key": "cit0012",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/analys/ant092"
+      },
+      {
+        "key": "cit0013",
+        "first-page": "57",
+        "volume": "13",
+        "author": "Cohen Stewart",
+        "year": "1999",
+        "journal-title": "Philosophical Perspectives"
+      },
+      {
+        "key": "cit0014",
+        "volume-title": "Black Feminist Thought: Knowledge, Consciousness, and the Politics of Empowerment",
+        "author": "Collins Patricia H.",
+        "year": "2000",
+        "edition": "2"
+      },
+      {
+        "key": "cit0015",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9833.1994.tb00347.x"
+      },
+      {
+        "key": "cit0016",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/analys/anp068"
+      },
+      {
+        "key": "cit0017",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2107917"
+      },
+      {
+        "key": "cit0018",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.0031-8094.2005.00394.x"
+      },
+      {
+        "key": "cit0019",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199564460.001.0001"
+      },
+      {
+        "key": "cit0020",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2011.01177.x"
+      },
+      {
+        "key": "cit0021",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2013.782585"
+      },
+      {
+        "key": "cit0022",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/phpr.12428"
+      },
+      {
+        "key": "cit0023",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199550623.001.0001"
+      },
+      {
+        "issue": "4",
+        "key": "cit0024",
+        "doi-asserted-by": "crossref",
+        "first-page": "774",
+        "DOI": "10.1111/hypa.12109",
+        "volume": "29",
+        "author": "Finlayson Lorna",
+        "year": "2014",
+        "journal-title": "Hypatia"
+      },
+      {
+        "key": "cit0025",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198237907.001.0001"
+      },
+      {
+        "key": "cit0026",
+        "volume-title": "The Social Construction of What",
+        "author": "Hacking Ian",
+        "year": "1999"
+      },
+      {
+        "key": "cit0027",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.4324/9781315758152-14"
+      },
+      {
+        "key": "cit0028",
+        "volume-title": "Knowledge and Lotteries",
+        "author": "Hawthorne John",
+        "year": "2004"
+      },
+      {
+        "key": "cit0029",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics199523211"
+      },
+      {
+        "key": "cit0030",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1352325200000902"
+      },
+      {
+        "key": "cit0031",
+        "first-page": "3",
+        "volume-title": "Essays in Pragmatism",
+        "author": "James William",
+        "year": "1879"
+      },
+      {
+        "issue": "4",
+        "key": "cit0032",
+        "first-page": "293",
+        "volume": "22",
+        "author": "Langton Rae",
+        "year": "1993",
+        "journal-title": "Philosophy & Public Affairs"
+      },
+      {
+        "key": "cit0033",
+        "first-page": "261",
+        "volume-title": "Censorship and Silencing: Practices of Cultural Regulation",
+        "author": "Langton Rae",
+        "year": "1998"
+      },
+      {
+        "key": "cit0034",
+        "volume-title": "Accommodating Knowledge (The John Locke Lectures)",
+        "author": "Langton Rae",
+        "year": "2015"
+      },
+      {
+        "key": "cit0035",
+        "volume-title": "Knowledge",
+        "author": "Lehrer Keith",
+        "year": "1974"
+      },
+      {
+        "key": "cit0036",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/oseo/instance.00018020"
+      },
+      {
+        "key": "cit0037",
+        "volume-title": "Feminism Unmodified: Discourses On Life and Law",
+        "author": "MacKinnon Catharine A.",
+        "year": "1987"
+      },
+      {
+        "key": "cit0038",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1353/cjp.0.0050"
+      },
+      {
+        "key": "cit0039",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0841820900004963"
+      },
+      {
+        "key": "cit0040",
+        "author": "Maron Dina Fine",
+        "year": "2017",
+        "journal-title": "Scientific American"
+      },
+      {
+        "key": "cit0041",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s13164-009-0014-3"
+      },
+      {
+        "key": "cit0042",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1088-4963.2003.00155.x"
+      },
+      {
+        "key": "cit0043",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691728.2011.652213"
+      },
+      {
+        "key": "cit0044",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/s11229-015-0942-7"
+      },
+      {
+        "key": "cit0045",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780199693702.003.0009"
+      },
+      {
+        "key": "cit0046",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/nous.12211"
+      },
+      {
+        "key": "cit0047",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/epi.2011.2"
+      },
+      {
+        "key": "cit0048",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0199288038.001.0001"
+      },
+      {
+        "key": "cit0049",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9781400865802"
+      },
+      {
+        "key": "cit0050",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2006.tb01110.x"
+      },
+      {
+        "key": "cit0051",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1163/221057011X588037"
+      },
+      {
+        "key": "cit0052",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.cognition.2013.06.012"
+      },
+      {
+        "key": "cit0053",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.11647/OBP.0083"
+      },
+      {
+        "key": "cit0054",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.concog.2016.01.004"
+      },
+      {
+        "key": "cit0055",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00048402.2016.1153684"
+      },
+      {
+        "issue": "1",
+        "key": "cit0056",
+        "doi-asserted-by": "crossref",
+        "first-page": "25",
+        "DOI": "10.2307/44982122",
+        "volume": "54",
+        "author": "Turri John",
+        "year": "2017",
+        "journal-title": "American Philosophical Quarterly"
+      },
+      {
+        "issue": "3",
+        "key": "cit0057",
+        "doi-asserted-by": "crossref",
+        "first-page": "212",
+        "DOI": "10.1002/tht3.213",
+        "volume": "5",
+        "author": "Turri John",
+        "year": "2016",
+        "journal-title": "Thought"
+      },
+      {
+        "key": "cit0058",
+        "volume-title": "Ignorance: A Case for Skepticism",
+        "author": "Unger Peter",
+        "year": "1975"
+      },
+      {
+        "key": "cit0059",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00455091.2003.10716549"
+      },
+      {
+        "key": "cit0060",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00048400701572196"
+      },
+      {
+        "key": "cit0061",
+        "volume-title": "Knowledge and its Limits",
+        "author": "Williamson Timothy",
+        "year": "2000"
+      },
+      {
+        "key": "cit0062",
+        "author": "Zhang Sarah",
+        "year": "2017",
+        "journal-title": "The Atlantic"
+      }
+    ],
+    "container-title": [
+      "Australasian Journal of Philosophy"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.tandfonline.com/doi/pdf/10.1080/00048402.2018.1459754",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          8,
+          23
+        ]
+      ],
+      "date-time": "2022-08-23T19:39:57Z",
+      "timestamp": 1661283597000
+    },
+    "score": 31.616093,
+    "resource": {
+      "primary": {
+        "URL": "https://www.tandfonline.com/doi/full/10.1080/00048402.2018.1459754"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          15
+        ]
+      ]
+    },
+    "references-count": 62,
+    "journal-issue": {
+      "issue": "2",
+      "published-online": {
+        "date-parts": [
+          [
+            2018,
+            7
+          ]
+        ]
+      },
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            4,
+            3
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1080/00048402.2018.1459754"
+    ],
+    "URL": "https://doi.org/10.1080/00048402.2018.1459754",
+    "ISSN": [
+      "0004-8402",
+      "1471-6828"
+    ],
+    "issn-type": [
+      {
+        "value": "0004-8402",
+        "type": "print"
+      },
+      {
+        "value": "1471-6828",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          5,
+          15
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "The publishing and review policy for this title is described in its Aims & Scope.",
+        "order": 1,
+        "name": "peerreview_statement",
+        "label": "Peer Review Statement"
+      },
+      {
+        "value": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rajp20",
+        "URL": "http://www.tandfonline.com/action/journalInformation?show=aimsScope&journalCode=rajp20",
+        "order": 2,
+        "name": "aims_and_scope_url",
+        "label": "Aim & Scope"
+      },
+      {
+        "value": "2017-07-04",
+        "order": 0,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2018-03-19",
+        "order": 1,
+        "name": "revised",
+        "label": "Revised",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      },
+      {
+        "value": "2018-05-15",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.6585365853658537,
+      "title": [
+        "Epistemic Injustice and Youth Mental Health"
+      ],
+      "DOI": "10.4324/9781003639046-9"
+    },
+    {
+      "score": 0.6407766990291263,
+      "title": [
+        "Confronting Epistemic Injustice in Everyday Social Work Practice"
+      ],
+      "DOI": "10.4324/9781003639046-7"
+    },
+    {
+      "score": 0.5048543689320388,
+      "title": [
+        "Challenging Epistemic Injustice through More Inclusive Discourse"
+      ],
+      "DOI": "10.4324/9781003639046-17"
+    },
+    {
+      "score": 0.4634146341463415,
+      "title": [
+        "Social Epistemology and Epistemic Injustice"
+      ],
+      "DOI": "10.4324/9781315212043-21"
+    }
+  ]
+}

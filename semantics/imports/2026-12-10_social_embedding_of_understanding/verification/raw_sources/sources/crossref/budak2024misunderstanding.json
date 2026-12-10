@@ -1,0 +1,1535 @@
+{
+  "query": {
+    "key": "budak2024misunderstanding",
+    "title": "Misunderstanding the harms of online misinformation",
+    "year": 2024,
+    "domain": "online_review"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          5
+        ]
+      ],
+      "date-time": "2026-12-05T07:30:40Z",
+      "timestamp": 1796455840977,
+      "version": "4.11.3"
+    },
+    "reference-count": 154,
+    "publisher": "Springer Science and Business Media LLC",
+    "issue": "8015",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              5
+            ]
+          ],
+          "date-time": "2024-06-05T00:00:00Z",
+          "timestamp": 1717545600000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+      },
+      {
+        "start": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              5
+            ]
+          ],
+          "date-time": "2024-06-05T00:00:00Z",
+          "timestamp": 1717545600000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "link.springer.com"
+      ],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Nature"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1038/s41586-024-07417-w",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          5
+        ]
+      ],
+      "date-time": "2024-06-05T12:13:12Z",
+      "timestamp": 1717589592000
+    },
+    "page": "45-53",
+    "update-policy": "https://doi.org/10.1007/springer_crossmark_policy",
+    "source": "Crossref",
+    "is-referenced-by-count": 137,
+    "title": [
+      "Misunderstanding the harms of online misinformation"
+    ],
+    "prefix": "10.1038",
+    "volume": "630",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7767-3217",
+        "authenticated-orcid": false,
+        "given": "Ceren",
+        "family": "Budak",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7497-1799",
+        "authenticated-orcid": false,
+        "given": "Brendan",
+        "family": "Nyhan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7792-1989",
+        "authenticated-orcid": false,
+        "given": "David M.",
+        "family": "Rothschild",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6514-801X",
+        "authenticated-orcid": false,
+        "given": "Emily",
+        "family": "Thorson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5005-4961",
+        "authenticated-orcid": false,
+        "given": "Duncan J.",
+        "family": "Watts",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "297",
+    "published-online": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          5
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "7417_CR1",
+        "unstructured": "Myers, S. L. How social media amplifies misinformation more than information. The New York Times, https://www.nytimes.com/2022/10/13/technology/misinformation-integrity-institute-report.html (13 October 2022)."
+      },
+      {
+        "key": "7417_CR2",
+        "unstructured": "Haidt, J. Why the past 10 years of American life have been uniquely stupid. The Atlantic, https://www.theatlantic.com/magazine/archive/2022/05/social-media-democracy-trust-babel/629369/ (11 April 2022)."
+      },
+      {
+        "key": "7417_CR3",
+        "unstructured": "Haidt, J. Yes, social media really is undermining democracy. The Atlantic, https://www.theatlantic.com/ideas/archive/2022/07/social-media-harm-facebook-meta-response/670975/ (28 July 2022)."
+      },
+      {
+        "key": "7417_CR4",
+        "unstructured": "Tufekci, Z. YouTube, the great radicalizer. The New York Times, https://www.nytimes.com/2018/03/10/opinion/sunday/youtube-politics-radical.html (10 March 2018)."
+      },
+      {
+        "key": "7417_CR5",
+        "unstructured": "Romer, P. A tax that could fix big tech. The New York Times, https://www.nytimes.com/2019/05/06/opinion/tax-facebook-google.html (6 May 2019)."
+      },
+      {
+        "key": "7417_CR6",
+        "unstructured": "Schnell, M. Clyburn blames polarization on the advent of social media. The Hill, https://thehill.com/homenews/sunday-talk-shows/580440-clyburn-says-polarization-is-at-its-worst-because-the-advent-of/ (7 November 2021)."
+      },
+      {
+        "key": "7417_CR7",
+        "unstructured": "Robert F. Kennedy Human Rights/AP-NORC Poll (AP/NORC, 2023)."
+      },
+      {
+        "key": "7417_CR8",
+        "unstructured": "Goeas, E. & Nienaber, B. Battleground Poll 65: Civility in Politics: Frustration Driven by Perception (Tarrance Group, 2019)."
+      },
+      {
+        "key": "7417_CR9",
+        "unstructured": "Murray, M. Poll: Nearly two-thirds of Americans say social media platforms are tearing us apart. NBC News, https://www.nbcnews.com/politics/meet-the-press/poll-nearly-two-thirds-americans-say-social-media-platforms-are-n1266773 (2021)."
+      },
+      {
+        "key": "7417_CR10",
+        "unstructured": "Auxier, B. 64% of Americans say social media have a mostly negative effect on the way things are going in the U.S. today. Pew Research Center (2020)."
+      },
+      {
+        "key": "7417_CR11",
+        "doi-asserted-by": "publisher",
+        "first-page": "119",
+        "DOI": "10.1146/annurev.energy.27.122001.083458",
+        "volume": "27",
+        "author": "JG Koomey",
+        "year": "2002",
+        "unstructured": "Koomey, J. G. et al. Sorry, wrong number: the use and misuse of numerical facts in analysis and media reporting of energy issues. Annu. Rev. Energy Env. 27, 119–158 (2002).",
+        "journal-title": "Annu. Rev. Energy Env."
+      },
+      {
+        "key": "7417_CR12",
+        "doi-asserted-by": "publisher",
+        "first-page": "e14618",
+        "DOI": "10.1371/journal.pone.0014618",
+        "volume": "6",
+        "author": "F Gonon",
+        "year": "2011",
+        "unstructured": "Gonon, F., Bezard, E. & Boraud, T. Misrepresentation of neuroscience data might give rise to misleading conclusions in the media: the case of attention deficit hyperactivity disorder. PLoS ONE 6, e14618 (2011).",
+        "journal-title": "PLoS ONE"
+      },
+      {
+        "key": "7417_CR13",
+        "doi-asserted-by": "publisher",
+        "first-page": "735",
+        "DOI": "10.1089/cyber.2017.0364",
+        "volume": "20",
+        "author": "A Copenhaver",
+        "year": "2017",
+        "unstructured": "Copenhaver, A., Mitrofan, O. & Ferguson, C. J. For video games, bad news is good news: news reporting of violent video game studies. Cyberpsychol. Behav. Soc. Netw. 20, 735–739 (2017).",
+        "journal-title": "Cyberpsychol. Behav. Soc. Netw."
+      },
+      {
+        "key": "7417_CR14",
+        "doi-asserted-by": "publisher",
+        "first-page": "148",
+        "DOI": "10.12688/wellcomeopenres.15486.2",
+        "volume": "4",
+        "author": "L Bratton",
+        "year": "2019",
+        "unstructured": "Bratton, L. et al. The association between exaggeration in health-related science news and academic press releases: a replication study. Wellcome Open Res. 4, 148 (2019).",
+        "journal-title": "Wellcome Open Res."
+      },
+      {
+        "key": "7417_CR15",
+        "doi-asserted-by": "publisher",
+        "first-page": "629",
+        "DOI": "10.1257/aer.20190658",
+        "volume": "110",
+        "author": "H Allcott",
+        "year": "2020",
+        "unstructured": "Allcott, H., Braghieri, L., Eichmeyer, S. & Gentzkow, M. The welfare effects of social media. Am. Econ. Rev. 110, 629–676 (2020).",
+        "journal-title": "Am. Econ. Rev."
+      },
+      {
+        "key": "7417_CR16",
+        "doi-asserted-by": "publisher",
+        "first-page": "3660",
+        "DOI": "10.1257/aer.20211218",
+        "volume": "112",
+        "author": "L Braghieri",
+        "year": "2022",
+        "unstructured": "Braghieri, L., Levy, R. & Makarin, A. Social media and mental health. Am. Econ. Rev. 112, 3660–3693 (2022).",
+        "journal-title": "Am. Econ. Rev."
+      },
+      {
+        "key": "7417_CR17",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2013464118",
+        "DOI": "10.1073/pnas.2013464118",
+        "volume": "118",
+        "author": "AM Guess",
+        "year": "2021",
+        "unstructured": "Guess, A. M., Barberá, P., Munzert, S. & Yang, J. The consequences of online partisan media. Proc. Natl Acad. Sci. USA 118, e2013464118 (2021).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR18",
+        "doi-asserted-by": "publisher",
+        "first-page": "229",
+        "DOI": "10.1007/s11205-018-1887-2",
+        "volume": "142",
+        "author": "F Sabatini",
+        "year": "2019",
+        "unstructured": "Sabatini, F. & Sarracino, F. Online social networks and trust. Soc. Indic. Res. 142, 229–260 (2019).",
+        "journal-title": "Soc. Indic. Res."
+      },
+      {
+        "key": "7417_CR19",
+        "doi-asserted-by": "publisher",
+        "first-page": "1102",
+        "DOI": "10.1038/s41562-020-0889-7",
+        "volume": "4",
+        "author": "P Lorenz-Spreen",
+        "year": "2020",
+        "unstructured": "Lorenz-Spreen, P., Lewandowsky, S., Sunstein, C. R. & Hertwig, R. How behavioural sciences can promote truth, autonomy and democratic discourse online. Nat. Hum. Behav. 4, 1102–1109 (2020). This paper provides a review of possible harms from social media.",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "7417_CR20",
+        "unstructured": "Lapowsky, I. The mainstream media melted down as fake news festered. Wired, https://www.wired.com/2016/12/2016-mainstream-media-melted-fake-news-festered/ (26 December 2016)."
+      },
+      {
+        "key": "7417_CR21",
+        "unstructured": "Lalani, F. & Li, C. Why So Much Harmful Content Has Proliferated Online—and What We Can Do about It Technical Report (World Economic Forum, 2020)."
+      },
+      {
+        "key": "7417_CR22",
+        "unstructured": "Stewart, E. America’s growing fake news problem, in one chart. Vox, https://www.vox.com/policy-and-politics/2020/12/22/22195488/fake-news-social-media-2020 (22 December 2020)."
+      },
+      {
+        "key": "7417_CR23",
+        "unstructured": "Sanchez, G. R., Middlemass, K. & Rodriguez, A. Misinformation Is Eroding the Public’s Confidence in Democracy (Brookings Institution, 2022)."
+      },
+      {
+        "key": "7417_CR24",
+        "unstructured": "Bond, S. False Information Is Everywhere. ‘Pre-bunking’ Tries to Head It off Early. NPR, https://www.npr.org/2022/10/28/1132021770/false-information-is-everywhere-pre-bunking-tries-to-head-it-off-ear (National Public Radio, 2022)."
+      },
+      {
+        "key": "7417_CR25",
+        "first-page": "203",
+        "volume": "13",
+        "author": "Z Tufekci",
+        "year": "2015",
+        "unstructured": "Tufekci, Z. Algorithmic harms beyond Facebook and google: emergent challenges of computational agency. Colo. Tech. Law J. 13, 203 (2015).",
+        "journal-title": "Colo. Tech. Law J."
+      },
+      {
+        "key": "7417_CR26",
+        "doi-asserted-by": "publisher",
+        "first-page": "139",
+        "DOI": "10.23860/JMLE-2018-10-2-8",
+        "volume": "10",
+        "author": "JN Cohen",
+        "year": "2018",
+        "unstructured": "Cohen, J. N. Exploring echo-systems: how algorithms shape immersive media environments. J. Media Lit. Educ. 10, 139–151 (2018).",
+        "journal-title": "J. Media Lit. Educ."
+      },
+      {
+        "key": "7417_CR27",
+        "doi-asserted-by": "publisher",
+        "first-page": "394",
+        "DOI": "10.1080/10810730.2020.1776423",
+        "volume": "25",
+        "author": "J Shin",
+        "year": "2020",
+        "unstructured": "Shin, J. & Valente, T. Algorithms and health misinformation: a case study of vaccine books on Amazon. J. Health Commun. 25, 394–401 (2020).",
+        "journal-title": "J. Health Commun."
+      },
+      {
+        "key": "7417_CR28",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2216614120",
+        "DOI": "10.1073/pnas.2216614120",
+        "volume": "120",
+        "author": "G Ceylan",
+        "year": "2023",
+        "unstructured": "Ceylan, G., Anderson, I. A. & Wood, W. Sharing of misinformation is habitual, not just lazy or biased. Proc. Natl Acad. Sci. USA 120, e2216614120 (2023).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR29",
+        "unstructured": "Pauwels, L., Brion, F. & De Ruyver, B. Explaining and Understanding the Role of Exposure to New Social Media on Violent Extremism. an Integrative Quantitative and Qualitative Approach (Belgian Science Policy, 2014)."
+      },
+      {
+        "key": "7417_CR30",
+        "doi-asserted-by": "publisher",
+        "first-page": "1169",
+        "DOI": "10.1108/IntR-02-2017-0077",
+        "volume": "28",
+        "author": "BC McHugh",
+        "year": "2018",
+        "unstructured": "McHugh, B. C., Wisniewski, P., Rosson, M. B. & Carroll, J. M. When social media traumatizes teens: the roles of online risk exposure, coping, and post-traumatic stress. Internet Res. 28, 1169–1188 (2018).",
+        "journal-title": "Internet Res."
+      },
+      {
+        "key": "7417_CR31",
+        "first-page": "1",
+        "volume": "14",
+        "author": "W Soral",
+        "year": "2020",
+        "unstructured": "Soral, W., Liu, J. & Bilewicz, M. Media of contempt: social media consumption predicts normative acceptance of anti-Muslim hate speech and Islamo-prejudice. Int. J. Conf. Violence 14, 1–13 (2020).",
+        "journal-title": "Int. J. Conf. Violence"
+      },
+      {
+        "key": "7417_CR32",
+        "unstructured": "Many believe misinformation is increasing extreme political views and behaviors. AP-NORC https://apnorc.org/projects/many-believe-misinformation-is-increasing-extreme-political-views-an (2022)."
+      },
+      {
+        "key": "7417_CR33",
+        "unstructured": "Fandos, N., Kang, C. & Isaac, M. Tech executives are contrite about election meddling, but make few promises on Capitol Hill. The New York Times, https://www.nytimes.com/2017/10/31/us/politics/facebook-twitter-google-hearings-congress.html (31 October 2017)."
+      },
+      {
+        "key": "7417_CR34",
+        "doi-asserted-by": "publisher",
+        "first-page": "62",
+        "DOI": "10.1038/s41467-022-35576-9",
+        "volume": "14",
+        "author": "G Eady",
+        "year": "2023",
+        "unstructured": "Eady, G., Paskhalis, T., Zilinsky, J., Bonneau, R., Nagler, J. & Tucker, J. A. Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter in the 2016 US election and its relationship to attitudes and voting behavior. Nat. Commun. 14, 62 (2023). This paper shows that exposure to Russian misinformation on social media in 2016 was a small portion of people’s news diets and not associated with shifting attitudes.",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "7417_CR35",
+        "doi-asserted-by": "publisher",
+        "first-page": "31",
+        "DOI": "10.1007/s13278-019-0578-6",
+        "volume": "9",
+        "author": "A Badawy",
+        "year": "2019",
+        "unstructured": "Badawy, A., Addawood, A., Lerman, K. & Ferrara, E. Characterizing the 2016 Russian IRA influence campaign. Soc. Netw. Anal. Min. 9, 31 (2019). This paper shows that exposure to and amplification of Russian misinformation on social media in 2016 was concentrated among Republicans (who would have been predisposed to support Donald Trump regardless).",
+        "journal-title": "Soc. Netw. Anal. Min."
+      },
+      {
+        "key": "7417_CR36",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2101967118",
+        "DOI": "10.1073/pnas.2101967118",
+        "volume": "118",
+        "author": "H Hosseinmardi",
+        "year": "2021",
+        "unstructured": "Hosseinmardi, H., Ghasemian, A., Clauset, A., Mobius, M., Rothschild, D. M. & Watts, D. J. Examining the consumption of radical content on YouTube. Proc. Natl Acad. Sci. USA 118, e2101967118 (2021). This paper shows that extreme content is consumed on YouTube by a small portion of the population who tend to consume similar content elsewhere online and that consumption is largely driven by demand, not algorithms.",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR37",
+        "doi-asserted-by": "publisher",
+        "first-page": "eadd8080",
+        "DOI": "10.1126/sciadv.add8080",
+        "volume": "9",
+        "author": "AY Chen",
+        "year": "2023",
+        "unstructured": "Chen, A. Y., Nyhan, B., Reifler, J., Robertson, R. E. & Wilson, C. Subscriptions and external links help drive resentful users to alternative and extremist YouTube channels. Sci. Adv. 9, eadd8080 (2023). This paper shows that people who consume extremist content on YouTube have highly resentful attitudes and typically find the content through subscriptions and external links, not algorithmic recommendations to non-subscribers.",
+        "journal-title": "Sci. Adv."
+      },
+      {
+        "key": "7417_CR38",
+        "doi-asserted-by": "publisher",
+        "first-page": "186",
+        "DOI": "10.1177/1940161220964767",
+        "volume": "27",
+        "author": "K Munger",
+        "year": "2022",
+        "unstructured": "Munger, K. & Phillips, J. Right-wing YouTube: a supply and demand perspective. Int. J. Press Polit. 27, 186–219 (2022).",
+        "journal-title": "Int. J. Press Polit."
+      },
+      {
+        "key": "7417_CR39",
+        "doi-asserted-by": "publisher",
+        "first-page": "pgac186",
+        "DOI": "10.1093/pnasnexus/pgac186",
+        "volume": "1",
+        "author": "J Lasser",
+        "year": "2022",
+        "unstructured": "Lasser, J., Aroyehun, S. T., Simchon, A., Carrella, F., Garcia, D. & Lewandowsky, S. Social media sharing of low-quality news sources by political elites. PNAS Nexus 1, pgac186 (2022).",
+        "journal-title": "PNAS Nexus"
+      },
+      {
+        "key": "7417_CR40",
+        "first-page": "174",
+        "volume": "46",
+        "author": "A Muddiman",
+        "year": "2022",
+        "unstructured": "Muddiman, A., Budak, C., Murray, C., Kim, Y. & Stroud, N. J. Indexing theory during an emerging health crisis: how U.S. TV news indexed elite perspectives and amplified COVID-19 misinformation. Ann. Inte. Commun. Assoc. 46, 174–204 (2022). This paper shows how mainstream media also spreads misinformation through amplification of misleading statements from elites.",
+        "journal-title": "Ann. Inte. Commun. Assoc."
+      },
+      {
+        "key": "7417_CR41",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Pereira, F. B. et al. Detecting misinformation: identifying false news spread by political leaders in the Global South. Preprint at OSF, https://doi.org/10.31235/osf.io/hu4qr (2022).",
+        "DOI": "10.31235/osf.io/hu4qr"
+      },
+      {
+        "key": "7417_CR42",
+        "unstructured": "Horwitz, J. & Seetharaman, D. Facebook executives shut down efforts to make the site less divisive. Wall Street Journal, https://www.wsj.com/articles/facebook-knows-it-encourages-division-top-executives-nixed-solutions-11590507499 (26 May 2020)."
+      },
+      {
+        "key": "7417_CR43",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2313377121",
+        "DOI": "10.1073/pnas.2313377121",
+        "volume": "121",
+        "author": "H Hosseinmardi",
+        "year": "2024",
+        "unstructured": "Hosseinmardi, H., Ghasemian, A., Rivera-Lanas, M., Horta Ribeiro, M., West, R. & Watts, D. J. Causally estimating the effect of YouTube’s recommender system using counterfactual bots. Proc. Natl Acad. Sci. USA 121, e2313377121 (2024).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR44",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Nyhan, B. et al. Like-minded sources on facebook are prevalent but not polarizing. Nature 620, 137–144 (2023).",
+        "DOI": "10.1038/s41586-023-06297-w"
+      },
+      {
+        "key": "7417_CR45",
+        "doi-asserted-by": "publisher",
+        "first-page": "398",
+        "DOI": "10.1126/science.abp9364",
+        "volume": "381",
+        "author": "AM Guess",
+        "year": "2023",
+        "unstructured": "Guess, A. M. et al. How do social media feed algorithms affect attitudes and behavior in an election campaign? Science 381, 398–404 (2023). This paper shows that algorithms supply less untrustworthy content than reverse chronological feeds.",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR46",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2022819118",
+        "DOI": "10.1073/pnas.2022819118",
+        "volume": "118",
+        "author": "N Asimovic",
+        "year": "2021",
+        "unstructured": "Asimovic, N., Nagler, J., Bonneau, R. & Tucker, J. A. Testing the effects of Facebook usage in an ethnically polarized setting. Proc. Natl Acad. Sci. USA 118, e2022819118 (2021).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR47",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Allen, J., Mobius, M., Rothschild, D. M. & Watts, D. J. Research note: Examining potential bias in large-scale censored data. Harv. Kennedy Sch. Misinformation Rev. 2, https://doi.org/10.37016/mr-2020-74 (2021). This paper shows that engagement metrics such as clicks and shares that are regularly used in popular and academic research do not take into account the fact that fake news is clicked and shared at a higher rate relative to exposure and viewing than non-fake news.",
+        "DOI": "10.37016/mr-2020-74"
+      },
+      {
+        "key": "7417_CR48",
+        "first-page": "1",
+        "volume": "5",
+        "author": "MK Scheuerman",
+        "year": "2021",
+        "unstructured": "Scheuerman, M. K., Jiang, J. A., Fiesler, C. & Brubaker, J. R. A framework of severity for harmful content online. Proc. ACM Hum. Comput. Interact. 5, 1–33 (2021).",
+        "journal-title": "Proc. ACM Hum. Comput. Interact."
+      },
+      {
+        "key": "7417_CR49",
+        "doi-asserted-by": "publisher",
+        "first-page": "1146",
+        "DOI": "10.1126/science.aap9559",
+        "volume": "359",
+        "author": "S Vosoughi",
+        "year": "2018",
+        "unstructured": "Vosoughi, S., Roy, D. & Aral, S. The spread of true and false news online. Science 359, 1146–1151 (2018).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR50",
+        "unstructured": "Roy, D. Happy to see the extensive coverage of our science paper on spread of true and false news online, but over-interpretations of the scope of our study prompted me to diagram actual scope (caution, not to scale!). Twitter, https://twitter.com/dkroy/status/974251282071474177 (15 March 2018)."
+      },
+      {
+        "key": "7417_CR51",
+        "unstructured": "Greenemeier, L. You can’t handle the truth—at least on Twitter. Scientific American, https://www.scientificamerican.com/article/you-cant-handle-the-truth-at-least-on-twitter/ (8 March 2018)."
+      },
+      {
+        "key": "7417_CR52",
+        "unstructured": "Frankel, S. Deceptively edited video of Biden proliferates on social media. The New York Times, https://www.nytimes.com/2020/11/02/technology/biden-video-edited.html (2 November 2020)."
+      },
+      {
+        "key": "7417_CR53",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jiameng P. et al. Deepfake videos in the wild: analysis and detection. In Proc. Web Conference 2021 981–992 (International World Wide Web Conference Committee, 2021).",
+        "DOI": "10.1145/3442381.3449978"
+      },
+      {
+        "key": "7417_CR54",
+        "unstructured": "Widely Viewed Content Report: What People See on Facebook: Q1 2023 Report (Facebook, 2023)."
+      },
+      {
+        "key": "7417_CR55",
+        "unstructured": "Mayer, J. How Russia helped swing the election for Trump. The New Yorker, https://www.newyorker.com/magazine/2018/10/01/how-russia-helped-to-swing-the-election-for-trump (24 September 2018)."
+      },
+      {
+        "key": "7417_CR56",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jamieson, K. H. Cyberwar: How Russian Hackers and Trolls Helped Elect A President: What We Don’t, Can’t, and Do Know (Oxford Univ. Press, 2020).",
+        "DOI": "10.1093/oso/9780190058838.001.0001"
+      },
+      {
+        "key": "7417_CR57",
+        "unstructured": "Solon, O. & Siddiqui, S. Russia-backed Facebook posts ‘reached 126m Americans’ during US election. The Guardian, https://www.theguardian.com/technology/2017/oct/30/facebook-russia-fake-accounts-126-million (30 October 2017)."
+      },
+      {
+        "key": "7417_CR58",
+        "unstructured": "Watts, D. J. & Rothschild, D. M. Don’t blame the election on fake news. Blame it on the media. Columbia J. Rev. 5, https://www.cjr.org/analysis/fake-news-media-election-trump.php (2017). This paper explores how seemingly large exposure levels to problematic content actually represent a small proportion of total news exposure."
+      },
+      {
+        "key": "7417_CR59",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Jie, Y. Frequency or total number? A comparison of different presentation formats on risk perception during COVID-19. Judgm. Decis. Mak. 17, 215–236 (2022).",
+        "DOI": "10.1017/S1930297500009086"
+      },
+      {
+        "key": "7417_CR60",
+        "doi-asserted-by": "publisher",
+        "first-page": "89",
+        "DOI": "10.1016/j.lindif.2007.03.011",
+        "volume": "18",
+        "author": "VF Reyna",
+        "year": "2008",
+        "unstructured": "Reyna, V. F. & Brainerd, C. J. Numeracy, ratio bias, and denominator neglect in judgments of risk and probability. Learn. Individ. Differ. 18, 89–107 (2008). This paper details research into how salient numbers can lead to confusion in judgements of risk and probability, such as denominator neglect in which people fixate on a large numerator and do not consider the appropriate denominator.",
+        "journal-title": "Learn. Individ. Differ."
+      },
+      {
+        "key": "7417_CR61",
+        "unstructured": "Jones, J. Americans: much misinformation, bias, inaccuracy in news. Gallup, https://news.gallup.com/opinion/gallup/235796/americans-misinformation-bias-inaccuracy-news.aspx (2018)."
+      },
+      {
+        "key": "7417_CR62",
+        "doi-asserted-by": "publisher",
+        "first-page": "374",
+        "DOI": "10.1126/science.aau2706",
+        "volume": "363",
+        "author": "N Grinberg",
+        "year": "2019",
+        "unstructured": "Grinberg, N., Joseph, K., Friedland, L., Swire-Thompson, B. & Lazer, D. Fake news on Twitter during the 2016 US presidential election. Science 363, 374–378 (2019).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR63",
+        "doi-asserted-by": "publisher",
+        "first-page": "472",
+        "DOI": "10.1038/s41562-020-0833-x",
+        "volume": "4",
+        "author": "AM Guess",
+        "year": "2020",
+        "unstructured": "Guess, A. M., Nyhan, B. & Reifler, J. Exposure to untrustworthy websites in the 2016 US election. Nat. Hum. Behav. 4, 472–480 (2020). This paper shows untrustworthy news exposure was relatively rare in US citizens’ web browsing in 2016.",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "7417_CR64",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Altay, S., Nielsen, R. K. & Fletcher, R. Quantifying the “infodemic”: people turned to trustworthy news outlets during the 2020 coronavirus pandemic. J. Quant. Descr. Digit. Media 2, 1–30 (2022).",
+        "DOI": "10.51685/jqd.2022.020"
+      },
+      {
+        "key": "7417_CR65",
+        "doi-asserted-by": "publisher",
+        "first-page": "eaay3539",
+        "DOI": "10.1126/sciadv.aay3539",
+        "volume": "6",
+        "author": "J Allen",
+        "year": "2020",
+        "unstructured": "Allen, J., Howland, B., Mobius, M., Rothschild, D. & Watts, D. J. Evaluating the fake news problem at the scale of the information ecosystem. Sci. Adv. 6, eaay3539 (2020). This paper shows that exposure to fake news is a vanishingly small part of people’s overall news diets when you take television into account.",
+        "journal-title": "Sci. Adv."
+      },
+      {
+        "key": "7417_CR66",
+        "doi-asserted-by": "publisher",
+        "first-page": "7799",
+        "DOI": "10.1016/j.vaccine.2020.10.018",
+        "volume": "38",
+        "author": "AM Guess",
+        "year": "2020",
+        "unstructured": "Guess, A. M., Nyhan, B., O’Keeffe, Z. & Reifler, J. The sources and correlates of exposure to vaccine-related (mis)information online. Vaccine 38, 7799–7805 (2020). This paper shows hows how a small portion of the population accounts for the vast majority of exposure to vaccine-sceptical content.",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "7417_CR67",
+        "doi-asserted-by": "publisher",
+        "first-page": "637",
+        "DOI": "10.1017/S0003055407070554",
+        "volume": "101",
+        "author": "D Chong",
+        "year": "2007",
+        "unstructured": "Chong, D. & Druckman, J. N. Framing public opinion in competitive democracies. Am. Polit. Sci. Rev. 101, 637–655 (2007).",
+        "journal-title": "Am. Polit. Sci. Rev."
+      },
+      {
+        "key": "7417_CR68",
+        "doi-asserted-by": "publisher",
+        "first-page": "1089",
+        "DOI": "10.1177/0093650213482970",
+        "volume": "42",
+        "author": "F Arendt",
+        "year": "2015",
+        "unstructured": "Arendt, F. Toward a dose-response account of media priming. Commun. Res. 42, 1089–1115 (2015). This paper shows that people may need repeated exposure to information for it to affect their attitudes.",
+        "journal-title": "Commun. Res."
+      },
+      {
+        "key": "7417_CR69",
+        "doi-asserted-by": "publisher",
+        "first-page": "174",
+        "DOI": "10.1017/S002238161100123X",
+        "volume": "74",
+        "author": "K Arceneaux",
+        "year": "2012",
+        "unstructured": "Arceneaux, K., Johnson, M. & Murphy, C. Polarized political communication, oppositional media hostility, and selective exposure. J. Polit. 74, 174–186 (2012).",
+        "journal-title": "J. Polit."
+      },
+      {
+        "key": "7417_CR70",
+        "doi-asserted-by": "publisher",
+        "first-page": "503",
+        "DOI": "10.1093/joc/jqy011",
+        "volume": "68",
+        "author": "L Feldman",
+        "year": "2018",
+        "unstructured": "Feldman, L. & Hart, P. Broadening exposure to climate change news? How framing and political orientation interact to influence selective exposure. J. Commun. 68, 503–524 (2018).",
+        "journal-title": "J. Commun."
+      },
+      {
+        "key": "7417_CR71",
+        "doi-asserted-by": "publisher",
+        "first-page": "671",
+        "DOI": "10.1017/S0003055404041413",
+        "volume": "98",
+        "author": "JN Druckman",
+        "year": "2004",
+        "unstructured": "Druckman, J. N. Political preference formation: competition, deliberation, and the (ir)relevance of framing effects. Am. Polit. Sci. Rev. 98, 671–686 (2004).",
+        "journal-title": "Am. Polit. Sci. Rev."
+      },
+      {
+        "key": "7417_CR72",
+        "doi-asserted-by": "publisher",
+        "first-page": "1130",
+        "DOI": "10.1126/science.aaa1160",
+        "volume": "348",
+        "author": "E Bakshy",
+        "year": "2015",
+        "unstructured": "Bakshy, E., Messing, S. & Adamic, L. A. Exposure to ideologically diverse news and opinion on facebook. Science 348, 1130–1132 (2015).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR73",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bozarth, L., Saraf, A. & Budak, C. Higher ground? How groundtruth labeling impacts our understanding of fake news about the 2016 U.S. presidential nominees. In Proc. International AAAI Conference on Web and Social Media Vol. 14, 48–59 (Association for the Advancement of Artificial Intelligence, 2020).",
+        "DOI": "10.1609/icwsm.v14i1.7278"
+      },
+      {
+        "key": "7417_CR74",
+        "doi-asserted-by": "publisher",
+        "first-page": "135",
+        "DOI": "10.1017/S000305541000047X",
+        "volume": "105",
+        "author": "AS Gerber",
+        "year": "2011",
+        "unstructured": "Gerber, A. S., Gimpel, J. G., Green, D. P. & Shaw, D. R. How large and long-lasting are the persuasive effects of televised campaign ads? Results from a randomized field experiment. Am. Polit. Sci. Rev. 105, 135–150 (2011). This paper shows that the effect of news decays rapidly; news needs repeated exposure for long-term impact.",
+        "journal-title": "Am. Polit. Sci. Rev."
+      },
+      {
+        "key": "7417_CR75",
+        "doi-asserted-by": "publisher",
+        "first-page": "521",
+        "DOI": "10.1080/10584609.2013.828143",
+        "volume": "30",
+        "author": "SJ Hill",
+        "year": "2013",
+        "unstructured": "Hill, S. J., Lo, J., Vavreck, L. & Zaller, J. How quickly we forget: the duration of persuasion effects from mass communication. Polit. Commun. 30, 521–547 (2013). This paper shows that the effect of persuasive advertising decays rapidly, necessitating repeated exposure for lasting effect.",
+        "journal-title": "Polit. Commun."
+      },
+      {
+        "key": "7417_CR76",
+        "doi-asserted-by": "publisher",
+        "first-page": "747",
+        "DOI": "10.1086/706595",
+        "volume": "82",
+        "author": "MV Larsen",
+        "year": "2020",
+        "unstructured": "Larsen, M. V. & Olsen, A. L. Reducing bias in citizens’ perception of crime rates: evidence from a field experiment on burglary prevalence. J. Polit. 82, 747–752 (2020).",
+        "journal-title": "J. Polit."
+      },
+      {
+        "key": "7417_CR77",
+        "unstructured": "Roose, K. What if Facebook is the real ‘silent majority’? The New York Times, https://www.nytimes.com/2020/08/28/us/elections/what-if-facebook-is-the-real-silent-majority.html (27 August 2020)."
+      },
+      {
+        "key": "7417_CR78",
+        "unstructured": "Breland, A. A new report shows how Trump keeps buying Facebook ads. Mother Jones, https://www.motherjones.com/politics/2021/07/real-facebook-oversight-board/ (28 July 2021)."
+      },
+      {
+        "key": "7417_CR79",
+        "unstructured": "Marchal, N., Kollanyi, B., Neudert, L.-M. & Howard, P. N. Junk News during the EU Parliamentary Elections: Lessons from A Seven-language Study of Twitter and Facebook (Univ. Oxford, 2019)."
+      },
+      {
+        "key": "7417_CR80",
+        "doi-asserted-by": "publisher",
+        "first-page": "402",
+        "DOI": "10.1093/jcmc/zmaa013",
+        "volume": "25",
+        "author": "NB Ellison",
+        "year": "2020",
+        "unstructured": "Ellison, N. B., Trieu, P., Schoenebeck, S., Brewer, R. & Israni, A. Why we don’t click: interrogating the relationship between viewing and clicking in social media contexts by exploring the “non-click”. J. Comput. Mediat. Commun. 25, 402–426 (2020).",
+        "journal-title": "J. Comput. Mediat. Commun."
+      },
+      {
+        "key": "7417_CR81",
+        "doi-asserted-by": "publisher",
+        "first-page": "590",
+        "DOI": "10.1038/s41586-021-03344-2",
+        "volume": "592",
+        "author": "G Pennycook",
+        "year": "2021",
+        "unstructured": "Pennycook, G., Epstein, Z., Mosleh, M., Arechar, A. A., Eckles,and, D. & Rand, D. G. Shifting attention to accuracy can reduce misinformation online. Nature 592, 590–595 (2021).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "7417_CR82",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Ghezae, I. et al. Partisans neither expect nor receive reputational rewards for sharing falsehoods over truth online. Open Science Framework https://osf.io/5jwgd/ (2023).",
+        "DOI": "10.31219/osf.io/qjgdr"
+      },
+      {
+        "key": "7417_CR83",
+        "doi-asserted-by": "publisher",
+        "first-page": "404",
+        "DOI": "10.1126/science.add8424",
+        "volume": "381",
+        "author": "AM Guess",
+        "year": "2023",
+        "unstructured": "Guess, A. M. et al. Reshares on social media amplify political news but do not detectably affect beliefs or opinions. Science 381, 404–408 (2023).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR84",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Godel, W. et al. Moderating with the mob: evaluating the efficacy of real-time crowdsourced fact-checking. J. Online Trust Saf. 1, https://doi.org/10.54501/jots.v1i1.15 (2021).",
+        "DOI": "10.54501/jots.v1i1.15"
+      },
+      {
+        "key": "7417_CR85",
+        "unstructured": "Rogers, K. Facebook’s algorithm is broken. We collected some suggestion on how to fix it. FiveThirtyEight, https://fivethirtyeight.com/features/facebooks-algorithm-is-broken-we-collected-some-spicy-suggestions-on-how-to-fix-it/ (16 November 2021)."
+      },
+      {
+        "key": "7417_CR86",
+        "unstructured": "Roose, K. The making of a YouTube radical. The New York Times, https://www.nytimes.com/interactive/2019/06/08/technology/youtube-radical.html (8 June 2019)."
+      },
+      {
+        "key": "7417_CR87",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Eslami, M. et al. First I “like” it, then I hide it: folk theories of social feeds. In Proc. 2016 CHI Conference on Human Factors in Computing Systems 2371–2382 (Association for Computing Machinery, 2016).",
+        "DOI": "10.1145/2858036.2858494"
+      },
+      {
+        "key": "7417_CR88",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Silva, D. E., Chen, C. & Zhu, Y. Facets of algorithmic literacy: information, experience, and individual factors predict attitudes toward algorithmic systems. New Media Soc. https://doi.org/10.1177/14614448221098042 (2022).",
+        "DOI": "10.1177/14614448221098042"
+      },
+      {
+        "key": "7417_CR89",
+        "unstructured": "Eckles, D. Algorithmic Transparency and Assessing Effects of Algorithmic Ranking. Testimony before the Senate Subcommittee on Communications, Media, and Broadband, https://www.commerce.senate.gov/services/files/62102355-DC26-4909-BF90-8FB068145F18 (U.S. Senate Committee on Commerce, Science, and Transportation, 2021)."
+      },
+      {
+        "key": "7417_CR90",
+        "unstructured": "Kantrowitz, A. Facebook removed the news feed algorithm in an experiment. Then it gave up. OneZero, https://onezero.medium.com/facebook-removed-the-news-feed-algorithm-in-an-experiment-then-it-gave-up-25c8cb0a35a3 (25 October 2021)."
+      },
+      {
+        "key": "7417_CR91",
+        "doi-asserted-by": "publisher",
+        "first-page": "pgad035",
+        "DOI": "10.1093/pnasnexus/pgad035",
+        "volume": "2",
+        "author": "MH Ribeiro",
+        "year": "2023",
+        "unstructured": "Ribeiro, M. H., Hosseinmardi, H., West, R. & Watts, D. J. Deplatforming did not decrease parler users’ activity on fringe social media. PNAS Nexus 2, pgad035 (2023). This paper shows that shutting down Parler just displaced user activity to other fringe social media websites.",
+        "journal-title": "PNAS Nexus"
+      },
+      {
+        "key": "7417_CR92",
+        "doi-asserted-by": "publisher",
+        "first-page": "835",
+        "DOI": "10.1007/s11229-020-02724-x",
+        "volume": "199",
+        "author": "M Alfano",
+        "year": "2021",
+        "unstructured": "Alfano, M., Fard, A. E., Carter, J. A., Clutton, P. & Klein, C. Technologically scaffolded atypical cognition: the case of YouTube’s recommender system. Synthese 199, 835–858 (2021).",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "7417_CR93",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2025334119",
+        "DOI": "10.1073/pnas.2025334119",
+        "volume": "119",
+        "author": "F Huszár",
+        "year": "2022",
+        "unstructured": "Huszár, F. et al. Algorithmic amplification of politics on Twitter. Proc. Natl Acad. Sci. USA 119, e2025334119 (2022).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR94",
+        "doi-asserted-by": "publisher",
+        "first-page": "831",
+        "DOI": "10.1257/aer.20191777",
+        "volume": "111",
+        "author": "R Levy",
+        "year": "2021",
+        "unstructured": "Levy, R. Social media, news consumption, and polarization: evidence from a field experiment. Am. Econ. Rev. 111, 831–870 (2021).",
+        "journal-title": "Am. Econ. Rev."
+      },
+      {
+        "key": "7417_CR95",
+        "doi-asserted-by": "publisher",
+        "first-page": "150",
+        "DOI": "10.1080/08838151.2020.1757365",
+        "volume": "64",
+        "author": "J Cho",
+        "year": "2020",
+        "unstructured": "Cho, J., Ahmed, S., Hilbert, M., Liu, B. & Luu, J. Do search algorithms endanger democracy? An experimental investigation of algorithm effects on political polarization. J. Broadcast. Electron. Media 64, 150–172 (2020).",
+        "journal-title": "J. Broadcast. Electron. Media"
+      },
+      {
+        "key": "7417_CR96",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Lewandowsky, S., Robertson, R. E. & DiResta, R. Challenges in understanding human-algorithm entanglement during online information consumption. Perspect. Psychol. Sci. https://doi.org/10.1177/17456916231180809 (2023).",
+        "DOI": "10.1177/17456916231180809"
+      },
+      {
+        "key": "7417_CR97",
+        "unstructured": "Narayanan, A. Understanding Social Media Recommendation Algorithms (Knight First Amendment Institute at Columbia University, 2023)."
+      },
+      {
+        "key": "7417_CR98",
+        "doi-asserted-by": "publisher",
+        "first-page": "533",
+        "DOI": "10.1126/science.abe1715",
+        "volume": "370",
+        "author": "EJ Finkel",
+        "year": "2020",
+        "unstructured": "Finkel, E. J. et al. Political sectarianism in America. Science 370, 533–536 (2020).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR99",
+        "unstructured": "Auxier, B. & Anderson, M. Social Media Use in 2021 (Pew Research Center, 2021)."
+      },
+      {
+        "key": "7417_CR100",
+        "doi-asserted-by": "publisher",
+        "first-page": "259",
+        "DOI": "10.1177/19485506221083811",
+        "volume": "14",
+        "author": "JA Frimer",
+        "year": "2023",
+        "unstructured": "Frimer, J. A. et al. Incivility is rising among American politicians on Twitter. Soc. Psychol. Personal. Sci. 14, 259–269 (2023).",
+        "journal-title": "Soc. Psychol. Personal. Sci."
+      },
+      {
+        "key": "7417_CR101",
+        "unstructured": "Broderick, R. & Darmanin, J. The “yellow vest” riots in France are what happens when Facebook gets involved with local news. Buzzfeed News, https://www.buzzfeednews.com/article/ryanhatesthis/france-paris-yellow-jackets-facebook (2018)."
+      },
+      {
+        "key": "7417_CR102",
+        "unstructured": "Salzberg, S. De-platform the disinformation dozen. Forbes, https://www.forbes.com/sites/stevensalzberg/2021/07/19/de-platform-the-disinformation-dozen/ (2021)."
+      },
+      {
+        "key": "7417_CR103",
+        "doi-asserted-by": "publisher",
+        "first-page": "322",
+        "DOI": "10.1177/00031224231156190",
+        "volume": "88",
+        "author": "D Karell",
+        "year": "2023",
+        "unstructured": "Karell, D., Linke, A., Holland, E. & Hendrickson, E. “Born for a storm”: hard-right social media and civil unrest. Am. Soc. Rev. 88, 322–349 (2023).",
+        "journal-title": "Am. Soc. Rev."
+      },
+      {
+        "key": "7417_CR104",
+        "doi-asserted-by": "publisher",
+        "first-page": "1310",
+        "DOI": "10.1080/1369118X.2017.1418406",
+        "volume": "22",
+        "author": "N Smith",
+        "year": "2019",
+        "unstructured": "Smith, N. & Graham, T. Mapping the anti-vaccination movement on Facebook. Inf. Commun. Soc. 22, 1310–1327 (2019).",
+        "journal-title": "Inf. Commun. Soc."
+      },
+      {
+        "key": "7417_CR105",
+        "doi-asserted-by": "publisher",
+        "first-page": "eabe5641",
+        "DOI": "10.1126/sciadv.abe5641",
+        "volume": "7",
+        "author": "WJ Brady",
+        "year": "2021",
+        "unstructured": "Brady, W. J., McLoughlin, K., Doan, T. N. & Crockett, M. J. How social learning amplifies moral outrage expression in online social networks. Sci. Adv. 7, eabe5641 (2021).",
+        "journal-title": "Sci. Adv."
+      },
+      {
+        "key": "7417_CR106",
+        "doi-asserted-by": "publisher",
+        "first-page": "95",
+        "DOI": "10.1177/1940161217740697",
+        "volume": "23",
+        "author": "E Suhay",
+        "year": "2018",
+        "unstructured": "Suhay, E., Bello-Pardo, E. & Maurer, B. The polarizing effects of online partisan criticism: evidence from two experiments. Int. J. Press Polit. 23, 95–115 (2018).",
+        "journal-title": "Int. J. Press Polit."
+      },
+      {
+        "key": "7417_CR107",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Arugute, N., Calvo, E. & Ventura, T. Network activated frames: content sharing and perceived polarization in social media. J. Commun. 73, 14–24 (2023).",
+        "DOI": "10.1093/joc/jqac035"
+      },
+      {
+        "key": "7417_CR108",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Nordbrandt, M. Affective polarization in the digital age: testing the direction of the relationship between social media and users’ feelings for out-group parties. New Media Soc. 25, 3392–3411 (2023). This paper shows that affective polarization predicts media use, not the other way around.",
+        "DOI": "10.1177/14614448211044393"
+      },
+      {
+        "key": "7417_CR109",
+        "unstructured": "AFP. Street protests, a French tradition par excellence. The Local https://www.thelocal.fr/20181205/revolutionary-tradition-the-story-behind-frances-street-protests (2018)."
+      },
+      {
+        "key": "7417_CR110",
+        "doi-asserted-by": "publisher",
+        "first-page": "S78",
+        "DOI": "10.1016/S0264-410X(01)00306-1",
+        "volume": "20",
+        "author": "RE Spier",
+        "year": "2001",
+        "unstructured": "Spier, R. E. Perception of risk of vaccine adverse events: a historical perspective. Vaccine 20, S78–S84 (2001). This article documents the history of untrustworthy information about vaccines, which long predates social media.",
+        "journal-title": "Vaccine"
+      },
+      {
+        "key": "7417_CR111",
+        "first-page": "85",
+        "volume": "4",
+        "author": "LV Bryant",
+        "year": "2020",
+        "unstructured": "Bryant, L. V. The YouTube algorithm and the alt-right filter bubble. Open Inf. Sci. 4, 85–90 (2020).",
+        "journal-title": "Open Inf. Sci."
+      },
+      {
+        "key": "7417_CR112",
+        "doi-asserted-by": "publisher",
+        "first-page": "5014",
+        "DOI": "10.1287/mnsc.2017.2896",
+        "volume": "64",
+        "author": "C Sismeiro",
+        "year": "2018",
+        "unstructured": "Sismeiro, C. & Mahmood, A. Competitive vs. complementary effects in online social networks and news consumption: a natural experiment. Manage. Sci. 64, 5014–5037 (2018).",
+        "journal-title": "Manage. Sci."
+      },
+      {
+        "key": "7417_CR113",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Fergusson, L. & Molina, C. Facebook Causes Protests Documento CEDE No. 41, https://doi.org/10.2139/ssrn.3553514 (2019).",
+        "DOI": "10.2139/ssrn.3553514"
+      },
+      {
+        "key": "7417_CR114",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lu, Y., Wu, J., Tan, Y. & Chen, J. Microblogging replies and opinion polarization: a natural experiment. MIS Q. 46, 1901–1936 (2022).",
+        "DOI": "10.25300/MISQ/2022/15455"
+      },
+      {
+        "key": "7417_CR115",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2104235118",
+        "DOI": "10.1073/pnas.2104235118",
+        "volume": "118",
+        "author": "E Porter",
+        "year": "2021",
+        "unstructured": "Porter, E. & Wood, T. J. The global effectiveness of fact-checking: evidence from simultaneous experiments in Argentina, Nigeria, South Africa, and the United Kingdom. Proc. Natl Acad. Sci. USA 118, e2104235118 (2021).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR116",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Arechar, A. A. et al. Understanding and combatting misinformation across 16 countries on six continents. Nat. Hum. Behav. 7, 1502–1513 (2023).",
+        "DOI": "10.1038/s41562-023-01641-6"
+      },
+      {
+        "key": "7417_CR117",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Blair, R. A. et al. Interventions to Counter Misinformation: Lessons from the Global North and Applications to the Global South (USAID Development Experience Clearinghouse, 2023).",
+        "DOI": "10.1016/j.copsyc.2023.101732"
+      },
+      {
+        "key": "7417_CR118",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.1145/3415201",
+        "volume": "4",
+        "author": "MM Haque",
+        "year": "2020",
+        "unstructured": "Haque, M. M. et al. Combating misinformation in Bangladesh: roles and responsibilities as perceived by journalists, fact-checkers, and users. Proc. ACM Hum. Comput. Interact. 4, 1–32 (2020).",
+        "journal-title": "Proc. ACM Hum. Comput. Interact."
+      },
+      {
+        "key": "7417_CR119",
+        "doi-asserted-by": "publisher",
+        "first-page": "493",
+        "DOI": "10.1177/1940161219900126",
+        "volume": "25",
+        "author": "E Humprecht",
+        "year": "2020",
+        "unstructured": "Humprecht, E., Esser, F. & Van Aelst, P. Resilience to online disinformation: a framework for cross-national comparative research. Int. J. Press Polit. 25, 493–516 (2020).",
+        "journal-title": "Int. J. Press Polit."
+      },
+      {
+        "key": "7417_CR120",
+        "unstructured": "Gillum, J. & Elliott, J. Sheryl Sandberg and top Facebook execs silenced an enemy of Turkey to prevent a hit to the company’s business. ProPublica,https://www.propublica.org/article/sheryl-sandberg-and-top-facebook-execs-silenced-an-enemy-of-turkey-to-prevent-a-hit-to-their-business (24 February 2021)."
+      },
+      {
+        "key": "7417_CR121",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Nord M. et al. Democracy Report 2024: Democracy Winning and Losing at the Ballot V-Dem Report (Univ. Gothenburg V-Dem Institute, 2024).",
+        "DOI": "10.2139/ssrn.4774409"
+      },
+      {
+        "key": "7417_CR122",
+        "unstructured": "Alba, D. How Duterte used Facebook to fuel the Philippine drug war. Buzzfeed, https://www.buzzfeednews.com/article/daveyalba/facebook-philippines-dutertes-drug-war (4 September 2018)."
+      },
+      {
+        "key": "7417_CR123",
+        "unstructured": "Zakrzewski, C., De Vynck, G., Masih, N. a& Mahtani, S. How Facebook neglected the rest of the world, fueling hate speech and violence in India. Washington Post, https://www.washingtonpost.com/technology/2021/10/24/india-facebook-misinformation-hate-speech/ (24 October 2021)."
+      },
+      {
+        "key": "7417_CR124",
+        "unstructured": "Simonite, T. Facebook is everywhere; its moderation is nowhere close. Wired, https://www.wired.com/story/facebooks-global-reach-exceeds-linguistic-grasp/ (21 October 2021)."
+      },
+      {
+        "key": "7417_CR125",
+        "unstructured": "Cruz, J. C. B. & Cheng, C. Establishing baselines for text classification in low-resource languages. Preprint at https://arxiv.org/abs/2005.02068 (2020). This paper shows one of the challenges that makes content moderation costlier in less resourced countries."
+      },
+      {
+        "key": "7417_CR126",
+        "doi-asserted-by": "publisher",
+        "first-page": "2131",
+        "DOI": "10.1093/jeea/jvaa045",
+        "volume": "19",
+        "author": "K Müller",
+        "year": "2021",
+        "unstructured": "Müller, K. & Schwarz, C. Fanning the flames of hate: social media and hate crime. J. Eur. Econ. Assoc. 19, 2131–2167 (2021).",
+        "journal-title": "J. Eur. Econ. Assoc."
+      },
+      {
+        "key": "7417_CR127",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bursztyn, L., Egorov, G., Enikolopov, R. & Petrova, M. Social Media and Xenophobia: Evidence from Russia (National Bureau of Economic Research, 2019).",
+        "DOI": "10.3386/w26567"
+      },
+      {
+        "key": "7417_CR128",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-020-19644-6",
+        "volume": "11",
+        "author": "S Lewandowsky",
+        "year": "2020",
+        "unstructured": "Lewandowsky, S., Jetter, M. & Ecker, U. K. H. Using the President’s tweets to understand political diversion in the age of social media. Nat. Commun. 11, 5764 (2020).",
+        "journal-title": "Nat. Commun."
+      },
+      {
+        "key": "7417_CR129",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Bursztyn, L., Rao, A., Roth, C. P. & Yanagizawa-Drott, D. H. Misinformation During a Pandemic (National Bureau of Economic Research, 2020).",
+        "DOI": "10.3386/w27417"
+      },
+      {
+        "key": "7417_CR130",
+        "doi-asserted-by": "publisher",
+        "first-page": "e0256395",
+        "DOI": "10.1371/journal.pone.0256395",
+        "volume": "16",
+        "author": "M Motta",
+        "year": "2021",
+        "unstructured": "Motta, M. & Stecula, D. Quantifying the effect of Wakefield et al. (1998) on skepticism about MMR vaccine safety in the US. PLoS ONE 16, e0256395 (2021).",
+        "journal-title": "PLoS ONE"
+      },
+      {
+        "key": "7417_CR131",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Sanderson, Z., Brown, M. A., Bonneau, R., Nagler, J. & Tucker, J. A. Twitter flagged Donald Trump’s tweets with election misinformation: they continued to spread both on and off the platform. Harv. Kennedy Sch. Misinformation Rev. 2, https://doi.org/10.37016/mr-2020-77 (2021).",
+        "DOI": "10.37016/mr-2020-77"
+      },
+      {
+        "key": "7417_CR132",
+        "doi-asserted-by": "publisher",
+        "first-page": "108195",
+        "DOI": "10.1016/j.biocon.2019.108195",
+        "volume": "238",
+        "author": "C Anhalt-Depies",
+        "year": "2019",
+        "unstructured": "Anhalt-Depies, C., Stenglein, J. L., Zuckerberg, B., Townsend, P. A. & Rissman, A. R. Tradeoffs and tools for data quality, privacy, transparency, and trust in citizen science. Biol. Conserv. 238, 108195 (2019).",
+        "journal-title": "Biol. Conserv."
+      },
+      {
+        "key": "7417_CR133",
+        "doi-asserted-by": "publisher",
+        "first-page": "226",
+        "DOI": "10.1016/j.cose.2018.04.002",
+        "volume": "77",
+        "author": "N Gerber",
+        "year": "2018",
+        "unstructured": "Gerber, N., Gerber, P. & Volkamer, M. Explaining the privacy paradox: a systematic review of literature investigating privacy attitude and behavior. Comput. Secur. 77, 226–261 (2018). This paper explores the trade-offs between privacy and research.",
+        "journal-title": "Comput. Secur."
+      },
+      {
+        "key": "7417_CR134",
+        "doi-asserted-by": "publisher",
+        "first-page": "56",
+        "DOI": "10.1109/MC.2018.3191268",
+        "volume": "51",
+        "author": "J Isaak",
+        "year": "2018",
+        "unstructured": "Isaak, J. & Hanna, M. J. User data privacy: Facebook, Cambridge Analytica, and privacy protection. Computer 51, 56–59 (2018).",
+        "journal-title": "Computer"
+      },
+      {
+        "key": "7417_CR135",
+        "unstructured": "Vogus, C. Independent Researcher Access to Social Media Data: Comparing Legislative Proposals (Center for Democracy and Technology, 2022)."
+      },
+      {
+        "key": "7417_CR136",
+        "doi-asserted-by": "publisher",
+        "first-page": "809",
+        "DOI": "10.1126/science.1252743",
+        "volume": "344",
+        "author": "Y Xie",
+        "year": "2014",
+        "unstructured": "Xie, Y. “Undemocracy”: inequalities in science. Science 344, 809–810 (2014).",
+        "journal-title": "Science"
+      },
+      {
+        "key": "7417_CR137",
+        "doi-asserted-by": "publisher",
+        "first-page": "e2012208118",
+        "DOI": "10.1073/pnas.2012208118",
+        "volume": "118",
+        "author": "MW Nielsen",
+        "year": "2021",
+        "unstructured": "Nielsen, M. W. & Andersen, J. P. Global citation inequality is on the rise. Proc. Natl Acad. Sci. USA 118, e2012208118 (2021).",
+        "journal-title": "Proc. Natl Acad. Sci. USA"
+      },
+      {
+        "key": "7417_CR138",
+        "doi-asserted-by": "publisher",
+        "first-page": "311",
+        "DOI": "10.1038/430311a",
+        "volume": "430",
+        "author": "DA King",
+        "year": "2004",
+        "unstructured": "King, D. A. The scientific impact of nations. Nature 430, 311–316 (2004).",
+        "journal-title": "Nature"
+      },
+      {
+        "key": "7417_CR139",
+        "doi-asserted-by": "publisher",
+        "first-page": "1",
+        "DOI": "10.14763/2022.2.1654",
+        "volume": "11",
+        "author": "IA Zaugg",
+        "year": "2022",
+        "unstructured": "Zaugg, I. A., Hossain, A. & Molloy, B. Digitally-disadvantaged languages. Internet Policy Rev. 11, 1–11 (2022).",
+        "journal-title": "Internet Policy Rev."
+      },
+      {
+        "key": "7417_CR140",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Zaugg, I. A. in Digital Inequalities in the Global South (eds Ragnedda, M. & Gladkova, A.) 247–267 (Springer, 2020).",
+        "DOI": "10.1007/978-3-030-32706-4_12"
+      },
+      {
+        "key": "7417_CR141",
+        "doi-asserted-by": "publisher",
+        "first-page": "1017",
+        "DOI": "10.1177/0163443720987751",
+        "volume": "43",
+        "author": "J Sablosky",
+        "year": "2021",
+        "unstructured": "Sablosky, J. Dangerous organizations: Facebook’s content moderation decisions and ethnic visibility in Myanmar. Media Cult. Soc. 43, 1017–1042 (2021). This paper highlights the challenges of content moderation in the Global South.",
+        "journal-title": "Media Cult. Soc."
+      },
+      {
+        "key": "7417_CR142",
+        "unstructured": "Warofka, A. An independent assessment of the human rights impact of Facebook in Myanmar. Facebook Newsroom, https://about.fb.com/news/2018/11/myanmar-hria/ (2018)."
+      },
+      {
+        "key": "7417_CR143",
+        "unstructured": "Fick, M. & Dave, P. Facebook’s flood of languages leave it struggling to monitor content. Reuters, https://www.reuters.com/article/idUSKCN1RZ0DL/ (23 April 2019)."
+      },
+      {
+        "key": "7417_CR144",
+        "unstructured": "Newman, N. Executive Summary and Key Findings of the 2020 Report (Reuters Institute for the Study of Journalism, 2020)."
+      },
+      {
+        "key": "7417_CR145",
+        "doi-asserted-by": "publisher",
+        "first-page": "567",
+        "DOI": "10.1016/j.telpol.2016.01.006",
+        "volume": "40",
+        "author": "M Hilbert",
+        "year": "2016",
+        "unstructured": "Hilbert, M. The bad news is that the digital access divide is here to stay: domestically installed bandwidths among 172 countries for 1986–2014. Telecommun. Policy 40, 567–581 (2016).",
+        "journal-title": "Telecommun. Policy"
+      },
+      {
+        "key": "7417_CR146",
+        "unstructured": "Traynor, I. Internet governance too US-centric, says European commission. The Guardian, https://www.theguardian.com/technology/2014/feb/12/internet-governance-us-european-commission (12 February 2014)."
+      },
+      {
+        "key": "7417_CR147",
+        "doi-asserted-by": "publisher",
+        "first-page": "1865",
+        "DOI": "10.1037/xge0000465",
+        "volume": "147",
+        "author": "G Pennycook",
+        "year": "2018",
+        "unstructured": "Pennycook, G., Cannon, T. D. & Rand, D. G. Prior exposure increases perceived accuracy of fake news. J. Exp. Psychol. Gen. 147, 1865–1880 (2018).",
+        "journal-title": "J. Exp. Psychol. Gen."
+      },
+      {
+        "key": "7417_CR148",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Guess, A. M. et al. “Fake news” may have limited effects beyond increasing beliefs in false claims. Kennedy Sch. Misinformation Rev. 1, https://doi.org/10.37016/mr-2020-004 (2020).",
+        "DOI": "10.37016/mr-2020-004"
+      },
+      {
+        "key": "7417_CR149",
+        "doi-asserted-by": "publisher",
+        "first-page": "337",
+        "DOI": "10.1038/s41562-021-01056-1",
+        "volume": "5",
+        "author": "S Loomba",
+        "year": "2021",
+        "unstructured": "Loomba, S., de Figueiredo, A., Piatek, S. J., de Graaf, K. & Larson, H. J. Measuring the impact of COVID-19 vaccine misinformation on vaccination intent in the UK and USA. Nat. Hum. Behav. 5, 337–348 (2021).",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "7417_CR150",
+        "doi-asserted-by": "publisher",
+        "first-page": "74",
+        "DOI": "10.1038/s41562-022-01460-1",
+        "volume": "7",
+        "author": "P Lorenz-Spreen",
+        "year": "2023",
+        "unstructured": "Lorenz-Spreen, P., Oswald, L., Lewandowsky, S. & Hertwig, R. Digital media and democracy: a systematic review of causal and correlational evidence worldwide. Nat. Hum. Behav. 7, 74–101 (2023). This paper provides a review of evidence on social media effects.",
+        "journal-title": "Nat. Hum. Behav."
+      },
+      {
+        "key": "7417_CR151",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Donato, K. M., Singh, L., Arab, A., Jacobs, E. & Post, D. Misinformation about COVID-19 and Venezuelan migration: trends in Twitter conversation during a pandemic. Harvard Data Sci. Rev. 4, https://doi.org/10.1162/99608f92.a4d9a7c7 (2022).",
+        "DOI": "10.1162/99608f92.a4d9a7c7"
+      },
+      {
+        "key": "7417_CR152",
+        "unstructured": "Wieczner, J. Big lies vs. big lawsuits: why Dominion Voting is suing Fox News and a host of Trump allies. Fortune, https://fortune.com/longform/dominion-voting-lawsuits-fox-news-trump-allies-2020-election-libel-conspiracy-theories/ (2 April 2021)."
+      },
+      {
+        "key": "7417_CR153",
+        "unstructured": "Calma, J. Twitter just closed the book on academic research. The Verge https://www.theverge.com/2023/5/31/23739084/twitter-elon-musk-api-policy-chilling-academic-research (2023)."
+      },
+      {
+        "key": "7417_CR154",
+        "unstructured": "Edelson, L., Graef, I. & Lancieri, F. Access to Data and Algorithms: for an Effective DMA and DSA Implementation (Centre on Regulation in Europe, 2023)."
+      }
+    ],
+    "container-title": [
+      "Nature"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.nature.com/articles/s41586-024-07417-w.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41586-024-07417-w",
+        "content-type": "text/html",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.nature.com/articles/s41586-024-07417-w.pdf",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          11,
+          21
+        ]
+      ],
+      "date-time": "2024-11-21T00:33:10Z",
+      "timestamp": 1732149190000
+    },
+    "score": 34.975792,
+    "resource": {
+      "primary": {
+        "URL": "https://www.nature.com/articles/s41586-024-07417-w"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          5
+        ]
+      ]
+    },
+    "references-count": 154,
+    "journal-issue": {
+      "issue": "8015",
+      "published-print": {
+        "date-parts": [
+          [
+            2024,
+            6,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "7417"
+    ],
+    "URL": "https://doi.org/10.1038/s41586-024-07417-w",
+    "ISSN": [
+      "0028-0836",
+      "1476-4687"
+    ],
+    "issn-type": [
+      {
+        "value": "0028-0836",
+        "type": "print"
+      },
+      {
+        "value": "1476-4687",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2024,
+          6,
+          5
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "13 October 2021",
+        "order": 1,
+        "name": "received",
+        "label": "Received",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "11 April 2024",
+        "order": 2,
+        "name": "accepted",
+        "label": "Accepted",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "5 June 2024",
+        "order": 3,
+        "name": "first_online",
+        "label": "First Online",
+        "group": {
+          "name": "ArticleHistory",
+          "label": "Article History"
+        }
+      },
+      {
+        "value": "The authors declare no competing interests, but provide the following information in the interests of transparency and full disclosure. C.B. and D.J.W. previously worked for Microsoft Research and D.M.R. currently works for Microsoft Research. B.N. has received grant funding from Meta. B.N. and E.T. are participants in the US 2020 Facebook and Instagram Election Study as independent academic researchers. D.J.W. has received funding from Google Research. D.M.R. and D.J.W. both previously worked at Yahoo!.",
+        "order": 1,
+        "name": "Ethics",
+        "group": {
+          "name": "EthicsHeading",
+          "label": "Competing interests"
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "score": 0.4375,
+      "title": [
+        "Developing Human Resiliency to Cyber Misinformation through Critical Thinking"
+      ],
+      "DOI": "10.1201/9781003599913-2"
+    },
+    {
+      "score": 0.35443037974683544,
+      "title": [
+        "Rethinking Counternarratives"
+      ],
+      "DOI": "10.1201/9781003599913-17"
+    },
+    {
+      "score": 0.2894736842105263,
+      "title": [
+        "The Psychology of Avatars"
+      ],
+      "DOI": "10.1201/9781003599913-16"
+    },
+    {
+      "score": 0.28888888888888886,
+      "title": [
+        "Online Harm Prevention on the Frontline"
+      ],
+      "DOI": "10.1201/9781003599913-11"
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+**Exit Code: 2**
+
+Using HARNESS_PYTHON=/tmp/cfs-review/venv/bin/python
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0 -- /tmp/cfs-review/venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+B118 env: Python 3.12.12 (CPython) | OS Linux 6.18.62 (x86_64) | CPU AMD EPYC x2 | FABLE_SLA_SCALE=1
+B118 deps: fable-harness=0.1.0, pydantic=2.14.4, pydantic-core=2.50.5, jsonschema=4.26.0, z3-solver=5.5.0.0, clingo=5.8.3, pytest=9.2.0, hypothesis=6.170.29
+rootdir: /tmp/cfs-review/repo
+configfile: pyproject.toml
+plugins: hypothesis-6.170.29
+collecting ... collected 461 items
+
+tests/fable_harness/test_f1_finite_budget.py::test_large_cluster_skips_finite_enumeration PASSED [  0%]
+tests/fable_harness/test_f1_finite_budget.py::test_verdict_is_the_same_on_both_sides_of_the_cap[12-stages0-4095] PASSED [  0%]
+tests/fable_harness/test_f1_finite_budget.py::test_verdict_is_the_same_on_both_sides_of_the_cap[13-stages1-91] PASSED [  0%]
+tests/fable_harness/test_f1_finite_budget.py::test_finite_enumeration_stops_at_the_deadline PASSED [  0%]
+tests/fable_harness/test_ir_and_algebra.py::test_all_seven_portsorts_ground_vals_and_tuple_flattening PASSED [  1%]
+tests/fable_harness/test_ir_and_algebra.py::test_enum_sort_shared_vs_distinct_comparison_rules PASSED [  1%]
+tests/fable_harness/test_ir_and_algebra.py::test_topological_cycle_errors PASSED [  1%]
+tests/fable_harness/test_ir_and_algebra.py::test_empty_domain_errors PASSED [  1%]
+tests/fable_harness/test_ir_and_algebra.py::test_footprint_violation_errors PASSED [  1%]
+tests/fable_harness/test_ir_and_algebra.py::test_fragment_violation_errors PASSED [  2%]
+tests/fable_harness/test_ir_and_algebra.py::test_associativity_error PASSED [  2%]
+tests/fable_harness/test_ir_and_algebra.py::test_port_set_cylinder_error PASSED [  2%]
+tests/fable_harness/test_ir_and_algebra.py::test_reporting_edit_invariance_error PASSED [  2%]
+tests/fable_harness/test_ir_and_algebra.py::test_boundary_baseline_closure_modes PASSED [  3%]
+tests/fable_harness/test_ir_and_algebra.py::test_exposure_defect_empty_anchor_and_unexposed_source PASSED [  3%]
+tests/fable_harness/test_ir_and_algebra.py::test_history_record_cycles_and_selection_reactive_time_index PASSED [  3%]
+tests/fable_harness/test_ir_and_algebra.py::test_scope_and_normal_ledger_narrowing_guard PASSED [  3%]
+tests/fable_harness/test_ir_and_algebra.py::test_part_iv_provenance_order_and_reason_use_record PASSED [  3%]
+tests/fable_harness/test_ir_and_algebra.py::test_fs_uncovered_measure_and_t2_trajectory_bounds PASSED [  4%]
+tests/fable_harness/test_ir_and_algebra.py::test_hypothesis_acyclic_expr_dag_and_isolated_z3_context PASSED [  4%]
+tests/fable_harness/test_ir_and_algebra.py::test_hypothesis_organization_ir_roundtrip_and_echo_consistency PASSED [  4%]
+tests/fable_harness/test_ir_edit_validation.py::test_relation_entry_for_component_outside_repl_is_rejected PASSED [  4%]
+tests/fable_harness/test_ir_edit_validation.py::test_relation_entry_inside_repl_is_accepted_and_used PASSED [  4%]
+tests/fable_harness/test_ir_edit_validation.py::test_port_set_edit_with_entry_for_another_component_is_rejected PASSED [  5%]
+tests/fable_harness/test_ir_edit_validation.py::test_noop_rel_replace_without_entries_stays_valid PASSED [  5%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-single-expr-nokill] PASSED [  5%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-single-expr-kill] PASSED [  5%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-single-vmap_aux-nokill] PASSED [  6%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-single-vmap_aux-kill] PASSED [  6%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-plain-expr-nokill] PASSED [  6%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-plain-expr-kill] PASSED [  6%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-plain-vmap_aux-nokill] PASSED [  6%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-plain-vmap_aux-kill] PASSED [  7%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-label-expr-nokill] PASSED [  7%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-label-expr-kill] PASSED [  7%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-label-vmap_aux-nokill] PASSED [  7%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-label-vmap_aux-kill] PASSED [  8%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-plain-vmap_queried-nokill] PASSED [  8%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-label-vmap_queried-nokill] PASSED [  8%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[T-empty] PASSED [  8%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[C-plain-expr] PASSED [  8%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[C-plain-vmap_aux] PASSED [  9%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[C-label-expr] PASSED [  9%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[C-label-vmap_aux] PASSED [  9%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-sep-plain-expr] PASSED [  9%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-sep-plain-vmap_aux] PASSED [  9%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-sep-label-expr] PASSED [ 10%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-sep-label-vmap_aux] PASSED [ 10%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-joint-plain-expr] PASSED [ 10%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-joint-plain-vmap_aux] PASSED [ 10%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-joint-label-expr] PASSED [ 11%]
+tests/fable_harness/test_nc_factor_rule.py::test_z3_evaluator_matches_expected[G-joint-label-vmap_aux] PASSED [ 11%]
+tests/fable_harness/test_nc_factor_rule.py::test_two_factor_check_times_out_cleanly[z3] PASSED [ 11%]
+tests/fable_harness/test_nc_factor_rule.py::test_two_factor_check_times_out_cleanly[default] PASSED [ 11%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-single-expr-nokill] PASSED [ 11%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-single-expr-kill] PASSED [ 12%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-single-vmap_aux-nokill] PASSED [ 12%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-single-vmap_aux-kill] PASSED [ 12%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-plain-expr-nokill] PASSED [ 12%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-plain-expr-kill] PASSED [ 13%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-plain-vmap_aux-nokill] PASSED [ 13%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-plain-vmap_aux-kill] PASSED [ 13%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-label-expr-nokill] PASSED [ 13%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-label-expr-kill] PASSED [ 13%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-label-vmap_aux-nokill] PASSED [ 14%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-label-vmap_aux-kill] PASSED [ 14%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-plain-vmap_queried-nokill] PASSED [ 14%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-label-vmap_queried-nokill] PASSED [ 14%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[T-empty] PASSED [ 14%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[C-plain-expr] PASSED [ 15%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[C-plain-vmap_aux] PASSED [ 15%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[C-label-expr] PASSED [ 15%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[C-label-vmap_aux] PASSED [ 15%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-sep-plain-expr] PASSED [ 16%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-sep-plain-vmap_aux] PASSED [ 16%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-sep-label-expr] PASSED [ 16%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-sep-label-vmap_aux] PASSED [ 16%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-joint-plain-expr] PASSED [ 16%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-joint-plain-vmap_aux] PASSED [ 17%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-joint-label-expr] PASSED [ 17%]
+tests/fable_harness/test_nc_factor_rule.py::test_default_path_matches_expected_and_uses_finite_tables[G-joint-label-vmap_aux] PASSED [ 17%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[0] PASSED [ 17%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[1] PASSED [ 18%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[2] PASSED [ 18%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[3] PASSED [ 18%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[4] PASSED [ 18%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[5] PASSED [ 18%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[6] PASSED [ 19%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[7] PASSED [ 19%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[8] PASSED [ 19%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[9] PASSED [ 19%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[10] PASSED [ 19%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[11] PASSED [ 20%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[12] PASSED [ 20%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[13] PASSED [ 20%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[14] PASSED [ 20%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[15] PASSED [ 21%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[16] PASSED [ 21%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[17] PASSED [ 21%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[18] PASSED [ 21%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[19] PASSED [ 21%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[20] PASSED [ 22%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[21] PASSED [ 22%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[22] PASSED [ 22%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[23] PASSED [ 22%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[24] PASSED [ 22%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[25] PASSED [ 23%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[26] PASSED [ 23%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[27] PASSED [ 23%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[28] PASSED [ 23%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[29] PASSED [ 24%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[30] PASSED [ 24%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[31] PASSED [ 24%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[32] PASSED [ 24%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[33] PASSED [ 24%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[34] PASSED [ 25%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[35] PASSED [ 25%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[36] PASSED [ 25%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[37] PASSED [ 25%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[38] PASSED [ 26%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_models[39] PASSED [ 26%]
+tests/fable_harness/test_nc_factor_rule.py::test_background_cases_agree_on_both_paths[B-chain-clamp] PASSED [ 26%]
+tests/fable_harness/test_nc_factor_rule.py::test_background_cases_agree_on_both_paths[B-direct-clamp] PASSED [ 26%]
+tests/fable_harness/test_nc_factor_rule.py::test_background_cases_agree_on_both_paths[B-chain-frees] PASSED [ 26%]
+tests/fable_harness/test_nc_factor_rule.py::test_background_cases_agree_on_both_paths[B-asm-only] PASSED [ 27%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[0] PASSED [ 27%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[1] PASSED [ 27%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[2] PASSED [ 27%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[3] PASSED [ 27%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[4] PASSED [ 28%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[5] PASSED [ 28%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[6] PASSED [ 28%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[7] PASSED [ 28%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[8] PASSED [ 29%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[9] PASSED [ 29%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[10] PASSED [ 29%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[11] PASSED [ 29%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[12] PASSED [ 29%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[13] PASSED [ 30%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[14] PASSED [ 30%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[15] PASSED [ 30%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[16] PASSED [ 30%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[17] PASSED [ 31%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[18] PASSED [ 31%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[19] PASSED [ 31%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[20] PASSED [ 31%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[21] PASSED [ 31%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[22] PASSED [ 32%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[23] PASSED [ 32%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[24] PASSED [ 32%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[25] PASSED [ 32%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[26] PASSED [ 32%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[27] PASSED [ 33%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[28] PASSED [ 33%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[29] PASSED [ 33%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[30] PASSED [ 33%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[31] PASSED [ 34%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[32] PASSED [ 34%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[33] PASSED [ 34%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[34] PASSED [ 34%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[35] PASSED [ 34%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[36] PASSED [ 35%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[37] PASSED [ 35%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[38] PASSED [ 35%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[39] PASSED [ 35%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[40] PASSED [ 36%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[41] PASSED [ 36%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[42] PASSED [ 36%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[43] PASSED [ 36%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[44] PASSED [ 36%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[45] PASSED [ 37%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[46] PASSED [ 37%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[47] PASSED [ 37%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[48] PASSED [ 37%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[49] PASSED [ 37%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[50] PASSED [ 38%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[51] PASSED [ 38%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[52] PASSED [ 38%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[53] PASSED [ 38%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[54] PASSED [ 39%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[55] PASSED [ 39%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[56] PASSED [ 39%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[57] PASSED [ 39%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[58] PASSED [ 39%]
+tests/fable_harness/test_nc_factor_rule.py::test_reference_finite_and_z3_agree_on_random_background_models[59] PASSED [ 40%]
+tests/fable_harness/test_nc_factor_rule.py::test_orphan_port_cases_agree_on_both_paths[O-orphan-with-genuine] PASSED [ 40%]
+tests/fable_harness/test_nc_factor_rule.py::test_orphan_port_cases_agree_on_both_paths[O-orphan-only] PASSED [ 40%]
+tests/fable_harness/test_nc_factor_rule.py::test_orphan_port_cases_agree_on_both_paths[O-unqueried-orphan] PASSED [ 40%]
+tests/fable_harness/test_nc_factor_rule.py::test_each_refutation_is_produced_in_one_place[lacks answer variation outside standalone] PASSED [ 40%]
+tests/fable_harness/test_nc_factor_rule.py::test_each_refutation_is_produced_in_one_place[remain constant across all contract pairs in C] PASSED [ 41%]
+tests/fable_harness/test_nc_factor_rule.py::test_each_refutation_is_produced_in_one_place[BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK] PASSED [ 41%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-single-expr-nokill] PASSED [ 41%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-single-expr-kill] PASSED [ 41%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-single-vmap_aux-nokill] PASSED [ 42%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-single-vmap_aux-kill] PASSED [ 42%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-plain-expr-nokill] PASSED [ 42%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-plain-expr-kill] PASSED [ 42%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-plain-vmap_aux-nokill] PASSED [ 42%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-plain-vmap_aux-kill] PASSED [ 43%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-label-expr-nokill] PASSED [ 43%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-label-expr-kill] PASSED [ 43%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-label-vmap_aux-nokill] PASSED [ 43%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-label-vmap_aux-kill] PASSED [ 44%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-plain-vmap_queried-nokill] PASSED [ 44%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-label-vmap_queried-nokill] PASSED [ 44%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[T-empty] PASSED [ 44%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[C-plain-expr] PASSED [ 44%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[C-plain-vmap_aux] PASSED [ 45%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[C-label-expr] PASSED [ 45%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[C-label-vmap_aux] PASSED [ 45%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-sep-plain-expr] PASSED [ 45%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-sep-plain-vmap_aux] PASSED [ 45%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-sep-label-expr] PASSED [ 46%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-sep-label-vmap_aux] PASSED [ 46%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-joint-plain-expr] PASSED [ 46%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-joint-plain-vmap_aux] PASSED [ 46%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-joint-label-expr] PASSED [ 47%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_hand_derived_verdicts[G-joint-label-vmap_aux] PASSED [ 47%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_expected_on_background_cases[B-chain-clamp] PASSED [ 47%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_expected_on_background_cases[B-direct-clamp] PASSED [ 47%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_expected_on_background_cases[B-chain-frees] PASSED [ 47%]
+tests/fable_harness/test_nc_reference.py::test_reference_matches_expected_on_background_cases[B-asm-only] PASSED [ 48%]
+tests/fable_harness/test_nc_reference.py::test_fixed_cases_are_the_planned_27 PASSED [ 48%]
+tests/fable_harness/test_nc_reference.py::test_reference_does_not_use_the_kernel_evaluators PASSED [ 48%]
+tests/fable_harness/test_normative_coverage.py::test_normative_coverage_manifest_bijection_and_ci_gate PASSED [ 48%]
+tests/fable_harness/test_normative_coverage.py::test_docs_links_and_llm_attribution_hygiene PASSED [ 49%]
+tests/fable_harness/test_normative_coverage.py::test_resolve_doc_link_decodes_percent_escapes PASSED [ 49%]
+tests/fable_harness/test_schema_compat.py::test_ast_hygiene_src_package PASSED [ 49%]
+tests/fable_harness/test_schema_compat.py::test_runtime_strict_models_required_and_closed PASSED [ 49%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[ExprDAG] PASSED [ 49%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[OrganizationIR] PASSED [ 50%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[QuestionIR] PASSED [ 50%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[TransportIR] PASSED [ 50%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[CandidateAccountIR] PASSED [ 50%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[VerdictEnvelope] PASSED [ 50%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[ToolHandleOutput] PASSED [ 51%]
+tests/fable_harness/test_schema_compat.py::test_core_ir_schema_invariants[ReplayLogEntry] PASSED [ 51%]
+tests/fable_harness/test_schema_compat.py::test_all_12_mcp_tools_schema_and_phase_schedule PASSED [ 51%]
+tests/fable_harness/test_schema_compat.py::test_desugar_prefix_items_field_naming PASSED [ 51%]
+tests/fable_harness/test_schema_compat.py::test_canonical_json_sha256_and_roundtrip_idempotency PASSED [ 52%]
+tests/fable_harness/test_sla_telemetry.py::test_get_sla_scale_valid_and_invalid PASSED [ 52%]
+tests/fable_harness/test_sla_telemetry.py::test_sla_recorder_isolation_and_scaling PASSED [ 52%]
+tests/fable_harness/test_sla_telemetry.py::test_collect_env_telemetry_b118_fields PASSED [ 52%]
+tests/fable_harness/test_sla_telemetry.py::test_perf_report_write_and_unset_noop PASSED [ 52%]
+tests/fable_harness/test_sla_telemetry.py::test_anti_split_module_registration PASSED [ 53%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_ir_schema_invariants_preserved_after_t1_3g PASSED [ 53%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_expr_dag_nonempty_port_id_and_bound_var PASSED [ 53%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_port_map_entry_empty_value_map_validation PASSED [ 53%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_history_record_active_routes_validation PASSED [ 54%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_verdicts_finite_floats_and_evaluate_fs_standard PASSED [ 54%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_canonical_json_bytes_rejects_non_finite_floats PASSED [ 54%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_canonical_ground_val_key_all_variants_and_normalization PASSED [ 54%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_z3_compiler_tuple_sort_collision_matrix_and_fresh_env PASSED [ 54%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_z3_compiler_euclidean_mod_negative_divisor PASSED [ 55%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_algebra_checks_timeout_normalization_unknown_and_echo_budget PASSED [ 55%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_algebra_checks_edit_composite_same_component_cylinders PASSED [ 55%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_algebra_checks_exposure_completeness_and_shared_pop_failure PASSED [ 55%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_slice_cap_removed_across_finite_and_infinite_sorts PASSED [ 55%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_algebraic_num_ref_pure_enum_bv_and_slice PASSED [ 56%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_fault_injection_push_pop_and_cache_isolation PASSED [ 56%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r2_1_nonconstant_negative_mod_compiler_and_qe_sanitize PASSED [ 56%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r2_2_qe_short_circuit_and_bv_routing_speed PASSED [ 56%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r2_3_iterative_dag_has_quantifier_and_sym_names PASSED [ 57%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r2_4_roles_r1_qe_symbol_collision_isolation PASSED [ 57%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r2_int_range_and_int_sort_with_algebraic_num_ref PASSED [ 57%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r3_enum_proj_vars_slice_and_over64_combos_with_algebraic_num_ref PASSED [ 57%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r4_bv_width_gt8_and_enum_bv_real_with_algebraic_num_ref PASSED [ 57%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_dual_solver_edge_cases_and_differential_oracle PASSED [ 58%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r4_sibling_grouping_f2_rev_and_100_trial_fuzz_seed_99887766 PASSED [ 58%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r4_n20000_chain_deadline_compliance PASSED [ 58%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r5_pure_real_and_real_bool_algebraic_and_unknown_handling PASSED [ 58%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r6_canonical_cegar_reflexivity_and_disjunct_reordering PASSED [ 59%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r5_qe_project_enum_and_module_deadline_compliance PASSED [ 59%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r6_prune_dead_real_cond_ite_and_soundness PASSED [ 59%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_roles_r6_prune_negative_controls_and_diff_fuzz PASSED [ 59%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r9_nested_pure_real_term_ite_nlqsat_and_qe_budget PASSED [ 59%]
+tests/fable_harness/test_track1_m1_ir_solver.py::test_r10_elim_term_ite_skolem_collision_and_nlqsat_alternating PASSED [ 60%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1a_finite_eval_transitive_subnetwork_background_closure PASSED [ 60%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1b_stage4_transitive_subnetwork_background_finite_and_lra PASSED [ 60%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1c_extract_minimal_failing_subset_passing_raw_subset_and_callers PASSED [ 60%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1d_stage1_anyport_trap_and_stage4_forward_checks PASSED [ 60%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1e_strict_baseline_cluster_coupling_and_singleton_bg PASSED [ 61%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1f_global_cardinality_minimality_across_directions_and_clusters PASSED [ 61%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1g_exposure_complete_telemetry_on_all_f1_refutations PASSED [ 61%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_1h_f1_subnetwork_background_and_component_validation PASSED [ 61%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_3c_exact_timeout_budgets_fake_clock_and_telemetry PASSED [ 62%]
+tests/fable_harness/test_track1_m2_f1.py::test_t1_3e_f1_canonical_ground_val_keys_in_port_map PASSED [ 62%]
+tests/fable_harness/test_track1_m2_f1.py::test_exhaustive_set_oracle_differential_fuzzing PASSED [ 62%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_1h_f2_validation_and_exposure_short_circuit PASSED [ 62%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2a_ncpp_ans_clamp_and_variation_regression PASSED [ 62%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2b_qid_identified_bool_f04_regression PASSED [ 63%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2c_qid_fibre_f04b_regression PASSED [ 63%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2d_qpurpose_ar_factorization_and_footprint PASSED [ 63%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2e_qobs_step_comp_and_ncpp PASSED [ 63%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2f_qrule_f05_scoping_and_ncpp PASSED [ 63%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2g_qprod_partial_partition_map_f09 PASSED [ 64%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_2h_find_queried_e_ports_f06 PASSED [ 64%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_3b_algebraic_num_push_pop_and_timeout_telemetry PASSED [ 64%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_t1_3e_f2_canonical_ground_val_keys_and_finite_pi_safety PASSED [ 64%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_m3_differential_oracle_finite_vs_z3_grid PASSED [ 65%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_m3_metamorphic_relabelling_invariance PASSED [ 65%]
+tests/fable_harness/test_track1_m3_f2_nc_queries.py::test_m3_query_expr_dag_finite_vs_z3_parity PASSED [ 65%]
+tests/fable_harness/test_validate_cfs_containment.py::test_fixture_repo_is_clean[pandoc] PASSED [ 65%]
+tests/fable_harness/test_validate_cfs_containment.py::test_fixture_repo_is_clean[fallback] PASSED [ 65%]
+tests/fable_harness/test_validate_cfs_containment.py::test_missing_pandoc_is_a_warning_or_with_flag_an_error PASSED [ 66%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[As @invented2099fake argues [Marr:C].\n-invented2099fake-pandoc] PASSED [ 66%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[As @invented2099fake argues [Marr:C].\n-invented2099fake-fallback] PASSED [ 66%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[See @{invented2099fake} [Marr:C].\n-invented2099fake-pandoc] PASSED [ 66%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[See @{invented2099fake} [Marr:C].\n-invented2099fake-fallback] PASSED [ 67%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[See [@{invented2099fake}] [Marr:C].\n-invented2099fake-pandoc] PASSED [ 67%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[See [@{invented2099fake}] [Marr:C].\n-invented2099fake-fallback] PASSED [ 67%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[As @shaky2020claim argues [Marr:C].\n-shaky2020claim-pandoc] PASSED [ 67%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[As @shaky2020claim argues [Marr:C].\n-shaky2020claim-fallback] PASSED [ 67%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[Claim [Marr:C] [see @fodor1975language, p. 7; -@invented2099fake].\n-invented2099fake-pandoc] PASSED [ 68%]
+tests/fable_harness/test_validate_cfs_containment.py::test_bare_and_braced_citations_pass_the_verified_key_gate[Claim [Marr:C] [see @fodor1975language, p. 7; -@invented2099fake].\n-invented2099fake-fallback] PASSED [ 68%]
+tests/fable_harness/test_validate_cfs_containment.py::test_nocite_keys_and_nocite_all_are_checked[pandoc] PASSED [ 68%]
+tests/fable_harness/test_validate_cfs_containment.py::test_nocite_keys_and_nocite_all_are_checked[fallback] PASSED [ 68%]
+tests/fable_harness/test_validate_cfs_containment.py::test_non_citation_at_signs_are_ignored[pandoc] PASSED [ 68%]
+tests/fable_harness/test_validate_cfs_containment.py::test_non_citation_at_signs_are_ignored[fallback] PASSED [ 69%]
+tests/fable_harness/test_validate_cfs_containment.py::test_cited_keys_fallback_unit PASSED [ 69%]
+tests/fable_harness/test_validate_cfs_containment.py::test_semantics_reference_outside_marked_section_is_an_error[pandoc] PASSED [ 69%]
+tests/fable_harness/test_validate_cfs_containment.py::test_semantics_reference_outside_marked_section_is_an_error[fallback] PASSED [ 69%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[CFS-IR-pandoc] PASSED [ 70%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[CFS-IR-fallback] PASSED [ 70%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[Claude Fable Semantics-pandoc] PASSED [ 70%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[Claude Fable Semantics-fallback] PASSED [ 70%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[src/fable_harness-pandoc] PASSED [ 70%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[src/fable_harness-fallback] PASSED [ 71%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[strengthened_v1-pandoc] PASSED [ 71%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[strengthened_v1-fallback] PASSED [ 71%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[strict_baseline-pandoc] PASSED [ 71%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[strict_baseline-fallback] PASSED [ 72%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/spec/02.md-pandoc] PASSED [ 72%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/spec/02.md-fallback] PASSED [ 72%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[../semantics/research/x.md-pandoc] PASSED [ 72%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[../semantics/research/x.md-fallback] PASSED [ 72%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/crosswalk/ch07.md-pandoc] PASSED [ 73%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/crosswalk/ch07.md-fallback] PASSED [ 73%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/index.md-pandoc] PASSED [ 73%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[semantics/index.md-fallback] PASSED [ 73%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[Claude-Fable-pandoc] PASSED [ 73%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[Claude-Fable-fallback] PASSED [ 74%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[the fable-harness-pandoc] PASSED [ 74%]
+tests/fable_harness/test_validate_cfs_containment.py::test_each_token_family_is_caught_outside_the_section[the fable-harness-fallback] PASSED [ 74%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Lexical semantics/pragmatics and a test harness are generic words.-pandoc] PASSED [ 74%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Lexical semantics/pragmatics and a test harness are generic words.-fallback] PASSED [ 75%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Course notes: [semantics course](https://example.edu/courses/semantics/).-pandoc] PASSED [ 75%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Course notes: [semantics course](https://example.edu/courses/semantics/).-fallback] PASSED [ 75%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[We compare against a strict baseline.-pandoc] PASSED [ 75%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[We compare against a strict baseline.-fallback] PASSED [ 75%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Cubic feet per second (cfs) is a unit.-pandoc] PASSED [ 76%]
+tests/fable_harness/test_validate_cfs_containment.py::test_generic_words_are_not_flagged[Cubic feet per second (cfs) is a unit.-fallback] PASSED [ 76%]
+tests/fable_harness/test_validate_cfs_containment.py::test_marked_section_and_review_log_may_refer_to_the_semantics[pandoc] PASSED [ 76%]
+tests/fable_harness/test_validate_cfs_containment.py::test_marked_section_and_review_log_may_refer_to_the_semantics[fallback] PASSED [ 76%]
+tests/fable_harness/test_validate_cfs_containment.py::test_section_after_the_marked_section_is_outside_again[pandoc] PASSED [ 77%]
+tests/fable_harness/test_validate_cfs_containment.py::test_section_after_the_marked_section_is_outside_again[fallback] PASSED [ 77%]
+tests/fable_harness/test_validate_cfs_containment.py::test_heading_in_fenced_code_does_not_open_the_section[pandoc] PASSED [ 77%]
+tests/fable_harness/test_validate_cfs_containment.py::test_heading_in_fenced_code_does_not_open_the_section[fallback] PASSED [ 77%]
+tests/fable_harness/test_validate_cfs_containment.py::test_front_matter_counts_as_outside[pandoc] PASSED [ 77%]
+tests/fable_harness/test_validate_cfs_containment.py::test_front_matter_counts_as_outside[fallback] PASSED [ 78%]
+tests/fable_harness/test_validate_cfs_containment.py::test_two_marked_sections_are_an_error[pandoc] PASSED [ 78%]
+tests/fable_harness/test_validate_cfs_containment.py::test_two_marked_sections_are_an_error[fallback] PASSED [ 78%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[bibliography/evidence_matrix.md-pandoc] PASSED [ 78%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[bibliography/evidence_matrix.md-fallback] PASSED [ 78%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[bibliography/evidence_matrix/E01_x.md-pandoc] PASSED [ 79%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[bibliography/evidence_matrix/E01_x.md-fallback] PASSED [ 79%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[review/digests/07_digest.md-pandoc] PASSED [ 79%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[review/digests/07_digest.md-fallback] PASSED [ 79%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[docs/02_glossary.md-pandoc] PASSED [ 80%]
+tests/fable_harness/test_validate_cfs_containment.py::test_blind_layers_refuse_references_and_the_section[docs/02_glossary.md-fallback] PASSED [ 80%]
+tests/fable_harness/test_validate_cfs_containment.py::test_near_miss_heading_does_not_count_as_the_marked_section[pandoc] PASSED [ 80%]
+tests/fable_harness/test_validate_cfs_containment.py::test_near_miss_heading_does_not_count_as_the_marked_section[fallback] PASSED [ 80%]
+tests/fable_harness/test_validate_cfs_containment.py::test_review_log_heading_must_be_exact[pandoc] PASSED [ 80%]
+tests/fable_harness/test_validate_cfs_containment.py::test_review_log_heading_must_be_exact[fallback] PASSED [ 81%]
+tests/fable_harness/test_validate_cfs_containment.py::test_tokens_split_across_lines_are_caught[pandoc] PASSED [ 81%]
+tests/fable_harness/test_validate_cfs_containment.py::test_tokens_split_across_lines_are_caught[fallback] PASSED [ 81%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[Claude\xa0Fable-pandoc] PASSED [ 81%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[Claude\xa0Fable-fallback] PASSED [ 81%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[C\xadFS-pandoc] PASSED [ 82%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[C\xadFS-fallback] PASSED [ 82%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[C\u200bFS-pandoc] PASSED [ 82%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unicode_disguised_tokens_are_caught[C\u200bFS-fallback] PASSED [ 82%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[Claim [Marr:C] uses the `rule\nlearner` model; see @shaky2020claim and `x`.\n] PASSED [ 83%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[Para [Marr:C].\n\n```\n\nSee @shaky2020claim.\n] PASSED [ 83%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[Para [Marr:C].\n\n```inline``` See @shaky2020claim.\n] PASSED [ 83%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[Use `<!--` to open [Marr:C]. See @shaky2020claim.\nClose it with `-->`.\n] PASSED [ 83%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[See @@shaky2020claim [Marr:C].\n] PASSED [ 83%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[See _@shaky2020claim [Marr:C].\n] PASSED [ 84%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[See @fodor1975language@shaky2020claim [Marr:C].\n] PASSED [ 84%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[See @fodor1975language//x [Marr:C].\n] PASSED [ 84%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_citation_bypasses_are_closed[Text \\](@shaky2020claim) here [Marr:C].\n] PASSED [ 84%]
+tests/fable_harness/test_validate_cfs_containment.py::test_yaml_escaped_citations_are_caught[nocite: "\\x40*"\n] PASSED [ 85%]
+tests/fable_harness/test_validate_cfs_containment.py::test_yaml_escaped_citations_are_caught[title: "On \\x40shaky2020claim"\n] PASSED [ 85%]
+tests/fable_harness/test_validate_cfs_containment.py::test_yaml_escaped_citations_are_caught[abstract: "See \\x40shaky2020claim"\n] PASSED [ 85%]
+tests/fable_harness/test_validate_cfs_containment.py::test_yaml_escaped_citations_are_caught[nocite: ["@shaky2020claim"]\n] PASSED [ 85%]
+tests/fable_harness/test_validate_cfs_containment.py::test_empty_braced_key_is_an_error PASSED [ 85%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[body0] PASSED [ 86%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[Text [Marr:C].\n\n    @dataclass\n    class A: pass\n\nMore.\n] PASSED [ 86%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[In hybrid logic $@_i \\varphi$ names a world [Marr:C].\n] PASSED [ 86%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[See the [post](https://medium.com/@arcprize/arc-agi-2 'ARC-AGI-2') [Marr:C].\n] PASSED [ 86%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[A [blog post][bp] [Marr:C].\n\n[bp]: https://medium.com/@arcprize/arc-agi-2\n] PASSED [ 86%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[Claim [Marr:C]. Run `python -m probe --owner\n@alice` on the set.\n] PASSED [ 87%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[<pre>\n@dataclass\n</pre>\n\nText [Marr:C].\n] PASSED [ 87%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_has_no_citation_false_positives[Claim [Marr:C]. We report **pass**@k throughout.\n] PASSED [ 87%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body0] PASSED [ 87%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body1] PASSED [ 88%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body2] PASSED [ 88%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body3] PASSED [ 88%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body4] PASSED [ 88%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[body5] PASSED [ 88%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[## Findings\n\nClaim [Marr:C] on *Claude* Fable.\n] PASSED [ 89%]
+tests/fable_harness/test_validate_cfs_containment.py::test_pandoc_containment_bypasses_are_closed[## Findings\n\nClaim [Marr:C] on C&#70;S.\n] PASSED [ 89%]
+tests/fable_harness/test_validate_cfs_containment.py::test_relation_heading_with_attributes_is_accepted PASSED [ 89%]
+tests/fable_harness/test_validate_cfs_containment.py::test_only_allowed_sections_may_follow_the_relation_section PASSED [ 89%]
+tests/fable_harness/test_validate_cfs_containment.py::test_unparseable_front_matter_is_an_error PASSED [ 90%]
+tests/fable_harness/test_validate_repo.py::test_current_repo_passes_default_and_strict_notes FAILED [ 90%]
+tests/fable_harness/test_validate_repo.py::test_repeated_main_calls_reset_global_errors_and_warnings PASSED [ 90%]
+tests/fable_harness/test_validate_repo.py::test_cli_require_bib_and_require_synthesis_flags FAILED [ 90%]
+tests/fable_harness/test_validate_repo.py::test_required_layer1_notes_missing_empty_nested_and_strict PASSED [ 90%]
+tests/fable_harness/test_validate_repo.py::test_required_layer2a_verification_missing_empty_or_malformed PASSED [ 91%]
+tests/fable_harness/test_validate_repo.py::test_required_semantics_rules_and_readme_exemption PASSED [ 91%]
+tests/fable_harness/test_validate_repo.py::test_conditional_synthesis_without_bib_and_empty_synthesis_dirs PASSED [ 91%]
+tests/fable_harness/test_validate_repo.py::test_rglob_nested_review_marr_citations_and_framing PASSED [ 91%]
+tests/fable_harness/test_validate_repo.py::test_parse_bib_multiline_nested_escapes_bare_and_verify_bib_compat PASSED [ 91%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_01_derivation10_bounded_vs_clamp_mod6 PASSED [ 92%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_02a_derivation10_roles_variant_a PASSED [ 92%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_02b_derivation10_roles_variant_b PASSED [ 92%]
+tests/fable_harness/test_w1_deriv10.py::test_w4_06_xor_masker_and_collider_trap PASSED [ 92%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_03a_b_s0_faithfulness_surprise_and_t_occ_unsat PASSED [ 93%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_03c_explicit_k1_criticism_account PASSED [ 93%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_04a_s1_2comp_bg_account PASSED [ 93%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_04b_s1_3comp_account_with_bitvec6_sens PASSED [ 93%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_06a_b_t1_vs_tswap_on_c_sens PASSED [ 93%]
+tests/fable_harness/test_w1_deriv10.py::test_w1_06c_d_tswap_fails_and_recoded_t1_passes_on_c_ext PASSED [ 94%]
+tests/fable_harness/test_w2_grouping.py::test_w2_01_part_v_three_component_grouping_counterexample PASSED [ 94%]
+tests/fable_harness/test_w2_grouping.py::test_w2_02_derivation11_composite_singleton_failure PASSED [ 94%]
+tests/fable_harness/test_w2_grouping.py::test_w2_03_faithful_composition_fails_account PASSED [ 94%]
+tests/fable_harness/test_w2_grouping.py::test_w2_04_b3_qrange_partition_lattice PASSED [ 95%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_01a_observed_answers_table PASSED [ 95%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_01b_intervention_complete_response_table PASSED [ 95%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_02a_reversed_shadow_on_production_contract PASSED [ 95%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_02b_reversed_shadow_on_identification_contract PASSED [ 95%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_03a_p_because_p_with_law_deletion PASSED [ 96%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_03a_prime_dummy_port_lump_blocked_by_nc_pp PASSED [ 96%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_03b_bell_beside_tide_single_and_joint PASSED [ 96%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_03c_boundary_copy_tautology PASSED [ 96%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_04a_silently_narrowed_contract PASSED [ 96%]
+tests/fable_harness/test_w3_nonaccounts.py::test_w3_04b_relabelling_only_and_post_failure_narrowing PASSED [ 97%]
+tests/fable_harness/test_w4_kernel.py::test_w4_01_derivation9_parallel_vs_priority_or_wiring PASSED [ 97%]
+tests/fable_harness/test_w4_kernel.py::test_w4_01_io_tables_come_from_both_organizations PASSED [ 97%]
+tests/fable_harness/test_w4_kernel.py::test_w4_01_io_table_detects_a_mutant PASSED [ 97%]
+tests/fable_harness/test_w4_kernel.py::test_w4_07_theorem_ca2_scm_separation PASSED [ 98%]
+tests/fable_harness/test_w4_kernel.py::test_w4_08_background_empty_mask_separator_fs_and_t2 PASSED [ 98%]
+tests/fable_harness/test_w4_kernel.py::test_w4_09_f1_portfolio_scaling_slas_and_timeout_contract PASSED [ 98%]
+tests/fable_harness/test_w5_part7.py::test_w5_06_shadow_qfnra_sla_roles_and_respect PASSED [ 98%]
+tests/fable_harness/test_w5_part7.py::test_w5_06_shadow_discrete_and_continuous_interval_and_algebraic_num PASSED [ 98%]
+tests/fable_harness/test_w5_part7.py::test_w5_01_two_balance_qflra_and_i4 PASSED [ 99%]
+tests/fable_harness/test_w5_part7.py::test_w5_02_mod3_23_token_obstruction_vs_divisible PASSED [ 99%]
+tests/fable_harness/test_w5_part7.py::test_w5_03_eliminative_zeroed_coupling_vs_component_deletion PASSED [ 99%]
+tests/fable_harness/test_w5_part7.py::test_w5_04_skew3_leibniz_qfnra_and_formal_contract PASSED [ 99%]
+tests/fable_harness/test_w5_part7.py::test_w5_05_constitutive_rule_invariance_and_qrule_fidelity PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_current_repo_passes_default_and_strict_notes _______________
+
+    def test_current_repo_passes_default_and_strict_notes() -> None:
+        vr = _load_validate_repo()
+        assert vr.main([], root=REPO_ROOT) == 0
+        assert vr.errors == []
+>       assert len(vr.warnings) == 1
+E       assert 12 == 1
+E        +  where 12 = len(["review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)", "review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", "review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", ...])
+E        +    where ["review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)", "review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)", "review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", "review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)", ...] = <module 'validate_repo_under_test' from '/tmp/cfs-review/repo/scripts/validate_repo.py'>.warnings
+
+tests/fable_harness/test_validate_repo.py:166: AssertionError
+----------------------------- Captured stdout call -----------------------------
+WARNING  review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)
+WARNING  review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/digests/01_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/digests/13_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix.md: framing term 'bayesian' x3 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md: framing term 'bayesian' x2 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E08_reasoning_boundary_ood.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E12_formal_theoretical_results.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+
+2204 bib entries (2203 verified/corrected); 0 errors; 12 warnings
+_______________ test_cli_require_bib_and_require_synthesis_flags _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-kimi/pytest-0/test_cli_require_bib_and_requi0')
+
+    def test_cli_require_bib_and_require_synthesis_flags(tmp_path: Path) -> None:
+        vr = _load_validate_repo()
+        repo = tmp_path / "repo"
+        _make_minimal_valid_repo(repo)
+    
+        assert vr.main([], root=repo) == 0
+        assert vr.main(["--require-bib"], root=repo) == 1
+        assert vr.main(["--require-synthesis"], root=repo) == 1
+    
+        # 0-byte references.bib fails --require-bib
+        (repo / "bibliography" / "references.bib").write_text("", encoding="utf-8")
+        assert vr.main(["--require-bib"], root=repo) == 1
+    
+        # Full synthesis repo passes --require-synthesis
+        _add_full_synthesis(repo)
+        assert vr.main(["--require-synthesis"], root=repo) == 0
+        assert vr.errors == []
+    
+        # Subprocess CLI verification on real repo
+        proc_ok = subprocess.run(
+            [sys.executable, str(VALIDATE_REPO_PATH)],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc_ok.returncode == 0
+>       assert "0 errors; 1 warnings" in proc_ok.stdout
+E       assert '0 errors; 1 warnings' in "WARNING  review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)\nWARNING  review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/01_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/13_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix.md: framing term 'bayesian' x3 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md: framing term 'bayesian' x2 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E08_reasoning_boundary_ood.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E12_formal_theoretical_results.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\n\n2204 bib entries (2203 verified/corrected); 0 errors; 12 warnings\n"
+E        +  where "WARNING  review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)\nWARNING  review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/01_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/13_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix.md: framing term 'bayesian' x3 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md: framing term 'bayesian' x2 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E08_reasoning_boundary_ood.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E12_formal_theoretical_results.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\n\n2204 bib entries (2203 verified/corrected); 0 errors; 12 warnings\n" = CompletedProcess(args=['/tmp/cfs-review/venv/bin/python', '/tmp/cfs-review/repo/scripts/validate_repo.py'], returncode=0, stdout="WARNING  review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)\nWARNING  review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)\nWARNING  review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/01_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  review/digests/13_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix.md: framing term 'bayesian' x3 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md: framing term 'bayesian' x2 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E08_reasoning_boundary_ood.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\nWARNING  bibliography/evidence_matrix/E12_formal_theoretical_results.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)\n\n2204 bib entries (2203 verified/corrected); 0 errors; 12 warnings\n", stderr='').stdout
+
+tests/fable_harness/test_validate_repo.py:223: AssertionError
+----------------------------- Captured stdout call -----------------------------
+WARNING  optional Layers 2b-4 synthesis artifacts and bibliography/references.bib not yet present; citation checks skipped
+
+0 bib entries (0 verified/corrected); 0 errors; 1 warnings
+ERROR    bib: bibliography/references.bib is required but missing
+
+0 bib entries (0 verified/corrected); 1 errors; 0 warnings
+ERROR    bib: bibliography/references.bib is required but missing
+ERROR    synthesis: review/ is required but has no markdown chapters
+ERROR    synthesis: reports/ is required but has no markdown reports
+ERROR    synthesis: agenda/ is required but has no markdown agenda files
+ERROR    synthesis: bibliography/evidence_matrix is required but missing/empty
+ERROR    synthesis: docs/02_glossary.md is required but missing
+
+0 bib entries (0 verified/corrected); 6 errors; 0 warnings
+ERROR    bib: bibliography/references.bib is required but contains 0 entries
+
+0 bib entries (0 verified/corrected); 1 errors; 0 warnings
+
+1 bib entries (1 verified/corrected); 0 errors; 0 warnings
+======================= B118 Performance & SLA Telemetry =======================
+Environment: Python 3.12.12 | Linux 6.18.62 (x86_64) | AMD EPYC x2 | FABLE_SLA_SCALE=1
+SLA checks: 39/39 passed (0 failed)
+  [PASS] W1-01: 65.93 ms (limit=1000.00 ms, base=1000.0 ms, scale=1)
+  [PASS] W1-02a: 61.84 ms (limit=500.00 ms, base=500.0 ms, scale=1)
+  [PASS] W1-02b: 68.16 ms (limit=500.00 ms, base=500.0 ms, scale=1)
+  [PASS] W4-06: 39.12 ms (limit=250.00 ms, base=250.0 ms, scale=1)
+  [PASS] W1-03a: 1.49 ms (limit=250.00 ms, base=250.0 ms, scale=1)
+  [PASS] W1-03b: 2.17 ms (limit=250.00 ms, base=250.0 ms, scale=1)
+  [PASS] W1-03c: 3.87 ms (limit=500.00 ms, base=500.0 ms, scale=1)
+  [PASS] W1-04a: 355.89 ms (limit=5000.00 ms, base=5000.0 ms, scale=1)
+  [PASS] W1-04b: 191.93 ms (limit=10000.00 ms, base=10000.0 ms, scale=1)
+  [PASS] W1-06a/b: 153.52 ms (limit=500.00 ms, base=500.0 ms, scale=1)
+  [PASS] W1-06c: 168.44 ms (limit=10000.00 ms, base=10000.0 ms, scale=1)
+  [PASS] W1-06d: 287.84 ms (limit=10000.00 ms, base=10000.0 ms, scale=1)
+  [PASS] W2-01: 0.89 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W2-02: 0.86 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W2-03: 1.34 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W2-04: 2.00 ms (limit=250.00 ms, base=250.0 ms, scale=1)
+  [PASS] W3-01a: 1.26 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-01b: 1.43 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-02a: 2.77 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-02b: 4.77 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-03a: 1.69 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-03a': 2.09 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-03b: 3.04 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W3-03c: 0.61 ms (limit=50.00 ms, base=50.0 ms, scale=1)
+  [PASS] W3-04a: 0.98 ms (limit=50.00 ms, base=50.0 ms, scale=1)
+  [PASS] W3-04b: 0.23 ms (limit=50.00 ms, base=50.0 ms, scale=1)
+  [PASS] W4-01: 13.63 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W4-07: 33.51 ms (limit=200.00 ms, base=200.0 ms, scale=1)
+  [PASS] W4-08: 40.14 ms (limit=500.00 ms, base=500.0 ms, scale=1)
+  [PASS] W4-09[decoupled_10]: 40.56 ms (limit=300.00 ms, base=300.0 ms, scale=1)
+  [PASS] W4-09[qf_lra_fail_10]: 34.97 ms (limit=250.00 ms, base=250.0 ms, scale=1)
+  [PASS] W4-09[coupled_finite_8]: 467.32 ms (limit=2000.00 ms, base=2000.0 ms, scale=1)
+  [PASS] W4-09[coupled_qf_lra_6]: 290.63 ms (limit=2000.00 ms, base=2000.0 ms, scale=1)
+  [PASS] W5-06: 5.69 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W5-01: 8.36 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W5-02: 10.98 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W5-03: 5.35 ms (limit=100.00 ms, base=100.0 ms, scale=1)
+  [PASS] W5-04: 10.79 ms (limit=150.00 ms, base=150.0 ms, scale=1)
+  [PASS] W5-05: 1.44 ms (limit=50.00 ms, base=50.0 ms, scale=1)
+=========================== short test summary info ============================
+FAILED tests/fable_harness/test_validate_repo.py::test_current_repo_passes_default_and_strict_notes
+FAILED tests/fable_harness/test_validate_repo.py::test_cli_require_bib_and_require_synthesis_flags
+================== 2 failed, 459 passed in 105.56s (0:01:45) ===================
+
+
+make: *** [Makefile:21: test-harness] Error 1

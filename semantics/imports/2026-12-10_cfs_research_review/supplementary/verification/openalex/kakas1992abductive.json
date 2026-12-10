@@ -1,0 +1,70 @@
+{
+  "id": "https://openalex.org/W1780039904",
+  "doi": "https://doi.org/10.1093/logcom/2.6.719",
+  "title": "Abductive Logic Programming",
+  "publication_year": 1992,
+  "authors": [
+    "Antonis C. Kakas",
+    "Robert Kowalski",
+    "Francesca Toni"
+  ],
+  "primary_location": {
+    "id": "doi:10.1093/logcom/2.6.719",
+    "doi": "https://doi.org/10.1093/logcom/2.6.719",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1093/logcom/2.6.719",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S47057106",
+      "display_name": "Journal of Logic and Computation",
+      "issn_l": "0955-792X",
+      "issn": [
+        "0955-792X",
+        "1465-363X"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "anvur-class-a",
+        "anvur-scientific",
+        "ccf-c",
+        "cwts-core",
+        "dongbi-c",
+        "erih-plus",
+        "jufo-2",
+        "norway-1",
+        "poland-100",
+        "russia-white-list-2",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310311648",
+      "host_organization_name": "Oxford University Press",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310311648",
+        "https://openalex.org/P4310311647"
+      ],
+      "host_organization_lineage_names": [
+        "Oxford University Press",
+        "University of Oxford"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of Logic and Computation",
+    "raw_type": "journal-article"
+  },
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "abstract": "This paper is a survey and critical overview of recent work on the extension of logic programming to perform abductive reasoning (abductive logic programming). We outline the general framework of abduction and its applications to knowledge assimilation and default reasoning; and we introduce an argumentation-theoretic approach to the use of abduction as an interpretation for negation as failure. We also analyse the links between abduction and the extension of logic programming obtained by adding a form of explicit negation. Finally we discuss the relation between abduction and truth maintenance.",
+  "type": "article"
+}

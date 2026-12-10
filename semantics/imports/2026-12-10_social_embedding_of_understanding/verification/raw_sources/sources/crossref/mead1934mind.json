@@ -1,0 +1,169 @@
+{
+  "query": {
+    "key": "mead1934mind",
+    "title": "Mind, Self, and Society from the Standpoint of a Social Behaviorist",
+    "year": 1934,
+    "domain": "social_behaviorism_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          7
+        ]
+      ],
+      "date-time": "2026-12-07T11:56:14Z",
+      "timestamp": 1796644574416,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "University of Chicago Press",
+    "isbn-type": [
+      {
+        "value": "9780226516684",
+        "type": "print"
+      },
+      {
+        "value": "9780226516677",
+        "type": "print"
+      },
+      {
+        "value": "9780226516608",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "DOI": "10.7208/chicago/9780226516608.001.0001",
+    "type": "monograph",
+    "created": {
+      "date-parts": [
+        [
+          2013,
+          2,
+          14
+        ]
+      ],
+      "date-time": "2013-02-14T15:30:30Z",
+      "timestamp": 1360855830000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 816,
+    "title": [
+      "Mind, Self, and Society"
+    ],
+    "prefix": "10.7208",
+    "author": [
+      {
+        "given": "George Herbert",
+        "family": "Mead",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Charles W.",
+        "family": "Morris",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "200",
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          5,
+          13
+        ]
+      ],
+      "date-time": "2024-05-13T11:06:27Z",
+      "timestamp": 1715598387000
+    },
+    "score": 53.623634,
+    "resource": {
+      "primary": {
+        "URL": "https://www.bibliovault.org/BV.landing.epl?ISBN=9780226516608"
+      }
+    },
+    "subtitle": [
+      "From the Standpoint of a Social Behaviorist"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780226516684",
+      "9780226516677",
+      "9780226516608"
+    ],
+    "references-count": 0,
+    "URL": "https://doi.org/10.7208/chicago/9780226516608.001.0001",
+    "published": {
+      "date-parts": [
+        [
+          1967
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Mind, Self and Society from the Standpoint of a Social Behaviorist"
+      ],
+      "DOI": "10.5840/schoolman19361328"
+    },
+    {
+      "score": 1.0,
+      "title": [
+        "Mind, Self, and Society from the Standpoint of a Social Behaviorist."
+      ],
+      "DOI": "10.2307/2179928"
+    },
+    {
+      "score": 0.8904109589041096,
+      "title": [
+        "6. George H. Mead, Mind, Self and Society from the Standpoint of a Social Behaviorist"
+      ],
+      "DOI": "10.14361/9783839413272-007"
+    },
+    {
+      "score": 0.8666666666666667,
+      "title": [
+        "Mead, George Herbert: Mind, Self, and Society from the Standpoint of a Social Behaviorist"
+      ],
+      "DOI": "10.1007/978-3-476-05728-0_12124-1"
+    }
+  ]
+}

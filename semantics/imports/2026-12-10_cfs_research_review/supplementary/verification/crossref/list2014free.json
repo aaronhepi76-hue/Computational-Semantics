@@ -1,0 +1,105 @@
+{
+  "key": "list2014free",
+  "query_title": "Free will, determinism, and the possibility of doing otherwise",
+  "match_score": 1.0,
+  "status": "metadata_match",
+  "crossref": {
+    "publisher": "Wiley",
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          2014,
+          3
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>I argue that free will and determinism are compatible, even when we take free will to require the ability to do otherwise and even when we interpret that ability modally, as the possibility of doing otherwise, and not just conditionally or dispositionally. My argument draws on a distinction between physical and agential possibility. Although in a deterministic world only one future sequence of events is physically possible for each state of the world, the more coarsely defined state of an agent and his or her environment can be consistent with more than one such sequence, and thus different actions can be “agentially possible”. The agential perspective is supported by our best theories of human behaviour, and so we should take it at face value when we refer to what an agent can and cannot do. On the picture I defend, free will is not a physical phenomenon, but a higher‐level one on a par with other higher‐level phenomena such as agency and intentionality.</jats:p>",
+    "DOI": "10.1111/nous.12019",
+    "type": "journal-article",
+    "page": "156-178",
+    "title": [
+      "Free Will, Determinism, and the Possibility of Doing Otherwise"
+    ],
+    "volume": "48",
+    "author": [
+      {
+        "given": "Christian",
+        "family": "List",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "London School of Economics"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published-online": {
+      "date-parts": [
+        [
+          2013,
+          4,
+          18
+        ]
+      ]
+    },
+    "container-title": [
+      "Noûs"
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          4,
+          18
+        ]
+      ]
+    },
+    "URL": "https://doi.org/10.1111/nous.12019",
+    "published": {
+      "date-parts": [
+        [
+          2013,
+          4,
+          18
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.9572649572649573,
+      "DOI": "10.2139/ssrn.1883964",
+      "title": [
+        "Free Will, Determinism, and the Possibility to Do Otherwise"
+      ]
+    },
+    {
+      "score": 0.7419354838709677,
+      "DOI": "10.1017/9781316711101.008",
+      "title": [
+        "Moral Responsibility, Determinism, and the Ability to Do Otherwise"
+      ]
+    },
+    {
+      "score": 0.6355140186915887,
+      "DOI": "10.3828/liverpool/9781999334000.003.0006",
+      "title": [
+        "Free Will, Determinism and Doing What You’re Told"
+      ]
+    },
+    {
+      "score": 0.6355140186915887,
+      "DOI": "10.5040/9781800850569.ch-006",
+      "title": [
+        "Free Will, Determinism and Doing What You’re Told"
+      ]
+    }
+  ]
+}

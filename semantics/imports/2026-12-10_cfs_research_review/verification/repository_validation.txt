@@ -1,0 +1,15 @@
+make validate
+WARNING  review/00_introduction_framework.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'predictive processing' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'free-energy' x1 (confirm refutation/exclusion context)
+WARNING  review/00_introduction_framework.md: framing term 'next-token' x1 (confirm refutation/exclusion context)
+WARNING  review/01_classical_foundations.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/13_internal_debates.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/digests/01_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  review/digests/13_digest.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix.md: framing term 'bayesian' x3 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E04_infant_core_knowledge_objects.md: framing term 'bayesian' x2 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E08_reasoning_boundary_ood.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+WARNING  bibliography/evidence_matrix/E12_formal_theoretical_results.md: framing term 'bayesian' x1 (confirm refutation/exclusion context)
+
+2204 bib entries (2203 verified/corrected); 0 errors; 12 warnings

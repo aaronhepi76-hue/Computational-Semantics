@@ -1,0 +1,237 @@
+{
+  "query": {
+    "key": "pinch1984social",
+    "title": "The social construction of facts and artefacts: Or how the sociology of science and the sociology of technology might benefit each other",
+    "year": 1984,
+    "domain": "sociology_science"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          10
+        ]
+      ],
+      "date-time": "2026-12-10T07:55:21Z",
+      "timestamp": 1796889321893,
+      "version": "4.11.3"
+    },
+    "reference-count": 0,
+    "publisher": "SAGE Publications",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1984,
+              8,
+              1
+            ]
+          ],
+          "date-time": "1984-08-01T00:00:00Z",
+          "timestamp": 460166400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://journals.sagepub.com/page/policies/text-and-data-mining-license"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Soc Stud Sci"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1984,
+          8
+        ]
+      ]
+    },
+    "abstract": "<jats:p>The need for an integrated social constructivist approach towards the study of science and technology is outlined. Within such a programme both scientific facts and technological artefacts are to be understood as social constructs. Literature on the sociology of science, the science-technology relationship, and technology studies is reviewed. The empirical programme of relativism within the sociology of scientific knowledge and a recent study of the social construction of technological artefacts are combined to produce the new approach. The concepts of `interpretative flexibility' and `closure mechanism', and the notion of `social group' are developed and illustrated by reference to a study of solar physics and a study of the development of the bicycle. The paper concludes by setting out some of the terrain to be explored in future studies.</jats:p>",
+    "DOI": "10.1177/030631284014003004",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2007,
+          3,
+          11
+        ]
+      ],
+      "date-time": "2007-03-11T01:07:10Z",
+      "timestamp": 1173575230000
+    },
+    "page": "399-441",
+    "source": "Crossref",
+    "is-referenced-by-count": 1855,
+    "title": [
+      "The Social Construction of Facts and Artefacts: or How the Sociology of Science and the Sociology of Technology might Benefit Each Other"
+    ],
+    "prefix": "10.1177",
+    "volume": "14",
+    "author": [
+      {
+        "given": "Trevor J.",
+        "family": "Pinch",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Sociology, University of York, Heslington, York YO1 5DD, UK"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Wiebe E.",
+        "family": "Bijker",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Twente University of Technology, Centre for Studies on Problems of Science and Society, `De Boerderij', Postbus 217, 7500 AE Enschede, The Netherlands"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "179",
+    "published-online": {
+      "date-parts": [
+        [
+          1984,
+          8,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Social Studies of Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/030631284014003004",
+        "content-type": "application/pdf",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://journals.sagepub.com/doi/pdf/10.1177/030631284014003004",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          5,
+          1
+        ]
+      ],
+      "date-time": "2026-05-01T19:40:57Z",
+      "timestamp": 1777664457000
+    },
+    "score": 79.34925,
+    "resource": {
+      "primary": {
+        "URL": "https://journals.sagepub.com/doi/10.1177/030631284014003004"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1984,
+          8
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            1984,
+            8
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1177/030631284014003004"
+    ],
+    "URL": "https://doi.org/10.1177/030631284014003004",
+    "ISSN": [
+      "0306-3127",
+      "1460-3659"
+    ],
+    "issn-type": [
+      {
+        "value": "0306-3127",
+        "type": "print"
+      },
+      {
+        "value": "1460-3659",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1984,
+          8
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6,
+      "title": [
+        "Images of aging: How science and technology studies and gerontechnology might benefit each other"
+      ],
+      "DOI": "10.4017/gt.2010.09.02.222.00"
+    },
+    {
+      "score": 0.3783783783783784,
+      "title": [
+        "How Rhetoric and Sociology Rediscovered Each Other"
+      ],
+      "DOI": "10.36019/9780813569284-010"
+    },
+    {
+      "score": 0.3373493975903614,
+      "title": [
+        "This is How We Loved each other"
+      ],
+      "DOI": "10.2753/csa0009-4625140212"
+    },
+    {
+      "score": 0.287292817679558,
+      "title": [
+        "Reading Lives: How the Personal Might be Social"
+      ],
+      "DOI": "10.1177/003803859302700102"
+    }
+  ]
+}

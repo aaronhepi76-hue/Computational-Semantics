@@ -1,0 +1,3453 @@
+{
+  "query": {
+    "key": "goldman1999knowledge",
+    "title": "Knowledge in a Social World",
+    "year": 1999,
+    "domain": "social_epistemology_book"
+  },
+  "match_score": 1.0,
+  "status": "direct_doi_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          4
+        ]
+      ],
+      "date-time": "2026-12-04T04:26:49Z",
+      "timestamp": 1796358409950,
+      "version": "4.11.3"
+    },
+    "edition-number": "1",
+    "reference-count": 486,
+    "publisher": "Oxford University PressOxford",
+    "isbn-type": [
+      {
+        "value": "0198238207",
+        "type": "print"
+      },
+      {
+        "value": "9780198238201",
+        "type": "print"
+      },
+      {
+        "value": "9780191597527",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [
+        [
+          1999,
+          1,
+          14
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>A certain conception of social epistemology is articulated and applied to numerous social arenas. This conception retains epistemology's traditional interest in truth and reliable inquiry, but replaces its customary emphasis on solitary knowers with a focus on social institutions and interpersonal practices. Postmodernism, science studies, and pragmatism pose worries about the meaning and attainability of objective truth and knowledge. After laying these concerns to rest, “veritistic” social epistemology is advanced as a normative discipline seeking practices and institutions that would best foster knowledge. The book explores forms and methods of communication, including norms of argumentation, information technology, and institutional structures governing speech and the media. Social dimensions of knowledge quests are explored in science, law, democracy, and education. The book examines popular topics in contemporary epistemology such as testimony and Bayesianism, while breaking new ground by connecting epistemology with historically unrelated branches of philosophy such as political and legal theory. Democracy's success, it is argued, requires the attainment of certain epistemic desiderata, and substantive justice depends on well‐chosen procedures of legal evidence.</jats:p>",
+    "DOI": "10.1093/0198238207.001.0001",
+    "type": "edited-book",
+    "created": {
+      "date-parts": [
+        [
+          2003,
+          10,
+          21
+        ]
+      ],
+      "date-time": "2003-10-21T20:31:03Z",
+      "timestamp": 1066768263000
+    },
+    "source": "Crossref",
+    "is-referenced-by-count": 1203,
+    "title": [
+      "Knowledge in a Social World"
+    ],
+    "prefix": "10.1093",
+    "author": [
+      {
+        "given": "Alvin I.",
+        "family": "Goldman",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Arizona"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "286",
+    "published-online": {
+      "date-parts": [
+        [
+          2003,
+          11,
+          1
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2027173",
+        "article-title": "Why Dialogue?",
+        "author": "Ackerman,",
+        "year": "1989",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1879431",
+        "article-title": "The Market for ‘Lemons’: Quality Uncertainty and the Market Mechanism.",
+        "author": "Akerlof,",
+        "year": "1970",
+        "journal-title": "Quarterly Journal of Economics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Trouble on Track Two: Incidental Regulations of Speech and Free Speech Theory.",
+        "author": "Alexander,",
+        "year": "1993",
+        "journal-title": "Hastings Law Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The American People and Foreign Policy",
+        "author": "Almond,",
+        "year": "1960"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Epistemic Justification",
+        "author": "Alston,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Reliability of Sense Perception",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Realist Conception of Truth",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Constitution and Criminal Procedure: First Principles",
+        "author": "Amar,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Model Rules of Professional Conduct.",
+        "author": "American",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Value in Ethics and Economics",
+        "author": "Anderson,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Courts on Trial: The Clash of Medical Evidence and the Law in Breast Implant Cases",
+        "author": "Angell,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Telling the Truth about History",
+        "author": "Appleby,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Works of Aristotle",
+        "author": "Aristotle",
+        "year": "1924"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00131728709335717",
+        "article-title": "Teaching Democracy Through Participation: The Crucial Role of Interest.",
+        "author": "Arnstine,",
+        "year": "1987",
+        "journal-title": "Educational Forum"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/aristoteliansupp/24.1.111",
+        "article-title": "Truth.",
+        "author": "Austin,",
+        "year": "1950",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Evolution of Cooperation",
+        "author": "Axelrod,",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-349-01903-8",
+        "volume-title": "The Concept of a Person and Other Essays",
+        "author": "Ayer,",
+        "year": "1963"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Media Monopoly",
+        "author": "Bagdikian,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Game Theory and the Law",
+        "author": "Baird,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Advertising and a Democratic Press",
+        "author": "Baker,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Wittgenstein, Rules, Grammar, and Necessity",
+        "author": "Baker,",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Insights in Decision Making",
+        "author": "Bar‐Hillel,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Rationality and Relativism",
+        "author": "Barnes,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2944880",
+        "article-title": "Electoral Competition with Informed and Uninformed Voters.",
+        "author": "Baron,",
+        "year": "1994",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2111700",
+        "article-title": "Uninformed Votes: Information Effects in Presidential Elections.",
+        "author": "Bartels,",
+        "year": "1996",
+        "journal-title": "American Journal of Political Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110839807",
+        "volume-title": "From Axiom to Dialogue",
+        "author": "Barth,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/796542",
+        "article-title": "The Republican Revival and Racial Politics",
+        "author": "Bell,",
+        "year": "1988",
+        "journal-title": "Yale Law Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Habermas and the Public Sphere",
+        "author": "Benhabib,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Copyright, Public Policy, and the Scholarly Community",
+        "author": "Bennett,",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Voting: A Study of Opinion Formation in a Presidential Campaign",
+        "author": "Berelson,",
+        "year": "1954"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00187435",
+        "article-title": "Condorcet's Jury Theorem, Dependency Among Jurors.",
+        "author": "Berg,",
+        "year": "1993",
+        "journal-title": "Social Choice and Welfare"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Argumentation Illuminated",
+        "author": "Biro,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Commentaries on the Laws of England",
+        "author": "Blackstone,",
+        "year": "1765"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0277(95)00678-R",
+        "article-title": "How Heritability Misleads about Race.",
+        "author": "Block,",
+        "year": "1995",
+        "journal-title": "Cognition"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Knowledge and Social Imagery",
+        "author": "Bloor,",
+        "year": "1976"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "The Strengths of the Strong Programme.",
+        "year": "1981",
+        "journal-title": "Philosophy of the Social Sciences"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185488",
+        "article-title": "The Status of Content.",
+        "author": "Boghossian,",
+        "year": "1990",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Structure of Empirical Knowledge",
+        "author": "BonJour,",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00174775",
+        "article-title": "On the Current Status of Scientific Realism.",
+        "author": "Boyd,",
+        "year": "1983",
+        "journal-title": "Erkenntnis"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Shamans, Software, and Spleens",
+        "author": "Boyle,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Making it Explicit",
+        "author": "Brandom,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Legal Theory, Legal Interpretation, and Judicial Review.",
+        "author": "Brink,",
+        "year": "1985",
+        "journal-title": "Philosophy and Public Affairs"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Commercial Connection: Advertising and the American Mass Media",
+        "author": "Brown,",
+        "year": "1979"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/01638539009544749",
+        "article-title": "Gender, Politeness, and Confrontation in Tenejapa.",
+        "author": "Brown,",
+        "year": "1990",
+        "journal-title": "Discourse Processes"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Collaborative Learning: Higher Education, Interdependence, and the Authority of Knowledge",
+        "author": "Bruffee,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185680",
+        "article-title": "Content Preservation.",
+        "author": "Burge,",
+        "year": "1993",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Agent Sourcebook",
+        "author": "Caglayan,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Logical Foundations of Probability",
+        "author": "Carnap,",
+        "year": "1950"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0198247044.001.0001",
+        "volume-title": "How the Laws of Physics Lie",
+        "author": "Cartwright,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.113.3.403",
+        "article-title": "Suggestibility of the Child Witness: A Historical Review and Synthesis.",
+        "author": "Ceci,",
+        "year": "1993",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Evidentiality: The Linguistic Coding of Epistemology",
+        "author": "Chafe,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Science and Its Fabrication",
+        "author": "Chalmers,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Telling the Truth: Why our Culture and Our Country Have Stopped Making Sense—and What We Can Do About It",
+        "author": "Cheney,",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Voting and Democracy.",
+        "author": "Christiano,",
+        "year": "1995",
+        "journal-title": "Canadian Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Rule of the Many",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Testimony",
+        "author": "Coady,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/466560",
+        "article-title": "The Problem of Social Cost.",
+        "author": "Coase,",
+        "year": "1960",
+        "journal-title": "Journal of Law and Economics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/292815",
+        "article-title": "An Epistemic Conception of Democracy.",
+        "author": "Cohen,",
+        "year": "1986",
+        "journal-title": "Ethics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Making Science: Between Nature and Society",
+        "author": "Cole,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/292814",
+        "article-title": "Democracy and Social Choice.",
+        "author": "Coleman,",
+        "year": "1986",
+        "journal-title": "Ethics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Law and Interpretation",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/030631278101100101",
+        "article-title": "Stages in the Empirical Programme of Relativism.",
+        "author": "Collins,",
+        "year": "1981",
+        "journal-title": "Social Studies of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Condorcet,",
+        "author": "Marie",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02691729108578604",
+        "article-title": "Epistemology, Psychology, and Goldman.",
+        "author": "Corlett,",
+        "year": "1991",
+        "journal-title": "Social Epistemology"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Knowledge and the State of Nature",
+        "author": "Craig,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/he.36919771703",
+        "author": "Cross,",
+        "year": "1977",
+        "journal-title": "New Directions for Higher Education"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Evidence Law Adrift",
+        "author": "Damaska,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Thinking and Learning Skills: Relating Instruction to Basic Research",
+        "author": "Dansereau,",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1093/oso/9780195079241.001.0001",
+        "volume-title": "Correspondence and Disquotation",
+        "author": "David,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Essays on Actions and Events",
+        "author": "Davidson,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2285509",
+        "article-title": "Reaching a Consensus.",
+        "author": "De",
+        "year": "1974",
+        "journal-title": "Journal of the American Statistical Association"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Of Grammatology",
+        "author": "Derrida,",
+        "year": "1976"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Realism and Truth",
+        "author": "Devitt,",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "The Biological Basis of Behavior.",
+        "author": "de",
+        "year": "1996",
+        "journal-title": "Chronicle of Higher Education"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1037/14633-000",
+        "volume-title": "Interest and Effort in Education",
+        "author": "Dewey,",
+        "year": "1913"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Democracy and Education",
+        "year": "1916"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Logic: The Theory of Inquiry",
+        "year": "1938"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Reconstruction in Philosophy",
+        "year": "1957"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.663642",
+        "article-title": "Statistical Problems in ESP Research.",
+        "author": "Diaconis,",
+        "year": "1978",
+        "journal-title": "Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "An Economic Theory of Democracy",
+        "author": "Downs,",
+        "year": "1957"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Galileo Studies: Personality, Tradition and Revolution",
+        "author": "Drake,",
+        "year": "1970"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Seeing and Knowing",
+        "author": "Dretske,",
+        "year": "1969"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Knowledge and the Flow of Information",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Michel Foucault: Beyond Structuralism and Hermeneutics",
+        "author": "Dreyfus,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Truth and Meaning",
+        "author": "Dummett,",
+        "year": "1976"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1598947",
+        "article-title": "The Model of Rules.",
+        "author": "Dworkin,",
+        "year": "1967",
+        "journal-title": "University of Chicago Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Taking Rights Seriously",
+        "year": "1977"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Bayes or Bust?",
+        "author": "Earman,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "A Concept of Critical Thinking.",
+        "author": "Ennis,",
+        "year": "1962",
+        "journal-title": "Harvard Educational Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Democracy Without Citizens: Media and the Decay of American Politics",
+        "author": "Entman,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185349",
+        "article-title": "Democracy without Preference.",
+        "author": "Estlund,",
+        "year": "1990",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2274427",
+        "article-title": "Tarski on Truth and Logical Consequence.",
+        "author": "Etchemendy,",
+        "year": "1988",
+        "journal-title": "Journal of Symbolic Logic"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Breaking the News: How the Media Undermine American Democracy",
+        "author": "Fallows,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Beyond All Reason: The Radical Assault on Truth in American Law",
+        "author": "Farber,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Federal Rules of Evidence for United States Courts and Magistrates",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00372404",
+        "article-title": "Evidentialism.",
+        "author": "Feldman,",
+        "year": "1985",
+        "journal-title": "Philosophical Studies"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00124924",
+        "article-title": "Incumbent Performance and Electoral Control.",
+        "author": "Ferejohn,",
+        "year": "1986",
+        "journal-title": "Public Choice"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Information and Democratic Processes",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Minnesota Studies in the Philosophy of Science",
+        "author": "Feyerabend,",
+        "year": "1962"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00309212",
+        "article-title": "The Dependence of the Conjunction Fallacy on Subtle Linguistic Factors.",
+        "author": "Fiedler,",
+        "year": "1988",
+        "journal-title": "Psychological Research"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Fact, Science and Morality",
+        "author": "Field,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/mind/103.411.249",
+        "article-title": "Deflationist Views of Meaning and Content.",
+        "year": "1994",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185788",
+        "article-title": "Disquotational Truth and Factually Defective Discourse.",
+        "year": "1994",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Disunity of Science",
+        "author": "Fine,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Retrospective Voting in American National Elections",
+        "author": "Fiorina,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scholarly Publishing: The Electronic Frontier",
+        "author": "Fisher,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1341435",
+        "article-title": "Reconstructing the Fair Use Doctrine.",
+        "author": "Fisher,",
+        "year": "1988",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Democracy and Deliberation: New Directions for Democratic Reform",
+        "author": "Fishkin,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1341094",
+        "article-title": "Why the State?",
+        "author": "Fiss,",
+        "year": "1987",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/796816",
+        "article-title": "State Activism and State Censorship.",
+        "year": "1991",
+        "journal-title": "Yale Law Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Thinking Fragments: Psychoanalysis, Feminism, and Postmodernism in the Contemporary West",
+        "author": "Flax,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminism/Postmodernism",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Modularity of Mind",
+        "author": "Fodor,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289162",
+        "article-title": "Observation Reconsidered.",
+        "year": "1984",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The History of Sexuality",
+        "author": "Foucault,",
+        "year": "1978"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Discipline and Punish",
+        "year": "1979"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1006/jeem.1993.1001",
+        "article-title": "An Experimental Investigation of the Hahn‐Noll Revenue Neutral Auction for Emissions Licenses.",
+        "author": "Franciosi,",
+        "year": "1993",
+        "journal-title": "Journal of Environmental Economics and Management"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Courts on Trial",
+        "author": "Frank,",
+        "year": "1949"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminism/Postmodernism",
+        "author": "Fraser,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Golden Bough: A Study in Magic and Religion",
+        "author": "Frazer,",
+        "year": "1959"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Knowing from Words",
+        "author": "Fricker,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/mind/104.414.393",
+        "article-title": "Telling and Trusting: Reductionism and Anti‐Reductionism in the Epistemology of Testimony",
+        "year": "1995",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/796360",
+        "article-title": "Route Analysis of Credibility and Hearsay.",
+        "author": "Friedman,",
+        "year": "1987",
+        "journal-title": "Yale Law Journal"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Gateways to Knowledge",
+        "author": "Frye,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scholarly Publishing: The Electronic Frontier",
+        "author": "Fuchs,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Social Epistemology",
+        "author": "Fuller,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "How Experiments End",
+        "author": "Galison,",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Economics of Information in the Networked Environment",
+        "author": "Garson,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2183506",
+        "article-title": "Ascriptivism.",
+        "author": "Geach,",
+        "year": "1960",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1143887",
+        "article-title": "‘Junk Science’: The Criminal Cases.",
+        "author": "Gianelli,",
+        "year": "1993",
+        "journal-title": "Journal of Criminal Law and Criminology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Daubert: Interpreting the Federal Rules of Evidence.",
+        "year": "1994",
+        "journal-title": "Cardozo Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Understanding Scientific Reasoning",
+        "author": "Giere,",
+        "year": "1979"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Explaining Science",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "European Review of Social Psychology",
+        "author": "Gigerenzer,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Presentation and Content: The Use of Base Rates as a Continuous Variable.",
+        "year": "1988",
+        "journal-title": "Journal of Experimental Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Empire of Chance: How Probability Changed Science and Everyday Life",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "On Social Facts",
+        "author": "Gilbert,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "How We Know What Isn't So",
+        "author": "Gilovich,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Digital Literacy",
+        "author": "Gilster,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Gateways to Knowledge",
+        "author": "Ginsparg,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Theory of Human Action",
+        "author": "Goldman,",
+        "year": "1970"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2025679",
+        "article-title": "Discrimination and Perceptual Knowledge.",
+        "year": "1976",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2025838",
+        "article-title": "Epistemics: The Regulative Theory of Cognition.",
+        "year": "1978",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Epistemology and Cognition",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00485444",
+        "article-title": "Foundations of Social Epistemics.",
+        "year": "1987",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2026984",
+        "article-title": "Epistemic Paternalism: Communication Control in Law and Society.",
+        "year": "1991",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Liaisons: Philosophy Meets the Cognitive and Social Sciences",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2940949",
+        "article-title": "Argumentation and Social Epistemology",
+        "year": "1994",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "PSA 1994",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3312463",
+        "article-title": "Action and Crime: A Fine‐Grained Approach.",
+        "year": "1994",
+        "journal-title": "University of Pennsylvania Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics199523117",
+        "article-title": "Social Epistemology, Interests, and Truth.",
+        "year": "1995",
+        "journal-title": "Philosophical Topics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophy of Education 1995",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/392570",
+        "article-title": "Science, Publicity, and Consciousness.",
+        "year": "1997",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1352325200000343",
+        "article-title": "Speech, Truth and the Free Market for Ideas.",
+        "year": "1996",
+        "journal-title": "Legal Theory"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00375996",
+        "article-title": "An Economic Model of Scientific Activity and Truth Acquisition.",
+        "year": "1991",
+        "journal-title": "Philosophical Studies"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0167-7152(91)90030-U",
+        "article-title": "Results on Inquiry and Truth Possession.",
+        "year": "1991",
+        "journal-title": "Statistics and Probability Letters"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The News at Any Cost: How Journalists Compromise Their Ethics to Shape the News",
+        "author": "Goldstein,",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Ways of Worldmaking",
+        "author": "Goodman,",
+        "year": "1978"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Of Mind and Other Matters",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Mismeasure of Man",
+        "author": "Gould,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Beyond the Culture Wars: How Teaching the Conflicts can Revitalize American Education",
+        "author": "Graff,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Speech, Crime and the Uses of Language",
+        "author": "Greenawalt,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Law and Objectivity",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Studies in the Way of Words",
+        "author": "Grice,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Higher Superstition: The Academic Left and its Quarrels with Science",
+        "author": "Gross,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Prosentential Theory of Truth",
+        "author": "Grover,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF01209340",
+        "article-title": "A Prosentential Theory of Truth.",
+        "year": "1975",
+        "journal-title": "Philosophical Studies"
+      },
+      {
+        "key": "2022081219434136000_",
+        "unstructured": "Günthner, Susanne (1993). “The Negotiation of Dissent in Intercultural Communication—An Analysis of Chinese–German Conversation”, paper presented at the International Pragmatics Association conference, Kobe, Japan."
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophical Perspectives, 7: Language and Logic",
+        "author": "Gupta,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Multiculturalism and the “Politics of Recognition.”",
+        "author": "Gutmann,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Theory of Communicative Action",
+        "author": "Habermas,",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Moral Consciousness and Communicative Action",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Between Facts and Norms",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1017/CBO9780511814563",
+        "volume-title": "Representing and Intervening",
+        "author": "Hacking,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Fallacies",
+        "author": "Hamblin,",
+        "year": "1970"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1755-2567.1971.tb00065.x",
+        "article-title": "Mathematical Models of Dialogue",
+        "year": "1971",
+        "journal-title": "Theoria"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Whose Science? Whose Knowledge?",
+        "author": "Harding,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "After the Neutral Ideal: Science, Politics, and ‘Strong Objectivity’.",
+        "year": "1992",
+        "journal-title": "Social Research"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2026523",
+        "article-title": "Epistemic Dependence.",
+        "author": "Hardwig,",
+        "year": "1985",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Mathematician's Apology",
+        "author": "Hardy,",
+        "year": "1941"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Confidentiality Orders",
+        "author": "Hare,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2183532",
+        "article-title": "The Inference to the Best Explanation.",
+        "author": "Harman,",
+        "year": "1965",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Change in View",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scholarly Publishing: The Electronic Frontier",
+        "author": "Harnad,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1338225",
+        "article-title": "Positivism and the Separation of Law and Morals.",
+        "author": "Hart,",
+        "year": "1958",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Concept of Law",
+        "year": "1961"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Discovering Reality",
+        "author": "Hartsock,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Mind of One's Own: Feminist Essays on Reason and Objectivity",
+        "author": "Haslanger,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics19952324",
+        "article-title": "Ontology and Social Construction.",
+        "year": "1995",
+        "journal-title": "Philosophical Topics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/harvard.9780674865945",
+        "volume-title": "Inside the Jury",
+        "author": "Hastie,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Evolution of Communication",
+        "author": "Hauser,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/494523",
+        "article-title": "Knowers, Knowing, Known: Feminist Theory and Claims of Truth.",
+        "author": "Hawkesworth,",
+        "year": "1989",
+        "journal-title": "Signs: Journal of Women in Culture and Society"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Howell's State Trials",
+        "author": "Hawles,",
+        "year": "1811"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Individualism and Economic Order",
+        "author": "Hayek,",
+        "year": "1948"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/scientificamerican0397-68",
+        "article-title": "Interfaces for Searching the Web.",
+        "author": "Hearst,",
+        "year": "1997",
+        "journal-title": "Scientific American"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Goodbye to Deconstruction.",
+        "author": "Hegland,",
+        "year": "1985",
+        "journal-title": "Southern California Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(72)90011-4",
+        "article-title": "Universals in Color Naming and Memory.",
+        "author": "Heider,",
+        "year": "1972",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Aspects of Scientific Explanation",
+        "author": "Hempel,",
+        "year": "1965"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Manufacturing Consent: The Political Economy of the Mass Media",
+        "author": "Herman,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Bell Curve: Intelligence and Class Structure in America",
+        "author": "Herrnstein,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Revolutions and Reconstructions in the Philosophy of Science",
+        "author": "Hesse,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2215730",
+        "article-title": "Review of Truth and Objectivity.",
+        "author": "Horgan,",
+        "year": "1995",
+        "journal-title": "Nous"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Rationality and Relativism",
+        "author": "Horton,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Truth",
+        "author": "Horwich,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Companion to Epistemology",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Review of Wright's ‘Truth and Objectivity’",
+        "year": "1993",
+        "journal-title": "Times Literary Supplement"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophical Perspectives, 10: Metaphysics",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scientific Reasoning: The Bayesian Approach",
+        "author": "Howson,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminist Approaches to Science",
+        "author": "Hrdy,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "author": "Hume,",
+        "year": "1972"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7551/mitpress/1881.001.0001",
+        "volume-title": "Cognition in the Wild",
+        "author": "Hutchins,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Higher Learning in America",
+        "author": "Hutchins,",
+        "year": "1936"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-349-18995-3",
+        "volume-title": "After the Great Divide: Modernism, Mass Culture, and Postmodernism",
+        "author": "Huyssen,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1372344",
+        "article-title": "The Marketplace of Ideas: A Legitimizing Myth.",
+        "author": "Ingber,",
+        "year": "1984",
+        "journal-title": "Duke University Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1515/9783110867718.229",
+        "volume-title": "Argumentation: Across the Lines of Discipline",
+        "author": "Jacobs,",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminist Politics and Human Nature",
+        "author": "Jaggar,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "author": "James,",
+        "year": "1975"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Meaning of Truth",
+        "year": "1909"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Copyright and the NII",
+        "author": "Jaszi,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.88.1.67",
+        "article-title": "Reality Monitoring.",
+        "author": "Johnson,",
+        "year": "1981",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Myth of Harmony: Conflict Discourse in Japanese.",
+        "author": "Jones,"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Logic and Contemporary Rhetoric",
+        "author": "Kahane,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/h0034747",
+        "article-title": "On the Psychology of Prediction.",
+        "author": "Kahneman,",
+        "year": "1973",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Judgment under Uncertainty: Heuristics and Biases",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The American Jury",
+        "author": "Kalven,",
+        "year": "1966"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1289987",
+        "author": "Kamisar,",
+        "year": "1995",
+        "journal-title": "Michigan Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Personal Influence",
+        "author": "Katz,",
+        "year": "1955"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1340104",
+        "article-title": "Form and Substance in Private Law Adjudication.",
+        "author": "Kennedy,",
+        "year": "1976",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "An Autopsy of Scientific Evidence in a Post‐Daubert World.",
+        "author": "Kesan,",
+        "year": "1996",
+        "journal-title": "Georgetown Law Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/harvard.9780674497764",
+        "volume-title": "The Responsible Electorate: Rationality in Presidential Voting, 1936–1960",
+        "author": "Key,",
+        "year": "1966"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9780511625220",
+        "volume-title": "Supervenience and Mind",
+        "author": "Kim,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Theories of Truth",
+        "author": "Kirkham,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Abusing Science: The Case Against Creationism",
+        "author": "Kitcher,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2026796",
+        "article-title": "The Division of Cognitive Labor.",
+        "year": "1990",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Persuading Science: the Art of Scientific Rhetoric",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Advancement of Science",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S0140525X00041157",
+        "article-title": "The Base Rate Fallacy Reconsidered: Descriptive, Normative and Methodological Challenges.",
+        "author": "Koehler,",
+        "year": "1996",
+        "journal-title": "Behavioral and Brain Sciences"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "In Quests Outside Mainstream, Medical Projects Rewrite Rules.",
+        "author": "Kolata,",
+        "year": "1996",
+        "journal-title": "New York Times"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Judge Dismisses Implant Evidence.",
+        "year": "1996",
+        "journal-title": "New York Times"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF01064485",
+        "article-title": "Epistemic Normativity.",
+        "author": "Kornblith,",
+        "year": "1993",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Midwest Studies in Philosophy",
+        "year": "1998"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Image and Mind",
+        "author": "Kosslyn,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-0531(77)90011-4",
+        "article-title": "A Dynamical Model of Political Equilibrium.",
+        "author": "Kramer,",
+        "year": "1977",
+        "journal-title": "Journal of Economic Theory"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3480606",
+        "article-title": "Legal Indeterminacy.",
+        "author": "Kress,",
+        "year": "1989",
+        "journal-title": "California Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Wittgenstein on Rules and Private Language",
+        "author": "Kripke,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/467583",
+        "article-title": "Mistake, Disclosure, Information and the Law of Contracts.",
+        "author": "Kronman,",
+        "year": "1978",
+        "journal-title": "Journal of Legal Studies"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(83)90022-7",
+        "article-title": "The Freezing and Unfreezing of Lay Inferences: Effects on Impressional Primacy, Ethnic Stereotyping, and Numerical Anchoring.",
+        "author": "Kruglanski,",
+        "year": "1983",
+        "journal-title": "Journal of Experimental Social Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Structure of Scientific Revolutions",
+        "author": "Kuhn,",
+        "year": "1962"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Essential Tension",
+        "year": "1977"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.108.3.480",
+        "article-title": "The Case for Motivated Reasoning.",
+        "author": "Kunda,",
+        "year": "1990",
+        "journal-title": "Psychological Bulletin"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0022-1031(89)90023-1",
+        "article-title": "Motivated Changes in the Self‐Concept.",
+        "year": "1989",
+        "journal-title": "Journal of Experimental Social Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2108468",
+        "article-title": "Reliabilism and Circularity.",
+        "author": "Lammenranta,",
+        "year": "1996",
+        "journal-title": "Philosophy and Phenomenological Research"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Torture and Plea Bargaining.",
+        "author": "Langbein,",
+        "year": "1980",
+        "journal-title": "The Public Interest"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1599518",
+        "article-title": "The German Advantage in Civil Procedure",
+        "year": "1985",
+        "journal-title": "University of Chicago Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Science in Action",
+        "author": "Latour,",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Laboratory Life: The Construction of Scientific Facts",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/288975",
+        "article-title": "A Confutation of Convergent Realism.",
+        "author": "Laudan,",
+        "year": "1981",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Minnesota Studies in the Philosophy of Science",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Handbook of Experimental Economics",
+        "author": "Ledyard,",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-94-009-8520-9",
+        "volume-title": "Rational Consensus in Science and Society",
+        "author": "Lehrer,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Companion to Philosophy of Law and Legal Theory",
+        "author": "Leiter,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1288024",
+        "article-title": "Modeling Relevance.",
+        "author": "Lempert,",
+        "year": "1977",
+        "journal-title": "Michigan Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Counterfactuals",
+        "author": "Lewis,",
+        "year": "1973"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/3327010",
+        "article-title": "Truth and Significance.",
+        "author": "Lewy,",
+        "year": "1947",
+        "journal-title": "Analysis"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Science as Evidence.",
+        "author": "Loevinger,",
+        "year": "1995",
+        "journal-title": "Jurimetrics Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Memory Distortion: How Minds, Brains and Societies Reconstruct the Past",
+        "author": "Loftus,",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0278-7393.4.1.19",
+        "article-title": "Semantic Integration of Verbal Information into a Visual Memory.",
+        "year": "1978",
+        "journal-title": "Journal of Experimental Psychology: Human Learning and Memory"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1515/9780691209753",
+        "volume-title": "Science as Social Knowledge",
+        "author": "Longino,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.37.11.2098",
+        "article-title": "Biased Assimilation and Attitude Polarization: The Effects of Prior Theories on Subsequently Considered Evidence.",
+        "author": "Lord,",
+        "year": "1979",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Lawyers and Justice: An Ethical Study",
+        "author": "Luban,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2944882",
+        "article-title": "Shortcuts Versus Encyclopedias: Information and Voting Behavior in California Insurance Reform Elections.",
+        "author": "Lupia,",
+        "year": "1994",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00048409712347771",
+        "article-title": "Testimony, Induction, and Folk Psychology.",
+        "author": "Lyons,",
+        "year": "1997",
+        "journal-title": "Australasian Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Postmodern Condition: A Report on Knowledge",
+        "author": "Lyotard,",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Shadow Jury at Work",
+        "author": "McCabe,",
+        "year": "1974"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1911327",
+        "article-title": "Policy Related Voting and Electoral Equilibrium.",
+        "author": "McKelvey,",
+        "year": "1975",
+        "journal-title": "Econometrica"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2131005",
+        "article-title": "Information, Electoral Equilibria, and the Democratic Ideal.",
+        "year": "1986",
+        "journal-title": "Journal of Politics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Statistics in Britain: 1865–1930, The Social Construction of Scientific Knowledge",
+        "author": "Mackenzie,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "The Dialectics of Logic.",
+        "author": "Mackenzie,",
+        "year": "1981",
+        "journal-title": "Logique et Analyse"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00873257",
+        "article-title": "Reasoning and Logic.",
+        "year": "1989",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Ethics: Inventing Right and Wrong",
+        "author": "Mackie,",
+        "year": "1977"
+      },
+      {
+        "key": "2022081219434136000_",
+        "unstructured": "MacKie‐Mason, Jeffrey, and Riveros, Juan (1997). “Economics and Electronic Access to Scholarly Information”, paper presented at the Conference on Economics of Digital Information and Intellectual Property."
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scholarly Publishing on the Electronic Networks",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Toward a Feminist Theory of the State",
+        "author": "MacKinnon,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Critical Thinking and Education",
+        "author": "McPeck,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Nature of Existence",
+        "author": "McTaggart,",
+        "year": "1921"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1145/176789.176792",
+        "article-title": "Agents that Reduce Work and Information Overload.",
+        "author": "Maes,",
+        "year": "1994",
+        "journal-title": "Communications of the ACM"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Towards an Anthropology of Epistemology.",
+        "author": "Maffie,",
+        "year": "1995",
+        "journal-title": "Philosophical Forum"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.38.2.231",
+        "article-title": "Base Rates Can Affect Individual Predictions.",
+        "author": "Manis,",
+        "year": "1980",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0010-0285(78)90018-X",
+        "article-title": "Processing Interactions and Lexical Access During Word Recognition in Continuous Speech.",
+        "author": "Marslen‐Wilson,",
+        "year": "1978",
+        "journal-title": "Cognitive Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00128148",
+        "article-title": "Argument as Inquiry and Argument as Persuasion.",
+        "author": "Meiland,",
+        "year": "1989",
+        "journal-title": "Argumentation"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "On Liberty, Representative Government, The Subjection of Women",
+        "author": "Mill,",
+        "year": "1960"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/bjps/25.2.178",
+        "article-title": "On the Comparison of False Theories by their Bases.",
+        "author": "Miller,",
+        "year": "1974",
+        "journal-title": "British Journal for the Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Information Pooling and Group Decision Making",
+        "author": "Miller,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2185978",
+        "article-title": "The Norms of Reason.",
+        "author": "Miller,",
+        "year": "1995",
+        "journal-title": "Philosophical Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1952717",
+        "article-title": "Constituency Influence in Congress.",
+        "author": "Miller,",
+        "year": "1963",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Complete Prose Works of John Milton",
+        "author": "Milton,",
+        "year": "1959"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.3817/0987073079",
+        "article-title": "Law Turning Outward.",
+        "author": "Minow,",
+        "year": "1987",
+        "journal-title": "Telos"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "A Natural Law Theory of Interpretation.",
+        "author": "Moore,",
+        "year": "1985",
+        "journal-title": "Southern California Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1228741",
+        "article-title": "The Interpretive Turn in Modern Theory: A Turn for the Worse?",
+        "year": "1989",
+        "journal-title": "Stanford Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Public Choice",
+        "author": "Mueller,",
+        "year": "1979"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "No Contest: Corporate Lawyers and the Perversion of Justice in America",
+        "author": "Nader,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "History on Trial: Culture Wars and the Teaching of the Past",
+        "author": "Nash,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminism/Postmodernism",
+        "author": "Nicholson,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289048",
+        "article-title": "What Shall We Do with Verisimilitude?",
+        "author": "Niiniluoto,",
+        "year": "1982",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Human Inference",
+        "author": "Nisbett,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.90.4.339",
+        "article-title": "The Use of Statistical Heuristics in Everyday Inductive Reasoning.",
+        "year": "1983",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2526438",
+        "article-title": "Optimal Decision Rules in Uncertain Dichotomous Choice Situations.",
+        "author": "Nitzan,",
+        "year": "1982",
+        "journal-title": "International Economic Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Deconstruction and the Interests of Theory",
+        "author": "Norris,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophical Explanations",
+        "author": "Nozick,",
+        "year": "1981"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Cultivating Humanity: A Classical Defense of Reform in Liberal Education",
+        "author": "Nussbaum,",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-94-009-4658-3",
+        "volume-title": "Likeness to Truth",
+        "author": "Oddie,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "African Philosophy: The Essential Readings",
+        "author": "Onyewuenyi,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1163/9789004452268",
+        "volume-title": "Sage Philosophy: Indigenous Thinkers and Modern Debate on African Philosophy",
+        "author": "Oruka,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Nineteen Eighty‐Four",
+        "author": "Orwell,",
+        "year": "1949"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1953990",
+        "article-title": "Reciprocal Effects of Policy Preferences, Party Loyalties, and the Vote.",
+        "author": "Page,",
+        "year": "1979",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1956018",
+        "article-title": "Effects of Public Opinion on Policy.",
+        "year": "1983",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Rational Public",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Out of Order",
+        "author": "Patterson,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Critical Thinking: Fundamental to Education for a Free Society.",
+        "author": "Paul,",
+        "year": "1984",
+        "journal-title": "Educational Leadership"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "African Divination Systems: Ways of Knowing",
+        "author": "Peek,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Collected Papers",
+        "author": "Peirce,"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "‘And The Whole Earth Was of One Language’—A Broad View of Dispute Resolution.",
+        "author": "Perritt,",
+        "year": "1984",
+        "journal-title": "Villanova Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1007/978-1-4612-4964-1",
+        "volume-title": "Communication and Persuasion: Central and Peripheral Routes to Attitude Change",
+        "author": "Petty,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Advances in Experimental Psychology",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Constructing Quarks: A Sociological History of Particle Physics",
+        "author": "Pickering,",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/004839318501500203",
+        "article-title": "Theory Testing in Science—The Case of the Solar Neutrinos.",
+        "author": "Pinch,",
+        "year": "1985",
+        "journal-title": "Philosophy of Social Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.1037/e412952005-009",
+        "volume-title": "The Language Instinct: How the Mind Creates Language",
+        "author": "Pinker,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289827",
+        "author": "Pinnick,",
+        "year": "1994",
+        "journal-title": "Philosophy of Science."
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Human Factors in Computing Systems: Mosaic of Creativity",
+        "author": "Pirolli,",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0195078640.001.0001",
+        "volume-title": "Warrant and Proper Function",
+        "author": "Plantinga,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2232168",
+        "article-title": "Externalities and Corrective Policies in Experimental Markets.",
+        "author": "Plott,",
+        "year": "1983",
+        "journal-title": "Economic Journal"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Contemporary Theories of Knowledge",
+        "author": "Pollock,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226772875.001.0001",
+        "volume-title": "The Reasoning Voter",
+        "author": "Popkin,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Objective Knowledge",
+        "author": "Popper,",
+        "year": "1972"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Meaning and the Moral Sciences",
+        "author": "Putnam,",
+        "year": "1978"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Reason, Truth and History",
+        "year": "1981",
+        "DOI": "10.1017/CBO9780511625398"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2940978",
+        "article-title": "Sense, Nonsense, and the Senses: An Inquiry into the Powers of the Human Mind.",
+        "year": "1994",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289812",
+        "article-title": "A Content‐Independent Explanation of Science's Effectiveness.",
+        "author": "Quillian,",
+        "year": "1994",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "From a Logical Point of View",
+        "author": "Quine,",
+        "year": "1953"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Word and Object",
+        "year": "1960"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophy of Logic",
+        "year": "1971"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Quiddities: An Intermittently Philosophical Dictionary",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Roadkill on the Electronic Highway: The Threat to the Mathematical Literature",
+        "author": "Quinn,",
+        "year": "1995",
+        "journal-title": "Notices of the American Mathematical Society"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1954283",
+        "article-title": "Decision‐Rules and Individual Values in Constitutional Choice.",
+        "author": "Rae,",
+        "year": "1969",
+        "journal-title": "American Political Science Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Foundations: Essays in Philosophy, Logic, Mathematics and Economics",
+        "author": "Ramsey,",
+        "year": "1978"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Games and Information",
+        "author": "Rasmusen,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/9780674042605",
+        "volume-title": "A Theory of Justice",
+        "author": "Rawls,",
+        "year": "1971"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Political Liberalism",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Morality of Freedom",
+        "author": "Raz,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "An Inquiry into the Human Mind",
+        "author": "Reid,",
+        "year": "1970"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Inquiry and Essays",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Coherence Theory of Truth",
+        "author": "Rescher,",
+        "year": "1973"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Methodological Pragmatism",
+        "year": "1977"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Virtual Community: Homesteading on the Electronic Frontier",
+        "author": "Rheingold,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Party Identification and Beyond",
+        "author": "Robertson,",
+        "year": "1976"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Philosophy and the Mirror of Nature",
+        "author": "Rorty,",
+        "year": "1979"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Objectivity, Relativism, and Truth",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-94-009-9053-1",
+        "volume-title": "One World and Our Knowledge of It",
+        "author": "Rosenberg,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/030631290020004001",
+        "article-title": "Deconstructing Quarks.",
+        "author": "Roth,",
+        "year": "1990",
+        "journal-title": "Social Studies of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "author": "Rousseau,",
+        "year": "1973"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1341305",
+        "article-title": "The Right of Privacy.",
+        "author": "Rubenfeld,",
+        "year": "1989",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Problems of Philosophy",
+        "author": "Russell,",
+        "year": "1912"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/978-3-642-48644-9",
+        "volume-title": "The Geometry of Voting",
+        "author": "Saari,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2108291",
+        "article-title": "Crispin Wright: Truth and Objectivity.",
+        "author": "Sainsbury,",
+        "year": "1996",
+        "journal-title": "Philosophy and Phenomenological Research"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Logic",
+        "author": "Salmon,",
+        "year": "1963"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Scientific Theories",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "The Copyright Grab.",
+        "author": "Samuelson,",
+        "year": "1996",
+        "journal-title": "Wired"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1925895",
+        "article-title": "The Pure Theory of Public Expenditure.",
+        "author": "Samuelson,",
+        "year": "1954",
+        "journal-title": "Review of Economics and Statistics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0022-3514.59.2.229",
+        "article-title": "Motivated Recruitment of Autobiographical Memory.",
+        "author": "Sanitioso,",
+        "year": "1990",
+        "journal-title": "Journal of Personality and Social Psychology"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Language",
+        "author": "Sapir,",
+        "year": "1921"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2026639",
+        "article-title": "Why Knowledge is Merely True Belief.",
+        "author": "Sartwell,",
+        "year": "1992",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Searching for Memory",
+        "author": "Schacter,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "A Man Without Words",
+        "author": "Schaller,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Party Government",
+        "author": "Schattschneider,",
+        "year": "1943"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Free Speech: A Philosophical Enquiry",
+        "author": "Schauer,",
+        "year": "1982"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Easy Cases.",
+        "year": "1985",
+        "journal-title": "Southern California Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Discourse and Its Discontents.",
+        "author": "Schauer,",
+        "year": "1997",
+        "journal-title": "Notre Dame Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Reason and Teaching",
+        "author": "Scheffler,",
+        "year": "1973"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Remnants of Meaning",
+        "author": "Schiffer,",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Socializing Epistemology",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Truth",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "For the Media, an Unsavory Story Tests Ideals and Stretches Limits.",
+        "author": "Scott,",
+        "year": "1998",
+        "journal-title": "New York Times"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/CBO9781139173452",
+        "volume-title": "Intentionality: An Essay in the Philosophy of Mind",
+        "author": "Searle,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Construction of Social Reality",
+        "year": "1995"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Handbook of Communication",
+        "author": "Sears,",
+        "year": "1973"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Science, Perception and Reality",
+        "author": "Sellars,",
+        "year": "1963"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289075",
+        "article-title": "The Concept of Observation in Science and in Philosophy.",
+        "author": "Shapere,",
+        "year": "1982",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7208/chicago/9780226148847.001.0001",
+        "volume-title": "A Social History of Truth",
+        "author": "Shapin,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Leviathan and the Air‐Pump: Hobbes, Boyle and the Experimental Life",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00118940",
+        "article-title": "Optimizing Group Judgmental Accuracy in the Presence of Interdependence.",
+        "author": "Shapley,",
+        "year": "1984",
+        "journal-title": "Public Choice"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "African Divination Systems: Ways of Knowing",
+        "author": "Shaw,",
+        "year": "1991"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.171.3972.701",
+        "article-title": "Mental Rotation of Three‐dimensional Objects.",
+        "author": "Shepard,",
+        "year": "1971",
+        "journal-title": "Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Educating Reason: Rationality, Critical Thinking, and Education",
+        "author": "Siegel,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Rationality Redeemed? Further Dialogues on an Educational Ideal",
+        "year": "1997"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1001/jama.277.15.1244",
+        "article-title": "Assessing, Controlling, and Assuring the Quality of Information on the Internet.",
+        "author": "Silberg,",
+        "year": "1997",
+        "journal-title": "Journal of the American Medical Association"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/796315",
+        "article-title": "The Player and the Cards: Nihilism and Legal Theory.",
+        "author": "Singer,",
+        "year": "1984",
+        "journal-title": "Yale Law Journal"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Cooperative Learning: Theory, Research and Practice",
+        "author": "Slavin,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Interaction in Cooperative Groups: The Theoretical Anatomy of Group Learning",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/02698599108573397",
+        "article-title": "Bloor's Bluff: Behaviorism and the Strong Programme.",
+        "author": "Slezak,",
+        "year": "1991",
+        "journal-title": "International Studies in the Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Sex and Friendship in Baboons",
+        "author": "Smuts,",
+        "year": "1985"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Political Science: The State of the Discipline II",
+        "author": "Sniderman,",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "volume-title": "Reasoning and Choice",
+        "year": "1991",
+        "DOI": "10.1017/CBO9780511720468"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/466856",
+        "article-title": "Transgressing the Boundaries: Towards a Transformative Hermeneutics of Quantum Gravity.",
+        "author": "Sokal,",
+        "year": "1996",
+        "journal-title": "Social Text"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "A Physicist Experiments with Cultural Studies",
+        "year": "1996",
+        "journal-title": "Lingua Franca"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/289680",
+        "article-title": "Scientific Rationality and Human Reasoning.",
+        "author": "Solomon,",
+        "year": "1992",
+        "journal-title": "Philosophy of Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1599797",
+        "article-title": "On the Indeterminacy Crisis: Critiquing Critical Dogma.",
+        "author": "Solum,",
+        "year": "1987",
+        "journal-title": "University of Chicago Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Midwest Studies in Philosophy",
+        "author": "Sommers,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2564618",
+        "article-title": "Putnam's Born‐again Realism.",
+        "year": "1997",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Market Signaling",
+        "author": "Spence,",
+        "year": "1974"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Relevance: Communication and Cognition",
+        "author": "Sperber,",
+        "year": "1986"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "author": "Sprat,",
+        "year": "1958"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198258995.001.0001",
+        "volume-title": "Objectivity in Law",
+        "author": "Stavropoulos,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1341995",
+        "article-title": "Second Thoughts about First Principles.",
+        "author": "Steiker,",
+        "year": "1994",
+        "journal-title": "Harvard Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Fragmentation of Reason",
+        "author": "Stich,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Now, Prescribing Just What the Patient Ordered",
+        "author": "Stolberg,",
+        "year": "1997",
+        "journal-title": "New York Times"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Content Regulation and the First Amendment.",
+        "author": "Stone,",
+        "year": "1983",
+        "journal-title": "William and Mary Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1599715",
+        "article-title": "Content‐Neutral Restrictions.",
+        "year": "1987",
+        "journal-title": "University of Chicago Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00141532",
+        "article-title": "Majority Rule and General Decision Rules.",
+        "author": "Straffin,",
+        "year": "1977",
+        "journal-title": "Theory and Decision"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Truth.",
+        "author": "Strawson,",
+        "year": "1950",
+        "journal-title": "Proceedings of the Aristotelian Society"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Truth",
+        "year": "1964"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Almost Human: A Journey into the World of Baboons",
+        "author": "Strum,",
+        "year": "1987"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1599938",
+        "article-title": "Free Speech Now.",
+        "author": "Sunstein,",
+        "year": "1992",
+        "journal-title": "University of Chicago Law Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Democracy and the Problem of Free Speech",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1352325200000951",
+        "article-title": "Games Lawyers Play: Legal Discovery and Social Epistemology.",
+        "author": "Talbott,",
+        "year": "1998",
+        "journal-title": "Legal Theory"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "You Just Don't Understand",
+        "author": "Tannen,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.7618077",
+        "article-title": "Epidemiology Faces Its Limits",
+        "author": "Taubes,",
+        "year": "1995",
+        "journal-title": "Science"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/bs.3830140307",
+        "article-title": "Proof of a Theorem on Majority Rule.",
+        "author": "Taylor,",
+        "year": "1969",
+        "journal-title": "Behavioral Science"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The American Lawyer",
+        "author": "Taylor,",
+        "year": "1994"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Bantu Philosophy",
+        "author": "Tempels,",
+        "year": "1969"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Counterfactual Thought Experiments in World Politics",
+        "author": "Tetlock,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF02628800",
+        "article-title": "The Effectiveness of the Erratum in Avoiding Error Propagation in Physics",
+        "author": "Thomsen,",
+        "year": "1995",
+        "journal-title": "Science and Engineering Ethics"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1007/BF00486149",
+        "article-title": "Verisimilitude Revisited.",
+        "author": "Tichy,",
+        "year": "1978",
+        "journal-title": "Synthese"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Feminist Thought: A Comprehensive Introduction",
+        "author": "Tong,",
+        "year": "1989"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Visual Display of Information",
+        "author": "Tufte,",
+        "year": "1983"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Envisioning Information",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Trials on Trial",
+        "author": "Tullock,",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.7591/9781501717192",
+        "volume-title": "Revelation and Divination in Ndembu Ritual",
+        "author": "Turner,",
+        "year": "1975"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-295X.90.4.293",
+        "article-title": "Extensional versus Intuitive Reasoning: The Conjunction Fallacy in Probability Judgment.",
+        "author": "Tversky,",
+        "year": "1983",
+        "journal-title": "Psychological Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Knowledge and Politics",
+        "author": "Unger,",
+        "year": "1975"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Speech Acts in Argumentative Discussions",
+        "author": "van",
+        "year": "1984"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Reconstructing Argumentative Discourse",
+        "year": "1993"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0198244274.001.0001",
+        "volume-title": "The Scientific Image",
+        "author": "van",
+        "year": "1980"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Economics of Information in the Networked Environment",
+        "author": "Varian,",
+        "year": "1996"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "The Dance Language and Orientation of Bees",
+        "author": "von",
+        "year": "1967"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Mind in Society: The Development of Higher Psychological Processes",
+        "author": "Vygotsky,",
+        "year": "1978"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1056/NEJM199201303260505",
+        "article-title": "Cigarette Advertising and Magazine Coverage of the Hazards of Smoking.",
+        "author": "Warner,",
+        "year": "1992",
+        "journal-title": "New England Journal of Medicine"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "article-title": "Don't Know Much About History.",
+        "author": "Wilentz,",
+        "year": "1997",
+        "journal-title": "New York Times Book Review"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1075/sl.12.1.04wil",
+        "article-title": "A Cross‐Linguistic Survey of the Grammaticization of Evidentiality.",
+        "author": "Willett,",
+        "year": "1988",
+        "journal-title": "Studies in Language"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Truth or Consequences",
+        "author": "Wilson,",
+        "year": "1990"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Tractatus Logico‐Philosophicus",
+        "author": "Wittgenstein,",
+        "year": "1922"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "On Certainty",
+        "year": "1969"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/261660",
+        "article-title": "Why Democracies Produce Efficient Results.",
+        "author": "Wittman,",
+        "year": "1989",
+        "journal-title": "Journal of Political Economy"
+      },
+      {
+        "key": "2022081219434136000_"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2215208",
+        "article-title": "Question‐Begging and Cumulativeness in Dialectical Games",
+        "author": "Woods,",
+        "year": "1982",
+        "journal-title": "Nous"
+      },
+      {
+        "key": "2022081219434136000_",
+        "volume-title": "Science: The Very Idea",
+        "author": "Woolgar,",
+        "year": "1988"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "crossref",
+        "DOI": "10.4159/9780674045385",
+        "volume-title": "Truth and Objectivity",
+        "author": "Wright,",
+        "year": "1992"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2941088",
+        "article-title": "Argument and Deliberation: A Plea for Understanding.",
+        "author": "Wright,",
+        "year": "1995",
+        "journal-title": "Journal of Philosophy"
+      },
+      {
+        "key": "2022081219434136000_",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/358749a0",
+        "article-title": "Addition and Subtraction by Human Infants.",
+        "author": "Wynn,",
+        "year": "1992",
+        "journal-title": "Nature"
+      }
+    ],
+    "container-title": [],
+    "original-title": [],
+    "language": "en",
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          12,
+          13
+        ]
+      ],
+      "date-time": "2024-12-13T23:03:13Z",
+      "timestamp": 1734130993000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/book/32822"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          1999,
+          1,
+          14
+        ]
+      ]
+    },
+    "ISBN": [
+      "0198238207",
+      "9780198238201",
+      "9780191597527"
+    ],
+    "references-count": 486,
+    "URL": "https://doi.org/10.1093/0198238207.001.0001",
+    "relation": {
+      "has-part": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.001.0001.002.003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.002.0001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.001.0001.002.004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0006",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0002",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0007",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0009",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0004",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0003",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0001",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0011",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0005",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0010",
+          "asserted-by": "subject"
+        },
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1093/0198238207.003.0008",
+          "asserted-by": "subject"
+        }
+      ]
+    },
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          1999,
+          1,
+          14
+        ]
+      ]
+    }
+  },
+  "verification_note": "Direct DOI lookup; intended original work/edition distinguished from later reprints where applicable."
+}

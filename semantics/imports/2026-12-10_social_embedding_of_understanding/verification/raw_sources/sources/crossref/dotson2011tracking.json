@@ -1,0 +1,555 @@
+{
+  "query": {
+    "key": "dotson2011tracking",
+    "title": "Tracking epistemic violence, tracking practices of silencing",
+    "year": 2011,
+    "domain": "power_theory"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T23:21:26Z",
+      "timestamp": 1796858486051,
+      "version": "4.11.3"
+    },
+    "reference-count": 58,
+    "publisher": "Cambridge University Press (CUP)",
+    "issue": "2",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              2020,
+              3,
+              11
+            ]
+          ],
+          "date-time": "2020-03-11T00:00:00Z",
+          "timestamp": 1583884800000
+        },
+        "content-version": "unspecified",
+        "delay-in-days": 3357,
+        "URL": "https://www.cambridge.org/core/terms"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Hypatia"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Too often, identifying practices of silencing is a seemingly impossible exercise. Here I claim that attempting to give a conceptual reading of the epistemic violence present when silencing occurs can help distinguish the different ways members of oppressed groups are silenced with respect to testimony. I offer an account of epistemic violence as the failure, owing to pernicious ignorance, of hearers to meet the vulnerabilities of speakers in linguistic exchanges. Ultimately, I illustrate that by focusing on the ways in which hearers fail to meet speaker dependency in a linguistic exchange, efforts can be made to demarcate the different types of silencing people face when attempting to testify from oppressed positions in society.</jats:p>",
+    "DOI": "10.1111/j.1527-2001.2011.01177.x",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2011,
+          3,
+          10
+        ]
+      ],
+      "date-time": "2011-03-10T08:39:58Z",
+      "timestamp": 1299746398000
+    },
+    "page": "236-257",
+    "source": "Crossref",
+    "is-referenced-by-count": 1289,
+    "title": [
+      "Tracking Epistemic Violence, Tracking Practices of Silencing"
+    ],
+    "prefix": "10.1017",
+    "volume": "26",
+    "author": [
+      {
+        "given": "Kristie",
+        "family": "Dotson",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "56",
+    "published-online": {
+      "date-parts": [
+        [
+          2020,
+          3,
+          11
+        ]
+      ]
+    },
+    "reference": [
+      {
+        "key": "S0887536700019772_R17",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/acprof:oso/9780198237907.001.0001"
+      },
+      {
+        "key": "S0887536700019772_R47",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/0042085901363002"
+      },
+      {
+        "key": "S0887536700019772_R58",
+        "volume-title": "Dark continent of our bodies: Black feminism and the politics of respectability",
+        "author": "White",
+        "year": "2001"
+      },
+      {
+        "key": "S0887536700019772_R57",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2006.tb01110.x"
+      },
+      {
+        "key": "S0887536700019772_R56",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2004.tb01275.x"
+      },
+      {
+        "key": "S0887536700019772_R54",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/pcw200310225"
+      },
+      {
+        "key": "S0887536700019772_R53",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.62.4.271"
+      },
+      {
+        "key": "S0887536700019772_R51",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/1948-1985.S.1.88"
+      },
+      {
+        "key": "S0887536700019772_R2",
+        "volume-title": "Knowing women: Feminism and knowledge",
+        "author": "Aziz",
+        "year": "1992"
+      },
+      {
+        "key": "S0887536700019772_R50",
+        "volume-title": "Microaggressions in everyday life: Race, gender, and sexual orientation",
+        "author": "Sue",
+        "year": "2010"
+      },
+      {
+        "key": "S0887536700019772_R49",
+        "volume-title": "Marxism and the interpretation of culture",
+        "author": "Spivak",
+        "year": "1998"
+      },
+      {
+        "key": "S0887536700019772_R18",
+        "volume-title": "The politics of reality: Essays in feminist theory",
+        "author": "Frye",
+        "year": "1983"
+      },
+      {
+        "key": "S0887536700019772_R55",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2006.tb01112.x"
+      },
+      {
+        "key": "S0887536700019772_R16",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/S0039-3681(02)00006-7"
+      },
+      {
+        "key": "S0887536700019772_R21",
+        "volume-title": "Speaking truth to power",
+        "author": "Hill",
+        "year": "1997"
+      },
+      {
+        "key": "S0887536700019772_R38",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/302821"
+      },
+      {
+        "key": "S0887536700019772_R10",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/0198238797.001.0001"
+      },
+      {
+        "key": "S0887536700019772_R35",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1146/annurev.so.13.080187.000245"
+      },
+      {
+        "key": "S0887536700019772_R22",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1086/494552"
+      },
+      {
+        "key": "S0887536700019772_R48",
+        "first-page": "60",
+        "article-title": "Critical race theory, racial microaggressions, and campus racial climate",
+        "volume": "69",
+        "author": "Solorzano",
+        "year": "2000",
+        "journal-title": "Journal of Negro Education"
+      },
+      {
+        "key": "S0887536700019772_R41",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.2006.tb01113.x"
+      },
+      {
+        "key": "S0887536700019772_R19",
+        "volume-title": "Making space for indigenous feminism",
+        "author": "Green",
+        "year": "2007"
+      },
+      {
+        "key": "S0887536700019772_R4",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/0269172022000025589"
+      },
+      {
+        "key": "S0887536700019772_R44",
+        "volume-title": "Television and education",
+        "author": "Pierce",
+        "year": "1978"
+      },
+      {
+        "key": "S0887536700019772_R3",
+        "volume-title": "Race and epistemologies of ignorance",
+        "author": "Bailey",
+        "year": "2007"
+      },
+      {
+        "key": "S0887536700019772_R1",
+        "volume-title": "Race and epistemologies of ignorance",
+        "author": "Alcoff",
+        "year": "2007"
+      },
+      {
+        "key": "S0887536700019772_R30",
+        "volume-title": "Sister outsider: Essays and speeches",
+        "author": "Lorde",
+        "year": "1984"
+      },
+      {
+        "key": "S0887536700019772_R14",
+        "volume-title": "Knowing from words",
+        "author": "Fricker",
+        "year": "1994"
+      },
+      {
+        "key": "S0887536700019772_R29",
+        "volume-title": "Censorship and silencing: Practices of cultural regulation",
+        "author": "Langton",
+        "year": "1998"
+      },
+      {
+        "key": "S0887536700019772_R9",
+        "volume-title": "The voice of Anna Julia Cooper: Including A Voice from the South and other important essays, papers, and letters",
+        "author": "Cooper",
+        "year": "1998"
+      },
+      {
+        "key": "S0887536700019772_R5",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1527-2001.1994.tb00449.x"
+      },
+      {
+        "key": "S0887536700019772_R24",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5840/philtopics199523211"
+      },
+      {
+        "key": "S0887536700019772_R6",
+        "volume-title": "The empire strikes back: Race and racism in 70s Britain",
+        "author": "Carby",
+        "year": "1982"
+      },
+      {
+        "key": "S0887536700019772_R46",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0003-066X.63.4.273"
+      },
+      {
+        "key": "S0887536700019772_R8",
+        "volume-title": "Black feminist thought: Knowledge, consciousness, and the politics of empowerment",
+        "author": "Collins",
+        "year": "2000"
+      },
+      {
+        "key": "S0887536700019772_R15",
+        "article-title": "Telling and trusting",
+        "volume": "104",
+        "author": "Fricker",
+        "year": "1995",
+        "journal-title": "Mind"
+      },
+      {
+        "key": "S0887536700019772_R28",
+        "first-page": "293",
+        "article-title": "Speech acts and unspeakable acts",
+        "volume": "22",
+        "author": "Langton",
+        "year": "1993",
+        "journal-title": "Philosophy and Public Affairs"
+      },
+      {
+        "key": "S0887536700019772_R23",
+        "volume-title": "Foundations of speech act theory",
+        "author": "Hornsby",
+        "year": "1994"
+      },
+      {
+        "key": "S0887536700019772_R31",
+        "volume-title": "Pilgrimages/peregrinajes: Theorizing coalition against multiple oppressions",
+        "author": "Lugones",
+        "year": "2003"
+      },
+      {
+        "key": "S0887536700019772_R34",
+        "article-title": "Silencing speech",
+        "volume": "36",
+        "author": "Maitra",
+        "year": "2009",
+        "journal-title": "Canadian Journal of Philosophy"
+      },
+      {
+        "key": "S0887536700019772_R11",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/1229039"
+      },
+      {
+        "key": "S0887536700019772_R52",
+        "article-title": "Racial microaggressions in the life experience of black Americans",
+        "volume": "39",
+        "author": "Sue",
+        "year": "2008",
+        "journal-title": "Professional Psychology: Research and Practice"
+      },
+      {
+        "key": "S0887536700019772_R42",
+        "volume-title": "The invention of women: Making an African sense of western gender discourses",
+        "author": "Oyewumi",
+        "year": "1997"
+      },
+      {
+        "key": "S0887536700019772_R39",
+        "volume-title": "Dislocating cultures: Identities, traditions, and third world feminism",
+        "author": "Narayan",
+        "year": "1997"
+      },
+      {
+        "key": "S0887536700019772_R37",
+        "volume-title": "Race and epistemologies of ignorance",
+        "author": "Mills",
+        "year": "2007"
+      },
+      {
+        "key": "S0887536700019772_R33",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1520-8583.2004.00025.x"
+      },
+      {
+        "key": "S0887536700019772_R43",
+        "volume-title": "Mental health, racism and sexism",
+        "author": "Pierce",
+        "year": "1995"
+      },
+      {
+        "key": "S0887536700019772_R40",
+        "volume-title": "Epistemology: An anthology",
+        "author": "Nozick",
+        "year": "1981"
+      },
+      {
+        "key": "S0887536700019772_R13",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1467-9329.2006.00317.x"
+      },
+      {
+        "key": "S0887536700019772_R20",
+        "first-page": "15",
+        "article-title": "Conversations I can't have",
+        "volume": "5",
+        "author": "Harvin",
+        "year": "1996",
+        "journal-title": "On the Issues: The Progressive Woman's Quarterly"
+      },
+      {
+        "key": "S0887536700019772_R25",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1017/S1352325200000902"
+      },
+      {
+        "key": "S0887536700019772_R45",
+        "volume-title": "Agnotology: The making and unmaking of ignorance",
+        "author": "Proctor",
+        "year": "2008"
+      },
+      {
+        "key": "S0887536700019772_R32",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0277-5395(83)90019-5"
+      },
+      {
+        "key": "S0887536700019772_R12",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.2307/2678453"
+      },
+      {
+        "key": "S0887536700019772_R59",
+        "article-title": "The colored girl",
+        "volume": "2",
+        "author": "Williams",
+        "year": "1905",
+        "journal-title": "The Voice of the Negro"
+      },
+      {
+        "key": "S0887536700019772_R26",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/j.1088-4963.1995.tb00022.x"
+      },
+      {
+        "key": "S0887536700019772_R36",
+        "volume-title": "The racial contract",
+        "author": "Mills",
+        "year": "1999"
+      },
+      {
+        "key": "S0887536700019772_R7",
+        "volume-title": "Feminist epistemologies",
+        "author": "Code",
+        "year": "1993"
+      }
+    ],
+    "container-title": [
+      "Hypatia"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1111%2Fj.1527-2001.2011.01177.x",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0887536700019772",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2020,
+          3,
+          25
+        ]
+      ],
+      "date-time": "2020-03-25T08:45:59Z",
+      "timestamp": 1585125959000
+    },
+    "score": 54.158436,
+    "resource": {
+      "primary": {
+        "URL": "https://www.cambridge.org/core/product/identifier/S0887536700019772/type/journal_article"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    },
+    "references-count": 58,
+    "journal-issue": {
+      "issue": "2",
+      "published-print": {
+        "date-parts": [
+          [
+            2011
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "S0887536700019772"
+    ],
+    "URL": "https://doi.org/10.1111/j.1527-2001.2011.01177.x",
+    "ISSN": [
+      "0887-5367",
+      "1527-2001"
+    ],
+    "issn-type": [
+      {
+        "value": "0887-5367",
+        "type": "print"
+      },
+      {
+        "value": "1527-2001",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2011
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.6813186813186813,
+      "title": [
+        "Epistemic Violence and Silencing"
+      ],
+      "DOI": "10.4324/9781003281863-9"
+    },
+    {
+      "score": 0.3715415019762846,
+      "title": [
+        "Decolonializing Latinx Educational and Religious Practices: How Shamanic Practices can \nHeal the Effects of Epistemic Violence, from Mis-representation, Testimonial Silencing and \nSmothering, and Rape"
+      ],
+      "DOI": "10.46569/20.500.12680/ns064f00f"
+    },
+    {
+      "score": 0.275,
+      "title": [
+        "(Un)Silencing academia"
+      ],
+      "DOI": "10.4324/9781003542711-1"
+    },
+    {
+      "score": 0.25882352941176473,
+      "title": [
+        "(Un)silencing as resistance"
+      ],
+      "DOI": "10.4324/9781003542711-17"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "CT2_empty_domain_control": {
+    "CT2_equivalence_holds": true,
+    "C_subset_Phi_C": true,
+    "RetReal_vacuously_true": true,
+    "interpretation": "A desire to exclude empty tasks motivates a new nontriviality condition; it is not a counterexample to the stated CT2 equivalence."
+  },
+  "FS_uncovered_region": {
+    "failure_at_uncovered_pair": true,
+    "interpretation": "This is a scope-reporting hazard, not an inconsistency in (FS).",
+    "listed_class_errors": [
+      0.0
+    ],
+    "passes_epsilon_zero_on_listed_classes": true,
+    "uncovered_fraction": 0.3333333333333333
+  },
+  "I2_empty_domain": {
+    "factorization_on_attainable_readings_holds": true,
+    "repair": "Quantify bar-f over g[Z], or state the intended total-domain convention.",
+    "total_function_from_Y_to_Yprime_exists": false,
+    "unqualified_total_Y_reading_survives": false
+  },
+  "derivation3_population_control": {
+    "differing_survivor_gives_underdetermination": true,
+    "interpretation": "The attachment\u2019s population qualification is load-bearing.",
+    "same_aspect_alternative_disagrees_on_history": true,
+    "unseen_pair_alone_proves_underdetermination": false
+  },
+  "finite_support_theorems_exhaustive": {
+    "all_checked_cases_pass": true,
+    "failures": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": []
+    },
+    "n_range": [
+      1,
+      4
+    ]
+  },
+  "literal_composition_with_assembly_background": {
+    "composite_F1_pair_holds": false,
+    "composite_F2_holds": true,
+    "diagonal_size": 2,
+    "full_binary_product_size": 4,
+    "interpretation": "Assembly background is visible to the second transport but absent from the composite anchor subnetwork, exactly the missing background-compatibility hypothesis.",
+    "t_F1_all": true,
+    "t_F2": true,
+    "t_prime_F1_all": true,
+    "t_prime_F2": true,
+    "unconditional_composition_survives": false
+  },
+  "literal_kind_nonbijective": {
+    "forward_f1_holds": true,
+    "forward_relation_image": [
+      [
+        "a"
+      ]
+    ],
+    "forward_value_map_injective": false,
+    "forward_value_map_surjective_onto_target_domain": true,
+    "interpretation": "Footprints correspond, but value maps are not stipulated to be bijections.",
+    "literal_equivalence_claim_survives": false,
+    "reverse_relation_image_can_equal_source": false,
+    "source_relation": [
+      [
+        0
+      ],
+      [
+        1
+      ]
+    ],
+    "target_relation": [
+      [
+        "a"
+      ]
+    ]
+  },
+  "noncircularity_two_clause_control": {
+    "existential_block_removal_alone_passes": true,
+    "interpretation": "A block-removal-only strict_baseline is not the attachment\u2019s complete non-circularity condition.",
+    "structural_nonrestatement_rejects": true,
+    "whole_CFS_noncircular_clause_rejects": true
+  },
+  "question_padding_gate_control": {
+    "base_nonvacuous_and_sensitive": true,
+    "interpretation": "This tests the proposed S07 gate, not whether CFS Build already rejects the episode.",
+    "padded_nonvacuous_and_sensitive": true,
+    "s07_style_gate_rejects_padding": false
+  }
+}

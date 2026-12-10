@@ -1,0 +1,180 @@
+{
+  "query": {
+    "key": "brown2014language",
+    "title": "Language acquisition and language socialization",
+    "year": 2014,
+    "domain": "language_socialization_review"
+  },
+  "match_score": 0.9791666666666666,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          15
+        ]
+      ],
+      "date-time": "2026-11-15T03:42:59Z",
+      "timestamp": 1794714179206,
+      "version": "4.9.1"
+    },
+    "reference-count": 0,
+    "publisher": "De Gruyter",
+    "isbn-type": [
+      {
+        "value": "9783110726626",
+        "type": "electronic"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2022,
+          8,
+          8
+        ]
+      ]
+    },
+    "DOI": "10.1515/9783110726626-002",
+    "type": "book-chapter",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          8,
+          9
+        ]
+      ],
+      "date-time": "2022-08-09T09:50:13Z",
+      "timestamp": 1660038613000
+    },
+    "page": "33-52",
+    "source": "Crossref",
+    "is-referenced-by-count": 1,
+    "title": [
+      "2 Language acquisition and language socialization"
+    ],
+    "prefix": "10.1515",
+    "author": [
+      {
+        "given": "Birgit",
+        "family": "Hellwig",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "374",
+    "container-title": [
+      "Approaches to Language and Culture"
+    ],
+    "link": [
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110726626-002/xml",
+        "content-type": "application/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110726626-002/pdf",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          7,
+          11
+        ]
+      ],
+      "date-time": "2024-07-11T17:27:50Z",
+      "timestamp": 1720718870000
+    },
+    "score": 36.871574,
+    "resource": {
+      "primary": {
+        "URL": "https://www.degruyter.com/document/doi/10.1515/9783110726626-002/html"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          8,
+          8
+        ]
+      ]
+    },
+    "ISBN": [
+      "9783110726626"
+    ],
+    "references-count": 0,
+    "alternative-id": [
+      "10.1515/9783110726626-002",
+      "10.1515/9783110726626"
+    ],
+    "URL": "https://doi.org/10.1515/9783110726626-002",
+    "relation": {
+      "is-part-of": [
+        {
+          "id-type": "doi",
+          "id": "https://doi.org/10.1515/9783110726626",
+          "asserted-by": "object"
+        }
+      ]
+    },
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          8,
+          8
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.7102803738317757,
+      "title": [
+        "The Ecology of Second Language Acquisition and Socialization"
+      ],
+      "DOI": "10.1007/978-3-319-02255-0_2"
+    },
+    {
+      "score": 0.7102803738317757,
+      "title": [
+        "The Ecology of Second Language Acquisition and Socialization"
+      ],
+      "DOI": "10.1007/978-3-319-02327-4_2-1"
+    },
+    {
+      "score": 0.6013986013986014,
+      "title": [
+        "Child-directed communication: Language acquisition, language socialization, and the “word gap” debate"
+      ],
+      "DOI": "10.1093/oxfordhb/9780198873174.013.0006"
+    },
+    {
+      "score": 0.3076923076923077,
+      "title": [
+        "Language Socialization and Second Language Acquisition in a Multilingual Arctic Quebec Community"
+      ],
+      "DOI": "10.2307/jj.27710944.15"
+    }
+  ]
+}

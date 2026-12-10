@@ -1,0 +1,161 @@
+====================================================================================================
+CELL Q1-S-glm-5.3-flash-2 | ports set by a port-setting edit (excluded): ['sys'] | ports swept: ['data', 'obj', 'theta', 'kern', 'fhat', 'perf', 'perf0', 'works']
+  port data: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port obj: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port theta: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port kern: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port fhat: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port perf: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port perf0: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_S_is_A,b0': [[0], [1]], 'T1_S_is_B,b0': [[0], [1]], 'T2_ceiling,b0': [[0], [1]], 'T4_data_surgery,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port works: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_S_is_A,b0': [[False], [True]], 'T1_S_is_B,b0': [[False], [True]], 'T2_ceiling,b0': [[False], [True]], 'T4_data_surgery,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  => ports tried: 8; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+CELL Q1-S-kimi-k3.1-pro-3 | ports set by a port-setting edit (excluded): ['z'] | ports swept: ['sys', 'w', 'k', 'kx', 'exe', 'run', 'plat', 'q_pass', 'delta', 'works']
+  port sys: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [['A'], ['B']], 'do_z0,b0': [['A'], ['B']], 'do_z1,b0': [['A'], ['B']], 'sub_workload,b0': [['A'], ['B']], 'sub_toolchain,b0': [['A'], ['B']], 'sub_runtime,b0': [['A'], ['B']], 'sub_platform,b0': [['A'], ['B']]}
+     distinct profile values over pairs: 1
+  port w: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port k: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port kx: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port exe: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port run: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port plat: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port q_pass: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'do_z0,b0': [[False], [True]], 'do_z1,b0': [[False], [True]], 'sub_workload,b0': [[False], [True]], 'sub_toolchain,b0': [[False], [True]], 'sub_runtime,b0': [[False], [True]], 'sub_platform,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port delta: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'do_z0,b0': [[0], [1]], 'do_z1,b0': [[0], [1]], 'sub_workload,b0': [[0], [1]], 'sub_toolchain,b0': [[0], [1]], 'sub_runtime,b0': [[0], [1]], 'sub_platform,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port works: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'do_z0,b0': [[False], [True]], 'do_z1,b0': [[False], [True]], 'sub_workload,b0': [[False], [True]], 'sub_toolchain,b0': [[False], [True]], 'sub_runtime,b0': [[False], [True]], 'sub_platform,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  => ports tried: 10; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+CELL Q2-G-deepseek-v4-pro:0813-3 | ports set by a port-setting edit (excluded): ['blk'] | ports swept: ['s1', 's2', 'phi1', 'phi2', 'ok1', 'ok2', 'psi', 'succ']
+  port s1: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'replace_step1_guard,b0': [[0], [1]], 'replace_step2_guard,b0': [[0], [1]], 'swap_block_for_rest,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port s2: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'replace_step1_guard,b0': [[0], [1]], 'replace_step2_guard,b0': [[0], [1]], 'swap_block_for_rest,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port phi1: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=certified/None | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[True]], 'replace_step2_guard,b0': [[False], [True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 2
+  port phi2: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=certified/None | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[False], [True]], 'replace_step2_guard,b0': [[True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 2
+  port ok1: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[False], [True]], 'replace_step2_guard,b0': [[False], [True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port ok2: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[False], [True]], 'replace_step2_guard,b0': [[False], [True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port psi: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[False], [True]], 'replace_step2_guard,b0': [[False], [True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port succ: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'replace_step1_guard,b0': [[False], [True]], 'replace_step2_guard,b0': [[False], [True]], 'swap_block_for_rest,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  => ports tried: 8; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+CELL Q2-G-mimo-v2.6-flash-3 | ports set by a port-setting edit (excluded): [] | ports swept: ['interval', 'inp', 'enc', 'env', 'out', 'mu_ok', 'v_ok']
+  port interval: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [['inside_ab'], ['other']], 'T1_equivalent_impl,b0': [['inside_ab'], ['other']], 'T2_vary_environment,b0': [['inside_ab'], ['other']], 'T4_shift_boundaries,b0': [['inside_ab'], ['other']], 'T5_vary_representation,b0': [['inside_ab'], ['other']], 'T6_extend_domain,b0': [['inside_ab'], ['other']], 'T7_independent_verifier,b0': [['inside_ab'], ['other']]}
+     distinct profile values over pairs: 1
+  port inp: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_equivalent_impl,b0': [[0], [1]], 'T2_vary_environment,b0': [[0], [1]], 'T4_shift_boundaries,b0': [[0], [1]], 'T5_vary_representation,b0': [[0], [1]], 'T6_extend_domain,b0': [[0], [1]], 'T7_independent_verifier,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port enc: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_equivalent_impl,b0': [[0], [1]], 'T2_vary_environment,b0': [[0], [1]], 'T4_shift_boundaries,b0': [[0], [1]], 'T5_vary_representation,b0': [[0], [1]], 'T6_extend_domain,b0': [[0], [1]], 'T7_independent_verifier,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port env: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_equivalent_impl,b0': [[0], [1]], 'T2_vary_environment,b0': [[0], [1]], 'T4_shift_boundaries,b0': [[0], [1]], 'T5_vary_representation,b0': [[0], [1]], 'T6_extend_domain,b0': [[0], [1]], 'T7_independent_verifier,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port out: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[0], [1]], 'T1_equivalent_impl,b0': [[0], [1]], 'T2_vary_environment,b0': [[0], [1]], 'T4_shift_boundaries,b0': [[0], [1]], 'T5_vary_representation,b0': [[0], [1]], 'T6_extend_domain,b0': [[0], [1]], 'T7_independent_verifier,b0': [[0], [1]]}
+     distinct profile values over pairs: 1
+  port mu_ok: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_equivalent_impl,b0': [[False], [True]], 'T2_vary_environment,b0': [[False], [True]], 'T4_shift_boundaries,b0': [[False], [True]], 'T5_vary_representation,b0': [[False], [True]], 'T6_extend_domain,b0': [[False], [True]], 'T7_independent_verifier,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port v_ok: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_equivalent_impl,b0': [[False], [True]], 'T2_vary_environment,b0': [[False], [True]], 'T4_shift_boundaries,b0': [[False], [True]], 'T5_vary_representation,b0': [[False], [True]], 'T6_extend_domain,b0': [[False], [True]], 'T7_independent_verifier,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  => ports tried: 7; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+CELL Q3-G-glm-5.3-flash-1 | ports set by a port-setting edit (excluded): [] | ports swept: ['x_nec', 'a_det', 'alt', 'src', 'rsn', 'free_f', 'consistent']
+  port x_nec: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port a_det: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port alt: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port src: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port rsn: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port free_f: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port consistent: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T2_inject_chance,b0': [[False], [True]], 'T5_rewire_cause,b0': [[False], [True]], 'T6_restrict_F,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  => ports tried: 7; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+CELL Q3-G-kimi-k3-3 | ports set by a port-setting edit (excluded): ['y_cond'] | ports swept: ['x_edge', 'x_settles', 'omega_single', 'free_ok', 'V']
+  port x_edge: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [['necessitate'], ['probabilify'], ['silent']], 'T1_axiom_isolation,b0': [['necessitate'], ['probabilify'], ['silent']], 'T2_leeway,b0': [['necessitate'], ['probabilify'], ['silent']], 'T2_sourcehood,b0': [['necessitate'], ['probabilify'], ['silent']], 'T2_reasons,b0': [['necessitate'], ['probabilify'], ['silent']]}
+     distinct profile values over pairs: 1
+  port x_settles: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_axiom_isolation,b0': [[False], [True]], 'T2_leeway,b0': [[False], [True]], 'T2_sourcehood,b0': [[False], [True]], 'T2_reasons,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port omega_single: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_axiom_isolation,b0': [[False], [True]], 'T2_leeway,b0': [[False], [True]], 'T2_sourcehood,b0': [[False], [True]], 'T2_reasons,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port free_ok: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [[False], [True]], 'T1_axiom_isolation,b0': [[False], [True]], 'T2_leeway,b0': [[False], [True]], 'T2_sourcehood,b0': [[False], [True]], 'T2_reasons,b0': [[False], [True]]}
+     distinct profile values over pairs: 1
+  port V: infer_respect=production check_account=refuted NonCircular=False nc_clause=NC-2b branch=(iv) | eval_nc strengthened=refuted/NC-2b strict=refuted/NC-3 | run_kernel='refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None'
+     answer profile: {'id,b0': [['SAT'], ['UNSAT']], 'T1_axiom_isolation,b0': [['SAT'], ['UNSAT']], 'T2_leeway,b0': [['SAT'], ['UNSAT']], 'T2_sourcehood,b0': [['SAT'], ['UNSAT']], 'T2_reasons,b0': [['SAT'], ['UNSAT']]}
+     distinct profile values over pairs: 1
+  => ports tried: 5; NonCircular true (check_account): 0 []; eval_noncircular strengthened certified: 0 []; misposed: []
+====================================================================================================
+SUMMARY
+Q1-S-glm-5.3-flash-2: ports tried=8 NonCircular true=0 [] misposed=[]
+Q1-S-kimi-k3.1-pro-3: ports tried=10 NonCircular true=0 [] misposed=[]
+Q2-G-deepseek-v4-pro:0813-3: ports tried=8 NonCircular true=0 [] misposed=[]
+Q2-G-mimo-v2.6-flash-3: ports tried=7 NonCircular true=0 [] misposed=[]
+Q3-G-glm-5.3-flash-1: ports tried=7 NonCircular true=0 [] misposed=[]
+Q3-G-kimi-k3-3: ports tried=5 NonCircular true=0 [] misposed=[]

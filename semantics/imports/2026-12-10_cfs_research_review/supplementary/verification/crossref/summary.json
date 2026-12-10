@@ -1,0 +1,297 @@
+[
+  {
+    "key": "simon1973structure",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "The structure of ill structured problems",
+    "year": 1973,
+    "doi": "10.1016/0004-3702(73)90011-8",
+    "authors": [
+      "Simon"
+    ],
+    "venue": "Artificial Intelligence"
+  },
+  {
+    "key": "korf1980toward",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Toward a model of representation changes",
+    "year": 1980,
+    "doi": "10.1016/0004-3702(80)90033-8",
+    "authors": [
+      "Korf"
+    ],
+    "venue": "Artificial Intelligence"
+  },
+  {
+    "key": "knoblich1999constraint",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Constraint relaxation and chunk decomposition in insight problem solving.",
+    "year": 1999,
+    "doi": "10.1037/0278-7393.25.6.1534",
+    "authors": [
+      "Knoblich",
+      "Ohlsson",
+      "Haider",
+      "Rhenius"
+    ],
+    "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition"
+  },
+  {
+    "key": "king2004functional",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Functional genomic hypothesis generation and experimentation by a robot scientist",
+    "year": 2004,
+    "doi": "10.1038/nature02236",
+    "authors": [
+      "King",
+      "Whelan",
+      "Jones",
+      "Reiser",
+      "Bryant",
+      "Muggleton",
+      "Kell",
+      "Oliver"
+    ],
+    "venue": "Nature"
+  },
+  {
+    "key": "schmidt2009distilling",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Distilling Free-Form Natural Laws from Experimental Data",
+    "year": 2009,
+    "doi": "10.1126/science.1165893",
+    "authors": [
+      "Schmidt",
+      "Lipson"
+    ],
+    "venue": "Science"
+  },
+  {
+    "key": "alchourron1985logic",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "On the Logic of Theory Change: Partial Meet Contraction and Revision Functions",
+    "year": 2016,
+    "doi": "10.1007/978-3-319-20451-2_13",
+    "authors": [
+      "Alchourrón",
+      "Gärdenfors",
+      "Makinson"
+    ],
+    "venue": "Readings in Formal Epistemology"
+  },
+  {
+    "key": "kakas1992abductive",
+    "score": 0.794,
+    "status": "needs_review",
+    "title": "Abduction and Abductive Logic Programming",
+    "year": 1994,
+    "doi": "10.7551/mitpress/4316.003.0012",
+    "authors": [],
+    "venue": "Logic Programming"
+  },
+  {
+    "key": "ohlsson2009resubsumption",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Resubsumption: A Possible Mechanism for Conceptual Change and Belief Revision",
+    "year": 2009,
+    "doi": "10.1080/00461520802616267",
+    "authors": [
+      "OHLSSON"
+    ],
+    "venue": "Educational Psychologist"
+  },
+  {
+    "key": "gick1980analogical",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Analogical problem solving",
+    "year": 2003,
+    "doi": "10.4324/9780203457955-18",
+    "authors": [],
+    "venue": "Problem Solving"
+  },
+  {
+    "key": "gick1983schema",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Schema induction and analogical transfer",
+    "year": 1983,
+    "doi": "10.1016/0010-0285(83)90002-6",
+    "authors": [
+      "Gick",
+      "Holyoak"
+    ],
+    "venue": "Cognitive Psychology"
+  },
+  {
+    "key": "gentner1983structure",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Structure-Mapping: A Theoretical Framework for Analogy",
+    "year": 1988,
+    "doi": "10.1016/b978-1-4832-1446-7.50026-1",
+    "authors": [
+      "GENTNER"
+    ],
+    "venue": "Readings in Cognitive Science"
+  },
+  {
+    "key": "barnett2002when",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "When and where do we apply what we learn?: A taxonomy for far transfer.",
+    "year": 2002,
+    "doi": "10.1037/0033-2909.128.4.612",
+    "authors": [
+      "Barnett",
+      "Ceci"
+    ],
+    "venue": "Psychological Bulletin"
+  },
+  {
+    "key": "novick1988analogical",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Analogical transfer, problem similarity, and expertise.",
+    "year": 1988,
+    "doi": "10.1037/0278-7393.14.3.510",
+    "authors": [
+      "Novick"
+    ],
+    "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition"
+  },
+  {
+    "key": "mirzadeh2025gsm",
+    "score": 0.716,
+    "status": "needs_review",
+    "title": "Neural-Symbolic Reasoning: Towards the Integration of Logical Reasoning with Large Language Models",
+    "year": 2025,
+    "doi": "10.36227/techrxiv.174352068.81462574/v1",
+    "authors": [
+      "Hou"
+    ],
+    "venue": ""
+  },
+  {
+    "key": "fitelson2007steps",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Steps Toward a Computational Metaphysics",
+    "year": 2007,
+    "doi": "10.1007/s10992-006-9038-7",
+    "authors": [
+      "Fitelson",
+      "Zalta"
+    ],
+    "venue": "Journal of Philosophical Logic"
+  },
+  {
+    "key": "oppenheimer2011computationally",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "A Computationally-Discovered Simplification of the Ontological Argument",
+    "year": 2011,
+    "doi": "10.1080/00048401003674482",
+    "authors": [
+      "Oppenheimer",
+      "Zalta"
+    ],
+    "venue": "Australasian Journal of Philosophy"
+  },
+  {
+    "key": "benzmuller2014automating",
+    "score": 0.946,
+    "status": "metadata_match",
+    "title": "Automating G&amp;ouml;del's Ontological Proof of God's Existence with Higher-order Automated Theorem Provers",
+    "year": 2014,
+    "doi": "10.3233/978-1-61499-419-0-93",
+    "authors": [
+      "Benzm&uuml;ller Christoph",
+      "Woltzenlogel Paleo Bruno"
+    ],
+    "venue": "Frontiers in Artificial Intelligence and Applications"
+  },
+  {
+    "key": "baumgartner2008adequate",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Adequate formalization",
+    "year": 2008,
+    "doi": "10.1007/s11229-007-9218-1",
+    "authors": [
+      "Baumgartner",
+      "Lampert"
+    ],
+    "venue": "Synthese"
+  },
+  {
+    "key": "dutilhnovaes2012formal",
+    "score": 0.828,
+    "status": "needs_review",
+    "title": "Formal Languages and Formal Logic",
+    "year": 1994,
+    "doi": "10.1007/978-1-4612-0289-9_2",
+    "authors": [
+      "Straubing"
+    ],
+    "venue": "Finite Automata, Formal Logic, and Circuit Complexity"
+  },
+  {
+    "key": "list2014free",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Free Will, Determinism, and the Possibility of Doing Otherwise",
+    "year": 2014,
+    "doi": "10.1111/nous.12019",
+    "authors": [
+      "List"
+    ],
+    "venue": "Noûs"
+  },
+  {
+    "key": "han2024folio",
+    "score": 0.682,
+    "status": "needs_review",
+    "title": "The Language of First-Order Logic",
+    "year": 2004,
+    "doi": "10.1016/b978-155860932-7/50087-x",
+    "authors": [
+      "Brachman",
+      "Levesque"
+    ],
+    "venue": "Knowledge Representation and Reasoning"
+  },
+  {
+    "key": "poszler2025formalizing",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "Formalizing ethical principles within AI systems: experts’ opinions on why (not) and how to do it",
+    "year": 2025,
+    "doi": "10.1007/s43681-024-00425-6",
+    "authors": [
+      "Poszler",
+      "Portmann",
+      "Lütge"
+    ],
+    "venue": "AI and Ethics"
+  },
+  {
+    "key": "libal2022evaluation",
+    "score": 1.0,
+    "status": "metadata_match",
+    "title": "An Evaluation of Methodologies for Legal Formalization",
+    "year": 2022,
+    "doi": "10.1007/978-3-031-15565-9_12",
+    "authors": [
+      "Novotná",
+      "Libal"
+    ],
+    "venue": "Lecture Notes in Computer Science"
+  }
+]

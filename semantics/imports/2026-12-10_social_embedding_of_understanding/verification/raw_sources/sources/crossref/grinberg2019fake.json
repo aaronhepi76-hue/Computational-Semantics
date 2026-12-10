@@ -1,0 +1,637 @@
+{
+  "query": {
+    "key": "grinberg2019fake",
+    "title": "Fake news on Twitter during the 2016 U.S. presidential election",
+    "year": 2019,
+    "domain": "online_experiment"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          12,
+          9
+        ]
+      ],
+      "date-time": "2026-12-09T11:52:42Z",
+      "timestamp": 1796817162503,
+      "version": "4.11.3"
+    },
+    "reference-count": 68,
+    "publisher": "American Association for the Advancement of Science (AAAS)",
+    "issue": "6425",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Science"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          25
+        ]
+      ]
+    },
+    "abstract": "<jats:title>Finding facts about fake news</jats:title>\n                  <jats:p>\n                    There was a proliferation of fake news during the 2016 election cycle. Grinberg\n                    <jats:italic>et al.</jats:italic>\n                    analyzed Twitter data by matching Twitter accounts to specific voters to determine who was exposed to fake news, who spread fake news, and how fake news interacted with factual news (see the Perspective by Ruths). Fake news accounted for nearly 6% of all news consumption, but it was heavily concentrated—only 1% of users were exposed to 80% of fake news, and 0.1% of users were responsible for sharing 80% of fake news. Interestingly, fake news was most concentrated among conservative voters.\n                  </jats:p>\n                  <jats:p>\n                    <jats:italic>Science</jats:italic>\n                    , this issue p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6425\" page=\"374\" related-article-type=\"in-this-issue\" vol=\"363\" xlink:href=\"10.1126/science.aau2706\">374</jats:related-article>\n                    ; see also p.\n                    <jats:related-article xmlns:xlink=\"http://www.w3.org/1999/xlink\" ext-link-type=\"doi\" issue=\"6425\" page=\"348\" related-article-type=\"in-this-issue\" vol=\"363\" xlink:href=\"10.1126/science.aaw1315\">348</jats:related-article>\n                  </jats:p>",
+    "DOI": "10.1126/science.aau2706",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          24
+        ]
+      ],
+      "date-time": "2019-01-24T19:09:24Z",
+      "timestamp": 1548356964000
+    },
+    "page": "374-378",
+    "source": "Crossref",
+    "is-referenced-by-count": 1343,
+    "title": [
+      "Fake news on Twitter during the 2016 U.S. presidential election"
+    ],
+    "prefix": "10.1126",
+    "volume": "363",
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-1277-894X",
+        "authenticated-orcid": true,
+        "given": "Nir",
+        "family": "Grinberg",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Network Science Institute, Northeastern University, Boston, MA, USA."
+          },
+          {
+            "name": "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2233-3976",
+        "authenticated-orcid": true,
+        "given": "Kenneth",
+        "family": "Joseph",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Engineering, University at Buffalo, SUNY, Buffalo, NY, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6043-2249",
+        "authenticated-orcid": true,
+        "given": "Lisa",
+        "family": "Friedland",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Network Science Institute, Northeastern University, Boston, MA, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7464-8940",
+        "authenticated-orcid": true,
+        "given": "Briony",
+        "family": "Swire-Thompson",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Network Science Institute, Northeastern University, Boston, MA, USA."
+          },
+          {
+            "name": "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7991-9110",
+        "authenticated-orcid": true,
+        "given": "David",
+        "family": "Lazer",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Network Science Institute, Northeastern University, Boston, MA, USA."
+          },
+          {
+            "name": "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "221",
+    "reference": [
+      {
+        "key": "e_1_3_2_2_2",
+        "first-page": "528",
+        "article-title": "Fake news and the public",
+        "volume": "151",
+        "author": "McKernon E.",
+        "year": "1925",
+        "unstructured": "E. McKernon, Fake news and the public. Harper’s Magazine 151, 528–536 (1925).",
+        "journal-title": "Harper’s Magazine"
+      },
+      {
+        "key": "e_1_3_2_3_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/0022-3816.00033"
+      },
+      {
+        "key": "e_1_3_2_4_2",
+        "unstructured": "C. Silverman “This analysis shows how viral fake election news stories outperformed real news on Facebook” (2016); www.buzzfeednews.com/article/craigsilverman/viral-fake-election-news-outperformed-real-news-on-facebook."
+      },
+      {
+        "key": "e_1_3_2_5_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.346.6213.1063"
+      },
+      {
+        "key": "e_1_3_2_6_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aap9559"
+      },
+      {
+        "key": "e_1_3_2_7_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1517441113"
+      },
+      {
+        "key": "e_1_3_2_8_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1038/s41467-018-06930-7"
+      },
+      {
+        "key": "e_1_3_2_9_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1257/jep.31.2.211"
+      },
+      {
+        "key": "e_1_3_2_10_2",
+        "unstructured": "A. Guess B. Nyhan J. Reifler “Selective exposure to misinformation: Evidence from the consumption of fake news during the 2016 U.S. presidential campaign” (2018); www.dartmouth.edu/~nyhan/fake-news-2016.pdf."
+      },
+      {
+        "key": "e_1_3_2_11_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Y. Benkler R. Faris H. Roberts Network Propaganda: Manipulation Disinformation and Radicalization in American Politics (Oxford Univ. Press 2018).",
+        "DOI": "10.1093/oso/9780190923624.001.0001"
+      },
+      {
+        "key": "e_1_3_2_12_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "K. Starbird “Examining the alternative media ecosystem through the production of alternative narratives of mass shooting events on Twitter” in Proceedings of the 11th International AAAI Conference on Web and Social Media (AAAI 2017) pp. 230–239.",
+        "DOI": "10.1609/icwsm.v11i1.14878"
+      },
+      {
+        "key": "e_1_3_2_13_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.1617052114"
+      },
+      {
+        "key": "e_1_3_2_14_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aao2998"
+      },
+      {
+        "key": "e_1_3_2_15_2",
+        "unstructured": "S. Greenwood A. Perrin M. Duggan “Social media update 2016” (Pew Research Center 2016)."
+      },
+      {
+        "key": "e_1_3_2_16_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1109/TDSC.2012.75"
+      },
+      {
+        "key": "e_1_3_2_17_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "L. X. Wang A. Ramachandran A. Chaintreau “Measuring click and share dynamics on social media: A reproducible and validated approach” in Workshops of the 10th International AAAI Conference on Web and Social Media (AAAI 2016) pp. 108–113.",
+        "DOI": "10.1609/icwsm.v10i2.14841"
+      },
+      {
+        "key": "e_1_3_2_18_2",
+        "unstructured": "P. N. Howard B. Kollanyi S. Bradshaw L.-M. Neudert “Social media news and political information during the US election: Was polarizing content concentrated in swing states?” Data Memo 2017.8 (Oxford Project on Computational Propaganda 2017)."
+      },
+      {
+        "key": "e_1_3_2_19_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "S. Bhatt S. Joglekar S. Bano N. Sastry “Illuminating an ecosystem of partisan websites” in Proceedings of the 27th International World Wide Web Conference (ACM 2018) pp. 545–554.",
+        "DOI": "10.1145/3184558.3188725"
+      },
+      {
+        "key": "e_1_3_2_20_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/0033-2909.108.3.480"
+      },
+      {
+        "key": "e_1_3_2_21_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevE.93.012304"
+      },
+      {
+        "key": "e_1_3_2_22_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "E. Mustafaraj S. Finn C. Whitlock P. T. Metaxas “Vocal minority versus silent majority: Discovering the opinions of the long tail” in Proceedings of the 3rd International Conference on Social Computing (IEEE 2011) pp. 103–110.",
+        "DOI": "10.1109/PASSAT/SocialCom.2011.188"
+      },
+      {
+        "key": "e_1_3_2_23_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "C. R. Sunstein #Republic: Divided Democracy in the Age of Social Media (Princeton Univ. Press 2018).",
+        "DOI": "10.1515/9781400890521"
+      },
+      {
+        "key": "e_1_3_2_24_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xlm0000422"
+      },
+      {
+        "key": "e_1_3_2_25_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Z. Tufekci “Big questions for social media big data: Representativeness validity and other methodological pitfalls” in Proceedings of the 8th International AAAI Conference on Weblogs and Social Media (AAAI 2014) pp. 505–514.",
+        "DOI": "10.1609/icwsm.v8i1.14517"
+      },
+      {
+        "key": "e_1_3_2_26_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "M. E. Roberts Censored: Distraction and Diversion Inside China’s Great Firewall (Princeton Univ. Press 2018).",
+        "DOI": "10.23943/9781400890057"
+      },
+      {
+        "key": "e_1_3_2_27_2",
+        "unstructured": "N. Grinberg K. Joseph L. Friedland B. Swire-Thompson D. Lazer Public Replication Package for Fake news on Twitter. Zenodo (2019); .10.5281/zenodo.2483311"
+      },
+      {
+        "key": "e_1_3_2_28_2",
+        "unstructured": "N. Grinberg K. Joseph L. Friedland B. Swire-Thompson D. Lazer Protected Replication data for Fake news on Twitter. Zenodo (2019); .10.5281/zenodo.2485428"
+      },
+      {
+        "key": "e_1_3_2_29_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5210/fm.v21i11.7090"
+      },
+      {
+        "key": "e_1_3_2_30_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.5210/fm.v21i4.6161"
+      },
+      {
+        "key": "e_1_3_2_31_2",
+        "unstructured": "P. Barberá “Less is more? How demographic sample weights can improve public opinion estimates based on Twitter data ” Working paper (New York University 2016)."
+      },
+      {
+        "key": "e_1_3_2_32_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "U. Pavalanathan J. Eisenstein “Confounds and consequences in geotagged twitter dat” in Proceedings of the Conference on Empirical Methods in Natural Language Processing (ACL 2015) pp. 2138–2148.",
+        "DOI": "10.18653/v1/D15-1256"
+      },
+      {
+        "key": "e_1_3_2_33_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "J. Kulshrestha F. Kooti A. Nikravesh K. Gummadi “Geographic dissection of the twitter network” in Proceedings of the 6th International AAAI Conference on Web and Social Media (AAAI 2012) pp. 202–209.",
+        "DOI": "10.1609/icwsm.v6i1.14280"
+      },
+      {
+        "key": "e_1_3_2_34_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "D. Jurgens T. Finethy J. McCorriston Y. Xu D. Ruths “Geolocation prediction in twitter using social networks: A critical analysis and review of current practice” in Proceedings of the 9th International AAAI Conference on Web and Social Media (AAAI 2015) pp. 188–197.",
+        "DOI": "10.1609/icwsm.v9i1.14627"
+      },
+      {
+        "key": "e_1_3_2_35_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/pan/mpw001"
+      },
+      {
+        "key": "e_1_3_2_36_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O. Varol E. Ferrara C. Davis F. Menczer A. Flammini “Online human-bot interactions: Detection estimation and characterization” in Proceedings of the 11th International AAAI Conference on Web and Social Media (AAAI 2017) pp. 280–289.",
+        "DOI": "10.1609/icwsm.v11i1.14871"
+      },
+      {
+        "key": "e_1_3_2_37_2",
+        "unstructured": "A. Smith M. Anderson “Social media use in 2018: Demographics and statistics” (Pew Research Center 2018)."
+      },
+      {
+        "key": "e_1_3_2_38_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18637/jss.v009.i08"
+      },
+      {
+        "key": "e_1_3_2_39_2",
+        "first-page": "119",
+        "article-title": "Approximate is better than “exact” for interval estimation of binomial proportions",
+        "volume": "52",
+        "author": "Agresti A.",
+        "year": "1998",
+        "unstructured": "A. Agresti, B. A. Coull, Approximate is better than “exact” for interval estimation of binomial proportions. Am. Stat. 52, 119 (1998).",
+        "journal-title": "Am. Stat."
+      },
+      {
+        "key": "e_1_3_2_40_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1177/2053168017720008"
+      },
+      {
+        "key": "e_1_3_2_41_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "K. Thomas F. Li C. Grier V. Paxson “Consequences of connectivity: Characterizing account hijacking on Twitter” in Proceedings of the 21st Conference on Computer and Communications Security (ACM 2014) pp. 489–500.",
+        "DOI": "10.1145/2660267.2660282"
+      },
+      {
+        "key": "e_1_3_2_42_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1037/xge0000465"
+      },
+      {
+        "key": "e_1_3_2_43_2",
+        "unstructured": "M. Marchetti-Bowick N. Chambers “Learning for microblogs with distant supervision: Political forecasting with Twitter” in Proceedings of the 13th Conference of the European Chapter of the Association for Computational Linguistics EACL ’12 (Association for Computational Linguistics 2012) pp. 603–612."
+      },
+      {
+        "key": "e_1_3_2_44_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "P. Vijayaraghavan S. Vosoughi D. Roy “Automatic detection and categorization of election-related tweets” in Proceedings of the 10th International AAAI Conference on Web and Social Media (AAAI 2016) pp. 703–706.",
+        "DOI": "10.1609/icwsm.v10i1.14816"
+      },
+      {
+        "key": "e_1_3_2_45_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1111/ajps.12274"
+      },
+      {
+        "key": "e_1_3_2_46_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.18637/jss.v033.i01"
+      },
+      {
+        "key": "e_1_3_2_47_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/21670811.2017.1360143"
+      },
+      {
+        "key": "e_1_3_2_48_2",
+        "unstructured": "C. Silverman J. Singer-Vine “The true story behind the biggest fake news hit of the election” (2016); www.buzzfeed.com/craigsilverman/the-strangest-fake-news-empire."
+      },
+      {
+        "key": "e_1_3_2_49_2",
+        "unstructured": "C. Silverman “Here are 50 of the biggest fake news hits on facebook from 2016” (2016); www.buzzfeed.com/craigsilverman/top-fake-news-of-2016."
+      },
+      {
+        "key": "e_1_3_2_50_2",
+        "unstructured": "C. Silverman “How a false story about a husband and wife being twins ended up on major news websites” (2017); www.buzzfeed.com/craigsilverman/this-false-story-about-a-husband-and-wife-discovering."
+      },
+      {
+        "key": "e_1_3_2_51_2",
+        "unstructured": "C. Silverman J. Singer-Vine L. T. Vo “In spite of the crackdown fake news publishers are still earning money from major ad networks” (2017); www.buzzfeed.com/craigsilverman/fake-news-real-ads."
+      },
+      {
+        "key": "e_1_3_2_52_2",
+        "unstructured": "C. Silverman S. Spary “Trolls are targeting indian restaurants with a create-your-own fake news site” (2017); www.buzzfeed.com/craigsilverman/create-your-own-fake-news-sites-are-booming-on-facebook-and."
+      },
+      {
+        "key": "e_1_3_2_53_2",
+        "unstructured": "J. Gillin “Politifact’s guide to fake news websites and what they peddle” (2017); www.politifact.com/punditfact/article/2017/apr/20/politifacts-guide-fake-news-websites-and-what-they."
+      },
+      {
+        "key": "e_1_3_2_54_2",
+        "unstructured": "S. Schaedel “Websites that post fake and satirical stories” (2017); www.factcheck.org/2017/07/websites-post-fake-satirical-stories."
+      },
+      {
+        "key": "e_1_3_2_55_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1002/asi.20672"
+      },
+      {
+        "key": "e_1_3_2_56_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1080/00031305.2017.1380080"
+      },
+      {
+        "key": "e_1_3_2_57_2",
+        "first-page": "1",
+        "article-title": "Changepoint: An R package for changepoint analysis",
+        "volume": "58",
+        "author": "Killick R.",
+        "unstructured": "R. Killick, I. Eckley, Changepoint: An R package for changepoint analysis. J. Stat. Softw. 58, 1 (2014).",
+        "journal-title": "J. Stat. Softw."
+      },
+      {
+        "key": "e_1_3_2_58_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "O. Goga G. Venkatadri K. P. Gummadi “The doppelgänger bot attack: Exploring identity impersonation in online social networks” in Proceedings of the 2015 Internet Measurement Conference (ACM Press 2015) pp. 141–153.",
+        "DOI": "10.1145/2815675.2815699"
+      },
+      {
+        "key": "e_1_3_2_59_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1126/science.aaa1160"
+      },
+      {
+        "key": "e_1_3_2_60_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1093/poq/nfw007"
+      },
+      {
+        "key": "e_1_3_2_61_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1214/08-AOAS191"
+      },
+      {
+        "key": "e_1_3_2_62_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "C. Shao G. L. Ciampaglia A. Flammini F. Menczer “Hoaxy: A platform for tracking online misinformation” in Proceedings of the 25th International World Wide Web Conference companion (ACM 2016) pp. 745–750.",
+        "DOI": "10.1145/2872518.2890098"
+      },
+      {
+        "key": "e_1_3_2_63_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/j.socnet.2014.06.001"
+      },
+      {
+        "key": "e_1_3_2_64_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1073/pnas.0808904106"
+      },
+      {
+        "key": "e_1_3_2_65_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1088/1742-5468/2008/10/P10008"
+      },
+      {
+        "key": "e_1_3_2_66_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1103/PhysRevE.76.036106"
+      },
+      {
+        "key": "e_1_3_2_67_2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "P. Pons M. Latapy “Computing communities in large networks using random walks” in International Symposium on Computer and Information Sciences (Lecture Notes in Computer Science Series Springer 2005) pp. 284–293.",
+        "DOI": "10.1007/11569596_31"
+      },
+      {
+        "key": "e_1_3_2_68_2",
+        "doi-asserted-by": "publisher",
+        "DOI": "10.1016/0020-0190(89)90102-6"
+      },
+      {
+        "key": "e_1_3_2_69_2",
+        "first-page": "1",
+        "article-title": "The igraph software package for complex network research. InterJournal",
+        "volume": "1695",
+        "author": "Csardi G.",
+        "year": "2006",
+        "unstructured": "G. Csardi, T. Nepusz, The igraph software package for complex network research. InterJournal. Complex Syst. 1695, 1 (2006).",
+        "journal-title": "Complex Syst."
+      }
+    ],
+    "container-title": [
+      "Science"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://www.science.org/doi/pdf/10.1126/science.aau2706",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2024,
+          1,
+          15
+        ]
+      ],
+      "date-time": "2024-01-15T19:29:19Z",
+      "timestamp": 1705346959000
+    },
+    "score": 46.561886,
+    "resource": {
+      "primary": {
+        "URL": "https://www.science.org/doi/10.1126/science.aau2706"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          25
+        ]
+      ]
+    },
+    "references-count": 68,
+    "journal-issue": {
+      "issue": "6425",
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            1,
+            25
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1126/science.aau2706"
+    ],
+    "URL": "https://doi.org/10.1126/science.aau2706",
+    "ISSN": [
+      "0036-8075",
+      "1095-9203"
+    ],
+    "issn-type": [
+      {
+        "value": "0036-8075",
+        "type": "print"
+      },
+      {
+        "value": "1095-9203",
+        "type": "electronic"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          1,
+          25
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 0.8823529411764706,
+      "title": [
+        "Influence of fake news in Twitter during the 2016 US presidential election"
+      ],
+      "DOI": "10.1038/s41467-018-07761-2"
+    },
+    {
+      "score": 0.7714285714285715,
+      "title": [
+        "Fake News on Twitter in 2016 U.S. Presidential Election: A Quantitative Approach"
+      ],
+      "DOI": "10.21810/jicw.v3i2.2374"
+    },
+    {
+      "score": 0.7391304347826086,
+      "title": [
+        "Fact or Fiction"
+      ],
+      "DOI": "10.5040/9781978746220.ch-2"
+    },
+    {
+      "score": 0.7044025157232704,
+      "title": [
+        "What happened? The Spread of Fake News Publisher Content During the 2016 U.S. Presidential Election"
+      ],
+      "DOI": "10.1145/3308558.3313721"
+    }
+  ]
+}

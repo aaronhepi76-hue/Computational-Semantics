@@ -1,0 +1,732 @@
+{
+  "query": {
+    "key": "suchman1987plans",
+    "title": "Plans and Situated Actions: The Problem of Human-Machine Communication",
+    "year": 1987,
+    "domain": "situated_book"
+  },
+  "match_score": 1.0,
+  "status": "title_match",
+  "crossref": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          20
+        ]
+      ],
+      "date-time": "2026-10-20T10:10:44Z",
+      "timestamp": 1792491044999,
+      "version": "4.5.0"
+    },
+    "reference-count": 72,
+    "publisher": "Elsevier BV",
+    "issue": "3",
+    "license": [
+      {
+        "start": {
+          "date-parts": [
+            [
+              1990,
+              6,
+              1
+            ]
+          ],
+          "date-time": "1990-06-01T00:00:00Z",
+          "timestamp": 644198400000
+        },
+        "content-version": "tdm",
+        "delay-in-days": 0,
+        "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Artificial Intelligence"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1990,
+          6
+        ]
+      ]
+    },
+    "DOI": "10.1016/0004-3702(90)90078-e",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2003,
+          3,
+          14
+        ]
+      ],
+      "date-time": "2003-03-14T13:02:52Z",
+      "timestamp": 1047646972000
+    },
+    "page": "369-384",
+    "source": "Crossref",
+    "is-referenced-by-count": 9,
+    "title": [
+      "Plans and situated actions: The problem of human-machine communication"
+    ],
+    "prefix": "10.1016",
+    "volume": "43",
+    "author": [
+      {
+        "given": "Philip E.",
+        "family": "Agre",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "78",
+    "reference": [
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB1",
+        "unstructured": "P.E. Agre, The Dynamic Structure of Everyday Life (Cambridge University Press, Cambridge, forthcoming)."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB2",
+        "series-title": "Proceedings AAAI-87",
+        "first-page": "196",
+        "article-title": "Pengi: An implementation of a theory of activity",
+        "author": "Agre",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB3",
+        "series-title": "New Architectures for Autonomous Agents: Task-level Decomposition and Emergent Functionality",
+        "article-title": "What are plans for?",
+        "author": "Agre",
+        "year": "1990"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB4",
+        "series-title": "Proceedings IJCAI-83",
+        "first-page": "741",
+        "article-title": "Planning using a temporal world model",
+        "author": "Allen",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB5",
+        "series-title": "Order in Court: The Organization of Verbal Interaction in Judicial Settings",
+        "author": "Atkinson",
+        "year": "1979"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB6",
+        "series-title": "Structures of Social Action: Studies in Conversation Analysis",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB7",
+        "series-title": "Presented at Conference on Work and Communication, University of California at San Diego",
+        "article-title": "In the beginning was the deed: Ilyenkov on activity and the ideal",
+        "author": "Bakhurst",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB8",
+        "doi-asserted-by": "crossref",
+        "first-page": "346",
+        "DOI": "10.1525/aa.1966.68.2.02a00020",
+        "article-title": "Anemic and emetic analyses in social anthropology",
+        "volume": "68",
+        "author": "Berreman",
+        "year": "1966",
+        "journal-title": "Am. Anthropologist"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/0004-3702(90)90078-E_BIB9",
+        "doi-asserted-by": "crossref",
+        "first-page": "14",
+        "DOI": "10.1109/JRA.1986.1087032",
+        "article-title": "A robust layered control system for a mobile robot",
+        "volume": "2",
+        "author": "Brooks",
+        "year": "1986",
+        "journal-title": "IEEE J. Rob. Autom."
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/0004-3702(90)90078-E_BIB10",
+        "doi-asserted-by": "crossref",
+        "first-page": "32",
+        "DOI": "10.3102/0013189X018001032",
+        "article-title": "Situated cognition and the culture of learning",
+        "volume": "18",
+        "author": "Brown",
+        "year": "1989",
+        "journal-title": "Educ. Researcher"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB11",
+        "doi-asserted-by": "crossref",
+        "first-page": "333",
+        "DOI": "10.1016/0004-3702(87)90092-0",
+        "article-title": "Planning for conjunctive goals",
+        "volume": "32",
+        "author": "Chapman",
+        "year": "1987",
+        "journal-title": "Artificial Intelligence"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB12",
+        "series-title": "Proceedings IJCAI-87",
+        "first-page": "1124",
+        "article-title": "Creature design with the subsumption architecture",
+        "author": "Connell",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB13",
+        "series-title": "Interaction Structure and Strategy",
+        "author": "Duncan",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB14",
+        "doi-asserted-by": "crossref",
+        "first-page": "189",
+        "DOI": "10.1016/0004-3702(71)90010-5",
+        "article-title": "STRIPS: A new approach to the application of theorem proving to problem solving",
+        "volume": "2",
+        "author": "Fikes",
+        "year": "1971",
+        "journal-title": "Artificial Intelligence"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB15",
+        "series-title": "Proceedings AAAI-80",
+        "first-page": "202",
+        "article-title": "On supporting the use of procedures in office work",
+        "author": "Fikes",
+        "year": "1980"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB16",
+        "series-title": "Proceedings AAAI-87",
+        "first-page": "202",
+        "article-title": "An investigation into reactive planning in complex domains",
+        "author": "Firby",
+        "year": "1987"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/0004-3702(90)90078-E_BIB17",
+        "doi-asserted-by": "crossref",
+        "first-page": "25",
+        "DOI": "10.1111/j.1468-0394.1984.tb00424.x",
+        "article-title": "ISIS: A knowledge-based system for factory scheduling",
+        "volume": "1",
+        "author": "Fox",
+        "year": "1984",
+        "journal-title": "Expert Syst."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB18",
+        "first-page": "254",
+        "article-title": "Cognitive maps of time and tide among medieval seafarers",
+        "volume": "20",
+        "author": "Frake",
+        "year": "1985",
+        "journal-title": "Man (new series)"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB19",
+        "series-title": "Studies in Ethnomethodology",
+        "author": "Garfinkel",
+        "year": "1967"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB20",
+        "series-title": "Theoretical Sociology",
+        "article-title": "On formal structures of practical actions",
+        "author": "Garfinkel",
+        "year": "1970"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB21",
+        "first-page": "271",
+        "article-title": "How to read a map: Remarks on the practical logic of navigation",
+        "volume": "20",
+        "author": "Gell",
+        "year": "1985",
+        "journal-title": "Man (new series)"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB22",
+        "series-title": "Proceedings AAAI-87",
+        "first-page": "677",
+        "article-title": "Reactive reasoning and planning",
+        "author": "Georgeff",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB23",
+        "series-title": "Proceedings First Symposium on Robotics Research",
+        "first-page": "191",
+        "article-title": "An integrated navigation and motion control system for autonomous multisensory mobile robots",
+        "author": "Giralt",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB24",
+        "series-title": "Explorations in Cultural Anthropology: Essays Presented to George Peter Murdock",
+        "article-title": "Culture and logical processes",
+        "author": "Gladwin",
+        "year": "1964"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB25",
+        "series-title": "East is a Big Bird",
+        "author": "Gladwin",
+        "year": "1970"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB26",
+        "series-title": "Forms of Talk",
+        "author": "Goffman",
+        "year": "1981"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB27",
+        "series-title": "Conversational Organization: Interaction Between Speakers and Hearers",
+        "author": "Goodwin",
+        "year": "1981"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB28",
+        "series-title": "Complex Information Processing: The Impact of Herbert A. Simon",
+        "article-title": "Situations, mental models, and generative knowledge",
+        "author": "Greeno",
+        "year": "1989"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB29",
+        "series-title": "Directions in Sociolinguistics: The Ethnography of Communication",
+        "year": "1986"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB30",
+        "series-title": "Case-Based Planning: Viewing Planning as a Memory Task",
+        "author": "Hammond",
+        "year": "1989"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB31",
+        "doi-asserted-by": "crossref",
+        "first-page": "275",
+        "DOI": "10.1207/s15516709cog0304_1",
+        "article-title": "A cognitive model of planning",
+        "volume": "3",
+        "author": "Hayes-Roth",
+        "year": "1979",
+        "journal-title": "Cogn. Sci"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB32",
+        "series-title": "Body Movement and Speech in Medical Interaction",
+        "author": "Heath",
+        "year": "1986"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB33",
+        "series-title": "Garfinkel and Ethnomethodology",
+        "author": "Heritage",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB34",
+        "series-title": "Proceedings AAAI-88",
+        "first-page": "796",
+        "article-title": "Situated vision in a dynamic world: Chasing objects",
+        "author": "Horswill",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB35",
+        "series-title": "Mental Models",
+        "article-title": "Understanding Micronesian navigation",
+        "author": "Hutchins",
+        "year": "1983"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/0004-3702(90)90078-E_BIB36",
+        "doi-asserted-by": "crossref",
+        "first-page": "1",
+        "DOI": "10.1515/semi.1975.13.1.11",
+        "article-title": "On the non-fatal nature of trouble: Sense-making and trouble-managing in Lingua Franca talk",
+        "volume": "13",
+        "author": "Jordan",
+        "year": "1975",
+        "journal-title": "Semiotica"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB37",
+        "series-title": "Elements of Discourse Understanding",
+        "year": "1981"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB38",
+        "series-title": "Proceedings AAAI-88",
+        "first-page": "60",
+        "article-title": "Goals as parallel program specifications",
+        "author": "Kaelbling",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB39",
+        "series-title": "Cerebral Mechanisms in Behavior: The Hixon Symposium",
+        "article-title": "The problem of serial order in behavior",
+        "author": "Lashley",
+        "year": "1951"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB40",
+        "series-title": "Science in Action: How to Follow Engineers and Scientists Through Society",
+        "author": "Latour",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB41",
+        "series-title": "Cognition in Practice: Mind, Mathematics and Culture in Everyday Life",
+        "author": "Lave",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB42",
+        "series-title": "Pragmatics",
+        "author": "Levinson",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB43",
+        "series-title": "The Ethnomethodological Foundations of Mathematics",
+        "author": "Livingston",
+        "year": "1986"
+      },
+      {
+        "issue": "1",
+        "key": "10.1016/0004-3702(90)90078-E_BIB44",
+        "doi-asserted-by": "crossref",
+        "first-page": "3",
+        "DOI": "10.1177/027836498400300101",
+        "article-title": "Automatic synthesis of fine-motion strategies for robots",
+        "volume": "3",
+        "author": "Lozano-Perez",
+        "year": "1984",
+        "journal-title": "Int. J. Rob. Res."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB45",
+        "series-title": "Art and Artifact in Laboratory Science: A Study of Shop Work and Shop Talk in a Research Laboratory",
+        "author": "Lynch",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB46",
+        "doi-asserted-by": "crossref",
+        "first-page": "71",
+        "DOI": "10.1207/s15516709cog0202_1",
+        "article-title": "Planning and acting",
+        "volume": "2",
+        "author": "McDermott",
+        "year": "1978",
+        "journal-title": "Cogn. Sci."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB47",
+        "series-title": "Plans and the Structure of Behavior",
+        "author": "Miller",
+        "year": "1960"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB48",
+        "series-title": "Talking Culture: Ethnography and Conversation Analysis",
+        "author": "Moerman",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB49",
+        "series-title": "The Psychology of Everyday Things",
+        "author": "Norman",
+        "year": "1980"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB50",
+        "series-title": "New Architectures for Autonomous Agents: Task-level Decomposition and Emergent Functionality",
+        "article-title": "Internalized plans: A representation for action resources",
+        "author": "Payton",
+        "year": "1990"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB51",
+        "series-title": "Mundane Reason: Reality in Everyday and Sociological Discourse",
+        "author": "Pollner",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB52",
+        "series-title": "Everyday Language: Studies in Ethnomethodology Irvington",
+        "year": "1979"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB53",
+        "series-title": "Everyday Cognition: Its Development in Social Context",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB54",
+        "series-title": "Proceedings Conference on Theoretical Aspects of Reasoning About Knowledge",
+        "article-title": "The synthesis of digital machines with provable epistemic properties",
+        "author": "Rosenschein",
+        "year": "1986"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB55",
+        "series-title": "A Structure for Plans and Behavior",
+        "author": "Sacerdoti",
+        "year": "1977"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB56",
+        "unstructured": "H. Sacks, Unpublished transcribed lectures, University of California, Irvine, CA (1964–1972). Transcribed and indexed by Gail Jefferson."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB57",
+        "series-title": "Structures of Social Action: Studies in Conversation Analysis",
+        "first-page": "413",
+        "article-title": "On doing ‘being ordinary’",
+        "author": "Sacks",
+        "year": "1984"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB58",
+        "series-title": "Studies in the Organization of Conversational Interaction",
+        "article-title": "A simplest systematics for the organization of turn-taking in conversation",
+        "author": "Sacks",
+        "year": "1978"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB59",
+        "series-title": "Studies in the Organization of Conversational Interaction",
+        "year": "1978"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB60",
+        "series-title": "Proceedings IJCAI-87",
+        "first-page": "1039",
+        "article-title": "Universal plans for reactive robots in unpredictable environments",
+        "author": "Schoppers",
+        "year": "1987"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB61",
+        "series-title": "Proceedings AAAI Spring Symposium in Artificial Intelligence: Robot Navigation",
+        "article-title": "A task control architecture for mobile robots",
+        "author": "Simmons",
+        "year": "1989"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB62",
+        "doi-asserted-by": "crossref",
+        "first-page": "141",
+        "DOI": "10.1016/0004-3702(81)90008-4",
+        "article-title": "Planning and meta-planning, MOLGEN: Part 2",
+        "volume": "12",
+        "author": "Stefik",
+        "year": "1981",
+        "journal-title": "Artifical Intelligence"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB63",
+        "doi-asserted-by": "crossref",
+        "first-page": "320",
+        "DOI": "10.1145/357442.357445",
+        "article-title": "Office Procedures as practical action: Models of work and system design",
+        "volume": "1",
+        "author": "Suchman",
+        "year": "1983",
+        "journal-title": "ACM Trans. Office Inf. Syst."
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB64",
+        "series-title": "A Computer Model of Skill Acquisition",
+        "author": "Sussman",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB65",
+        "article-title": "Listing, gesturing, and drawing in design: A study of the use of shared workspaces by design teams",
+        "author": "Tang",
+        "year": "1989",
+        "journal-title": "Ph.D. Thesis, Stanford University Mechanical Engineering Department, Xerox PARC Tech. Rept. SSL-89-3"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB66",
+        "first-page": "215",
+        "article-title": "Interacting goals and their use",
+        "author": "Tate",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB67",
+        "article-title": "Achieving several goals simultaneously",
+        "author": "Waldinger",
+        "year": "1975"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB68",
+        "article-title": "Warplan: A system for generating plans",
+        "author": "Warren",
+        "year": "1974"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB69",
+        "series-title": "Vygotsky and the Social Formation of Mind",
+        "author": "Wertsch",
+        "year": "1985"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB70",
+        "series-title": "Planning and Understanding: A Computational Approach to Human Reasoning",
+        "author": "Wilensky",
+        "year": "1983"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB71",
+        "series-title": "Practical Planning: Extending the Classical AI Planning Paradigm",
+        "author": "Wilkins",
+        "year": "1988"
+      },
+      {
+        "key": "10.1016/0004-3702(90)90078-E_BIB72",
+        "article-title": "Can AI planners solve practical problems?",
+        "author": "Wilkins",
+        "year": "1989"
+      }
+    ],
+    "container-title": [
+      "Artificial Intelligence"
+    ],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:000437029090078E?httpAccept=text/xml",
+        "content-type": "text/xml",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      },
+      {
+        "URL": "https://api.elsevier.com/content/article/PII:000437029090078E?httpAccept=text/plain",
+        "content-type": "text/plain",
+        "content-version": "vor",
+        "intended-application": "text-mining"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2019,
+          3,
+          27
+        ]
+      ],
+      "date-time": "2019-03-27T00:23:57Z",
+      "timestamp": 1553646237000
+    },
+    "score": 49.39883,
+    "resource": {
+      "primary": {
+        "URL": "https://linkinghub.elsevier.com/retrieve/pii/000437029090078E"
+      }
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1990,
+          6
+        ]
+      ]
+    },
+    "references-count": 72,
+    "journal-issue": {
+      "issue": "3",
+      "published-print": {
+        "date-parts": [
+          [
+            1990,
+            6
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "000437029090078E"
+    ],
+    "URL": "https://doi.org/10.1016/0004-3702(90)90078-e",
+    "ISSN": [
+      "0004-3702"
+    ],
+    "issn-type": [
+      {
+        "value": "0004-3702",
+        "type": "print"
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1990,
+          6
+        ]
+      ]
+    }
+  },
+  "alternatives": [
+    {
+      "score": 1.0,
+      "title": [
+        "Plans and Situated Actions: The Problem of Human Machine Communication."
+      ],
+      "DOI": "10.2307/2073874"
+    },
+    {
+      "score": 0.5473684210526316,
+      "title": [
+        "Human–Machine Communication"
+      ],
+      "DOI": "10.1017/cbo9780511808418.011"
+    },
+    {
+      "score": 0.3764705882352941,
+      "title": [
+        "Situated Actions"
+      ],
+      "DOI": "10.1017/cbo9780511808418.008"
+    },
+    {
+      "score": 0.13513513513513514,
+      "title": [
+        "Plans"
+      ],
+      "DOI": "10.1017/cbo9780511808418.007"
+    }
+  ]
+}

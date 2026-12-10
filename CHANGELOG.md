@@ -22,6 +22,8 @@ All notable changes to the research corpus and its method. Newest first.
 - Cluster F is not yet merged into `bibliography/references.bib`, the evidence matrix or
   any chapter. In notes 29 to 31 the theses of many books come from reviews, abstracts and
   encyclopedia entries, not the full text; each such case is marked in the note's Sources.
+- A fifth brief, subtopic 32 (fallibility and the creative process), was added to cluster F
+  at the owner's request (`workflows/topics.json`; `docs/03_search_plan.md` version 1.4).
 
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside

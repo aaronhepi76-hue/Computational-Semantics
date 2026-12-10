@@ -1,7 +1,7 @@
 ---
 title: Search plan and chapter map
 project: Symbolic cognition across minds and machines
-version: 1.3
+version: 1.4
 date: 2026-12-10
 status: active
 ---
@@ -47,6 +47,10 @@ exclusions (section 4.1) and honesty clause (section 4.2) apply; where a formal 
 group inquiry assumes agents who update by a probabilistic rule, the notes report the
 structural result and record the rule as a modelling assumption. Cluster F has no chapter
 yet.
+Subtopic 32 was added to cluster F on the same day at the project owner's request: human
+fallibility and the creative process, as they bear on RQ-F (how far a person can detect
+and correct their own errors, and where new ideas come from). It runs under the same
+rules as 28 to 31.
 
 ## Subtopics
 
@@ -83,6 +87,7 @@ yet.
 | 29 | The individual in scientific discovery: historical, sociological and quantitative evidence | F | RQ-F (provisional) |
 | 30 | Individual and community in theories of knowledge: social epistemology, philosophy of science and formal models | F | RQ-F (provisional) |
 | 31 | Is reason social in origin or constitution? Sociological, philosophical, developmental and cultural-evolutionary claims and their critics | F | RQ-F (provisional) |
+| 32 | Fallibility and the creative process: human error and its detection, fallibilist accounts of knowledge, and where new ideas come from | F | RQ-F (provisional) |
 
 In the chapter map, notes in parentheses are secondary sources: chapter writers read only
 their relevant sections.

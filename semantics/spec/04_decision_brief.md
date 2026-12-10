@@ -111,7 +111,7 @@ the design conversation, except the two that A4 and A9 cover.
 
 Section 7 lists candidate additions X1 to X20 from the external review of 2026-12-10 (audit 08); they are not yet worked up and are not part of this table.
 
-Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps and a later text of the semantics) and lists five decisions, Y1 to Y5; they are not part of this table either.
+Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps, a later text of the semantics and the audit of that text) and lists five decisions, Y1 to Y5; they are not part of this table either.
 
 ## 3. Group A: decisions needed before the notation's design document
 
@@ -514,6 +514,12 @@ not checked in that way. It points to material and approves nothing.
   `semantics/audit/11_later_text_comparison.md` compares it with the baseline. On
   2026-12-10 the owner chose it as the text the revision starts from. That choice does not
   make it the baseline, and it approves none of the positions the later text takes.
+- **Audit of the later text.** `semantics/audit/12_later_text_audit/` (start with
+  `00_index.md`). Four auditors checked the later text and a sceptic tried to refute each
+  finding rated serious. Fifty-nine findings; of the twelve rated serious, one stands as
+  serious, seven stand with a correction, one turns on the owner's intent and three do not
+  stand as defects of the text. Forty-seven findings were not put to a sceptic. The index
+  groups the findings into twelve groups and says what each needs from the owner.
 
 | Id | Decision in one plain sentence | Source | Touches |
 |---|---|---|---|
@@ -522,3 +528,22 @@ not checked in that way. It points to material and approves nothing.
 | Y3 | Decide which of G-01 to G-08 to close, and by which of the ways the register lists; six of the eight need the owner's intent. | audit 10 §3 | per entry |
 | Y4 | Decide, for each of T-01 to T-16, whether the theory stays where it is or moves toward the book or the research notes. | audit 10 §4 | per entry |
 | Y5 | Have the thirteen problems the comparer saw in the later text checked, and decide how each confirmed one is repaired. | audit 11 §8 | Parts 0, II to VI, X to XII, XIV and XVI of the later text |
+
+Added on 2026-12-10, after the audit of the later text. It approves nothing.
+
+- **Y5 is now specific.** The thirteen problems were checked: seven confirmed (1, 3, 4,
+  5, 6, 9, 12) and six corrected (2, 7, 8, 10, 11, 13). What remains of Y5 is to decide,
+  group by group, how the defects the audit found are repaired; section 3 of the audit's
+  index names the twelve groups and what only the owner can decide in each.
+- **Y2 should be read with section 4 of the audit's index.** For most of the twenty
+  positions the auditors found that the later text takes the position but does not do
+  everything the ledger's option describes. One position breaks a result: with option 3
+  of A7 (background in the fidelity check of a single component), Derivation 1's
+  corollary fails on a two-port case (finding A-01, which stands as serious). The
+  baseline's bare check does not have this failure.
+- **X4.** The later text replaces CFS-S07 by a test of substantive question construction.
+  By its own clauses the test does not separate padding from a genuine new contrast
+  (A-04), and whether a contrast the query never reads is padding turns on the owner's
+  intent (C-01). Whether Build already rejects padding is still untested.
+- **G-04.** The audit corrects the register's status for G-04 in the later text from
+  partly closed to open (report 03, section 8).

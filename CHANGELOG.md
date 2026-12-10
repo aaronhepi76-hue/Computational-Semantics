@@ -4,6 +4,52 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-10
 
+### CFS revision: audit of the later text
+- `semantics/audit/12_later_text_audit/` (start with `00_index.md`): four auditors checked
+  the later text of the semantics (`semantics/claude_fable_semantics_later_text.md`), one
+  on organizations, questions and the account, one on transports, composition and the
+  derivations, one on the reasoner and the social and physical material, and one on the
+  code and the specs. Each wrote an inventory of the changed clauses in its Parts (172 rows
+  in all) and numbered findings. The audit reads and reports; it has no amendment wording.
+  Neither text was edited, and nothing under `src/` or `tests/` changed.
+- Fifty-nine findings: the auditors rated 12 serious, 34 moderate and 13 minor, and marked
+  30 as needing the owner's intent. One sceptic per report tried to refute each finding
+  rated serious. One stands as serious (A-01). Seven stand with a correction and are
+  lowered to moderate (A-02, A-03, A-04, B-01, B-02, C-02, D-04). One turns on the owner's
+  intent (C-01). Three do not stand as defects of the later text, because they are
+  differences between the kernel and the text that the ledger already holds (D-01, D-02,
+  D-03).
+- A-01: the later text puts subnetwork background into the fidelity check of a single
+  component while the kind signature stays the bare relation. A two-port case meets both
+  fidelity conditions and every hypothesis of Derivation 1's corollary, yet the component
+  and its anchor are not of one kind. The baseline's bare check rejects the same transport.
+- Derivations, on the auditors' reading: 1, 2 and 6 fail as stated (6 as in the baseline);
+  3, 8 and 11 hold with an extra hypothesis; 4 holds; 5 has a gap in its proof; 10 fails
+  only in its twin-kind claim; 7 and 9 are unaffected.
+- The thirteen problems listed in audit 11: seven confirmed, six corrected, none refuted.
+- The code: neither kernel mode is the later text. It agrees with the strengthened mode on
+  several conventions, differs from both modes on others, and has material with no code at
+  all (kinds, composition, substantive question construction, the participant setting).
+- `00_index.md` groups the 59 findings into twelve groups, with what only the owner can
+  decide in each, and sets the audit beside the twenty positions the later text takes on
+  open ledger decisions.
+- `scripts/`: the nine short check scripts the auditors and sceptics wrote, copied
+  unchanged from the working folder. Each was re-run and prints the figures its report
+  gives.
+- A script checked the 92 quotations of the two texts and the book in the reports and the
+  verdict files; none failed.
+- Ledger (`semantics/spec/04_decision_brief.md`): a pointer to the audit and a dated note
+  in section 8 (what the audit changes about Y2 and Y5, with X4 and G-04). Nothing is
+  approved.
+- Plan (`docs/superpowers/plans/2026-12-10-cfs-revision.md`): phase 2b added and carried
+  out. Script: `workflows/later_text_audit.js`.
+- Not done: 47 of the 59 findings were not put to a sceptic and are one auditor's view;
+  each verdict on the other twelve is one sceptic's judgement. Whether the Build step
+  already rejects a padded question was not tested. The kernel was not run against the
+  later text, and the six short kernel runs that report 04 lists as settling were not
+  carried out. No line citation was re-keyed to the later text. The harness suite was not
+  re-run, since no code changed.
+
 ### CFS revision: stock-take, register of gaps and a later text
 - Plan: `docs/superpowers/plans/2026-12-10-cfs-revision.md`. The work so far reads and
   reports. Nothing under `src/` or `tests/` changed, and the baseline

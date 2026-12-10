@@ -1,7 +1,7 @@
 ---
 title: "CFS revision: stock-take, gap register and gated drafting"
 date: 2026-12-10
-status: "phases 1 and 2 (reading and reporting) are done; phase 2b (an audit of the later text) was added on 2026-12-10 after the owner chose the later text as the starting point; phases 3 to 5 are an outline and are not approved"
+status: "phases 1, 2 and 2b (reading and reporting) are done; phase 2b, an audit of the later text, was added on 2026-12-10 after the owner chose the later text as the starting point; the next step is the owner's decisions (Gate 1); phases 3 to 5 are an outline and are not approved"
 method: "LLM-assisted plan. Written after reading the decisions ledger, the baseline and the layout of the repository. The owner asked on 2026-12-10 for the revision to take account of the code and of what every body of research shows and limits, to use several readers at a time, and to be planned."
 ---
 
@@ -94,12 +94,12 @@ Output: `semantics/audit/12_later_text_audit/`, with one report per auditor, one
 
 Each auditor reads the later text in full, audit 11, a mechanical line-by-line map of the two texts, and the baseline passages that changed. Each report has an inventory with one row for every changed clause in its Parts (a sound clause gets a row too), numbered findings with a severity, a verdict on each derivation it owns, a verdict on each of the comparer's thirteen problems assigned to it, what the later text gets right, and what was not checked. Auditors A, B and C may check a finite counterexample with a short throwaway script; none of them runs the harness. Auditor D may run a single existing test file and writes no code.
 
-- [ ] Four auditors, two at a time in each of two runs.
-- [ ] One sceptic per auditor tries to refute each finding the auditor rates serious. A finding the sceptic cannot confirm does not stand.
-- [ ] Mechanical checks: quotations of both texts and of the book; no model name and no mention of the book file; validator 0 errors; both texts unchanged by checksum.
-- [ ] An index with every finding, its severity and its sceptic's verdict; commit and push.
+- [x] Four auditors, two at a time in each of two runs.
+- [x] One sceptic per auditor tries to refute each finding the auditor rates serious. A finding the sceptic cannot confirm does not stand.
+- [x] Mechanical checks: quotations of both texts and of the book; no model name and no mention of the book file; validator 0 errors; both texts unchanged by checksum.
+- [x] An index with every finding, its severity and its sceptic's verdict; commit and push.
 
-Not in this phase: no new witness, no kernel run against the later text, no second sceptic, no check of the unchanged Parts beyond their fit with the changed clauses. Estimated cost: 2 to 2.5 million tokens. The two earlier estimates in this plan were too low by about half.
+Not in this phase: no new witness, no kernel run against the later text, no second sceptic, no check of the unchanged Parts beyond their fit with the changed clauses. Estimated cost: 2 to 2.5 million tokens. The two earlier estimates in this plan were too low by about half. (Actual: 1.75 million; see the changes during execution.)
 
 ## Gate 1: the owner's decisions
 
@@ -123,3 +123,7 @@ Since 2026-12-10 the amendments are made against the later text, not against Rev
 - **Cost of the last stage of phase 2.** The comparer and the editor used 0.68 million tokens. Phase 2 used 3.36 million in all, and phases 1 and 2 together 6.94 million.
 - **The owner's choice of text.** On 2026-12-10 the owner chose the later text as the starting point of the revision. It was added to the repository beside the baseline as `semantics/claude_fable_semantics_later_text.md`, with a twelve-line provenance header before the supplied file, which is otherwise unchanged byte for byte. The baseline stays in place and unedited. A script raised the later-line numbers in audits 10 and 11 by 12 so that they name lines of the repository file; a dated note in each audit says so.
 - **What this changes.** Phase 2b is added before Gate 1. Amendments in phase 3 are worded against the later text. The baseline file is replaced only if the owner decides ledger item Y1 that way; until then the specs, audits, kernel and tests stay keyed to it.
+- **Phase 2b carried out.** Four auditors and four sceptics produced `semantics/audit/12_later_text_audit/`: 59 findings, of which the auditors rated 12 serious. After the sceptics, one stands as serious (A-01: background in the fidelity check of a single component breaks Derivation 1's corollary), seven stand with a correction, one turns on the owner's intent and three are differences between the kernel and the text that the ledger already holds. The comparer's thirteen problems were all confirmed or corrected.
+- **Cost of phase 2b.** The eight agents used 1.75 million tokens, against the estimate of 2 to 2.5 million. The revision has used 8.69 million tokens so far.
+- **Check scripts.** The auditors and sceptics wrote nine short scripts for finite cases in the working folder, which is not tracked. They were copied unchanged into `semantics/audit/12_later_text_audit/scripts/` and re-run, so that every figure in the reports can be reproduced from the repository.
+- **Left unchecked, for phase 3.** Forty-seven findings were not put to a sceptic. Whether the Build step already rejects a padded question was not tested. The kernel was not run against the later text; report 04 lists six short runs that would settle open points. No line citation was re-keyed. A finding that an amendment would rest on is checked first.

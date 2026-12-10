@@ -1,0 +1,47 @@
+Scratch, auditor C. Derivation 6 (later line 806-812) re-derived step by step.
+Claim: every predicate in Parts II-XIII is defined from Theta (incl. Org) and, where invoked, N,
+with declared indices (L716) and declared inputs (L712, L714).
+Proof offered: follow the dependence order (L718) to its base.
+
+Step 1. The proof is valid only if every predicate of Parts II-XIII (a) appears in L718 with a base
+        that bottoms out in Theta/N/indices/inputs, or (b) is itself a declared index or input.
+Step 2. Walk Parts IX-XIII (my parts) predicate by predicate:
+  Histories, active route (L508): in L718 via "(P) depends on histories and active routes"; base:
+        physical interpretation = Theta. OK.
+  Bearing (K1): in L718. OK.
+  Reason production/evaluation/use (L520-526): NOT in L718. Uses "operative deliberative rule"
+        (undefined), resource index (declared input "responder's accessible recodings and resources"),
+        setting (index). Gap at step 1(a); partly rescued by 1(b) for resources only.
+  Usable_s, Lic_s, Scope_s, Live_s, Prem (K2, L530): NOT in L718, NOT in L712, not defined. FAIL.
+  (K3): logical schema. OK.
+  Receipts R+, R- (L536): not in L718; "usable" there refers to (K2) -> inherits FAIL.
+  Shared-origin relation (L540): declared input (L712). OK by 1(b), though L540 also defines it.
+  Deploy (L549): in L718; L551 adds a dependence on the setting (index) not shown. OK by index.
+  Build, construction witness (L553): in L718. OK.
+  New, Origin, Attempt (L559-576): in L718; Attempt glossed only. Weak but placed.
+  Substantive question construction (L565-572): placed ("local difference witness"); uses
+        "closest prior contract" and "a different class of accounts": undefined, not declared. FAIL
+        for those two terms.
+  Ownership (L580-582): via boundary (index). OK.
+  Episodes, CreativeCriticalEpisode (L584, used in EK): one-clause gloss, not in L718. Weak.
+  Repair (P), ProducedBy: in L718. OK.
+  CreateEK: in L718, but its conjuncts Result(Delta) and ProducesVia are undefined, undeclared,
+        unplaced. FAIL.
+  Institutional knowledge attribution (L612): "access to evidence, competent interpretation,
+        responsibility for the claim, retrieval, mechanisms of correction": none defined, declared
+        or placed. FAIL, if the attribution is a predicate; if it is only a record, no predicate.
+  Normative relation (AR), (N): primitive N. OK.
+  Org, physical organization (L634): Theta. "objective account" is a condition on a primitive,
+        not checkable inside the semantics; harmless to Derivation 6.
+  Normal operating conditions (L636): supplied by Theta (L634, L313). OK, though not named in L707.
+  Mechanistic decomposition, map class (L638): both Theta (L707) and declared input (L712). OK for
+        Derivation 6; double placement is a separate defect.
+  RetReal (CT1), Phi (CT2): Exec undefined (G-07); presumably Theta. Weak.
+  Can, CanAdv, Cap, Use (L654-666): in L718 (usability). Recognizer "admissible" undefined.
+  Scrutinizable, (RC), (U1)-(U3): Enable undefined, unplaced (G-07). FAIL.
+Step 3. Conclusion: claim fails as stated. Counterexample: Lic in (K2) (also Result, ProducesVia,
+        Enable, closest prior contract, the five institutional conditions). Pre-existing for Lic,
+        Result, ProducesVia, Enable; new for closest prior contract, different class of accounts and
+        the five institutional conditions. Interpretation iota (L299) is outside my Parts: it is
+        placed in L718 and called declared but missing from L712 -> rescued only if L712 is not
+        exhaustive.

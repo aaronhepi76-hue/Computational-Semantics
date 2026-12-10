@@ -98,5 +98,6 @@ A later text of the semantics, supplied by the owner, sits beside the baseline a
 `semantics/claude_fable_semantics_later_text.md`. The owner chose it on 2026-12-10 as the
 text the revision starts from. It is not the baseline: the specs, audits, kernel and tests
 cite `semantics/claude_fable_semantics.md` by line. Do not edit either file. The register
-of gaps is `semantics/audit/10_revision_gap_register.md`, and the comparison of the two
-texts is `semantics/audit/11_later_text_comparison.md`.
+of gaps is `semantics/audit/10_revision_gap_register.md`, the comparison of the two
+texts is `semantics/audit/11_later_text_comparison.md`, and the audit of the later text is
+`semantics/audit/12_later_text_audit/` (start with its `00_index.md`).

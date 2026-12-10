@@ -1,0 +1,18 @@
+[
+  {"key": "kim2022uncontrolled", "entry_type": "misc",
+   "authors": ["Kim, Najoung", "Linzen, Tal", "Smolensky, Paul"], "year": 2022,
+   "title": "Uncontrolled lexical exposure leads to overestimation of compositional generalization in pretrained models",
+   "venue": "arXiv preprint arXiv:2212.10769", "volume": "", "issue": "", "pages": "",
+   "publisher": "arXiv", "doi": "10.48550/arXiv.2212.10769", "url": "https://arxiv.org/abs/2212.10769",
+   "peer_reviewed": false, "status": "verified", "claim_fidelity": "supported",
+   "evidence_url": "https://arxiv.org/abs/2212.10769",
+   "note": "arXiv record matches (comment: Preprint). Abstract confirms lower COGS generalization for T5 with novel character strings and larger drops with novel embeddings. The 14-19 point figure is the 83.3 -> 64-69 drop already verified in note 20 (p1 record); 'or more' covers the novel-embedding condition (about 6-32%). Matches existing references.bib entry."},
+  {"key": "hupkes2023taxonomy", "entry_type": "article",
+   "authors": ["Hupkes, Dieuwke", "Giulianelli, Mario", "Dankers, Verna", "Artetxe, Mikel", "Elazar, Yanai", "Pimentel, Tiago", "Christodoulopoulos, Christos", "Lasri, Karim", "Saphra, Naomi", "Sinclair, Arabella", "Ulmer, Dennis", "Schottmann, Florian", "Batsuren, Khuyagbaatar", "Sun, Kaiser", "Sinha, Koustuv", "Khalatbari, Leila", "Ryskina, Maria", "Frieske, Rita", "Cotterell, Ryan", "Jin, Zhijing"], "year": 2023,
+   "title": "A taxonomy and review of generalization research in NLP",
+   "venue": "Nature Machine Intelligence", "volume": "5", "issue": "10", "pages": "1161-1174",
+   "publisher": "Springer Nature", "doi": "10.1038/s42256-023-00729-y", "url": "https://doi.org/10.1038/s42256-023-00729-y",
+   "peer_reviewed": true, "status": "verified", "claim_fidelity": "partially",
+   "evidence_url": "https://api.crossref.org/works/10.1038/s42256-023-00729-y",
+   "note": "Crossref matches (20 authors, 5(10), 1161-1174). The taxonomy's five axes include 'shift source' and 'shift locus'; pretraining enters as a locus (pretrain-train/pretrain-test), not as a shift source. Claim reworded to the locus axis. Matches existing references.bib entry."}
+]

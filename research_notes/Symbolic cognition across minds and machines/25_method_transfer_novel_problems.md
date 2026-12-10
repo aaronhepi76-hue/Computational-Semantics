@@ -3,7 +3,7 @@ id: "25"
 slug: method_transfer_novel_problems
 title: "Adapting known methods to verifiably novel problems: analogical transfer in people, and language models and hybrid systems on contamination-controlled tasks"
 cluster: E
-status: draft
+status: verified
 created: 2026-12-10
 method: LLM-assisted literature search; see workflows/
 tools: [web search, Crossref, OpenAlex, alphaXiv]
@@ -209,11 +209,14 @@ accuracy held across variants.
     [Evidence:computational] [@huang2025mathperturb] (ICML 2025; read in structured summary
     of the arXiv version)
 12. **Mathematics, functional variants.** Putnam-AXIOM pairs Putnam problems with
-    programmatically varied versions (changed variables and constants). In the ICML 2025
-    version, o1-preview scored 41.9% on the originals and 19.6 points lower (a 46.8%
-    relative decrease) on the variations; the other 18 models showed the same direction,
-    ten with non-overlapping 95% intervals. Earlier versions reported different
-    magnitudes (about 30% relative), so the version must be named. Functional MATH, which
+    programmatically varied versions (changed variables and constants). o1-preview scored
+    41.9% on the full original set. The ICML 2025 (PMLR) abstract reports a drop of 19.6%
+    (46.8% relative) on the paired variations, but the authors' later arXiv revision (v3)
+    corrected the abstract to match their Table 2: on the 100 paired problems o1-preview
+    fell from 51% to 43% (8 points). The other 18 models showed the same direction, ten
+    with non-overlapping 95% intervals. Magnitudes differ across versions, so the version
+    must be named and the 8-point Table 2 figure preferred. [corrected by verifier]
+    Functional MATH, which
     regenerates MATH problems from code, reported "reasoning gaps" of 58.35% to 80.31%
     with simple few-shot prompting in 2024 models, which the authors expect to shrink with
     better prompting (preprint). [Marr:C] [Evidence:computational]
@@ -235,9 +238,10 @@ accuracy held across variants.
 15. **Abstraction tasks, ConceptARC.** ConceptARC groups 480 ARC-style tasks into 16
     concepts with 30 tasks each, each designed to be easy for people. In 2023 humans averaged
     about 91% (three attempts), the best ARC program 52% and GPT-4 25% with a simple prompt
-    [@moskvichev2023conceptarc]; with detailed one-shot prompts neither text GPT-4 nor
-    GPT-4V reached human levels, and GPT-4V did worse than text-only GPT-4 (preprint)
-    [@mitchell2023comparing]. In 2025 reasoning models changed the picture in text: with
+    [@moskvichev2023conceptarc]; with a detailed one-shot prompt text GPT-4 reached 33% on
+    all 480 tasks, still far below humans, and GPT-4V, tested only on the 48 simplest
+    "minimal" tasks, did worse than text-only GPT-4 on those tasks (23–25% against 65–69%)
+    (workshop paper) [@mitchell2023comparing]. [corrected by verifier] In 2025 reasoning models changed the picture in text: with
     single attempts (humans 73% under the same pass@1 scoring), o3 at medium effort reached
     77.1% and o4-mini with Python tools 77.7%; Gemini 2.5 Pro reached 66.0% and Claude Sonnet
     4 60.2%. With the grids presented as images, the best result was 29.2% (o3 with tools).
@@ -245,8 +249,10 @@ accuracy held across variants.
 16. **Rules behind correct answers.** The same study had models and humans state the
     transformation rule. About 27% of o3's correct textual outputs came with a rule that
     fitted the demonstrations but was not the intended concept or was wrong (for example
-    keyed to colour codes or bounding boxes); 90.3% of humans' correct outputs came with the
-    intended rule and 4.6% with an unintended one. Generated rules described the model's own
+    keyed to colour codes or bounding boxes); of humans' classifiable rules for correct
+    outputs, 91.1% were the intended rule, 3.9% unintended and 5.0% incorrect (about 7% of
+    all human correct outputs rested on unintended or incorrect rules; about 19% of human
+    rules could not be classified) [corrected by verifier]. Generated rules described the model's own
     output grid in over 90% of tasks, by manual rating. [Marr:C] [Evidence:computational;
     Evidence:behavioural] [@beger2026distinguishing] (arXiv 2510.02125, first version
     2025-10-02, read as a structured summary; listed at NeurIPS 2026 under the title cited)
@@ -317,7 +323,8 @@ bound what is certified.
     [Marr:A] [Evidence:computational] [@stechly2025self; @huang2024large]
 21. **Code execution on counterfactual analogies.** GPT-4 with the ability to write and run
     code solved permuted-alphabet letter-string analogies at a level statistically
-    indistinguishable from human participants (p = 0.496), whereas GPT-4 without code was
+    indistinguishable from human participants (published version: P = 0.92; the arXiv
+    preprint reported P = 0.496) [corrected by verifier], whereas GPT-4 without code was
     reliably below humans; the code was written by the model and used only to convert
     letters to indices. Without code, GPT-4 could not reliably report the interval between
     two letters in the synthetic alphabet. Webb, Holyoak and Lu read this as evidence for
@@ -347,17 +354,24 @@ bound what is certified.
     [@novikov2025alphaevolve; @romeraparedes2024mathematical]
 25. **Solver-backed geometry and formal proof (cross-reference).** AlphaGeometry and
     AlphaProof obtain certified proofs on olympiad problems by pairing a learned proposer
-    with a symbolic deduction engine or the Lean kernel (notes 11 and 20). Competition
-    problems from after a model's training are the novelty control; the checker certifies
-    each proof but not that the proposer's method is new. [Marr:A] [Evidence:computational]
+    with a symbolic deduction engine or the Lean kernel (notes 11 and 20). The novelty
+    controls differ: AlphaGeometry's language model was trained only on synthetic theorems
+    and proofs, without human demonstrations, and tested on 30 past olympiad problems (25
+    solved); AlphaProof was also run on the 2024 IMO, held after its training, solving three
+    of the five non-geometry problems with multi-day computation [corrected by verifier].
+    The checker certifies each proof but not that the proposer's method is new. [Marr:A]
+    [Evidence:computational]
     [@trinh2024solving; @hubert2025olympiad]
 26. **Where loops are untested or limited.** A sound checker can only accept candidates the
     generator proposes within the sample budget; this is a property of generate-and-test, not
-    an empirical finding. The hardest verified-novel sets reviewed here report unaided
-    results only: o1-preview's 23.63% on 110 larger Blocksworld instances, falling past about
-    28 steps (note 11, finding 11), and FrontierMath's under-2% at release (finding 13,
-    where automatic answer checking is used for scoring, not as feedback). No verifier-loop
-    result on these sets was found. In MATH-Perturb, supplying a worked example of the
+    an empirical finding. On 110 larger Blocksworld instances (20 or more plan steps),
+    o1-preview alone solved 23.63%, mostly on problems needing fewer than 28 steps (note 11,
+    finding 11); in the same study an LRM-Modulo loop with a sound external plan verifier and
+    back-prompting raised o1-preview to 98.2% within 7 iterations, and Sokoban from 12.7% to
+    43.6% (Table 5; these larger instances are unobfuscated Blocksworld, not a renamed
+    domain) [corrected by verifier]. FrontierMath reports under 2% at release (finding 13,
+    where automatic answer checking is used for scoring, not as feedback); no verifier-loop
+    result on FrontierMath was found. In MATH-Perturb, supplying a worked example of the
     original method helped and hurt in similar measure (finding 11), so in-context guidance
     without a check did not recover performance. [Marr:C] [Evidence:computational]
     [@valmeekam2025systematic; @glazer2024frontiermath; @huang2025mathperturb]
@@ -487,16 +501,20 @@ reported cutoffs that measurement shows are unreliable; (e) depends on custody o
     contamination but not its absence. [Marr:C] [Evidence:computational; Evidence:formal]
     [@oren2024proving; @golchin2024time; @duan2024membership]
 36. **Unpublished items depend on custody.** FrontierMath's guarantee is that problems are
-    new and unpublished. Its organisers later disclosed that OpenAI commissioned about 300
-    of the problems and had access to statements and solutions except for a 50-problem
-    holdout then being prepared, under a verbal agreement not to train on them; Epoch's
-    lead mathematician stated that they had not independently verified OpenAI's o3 result
-    (non-peer-reviewed blog statement). [Marr:C] [Evidence:theoretical]
+    new and unpublished. Its organisers later disclosed that OpenAI commissioned 300 of the
+    problems, owns them and has access to their statements and solutions, except for a
+    50-problem set then being finalised for which OpenAI receives statements but not
+    solutions, so that models can be tested independently on solutions no developer holds
+    (non-peer-reviewed blog statement). The cited post does not itself describe any
+    agreement about training or any statement on verifying OpenAI's o3 result; those
+    claims are not supported by this source. [corrected by verifier] [Marr:C] [Evidence:theoretical]
     [@epochai2025clarifying]
 37. **Lexical and partial exposure.** Note 20 records that uncontrolled lexical exposure
     inflates compositional scores by 14–19 points or more [@kim2022uncontrolled], and the
-    generalisation taxonomy classifies pretraining as an uncontrolled shift source
-    [@hupkes2023taxonomy]. The same applies to method-level novelty: no study here
+    generalisation taxonomy treats the shift between pretraining data and test data as a
+    distinct locus of distribution shift (a "locus" axis, separate from its "shift source"
+    axis) that evaluations of pretrained models must account for [@hupkes2023taxonomy]
+    [corrected by verifier]. The same applies to method-level novelty: no study here
     verifies that the *method* (as against the item) was absent from training. [Marr:C]
     [Evidence:review]
 38. **Novelty on the human side.** Human transfer studies control novelty by design (an
@@ -531,10 +549,10 @@ reported cutoffs that measurement shows are unreliable; (e) depends on custody o
 | alfieri2013learning | Meta-analysis of case comparison | 57 experiments | Comparison vs other instruction | d = 0.50 | Relational encoding by comparison aids transfer | C | review |
 | sala2019near | Second-order meta-analysis | Cognitive-training studies | Near vs far outcomes | Near transfer from WM training; far transfer null once placebo and publication bias controlled [corrected by verifier] | Far transfer of trained skills rare | C | review |
 | huang2025mathperturb | Hard vs simple perturbations of MATH | 18 LLMs incl. o1-mini | Method-preserving vs method-breaking edits | 10–25 point drops on hard; small on simple | Application of familiar technique without checking applicability | C | single study |
-| gulati2025putnamaxiom | Functional Putnam variants | 19 LLMs incl. o1-preview | Changed constants/variables | o1-preview 41.9% to −19.6 points | Variant sensitivity persists in reasoning model | C | single study (direction matches srivastava2024functional) |
+| gulati2025putnamaxiom | Functional Putnam variants | 19 LLMs incl. o1-preview | Changed constants/variables | o1-preview 51% to 43% on 100 paired problems (Table 2; PMLR abstract's −19.6 later corrected) [corrected by verifier] | Variant sensitivity persists in reasoning model | C | single study (direction matches srivastava2024functional) |
 | beger2026distinguishing | ConceptARC with rule reports | o3, o4-mini, Gemini 2.5 Pro, Claude Sonnet 4; humans | Text vs image; effort; tools | Text ≥ human pass@1; image ≤ 29%; ~27% of o3 correct outputs with unintended or wrong rules | Accuracy parity without matching rule profile | C | single study |
 | stevenson2026can | Letter-string analogies across alphabets | Children 7–9, adults, 4 LLMs | Latin, Greek, symbols | Humans transfer; LLMs do not | Human transfer domain-general; model transfer not shown | C | replicated in direction (lewis2025evaluating; hodel2023response) |
-| webb2025evidence | Counterfactual letter strings with code | GPT-4; humans | Code execution on/off | With code, on par with humans (p = 0.496) | Exact operation supplied by interpreter closes gap | C | contested (attribution) |
+| webb2025evidence | Counterfactual letter strings with code | GPT-4; humans | Code execution on/off | With code, on par with humans (P = 0.92 published; 0.496 preprint) [corrected by verifier] | Exact operation supplied by interpreter closes gap | C | contested (attribution) |
 | olausson2024selfrepair | Self-repair under cost accounting | Code Llama, GPT-3.5, GPT-4 | Repair vs resampling; feedback source | Modest or no gains; better with stronger feedback | Feedback quality, not loop, is the bottleneck | C | single study (direction matches stechly2025self) |
 | berlotattwell2024library | Reuse audit of LLM library learners | LEGO-Prover, TroVE | Count reuse; ablations | Reuse extremely infrequent; gains from self-correction | Reported "libraries" not reused | C | single study (preprint) |
 | jain2025livecodebench | Date-stamped contest problems | 52 LLMs | Release date vs model cutoff | Stark post-cutoff drop for some models on LeetCode | Temporal control reveals contamination | C | replicated in direction (roberts2024data) |
@@ -664,13 +682,13 @@ change the answer:
 - [@balunovic2025matharena] Existing key in references.bib (MathArena, NeurIPS 2025 Datasets and Benchmarks). verified
 - [@barnett2002when] Barnett, S. M., & Ceci, S. J. (2002). When and where do we apply what we learn? A taxonomy for far transfer. *Psychological Bulletin*, 128(4), 612–637. doi:10.1037/0033-2909.128.4.612. verified
 - [@bassok1989interdomain] Bassok, M., & Holyoak, K. J. (1989). Interdomain transfer between isomorphic topics in algebra and physics. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 15(1), 153–166. doi:10.1037/0278-7393.15.1.153. verified
-- [@beger2026distinguishing] Beger, C., Yi, R., Fu, S., Denton, K., et al. (eight authors, Mitchell, M. last; author order of the NeurIPS version not checked) (2026). Distinguishing performance from competence in evaluations of humanlike abstract reasoning. NeurIPS 2026 (listed). Earlier title: "Do AI models perform human-like abstract reasoning across modalities?", arXiv:2510.02125 (v1 2025-10-02; read as a structured summary). unverified
-- [@berlotattwell2024library] Berlot-Attwell, I., Rudzicz, F., & Si, X. (2024). Library learning doesn't: The curious case of the single-use "library". arXiv:2410.20274 (workshop paper; preprint). unverified
+- [@beger2026distinguishing] Beger, C., Yi, R., Fu, S., Denton, K., Moskvichev, A., Tsai, S. W., Rajamanickam, S., & Mitchell, M. (2026). Distinguishing performance from competence in evaluations of humanlike abstract reasoning. *NeurIPS 2026, Track on Evaluations and Datasets*. arXiv:2510.02125 (v5, 2026-10-16, read in full by verifier; earlier title: "Do AI models perform human-like abstract reasoning across modalities?"). verified
+- [@berlotattwell2024library] Berlot-Attwell, I., Rudzicz, F., & Si, X. (2024). Library learning doesn't: The curious case of the single-use "library". arXiv:2410.20274 (4th MATH-AI Workshop at NeurIPS 2024; workshop paper; preprint). verified
 - [@blanchette2000how] Blanchette, I., & Dunbar, K. (2000). How analogies are generated: The roles of structural and superficial similarity. *Memory & Cognition*, 28(1), 108–124. doi:10.3758/BF03211580. verified
-- [@bowers2023topdown] Bowers, M., Olausson, T. X., Wong, L., Grand, G., Tenenbaum, J. B., Ellis, K., & Solar-Lezama, A. (2023). Top-down synthesis for library learning. *Proceedings of the ACM on Programming Languages*, 7(POPL), 1182–1213. doi:10.1145/3571234. unverified
+- [@bowers2023topdown] Bowers, M., Olausson, T. X., Wong, L., Grand, G., Tenenbaum, J. B., Ellis, K., & Solar-Lezama, A. (2023). Top-down synthesis for library learning. *Proceedings of the ACM on Programming Languages*, 7(POPL), 1182–1213. doi:10.1145/3571234. verified
 - [@catrambone1989overcoming] Catrambone, R., & Holyoak, K. J. (1989). Overcoming contextual limitations on problem-solving transfer. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 15(6), 1147–1156. doi:10.1037/0278-7393.15.6.1147. verified
-- [@chen2024teaching] Chen, X., Lin, M., Schärli, N., & Zhou, D. (2024). Teaching large language models to self-debug. *ICLR 2024*. arXiv:2304.05128. unverified
-- [@cheng2024dated] Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D., & Van Durme, B. (2024). Dated data: Tracing knowledge cutoffs in large language models. arXiv:2403.12958 (preprint). unverified
+- [@chen2024teaching] Chen, X., Lin, M., Schärli, N., & Zhou, D. (2024). Teaching large language models to self-debug. *ICLR 2024*. arXiv:2304.05128. verified
+- [@cheng2024dated] Cheng, J., Marone, M., Weller, O., Lawrie, D., Khashabi, D., & Van Durme, B. (2024). Dated data: Tracing knowledge cutoffs in large language models. arXiv:2403.12958 (preprint). verified
 - [@chi1981categorization] Existing key used in note 24: Chi, M. T. H., Feltovich, P. J., & Glaser, R. (1981). *Cognitive Science*, 5(2), 121–152. doi:10.1207/s15516709cog0502_2. verified (note 24; re-checked against OpenAlex)
 - [@chollet2019measure] Existing key in references.bib. verified
 - [@chollet2024arc] Existing key in references.bib (non-peer-reviewed technical report). verified
@@ -678,10 +696,10 @@ change the answer:
 - [@chollet2026arc] Existing key in references.bib (non-peer-reviewed technical report). verified
 - [@day2012import] Day, S. B., & Goldstone, R. L. (2012). The import of knowledge export: Connecting findings and theories of transfer of learning. *Educational Psychologist*, 47(3), 153–176. doi:10.1080/00461520.2012.696438. verified
 - [@detterman1993case] Detterman, D. K. (1993). The case for the prosecution: Transfer as an epiphenomenon. In D. K. Detterman & R. J. Sternberg (Eds.), *Transfer on trial: Intelligence, cognition, and instruction* (pp. 1–24). Ablex. Pages 1–24 confirmed (PsycINFO record; full text read by verifier). verified
-- [@duan2024membership] Duan, M., Suri, A., Mireshghallah, N., Min, S., Shi, W., Zettlemoyer, L., Tsvetkov, Y., et al. (2024). Do membership inference attacks work on large language models? arXiv:2402.07841 (preprint; a COLM 2024 version may exist, not checked). unverified
+- [@duan2024membership] Duan, M., Suri, A., Mireshghallah, N., Min, S., Shi, W., Zettlemoyer, L., Tsvetkov, Y., Choi, Y., Evans, D., & Hajishirzi, H. (2024). Do membership inference attacks work on large language models? arXiv:2402.07841 (preprint; the arXiv comment states acceptance at COLM 2024, not confirmed in a proceedings record). verified
 - [@dunbar2001analogical] Dunbar, K. (2001). The analogical paradox: Why analogy is so easy in naturalistic settings yet so difficult in the psychological laboratory. In D. Gentner, K. J. Holyoak, & B. N. Kokinov (Eds.), *The analogical mind* (pp. 313–334). MIT Press. doi:10.7551/mitpress/1251.003.0013. verified
 - [@ellis2021dreamcoder] Existing key in references.bib (PLDI 2021). verified
-- [@epochai2025clarifying] Epoch AI (2025, January). Clarifying the creation and use of the FrontierMath benchmark. https://epoch.ai/blog/openai-and-frontiermath (non-peer-reviewed). unverified
+- [@epochai2025clarifying] Besiroglu, T., & Sevilla, J. (2025, January 23). Clarifying the creation and use of the FrontierMath benchmark. Epoch AI. https://epoch.ai/blog/openai-and-frontiermath (non-peer-reviewed). corrected
 - [@falkenhainer1989structure] Falkenhainer, B., Forbus, K. D., & Gentner, D. (1989). The structure-mapping engine: Algorithm and examples. *Artificial Intelligence*, 41(1), 1–63. doi:10.1016/0004-3702(89)90077-5. verified
 - [@forbus1995macfac] Forbus, K. D., Gentner, D., & Law, K. (1995). MAC/FAC: A model of similarity-based retrieval. *Cognitive Science*, 19(2), 141–205. doi:10.1207/s15516709cog1902_1. verified
 - [@gentner1983structure] Existing key used in note 27: Gentner, D. (1983). Structure-mapping: A theoretical framework for analogy. *Cognitive Science*, 7(2), 155–170. doi:10.1207/s15516709cog0702_3. verified (note 27; re-checked against Crossref)
@@ -689,51 +707,51 @@ change the answer:
 - [@gentner2003learning] Gentner, D., Loewenstein, J., & Thompson, L. (2003). Learning and transfer: A general role for analogical encoding. *Journal of Educational Psychology*, 95(2), 393–408. doi:10.1037/0022-0663.95.2.393. verified
 - [@gick1980analogical] Gick, M. L., & Holyoak, K. J. (1980). Analogical problem solving. *Cognitive Psychology*, 12(3), 306–355. doi:10.1016/0010-0285(80)90013-4. verified
 - [@gick1983schema] Gick, M. L., & Holyoak, K. J. (1983). Schema induction and analogical transfer. *Cognitive Psychology*, 15(1), 1–38. doi:10.1016/0010-0285(83)90002-6. verified
-- [@glazer2024frontiermath] Glazer, E., Erdil, E., Besiroglu, T., Chicharro, D., Chen, E., Gunning, A., Falkman Olsson, C., et al. (2024). FrontierMath: A benchmark for evaluating advanced mathematical reasoning in AI. arXiv:2411.04872 (preprint). unverified
-- [@golchin2024time] Golchin, S., & Surdeanu, M. (2024). Time travel in LLMs: Tracing data contamination in large language models. *ICLR 2024*. arXiv:2308.08493. unverified
-- [@grand2024lilo] Grand, G., Wong, L., Bowers, M., Olausson, T. X., Liu, M., Tenenbaum, J. B., & Andreas, J. (2024). LILO: Learning interpretable libraries by compressing and documenting code. *ICLR 2024*. arXiv:2310.19791. unverified
-- [@gulati2025putnamaxiom] Gulati, A., et al. (2025). Putnam-AXIOM: A functional and static benchmark for measuring higher level mathematical reasoning in LLMs. *Proceedings of the 42nd International Conference on Machine Learning*, PMLR 267. arXiv:2508.08292 (v2). unverified
-- [@hodel2023response] Hodel, D., & West, J. D. (2023). Response: Emergent analogical reasoning in large language models. arXiv:2308.16118 (non-peer-reviewed preprint). unverified
+- [@glazer2024frontiermath] Glazer, E., Erdil, E., Besiroglu, T., Chicharro, D., Chen, E., Gunning, A., Falkman Olsson, C., et al. (24 authors) (2024). FrontierMath: A benchmark for evaluating advanced mathematical reasoning in AI. arXiv:2411.04872 (preprint). verified
+- [@golchin2024time] Golchin, S., & Surdeanu, M. (2024). Time travel in LLMs: Tracing data contamination in large language models. *ICLR 2024*. arXiv:2308.08493. verified
+- [@grand2024lilo] Grand, G., Wong, L., Bowers, M., Olausson, T. X., Liu, M., Tenenbaum, J. B., & Andreas, J. (2024). LILO: Learning interpretable libraries by compressing and documenting code. *ICLR 2024*. arXiv:2310.19791. verified
+- [@gulati2025putnamaxiom] Gulati, A., Miranda, B., Chen, E., Xia, E., Fronsdal, K., De Moraes Dumont, B., & Koyejo, S. (2025). Putnam-AXIOM: A functional & static benchmark for measuring higher level mathematical reasoning in LLMs. *Proceedings of the 42nd International Conference on Machine Learning*, PMLR 267, 20723–20747. arXiv:2508.08292 (v3 adds an author and corrects the o1-preview drop). verified
+- [@hodel2023response] Hodel, D., & West, J. D. (2023). Response: Emergent analogical reasoning in large language models. arXiv:2308.16118 (non-peer-reviewed preprint). verified
 - [@holyoak1987surface] Holyoak, K. J., & Koh, K. (1987). Surface and structural similarity in analogical transfer. *Memory & Cognition*, 15(4), 332–340. doi:10.3758/BF03197035. verified
 - [@holyoak1989analogical] Holyoak, K. J., & Thagard, P. (1989). Analogical mapping by constraint satisfaction. *Cognitive Science*, 13(3), 295–355. doi:10.1207/s15516709cog1303_1. verified
 - [@huang2024large] Existing key in references.bib (ICLR 2024). verified
-- [@huang2025mathperturb] Huang, K., Guo, J., Li, Z., Ji, X., Ge, J., Li, W., Guo, Y., et al. (2025). MATH-Perturb: Benchmarking LLMs' math reasoning abilities against hard perturbations. *ICML 2025*. arXiv:2502.06453 (read as structured summary). unverified
+- [@huang2025mathperturb] Huang, K., Guo, J., Li, Z., Ji, X., Ge, J., Li, W., Guo, Y., et al. (18 authors) (2025). MATH-Perturb: Benchmarking LLMs' math reasoning abilities against hard perturbations. *Proceedings of the 42nd International Conference on Machine Learning*, PMLR 267, 25311–25328. arXiv:2502.06453 (read in full by verifier). verified
 - [@hubert2025olympiad] Existing key in references.bib (Nature 2025). verified
 - [@hummel2003symbolic] Hummel, J. E., & Holyoak, K. J. (2003). A symbolic-connectionist theory of relational inference and generalization. *Psychological Review*, 110(2), 220–264. doi:10.1037/0033-295X.110.2.220. Existing key in references.bib. verified
-- [@hupkes2023taxonomy] Existing key in references.bib. verified
-- [@jain2025livecodebench] Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang, S. I., et al. (2025). LiveCodeBench: Holistic and contamination free evaluation of large language models for code. *ICLR 2025*. arXiv:2403.07974. unverified
+- [@hupkes2023taxonomy] Existing key in references.bib: Hupkes, D., Giulianelli, M., Dankers, V., Artetxe, M., et al. (20 authors) (2023). A taxonomy and review of generalization research in NLP. *Nature Machine Intelligence*, 5(10), 1161–1174. doi:10.1038/s42256-023-00729-y. verified
+- [@jain2025livecodebench] Jain, N., Han, K., Gu, A., Li, W.-D., Yan, F., Zhang, T., Wang, S. I., et al. (10 authors) (2025). LiveCodeBench: Holistic and contamination free evaluation of large language models for code. *ICLR 2025*. arXiv:2403.07974. verified
 - [@kambhampati2024position] Existing key in references.bib (ICML 2024). verified
-- [@kim2022uncontrolled] Existing key in references.bib (preprint). verified
+- [@kim2022uncontrolled] Existing key in references.bib: Kim, N., Linzen, T., & Smolensky, P. (2022). Uncontrolled lexical exposure leads to overestimation of compositional generalization in pretrained models. arXiv:2212.10769 (preprint; no peer-reviewed version found). verified
 - [@kubricht2017individual] Kubricht, J. R., Lu, H., & Holyoak, K. J. (2017). Individual differences in spontaneous analogical transfer. *Memory & Cognition*, 45(4), 576–588. doi:10.3758/s13421-016-0687-7 (full text read). verified
 - [@lewis2024using] Existing key in references.bib (CogSci 2024). corrected
 - [@lewis2025evaluating] Existing key in references.bib (TMLR 2025). verified
 - [@li2025combining] Existing key in references.bib (ICLR 2025). corrected
 - [@mirzadeh2025gsmsymbolic] Existing key in references.bib (ICLR 2025). verified
-- [@mitchell2023comparing] Mitchell, M., Palmarini, A. B., & Moskvichev, A. (2023). Comparing humans, GPT-4, and GPT-4V on abstraction and reasoning tasks. arXiv:2311.09247 (preprint). unverified
-- [@moskvichev2023conceptarc] Moskvichev, A., Odouard, V. V., & Mitchell, M. (2023). The ConceptARC benchmark: Evaluating understanding and generalization in the ARC domain. *Transactions on Machine Learning Research*. arXiv:2305.07141. unverified
+- [@mitchell2023comparing] Mitchell, M., Palmarini, A. B., & Moskvichev, A. (2023). Comparing humans, GPT-4, and GPT-4V on abstraction and reasoning tasks. *Proceedings of the LLM-CP Workshop, AAAI 2024*. arXiv:2311.09247. corrected
+- [@moskvichev2023conceptarc] Moskvichev, A., Odouard, V. V., & Mitchell, M. (2023). The ConceptARC benchmark: Evaluating understanding and generalization in the ARC domain. *Transactions on Machine Learning Research*. arXiv:2305.07141. verified
 - [@novick1988analogical] Novick, L. R. (1988). Analogical transfer, problem similarity, and expertise. *Journal of Experimental Psychology: Learning, Memory, and Cognition*, 14(3), 510–520. doi:10.1037/0278-7393.14.3.510. verified
-- [@novikov2025alphaevolve] Existing key used in note 23: Novikov, A., et al. (2025). AlphaEvolve: A coding agent for scientific and algorithmic discovery. arXiv:2506.13131 (white paper; preprint, v1 2025-06-16). verified (note 23)
-- [@olausson2024selfrepair] Olausson, T. X., Inala, J. P., Wang, C., Gao, J., & Solar-Lezama, A. (2024). Is self-repair a silver bullet for code generation? *ICLR 2024*. arXiv:2306.09896. unverified
-- [@oren2024proving] Oren, Y., Meister, N., Chatterji, N. S., Ladhak, F., & Hashimoto, T. B. (2024). Proving test set contamination in black-box language models. *ICLR 2024*. arXiv:2310.17623. unverified
-- [@qin2025relevant] Qin, C., Xia, W., Wang, T., Jiao, F., Hu, Y., Ding, B., Chen, R., et al. (2025). Relevant or random: Can LLMs truly perform analogical reasoning? *Findings of the Association for Computational Linguistics: ACL 2025*, 23993–24010. doi:10.18653/v1/2025.findings-acl.1230. unverified
+- [@novikov2025alphaevolve] Existing key used in note 23: Novikov, A., et al. (2025). AlphaEvolve: A coding agent for scientific and algorithmic discovery. arXiv:2506.13131 (white paper; preprint, v1 2025-06-16). verified
+- [@olausson2024selfrepair] Olausson, T. X., Inala, J. P., Wang, C., Gao, J., & Solar-Lezama, A. (2024). Is self-repair a silver bullet for code generation? *ICLR 2024*. arXiv:2306.09896. verified
+- [@oren2024proving] Oren, Y., Meister, N., Chatterji, N. S., Ladhak, F., & Hashimoto, T. B. (2024). Proving test set contamination in black-box language models. *ICLR 2024*. arXiv:2310.17623. verified
+- [@qin2025relevant] Qin, C., Xia, W., Wang, T., Jiao, F., Hu, Y., Ding, B., Chen, R., et al. (2025). Relevant or random: Can LLMs truly perform analogical reasoning? *Findings of the Association for Computational Linguistics: ACL 2025*, 23993–24010. doi:10.18653/v1/2025.findings-acl.1230. verified
 - [@reed1974role] Reed, S. K., Ernst, G. W., & Banerji, R. (1974). The role of analogy in transfer between similar problem states. *Cognitive Psychology*, 6(3), 436–450. doi:10.1016/0010-0285(74)90020-6. verified
-- [@roberts2024data] Roberts, M., Thakur, H., Herlihy, C., White, C., & Dooley, S. (2024). Data contamination through the lens of time. *ICLR 2024*. arXiv:2310.10628. unverified
+- [@roberts2024data] Roberts, M., Thakur, H., Herlihy, C., White, C., & Dooley, S. (2024). Data contamination through the lens of time. *ICLR 2024*. arXiv:2310.10628. verified
 - [@romeraparedes2024mathematical] Existing key in references.bib (Nature 2024). verified
 - [@sala2017does] Sala, G., & Gobet, F. (2017). Does far transfer exist? Negative evidence from chess, music, and working memory training. *Current Directions in Psychological Science*, 26(6), 515–520. doi:10.1177/0963721417712760. verified
 - [@sala2019near] Sala, G., Aksayli, N. D., Tatlidil, K. S., Tatsumi, T., Gondo, Y., & Gobet, F. (2019). Near and far transfer in cognitive training: A second-order meta-analysis. *Collabra: Psychology*, 5(1), 18. doi:10.1525/collabra.203. verified
-- [@srivastava2024functional] Srivastava, S., et al. (2024). Functional benchmarks for robust evaluation of reasoning performance, and the reasoning gap. arXiv:2402.19450 (preprint). unverified
+- [@srivastava2024functional] Srivastava, S., M B, A., P, A., Menon, S., Sukumar, A., T, A. S., Philipose, A., Prince, S., & Thomas, S. (2024). Functional benchmarks for robust evaluation of reasoning performance, and the reasoning gap. arXiv:2402.19450 (preprint). verified
 - [@stechly2025self] Existing key in references.bib (ICLR 2025). verified
-- [@stevenson2026can] Stevenson, C. E., Pafford, A., van der Maas, H. L. J., & Mitchell, M. (2026). Can large language models generalize analogy solving like children can? *Transactions of the Association for Computational Linguistics*, 14, 612–626. doi:10.1162/tacl.a.614. unverified
+- [@stevenson2026can] Stevenson, C. E., Pafford, A., van der Maas, H. L. J., & Mitchell, M. (2026). Can large language models generalize analogy solving like children can? *Transactions of the Association for Computational Linguistics*, 14, 612–626. doi:10.1162/tacl.a.614. verified
 - [@trench2025accessing] Trench, M., Tavernini, L. M., & Minervino, R. A. (2025). Accessing distant analogues over surface matches: How efficient is our retrieval system? *Quarterly Journal of Experimental Psychology*, 78(11), 2379–2389. doi:10.1177/17470218241308032. verified
 - [@trinh2024solving] Existing key in references.bib (Nature 2024). verified
 - [@valmeekam2023planbench] Existing key in references.bib (NeurIPS 2023 Datasets and Benchmarks). verified
 - [@valmeekam2023planning] Existing key in references.bib (NeurIPS 2023). verified
 - [@valmeekam2025systematic] Existing key in references.bib (TMLR 2025). verified
-- [@wang2024legoprover] Wang, H., Xin, H., Zheng, C., Li, L., Liu, Z., Cao, Q., Huang, Y., et al. (2024). LEGO-Prover: Neural theorem proving with growing libraries. *ICLR 2024*. arXiv:2310.00656. unverified
+- [@wang2024legoprover] Wang, H., Xin, H., Zheng, C., Li, L., Liu, Z., Cao, Q., Huang, Y., et al. (2024). LEGO-Prover: Neural theorem proving with growing libraries. *ICLR 2024*. arXiv:2310.00656. verified
 - [@webb2023emergent] Existing key in references.bib (Nature Human Behaviour 2023). verified
 - [@webb2025evidence] Existing key in references.bib (PNAS Nexus 2025). verified
-- [@white2025livebench] White, C., Dooley, S., Roberts, M., Pal, A., Feuer, B., Jain, S., Shwartz-Ziv, R., et al. (2025). LiveBench: A challenging, contamination-limited LLM benchmark. *ICLR 2025*. arXiv:2406.19314. unverified
+- [@white2025livebench] White, C., Dooley, S., Roberts, M., Pal, A., Feuer, B., Jain, S., Shwartz-Ziv, R., et al. (18 authors) (2025). LiveBench: A challenging, contamination-limited LLM benchmark. *ICLR 2025*. arXiv:2406.19314. verified
 - [@wu2024reasoning] Existing key in references.bib (NAACL 2024). verified
-- [@yasunaga2024large] Existing key used in earlier notes: Yasunaga, M., Chen, X., Li, Y., Pasupat, P., Leskovec, J., Liang, P., Chi, E. H., & Zhou, D. (2024). Large language models as analogical reasoners. *ICLR 2024*. arXiv:2310.01714. unverified
-- [@yu2024thought] Yu, J., He, R., & Ying, R. (2024). Thought propagation: An analogical approach to complex reasoning with large language models. *ICLR 2024*. arXiv:2310.03965. unverified
+- [@yasunaga2024large] Existing key used in earlier notes: Yasunaga, M., Chen, X., Li, Y., Pasupat, P., Leskovec, J., Liang, P., Chi, E. H., & Zhou, D. (2024). Large language models as analogical reasoners. *ICLR 2024*. arXiv:2310.01714. verified
+- [@yu2024thought] Yu, J., He, R., & Ying, R. (2024). Thought propagation: An analogical approach to complex reasoning with large language models. *ICLR 2024*. arXiv:2310.03965. verified
 - [@zhang2024careful] Existing key in references.bib (GSM1k, NeurIPS 2024 Datasets and Benchmarks). verified

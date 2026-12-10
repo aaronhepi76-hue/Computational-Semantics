@@ -1,0 +1,460 @@
+---
+title: "Spec 04: Decision brief for the owner (open decisions on the baseline, the candidate strengthenings, the kernel and the notation)"
+created: 2026-12-10
+status: reviewed
+method: >-
+  LLM-assisted. The items were gathered from the kernel-fixes plan ("Not in this plan" and
+  "After this plan", item 3), CHANGELOG.md ("Not fixed" and "Known limitations"), spec 00
+  section 5, spec 01 (CFS-S01 to CFS-S12), audits 05, 06 and 07, the follow-up plan and the
+  notation-probe report. Each item was checked against the working tree on 2026-12-10 (code
+  under src/fable_harness/, the specs and the changelog) to confirm that it is still open.
+  Items that are the same decision seen from two documents were merged. An independent
+  LLM-assisted check then verified the facts on 2026-12-10 (quotations, line numbers, what the
+  code does, and whether each item is still open), corrected line numbers and claims that did
+  not hold, added decisions the first draft missed (A17, B12, C10) and marked recommendations
+  that rest on inference. The repository owner has not reviewed this brief. Every option and
+  recommendation here is a proposal. Nothing in this brief is approved, and nothing in it
+  records a decision by the owner.
+baseline: "semantics/claude_fable_semantics.md (not edited)"
+sources:
+  - CLAUDE.md
+  - CHANGELOG.md
+  - docs/decisions/ADR-0005-semantics-and-harness-mission.md
+  - docs/superpowers/plans/2026-12-08-kernel-fixes.md
+  - docs/superpowers/plans/2026-12-08-kernel-fixes-followup.md
+  - docs/superpowers/spikes/2026-12-09-notation-probe/report.md
+  - semantics/claude_fable_semantics.md
+  - semantics/spec/00_build_proposal_overview.md
+  - semantics/spec/01_cfs_strengthening_proposals.md
+  - semantics/spec/02_cfs_ir_and_driver_protocol_spec.md
+  - semantics/spec/03_verification_kernel_and_witness_spec.md
+  - semantics/audit/05_owner_additions_audit.md
+  - semantics/audit/06_reader_guide_comparison_and_kernel_check.md
+  - semantics/audit/07_kernel_followup_fidelity_and_clamp.md
+  - review/11_neurosymbolic.md
+  - bibliography/verification/11_neurosymbolic_planning_p1.json
+  - src/fable_harness/
+layer: semantics (decision brief; see ADR-0005)
+---
+
+# Spec 04: Decision brief for the owner
+
+Nothing in this file edits the baseline, a spec, the IR, the kernel or the tests. It proposes
+no code and no patch. Marr levels are not at issue anywhere in this brief, and nothing here
+concerns the grain index ℓ of the baseline.
+
+Terms used throughout. "Baseline" is `semantics/claude_fable_semantics.md`; "line N" without a
+file name is a line of it. "Spec 00" to "spec 03" are the files of that number in
+`semantics/spec/`. "The kernel" is the checking code in `src/fable_harness/kernel/`; "the IR"
+is the model format in `src/fable_harness/ir/`. An account (the baseline's explanatory
+candidate) is a model E of a target D, a translation between them, and a set Γ of the model's
+parts said to do the work. The kernel checks five conditions on it: component fidelity (F1:
+each part of Γ, and each set of such parts, behaves like the target parts it is anchored to),
+whole-model fidelity (F2), question fidelity (A: the model gives the target's answer),
+non-circularity (the answer is not built into the account) and non-vacuity (the contract is
+not silently narrowed). The contract is the set of admitted changes, as edit–boundary pairs,
+that a claim ranges over. "Background" is the parts outside Γ that are held fixed; the IR has
+two kinds, subnetwork background (joined into the check of each part it touches) and assembly
+background (held fixed only for the whole model). A witness is a fixed test case that spec 03
+lists with its expected result. "The probe" is the notation probe of 2026-12-09, which encoded
+six readings of LLM responses (P1 to P6) in the IR and checked them. The kernel runs in one of
+two modes: `strengthened_v1` applies the candidate strengthenings CFS-S01 to CFS-S12 of
+spec 01, and `strict_baseline` is meant to apply the baseline as written. Ids such as L4-10 are
+findings of audit 05; K1 to K3 and CP-L1 to CP-L6 come from audit 06; the readings R1 and R2
+come from audit 07 (not the same as finding R-1 of the follow-up plan).
+
+## 1. How to use this brief
+
+Read the summary table first. Group A must be settled before the design document for the
+tool's notation can be written: each answer changes what a line of the notation must say or
+what answers the kernel can give back. Group B concerns the baseline, the candidate
+strengthenings and other choices that change neither, and can wait. Group C lists corrections
+that go ahead unless you object. Section 6 lists items found closed or overtaken, with the
+evidence. The probe report's section 7 raises further interface questions (several readings
+of one question, statements about fair tests, open items against parameters); they belong to
+the design conversation, except the two that A4 and A9 cover.
+
+## 2. Summary table
+
+| Id | Question (at most fifteen words) | Group | Recommendation (at most eight words) |
+|---|---|---|---|
+| A1 | Must every kernel call name its mode, and what if modes disagree? | A | Require the mode; refuse a mismatch |
+| A2 | Is `strict_baseline` the baseline, or only its block-removal clause? | A | Rename it; keep a literal mode separately |
+| A3 | Does a missing declared input give "unsettled" or "refuted"? | A | Unsettled for missing; refuted for silent exclusion |
+| A4 | Can a model say "behaviour not stated" apart from "unconstrained"? | A | Yes: add a distinct not-stated marker |
+| A5 | May parts that never touch the queried port count as restating it? | A | Test a touch-based narrowing; keep j1 rejected |
+| A6 | Is "restating" judged against the target's answer or the model's own? | A | Keep the target's; evidence does not decide |
+| A7 | For sets of parts, does fidelity include the declared background (R1 or R2)? | A | Undecided; owner's intent decides |
+| A8 | What may be declared background, and may an answer-defining rule be? | A | State the rule; answer-defining rules go in Γ |
+| A9 | Are five closed question kinds a deliberate restriction of line 180? | A | Declare it; add "find or attribute" later |
+| A10 | How does a model say "this edit leaves the part unchanged"? | A | Add an explicit no-op edit kind |
+| A11 | When no edit can test a dependence, report absent or untested? | A | Report "untested" separately |
+| A12 | Is question fidelity (A) checked on the stated scope or everywhere? | A | Check on the stated scope |
+| A13 | Does dropping a failed pair keep the old contract id? | A | No: any dropped pair needs a new id |
+| A14 | May a relation use sin, cos, exp, log directly? | A | No; require a re-parameterisation or delegation tag |
+| A15 | Is a time budget one overall deadline or per sub-check? | A | One overall deadline per call |
+| A16 | In strict mode, may a diagnostic timeout replace a decided verdict? | A | No; keep verdict, add a warning |
+| A17 | Is "timeout" only for exhausted budgets, or also solver gaps and errors? | A | Separate the causes; keep refutations already found |
+| B1 | Which of CFS-S01 to CFS-S12 should go into the next revision? | B | Decide one by one; S01, S04, S05 first |
+| B2 | What is the next revision of the baseline called? | B | One that cannot collide with "Revision 1.3" |
+| B3 | Must graded standards (FS) cover the whole contract by default? | B | Default off; always report the uncovered share |
+| B4 | Which contract do witnesses W1-02a/b use, and does audit 04's claim stand? | B | State the 22-pair contract; withdraw "100% pass" |
+| B5 | What should the relabelling gate test, and with how many trials? | B | Test the driver too; 10 to 25 online |
+| B6 | In (R), is "c's contract" on the content or the carrier? (CP-L1) | B | Take up as a Tier 2 proposal |
+| B7 | Should the lineage history have the type of H? (CP-L2) | B | Take up as a wording proposal |
+| B8 | Must the population be fixed before a test? (CP-L3) | B | Take up; match the rule for scopes |
+| B9 | On which transport and contract does surprise fail? (CP-L4) | B | Take up as a wording proposal |
+| B10 | Is ReasonUse's recoding clause relative to resources? (CP-L5) | B | Take up; evidence does not pick the form |
+| B11 | Is the user-supplied reader's guide a reliable guide to the baseline? | B | Use it with audit 06's list of differences |
+| B12 | Which default time and size limits should the kernel use? | B | Record current values as provisional; revisit after A15 |
+
+## 3. Group A: decisions needed before the notation's design document
+
+### A1. Choosing the mode (spec 00 Decision 1, default part; L4-10; L7-08)
+
+- **Question:** Must every kernel call state its mode, and what happens when the question and the account declare different modes?
+- **Why it matters:** The top-level account check takes the mode from the account, which the IR requires. Lower-level functions (role derivation, the (F1) and (F2) helpers, the algebra checks, provenance) fall back to `strengthened_v1`, and tests call role derivation without a mode, so unapproved strengthenings decide those results by default. A question declared `strict_baseline` is checked in `strengthened_v1`, without warning, if the account says so; audit 05 reproduced this.
+- **Options:**
+  1. Keep `strengthened_v1` as default; call it "proposed default" in specs 01 and 03 (specs).
+  2. Make the mode a required argument of every kernel function, as the IR already does (kernel, specs).
+  3. As 2, and refuse or warn on a question/account mismatch, passing the mode to the non-vacuity check too (kernel, spec 03).
+- **Recommendation:** Option 3. Unapproved strengthenings then never act by default. The brief found no caller that needs the default, but tests that omit the mode would need updating.
+- **Evidence:** spec 00 line 201; audit 05 L4-10 (lines 676 to 682), L7-08 (lines 901 to 911); defaults at `kernel/f1_portfolio.py` 424, 922, 997, 1928, `kernel/f2_a_nc_nv.py` 359, 2152, `kernel/roles.py` 3059, `kernel/algebra_checks.py` 401, `ir/primitives.py` 457; `eval_nonvacuous` (line 3839) has no mode argument.
+
+### A2. What `strict_baseline` is (L4-01; audit 07 §5)
+
+- **Question:** Should `strict_baseline` implement the baseline's whole non-circularity clause, or be renamed for what it does: it checks only that some admitted edit replacing part of Γ moves the answer ("block removal")?
+- **Why it matters:** It certifies "p because p" and "bell beside tide", which lines 325 and 343 reject, so comparisons run in it blame the baseline for verdicts the baseline does not give. Spec 01 still calls it "the unamended literal reading" and presents CFS-S01 as a soundness repair. Audit 07 adds that it equals the baseline only under reading R2 (A7).
+- **Options:**
+  1. Implement line 325's structural sentence (the answer may not reappear as an input or a part) in the mode (kernel, spec 03, W3 witnesses).
+  2. Rename it (for example `block_removal_only`) and describe CFS-S01 as making line 325 decidable (specs 01 and 03, test labels).
+  3. Do 2 now; add a literal mode once A7 is decided (specs, later kernel).
+- **Recommendation:** Option 3. Renaming is cheap and true now; a literal mode also needs the A7 ruling, because the mode's (F1) check already takes R2.
+- **Evidence:** audit 05 L4-01 (lines 262 to 268); spec 01 line 32; spec 03 line 245; `kernel/f2_a_nc_nv.py` lines 3672 to 3755 (`_run_nc_strict`).
+
+### A3. A missing declared input: "unsettled" or "refuted"? (K1; spec 00 Decision 8, first half; CP-L6)
+
+- **Question:** When a declared input such as the contract's scope is missing, should the kernel answer "unsettled" (line 650, specs) or "refuted" (the kernel now)?
+- **Why it matters:** The kernel never returns "unsettled". It fills missing grain, boundary and continuity indices with placeholders without saying so (L4-15), and with the scope check switched off it certifies without the input. Lines 327 and 345 support "refuted" for a silent exclusion (an admitted edit left out of the contract with no stated scope); line 650 supports "unsettled" for an absent input. The notation must know whether "not stated" is a legal input state.
+- **Options:**
+  1. Keep "refuted"; change spec 02 line 610 and spec 03 line 39 (specs).
+  2. "Unsettled" for an absent input, "refuted" for a silent exclusion (kernel, IR, specs).
+  3. As 2, and report verdicts given with the check off or with placeholder indices as conditional; take up CP-L6 (an undeclared index counts as a missing input) (kernel, specs, spec 01).
+- **Recommendation:** Option 3. It keeps both baseline readings, each for its own case.
+- **Evidence:** audit 06 K1 (lines 191 to 267), §3 CP-L6; audit 05 L4-15; spec 00 line 215; `kernel/f2_a_nc_nv.py` line 117 (`_default_indices`); no kernel path builds an "unsettled" verdict.
+
+### A4. A part whose behaviour was never stated (K2 (a); probe report §7)
+
+- **Question:** Should the IR mark a part's behaviour as "not stated", separately from the full relation that line 127 gives a deleted part?
+- **Why it matters:** `FullRel` (the relation that allows every value) now serves deletion, exogenous inputs and, in practice, unstated parts. In the probe, 38 of 43 parts had no stated behaviour, and non-circularity failed in all six encodings because of how parts were encoded, not because of the questions. Line 433 says deletion leaves an effect "unconstrained rather than absent"; nothing licenses that for an unstated part.
+- **Options:**
+  1. Keep `FullRel` for all three uses; document the consequence for encoders (specs 02, 03).
+  2. Add a "not stated" marker; a check that depends on such a part returns "unsettled" (IR, kernel, notation).
+  3. Add the marker, and have the notation refuse a model until every part in Γ has stated behaviour (notation, IR).
+- **Recommendation:** Option 2. It lets the tool say what is missing instead of giving a misleading "refuted", and it fits A3.
+- **Evidence:** audit 06 K2 (lines 269 to 367), §5 row K2 (a); `ir/organization.py` lines 44, 50; probe report §3.5, §7.
+
+### A5. The clamp test compares answers only (audit 07, case 2d; K2 (b))
+
+- **Question:** When the target's answer is the whole range of the queried port, may a part that touches no queried port count as restating the answer?
+- **Why it matters:** CFS-S01 calls a part of Γ a "clamp" when it alone already gives the target's answer; an edit that replaces only clamps does not count as showing dependence (rule NC-2b′, with factors fixed by rule NC-F, which CHANGELOG records as approved on 2026-12-08). With a whole-range answer every part is a clamp, so the kernel refutes accounts line 325 accepts, such as audit 06's test case 2d. Audit 07 calls this a spec defect. Exempting whole-range answers outright would admit a restater (audit 07's check j1) that lines 343 and 664 reject.
+- **Options:**
+  1. Keep the rule; record the over-rejection as a known limit (spec 03).
+  2. Count as clamps only parts that touch a queried port (audit 07's "D-touch"), then re-test (spec 01, spec 03, kernel).
+  3. Another narrowing that keeps j1 rejected (same artifacts).
+- **Recommendation:** Option 2 as a candidate only. On 46 cases it kept every listed rejection and accepted 2d, but audit 07 calls D-touch an instrument, not a proposal, and no proof exists; adopting it needs one or a wider test.
+- **Evidence:** audit 07 §3 (2d, j1, j2), §5 row 5, §6; spec 01 line 77; spec 03 lines 232, 239, 241.
+
+### A6. Restating judged against whose baseline answer? (kernel-fixes plan, rule NC-F limit)
+
+- **Question:** Should "restating" be judged against the target's baseline answer, as now, or the model's own?
+- **Why it matters:** On a model that already fails question fidelity (A) at the baseline, a standalone non-circularity call can miss a restating part; the full account check still refutes it through (A) and (F2). A notation that offers non-circularity as its own tool exposes the gap. The follow-up's case `B-chain-frees` is one such model. It is in group A because it changes what a standalone call can return.
+- **Options:**
+  1. Keep the target's answer; state the limit wherever the check is offered alone (spec 03, notation).
+  2. Judge against the model's own baseline answer (spec 03 NC-F, kernel).
+  3. Judge against both; either one marks restating (spec 03, kernel).
+- **Recommendation:** Option 1 for now. The evidence does not favour an option; running 2 and 3 on models that fail (A) at the baseline would decide it.
+- **Evidence:** kernel-fixes plan lines 79, 792; spec 03 line 232 ("Limit"); CHANGELOG "Known limitations" and R-1.
+
+### A7. Fidelity on sets of parts: with or without background (audit 07 §2; CFS-S03)
+
+- **Question:** For a set of two or more parts, is component fidelity (F1) checked on the set alone (reading R1) or on the set joined with the subnetwork background it touches (reading R2)?
+- **Why it matters:** Line 307 settles single parts (no background); the baseline is silent for larger sets. Both specs, even `strict_baseline`, take R2 for pairs without calling it a choice. Under R2 a faithful mirror fails when background constrains Γ's ports and its target twin lies outside the anchors: this explains all nine (F1) failures audit 07 examined, three of them probe encodings. `strengthened_v1` also joins background on single parts, beyond CFS-S03's stated purpose.
+- **Options:**
+  1. R1 for every set (baseline proposal; spec 03 lines 149 to 150; kernel).
+  2. R2 for two or more parts, R1 for single parts, stated as a reading (baseline proposal; spec 03).
+  3. R2 everywhere, as `strengthened_v1` does now (CFS-S03 as written).
+- **Recommendation:** The evidence does not decide; your intent for line 299 ("with any declared background held fixed") does. If R2 is meant, option 2 still catches CFS-S03's target case without the single-part join.
+- **Evidence:** audit 07 §2, §5 rows 3 and 4, §6; `kernel/f1_portfolio.py` line 780; `kernel/finite_eval.py` line 557.
+
+### A8. What may be declared background (audit 07 §5 rows 2 and 6; case 3B-1)
+
+- **Question:** What may go in subnetwork background, and may a rule that defines the queried value go there?
+- **Why it matters:** No spec says such background is safe only when the anchors of the parts it touches already imply its constraint. The probe put every part outside Γ there by default, which caused its (F1) failures; in audit 07's case 3B-1 it made rule NC-F count a part of Γ as restating a three-valued answer that it reproduces only with that background. The kernel also ignores anchors given to background parts.
+- **Options:**
+  1. State the safety condition in specs 02, 03 and CFS-S03; warn when a background part's twin lies outside every anchor; make anchoring a background part an error (specs, kernel, notation).
+  2. As 1, and forbid a rule defining a queried value from being background; it goes in Γ (specs, notation).
+  3. Leave placement free; narrow NC-F for multi-valued answers reproduced only with background (spec 03, kernel).
+- **Recommendation:** Option 2. Audit 07 traced every (F1) failure and 3B-1 to this placement, and option 2 leaves NC-F unchanged. Whether line 343 means to reject 3B-1 is your call; audit 07 found it undetermined.
+- **Evidence:** audit 07 §2 ("Cause"), §3 (3B-1), §5, §6; spec 02 line 340; spec 03 lines 149 to 151.
+
+### A9. The five question kinds (K3; probe report §7)
+
+- **Question:** Is the IR's closed list of five question kinds a deliberate restriction of line 180, and should the notation offer more?
+- **Why it matters:** Line 180 allows any set-theoretic operation on the model, its solutions and its parts, and line 190's list is not said to be exhaustive. The probe met requests "to find or attribute something" that no kind expresses. The specs declare the closure, but not as a narrowing.
+- **Options:**
+  1. Declare the closure in spec 02 §2.5 as a restriction of line 180, listing what it omits (spec 02).
+  2. As 1, and add a "find or attribute" kind in a later IR version (spec 02, IR, kernel, notation).
+  3. Replace the list with a general operation language (IR, kernel, notation).
+- **Recommendation:** Option 1 now, option 2 as a planned extension. Option 3 is the largest change; spec 02's invariant I-01 would still require every query to parse into a closed tree, and no document has tested whether a general language can meet that.
+- **Evidence:** audit 06 K3 (lines 369 to 415); `ir/question.py` line 82; spec 02 lines 49, 250 to 252.
+
+### A10. Edits that change nothing; deleted parts with a relation (L5-01, rest; L6-02)
+
+- **Question:** How should a model say "this edit leaves the part unchanged", and may a deletion edit carry its own relation?
+- **Why it matters:** A relation-replacement edit with an empty list of replaced parts is accepted, and three witnesses use it to mean "ignored", though spec 02 §2.4 allows it only in a "no-op test" the format cannot express. Spec 02 line 203 also lets a deletion override the full relation line 127 gives a deleted part, so a stray entry silently changes a deletion.
+- **Options:**
+  1. Keep the empty form; write it into spec 02 as the way to say "ignored" (spec 02).
+  2. Add an explicit no-op edit kind; migrate the three witnesses (IR, spec 02, tests, notation).
+  3. Either, plus: a deleted part always takes the full relation, and entries on it are rejected (spec 02, IR).
+- **Recommendation:** Option 2 with the deletion rule of option 3. The notation then says what is meant, and deletion follows line 127.
+- **Evidence:** CHANGELOG "Fixed" (L5-01 in part), "Not fixed"; audit 05 L5-01 (lines 310 to 316), L6-02 (lines 796 to 802); spec 02 lines 203, 204.
+
+### A11. Dependences no edit can test (L4-03; `DerivedRolesResult`)
+
+- **Question:** When no edit in the contract sets the port needed to test a dependence, should the role engine report it absent, report it untested, or test it another way?
+- **Why it matters:** CFS-S04's interventional masking tests whether one port depends on another by holding a third port with an edit. In its own Collider Trap it misses the real dependence of `up = u XOR v` on `u`, because no edit sets `v`. The result has no "untested" field, so the miss reads as "no dependence", and spec 01 calls the result "100% exactness". These roles feed later checks.
+- **Options:**
+  1. Keep the rule; declare the omission deliberate in spec 01 and witness W4-06 (specs).
+  2. Report untested pairs separately (kernel, IR, spec 03).
+  3. Quantify over the masking port's values when no edit sets it, then prove or relabel CFS-S04 (specs 01, 03, kernel).
+- **Recommendation:** Option 2, with spec 01 line 149 corrected. It is honest without committing to a new rule; option 3 can follow under B1.
+- **Evidence:** audit 05 L4-03 (lines 278 to 284); spec 01 line 149; `kernel/roles.py` line 2634; kernel-fixes plan line 795.
+
+### A12. Question fidelity on the stated scope or everywhere (L4-04; CFS-S05)
+
+- **Question:** Should the factorization test for question fidelity (A) range over every value of the target or only over in-scope solutions?
+- **Why it matters:** The kernel checks every value, in both modes, so it refutes an account that answers correctly on every in-scope solution, for example a model that reads the queried value from a faithful sensor the contract never edits. Line 232 states the map "on the stated scope", so spec 01's "iff" is false. The same full-range lookup also makes non-circularity fail in that case.
+- **Options:**
+  1. Restrict the test, and the search for queried ports, to in-scope solutions (specs 01, 03, kernel).
+  2. Keep it; label CFS-S05 a strengthening and put `strict_baseline` on the scoped reading (spec 01, kernel).
+- **Recommendation:** Option 1. It follows line 232; audit 05 found that the full-range test only over-rejects and never certifies wrongly.
+- **Evidence:** audit 05 L4-04 (lines 286 to 292); spec 01 line 176; `kernel/f2_a_nc_nv.py` line 1159.
+
+### A13. Narrowing a contract after a failure (L5-03)
+
+- **Question:** If a contract drops a failed pair, or gains a scope exclusion after a failure, but keeps its id, is that a new claim needing a new id?
+- **Why it matters:** The guard counts only a strict subset as narrowing, so swapping out the failing pair passes under the old id, against lines 198, 200 and 557. The dry-run and append paths disagree, and one error code is wrong. A notation that lets users revise contracts needs the rule.
+- **Options:**
+  1. Keep spec 02 §2.7.2; fix only the disagreement and the error code (kernel).
+  2. Any dropped pair or post-failure exclusion needs a new id; the kernel refutes a reused id (spec 02, kernel).
+- **Recommendation:** Option 2. Audit 05 found that spec 02 §2.7.2 itself falls short of lines 198, 200 and 557, so a code-only fix would not meet them.
+- **Evidence:** audit 05 L5-03 (lines 318 to 324); `ir/primitives.py` lines 373 to 383, 400 to 449.
+
+### A14. Transcendental functions in relations (spec 00 Decision 4; CFS-S11)
+
+- **Question:** May a relation use `sin`, `cos`, `exp`, `log` or `cot` directly, or must it declare an order-preserving algebraic re-parameterisation or a delegation tag?
+- **Why it matters:** It decides what a relation line may contain. The IR's operator list has no such functions, so it rejects them in both modes, unapproved. The re-parameterisation declaration exists but is prose the kernel does not check beyond the name of its extra port, and the IR has no delegation tag.
+- **Options:**
+  1. Confirm the rejection with its two escape routes (spec 00, spec 01 CFS-S11).
+  2. As 1, and require the re-parameterisation as a formula the kernel checks (IR, kernel, notation).
+  3. Allow the functions and return "unsettled" when the solver cannot decide (IR, kernel, notation).
+- **Recommendation:** Option 1, with option 2 before the notation relies on it. The solver cannot decide such formulas; the unchecked declaration is this check's inference from the code, not an audit finding.
+- **Evidence:** spec 00 line 207; spec 01 lines 294 to 308; `ir/expr_dag.py` lines 14 and 16 (the operator lists); `ir/organization.py` line 53; `kernel/algebra_checks.py` line 84.
+
+### A15. Hard or soft deadlines (spec 00 Decision 5; CFS-S12; L6-04)
+
+- **Question:** Is a time budget one overall deadline per call, or a budget each sub-check restarts?
+- **Why it matters:** The role engine and algebra checks restart it per sub-check; with a 20 ms budget a call ran about 400 to 560 ms without timing out. A hard deadline would return "timeout" instead, so the answer changes what the kernel can return. Audit 05 notes that a per-call reading is defensible for the role engine; the defect is that the rule is undocumented and unbounded.
+- **Options:**
+  1. Soft: keep per-sub-check budgets and document them (spec 03).
+  2. Hard: one deadline per call, remaining budget passed down (kernel, spec 03).
+  3. Hard by default, with an opt-out for offline runs (kernel, spec 03).
+- **Recommendation:** Option 2. An interactive tool needs bounded latency; audit 05 found no wrong answers either way.
+- **Evidence:** spec 00 line 209; spec 01 line 325; audit 05 L6-04 (lines 812 to 818); spec 03 §7.3 (line 395).
+
+### A16. A diagnostic timeout in strict mode (L7-07)
+
+- **Question:** In `strict_baseline`, when the strict verdict is decided but the strengthened diagnostic (run only to add a warning) times out, should the result be "timeout"?
+- **Why it matters:** Today it is, so the cheaper mode times out whenever its optional diagnostic is slow, depending on budget settings.
+- **Options:**
+  1. Keep "timeout", since the warning cannot be decided (no change).
+  2. Keep the strict verdict and add a "diagnostic timed out" warning (kernel, spec 03).
+- **Recommendation:** Option 2. The verdict is fully decided, and the warning keeps the gap visible.
+- **Evidence:** audit 05 L7-07 (lines 887 to 899); `kernel/f2_a_nc_nv.py` lines 3741 to 3743.
+
+### A17. What a "timeout" may hide (L6-08; L7-11; L7-12)
+
+- **Question:** Should "timeout" mean only that a budget ran out, with solver incompleteness, internal solver errors and an unfinished shrinking step reported separately?
+- **Why it matters:** Spec 03 §7.3 turns every undecided solver answer into "timeout". The kernel also reports every solver exception as a timeout, so an encoding bug looks like resource exhaustion. And when a refutation is found but shrinking its counterexample to a minimal one times out, the sound refutation is thrown away and only "timeout" is returned. Callers will retry with bigger budgets that cannot help.
+- **Options:**
+  1. Keep spec 03 §7.3 as is (no change).
+  2. Keep the status "timeout" but record the cause (budget, solver incomplete, error) in the diagnostic, and re-raise errors that are not timeouts (kernel, spec 03).
+  3. As 2, and return "refuted, counterexample not minimal" when a refutation was already found (spec 03, kernel, notation).
+- **Recommendation:** Option 3. Audit 05 proposed each part; none was reproduced in this check beyond reading the code.
+- **Evidence:** audit 05 L6-08 (lines 1102 to 1106), L7-11 (lines 1118 to 1122), L7-12 (lines 1126 to 1130); spec 03 §7.3; `kernel/f1_portfolio.py` lines 861, 2298 to 2306.
+
+## 4. Group B: decisions about the baseline, the candidate strengthenings and settings
+
+### B1. The candidate strengthenings CFS-S01 to CFS-S12 (spec 00 Decision 1, approval part)
+
+- **Question:** Which of CFS-S01 to CFS-S12 should enter the next author-approved revision of the baseline?
+- **Why it matters:** None is approved, yet several already decide verdicts (table below). Audit 05 also found that CFS-S07's gate is undefined and cannot fire on its target (L4-08), and that CFS-S09 partly restates the baseline and, as written, breaks the (CT2) equivalence (L4-09).
+- **Options:**
+  1. Approve all twelve as written (baseline revision).
+  2. Decide one by one, after A2, A5, A11 and A12 correct S01, S04 and S05 (baseline revision, spec 01).
+  3. Approve none; keep them as harness rules (spec 01).
+- **Recommendation:** Option 2, starting with S01, S04 and S05, which already decide verdicts and have known defects.
+- **Evidence:** spec 00 line 201; spec 01 §6; CHANGELOG "Not fixed"; audit 05 L4-08, L4-09 (lines 660 to 672).
+
+Whether the kernel already applies each without approval (checked in `src/fable_harness/` on 2026-12-10 by reading code, not by running it):
+
+| Proposal | What it does, in brief | Applied without approval? |
+|---|---|---|
+| CFS-S01 | Non-circularity per query factor, with clamps (now with rule NC-F) | Yes, in `strengthened_v1` |
+| CFS-S02 | Value maps in the kind relation (K) must be one-to-one | No: the (K) checker is not built |
+| CFS-S03 | Background split; single-part join; Derivation 11 conditions | Partly: the two background kinds exist in both modes; the single-part join only in `strengthened_v1`; Derivation 11 composition not built |
+| CFS-S04 | Interventional role masking; pure-cylinder setting edits; baseline pair in every contract | Yes: masking and the baseline-pair rule in `strengthened_v1`; cylinder check in both modes |
+| CFS-S05 | Factorization test for question fidelity (A) | Yes, in both modes (A12) |
+| CFS-S06 | Factored twins in the Derivation 10 witnesses | In the witness suite only |
+| CFS-S07 | Question-finding (G) gated by non-vacuity | No: that tool has a schema only; the gate is undefined (L4-08) |
+| CFS-S08 | Uncovered share of graded standards; Part VI hypothesis guard | No: the IR helper is not called by the account check; the Part VI tool is not built |
+| CFS-S09 | Time index on feedback-reactive histories; (T2) bound | Partly: the IR requires the time index in every mode |
+| CFS-S10 | Causal-abstraction note; (F2) never replaces (F1) | Mostly a note; the account check runs (F1) and (F2) in both modes |
+| CFS-S11 | Decidable-fragment gate on relations | Yes, in both modes (A14) |
+| CFS-S12 | Cluster decomposition; clean "timeout" | Yes, in both modes; overall deadline open (A15) |
+
+### B2. Name of the next revision
+
+- **Question:** What should the next revision of the baseline be called?
+- **Why it matters:** The plan says "CFS v1.1", but the user-supplied reader's guide cites the current baseline as "Revision 1.3", so "1.1" would look older. The baseline file itself carries no revision number.
+- **Options:**
+  1. "Revision 1.4" (baseline front matter, plan, specs).
+  2. A dated name unrelated to the guide's numbers (same artifacts).
+  3. Keep "v1.1" with a note (plan, specs).
+- **Recommendation:** Option 1 if "1.3" is your numbering, otherwise option 2; the repository cannot tell which.
+- **Evidence:** kernel-fixes plan line 789; audit 06 §1 (lines 21 to 27), §2.1, §2.10.
+
+### B3. Full coverage for graded standards (spec 00 Decision 7, first half; CFS-S08)
+
+- **Question:** Should a graded standard (FS) by default require its classes to cover the whole contract?
+- **Why it matters:** Without it, part of a contract may go unassessed; reporting the uncovered share keeps that visible. No verdict depends on it yet, because the account check does not call the helper `evaluate_fs_standard`.
+- **Options:**
+  1. Default off; always report the uncovered share (spec 01, spec 03).
+  2. Default on (same).
+- **Recommendation:** Option 1. It loses no information.
+- **Evidence:** spec 00 line 213; spec 01 lines 223 to 243; `ir/verdicts.py` line 111.
+
+### B4. The Derivation 10 role witnesses (spec 00 Decision 7, second half; L4-05; L4-06)
+
+- **Question:** Which contract do witnesses W1-02a/b use, and should audit 04's "verified (100% pass)" be withdrawn?
+- **Why it matters:** Spec 03 lists 4- and 5-pair contracts with expected values that only the tests' 22-pair contract gives; audit 04 also passed W3-01a, changed later.
+- **Options:**
+  1. Restate both rows with the 22-pair contract, keep Variants A and B (without and with the occlusion-setting edit), add an addendum withdrawing the claim (spec 03, audit).
+  2. Keep the short contracts; recompute the values (spec 03, tests).
+- **Recommendation:** Option 1. The tests already use it.
+- **Evidence:** audit 05 L4-05, L4-06 (lines 294 to 308); spec 03 lines 410 to 411.
+
+### B5. The relabelling gate (spec 00 Decision 6; plan item on spec 02 §3.4)
+
+- **Question:** What should the (unbuilt) relabelling gate test, and with how many trials online?
+- **Why it matters:** As specified it tests the kernel's invariance to names, not whether a driver's model changes when names change, the risk that justified it.
+- **Options:**
+  1. Kernel-side gate, 100 trials online (spec 00, spec 02).
+  2. Kernel-side gate, 10 to 25 online, 100 in tests (same).
+  3. Add a driver-side test: relabel the input text, compare the models (spec 02, a later probe).
+- **Recommendation:** Options 2 and 3 together: 3 tests the stated risk, 2 keeps latency down.
+- **Evidence:** spec 00 line 211; spec 02 lines 815, 897; kernel-fixes plan line 795.
+
+### B6. Whose contract in (R) (CP-L1)
+
+- **Question:** In (R), the baseline's definition of representing, is "c's contract" a contract on the content, carried back to the carrier by a stated rule, or the usual Part V contract on the carrier?
+- **Why it matters:** Lines 265 and 268 and Part V (lines 180, 299 to 301) read differently, and no rule links them.
+- **Options:**
+  1. Take up CP-L1 as a Tier 2 (precision) proposal (spec 01).
+  2. Leave the baseline as is.
+- **Recommendation:** Option 1; audit 06 found the gap real.
+- **Evidence:** audit 06 §3, L1.
+
+### B7. Type of the lineage history (CP-L2)
+
+- **Question:** Should the lineage history of line 559 have the type of H in line 240 (edit and boundary pairs)?
+- **Why it matters:** Line 559 calls it a record of comparisons; the gap is in wording and typing.
+- **Options:**
+  1. Take up CP-L2 as a wording proposal (spec 01).
+  2. Leave it.
+- **Recommendation:** Option 1; it is cheap and removes an ambiguity.
+- **Evidence:** audit 06 §3, L2.
+
+### B8. When the population is fixed (CP-L3)
+
+- **Question:** Must the population of a selected transport be stated before Derivation 3 is applied, as scopes must?
+- **Why it matters:** Otherwise a population could be chosen after a test, which lines 200 and 252 forbid for scopes.
+- **Options:**
+  1. Add a timing rule to Part IV or XII (spec 01 proposal).
+  2. State that no such rule is intended (spec 01 proposal).
+- **Recommendation:** Option 1, unless you intend option 2.
+- **Evidence:** audit 06 §3, L3; line 607.
+
+### B9. Surprise (CP-L4)
+
+- **Question:** Should the definition of surprise name the transport and contract on which fidelity fails, with Derivation 4 worded as line 198?
+- **Why it matters:** Line 288 names neither, and Derivation 4 glosses C as "changes the world admits".
+- **Options:**
+  1. Take up CP-L4 as a wording proposal (spec 01).
+  2. Leave it.
+- **Recommendation:** Option 1.
+- **Evidence:** audit 06 §3, L4; lines 198, 285 to 289, 719.
+
+### B10. ReasonUse and recoding (CP-L5)
+
+- **Question:** Is ReasonUse's requirement that content-preserving recodings reach the same transition relative to the responder's resources?
+- **Why it matters:** Line 472 expects recodings to differ in tractability, yet line 490 lets a bounded reader fail ReasonUse for that.
+- **Options:**
+  1. Add a resource index to ReasonUse (spec 01 proposal).
+  2. Restrict the clause to recodings the responder can apply (spec 01 proposal).
+- **Recommendation:** Take up CP-L5; the evidence does not choose the form, your intent for line 472 does.
+- **Evidence:** audit 06 §3, L5; lines 472, 490.
+
+### B11. The reader's guide (audit 06 §5, first row)
+
+- **Question:** Should the user-supplied reader's guide be treated as a reliable guide to the baseline?
+- **Why it matters:** Of 30 claims checked, 17 were confirmed and 13 partly; it states some conditions more strongly or narrowly, leaves some out, and cites companion files not in the repository.
+- **Options:**
+  1. Use it, with audit 06's list of differences beside it.
+  2. Do not use it.
+- **Recommendation:** Option 1; no claim was refuted.
+- **Evidence:** audit 06 §2, §5, §6.
+
+### B12. Default resource limits (spec 00 Decision 5, first half)
+
+- **Question:** Which default time and size limits should the kernel use (3 s per solver call, 5 s per loop, at most 12 parts for exact support, and others)?
+- **Why it matters:** Decision 5 asks you to approve these values. The kernel already uses them, unapproved; they decide when a check returns "timeout" but not which verdict it gives otherwise.
+- **Options:**
+  1. Approve the values in spec 03 §7.3 (spec 00, spec 03).
+  2. Record them as provisional and set them after A15, once the deadline rule is known (spec 03).
+- **Recommendation:** Option 2. The values mean different things under a hard and a soft deadline.
+- **Evidence:** spec 00 line 209; spec 03 §7.3; `kernel/f1_portfolio.py` lines 56 to 67; audit 05 L4-02.
+
+## 5. Group C: corrections that go ahead unless you object
+
+- **C1 (L6-03).** Spec 03 §2.3(4) (line 129) requires a reporting edit's source port to equal u; the code, witness W1-02b and line 142 do not. Drop the clause and note that the source port serves only the reporting-invariance check.
+- **C2 (L7-06).** Spec 03 line 245 names a check "naive `len(V_aux) > 0`" in `strict_baseline` that the kernel has never made and witness W3-03a contradicts. Drop the words (CHANGELOG, "Known limitations").
+- **C3 (L9-05).** Spec 02 line 898 says a study "proved" first-error feedback better than pass/fail (87% against 60%); that held in one domain (Blocksworld), and resampling kept most of the gain. Spec 00 line 45 overstates the Planetarium result, and line 161 attributes the 87%/60% figures to self-critique, although they compare two kinds of sound-verifier feedback. Correct the wording, by erratum if the specs stay frozen.
+- **C4.** The Mystery Blocksworld figures in spec 00 (lines 45, 161) and spec 02 (line 897) read "0.16% vs 34.6%". The source's counts are 1 of 600 zero-shot (about 0.17%) and 26 of 600 one-shot, against 210 of 600 on Blocksworld, which the paper prints as 34.6% (review chapter 11; verification record for `valmeekam2023planning`). Restate them as the counts with their conditions (kernel-fixes plan line 795; review chapter 11, "Candidate follow-ups").
+- **C5 (L4-02).** Specs 00 (lines 30, 99, 100, 103, 129), 02 (line 24) and 03 (lines 35, 381) still say no `src/` code exists or may be written. Code exists. Update the statements.
+- **C6.** `evaluate_provenance` (`ir/primitives.py`, the "Induced" branch, lines 500 to 506) marks every induced transport undirected. Lines 244 and 260 to 261 let an induced transport be directed under its builder's conditions. Spec 02 §2.7.3 is silent; state the rule there and follow it in the code.
+- **C7.** Spec 03 line 149 says background parts "whose footprint intersects" a set of parts are joined; the kernel joins the chained set, as spec 03 line 232 already says for NC-F. Align line 149 to the chained reading. No verdict in audit 07 depended on it.
+- **C8.** The probe report (§3.5, line 103) says the cause of "refuted" was not tested. Add a dated note: non-circularity failed because of unstated behaviours (audit 06 K2) and, in one reading, also the clamp rule; (F1) failed because of the background placement (audit 07 §2); and a stated reading certifies in both modes (audit 07 §4). Audit 07 also asks whether to re-encode the six readings; this brief judges that unnecessary before the design, but that is a judgement, not a finding.
+- **C9 (K3).** The Part VI support tool (`check_support`) has a schema but no handler, and witnesses W4-02 to W4-04 are pending. List this as a known gap wherever the harness is described as covering Part VI.
+- **C10 (L4-07).** Witness W6-T01 in spec 03 (line 481) expects critical singletons [1,2]; by the definition at line 397 audit 05 finds [0,1,2]. The demonstration still holds. Correct the expected value.
+
+## 6. Closed or overtaken
+
+- **L5-01, out-of-replaced-parts half, and L6-02, second half** (relations on parts an edit does not replace were silently ignored): closed; the IR now rejects them (CHANGELOG 2026-12-08, `ir/organization.py` line 439).
+- **L4-12** ("independent query factor" undefined): closed by rule NC-F, spec 03 line 232 (CHANGELOG 2026-12-08).
+- **Direct against chained background in the clamp model** (follow-up finding R-1): closed for NC-F; spec 03 line 232 states the chained reading. The same question for line 149 is C7.
+- **Spec 00 Decision 2** (single Python and Z3 stack; Lean or Maude and live neural probing deferred): overtaken in practice; the kernel was built on that stack and `constraints-harness.txt` pins it (audit 05 L4-02). No sign-off was found; if you want it recorded, it needs only a confirmation.
+- **Spec 00 Decision 3** (schema rules for the twelve-tool form): treated as overtaken by the interface redesign the plan sets out ("After this plan", item 1), which the notation's design document will settle. No sign-off was found. Its sub-question on how pairs are written (L5-07) goes to that design.
+- **Spec 00 Decision 8, second half** (approve the package layout for kickoff): overtaken; `src/fable_harness/` and `tests/fable_harness/` exist (audit 05 L4-02), without a recorded sign-off. The first half is A3.
+- **Spec 00 Decision 5, timeout part** (a timeout is never turned into another verdict): implemented in spec 03 §7.3 and in the kernel's clean timeouts (CHANGELOG, L7-03), without a recorded sign-off. The open questions are A15, A17 and B12.

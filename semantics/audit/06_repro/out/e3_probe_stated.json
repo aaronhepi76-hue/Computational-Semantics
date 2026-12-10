@@ -1,0 +1,2434 @@
+{
+ "Q3-G-glm-5.3-flash-1": {
+  "original": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "consistent"
+   ],
+   "gamma": [
+    "k_spec_X",
+    "k_spec_Y"
+   ],
+   "subnetwork_background": [
+    "k_node_n",
+    "k_verdict"
+   ],
+   "full_rel_components_in_D": [
+    "node_n",
+    "spec_Y",
+    "verdict"
+   ],
+   "n_full_rel_in_D": 3,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "non_circularity_defect",
+    "counterexample": {
+     "kind": "non_circularity_defect",
+     "failed_clause": "NC-2b",
+     "factor_comps": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "clamping_comps": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "reason": "Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y']."
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y'].",
+    "factor_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "clamping_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect"
+   },
+   "nc_strict_baseline": {
+    "status": "refuted",
+    "failed_clause": "NC-3",
+    "branch": null,
+    "reason": "No contract edit replaces a block of Gamma while altering the query answer.",
+    "factor_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "clamping_comps": [],
+    "warnings": [],
+    "cex_kind": "non_circularity_defect"
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T2_inject_chance,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T5_rewire_cause,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T6_restrict_F,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 64,
+     "finite_proj_set": null
+    },
+    "T2_inject_chance,b0": {
+     "n_solutions": 64,
+     "finite_proj_set": null
+    },
+    "T5_rewire_cause,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": [
+      [
+       false
+      ],
+      [
+       true
+      ]
+     ],
+     "agrees_with_brute_force": true
+    },
+    "T6_restrict_F,b0": {
+     "n_solutions": 64,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "T2_inject_chance,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [
+      "node_n"
+     ],
+     "noop_detail": {
+      "node_n": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": true
+      }
+     }
+    },
+    "T5_rewire_cause,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_X"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "spec_X"
+     ],
+     "noop_detail": {
+      "spec_X": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "a_det"
+          },
+          {
+           "kind": "var",
+           "port_id": "x_nec"
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    },
+    "T6_restrict_F,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_Y"
+     ],
+     "noop_at_relation_level": true,
+     "replaced_components": [
+      "spec_Y"
+     ],
+     "noop_detail": {
+      "spec_Y": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": true
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "verify_f1_portfolio",
+    "status": "certified",
+    "subset_U": null,
+    "edit_id": null,
+    "boundary_id": null,
+    "direction": null
+   },
+   "seconds": 0.26,
+   "label": "Q3-G-glm-5.3-flash-1 original",
+   "run_kernel_check_status": "refuted; false: NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {},
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "consistent"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "T2_inject_chance",
+      "b0"
+     ],
+     [
+      "T5_rewire_cause",
+      "b0"
+     ],
+     [
+      "T6_restrict_F",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "subnetwork_background": [
+     "k_node_n",
+     "k_verdict"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": true
+  },
+  "3A-1": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "consistent"
+   ],
+   "gamma": [
+    "k_spec_X",
+    "k_spec_Y"
+   ],
+   "subnetwork_background": [
+    "k_node_n",
+    "k_verdict"
+   ],
+   "full_rel_components_in_D": [],
+   "n_full_rel_in_D": 0,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "raw_subset": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "edit_id": "id",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "a_det",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "alt",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "free_f",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "rsn",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "src",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "x_nec",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "a_det",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "alt",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "free_f",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "rsn",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "src",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "x_nec",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ]
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_spec_X', 'k_spec_Y'] lacks answer variation outside standalone clamping component(s) ['k_spec_X', 'k_spec_Y'].",
+    "factor_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "clamping_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect"
+   },
+   "nc_strict_baseline": {
+    "status": "refuted",
+    "failed_clause": "NC-3",
+    "branch": null,
+    "reason": "No contract edit replaces a block of Gamma while altering the query answer.",
+    "factor_comps": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "clamping_comps": [],
+    "warnings": [],
+    "cex_kind": "non_circularity_defect"
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T2_inject_chance,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T5_rewire_cause,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T6_restrict_F,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 8,
+     "finite_proj_set": null
+    },
+    "T2_inject_chance,b0": {
+     "n_solutions": 16,
+     "finite_proj_set": null
+    },
+    "T5_rewire_cause,b0": {
+     "n_solutions": 16,
+     "finite_proj_set": null
+    },
+    "T6_restrict_F,b0": {
+     "n_solutions": 16,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "T2_inject_chance,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "node_n"
+     ],
+     "noop_detail": {
+      "node_n": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "alt"
+          },
+          {
+           "kind": "var",
+           "port_id": "a_det"
+          },
+          {
+           "kind": "unop",
+           "op": "not",
+           "arg": 1
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 2
+          }
+         ],
+         "root_idx": 3
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    },
+    "T5_rewire_cause,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_X"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "spec_X"
+     ],
+     "noop_detail": {
+      "spec_X": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "a_det"
+          },
+          {
+           "kind": "var",
+           "port_id": "x_nec"
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    },
+    "T6_restrict_F,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_Y"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "spec_Y"
+     ],
+     "noop_detail": {
+      "spec_Y": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "free_f"
+          },
+          {
+           "kind": "var",
+           "port_id": "alt"
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "check_account",
+    "subset_U": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "edit_id": "id",
+    "boundary_id": "b0",
+    "direction": "forward"
+   },
+   "seconds": 0.21,
+   "label": "3A-1",
+   "run_kernel_check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {
+    "node_n": "alt <-> not a_det",
+    "spec_Y": "free_f <-> alt (src and rsn unconstrained)",
+    "verdict": "consistent <-> free_f",
+    "spec_X": "unchanged: a_det <-> x_nec (x_nec free)"
+   },
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "consistent"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "T2_inject_chance",
+      "b0"
+     ],
+     [
+      "T5_rewire_cause",
+      "b0"
+     ],
+     [
+      "T6_restrict_F",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "subnetwork_background": [
+     "k_node_n",
+     "k_verdict"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": true
+  },
+  "3A-2": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "consistent"
+   ],
+   "gamma": [
+    "k_spec_X",
+    "k_spec_Y"
+   ],
+   "subnetwork_background": [
+    "k_node_n",
+    "k_verdict"
+   ],
+   "full_rel_components_in_D": [],
+   "n_full_rel_in_D": 0,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "raw_subset": [
+      "k_spec_X",
+      "k_spec_Y"
+     ],
+     "edit_id": "id",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "a_det",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "alt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "free_f",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "rsn",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "src",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "x_nec",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "a_det",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "alt",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "free_f",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      },
+      {
+       "port_id": "rsn",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "src",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "x_nec",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ]
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q3glm, question_id=q_Q3glm"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null
+   },
+   "nc_strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      false
+     ]
+    ],
+    "T2_inject_chance,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T5_rewire_cause,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ],
+    "T6_restrict_F,b0": [
+     [
+      false
+     ],
+     [
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 4,
+     "finite_proj_set": null
+    },
+    "T2_inject_chance,b0": {
+     "n_solutions": 8,
+     "finite_proj_set": null
+    },
+    "T5_rewire_cause,b0": {
+     "n_solutions": 16,
+     "finite_proj_set": null
+    },
+    "T6_restrict_F,b0": {
+     "n_solutions": 8,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "T2_inject_chance,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "node_n"
+     ],
+     "noop_detail": {
+      "node_n": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "alt"
+          },
+          {
+           "kind": "var",
+           "port_id": "a_det"
+          },
+          {
+           "kind": "unop",
+           "op": "not",
+           "arg": 1
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 2
+          }
+         ],
+         "root_idx": 3
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    },
+    "T5_rewire_cause,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_X"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "spec_X"
+     ],
+     "noop_detail": {
+      "spec_X": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "x_nec"
+          },
+          {
+           "kind": "var",
+           "port_id": "a_det"
+          },
+          {
+           "kind": "var",
+           "port_id": "x_nec"
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 1,
+           "right": 2
+          },
+          {
+           "kind": "binop",
+           "op": "and",
+           "left": 0,
+           "right": 3
+          }
+         ],
+         "root_idx": 4
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    },
+    "T6_restrict_F,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_spec_Y"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "spec_Y"
+     ],
+     "noop_detail": {
+      "spec_Y": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "free_f"
+          },
+          {
+           "kind": "var",
+           "port_id": "alt"
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "edit": {
+        "kind": "full_rel"
+       },
+       "same": false
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "check_account",
+    "subset_U": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "edit_id": "id",
+    "boundary_id": "b0",
+    "direction": "forward"
+   },
+   "seconds": 0.17,
+   "label": "3A-2",
+   "run_kernel_check_status": "refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {
+    "node_n": "alt <-> not a_det",
+    "spec_Y": "free_f <-> alt (src and rsn unconstrained)",
+    "verdict": "consistent <-> free_f",
+    "spec_X": "x_nec and (a_det <-> x_nec)"
+   },
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "consistent"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "T2_inject_chance",
+      "b0"
+     ],
+     [
+      "T5_rewire_cause",
+      "b0"
+     ],
+     [
+      "T6_restrict_F",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_spec_X",
+     "k_spec_Y"
+    ],
+    "subnetwork_background": [
+     "k_node_n",
+     "k_verdict"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": false
+  }
+ },
+ "Q2-G-deepseek-v4-pro:0813-3": {
+  "original": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "subnetwork_background": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "full_rel_components_in_D": [
+    "accept",
+    "blk_in",
+    "budget1",
+    "budget2",
+    "guard1",
+    "guard2",
+    "step1",
+    "step2"
+   ],
+   "n_full_rel_in_D": 8,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1"
+     ],
+     "raw_subset": [
+      "k_budget1"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ]
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_budget2",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_budget1",
+     "k_budget2",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect"
+   },
+   "nc_strict_baseline": {
+    "status": "refuted",
+    "failed_clause": "NC-3",
+    "branch": null,
+    "reason": "No contract edit replaces a block of Gamma while altering the query answer.",
+    "factor_comps": [
+     "k_step1",
+     "k_step2",
+     "k_guard1",
+     "k_guard2",
+     "k_budget1",
+     "k_budget2"
+    ],
+    "clamping_comps": [],
+    "warnings": [],
+    "cex_kind": "non_circularity_defect"
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "Istar",
+      true
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step1_guard,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "Istar",
+      true
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step2_guard,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "Istar",
+      true
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "swap_block_for_rest,b0": [
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 256,
+     "finite_proj_set": null
+    },
+    "replace_step1_guard,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": null
+    },
+    "replace_step2_guard,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": null
+    },
+    "swap_block_for_rest,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "replace_step1_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard1"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "guard1"
+     ],
+     "noop_detail": {
+      "guard1": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi1"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    },
+    "replace_step2_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard2"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "guard2"
+     ],
+     "noop_detail": {
+      "guard2": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi2"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    },
+    "swap_block_for_rest,b0": {
+     "edit_kind": "port_set",
+     "sets_queried_port": true,
+     "sets_port": "blk",
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "blk_in"
+     ],
+     "noop_detail": {
+      "blk_in": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "blk"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "enum",
+            "value": "rest"
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "check_account",
+    "subset_U": [
+     "k_budget1"
+    ],
+    "edit_id": "swap_block_for_rest",
+    "boundary_id": "b0",
+    "direction": "forward"
+   },
+   "seconds": 0.59,
+   "label": "Q2-G-deepseek-v4-pro:0813-3 original",
+   "run_kernel_check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {},
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "blk",
+      "succ"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "replace_step1_guard",
+      "b0"
+     ],
+     [
+      "replace_step2_guard",
+      "b0"
+     ],
+     [
+      "swap_block_for_rest",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_step1",
+     "k_step2",
+     "k_guard1",
+     "k_guard2",
+     "k_budget1",
+     "k_budget2"
+    ],
+    "subnetwork_background": [
+     "k_blk_in",
+     "k_accept",
+     "k_success_rule"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": true
+  },
+  "3B-1": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "subnetwork_background": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "full_rel_components_in_D": [
+    "accept",
+    "blk_in",
+    "budget1",
+    "budget2",
+    "guard2",
+    "step1",
+    "step2"
+   ],
+   "n_full_rel_in_D": 7,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1"
+     ],
+     "raw_subset": [
+      "k_budget1"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ]
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_budget2",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_guard1"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect"
+   },
+   "nc_strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step1_guard,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "Istar",
+      true
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step2_guard,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "swap_block_for_rest,b0": [
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": null
+    },
+    "replace_step1_guard,b0": {
+     "n_solutions": 128,
+     "finite_proj_set": null
+    },
+    "replace_step2_guard,b0": {
+     "n_solutions": 64,
+     "finite_proj_set": null
+    },
+    "swap_block_for_rest,b0": {
+     "n_solutions": 64,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "replace_step1_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard1"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "guard1"
+     ],
+     "noop_detail": {
+      "guard1": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi1"
+          },
+          {
+           "kind": "var",
+           "port_id": "blk"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "enum",
+            "value": "rest"
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 1,
+           "right": 2
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 3
+          }
+         ],
+         "root_idx": 4
+        }
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi1"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    },
+    "replace_step2_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard2"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "guard2"
+     ],
+     "noop_detail": {
+      "guard2": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi2"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    },
+    "swap_block_for_rest,b0": {
+     "edit_kind": "port_set",
+     "sets_queried_port": true,
+     "sets_port": "blk",
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "blk_in"
+     ],
+     "noop_detail": {
+      "blk_in": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "blk"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "enum",
+            "value": "rest"
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "check_account",
+    "subset_U": [
+     "k_budget1"
+    ],
+    "edit_id": "swap_block_for_rest",
+    "boundary_id": "b0",
+    "direction": "forward"
+   },
+   "seconds": 0.69,
+   "label": "3B-1",
+   "run_kernel_check_status": "refuted; false: F1,NonCircular; nc_failed_clause=NC-2b; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {
+    "guard1": "phi1 <-> (blk = rest)"
+   },
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "blk",
+      "succ"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "replace_step1_guard",
+      "b0"
+     ],
+     [
+      "replace_step2_guard",
+      "b0"
+     ],
+     [
+      "swap_block_for_rest",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_step1",
+     "k_step2",
+     "k_guard1",
+     "k_guard2",
+     "k_budget1",
+     "k_budget2"
+    ],
+    "subnetwork_background": [
+     "k_blk_in",
+     "k_accept",
+     "k_success_rule"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": false
+  },
+  "3B-2": {
+   "errors": [],
+   "infer_respect": "production",
+   "infer_respect_reason": "QProd coupled with mechanism/relation replacement edits in C.",
+   "queried_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "subnetwork_background": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "full_rel_components_in_D": [
+    "blk_in"
+   ],
+   "n_full_rel_in_D": 1,
+   "check_account": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1"
+     ],
+     "raw_subset": [
+      "k_budget1"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": true
+       }
+      }
+     ]
+    },
+    "given": [
+     {
+      "source_kind": "declared_input",
+      "field_path": "candidate",
+      "summary": "candidate_id=cand_Q2deepseek, question_id=q_Q2deepseek"
+     }
+    ],
+    "unsettled_reasons": []
+   },
+   "check_status": "refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None",
+   "nc_strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null
+   },
+   "nc_strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null
+   },
+   "answer_profile_D": {
+    "id,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step1_guard,b0": [
+     [
+      "Istar",
+      true
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "replace_step2_guard,b0": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "swap_block_for_rest,b0": [
+     [
+      "rest",
+      true
+     ]
+    ]
+   },
+   "answer_profile_cross_check": {
+    "id,b0": {
+     "n_solutions": 2,
+     "finite_proj_set": null
+    },
+    "replace_step1_guard,b0": {
+     "n_solutions": 2,
+     "finite_proj_set": null
+    },
+    "replace_step2_guard,b0": {
+     "n_solutions": 2,
+     "finite_proj_set": null
+    },
+    "swap_block_for_rest,b0": {
+     "n_solutions": 1,
+     "finite_proj_set": null
+    }
+   },
+   "answer_profile_method": "independent brute-force enumeration over the finite port domains; finite_proj_set recorded as a cross-check where it answers",
+   "pair_facts": {
+    "id,b0": {
+     "edit_kind": "identity",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": true,
+     "replaced_components": [],
+     "noop_detail": {}
+    },
+    "replace_step1_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard1"
+     ],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "guard1"
+     ],
+     "noop_detail": {
+      "guard1": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi1"
+          },
+          {
+           "kind": "var",
+           "port_id": "blk"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "enum",
+            "value": "rest"
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 1,
+           "right": 2
+          },
+          {
+           "kind": "binop",
+           "op": "iff",
+           "left": 0,
+           "right": 3
+          }
+         ],
+         "root_idx": 4
+        }
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi1"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    },
+    "replace_step2_guard,b0": {
+     "edit_kind": "rel_replace",
+     "sets_queried_port": false,
+     "sets_port": null,
+     "tau_image_replaces_gamma": [
+      "k_guard2"
+     ],
+     "noop_at_relation_level": true,
+     "replaced_components": [
+      "guard2"
+     ],
+     "noop_detail": {
+      "guard2": {
+       "baseline": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi2"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "phi2"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "bool",
+            "value": true
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": true
+      }
+     }
+    },
+    "swap_block_for_rest,b0": {
+     "edit_kind": "port_set",
+     "sets_queried_port": true,
+     "sets_port": "blk",
+     "tau_image_replaces_gamma": [],
+     "noop_at_relation_level": false,
+     "replaced_components": [
+      "blk_in"
+     ],
+     "noop_detail": {
+      "blk_in": {
+       "baseline": {
+        "kind": "full_rel"
+       },
+       "edit": {
+        "kind": "sym_finite_rel",
+        "expr": {
+         "nodes": [
+          {
+           "kind": "var",
+           "port_id": "blk"
+          },
+          {
+           "kind": "const",
+           "val": {
+            "kind": "enum",
+            "value": "rest"
+           }
+          },
+          {
+           "kind": "binop",
+           "op": "eq",
+           "left": 0,
+           "right": 1
+          }
+         ],
+         "root_idx": 2
+        }
+       },
+       "same": false
+      }
+     }
+    }
+   },
+   "f1_info": {
+    "source": "check_account",
+    "subset_U": [
+     "k_budget1"
+    ],
+    "edit_id": "swap_block_for_rest",
+    "boundary_id": "b0",
+    "direction": "forward"
+   },
+   "seconds": 0.9,
+   "label": "3B-2",
+   "run_kernel_check_status": "refuted; false: F1; nc_failed_clause=None; nv_defect_kind=None",
+   "run_kernel_error": null,
+   "parts_given_behaviour": {
+    "guard1": "phi1 <-> (blk = rest)",
+    "step1": "s1 = (1 if blk = Istar else 0)",
+    "step2": "s2 = s1",
+    "guard2": "phi2 = true",
+    "budget1": "ok1 = true",
+    "budget2": "ok2 = true",
+    "accept": "psi = true",
+    "blk_in": "unchanged: full_rel (both blocks admitted)"
+   },
+   "unchanged": {
+    "query": {
+     "kind": "production",
+     "target_ports": [
+      "blk",
+      "succ"
+     ],
+     "partition_map": null
+    },
+    "contract_pairs": [
+     [
+      "id",
+      "b0"
+     ],
+     [
+      "replace_step1_guard",
+      "b0"
+     ],
+     [
+      "replace_step2_guard",
+      "b0"
+     ],
+     [
+      "swap_block_for_rest",
+      "b0"
+     ]
+    ],
+    "gamma": [
+     "k_step1",
+     "k_step2",
+     "k_guard1",
+     "k_guard2",
+     "k_budget1",
+     "k_budget2"
+    ],
+    "subnetwork_background": [
+     "k_blk_in",
+     "k_accept",
+     "k_success_rule"
+    ]
+   },
+   "profile_same_at_all_pairs_that_set_no_queried_port": false
+  }
+ }
+}

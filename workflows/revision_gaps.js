@@ -5,12 +5,13 @@ export const meta = {
     { title: 'Register', detail: 'one registrar per group of Parts turns the readers\' findings into distinct entries' },
     { title: 'Refute', detail: 'sceptics try to refute each entry against the baseline, the evidence and the ledger' },
     { title: 'Complete', detail: 'a critic names what is missing; its additions go to a sceptic' },
+    { title: 'Compare', detail: 'a comparer sets the later text the owner supplied against the ledger and the entries' },
     { title: 'Edit', detail: 'one editor writes the register' },
   ],
 }
 
 // Plan: docs/superpowers/plans/2026-12-10-cfs-revision.md (phase 2).
-// args: { root, title, stage: 'chain' | 'finish', part: 'A' | 'B' | 'C' (for stage 'chain'), model }
+// args: { root, title, stage: 'chain' | 'finish', part: 'A' | 'B' | 'C' (for stage 'chain'), model, later_sha256 and skip_critic (for stage 'finish') }
 
 const root = args.root
 const model = args.model
@@ -19,6 +20,8 @@ const work = root + '/.superpowers/audit/2026-12-10-revision'
 const src = work + '/source_text'
 const notes = root + '/research_notes/' + args.title
 const registerFile = root + '/semantics/audit/10_revision_gap_register.md'
+const compareFile = root + '/semantics/audit/11_later_text_comparison.md'
+const later = work + '/later_revision.md'
 
 const PARTS = {
   A: {
@@ -239,15 +242,18 @@ Write the register the owner will read and decide from: ${registerFile}
 INPUTS
 - ${work}/register_A.md, register_B.md, register_C.md: the registrars' entries, with their lists "Already in the ledger", "Deliberate differences from the book", "Minor points".
 - ${work}/verdicts_*.md: one sceptic's verdict on every entry (verdicts_X_1.md, if present, covers the critic's new entries).
-- ${work}/critic.md: the completeness critic's new entries (ids X-NN), merges, splits and notes.
+- ${work}/critic.md, if it exists: the completeness critic's new entries (ids X-NN), merges, splits and notes. If it does not exist, no critic ran: say so in section 8, and say there which Parts of the baseline have no standing entry.
 - ${work}/owner_gaps.md, if it exists: gaps the owner named. They come first in the register, in the owner's words.
+- ${compareFile}: audit 11, which sets a later text of the semantics, supplied by the owner after the readers had finished, against the baseline. Its section 4 gives, for each registrar entry, whether the later text closes it. That later text is not in the repository; a working copy is at ${later}. The register stays a register of gaps in the baseline; it only reports the later text's status beside each entry.
 - The baseline and the ledger (${root}/semantics/spec/04_decision_brief.md), to check lines and ids. The reports in ${stock}/ when you need a finding's wording.
 
 WHAT GOES WHERE
 - Verdict "stands": the entry goes in. "stands with correction": it goes in with the sceptic's corrected statement and corrections applied.
 - "already in the ledger": one line in the section "Already open in the ledger", with the ledger id and what the readers add; if the sceptic says the readers add something substantial, keep it as an entry that says what is new.
-- "deliberate limit": one line in "Limits the baseline states on purpose", with the baseline line.
-- "does not stand": one line in "Candidates that did not stand", with the sceptic's reason.
+- "deliberate limit", and "does not stand" where the sceptic's reason is that the entry asks for a different theory or states a preference: these are not gaps in the baseline as it defines itself, but they are the places where the book or the research notes would take the theory somewhere else, and the owner has said that the role given to a reasoning agent may need rethinking. Put each in the section "Choices of theory" as a short entry (see THE FILE). Add to that section the registrars' "Deliberate differences from the book" that are of the same kind, merging duplicates.
+- "does not stand" where the sceptic's reason is that the baseline already supplies or decides the matter, or that the entry misread the text or the evidence: one line in "Candidates that did not stand", with the line of the baseline that settles it or the sceptic's reason.
+- Where two sceptics judged overlapping entries differently (for example B-08 and C-08, or B-04 and C-13), do not pick a side silently: keep the narrower statement that stood, and say in its "Checked" field that another sceptic judged the wider statement not to stand, and why.
+- A verdict is one sceptic's judgement, given under an instruction to reject whatever could not be confirmed. Say so once in section 1, and say that the owner can re-open any rejected candidate.
 - A critic's new entry with no verdict goes in marked "not put to a sceptic".
 - Apply the critic's merges and splits where the verdicts allow; when you merge, keep every finding id and both registrar ids.
 
@@ -259,7 +265,7 @@ Group the entries under these six themes, in this order, and within a theme put 
 4. Knowledge, problems, progress and worth (Parts 0 and XI).
 5. Capability, error correction and universality (Parts XII and XIII).
 6. What the text claims and what would defeat it (Parts 0, XIV and XV).
-Number the entries G-01, G-02, and so on in the order they appear.
+Number the entries G-01, G-02, and so on in the order they appear. Add a column "In the later text" to the summary table, and after the G rows list the T entries of section 4 in the same table, with "choice of theory" in the Kind column.
 
 THE FILE
 Start with exactly this front matter, filling the marked place:
@@ -277,14 +283,86 @@ sources:
 layer: semantics (audit; register of gaps for the revision; see ADR-0005)
 ---
 
-Then: a first-level heading with the title; one sentence saying that nothing in the file edits the baseline, a spec, the kernel or the tests and that nothing in it is approved; a short "## 1. How to read this register" (what an entry is, what the kinds are, what the reader ids and report numbers refer to, what a sceptic's check did and did not do); "## 2. Summary table" with the columns Id | Gap (at most fifteen words) | Baseline Parts | Kind | Owner's intent needed | Ledger; then "## 3. Entries" with one third-level heading per theme and, under it, each entry as a fourth-level heading "#### G-NN: title" followed by a bulleted list with these labels in bold: Gap; Baseline (lines, tags, and the quotation on its own line in the checked form); Kind; Behind it (finding ids with report numbers and strength); Checked (what the sceptic opened and found, and the verdict); Against; Ways to close it (two or three lines, no wording); Touches; Ledger; Owner's intent needed; Made from (the registrar or critic ids). Then "## 4. Already open in the ledger", "## 5. Limits the baseline states on purpose", "## 6. Deliberate differences from the book", "## 7. Candidates that did not stand", "## 8. Minor points of wording", "## 9. What this register does not cover".
+Then: a first-level heading with the title; one sentence saying that nothing in the file edits the baseline, a spec, the kernel or the tests and that nothing in it is approved; a short "## 1. How to read this register" (what an entry is, what the kinds are, what the reader ids and report numbers refer to, what a sceptic's check did and did not do); "## 2. Summary table" with the columns Id | Gap (at most fifteen words) | Baseline Parts | Kind | Owner's intent needed | Ledger; then "## 3. Entries" with one third-level heading per theme and, under it, each entry as a fourth-level heading "#### G-NN: title" followed by a bulleted list with these labels in bold: Gap; Baseline (lines, tags, and the quotation on its own line in the checked form); Kind; Behind it (finding ids with report numbers and strength); Checked (what the sceptic opened and found, and the verdict); Against; Ways to close it (two or three lines, no wording); Touches; Ledger; Owner's intent needed; In the later text (closed, partly closed, open, made worse or not assessed, with the later-text line and a few words, taken from audit 11; for a critic's entry that audit 11 does not list, read the later text yourself or write "not assessed"); Made from (the registrar or critic ids). Then "## 4. Choices of theory" (open it with two sentences saying that these are not defects of the baseline and that whether to move is the owner's decision; then one fourth-level heading "#### T-NN: title" per choice, most consequential first, each with a bulleted list labelled in bold: What the baseline does (the line where it says so, with the quotation on its own line in the checked form); What the book or the research notes say instead (finding ids with report numbers and strength, and what tells the other way); What the sceptic found; What moving would touch; In the later text; Made from. About 90 to 150 words each), "## 5. Already open in the ledger", "## 6. Candidates that did not stand", "## 7. Minor points of wording", "## 8. What this register does not cover", "## 9. The later text" (a short paragraph: how many of the standing entries the later text closes, partly closes and leaves open, and a pointer to audit 11; say that which text is the baseline is the owner's decision).
 
 Keep each entry to about 150 to 230 words. Do not add gaps of your own; if you think one is missing, say so in section 9. Cite the book as Deutsch (2011) with a page, and quote it nowhere.
 
 ${RULES}
 
 WHEN YOU FINISH
-Re-read the summary table against the entries, and check every baseline quotation against its line. Then return the structured result: the file, its word count, and for each entry its id, title, theme, the ids it was made from and whether the owner's intent is needed; and the numbers of candidates that did not stand, items already in the ledger and deliberate limits.`
+Re-read the summary table against the entries, and check every baseline quotation against its line. Then return the structured result: the file, its word count, and for each G entry and each T entry its id, title, theme (write \"choice of theory\" for a T entry), the ids it was made from and whether the owner's intent is needed; and the numbers of candidates that did not stand, of items already in the ledger and of choices of theory (the last in the field deliberate_limits).`
+
+const COMPARE_SCHEMA = {
+  type: 'object',
+  properties: {
+    file: { type: 'string' },
+    words: { type: 'integer' },
+    later_text_is_later: { type: 'boolean' },
+    confidence: { type: 'string', description: 'one sentence' },
+    ledger_status: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, status: { type: 'string' } }, required: ['id', 'status'] } },
+    entry_status: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, status: { type: 'string' } }, required: ['id', 'status'] } },
+    additions: { type: 'array', items: { type: 'string' }, description: 'one line each' },
+    removals: { type: 'array', items: { type: 'string' }, description: 'one line each' },
+    owner_decisions_taken: { type: 'array', items: { type: 'string' }, description: 'one line each' },
+    problems_seen: { type: 'array', items: { type: 'string' }, description: 'one line each' },
+    problems: { type: 'array', items: { type: 'string' } },
+  },
+  required: ['file', 'later_text_is_later', 'confidence', 'ledger_status', 'entry_status', 'additions', 'removals', 'owner_decisions_taken', 'problems_seen', 'problems'],
+}
+
+const COMPARER_PROMPT = `You are the comparer. ${SETTING}
+
+After the readers had finished, the owner supplied a second text of the semantics and asked which of the two is later and whether the later one fixes the gaps. A working copy is at ${later} (870 lines; it is outside the tracked tree and is not yet part of the repository; SHA-256 ${args.later_sha256}). Call it "the later text". A first reading found that it is a revision of the baseline: of the baseline's 433 paragraphs, 363 recur in it word for word, and the rest are rewritten, mostly by additions. Nobody has audited it. The harness was not built against it. The twelve readers, the registrars and the sceptics never saw it. Your job is to check that first reading and to say, matter by matter, how the later text stands to what is open. You do not decide which text should be the baseline; that is the owner's decision.
+
+READ
+1. The baseline in full, then the later text in full.
+2. ${work}/revision_word_diff.txt: a mechanical word-level comparison of the two (its first lines explain the marks). Use it to find what changed; quote from the texts themselves.
+3. The ledger: ${root}/semantics/spec/04_decision_brief.md.
+4. The registrars' entries and the sceptics' verdicts: ${work}/register_A.md, register_B.md, register_C.md and ${work}/verdicts_*.md.
+5. For the bearing of the readers' evidence on something the later text adds: ${work}/rows_A.md, rows_B.md, rows_C.md, and the reports in ${stock}/ (find a finding by its id with Grep). An imported review recommended many of the changes: ${root}/semantics/imports/2026-12-10_cfs_research_review/review/07_prioritized_revisions.md. Audit 08 (${root}/semantics/audit/08_imported_packages_verification.md) says how far that package was verified.
+
+WRITE ${compareFile}
+Start with exactly this front matter, filling the marked place:
+
+---
+title: "Audit 11: The later text of the semantics compared with the baseline"
+created: 2026-12-10
+status: draft
+method: "LLM-assisted. One comparer read both texts in full, with a mechanical word-level comparison as an aid, and set the later text against the open ledger decisions and the entries proposed for the register of gaps. <one sentence on what was not done>. The later text was supplied by the owner on 2026-12-10 and is not in the repository at the time of writing; its SHA-256 is ${args.later_sha256}. Not independently checked. The repository owner has not reviewed this file."
+baseline: "semantics/claude_fable_semantics.md (not edited)"
+sources:
+  - semantics/claude_fable_semantics.md
+  - semantics/spec/04_decision_brief.md
+  - semantics/audit/09_revision_stocktake/
+  - semantics/imports/2026-12-10_cfs_research_review/review/07_prioritized_revisions.md
+layer: semantics (audit; comparison of two texts of the semantics; see ADR-0005)
+---
+
+Then a first-level heading with the title; one sentence saying that nothing in the file edits the baseline, a spec, the kernel or the tests, that nothing in it is approved, and that it does not decide which text is the baseline; then these sections, in this order and with these headings:
+
+## 1. Which text is later
+The evidence each way, as a short list, and your conclusion with how sure it is. Test the reverse hypothesis (that the baseline is a cut-down version of the later text) and say what tells the two apart.
+## 2. What changed, by Part
+A table: Part | What the later text adds | What it rewrites | What it removes. One or two lines a cell, with later-text line numbers.
+## 3. Open ledger decisions
+A table with one row for every id (A1 to A17, B1 to B12, C1 to C10, X1 to X20): Id | Status in the later text | Where | In a few words. Status is one of: settled as the ledger's option N; settled another way; touched but not settled; untouched; not a matter for the text (code, spec or process only).
+## 4. Register entries
+A table with one row for every entry of the three registers, whatever verdict its sceptic gave: Entry | Sceptic's verdict | Status in the later text | Where | In a few words. Status is one of: closed; partly closed; open; made worse; not applicable.
+## 5. What the later text adds beyond both lists
+Each new notion, clause, index, condition or defeat condition that sections 3 and 4 do not cover: where it is; what it says; which readers' findings support it, tell against it or are silent (finding ids); and what checking it would need (a proof, a witness, a change in the kernel, or the owner's intent).
+## 6. What the later text removes or weakens
+Sentences or claims of the baseline that have no counterpart, each with its baseline line.
+## 7. Decisions it takes that the ledger left to the owner
+A list: the ledger id, the option taken, and the later-text line.
+## 8. Problems seen in passing
+Places where the later text's new material does not fit its own unchanged parts: a relation used and not defined, an index added to one formula and missing from another that needs it, a proof step that leans on a condition not stated. This is not a full audit; end by saying what a full audit would have to cover.
+
+A quotation of the later text is written on a line of its own in exactly this form, and is checked by a script like a quotation of the baseline: Later text line N: "exact words copied from that line, at most 30 words". Length: 3,500 to 5,500 words.
+
+${RULES}
+
+WHEN YOU FINISH
+Check every quotation against its line. Then return the structured result: the file; its word count; whether the later text is the later one, and in one sentence how sure you are; the status of every ledger id and of every register entry; and one line each for the additions, the removals, the owner's decisions it takes and the problems seen.`
 
 const batchesOf = (ids, size) => {
   const n = Math.max(1, Math.ceil(ids.length / size))
@@ -309,14 +387,19 @@ if (args.stage === 'chain') {
 
 if (args.stage === 'finish') {
   phase('Complete')
-  const critic = await agent(CRITIC_PROMPT, { label: 'critic', phase: 'Complete', model, schema: CRITIC_SCHEMA })
+  const both = await parallel([
+    () => agent(COMPARER_PROMPT, { label: 'comparer', phase: 'Compare', model, schema: COMPARE_SCHEMA }),
+    () => (args.skip_critic ? Promise.resolve(null) : agent(CRITIC_PROMPT, { label: 'critic', phase: 'Complete', model, schema: CRITIC_SCHEMA })),
+  ])
+  const compare = both[0]
+  const critic = both[1]
   let criticVerdicts = null
   if (critic && critic.entries && critic.entries.length) {
     criticVerdicts = await agent(scepticPrompt('X', work + '/critic.md', critic.entries.map((e) => e.id), 1), { label: 'sceptic X1', phase: 'Refute', model, schema: VERDICT_SCHEMA })
   }
   phase('Edit')
   const editor = await agent(EDITOR_PROMPT, { label: 'editor', phase: 'Edit', model, schema: EDIT_SCHEMA })
-  return { critic, criticVerdicts, editor }
+  return { critic, criticVerdicts, compare, editor }
 }
 
 throw new Error('args.stage must be chain or finish')

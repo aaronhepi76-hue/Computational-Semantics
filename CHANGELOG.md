@@ -17,6 +17,11 @@ All notable changes to the research corpus and its method. Newest first.
   verified; 3 claims reworded by the verifiers to match their sources.
 - Note 30 (individual and community in theories of knowledge) written and verified: 50
   sources, all verified; 6 claims reworded by the verifiers to match their sources.
+- Note 31 (is reason social in origin or constitution) written and verified: 49 sources,
+  all verified; 5 claims reworded by the verifiers to match their sources.
+- Cluster F is not yet merged into `bibliography/references.bib`, the evidence matrix or
+  any chapter. In notes 29 to 31 the theses of many books come from reviews, abstracts and
+  encyclopedia entries, not the full text; each such case is marked in the note's Sources.
 
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside

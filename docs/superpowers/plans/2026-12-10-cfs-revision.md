@@ -1,7 +1,7 @@
 ---
 title: "CFS revision: stock-take, gap register and gated drafting"
 date: 2026-12-10
-status: "phases 1 and 2 (reading and reporting) started at the owner's request of 2026-12-10; phases 3 to 5 are an outline and are not approved"
+status: "phases 1 and 2 (reading and reporting) are done; phase 2b (an audit of the later text) was added on 2026-12-10 after the owner chose the later text as the starting point; phases 3 to 5 are an outline and are not approved"
 method: "LLM-assisted plan. Written after reading the decisions ledger, the baseline and the layout of the repository. The owner asked on 2026-12-10 for the revision to take account of the code and of what every body of research shows and limits, to use several readers at a time, and to be planned."
 ---
 
@@ -79,9 +79,33 @@ Output: `semantics/audit/10_revision_gap_register.md`, a proposal with no approv
 - [ ] One critic names what is missing: a Part with no entry assessed, a finding no entry uses, a cluster not represented.
 - [ ] One editor writes the register. Each entry: id; the gap in one sentence; baseline lines; kind (omission, difference from the source, conflict with evidence, undefined term, claim beyond its support, cannot be checked as written, silent where a choice is needed); the findings behind it; two or three ways of closing it with what each costs in derivations, defeat conditions, ledger items and code; what would show the gap is not real.
 
+## Phase 2b: audit of the later text (added 2026-12-10)
+
+The owner chose the later text (`semantics/claude_fable_semantics_later_text.md`) as the text the revision starts from. Nobody has checked it: the comparer of audit 11 compared it with the baseline and listed thirteen problems it saw in passing, and the readers, registrars and sceptics of phases 1 and 2 never saw it. This phase reads and reports. It edits neither text and writes no amendment wording.
+
+Output: `semantics/audit/12_later_text_audit/`, with one report per auditor, one file of verdicts per sceptic and an index. Script: `workflows/later_text_audit.js`.
+
+| Id | Report | What it checks |
+|---|---|---|
+| A | `01_organizations_questions_account.md` | Every changed or new clause of Parts II, III, V, VI and VII of the later text, and Derivations 1, 2, 5, 7 and 9: is each clause well defined, does it agree with the unchanged clauses, do the derivations still hold |
+| B | `02_transports_composition_derivations.md` | The same for Parts IV and VIII and Derivations 3, 4, 8, 10 and 11, with the claim that faithful transports form a category |
+| C | `03_reasoner_social_physical.md` | Parts 0, I and IX to XV, Derivation 6 and the social clauses elsewhere: the new social, institutional and physical material against the unchanged text, against what the stock-take reports say the research and the book show for and against it, and against the register; the role the later text gives a single reasoner |
+| D | `04_code_and_specs.md` | What the kernel, the IR, the specs and the witnesses show for and against each change, whether the later text matches the strengthened mode, the strict mode or neither, and what would have to change before a harness verdict could be read as a verdict on the later text |
+
+Each auditor reads the later text in full, audit 11, a mechanical line-by-line map of the two texts, and the baseline passages that changed. Each report has an inventory with one row for every changed clause in its Parts (a sound clause gets a row too), numbered findings with a severity, a verdict on each derivation it owns, a verdict on each of the comparer's thirteen problems assigned to it, what the later text gets right, and what was not checked. Auditors A, B and C may check a finite counterexample with a short throwaway script; none of them runs the harness. Auditor D may run a single existing test file and writes no code.
+
+- [ ] Four auditors, two at a time in each of two runs.
+- [ ] One sceptic per auditor tries to refute each finding the auditor rates serious. A finding the sceptic cannot confirm does not stand.
+- [ ] Mechanical checks: quotations of both texts and of the book; no model name and no mention of the book file; validator 0 errors; both texts unchanged by checksum.
+- [ ] An index with every finding, its severity and its sceptic's verdict; commit and push.
+
+Not in this phase: no new witness, no kernel run against the later text, no second sceptic, no check of the unchanged Parts beyond their fit with the changed clauses. Estimated cost: 2 to 2.5 million tokens. The two earlier estimates in this plan were too low by about half.
+
 ## Gate 1: the owner's decisions
 
 The owner chooses which gaps to close and which way to revise. The candidates for the second choice are an amendment list against Revision 1.3; an amendment list for the formal core with the treatment of the reasoner's role redrafted as alternatives; or a fresh restatement of the whole text. They are laid out with a recommendation once the register exists.
+
+Since 2026-12-10 the amendments are made against the later text, not against Revision 1.3, and the decisions are those the ledger lists as Y1 to Y5: whether and when the later text becomes the baseline; which of the positions it takes on open ledger items the owner confirms; which of the gaps G-01 to G-08 to close and how; which of the choices of theory T-01 to T-16 to move on; and how the defects that phase 2b confirms are repaired.
 
 ## Phases 3 to 5 (outline, not approved)
 
@@ -96,3 +120,6 @@ The owner chooses which gaps to close and which way to revise. The candidates fo
 - **A second text.** While phase 2 was running, the owner supplied another text of the semantics and asked which is later. A paragraph-by-paragraph comparison found that the supplied text is the later one: 363 of the baseline's 433 paragraphs recur in it word for word, and the rest are rewritten, mostly by additions that answer findings made on the baseline in this repository. It is not in the repository; whether it becomes the starting point of the revision is the owner's decision. A comparer was added to phase 2 to check that reading independently and to record, for every ledger item and every proposed register entry, how the later text stands (`semantics/audit/11_later_text_comparison.md`). The register stays a register of gaps in the baseline and reports the later text's status beside each entry.
 - **Sceptics.** Three registrars proposed 59 entries. Nine sceptics, each told to reject what could not be confirmed, let 8 stand (all with corrections), found 12 already in the ledger and 7 to be limits the baseline states on purpose, and rejected 32. Many rejections say that the entry asks for a different theory, not that it misreads the baseline. The register therefore has a section "Choices of theory" for the places where the baseline is deliberate and the book or the research notes would go elsewhere, so that they are not lost among rejected candidates.
 - **Cost of phase 2, and the critic.** The three registrar-and-sceptic chains used 2.68 million tokens, against the estimate of 1 to 1.5 million for the whole phase. The completeness critic and its sceptic were dropped to contain cost. Every Part of the baseline has at least one proposed entry; the register says that no critic ran.
+- **Cost of the last stage of phase 2.** The comparer and the editor used 0.68 million tokens. Phase 2 used 3.36 million in all, and phases 1 and 2 together 6.94 million.
+- **The owner's choice of text.** On 2026-12-10 the owner chose the later text as the starting point of the revision. It was added to the repository beside the baseline as `semantics/claude_fable_semantics_later_text.md`, with a twelve-line provenance header before the supplied file, which is otherwise unchanged byte for byte. The baseline stays in place and unedited. A script raised the later-line numbers in audits 10 and 11 by 12 so that they name lines of the repository file; a dated note in each audit says so.
+- **What this changes.** Phase 2b is added before Gate 1. Amendments in phase 3 are worded against the later text. The baseline file is replaced only if the owner decides ledger item Y1 that way; until then the specs, audits, kernel and tests stay keyed to it.

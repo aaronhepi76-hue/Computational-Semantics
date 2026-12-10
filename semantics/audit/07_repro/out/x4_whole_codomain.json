@@ -1,0 +1,2387 @@
+{
+ "V1": {
+  "config": {
+   "hi": 1,
+   "cu": [
+    0
+   ]
+  },
+  "baseline_answer_D": [
+   [
+    0
+   ]
+  ],
+  "codomain_of_y": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "baseline_is_whole_codomain": false,
+  "answer_on_D_at_rep_f": [
+   [
+    1
+   ]
+  ],
+  "kernel_nc": {
+   "strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strengthened_v1"
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline"
+   }
+  },
+  "finite_closure_log": {
+   "strengthened_v1": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ],
+   "strict_baseline": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": null,
+     "result_answers_equal": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ]
+  },
+  "kernel_clamp_list_from_closure_log(strengthened_v1)": [],
+  "n_clamp_queries_in_closure_log(strengthened_v1)": 3,
+  "kernel_clamp_list_strengthened_v1": null,
+  "check_account": {
+   "strengthened_v1": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": null
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": null
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [],
+     "V_aux": [
+      "m",
+      "u"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1
+      ],
+      "u": [
+       0
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": false,
+       "counts_as_variation": true,
+       "counts_as_NC3_witness": true
+      }
+     ],
+     "has_variation_outside_clamps": true,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "certified",
+    "clause": null
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": []
+   }
+  },
+  "enumeration_clamp_list": [],
+  "clamp_lists_equal(kernel, enumeration)": true
+ },
+ "V2": {
+  "config": {
+   "hi": 1,
+   "cu": [
+    0,
+    1
+   ]
+  },
+  "baseline_answer_D": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "codomain_of_y": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "baseline_is_whole_codomain": true,
+  "answer_on_D_at_rep_f": [
+   [
+    1
+   ]
+  ],
+  "kernel_nc": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_cf', 'k_ch', 'k_cu'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu'].",
+    "factor_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ],
+    "clamping_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1"
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline"
+   }
+  },
+  "finite_closure_log": {
+   "strengthened_v1": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ],
+   "strict_baseline": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": null,
+     "result_answers_equal": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ]
+  },
+  "kernel_clamp_list_from_closure_log(strengthened_v1)": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "n_clamp_queries_in_closure_log(strengthened_v1)": 3,
+  "kernel_clamp_list_strengthened_v1": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "check_account": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": {
+     "kind": "non_circularity_defect",
+     "failed_clause": "NC-2b",
+     "factor_comps": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "clamping_comps": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "reason": "Factor ['k_cf', 'k_ch', 'k_cu'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu']."
+    }
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": null
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      }
+     ],
+     "clamp_set": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "V_aux": [
+      "m",
+      "u"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1
+      ],
+      "u": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   }
+  },
+  "enumeration_clamp_list": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "clamp_lists_equal(kernel, enumeration)": true
+ },
+ "V3": {
+  "config": {
+   "hi": 1,
+   "cu": [
+    1
+   ]
+  },
+  "baseline_answer_D": [
+   [
+    1
+   ]
+  ],
+  "codomain_of_y": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "baseline_is_whole_codomain": false,
+  "answer_on_D_at_rep_f": [
+   [
+    1
+   ]
+  ],
+  "kernel_nc": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(ii)",
+    "reason": "Non-queried ports ['m', 'u'] in query-connected subnetwork ['k_cf', 'k_ch', 'k_cu'] remain constant across all contract pairs in C.",
+    "factor_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ],
+    "clamping_comps": [],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1"
+   },
+   "strict_baseline": {
+    "status": "refuted",
+    "failed_clause": "NC-3",
+    "branch": null,
+    "reason": "No contract edit replaces a block of Gamma while altering the query answer.",
+    "factor_comps": [
+     "k_cu",
+     "k_cf",
+     "k_ch"
+    ],
+    "clamping_comps": [],
+    "warnings": [],
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strict_baseline"
+   }
+  },
+  "finite_closure_log": {
+   "strengthened_v1": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    }
+   ],
+   "strict_baseline": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": null,
+     "result_answers_equal": true
+    }
+   ]
+  },
+  "kernel_clamp_list_from_closure_log(strengthened_v1)": [],
+  "n_clamp_queries_in_closure_log(strengthened_v1)": 3,
+  "kernel_clamp_list_strengthened_v1": [],
+  "check_account": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": {
+     "kind": "non_circularity_defect",
+     "failed_clause": "NC-2b",
+     "factor_comps": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "clamping_comps": [],
+     "reason": "Non-queried ports ['m', 'u'] in query-connected subnetwork ['k_cf', 'k_ch', 'k_cu'] remain constant across all contract pairs in C."
+    }
+   },
+   "strict_baseline": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-3",
+    "nv_defect_kind": null,
+    "counterexample_kind": "non_circularity_defect",
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": {
+     "kind": "non_circularity_defect",
+     "failed_clause": "NC-3",
+     "factor_comps": [
+      "k_cu",
+      "k_cf",
+      "k_ch"
+     ],
+     "clamping_comps": [],
+     "reason": "No contract edit replaces a block of Gamma while altering the query answer."
+    }
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     1
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [],
+     "V_aux": [
+      "m",
+      "u"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       1
+      ],
+      "u": [
+       1
+      ]
+     },
+     "aux_port_varies": false,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": false
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(ii)",
+    "clamps": []
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [],
+    "status": "refuted",
+    "clause": "NC-3",
+    "warnings": []
+   }
+  },
+  "enumeration_clamp_list": [],
+  "clamp_lists_equal(kernel, enumeration)": true
+ },
+ "V4": {
+  "config": {
+   "hi": 2,
+   "cu": [
+    0,
+    1
+   ]
+  },
+  "baseline_answer_D": [
+   [
+    0
+   ],
+   [
+    1
+   ]
+  ],
+  "codomain_of_y": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "baseline_is_whole_codomain": false,
+  "answer_on_D_at_rep_f": [
+   [
+    1
+   ]
+  ],
+  "kernel_nc": {
+   "strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strengthened_v1"
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline"
+   }
+  },
+  "finite_closure_log": {
+   "strengthened_v1": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ],
+   "strict_baseline": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": null,
+     "result_answers_equal": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ]
+  },
+  "kernel_clamp_list_from_closure_log(strengthened_v1)": [],
+  "n_clamp_queries_in_closure_log(strengthened_v1)": 3,
+  "kernel_clamp_list_strengthened_v1": null,
+  "check_account": {
+   "strengthened_v1": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": null
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": null
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [],
+     "V_aux": [
+      "m",
+      "u"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1
+      ],
+      "u": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": false,
+       "counts_as_variation": true,
+       "counts_as_NC3_witness": true
+      }
+     ],
+     "has_variation_outside_clamps": true,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "certified",
+    "clause": null
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": []
+   }
+  },
+  "enumeration_clamp_list": [],
+  "clamp_lists_equal(kernel, enumeration)": true
+ },
+ "V5": {
+  "config": {
+   "hi": 2,
+   "cu": [
+    0,
+    1,
+    2
+   ]
+  },
+  "baseline_answer_D": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "codomain_of_y": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "baseline_is_whole_codomain": true,
+  "answer_on_D_at_rep_f": [
+   [
+    1
+   ]
+  ],
+  "kernel_nc": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_cf', 'k_ch', 'k_cu'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu'].",
+    "factor_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ],
+    "clamping_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1"
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline"
+   }
+  },
+  "finite_closure_log": {
+   "strengthened_v1": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ],
+   "strict_baseline": [
+    {
+     "event": "try_finite_eval_noncircular_answers",
+     "returned_none": false
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": null,
+     "result_answers_equal": false
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cf",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_ch",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "clamp_query",
+     "k": "k_cu",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result": true
+    },
+    {
+     "event": "pair_query",
+     "ta": "rep_f",
+     "t1": "1",
+     "sb": "b0",
+     "v_q_i": [
+      "y"
+     ],
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "result_answers_equal": false
+    }
+   ]
+  },
+  "kernel_clamp_list_from_closure_log(strengthened_v1)": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "n_clamp_queries_in_closure_log(strengthened_v1)": 3,
+  "kernel_clamp_list_strengthened_v1": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "check_account": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": {
+     "kind": "non_circularity_defect",
+     "failed_clause": "NC-2b",
+     "factor_comps": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "clamping_comps": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "reason": "Factor ['k_cf', 'k_ch', 'k_cu'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu']."
+    }
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": null
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ],
+    [
+     1
+    ],
+    [
+     2
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ],
+        [
+         2
+        ]
+       ],
+       "is_clamp": true
+      }
+     ],
+     "clamp_set": [
+      "k_cf",
+      "k_ch",
+      "k_cu"
+     ],
+     "V_aux": [
+      "m",
+      "u"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1,
+       2
+      ],
+      "u": [
+       0,
+       1,
+       2
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ],
+         [
+          2
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_cf",
+     "k_ch",
+     "k_cu"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   }
+  },
+  "enumeration_clamp_list": [
+   "k_cf",
+   "k_ch",
+   "k_cu"
+  ],
+  "clamp_lists_equal(kernel, enumeration)": true
+ }
+}

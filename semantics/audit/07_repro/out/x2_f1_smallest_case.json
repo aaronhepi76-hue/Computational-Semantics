@@ -1,0 +1,814 @@
+{
+ "P2": {
+  "start": {
+   "status": "refuted",
+   "subset_U": [
+    "k_method_X"
+   ],
+   "edit_id": "do_z0",
+   "boundary_id": "b0",
+   "direction": "forward",
+   "z_witness": {
+    "k": 0,
+    "kx": 0,
+    "z": true
+   },
+   "details": {
+    "clusters": [
+     [
+      "k_method_X",
+      "k_platform",
+      "k_runtime",
+      "k_toolchain",
+      "k_workload"
+     ]
+    ],
+    "exposure_complete": true,
+    "f1_passed": false,
+    "minimal_subset": [
+     "k_method_X"
+    ],
+    "subsets_checked": 16
+   }
+  },
+  "start_structure": {
+   "ports": [
+    "sys",
+    "z",
+    "w",
+    "k",
+    "kx",
+    "exe",
+    "run",
+    "plat",
+    "q_pass",
+    "delta",
+    "works"
+   ],
+   "parts": [
+    "sys_in",
+    "z_in",
+    "workload",
+    "base_kernel",
+    "method_X",
+    "toolchain",
+    "runtime",
+    "platform",
+    "measurement",
+    "works_def"
+   ],
+   "edits": [
+    "id",
+    "do_z0",
+    "do_z1",
+    "sub_workload",
+    "sub_toolchain",
+    "sub_runtime",
+    "sub_platform"
+   ],
+   "gamma": [
+    "method_X",
+    "toolchain",
+    "workload",
+    "runtime",
+    "platform"
+   ],
+   "sub_bg": [
+    "sys_in",
+    "z_in",
+    "base_kernel",
+    "measurement",
+    "works_def"
+   ],
+   "asm_bg": []
+  },
+  "reduction_log": [
+   {
+    "try": "remove edit do_z1",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit sub_workload",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit sub_toolchain",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit sub_runtime",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit sub_platform",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part sys_in",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part workload",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part base_kernel",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part toolchain",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part runtime",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part platform",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part measurement",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part works_def",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port sys",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port w",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port exe",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port run",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port plat",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port q_pass",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port delta",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port works",
+    "status": "refuted",
+    "kept": true
+   }
+  ],
+  "kept_removals_in_order": [
+   "remove edit do_z1",
+   "remove edit sub_workload",
+   "remove edit sub_toolchain",
+   "remove edit sub_runtime",
+   "remove edit sub_platform",
+   "remove part sys_in",
+   "remove part workload",
+   "remove part base_kernel",
+   "remove part toolchain",
+   "remove part runtime",
+   "remove part platform",
+   "remove part measurement",
+   "remove part works_def",
+   "remove port sys",
+   "remove port w",
+   "remove port exe",
+   "remove port run",
+   "remove port plat",
+   "remove port q_pass",
+   "remove port delta",
+   "remove port works"
+  ],
+  "final_structure": {
+   "ports": [
+    "z",
+    "k",
+    "kx"
+   ],
+   "parts": [
+    "z_in",
+    "method_X"
+   ],
+   "edits": [
+    "id",
+    "do_z0"
+   ],
+   "gamma": [
+    "method_X"
+   ],
+   "sub_bg": [
+    "z_in"
+   ],
+   "asm_bg": []
+  },
+  "final_description": {
+   "ports": [
+    [
+     "z",
+     "bool"
+    ],
+    [
+     "k",
+     "int_range"
+    ],
+    [
+     "kx",
+     "int_range"
+    ]
+   ],
+   "parts": {
+    "z_in": [
+     "z"
+    ],
+    "method_X": [
+     "z",
+     "k",
+     "kx"
+    ]
+   },
+   "edits": [
+    "id",
+    "do_z0"
+   ],
+   "gamma": [
+    "method_X"
+   ],
+   "sub_bg": [
+    "z_in"
+   ],
+   "relations_in_D": {
+    "z_in@id": {
+     "kind": "full_rel",
+     "value": null
+    },
+    "method_X@id": {
+     "kind": "full_rel",
+     "value": null
+    },
+    "z_in@do_z0": {
+     "kind": "sym_finite_rel",
+     "value": "expression DAG with 3 nodes"
+    }
+   }
+  },
+  "changes": {
+   "start": {
+    "status": "refuted",
+    "subset_U": [
+     "k_method_X"
+    ],
+    "edit_id": "do_z0",
+    "boundary_id": "b0",
+    "direction": "forward",
+    "z_witness": {
+     "k": 0,
+     "kx": 0,
+     "z": true
+    },
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": false,
+     "minimal_subset": [
+      "k_method_X"
+     ],
+     "subsets_checked": 2
+    }
+   },
+   "i_to_asm_bg": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_pair_subset_mbqi"
+     ],
+     "subsets_checked": 2
+    }
+   },
+   "ii_into_gamma": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X",
+       "k_z_in"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_pair_subset_mbqi"
+     ],
+     "subsets_checked": 6
+    }
+   },
+   "iii_in_no_list": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_pair_subset_mbqi"
+     ],
+     "subsets_checked": 2
+    },
+    "check_account_with_part_in_no_list": {
+     "status": "refuted",
+     "Account": false,
+     "ExposureComplete": true,
+     "F1": true,
+     "F2": false,
+     "A": false,
+     "NonCircular": false,
+     "NonVacuous": false,
+     "nc_failed_clause": "NC-2b",
+     "nv_defect_kind": "relabelling_only",
+     "counterexample_kind": "f2_tau_counterexample",
+     "mode_in_envelope": "strengthened_v1"
+    }
+   },
+   "iv_do_z0_removed": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage0_finite_rel_join"
+     ],
+     "subsets_checked": 1
+    }
+   },
+   "v_a_full_rel_keep_port_set_tag": {
+    "status": "ERROR",
+    "error": "PortSetCylinderError: PortSet edit 'do_z0' on component 'z_in' at boundary 'b0' is NOT a pure cylinder over 'z' (conjoins/restricts []; Z3=sat).",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/user/Computational-Semantics/semantics/audit/07_repro/_h.py\", line 281, in guarded\n    return fn(*a, **kw)\n           ^^^^^^^^^^^^\n  File \"/home/user/Computational-Semantics/semantics/audit/07_repro/_h.py\", line 232, in kernel_f1\n    co_d, co_e = compile_case(case)\n                 ^^^^^^^^^^^^^^^^^^\n  File \"/home/user/Computational-Semantics/semantics/audit/07_repro/_h.py\", line 228, in compile_case\n    return C.compile_pair(case.d, case.e)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/Computational-Semantics/semantics/audit/06_repro/_common.py\", line 178, in compile_pair\n    return validate_static_and_algebra(d), validate_static_and_algebra(e)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/Computational-Semantics/src/fable_harness/kernel/algebra_checks.py\", line 264, in validate_static_and_algebra\n    _verify_component_cylinders(e.edit_id, tag.assigned_comp_id, [tag], b)\n  File \"/home/user/Computational-Semantics/src/fable_harness/kernel/algebra_checks.py\", line 239, in _verify_component_cylinders\n    raise PortSetCylinderError(\nfable_harness.ir.errors.PortSetCylinderError: PortSet edit 'do_z0' on component 'z_in' at boundary 'b0' is NOT a pure cylinder over 'z' (conjoins/restricts []; Z3=sat).\n"
+   },
+   "v_b_full_rel_as_rel_replace_edit": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage0_finite_rel_join"
+     ],
+     "subsets_checked": 2
+    }
+   },
+   "vi_strict_baseline": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_method_X"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage2_clusters",
+      "stage3_bfs_le2"
+     ],
+     "subsets_checked": 2
+    }
+   }
+  }
+ },
+ "P6": {
+  "start": {
+   "status": "refuted",
+   "subset_U": [
+    "k_causal_C",
+    "k_freedom_Y"
+   ],
+   "edit_id": "id",
+   "boundary_id": "b0",
+   "direction": "forward",
+   "z_witness": {
+    "free_ok": false,
+    "omega_single": true,
+    "x_edge": "probabilify",
+    "x_settles": false,
+    "y_cond": "leeway"
+   },
+   "details": {
+    "clusters": [
+     [
+      "k_causal_C",
+      "k_freedom_Y"
+     ]
+    ],
+    "exposure_complete": true,
+    "f1_passed": false,
+    "minimal_subset": [
+     "k_causal_C",
+     "k_freedom_Y"
+    ],
+    "subsets_checked": 3
+   }
+  },
+  "start_structure": {
+   "ports": [
+    "x_edge",
+    "x_settles",
+    "omega_single",
+    "y_cond",
+    "free_ok",
+    "V"
+   ],
+   "parts": [
+    "ycond_in",
+    "causal_C",
+    "omega_P",
+    "volition_d",
+    "freedom_Y",
+    "verdict"
+   ],
+   "edits": [
+    "id",
+    "T1_axiom_isolation",
+    "T2_leeway",
+    "T2_sourcehood",
+    "T2_reasons"
+   ],
+   "gamma": [
+    "causal_C",
+    "freedom_Y"
+   ],
+   "sub_bg": [
+    "ycond_in",
+    "omega_P",
+    "volition_d",
+    "verdict"
+   ],
+   "asm_bg": []
+  },
+  "reduction_log": [
+   {
+    "try": "remove edit T1_axiom_isolation",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit T2_leeway",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit T2_sourcehood",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove edit T2_reasons",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part ycond_in",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part volition_d",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove part verdict",
+    "status": "refuted",
+    "kept": true
+   },
+   {
+    "try": "remove port V",
+    "status": "refuted",
+    "kept": true
+   }
+  ],
+  "kept_removals_in_order": [
+   "remove edit T1_axiom_isolation",
+   "remove edit T2_leeway",
+   "remove edit T2_sourcehood",
+   "remove edit T2_reasons",
+   "remove part ycond_in",
+   "remove part volition_d",
+   "remove part verdict",
+   "remove port V"
+  ],
+  "final_structure": {
+   "ports": [
+    "x_edge",
+    "x_settles",
+    "omega_single",
+    "y_cond",
+    "free_ok"
+   ],
+   "parts": [
+    "causal_C",
+    "omega_P",
+    "freedom_Y"
+   ],
+   "edits": [
+    "id"
+   ],
+   "gamma": [
+    "causal_C",
+    "freedom_Y"
+   ],
+   "sub_bg": [
+    "omega_P"
+   ],
+   "asm_bg": []
+  },
+  "final_description": {
+   "ports": [
+    [
+     "x_edge",
+     "enum"
+    ],
+    [
+     "x_settles",
+     "bool"
+    ],
+    [
+     "omega_single",
+     "bool"
+    ],
+    [
+     "y_cond",
+     "enum"
+    ],
+    [
+     "free_ok",
+     "bool"
+    ]
+   ],
+   "parts": {
+    "causal_C": [
+     "x_edge",
+     "x_settles"
+    ],
+    "omega_P": [
+     "x_settles",
+     "omega_single"
+    ],
+    "freedom_Y": [
+     "y_cond",
+     "omega_single",
+     "free_ok"
+    ]
+   },
+   "edits": [
+    "id"
+   ],
+   "gamma": [
+    "causal_C",
+    "freedom_Y"
+   ],
+   "sub_bg": [
+    "omega_P"
+   ],
+   "relations_in_D": {
+    "causal_C@id": {
+     "kind": "full_rel",
+     "value": null
+    },
+    "omega_P@id": {
+     "kind": "sym_finite_rel",
+     "value": "expression DAG with 3 nodes"
+    },
+    "freedom_Y@id": {
+     "kind": "full_rel",
+     "value": null
+    }
+   }
+  },
+  "changes": {
+   "start": {
+    "status": "refuted",
+    "subset_U": [
+     "k_causal_C",
+     "k_freedom_Y"
+    ],
+    "edit_id": "id",
+    "boundary_id": "b0",
+    "direction": "forward",
+    "z_witness": {
+     "free_ok": false,
+     "omega_single": true,
+     "x_edge": "probabilify",
+     "x_settles": false,
+     "y_cond": "leeway"
+    },
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C",
+       "k_freedom_Y"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": false,
+     "minimal_subset": [
+      "k_causal_C",
+      "k_freedom_Y"
+     ],
+     "subsets_checked": 3
+    }
+   },
+   "i_to_asm_bg": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C"
+      ],
+      [
+       "k_freedom_Y"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_forward",
+      "stage2_clusters",
+      "stage3_bfs_le2"
+     ],
+     "subsets_checked": 2
+    }
+   },
+   "ii_into_gamma": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C",
+       "k_freedom_Y",
+       "k_omega_P"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_pair_subset_mbqi"
+     ],
+     "subsets_checked": 7
+    }
+   },
+   "iii_in_no_list": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C"
+      ],
+      [
+       "k_freedom_Y"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage1_folded_forward",
+      "stage2_clusters",
+      "stage3_bfs_le2"
+     ],
+     "subsets_checked": 2
+    },
+    "check_account_with_part_in_no_list": {
+     "status": "refuted",
+     "Account": false,
+     "ExposureComplete": true,
+     "F1": true,
+     "F2": false,
+     "A": false,
+     "NonCircular": false,
+     "NonVacuous": false,
+     "nc_failed_clause": "NC-2b",
+     "nv_defect_kind": "relabelling_only",
+     "counterexample_kind": "f2_tau_counterexample",
+     "mode_in_envelope": "strengthened_v1"
+    }
+   },
+   "iv_do_z0_removed": {
+    "note": "not applicable: P6 has no do_z0 and its counterexample edit is the identity; the reduction already removed every other edit"
+   },
+   "v_omega_P_full_rel_at_identity": {
+    "status": "certified",
+    "counterexample": null,
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C",
+       "k_freedom_Y"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": true,
+     "stages_used": [
+      "stage0_finite_rel_join"
+     ],
+     "subsets_checked": 3
+    }
+   },
+   "vi_strict_baseline": {
+    "status": "refuted",
+    "subset_U": [
+     "k_causal_C",
+     "k_freedom_Y"
+    ],
+    "edit_id": "id",
+    "boundary_id": "b0",
+    "direction": "forward",
+    "z_witness": {
+     "free_ok": false,
+     "omega_single": true,
+     "x_edge": "probabilify",
+     "x_settles": false,
+     "y_cond": "leeway"
+    },
+    "details": {
+     "clusters": [
+      [
+       "k_causal_C",
+       "k_freedom_Y"
+      ]
+     ],
+     "exposure_complete": true,
+     "f1_passed": false,
+     "minimal_subset": [
+      "k_causal_C",
+      "k_freedom_Y"
+     ],
+     "subsets_checked": 3
+    }
+   }
+  }
+ }
+}

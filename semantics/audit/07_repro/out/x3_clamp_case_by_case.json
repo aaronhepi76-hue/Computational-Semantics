@@ -1,0 +1,10057 @@
+{
+ "E2-fb 2d": {
+  "label": "E2-fb 2d",
+  "gamma": [
+   "k_cu",
+   "k_cf",
+   "k_ch",
+   "k_cw",
+   "k_cv"
+  ],
+  "sub_bg": [],
+  "asm_bg": [],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'].",
+    "factor_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu",
+     "k_cv",
+     "k_cw"
+    ],
+    "clamping_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cu",
+     "k_cv",
+     "k_cw"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cf",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_ch",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cu",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cv",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cw",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "set_u1",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "del_w",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 8,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "set_u1",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": null,
+      "result_answers_equal": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": null,
+      "result_answers_equal": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cf",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_ch",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cu",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cv",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cw",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "set_u1",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "del_w",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 10,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cu",
+    "k_cf",
+    "k_ch",
+    "k_cw",
+    "k_cv"
+   ],
+   "sub_bg": [],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cu",
+    "k_cf",
+    "k_ch",
+    "k_cw",
+    "k_cv"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu",
+      "k_cv",
+      "k_cw"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "v",
+      "w",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cu",
+      "k_cv",
+      "k_cw"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cu",
+       "definition": "cur",
+       "model_parts": [
+        "k_cu"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cv",
+       "definition": "cur",
+       "model_parts": [
+        "k_cv"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "v",
+        "w",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cw",
+       "definition": "cur",
+       "model_parts": [
+        "k_cw"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "w",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      }
+     ],
+     "clamp_set": [
+      "k_cf",
+      "k_ch",
+      "k_cu",
+      "k_cv",
+      "k_cw"
+     ],
+     "V_aux": [
+      "m",
+      "u",
+      "v",
+      "w"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1
+      ],
+      "u": [
+       0,
+       1
+      ],
+      "v": [
+       0,
+       1
+      ],
+      "w": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [
+      {
+       "edit": "set_u1",
+       "repl_in_factor": [
+        "k_cu"
+       ],
+       "E_edit_sets_ports": [
+        "u"
+       ],
+       "queried_only_replacement": false
+      }
+     ],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "set_u1",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cu"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cu"
+       ],
+       "E_edit_sets": [
+        "u"
+       ],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "del_w",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cw"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cw"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_cf",
+     "k_ch",
+     "k_cu",
+     "k_cv",
+     "k_cw"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "set_u1",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_cu"
+      ],
+      "D_edit_sets": [
+       "u"
+      ],
+      "E_edit_sets": [
+       "u"
+      ],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "rep_f",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_cf"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "del_w",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_cw"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "rep_f",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_cu": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cf": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_ch": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cw": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cv": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     }
+    },
+    "c_background_alone": {
+     "parts": [],
+     "note": "no declared background"
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_cf",
+    "k_ch",
+    "k_cu",
+    "k_cv",
+    "k_cw"
+   ],
+   "clamp_list_enum": [
+    "k_cf",
+    "k_ch",
+    "k_cu",
+    "k_cv",
+    "k_cw"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [
+    {
+     "event": "clamp",
+     "k": "k_cf",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_ch",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_cu",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_cv",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_cw",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "set_u1",
+     "kernel_answers_equal": true,
+     "enum_answers_equal": true,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "rep_f",
+     "kernel_answers_equal": false,
+     "enum_answers_equal": false,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "del_w",
+     "kernel_answers_equal": true,
+     "enum_answers_equal": true,
+     "equal": true
+    }
+   ],
+   "all_logged_closure_queries_agree_with_enum": true,
+   "n_logged_closure_queries_compared": 8
+  }
+ },
+ "E2-main 2d": {
+  "label": "E2-main 2d",
+  "gamma": [
+   "k_cf",
+   "k_ch",
+   "k_cw",
+   "k_cv"
+  ],
+  "sub_bg": [
+   "k_cu"
+  ],
+  "asm_bg": [],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_cf', 'k_ch', 'k_cv', 'k_cw'] lacks answer variation outside standalone clamping component(s) ['k_cf', 'k_ch', 'k_cv', 'k_cw'].",
+    "factor_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cv",
+     "k_cw"
+    ],
+    "clamping_comps": [
+     "k_cf",
+     "k_ch",
+     "k_cv",
+     "k_cw"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cf",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_ch",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cv",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cw",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "set_u1",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "del_w",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 7,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": null,
+      "result_answers_equal": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cf",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_ch",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cv",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_cw",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "set_u1",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     },
+     {
+      "event": "pair_query",
+      "ta": "rep_f",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "del_w",
+      "t1": "1",
+      "sb": "b0",
+      "v_q_i": [
+       "y"
+      ],
+      "factor_parts": [
+       "k_cf",
+       "k_ch",
+       "k_cu",
+       "k_cv",
+       "k_cw"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 8,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "y"
+   ],
+   "queried_E_ports": [
+    "y"
+   ],
+   "gamma": [
+    "k_cf",
+    "k_ch",
+    "k_cw",
+    "k_cv"
+   ],
+   "sub_bg": [
+    "k_cu"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_cf",
+    "k_ch",
+    "k_cw",
+    "k_cv",
+    "k_cu"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     0
+    ],
+    [
+     1
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_cf",
+      "k_ch",
+      "k_cu",
+      "k_cv",
+      "k_cw"
+     ],
+     "factor_ports": [
+      "m",
+      "u",
+      "v",
+      "w",
+      "y"
+     ],
+     "v_q_i": [
+      "y"
+     ],
+     "gamma_Qi": [
+      "k_cf",
+      "k_ch",
+      "k_cv",
+      "k_cw"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_cf",
+       "definition": "cur",
+       "model_parts": [
+        "k_cf",
+        "k_cu"
+       ],
+       "chained_sub_bg": [
+        "k_cu"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "u",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_ch",
+       "definition": "cur",
+       "model_parts": [
+        "k_ch"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cv",
+       "definition": "cur",
+       "model_parts": [
+        "k_cv"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "v",
+        "w",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_cw",
+       "definition": "cur",
+       "model_parts": [
+        "k_cw"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "m",
+        "w",
+        "y"
+       ],
+       "answer_of_model": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ],
+       "is_clamp": true
+      }
+     ],
+     "clamp_set": [
+      "k_cf",
+      "k_ch",
+      "k_cv",
+      "k_cw"
+     ],
+     "V_aux": [
+      "m",
+      "u",
+      "v",
+      "w"
+     ],
+     "aux_port_values_across_C": {
+      "m": [
+       0,
+       1
+      ],
+      "u": [
+       0,
+       1
+      ],
+      "v": [
+       0,
+       1
+      ],
+      "w": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [
+      {
+       "edit": "set_u1",
+       "repl_in_factor": [
+        "k_cu"
+       ],
+       "E_edit_sets_ports": [
+        "u"
+       ],
+       "queried_only_replacement": false
+      }
+     ],
+     "pairs": [
+      {
+       "pair": [
+        "1",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "set_u1",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cu"
+       ],
+       "Repl_inter_Gamma_Qi": [],
+       "E_edit_sets": [
+        "u"
+       ],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "rep_f",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cf"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cf"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "del_w",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_cw"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_cw"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          0
+         ],
+         [
+          1
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_cf",
+     "k_ch",
+     "k_cv",
+     "k_cw"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "rep_f"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "set_u1",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "u"
+      ],
+      "E_edit_sets": [
+       "u"
+      ],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "rep_f",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_cf"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "del_w",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_cw"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         0
+        ],
+        [
+         1
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "rep_f",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_cf": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_ch": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cw": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cv": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     },
+     "k_cu": {
+      "unmapped": false,
+      "answer": [
+       [
+        0
+       ],
+       [
+        1
+       ]
+      ],
+      "equals_baseline_answer": true
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_cu"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       0
+      ],
+      [
+       1
+      ]
+     ],
+     "equals_baseline_answer": true
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_cf",
+    "k_ch",
+    "k_cv",
+    "k_cw"
+   ],
+   "clamp_list_enum": [
+    "k_cf",
+    "k_ch",
+    "k_cv",
+    "k_cw"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [
+    {
+     "event": "clamp",
+     "k": "k_cf",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_ch",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_cv",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_cw",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "set_u1",
+     "kernel_answers_equal": true,
+     "enum_answers_equal": true,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "rep_f",
+     "kernel_answers_equal": false,
+     "enum_answers_equal": false,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "del_w",
+     "kernel_answers_equal": true,
+     "enum_answers_equal": true,
+     "equal": true
+    }
+   ],
+   "all_logged_closure_queries_agree_with_enum": true,
+   "n_logged_closure_queries_compared": 7
+  }
+ },
+ "3B-1": {
+  "label": "3B-1",
+  "gamma": [
+   "k_step1",
+   "k_step2",
+   "k_guard1",
+   "k_guard2",
+   "k_budget1",
+   "k_budget2"
+  ],
+  "sub_bg": [
+   "k_blk_in",
+   "k_accept",
+   "k_success_rule"
+  ],
+  "asm_bg": [],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_budget2",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_guard1"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "sub_bg": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2",
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_budget2",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2",
+        "k_accept",
+        "k_success_rule"
+       ],
+       "chained_sub_bg": [
+        "k_accept",
+        "k_success_rule"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [
+      "k_guard1"
+     ],
+     "V_aux": [
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "ok2": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_guard1"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept",
+      "k_success_rule"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_guard1"
+   ],
+   "clamp_list_enum": [
+    "k_guard1"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [],
+   "all_logged_closure_queries_agree_with_enum": null,
+   "n_logged_closure_queries_compared": 0
+  },
+  "check_account": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1"
+     ],
+     "raw_subset": [
+      "k_budget1"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ]
+    }
+   },
+   "strict_baseline": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1",
+      "k_budget2"
+     ],
+     "raw_subset": [
+      "k_budget1",
+      "k_budget2"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "ok2",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "s1",
+       "value": {
+        "kind": "int",
+        "value": 0
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "ok2",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "s1",
+       "value": {
+        "kind": "int",
+        "value": 0
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "3B-1 tabulated twin": {
+  "tabulation": {
+   "n_relations_tabulated_D": 5,
+   "n_relations_tabulated_E": 5
+  },
+  "twin_vs_original": {
+   "strengthened_v1": {
+    "status_equal": true,
+    "clause_equal": true,
+    "clamping_comps_equal": true,
+    "factor_comps_equal": true,
+    "warnings_equal": true,
+    "reason_equal": true,
+    "original": "status=refuted clause=NC-2b branch=(iv) factor_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] clamping_comps=['k_guard1'] warnings=None mode_in_envelope=strengthened_v1",
+    "twin": "status=refuted clause=NC-2b branch=(iv) factor_comps=['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] clamping_comps=['k_guard1'] warnings=None mode_in_envelope=strengthened_v1"
+   },
+   "strict_baseline": {
+    "status_equal": true,
+    "clause_equal": true,
+    "clamping_comps_equal": true,
+    "factor_comps_equal": true,
+    "warnings_equal": true,
+    "reason_equal": true,
+    "original": "status=certified clause=None branch=None factor_comps=None clamping_comps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] mode_in_envelope=strict_baseline",
+    "twin": "status=certified clause=None branch=None factor_comps=None clamping_comps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] mode_in_envelope=strict_baseline"
+   }
+  },
+  "twin_equals_original_everywhere": true,
+  "kernel_twin": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_budget2', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_budget2",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_guard1"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration_twin": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "sub_bg": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2",
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_budget2",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2",
+        "k_accept",
+        "k_success_rule"
+       ],
+       "chained_sub_bg": [
+        "k_accept",
+        "k_success_rule"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [
+      "k_guard1"
+     ],
+     "V_aux": [
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "ok2": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_guard1"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept",
+      "k_success_rule"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_guard1"
+   ],
+   "clamp_list_enum": [
+    "k_guard1"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [],
+   "all_logged_closure_queries_agree_with_enum": null,
+   "n_logged_closure_queries_compared": 0
+  }
+ },
+ "3B-1-reduced (8 ports, relations as symbolic expressions)": {
+  "label": "3B-1-reduced (8 ports, relations as symbolic expressions)",
+  "gamma": [
+   "k_step1",
+   "k_step2",
+   "k_guard1",
+   "k_guard2",
+   "k_budget1"
+  ],
+  "sub_bg": [
+   "k_blk_in",
+   "k_accept",
+   "k_success_rule"
+  ],
+  "asm_bg": [],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_guard1"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1"
+   ],
+   "sub_bg": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2",
+        "k_accept",
+        "k_success_rule"
+       ],
+       "chained_sub_bg": [
+        "k_accept",
+        "k_success_rule"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [
+      "k_guard1"
+     ],
+     "V_aux": [
+      "ok1",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_guard1"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept",
+      "k_success_rule"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_guard1"
+   ],
+   "clamp_list_enum": [
+    "k_guard1"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [],
+   "all_logged_closure_queries_agree_with_enum": null,
+   "n_logged_closure_queries_compared": 0
+  }
+ },
+ "3B-1-reduced tabulated twin": {
+  "tabulation": {
+   "n_relations_tabulated_D": 5,
+   "n_relations_tabulated_E": 5
+  },
+  "twin_vs_reduced_original_equal": {
+   "strengthened_v1": {
+    "status": true,
+    "failed_clause": true,
+    "clamping_comps": true,
+    "factor_comps": true,
+    "warnings": true,
+    "reason": true
+   },
+   "strict_baseline": {
+    "status": true,
+    "failed_clause": true,
+    "clamping_comps": true,
+    "factor_comps": true,
+    "warnings": true,
+    "reason": true
+   }
+  },
+  "kernel_twin": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "failed_clause": "NC-2b",
+    "branch": "(iv)",
+    "reason": "Factor ['k_budget1', 'k_guard1', 'k_guard2', 'k_step1', 'k_step2'] lacks answer variation outside standalone clamping component(s) ['k_guard1'].",
+    "factor_comps": [
+     "k_budget1",
+     "k_guard1",
+     "k_guard2",
+     "k_step1",
+     "k_step2"
+    ],
+    "clamping_comps": [
+     "k_guard1"
+    ],
+    "warnings": null,
+    "cex_kind": "non_circularity_defect",
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_budget1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_guard1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_guard2",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_step1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_step2",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "replace_step1_guard",
+      "t1": "id",
+      "sb": "b0",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "replace_step2_guard",
+      "t1": "id",
+      "sb": "b0",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 7,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "replace_step1_guard",
+      "t1": "id",
+      "sb": "b0",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": null,
+      "result_answers_equal": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_budget1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_guard1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": true
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_guard2",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_step1",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "clamp_query",
+      "k": "k_step2",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "replace_step1_guard",
+      "t1": "id",
+      "sb": "b0",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result_answers_equal": false
+     },
+     {
+      "event": "pair_query",
+      "ta": "replace_step2_guard",
+      "t1": "id",
+      "sb": "b0",
+      "v_q_i": [
+       "blk",
+       "succ"
+      ],
+      "factor_parts": [
+       "k_accept",
+       "k_blk_in",
+       "k_budget1",
+       "k_guard1",
+       "k_guard2",
+       "k_step1",
+       "k_step2",
+       "k_success_rule"
+      ],
+      "result_answers_equal": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": false,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 8,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration_twin": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1"
+   ],
+   "sub_bg": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1",
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": true
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2",
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2",
+        "k_accept",
+        "k_success_rule"
+       ],
+       "chained_sub_bg": [
+        "k_accept",
+        "k_success_rule"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "phi1",
+        "phi2",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [
+      "k_guard1"
+     ],
+     "V_aux": [
+      "ok1",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": true,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": false,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "refuted",
+    "clause": "NC-2b",
+    "branch": "(iv)",
+    "clamps": [
+     "k_guard1"
+    ]
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept",
+      "k_success_rule"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "refuted",
+    "kernel_clause": "NC-2b",
+    "enum_status": "refuted",
+    "enum_clause": "NC-2b",
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": null,
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ],
+    "enum_warnings": [
+     "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+   },
+   "clamp_list_kernel(strengthened_v1)": [
+    "k_guard1"
+   ],
+   "clamp_list_enum": [
+    "k_guard1"
+   ],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [
+    {
+     "event": "clamp",
+     "k": "k_budget1",
+     "kernel": false,
+     "enum": false,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_guard1",
+     "kernel": true,
+     "enum": true,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_guard2",
+     "kernel": false,
+     "enum": false,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_step1",
+     "kernel": false,
+     "enum": false,
+     "equal": true
+    },
+    {
+     "event": "clamp",
+     "k": "k_step2",
+     "kernel": false,
+     "enum": false,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "replace_step1_guard",
+     "kernel_answers_equal": false,
+     "enum_answers_equal": false,
+     "equal": true
+    },
+    {
+     "event": "pair",
+     "ta": "replace_step2_guard",
+     "kernel_answers_equal": true,
+     "enum_answers_equal": true,
+     "equal": true
+    }
+   ],
+   "all_logged_closure_queries_agree_with_enum": true,
+   "n_logged_closure_queries_compared": 7
+  }
+ },
+ "3B-1 variant (i): blk_in, accept, success_rule in assembly_background (sub_bg empty)": {
+  "label": "3B-1 variant (i): blk_in, accept, success_rule in assembly_background (sub_bg empty)",
+  "gamma": [
+   "k_step1",
+   "k_step2",
+   "k_guard1",
+   "k_guard2",
+   "k_budget1",
+   "k_budget2"
+  ],
+  "sub_bg": [],
+  "asm_bg": [
+   "k_blk_in",
+   "k_accept",
+   "k_success_rule"
+  ],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2"
+   ],
+   "sub_bg": [],
+   "asm_bg": [
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2",
+    "k_blk_in",
+    "k_accept",
+    "k_success_rule"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_budget2",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget2"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok2",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "phi1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "phi2",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [],
+     "V_aux": [
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "ok2": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": false,
+       "counts_as_variation": true,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": true,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "certified",
+    "clause": null
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": []
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept",
+      "k_success_rule"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [],
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [],
+    "enum_warnings": []
+   },
+   "clamp_list_kernel(strengthened_v1)": [],
+   "clamp_list_enum": [],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [],
+   "all_logged_closure_queries_agree_with_enum": null,
+   "n_logged_closure_queries_compared": 0
+  },
+  "check_account": {
+   "strengthened_v1": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": null
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": null
+   }
+  }
+ },
+ "3B-1 variant (ii): success_rule in Gamma; blk_in, accept in sub_bg": {
+  "label": "3B-1 variant (ii): success_rule in Gamma; blk_in, accept in sub_bg",
+  "gamma": [
+   "k_step1",
+   "k_step2",
+   "k_guard1",
+   "k_guard2",
+   "k_budget1",
+   "k_budget2",
+   "k_success_rule"
+  ],
+  "sub_bg": [
+   "k_blk_in",
+   "k_accept"
+  ],
+  "asm_bg": [],
+  "kernel": {
+   "strengthened_v1": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strengthened_v1",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   },
+   "strict_baseline": {
+    "status": "certified",
+    "failed_clause": null,
+    "branch": null,
+    "reason": null,
+    "factor_comps": null,
+    "clamping_comps": null,
+    "warnings": [],
+    "cex_kind": null,
+    "mode_in_envelope": "strict_baseline",
+    "wrapper_log": [
+     {
+      "event": "try_finite_eval_noncircular_answers",
+      "returned_none": true
+     }
+    ],
+    "oracle_summary": {
+     "try_finite_returned_none(=> Z3 oracle)": true,
+     "try_finite_called": 1,
+     "n_closure_calls_logged": 0,
+     "note": "closure results logged as returned; None would mean the finite oracle declined"
+    },
+    "any_closure_result_None": false
+   }
+  },
+  "enumeration": {
+   "definition": "cur",
+   "queried_D_ports": [
+    "blk",
+    "succ"
+   ],
+   "queried_E_ports": [
+    "blk",
+    "succ"
+   ],
+   "gamma": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2",
+    "k_success_rule"
+   ],
+   "sub_bg": [
+    "k_blk_in",
+    "k_accept"
+   ],
+   "asm_bg": [],
+   "E_parts": [
+    "k_step1",
+    "k_step2",
+    "k_guard1",
+    "k_guard2",
+    "k_budget1",
+    "k_budget2",
+    "k_success_rule",
+    "k_blk_in",
+    "k_accept"
+   ],
+   "codomain_of_queried_ports": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "Istar",
+     true
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "target_baseline_answer": [
+    [
+     "Istar",
+     false
+    ],
+    [
+     "rest",
+     false
+    ],
+    [
+     "rest",
+     true
+    ]
+   ],
+   "factors": [
+    {
+     "factor_parts": [
+      "k_accept",
+      "k_blk_in",
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "factor_ports": [
+      "blk",
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2",
+      "succ"
+     ],
+     "v_q_i": [
+      "blk",
+      "succ"
+     ],
+     "gamma_Qi": [
+      "k_budget1",
+      "k_budget2",
+      "k_guard1",
+      "k_guard2",
+      "k_step1",
+      "k_step2",
+      "k_success_rule"
+     ],
+     "NC-1_gamma_Qi_nonempty": true,
+     "NC-2a_overlap_with_boundary_ans_ports": [],
+     "clamps_detail": [
+      {
+       "k": "k_budget1",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_budget2",
+       "definition": "cur",
+       "model_parts": [
+        "k_budget2"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok2",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard1",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "phi1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_guard2",
+       "definition": "cur",
+       "model_parts": [
+        "k_guard2"
+       ],
+       "chained_sub_bg": [],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "phi2",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step1",
+       "definition": "cur",
+       "model_parts": [
+        "k_step1",
+        "k_blk_in"
+       ],
+       "chained_sub_bg": [
+        "k_blk_in"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "s1",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_step2",
+       "definition": "cur",
+       "model_parts": [
+        "k_step2",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "psi",
+        "s1",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      },
+      {
+       "k": "k_success_rule",
+       "definition": "cur",
+       "model_parts": [
+        "k_success_rule",
+        "k_accept"
+       ],
+       "chained_sub_bg": [
+        "k_accept"
+       ],
+       "outside_factor": [],
+       "bridge_ports": [
+        "blk",
+        "ok1",
+        "ok2",
+        "phi1",
+        "phi2",
+        "psi",
+        "s2",
+        "succ"
+       ],
+       "answer_of_model": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "unmapped": false,
+       "target_baseline_answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ],
+       "is_clamp": false
+      }
+     ],
+     "clamp_set": [],
+     "V_aux": [
+      "ok1",
+      "ok2",
+      "phi1",
+      "phi2",
+      "psi",
+      "s1",
+      "s2"
+     ],
+     "aux_port_values_across_C": {
+      "ok1": [
+       false,
+       true
+      ],
+      "ok2": [
+       false,
+       true
+      ],
+      "phi1": [
+       false,
+       true
+      ],
+      "phi2": [
+       false,
+       true
+      ],
+      "psi": [
+       false,
+       true
+      ],
+      "s1": [
+       0,
+       1
+      ],
+      "s2": [
+       0,
+       1
+      ]
+     },
+     "aux_port_varies": true,
+     "upstream_port_set_clause": [],
+     "pairs": [
+      {
+       "pair": [
+        "id",
+        "b0"
+       ],
+       "skipped": "identity edit"
+      },
+      {
+       "pair": [
+        "replace_step1_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard1"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard1"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "Istar",
+          true
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": true,
+       "per_factor_projection_differs(extra)": true,
+       "touches_only_clamps": false,
+       "counts_as_variation": true,
+       "counts_as_NC3_witness": true
+      },
+      {
+       "pair": [
+        "replace_step2_guard",
+        "b0"
+       ],
+       "skipped": null,
+       "edit_replaces": [
+        "k_guard2"
+       ],
+       "Repl_inter_Gamma_Qi": [
+        "k_guard2"
+       ],
+       "E_edit_sets": [],
+       "answer_under_factor_restricted_edit": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answer_of_unedited_model_at_boundary": {
+        "unmapped": false,
+        "answer": [
+         [
+          "Istar",
+          false
+         ],
+         [
+          "rest",
+          false
+         ],
+         [
+          "rest",
+          true
+         ]
+        ]
+       },
+       "answers_differ": false,
+       "per_factor_projection_differs(extra)": false,
+       "touches_only_clamps": false,
+       "counts_as_variation": false,
+       "counts_as_NC3_witness": false
+      },
+      {
+       "pair": [
+        "swap_block_for_rest",
+        "b0"
+       ],
+       "skipped": "D edit sets a queried port",
+       "D_edit_sets": [
+        "blk"
+       ]
+      }
+     ],
+     "has_variation_outside_clamps": true,
+     "has_NC3_witness": true
+    }
+   ],
+   "predicted_strengthened_v1": {
+    "status": "certified",
+    "clause": null
+   },
+   "predicted_strict_baseline": {
+    "NC-2a_overlap": [],
+    "V_aux_nonempty_per_factor(spec_text_only)": [
+     true
+    ],
+    "block_witness_edits": [
+     "replace_step1_guard"
+    ],
+    "status": "certified",
+    "clause": null,
+    "warnings": []
+   },
+   "baseline_wording": {
+    "target_baseline_answer": [
+     [
+      "Istar",
+      false
+     ],
+     [
+      "rest",
+      false
+     ],
+     [
+      "rest",
+      true
+     ]
+    ],
+    "a_existential_clause_pairs": [
+     {
+      "pair": [
+       "replace_step1_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard1"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "Istar",
+         true
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": true
+     },
+     {
+      "pair": [
+       "replace_step2_guard",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [
+       "k_guard2"
+      ],
+      "D_edit_sets": [],
+      "E_edit_sets": [],
+      "sets_a_queried_port": false,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": false,
+      "D_answer_edited": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     },
+     {
+      "pair": [
+       "swap_block_for_rest",
+       "b0"
+      ],
+      "replaces_nonempty_block_of_Gamma": [],
+      "D_edit_sets": [
+       "blk"
+      ],
+      "E_edit_sets": [
+       "blk"
+      ],
+      "sets_a_queried_port": true,
+      "E_answer_edited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_unedited": {
+       "unmapped": false,
+       "answer": [
+        [
+         "Istar",
+         false
+        ],
+        [
+         "rest",
+         false
+        ],
+        [
+         "rest",
+         true
+        ]
+       ]
+      },
+      "E_answer_changes": true,
+      "D_answer_edited": [
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "D_answer_unedited_same_boundary": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "satisfies_existential_clause": false
+     }
+    ],
+    "a_pairs_satisfying": [
+     [
+      "replace_step1_guard",
+      "b0"
+     ]
+    ],
+    "b_each_part_alone": {
+     "k_step1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_step2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_guard2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget1": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_budget2": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_success_rule": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_blk_in": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     },
+     "k_accept": {
+      "unmapped": false,
+      "answer": [
+       [
+        "Istar",
+        false
+       ],
+       [
+        "Istar",
+        true
+       ],
+       [
+        "rest",
+        false
+       ],
+       [
+        "rest",
+        true
+       ]
+      ],
+      "equals_baseline_answer": false
+     }
+    },
+    "c_background_alone": {
+     "parts": [
+      "k_blk_in",
+      "k_accept"
+     ],
+     "unmapped": false,
+     "answer": [
+      [
+       "Istar",
+       false
+      ],
+      [
+       "Istar",
+       true
+      ],
+      [
+       "rest",
+       false
+      ],
+      [
+       "rest",
+       true
+      ]
+     ],
+     "equals_baseline_answer": false
+    },
+    "d_queried_ports_in_boundary_ans_ports_e": []
+   }
+  },
+  "comparison_kernel_vs_enumeration": {
+   "strengthened_v1": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [],
+    "enum_warnings": null
+   },
+   "strict_baseline": {
+    "kernel_status": "certified",
+    "kernel_clause": null,
+    "enum_status": "certified",
+    "enum_clause": null,
+    "status_equal": true,
+    "clause_equal": true,
+    "kernel_warnings": [],
+    "enum_warnings": []
+   },
+   "clamp_list_kernel(strengthened_v1)": [],
+   "clamp_list_enum": [],
+   "clamp_lists_equal": true,
+   "closure_query_comparison": [],
+   "all_logged_closure_queries_agree_with_enum": null,
+   "n_logged_closure_queries_compared": 0
+  },
+  "check_account": {
+   "strengthened_v1": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "mode_in_envelope": "strengthened_v1",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1"
+     ],
+     "raw_subset": [
+      "k_budget1"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      }
+     ]
+    }
+   },
+   "strict_baseline": {
+    "status": "refuted",
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": true,
+    "A": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "counterexample_kind": "f1_counterexample",
+    "mode_in_envelope": "strict_baseline",
+    "counterexample": {
+     "kind": "f1_counterexample",
+     "subset_U": [
+      "k_budget1",
+      "k_budget2"
+     ],
+     "raw_subset": [
+      "k_budget1",
+      "k_budget2"
+     ],
+     "edit_id": "swap_block_for_rest",
+     "boundary_id": "b0",
+     "direction": "forward",
+     "y_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "ok2",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "s1",
+       "value": {
+        "kind": "int",
+        "value": 0
+       }
+      }
+     ],
+     "z_witness": [
+      {
+       "port_id": "blk",
+       "value": {
+        "kind": "enum",
+        "value": "Istar"
+       }
+      },
+      {
+       "port_id": "ok1",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "ok2",
+       "value": {
+        "kind": "bool",
+        "value": false
+       }
+      },
+      {
+       "port_id": "s1",
+       "value": {
+        "kind": "int",
+        "value": 0
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

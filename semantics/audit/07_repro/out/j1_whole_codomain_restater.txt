@@ -1,0 +1,16 @@
+================================================================================
+free_restater_unpadded
+ kernel eval_noncircular strengthened_v1: status=refuted clause=NC-2b branch=(i) clamps=['k_ky'] warnings=None err=None
+ kernel check_account strengthened_v1: {'status': 'refuted', 'Account': False, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': False, 'NonVacuous': True, 'nc_failed_clause': 'NC-2b', 'nv_defect_kind': None, 'counterexample_kind': 'non_circularity_defect', 'mode_in_envelope': 'strengthened_v1'}
+ kernel eval_noncircular strict_baseline: status=certified clause=None branch=None clamps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] err=None
+ kernel check_account strict_baseline: {'status': 'certified', 'Account': True, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': True, 'NonVacuous': True, 'nc_failed_clause': None, 'nv_defect_kind': None, 'counterexample_kind': None, 'mode_in_envelope': 'strict_baseline'}
+ enumeration D-cur: answer=[[0], [1]] clamps=['k_ky'] V_aux=[] aux_varies=False verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(i)', 'clamps': ['k_ky']}
+ enumeration D-proper: answer=[[0], [1]] clamps=[] V_aux=[] aux_varies=False verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(i)', 'clamps': []}
+================================================================================
+free_restater_padded
+ kernel eval_noncircular strengthened_v1: status=refuted clause=NC-2b branch=(iv) clamps=['k_ky'] warnings=None err=None
+ kernel check_account strengthened_v1: {'status': 'refuted', 'Account': False, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': False, 'NonVacuous': True, 'nc_failed_clause': 'NC-2b', 'nv_defect_kind': None, 'counterexample_kind': 'non_circularity_defect', 'mode_in_envelope': 'strengthened_v1'}
+ kernel eval_noncircular strict_baseline: status=certified clause=None branch=None clamps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] err=None
+ kernel check_account strict_baseline: {'status': 'certified', 'Account': True, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': True, 'NonVacuous': True, 'nc_failed_clause': None, 'nv_defect_kind': None, 'counterexample_kind': None, 'mode_in_envelope': 'strict_baseline'}
+ enumeration D-cur: answer=[[0], [1]] clamps=['k_ky'] V_aux=['d'] aux_varies=True verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(iv)', 'clamps': ['k_ky']}
+ enumeration D-proper: answer=[[0], [1]] clamps=[] V_aux=['d'] aux_varies=True verdict={'status': 'certified', 'clause': None}

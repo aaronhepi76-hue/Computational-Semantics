@@ -1,0 +1,63 @@
+================================================================================
+free_restater_unpadded
+ kernel eval_noncircular strengthened_v1: status=refuted clause=NC-2b branch=(i) clamps=['k_ky'] warnings=None err=None
+ kernel check_account strengthened_v1: {'status': 'refuted', 'Account': False, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': False, 'NonVacuous': True, 'nc_failed_clause': 'NC-2b', 'nv_defect_kind': None, 'counterexample_kind': 'non_circularity_defect', 'mode_in_envelope': 'strengthened_v1'}
+ kernel eval_noncircular strict_baseline: status=certified clause=None branch=None clamps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] err=None
+ kernel check_account strict_baseline: {'status': 'certified', 'Account': True, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': True, 'NonVacuous': True, 'nc_failed_clause': None, 'nv_defect_kind': None, 'counterexample_kind': None, 'mode_in_envelope': 'strict_baseline'}
+ enumeration D-cur: answer=[[0], [1]] clamps=['k_ky'] V_aux=[] aux_varies=False verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(i)', 'clamps': ['k_ky']}
+ enumeration D-proper: answer=[[0], [1]] clamps=[] V_aux=[] aux_varies=False verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(i)', 'clamps': []}
+================================================================================
+free_restater_padded
+ kernel eval_noncircular strengthened_v1: status=refuted clause=NC-2b branch=(iv) clamps=['k_ky'] warnings=None err=None
+ kernel check_account strengthened_v1: {'status': 'refuted', 'Account': False, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': False, 'NonVacuous': True, 'nc_failed_clause': 'NC-2b', 'nv_defect_kind': None, 'counterexample_kind': 'non_circularity_defect', 'mode_in_envelope': 'strengthened_v1'}
+ kernel eval_noncircular strict_baseline: status=certified clause=None branch=None clamps=None warnings=['BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK'] err=None
+ kernel check_account strict_baseline: {'status': 'certified', 'Account': True, 'ExposureComplete': True, 'F1': True, 'F2': True, 'A': True, 'NonCircular': True, 'NonVacuous': True, 'nc_failed_clause': None, 'nv_defect_kind': None, 'counterexample_kind': None, 'mode_in_envelope': 'strict_baseline'}
+ enumeration D-cur: answer=[[0], [1]] clamps=['k_ky'] V_aux=['d'] aux_varies=True verdict={'status': 'refuted', 'clause': 'NC-2b', 'branch': '(iv)', 'clamps': ['k_ky']}
+ enumeration D-proper: answer=[[0], [1]] clamps=[] V_aux=['d'] aux_varies=True verdict={'status': 'certified', 'clause': None}
+case                                                    D-cur | D-proper | D-touch
+W3-03a p_because_p (E_p_because_p)                      refu:NC-2b(i)['k_law'] | refu:NC-2b(i)['k_law'] | refu:NC-2b(i)['k_law']
+W3-03a p_because_p_with_law_deletion                    refu:NC-2b(i)['k_law'] | refu:NC-2b(i)['k_law'] | refu:NC-2b(i)['k_law']
+W3-03a' Cand_dummy_port_lump                            refu:NC-2b(ii)['k1'] | refu:NC-2b(ii)['k1'] | refu:NC-2b(ii)['k1']
+W3-03a' dummy_port_padded_p_because_p                   refu:NC-2b(iv)['k_law'] | refu:NC-2b(iv)['k_law'] | refu:NC-2b(iv)['k_law']
+W3-03b bell_beside_tide single                          refu:NC-2b(i)['k_tide'] | refu:NC-2b(i)['k_tide'] | refu:NC-2b(i)['k_tide']
+W3-03b bell_beside_tide joint                           refu:NC-2b(i)['k_tide'] | refu:NC-2b(i)['k_tide'] | refu:NC-2b(i)['k_tide']
+nc_factor_models T-single-expr-nokill                   refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-single-expr-kill                     refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-single-vmap_aux-nokill               refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-single-vmap_aux-kill                 refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-plain-expr-nokill                    refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-plain-expr-kill                      refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-plain-vmap_aux-nokill                refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-plain-vmap_aux-kill                  refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-label-expr-nokill                    refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-label-expr-kill                      refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-label-vmap_aux-nokill                refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-label-vmap_aux-kill                  refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-plain-vmap_queried-nokill            refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-label-vmap_queried-nokill            refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models T-empty                                refu:NC-2b(iv)[] | refu:NC-2b(iv)[] | refu:NC-2b(iv)[]
+nc_factor_models C-plain-expr                           refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models C-plain-vmap_aux                       refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models C-label-expr                           refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models C-label-vmap_aux                       refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models G-sep-plain-expr                       cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-sep-plain-vmap_aux                   cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-sep-label-expr                       cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-sep-label-vmap_aux                   cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-joint-plain-expr                     cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-joint-plain-vmap_aux                 cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-joint-label-expr                     cert:-[] | cert:-[] | cert:-[]
+nc_factor_models G-joint-label-vmap_aux                 cert:-[] | cert:-[] | cert:-[]
+nc_factor_models B-chain-clamp                          refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide'] | refu:NC-2b(iv)['k_tide']
+nc_factor_models B-direct-clamp                         refu:NC-2b(ii)['k_tide'] | refu:NC-2b(ii)['k_tide'] | refu:NC-2b(ii)['k_tide']
+nc_factor_models B-chain-frees                          cert:-[] | cert:-[] | cert:-[]
+nc_factor_models B-asm-only                             cert:-[] | cert:-[] | cert:-[]
+E2-fb 2d                                                refu:NC-2b(iv)['k_cf', 'k_ch', 'k_cu', 'k_cv', 'k_cw'] | cert:-[] | cert:-['k_ch']
+E2-main 2d                                              refu:NC-2b(iv)['k_cf', 'k_ch', 'k_cv', 'k_cw'] | cert:-[] | cert:-['k_ch']
+3B-1                                                    refu:NC-2b(iv)['k_guard1'] | refu:NC-2b(iv)['k_guard1'] | refu:NC-2b(iv)['k_guard1']
+Exp4 V1                                                 cert:-[] | cert:-[] | cert:-[]
+Exp4 V2                                                 refu:NC-2b(iv)['k_cf', 'k_ch', 'k_cu'] | cert:-[] | cert:-['k_ch']
+Exp4 V4                                                 cert:-[] | cert:-[] | cert:-[]
+Exp4 V5                                                 refu:NC-2b(iv)['k_cf', 'k_ch', 'k_cu'] | cert:-[] | cert:-['k_ch']
+free_restater_unpadded                                  refu:NC-2b(i)['k_ky'] | refu:NC-2b(i)[] | refu:NC-2b(i)['k_ky']
+free_restater_padded                                    refu:NC-2b(iv)['k_ky'] | cert:-[] | refu:NC-2b(iv)['k_ky']

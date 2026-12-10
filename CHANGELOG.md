@@ -15,6 +15,8 @@ All notable changes to the research corpus and its method. Newest first.
   49 verified and 1 corrected; 8 claims reworded by the verifiers to match their sources.
 - Note 29 (the individual in scientific discovery) written and verified: 50 sources, all
   verified; 3 claims reworded by the verifiers to match their sources.
+- Note 30 (individual and community in theories of knowledge) written and verified: 50
+  sources, all verified; 6 claims reworded by the verifiers to match their sources.
 
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside

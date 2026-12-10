@@ -4,6 +4,14 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-10
 
+### Cluster F opened: the single reasoner's role in the discovery of truth
+- Four research briefs (subtopics 28 to 31, cluster F) were added to `workflows/topics.json`
+  at the project owner's request, and recorded in `docs/03_search_plan.md` (version 1.3)
+  under a provisional question, RQ-F. The charter's research questions are unchanged.
+- The briefs ask for evidence in both directions and are evidential content under
+  `ADR-0006`: researchers and verifiers do not read `semantics/` or `src/fable_harness/`.
+- `docs/01_protocol.md`: the front-matter template lists cluster `F`.
+
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside
   this repository's pipeline: a research review of CFS against commit `d23ea42`, and a

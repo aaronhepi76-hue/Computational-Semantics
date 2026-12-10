@@ -1,7 +1,7 @@
 ---
 title: Search plan and chapter map
 project: Symbolic cognition across minds and machines
-version: 1.2
+version: 1.3
 date: 2026-12-10
 status: active
 ---
@@ -27,6 +27,26 @@ content under `ADR-0006`: researchers and verifiers do not read `semantics/` or
 `src/fable_harness/`. The briefs are in `workflows/topics.json`. Cluster E has no chapter
 yet; it is run one subtopic at a time.
 Subtopic 27 was added to cluster E on the same day at the project owner's request.
+
+Also on 2026-12-10 four subtopics (28 to 31, cluster F) were added at the project owner's
+request, as the next research agenda: the effect of social life on reason, rationality and
+the discovery of truth, with the weight on one question, here called RQ-F: what part does
+a single reasoner play in the discovery of truth, and what do interaction with others,
+institutions and community add to it or take from it? RQ-F is provisional: it is recorded
+here and not in the charter, whose research questions are unchanged until the owner amends
+them. The four subtopics take the question from four sides: controlled experiments on
+reasoning alone and with others (28), the history, sociology and quantitative study of
+scientific discovery (29), theories of knowledge and formal models of inquiry (30), and
+claims that reason is social in origin or constitution (31). They are in priority order
+and are run one at a time, so that the work already done is committed if the run has to
+stop early. Each brief is worded so that evidence for the sufficiency of the individual
+reasoner is as reportable as evidence against it, and the notes are evidential content
+under `ADR-0006`: researchers and verifiers do not read `semantics/` or
+`src/fable_harness/`, and the notes do not refer to them. The charter's framing
+exclusions (section 4.1) and honesty clause (section 4.2) apply; where a formal model of
+group inquiry assumes agents who update by a probabilistic rule, the notes report the
+structural result and record the rule as a modelling assumption. Cluster F has no chapter
+yet.
 
 ## Subtopics
 
@@ -59,6 +79,10 @@ Subtopic 27 was added to cluster E on the same day at the project owner's reques
 | 25 | Adapting known methods to verifiably novel problems: analogical transfer in people; models and hybrid systems on contamination-controlled tasks | E | RQ3, RQ4 |
 | 26 | Formal readings of philosophical and conceptual claims: formalisms, plurality of formalisations, machine and expert agreement | E | RQ1, RQ6 |
 | 27 | Category theory and related structural mathematics as a means of extending what language models have learned to new problem classes | E | RQ1, RQ4 |
+| 28 | Reasoning alone and reasoning with others: experiments on individuals, interacting groups and combined independent judgements | F | RQ-F (provisional) |
+| 29 | The individual in scientific discovery: historical, sociological and quantitative evidence | F | RQ-F (provisional) |
+| 30 | Individual and community in theories of knowledge: social epistemology, philosophy of science and formal models | F | RQ-F (provisional) |
+| 31 | Is reason social in origin or constitution? Sociological, philosophical, developmental and cultural-evolutionary claims and their critics | F | RQ-F (provisional) |
 
 In the chapter map, notes in parentheses are secondary sources: chapter writers read only
 their relevant sections.

@@ -93,3 +93,10 @@ The research title contains spaces: quote paths in shell commands, for example
 The decisions ledger is `semantics/spec/04_decision_brief.md`: every decision waiting for
 the repository owner, with a summary table in its section 2. Read it before proposing a
 change to CFS, the specs or the harness. Nothing in it is approved until the owner says so.
+
+A later text of the semantics, supplied by the owner, sits beside the baseline as
+`semantics/claude_fable_semantics_later_text.md`. The owner chose it on 2026-12-10 as the
+text the revision starts from. It is not the baseline: the specs, audits, kernel and tests
+cite `semantics/claude_fable_semantics.md` by line. Do not edit either file. The register
+of gaps is `semantics/audit/10_revision_gap_register.md`, and the comparison of the two
+texts is `semantics/audit/11_later_text_comparison.md`.

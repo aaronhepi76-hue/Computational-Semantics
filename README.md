@@ -65,6 +65,7 @@ specification agenda so that every claim stays traceable, checkable and open to 
 ├── agenda/                       layer 4: research agenda and open questions (pending — Layer 4)
 ├── semantics/                    semantics strengthening & symbolic harness area (ADR-0005)
 │   ├── claude_fable_semantics.md versioned Claude Fable Semantics baseline (changes via author approval)
+│   ├── claude_fable_semantics_later_text.md  later owner-supplied text; starting point of the revision, not the baseline
 │   ├── research/                 00_–03_ Gaps 1, 2, 5 agenda & reports (+ verification/01_–03_.json)
 │   ├── audit/                    audits 00_–03_ (Google Doc) + 04_build_proposal_audit.md (spec suite)
 │   └── spec/                     00_–03_ Slice 1 build proposal, CFS-S01..S12, CFS-IR/MCP & kernel specs

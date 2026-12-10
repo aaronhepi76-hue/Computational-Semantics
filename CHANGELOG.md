@@ -4,6 +4,37 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-10
 
+### CFS revision: stock-take, register of gaps and a later text
+- Plan: `docs/superpowers/plans/2026-12-10-cfs-revision.md`. The work so far reads and
+  reports. Nothing under `src/` or `tests/` changed, and the baseline
+  (`semantics/claude_fable_semantics.md`) was not edited.
+- `semantics/audit/09_revision_stocktake/`: twelve reports, one reader each, on what the
+  ledger and audits, the code, the notation probe, the first review, research clusters E
+  and F and the book behind much of the theory show and do not show about the baseline
+  (254 findings). A script checked their 171 quotations of the baseline and the book; none
+  failed.
+- `semantics/audit/10_revision_gap_register.md`: three registrars proposed 59 entries and
+  one sceptic tried to refute each. Eight stood, all with corrections (G-01 to G-08);
+  twelve were already in the ledger; sixteen are kept as choices of theory (T-01 to T-16),
+  places where the baseline is deliberate and the book or the research notes would go
+  elsewhere; twenty-three did not stand. The register has no amendment wording.
+- The owner supplied a second text of the semantics.
+  `semantics/audit/11_later_text_comparison.md` found it to be later than the baseline:
+  363 of the baseline's 433 non-empty lines recur word for word, 70 are rewritten and 163
+  lines are new or rewritten. It is now `semantics/claude_fable_semantics_later_text.md`
+  (lines 13 to 882 are the supplied file byte for byte). The owner chose it as the text the
+  revision starts from. It is not the baseline.
+- Ledger (`semantics/spec/04_decision_brief.md`): section 8 added, with pointers to this
+  material and five decisions, Y1 to Y5. Nothing is approved.
+- Scripts: `workflows/revision_stocktake.js` and `workflows/revision_gaps.js`.
+- Harness suite at the start of the revision: 459 passed, 2 failed (the two known failures
+  in `tests/fable_harness/test_validate_repo.py`).
+- Not done: the later text has not been audited, and neither the kernel nor any witness was
+  run against it; the comparer lists thirteen problems it saw in passing. Each register
+  verdict is one sceptic's judgement, and the planned completeness critic did not run.
+  The four readings of the book were not checked independently. Later-line numbers in
+  audits 10 and 11 were raised by 12 by script to match the file in the repository.
+
 ### Cluster F opened: the single reasoner's role in the discovery of truth
 - Four research briefs (subtopics 28 to 31, cluster F) were added to `workflows/topics.json`
   at the project owner's request, and recorded in `docs/03_search_plan.md` (version 1.3)

@@ -111,6 +111,8 @@ the design conversation, except the two that A4 and A9 cover.
 
 Section 7 lists candidate additions X1 to X20 from the external review of 2026-12-10 (audit 08); they are not yet worked up and are not part of this table.
 
+Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps and a later text of the semantics) and lists five decisions, Y1 to Y5; they are not part of this table either.
+
 ## 3. Group A: decisions needed before the notation's design document
 
 ### A1. Choosing the mode (spec 00 Decision 1, default part; L4-10; L7-08)
@@ -492,3 +494,31 @@ embedding of understanding (`semantics/imports/2026-12-10_social_embedding_of_un
 | X18 | Decide whether any package reference enters `bibliography/references.bib` through the normal pipeline, after settling key clashes and removing review DOIs. | audit 08 §3.4, §4.1; P1 `supplementary/references.bib`; P2 `references/references.bib` | none |
 | X19 | Check claims resting on package 1's books (for example interactive reasoning and post-hoc reasons from *The Enigma of Reason*) against the books before any use. | audit 08 §3.2–§3.4, §4.5; P1 `review/04` §4; P2 `notes/04` §7 (I4) | none |
 | X20 | Take up the review's consolidated formal amendment as a milestone, and name it so as not to clash with audit 07. | audit 08 §3.2, §5 row M; P1 `review/07`, "Suggested single next milestone" | B1, B2 |
+
+## 8. The revision begun on 2026-12-10: pointers and five decisions (not yet worked up)
+
+This section was added after the independent check described in the front matter and was
+not checked in that way. It points to material and approves nothing.
+
+- **Stock-take.** `semantics/audit/09_revision_stocktake/` holds twelve reports, one reader
+  each, on what the ledger and audits, the code, the notation probe, the first review,
+  research clusters E and F and the book behind much of the theory show and do not show
+  about the baseline.
+- **Register of gaps.** `semantics/audit/10_revision_gap_register.md`. Eight entries
+  survived a sceptic (G-01 to G-08, its section 3). Sixteen places where the baseline is
+  deliberate and the book or the research notes would go elsewhere are kept as choices of
+  theory (T-01 to T-16, its section 4). Its section 5 says what the readers add to items
+  A2 to A6, A8, A10, A11, B1, B4, C8, X7, X8, X9 and X14 above. The entries are not repeated here.
+- **A later text.** `semantics/claude_fable_semantics_later_text.md` is a later text of the
+  semantics that the owner supplied on 2026-12-10;
+  `semantics/audit/11_later_text_comparison.md` compares it with the baseline. On
+  2026-12-10 the owner chose it as the text the revision starts from. That choice does not
+  make it the baseline, and it approves none of the positions the later text takes.
+
+| Id | Decision in one plain sentence | Source | Touches |
+|---|---|---|---|
+| Y1 | Decide whether, and when, the later text or a revision made from it replaces `semantics/claude_fable_semantics.md` as the baseline; until then every spec, audit, kernel rule and test cites the baseline by line. | audit 11 §1; `docs/superpowers/plans/2026-12-10-cfs-revision.md` | B2, X20, every document keyed to baseline lines |
+| Y2 | Confirm or reject, item by item, the positions the later text takes on decisions left open above: A3, A4, A7, A11, A12, B1 (CFS-S02 to CFS-S06 and parts of S08 and S09 carried in some form, S07 replaced, S01, S10, S11 and S12 omitted), B3, B6, B7, B8, B9 (Part IV only), B10, X1 to X4, X7, X8, X12 and X16. | audit 11 §3 and §7 | the items named |
+| Y3 | Decide which of G-01 to G-08 to close, and by which of the ways the register lists; six of the eight need the owner's intent. | audit 10 §3 | per entry |
+| Y4 | Decide, for each of T-01 to T-16, whether the theory stays where it is or moves toward the book or the research notes. | audit 10 §4 | per entry |
+| Y5 | Have the thirteen problems the comparer saw in the later text checked, and decide how each confirmed one is repaired. | audit 11 §8 | Parts 0, II to VI, X to XII, XIV and XVI of the later text |

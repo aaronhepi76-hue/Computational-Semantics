@@ -18,7 +18,8 @@ Every decision that is waiting for the repository owner is kept in one place:
 [`spec/04_decision_brief.md`](spec/04_decision_brief.md). Its section 2 is the summary
 table: A1–A17 are needed before the notation's design document, B1–B12 concern the
 baseline, the candidate strengthenings and settings, and C1–C10 are corrections that go
-ahead unless the owner objects. Nothing in it is approved until the owner says so. Read it
+ahead unless the owner objects. Its section 7 lists candidates X1–X20 from an external
+review, and its section 8 points to the revision material of 2026-12-10 (decisions Y1–Y5). Nothing in it is approved until the owner says so. Read it
 before proposing a change to CFS, the specs or the harness, and record new open decisions
 there, not in a new file.
 
@@ -38,6 +39,10 @@ there, not in a new file.
   remains the versioned baseline. Research, audits, and specifications test its
   definitions and theorems and propose explicit strengthenings for author approval
   before updating the baseline.
+  A later text supplied by the owner sits beside it as
+  [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md). It is the
+  text the revision of 2026-12-10 starts from, not the baseline; whether it becomes the
+  baseline is ledger item Y1.
 - **Spec-before-code discipline:** Formal build proposals and harness/CFS-refinement
   specifications are written and audited in `semantics/spec/` (alongside research
   agendas in `semantics/research/` and audits in `semantics/audit/`) before production
@@ -48,6 +53,7 @@ there, not in a new file.
 | Path | What it is | Provenance |
 |------|------------|------------|
 | [`claude_fable_semantics.md`](claude_fable_semantics.md) | The Claude Fable Semantics (CFS): a structural class of explanatory creativity, with selected and constructed correspondence (Parts 0–XVI). | User-supplied baseline, imported 2026-12-05. Body byte-for-byte unchanged; changes only via explicit strengthening proposals approved by its author (ADR-0005). |
+| [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md) | A later text of CFS (Parts 0–XVI): 163 lines new or rewritten against the baseline, Parts VI and XIII unchanged. **Not the baseline.** On 2026-12-10 the owner chose it as the text the revision starts from. It has not been audited, and the specs, kernel and tests are keyed to the baseline. | User-supplied, imported 2026-12-10. Lines 13 to 882 are the supplied file byte-for-byte; compared with the baseline in [`audit/11_later_text_comparison.md`](audit/11_later_text_comparison.md). |
 | [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) | "Symbolic Languages and Harness Architectures for Claude Fable Semantics": survey of proposed symbolic languages and harness stacks. | Owner-supplied Google Doc ([original](https://docs.google.com/document/d/1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g/edit)), imported 2026-12-05 (`status: audited`). Read alongside [`audit/00_audit_summary.md`](audit/00_audit_summary.md). |
 | [`research/clean_gdoc_export.py`](research/clean_gdoc_export.py) | Mechanical cleanup applied to the Google Docs Markdown export (heading bold markers, Works cited layout, URL escapes). | Committed so the import can be repeated and checked. |
 | [`research/00_gaps_1_2_5_research_agenda.md`](research/00_gaps_1_2_5_research_agenda.md) | Slice 1 (Gaps 1, 2, 5) research agenda across Tracks R1–R3 and spec-readiness gates `G1–G4`. | LLM-assisted research design (`status: verified`). |
@@ -63,6 +69,9 @@ there, not in a new file.
 | [`audit/06_reader_guide_comparison_and_kernel_check.md`](audit/06_reader_guide_comparison_and_kernel_check.md) | Comparison of the owner's reader's guide with the baseline (17 points confirmed, 13 corrected in wording, none refuted), six loose spots in the baseline (L1–L6) and three doubts about the kernel (K1–K3), with reproduction scripts in [`audit/06_repro/`](audit/06_repro/). | LLM-assisted (`status: reviewed`). |
 | [`audit/07_kernel_followup_fidelity_and_clamp.md`](audit/07_kernel_followup_fidelity_and_clamp.md) | Follow-up on the kernel doubts: the fidelity failures in the notation probe came from how the probe was encoded, and the clamp test of `CFS-S01` compares answers only, which is a defect in that candidate's wording; reproduction scripts in [`audit/07_repro/`](audit/07_repro/). | LLM-assisted (`status: reviewed`). |
 | [`audit/08_imported_packages_verification.md`](audit/08_imported_packages_verification.md) | Verification of the two owner-supplied packages in [`imports/`](imports/README.md): nine passes, per-claim verdicts, corrections, what was not checked, a table mapping the external review's recommendations to the decisions ledger, and twenty candidate additions to it (X1–X20). | LLM-assisted (`status: reviewed`; not yet reviewed by the owner). |
+| [`audit/09_revision_stocktake/`](audit/09_revision_stocktake/00_index.md) | Stock-take for the revision: twelve reports, one reader each, on what the ledger and audits, the code, the notation probe, the first review, research clusters E and F and the book behind much of the theory show and do not show about the baseline (254 findings). | LLM-assisted (`status: draft`; one reader per report; quotations checked by script). |
+| [`audit/10_revision_gap_register.md`](audit/10_revision_gap_register.md) | **Register of gaps for the revision.** Eight gaps that survived a sceptic (G-01 to G-08), sixteen choices of theory (T-01 to T-16), twelve candidates already in the ledger, twenty-three that did not stand, and minor points of wording, each with its status in the later text. No amendment wording. | LLM-assisted (`status: draft`; one sceptic per entry; no completeness critic; not reviewed by the owner). |
+| [`audit/11_later_text_comparison.md`](audit/11_later_text_comparison.md) | Comparison of the later text with the baseline: why it is the later one, what changed by Part, how it stands on every open ledger decision and every register candidate, what it adds and removes, the decisions it takes that the ledger left to the owner, and thirteen problems seen in passing. | LLM-assisted (`status: draft`; one comparer; the later text itself is not audited). |
 | [`imports/`](imports/README.md) | Two packages produced outside this repository's pipeline and supplied by the owner on 2026-12-10: a research review of CFS against commit `d23ea42`, and a literature review on the social embedding of human understanding. Not evidential content; their references are not in `bibliography/references.bib`. | Owner-supplied, imported 2026-12-10; bodies unchanged apart from added front matter and one documented removal. Read with audit 08. |
 | [`spec/00_build_proposal_overview.md`](spec/00_build_proposal_overview.md) | Build Proposal Overview (Slice 1: Gaps 1, 2, 5): pre-implementation blueprint and proposed target layout (`NOT YET BUILT` snapshot; Track-2 §5 8-item human checklist remains pending — see Harness implementation status below for M1/M2 code), R1–R3 decision table, M1–M5 plan. | LLM-assisted specification (pre-code human audit). |
 | [`spec/01_cfs_strengthening_proposals.md`](spec/01_cfs_strengthening_proposals.md) | Canonical reconciliation of 18 Track R1–R3 findings into `CFS-S01`–`CFS-S12` (Tiers 1–3), CFS loci/lines, and `strengthened_v1` vs. `strict_baseline` mode contracts. | LLM-assisted specification (pre-code human audit). |
@@ -94,7 +103,7 @@ there, not in a new file.
   (`make validate` checks this).
 - Never conflate Marr levels (`[Marr:C|A|I]`) with the CFS part–whole grain index `ℓ`.
 - Do not silently edit imported bodies (`claude_fable_semantics.md`,
-  `symbolic_languages_for_fable_harness.md`). Propose CFS amendments explicitly for
+  `claude_fable_semantics_later_text.md`, `symbolic_languages_for_fable_harness.md`). Propose CFS amendments explicitly for
   author approval (`ADR-0005`); for the Google Doc, re-export with
   `gdrive readonly export 1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g export.md --format md`
   and run `python3 semantics/research/clean_gdoc_export.py export.md`.

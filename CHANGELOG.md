@@ -11,6 +11,8 @@ All notable changes to the research corpus and its method. Newest first.
 - The briefs ask for evidence in both directions and are evidential content under
   `ADR-0006`: researchers and verifiers do not read `semantics/` or `src/fable_harness/`.
 - `docs/01_protocol.md`: the front-matter template lists cluster `F`.
+- Note 28 (reasoning alone and with others: experiments) written and verified: 50 sources,
+  49 verified and 1 corrected; 8 claims reworded by the verifiers to match their sources.
 
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside

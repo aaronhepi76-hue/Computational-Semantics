@@ -24,6 +24,11 @@ All notable changes to the research corpus and its method. Newest first.
   encyclopedia entries, not the full text; each such case is marked in the note's Sources.
 - A fifth brief, subtopic 32 (fallibility and the creative process), was added to cluster F
   at the owner's request (`workflows/topics.json`; `docs/03_search_plan.md` version 1.4).
+- Note 32 (fallibility and the creative process) written and verified: 60 sources, 59
+  verified and 1 corrected; 6 claims reworded by the verifiers to match their sources. Six
+  seed works were confirmed to exist but left uncited under the source cap, among them
+  Popper's *Conjectures and Refutations* and Deutsch's *The Beginning of Infinity*; the
+  note's Gaps section lists them.
 
 ### Two owner-supplied packages imported and verified
 - `semantics/imports/` holds two packages produced by another LLM-assisted system outside

@@ -1,0 +1,20 @@
+[
+ {"key": "mckay1996reconsideration", "entry_type": "article",
+  "authors": ["McKay, Thomas J.", "Johnson, David"], "year": 1996,
+  "title": "A Reconsideration of an Argument against Compatibilism",
+  "venue": "Philosophical Topics", "volume": "24", "issue": "2", "pages": "113-122",
+  "publisher": "University of Arkansas Press", "doi": "10.5840/philtopics199624219",
+  "url": "https://doi.org/10.5840/philtopics199624219", "peer_reviewed": true,
+  "status": "verified", "claim_fidelity": "partially",
+  "evidence_url": "https://api.crossref.org/works/10.5840/philtopics199624219",
+  "note": "Crossref matches all fields. Agglomeration follows from Beta together with rule Alpha; the counterexample targets agglomeration, so Beta is invalid. Notes claim rewritten to state this and that the argument rests on an invalid rule. Later work (e.g. 2022, 2025) disputes robustness under some readings of 'no choice about'."},
+ {"key": "sartorio2016causation", "entry_type": "book",
+  "authors": ["Sartorio, Carolina"], "year": 2016,
+  "title": "Causation and Free Will",
+  "venue": "", "volume": "", "issue": "", "pages": "",
+  "publisher": "Oxford University Press", "doi": "10.1093/acprof:oso/9780198746799.001.0001",
+  "url": "https://academic.oup.com/book/9615", "peer_reviewed": true,
+  "status": "verified", "claim_fidelity": "supported",
+  "evidence_url": "https://api.crossref.org/works/10.1093/acprof:oso/9780198746799.001.0001",
+  "note": "Crossref monograph record matches (ISBN 9780198746799). Reviews (NDPR; Kaiserman and Kodsi 2019) confirm an actual-causal-sequence compatibilist view in which freedom depends on actual causal history, not alternative possibilities."}
+]

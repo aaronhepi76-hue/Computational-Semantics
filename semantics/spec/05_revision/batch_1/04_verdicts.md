@@ -2,7 +2,7 @@
 title: "CFS revision, batch 1 (the base): the sceptic's verdicts on the amendments"
 created: 2026-12-11
 status: draft
-method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel or the test suite, proved nothing mechanically, and searched only small hand-built and random finite cases. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result."
+method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel or the test suite, proved nothing mechanically, and searched only small hand-built and random finite cases. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result. After a second, narrow correction of the role definitions a third sceptic re-checked them once; section 10 records the result."
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
 baseline: "semantics/claude_fable_semantics.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
@@ -418,3 +418,86 @@ Reason: The simulation layer has one persistence component per thing, so under d
 - The edit of the second downstream condition (later line 140) is not required to be pure, so a changed rule riding on it can make a genuine downstream port come out not downstream (the repair agent's claim G). No ruling or recorded answer covers it; it needs a decision or a ruling before a later round can repair it.
 - Derivation 11's prose at draft line 878 still names the model's solution set rather than its projection; ruling 6 leaves it, with the rest of Derivation 11, to batch 3.
 - Four quotations in section 2 of this file (at its lines 105, 119, 131 and 153) quote words of the first sceptic's draft that the repair changed, not moved, so the quotation check now fails on them; they were left as written, since only a moved line may be corrected.
+
+## 10. Re-check after the second correction
+
+A third sceptic, a fresh research agent working LLM-assisted, made this re-check once. In this section "the draft" is the candidate draft I rebuilt from the amendments file as the correction left it, into `.superpowers/audit/2026-12-10-revision/revision/batch_1/candidate_recheck2/` (forty-two amendments applied, 870 lines in, 873 lines out); it is identical to the correcting agent's `candidate_round2`, and against the draft of section 9 it differs only at its lines 138, 140, 144 and 150 and in the list of amendments. "The correcting agent" is the agent that made the second correction, recorded under "### Second correction" in section 11 of the amendments file. "Pure" and "masker" mean what they mean in section 9. What I did: I read Parts II and VII of the later text, the diff of the amendments file against commit 0ceb3d0 word by word, the role paragraphs of the draft (its lines 131 to 150), the difference between the two drafts, the changed and new amendments, the row for A-09, sections 9 and 11 of the amendments file, and the scripts named below. I re-ran `sceptic/sk_b1r_masker_recheck.py`, `b1r_roles_setting.py` and `b1r2_roles_pure_edits.py` (all exit 0) and wrote `semantics/spec/05_revision/batch_1/scripts/sceptic/sk_b1r2_composite.py`, which exits 0. What I did not do: I did not run the kernel, the harness or the test suite, I did not re-check any amendment other than 1.08, 1.09, 1.41 and 1.42, and my search, like the correcting agent's, is finite evidence, not a proof.
+
+| Item | Verdict | Reason in one sentence |
+|---|---|---|
+| a. Fault (a), the masker | passes | Every masker that is an edit must be pure and set neither u nor w, the second sceptic's masker supplies no comparison, the edit on u is the pure edit of the first test, and no other sentence defines the masker. |
+| b. Fault (b), the second condition | passes | The edit of the second condition must set w alone and be pure, so claim G's rule change is no part of it, and amendment 1.09 states the parts in the same words. |
+| c. The class of fault | still fails | The composite of the masking comparison and the composites of the holding condition are required to be pure but not to set what their two edits set, so a pure composite that also sets w makes an independent w downstream, settled, and a composite that drops the setting of u makes a dependent w absent, settled. |
+| d. The correcting agent's script | still fails | It encodes the words faithfully except that it reads every composite as the union of its two edits, which the words do not say, and the cases this leaves out break the words (item c). |
+| e. R1.6 | passes | The drafted option is A and no more; its unstated consequences are recorded below as doubts for the owner. |
+| f. Nothing else changed | passes | Every change in the diff is one of the two corrections, a sentence that restates them, or bookkeeping that keeps the file in step. |
+| g. The decided content still holds | passes | R1.1, R1.2 and R1.3 read as before, and every other use of downstream, output, observation and masking in the draft still reads correctly. |
+| h. The new text's manner | passes | The new clauses say nothing about history, use the later text's notation, and every new clause is used. |
+| i. The record | still fails | The row for A-09 records it as amended, and point 6 of section 9 says no role comparison reads an edit that does more, although A-09's second half survives through the composite, which section 11 lists only as an unstated wording. |
+
+### a. Fault (a), the masker
+
+Checked: draft lines 140 and 144 against the second sceptic's case (claims M1 to M4), word by word, and my claim P1.
+Draft line 140: "\(a_m\) sets the masking port \(u'\) and may set other ports but sets neither \(u\) nor \(w\)"
+Draft line 140: "each of \(a_u\), \(a_m\) and the composite replaces only the components that assign the ports it sets"
+Reason: The masker of M1 to M4 sets u′ and replaces the component of w by the rule w = u; that component assigns no port the masker sets, so the masker is not pure and supplies no comparison. The sentence that only permitted pure maskers is gone; draft line 144 keeps only the consequence that \(a_m\) may set any ports other than \(u\) and \(w\), which agrees with line 140, so there is one definition of \(a_m\). The edit on u is the pure edit of the first test: line 140 says it sets u alone, as in the first condition. The sentence of draft line 144 that masking requires a genuine port-setting intervention still reads more widely, but it states a requirement and admits nothing that line 140 excludes. The boundary that may play the masker is not an edit: with it the comparison is the first test at that boundary, which already reads every boundary, so it adds no verdict.
+
+### b. Fault (b), the second condition
+
+Checked: draft lines 138 and 150 against claim G of `b1r_roles_setting.py` and the correcting agent's claims G, U and O, which I re-ran.
+Draft line 138: "\(C\) contains an edit that sets \(w\) alone, replacing only the components that assign the ports it sets"
+Reason: The edit of claim G sets w and replaces the component of x, which assigns no port it sets, so it is not pure and is no part of the condition; with a pure edit setting w alone, w is downstream, settled. Draft line 150: "whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part"
+These are the words of line 138.
+
+### c. The class of fault
+
+Checked: every edit the role paragraphs mention. The input edit (draft line 133) is read by no direction verdict. The edit on u in the first test is pure and sets u alone. The masker is pure (item a). The boundary masker adds no verdict (item a). The holding edits are pure. The edit of the second condition is pure and sets w alone (item b). The observation edit (draft line 148) is read only by the observation role, not by dependence, absence, unknown or downstream. That leaves the composites, of the masking comparison and of the holding condition.
+Draft line 111: "closed under a partial associative composition with identity \(1\)"
+Nothing in the draft relates the components a composite replaces, or its relations, to those of its two edits, and draft line 140 asks only that the composite be pure.
+Reason: `sk_b1r2_composite.py` builds two cases on the words. K1: ports u, u′ and w, two-valued; u and u′ free; w's component is w = 0, so w is independent of u. The contract holds, at one boundary, the identity, the pure edit setting u to {1}, the pure masker setting u′ to {0}, their composite, and a pure edit setting w to {0}; the composite is a pure edit that sets u to {1}, u′ to {0} and w to {1}. The masking comparison shows w moving, the second condition holds, and w is downstream of u, settled: the defect of A-09's second half, now through the composite. K2: w is the exclusive-or of u and u′; the contract holds the identity, the pure settings of u and of u′, and composition gives a_u∘h = h and a_u∘a_u′ = a_u′. Every holding and its composite are present and pure, no comparison moves w, and the dependence is absent, settled, although w depends on u. Both tables are checked to be partial associative with identity (claim A1); read as unions, K1 is not shown and K2 is shown (claims K3). Exhaustively over the 19683 organizations and six ordered pairs of the correcting agent's universe, on small contracts whose composition tables are checked to be associative, a composite that also sets w turns an absent dependence into a shown one in 44850 cases, and the composition a_u∘h = h turns a shown dependence into an absent one in 11460 cases (claims S1). The fault is not new: before the correction the composite was not restricted at all.
+What a correct amendment must do: in the masking paragraph and in the holding condition, require each composite to set exactly the ports its two edits set, to the same target sets, and to replace exactly the components they replace; for example, at draft line 140 "the composite sets exactly the ports that \(a_u\) and \(a_m\) set, to their target sets, and replaces only the components they replace", and at draft line 144 the same of "its composite". This carries out W1.2 and R1.2 and needs no new answer. Defining composition once for all edits in Part II would reach further and is a question for the owner.
+
+### d. The correcting agent's script
+
+Checked: `b1r2_roles_pure_edits.py` against draft lines 121 to 150, and its account in section 9, point 6, and section 11 of the amendments file.
+Reason: Its dependence, masking, holding and second-condition functions follow the words, with three departures. It reads a composite as replacing what its two edits replace (its header says so), which is stricter than the words, and the cases it leaves out break the words (item c). It has one boundary and one assigning component a port, so it does not reach the boundary masker or a component that assigns two ports. It does not require the edit on u in the masking comparison to be in C, which is looser if the words require it, though with union composites the comparison it reads is a genuine one. Its universe and property are as its account says: SEARCH_PLACEHOLDER. Its inertness claim (claims I) is therefore evidence only under the union reading of composites.
+What a correct amendment must do: nothing in the script; once the text says what a composite sets and replaces (item c), the union reading becomes the words.
+
+### e. R1.6
+
+Checked: amendment 1.41 against option A as section 9 of the amendments file states it, the correcting agent's claims U and O, Part VII (later lines 441 to 474), and the later text's own second condition.
+Later text line 140: "\(C\) contains an edit that sets \(w\) without setting \(u\), and no such edit changes the values \(u\) takes."
+Reason: Amendment 1.41 drafts option A and nothing more; 1.09 follows it. Part VII's production and direction sets s alone by replacing the shadow relation, so its verdicts stand. The consequences the correcting agent did not state are recorded under "Doubts for the owner".
+
+### f. Nothing else changed
+
+Checked: the diff of the amendments file against commit 0ceb3d0, word by word, and the difference between the draft of section 9 and the draft.
+Reason: The changes are the front matter's method line; the rows and texts of 1.08 and 1.09; the new amendments 1.41 and 1.42; the rows for the roles, Part VII and A-09; the tables of section 7 and section 8; R1.6 and points 6 and 11 in section 9; the scripts paragraph and the open items of section 11; and the new "### Second correction". Each restates the corrections or keeps the file in step with them. The draft changes only at its lines 138, 140, 144 and 150.
+
+### g. The decided content still holds
+
+Checked: draft lines 135 to 150, and every other use of "downstream", "mask", "observation" and "output" in the draft (lines 87, 176, 201, 368, 445 and 534 among them).
+Reason: Both pairs of each comparison must still be in C (R1.1); absence still needs the exhaustive pure holdings and is unknown otherwise (R1.2, though item c shows the composites can meet it falsely); unknown parts still combine by the rule of draft line 150 (R1.3). Draft line 445 sets h, θ and s each alone by replacing its own relation, so s is downstream of h and θ and is the output; draft line 368 and the kinds' list use the words informally and conflict with nothing.
+
+### h. The new text's manner
+
+Checked: draft lines 138, 140, 144 and 150.
+Reason: No word speaks of versions, drafts, amendments or rulings, and there is no "now" or "no longer"; "pure" is not used in the text, which spells the condition out; every new clause is read by a role; the notation is the later text's.
+
+### i. The record
+
+Checked: the row for A-09 in section 5, R1.6 and points 6 and 11 in section 9, and "### Second correction" in section 11 of the amendments file, against the draft and the scripts' output.
+Reason: R1.6 and point 11 say what the text says, and the numbers of point 6 and the scripts paragraph match the script's output. But A-09 is recorded as amended, and point 6 says that no role comparison reads an edit that does more, while the composite of K1, which sets w though neither of its edits does, is read by the masking comparison and makes an independent w downstream; section 11 lists the gap only as a wording left open.
+What a correct amendment must do: record A-09 as open on the composites until item c is repaired, and say so in point 6.
+
+### Open after the second correction
+
+- The composites of the masking comparison (draft line 140) and of the holding condition (draft line 144) need not set what their two edits set, so an independent w can come out downstream and a dependent w absent, both settled (`sk_b1r2_composite.py`, claims K1, K2 and S1). With it, the outcome of A-09 and the record of item i stay open.
+- Derivation 11's prose at draft line 878, left to batch 3 by ruling 6.
+
+### Doubts for the owner
+
+- Under R1.6 option A, a contract whose only edits that set w also set another port, or change a rule, makes w not downstream, settled (point 11 of section 9). That is a settled negative verdict reached because a comparison is missing, which R1.2 treats as unknown for the dependence. An option the correcting agent did not draft would make the second condition unknown where C has no part. The later text's own wording, that C contains an edit setting w, makes the condition fail when there is none, which supports the settled verdict, so this is a doubt, not a fault.
+- What it is for a component to assign a port is not defined. If one component assigns both w and another port, an edit that sets w alone replaces it and frees that port, yet is pure by the words; the edit of the first test and of the second condition can then do more than set one port. The universes searched give each port its own component and do not reach this.
+- The observation role (draft line 148) reads its edit in A, not in C, and does not require that edit to change only the reading, although the sentence glosses it as changing only the reading. No direction verdict reads it, so it is outside this correction, but it sits beside R1.1.
+- The input role (draft line 133) still admits an edit that sets the port alone and replaces other components, as the correcting agent records.

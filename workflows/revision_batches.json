@@ -27,7 +27,7 @@
     "finding_ids": ["A-06", "B-06", "B-07", "B-08", "B-14", "D-01", "A-03", "A-05", "A-08", "B-12", "D-02", "D-09", "D-11", "D-04", "D-15"],
     "judged": "A-03 stands with correction (verdicts_01.md); D-04 stands with correction, and D-01 and D-02 do not stand as defects of the text (verdicts_04.md). The other eleven were not put to a sceptic.",
     "parts": "Part III (contracts, the query, scope and exclusions; later lines 183 to 221), in Part IV representation (R), expectation, surprise and violation (within 286 to 327), Part V ((A), non-circular dependence, non-vacuity, fidelity at a standard; 328 to 404), Part VII (441 to 474), the single lines 117 and 146 of Part II, 410 of Part VI and 714 of Part XIV, and in Part XVI Derivation 4 (later line 790)",
-    "derivations": "Derivation 4, and Attack A as far as it rests on non-circular dependence",
+    "derivations": "Derivation 4; Derivation 10, as far as its declared contract, its roles and its surprise are touched; Attack A, as far as it rests on non-circular dependence; and the examples of Part VII, as far as they rest on a query read through the map",
     "ledger": "A2, A3, A4, A5, A6, A10, A12, B3, B6, B9 and the parts of B1 on CFS-S01, CFS-S05 and CFS-S08",
     "positions": "A3 (audit 11 records option 3), A4 (option 2), A12 (option 1), B3 (option 1), B6 (option 1), B9 (touched, not settled), X3 (settled another way) and the parts of B1 on CFS-S05 and CFS-S08",
     "register": "none",

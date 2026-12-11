@@ -27,6 +27,7 @@ export const meta = {
 //   objections: [{ id, words }]        determined repairs the owner objected to (drafting)
 //   extras: { code: bool, rejudge: bool }   which optional files of the batch exist (drafting, repair)
 //   faulted: [{ id, verdict, reason }], otherFaults: [string]   from the sceptic's result (repair)
+//   rulings: [string]                  how each choice the sceptic left open is to be settled (repair)
 // }
 // The stage 'final' (plan Task 8) is written when the four batches are done.
 
@@ -517,6 +518,18 @@ const faultLines = () => [
   ...(args.otherFaults || []).map((f) => `- ${f}`),
 ].join('\n') || '- (none listed; read the verdicts file)'
 
+const RULE_OF_CHOICE = `the option that the owner's own text and recorded decisions support best and, where they do not decide, the option that changes least in what the theory claims`
+
+const rulingLines = (forWhom) => (args.rulings || []).length
+  ? `
+RULINGS ON THE CHOICES THE SCEPTIC LEFT OPEN
+Some of the sceptic's points leave a choice: two ways of correcting an amendment, or a doubt about an answer left to the recommendation. ${asked ? 'They' : 'The owner is not asked during the batches, so they'} have been settled by the rule that governs a recommended answer: ${RULE_OF_CHOICE}. The rulings are recorded with the batch, and the owner can reverse each of them. ${forWhom === 'repair'
+    ? 'Carry them out. If you can show that a ruling cannot be carried out soundly, say so with the evidence, take the smallest sound alternative and report it.'
+    : 'The repair agent worked under them. Judge each corrected amendment against the ruling that covers it. If you think a ruling is itself mistaken, say so as a doubt for the owner; it is not a fault of the repair.'}
+${args.rulings.map((r, i) => `${i + 1}. ${r}`).join('\n')}
+`
+  : ''
+
 const repairPrompt = () => `You are the repair agent of batch ${n} of a revision. You have seen none of the work being done. ${SETTING}
 
 ${STANDING}
@@ -529,7 +542,7 @@ ${HAPPENED()}
 
 A drafter then wrote the batch's amendments (${amendFile}), and a sceptic judged them (${bdir}/04_verdicts.md). The sceptic faulted these:
 ${faultLines()}
-
+${rulingLines('repair')}
 YOUR TASK
 Correct what the sceptic faulted, once. There is one repair round. What still fails after it is reported to the owner as open; it is not papered over.
 
@@ -546,7 +559,9 @@ ${FORMAT}
 WHAT TO DO
 1. For each faulted amendment, first decide whether the sceptic is right. Redo the sceptic's argument and run its script. If the objection is mistaken, leave the amendment as it is and say why, with the evidence; a re-check will decide between you.
 2. Where the sceptic is right, correct the amendment in ${amendFile}, in place, keeping its id. Change only what the objection requires. The rules the drafter worked under still hold: carry out the recorded answer and the finding and no more; every word the repair does not need stays character for character; the later text's own manner; no new name that is not defined before use and no new clause that nothing uses; nothing in the new text about the document's own history (no version, revision, earlier wording, audit, finding, amendment or decision, and no "now", "no longer" or "formerly" that makes sense only against an earlier wording); an amendment that changes what the theory claims names a question with a recorded answer.
-3. If an amendment cannot be made sound, withdraw it: remove its block, do not reuse its id, and give its finding the outcome it now has. If making it sound needs a choice that no recorded answer covers, withdraw it and put the question in section 9, with the options and the option you would recommend.
+3. If an amendment cannot be made sound, withdraw it: remove its block, do not reuse its id, and give its finding the outcome it now has. ${asked
+  ? 'If making it sound needs a choice that no recorded answer covers, withdraw it and put the question in section 9, with the options and the option you would recommend.'
+  : `If making it sound needs a choice that changes what the theory claims and that no recorded answer and no ruling covers, it is a new question. Give it the next unused id of the form R${n}.k and set it out in section 9 as the analysis sets out its questions: the question in one plain sentence, the evidence of the owner's intent with line numbers, two to four options with what each does and what it costs, and the option you recommend with its basis (${RULE_OF_CHOICE}). Draft the recommended option and name the question in the amendment's decision line, so that it can be found and undone. Only where no option can be called the smallest change, withdraw the amendment and give its finding the outcome "open: needs the owner".`}
 4. Where the sceptic found a restating sentence that was missed or a finding without a right outcome, add the amendment (with the next unused id) or correct the table.
 5. Do not touch an amendment the sceptic let stand, unless a correction requires a matching change in it; then say so.
 6. Bring sections 2 and 4 to 10 of the file into agreement with the amendments as they now are, and re-check every derivation and attack that a corrected amendment touches, with scripts where a finite case decides it.
@@ -558,7 +573,7 @@ ${SCRIPTS(bdir + '/scripts')}
 ${rules(`${amendFile} (which you edit in place), scripts under ${bdir}/scripts/ and build output under ${scratch}/`)}
 
 WHEN YOU FINISH
-Run the check, the build and every script the file cites once more. Check the quotations of the whole file: ${checkCmd(amendFile, scratch + '/candidate/cfs_revision_draft.md')}. Fix every failure. Then return the structured result: the file; whether the check passed; for each faulted item what was done and why in one plain sentence written for the owner; the ids of new amendments; what remains open; and anything that went wrong.`
+Run the check, the build and every script the file cites once more. Check the quotations of the whole file: ${checkCmd(amendFile, scratch + '/candidate/cfs_revision_draft.md')}. Fix every failure. Then return the structured result: the file; whether the check passed; for each faulted item what was done and why in one plain sentence written for the owner; any new question you set out, with its options and the one drafted; the table of outcomes as it now stands, every finding of the batch once; the ids of every amendment now in the file, in order; what remains open; and anything that went wrong.`
 
 const recheckPrompt = (repair) => `You are a sceptic in batch ${n} of a revision. You have seen none of the work being done. ${SETTING}
 
@@ -572,7 +587,7 @@ ${HAPPENED()}
 
 A drafter wrote the batch's amendments (${amendFile}). A first sceptic judged them (${bdir}/04_verdicts.md) and faulted these:
 ${faultLines()}
-
+${rulingLines('recheck')}
 A repair agent then corrected the amendments file in place and recorded what it did in the file's last section, "Repair round". It reports:
 ${(repair.repairs || []).map((r) => `- ${r.id}: ${r.action}. ${r.what}`).join('\n') || '- (nothing reported; read the section)'}
 
@@ -592,6 +607,7 @@ FOR EACH FAULTED ITEM
 1. Is the first sceptic's objection answered? Put the objection's own case to the corrected text.
 2. Does the correction bring a new fault? For each corrected or new amendment check: that it closes its finding; that it carries out the recorded answer and no more, or, if marked "wording", that it changes no condition, verdict, derivation or attack beyond the case its finding shows to be broken; that nothing else changed, word by word; that it conflicts with no unchanged clause anywhere in the candidate draft; that every new name is defined before use and every new clause is used; that the new text says nothing about the document's own history; and that every derivation and attack it touches still has the status the file gives it. Try to build a counterexample, by hand or by brute force.
 3. For a withdrawn amendment: does its finding now have the right outcome in section 5 of the file?
+4. If the repair agent set out a new question in section 9 of the amendments file and drafted its recommended option: is it truly a choice that no recorded answer and no ruling covers; are the options fairly stated; is the recommended one ${RULE_OF_CHOICE}; and does the amendment carry out that option and no more? Report what you find under the amendment that names the question.
 Give each item one verdict: repaired; still fails (say exactly what fails); or the objection is withdrawn (the amendment stands as it was drafted, and say why).
 
 ${SCRIPTS(bdir + '/scripts/sceptic')}
@@ -924,10 +940,43 @@ const REPAIR_SCHEMA = {
         required: ['id', 'action', 'what'],
       },
     },
+    new_questions: {
+      type: 'array',
+      description: 'questions the repair round had to set out because no recorded answer and no ruling covered the choice; empty if none',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          question: { type: 'string', description: 'one plain sentence' },
+          options: { type: 'array', items: { type: 'object', properties: { label: { type: 'string' }, what: { type: 'string' }, cost: { type: 'string' } }, required: ['label', 'what', 'cost'] } },
+          recommended: { type: 'string', description: 'the label of the option drafted' },
+          basis: { type: 'string', enum: ["evidence of the owner's intent", 'default: least change'] },
+          why: { type: 'string' },
+          amendments: { type: 'string', description: 'the ids of the amendments that rest on it' },
+          settles: { type: 'string' },
+        },
+        required: ['id', 'question', 'options', 'recommended', 'basis', 'why', 'amendments', 'settles'],
+      },
+    },
+    outcomes: {
+      type: 'array',
+      description: 'the table of outcomes of section 5 as it stands after the repair: every finding of the batch once',
+      items: {
+        type: 'object',
+        properties: {
+          finding: { type: 'string' },
+          outcome: { type: 'string', enum: ['amended', 'no change needed', 'does not stand', 'harness follow-up', "left open by the owner's decision", 'open: needs the owner'] },
+          by: { type: 'string', description: 'the amendment ids, or empty' },
+          reason: { type: 'string' },
+        },
+        required: ['finding', 'outcome', 'by', 'reason'],
+      },
+    },
+    amendment_ids: { type: 'array', items: { type: 'string' }, description: 'the ids of every amendment in the file after the repair, in order' },
     open: strings,
     problems: strings,
   },
-  required: ['file', 'check_passed', 'repairs', 'open', 'problems'],
+  required: ['file', 'check_passed', 'repairs', 'new_questions', 'outcomes', 'amendment_ids', 'open', 'problems'],
 }
 
 const RECHECK_SCHEMA = {

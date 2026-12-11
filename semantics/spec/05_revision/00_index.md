@@ -39,11 +39,17 @@ The briefs and the order of work are in `workflows/revision_batch.js`, with the 
 
 | Batch | Groups (numbers of the audit's index) | Findings | Parts and derivations | Does the kernel cover it | State |
 |---|---|---|---|---|---|
-| 1. The base | 1 background in the fidelity checks; 6 roles and masking; 2 kinds | 16 (4 judged by a sceptic of the audit, 12 not) | Parts II and V, with the sentences of Parts 0 and VI that restate them; Derivations 1, 2 and 10 | yes | analysis done (5 questions, 10 determined repairs, 12 code runs); drafting running (2026-12-11) |
-| 2. The account | 5 the query, question fidelity, representation and violation; 4 the verdict "unsettled", scope and exclusions; 8 non-circular dependence | 15 (4 judged, 11 not) | mainly Parts III, IV (representation), V and VII, with single lines of Parts II, VI and XIV; Derivation 4 | yes | not started |
+| 1. The base | 1 background in the fidelity checks; 6 roles and masking; 2 kinds | 16 (4 judged by a sceptic of the audit, 12 not) | Parts II and V, with the sentences of Parts 0 and VI that restate them; Derivations 1, 2 and 10 | yes | done (2026-12-11): 42 amendments after a repair round and a second, narrow correction of the role definitions; 6 questions answered for the owner; one point open and carried to batch 2 (what a composite of two edits sets); the draft is in `draft/` |
+| 2. The account | 5 the query, question fidelity, representation and violation; 4 the verdict "unsettled", scope and exclusions; 8 non-circular dependence | 15 (4 judged, 11 not) | mainly Parts III, IV (representation), V and VII, with single lines of Parts II, VI and XIV; Derivation 4 | yes | analysis running (2026-12-11) |
 | 3. Transports | 3 composition, Derivations 8 and 11 and the category sentence; 12 histories, populations and bounds; 11 the physical module | 13 (1 judged, 12 not) | Parts IV, VIII and XII; Derivations 3, 8 and 11 | no (finite cases only) | not started |
 | 4. The reasoner | 7 substantive question construction; 9 undefined names, declared inputs and Derivation 6; 10 the participant setting, groups and Attack F | 15 (3 judged, 12 not) | mainly Parts 0 and IX to XV; Derivations 5 and 6; Attacks E and F | no | not started |
 | Final check | | | the whole draft, Derivations 7 and 9 included | | not started |
+
+**Open after batch 1.** The ledger lists these with the rulings and the sceptics' doubts (section 8, under "Batch 1"). (1) The text never says what a composite of two edits sets or replaces, so a composite in the masking comparison or in the condition for an absent dependence can still decide a direction verdict; the last re-check showed it with cases (`batch_1/04_verdicts.md`, section 10). Finding A-09 is therefore amended only in part, although the table of outcomes in `batch_1/03_amendments.md` calls it amended. Batch 2 is asked to repair it. (2) The word "assigns" is undefined, and the role definitions rest on it; batch 2 is asked to settle it. (3) Two role clauses that no direction verdict reads (observation and input) are left to batch 2. (4) The prose of Derivation 11 after its displays is left to batch 3.
+
+**One departure from the design in batch 1.** The design gives a batch one repair round. Batch 1 had a second, narrow correction of the role definitions, with its own re-check, because every later batch reads them; the ledger records the reason. `batch_1/04_verdicts.md` therefore has two re-check sections (9 and 10), and `batch_1/03_amendments.md` records the second correction at the end of its section 11.
+
+**A script that runs long.** `batch_1/scripts/b1r2_roles_pure_edits.py` takes about 22 minutes on four cores; two agents ran it to the end (122,940,018 checks, no failure). Every other script of batch 1 runs in seconds or a few minutes.
 
 ## 3. Decisions and answers
 
@@ -63,6 +69,7 @@ Answers to the questions of the batches (the options and the reasoning are in ea
 | R1.3 | When a downstream role that an output or observation needs is unknown, is the output or observation unknown too, or settled wherever every resolution of the unknown agrees? | Option A: A role built from other roles is settled wherever every way of resolving the unknown parts gives the same answer, and unknown otherwise. | left to the recommendation (evidence of the owner's intent) |
 | R1.4 | With subnetwork background joined in the single-component fidelity check, should kinds be read with that background, should the check drop it, or should the claims that fidelity yields kinds be limited to components background does not affect? | Option C: Keep both definitions and claim that fidelity yields kinds only for components on which background makes no difference at any pair. | left to the recommendation (default: least change) |
 | R1.5 | Is Derivation 10's extended contract the part of the in-line edits that is closed under exchanging the two things, with the edits that closure drops listed as stated exclusions? | Option A: The extended contract is the exchange-closed part of the in-line edits, and the in-line edits it drops are listed among the stated exclusions. | left to the recommendation (evidence of the owner's intent) |
+| R1.6 | Must the edit that the second downstream condition tests set the port w alone and change nothing else? | Option A: The edit sets w alone and replaces only the components that assign the ports it sets, as the edit of the first condition does. | left to the recommendation (a ruling in the repair round, tested against option B by search) |
 
 ## 4. Every finding and its outcome
 
@@ -70,22 +77,22 @@ An outcome is one of: amended; no change needed (the reason is in the batch's am
 
 | Finding | The audit's title | Batch | Group | The audit's sceptic | Outcome | By |
 |---|---|---|---|---|---|---|
-| A-01 | Singleton background breaks Derivation 1 and its corollary | 1 | 1 | stands | open |  |
-| A-02 | Derivation 2's kind conclusion fails for the same reason | 1 | 1 | stands with correction | open |  |
-| A-07 | Part VI's restriction is not tied to the two restrictions | 1 | 1 | not put to a sceptic | open |  |
-| A-10 | The right side of (F1) can live on more ports | 1 | 1 | not put to a sceptic | open |  |
-| A-11 | Dropping the ground makes the idle-part sentence conflict with Part VI | 1 | 1 | not put to a sceptic | open |  |
-| A-14 | Background is not said to be disjoint from the active components | 1 | 1 | not put to a sceptic | open |  |
-| D-05 | The target's own background has no place in the IR | 1 | 1 | not put to a sceptic | open |  |
-| D-06 | Which background joins (F1), and on which ports, is stated three ways | 1 | 1 | not put to a sceptic | open |  |
-| D-07 | Derivation 10's twin kinds rest on an unstated background placement | 1 | 1 | not put to a sceptic | open |  |
-| A-13 | Kind wording uses undefined target sets and one-way correspondences | 1 | 2 | not put to a sceptic | open |  |
-| B-01 | Derivation 10's twin-kind claim fails on its own bounded contract | 1 | 2 | stands with correction | open |  |
-| C-03 | Part 0 still equates inseparable components with one kind | 1 | 2 | not put to a sceptic | open |  |
-| A-09 | The masked-role rule depends on the undefined word masks | 1 | 6 | not put to a sceptic | open |  |
-| D-03 | A masked role "unknown" cannot be reported; the Collider Trap shows it | 1 | 6 | does not stand | open |  |
-| D-08 | The kernel's interventional masking adds a proviso no text states | 1 | 6 | not put to a sceptic | open |  |
-| D-12 | The strengthened mode's boundary-baseline closure is not in the later text | 1 | 6 | not put to a sceptic | open |  |
+| A-01 | Singleton background breaks Derivation 1 and its corollary | 1 | 1 | stands | amended | 1.02, 1.17, 1.18, 1.22, 1.24, 1.25, 1.27, 1.28, 1.29 |
+| A-02 | Derivation 2's kind conclusion fails for the same reason | 1 | 1 | stands with correction | amended | 1.22, 1.30, 1.31, 1.32 |
+| A-07 | Part VI's restriction is not tied to the two restrictions | 1 | 1 | not put to a sceptic | amended | 1.19, 1.20, 1.36 |
+| A-10 | The right side of (F1) can live on more ports | 1 | 1 | not put to a sceptic | amended | 1.12, 1.13, 1.14, 1.23, 1.38, 1.39 |
+| A-11 | Dropping the ground makes the idle-part sentence conflict with Part VI | 1 | 1 | not put to a sceptic | amended | 1.11 |
+| A-14 | Background is not said to be disjoint from the active components | 1 | 1 | not put to a sceptic | amended | 1.05 |
+| D-05 | The target's own background has no place in the IR | 1 | 1 | not put to a sceptic | harness follow-up |  |
+| D-06 | Which background joins (F1), and on which ports, is stated three ways | 1 | 1 | not put to a sceptic | amended | 1.12, 1.14 |
+| D-07 | Derivation 10's twin kinds rest on an unstated background placement | 1 | 1 | not put to a sceptic | amended | 1.33, 1.35 |
+| A-13 | Kind wording uses undefined target sets and one-way correspondences | 1 | 2 | not put to a sceptic | amended | 1.04, 1.10, 1.26, 1.40 |
+| B-01 | Derivation 10's twin-kind claim fails on its own bounded contract | 1 | 2 | stands with correction | amended | 1.34 |
+| C-03 | Part 0 still equates inseparable components with one kind | 1 | 2 | not put to a sceptic | amended | 1.01, 1.03 |
+| A-09 | The masked-role rule depends on the undefined word masks | 1 | 6 | not put to a sceptic | amended in part; one point open (see the note under section 2) | 1.07, 1.08, 1.09, 1.41, 1.42 |
+| D-03 | A masked role "unknown" cannot be reported; the Collider Trap shows it | 1 | 6 | does not stand | does not stand |  |
+| D-08 | The kernel's interventional masking adds a proviso no text states | 1 | 6 | not put to a sceptic | harness follow-up |  |
+| D-12 | The strengthened mode's boundary-baseline closure is not in the later text | 1 | 6 | not put to a sceptic | amended | 1.06, 1.21 |
 | A-03 | A missing scope is also a silent exclusion, with two verdicts | 2 | 4 | stands with correction | open |  |
 | A-05 | A stated-but-unjustified exclusion is a defect no condition reads | 2 | 4 | not put to a sceptic | open |  |
 | A-08 | Unsettled has no rule for combining with failed conditions | 2 | 4 | not put to a sceptic | open |  |
@@ -130,13 +137,14 @@ An outcome is one of: amended; no change needed (the reason is in the batch's am
 | C-13 | The group-capability exception runs against the hidden-profile evidence | 4 | 10 | not put to a sceptic | open |  |
 | D-10 | The setting, the map class and undeclared indices have no IR fields | 4 | 10 | not put to a sceptic | open |  |
 
-The analysis of batch 1 added one finding to the audit's: N1-01 (minor; later text line 340), that the two sides of global fidelity can range over different ports. Determined repair W1.10 answers it.
+The analysis of batch 1 added one finding to the audit's: N1-01 (minor; later text line 340), that the two sides of global fidelity can range over different ports. Determined repair W1.10 answers it, and amendments 1.15, 1.16 and 1.37 carry it out.
 
 ## 5. Line numbers
 
 - "Baseline line N" is a line of `semantics/claude_fable_semantics.md`. "Later text line N" is a line of `semantics/claude_fable_semantics_later_text.md`, where the theory begins at line 13.
 - "Draft line N" means two things, by file. In a batch's `01_analysis.md` it is a line of the draft as it stood before that batch; for batch 1 that draft is the later text itself, which is cited by later-text line. In a batch's `03_amendments.md` and `04_verdicts.md` it is a line of the draft with that batch's amendments applied.
 - A paragraph that no amendment has changed is cited by its later-text line, so most citations never move. `draft/line_map.tsv` maps the lines of the later text to the lines of the draft.
+- In a `04_verdicts.md` each check quotes the draft it judged: the first sceptic's sections quote the draft built from the amendments as first drafted, and each re-check section quotes the draft built from the amendments as that round left them. Each section says which. A quotation of an earlier round can therefore differ from `draft/`; the amendment files in the repository's history rebuild every one of those drafts, and the quotation check is run section by section against the draft of that section's round.
 - The draft as it stood after batch k can be rebuilt at any time: `python3 scripts/build_revision_draft.py --later semantics/claude_fable_semantics_later_text.md --amendments` followed by the amendment files of batches 1 to k, `--out` a folder and `--date` a date.
 
 ## 6. Ids
@@ -158,3 +166,7 @@ Tokens used by the agents, as the harness reports them. The orchestrating sessio
 | Before the batches: stock-take, register, comparison, audit and design (design, section 13) | 8.69 million |
 | The scripts that build the draft and check quotations, with three reviews | 535,216 |
 | Batch 1: analysis and code runs | 497,401 |
+| Batch 1: drafting and the sceptic | 288,658 |
+| Batch 1: repair round and its re-check | 594,790 |
+| Batch 1: second, narrow correction and its re-check | 419,709 |
+| Batch 1 in all | 1,800,558 |

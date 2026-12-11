@@ -111,7 +111,7 @@ the design conversation, except the two that A4 and A9 cover.
 
 Section 7 lists candidate additions X1 to X20 from the external review of 2026-12-10 (audit 08); they are not yet worked up and are not part of this table.
 
-Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps, a later text of the semantics and the audit of that text) and lists five decisions, Y1 to Y5; they are not part of this table either. Decisions the owner has taken since 2026-12-10 are recorded at the end of section 8.
+Section 8 points to the material of the revision begun on 2026-12-10 (the stock-take, the register of gaps, a later text of the semantics and the audit of that text) and lists five decisions, Y1 to Y5; they are not part of this table either. Decisions the owner has taken since 2026-12-10 are recorded at the end of section 8. After them come the questions of the repair batches that were answered in the owner's place (R1.1 onwards), the rulings made in the repair rounds, the sceptics' doubts about those answers and what each batch leaves open: all of these wait for the owner's reading.
 
 ## 3. Group A: decisions needed before the notation's design document
 
@@ -685,3 +685,107 @@ before drafting (Decision 4) and can reverse the answer.
 | R1.3 | When a downstream role that an output or observation needs is unknown, is the output or observation unknown too, or settled wherever every resolution of the unknown agrees? | A: A role built from other roles is settled wherever every way of resolving the unknown parts gives the same answer, and unknown otherwise.; B: A role built from other roles is unknown if any part is unknown. | Option A. Batch 2's question on how an unsettled part of the account's verdict combines with a failed one is to be answered the same way, or this one is reopened | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | unchecked item (a): output and observation under an unknown role |
 | R1.4 | With subnetwork background joined in the single-component fidelity check, should kinds be read with that background, should the check drop it, or should the claims that fidelity yields kinds be limited to components background does not affect? | A: Drop background from the single-component check, so it compares bare relations as the baseline did.; B: Read each component's signature together with the background that constrains it, so the kind relation compares joined relations.; C: Keep both definitions and claim that fidelity yields kinds only for components on which background makes no difference at any pair. | Option C | Left to the recommendation (default: least change); the owner can reverse it | A-01, A-02, audit 11 problem 1, the reach of Attack C and of the mathematical-error clause for Derivations 1 and 2 |
 | R1.5 | Is Derivation 10's extended contract the part of the in-line edits that is closed under exchanging the two things, with the edits that closure drops listed as stated exclusions? | A: The extended contract is the exchange-closed part of the in-line edits, and the in-line edits it drops are listed among the stated exclusions.; B: Keep the full in-line contract and make the twin-kind claim only on its exchange-closed part, saying that the ends of the line separate the two things on the full contract.; C: Drop the twin-kind claim from Derivation 10. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | B-01 |
+| R1.6 | Must the edit that the second downstream condition tests set the port w alone and change nothing else? | A: The edit sets w alone and replaces only the components that assign the ports it sets, as the edit of the first condition does.; B: The edit replaces only the components that assign the ports it sets and may set other ports with w, though not u.; C: Leave later line 140 as it is and report the wrong verdict as open. | Option A | Left to the recommendation (ruling 13 below, made in the repair round on the sceptic's suggestion and tested against option B by search); the owner can reverse it | A-09 (the second condition of downstream) |
+
+### Batch 1: rulings made in the owner's place
+
+The sceptic of a batch leaves some choices open, and a repair round cannot wait for the
+owner (Decision 4). The session directing the work ruled on each by one rule: take the
+option that the owner's own text and recorded decisions support best and, where they do not
+decide, the option that changes least in what the theory claims. The files of batch 1 cite
+these rulings by number. Each can be reversed by the owner; the amendment that carries a
+ruling out is named, so a reversal shows what to redo.
+
+| No. | Ruling in one plain sentence | Ground | Carried out by |
+|---|---|---|---|
+| 1 | Deleting a component does not set a port: a target set is a proper subset of the port's domain. | The later text lists deletion and setting as two operations (later line 123), and no recorded answer merges them. | 1.04 |
+| 2 | In a role comparison the tested edit, the masker and every holding edit replace only the components that assign the ports they set. | The sceptic's cases show that the answers to R1.2 and the repair W1.2 need it: an edit that also changes a rule proves nothing about direction. | 1.07, 1.08, 1.42 |
+| 3 | Only edits count towards an absent dependence; a fixed boundary may show a dependence but never its absence. | It is the reading of R1.2's answer that never reports a false absence. | 1.08 (no change made) |
+| 4 | The rule for unknown parts is stated for roles only, and a part whose comparison the contract does not supply is unknown. | Batch 2 decides the wider rule together with later line 219; an earlier drafting note of the session, which asked for one wording for both, overreached and was withdrawn. | 1.09 |
+| 5 | Every clause of a correspondence runs both ways, so that the inverse of a correspondence is a correspondence. | The text's own claims at later lines 158 and 170 (inverses, symmetry, a kind as an isomorphism class) must come out true. | 1.10, 1.26, 1.27 |
+| 6 | The three displays of Derivation 11 receive the projections in this batch; the rest of that derivation waits for batch 3. | The design requires the draft to agree with itself after every batch. | 1.37 to 1.39 |
+| 7 | The definition of the word "constrains" that the drafter added is dropped. | Nothing used it. | 1.14 |
+| 8 | Part VI's restriction operation is fixed by its paragraph and is no longer a declared input. | An operation cannot be both fixed by the text and left to declare. | 1.19, 1.36 |
+| 9 | Under the answer to R1.4, Derivation 2's kind conclusion needs background to make no difference on the model side only. | Within option C a claim is withdrawn no further than its proof needs. | 1.17, 1.31, 1.32 |
+| 10 | The exclusions of Derivation 10 are stated for the extended contract alone, and by their rule, not by a list. | The recorded answer to R1.5 speaks of the extended contract. | 1.34, 1.35 |
+| 11 | Derivation 10 says that its transport translates a displacement or velocity edit after the first step into a change of the persistence component's rule. | With the definition of setting a port (ruling 1), the derivation's faithfulness claim fails without it. | 1.40 |
+| 12 | Where a repair needs a choice that no recorded answer or ruling covers, it is set out as a new question with options, and the least change is drafted. | Decision 4 asks for recommended answers to be drafted, not parked. | R1.6 |
+| 13 | The edit of the second downstream condition sets w alone and replaces only the components that assign the ports it sets. | The same ground as ruling 2 and W1.2; it is question R1.6 in the table above. | 1.41, 1.09 |
+
+One departure from the approved design: the design gives each batch one repair round and has
+what still fails reported as open. In batch 1 the re-check found two faults still open in the
+role definitions, both of the kind ruling 2 addresses. Because every later batch reads those
+definitions and the owner reads only at the end, they were sent back once more, narrowly,
+and re-checked once more. The second re-check passed both corrections.
+It also found one more opening of the same kind, which neither earlier check had reached and
+which was not sent back a third time: the text never says what a composite of two edits
+sets, so a composite can still decide a direction verdict. It is listed below as open.
+
+### Batch 1: what the sceptics found against the answers taken
+
+No answer was shown to be wrong. These are the doubts and the consequences that reach
+further than the answers say; the owner should weigh them before letting an answer stand.
+The detail is in section 5 and the later sections of
+`semantics/spec/05_revision/batch_1/04_verdicts.md` and in section 9 of
+`semantics/spec/05_revision/batch_1/03_amendments.md`.
+
+- **R1.1 (every pair a comparison reads must be in the contract).** No evidence in the text
+  points the other way. One consequence: adding to a contract a single pair that sets w at a
+  boundary whose unedited pair is missing turns a settled "downstream" into "unknown", so
+  adding pairs can unsettle a role.
+- **R1.2 (absence only when the contract has held every other port).** A boundary that fixes
+  a masker can show a dependence but never counts towards its absence. Absence cannot be
+  reached where another port has an infinite domain, a one-valued domain or no assigning
+  component, so in Part VII's real-valued shadow example every dependence that no comparison
+  shows is unknown. On the owner's intent, later line 146 speaks of "the masked role", which
+  presupposes a known masker and leans towards the structural option B.
+- **R1.3 (a role is settled where every way of settling its unknown parts agrees).** No
+  evidence against it. It is stated for roles only; batch 2 answers the same question for the
+  account's verdict, and R1.3 is reopened if that answer differs.
+- **R1.4 (fidelity yields kinds only where declared background makes no difference).** True
+  cases fall outside the scoped claims: in the analysis's one-port universe 26 faithful cases
+  lie outside Derivation 1's corollary, and Derivation 2 does not cover true cases in which
+  model-side background makes a difference. Attack C keeps the two-sided scope and is
+  narrower than Derivation 2's claim. The later text's sentence that the background
+  discipline is the same on both sides was its hint towards option B and now does no work.
+- **R1.5 (the extended contract is closed under the exchange).** Which in-line edits are
+  excluded depends on a range of velocities the text does not state; the exclusions are
+  therefore named by their rule.
+- **R1.6 (the edit of the second downstream condition sets w alone and changes nothing
+  else).** Where every edit of a contract that sets w also sets another port or changes a
+  rule, w comes out "not downstream", settled, even where it is downstream. That is a
+  settled negative verdict reached because a comparison is missing, which the answer to R1.2
+  treats as "unknown" for the first condition. The later text's own wording makes the
+  second condition fail where the contract has no edit that sets w, which supports the
+  settled verdict; an option that nobody drafted would make the condition unknown there.
+- **Outside the five questions.** The list of declared inputs is one item shorter (ruling 8).
+  A translation that is one-to-one on pairs but sends two edits to one edit is no longer a
+  correspondence, and kind claims across it are not made (ruling 5). Derivation 10's
+  translation does not send port-setting edits to port-setting edits, which nothing in the
+  derivation needs (ruling 11).
+
+### Batch 1: what is open after it
+
+- **Composites of edits (finding A-09, amended in part).** The admitted edits are closed
+  under a composition (later line 111), and nothing in the text relates what a composite sets
+  or replaces to what its two edits set or replace. The role definitions compare composites
+  in the masking comparison and in the condition for an absent dependence. The last re-check
+  showed on the words of the draft that a composite which also sets the tested port makes an
+  independent port "downstream", and that a composite which drops the setting of the other
+  port makes a real dependence "absent", both settled (section 10 of
+  `semantics/spec/05_revision/batch_1/04_verdicts.md`). The repair it proposes is small: each
+  such composite sets exactly the ports its two edits set and replaces exactly the components
+  they replace. Batch 2 is asked to make it. Until then the table of outcomes in
+  `batch_1/03_amendments.md`, which calls A-09 amended, and point 6 of its section 9 say more
+  than is true; `semantics/spec/05_revision/00_index.md` gives the outcome as it stands.
+- **The word "assigns".** The definitions of setting a port, of an input and of an output
+  rest on a component assigning a port, which the text never defines. If one component
+  assigns two ports, an edit that sets one of them replaces the component and frees the
+  other. No search of batch 1 reached such a case. Batch 2 is asked to settle it.
+- **Two role clauses that no direction verdict reads.** The observation role reads its edit
+  in the admitted edits and not in the contract, and does not require that edit to change
+  only the reading; the input role admits an edit that also replaces other components.
+  Batch 2 is asked to look at both.
+- **Derivation 11.** Its displays carry the projections; its prose after them still names
+  the model's solution set and not its projection. Batch 3 re-checks the derivation as a
+  whole.

@@ -1,6 +1,6 @@
 export const meta = {
   name: 'cfs-revision-batch',
-  description: 'Runs one stage of one repair batch of the later text of the semantics: the analysis with its code runs, the drafting with its sceptic, or the repair round with its re-check',
+  description: 'Runs one stage of the repair of the later text of the semantics: for one batch the analysis with its code runs, the drafting with its sceptic, or the repair round with its re-check; or, after the last batch, the final check of the whole draft',
   phases: [
     { title: 'Analysis', detail: 'one research agent re-checks the findings of the batch and sets out the questions for the owner; no wording' },
     { title: 'Code runs', detail: 'a coding agent runs the existing kernel, unchanged, on the cases the options turn on' },
@@ -9,6 +9,8 @@ export const meta = {
     { title: 'Sceptic', detail: 'a fresh research agent tries to break the amendments and checks their fidelity' },
     { title: 'Repair', detail: 'a fresh research agent corrects what the sceptic faulted' },
     { title: 'Re-check', detail: 'the corrected amendments are checked once' },
+    { title: 'Final readers', detail: 'two fresh research agents read the whole draft: the formal core with every derivation, and the rest with the bookkeeping' },
+    { title: 'Final sceptic', detail: 'a fresh research agent tries to refute what the readers rate serious' },
   ],
 }
 
@@ -16,8 +18,8 @@ export const meta = {
 // Plan: docs/superpowers/plans/2026-12-11-cfs-repair-batches.md (Task 2).
 // args: {
 //   root, title (the research-notes folder), date (YYYY-MM-DD),
-//   stage: 'analysis' | 'drafting' | 'repair',
-//   batch: one object of workflows/revision_batches.json,
+//   stage: 'analysis' | 'drafting' | 'repair' | 'final',
+//   batch: one object of workflows/revision_batches.json (not needed for the stage 'final'),
 //   models: { research, coding },
 //   prior: null for batch 1, else { files: [amendment files of earlier batches, in order], draft, difference, lineMap, summary },
 //   decisions: [{ id, question, answer, by: 'the owner' | 'left to the recommendation', reading }]   (drafting, repair)
@@ -28,11 +30,13 @@ export const meta = {
 //   extras: { code: bool, rejudge: bool }   which optional files of the batch exist (drafting, repair)
 //   faulted: [{ id, verdict, reason }], otherFaults: [string]   from the sceptic's result (repair)
 //   rulings: [string]                  how each choice the sceptic left open is to be settled (repair)
+//   watch: { core: [string], rest: [string] }   points the batches handed over to the final check (final)
 // }
-// The stage 'final' (plan Task 8) is written when the four batches are done.
+// The stage 'final' (plan Task 8; design, section 11) needs prior with the amendment files of all batches
+// and the draft they build. It writes semantics/spec/05_revision/final_check/.
 
 const root = args.root
-const b = args.batch
+const b = args.batch || (args.stage === 'final' ? { n: 'final', name: 'the final check' } : undefined)
 const n = b.n
 const date = args.date
 const models = args.models || {}
@@ -84,11 +88,15 @@ const BATCH = `THIS BATCH: batch ${n}, "${b.name}".
 - Questions the audit expects for the owner (a starting list: the analysis may find that some are settled by the text and that others exist): ${b.expected_questions}.${b.carried ? `
 - Carried over from earlier batches. These are not findings of the audit. An earlier batch's drafter or sceptic noted each of them and left it to this batch. Re-check each as you re-check a finding nobody has judged; one that stands becomes a new finding of this batch (N${n}-k) with a determined repair or a question: ${b.carried}` : ''}`
 
-const DECIDED = `WHAT THE OWNER HAS DECIDED. The record is the ledger, ${ledger}, section 8, under "Decisions the owner has taken" and in the table "Questions of the repair batches". In short: (1) the role the later text gives a single reasoner is the one the owner intends, and the owner's view that knowledge creation is partly institutional does not go into the semantics, so the revision adds no social or institutional requirement and changes nothing in what the theory claims about the reasoner; (2) the later text is repaired group by group, in four batches; (3) the design for doing so is approved; (4) the text that results is to be the one canonical text of the theory, with no version history in it${asked ? '' : '; (5) the owner reads the finished text when the four batches are done and is not asked the questions of each batch first, so the recommended answer to each question is the one drafted, recorded as left to the recommendation'}. Point (4) binds every word proposed for the text: the theory speaks in its own voice and says nothing about its own history. Where this brief says that a limit is "said in the text", it means a statement in the theory's own voice of what it claims or does not claim, as Part 0 makes them, never a note about a revision.${prior ? ' The answers recorded for the questions of earlier batches are in the same table, and they bind this batch.' : ''}`
+const DECIDED_CORE = `WHAT THE OWNER HAS DECIDED. The record is the ledger, ${ledger}, section 8, under "Decisions the owner has taken" and in the table "Questions of the repair batches". In short: (1) the role the later text gives a single reasoner is the one the owner intends, and the owner's view that knowledge creation is partly institutional does not go into the semantics, so the revision adds no social or institutional requirement and changes nothing in what the theory claims about the reasoner; (2) the later text is repaired group by group, in four batches; (3) the design for doing so is approved; (4) the text that results is to be the one canonical text of the theory, with no version history in it${asked ? '' : '; (5) the owner reads the finished text when the four batches are done and is not asked the questions of each batch first, so the recommended answer to each question is the one drafted, recorded as left to the recommendation'}. Point (4) binds every word proposed for the text: the theory speaks in its own voice and says nothing about its own history. Where this brief says that a limit is "said in the text", it means a statement in the theory's own voice of what it claims or does not claim, as Part 0 makes them, never a note about a revision.`
 
-const rules = (writes, extra) => `RULES FOR EVERYTHING YOU WRITE
+const DECIDED = DECIDED_CORE + (prior ? ' The answers recorded for the questions of earlier batches are in the same table, and they bind this batch.' : '')
+
+const CITE_BATCH = 'Cite a paragraph that no amendment has changed by its later-text line, and a paragraph that an amendment changed or inserted by its draft line.'
+
+const rules = (writes, extra, cite) => `RULES FOR EVERYTHING YOU WRITE
 - Plain complete sentences. Define an id or a term before using it. Write "LLM-assisted" where provenance is stated; name no model and no version.
-- A line number of the later text is a line of ${later}; a line number of the baseline is a line of ${base}; a line number of the draft is a line of the draft file named in your brief. Always say which text a line number belongs to. Cite a paragraph that no amendment has changed by its later-text line, and a paragraph that an amendment changed or inserted by its draft line.
+- A line number of the later text is a line of ${later}; a line number of the baseline is a line of ${base}; a line number of the draft is a line of the draft file named in your brief. Always say which text a line number belongs to. ${cite || CITE_BATCH}
 - A quotation is written on a line of its own in exactly one of these forms, because a script checks it: Later text line N: "exact words copied from that line, at most 30 words" or Baseline line N: "exact words, at most 30 words" or Draft line N: "exact words, at most 30 words"${b.book ? ' or Deutsch p. N: "exact words, at most 30 words"' : ''}. Copy the words from the file; where a line holds a formula, copy it as it is written there. Anything else is paraphrase with a line number and no quotation marks around borrowed wording.
 - Report what tells against a conclusion as fully as what tells for it.
 - Do not present human, animal or machine intelligence as Bayesian inference, predictive processing, free-energy minimisation, connectionist pattern matching or next-token prediction; where a source uses such a model, call it that source's modelling assumption. Keep a Marr tag ([Marr:C], [Marr:A], [Marr:I]) on a restated empirical claim about cognition, and never run Marr levels together with the text's part-whole grain index.
@@ -1009,10 +1017,345 @@ const RECHECK_SCHEMA = {
 }
 
 // ---------------------------------------------------------------------------
+// Stage: final (plan Task 8; design, section 11)
+// ---------------------------------------------------------------------------
+
+const fdir = rev + '/final_check'
+const fscratch = work + '/revision/final_check'
+const watch = args.watch || {}
+const finalCheckCmd = (file) => `python3 ${check} --baseline ${base} --later ${later} --draft ${prior ? prior.draft : ''} ${file}`
+
+const FINAL_SETTING = `${SETTING} The four batches have now run. This is the final check of the text they produced: two readers read the whole draft, and a sceptic then tries to refute whatever the readers rate serious. What stands after the sceptic is repaired in a short closing batch. The repaired text is then put in place as the one canonical text of the theory, and the owner reads it. So this is the last check before the owner reads the text.`
+
+const FINAL_DRAFT = prior
+  ? `THE DRAFT. The draft is ${prior.draft}. Its first ten lines are a generated header; the theory starts at its line 11. A script generated it from the later text and the amendment files of the batches, applied in this order: ${prior.files.join(', ')}. ${prior.difference} shows every amendment under its id, with its old and new text, the findings it answers and the question it rests on. ${prior.lineMap} maps the lines of the later text to the lines of the draft. The record of the work is in ${rev}/: 00_index.md gives the state of every batch, the answer taken on every question and the outcome of every finding of the audit, and each batch folder holds the analysis (01_analysis.md), the code runs where there were any (02_code_runs.md), the amendments with the drafter's account of the derivations (03_amendments.md), the sceptics' verdicts (04_verdicts.md) and the scripts. In a batch's files a draft line number is a line of the draft as it stood in that round of that batch, not of the draft named above. ${prior.summary || ''}`
+  : ''
+
+const FINAL_DECIDED = `${DECIDED_CORE} The answers recorded for the questions of the four batches are in the same table. They were taken on the analysts' recommendations, and the owner has not confirmed them. Under the table the ledger lists, batch by batch, the rulings made in the owner's place, what the sceptics found against each answer, and what the batch left open. An answer or a ruling is not a defect of the text because another answer was possible. It is a point for the owner where the text shows a consequence of it that the record does not state, and it is a defect where the text does not carry it out or where two of them conflict.`
+
+const FINAL_CITE = 'Cite every paragraph of the text by its draft line, because the draft is the text you judge. Add the later-text line only where you compare the two texts.'
+
+const RATING = `HOW TO RATE A FINDING
+- serious: the text as worded is wrong in what it defines, requires or claims. A derivation, or a result that a Part states, does not follow or has a counterexample. Two clauses give different verdicts on one case. A definition or a condition cannot be evaluated as worded (it is ill-typed, or it rests on a name the text never defines) and a condition, a derivation or an attack depends on it. A sentence of Part 0, Part XIV or Part XV says of the body something the body does not say, in a way that changes what the theory claims. The text contradicts a recorded answer.
+- moderate: a real fault that leaves what the theory claims intact. A clause that can be read in two ways, one of which plainly works. A restating sentence that is loose where the body is exact. A name used before a definition that comes later. A clause that nothing uses. A sentence about the document's own history. A recorded answer carried out only in part.
+- minor: a slip of wording, numbering or cross-reference.
+Rate by what the fault does to the text. Do not rate a finding up to be safe, and do not rate it down because a repair looks easy.`
+
+const HOW_TO_READ = `HOW TO READ
+Read first as the owner will read: the draft alone, in order, with nobody's account of it beside you. Note every place where something is wrong by the checks below. Only then open the record, to learn whether a point is already known: recorded as open, or the stated consequence of a recorded answer. Report a known point too, marked as known, because the owner needs one list. The record is a set of claims by the agents who did the work. It can be wrong, and a script in it can encode something stricter or looser than the draft's words.`
+
+const handedOver = (items) => (items || []).length
+  ? `
+POINTS HANDED OVER TO THIS CHECK
+The batches noted these for the final check. Each is a claim until you have checked it. Decide each on the draft as it stands, report it in the section of your file that is named for these points, and list it among your findings if it is one:
+${items.map((w, i) => `${i + 1}. ${w}`).join('\n')}
+`
+  : ''
+
+const finalFrontMatter = (title, method, more) => `---
+title: "CFS revision, final check: ${title}"
+created: ${date}
+status: draft
+method: "${method}"
+checked: "semantics/spec/05_revision/draft/cfs_revision_draft.md (generated from the later text and the amendments of the batches)"
+design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"${more ? '\n' + more : ''}
+layer: semantics (revision of the later text; see ADR-0005)
+---`
+
+const readerCorePrompt = () => `You are the first of the two readers in the final check of a revision. You have seen none of the work being done. ${FINAL_SETTING}
+
+${FINAL_DRAFT}
+
+${FINAL_DECIDED}
+
+YOUR TASK
+You take the formal core: Parts II to VIII of the draft and the eleven derivations of Part XVI. Re-verify every derivation on the text as it stands, Derivations 7 and 9 included, which no batch set out to change. And read Parts II to VIII as one piece of mathematics: every definition can be evaluated as it is worded, every name and symbol is defined before it is used, no two clauses give different verdicts on one case, and every result a Part states follows from the definitions as they are worded. The second reader takes Part 0, Part I and Parts IX to XV and the bookkeeping of the whole text; leave those to that reader, except where a clause of the core depends on one of them. You judge the text as a text. You do not judge whether the theory is true, you do not reopen a recorded answer, and you write no wording for the text.
+
+${HOW_TO_READ} Do the derivations in the same way: derive each yourself before you read anyone's account of it.
+
+READ, IN THIS ORDER
+1. The draft in full, in order (about 21,000 words).
+2. After your own reading and your own derivations: ${rev}/00_index.md in full; the ledger, ${ledger}, section 8, from the heading "Decisions the owner has taken" to the end of the section; in the difference file, every amendment to Parts II to VIII and to Part XVI; and, for each derivation or clause that you find wrong or cannot decide, what the batch that touched it says about it in its 03_amendments.md and its 04_verdicts.md, with its scripts.
+3. The design, ${design}: sections 3 and 11.
+
+FOR EACH OF THE ELEVEN DERIVATIONS
+a. Say what it claims, from its own words in the draft.
+b. Re-derive it from the definitions and conditions of the draft as they are worded, and name the draft line of every definition and condition a step uses. A step that needs something the text does not say is a gap: name it.
+c. Try to build a counterexample: finite organizations with two to four ports of two or three values each, explicit relations, an explicit contract and, where the derivation needs them, a second organization, a transport, a history or a population. Work by hand or by brute force.
+d. Give it one result. "holds": it follows as worded. "holds only with a condition the text does not state": give the condition and the case that needs it. "fails": give the counterexample, or the step that fails. "could not decide": say exactly what blocks a decision.
+
+FOR PARTS II TO VIII
+e. Definitions. Take each definition and condition in order and apply it to a small case. Report one that cannot be evaluated as worded: a name or symbol with no definition before it, a function applied outside its domain, a quantifier whose range the text does not fix, a word that carries a restriction and is never defined.
+f. Agreement. Where two clauses speak to the same case (the same edit, pair, port, set, map or verdict), check that they agree. Where the text gives a rule for combining parts whose verdicts are unknown or unsettled, check that every place that needs such a rule has one and that the rules agree with each other.
+g. Stated results. Parts VII and VIII, and every sentence elsewhere in Parts II to VIII that says that something follows, holds, is preserved or cannot occur: check each against the definitions as worded, and seek a counterexample as in c.
+h. Requirements. Where a clause is meant to exclude a case, find the words that exclude it and put the case to them. Words that only permit exclude nothing.
+${handedOver(watch.core)}
+${RATING}
+
+${SCRIPTS(fdir + '/scripts')}
+
+${rules(`${fdir}/01_formal_core.md, scripts under ${fdir}/scripts/ and working files under ${fscratch}/`, '- Write no wording for the text. Say what a repair must do, not how it would read.', FINAL_CITE)}
+
+OUTPUT
+Write ${fdir}/01_formal_core.md. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
+
+${finalFrontMatter('the formal core (Parts II to VIII and the eleven derivations)', 'LLM-assisted. One fresh research agent read the draft alone and in order, re-derived each of the eleven derivations from the draft\'s own definitions, sought a finite counterexample to each, and read Parts II to VIII for definitions that cannot be evaluated, clauses that disagree and stated results that do not follow. It consulted the record of the batches only afterwards. <one sentence on what was not done>. A sceptic then judged what it rated serious (03_verdicts.md). The repository owner has not reviewed it.')}
+
+Then a first-level heading with the title, one sentence saying what was read and that nothing here is approved, and these sections:
+
+## 1. What was read and what was not
+## 2. The eleven derivations
+A table: Derivation | Result | Reason in one sentence | Script. Then one third-level heading "### Derivation N: result" for each, with "Claims:", "Derived from:", "Counterexample sought:" and "Reason:".
+## 3. Findings
+A table: Id | Rating | Draft lines | Finding in one sentence | Known. The ids are FC-01, FC-02 and so on, in the order of the text. A derivation that fails, that holds only with a condition the text does not state, or that you could not decide is also a finding here, with a rating. Then one third-level heading "### FC-NN: rating" for each finding, with "Text:" (the quotation), "Case:" (the small case that shows the fault), "Why it matters:", "Known:" (new; recorded as open, and where; or the consequence of a recorded answer, and which) and "What a repair must do:" (and whether the repair is determined or needs a choice that changes what the theory claims).
+## 4. The points handed over to this check
+## 5. Results stated in Parts II to VIII outside the derivations
+A table: Result | Draft line | Holds, fails or could not decide | Reason.
+## 6. What this reading did not cover
+
+WHEN YOU FINISH
+Run your scripts once more. Check your quotations: ${finalCheckCmd(fdir + '/01_formal_core.md')}. Fix every failure. Then return the structured result: the file and its length in words; for each of the eleven derivations its name, the result, the reason in one plain sentence written for the owner, and the script; for each finding its id, the rating, the draft lines, the finding in one plain sentence written for the owner, whether it is known and where, whether its repair is determined or needs a choice, and what a repair must do; for each point handed over, the point in a few words and what you found; an empty list of answers; what you did not cover; your scripts; and anything that went wrong.`
+
+const readerRestPrompt = () => `You are the second of the two readers in the final check of a revision. You have seen none of the work being done. ${FINAL_SETTING}
+
+${FINAL_DRAFT}
+
+${FINAL_DECIDED}
+
+YOUR TASK
+You take the rest of the text and the bookkeeping of the whole of it. The rest is Part 0, Part I and Parts IX to XV. The bookkeeping is this: Parts 0, XIV and XV agree with the body as it now stands; every name is defined before it is used; every clause the batches added does work; the text says nothing about its own history; every reference points where it says it does; and every recorded answer is carried out in the text. The first reader takes Parts II to VIII and the derivations of Part XVI as mathematics. You read those Parts as the body that the other Parts must agree with, and you leave their internal soundness to that reader. You judge the text as a text. You do not judge whether the theory is true, you do not reopen a recorded answer, and you write no wording for the text.
+
+${HOW_TO_READ}
+
+READ, IN THIS ORDER
+1. The draft in full, in order (about 21,000 words).
+2. The difference file in full: every amendment, with the words it changed.
+3. After your own reading: ${rev}/00_index.md in full, and the ledger, ${ledger}, section 8, from the heading "Decisions the owner has taken" to the end of the section. For a point you find, what the batch that touched the clause says about it in its 03_amendments.md and its 04_verdicts.md.
+4. The design, ${design}: sections 3 and 11.
+
+CHECK
+a. The sentences that restate the body. Part 0 says what the document claims and does not claim, what is primitive, what is an index and what is derived, and where to attack it. Part XIV collects the class, with its declared inputs, its indices and its dependence order. Part XV says what defeats the class. For every sentence in these Parts that restates, summarises or relies on a clause of the body, find the clause in the body as it now stands and compare the two. Report every disagreement. Report also what these Parts ought to mention by their own plan and do not: a declared input missing from the list, an index that is not listed, a dependence the order leaves out.
+b. Names. Every name, label and symbol is defined before its first use, or the text says where the definition comes. Start from the names the amendments introduced or changed, which the difference file shows, and then sweep the whole text. Report a name that is never defined, a name defined twice in different ways, and a name used before a definition that comes later.
+c. Work. For every sentence or clause that an amendment added, name the condition, the derivation, the attack or the later clause that uses it. A clause that nothing uses is a finding.
+d. No history. The owner asked for a text with no version history in it. List every sentence of the draft, from its line 11 on, that speaks of the document's own history: a version, a revision, an earlier or later wording, a draft, an audit, a finding, an amendment, a ledger or a decision, or wording such as "now", "no longer" or "formerly" that makes sense only against an earlier wording. The theory's own technical words (the baseline pair of a contract, a history, the revision of a contract or of an account) are not history of the document. Report a sentence the later text already had and a sentence an amendment wrote alike, and say which each is.
+e. References. Every reference to a Part, a section, a derivation, an attack, a labelled condition or a numbered item points at something that exists and that says what the reference takes it to say. The navigation header (draft lines 11 to 19) agrees with the Parts.
+f. One vocabulary of verdicts. List the words the text uses for an outcome (for example holds, fails, unsettled, unknown, absent, not assessed). Each is defined, and each has one meaning throughout. Where two Parts each give a rule for combining parts whose verdicts are not settled, the rules agree, or the text says why they differ.
+g. The rest against the amended core. For every notion a batch changed, which the difference file shows, find every use of it in Part I and in Parts IX to XIII, and check that the use still reads correctly against the definition as it now stands and conflicts with no clause.
+h. The recorded answers. For every question in the ledger's table "Questions of the repair batches", find the paragraphs of the draft that carry the answer out; the difference file names the question on the decision line of each amendment that rests on it. Report an answer that the text does not carry out, carries out only in part or contradicts, and two answers that conflict with each other.
+i. What the record calls open and closed. For each point that the index or the ledger lists as open, say whether the text still shows it. Report anything the record calls closed that the text shows open.
+${handedOver(watch.rest)}
+${RATING}
+
+${rules(`${fdir}/02_rest_and_bookkeeping.md and working files under ${fscratch}/`, '- Write no wording for the text. Say what a repair must do, not how it would read.\n- You need no script for a finite case. A short standard-library script that searches the draft for words or references is allowed under ' + fscratch + '/; it is a working file and is not cited.', FINAL_CITE)}
+
+OUTPUT
+Write ${fdir}/02_rest_and_bookkeeping.md. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
+
+${finalFrontMatter('the rest of the text and its bookkeeping (Parts 0, I and IX to XV against the body)', 'LLM-assisted. One fresh research agent read the draft alone and in order, then compared every restating sentence of Parts 0, XIV and XV with the body, checked that every name is defined before use, that every clause the amendments added is used, that the text says nothing about its own history, that every reference points where it says, and that every recorded answer is carried out. It consulted the record of the batches only afterwards. <one sentence on what was not done>. A sceptic then judged what it rated serious (03_verdicts.md). The repository owner has not reviewed it.')}
+
+Then a first-level heading with the title, one sentence saying what was read and that nothing here is approved, and these sections:
+
+## 1. What was read and what was not
+## 2. Findings
+A table: Id | Rating | Draft lines | Check | Finding in one sentence | Known. The ids are FR-01, FR-02 and so on, in the order of the text. Then one third-level heading "### FR-NN: rating" for each finding, with "Text:" (the quotation), "Against:" (the clause, the answer or the rule it fails against, with its line), "Why it matters:", "Known:" (new; recorded as open, and where; or the consequence of a recorded answer, and which) and "What a repair must do:" (and whether the repair is determined or needs a choice that changes what the theory claims).
+## 3. Parts 0, XIV and XV against the body
+A table: Sentence (draft line) | The clause of the body (draft line) | Agrees, disagrees, or the body has no such clause. Every restating sentence appears here, those that agree included.
+## 4. Names
+## 5. The clauses the amendments added, and what uses each
+A table: Amendment | Clause added (draft line) | Used by.
+## 6. Sentences about the document's own history
+## 7. The recorded answers
+A table: Question | Answer recorded | Carried out at (draft lines) | Carried out, carried out in part, not carried out or contradicted.
+## 8. The open and closed points of the record
+## 9. The points handed over to this check
+## 10. What this reading did not cover
+
+WHEN YOU FINISH
+Check your quotations: ${finalCheckCmd(fdir + '/02_rest_and_bookkeeping.md')}. Fix every failure. Then return the structured result: the file and its length in words; an empty list of derivations; for each finding its id, the rating, the draft lines, the finding in one plain sentence written for the owner, whether it is known and where, whether its repair is determined or needs a choice, and what a repair must do; for each point handed over, the point in a few words and what you found; for every question of the ledger's table its id, the result and the draft lines; the sentences about the document's own history, each with its draft line; what you did not cover; and anything that went wrong.`
+
+const readerLines = (core, rest) => {
+  const serious = [...(core.findings || []), ...(rest.findings || [])].filter((f) => f.rating === 'serious')
+  const shaky = (core.derivations || []).filter((d) => d.result !== 'holds')
+  return [
+    ...serious.map((f) => `- ${f.id} (serious; draft lines ${f.lines}; ${f.known}): ${f.statement}`),
+    ...shaky.map((d) => `- ${d.name}: ${d.result}. ${d.reason}`),
+  ].join('\n') || '- (the readers rated nothing serious and gave every derivation the result "holds")'
+}
+
+const finalScepticPrompt = (core, rest) => `You are the sceptic of the final check of a revision. You have seen none of the work being done. ${FINAL_SETTING}
+
+${FINAL_DRAFT}
+
+${FINAL_DECIDED}
+
+WHAT HAS HAPPENED
+Two readers read the draft. The first took Parts II to VIII and the eleven derivations (${fdir}/01_formal_core.md). The second took the rest of the text and its bookkeeping (${fdir}/02_rest_and_bookkeeping.md). These are the findings they rate serious, and the derivations to which the first reader gave a result other than "holds":
+${readerLines(core, rest)}
+
+YOUR TASK
+What survives you is repaired in a closing batch before the owner reads the text, and a serious defect that still stands after that keeps the text from being put in place. So try to refute each item above. An item is refuted when the text, read as it is worded, answers the reader's case: a clause the reader missed, a definition the reader misapplied, a script that encodes something other than the draft's words. An item is not refuted because a repair is easy or because the point is known. Where an item is the stated consequence of a recorded answer, say so: it is then a point for the owner and not a defect to repair, unless the text contradicts itself. When you cannot refute an item, it stands.
+
+You have two more duties. First, read the statements of the findings the readers rated moderate, and judge in full any that is serious by the scale below. Second, of the derivations to which the first reader gave the result "holds", choose the three that the amendments expose most, say why those three, and try once more to build a counterexample to each.
+
+READ, IN THIS ORDER
+1. The draft in full, in order (about 21,000 words).
+2. ${fdir}/01_formal_core.md and ${fdir}/02_rest_and_bookkeeping.md in full, with the first reader's scripts in ${fdir}/scripts/. Read them as claims, not as facts.
+3. For each item you judge: the amendments that touch its lines, in the difference file; and what the batch that wrote them says, in its 03_amendments.md and its 04_verdicts.md, with its scripts.
+4. The ledger, ${ledger}, section 8, from the heading "Decisions the owner has taken" to the end of the section, and ${rev}/00_index.md.
+5. The design, ${design}: sections 3 and 11.
+
+FOR EACH ITEM
+1. Put the reader's own case to the text yourself. Rebuild it by hand or by brute force; do not take the reader's script on trust. Does the script encode the draft's words, neither stricter nor looser?
+2. Look for what answers the case: search the whole draft for every clause that speaks to it.
+3. Give one verdict. "stands": the finding is right and its rating is right. "stands with correction": something real is there, and the statement or the rating must change; give the corrected statement and the rating it should have. "does not stand": say what in the text answers it.
+4. For an item that stands, with or without correction: say what a repair must do, and whether the repair is determined or needs a choice that changes what the theory claims. Write no wording for the text.
+
+${RATING}
+
+${SCRIPTS(fdir + '/scripts/sceptic')}
+
+${rules(`${fdir}/03_verdicts.md, scripts under ${fdir}/scripts/sceptic/ and working files under ${fscratch}/`, '- Write no wording for the text.', FINAL_CITE)}
+
+OUTPUT
+Write ${fdir}/03_verdicts.md. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
+
+${finalFrontMatter('the sceptic\'s verdicts on what the two readers rated serious', 'LLM-assisted. One fresh research agent read the draft and the two readers\' reports, tried to refute every finding the readers rated serious and every derivation they did not give the result that it holds, judged the moderate findings it held to be serious, and sought a counterexample once more to three derivations the readers held to follow. A finding the sceptic could not refute stands. <one sentence on what was not done>. No second sceptic checked a verdict. The repository owner has not reviewed it.')}
+
+Then a first-level heading with the title, one sentence saying what was judged and that nothing here is approved, and these sections:
+
+## 1. What was checked and what was not
+## 2. Verdicts
+A table: Item | The reader's rating or result | Verdict | Rating after | Reason in one sentence. Then one third-level heading "### id: verdict" for each item, with "Checked:", "Reason:" and, where it stands, "What a repair must do:" and "Determined, or needs a choice:".
+## 3. Moderate findings judged serious
+## 4. Three derivations tried once more
+A table: Derivation | Why it was chosen | Result | Counterexample or reason | Script.
+## 5. What stands
+The serious findings that stand after this check, in the order of the text, each in one sentence; or "Nothing." if none stands.
+## 6. What this check did not cover
+
+WHEN YOU FINISH
+Run your scripts once more. Check your quotations: ${finalCheckCmd(fdir + '/03_verdicts.md')}. Fix every failure. Then return the structured result: the file; for each item its id or name, the reader's rating or result, your verdict, the rating after your check, the reason in one plain sentence written for the owner, whether a repair is determined or needs a choice, and what a repair must do; the moderate findings you judged serious, each with its id and the reason; the three derivations tried once more, each with the result and the reason; the ids of the serious findings that stand, in the order of the text; your scripts; and anything that went wrong.`
+
+const READER_SCHEMA = {
+  type: 'object',
+  properties: {
+    file: { type: 'string' },
+    words: { type: 'integer' },
+    derivations: {
+      type: 'array',
+      description: 'the first reader: all eleven derivations, once each; the second reader: empty',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'for example "Derivation 7"' },
+          result: { type: 'string', enum: ['holds', 'holds only with a condition the text does not state', 'fails', 'could not decide'] },
+          reason: { type: 'string', description: 'one plain sentence' },
+          script: { type: 'string' },
+        },
+        required: ['name', 'result', 'reason'],
+      },
+    },
+    findings: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          rating: { type: 'string', enum: ['serious', 'moderate', 'minor'] },
+          lines: { type: 'string', description: 'the draft lines' },
+          statement: { type: 'string', description: 'one plain sentence' },
+          known: { type: 'string', enum: ['new', 'recorded as open', 'the consequence of a recorded answer'] },
+          known_where: { type: 'string', description: 'where the record has it, or empty' },
+          repair: { type: 'string', enum: ['determined', 'needs a choice', 'none seen'] },
+          repair_must: { type: 'string', description: 'what a repair must do, in one or two sentences; no wording' },
+        },
+        required: ['id', 'rating', 'lines', 'statement', 'known', 'repair', 'repair_must'],
+      },
+    },
+    handed_over: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          point: { type: 'string' },
+          result: { type: 'string' },
+          finding: { type: 'string', description: 'the id of the finding it became, or empty' },
+        },
+        required: ['point', 'result'],
+      },
+    },
+    answers: {
+      type: 'array',
+      description: 'the second reader: every question of the ledger table, once each; the first reader: empty',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          result: { type: 'string', enum: ['carried out', 'carried out in part', 'not carried out', 'contradicted'] },
+          lines: { type: 'string' },
+          note: { type: 'string' },
+        },
+        required: ['id', 'result', 'lines'],
+      },
+    },
+    history_sentences: { type: 'array', items: { type: 'string' }, description: 'the second reader: each sentence about the document\'s own history, with its draft line; empty if none' },
+    not_covered: strings,
+    scripts: strings,
+    problems: strings,
+  },
+  required: ['file', 'derivations', 'findings', 'handed_over', 'answers', 'not_covered', 'problems'],
+}
+
+const FINAL_SCEPTIC_SCHEMA = {
+  type: 'object',
+  properties: {
+    file: { type: 'string' },
+    verdicts: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          id: { type: 'string', description: 'the finding id, or the name of the derivation' },
+          reader: { type: 'string', description: 'the reader\'s rating or result' },
+          verdict: { type: 'string', enum: ['stands', 'stands with correction', 'does not stand'] },
+          rating_after: { type: 'string', enum: ['serious', 'moderate', 'minor', 'none'] },
+          reason: { type: 'string', description: 'one plain sentence' },
+          repair: { type: 'string', enum: ['determined', 'needs a choice', 'none'] },
+          repair_must: { type: 'string' },
+        },
+        required: ['id', 'reader', 'verdict', 'rating_after', 'reason', 'repair'],
+      },
+    },
+    raised: {
+      type: 'array',
+      description: 'moderate findings the sceptic judged serious; empty if none',
+      items: { type: 'object', properties: { id: { type: 'string' }, reason: { type: 'string' } }, required: ['id', 'reason'] },
+    },
+    tried_again: {
+      type: 'array',
+      description: 'the three derivations tried once more',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string' },
+          result: { type: 'string', enum: ['confirmed', 'refuted', 'could not decide'] },
+          reason: { type: 'string' },
+        },
+        required: ['name', 'result', 'reason'],
+      },
+    },
+    standing: { type: 'array', items: { type: 'string' }, description: 'the ids of the serious findings that stand after this check, in the order of the text' },
+    scripts: strings,
+    problems: strings,
+  },
+  required: ['file', 'verdicts', 'raised', 'tried_again', 'standing', 'problems'],
+}
+
+// ---------------------------------------------------------------------------
 // The stages
 // ---------------------------------------------------------------------------
 
-if (!root || !b || !date || !models.research) throw new Error('args needs root, batch, date and models.research')
+if (!root || !b || !date || !models.research) throw new Error('args needs root, batch (except for the stage "final"), date and models.research')
 
 if (args.stage === 'analysis') {
   phase('Analysis')
@@ -1070,6 +1413,22 @@ if (args.stage === 'repair') {
   return { stage: 'repair', batch: n, repair, recheck }
 }
 
-if (args.stage === 'final') throw new Error('the stage "final" is written when the four batches are done (plan Task 8)')
+if (args.stage === 'final') {
+  if (!prior || !prior.draft || !prior.difference || !prior.lineMap || !(prior.files || []).length) throw new Error('the stage "final" needs args.prior with files, draft, difference and lineMap')
+  phase('Final readers')
+  const [core, rest] = await parallel([
+    () => agent(readerCorePrompt(), { label: 'reader, formal core', phase: 'Final readers', model: models.research, schema: READER_SCHEMA }),
+    () => agent(readerRestPrompt(), { label: 'reader, rest and bookkeeping', phase: 'Final readers', model: models.research, schema: READER_SCHEMA }),
+  ])
+  if (!core || !core.findings || !rest || !rest.findings) return { stage: 'final', error: 'a reader returned no result; no sceptic was run', core, rest }
+  const all = [...core.findings, ...rest.findings]
+  const count = (r) => all.filter((f) => f.rating === r).length
+  const shaky = (core.derivations || []).filter((d) => d.result !== 'holds')
+  log(`final readers: ${(core.derivations || []).length} derivations re-verified, ${shaky.length} without the result "holds"; findings: ${count('serious')} serious, ${count('moderate')} moderate, ${count('minor')} minor; ${(rest.answers || []).filter((a) => a.result !== 'carried out').length} recorded answer(s) not fully carried out; ${(rest.history_sentences || []).length} sentence(s) about the document's history`)
+  phase('Final sceptic')
+  const sceptic = await agent(finalScepticPrompt(core, rest), { label: 'sceptic, final check', phase: 'Final sceptic', model: models.research, schema: FINAL_SCEPTIC_SCHEMA })
+  if (sceptic && sceptic.verdicts) log(`final sceptic: ${sceptic.verdicts.length} item(s) judged, ${sceptic.verdicts.filter((v) => v.verdict === 'does not stand').length} refuted; ${(sceptic.raised || []).length} moderate finding(s) raised to serious; ${(sceptic.standing || []).length} serious finding(s) stand`)
+  return { stage: 'final', core, rest, sceptic }
+}
 
-throw new Error('args.stage must be analysis, drafting or repair')
+throw new Error('args.stage must be analysis, drafting, repair or final')

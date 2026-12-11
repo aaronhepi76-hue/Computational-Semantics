@@ -771,7 +771,7 @@ const REJUDGE_SCHEMA = {
         properties: {
           question: { type: 'string' },
           outcome: { type: 'string', enum: ['stands', 'changes', 'open'] },
-          recommended: { type: 'string', description: 'the label of the option now recommended, or empty if open' },
+          recommended: { type: 'string', description: 'the label of the option now recommended; if the outcome is open, the label of the option that changes least in what the theory claims' },
           reason: { type: 'string' },
         },
         required: ['question', 'outcome', 'recommended', 'reason'],

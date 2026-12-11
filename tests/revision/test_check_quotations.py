@@ -126,7 +126,9 @@ def test_nfd_quotation_matches_precomposed_line(tmp_path):
 def test_range_with_hyphen_and_to_and_and(tmp_path):
     ok = _setup(tmp_path, 'Baseline lines 2-3: "not the whole alpha beta"\n')
     assert run(ok).returncode == 0
-    ok["report"].write_text('Baseline lines 1 and 5: "zero line ... fifth"\n')
+    ok["report"].write_text('Baseline lines 1 and 5: "zero line"\n')
+    assert run(ok).returncode == 0
+    ok["report"].write_text('Baseline lines 1 and 5: "fifth"\n')
     assert run(ok).returncode == 0
     # "and" names two lines, not the span: line 3 is outside both windows
     ok["report"].write_text('Baseline lines 1 and 5: "alpha beta gamma"\n')
@@ -151,3 +153,23 @@ def test_missing_input_file_exits_two_naming_the_file(tmp_path):
     files["report"] = tmp_path / "nope.md"
     proc = run(files)
     assert proc.returncode == 2 and "nope.md" in proc.stderr
+
+
+def test_and_range_does_not_match_across_the_gap_between_the_windows(tmp_path):
+    files = _setup(tmp_path, 'Baseline lines 1 and 5: "b d"\n')
+    files["baseline"].write_text("a\nb\nc\nd\ne\nf\n", encoding="utf-8")
+    proc = run(files)
+    assert proc.returncode == 1 and "failures 1" in proc.stdout
+    files["report"].write_text('Baseline lines 1 and 5: "a b"\n')
+    assert run(files).returncode == 0
+    files["report"].write_text('Baseline lines 1 and 5: "d e"\n')
+    assert run(files).returncode == 0
+
+
+def test_file_that_is_not_utf8_exits_two_naming_the_file(tmp_path):
+    for key in ("later", "report", "baseline"):
+        files = _setup(tmp_path / key if (tmp_path / key).mkdir() is None else tmp_path, "")
+        files[key].write_bytes(b"ab\xff\xfecd\n")
+        proc = run(files)
+        assert proc.returncode == 2, key
+        assert str(files[key]) in proc.stderr and len(proc.stderr.strip().split("\n")) == 1, key

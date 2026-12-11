@@ -285,7 +285,20 @@ def _cell(value: str | None) -> str:
     return (value or "").replace("|", "\\|")
 
 
-def _mark_words(old: str, new: str) -> str:
+def choose_marks(old: list[str], new: list[str]) -> tuple[str, str, str, str]:
+    """The four marks (removed open, removed close, added open, added close) for one
+    amendment: [- -] {+ +}, each lengthened by one sign while either text contains any of them."""
+    text = "\n".join(old) + "\n" + "\n".join(new)
+    n = 1
+    while True:
+        marks = ("[" + "-" * n, "-" * n + "]", "{" + "+" * n, "+" * n + "}")
+        if not any(m in text for m in marks):
+            return marks
+        n += 1
+
+
+def _mark_words(old: str, new: str, marks: tuple[str, str, str, str]) -> str:
+    ro, rc, ao, ac = marks
     a = re.findall(r"\S+|\s+", old)
     b = re.findall(r"\S+|\s+", new)
     out: list[str] = []
@@ -294,18 +307,19 @@ def _mark_words(old: str, new: str) -> str:
             out.append("".join(a[i1:i2]))
             continue
         if i2 > i1:
-            out.append("[-" + "".join(a[i1:i2]) + "-]")
+            out.append(ro + "".join(a[i1:i2]) + rc)
         if j2 > j1:
-            out.append("{+" + "".join(b[j1:j2]) + "+}")
+            out.append(ao + "".join(b[j1:j2]) + ac)
     return "".join(out)
 
 
-def word_diff(old: list[str], new: list[str]) -> list[str]:
-    """Word-level marks in the style of git diff --word-diff: [-removed-]{+added+}.
+def word_diff(old: list[str], new: list[str], marks: tuple[str, str, str, str] | None = None) -> list[str]:
+    """Word-level marks in the style of git diff --word-diff (see choose_marks for the marks).
     One marked line per paragraph pair when both blocks have as many lines, else one marked block."""
+    marks = marks or choose_marks(old, new)
     if len(old) == len(new):
-        return [_mark_words(o, n) for o, n in zip(old, new)]
-    return _mark_words("\n".join(old), "\n".join(new)).split("\n")
+        return [_mark_words(o, n, marks) for o, n in zip(old, new)]
+    return _mark_words("\n".join(old), "\n".join(new), marks).split("\n")
 
 
 def build_difference(
@@ -345,9 +359,19 @@ def build_difference(
             out += [f"{label}:", "", opener, *block, closer, ""]
         if am.kind == "replace":
             assert am.old is not None and am.new is not None
-            marked = word_diff(am.old, am.new)
+            ro, rc, ao, ac = marks = choose_marks(am.old, am.new)
+            marked = word_diff(am.old, am.new, marks)
             opener, closer = _fence(marked)
-            out += ["Changed words:", "", opener, *marked, closer, ""]
+            out += [
+                "Changed words:",
+                "",
+                f"Removed words are marked {ro}like this{rc} and added words {ao}like this{ac}.",
+                "",
+                opener,
+                *marked,
+                closer,
+                "",
+            ]
     out += ["", "# Unified difference of the two bodies", ""]
     diff = list(difflib.unified_diff(old_body, new_body, "later_text_body", "draft_body", lineterm="", n=3))
     opener, closer = _fence(diff)

@@ -12,7 +12,8 @@ A quotation line has one of the forms
     Deutsch p. N: "words"              (also "pp. N to M" or "p. N-M")
 A quotation passes when its comparison skeleton occurs at the stated line or page,
 one line or page either side allowed ("lines N and M" means those two lines, each
-with one either side, not the span). The skeleton is the text after Unicode NFC
+with one either side, not the span; the whole quotation must lie inside one of the two
+windows, never across them). The skeleton is the text after Unicode NFC
 normalisation and lower-casing, reduced to letters, digits, the ASCII signs in
 KEPT_ASCII_SIGNS and every non-ASCII character of Unicode category Sm.
 What the check therefore does not see: quotation marks and apostrophes, hyphens and
@@ -60,12 +61,25 @@ def pieces(quote: str) -> list[str]:
     return [p for p in re.split(r"\.\.\.|…|\[…\]|\[\.\.\.\]", quote) if skel(p)]
 
 
+class InputError(Exception):
+    """An input file cannot be read; the message names the file."""
+
+
+def read_text(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise InputError(f"cannot read {path}: not valid UTF-8") from None
+    except OSError as exc:
+        raise InputError(f"cannot read {path}: {exc.strerror or exc}") from None
+
+
 def read_lines(path: Path) -> list[str]:
-    return path.read_text(encoding="utf-8").split("\n")
+    return read_text(path).split("\n")
 
 
 def read_pages(path: Path) -> dict[int, str]:
-    parts = re.split(r"\[\[page (\d+)\]\]", path.read_text(encoding="utf-8"))
+    parts = re.split(r"\[\[page (\d+)\]\]", read_text(path))
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}
 
 
@@ -74,8 +88,8 @@ def check_lines(name: str, lines: list[str], spans: list[tuple[int, int]], quote
     parts = pieces(quote)
     if not parts:
         return "empty quotation"
-    haystack = skel("\n".join(l for a, b in spans for l in lines[max(0, a - 2) : b + 1]))
-    if all(skel(p) in haystack for p in parts):
+    windows = [skel("\n".join(lines[max(0, a - 2) : b + 1])) for a, b in spans]
+    if any(all(skel(p) in w for p in parts) for w in windows):
         return None
     where = [i + 1 for i, l in enumerate(lines) if all(skel(p) in skel(l) for p in parts)]
     return f"not at {name} line {spans[0][0]} (found at: {where[:4] or 'nowhere'})"
@@ -85,8 +99,8 @@ def check_pages(pages: dict[int, str], spans: list[tuple[int, int]], quote: str)
     parts = pieces(quote)
     if not parts:
         return "empty quotation"
-    haystack = skel("".join(pages.get(p, "") for a, b in spans for p in range(a - 1, b + 2)))
-    if all(skel(p) in haystack for p in parts):
+    windows = [skel("".join(pages.get(q, "") for q in range(a - 1, b + 2))) for a, b in spans]
+    if any(all(skel(p) in w for p in parts) for w in windows):
         return None
     where = [p for p in sorted(pages) if all(skel(x) in skel(pages[p]) for x in parts)]
     return f"not at book page {spans[0][0]} (found at: {where[:4] or 'nowhere'})"
@@ -118,9 +132,8 @@ def main(argv: list[str] | None = None) -> int:
         }
         pages = read_pages(args.book) if args.book else None
         reports = [(path, read_lines(path)) for path in args.files]
-    except (OSError, UnicodeDecodeError) as exc:
-        name = getattr(exc, "filename", None) or "an input file"
-        print(f"error: cannot read {name}: {exc.strerror if isinstance(exc, OSError) else exc}", file=sys.stderr)
+    except InputError as exc:
+        print(f"error: {exc}", file=sys.stderr)
         return 2
 
     total_failures = 0

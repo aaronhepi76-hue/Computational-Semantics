@@ -408,15 +408,88 @@ def test_difference_file_marks_the_one_changed_word(tmp_path):
     assert proc.returncode == 0, proc.stderr
     diff = (out / "difference_from_later_text.md").read_text()
     assert "Changed words" in diff
-    marked = [l for l in diff.split("\n") if "[-" in l]
+    marked = [l for l in diff.split("\n") if "[-" in l and "like this" not in l]
     assert len(marked) == 1 and marked[0].count("[-") == 1
     assert "[-word20-]{+CHANGED+}" in marked[0]
     assert marked[0].replace("[-word20-]{+CHANGED+}", "word20") == " ".join(words)
 
 
-def test_word_marks_use_one_block_when_the_paragraphs_differ_in_number():
-    marked = brd.word_diff(["a b", "c d"], ["a b", "c", "e d"])
-    assert any("{+" in l for l in marked)
+def read_marks(marked: str, marks: tuple[str, str, str, str]) -> tuple[str, str]:
+    """Read a marked block left to right: an opening mark, then everything up to the first
+    closing mark. Return (old text, new text) with the marks and the other side's runs removed."""
+    ro, rc, ao, ac = marks
+    old, new, i = [], [], 0
+    while i < len(marked):
+        for opener, closer, sides in ((ro, rc, (old,)), (ao, ac, (new,))):
+            if marked.startswith(opener, i):
+                end = marked.index(closer, i + len(opener))
+                for side in sides:
+                    side.append(marked[i + len(opener) : end])
+                i = end + len(closer)
+                break
+        else:
+            old.append(marked[i])
+            new.append(marked[i])
+            i += 1
+    return "".join(old), "".join(new)
+
+
+WORD_MARK_CASES = {
+    "latex": (
+        ["Let $x \\in [0,1]$ and $f(x) = x+1$."],
+        ["Let $x \\in [-1,1]$ and $f(x) = x^{+}+1$."],
+    ),
+    "marks_already_in_text": (
+        ["keep [-- and --] and {++ and ++} here old"],
+        ["keep [-- and --] and {++ and ++} here new"],
+    ),
+    "single_minus": (["a - b"], ["a + b"]),
+    "single_plus_and_minus_words": (["x + y - z"], ["x - y + z"]),
+    "ends_in_minus": (["the pre- fix"], ["the pre-- fix"]),
+    "begins_with_bracket": (["see here"], ["see ]here"]),
+    "whitespace_only": (["a  b"], ["a b"]),
+    "different_line_counts": (["one two", "three four"], ["one two", "three", "five four", "six"]),
+}
+
+
+@pytest.mark.parametrize("case", sorted(WORD_MARK_CASES))
+def test_word_marks_round_trip_to_old_and_new(case):
+    old, new = WORD_MARK_CASES[case]
+    marks = brd.choose_marks(old, new)
+    marked = "\n".join(brd.word_diff(old, new))
+    assert read_marks(marked, marks) == ("\n".join(old), "\n".join(new))
+
+
+def test_marks_grow_until_they_occur_in_neither_text():
+    assert brd.choose_marks(["plain"], ["words"]) == ("[-", "-]", "{+", "+}")
+    old, new = WORD_MARK_CASES["marks_already_in_text"]
+    assert brd.choose_marks(old, new) == ("[---", "---]", "{+++", "+++}")
+
+
+def test_word_marks_use_one_block_when_the_paragraphs_differ_in_number(tmp_path):
+    old, new = WORD_MARK_CASES["different_line_counts"]
+    text = "\n".join(old)
+    proc, out = build(tmp_path, text + "\n", amendment_text("1.01", "replace", old=old, new=new))
+    assert proc.returncode == 0, proc.stderr
+    diff = (out / "difference_from_later_text.md").read_text()
+    block = diff.split("Changed words:\n\n", 1)[1].split("~~~text\n", 1)[1].split("\n~~~\n", 1)[0]
+    assert diff.count("Changed words:") == 1
+    assert read_marks(block, brd.choose_marks(old, new)) == ("\n".join(old), "\n".join(new))
+
+
+def test_difference_file_states_the_marks_in_use(tmp_path):
+    proc, out = build(tmp_path, "x\n", amendment_text("1.01", "replace", old=["x"], new=["y"]))
+    assert proc.returncode == 0, proc.stderr
+    diff = (out / "difference_from_later_text.md").read_text()
+    assert "Removed words are marked [-like this-] and added words {+like this+}." in diff
+    old, new = WORD_MARK_CASES["latex"]  # contains "[-" and "+}", so the marks grow once
+    proc, out = build(tmp_path / "latex", old[0] + "\n", amendment_text("1.01", "replace", old=old, new=new)) if (tmp_path / "latex").mkdir() is None else (None, None)
+    diff = (out / "difference_from_later_text.md").read_text()
+    assert "Removed words are marked [--like this--] and added words {++like this++}." in diff
+    old, new = WORD_MARK_CASES["marks_already_in_text"]
+    proc, out = build(tmp_path / "grown", old[0] + "\n", amendment_text("1.01", "replace", old=old, new=new)) if (tmp_path / "grown").mkdir() is None else (None, None)
+    diff = (out / "difference_from_later_text.md").read_text()
+    assert "Removed words are marked [---like this---] and added words {+++like this+++}." in diff
 
 
 def test_fence_grows_for_a_tilde_line_indented_up_to_three_spaces(tmp_path):
@@ -437,3 +510,16 @@ def test_provenance_line_in_draft_and_difference_front_matter(tmp_path):
     assert draft[HEADER_LINES_IN_DRAFT - 1] == "" and draft[HEADER_LINES_IN_DRAFT] == "x"
     diff = (out / "difference_from_later_text.md").read_text().split("\n")
     assert method in diff[:8]
+
+
+def test_unreadable_later_text_and_amendment_file_are_named(tmp_path):
+    later = tmp_path / "later.md"
+    later.write_bytes(b"\xff\xfe\n")
+    proc = run_cli("--later", later, "--check")
+    assert proc.returncode == 2 and str(later) in proc.stderr
+    good, _ = make_later(tmp_path, "x\n")
+    _, sha = make_later(tmp_path, "x\n")
+    bad = tmp_path / "amend.md"
+    bad.write_bytes(b"\xff\xfe\n")
+    proc = run_cli("--later", good, "--amendments", bad, "--check", "--expect-sha256", sha)
+    assert proc.returncode == 2 and str(bad) in proc.stderr

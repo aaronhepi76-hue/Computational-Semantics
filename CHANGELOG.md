@@ -4,6 +4,39 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-11
 
+### CFS revision: batch 2 (the account) done
+- `semantics/spec/05_revision/batch_2/`: the analysis (nineteen findings re-checked, four of
+  them new and carried from batch 1; five determined repairs; ten questions), ten runs of
+  the kernel's two modes, thirty-four amendments, the sceptics' verdicts and the list of
+  what the harness would need. The amendments change Part II (which component assigns a
+  port, the input and observation roles, composites in role comparisons), Part III (scope
+  and exclusions), Part IV (the map class of a claim over transports, the interpretation in
+  the representation clause, violation and surprise), Part V (question fidelity,
+  non-circular dependence, non-vacuity, standards), Part VI, Part XIV (declared inputs, the
+  rule for a verdict that depends on a missing input, the dependence order) and
+  Derivations 4 and 10.
+- `semantics/spec/05_revision/draft/`: the draft after batch 2, generated from the later
+  text and the amendments of batches 1 and 2 (76 amendments; 870 lines in, 873 out).
+  Neither the later text nor the baseline was edited, and nothing under `src/` or `tests/`
+  changed.
+- Eleven questions that change what the theory claims were answered in the owner's place
+  and can be reversed (ledger, table "Questions of the repair batches", R2.1 to R2.11; the
+  last came up in the repair round). Fifteen rulings, the sceptics' doubts about the answers
+  and what is open are recorded under that table.
+- Still failing after the one repair round, and carried to batch 3: Derivation 10's closing
+  claim is not derived, because its representation claim depends on a declared
+  interpretation that the derivation does not state. Carried to batch 4: the representation
+  claims that declare no map class or interpretation, and where the judgment of structural
+  non-restatement stands among the declared inputs. Batch 2's amendments file was not edited
+  after the re-check; the index names the four places where it says more than the re-check
+  confirmed.
+- Finding A-09 of batch 1 is now amended: batch 2 fixed what a composite of two edits sets
+  and replaces where a role comparison reads it, and settled the word "assigns".
+- `workflows/revision_batches.json`: the items batch 2 leaves to batches 3 and 4.
+- Cost of batch 2 in agent tokens: 1,718,688 (analysis and code runs 512,418; a correction
+  of the analysis, which had called recorded answers the owner's, 96,459; drafting and
+  sceptic 530,849; repair round and re-check 578,962).
+
 ### CFS revision: batch 1 (the base) done
 - `semantics/spec/05_revision/batch_1/`: the analysis (seventeen findings re-checked, one
   of them new; ten determined repairs; five questions), twelve runs of the kernel's two

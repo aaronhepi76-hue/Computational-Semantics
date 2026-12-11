@@ -688,14 +688,15 @@ before drafting (Decision 4) and can reverse the answer.
 | R1.6 | Must the edit that the second downstream condition tests set the port w alone and change nothing else? | A: The edit sets w alone and replaces only the components that assign the ports it sets, as the edit of the first condition does.; B: The edit replaces only the components that assign the ports it sets and may set other ports with w, though not u.; C: Leave later line 140 as it is and report the wrong verdict as open. | Option A | Left to the recommendation (ruling 13 below, made in the repair round on the sceptic's suggestion and tested against option B by search); the owner can reverse it | A-09 (the second condition of downstream) |
 | R2.1 | When one condition of an account, a role or a standard depends on a missing input, is the whole verdict settled wherever every way of supplying that input gives the same answer? | A: Completion: a verdict is settled when every joint way of supplying the missing inputs gives the same verdict, and is unsettled otherwise. This applies to accounts, roles, standards and Part VI.; B: Strong Kleene, condition by condition: any false condition makes the whole false, all true conditions make it true, and anything else is unsettled.; C: Weak Kleene: any unsettled condition makes the whole verdict unsettled. | Option A | Left to the recommendation (evidence of the owner's intent in the text at later line 714; it also agrees with the answer recorded for R1.3, which was itself left to the recommendation); the owner can reverse it | A-08; audit 11, problem 8; what remains of D-02 in the text; ledger item A4 |
 | R2.2 | For a query whose answer is not one value per solution, such as a statement about a whole family or a fibre, what does reading that query through the map mean? | A: Only a query whose answer is the set of values it reads from the in-scope solutions is read through the map.; B: A query is a reading of each solution, combined by an operation on sets that carries over unchanged to the model; the per-valuation condition applies to the reading, pair by pair.; C: Set-level factorization: pairs whose in-scope solution sets have the same image must have the same answer. | Option B | Left to the recommendation (evidence of the owner's intent: later lines 348, 374 and 467); the owner can reverse it | A-06 (how the query read through the map is typed); ledger item A12 |
-| R2.3 | Is a violation a wrong expectation at a pair, or any failure of fidelity at that pair? | A: A violation is a wrong expectation at a pair of the declared contract. Once the pairs of the history are said to be coupled pairs, the claim that violations inside the history are designed error or malfunction follows.; B: A violation is any failure of fidelity at the pair, as in the baseline, and the reference to the query is dropped.; C: A violation is a failure of whole-system fidelity at the pair, with no reference to the query. | Option A | Left to the recommendation (evidence of the owner's intent: later lines 236 and 320, and Derivation 10); the owner can reverse it | B-07, B-14; with determined repair W2.2, ledger item B9 |
+| R2.3 | Is a violation a wrong expectation at a pair, or any failure of fidelity at that pair? | A: A violation is a wrong expectation at a pair of the declared contract. Once the pairs of the history are said to be coupled pairs, the claim that violations inside the history are designed error or malfunction follows.; B: A violation is any failure of fidelity at the pair, as in the baseline, and the reference to the query is dropped.; C: A violation is a failure of whole-system fidelity at the pair, with no reference to the query. | Option A. The repair round found that the option's second sentence does not hold without a limit: the claim about violations inside the history is made only within the limit that R2.11 records | Left to the recommendation (evidence of the owner's intent: later lines 236 and 320, and Derivation 10); the owner can reverse it | B-07, B-14; with determined repair W2.2, ledger item B9 |
 | R2.4 | Is the declared interpretation in the representation clause separate from the transport's own translation, and if it is, must the two agree? | A: The interpretation is simply the transport's translation on the carrier contract, not a separate datum.; B: The interpretation is declared, must agree with the transport's translation on the carrier contract, and is listed among the declared inputs.; C: Keep the interpretation as a reading aid that enters no formal clause. | Option B | Left to the recommendation (evidence of the owner's intent: later lines 297, 299 and 305); it adds a condition to the representation clause (R); the owner can reverse it | B-06; audit 11, problem 5; ledger item B6 |
 | R2.5 | When a contract leaves out admitted changes and no scope is stated, is the account unsettled, or does it fail because the exclusion is silent? | A: A missing scope means the target's admitted changes were not supplied, so the account is unsettled. Where they were supplied and some are left out without a stated scope, the exclusion is silent and the account fails non-vacuity.; B: No stated scope always leaves the account unsettled.; C: No stated scope means the claim covers every admitted change, so any omission fails, and the claim is refused when the admitted changes are unknown. | Option A | Left to the recommendation (evidence of the owner's intent: later lines 65 and 372; it is also the option this ledger recommends for item A3); the owner can reverse it | A-03; the text side of D-09; ledger item A3 |
 | R2.6 | When a claim states an exclusion but gives no reason for it, does the account hold with the defect on record, stay unsettled, or fail? | A: The account holds at its stated scope. Whether the restriction is appropriate is a separate claim, unsettled until a reason is given and never certified by the semantics.; B: The account stays unsettled until a reason is supplied.; C: An exclusion without a reason makes the account fail. | Option A | Left to the recommendation (default: least change; the text's evidence points both ways); the owner can reverse it | A-05; the rest of D-09's text side; audit 11, problem 9 |
 | R2.7 | Under a declared standard, when a pair fails and no contrast class contains it, is the standard met with the failure reported, failed, or unsettled? | A: The standard is met or not, class by class, as defined. Uncovered failures are reported and may never be cited as covered.; B: Any failure in the uncovered region fails the standard.; C: A failure in the uncovered region leaves the standard unsettled. | Option A | Left to the recommendation (evidence of the owner's intent: the definition at later line 388; the later text follows this ledger's recommendation on item B3, which the owner has not answered); the owner can reverse it | D-11 (its text side); ledger item B3 |
-| R2.8 | Is the component that assigns each port part of an organization's data, may one component assign several ports, and may an edit read by a role comparison replace a component that assigns a port the edit does not set? | A: Assignment is part of the organization's data. Each port has at most one assigning component, and a component may assign several ports. Role comparisons read only edits that set every port assigned by each component they replace.; B: Each component assigns at most one port.; C: Leave the word undefined and claim no roles where a component assigns several ports. | Option A | Left to the recommendation (evidence of the owner's intent: later lines 123 and 834); the owner can reverse it | N2-03 (the undefined word "assigns"; carried from batch 1) |
+| R2.8 | Is the component that assigns each port part of an organization's data, may one component assign several ports, and may an edit read by a role comparison replace a component that assigns a port the edit does not set? | A: Assignment is part of the organization's data. Each port has at most one assigning component, and a component may assign several ports. Role comparisons read only edits that set every port assigned by each component they replace.; B: Each component assigns at most one port.; C: Leave the word undefined and claim no roles where a component assigns several ports. | Option A. As corrected in the repair round (rulings 1 and 2 of batch 2 below): the rule does not reach the definition of an input, and a role condition whose only edits it leaves unread is unknown, not failed | Left to the recommendation (evidence of the owner's intent: later lines 123 and 834); the owner can reverse it | N2-03 (the undefined word "assigns"; carried from batch 1) |
 | R2.9 | Must the edit that witnesses non-circular dependence leave untouched the component that assigns the queried port, or need it only avoid setting that port? | A: The witnessing edit replaces no component that assigns a queried port.; B: Keep the current words, so only an edit that sets the queried port is excluded.; C: The witnessing edit replaces no component that touches a queried port at all. | Option A | Left to the recommendation (evidence of the owner's intent: later lines 370 and 727); the owner can reverse it | N2-01 (the block witness after batch 1's definition of setting a port; carried from batch 1) |
 | R2.10 | Is structural non-restatement decided by a stated relational criterion, by a judgment read through the text's examples, or by the kernel's rule? | A: State a relational test for restatement, for example a clamp test limited to components that touch the queried port.; B: Make structural non-restatement a criticizable judgment read through the text's examples, and narrow the claim that every condition is relational so that it covers only the other conditions.; C: Adopt the kernel's strengthened rule as the meaning of the clause. | Option B | Left to the recommendation (default: least change; the evidence does not choose); it narrows the sentence that every condition of the account is relational; the owner can reverse it | D-04; ledger items A2, A5 and A6 |
+| R2.11 | Is the expectation read on the simulation organization as a whole, as later line 319 says, or on its assembled active organization, so that every violation inside the history is designed error or malfunction? | A: Keep the expectation on the simulation organization as a whole, and claim that a violation inside the history is designed error or malfunction only for an organization with no component outside its active set and its background; such a violation is never surprise.; B: Read the expectation on the assembled active organization, which changes later line 319, so that the claim holds without the limit.; C: Keep later line 319 and require the selected transport's simulation organization to have no component outside its active set and its background. | Option A | Left to the recommendation (evidence of the owner's intent: later line 319; the owner's sentence at later line 323 points the other way, and option A changes least); raised in the repair round (ruling 4 of batch 2 below); the owner can reverse it | B-14, with R2.3 |
 
 ### Batch 1: rulings made in the owner's place
 
@@ -799,3 +800,167 @@ The detail is in section 5 and the later sections of
 - **Derivation 11.** Its displays carry the projections; its prose after them still names
   the model's solution set and not its projection. Batch 3 re-checks the derivation as a
   whole.
+
+### Batch 2: rulings made in the owner's place
+
+The rule is the one stated for batch 1: take the option that the owner's own text and
+recorded decisions support best and, where they do not decide, the option that changes least
+in what the theory claims. The files of batch 2 cite rulings 1 to 10 by number. Rulings 11
+to 15 were made on the re-check, after the repair round, and no file of the batch cites
+them. Each can be reversed by the owner.
+
+| No. | Ruling in one plain sentence | Ground | Carried out by |
+|---|---|---|---|
+| 1 | The rule of R2.8 that leaves some edits unread applies to role comparisons and not to the definition of an input. | The recorded answer to R2.8 speaks of role comparisons only. | 2.03 |
+| 2 | A role condition whose only edits that rule leaves unread is unknown, not failed. | The analysis gave "unknown" as the cost of option A, and the sceptic's cases show a settled wrong verdict otherwise. | 2.03 |
+| 3 | The amendment that makes a claim over transports declare its map class stays; Derivation 10 declares the unrestricted class, and the other claims that declare no class are listed for the owner. | Determined repair W2.3, and the later text's own sentence at later line 356 that an undeclared map class leaves the assessment unsettled. | 2.11, 2.30; section 9, point 3 of the amendments file |
+| 4 | The claim that a violation inside the history is designed error or malfunction is limited to a simulation organization with no component outside its active set and its background; the definition of the expectation is not changed. | Least change; the choice is question R2.11 in the table above. | 2.15 |
+| 5 | The answer to R2.9 stays unless the text itself presents an account whose only witnesses replace the component that assigns a queried port and which cannot be kept by data the text's own words support; Derivation 10 says what its query reads. | Two agents left option A standing, so it is changed only if the owner's own text demands it; the search of the text found no such case. | 2.19, 2.33; section 9, point 5 of the amendments file |
+| 6 | The sentence that each condition of an account is relational is narrowed at the head of Part V as it was in the clause itself, the invariance of the judgment is stated as a requirement, and the map class joins what (R) depends on; where the judgment stands among the declared inputs goes to batch 4. | The draft must agree with itself after every batch; group 9 of batch 4 covers the declared inputs and Derivation 6. | 2.20, 2.31, 2.32 |
+| 7 | The scope of a contract is missing only when the target's admitted changes have not been supplied; the sentence on silent exclusions stays. | The recorded answer to R2.5. | 2.26 |
+| 8 | For a role, "unknown" is one of the verdicts that the completion rule compares. | The words of the completion rule (draft line 714) decide it. | 2.34 |
+| 9 | Three points are recorded and not repaired in batch 2: the input role reads the admitted edits and not the contract; what a composite sets outside the role comparisons; who supplies the map class in Part XII. | The first is the later text's own definition; the other two lie in parts that batch 3 re-checks. | section 9, point 9 of the amendments file |
+| 10 | A script cited for a status must encode the words of the amendment and nothing stricter, and the table of outcomes gives what the repair round leaves. | A status that rests on a stricter encoding says more than was checked. | sections 4 and 5 of the amendments file; the four scripts named `b2r_` |
+| 11 | Batch 2 gets no second correction: the one point that still fails, Derivation 10's closing claim, is carried to batch 3 as a determined repair, with three more points of the same derivation. | The repair is tied to the direction of the transport in (R), which batch 3 settles for the same derivation; a further round would take batch 2 past the stop at 2 million tokens; batch 3 builds on this draft and its sceptic checks the result. | carried to batch 3 |
+| 12 | The representation claims of Parts IX to XIII and of Derivation 5 that declare neither a map class nor an interpretation go to batch 4, and the answers to R2.4 and W2.3 stay as recorded. | Group 9 of batch 4 covers the declared inputs. | carried to batch 4 |
+| 13 | The four points of record that the re-check found in the amendments file are stated here and in the index, and the file is not edited again. | They change nothing in the draft, and an edit of the record alone would need a further agent run. | "what is open" below; the index |
+| 14 | The two senses of the word "settled" go to batch 4. | Batch 4 re-reads Part XIV. | carried to batch 4 |
+| 15 | R2.11 is entered as left to the recommendation, with the cost the re-check added to its option A. | Decision 4. | the table above |
+
+Batch 2 had one repair round, as the design says. What its re-check still found failing was
+not sent back (ruling 11).
+
+One correction was made outside the repair round. The analysis of batch 2 called the answers
+recorded for batch 1 "the owner's answers" and said that the owner had answered two items of
+this ledger. Neither was so. The file was corrected before drafting, by thirteen exact
+replacements of attributions and nothing else, and the batch script now tells every agent to
+call an answer the owner's only where this ledger has the owner's words.
+
+### Batch 2: what the sceptics found against the answers taken
+
+No answer was shown to be wrong by a case that the text itself presents. Two answers cost
+more than their analysis said (R2.8 and R2.9). One consequence claimed for R2.3 turned out
+false and was limited (R2.11). For R2.5 the sceptic found words of the later text that the
+analysis had not weighed. The detail is in sections 5 and 9 of
+`semantics/spec/05_revision/batch_2/04_verdicts.md` and in section 9 of
+`semantics/spec/05_revision/batch_2/03_amendments.md`.
+
+- **R2.1 (a verdict is settled where every way of supplying the missing inputs agrees).** The
+  rule reaches further than the analysis said. Every claim that ranges over transports and
+  declares no map class is unsettled wherever its verdict depends on the class, and after
+  R2.4 the same holds for a representation claim that states no interpretation. The text
+  makes such claims in Parts IX to XIII and in Derivations 5 and 10.
+- **R2.2 (a query is a reading of each solution, combined by an operation on sets).** The
+  later text's definition of a query (later line 191) lets a query read the target's
+  component structure. The answer gives no account of such a query, and the definition is
+  evidence that such queries were meant to be asked. The analysis states this cost.
+- **R2.3 (a violation is a wrong expectation at a pair of the declared contract).** A
+  violation, and so surprise, is undefined wherever the system's query is not the query
+  induced through its transport, so a system whose map merges states that the query tells
+  apart can never be surprised. The claim that every violation inside the history is designed
+  error or malfunction did not follow as the answer said; see R2.11.
+- **R2.4 (the interpretation is declared and must agree with the transport's translation).**
+  With the agreement required, the interpretation carries no information beyond the
+  translation. The answer differs from option A only in listing the interpretation as an
+  input and in failing a claim whose interpretation disagrees. Its cost appeared in the
+  re-check: a representation claim that states no interpretation is unsettled, and
+  Derivation 10 states none.
+- **R2.5 (a missing scope leaves the account unsettled only when the admitted changes were
+  not supplied).** The analysis said the answer would be shown wrong by a statement of the
+  owner's that a scope is a declared input in its own right. The later text lists "the scope
+  of a contract and what makes a restriction appropriate (Part III);" among the declared
+  inputs (later line 712), and the analysis did not weigh it.
+- **R2.6 (an exclusion without a reason leaves the account standing at its stated scope).**
+  Once a reason is supplied, the claim that the restriction is appropriate still gets no
+  verdict from the semantics, so "unsettled until a reason is given" names no state that
+  follows.
+- **R2.7 (a standard is met class by class).** A standard may be met while every pair of the
+  uncovered region fails. The analysis states this.
+- **R2.8 (one component may assign several ports).** No role can be established for a port
+  whose assigning component assigns another port, whatever the contract holds: every edit
+  that sets such a port alone replaces a component that assigns a port it does not set, so no
+  role comparison reads it, and the role is unknown. The analysis had said that such roles
+  were unknown only until the contract held more edits. In Derivation 10 this reaches the
+  initial-state components, the persistence components of the constructed organization and
+  its readout; no claim of the derivation reads a role of a port they assign. Option B of
+  R2.8 (one port to a component) would avoid the cost.
+- **R2.9 (the witnessing edit replaces no component that assigns a queried port).** An
+  account whose only active commitment is the law that assigns the answer, with its input
+  declared as assembly background, has no witness and fails non-circular dependence; with the
+  same input declared active it passes. The verdict turns on that declaration. No example of
+  the text has that form, and the repair round's search of the text found no account that
+  the answer cannot keep; the two balances of Part VII (later line 451) keep a witness only
+  on data the text supports but does not state. The amendments file sets three wordings side
+  by side on six cases (its section 9, point 5). A narrower wording, under which the edit
+  neither sets a queried port nor deletes its assigning component, would accept the one-law
+  account with a background input. It would also let the restating case of later line 370
+  pass the witness, and the bell beside the tide too when its contract holds a changed rule
+  of the bell's component, which leaves both to the judgment of R2.10. The table's row for
+  the bell says "fails" under the narrower wording; that holds only for a contract without
+  such a rule.
+- **R2.10 (structural non-restatement is a judgment read through the text's examples).**
+  Derivation 6, the sentences that everything else is derived (later lines 53 and 710) and
+  the entry for (E) in the dependence order do not yet allow for a judged clause. Where no
+  judgment has been made, the account has no verdict, because the judgment is not a declared
+  input and the completion rule does not reach it. A judged clause is harder to bring to a
+  decision on a new case than a relational test would be. Under the answer to R2.9 the
+  judgment decides none of the text's own examples that the witness leaves open. The later
+  text's own sentence at later line 362 called every conjunct relational, which leans against
+  this answer. Batch 4 takes up the drafter's three options: list the judgment among the
+  declared inputs, narrow Derivation 6, or reverse R2.10.
+- **R2.11 (the expectation stays on the simulation organization as a whole).** For a
+  simulation organization with an idle wrong part, a violation inside the history has no
+  classification. No case in the text meets the limit by a stated fact: neither Derivation 4
+  nor Derivation 10 says whether its simulation organization has a component outside its
+  active set and its background. The later text's own sentence at later line 323 makes the
+  claim without a limit, which option B would keep.
+
+### Batch 2: what is open after it
+
+- **Derivation 10's closing claim (still fails).** The re-check could not confirm that
+  explanatory knowledge is derived in the episode. Deployment needs a representation, the
+  representation clause now requires a declared interpretation that agrees with the
+  transport's translation (R2.4), and the derivation states no interpretation, so the
+  representation is unsettled under the completion rule. The repair is determined: the
+  derivation states that the interpretation of its representation claim is the translation of
+  its transport on that transport's contract. It is carried to batch 3 together with three
+  points of the same derivation. The representation clause reads a transport from the
+  carrier's organization to the content, while the derivation's transport runs the other way,
+  and the derivation does not say which transport the clause is applied to. The constructed
+  organization now has occupancy ports, so its transport is faithful at the occlusion only if
+  it translates an occlusion into the matching edit of the readout, which the derivation does
+  not say. And the derivation does not say whether an occlusion hides its cell at every step.
+- **Four places where batch 2's amendments file says more than the re-check confirmed
+  (ruling 13).** Section 4 of `batch_2/03_amendments.md` says that the closing claim above
+  holds. The table of its section 5 gives D-04 and B-14 as "amended"; the outcomes are
+  "amended in part" and "amended for the limited case", as the index gives them. Its section
+  9, point 3, lists the claims that declare no map class and does not say that the same holds
+  for claims that state no interpretation. The table of its section 9, point 5, does not say
+  which contract the row for the bell uses (see R2.9 above).
+- **Representation claims that declare no map class or no interpretation.** Later lines 508,
+  516 to 522, 549, 553, 610, 675 and 802 make or use a representation claim without either.
+  Most are definitions, which are relative to what a claim declares; Derivation 5 makes
+  specific claims. Carried to batch 4.
+- **The judged clause.** See R2.10 above. Carried to batch 4.
+- **Composites outside the role comparisons.** What a composite of two edits sets and
+  replaces is now fixed for the composites that role comparisons read (amendments 2.04 and
+  2.05), which closes finding A-09. Correspondences, the port-setting clause of the kind
+  relation, the corollary of Derivation 3 and the compositions in Derivation 10 read
+  composites of which nothing is said. Carried to batch 3.
+- **Who supplies the map class.** In Part XII "the physical module supplies the decomposition
+  and the admissible map class" (later line 638); in the draft's Part IV the claim declares
+  it. The difference was already in the later text. Carried to batch 3.
+- **Part IV.** Amendment 2.10 removed the words "on the stated scope" from the translation at
+  later line 246, in a part that batch 3 re-checks as a whole.
+- **The word "settled".** In the role definitions it means "not unknown"; in the completion
+  rule a role that is unknown under every way of supplying the inputs has a settled verdict,
+  unknown. No verdict differs. Carried to batch 4.
+- **The input role.** It reads the admitted edits, as the later text defines it, while every
+  role comparison and the observation role read the contract. Left as it is.
+- **What became of the points batch 1 left for batch 2.** The composites in role comparisons
+  and the word "assigns" are settled (amendments 2.01 to 2.05, question R2.8). The
+  observation and input clauses are confined to one component (amendments 2.02 and 2.06).
+  Derivation 11 still waits for batch 3.
+- **Cost.** Batch 2 used 1,718,688 agent tokens: analysis and code runs 512,418; the
+  correction of the analysis 96,459; drafting and the sceptic 530,849; the repair round and
+  its re-check 578,962.

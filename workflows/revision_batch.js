@@ -19,7 +19,9 @@ export const meta = {
 // args: {
 //   root, title (the research-notes folder), date (YYYY-MM-DD),
 //   stage: 'analysis' | 'drafting' | 'repair' | 'final',
-//   batch: one object of workflows/revision_batches.json (not needed for the stage 'final'),
+//   batch: one object of workflows/revision_batches.json (not needed for the stage 'final'). Two optional keys serve a
+//     closing batch after the final check: dir (its folder under 05_revision/, instead of batch_N) and findings_where
+//     (a sentence saying where its findings are written up, instead of the audit's reports),
 //   models: { research, coding },
 //   prior: null for batch 1, else { files: [amendment files of earlier batches, in order], draft, difference, lineMap, summary },
 //   decisions: [{ id, question, answer, by: 'the owner' | 'left to the recommendation', reading }]   (drafting, repair)
@@ -53,15 +55,16 @@ const audit = root + '/semantics/audit/12_later_text_audit'
 const stock = root + '/semantics/audit/09_revision_stocktake'
 const design = root + '/docs/superpowers/specs/2026-12-10-cfs-revision-design.md'
 const rev = root + '/semantics/spec/05_revision'
-const bdir = rev + '/batch_' + n
+const bdir = rev + '/' + (b && b.dir ? b.dir : 'batch_' + n)
 const work = root + '/.superpowers/audit/2026-12-10-revision'
-const scratch = work + '/revision/batch_' + n
+const scratch = work + '/revision/' + (b && b.dir ? b.dir : 'batch_' + n)
 const map = work + '/later_text_changes.txt'
 const book = work + '/source_text'
 const notes = root + '/research_notes/' + args.title
 const build = root + '/scripts/build_revision_draft.py'
 const check = root + '/scripts/check_quotations.py'
 
+const brel = 'semantics/spec/05_revision/' + (b && b.dir ? b.dir : 'batch_' + n)
 const amendFile = bdir + '/03_amendments.md'
 const amendFiles = [...(prior ? prior.files : []), amendFile].join(' ')
 const checkCmd = (file, draft) => `python3 ${check} --baseline ${base} --later ${later}${draft ? ' --draft ' + draft : ''}${b.book ? ' --book ' + book + '/full_with_page_markers.txt' : ''} ${file}`
@@ -123,7 +126,7 @@ const READ_TEXT = prior
   ? `1. The later text in full, in order (about 20,000 words). Its Part 0 (later lines 29 to 86) says what it claims and what it deliberately does not claim. Then ${prior.difference} in full, and in the draft every paragraph an earlier batch changed or inserted.`
   : `1. The later text in full, in order (about 20,000 words). Its Part 0 (later lines 29 to 86) says what it claims and what it deliberately does not claim.`
 
-const READ_FINDINGS = `Every finding of the batch in full, in its report: findings A-NN are in 01_organizations_questions_account.md, B-NN in 02_transports_composition_derivations.md, C-NN in 03_reasoner_social_physical.md and D-NN in 04_code_and_specs.md, all in ${audit}/. For a finding a sceptic judged, the verdict in verdicts_01.md to verdicts_04.md of the same folder; where the verdict is "stands with correction", the corrected statement replaces the auditor's. A path that a report gives under .superpowers/audit/2026-12-10-revision/ is the same file under ${audit}/scripts/.`
+const READ_FINDINGS = b && b.findings_where ? b.findings_where : `Every finding of the batch in full, in its report: findings A-NN are in 01_organizations_questions_account.md, B-NN in 02_transports_composition_derivations.md, C-NN in 03_reasoner_social_physical.md and D-NN in 04_code_and_specs.md, all in ${audit}/. For a finding a sceptic judged, the verdict in verdicts_01.md to verdicts_04.md of the same folder; where the verdict is "stands with correction", the corrected statement replaces the auditor's. A path that a report gives under .superpowers/audit/2026-12-10-revision/ is the same file under ${audit}/scripts/.`
 
 const KERNEL_READING = `9. For the hand-off of code runs: report 04 of the audit (${audit}/04_code_and_specs.md), sections 2, 5 and 8, and ${stock}/02_code.md, a reader's map of what the code implements. The kernel (${root}/src/fable_harness/) implements Parts II, III, V and VII of the baseline in two modes: strengthened_v1 (with the candidate strengthenings CFS-S01 to CFS-S12 of spec 01, none approved) and strict_baseline. Neither mode is the later text. You may read the code, and the witness builders under ${root}/tests/fable_harness/, to name the builder and the function a run should use. You do not run or import any of it.`
 
@@ -260,7 +263,7 @@ title: "CFS revision, batch ${n} (${b.name}): what the kernel returns on the cas
 created: ${date}
 status: draft
 method: "LLM-assisted. A coding agent ran the existing kernel, unchanged, in its two modes on the cases listed in the hand-off of the batch's analysis, with one script for each run, and recorded what each mode returned against what the analysis expected. <one sentence on what was not run>. Neither mode implements the later text, so a result shows what the code does today and nothing about what a repair requires. No file under src/ or tests/ was changed. The repository owner has not reviewed it."
-analysis: "semantics/spec/05_revision/batch_${n}/01_analysis.md"
+analysis: "${brel}/01_analysis.md"
 layer: semantics (revision of the later text; see ADR-0005)
 ---
 
@@ -420,7 +423,7 @@ ${rules(`${amendFile}, scripts under ${bdir}/scripts/ and build output under ${s
 OUTPUT
 Write ${amendFile}. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
 
-${frontMatter('amendments', 'LLM-assisted. One research agent wrote the amendments from the analysis of the batch and the answers recorded in the ledger, checked by script that each applies to the draft as it stood, and re-checked the derivations and attacks the batch touches against the amended text. <one sentence on what was not done>. A sceptic then judged every amendment; the verdicts are in 04_verdicts.md. If the sceptic faulted an amendment, one repair round followed, and the last section of this file records it. The repository owner has not approved any amendment.', 'analysis: "semantics/spec/05_revision/batch_' + n + '/01_analysis.md"')}
+${frontMatter('amendments', 'LLM-assisted. One research agent wrote the amendments from the analysis of the batch and the answers recorded in the ledger, checked by script that each applies to the draft as it stood, and re-checked the derivations and attacks the batch touches against the amended text. <one sentence on what was not done>. A sceptic then judged every amendment; the verdicts are in 04_verdicts.md. If the sceptic faulted an amendment, one repair round followed, and the last section of this file records it. The repository owner has not approved any amendment.', 'analysis: \"' + brel + '/01_analysis.md"')}
 
 Then a first-level heading with the title; one sentence saying that nothing in the file edits either text and that no amendment is approved until the owner says so; then these sections, in this order and with these headings:
 
@@ -508,7 +511,7 @@ ${rules(`${bdir}/04_verdicts.md, scripts under ${bdir}/scripts/sceptic/ and buil
 OUTPUT
 Write ${bdir}/04_verdicts.md. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
 
-${frontMatter('the sceptic\'s verdicts on the amendments', 'LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. <one sentence on what was not done>. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it.', 'amendments: "semantics/spec/05_revision/batch_' + n + '/03_amendments.md"')}
+${frontMatter('the sceptic\'s verdicts on the amendments', 'LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. <one sentence on what was not done>. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it.', 'amendments: \"' + brel + '/03_amendments.md"')}
 
 Then a first-level heading with the title, one sentence saying what was judged and that nothing here is approved, and these sections:
 

@@ -2,7 +2,7 @@
 title: "CFS revision, batch 3 (transports): the sceptic's verdicts on the amendments"
 created: 2026-12-11
 status: draft
-method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It ran no kernel, harness or test suite, re-derived graded composition and the episode's (G), (P) and (EK) steps by reading only, and searched for counterexamples to Derivation 11 only in small universes of binary ports. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it."
+method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It ran no kernel, harness or test suite, re-derived graded composition and the episode's (G), (P) and (EK) steps by reading only, and searched for counterexamples to Derivation 11 only in small universes of binary ports. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result."
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
 baseline: "semantics/claude_fable_semantics.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
@@ -330,3 +330,159 @@ Section 9 of the amendments file sends back four items, rightly. It misses: the 
 - Graded composition's measure-theoretic hypotheses were not checked.
 - The kernel, the harness and the test suite were not run; batch 1's long script was not run; the analysis scripts of this batch were not re-run.
 - Parts that batches 1 and 2 repaired were read only where this batch's amendments read them.
+
+## 9. Re-check after the repair round
+
+This section was written by a second sceptic, LLM-assisted, who had seen none of the earlier work, after the repair round recorded in section 11 of the amendments file. In this section "the draft" is the candidate draft built for the re-check, `.superpowers/audit/2026-12-10-revision/revision/batch_3/candidate_recheck/cfs_revision_draft.md`, and a "Draft line" is a line of it; the sections above quote the draft the first sceptic judged. The build applied 104 amendments (batches 1 to 3, with the new amendments 3.27 and 3.28) to the 870 lines of the later text's body and wrote 873 lines; every old text matched exactly once. Each corrected amendment was judged against the ruling of batch 3 that covers it (rulings 5 to 16 in section 8 of the ledger); a ruling is not faulted here, and doubts about a ruling are listed for the owner at the end.
+
+Scripts run: the first sceptic's `scripts/sceptic/sk_b3_compose_edits.py` (claims C1 to C4 hold, about 16 seconds); the repair round's `scripts/b3r_first_step_translation.py` (claims F1 to F4 hold, about 8 seconds); and this sceptic's `scripts/sceptic/sk_b3r_recheck_text.py`, which encodes no semantics and checks, line by line in the draft, that each faulted wording is gone and each correction is present (claims T1 to T11 hold, under a second). The semantic searches are evidence on small universes, not proofs; the arguments added to Derivation 11's proof were re-derived by hand.
+
+| Item | First verdict | After the repair | Reason in one sentence |
+|---|---|---|---|
+| Amendment 3.01 | stands with correction | repaired | Part 0 now claims the category only for what Derivation 11 takes as objects and arrows, so it cannot claim more than the body. |
+| Amendment 3.03 | stands with correction | repaired | The map-class clause now excludes the mechanistic claim in its own words and keeps (R) among the claims that declare their class. |
+| Amendment 3.04 | stands with correction | repaired | The three translations are listed before the port set is defined, and the port set is defined with a new letter. |
+| Amendment 3.11 | stands with correction | repaired | The practice's selected provenance is indexed at the lineage, and represented retention gets only what Part IV's clauses give. |
+| Amendment 3.14 | stands with correction | repaired | The last sentence now speaks of the class the claim ranges over, which the paragraph defines. |
+| Amendment 3.18 | stands with correction | repaired | The list is marked as examples and names the obligations of a repair. |
+| Amendment 3.26 | stands with correction | repaired | The proof now states, with reasons that hold, that an arrow from an object is faithful from its assembled source and that two arrows compose to an arrow. |
+| The category sentence (Draft lines 31 and 863) | refuted (Draft line 31) | repaired | Part 0 refers to Derivation 11's typing, and the body's category holds with its proof complete. |
+| Conflict: 3.11 against later lines 258 and 557 | conflict | repaired | No sentence now gives one subject two provenances; whether "exactly one provenance" is meant layer by layer stays a point for the owner. |
+| Conflict: Draft line 248 against Draft line 638 | conflict | repaired | Both lines now say that a mechanistic claim's class is supplied and that only a restriction is declared. |
+| Conflict: "the declared class" at Draft line 638 | conflict | repaired | The phrase is gone from the whole draft. |
+| Conflict: Draft line 31 against Draft line 863 | conflict | repaired | Draft line 31 now refers to the objects and arrows Draft line 863 types. |
+| Sibling clause at Draft line 841 (first-step edits) | left open | repaired | The translation is stated, and a script shows the fidelity claim fixes it. |
+| Table of outcomes | missing or wrong | repaired | The rows for B-04, C-09, B-10 and G-05 cite the corrected amendments, and B-09 and C-08 cite 3.27 and 3.28. |
+| Restating sentences (Draft lines 710 and 718) | missing or wrong | repaired | New amendments 3.27 and 3.28 name the physical organization's malfunction and limit beside the tracking verdicts, as ruling 13 directs. |
+| Section 9 of the amendments file | missing or wrong | repaired | It now sends back every item the first sceptic listed and the consequences rulings 6, 8, 14 and 16 ask it to state. |
+
+### Amendment 3.01
+
+Checked: the new sentence against Draft line 863 and ruling 5; claim C3 of `sk_b3_compose_edits.py`; claims T1 and T11 of `sk_b3r_recheck_text.py`.
+
+Reason: The objection was that Part 0 named a wider class than Derivation 11 types, and claim C3 still finds an organization in that wider class with no identity. Part 0 no longer names that class:
+
+Draft line 31: "the organizations and faithful transports that Derivation 11 takes as objects and arrows form a category."
+
+So C3's organization, which has a port in no footprint, is not an object by Draft line 863, and Part 0 does not claim it is. The first half of the sentence (composition under Derivation 11's conditions) is unchanged, as ruling 5 says. Nothing in the sentence speaks of the text's history. Repaired.
+
+### Amendment 3.03
+
+Checked: Draft lines 248, 356, 638, 712 and 714; ruling 6; claim T2.
+
+Reason: The first clause now excludes the mechanistic claim itself, in the words the first sceptic proposed:
+
+Draft line 248: "A claim that ranges over transports, other than a mechanistic claim, such as a representation claim (R) or an underdetermination claim (Derivation 3), declares the class of maps"
+
+With the semicolon clause that follows, the mechanistic claim ranges over the supplied class narrowed by any restriction it declares, which agrees with Draft line 638, and the missing-input sentence is split the same way, which agrees with Draft lines 356, 712 and 714. One weakness of manner, not a fault: "other than a mechanistic claim, such as (R)" could be misread as offering (R) as an example of a mechanistic claim; the commas, and the next sentence ("For a claim that is not mechanistic"), make the intended reading plain. As ruling 6 asks, section 9, item 4 of the amendments file says that a representation claim reads an organization the physical module supplies and still declares the class of its own transports, and that Part XII alone does not say which kind (R) is. Repaired.
+
+### Amendment 3.04
+
+Checked: Draft lines 129, 252, 338, 340, 863 and 867; ruling 7; claim T5.
+
+Reason: The list of the composite's three translations is now closed before the port set is defined, and the port set takes a new bound letter:
+
+Draft line 252: "where, for any organization and set \(U\) of its active components, \(V_{\langle U\rangle}\) is the set of ports of \(U\) and of both background sets"
+
+The definition agrees with Draft line 338, which writes \(V_{\langle\Gamma\rangle}\) for the ports of \(\Gamma\) and of both background sets, and the letter \(U\) is bound inside the clause, as it is at Draft lines 246 and 254, so it captures no other name. The content the first sceptic accepted (option A of R3.2, anchors in \(\Gamma\), the identity transport on the non-background components) is unchanged word for word. Repaired.
+
+### Amendment 3.11
+
+Checked: Draft line 610 against later lines 258, 260, 264, 266 to 270 and 557; ruling 8; claim T6.
+
+Reason: The first sceptic's case was a variant that a member designs and that the lineage retains by comparisons no member represents. Under the corrected text the variant has constructed provenance, owned by its designer, and the practice has selected provenance indexed at the lineage:
+
+Draft line 610: "the retained practice has, at the lineage, selected provenance;"
+
+So no sentence assigns two provenances to one unindexed subject; whether Part IV's "exactly one provenance" (Later text line 258) is meant layer by layer is reported to the owner in section 9, item 5 of the amendments file, as ruling 8 asks. Part (b) of ruling 8 is carried out exactly:
+
+Draft line 610: "retention by represented criticism is not selection at the lineage, since a member of its history represents the practice;"
+
+This follows from the selected clause, which admits no member of the history that represents the transport (Later text line 260). Constructed provenance is given only where an episode's construction witness prepares the retained variant and the practice is available there as a represented target, which is the constructed clause's own condition (Later text line 264), and otherwise nothing is assigned beyond Part IV's clauses. The words "owned by the critic" are gone. No new name is introduced. One doubt for the owner, which faults the ruling's first layer and not the repair: the designed layer still says, without condition,
+
+Draft line 610: "a designed variant has constructed provenance, owned by its designer;"
+
+whereas a critic's retention earns constructed provenance only with a construction witness that prepares the variant. If "design" is not read as an episode whose construction witness prepares the variant, the designer's layer asserts more than the constructed clause gives. Ruling 8 keeps option A for this layer, so this is listed below as a doubt, not a fault. Repaired.
+
+### Amendment 3.14
+
+Checked: Draft lines 248, 634, 638, 712 and 714; ruling 9; claims T3 and T4.
+
+Reason: The last sentence now reads:
+
+Draft line 638: "A random or unstructured control that can be aligned only by maps outside the class the claim ranges over is a useful contrast;"
+
+and the paragraph defines that class: a claim that declares no restriction "ranges over the whole supplied class", and one that declares a restriction ranges over the supplied class so narrowed. The first sceptic's case (a control aligned within the supplied class but outside a declared restriction) now counts as a useful contrast only against the restricted class the claim actually ranges over, which is the reading ruling 9 sets. The phrase "the declared class" occurs nowhere in the draft (claim T4); "the declared map class" at Draft line 718 concerns (R), which declares its class. Repaired.
+
+### Amendment 3.18
+
+Checked: Draft lines 592 to 608, 712 and 825; ruling 10; claim T7.
+
+Reason: The list is now introduced by "among them" and ends with the input that (P) and (EK) read:
+
+Draft line 825: "among them its map class, background partition, standard, interpretation, setting, boundary, resource contract and population, and the obligations of a repair with the occasions each covers"
+
+Both halves of ruling 10 are carried out, and the general words "the declared inputs and indices a claim carries" still govern, so a declared input not named (for example the scope of a contract, Draft line 712) is carried too. No condition of (E), (G), (P) or (EK) changes. Repaired.
+
+### Amendment 3.26
+
+Checked: Draft lines 127, 129, 246, 252, 334, 338, 340, 851 to 861, 863 and 878; ruling 11; claims C1, C2 and C4 of `sk_b3_compose_edits.py`; claim T9.
+
+Reason: I re-derived the two added steps from the draft's definitions. First, for an arrow \(t'\) from an object \(E\) with \(\Gamma\) all of \(E\)'s non-background components, \(E|\langle\Gamma\rangle\) retains every component of \(E\) (Draft line 129), so (F2) reads the same relation from either source; for (F1) at \(U\), the assembled source's relation at \(\lambda'(U)\) holds both background sets, \(E\)'s own holds the subnetwork background only, and the object condition of Draft line 863 makes the two equal once projected onto \(V_{\lambda'(U)}\), which contains \(\partial\lambda'(U)\), the only ports \(\phi'_U\) reads (Draft line 246). Claim C4 confirms this on 5,544 transports between objects with no mismatch. Second, the composite of two arrows has \(F\)'s non-background components as its active set by the definition of composition (Draft line 252), its anchors \(\lambda(\lambda'(m))\) lie outside \(D\)'s declared background, and a union of exposure-complete anchors is exposure-complete, since any port the union shares with the rest of \(D\) is shared by one of its members with the rest of \(D\); faithfulness then comes from Derivation 11, whose conditions the proof has just shown to hold between arrows. The proof states both steps:
+
+Draft line 878: "and the composite of two arrows is an arrow"
+
+The step on condition 3 between objects is also right: its two sides at \(U\) are the relations at \(\lambda'(U)\) with and without \(E\)'s assembly background, projected onto \(\partial\lambda'(U)\). No part of the proof that the first sceptic accepted changed. Repaired.
+
+### The category sentence (Draft lines 31 and 863)
+
+Checked: as under 3.01 and 3.26.
+
+Reason: The refutation concerned Part 0 only, by claim C3. Part 0 now refers to Derivation 11's objects and arrows, Draft line 863 types them as before, and the proof at Draft line 878 now contains the two steps it lacked. The category, as typed, holds; its smallness is reported to the owner (section 9, item 2 of the amendments file, and ruling 14). Repaired.
+
+### Conflicts with the unchanged text
+
+Checked: the four conflicts of section 4 against the draft; claims T2 to T4, T6 and T11.
+
+Reason: (1) Amendment 3.11 against later lines 258 and 557: the practice's selected provenance is now at the lineage, and no designed variant is said to be selected, so Later text line 557 (a selected transport has no represented target in its history) is not contradicted by any sentence; the per-layer reading of Later text line 258 is an open point for the owner. (2) Draft line 248 against Draft line 638: both now say that a mechanistic claim's class is supplied and only a restriction is declared. (3) "the declared class" at Draft line 638: gone. (4) Draft line 31 against Draft line 863: Draft line 31 refers to Draft line 863's typing. Repaired, with point (1) left to the owner as ruling 8 directs.
+
+### Sibling clause at Draft line 841 (first-step edits)
+
+Checked: Draft lines 835, 839, 841 and 843; ruling 12; claims F1 to F4 of `b3r_first_step_translation.py`; claim T8.
+
+Reason: The translation is now stated:
+
+Draft line 841: "translates one at the first step into the same change of the component for that thing's initial state"
+
+Under it \(t_1\) satisfies (F1) and (F2) at all 691 pairs of the script's universe with a first-step factor (F1); at each of the 10 on-line first-step edits that change an initial value, (F2) requires solutions of \(S_1\) none of which keeps that thing's unedited initial state (F2), and leaving such an edit untranslated, or moving it to the second step, fails (F2) (claims F3 and F4). So the fidelity claim fixes the translation, up to edits of \(S_1\) with the same solutions, and it is not a choice; ruling 12's fallback was not needed. "The same change" is slightly loose (the same displacement or setting of velocity), but read with the clause before it, it has one meaning. The universe is the episode script's (velocities from \(-1\) to \(1\), the swap left out, composites of at most two edits): evidence, not a proof for every admitted change. Repaired.
+
+### Table of outcomes
+
+Checked: section 5 of the amendments file against the corrected amendments.
+
+Reason: B-04 now cites 3.01, 3.24 and 3.26; C-09 cites 3.03, 3.08, 3.12, 3.14, 3.15 and 3.16 with rulings 1, 6 and 9; B-10 cites 3.18 with ruling 10; G-05 cites 3.11 as ruling 8 limits it; B-09 and C-08 add 3.27 and 3.28. Each finding still appears exactly once, and each row's outcome matches what the corrected amendments do. Repaired.
+
+### Restating sentences (Draft lines 710 and 718)
+
+Checked: new amendments 3.27 and 3.28 word by word against their old texts; Draft lines 305, 323, 634 and 636; ruling 13; claim T10.
+
+Reason: Each amendment adds one clause and changes nothing else:
+
+Draft line 710: "the malfunction and limit of a physical organization, from its operating conditions, production and history (Part XII)."
+
+Draft line 636 classifies the physical organization's failures by the conditions it was organized to meet and by production and history, and Draft line 634 places its normal operating conditions in the physical record, so both restatements say what Part XII says. In the dependence order, nothing the new clause depends on depends in turn on a malfunction verdict, so the order stays well founded. Both amendments carry the answer recorded for R3.4, option A, and change no verdict. No other sentence of the draft restates malfunction or limit for one subject only: Draft line 323 classifies a violation inside the history, which is a failure of tracking. Repaired.
+
+### Section 9 of the amendments file
+
+Checked: its items 1 to 9 against the first sceptic's list in section 7 and rulings 6, 8, 14, 15 and 16.
+
+Reason: Item 2 sends back the narrower category, the footprint condition, the arrows' full active set, the episode's \(S_1\) not being an object and the sketch factoring (ruling 14); item 4 the map-class clause and Part XII, with the statement ruling 6 asks for; item 5 the provenance of a mixed lineage and the per-layer question (ruling 8); item 6 the rule of record's effect on lineages (ruling 16); item 7 the first-step translation; item 8 the restating sentences. Item 1 keeps the report on R3.7 that ruling 15 confirms. Repaired.
+
+### Open after the repair round
+
+- Whether Part IV's rule that a transport has exactly one provenance (Later text line 258) is meant layer by layer, so that a designer's constructed provenance of a variant and the lineage's selected provenance of the practice may both stand, and whether a designer whose episode precedes the comparisons is a member of the selection history (amendments file, section 9, item 5).
+- Which clause of Part IV gives the provenance of a practice retained by represented criticism where no construction witness prepares the retained variant; the text assigns none beyond Part IV's clauses (section 9, item 5).
+- A doubt about ruling 8, for the owner: the designed layer of Draft line 610 gives a designed variant constructed provenance without stating the construction-witness condition that the same sentence states for represented retention, so designers and critics are held to different conditions unless "design" is read as such an episode.
+- Whether a representation claim is, for Part XII, a claim that attributes an organization to a physical system; Draft line 248 treats (R) as a claim that declares its class, and Part XII says nothing about it (section 9, item 4).
+- The consequences of the answer recorded for R3.2 that ruling 14 keeps: the category is smaller than the later text's sentence claimed, the episode's \(S_1\) is not one of its objects, sketch transports with a proper active set are not arrows, and the sketch factoring holds only where background compatibility does (section 9, item 2).
+- The points open before the repair round: a positive test of objectivity (X16), the time index in graded composition (the rest of B1), measurability of fidelity sets for an uncountable contract, and the Part II part of carried item 5, which is on the final check's watch list.

@@ -978,25 +978,160 @@ The rule is the one stated for batch 1: take the option that the owner's own tex
 recorded decisions support best and, where they do not decide, the option that changes least
 in what the theory claims. Rulings 1 to 4 were made on the analysis, before the drafting,
 and rulings 5 to 16 on the sceptic's verdicts, before the repair round; the files of batch 3
-may cite them by number. With them, the two-layer episode
+cite them by number. Rulings 17 to 20 were made on the re-check, after the repair round, and
+no file of the batch cites them. With rulings 1 to 4, the two-layer episode
 (Derivation 10) was added to the derivations that batch 3 re-derives, because the points
 carried from batch 2 lie in it. Each ruling can be reversed by the owner.
 
 | No. | Ruling in one plain sentence | Ground | Carried out by |
 |---|---|---|---|
-| 1 | Option B of R3.1 is drafted without a new outcome: where the physical module has supplied no decomposition or map class for a mechanistic claim, that is a missing input and the verdict is unsettled where it depends on it; the text gains no outcome "no verdict". | The draft already calls an undeclared class a missing input for a mechanistic claim (amendment 2.11, draft line 248), and the completion rule already counts inputs that are supplied and not declared (a component relation, the target's admitted changes; draft line 714). A third outcome would change more in what the theory claims. | the drafting of batch 3 |
-| 2 | Option A of R3.7 is drafted only with the finite check it needs: the drafting states the transport from the simulation's organization to an organization of the two things and checks by script that it is faithful on its contract; if the check fails or cannot be made, the amended text says that the episode's closing claim is not derived, and the point stays open. | The analysis left the check unmade and named its failure as what would block the option. | the drafting of batch 3 |
-| 3 | Two points carried from batch 2 get no amendment in batch 3: composites of edits outside the role comparisons, and the translation at later line 246 after amendment 2.10. The part of the first that lies in Part II (the correspondences and the port-setting clause of the kind relation) goes on the watch list of the final check. | The analysis found that every use of a composite in batch 3's parts is a hypothesis or a stated effect, and that the translation is total on the source's values, which fidelity already assumes; it did not re-check Part II. | the final check |
+| 1 | Option B of R3.1 is drafted without a new outcome: where the physical module has supplied no decomposition or map class for a mechanistic claim, that is a missing input and the verdict is unsettled where it depends on it; the text gains no outcome "no verdict". | The draft already calls an undeclared class a missing input for a mechanistic claim (amendment 2.11, draft line 248), and the completion rule already counts inputs that are supplied and not declared (a component relation, the target's admitted changes; draft line 714). A third outcome would change more in what the theory claims. | 3.14, 3.16 |
+| 2 | Option A of R3.7 is drafted only with the finite check it needs: the drafting states the transport from the simulation's organization to an organization of the two things and checks by script that it is faithful on its contract; if the check fails or cannot be made, the amended text says that the episode's closing claim is not derived, and the point stays open. | The analysis left the check unmade and named its failure as what would block the option. | 3.21; the script `b3d_episode_transports.py`, whose check passed |
+| 3 | Two points carried from batch 2 get no amendment in batch 3: composites of edits outside the role comparisons, and the translation at later line 246 after amendment 2.10. The part of the first that lies in Part II (the correspondences and the port-setting clause of the kind relation) goes on the watch list of the final check. | The analysis found that every use of a composite in batch 3's parts is a hypothesis or a stated effect, and that the translation is total on the source's values, which fidelity already assumes; it did not re-check Part II. | no amendment; the watch list of the final check |
 | 4 | The paragraph on normal conditions stays where it is. | The analysis calls the move optional and says that it changes no statement; moving the paragraph would shift lines for no gain. | no amendment |
-| 5 | Part 0's sentence on the category refers to the objects and arrows that Derivation 11 types, and does not restate the restrictions. | Part 0 says that it states nothing the body does not state more exactly; of the sceptic's two corrections this one cannot drift from the body. | the repair round of batch 3 |
-| 6 | The clause that makes claims over transports declare their map class excludes the mechanistic claim in its own words and keeps the representation claim among those that declare; no sentence about the representation claim is added to Part XII. | The answer recorded for R2.1 (amendment 2.11) names the representation claim among the claims that declare their class. | the repair round of batch 3 |
-| 7 | The port set of an assembled source is defined after the list of the composite's translations, with a letter of its own. | The sceptic's correction; no choice. | the repair round of batch 3 |
-| 8 | In a mixed lineage the retained practice's provenance is indexed at the lineage, and retention by represented criticism is not called a construction owned by the critic: it is not selection at the lineage, it is constructed only where an episode's construction witness prepares the retained variant, and otherwise the paragraph assigns no provenance that Part IV's clauses do not give. | Part IV's constructed clause needs a construction witness that prepares the transport (draft line 264), and a critic who retains a variant does not prepare it; widening that clause is a change no recorded answer makes. | the repair round of batch 3 |
-| 9 | The sentence on controls speaks of the class the claim ranges over. | The sceptic's correction; no choice. | the repair round of batch 3 |
-| 10 | The list of inputs that Derivation 8 transports is marked as examples and names the obligations of a repair. | The sceptic allows either; both together leave nothing that reads as a closed list. | the repair round of batch 3 |
-| 11 | The category part of Derivation 11's proof gains the two short steps the sceptic names. | The sceptic's correction; no choice. | the repair round of batch 3 |
-| 12 | The two-layer episode states how its transport translates a displacement or velocity edit at the first step, checked by script, in the same round. | The derivation claims fidelity on a contract that contains such edits; the repair is of the kind already made for the occlusion. | the repair round of batch 3 |
-| 13 | The two sentences of Part XIV that place malfunction and limit name the physical organization's verdicts beside the tracking verdicts. | It follows the answer recorded for R3.4 and changes no verdict. | the repair round of batch 3 |
-| 14 | Option A of R3.2 stays although the category is smaller than the later text's sentence suggests; the consequences are stated for the owner and no amendment changes. | Later lines 254, 860 and 879 give assembly background a part in composition that only option A lets it play, and later line 862 claims the category for transports that satisfy the conditions. | the repair round of batch 3 |
-| 15 | Option A of R3.7 stays as drafted although the transport it adds is close to an isomorphism in the episode. | The fidelity condition of the representation clause is not empty in general; in the episode the link to the primitive layer is carried by directedness and accuracy, as the text has it. | the repair round of batch 3 |
-| 16 | The remaining doubts change no amendment: the consequence of R3.3 for lineages is stated for the owner, and the table of outcomes and the list of what is sent back are brought into line. | No recorded answer is contradicted by them. | the repair round of batch 3 |
+| 5 | Part 0's sentence on the category refers to the objects and arrows that Derivation 11 types, and does not restate the restrictions. | Part 0 says that it states nothing the body does not state more exactly; of the sceptic's two corrections this one cannot drift from the body. | 3.01 |
+| 6 | The clause that makes claims over transports declare their map class excludes the mechanistic claim in its own words and keeps the representation claim among those that declare; no sentence about the representation claim is added to Part XII. | The answer recorded for R2.1 (amendment 2.11) names the representation claim among the claims that declare their class. | 3.03; section 9, item 4 of the amendments file |
+| 7 | The port set of an assembled source is defined after the list of the composite's translations, with a letter of its own. | The sceptic's correction; no choice. | 3.04 |
+| 8 | In a mixed lineage the retained practice's provenance is indexed at the lineage, and retention by represented criticism is not called a construction owned by the critic: it is not selection at the lineage, it is constructed only where an episode's construction witness prepares the retained variant, and otherwise the paragraph assigns no provenance that Part IV's clauses do not give. | Part IV's constructed clause needs a construction witness that prepares the transport (draft line 264), and a critic who retains a variant does not prepare it; widening that clause is a change no recorded answer makes. | 3.11; section 9, item 5 of the amendments file |
+| 9 | The sentence on controls speaks of the class the claim ranges over. | The sceptic's correction; no choice. | 3.14 |
+| 10 | The list of inputs that Derivation 8 transports is marked as examples and names the obligations of a repair. | The sceptic allows either; both together leave nothing that reads as a closed list. | 3.18 |
+| 11 | The category part of Derivation 11's proof gains the two short steps the sceptic names. | The sceptic's correction; no choice. | 3.26 |
+| 12 | The two-layer episode states how its transport translates a displacement or velocity edit at the first step, checked by script, in the same round. | The derivation claims fidelity on a contract that contains such edits; the repair is of the kind already made for the occlusion. | 3.20; the script `b3r_first_step_translation.py` |
+| 13 | The two sentences of Part XIV that place malfunction and limit name the physical organization's verdicts beside the tracking verdicts. | It follows the answer recorded for R3.4 and changes no verdict. | 3.27, 3.28 |
+| 14 | Option A of R3.2 stays although the category is smaller than the later text's sentence suggests; the consequences are stated for the owner and no amendment changes. | Later lines 254, 860 and 879 give assembly background a part in composition that only option A lets it play, and later line 862 claims the category for transports that satisfy the conditions. | no amendment; section 9, item 2 of the amendments file |
+| 15 | Option A of R3.7 stays as drafted although the transport it adds is close to an isomorphism in the episode. | The fidelity condition of the representation clause is not empty in general; in the episode the link to the primitive layer is carried by directedness and accuracy, as the text has it. | no amendment; section 9, item 1 of the amendments file |
+| 16 | The remaining doubts change no amendment: the consequence of R3.3 for lineages is stated for the owner, and the table of outcomes and the list of what is sent back are brought into line. | No recorded answer is contradicted by them. | sections 5 and 9 (items 6 and 8) of the amendments file |
+| 17 | The doubt that the re-check raised about ruling 8 changes nothing in batch 3 and goes to batch 4 with the open questions on provenance in a lineage: the sentence gives a designed variant constructed provenance without the construction witness that it requires for retention by represented criticism. | Batch 3 has had its one repair round, and the lineage paragraph lies in Part XI, which batch 4 re-reads. | carried to batch 4 |
+| 18 | Two consequences of batch 3's answers that reach parts batch 4 re-reads go to batch 4: the sentence of Part XIV that a sketch's transport factors under the composition conditions (after R3.2), and whether a representation claim is, for Part XII, a claim that attributes an organization to a physical system (after R3.1). | Part XIV and the representation claims of Parts IX to XIII are among batch 4's parts. | carried to batch 4 |
+| 19 | The re-check's script that checks the wording of the draft reads the draft of its own round from a working folder that the repository does not hold; it is kept as a record and not changed. | That draft is, byte for byte, the draft as batch 3 leaves it, and a change to the script alone would need a further agent run. | "what is open" below |
+| 20 | The two-layer episode (Derivation 10) is added to what batch 4 re-derives, for the steps that read deployment, building, newness, (G), (P) and (EK), wherever batch 4 amends a definition that those steps read. | Batch 3 derived the episode's closing claim on the definitions of Parts X and XI as they stand, and batch 4 re-reads those parts. | carried to batch 4 |
+
+Batch 3 had one repair round, as the design says. Its re-check found every faulted point
+repaired and no new fault, so nothing was sent back.
+
+### Batch 3: what the sceptics found against the answers taken
+
+No answer was shown to be wrong by a case that the text itself presents. One answer costs
+much more than its analysis said (R3.2). One was narrowed after the sceptic showed that a
+clause it leaned on does not hold (R3.6, ruling 8). One adds less than its analysis said
+(R3.7). The detail is in sections 5 and 9 of
+`semantics/spec/05_revision/batch_3/04_verdicts.md` and in section 9 of
+`semantics/spec/05_revision/batch_3/03_amendments.md`.
+
+- **R3.1 (for a mechanistic claim the physical module supplies the decomposition and the map
+  class).** A representation claim reads an organization that the physical module supplies
+  (later line 313) and still declares the class of its own transports (draft line 248). Part
+  XII does not say whether a representation claim is a claim that attributes an algorithm or
+  organization to a physical system (draft line 638). If it is one, the two lines place it on
+  opposite sides. The difference is older than this answer, but the answer makes the two
+  placements opposite. Ruling 6 keeps the representation claim among the claims that declare
+  their class and adds no sentence to Part XII. Carried to batch 4 (ruling 18).
+- **R3.2 (the checks of a second transport include both background sets of the first
+  target).** Four consequences that the analysis did not state.
+  - The category needs one more condition on its objects: every port lies in some
+    component's footprint. An organization with a port in no footprint has no identity
+    transport.
+  - Its arrows are only the transports onto all of the target's components outside its
+    declared background. A sketch's transport onto fewer components is not an arrow, although
+    Derivation 11 still applies to it.
+  - Part II names inputs and readouts as the usual assembly background (draft line 127), and
+    an organization whose input or readout constrains another of its components is not an
+    object. The constructed simulation of Derivation 10 is such an organization, and
+    background compatibility fails for the episode's transport into it followed by the
+    transport that its representation claim names. Nothing in the episode composes those two,
+    so the episode stands, but "a faithful model of a faithful model is a faithful model" is
+    not claimed for the text's own two transports.
+  - The sentence of Part XIV that a sketch's transport factors under the composition
+    conditions (draft line 716) holds only where background compatibility does. Carried to
+    batch 4 (ruling 18).
+
+  The first sceptic counts the third consequence as the strongest sign that the owner, who
+  built the simulation with a readout in assembly background and states the category without
+  condition (later line 862), may have meant option B. Ruling 14 keeps option A, because
+  later lines 254, 860 and 879 give assembly background a part in composition that only
+  option A lets it play. Under option B, as the analysis describes it, background
+  compatibility always holds and every pair of faithful transports composes.
+- **R3.3 (a population stated or changed after the unseen result makes a new claim at a new
+  index).** Nothing was found against it. One consequence: the population of a lineage is
+  almost always stated after the results it explains, so almost every underdetermination
+  claim about a lineage is a claim made after the result. The rule bars none of them and
+  dates all of them.
+- **R3.4 (a verdict of malfunction or limit is indexed by its subject).** Nothing was found
+  against it. Two sentences of Part XIV restated the verdicts for one subject only;
+  amendments 3.27 and 3.28 now name both (ruling 13).
+- **R3.5 (the value tolerance belongs to the declared standard).** Nothing was found.
+- **R3.6 (provenance in a mixed lineage is recorded layer by layer).** As the analysis worded
+  option A, a variant that one member designs and the lineage retains by comparisons no
+  member represents received two provenances in one sentence, against Part IV's rule that a
+  transport has exactly one (later line 258). Retention by represented criticism was also
+  called a construction owned by the critic, although Part IV's constructed clause needs a
+  construction witness that prepares the transport (later line 264), and a critic who retains
+  a variant does not prepare it. Ruling 8 narrowed the answer. The practice's selected
+  provenance is placed at the lineage, and retention by represented criticism is said only to
+  be not selection at the lineage; it is constructed only where an episode's construction
+  witness prepares the retained variant. The re-check then raised a doubt about the ruling
+  itself: the same sentence gives a designed variant constructed provenance without that
+  condition, so designers and critics are held to different conditions unless "design" is
+  read as such an episode. Carried to batch 4 (ruling 17).
+- **R3.7 (the representation clause stays, and the episode names a second transport, from the
+  simulation's organization to an organization of the two things).** As drafted, that
+  organization is a copy of the simulation's organization part by part, because explanatory
+  knowledge reads the content as holding an account candidate, and the candidate needs the
+  occupancy readout. The second transport is then an isomorphism and its fidelity check is
+  close to trivial. The answer differs from option C (the simulation's own organization with
+  the identity transport) only by a recoding, and the cost the analysis gave for option C
+  falls on the answer taken too: for a carrier constructed in this way the fidelity condition
+  of the representation clause does no work. The link between the simulation and the
+  primitive layer is carried by directedness and by accuracy, as it would be under option C.
+  Nothing in the owner's text was found that decides between the two (ruling 15).
+
+### Batch 3: what is open after it
+
+- **Provenance in a lineage.** Four points, all carried to batch 4 (ruling 17). Whether Part
+  IV's rule that a transport has exactly one provenance (later line 258) is meant layer by
+  layer, so that a designer's constructed provenance of a variant and the lineage's selected
+  provenance of the practice can both stand. Whether a designer whose design episode comes
+  before the comparisons is a member of the lineage's selection history. Which clause of Part
+  IV gives the provenance of a practice that a critic retains by represented criticism
+  without preparing it; the draft assigns none beyond what Part IV's clauses give. And the
+  re-check's doubt about the designed layer, stated under R3.6 above.
+- **Whether a representation claim is a mechanistic claim.** See R3.1 above. Carried to
+  batch 4.
+- **What the category is.** See R3.2 above. No amendment changes it; the owner may prefer
+  option B. The sentence on a sketch's transport (draft line 716) is carried to batch 4.
+- **Derivation 10.** Its closing claim is now derived under hypotheses that the text states:
+  that the simulation and its second transport were built by an owned subhistory with a
+  binding construction that held the primitive layer as a represented target, that the
+  content is not in the prior repertoire, and that the stated obligation is repaired while
+  the other is protected. The evidence for the two fidelity claims is a finite search and
+  not a proof for every admitted change: each of the two transports is faithful at the 1,464
+  pairs of the script's contract, of which 691 hold an edit at the first step. The script
+  takes velocities from minus one to one, leaves the swap out, and composes at most two
+  edits.
+- **Derivation 11 and the category.** No proof was checked by machine. The searches cover
+  binary ports, small organizations and anchors that expose all their ports; the argument for
+  partly exposed anchors is by hand, and so are the two steps that amendment 3.26 adds to the
+  proof (one of them agrees with a search of 5,544 transports).
+- **A positive test of objectivity (X16).** The draft states the negative test only.
+- **Graded composition.** The time index in graded composition (the rest of B1) and the
+  measurability of fidelity sets for an uncountable contract were not checked.
+- **Composites of edits in Part II outside the role comparisons.** On the watch list of the
+  final check (ruling 3).
+- **Batch 2's paragraph on missing inputs.** Amendment 3.16 adds one kind of missing input to
+  the paragraph that amendment 2.34 wrote (draft line 714) and changes nothing else in it. A
+  reader of batch 2's paragraph should read it in its batch 3 form.
+- **The record.** The sections of `batch_3/04_verdicts.md` above its section 9 quote the
+  draft as first drafted; five of their quotations differ from the draft as it stands, at the
+  words the repair round changed. The re-check's script `sk_b3r_recheck_text.py` reads the
+  draft of its round from a working folder outside the repository (ruling 19). One row of
+  section 5 of the amendments file keeps quotation marks around a single term.
+- **What became of the points batch 2 left for batch 3.** Derivation 10's closing claim and
+  the three points of the same derivation are repaired (amendments 3.19 to 3.21, question
+  R3.7). Who supplies the map class is settled by R3.1 (amendments 3.03, 3.08 and 3.14 to
+  3.16). Derivation 11 is repaired (amendments 3.22 to 3.26). The composites outside the role
+  comparisons and the translation at later line 246 get no amendment (ruling 3).
+- **What the kernel would need.** `semantics/spec/05_revision/batch_3/05_harness_follow_up.md`
+  lists seven items. The largest is a handler and a test for the composition of transports
+  under the answer recorded for R3.2 (finding D-14); no code covers Derivation 11 today.
+- **Cost.** Batch 3 used 1,353,265 agent tokens: analysis and code runs 376,739; drafting and
+  the sceptic 520,818; the repair round and its re-check 455,708.

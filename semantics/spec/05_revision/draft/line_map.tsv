@@ -19,7 +19,7 @@ later_line	draft_line	status
 30	28	same
 31	29	same
 32	30	same
-33	31	replaced by 1.01
+33		replaced by 1.01
 34	32	same
 35	33	same
 36	34	same
@@ -232,15 +232,15 @@ later_line	draft_line	status
 243	243	same
 244	244	same
 245	245	same
-246	246	replaced by 2.10
+246		replaced by 2.10
 247	247	same
-248	248	replaced by 2.11
+248		replaced by 2.11
 249	249	same
 250	250	same
 251	251	same
-252	252	same
+252	252	replaced by 3.04
 253	253	same
-254	254	same
+254	254	replaced by 3.05
 255	255	same
 256	256	same
 257	257	same
@@ -248,7 +248,7 @@ later_line	draft_line	status
 259	259	same
 260	260	same
 261	261	same
-262	262	same
+262	262	replaced by 3.06
 263	263	same
 264	264	same
 265	265	same
@@ -291,7 +291,7 @@ later_line	draft_line	status
 302	302	same
 303	303	same
 304	304	same
-305	305	same
+305	305	replaced by 3.07
 306	306	same
 307	307	same
 308	308	same
@@ -342,7 +342,7 @@ later_line	draft_line	status
 353	353	same
 354	354	replaced by 2.19
 355	355	same
-356	356	same
+356	356	replaced by 3.08
 357	357	same
 358	358	same
 359	359	same
@@ -382,7 +382,7 @@ later_line	draft_line	status
 393	393	same
 394	394	same
 395	395	same
-396	396	replaced by 2.21
+396		replaced by 2.21
 397	397	same
 398	398	same
 399	399	same
@@ -482,7 +482,7 @@ later_line	draft_line	status
 493	493	same
 494	494	same
 495	495	same
-496	496	same
+496	496	replaced by 3.10
 497	497	same
 498	498	same
 499	499	same
@@ -596,7 +596,7 @@ later_line	draft_line	status
 607	607	same
 608	608	same
 609	609	same
-610	610	same
+610	610	replaced by 3.11
 611	611	same
 612	612	same
 613	613	same
@@ -620,11 +620,11 @@ later_line	draft_line	status
 631	631	same
 632	632	same
 633	633	same
-634	634	same
+634	634	replaced by 3.12
 635	635	same
-636	636	same
+636	636	replaced by 3.13
 637	637	same
-638	638	same
+638	638	replaced by 3.14
 639	639	same
 640	640	same
 641	641	same
@@ -696,7 +696,7 @@ later_line	draft_line	status
 707	707	same
 708	708	same
 709	709	same
-710	710	same
+710	710	replaced by 3.27
 711	711	same
 712		replaced by 1.36
 713	713	same
@@ -772,7 +772,7 @@ later_line	draft_line	status
 783	784	same
 784	785	same
 785	786	same
-786	787	same
+786	787	replaced by 3.17
 787	788	same
 788	789	same
 789	790	same
@@ -810,7 +810,7 @@ later_line	draft_line	status
 821	822	same
 822	823	same
 823	824	same
-824	825	same
+824	825	replaced by 3.18
 825	826	same
 826	827	same
 827	828	same
@@ -820,7 +820,7 @@ later_line	draft_line	status
 831	832	same
 832	833	same
 833	834	same
-834	835	replaced by 1.33
+834		replaced by 1.33
 835	836	same
 836	837	replaced by 2.30
 837	838	same
@@ -828,7 +828,7 @@ later_line	draft_line	status
 839	840	same
 840		replaced by 1.34
 841	842	same
-842	843	same
+842	843	replaced by 3.21
 843	844	same
 844	845	same
 845	846	same
@@ -840,19 +840,19 @@ later_line	draft_line	status
 851	852	same
 852	853	same
 853	854	same
-854	855	same
+854	855	replaced by 3.22
 855	856	same
 856	857	same
 857	858	same
 858	859	same
 859	860	same
-860	861	same
+860	861	replaced by 3.23
 861	862	same
-862	863	same
+862	863	replaced by 3.24
 863	864	same
 864	865	same
 865	866	same
-866	867	replaced by 1.37
+866		replaced by 1.37
 867	868	same
 868	869	same
 869	870	same
@@ -863,24 +863,30 @@ later_line	draft_line	status
 874	875	same
 875	876	replaced by 1.39
 876	877	same
-877	878	same
+877	878	replaced by 3.26
 878	879	same
 879	880	same
 880	881	same
 881	882	same
 882	883	same
+	31	inserted by 3.01
 	133	inserted by 2.03
 	140	inserted by 2.04
 	144	inserted by 2.05
 	149	inserted by 1.09
 	150	inserted by 1.09
 	219	inserted by 2.09
+	246	inserted by 3.02
+	248	inserted by 3.03
 	330	inserted by 2.31
 	348	inserted by 2.17
-	712	inserted by 2.25
-	714	inserted by 2.34
-	718	inserted by 2.32
+	396	inserted by 3.09
+	712	inserted by 3.15
+	714	inserted by 3.16
+	718	inserted by 3.28
 	764	inserted by 1.27
 	765	inserted by 1.27
 	773	inserted by 1.31
-	841	inserted by 2.33
+	835	inserted by 3.19
+	841	inserted by 3.20
+	867	inserted by 3.25

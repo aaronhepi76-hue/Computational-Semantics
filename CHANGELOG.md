@@ -4,6 +4,41 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-11
 
+### CFS revision: batch 3 (transports) done
+- `semantics/spec/05_revision/batch_3/`: the analysis (the thirteen findings of the audit
+  re-checked, all standing; five new findings from points that batches 1 and 2 carried
+  over; ten determined repairs; seven questions), six code runs, twenty-eight amendments,
+  the sceptics' verdicts and the list of what the harness would need. The amendments change
+  Part 0 (the sentence on the category), Part IV (anchors, the map class, composition,
+  background compatibility, the population, the subjects of malfunction and limit), Part V
+  (an undeclared map class, the value tolerance), Part VIII (the bound (T2)), Part XI
+  (lineages), Part XII (who supplies a mechanistic claim's decomposition and map class,
+  controls), Part XIV (declared inputs, missing inputs, the derivation and dependence
+  orders) and Derivations 3, 8, 10 and 11.
+- `semantics/spec/05_revision/draft/`: the draft after batch 3, generated from the later
+  text and the amendments of batches 1 to 3 (104 amendments; 870 lines in, 873 out; no line
+  of the draft moved in batch 3). Neither the later text nor the baseline was edited, and
+  nothing under `src/` or `tests/` changed.
+- Seven questions that change what the theory claims were answered in the owner's place and
+  can be reversed (ledger, table "Questions of the repair batches", R3.1 to R3.7). Twenty
+  rulings, the sceptics' doubts about the answers and what is open are recorded under that
+  table.
+- Derivation 10's closing claim, which batch 2 left failing, is now derived under hypotheses
+  the text states: the episode names a second transport, from the simulation's organization
+  to an organization of the two things, and a script finds it faithful on the episode's
+  finite contract.
+- The answer that costs most is R3.2. Under it the category of organizations and faithful
+  transports is smaller than the later text's sentence claimed, and the constructed
+  simulation of Derivation 10 is not one of its objects. No amendment changes this; the
+  ledger states the consequences and the option the owner may prefer.
+- The one repair round left nothing failing. Carried to batch 4: four open points on
+  provenance in a lineage, whether a representation claim is a mechanistic claim, the
+  sentence of Part XIV on a sketch's transport, and Derivation 10's closing paragraph
+  wherever batch 4 amends a definition it reads.
+- `workflows/revision_batches.json`: the items batch 3 leaves to batch 4.
+- Cost of batch 3 in agent tokens: 1,353,265 (analysis and code runs 376,739; drafting and
+  sceptic 520,818; repair round and re-check 455,708).
+
 ### CFS revision: batch 2 (the account) done
 - `semantics/spec/05_revision/batch_2/`: the analysis (nineteen findings re-checked, four of
   them new and carried from batch 1; five determined repairs; ten questions), ten runs of

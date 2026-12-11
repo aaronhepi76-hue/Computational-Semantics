@@ -1,7 +1,7 @@
 ---
 title: "CFS revision: repair of the later text in four batches (implementation plan)"
 date: 2026-12-11
-status: "approved to start: the owner approved the design on 2026-12-11 and asked for the plan to be written and batch 1 started; each batch still needs the owner's answers and the owner's approval"
+status: "in progress. The owner approved the design on 2026-12-11. On the same day the owner asked for the work to be carried through and to read the finished text (ledger, Decision 4), so the batches no longer wait for the owner's answers or approval; see the note under the goal"
 method: "LLM-assisted plan, written from the approved design."
 spec: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
 ---
@@ -17,6 +17,8 @@ spec: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
 **Tech Stack:** Markdown files under `semantics/spec/05_revision/`; Python 3 standard library for `scripts/build_revision_draft.py` and `scripts/check_quotations.py`; pytest for `tests/revision/`; a workflow script in `workflows/`.
 
 **Spec:** `docs/superpowers/specs/2026-12-10-cfs-revision-design.md`. Read it with this plan.
+
+**Changed after the plan was written (ledger, Decision 4, 2026-12-11).** The owner reads the finished text and is not asked each batch's questions first. In Task 4 and the tasks that repeat it: step 4 enters the questions in the ledger with the recommended answer marked "left to the recommendation" and does not wait; step 9 is a short note of progress, and the hand-over comes once, after Task 8. The orchestration script has the stages `analysis`, `drafting` and `repair` (the repair round and its re-check are a separate run, so that the amendments as drafted and the sceptic's verdicts are committed first). In Task 9 the repaired text is put in place as `semantics/claude_fable_semantics.md` with a plain header and no version history in it, unless the final check leaves a serious defect standing; the owner then reads it and hands over notes. No amendment writes anything about the document's history into the text.
 
 ## Global Constraints
 

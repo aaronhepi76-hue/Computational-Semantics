@@ -100,4 +100,6 @@ text the revision starts from. It is not the baseline: the specs, audits, kernel
 cite `semantics/claude_fable_semantics.md` by line. Do not edit either file. The register
 of gaps is `semantics/audit/10_revision_gap_register.md`, the comparison of the two
 texts is `semantics/audit/11_later_text_comparison.md`, and the audit of the later text is
-`semantics/audit/12_later_text_audit/` (start with its `00_index.md`).
+`semantics/audit/12_later_text_audit/` (start with its `00_index.md`). The repair of the later
+text is under `semantics/spec/05_revision/` (start with its `00_index.md`); the owner's
+decisions on it are at the end of section 8 of the ledger.

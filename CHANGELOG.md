@@ -2,6 +2,36 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-11
+
+### CFS revision: the repair batches begin
+- The owner approved the design for repairing the later text group by group ("Yup. Go
+  crazy!"), then asked for one canonical text with no version history in it, to be read
+  when it is done ("Can you make this canonical without any versioning history in it." and
+  "Yeah just do it. I'll read through it when done and hand over my notes"). Ledger
+  (`semantics/spec/04_decision_brief.md`, end of section 8): Decisions 3 and 4 with the
+  owner's words and a reading, and a table "Questions of the repair batches".
+- What Decision 4 changes: the owner is not asked the questions of each batch before it is
+  drafted. Each question is still worked out with its options and recorded; the
+  recommended answer is drafted and marked "left to the recommendation", which the owner
+  can reverse. No amendment writes anything about the document's history into the text.
+  When the four batches and the final check are done, the repaired text is put in place as
+  `semantics/claude_fable_semantics.md` unless a serious defect still stands.
+- `docs/superpowers/plans/2026-12-11-cfs-repair-batches.md`: the plan.
+- `scripts/build_revision_draft.py`: builds the draft from the later text and the
+  amendment files (exact old and new paragraphs; an old text must occur exactly once),
+  with a difference file that marks the changed words and a map from the later text's
+  lines to the draft's. `scripts/check_quotations.py`: checks quotations in the reports
+  against the line they cite. Tests in `tests/revision/` (55). A reviewer read both
+  scripts; two rounds of corrections followed. Nothing under `src/` or
+  `tests/fable_harness/` changed.
+- `workflows/revision_batch.js` and `workflows/revision_batches.json`: the briefs and the
+  order of work for one batch (analysis, code runs, drafting, sceptic, one repair round),
+  and the table of the four batches.
+- `semantics/spec/05_revision/00_index.md`: the state of each batch, the answers taken and
+  the outcome of every one of the fifty-nine findings. Batch 1 (the base: background in
+  the fidelity checks, roles and masking, kinds) has started.
+
 ## 2026-12-10
 
 ### CFS revision: design for repair by group

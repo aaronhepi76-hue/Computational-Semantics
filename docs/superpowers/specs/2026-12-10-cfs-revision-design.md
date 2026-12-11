@@ -1,7 +1,7 @@
 ---
 title: "Design: repairing the later text of the semantics, group by group"
 date: 2026-12-10
-status: "draft for the owner's approval; nothing in it is carried out until the owner approves it"
+status: "approved by the owner on 2026-12-11; changed on the same day by the owner's Decision 4 in the points listed at the end of section 2"
 method: "LLM-assisted design. Written after the audit of the later text (semantics/audit/12_later_text_audit/), the owner's first decision at Gate 1 and the owner's choice of the way to revise. A fresh reviewer read it as a builder before it went to the owner and asked three questions (whether tests may be added, what the code runs can show, who runs the finite-case scripts); the answers are written into sections 3, 4, 7, 8 and 14."
 plan: "docs/superpowers/plans/2026-12-10-cfs-revision.md (phases 3 to 5 of that plan are replaced by this design once it is approved)"
 ---
@@ -20,6 +20,15 @@ Recorded in the ledger, `semantics/spec/04_decision_brief.md`, at the end of its
 
 1. **The role of a single reasoner (decision 1, 2026-12-10).** The role the later text gives a single reasoner is the one the owner intends. The owner holds that knowledge creation, other than by natural selection, is partly institutional, and decided that this does not go into the semantics. So the revision changes nothing in what the theory claims about the reasoner, and on the social side it only repairs clauses the later text already has.
 2. **The way to revise (2026-12-10).** Asked to choose between an amendment list, repair by group in four batches, and a fresh restatement, the owner answered: "2 for now. I don't mind the reading." The words "for now" are kept in mind: a repaired draft is a sound starting point if the owner later wants a restatement or a move in the theory.
+3. **The design is approved (decision 3, 2026-12-11).** Asked to approve this design, the owner answered: "Yup. Go crazy!"
+4. **One canonical text, read by the owner at the end (decision 4, 2026-12-11).** The owner wrote: "Can you make this canonical without any versioning history in it." and then "Yeah just do it. I'll read through it when done and hand over my notes". The ledger gives the reading in full.
+
+**What decision 4 changes in this design.** The sections below are left as the owner approved them; these points now hold in their place.
+
+- Section 7, steps 4 and 9, section 9 and calls 1 and 7 of section 14: the owner is not asked the questions of a batch before it is drafted and does not approve a batch before the next one starts. The questions are still worked out with their options and entered in the ledger. The recommended answer is drafted and recorded as "left to the recommendation", which step 4 already allows, and the owner can reverse it. The recommendation is the option that the owner's own text and recorded decisions support best; where they do not decide, it is the option that changes least in what the theory claims, marked as a default.
+- Section 10 (Y1), section 11 and call 5 of section 14: the repaired text is put in place as `semantics/claude_fable_semantics.md` after the final check, with a plain header, unless a serious defect still stands. The owner then reads it and hands over notes. The texts it replaces are kept as separate files, because the specs, the audits, the kernel and the tests cite them by line. Re-keying stays separate work.
+- Section 8: no amendment writes anything about the document's own history into the text, and each sceptic checks for that.
+- Everything else stands, including the stop when a batch passes 2 million tokens.
 
 ## 3. Goals, limits and what would make this a failure
 

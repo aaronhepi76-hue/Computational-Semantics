@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # LLM-assisted. Batch 3 of the CFS revision (transports), analysis file 01_analysis.md.
 #
-# Bears on: findings B-02, B-03, B-04 and D-14; question R3.1 (options A and B, the
+# Bears on: findings B-02, B-03, B-04 and D-14; question R3.2 (options A and B, the
 # reading of the assembled source in the second transport's own checks); repair W3.1
 # (anchors outside background; the identity's active set); carried items 1 to 3.
 #
@@ -268,7 +268,7 @@ def main():
     full = "--full" in sys.argv
     claims = []
 
-    # The finite case of W3.1 and R3.1: D has port u and two active components, j1 (u
+    # The finite case of W3.1 and R3.2: D has port u and two active components, j1 (u
     # free) and j2 (u = 0); E has port w, active k (w free) and assembly background g
     # (w = 0); t anchors k to {j1} and computes w as u.
     D = Org({"j1": (("u",), UN["free"]), "j2": (("u",), UN["0"])}, ("j1", "j2"))
@@ -293,10 +293,10 @@ def main():
     for r in ("R1", "R2", "R3"):
         S = assembled_source(E, r)
         res[r] = (faithful(ident, S, E), condition3(E, S, ident, E))
-    claims.append(("R3.1 option A (reading R3): the identity at E is not faithful as a "
+    claims.append(("R3.2 option A (reading R3): the identity at E is not faithful as a "
                    "second transport and condition 3 fails for (t, identity)",
                    res["R3"] == (False, False)))
-    claims.append(("R3.1 option B (reading R1): the identity at E is faithful and "
+    claims.append(("R3.2 option B (reading R1): the identity at E is faithful and "
                    "condition 3 holds for (t, identity)", res["R1"] == (True, True)))
     comp_r1 = compose(t, ident)
     claims.append(("reading R1: identity after t is faithful and has t's anchors and maps",

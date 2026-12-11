@@ -48,7 +48,7 @@
     "finding_ids": ["B-02", "B-03", "B-04", "B-10", "B-15", "D-14", "B-05", "B-11", "B-13", "C-15", "B-09", "C-08", "C-09"],
     "judged": "B-02 stands with correction (verdicts_02.md). The other twelve were not put to a sceptic.",
     "parts": "Part IV (layers, transports, the map class, background and exposure, composition, provenance, the population, lineage records; later lines 222 to 327), Part VIII (transport results and (T2); 475 to 505), Part XII (the physical module; 630 to 672), graded composition (later line 398), the category sentence (later lines 33, 254 and 862), and in Part XVI Derivation 3 (780), Derivation 8 (822) and Derivation 11 (848)",
-    "derivations": "Derivations 3, 8 and 11, the category sentence and graded composition",
+    "derivations": "Derivations 3, 8, 10 and 11, the category sentence and graded composition",
     "ledger": "X2, X8, X16, B7, B8 and the part of B1 on CFS-S09",
     "positions": "X2, X8 and X16 (each settled another way), B7 (option 1), B8 (option 1) and the part of B1 on CFS-S09",
     "register": "G-01 (the value tolerance has no composition bound and no rule across groupings) and G-05 (lineage provenance when members design variants and others retain them)",

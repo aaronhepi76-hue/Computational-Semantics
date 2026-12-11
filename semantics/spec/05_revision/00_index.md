@@ -39,7 +39,7 @@ The briefs and the order of work are in `workflows/revision_batch.js`, with the 
 
 | Batch | Groups (numbers of the audit's index) | Findings | Parts and derivations | Does the kernel cover it | State |
 |---|---|---|---|---|---|
-| 1. The base | 1 background in the fidelity checks; 6 roles and masking; 2 kinds | 16 (4 judged by a sceptic of the audit, 12 not) | Parts II and V, with the sentences of Parts 0 and VI that restate them; Derivations 1, 2 and 10 | yes | analysis running (2026-12-11) |
+| 1. The base | 1 background in the fidelity checks; 6 roles and masking; 2 kinds | 16 (4 judged by a sceptic of the audit, 12 not) | Parts II and V, with the sentences of Parts 0 and VI that restate them; Derivations 1, 2 and 10 | yes | analysis done (5 questions, 10 determined repairs, 12 code runs); drafting running (2026-12-11) |
 | 2. The account | 5 the query, question fidelity, representation and violation; 4 the verdict "unsettled", scope and exclusions; 8 non-circular dependence | 15 (4 judged, 11 not) | mainly Parts III, IV (representation), V and VII, with single lines of Parts II, VI and XIV; Derivation 4 | yes | not started |
 | 3. Transports | 3 composition, Derivations 8 and 11 and the category sentence; 12 histories, populations and bounds; 11 the physical module | 13 (1 judged, 12 not) | Parts IV, VIII and XII; Derivations 3, 8 and 11 | no (finite cases only) | not started |
 | 4. The reasoner | 7 substantive question construction; 9 undefined names, declared inputs and Derivation 6; 10 the participant setting, groups and Attack F | 15 (3 judged, 12 not) | mainly Parts 0 and IX to XV; Derivations 5 and 6; Attacks E and F | no | not started |
@@ -58,7 +58,11 @@ Answers to the questions of the batches (the options and the reasoning are in ea
 
 | Id | Question | Answer taken | Whose answer |
 |---|---|---|---|
-| (none yet) | | | |
+| R1.1 | When a role comparison measures an edit against the unedited organization at some boundary, must that unedited pair be in the contract? | Option A: Every pair a role comparison reads must be in the contract; if the reference pair is missing, the role is not established. | left to the recommendation (evidence of the owner's intent) |
+| R1.2 | When no comparison in the contract shows that one port depends on another, is the dependence absent, or unknown unless the contract has held every other port? | Option A: Contract-only: the dependence is absent only when the contract's comparisons exhaust the ways of holding the other ports, and unknown otherwise. The condition taken is the strongest: every set of the other ports held at every combination of their values. | left to the recommendation (evidence of the owner's intent) |
+| R1.3 | When a downstream role that an output or observation needs is unknown, is the output or observation unknown too, or settled wherever every resolution of the unknown agrees? | Option A: A role built from other roles is settled wherever every way of resolving the unknown parts gives the same answer, and unknown otherwise. | left to the recommendation (evidence of the owner's intent) |
+| R1.4 | With subnetwork background joined in the single-component fidelity check, should kinds be read with that background, should the check drop it, or should the claims that fidelity yields kinds be limited to components background does not affect? | Option C: Keep both definitions and claim that fidelity yields kinds only for components on which background makes no difference at any pair. | left to the recommendation (default: least change) |
+| R1.5 | Is Derivation 10's extended contract the part of the in-line edits that is closed under exchanging the two things, with the edits that closure drops listed as stated exclusions? | Option A: The extended contract is the exchange-closed part of the in-line edits, and the in-line edits it drops are listed among the stated exclusions. | left to the recommendation (evidence of the owner's intent) |
 
 ## 4. Every finding and its outcome
 
@@ -126,6 +130,8 @@ An outcome is one of: amended; no change needed (the reason is in the batch's am
 | C-13 | The group-capability exception runs against the hidden-profile evidence | 4 | 10 | not put to a sceptic | open |  |
 | D-10 | The setting, the map class and undeclared indices have no IR fields | 4 | 10 | not put to a sceptic | open |  |
 
+The analysis of batch 1 added one finding to the audit's: N1-01 (minor; later text line 340), that the two sides of global fidelity can range over different ports. Determined repair W1.10 answers it.
+
 ## 5. Line numbers
 
 - "Baseline line N" is a line of `semantics/claude_fable_semantics.md`. "Later text line N" is a line of `semantics/claude_fable_semantics_later_text.md`, where the theory begins at line 13.
@@ -151,4 +157,4 @@ Tokens used by the agents, as the harness reports them. The orchestrating sessio
 |---|---|
 | Before the batches: stock-take, register, comparison, audit and design (design, section 13) | 8.69 million |
 | The scripts that build the draft and check quotations, with three reviews | 535,216 |
-
+| Batch 1: analysis and code runs | 497,401 |

@@ -10,11 +10,19 @@ A quotation line has one of the forms
     Later text line N: "words"
     Draft line N: "words"              (checked against --draft)
     Deutsch p. N: "words"              (also "pp. N to M" or "p. N-M")
-A quotation passes when its letters and digits, in order, occur at the stated line
-or page, one line or page either side allowed. An ellipsis splits a quotation into
+A quotation passes when its comparison skeleton occurs at the stated line or page,
+one line or page either side allowed ("lines N and M" means those two lines, each
+with one either side, not the span). The skeleton is the text after Unicode NFC
+normalisation and lower-casing, reduced to letters, digits, the ASCII signs in
+KEPT_ASCII_SIGNS and every non-ASCII character of Unicode category Sm.
+What the check therefore does not see: quotation marks and apostrophes, hyphens and
+dashes (an ASCII hyphen used as a minus sign is dropped; a real minus sign U+2212 is
+category Sm and is compared), underscores (so a subscript marker as in x_1 vanishes),
+asterisk and backtick emphasis, backslashes, brackets and parentheses, whitespace,
+and a prime (U+2032 or an apostrophe after a letter). An ellipsis splits a quotation into
 pieces that must each occur. A quotation of more than thirty words fails. A book
 quotation with no --book is counted as not checked. The book file marks pages with
-[[page N]]. Exit 1 if any quotation failed, else 0. Files are read as data only.
+[[page N]]. Exit 1 if any quotation failed, exit 2 if an input file cannot be read, else 0. Files are read as data only.
 Standard library only.
 """
 
@@ -24,10 +32,12 @@ import argparse
 from pathlib import Path
 import re
 import sys
+import unicodedata
 
 MAX_WORDS = 30
 QUOTE = r"[\"“](.+?)[\"”]\s*(?:$|[|.;,)])"
-RANGE = r"(\d+)(?:\s*(?:to|-|–|—|and)\s*(\d+))?"
+KEPT_ASCII_SIGNS = "=<>+^|"
+RANGE = r"(\d+)(?:\s*(to|-|–|—|and)\s*(\d+))?"
 LINE_FORMS = {
     "baseline": re.compile(r"Baseline lines? " + RANGE + r":\s*" + QUOTE),
     "later": re.compile(r"Later text lines? " + RANGE + r":\s*" + QUOTE),
@@ -38,8 +48,12 @@ LABELS = {"baseline": "baseline", "later": "later-text", "draft": "draft"}
 
 
 def skel(text: str) -> str:
-    """Letters and digits only, lower case."""
-    return re.sub(r"[\W_]+", "", text.lower())
+    """Comparison skeleton; see the module docstring for what it keeps."""
+    kept = []
+    for ch in unicodedata.normalize("NFC", text).lower():
+        if ch.isalnum() or ch in KEPT_ASCII_SIGNS or (ord(ch) > 127 and unicodedata.category(ch) == "Sm"):
+            kept.append(ch)
+    return "".join(kept)
 
 
 def pieces(quote: str) -> list[str]:
@@ -55,27 +69,36 @@ def read_pages(path: Path) -> dict[int, str]:
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts), 2)}
 
 
-def check_lines(name: str, lines: list[str], a: int, b: int, quote: str) -> str | None:
-    """Return a failure reason or None. One line either side of a..b is allowed."""
+def check_lines(name: str, lines: list[str], spans: list[tuple[int, int]], quote: str) -> str | None:
+    """Return a failure reason or None. One line either side of each span is allowed."""
     parts = pieces(quote)
     if not parts:
         return "empty quotation"
-    haystack = skel("\n".join(lines[max(0, a - 2) : b + 1]))
+    haystack = skel("\n".join(l for a, b in spans for l in lines[max(0, a - 2) : b + 1]))
     if all(skel(p) in haystack for p in parts):
         return None
     where = [i + 1 for i, l in enumerate(lines) if all(skel(p) in skel(l) for p in parts)]
-    return f"not at {name} line {a} (found at: {where[:4] or 'nowhere'})"
+    return f"not at {name} line {spans[0][0]} (found at: {where[:4] or 'nowhere'})"
 
 
-def check_pages(pages: dict[int, str], a: int, b: int, quote: str) -> str | None:
+def check_pages(pages: dict[int, str], spans: list[tuple[int, int]], quote: str) -> str | None:
     parts = pieces(quote)
     if not parts:
         return "empty quotation"
-    haystack = skel("".join(pages.get(p, "") for p in range(a - 1, b + 2)))
+    haystack = skel("".join(pages.get(p, "") for a, b in spans for p in range(a - 1, b + 2)))
     if all(skel(p) in haystack for p in parts):
         return None
     where = [p for p in sorted(pages) if all(skel(x) in skel(pages[p]) for x in parts)]
-    return f"not at book page {a} (found at: {where[:4] or 'nowhere'})"
+    return f"not at book page {spans[0][0]} (found at: {where[:4] or 'nowhere'})"
+
+
+def spans_of(m: re.Match) -> tuple[list[tuple[int, int]], str]:
+    """The (first, last) spans named by a match, and the quotation. 'N and M' is two spans."""
+    a = int(m.group(1))
+    b = int(m.group(3) or a)
+    if m.group(2) == "and":
+        return [(a, a), (b, b)], m.group(4)
+    return [(a, b)], m.group(4)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -87,45 +110,49 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("files", nargs="+", type=Path, metavar="FILE")
     args = parser.parse_args(argv)
 
-    sources: dict[str, list[str] | None] = {
-        "baseline": read_lines(args.baseline),
-        "later": read_lines(args.later),
-        "draft": read_lines(args.draft) if args.draft else None,
-    }
-    pages = read_pages(args.book) if args.book else None
+    try:
+        sources: dict[str, list[str] | None] = {
+            "baseline": read_lines(args.baseline),
+            "later": read_lines(args.later),
+            "draft": read_lines(args.draft) if args.draft else None,
+        }
+        pages = read_pages(args.book) if args.book else None
+        reports = [(path, read_lines(path)) for path in args.files]
+    except (OSError, UnicodeDecodeError) as exc:
+        name = getattr(exc, "filename", None) or "an input file"
+        print(f"error: cannot read {name}: {exc.strerror if isinstance(exc, OSError) else exc}", file=sys.stderr)
+        return 2
 
     total_failures = 0
-    for path in args.files:
+    for path, report_lines in reports:
         counts = {"baseline": 0, "later": 0, "draft": 0, "book": 0}
         not_checked = 0
         failures: list[tuple[int, str, str]] = []
-        for number, line in enumerate(read_lines(path), 1):
+        for number, line in enumerate(report_lines, 1):
             for form, regex in LINE_FORMS.items():
                 for m in regex.finditer(line):
                     counts[form] += 1
-                    a = int(m.group(1))
-                    b = int(m.group(2) or a)
-                    quote = m.group(3)
+                    spans, quote = spans_of(m)
                     if len(quote.split()) > MAX_WORDS:
                         failures.append((number, f"{LABELS[form]} quotation longer than {MAX_WORDS} words", quote[:70]))
+                        continue
                     lines = sources[form]
                     if lines is None:
                         failures.append((number, f"no --{form} file given to check against", quote[:70]))
                         continue
-                    reason = check_lines(LABELS[form], lines, a, b, quote)
+                    reason = check_lines(LABELS[form], lines, spans, quote)
                     if reason:
                         failures.append((number, reason, quote[:70]))
             for m in BOOK_FORM.finditer(line):
                 counts["book"] += 1
-                a = int(m.group(1))
-                b = int(m.group(2) or a)
-                quote = m.group(3)
+                spans, quote = spans_of(m)
                 if len(quote.split()) > MAX_WORDS:
                     failures.append((number, f"book quotation longer than {MAX_WORDS} words", quote[:70]))
+                    continue
                 if pages is None:
                     not_checked += 1
                     continue
-                reason = check_pages(pages, a, b, quote)
+                reason = check_pages(pages, spans, quote)
                 if reason:
                     failures.append((number, reason, quote[:70]))
         print(

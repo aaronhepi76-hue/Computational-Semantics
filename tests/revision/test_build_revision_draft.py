@@ -15,7 +15,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "build_revision_draft.py"
 REAL_LATER = REPO_ROOT / "semantics" / "claude_fable_semantics_later_text.md"
 REAL_BODY_SHA256 = "bfd540c9d9e85b4ab6cc09b86510adfecdff9599de1c2565bb72a71ed9679c24"
-HEADER_LINES_IN_DRAFT = 9  # eight front matter lines and one blank line
+HEADER_LINES_IN_DRAFT = 10  # nine front matter lines and one blank line
 
 
 def _load() -> ModuleType:
@@ -102,7 +102,7 @@ def test_replace_one_paragraph():
     ams = parse(amendment_text("1.01", "replace", old=["para one", "para two"], new=["new text"]))
     lines, origins = brd.apply_amendments(body, ams)
     assert lines == ["# T", "", "new text", "", "tail"]
-    assert origins == ["L13", "L14", "A1.01", "L16", "L17"] or origins[2] == "A1.01"
+    assert origins == ["L13", "L14", "A1.01", "L17", "L18"]
 
 
 def test_replace_rejects_partial_line_match():
@@ -239,22 +239,23 @@ def test_line_map_marks_same_replaced_deleted_inserted(tmp_path):
     rows = [r.split("\t") for r in (out / "line_map.tsv").read_text().split("\n") if r]
     assert rows[0] == ["later_line", "draft_line", "status"]
     assert rows[1:] == [
-        ["13", "10", "same"],
-        ["14", "11", "same"],
-        ["15", "12", "same"],
-        ["16", "13", "same"],
-        ["17", "14", "replaced by 1.01"],
-        ["18", "16", "same"],
+        ["13", "11", "same"],
+        ["14", "12", "same"],
+        ["15", "13", "same"],
+        ["16", "14", "same"],
+        ["17", "15", "replaced by 1.01"],
+        ["18", "17", "same"],
         ["19", "", "deleted by 1.02"],
         ["20", "", "deleted by 1.02"],
-        ["21", "17", "same"],
-        ["22", "20", "same"],
-        ["23", "21", "same"],
-        ["", "18", "inserted by 1.03"],
+        ["21", "18", "same"],
+        ["22", "21", "same"],
+        ["23", "22", "same"],
+        ["", "16", "inserted by 1.01"],
         ["", "19", "inserted by 1.03"],
+        ["", "20", "inserted by 1.03"],
     ]
     draft = (out / "cfs_revision_draft.md").read_text().split("\n")
-    assert draft[14 - 1] == "new1" and draft[19 - 1] == "ins" and draft[17 - 1] == "anchor"
+    assert draft[15 - 1] == "new1" and draft[20 - 1] == "ins" and draft[18 - 1] == "anchor"
     diff = (out / "difference_from_later_text.md").read_text()
     assert diff.startswith("---\n") and "1.01" in diff and "+ins" in diff
 
@@ -316,5 +317,123 @@ def test_real_later_text_round_trip(tmp_path):
     assert body == tail
     assert hashlib.sha256(body).hexdigest() == REAL_BODY_SHA256
     rows = (out / "line_map.tsv").read_text().split("\n")
-    assert rows[1].split("\t") == ["13", "10", "same"]
-    assert rows[-2].split("\t") == ["882", "879", "same"]
+    assert rows[1].split("\t") == ["13", "11", "same"]
+    assert rows[-2].split("\t") == ["882", "880", "same"]
+
+
+def _line_map_rows(out: Path) -> list[list[str]]:
+    return [r.split("\t") for r in (out / "line_map.tsv").read_text().split("\n") if r][1:]
+
+
+def test_line_map_has_a_row_for_every_line_of_a_later_amendment(tmp_path):
+    first = amendment_text("1.01", "insert_after", anchor=["anchor"], new=["ins"])
+    second = amendment_text("1.02", "replace", old=["ins"], new=["y"])
+    proc, out = build(tmp_path, "# H\n\nanchor\n\nend\n", first, second)
+    assert proc.returncode == 0, proc.stderr
+    assert _line_map_rows(out) == [
+        ["13", "11", "same"],
+        ["14", "12", "same"],
+        ["15", "13", "same"],
+        ["16", "16", "same"],
+        ["17", "17", "same"],
+        ["", "14", "inserted by 1.01"],
+        ["", "15", "inserted by 1.02"],
+    ]
+
+
+def test_line_map_has_a_row_for_the_extra_lines_of_a_longer_new_block(tmp_path):
+    proc, out = build(
+        tmp_path,
+        "# H\n\nold\n\nend\n",
+        amendment_text("1.01", "replace", old=["old"], new=["n1", "n2", "n3"]),
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert _line_map_rows(out) == [
+        ["13", "11", "same"],
+        ["14", "12", "same"],
+        ["15", "13", "replaced by 1.01"],
+        ["16", "16", "same"],
+        ["17", "17", "same"],
+        ["", "14", "inserted by 1.01"],
+        ["", "15", "inserted by 1.01"],
+    ]
+
+
+NEAR_MISS_HEADINGS = [
+    "## Amendment 1.01",
+    "#### Amendment 1.01",
+    "### amendment 1.01",
+    "###  Amendment 1.01",
+]
+
+
+@pytest.mark.parametrize("heading", NEAR_MISS_HEADINGS)
+def test_near_miss_heading_is_refused_not_dropped(heading):
+    text = amendment_text("1.01", "replace", old=["x"], new=["y"]).replace("### Amendment 1.01", heading)
+    with pytest.raises(brd.AmendmentError) as exc:
+        parse(text)
+    assert exc.value.reason == "malformed"
+
+
+def test_stray_label_and_stray_fence_outside_an_amendment_are_refused():
+    with pytest.raises(brd.AmendmentError) as exc:
+        parse("# Notes\n\nOLD\n~~~text\nx\n~~~\n")
+    assert exc.value.reason == "malformed"
+    with pytest.raises(brd.AmendmentError) as exc:
+        parse("# Notes\n\n~~~text\nx\n~~~\n")
+    assert exc.value.reason == "malformed"
+    # after the amendment ended at another heading, a label is stray too
+    good = amendment_text("1.01", "replace", old=["x"], new=["y"])
+    with pytest.raises(brd.AmendmentError):
+        parse(good + "## Afterword\n\nNEW\n")
+
+
+def test_prose_that_mentions_amendment_or_old_is_ignored():
+    text = (
+        "# Batch\n\nThe amendment below is OLD news; an Amendment 1.09 was withdrawn.\n"
+        "## Amendments in this batch\n\nOLD text and NEW text appear in sentences.\n\n"
+        + amendment_text("1.01", "replace", old=["x"], new=["y"])
+    )
+    assert [a.id for a in parse(text)] == ["1.01"]
+
+
+def test_difference_file_marks_the_one_changed_word(tmp_path):
+    words = [f"word{i}" for i in range(40)]
+    changed = words[:20] + ["CHANGED"] + words[21:]
+    proc, out = build(
+        tmp_path,
+        " ".join(words) + "\n",
+        amendment_text("1.01", "replace", old=[" ".join(words)], new=[" ".join(changed)]),
+    )
+    assert proc.returncode == 0, proc.stderr
+    diff = (out / "difference_from_later_text.md").read_text()
+    assert "Changed words" in diff
+    marked = [l for l in diff.split("\n") if "[-" in l]
+    assert len(marked) == 1 and marked[0].count("[-") == 1
+    assert "[-word20-]{+CHANGED+}" in marked[0]
+    assert marked[0].replace("[-word20-]{+CHANGED+}", "word20") == " ".join(words)
+
+
+def test_word_marks_use_one_block_when_the_paragraphs_differ_in_number():
+    marked = brd.word_diff(["a b", "c d"], ["a b", "c", "e d"])
+    assert any("{+" in l for l in marked)
+
+
+def test_fence_grows_for_a_tilde_line_indented_up_to_three_spaces(tmp_path):
+    proc, out = build(tmp_path, "x\n", amendment_text("1.01", "replace", old=["x"], new=[" ~~~"]))
+    assert proc.returncode == 0, proc.stderr
+    assert "~~~~text" in (out / "difference_from_later_text.md").read_text()
+
+
+def test_provenance_line_in_draft_and_difference_front_matter(tmp_path):
+    proc, out = build(tmp_path, "x\n")
+    assert proc.returncode == 0, proc.stderr
+    method = (
+        'method: "LLM-assisted amendments applied by script to the owner\'s later text; '
+        'not edited by hand. Nothing in it is approved until the owner says so."'
+    )
+    draft = (out / "cfs_revision_draft.md").read_text().split("\n")
+    assert draft[3].startswith("status:") and draft[4] == method
+    assert draft[HEADER_LINES_IN_DRAFT - 1] == "" and draft[HEADER_LINES_IN_DRAFT] == "x"
+    diff = (out / "difference_from_later_text.md").read_text().split("\n")
+    assert method in diff[:8]

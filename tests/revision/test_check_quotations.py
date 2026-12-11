@@ -89,3 +89,65 @@ def test_draft_quotation_without_draft_fails(tmp_path):
     proc = run(files, with_draft=False)
     assert proc.returncode == 1
     assert "--draft" in proc.stdout
+
+
+def _quote_report(tmp_path, baseline_line, quote):
+    files = _setup(tmp_path, f'Baseline line 1: "{quote}"\n')
+    files["baseline"].write_text(baseline_line + "\n", encoding="utf-8")
+    return run(files)
+
+
+def test_operators_must_match(tmp_path):
+    assert _quote_report(tmp_path, "if a < b then c", "if a < b then c").returncode == 0
+    assert _quote_report(tmp_path, "if a < b then c", "if a = b then c").returncode == 1
+
+
+def test_caret_is_not_the_same_as_underscore(tmp_path):
+    assert _quote_report(tmp_path, "the term x_1 here", "the term x^1 here").returncode == 1
+    assert _quote_report(tmp_path, "the term x^1 here", "the term x^1 here").returncode == 0
+
+
+def test_non_ascii_math_symbols_must_match(tmp_path):
+    assert _quote_report(tmp_path, "a \u220e b", "a b").returncode == 1
+    assert _quote_report(tmp_path, "x \u2291 y", "x \u2292 y").returncode == 1
+    assert _quote_report(tmp_path, "x \u2291 y", "x \u2291 y").returncode == 0
+
+
+def test_typography_emphasis_and_backslashes_do_not_matter(tmp_path):
+    line = "He said \"hello\" - it's well-known, *very* \\_snake\\_case\\_ and C:\\\\path"
+    quote = "He said \u201chello\u201d \u2013 it\u2019s well\u2013known, very snake case and C:path"
+    assert _quote_report(tmp_path, line, quote).returncode == 0
+
+
+def test_nfd_quotation_matches_precomposed_line(tmp_path):
+    assert _quote_report(tmp_path, "un caf\u00e9 noir", "un cafe\u0301 noir").returncode == 0
+
+
+def test_range_with_hyphen_and_to_and_and(tmp_path):
+    ok = _setup(tmp_path, 'Baseline lines 2-3: "not the whole alpha beta"\n')
+    assert run(ok).returncode == 0
+    ok["report"].write_text('Baseline lines 1 and 5: "zero line ... fifth"\n')
+    assert run(ok).returncode == 0
+    # "and" names two lines, not the span: line 3 is outside both windows
+    ok["report"].write_text('Baseline lines 1 and 5: "alpha beta gamma"\n')
+    proc = run(ok)
+    assert proc.returncode == 1 and "failures 1" in proc.stdout
+
+
+def test_one_quotation_counts_as_one_failure(tmp_path):
+    words = " ".join(f"w{i}" for i in range(31))
+    files = _setup(tmp_path, f'Baseline line 1: "{words}"\n')
+    proc = run(files)
+    assert proc.returncode == 1 and "failures 1" in proc.stdout
+
+
+def test_missing_input_file_exits_two_naming_the_file(tmp_path):
+    files = _setup(tmp_path, "")
+    files["later"].unlink()
+    proc = run(files)
+    assert proc.returncode == 2
+    assert "later.md" in proc.stderr and len(proc.stderr.strip().split("\n")) == 1
+    files = _setup(tmp_path, "")
+    files["report"] = tmp_path / "nope.md"
+    proc = run(files)
+    assert proc.returncode == 2 and "nope.md" in proc.stderr

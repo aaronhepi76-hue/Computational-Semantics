@@ -37,6 +37,7 @@ OPTIONAL_FIELDS = ("derivations",)
 
 HEADING_RE = re.compile(r"^### Amendment (\d+\.\d+[a-z]?)\s*$")
 AMENDMENT_START_RE = re.compile(r"^### Amendment\b")
+NEAR_HEADING_RE = re.compile(r"^#+\s*amendment\b", re.IGNORECASE)
 OTHER_HEADING_RE = re.compile(r"^#{1,3}(?!#)\s")
 FIELD_RE = re.compile(r"^- (kind|later lines|findings|decision|derivations|reason):[ \t]*(.*?)[ \t]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -130,7 +131,11 @@ def parse_amendments(text: str, source: str) -> list[Amendment]:
     i = 0
     while i < len(lines):
         line = lines[i]
+        if NEAR_HEADING_RE.match(line) and not HEADING_RE.match(line):
+            raise AmendmentError("?", "malformed", f"{source} line {i + 1}: bad amendment heading {line!r}")
         if not AMENDMENT_START_RE.match(line):
+            if line in ("OLD", "NEW", "ANCHOR") or line == "~~~text":
+                raise AmendmentError("?", "malformed", f"{source} line {i + 1}: {line!r} outside an amendment")
             i += 1
             continue
         heading = HEADING_RE.match(line)
@@ -142,6 +147,8 @@ def parse_amendments(text: str, source: str) -> list[Amendment]:
         i += 1
         while i < len(lines):
             line = lines[i]
+            if NEAR_HEADING_RE.match(line) and not HEADING_RE.match(line):
+                raise AmendmentError("?", "malformed", f"{source} line {i + 1}: bad amendment heading {line!r}")
             if AMENDMENT_START_RE.match(line) or OTHER_HEADING_RE.match(line):
                 break
             if line in ("OLD", "NEW", "ANCHOR"):
@@ -149,6 +156,8 @@ def parse_amendments(text: str, source: str) -> list[Amendment]:
                     raise AmendmentError(amendment_id, "malformed", f"{source}: block {line} given twice")
                 blocks[line], i = _read_block(lines, i, amendment_id, source)
                 continue
+            if line == "~~~text":
+                raise AmendmentError(amendment_id, "malformed", f"{source} line {i + 1}: fence without OLD, NEW or ANCHOR label")
             field = FIELD_RE.match(line)
             if field:
                 if field.group(1) in fields:
@@ -239,7 +248,11 @@ def apply_amendments(body: list[str], amendments: list[Amendment]) -> tuple[list
 # Output
 # ---------------------------------------------------------------------------
 
-DRAFT_HEADER_LINES = 8  # fixed whatever the input; the draft body starts on line 10
+DRAFT_HEADER_LINES = 9  # fixed whatever the input; the draft body starts on line 11
+METHOD_LINE = (
+    "LLM-assisted amendments applied by script to the owner's later text; not edited by hand. "
+    "Nothing in it is approved until the owner says so."
+)
 
 
 def _yaml(value: str) -> str:
@@ -252,6 +265,7 @@ def draft_header(date: str, later_name: str, body_sha: str, amendment_ids: list[
         f"title: {_yaml('Generated revision draft of the later text of the semantics')}",
         f"created: {date}",
         f"status: {_yaml('generated; not the baseline; not edited by hand; rebuilt by scripts/build_revision_draft.py')}",
+        f"method: {_yaml(METHOD_LINE)}",
         f"source: {_yaml(f'{later_name}, lines 13 to the end (body SHA-256 {body_sha}), plus the amendments listed')}",
         f"amendments: {_yaml(', '.join(amendment_ids) if amendment_ids else 'none')}",
         'layer: "semantics (generated draft; see semantics/README.md)"',
@@ -262,13 +276,36 @@ def draft_header(date: str, later_name: str, body_sha: str, amendment_ids: list[
 
 
 def _fence(content: list[str]) -> tuple[str, str]:
-    longest = max((len(m.group(0)) for l in content if (m := re.match(r"~+", l))), default=0)
+    longest = max((len(m.group(1)) for l in content if (m := re.match(r"\s{0,3}(~+)", l))), default=0)
     bar = "~" * max(3, longest + 1)
     return f"{bar}text", bar
 
 
 def _cell(value: str | None) -> str:
     return (value or "").replace("|", "\\|")
+
+
+def _mark_words(old: str, new: str) -> str:
+    a = re.findall(r"\S+|\s+", old)
+    b = re.findall(r"\S+|\s+", new)
+    out: list[str] = []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == "equal":
+            out.append("".join(a[i1:i2]))
+            continue
+        if i2 > i1:
+            out.append("[-" + "".join(a[i1:i2]) + "-]")
+        if j2 > j1:
+            out.append("{+" + "".join(b[j1:j2]) + "+}")
+    return "".join(out)
+
+
+def word_diff(old: list[str], new: list[str]) -> list[str]:
+    """Word-level marks in the style of git diff --word-diff: [-removed-]{+added+}.
+    One marked line per paragraph pair when both blocks have as many lines, else one marked block."""
+    if len(old) == len(new):
+        return [_mark_words(o, n) for o, n in zip(old, new)]
+    return _mark_words("\n".join(old), "\n".join(new)).split("\n")
 
 
 def build_difference(
@@ -282,6 +319,7 @@ def build_difference(
         f"title: {_yaml('Difference between the later text and the generated draft')}",
         f"created: {date}",
         'status: "generated; not edited by hand"',
+        f"method: {_yaml(METHOD_LINE)}",
         'layer: "semantics (generated draft; see semantics/README.md)"',
         "---",
         "",
@@ -305,6 +343,11 @@ def build_difference(
                 continue
             opener, closer = _fence(block)
             out += [f"{label}:", "", opener, *block, closer, ""]
+        if am.kind == "replace":
+            assert am.old is not None and am.new is not None
+            marked = word_diff(am.old, am.new)
+            opener, closer = _fence(marked)
+            out += ["Changed words:", "", opener, *marked, closer, ""]
     out += ["", "# Unified difference of the two bodies", ""]
     diff = list(difflib.unified_diff(old_body, new_body, "later_text_body", "draft_body", lineterm="", n=3))
     opener, closer = _fence(diff)
@@ -316,7 +359,6 @@ def build_line_map(
     old_body: list[str],
     new_origins: list[str],
     fate: dict[int, tuple[str, str]],
-    kinds: dict[str, str],
 ) -> str:
     base = DRAFT_HEADER_LINES + 1  # draft line of the body's first line is base + 1
     draft_line_of_origin: dict[str, int] = {}
@@ -327,6 +369,7 @@ def build_line_map(
         else:
             draft_line_of_origin.setdefault(origin, base + n + 1)
     rows = ["later_line\tdraft_line\tstatus"]
+    referenced: set[int] = set()
     for n in range(len(old_body)):
         later = BODY_START_LINE + n
         if later in kept:
@@ -335,12 +378,15 @@ def build_line_map(
             what, amendment_id = fate[later]
             if what == "replaced":
                 line = draft_line_of_origin.get(f"A{amendment_id}")
+                if line is not None:
+                    referenced.add(line)
                 rows.append(f"{later}\t{'' if line is None else line}\treplaced by {amendment_id}")
             else:
                 rows.append(f"{later}\t\tdeleted by {amendment_id}")
     for n, origin in enumerate(new_origins):
-        if origin.startswith("A") and kinds[origin[1:]] == "insert_after":
-            rows.append(f"\t{base + n + 1}\tinserted by {origin[1:]}")
+        draft_line = base + n + 1
+        if origin.startswith("A") and draft_line not in referenced:
+            rows.append(f"\t{draft_line}\tinserted by {origin[1:]}")
     return "\n".join(rows) + "\n"
 
 
@@ -408,7 +454,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     ids = [am.id for am in amendments]
-    kinds = {am.id: am.kind for am in amendments}
     newline = "\n" if ends_with_newline else ""
     draft = (
         "\n".join([*draft_header(args.date, args.later.name, body_sha, ids), ""]) + "\n"
@@ -417,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
     files = {
         "cfs_revision_draft.md": draft,
         "difference_from_later_text.md": build_difference(args.date, body, new_body, amendments),
-        "line_map.tsv": build_line_map(body, origins, fate, kinds),
+        "line_map.tsv": build_line_map(body, origins, fate),
     }
     args.out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():

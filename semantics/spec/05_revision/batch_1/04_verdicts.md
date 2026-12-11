@@ -2,7 +2,7 @@
 title: "CFS revision, batch 1 (the base): the sceptic's verdicts on the amendments"
 created: 2026-12-11
 status: draft
-method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel or the test suite, proved nothing mechanically, and searched only small hand-built and random finite cases. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it."
+method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel or the test suite, proved nothing mechanically, and searched only small hand-built and random finite cases. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result."
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
 baseline: "semantics/claude_fable_semantics.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
@@ -252,3 +252,169 @@ The reasons for "no change needed"-type outcomes hold: D-05 and D-08 are code ma
 - "Assigns" stays undefined, and both an initial-state component and a continuity component constrain a thing's first position; this predates the batch and is noted by the drafter.
 - I did not run the kernel, the harness or the test suite, and I did not read specs 00 to 03 beyond the definition of setting in CFS-S04.
 - I did not check Derivations 3 to 9 beyond searching them for amended notions.
+
+## 9. Re-check after the repair round
+
+A second sceptic, a fresh research agent working LLM-assisted, made this re-check once. In this section "the draft" is the candidate draft rebuilt from the corrected amendments file into `.superpowers/audit/2026-12-10-revision/revision/batch_1/candidate_recheck/` (forty amendments applied, 870 lines in, 873 lines out, the same body checksum of the later text). Its line numbers equal those of the first sceptic's draft except where an amendment was added. "The repair agent" is the agent that corrected the amendments file and recorded its work in that file's section 11. "Ruling k" is the k-th of the rulings on the choices the first sceptic left open, recorded with the batch. A "pure" edit, below, is an edit that replaces only the components that assign the ports it sets. A "masker" is the edit a_m of the masking comparison.
+
+What I did: I read the later text's Parts 0, II, V, VI and XVI and the rest by search; this file; the corrected amendments file, with its sections 4, 5, 7, 9 and 11; the difference file of the rebuild; the design's sections 3, 7 and 8; and finding A-09 in the audit's first report. I re-ran the first sceptic's three scripts, the repair agent's four and the drafter's three; all exit 0. I wrote one script of my own, `semantics/spec/05_revision/batch_1/scripts/sceptic/sk_b1r_masker_recheck.py`, which exits 0 and prints one line per claim. It checks one stated counterexample and one small exhaustive case; it is evidence for those cases and not a proof of anything general. I did not run the kernel, the harness or the test suite.
+
+| Item | First verdict | After the repair | Reason in one sentence |
+|---|---|---|---|
+| Amendment 1.04 | stands with correction | repaired | A target set is now a proper subset of the domain, so a deletion sets no port and the block witness, the input role and the port-setting clauses read as on the later text's reading. |
+| Amendment 1.07 | stands with correction | repaired | The edit of the first downstream test must be pure, so the first sceptic's case 1 no longer makes an independent port downstream. |
+| Amendment 1.08 | stands with correction | still fails | The false absent verdict is gone, but the new masker sentence only permits pure maskers, while later line 142 still admits a masker that carries a changed rule, which makes an independent port downstream. |
+| Amendment 1.09 | stands with correction | repaired | The rule now speaks only of roles, a part whose comparison is not supplied is unknown, and the second condition's three values are stated, with later line 219 untouched. |
+| Amendment 1.10 | stands with correction | repaired | Edit and boundary maps are one-to-one and every contract contains the baseline, so every clause runs both ways and the first sceptic's map is no correspondence. |
+| Amendment 1.13 | stands with correction | repaired | Amendments 1.38 and 1.39 put the projection into Derivation 11's two (F1) displays. |
+| Amendment 1.14 | stands with correction | repaired | The idle definition of "constrains" is gone and the sentence keeps the one join rule. |
+| Amendment 1.16 | stands with correction | repaired | Amendment 1.37 puts the projection into Derivation 11's composite (F2). |
+| Amendment 1.19 | stands with correction | repaired | Nothing about Part VI's restriction is left to declare, and 1.19 and the new 1.36 remove it from the paragraph and from the list of declared inputs. |
+| Roles of Part II (downstream, absent, unknown) | refuted | still fails | The masker route still makes an independent port downstream, and a changed rule riding on the second condition's edit can still make a genuine downstream port come out not downstream. |
+| Non-circular dependence, block witness | refuted (reach changed) | repaired | The deletion of the queried port's assigning component sets no port, so it can be a witness again. |
+| Symmetry of "of one kind across" | refuted between two contracts | repaired | Inverses of correspondences are correspondences, so the relation is symmetric across contracts. |
+| Conflict: Derivation 11's displays | conflict | repaired | The three displays carry the projections; the prose of draft line 878 is left to batch 3 by ruling 6. |
+| Conflict: draft line 150 against later line 219 | conflict | repaired | The rule is confined to roles and no longer reaches an unstated relation. |
+| Conflict: the declared restriction operation | conflict | repaired | Neither draft line 407 nor draft line 712 calls the restriction declared. |
+| Conflict: draft line 121 against later line 354 | conflict | repaired | Same reason as 1.04. |
+| Change without a recorded answer: 1.04 | change | repaired | Deletion and setting are two operations again, as ruling 1 requires. |
+| Change without a recorded answer: 1.09 | change | repaired | Same reason as 1.09. |
+| Change without a recorded answer: 1.07 and 1.08 | change | still fails | 1.07 is repaired, but through the masker the draft still gives a verdict the decided content does not allow. |
+| Table of outcomes: D-03 | wrong | repaired | D-03 does not stand, with "By: none", and 1.09 no longer names it. |
+| Table of outcomes: A-09 and A-13 | wrong until corrected | still fails | A-13 is fully amended, but A-09 is recorded as amended although its second half survives through the masker. |
+| Restating sentences: later line 712 | missed | repaired | Amendment 1.36 removes the item. |
+| Restating sentences: Derivation 11's displays | missed | repaired | Amendments 1.37 to 1.39. |
+| Section 9 of the amendments file | sent nothing | repaired | It sends the three points asked for and seven more, though its sixth point describes the masker as restricted when the text does not restrict it. |
+| Reach of R1.4 option C in Derivation 2 (section 5) | doubt for the owner | repaired | Following ruling 9, Derivation 2's kind conclusion needs background to make no difference on the model side only, and the argument for that holds. |
+| Reach of R1.5's exclusions (section 5) | doubt for the owner | repaired | Following ruling 10, the exclusions are stated where the extended contract is named and bind it alone. |
+| Derivation 10, how a displacement is modelled (section 8) | not stated | repaired | Amendment 1.40 states the translation that the faithfulness claim needs. |
+
+### Amendment 1.04
+
+Checked: the new definition, every use of "set", "sets" and "port-setting" listed in section 7 of the amendments file, and the first sceptic's case A.
+Draft line 121: "Deleting a component therefore sets no port."
+Reason: The cylinder with target set equal to the whole domain is the full relation, which is what a deleted component imposes, and a proper subset excludes it. On case A the deletion of k is therefore no setting, and it is a block witness as it was on the reading that keeps deletion and setting apart (later line 123); the repair agent's `b1r_roles_setting.py` shows it, and I confirmed it by hand. The input role (draft line 133) and clause 4 of the kind relation read the same word and come back to where they were. One consequence is new and reported by the repair agent (its section 9, point 2): a port with a one-valued domain cannot be set at all, so it can never be held towards absence. The empty target set is a proper subset, so an edit that sets a port to no value is a setting; the later text did not exclude this either, and no clause of the batch turns on it. No new fault.
+
+### Amendment 1.07
+
+Checked: draft line 137 against the first sceptic's case 1 and the input definition (draft line 133).
+Draft line 137: "that sets \(u\) alone, replacing only the components that assign the ports it sets"
+Reason: In case 1 the edit that sets u also replaces the component of x, so it is not pure and cannot be a_u; with no other edit moving w, the dependence is not shown. The phrase is the one 1.08 uses, as ruling 2 asks. Since the edit sets u alone, the phrase amounts to "replacing only the component that assigns u", which is what the input definition says. No new fault in this amendment; the same defect survives by another route, under 1.08.
+
+### Amendment 1.08
+
+Checked: draft line 144 against the first sceptic's case 2, the masking paragraph at later line 142 (draft line 140, unchanged), ruling 2 and the repair agent's report.
+Reason, the objection: answered. The holding edits of case 2 change the rule of w, so they are not pure, the exhaustive condition is not met, and the dependence is unknown rather than absent; with pure holdings the masking comparison shows it.
+Reason, what still fails: ruling 2 says that every holding edit of a role comparison is pure, and the repair agent reports that "the masker and every holding edit must" be pure. The text does not say that. The masker is defined in the unchanged paragraph:
+Draft line 140: "where \(a_m\) sets the masking port \(u'\) without setting \(u\)"
+and the amended sentence only adds pure edits to the maskers allowed:
+Draft line 144: "Any edit that sets ports other than \(u\) and \(w\), replacing only the components that assign the ports it sets, may serve as \(a_m\)"
+"May serve" widens the class and restricts nothing, and an edit that sets u′ and also changes a rule is still "a genuine port-setting intervention" in the words of the same paragraph. `sk_b1r_masker_recheck.py` builds the case: ports u, u′ and w, all two-valued; w's component has footprint {u, w} and relation w = 0, so w is independent of u; the masker sets u′ to {0} and changes w's rule to w = u; the contract holds, at one boundary, the identity, the pure edit setting u to {1}, the masker, their composite and a pure edit setting w. The first test shows nothing, the masking comparison shows w moving with u, the second condition holds with one part, and the draft makes w downstream of u, settled, although no pure edit moves w with u (claims M1 to M4). If maskers had to be pure, the dependence on this contract would be unknown (claim M5). This is the defect of A-09's second half that ruling 2 was meant to close, reached through the masker instead of a_u, and it is a verdict the decided content (R1.2 option A, W1.2) does not allow. The repair agent's random search did not see it because its script requires the masker to be pure (line 158 of `b1r_roles_setting.py`), which encodes the reading it reports, not the words of the draft.
+What a correct amendment must do: make the masker pure in the text, for example by changing the new sentence of draft line 144 to say that a_m, whichever ports other than u and w it sets, replaces only the components that assign the ports it sets, so that no port need be known in advance to mask. This changes no recorded answer; it carries out ruling 2.
+
+### Amendment 1.09
+
+Checked: draft line 150 against the recorded answer to R1.3, ruling 4, later line 219 and the R1.1 case.
+Draft line 150: "A part of a role whose comparison \(C\) does not supply is unknown."
+Reason: The first sentence now speaks of "a role built from parts", so it no longer reaches (E) or an unstated relation, and later line 219 stands unchanged and uncontradicted. The parts of the second condition and their three values are stated, and the combination of those values (fails if there is no such pair or a part fails, holds if there is one and all hold, unknown otherwise) is the general rule applied, so the two sentences agree. The consequence of R1.1 with R1.3 that ruling 4 records for the owner now comes out without ambiguity: a pair that sets w at a boundary whose unedited pair is missing is an unknown part, so a settled downstream becomes unknown (the repair agent's claim D, which I re-ran). The findings line names A-09 and the analysis's unchecked item (a), not D-03. No new fault.
+
+### Amendment 1.10
+
+Checked: draft line 158, every use of the defined word listed by the repair agent, the definition of contract in Part III, and Derivations 1, 2 and 10.
+Draft line 158: "acting on edits and boundaries separately by one-to-one maps"
+Reason: The edit map is one-to-one, so the first sceptic's map, which sends both the identity and e to the identity, is excluded. The identity clause now runs both ways because every contract contains the baseline:
+Later text line 191: "it contains the baseline \((1,b_0)\)"
+so both contracts of a correspondence contain the identity edit, it goes to the identity edit, and by one-to-one-ness nothing else does. I looked for a counterexample with a contract that lacks the identity (an idempotent rule change sent to the identity) and it fails only because such a contract is not a contract; claim I1 of my script checks the counting step. Composition and port-setting are stated both ways. So inverses are correspondences, symmetry holds across two contracts, and a kind is an isomorphism class, as later line 170 says. The false reason is gone; the sentence after it is the later text's own. Derivation 1's translation qualifies by hypothesis 3 as corrected; Derivation 2's by its hypothesis that the two translations correspond in a way that respects the contract's structure, which the repair agent reads as a correspondence of Part II, a fair reading; Derivation 10's exchange is an involution on edits that fixes boundaries. No new fault.
+
+### Amendment 1.13
+
+Checked: amendments 1.38 and 1.39, draft lines 872 and 876, and the proof step after them.
+Reason: Both displays now project the model side onto the ports of V and of U, so they restate (F1) as draft line 334 states it. Ruling 6 confines the batch to the displays. What is left, as the repair agent's section 4 says: the prose at draft line 878 still says that the step turns the right-hand side into the model's solution set, not its projection:
+Draft line 878: "therefore turns the right-hand side into \(\operatorname{Sol}_{F|U}\)"
+This is a small disagreement inside Derivation 11 that ruling 6 sends to batch 3, together with B-02 and the typing of π′π. It is not a fault of the repair.
+
+### Amendment 1.14
+
+Checked: draft line 336 and every use of "constrain".
+Draft line 336: "the right-hand side is its own relation together with the declared subnetwork background, projected onto \(V_k\)."
+Reason: The defining clause is dropped, as ruling 7 allows, and nothing else changed. No new fault.
+
+### Amendment 1.16
+
+Checked: amendment 1.37 and draft line 867.
+Draft line 867: "\operatorname{proj}_{V_{\langle\Gamma'\rangle}}\pi'\pi[\operatorname{Sol}_D(a,b)]"
+Reason: The composite's (F2) now carries the projection. The second equality is (F2) for the second transport, whose source is E's assembled organization; the first needs π′ to read only the ports of that organization, which is the typing question the first sceptic already sent to batch 3 (section 4, point 6). The notation for the ports of F's assembled organization borrows that of draft line 338, as the repair agent records. No new fault.
+
+### Amendment 1.19
+
+Checked: draft lines 407 and 410, amendment 1.36 and draft line 712, and whether anything about the restriction is still to be declared.
+Draft line 407: "let \(t|_W\) be the transport restricted to the commitments in \(W\)"
+Draft line 712: "the family of variations in an assessment of support or boundary (Part VI)"
+Reason: The restricted transport keeps the anchors and value maps of the members of W; π, τ and σ are not given per component; the active set is W and both background sets keep their roles, so (E) at W is fully fixed. I found nothing left for an assessor to declare, so removing the word "declared" from the paragraph and the item from the list is right, and the list of declared inputs is one item shorter (reported in section 9 of the amendments file). The family of variations stays, as it should. No new fault.
+
+### Roles of Part II (downstream, absent, unknown)
+
+Checked: the two cases of `sk_b1_roles_rulechange.py`, the repair agent's claims B, C, E and G, and my own case.
+Reason: Both of the first sceptic's cases are answered (see 1.07 and 1.08). The claim that every finite case gives the decided verdicts still fails in two places. First, the masker route of 1.08 above makes an independent port downstream. Second, the edit of the second condition is unrestricted:
+Later text line 140: "\(C\) contains an edit that sets \(w\) without setting \(u\), and no such edit changes the values \(u\) takes."
+An edit that sets w and also changes the rule of a component upstream of u moves u, so the second condition fails and a genuine downstream port comes out not downstream, settled (the repair agent's claim G, which I re-ran). No ruling covers this edit, and the repair agent rightly left it open rather than repair it without a decision; it is open.
+
+### Non-circular dependence, block witness
+
+Checked: later line 354 under draft line 121, and case A.
+Later text line 354: "and that does not itself set the queried port"
+Reason: As under 1.04. Repaired.
+
+### Symmetry of "of one kind across"
+
+Checked: as under 1.10. Repaired; the first sceptic's map is no longer a correspondence (the repair agent's `b1r_correspondence.py`, claim 1), and the exhaustive check of that script over 1086 small contracts finds no correspondence whose inverse is not one.
+
+### Conflicts with the unchanged text
+
+Checked: each of the four conflicts of section 4.
+Reason: Derivation 11's displays agree with (F1) and (F2), with the prose of draft line 878 left to batch 3 by ruling 6; draft line 150 no longer reaches later line 219; neither draft line 407 nor draft line 712 calls the restriction declared; deletion no longer narrows the block witness. All four repaired.
+
+### Changes in what the theory claims without a recorded answer
+
+Checked: the three entries of section 5.
+Reason: 1.04 and 1.09 are repaired as above. For 1.07 and 1.08 the entry still fails: through a masker that carries a changed rule, the draft gives a verdict (an independent port downstream) that the recorded answer and the determined repair do not allow.
+
+### Table of outcomes
+
+Checked: section 5 of the amendments file.
+Reason: D-03 now reads "does not stand", with "By: none", and amendment 1.09 lists A-09 alone; repaired. A-13 is amended by 1.04, 1.10, 1.26 and 1.40, and I found nothing left of it. A-09 is recorded as amended, but its second half (an independent port made downstream by an edit that does more than set u) survives through the masker; until 1.08 is corrected, A-09 is amended only in part, so this entry still fails.
+
+### Restating sentences
+
+Checked: later line 712 and Derivation 11's displays.
+Reason: Both repaired by amendments 1.36 to 1.39.
+
+### Section 9 of the amendments file
+
+Checked: its ten points against rulings 3, 4, 9, 10, 11 and 12.
+Reason: It sends the reach of option C of R1.4, the limits on absence (ruling 3), adding pairs that can unsettle a role and the rule stated for roles only (ruling 4), and the other points the rulings named, and it adds the unrestricted edit of the second condition. One point is inaccurate: its sixth point says the masker is pure, which the text does not say (see 1.08). That should be corrected with 1.08; the section otherwise does what was asked, so I count it repaired.
+
+### Reach of R1.4 option C in Derivation 2
+
+Checked: amendments 1.17, 1.31 and 1.32, draft lines 342, 756, 773 and 775, and the repair agent's `b1r_deriv2_model_side.py`.
+Draft line 773: "and declared background makes no difference to corresponding components on the model side (Part V)"
+Reason: The argument holds. For corresponding components k and k′ with the common anchor, (F1) gives the projection of k's relation joined with the model's background as φ_k applied to the anchor's joint solutions joined with the target's background, and likewise for k′ with φ′; the model-side hypothesis makes each projection the component's own relation; the bijections carry φ_k onto φ′, so they carry one signature onto the other. The anchor-side join is the same set on both sides and does no harm. The script's 10250 covered cases are all of one kind, 4809 of them with background that makes a difference on the anchor side, and 1110 cases without the hypothesis are not of one kind, so the hypothesis does work. The definition of "makes no difference" at draft line 342 keeps its content; the model-side half is used by draft lines 773 and 775. The sentence at draft line 756 is still true. Attack C keeps the two-sided scope, so it is narrower than Derivation 2's claim; the repair agent argues, correctly in my reading, that the mathematical-error clause at later line 744 still covers Derivation 2 under its stated assumptions. Repaired.
+
+### Reach of R1.5's exclusions
+
+Checked: draft line 841 and draft line 835.
+Draft line 841: "whose stated exclusions also list the edits that stay on the line but whose counterparts, with the two things exchanged, would leave it"
+Reason: The exclusions are named by their rule and stated where the extended contract is named, so the sensory contract and the history are not bound by them. With the extended contract admitting every in-line edit except these, an edit in it has its counterpart in it, so it is closed under the exchange, which is what draft line 845 says. Repaired.
+
+### Derivation 10: how a displacement is modelled (amendment 1.40)
+
+Checked: draft line 841, the repair agent's `b1r_deriv10_displacement.py`, and the signature and twin-kind claims of draft lines 841 and 845.
+Draft line 841: "since setting the edited port would replace the whole component"
+Reason: The simulation layer has one persistence component per thing, so under draft line 121 setting a later position or velocity would replace that whole component and drop its law at every other step, while the target's thing keeps moving; the faithfulness claim therefore needs the translation the amendment states, and the script shows (F1) failing under the setting and holding under the changed rule. The claim made "By Derivation 1" is the signature claim, which needs (F1) and the single-component reading, not hypothesis 3, so translating a port-setting edit into a rule change does not break it; and the exchange inside the simulation layer maps rule changes to rule changes, so the twin-kind claim keeps clauses 3 and 4. The words "from that step on" are loose (the law changes at the edited step and is kept after it), but I found no reading on which they give a wrong verdict. The amendment is marked wording and names A-13, as ruling 11 asks. Repaired.
+
+### Open after the repair round
+
+- Amendment 1.08: a masker that sets u′ and carries a changed rule is still admitted by draft line 140, and through it an independent port comes out downstream (`sk_b1r_masker_recheck.py`, claims M1 to M4). The correction that ruling 2 asks for (maskers are pure) is not in the text. With it, the roles item, the entry on changes without a recorded answer for 1.07 and 1.08, and the outcome of A-09 stay open.
+- The edit of the second downstream condition (later line 140) is not required to be pure, so a changed rule riding on it can make a genuine downstream port come out not downstream (the repair agent's claim G). No ruling or recorded answer covers it; it needs a decision or a ruling before a later round can repair it.
+- Derivation 11's prose at draft line 878 still names the model's solution set rather than its projection; ruling 6 leaves it, with the rest of Derivation 11, to batch 3.
+- Four quotations in section 2 of this file (at its lines 105, 119, 131 and 153) quote words of the first sceptic's draft that the repair changed, not moved, so the quotation check now fails on them; they were left as written, since only a moved line may be corrected.

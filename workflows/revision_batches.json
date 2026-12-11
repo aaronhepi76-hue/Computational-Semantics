@@ -37,7 +37,8 @@
     "report04_runs": "run 1 (D-01), run 5 (D-02) and run 6 (D-11) of report 04, section 8",
     "expected_questions": "whether the interpretation in (R) is the transport's own translation of pairs; whether a violation is a failure of fidelity or of the expectation; how an unsettled condition combines with a failed one; which outcome a missing scope gets; whether an exclusion stated without a reason blocks an account; what a failure in the uncovered region does to a graded standard; whether the text states a test for restatement, adopts a named reading of the clause, or says the clause is a judged one",
     "kernel": true,
-    "book": false
+    "book": false,
+    "carried": "(1) Question fidelity: batch 1 made (F2) compare the transport's translation projected onto the ports of the assembled organization (its amendments 1.15 and 1.16), but the induced query of question fidelity at later line 348 still reads through the translation alone and not through that projection; batch 1's drafter and sceptic left it to group 5. (2) Unsettled parts: the recorded answer R1.3 (option A) says, for roles only, that a role built from parts, some of them unknown, is settled wherever every way of settling the unknown parts gives the same verdict and is unknown otherwise (the paragraph batch 1 inserted after later line 150), while later line 219 leaves an assessment unsettled where a component relation is unstated. Finding A-08 asks how an unsettled part of the account's verdict combines with a failed one. Answer it so that it agrees with R1.3 and with later line 219 at once, or say that R1.3 has to be reopened and why. (3) The block witness: batch 1's amendment 1.04 defines setting a port to a target set, a proper subset of the port's domain, so that deleting a component sets no port. Read the block witness of non-circular dependence at later line 354 with that definition, as group 8 requires."
   },
   "3": {
     "n": 3,
@@ -57,7 +58,8 @@
     "report04_runs": "none",
     "expected_questions": "which reading of the restricted assembled source in Derivation 11's third condition is meant; when the population must be fixed; which classification stands when a transport's normal conditions and the physical organization's operating conditions disagree; whether the decomposition and the map class are supplied by the physical primitive or declared",
     "kernel": false,
-    "book": false
+    "book": false,
+    "carried": "(1) Derivation 11 as a whole: batch 1 put projections into its three displays (its amendments 1.37 to 1.39) so that they restate (F1) and (F2) as amended, and left the rest of the derivation alone. The prose after the displays still says that the step yields the model's solution set and not its projection, and the display of the composite's (F2) writes the ports of the last model's assembled organization with a symbol that was defined for another organization. Re-check the derivation's argument with the projections in place. (2) Anchors: batch 1's amendment 1.05 makes the two background sets disjoint from each other and from the active components without saying whether a transport's anchors in its target are active components; read it together with finding B-02. (3) The composite translation at later line 252 needs the projection onto the ports of the intermediate assembled organization before it is well typed, now that (F2) carries a projection."
   },
   "4": {
     "n": 4,
@@ -77,6 +79,7 @@
     "report04_runs": "none",
     "expected_questions": "whether adding a contrast under which the target's solutions change and the queried answer does not is substantive question construction; which prior contract counts as the closest; whether a license is a status a lone system can hold or one a community confers; whether the five institutional conditions are conditions or a record; whether the list of declared inputs is meant to be open; whether the setting's factors are part of the target; whether deployment and newness are relative to the setting; what Attack F is meant to expose",
     "kernel": false,
-    "book": true
+    "book": true,
+    "carried": "(1) The word 'assigns': batch 1's definitions of setting a port, of an input and of an edit that replaces only the components that assign the ports it sets all rest on a component assigning a port, which the text never defines (group 9, undefined names)."
   }
 }

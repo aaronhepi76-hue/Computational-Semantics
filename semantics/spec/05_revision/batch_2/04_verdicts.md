@@ -2,7 +2,7 @@
 title: "CFS revision, batch 2 (the account): the sceptic's verdicts on the amendments"
 created: 2026-12-11
 status: draft
-method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel, the harness or the test suite, did not re-run batch 1's long script, did not re-read Parts IX to XIII clause by clause, and its own scripts check single cases or small finite universes, so they are evidence and not proofs. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it."
+method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. It did not run the kernel, the harness or the test suite, did not re-run batch 1's long script, did not re-read Parts IX to XIII clause by clause, and its own scripts check single cases or small finite universes, so they are evidence and not proofs. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result."
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
 baseline: "semantics/claude_fable_semantics.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
@@ -323,3 +323,132 @@ On section 9 of the amendments file: point 1 misstates the consequence (the role
 - Parts IX to XIII were searched, not read clause by clause, for the notions the batch changes.
 - Whether every query of Parts VIII to XIII has the reading-and-operation form, what a relabelling is, and any relational criterion for restatement were not examined.
 - Derivation 10's sense of the target and of the coupling, against draft line 323, was not settled; my confirmation of its surprise rests on reading the occupancy as the sensory field.
+
+## 9. Re-check after the repair round
+
+A second sceptic, LLM-assisted, did this re-check once, after the repair round recorded in section 11 of `03_amendments.md`. In this section "the draft" means the candidate draft I built with the brief's command, `.superpowers/audit/2026-12-10-revision/revision/batch_2/candidate_recheck/cfs_revision_draft.md` (76 amendments applied, 870 lines in, 873 lines out). Every amendment of batch 2 is still a replacement, so its line numbers match those above. "The rulings" are the ten rulings recorded with the batch on the choices the first sceptic left open. A paragraph that no amendment has changed is cited by its later-text line. I compared the two candidate drafts line by line: the repair round changed only draft lines 133, 323, 330, 362, 714, 718, 837 and 841. I re-ran the repair round's four scripts (`b2r_roles_repaired.py` takes about seventy seconds; the others take a second or less). All four exit 0. I read each one against the words it says it encodes. I wrote one script of my own, `scripts/sceptic/sk_b2r_recheck.py`, with claims R1, S1, E1, I1, D1 and W1. It runs in under a second and exits 0. Its cases are hand-sized or small exhaustive universes, so it gives evidence and not proofs.
+
+| Item | First verdict | After the repair | Reason in one sentence |
+|---|---|---|---|
+| Amendment 2.03 | stands with correction | repaired | The input case is gone, the first sceptic's case T1 is now unknown rather than failed, and a port whose component assigns no other port is judged as before. |
+| Amendment 2.11 | stands with correction | repaired | Its text is unchanged as ruling 3 says, Derivation 10 now declares the unrestricted class, and section 9 of the amendments file lists the other claims that declare no class. |
+| Amendment 2.15 | does not stand | repaired | The inference and the claim about designed error or malfunction now hold only where they are true, the claim that such a violation is not surprise stays unconditional, and R2.11 is a fair new question. |
+| Amendment 2.19 | stands with correction | repaired | The new amendment 2.33 says what the query of S_1 reads and which component assigns it, so the changed rule of a persistence component is a block witness. |
+| Amendment 2.20 | stands with correction | repaired | Draft line 330 is narrowed in the same way by the new amendment 2.31, and the last clause of draft line 362 is now a requirement on the judgment. |
+| Amendment 2.26 | stands with correction | repaired | The scope is now missing only when the admitted changes have not been supplied, so the case of finding A-03 gets one verdict, failure of non-vacuity. |
+| Derivation 10, closing claim | could not decide | still fails | The map class and the query are now stated, but (R) also depends on a declared interpretation (amendments 2.13 and 2.24), which the derivation does not state, so under draft line 714 the representation that Deploy needs is still unsettled. |
+| Roles of Part II | refuted | repaired | Every settled role verdict agrees with interventions on one port alone in the repair round's search, and my independent encoding of case T1 agrees. |
+| Non-vacuity, missing scope and stated exclusion | refuted | repaired | Draft lines 219 and 714 now give the case of finding A-03 one verdict. |
+| Part IV: a violation inside the history | refuted | repaired | The claim is limited to a simulation organization with no component outside its active set and its background, where it holds. |
+| Conflict: draft line 330 against draft line 362 | conflict | repaired | Both lines now except structural non-restatement. |
+| Conflict: draft line 714 against draft line 219 | conflict | repaired | Draft line 714 now defers to Part III on when a scope is missing. |
+| Conflict: draft line 323 against later line 319 | conflict | repaired | Draft line 323 still reads the expectation on S as a whole, and its inference is limited to the case in which that reading is enough. |
+| Conflict: draft line 133 against draft line 150 | conflict | repaired | A condition whose only edits the rule leaves unread is now unknown, not failed. |
+| Conflict: later line 842 against draft lines 248 and 354 | conflict | repaired | The derivation now declares its map class and its query; what remains is the interpretation, which the Derivation 10 item above covers. |
+| Pre-existing conflict: Part XII (later line 638) against draft line 248 | recorded | repaired | It is recorded and carried to batch 3, as ruling 9 says. |
+| Sibling: the input role reads A | open | repaired | It is recorded and left as it is, as ruling 9 says. |
+| Sibling: composites outside the role comparisons | open | repaired | It is recorded as open and carried to batch 3, as ruling 9 says. |
+| Sibling: the two indeterminate verdicts of a role | open | repaired | Amendment 2.34 says that unknown is one of the verdicts compared; a wording nit remains. |
+| Sibling: the dependence order | open | repaired | Amendment 2.32 adds the map class, and the restatement judgment is carried to batch 4, as ruling 6 says. |
+| Change without an answer: 2.03 and the input role | fault | repaired | The words "in this definition or" are dropped. |
+| Change without an answer: 2.03 with draft line 150 | fault | repaired | Such a condition is now unknown. |
+| Change without an answer: 2.15's inference | fault | repaired | The inference is limited and recorded as R2.11. |
+| Table of outcomes | five outcomes wrong | repaired | A-03, B-14, N2-03, D-04 and B-12 now get what the repair round leaves, but the outcome cells of D-04 and B-14 say only "amended", and the qualification appears only in the reason column. |
+| Restating sentences | three missed | repaired | Draft lines 330 and 718 are amended, and later lines 53 and 710 are carried to batch 4. |
+| Section 9 of the amendments file | wrong and incomplete | repaired | Point 1 is restated and the missing points are added; point 3 leaves out the interpretation, and one row of point 5's table rests on a choice of contract it does not state. |
+
+### Amendment 2.03
+
+Checked: draft line 133 word by word against the first sceptic's correction and rulings 1 and 2; every role condition the rule reaches (draft lines 137, 138, 140, 144, 146, 148 and 150); `b2r_roles_repaired.py` (claims R1 to R6, T1, T1b and I1), which I read against those lines; my claim R1.
+Draft line 133: "where the only edits of \(C\) that a condition below would read are left unread by this rule, the condition is unknown."
+Reason: Both objections are answered. The rule no longer reaches the input definition, so an edit that sets one port of a two-port component, replacing only that component, still makes the port an input (I1). In case T1 every edit of C that sets w alone replaces the one component that assigns both w and x. So either all such edits are read or none is, and the second condition is now unknown, not failed (T1, and my R1, encoded independently). R5 finds that every verdict the rule changes goes from settled to unknown and never the other way. R3 and R4 find that ports of one-port components are judged as before. In the search of R1, no condition comes out settled only because the rule left its edits unread. I checked the conditions by hand as well. The first condition and the second condition each read only edits that replace one fixed component, so all of their edits are read or none is. The masking comparison and the absence clause need their edits to be read before they can settle anything, so an unread edit leaves them unknown. Output and observation are conjunctions of these. The correction does not change draft line 121, as ruling 2 says.
+Two nits, neither of them a fault. First, read literally, the new clause would also cover a condition that has no edits to read at all, which would make it unknown; draft line 150 says such a condition fails, and claim T1b encodes it so. The ordinary reading, that "the only edits" exist, agrees with draft line 150. Second, draft line 150 calls a "such pair" one whose edit replaces only components that assign the ports it sets, and that includes an unread edit. Draft line 133 then makes the edit unread, so it is the later and more specific clause that settles the verdict. Section 9, point 1 of the amendments file now states the cost of the answer recorded for R2.8 correctly. It also names the components of Derivation 10 that the rule reaches, and says that no claim of the derivation reads their roles.
+
+### Amendment 2.11
+
+Checked: draft line 248, unchanged; draft line 837 (amendment 2.30 as corrected); `b2r_completion_repaired.py`, claim M4; section 9, point 3 of the amendments file, and the search it reports.
+Draft line 837: "The claims of this episode that range over transports declare the unrestricted class of maps (Part IV)."
+Reason: The objection is answered. The one added sentence is placed where ruling 3 allows. Declaring the unrestricted class changes no equation of the derivation. Point 3 says plainly what draft lines 248 and 714 imply for a representation claim that declares no class, and it lists the places in Parts IX to XIII and in Derivations 5 and 10. The same reasoning reaches one more declared input that the list leaves out, the interpretation. It is reported under Derivation 10 below, because it is not a fault of 2.11's wording.
+
+### Amendment 2.15
+
+Checked: draft line 323 word by word; later line 319; draft lines 320, 330 and 340; `b2r_expectation_repaired.py`, which reads the expectation on S as a whole, as ruling 4 requires; my claim E1, which adds a port of S that lies in no footprint; the new question R2.11 in section 9, point 2 of the amendments file.
+Draft line 323: "When \(S\) has no component outside its active set and its background (Part V), a transport faithful at a pair, with its query induced through it,"
+Draft line 323: "A violation inside \(H\) is not surprise."
+Reason: The objection is answered. Suppose every component of S is active or background. Then the solutions of S, projected onto the ports of the assembled organization, are the solutions of that organization, because a port in no footprint is unconstrained and its domain is nonempty. Under (F2) these are the projected images of the target's solutions. So when the induced reading is well defined, the operation gives the target's answer. X1 and my E1 find no counterexample on their universes. The first sceptic's case E2 is outside the limit (X3), and the paragraph claims nothing new about it. The statement that the pairs of H are coupled pairs is kept, and the claim that a violation inside H is not surprise is unconditional.
+R2.11 is a real choice. The answer recorded for R2.3 said that the unlimited claim follows, and it does not; no ruling and no recorded answer settles which way the gap should close. Its options are fairly stated. The owner's own words point both ways, later line 319 one way and later line 323 the other, and the entry says so. The recommendation, option A, is the one that changes least, and the amendment carries out option A and no more. One cost is not stated beside option A: no case in the text meets the limit by a stated fact, because neither Derivation 4 nor Derivation 10 says whether S_0 or S_1 has a component outside its active set and its background. Section 10 of the amendments file does record this as unsettled.
+
+### Amendment 2.19
+
+Checked: draft line 354, unchanged; draft line 841 (the new amendment 2.33) word by word; draft line 127 (readout components may be assembly background); draft line 342 (background that makes no difference is defined with subnetwork background alone); `b2r_block_witness_wordings.py` (B1 to B8), read against its encoding; the search of ruling 5 (b) reported in section 9, point 5 of the amendments file; the corrected sentence on Attack A in section 4; my claims D1 and W1.
+Draft line 841: "a readout component that assigns the occupancy of the cells from the things' positions"
+Draft line 841: "The query of \(S_1\) is the occupancy of the cells at each step, read through \(t_1\)."
+Reason: The objection is answered. The readout is assembly background, it assigns the ports the query reads, and the persistence components are the active set. So the translated velocity edit, a changed rule of a persistence component, replaces a block of the active set and no component that assigns a read port. It changes the occupancy, so it is a witness (B8). The derivation's own words support the reading: the sensory field is occupancy, and the query of S_0 is occupancy. The readout lies in assembly background, which the definition of background that makes no difference does not read, so the derivation's statement that declared background makes no difference to the persistence components still holds. The search of ruling 5 (b) covers the parts that ruling names, and it reports the two balances of later line 451 honestly as resting on data the text does not state. Section 4 no longer says that real work always keeps a witness.
+Two nits remain, and neither is a fault of 2.19. First (D1): once S_1 has occupancy ports, (F2) checks them at the occlusion pair. The readout as worded, occupancy from positions, would show the hidden cell as filled. So "t_1 is faithful on the extended contract" holds only if the translation takes an occlusion to the matching edit of the readout, and the derivation states its translation only for displacement and velocity edits. One clause in 2.33 would state it. Second (W1): the table of section 9, point 5 gives the bell beside the tide "fails" under the narrower exception. That holds on the contract its script uses, which overwrites or deletes the restating component and holds no changed rule of it. With a changed rule, as in the row for later line 370, the bell passes under the narrower exception. The row should say which contract it uses.
+
+### Amendment 2.20
+
+Checked: draft lines 330 and 362 word by word; the new amendment 2.31; ruling 6; section 9, point 4 of the amendments file; Derivation 8 in section 4.
+Draft line 330: "each, except structural non-restatement within non-circular dependence, a condition on supplied relations under the changes in \(C\)."
+Draft line 362: "a judgment that tells such candidates apart inspects a label and is not this judgment."
+Reason: The objection is answered. The two lines now agree, and the invariance is a requirement on the judgment, which carries Derivation 8 over the judged clause. Section 9, point 4 adds the first sceptic's two observations: where no judgment has been made, (E) has no verdict; and under option A of R2.9 the judgment decides none of the text's own cases. It carries the rest to batch 4. Amendment 2.31 changes only the inserted clause.
+
+### Amendment 2.26
+
+Checked: draft line 714 word by word; draft lines 219 and 712; `b2r_completion_repaired.py` (M1 to M3b), which encodes both lines together; my claim S1; section 9, point 6 of the amendments file.
+Draft line 714: "the scope of a contract is missing only when the target's admitted changes have not been supplied, Part III"
+Draft line 219: "it is a silent exclusion, and the account fails non-vacuity (Part V)."
+Reason: The objection is answered. With the admitted changes supplied and no scope stated, the scope is not a missing input, the exclusion is silent, and the account fails non-vacuity, on both lines (M1, and my S1, which also shows that the first draft of 2.26 gave unsettled). Where the admitted changes are not supplied, an account that passes otherwise is unsettled (M2). The first sceptic's doubt, that later line 712 lists the scope among the declared inputs, is recorded under R2.5 for the owner, as ruling 7 says. The list now names the unsupplied admitted changes twice, once through the scope and once directly; that is harmless.
+
+### Derivation 10, closing claim
+
+Checked: draft lines 837 and 841 and later line 842 (draft line 843, the claim that (G), (P) and (EK) hold); (R) at draft line 301 with the agreement conjunct of amendment 2.13; draft line 712 (amendment 2.24); draft line 714; Deployment at later line 549; my claim I1.
+Later text line 842: "since the account is adequate on its contract and deployable, (EK) holds."
+Draft line 299: "A declared interpretation \(\iota_{o,c}\) maps each pair of \(C_o\) to the corresponding pair of \(C_c\)"
+Draft line 712: "the interpretation of a representation claim (Part IV)"
+Reason: Both of the first sceptic's grounds are answered: the derivation now states its map class and its query. The status the amendments file now gives, that the closing claim holds and that the representation Deploy needs "does not rest on a missing input", cannot be confirmed. Deploy needs a representation by (R). Under amendment 2.13, (R) holds only if the declared interpretation agrees with the transport's translation on the carrier's contract, and amendment 2.24 makes the interpretation a declared input. Derivation 10 states no interpretation, nor the carrier and content contracts it would map. One way of supplying it agrees with the translation of the produced transport, and (R) holds; another way, also consistent with what is supplied, does not agree, and (R) fails. So under draft line 714 the representation is unsettled (I1), for exactly the reason the map class made it unsettled before the repair. The closing claim is therefore not derived on the amended text. This is not a fault of the words of 2.30 or 2.33. It comes from amendments 2.13 and 2.24, which the first sceptic let stand, read with the completion rule, and the same applies to every representation claim that point 3 of the amendments file lists. A repair is determined: state in Derivation 10 that the interpretation of the episode's representation claim is the translation of t_1 on its contract, and add to point 3 that a representation claim that states no interpretation is unsettled wherever the verdict of (R) depends on it. One further point predates this batch: (R) reads a transport from the carrier's organization to the content, while t_1 runs from P to S_1, and the derivation does not say which transport (R) is applied to. I leave that to batch 3, which re-checks Part IV.
+
+### Roles of Part II
+
+Checked: as for amendment 2.03.
+Reason: Repaired. The first sceptic's claims T1 to T3 now give unknown, and no settled verdict disagrees with the reference in the repair round's search: random contracts drawn with a fixed seed, so evidence and not a proof.
+
+### Non-vacuity, missing scope and stated exclusion
+
+Checked: as for amendment 2.26.
+Reason: Repaired. Claims M1 to M3 of the first sceptic now have one verdict.
+
+### Part IV: a violation inside the history
+
+Checked: as for amendment 2.15.
+Reason: Repaired, within the limit that R2.11 sets out for the owner.
+
+### Conflicts with the unchanged text
+
+Checked: each of the six conflicts against the draft lines named in the table.
+Reason: The four conflicts created by this batch are gone. The conflict at later line 842 is gone as far as the map class and the query go, and what remains is the interpretation, given under Derivation 10. The conflict with Part XII predates this batch and is carried to batch 3, as ruling 9 says.
+
+### Sibling clauses left open
+
+Checked: section 9, points 1, 4 and 9 of the amendments file; draft lines 150, 714 and 718; the new amendments 2.32 and 2.34.
+Draft line 714: "for a role, unknown is one of the verdicts compared."
+Draft line 150: "is settled wherever every way of settling the unknown parts gives the same verdict, and is unknown otherwise."
+Reason: Each sibling is either repaired or recorded as the rulings say. The words of draft line 714 do settle ruling 8, and 2.34 adds one clause, so it is rightly marked as wording. A wording nit remains. In draft line 150 "settled" means not unknown. In draft line 714 a role that is unknown under every way of supplying the inputs has a settled verdict, unknown. No verdict differs between the two lines, but the one word is used in two senses, and section 9, point 8 of the amendments file has to explain the second.
+
+### Changes in what the theory claims without a decision
+
+Checked: draft lines 133 and 323.
+Reason: All three are repaired. The input case is gone, the unread case is unknown, and the inference is limited and put to the owner as R2.11.
+
+### Table of outcomes, restating sentences and section 9
+
+Checked: sections 5, 7, 9 and 11 of the amendments file against rulings 4, 6, 9 and 10.
+Reason: The outcomes the first sceptic faulted now match what the repair round leaves. Section 4 now says exactly what each cited script encodes, and the scripts I read encode those words and nothing stricter. Two cells fall short of the rulings' wording. Ruling 6 gives D-04 as "amended in part", and ruling 4 gives B-14 as amended for the limited case, but the outcome column says only "amended", and the qualification appears only in the reason column. The restating sentences are repaired or carried. Section 9 of the amendments file now has every point that was missing, except the interpretation (Derivation 10 above) and the contract behind the bell row (amendment 2.19 above).
+
+### Open after the repair round
+
+- Derivation 10's closing claim is not derived: (R) depends on the interpretation, a declared input that the derivation does not state (amendments 2.13 and 2.24 with draft line 714; claim I1). The repair is determined: one clause stating the interpretation as the translation of t_1, and a sentence added to point 3 of the amendments file on every representation claim that states no interpretation. Until then section 4's status for the closing claim is not confirmed.
+- Amendment 2.33 leaves unstated that the translation takes an occlusion to the matching edit of the readout, on which (F2) at the occlusion pair now depends (claim D1).
+- In section 9, point 5 of the amendments file, the bell row under the narrower exception rests on a contract with no changed rule of the restating component, and the row does not say so (claim W1).
+- In section 5 of the amendments file, the outcome cells of D-04 and B-14 should read "amended in part" and "amended for the limited case" respectively.
+- For the owner, not faults of the repair: the new question R2.11; the cost of the answer recorded for R2.8 (section 9, point 1); the doubts on R2.1 to R2.10 listed in section 9 of the amendments file; what (R)'s direction of transport means for Derivation 10 (to batch 3); composites outside the role comparisons and the Part XII map class (to batch 3); and the judged clause, Derivation 6, and draft lines 51, 710 and 718 (to batch 4).

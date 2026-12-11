@@ -600,3 +600,84 @@ Reading:
   14): among them that the fourteen undecided choices of theory default to "the theory
   stays", that the register's gaps are taken up inside the batches, and that the draft
   becomes the baseline only at a final approval (Y1).
+
+**Decision 3, 2026-12-11: the design is approved.** The owner was sent the design
+(`docs/superpowers/specs/2026-12-10-cfs-revision-design.md`) with a summary of what it says
+and of the calls in it that the owner had not made, and was asked: "Do you approve this
+design for repairing the later text in four batches, so that I write the plan and start
+batch 1?" The owner answered:
+
+> Yup. Go crazy!
+
+Reading:
+
+- The design is approved as written, with the calls listed in its section 14. The owner can
+  still overrule any of them.
+- The approval covers the way of working. It approves no repair and no answer to a
+  question.
+- The plan made from the design is `docs/superpowers/plans/2026-12-11-cfs-repair-batches.md`.
+  The work is under `semantics/spec/05_revision/` (start with `00_index.md`).
+
+**Decision 4, 2026-12-11: one canonical text, with no version history in it; the owner
+reads it when it is done.** While the scripts for the batches were being written, the owner
+wrote:
+
+> Can you make this canonical without any versioning history in it.
+
+Before the orchestrating session had answered, the owner added:
+
+> Yeah just do it. I'll read through it when done and hand over my notes
+
+Reading (the orchestrating session's; it was put to the owner in the conversation on
+2026-12-11, and the work goes on unless the owner corrects it):
+
+- **One canonical text.** The text that comes out of the revision is to be the one
+  canonical text of the Claude Fable Semantics, under the plain name
+  `semantics/claude_fable_semantics.md`.
+- **No version history in it.** The text says nothing about its own history: no label such
+  as "baseline" or "later text", no revision note, no trace of an amendment. The theory
+  speaks in its own voice. A statement of what the theory claims and does not claim, as
+  Part 0 makes them, is not version history. Checked on 2026-12-11: the wording of the
+  theory in both texts already carries none; what there is sits in the import headers and
+  in the file name of the later text.
+- **What this changes in the batches.** No amendment may write anything about the
+  document's history into the text; every drafter's brief says so, and every sceptic
+  checks for it. The record of the amendments, the verdicts and the decisions stays in
+  separate files (this ledger and `semantics/spec/05_revision/`).
+- **The owner reads at the end.** The owner is not asked the questions of each batch
+  before it is drafted, and does not approve each batch before the next starts. This
+  replaces calls 1 and 7 of the design's section 14 and the two readings per batch of its
+  section 9. Each batch's questions are still worked out, with their options, and entered
+  in the table below. The recommended answer is the one drafted, and it is recorded as
+  "left to the recommendation", which the design allows (its section 7, step 4) and which
+  the owner can reverse. Every amendment names the question it rests on, so reversing an
+  answer shows which amendments have to be redone.
+- **How a recommendation is chosen when the owner is not asked.** The option best
+  supported by what the owner's own text says and by the decisions recorded here. Where
+  that evidence does not decide, the option that changes least in what the theory claims,
+  marked as a default.
+- **Y1.** When the four batches and the final check are done, the repaired text is put in
+  place as `semantics/claude_fable_semantics.md` with a plain header. The text it replaces
+  and the later text are kept in the repository as separate files, because the specs, the
+  audits, the kernel and the tests cite them by line; those citations are not re-keyed as
+  part of this step. If the final check leaves a serious defect standing, the text is not
+  put in place and the owner is told instead.
+- **What stays as approved.** The four batches and their order; the analysis before any
+  wording; the sceptic and the single repair round; the generated draft; the final check;
+  no change to the code; the stop when a batch passes 2 million tokens.
+- **Still the owner's to decide, at the reading:** every answer recorded as left to the
+  recommendation; whether the texts that were replaced stay in the repository's tree or
+  only in its history; and the re-keying of the specs, the kernel and the tests to the
+  canonical text, which is separate work (design, section 11).
+
+### Questions of the repair batches
+
+One row for each question that changes what the theory claims, entered when its batch's
+analysis is done. The options and the reasoning are in the batch's analysis
+(`semantics/spec/05_revision/batch_N/01_analysis.md`); this table records what was asked
+and what was taken. "Left to the recommendation" means that the owner was not asked
+before drafting (Decision 4) and can reverse the answer.
+
+| Id | Question in one plain sentence | Options | Answer taken | Whose answer | Settles |
+|---|---|---|---|---|---|
+| (none yet) | | | | | |

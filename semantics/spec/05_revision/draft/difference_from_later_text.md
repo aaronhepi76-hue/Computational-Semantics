@@ -114,6 +114,70 @@ layer: "semantics (generated draft; see semantics/README.md)"
 | 3.26 | replace | 877 | N3-01, B-15, B-04, B-02 | R3.2 | 11; the category sentence | Brings the prose after the displays into line with the projected (F1), names the ports background compatibility identifies, and replaces the asserted identity and associativity by the closure argument, associativity, the two steps that let Derivation 11 apply to arrows between objects (an arrow from an object is faithful from its assembled source, and arrows compose to an arrow) and the identity law on the category's objects. | semantics/spec/05_revision/batch_3/03_amendments.md |
 | 3.27 | replace | 710 | B-09, C-08 | R3.4 |  | The restating sentence of the derivation order names both subjects of the verdicts of malfunction and limit, a carrier's tracking and a physical organization, as amendments 3.07 and 3.13 classify them (ruling 13 of batch 3); no verdict changes. | semantics/spec/05_revision/batch_3/03_amendments.md |
 | 3.28 | replace | 718 (Draft line 718) | B-09, C-08 | R3.4 |  | The dependence order names both subjects of the verdicts of malfunction and limit, a carrier's tracking and a physical organization, as amendments 3.07 and 3.13 classify them (ruling 13 of batch 3); no verdict changes. | semantics/spec/05_revision/batch_3/03_amendments.md |
+| 4.01 | replace | 37 | C-14 | wording | 5 | Part 0 names the class it differs from as semantics that take questions only as inputs, as Derivation 5 (later line 804) does, since the semantics itself takes questions as inputs to Account. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.02 | replace | amendment 4.01 | C-14 | R4.13 | 5 | The quantity "at least half of creativity", which the body never states and Part 0's refusal of measures excludes, is replaced by the body's structural claim (Derivation 5, later line 804). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.03 | replace | amendment 1.09 (draft line 150) | N4-03 | wording |  | The role paragraph says that a role holds, fails or is unknown without using the word settled, so that settled keeps the single sense the completion rule gives it (draft line 714); no verdict changes. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.04 | replace | 197 | A-12 | R4.1 | Attack F | A setting factor that a claim says matters is a component or port of the target, so that a change to it is an edit the contract can admit; a factor held fixed is marked with what Parts II and III give, its component or the component assigning its port declared background, or, for a port no component assigns, a contract whose stated scope admits no pair that changes it; where a claim depends on a setting outside a question's target, the setting stays a declared index. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.05 | replace | 203 | C-12 | wording |  | The collective knower that the sentence denies is pointed at the one notion of a group the text defines, a system under a group boundary (later line 652). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.06 | replace | 209 | N4-04 | R4.3 | 5 | A participant who only chooses among contracts others wrote gives the chosen contract no provenance of its own, so the contract keeps the provenance its writing gave it (register entry G-02); this states for contracts what amendment 4.08 states for every transport. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.07 | replace | 266 | N4-04 | R4.3 | 3 | The learner that the Induced clause counts as a selection process is one that represents neither the candidates nor the condition, as the Selected clause requires of its history (draft line 260), so a participant who retains candidates by criticism that represents them is not thereby a selector. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.08 | replace | 270 | N4-04 | R4.3 | 3; Attack D | A choice or retention by a participant who represents the transport, among candidates it did not prepare, gives that transport no provenance of its own; it keeps what its preparation gave it and is accidental, so represents nothing, where nothing of these kinds prepared it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.09 | replace | 278 | C-12 | wording |  | The sentence speaks of an active route and of use (Part IX) where it spoke of a cause, a predicate Part 0 says the semantics does not have. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.10 | replace | amendment 2.20 (draft line 362) | N4-01 | R4.2 | 6; 8; 10; Attack A | The restatement judgment is a declared input of an account claim, so that where it has not been stated the account is unsettled exactly when its verdict depends on it, and a positive account verdict states it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.11 | replace | 467 | N4-01 | R4.2 |  | The positive verdict on the Leibniz expansion states the restatement judgment with its ground, as amendment 4.10 requires of every positive account verdict. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.12 | replace | 518 | C-12 | wording |  | Where the requirement a checking method is faithful to is informal, the text points at its own rule that capturing an informal target is a further claim with its own leaves (later line 542). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.13 | replace | 522 | N4-07 | wording | 8 | The map is said to send the parts of the represented objection that carry its target, alleged defect, grounds and connection (later line 512) to distinct parts of the response suborganization, the dependence running from the part that receives the connection, and the operative deliberative rule is the rule component of the response suborganization (Part II), so reason use rests on no undefined name. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.14 | replace | 526 | C-12 | wording |  | A reason another participant supplies stays an outside contribution however it is used, as Part X's ownership rule says (later line 580); what its representation and active route establish is use, not ownership. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.15 | replace | 532 | C-02 | R4.4 | 6 | The license, the scope, the essential premises and their liveness in (K2) are declared inputs of a standing claim, which the semantics records and does not supply. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.16 | replace | amendment 4.15 | C-11 | wording |  | The text says that a license may be granted by the system's own practice or by a practice of the declared setting, so a lone system can hold one, as the owner's first decision requires. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.17 | replace | 540 | C-10 | wording |  | Distinct causal histories are read at the grain of the declared shared-origin relation, the only reading on which the sentence can be met. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.18 | replace | amendment 4.17 | C-10 | R4.5 |  | The text says that no verdict counts receipts and that shared origin is recorded for criticism of a claim of independence, and names the places where a verdict reads independence of origin (later lines 536 and 538, and later line 311), so that the declared relation has a verdict that reads it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.19 | replace | 544 | C-12 | wording |  | A social commitment is named as an event the history records, and the institution's evidential organization as an organization of the setting or, under an institutional boundary, of the system. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.20 | replace | 549 | C-02 | R4.11 | 6; 10 | Problem-directed activity and a recognized difficulty are read in their ordinary sense and the semantics defines no notion of a problem; the judgment that a representation is integrated into problem-directed activity is a declared input of a deployment claim, stated with its ground, so that Deploy is defined from the primitives, indices and declared inputs. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.21 | replace | 551 | C-05 | R4.6 | 5; 10 | Deployment, the repertoire and newness are read at the participant setting declared for the claim, so a content used before only with outside help is not thereby in the repertoire in a setting without that help. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.22 | replace | 565 | C-04 | R4.8 | 5; Attack E | The constructed contract is tested against each prior contract in the repertoire before the episode that (New) reads, not against one chosen as closest, and the construction is substantive only when the difference is substantive against every one. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.23 | replace | 572 | A-04, C-01 | R4.7 | 5; Attack E | Each clause is read through the candidates: removing a difference meets a clause only when it changes which candidates satisfy (F1), (F2) and (A); a pair whose matched pair is in the contract at the same boundary, with the target's solutions and the query's readings there those at the matched pair, is inert, and an unchanged answer alone does not make a pair inert, the candidates deciding each case. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.24 | replace | 578 | C-12 | wording |  | Doing work is pointed at the substantive test just stated. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.25 | replace | 580 | C-05 | wording |  | The text says that the boundary decides ownership and the setting records the conditions under which a claim is made, outside help included, which later lines 580 and 666 already use. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.26 | replace | 582 | C-12 | wording |  | Owning an understanding is pointed at deployment, which is what understanding is in this Part. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.27 | replace | 608 | C-02 | R4.4 | 6; 10 | Result is defined as the contents represented by carriers that the change's history produced, and production via an account as production whose active route runs through the representation of the content by the carrier by which the system deploys it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.28 | replace | amendment 3.11 (draft line 610) | N4-04 | wording | 3 | The lineage paragraph says that practice and variant are transports of two systems under two boundaries, each with one provenance, that a variant is constructed by design only under Part IV's constructed clause, and that a designer outside the comparisons is not a member of the selection history. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.29 | replace | amendment 4.28 | N4-04 | R4.3 | 3; Attack D; Attack F | Retention by represented criticism gives the practice no provenance of its own: the practice has at the lineage the provenance Part IV's clauses, read in order under the lineage's boundary, give it from the process that prepared the retained variant (constructed, selected-induced, constructed-induced or accidental, case by case), and a practice whose retained variants nothing of Part IV's kinds prepared is accidental at the lineage and represents nothing there. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.30 | replace | 612 | C-12 | wording |  | The collective subject that the sentence denies is pointed at a system under an institutional boundary to which (EK) is attributed. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.31 | replace | amendment 4.30 | C-06 | R4.9 | 6 | Knowledge is attributed to an institution only by (EK) with the institution as the system under its boundary; the five named organizations are stated with the boundary declaration and are no conditions beyond what (EK)'s conjuncts read, so an unstated one leaves the attribution unsettled exactly where a conjunct depends on it, and a stated absence defeats it only where a conjunct fails without it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.32 | replace | 652 | C-13 | wording | Attack F | The routes the exception requires are those of the group's boundary declaration that carry the member's account where the capability needs it, the sentence is said to state a necessary condition only, and the capability is attributed to the group only as owned capability (later line 654). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.33 | replace | 666 | C-05 | wording |  | A socially supplied recognizer belongs to the setting and is the system's own only where the declared boundary includes it, as the ownership rule says. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.34 | replace | 699 | C-02 | R4.12 | 6 | Enable is defined as the text's own reading of enabling conditions gives it: the task is usable by the system under the enabling condition. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.35 | replace | 707 | C-02 | R4.12 | 6 | The executions that (CT1) reads are named among the physical module's admitted processes. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.36 | replace | amendment 3.15 (draft line 712) | N4-01 | R4.2 | 6 | The restatement judgment of an account claim is listed among the declared inputs, so the completion rule of draft line 714 reaches it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.37 | replace | amendment 4.36 | C-02 | R4.4 | 6 | The license, scope, essential premises and their liveness of a standing claim are listed among the declared inputs. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.39 | replace | amendment 4.37 | C-02, C-10 | wording | 6 | The shared-origin relation is listed with the grain at which it compares causal histories, the inputs that other Parts call declared, stated or independently specified are listed with it, and an input another Part names as declared for a claim is said to be read by the completion rule as the listed ones are. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.40 | replace | 716 | N4-05, C-05 | wording | 11 | The sketch sentence claims fidelity for a sketch's transport only where it is the composite and Derivation 11's conditions hold; and the setting is said to record the conditions under which a claim is made while the boundary decides what is the system's own. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.41 | replace | amendment 1.21 (draft line 718) | N4-01 | R4.2 | 6 | The dependence order places the restatement judgment under (E). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.42 | replace | amendment 4.41 | C-02 | R4.4 | 6 | The dependence order places (K2) on its declared inputs, and Result and ProducesVia under (EK). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.43 | replace | amendment 4.42 | C-05 | R4.6 | 6 | Deploy depends on the declared participant setting. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.44 | replace | amendment 4.43 | C-04 | R4.8 | 6 | Substantive question construction depends on a local difference witness against each prior contract in the repertoire before the episode. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.45 | replace | amendment 4.44 | A-04 | R4.7 | 6 | Substantive question construction depends on (F1), (F2) and (A) for the candidates it compares. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.46 | replace | amendment 4.45 | C-02 | R4.12 | 6 | The dependence order names Enable among what (U1) to (U3) depend on. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.47 | replace | 720 | C-12 | wording |  | The collective candidate is pointed at a group under a group boundary. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.48 | replace | 740 | A-04, C-01 | R4.7 | Attack E; 5 | A padding case is named as the inert addition or relabelling that Part X defines. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.49 | replace | 742 | C-07 | wording | Attack F | Attack F names, as examples, the attributions the records force, and reads its last disjunct as a decomposition or class that cannot in principle be stated independently of the verdict. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.50 | replace | 800 | N4-02 | R4.10 | 5; Attack E | Derivation 5's claim is limited to questions whose contract and query are fixed; a question whose constraints are still open is not represented as a content, and its finding is not claimed (register entry G-03). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.51 | replace | 802 | N4-02 | wording | 5 | The proof gives the contract-content value domains of pairs read with the target, components that are relations on them, and a representation that declares its class and interpretation, and says why a bare membership encoding would not let (New) tell contracts apart. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.52 | replace | amendment 4.51 | C-04 | R4.8 | 5 | The proof's witness is read against each prior contract available to the episode, not the closest. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.53 | replace | amendment 4.52 | A-04, C-01 | R4.7 | 5; Attack E | The proof reads the excluded additions as inert in Part X's sense, with examples that meet the condition draft line 572 states. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.54 | replace | amendment 3.21 (draft line 843) | N4-06 | wording | 10 | Derivation 10 states the judgment that no component of the simulation's candidate restates the answer, with its ground, which (E) needs and amendment 4.10 requires a positive account verdict to state. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.55 | replace | amendment 4.54 | C-02 | R4.4 | 10 | The closing step to (EK) states the hypotheses that Result and ProducesVia, as defined by amendment 4.27, need: the repair's active route runs through the representation of the content by the carrier the change's history produced; the carrier is named by a letter other than the one that names an obligation in (EK). | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.56 | replace | 366 | N4-01 | R4.2 |  | The positive verdict on a table that encodes every response states the restatement judgment, as amendment 4.10 requires of every positive account verdict. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.57 | replace | 451 | N4-01 | R4.2 |  | The positive verdict on the two balances states the restatement judgment, as amendment 4.10 requires of every positive account verdict. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.58 | replace | 727 | N4-01 | R4.2 | Attack A | Attack A's table that encodes every response is an account only with the restatement judgment stated, as amendment 4.10 requires of every positive account verdict. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.59 | replace | 584 | C-02 | R4.11 | 6; 10 | The judgment that an episode contains a recognized difficulty, which the text reads in its ordinary sense, is a declared input of a claim that reads a complete critical episode, stated with its ground, so that an unstated judgment leaves the claim unsettled where its verdict depends on it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.60 | replace | 595 | C-02 | wording |  | The third attribution, a repair produced through use of an account, is pointed at ProducesVia, which (EK) defines from it. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.61 | replace | 280 | C-10 | wording |  | The sentence on agreement among artifacts of one process is pointed at the shared-origin relation of receipts, under which it is recorded for criticism. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.62 | replace | amendment 4.46 | C-02 | R4.11 | 6 | The dependence order places the declared use task and the judgment of integration under Deploy, and the judgment of a recognized difficulty under a complete critical episode. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.63 | replace | amendment 4.62 | C-10 | R4.5 | 6 | The dependence order places the declared shared-origin relation under the usability of a receipt and the recovery of a carrier's history from records, the verdicts that read independence of origin. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.64 | replace | amendment 4.39 | C-02 | R4.11 | 6 | The declared inputs list the judgment of a deployment claim that the representation is integrated into problem-directed activity and the judgment of a claim that reads a complete critical episode that it contains a recognized difficulty. | semantics/spec/05_revision/batch_4/03_amendments.md |
+| 4.65 | replace | amendment 4.55 | C-02 | R4.11 | 10 | The step to (EK) in Derivation 10 states, as hypotheses, the judgment that the episode recognizes a difficulty and the judgment that the representation is integrated into problem-directed activity, which deployment and a complete critical episode read. | semantics/spec/05_revision/batch_4/03_amendments.md |
 
 ## Amendment 1.01
 
@@ -2501,12 +2565,1484 @@ Removed words are marked [-like this-] and added words {+like this+}.
 ~~~
 
 
+## Amendment 4.01
+
+Old text:
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class in which questions are inputs: such a class cannot represent question-finding, and question-finding is at least half of creativity.
+~~~
+
+New text:
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class that takes questions only as inputs: such a class cannot represent question-finding, and question-finding is at least half of creativity.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class [-in-]{+that+} [-which-]{+takes+} questions [-are-]{+only as+} inputs: such a class cannot represent question-finding, and question-finding is at least half of creativity.
+~~~
+
+
+## Amendment 4.02
+
+Old text:
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class that takes questions only as inputs: such a class cannot represent question-finding, and question-finding is at least half of creativity.
+~~~
+
+New text:
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class that takes questions only as inputs: such a class cannot represent question-finding, and finding a question is a creative act on the same footing as answering one.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class that takes questions only as inputs: such a class cannot represent question-finding, and [-question-finding-]{+finding a question+} is [-at-]{+a+} [-least-]{+creative+} [-half-]{+act+} [-of-]{+on+} [-creativity.-]{+the same footing as answering one.+}
+~~~
+
+
+## Amendment 4.03
+
+Old text:
+
+~~~text
+A role built from parts, some of them unknown, is settled wherever every way of settling the unknown parts gives the same verdict, and is unknown otherwise. A part of a role whose comparison \(C\) does not supply is unknown. In the second condition of downstream, each pair \((a,b)\) of \(C\) whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part, which holds where \(\operatorname{proj}_u\operatorname{Sol}_D(a,b)=\operatorname{proj}_u\operatorname{Sol}_D(1,b)\), fails where they differ, and is unknown where \(C\) lacks \((1,b)\); the condition fails where \(C\) has no such pair or one of its parts fails, holds where it has one and all of them hold, and is unknown otherwise. Downstream is the conjunction of the dependence and its second condition, and output and observation are conjunctions that include the downstream roles they need, so each of them fails where one of its parts fails, holds where all its parts hold, and is unknown otherwise.
+~~~
+
+New text:
+
+~~~text
+A role built from parts, some of them unknown, holds wherever every way of fixing the unknown parts makes it hold, fails wherever every such way makes it fail, and is unknown otherwise. A part of a role whose comparison \(C\) does not supply is unknown. In the second condition of downstream, each pair \((a,b)\) of \(C\) whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part, which holds where \(\operatorname{proj}_u\operatorname{Sol}_D(a,b)=\operatorname{proj}_u\operatorname{Sol}_D(1,b)\), fails where they differ, and is unknown where \(C\) lacks \((1,b)\); the condition fails where \(C\) has no such pair or one of its parts fails, holds where it has one and all of them hold, and is unknown otherwise. Downstream is the conjunction of the dependence and its second condition, and output and observation are conjunctions that include the downstream roles they need, so each of them fails where one of its parts fails, holds where all its parts hold, and is unknown otherwise.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A role built from parts, some of them unknown, [-is settled-]{+holds+} wherever every way of [-settling-]{+fixing+} the unknown parts [-gives-]{+makes+} [-the-]{+it+} [-same-]{+hold,+} [-verdict,-]{+fails wherever every such way makes it fail,+} and is unknown otherwise. A part of a role whose comparison \(C\) does not supply is unknown. In the second condition of downstream, each pair \((a,b)\) of \(C\) whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part, which holds where \(\operatorname{proj}_u\operatorname{Sol}_D(a,b)=\operatorname{proj}_u\operatorname{Sol}_D(1,b)\), fails where they differ, and is unknown where \(C\) lacks \((1,b)\); the condition fails where \(C\) has no such pair or one of its parts fails, holds where it has one and all of them hold, and is unknown otherwise. Downstream is the conjunction of the dependence and its second condition, and output and observation are conjunctions that include the downstream roles they need, so each of them fails where one of its parts fails, holds where all its parts hold, and is unknown otherwise.
+~~~
+
+
+## Amendment 4.04
+
+Old text:
+
+~~~text
+The optional setting index \(\zeta_p\) records an organization of participants, roles, languages, artifacts, norms, access conditions, and institutional procedures when these bear on the question. It is an organization in the sense of Part II, not an unanalysed bin called "social context." Each included factor has ports and admitted changes. A purely formal or asocial question may leave it null. A claim that a social factor matters must admit a change to it or mark the factor as fixed background.
+~~~
+
+New text:
+
+~~~text
+The optional setting index \(\zeta_p\) records an organization of participants, roles, languages, artifacts, norms, access conditions, and institutional procedures when these bear on the question. It is an organization in the sense of Part II, not an unanalysed bin called "social context." Each included factor has ports and admitted changes. A purely formal or asocial question may leave it null. A factor of the setting that a claim says matters to the question is a component or port of the target \(D\), and \(\zeta_p\) records which components and ports of \(D\) are setting factors: a change to the factor is an edit of \(D\), admitted in \(C\) when the claim admits it. A factor held fixed as background is marked as Parts II and III allow: a factor that is a component, or the component that assigns a factor that is a port (Part II), is declared background of \(D\), and a port that no component assigns is held fixed by the contract, whose stated scope admits no pair that changes it (Part III). A claim that a social factor matters must admit a change to it or mark the factor as fixed background. Where a claim depends on a setting that is not part of a question's target, as a deployment or a capability does (Parts X, XII), the setting is a declared index (Part XIV).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The optional setting index \(\zeta_p\) records an organization of participants, roles, languages, artifacts, norms, access conditions, and institutional procedures when these bear on the question. It is an organization in the sense of Part II, not an unanalysed bin called "social context." Each included factor has ports and admitted changes. A purely formal or asocial question may leave it null. A {+factor of the setting that a claim says matters to the question is a component or port of the target \(D\), and \(\zeta_p\) records which components and ports of \(D\) are setting factors: a change to the factor is an edit of \(D\), admitted in \(C\) when the claim admits it. A factor held fixed as background is marked as Parts II and III allow: a factor that is a component, or the component that assigns a factor that is a port (Part II), is declared background of \(D\), and a port that no component assigns is held fixed by the contract, whose stated scope admits no pair that changes it (Part III). A +}claim that a social factor matters must admit a change to it or mark the factor as fixed background.{+ Where a claim depends on a setting that is not part of a question's target, as a deployment or a capability does (Parts X, XII), the setting is a declared index (Part XIV).+}
+~~~
+
+
+## Amendment 4.05
+
+Old text:
+
+~~~text
+A question about public agreement is not thereby a question about each participant's understanding. A question about a group's output is not thereby a question about a collective knower. The query and its target make the difference.
+~~~
+
+New text:
+
+~~~text
+A question about public agreement is not thereby a question about each participant's understanding. A question about a group's output is not thereby a question about a collective knower, a group to which knowledge is attributed as a system under a group boundary (Part XII). The query and its target make the difference.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A question about public agreement is not thereby a question about each participant's understanding. A question about a group's output is not thereby a question about a collective [-knower.-]{+knower, a group to which knowledge is attributed as a system under a group boundary (Part XII).+} The query and its target make the difference.
+~~~
+
+
+## Amendment 4.06
+
+Old text:
+
+~~~text
+Where several participants supply the contract, its provenance records their contributions and the setting in which the contributions became operative. The person who states the final formulation is not presumed to have constructed it.
+~~~
+
+New text:
+
+~~~text
+Where several participants supply the contract, its provenance records their contributions and the setting in which the contributions became operative. The person who states the final formulation is not presumed to have constructed it, and a participant who only chooses among contracts that others wrote gives the chosen contract no provenance of its own: it keeps the provenance its writing gave it (Part IV).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Where several participants supply the contract, its provenance records their contributions and the setting in which the contributions became operative. The person who states the final formulation is not presumed to have constructed [-it.-]{+it, and a participant who only chooses among contracts that others wrote gives the chosen contract no provenance of its own: it keeps the provenance its writing gave it (Part IV).+}
+~~~
+
+
+## Amendment 4.07
+
+Old text:
+
+~~~text
+**Induced.** There is a **builder** \(N\), a process of the system that takes the carrier's own history \(e_o\) of inputs and outcomes and returns a transport, with \(t=N(e_o)\), and \(N\) is selected or constructed. Write \(\operatorname{Ind}(t;N,e_o)\). An induced transport takes its builder's kind: it is selected-induced or constructed-induced, and wherever a clause asks for a selected or a constructed transport, an induced one of that kind qualifies, with the carrier's own history added to its builder's. A learner that retains among candidate transports by a condition is a selection process, and what it retains is selected. A builder that computes a transport from the history without retaining among candidates makes induced transports, as a rule does that takes for its reference point whatever point the night sky is seen to turn around.
+~~~
+
+New text:
+
+~~~text
+**Induced.** There is a **builder** \(N\), a process of the system that takes the carrier's own history \(e_o\) of inputs and outcomes and returns a transport, with \(t=N(e_o)\), and \(N\) is selected or constructed. Write \(\operatorname{Ind}(t;N,e_o)\). An induced transport takes its builder's kind: it is selected-induced or constructed-induced, and wherever a clause asks for a selected or a constructed transport, an induced one of that kind qualifies, with the carrier's own history added to its builder's. A learner that retains among candidate transports by a condition, representing neither the candidates nor the condition, is a selection process, and what it retains is selected. A builder that computes a transport from the history without retaining among candidates makes induced transports, as a rule does that takes for its reference point whatever point the night sky is seen to turn around.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Induced.** There is a **builder** \(N\), a process of the system that takes the carrier's own history \(e_o\) of inputs and outcomes and returns a transport, with \(t=N(e_o)\), and \(N\) is selected or constructed. Write \(\operatorname{Ind}(t;N,e_o)\). An induced transport takes its builder's kind: it is selected-induced or constructed-induced, and wherever a clause asks for a selected or a constructed transport, an induced one of that kind qualifies, with the carrier's own history added to its builder's. A learner that retains among candidate transports by a [-condition-]{+condition, representing neither the candidates nor the condition,+} is a selection process, and what it retains is selected. A builder that computes a transport from the history without retaining among candidates makes induced transports, as a rule does that takes for its reference point whatever point the night sky is seen to turn around.
+~~~
+
+
+## Amendment 4.08
+
+Old text:
+
+~~~text
+**Accidental.** None of the above: a physical transport with no producing history of these kinds, such as a chance match or a duplicate assembled without one. Write \(\operatorname{Acc}(t)\).
+~~~
+
+New text:
+
+~~~text
+**Accidental.** None of the above: a physical transport with no producing history of these kinds, such as a chance match or a duplicate assembled without one. Write \(\operatorname{Acc}(t)\). A choice or retention of a transport by a participant or process that represents it, among candidates that the chooser did not prepare, prepares nothing, however critical the choice, and gives that transport no provenance of its own: the transport keeps the provenance its preparation gave it under these clauses, the choice is recorded as an evaluation (Social and distributed production, below), and a transport that no process of these kinds prepared is accidental, and so makes nothing represent (Representation is derived, below).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Accidental.** None of the above: a physical transport with no producing history of these kinds, such as a chance match or a duplicate assembled without one. Write \(\operatorname{Acc}(t)\).{+ A choice or retention of a transport by a participant or process that represents it, among candidates that the chooser did not prepare, prepares nothing, however critical the choice, and gives that transport no provenance of its own: the transport keeps the provenance its preparation gave it under these clauses, the choice is recorded as an evaluation (Social and distributed production, below), and a transport that no process of these kinds prepared is accidental, and so makes nothing represent (Representation is derived, below).+}
+~~~
+
+
+## Amendment 4.09
+
+Old text:
+
+~~~text
+A public reason or evaluation is not presumed to be the cause of the answer it accompanies. The history distinguishes production of a reason, its communication, its evaluation by another participant, and its active use in changing an answer.
+~~~
+
+New text:
+
+~~~text
+A public reason or evaluation is not presumed to lie on an active route to the answer it accompanies or to be used in producing it (Part IX). The history distinguishes production of a reason, its communication, its evaluation by another participant, and its active use in changing an answer.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A public reason or evaluation is not presumed to [-be-]{+lie+} [-the-]{+on+} [-cause-]{+an+} [-of-]{+active route to+} the answer it [-accompanies.-]{+accompanies or to be used in producing it (Part IX).+} The history distinguishes production of a reason, its communication, its evaluation by another participant, and its active use in changing an answer.
+~~~
+
+
+## Amendment 4.10
+
+Old text:
+
+~~~text
+Every conjunct is a condition on how supplied relations behave under the changes in \(C\), except structural non-restatement within non-circular dependence. Whether a component merely restates the target's answer is a criticizable judgment, read through the cases this Part decides ("\(p\) because \(p\)" and the bell beside the tide), and the semantics supplies no rule that certifies it, as it supplies none for the appropriateness of a scope (Part III). None inspects a label: candidates that differ only by a structure-preserving recoding receive the same verdict on each condition (Derivation 8), and a judgment that tells such candidates apart inspects a label and is not this judgment.
+~~~
+
+New text:
+
+~~~text
+Every conjunct is a condition on how supplied relations behave under the changes in \(C\), except structural non-restatement within non-circular dependence. Whether a component merely restates the target's answer is a criticizable judgment, read through the cases this Part decides ("\(p\) because \(p\)" and the bell beside the tide), and the semantics supplies no rule that certifies it, as it supplies none for the appropriateness of a scope (Part III). The judgment is a declared input of an account claim (Part XIV): where it has not been stated, the account is unsettled wherever its verdict depends on it, and a positive verdict on an account states it. None inspects a label: candidates that differ only by a structure-preserving recoding receive the same verdict on each condition (Derivation 8), and a judgment that tells such candidates apart inspects a label and is not this judgment.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Every conjunct is a condition on how supplied relations behave under the changes in \(C\), except structural non-restatement within non-circular dependence. Whether a component merely restates the target's answer is a criticizable judgment, read through the cases this Part decides ("\(p\) because \(p\)" and the bell beside the tide), and the semantics supplies no rule that certifies it, as it supplies none for the appropriateness of a scope (Part III). {+The judgment is a declared input of an account claim (Part XIV): where it has not been stated, the account is unsettled wherever its verdict depends on it, and a positive verdict on an account states it. +}None inspects a label: candidates that differ only by a structure-preserving recoding receive the same verdict on each condition (Derivation 8), and a judgment that tells such candidates apart inspects a label and is not this judgment.
+~~~
+
+
+## Amendment 4.11
+
+Old text:
+
+~~~text
+Question: why is every odd-order real skew-symmetric matrix singular? Contract, a formal one: remove skewness; remove oddness; remove both; field arithmetic and determinant–invertibility held fixed. The full Leibniz expansion with skewness substituted satisfies (F1) and (F2): every intermediate product is a determinant suborganization whose hidden ports project away. It satisfies (A): the answer is the absence of invertible matrices in the family, and under each contrast the family contains one. Non-circular dependence is witnessed by \(I_3\) under removal of skewness and by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) under removal of oddness. Non-vacuity is witnessed by any nonzero odd skew matrix. The expansion is an account. That a three-line proof is shorter is not a sixth condition.
+~~~
+
+New text:
+
+~~~text
+Question: why is every odd-order real skew-symmetric matrix singular? Contract, a formal one: remove skewness; remove oddness; remove both; field arithmetic and determinant–invertibility held fixed. The full Leibniz expansion with skewness substituted satisfies (F1) and (F2): every intermediate product is a determinant suborganization whose hidden ports project away. It satisfies (A): the answer is the absence of invertible matrices in the family, and under each contrast the family contains one. Non-circular dependence is witnessed by \(I_3\) under removal of skewness and by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) under removal of oddness. Non-vacuity is witnessed by any nonzero odd skew matrix. No component merely restates the answer: each is an entry, a product of entries or a sum of such products, and none is the singularity asked about. The expansion is an account. That a three-line proof is shorter is not a sixth condition.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Question: why is every odd-order real skew-symmetric matrix singular? Contract, a formal one: remove skewness; remove oddness; remove both; field arithmetic and determinant–invertibility held fixed. The full Leibniz expansion with skewness substituted satisfies (F1) and (F2): every intermediate product is a determinant suborganization whose hidden ports project away. It satisfies (A): the answer is the absence of invertible matrices in the family, and under each contrast the family contains one. Non-circular dependence is witnessed by \(I_3\) under removal of skewness and by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) under removal of oddness. Non-vacuity is witnessed by any nonzero odd skew matrix. {+No component merely restates the answer: each is an entry, a product of entries or a sum of such products, and none is the singularity asked about. +}The expansion is an account. That a three-line proof is shorter is not a sixth condition.
+~~~
+
+
+## Amendment 4.12
+
+Old text:
+
+~~~text
+A failure of a checking method is a criticism of the candidate only when the method is faithful to the requirement being checked. A formally valid objection to an encoding may bear on the encoding rather than on the informal target. The target and contract of the criticism say which.
+~~~
+
+New text:
+
+~~~text
+A failure of a checking method is a criticism of the candidate only when the method is faithful to the requirement being checked; where the requirement is informal, that the method captures it is a further claim that needs its own leaves (Receipts, below). A formally valid objection to an encoding may bear on the encoding rather than on the informal target. The target and contract of the criticism say which.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A failure of a checking method is a criticism of the candidate only when the method is faithful to the requirement being [-checked.-]{+checked; where the requirement is informal, that the method captures it is a further claim that needs its own leaves (Receipts, below).+} A formally valid objection to an encoding may bear on the encoding rather than on the informal target. The target and contract of the criticism say which.
+~~~
+
+
+## Amendment 4.13
+
+Old text:
+
+~~~text
+A response **uses** a reason when a structural map from the represented objection into the response suborganization preserves role bindings, sends content-preserving recodings that are available to the responder to the same transition, sends content changes to the changes specified by the operative deliberative rule, and lands on an active route. The dependence must run through the represented connection: holding the grounds fixed and editing how they are represented as bearing on the target must change the response as the operative rule specifies. A response that varies with the grounds alone, or stays as it was when the represented connection is reversed, has not used the reason, whatever reasons are reported for it. Using an invalid objection does not make it valid.
+~~~
+
+New text:
+
+~~~text
+A response **uses** a reason when a structural map from the represented objection into the response suborganization sends the parts of the represented objection that carry its target, alleged defect, grounds and connection (Bearing, above) to distinct parts of the response suborganization, sends content-preserving recodings that are available to the responder to the same transition, sends content changes to the changes specified by the operative deliberative rule, the rule component by which the response suborganization operates (a changed rule is a changed component, Part II), and lands on an active route. The dependence must run through the represented connection, from the part of the response suborganization that receives it: holding the grounds fixed and editing how they are represented as bearing on the target must change the response as the operative rule specifies. A response that varies with the grounds alone, or stays as it was when the represented connection is reversed, has not used the reason, whatever reasons are reported for it. Using an invalid objection does not make it valid.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A response **uses** a reason when a structural map from the represented objection into the response suborganization [-preserves-]{+sends+} [-role-]{+the+} [-bindings,-]{+parts of the represented objection that carry its target, alleged defect, grounds and connection (Bearing, above) to distinct parts of the response suborganization,+} sends content-preserving recodings that are available to the responder to the same transition, sends content changes to the changes specified by the operative deliberative rule, {+the rule component by which the response suborganization operates (a changed rule is a changed component, Part II), +}and lands on an active route. The dependence must run through the represented [-connection:-]{+connection, from the part of the response suborganization that receives it:+} holding the grounds fixed and editing how they are represented as bearing on the target must change the response as the operative rule specifies. A response that varies with the grounds alone, or stays as it was when the represented connection is reversed, has not used the reason, whatever reasons are reported for it. Using an invalid objection does not make it valid.
+~~~
+
+
+## Amendment 4.14
+
+Old text:
+
+~~~text
+Use is assessed response by response: a reason produced after a response, with no active route into it, reports on that response, and the same reason can be used by a later one. A reason supplied by another participant is an external contribution until its representation and active route into the response are established.
+~~~
+
+New text:
+
+~~~text
+Use is assessed response by response: a reason produced after a response, with no active route into it, reports on that response, and the same reason can be used by a later one. A reason supplied by another participant remains an external contribution however it is used (Part X, Ownership); the response uses it once its representation and active route into the response are established.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Use is assessed response by response: a reason produced after a response, with no active route into it, reports on that response, and the same reason can be used by a later one. A reason supplied by another participant [-is-]{+remains+} an external contribution [-until-]{+however it is used (Part X, Ownership); the response uses it once+} its representation and active route into the response are established.
+~~~
+
+
+## Amendment 4.15
+
+Old text:
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+New text:
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false. The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false.{+ The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them.+} Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+
+## Amendment 4.16
+
+Old text:
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false. The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+New text:
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false. The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them. A license may be granted by the system's own practice or by a practice of the declared setting. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Withdrawing a premise removes a license; it does not make the conclusion false. The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them. {+A license may be granted by the system's own practice or by a practice of the declared setting. +}Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+~~~
+
+
+## Amendment 4.17
+
+Old text:
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires distinct causal histories, not merely distinct carriers or agents.
+~~~
+
+New text:
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires causal histories that are distinct at the grain of the declared shared-origin relation (Part XIV), not merely distinct carriers or agents.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires {+causal histories that are +}distinct [-causal-]{+at+} [-histories,-]{+the grain of the declared shared-origin relation (Part XIV),+} not merely distinct carriers or agents.
+~~~
+
+
+## Amendment 4.18
+
+Old text:
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires causal histories that are distinct at the grain of the declared shared-origin relation (Part XIV), not merely distinct carriers or agents.
+~~~
+
+New text:
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires causal histories that are distinct at the grain of the declared shared-origin relation (Part XIV), not merely distinct carriers or agents. No verdict of the semantics counts receipts, and shared origin is recorded for criticism of a claim that its receipts are independent. A verdict reads the relation only where the text requires independence of origin: a record reconstructed from a claim, or a support generated from it, is not a receipt for it (above); a received leaf is usable only with a reliability leaf held independently of the received claim (above); and a later record derived from a carrier is not a second, independent witness to its history (Part IV).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires causal histories that are distinct at the grain of the declared shared-origin relation (Part XIV), not merely distinct carriers or agents.{+ No verdict of the semantics counts receipts, and shared origin is recorded for criticism of a claim that its receipts are independent. A verdict reads the relation only where the text requires independence of origin: a record reconstructed from a claim, or a support generated from it, is not a receipt for it (above); a received leaf is usable only with a reliability leaf held independently of the received claim (above); and a later record derived from a carrier is not a second, independent witness to its history (Part IV).+}
+~~~
+
+
+## Amendment 4.19
+
+Old text:
+
+~~~text
+**Social distribution of receipts.** A receipt may be stored, retrieved, checked, or endorsed by different participants. These processes are recorded separately. Public endorsement establishes a social commitment to the claim, not the truth of the claim. The ability of participants to enter objections, obtain the relevant leaves, and change the standing of a claim is part of the institution's evidential organization.
+~~~
+
+New text:
+
+~~~text
+**Social distribution of receipts.** A receipt may be stored, retrieved, checked, or endorsed by different participants. These processes are recorded separately. Public endorsement establishes a social commitment to the claim, an event the history records, not the truth of the claim. The ability of participants to enter objections, obtain the relevant leaves, and change the standing of a claim is part of the institution's evidential organization, an organization in the sense of Part II that belongs to the declared setting, or to the system where the institution is the system under its boundary (Part XII).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Social distribution of receipts.** A receipt may be stored, retrieved, checked, or endorsed by different participants. These processes are recorded separately. Public endorsement establishes a social commitment to the claim,{+ an event the history records,+} not the truth of the claim. The ability of participants to enter objections, obtain the relevant leaves, and change the standing of a claim is part of the institution's evidential [-organization.-]{+organization, an organization in the sense of Part II that belongs to the declared setting, or to the system where the institution is the system under its boundary (Part XII).+}
+~~~
+
+
+## Amendment 4.20
+
+Old text:
+
+~~~text
+**Deployment.** \(\operatorname{Deploy}_{\beta,\ell}(s,c,\xi;U)\) holds when \(s\) at \(\xi\) holds a representation of \(c\), by (R) a faithful transport with provenance directed at a target, integrated into problem-directed activity and supporting the declared use task \(U\) as a retained capability (Part XII). The repertoire \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) is the set of contents deployable in some nontrivial use respect. A system may understand a false theory. A narrow retained use is what it is: it establishes neither the wider understanding it falls short of nor a permanent inability to reach it.
+~~~
+
+New text:
+
+~~~text
+**Deployment.** \(\operatorname{Deploy}_{\beta,\ell}(s,c,\xi;U)\) holds when \(s\) at \(\xi\) holds a representation of \(c\), by (R) a faithful transport with provenance directed at a target, integrated into problem-directed activity and supporting the declared use task \(U\) as a retained capability (Part XII). The repertoire \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) is the set of contents deployable in some nontrivial use respect. A system may understand a false theory. A narrow retained use is what it is: it establishes neither the wider understanding it falls short of nor a permanent inability to reach it. Problem-directed activity here, and a recognized difficulty in an episode (below), are read in their ordinary sense, and the semantics defines no notion of a problem. That a representation is integrated into problem-directed activity is a criticizable judgment, stated with its ground, and a declared input of a deployment claim (Part XIV), as the use task \(U\) is: where it has not been stated, the claim is unsettled wherever its verdict depends on it, and a positive verdict on deployment states it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Deployment.** \(\operatorname{Deploy}_{\beta,\ell}(s,c,\xi;U)\) holds when \(s\) at \(\xi\) holds a representation of \(c\), by (R) a faithful transport with provenance directed at a target, integrated into problem-directed activity and supporting the declared use task \(U\) as a retained capability (Part XII). The repertoire \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) is the set of contents deployable in some nontrivial use respect. A system may understand a false theory. A narrow retained use is what it is: it establishes neither the wider understanding it falls short of nor a permanent inability to reach it.{+ Problem-directed activity here, and a recognized difficulty in an episode (below), are read in their ordinary sense, and the semantics defines no notion of a problem. That a representation is integrated into problem-directed activity is a criticizable judgment, stated with its ground, and a declared input of a deployment claim (Part XIV), as the use task \(U\) is: where it has not been stated, the claim is unsettled wherever its verdict depends on it, and a positive verdict on deployment states it.+}
+~~~
+
+
+## Amendment 4.21
+
+Old text:
+
+~~~text
+Deployment is indexed by the participant setting when the use depends on other people, public notations, records, or institutional permissions. A capability demonstrated only with an external prompt, tool, or critic is a capability of the system under that setting, not automatically of the system without them.
+~~~
+
+New text:
+
+~~~text
+Deployment is indexed by the participant setting when the use depends on other people, public notations, records, or institutional permissions. A capability demonstrated only with an external prompt, tool, or critic is a capability of the system under that setting, not automatically of the system without them. Deployment, the repertoire and (New) are read at the participant setting declared for the claim: \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) holds the contents deployable at \(\xi\) in that setting, so a content that \(s\) deployed before only with outside help is not thereby in its repertoire in a setting without that help, and the record shows the help (Episodes, below).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Deployment is indexed by the participant setting when the use depends on other people, public notations, records, or institutional permissions. A capability demonstrated only with an external prompt, tool, or critic is a capability of the system under that setting, not automatically of the system without them.{+ Deployment, the repertoire and (New) are read at the participant setting declared for the claim: \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) holds the contents deployable at \(\xi\) in that setting, so a content that \(s\) deployed before only with outside help is not thereby in its repertoire in a setting without that help, and the record shows the help (Episodes, below).+}
+~~~
+
+
+## Amendment 4.22
+
+Old text:
+
+~~~text
+**Substantive question construction.** When the content is a contract or query, a new syntactic object is not enough. Let \(c_1\) be the constructed contract-content and \(c_0\) the closest prior contract available to the episode. The construction witness identifies the local difference \(\delta\) prepared between them and an edit that removes exactly that difference while preserving the remainder. The difference is substantive only when at least one of the following holds:
+~~~
+
+New text:
+
+~~~text
+**Substantive question construction.** When the content is a contract or query, a new syntactic object is not enough. Let \(c_1\) be the constructed contract-content, and let a prior contract \(c_0\) available to the episode be any contract-content in \(\operatorname{RepSet}_{<e}(s,h)\), the repertoire before the episode that (New) reads. For each such \(c_0\), the construction witness identifies the local difference \(\delta\) prepared between \(c_1\) and \(c_0\) and an edit that removes exactly that difference while preserving the remainder, and the construction is substantive only when that difference is substantive for every such \(c_0\). A difference is substantive only when at least one of the following holds:
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Substantive question construction.** When the content is a contract or query, a new syntactic object is not enough. Let \(c_1\) be the constructed [-contract-content-]{+contract-content,+} and [-\(c_0\)-]{+let+} [-the closest-]{+a+} prior contract{+ \(c_0\)+} available to the [-episode.-]{+episode+} [-The-]{+be any contract-content in \(\operatorname{RepSet}_{<e}(s,h)\), the repertoire before the episode that (New) reads. For each such \(c_0\), the+} construction witness identifies the local difference \(\delta\) prepared between [-them-]{+\(c_1\) and \(c_0\)+} and an edit that removes exactly that difference while preserving the [-remainder.-]{+remainder,+} [-The-]{+and the construction is substantive only when that difference is substantive for every such \(c_0\). A+} difference is substantive only when at least one of the following holds:
+~~~
+
+
+## Amendment 4.23
+
+Old text:
+
+~~~text
+An inert addition or relabelling fails every clause because removing it leaves the inquiry unchanged. The test applies to the added difference, not to whether the whole padded contract remains non-vacuous or sensitive because of content already present. A contract constructed from an available problem is assessed against the prior organization actually available, not against an arbitrarily weaker empty contract invented to make the addition look substantive.
+~~~
+
+New text:
+
+~~~text
+Removing a difference meets a clause only when it changes which candidates satisfy (F1), (F2) and (A) for the question, a candidate on the larger contract being compared with its restriction to the smaller. An addition is **inert** when removing it changes no such candidate. An added pair is inert when it has a matched pair in the contract at the same boundary, a pair already there or the unedited pair of that boundary where that pair is itself in the contract, such that the target's solutions under the added pair, of each set of its active components with the subnetwork background and of the whole, are its solutions under the matched pair, as a renamed duplicate's are, and the query reads each of those solutions at the added pair as it reads it at the matched pair, a reading that reads the pair included (Part V), so that the answer, read as (A) reads it, is the answer at the matched pair: every such candidate can translate the added pair as it translates the matched pair. An unchanged answer alone does not make a pair inert: an added pair under which the target's solutions change and the queried answer does not, an invariance contrast, is substantive wherever a candidate that satisfies those conditions on the smaller contract has no translation of it that satisfies them, and the candidates decide each case. An inert addition or relabelling fails every clause because removing it leaves the inquiry unchanged. The test applies to the added difference, not to whether the whole padded contract remains non-vacuous or sensitive because of content already present. A contract constructed from an available problem is assessed against the prior organization actually available, not against an arbitrarily weaker empty contract invented to make the addition look substantive.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+{+Removing a difference meets a clause only when it changes which candidates satisfy (F1), (F2) and (A) for the question, a candidate on the larger contract being compared with its restriction to the smaller. An addition is **inert** when removing it changes no such candidate. An added pair is inert when it has a matched pair in the contract at the same boundary, a pair already there or the unedited pair of that boundary where that pair is itself in the contract, such that the target's solutions under the added pair, of each set of its active components with the subnetwork background and of the whole, are its solutions under the matched pair, as a renamed duplicate's are, and the query reads each of those solutions at the added pair as it reads it at the matched pair, a reading that reads the pair included (Part V), so that the answer, read as (A) reads it, is the answer at the matched pair: every such candidate can translate the added pair as it translates the matched pair. An unchanged answer alone does not make a pair inert: an added pair under which the target's solutions change and the queried answer does not, an invariance contrast, is substantive wherever a candidate that satisfies those conditions on the smaller contract has no translation of it that satisfies them, and the candidates decide each case. +}An inert addition or relabelling fails every clause because removing it leaves the inquiry unchanged. The test applies to the added difference, not to whether the whole padded contract remains non-vacuous or sensitive because of content already present. A contract constructed from an available problem is assessed against the prior organization actually available, not against an arbitrarily weaker empty contract invented to make the addition look substantive.
+~~~
+
+
+## Amendment 4.24
+
+Old text:
+
+~~~text
+The content \(c\) may be an organization, a transport, or a contract. When it is a contract, the originative act is the finding of a question and the witness includes substantive question construction. A dimension of variation mentioned in passing is not thereby a port of the account; it becomes one when the account admits changes to it, and adding it is construction only when the local addition does work.
+~~~
+
+New text:
+
+~~~text
+The content \(c\) may be an organization, a transport, or a contract. When it is a contract, the originative act is the finding of a question and the witness includes substantive question construction. A dimension of variation mentioned in passing is not thereby a port of the account; it becomes one when the account admits changes to it, and adding it is construction only when the local addition is substantive in the sense stated above.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The content \(c\) may be an organization, a transport, or a contract. When it is a contract, the originative act is the finding of a question and the witness includes substantive question construction. A dimension of variation mentioned in passing is not thereby a port of the account; it becomes one when the account admits changes to it, and adding it is construction only when the local addition [-does-]{+is+} [-work.-]{+substantive in the sense stated above.+}
+~~~
+
+
+## Amendment 4.25
+
+Old text:
+
+~~~text
+**Ownership.** The subhistory in Build is owned by \(s\) when its processes run inside the system boundary and resource contract declared for \(s\) (Part XII). Work supplied from outside that boundary, a diagnosis, a decisive question, an instruction about what to read, remains an outside contribution however it is executed inside; a process that runs inside the boundary is the system's own today whoever wrote it; and where the boundary is drawn decides, not where the process sits in the casing. A critic the system anticipates or imagines is a process inside its boundary, so construction by anticipating criticism is owned.
+~~~
+
+New text:
+
+~~~text
+**Ownership.** The subhistory in Build is owned by \(s\) when its processes run inside the system boundary and resource contract declared for \(s\) (Part XII). Work supplied from outside that boundary, a diagnosis, a decisive question, an instruction about what to read, remains an outside contribution however it is executed inside; a process that runs inside the boundary is the system's own today whoever wrote it; and where the boundary is drawn decides, not where the process sits in the casing. A critic the system anticipates or imagines is a process inside its boundary, so construction by anticipating criticism is owned. The boundary decides ownership; the participant setting records the conditions under which a claim is made, outside participants, prompts, tools and records included, and makes none of them the system's own (Part III).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Ownership.** The subhistory in Build is owned by \(s\) when its processes run inside the system boundary and resource contract declared for \(s\) (Part XII). Work supplied from outside that boundary, a diagnosis, a decisive question, an instruction about what to read, remains an outside contribution however it is executed inside; a process that runs inside the boundary is the system's own today whoever wrote it; and where the boundary is drawn decides, not where the process sits in the casing. A critic the system anticipates or imagines is a process inside its boundary, so construction by anticipating criticism is owned.{+ The boundary decides ownership; the participant setting records the conditions under which a claim is made, outside participants, prompts, tools and records included, and makes none of them the system's own (Part III).+}
+~~~
+
+
+## Amendment 4.26
+
+Old text:
+
+~~~text
+A distributed episode may have several owners under several boundaries. The witness does not force a single author. It records which subhistory is owned by each participant, which contributions are shared, and which are external to the claimed system. A final presenter does not inherit ownership of every contribution it reports. An institution can own a procedure under an institutional boundary without every member owning the understanding that the procedure produces.
+~~~
+
+New text:
+
+~~~text
+A distributed episode may have several owners under several boundaries. The witness does not force a single author. It records which subhistory is owned by each participant, which contributions are shared, and which are external to the claimed system. A final presenter does not inherit ownership of every contribution it reports. An institution can own a procedure under an institutional boundary without every member understanding, in the sense of deploying (Deployment, above), the content that the procedure produces.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A distributed episode may have several owners under several boundaries. The witness does not force a single author. It records which subhistory is owned by each participant, which contributions are shared, and which are external to the claimed system. A final presenter does not inherit ownership of every contribution it reports. An institution can own a procedure under an institutional boundary without every member [-owning-]{+understanding, in+} the [-understanding-]{+sense of deploying (Deployment, above), the content+} that the procedure produces.
+~~~
+
+
+## Amendment 4.27
+
+Old text:
+
+~~~text
+where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content \(c\). The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
+~~~
+
+New text:
+
+~~~text
+where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content \(c\); \(\operatorname{Result}(\Delta)\) is the set of contents represented by carriers that the history of \(\Delta\) produced; and \(\operatorname{ProducesVia}(\Delta,c,o;\xi,\xi')\) holds when \(\operatorname{ProducedBy}(\Delta,\xi,\xi';O)\) holds through an active route from \(\Delta\) to the repair of \(o\) that runs through the representation of \(c\) by the carrier by which \(s\) deploys \(c\) (Part X): at that carrier the route depends on a distinction that the transport by which the carrier represents \(c\) translates, so that holding that representation fixed while the rest of the carrier changes leaves the repair as it was. The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content [-\(c\).-]{+\(c\); \(\operatorname{Result}(\Delta)\) is the set of contents represented by carriers that the history of \(\Delta\) produced; and \(\operatorname{ProducesVia}(\Delta,c,o;\xi,\xi')\) holds when \(\operatorname{ProducedBy}(\Delta,\xi,\xi';O)\) holds through an active route from \(\Delta\) to the repair of \(o\) that runs through the representation of \(c\) by the carrier by which \(s\) deploys \(c\) (Part X): at that carrier the route depends on a distinction that the transport by which the carrier represents \(c\) translates, so that holding that representation fixed while the rest of the carrier changes leaves the repair as it was.+} The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
+~~~
+
+
+## Amendment 4.28
+
+Old text:
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): a designed variant has constructed provenance, owned by its designer; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned; and where there is no such episode, no provenance is assigned beyond what the clauses of Part IV give.
+~~~
+
+New text:
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): read under the lineage's boundary the practice is a transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant designed in an episode whose construction witness prepares it, with the practice available in that episode as a represented target, has constructed provenance, owned by its designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned; and where there is no such episode, no provenance is assigned beyond what the clauses of Part IV give.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): {+read under the lineage's boundary the practice is +}a{+ transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant+} designed [-variant-]{+in an episode whose construction witness prepares it, with the practice available in that episode as a represented target,+} has constructed provenance, owned by its [-designer;-]{+designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history;+} where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned; and where there is no such episode, no provenance is assigned beyond what the clauses of Part IV give.
+~~~
+
+
+## Amendment 4.29
+
+Old text:
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): read under the lineage's boundary the practice is a transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant designed in an episode whose construction witness prepares it, with the practice available in that episode as a represented target, has constructed provenance, owned by its designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned; and where there is no such episode, no provenance is assigned beyond what the clauses of Part IV give.
+~~~
+
+New text:
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): read under the lineage's boundary the practice is a transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant designed in an episode whose construction witness prepares it, with the practice available in that episode as a represented target, has constructed provenance, owned by its designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned. Retention by represented criticism prepares nothing and gives the practice no provenance of its own (Part IV): the practice has, at the lineage, the provenance that the clauses of Part IV, read in order under the lineage's boundary, give it from the process that prepared the retained variant, a member's process being a process of the lineage, since the member lies inside its boundary. Where that process is an episode of the kind just named, the practice is constructed at the lineage; where it is a member's selected or constructed builder, the practice is selected-induced or constructed-induced there; where it is an episode in which neither the practice nor its target is available as a represented target, no clause before the accidental one applies, and the practice is accidental at the lineage, as is a practice whose retained variants no process of Part IV's kinds prepared, as when they arose by unintended variation; an accidental practice makes nothing represent there.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): read under the lineage's boundary the practice is a transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant designed in an episode whose construction witness prepares it, with the practice available in that episode as a represented target, has constructed provenance, owned by its designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member [-concerned;-]{+concerned. Retention by represented criticism prepares nothing+} and [-where-]{+gives+} [-there-]{+the+} [-is no such episode,-]{+practice+} no provenance [-is-]{+of+} [-assigned-]{+its+} [-beyond-]{+own+} [-what-]{+(Part IV): the practice has, at the lineage, the provenance that+} the clauses of Part [-IV-]{+IV,+} [-give.-]{+read in order under the lineage's boundary, give it from the process that prepared the retained variant, a member's process being a process of the lineage, since the member lies inside its boundary. Where that process is an episode of the kind just named, the practice is constructed at the lineage; where it is a member's selected or constructed builder, the practice is selected-induced or constructed-induced there; where it is an episode in which neither the practice nor its target is available as a represented target, no clause before the accidental one applies, and the practice is accidental at the lineage, as is a practice whose retained variants no process of Part IV's kinds prepared, as when they arose by unintended variation; an accidental practice makes nothing represent there.+}
+~~~
+
+
+## Amendment 4.30
+
+Old text:
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it. Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
+~~~
+
+New text:
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it, a system under an institutional boundary to which (EK) is attributed. Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows [-it.-]{+it, a system under an institutional boundary to which (EK) is attributed.+} Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
+~~~
+
+
+## Amendment 4.31
+
+Old text:
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it, a system under an institutional boundary to which (EK) is attributed. Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
+~~~
+
+New text:
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it, a system under an institutional boundary to which (EK) is attributed. Knowledge is attributed to an institution only by an instance of (EK) with the institution as \(s\) under its declared boundary (Part XII). The attribution states, with that boundary declaration, the organizations by which the institution gives access to evidence, interprets it competently, takes responsibility for the claim, retrieves it and corrects it; they are not conditions of the attribution beyond what the conjuncts of (EK) read, as deployment, where the institution's retained capability rests on a member's account, reads the retrieval routes that carry it (Part XII). An organization that the attribution does not state is an unsupplied part of the institution's organization, and the attribution is unsettled exactly where a conjunct of (EK) depends on it (Part XIV). Where all five are stated, the verdict is that of (EK); where one is stated to be absent, the verdict is also that of (EK), and the absence defeats the attribution only where a conjunct of (EK) fails without it. Public acceptance is social endorsement, not by itself an instance of (EK).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it, a system under an institutional boundary to which (EK) is attributed. [-Where knowledge-]{+Knowledge+} is attributed to an [-institution,-]{+institution only by an instance of (EK) with+} the {+institution as \(s\) under its declared boundary (Part XII). The +}attribution [-specifies-]{+states, with that boundary declaration, the organizations by which the institution gives+} access to evidence, [-competent-]{+interprets+} [-interpretation,-]{+it competently, takes+} responsibility for the claim, [-retrieval,-]{+retrieves it+} and [-mechanisms-]{+corrects it; they are not conditions+} of [-correction.-]{+the attribution beyond what the conjuncts of (EK) read, as deployment, where the institution's retained capability rests on a member's account, reads the retrieval routes that carry it (Part XII). An organization that the attribution does not state is an unsupplied part of the institution's organization, and the attribution is unsettled exactly where a conjunct of (EK) depends on it (Part XIV). Where all five are stated, the verdict is that of (EK); where one is stated to be absent, the verdict is also that of (EK), and the absence defeats the attribution only where a conjunct of (EK) fails without it.+} Public acceptance[- without those organizations-] is social endorsement, not {+by itself +}an instance of (EK).
+~~~
+
+
+## Amendment 4.32
+
+Old text:
+
+~~~text
+The boundary may include an individual, a dyad, a crew, a laboratory, or another organized system. Its declaration identifies participants, artifacts, records, communication routes, and resource access. An individual's capability is not inferred from the capability of a group to which the individual belongs. A group's retained capability is not inferred from one member's private account unless the required distribution and retrieval routes are present.
+~~~
+
+New text:
+
+~~~text
+The boundary may include an individual, a dyad, a crew, a laboratory, or another organized system. Its declaration identifies participants, artifacts, records, communication routes, and resource access. An individual's capability is not inferred from the capability of a group to which the individual belongs. A group's retained capability is not inferred from one member's private account unless distribution and retrieval routes, among the communication routes, records and resource access that the group's boundary declaration identifies, carry that account to the members and processes whose executions the capability needs; their presence is a necessary condition only, and the capability is attributed to the group only as owned capability under its boundary (Owned capability, below).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The boundary may include an individual, a dyad, a crew, a laboratory, or another organized system. Its declaration identifies participants, artifacts, records, communication routes, and resource access. An individual's capability is not inferred from the capability of a group to which the individual belongs. A group's retained capability is not inferred from one member's private account unless [-the required -]distribution and retrieval [-routes-]{+routes,+} [-are-]{+among+} [-present.-]{+the communication routes, records and resource access that the group's boundary declaration identifies, carry that account to the members and processes whose executions the capability needs; their presence is a necessary condition only, and the capability is attributed to the group only as owned capability under its boundary (Owned capability, below).+}
+~~~
+
+
+## Amendment 4.33
+
+Old text:
+
+~~~text
+Resources include time, memory, energy, notation, communication bandwidth, access to records, and permitted participation. A recognizer may be socially or institutionally supplied, but then it belongs to the declared setting and its own reliability is a further requirement. An output accepted by an evaluator whose provenance is unknown is not thereby recognizable as correct.
+~~~
+
+New text:
+
+~~~text
+Resources include time, memory, energy, notation, communication bandwidth, access to records, and permitted participation. A recognizer may be socially or institutionally supplied, but then it belongs to the declared setting, it is not the system's own unless the declared boundary includes it (Part X, Ownership), and its own reliability is a further requirement. An output accepted by an evaluator whose provenance is unknown is not thereby recognizable as correct.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Resources include time, memory, energy, notation, communication bandwidth, access to records, and permitted participation. A recognizer may be socially or institutionally supplied, but then it belongs to the declared [-setting-]{+setting, it is not the system's own unless the declared boundary includes it (Part X, Ownership),+} and its own reliability is a further requirement. An output accepted by an evaluator whose provenance is unknown is not thereby recognizable as correct.
+~~~
+
+
+## Amendment 4.34
+
+Old text:
+
+~~~text
+In (U1) and (U2), \(\chi\) ranges over enabling conditions under which the enabled task is usable by the system (Part XII): resources within its reach under its declared contract, and completions recognizable without presupposing the capability. With \(\chi\) unrestricted, the universal classes would reduce to what the laws allow. Recursion does not entail universality; a historical extension does not certify it; a finite performance record does not establish it.
+~~~
+
+New text:
+
+~~~text
+In (U1) and (U2), \(\operatorname{Enable}(s,T,\chi)\) holds when \(\chi\) is an enabling condition under which task \(T\) is usable by the system \(s\), whose state is \(\xi_0\), usability under \(\chi\) being read with the retained realization taken at \(\chi\), as (CT1) takes it (usability, Part XII), so \(\chi\) ranges over enabling conditions under which the enabled task is usable by the system: resources within its reach under its declared contract, and completions recognizable without presupposing the capability. With \(\chi\) unrestricted, the universal classes would reduce to what the laws allow. Recursion does not entail universality; a historical extension does not certify it; a finite performance record does not establish it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+In (U1) and (U2),{+ \(\operatorname{Enable}(s,T,\chi)\) holds when \(\chi\) is an enabling condition under which task \(T\) is usable by the system \(s\), whose state is \(\xi_0\), usability under \(\chi\) being read with the retained realization taken at \(\chi\), as (CT1) takes it (usability, Part XII), so+} \(\chi\) ranges over enabling conditions under which the enabled task is usable by the [-system (Part XII):-]{+system:+} resources within its reach under its declared contract, and completions recognizable without presupposing the capability. With \(\chi\) unrestricted, the universal classes would reduce to what the laws allow. Recursion does not entail universality; a historical extension does not certify it; a finite performance record does not establish it.
+~~~
+
+
+## Amendment 4.35
+
+Old text:
+
+~~~text
+1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes, controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
+~~~
+
+New text:
+
+~~~text
+1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes, the executions \(\operatorname{Exec}\) of a protocol among them (Part XII), controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes,{+ the executions \(\operatorname{Exec}\) of a protocol among them (Part XII),+} controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
+~~~
+
+
+## Amendment 4.36
+
+Old text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+New text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III);{+ the judgment of an account claim that no component merely restates the target's answer (Part V);+} the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+
+## Amendment 4.37
+
+Old text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+New text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the {+license, scope, essential premises and their liveness in a standing claim (Part IX); the +}shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+
+## Amendment 4.39
+
+Old text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
+~~~
+
+New text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the convention of a declared recoding of a carrier (Part VIII); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the contrasts under which an active route is read (Part IX); the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin relation of a receipt, with the grain at which it compares causal histories (Part IX), and the evaluator provenance of a receipt; the use task of a deployment claim (Part X); the independently specified input domain of a capability claim, and the independently specified starting configurations of an achievement claim (Part XII); what a carrier was produced to be, where no population or construction fixes it (Part IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the {+convention of a declared recoding of a carrier (Part VIII); the +}system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the {+contrasts under which an active route is read (Part IX); the +}license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin {+relation of a receipt, with the grain at which it compares causal histories (Part IX), +}and{+ the+} evaluator provenance of a receipt; {+the use task of a deployment claim (Part X); the independently specified input domain of a capability claim, +}and{+ the independently specified starting configurations of an achievement claim (Part XII);+} what a carrier was produced to be, where no population or construction fixes it (Part [-IV).-]{+IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.+}
+~~~
+
+
+## Amendment 4.40
+
+Old text:
+
+~~~text
+**Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the sketch, through which the sketch's transport from the target factors under the composition conditions (Derivation 11). Refining a model at a level and changing level are two operations, and a claim says which it makes.
+~~~
+
+New text:
+
+~~~text
+**Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. The participant setting records the conditions under which a claim is made; what is the system's own is decided by the boundary (Part X, Ownership). Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the sketch; where the sketch's transport from the target is the composite of the completion's transport from the target with that transport, and the conditions of Derivation 11 hold for the two, the sketch's transport is faithful because they are, and where they fail, for instance where background compatibility fails, no such conclusion is drawn. Refining a model at a level and changing level are two operations, and a claim says which it makes.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. {+The participant setting records the conditions under which a claim is made; what is the system's own is decided by the boundary (Part X, Ownership). +}Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the [-sketch,-]{+sketch;+} [-through which-]{+where+} the sketch's transport from the target [-factors under-]{+is+} the [-composition-]{+composite of the completion's transport from the target with that transport, and the+} conditions [-(Derivation-]{+of+} [-11).-]{+Derivation 11 hold for the two, the sketch's transport is faithful because they are, and where they fail, for instance where background compatibility fails, no such conclusion is drawn.+} Refining a model at a level and changing level are two operations, and a claim says which it makes.
+~~~
+
+
+## Amendment 4.41
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on [-those.-]{+those and on the declared judgment that no component merely restates the target's answer.+} Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.42
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on [-(E).-]{+(E); (K2) depends on its declared license, scope, essential premises and their liveness.+} Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), [-(E)-]{+(E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes+} and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.43
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on [-(R)-]{+(R), (CT1)+} and [-(CT1).-]{+the declared participant setting.+} Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.44
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference [-witness.-]{+witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy.+} \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.45
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on [-Deploy.-]{+Deploy, and on (F1), (F2) and (A) for the candidates it compares.+} \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.46
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability {+and \(\operatorname{Enable}\) +}included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.47
+
+Old text:
+
+~~~text
+**Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any individual or collective candidate.
+~~~
+
+New text:
+
+~~~text
+**Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any candidate, an individual or a group under a group boundary (Part XII).
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any {+candidate, an +}individual or [-collective-]{+a+} [-candidate.-]{+group under a group boundary (Part XII).+}
+~~~
+
+
+## Amendment 4.48
+
+Old text:
+
+~~~text
+**Attack E — Question-finding.** A showing that treating a contract as a content, something that can be constructed, be new, and be the originative contribution of an episode, either trivializes creativity or fails to capture some genuine case of finding the right question (against Derivation 5). A syntactic padding case that has no local substantive-construction witness does not answer this attack; it is excluded by the definition. A genuine case that possesses the local witness and plainly is not question-finding would count.
+~~~
+
+New text:
+
+~~~text
+**Attack E — Question-finding.** A showing that treating a contract as a content, something that can be constructed, be new, and be the originative contribution of an episode, either trivializes creativity or fails to capture some genuine case of finding the right question (against Derivation 5). A syntactic padding case, an inert addition or relabelling (Part X), has no local substantive-construction witness and does not answer this attack; it is excluded by the definition. A genuine case that possesses the local witness and plainly is not question-finding would count.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Attack E — Question-finding.** A showing that treating a contract as a content, something that can be constructed, be new, and be the originative contribution of an episode, either trivializes creativity or fails to capture some genuine case of finding the right question (against Derivation 5). A syntactic padding [-case-]{+case,+} [-that-]{+an inert addition or relabelling (Part X),+} has no local substantive-construction witness{+ and+} does not answer this attack; it is excluded by the definition. A genuine case that possesses the local witness and plainly is not question-finding would count.
+~~~
+
+
+## Amendment 4.49
+
+Old text:
+
+~~~text
+**Attack F — Social and physical realization.** A genuine explanatory or creative achievement whose distributed production, participant structure, or institutional history cannot be represented by the organizations and histories supplied here; or a case in which those records force an attribution that plainly misunderstands who produced, evaluated, or used the result. Equally exposed is a physical attribution whose mechanistic decomposition or map class cannot be stated independently of the desired verdict.
+~~~
+
+New text:
+
+~~~text
+**Attack F — Social and physical realization.** A genuine explanatory or creative achievement whose distributed production, participant structure, or institutional history cannot be represented by the organizations and histories supplied here; or a case in which those records force an attribution that plainly misunderstands who produced, evaluated, or used the result, the attributions they force including that construction by an anticipated or imagined critic is owned (Part X), that relay gives (EK) to no one (Part XI), that a final presenter does not inherit ownership of every contribution it reports (Part X), that an outside diagnosis or decisive question stays an outside contribution however it is executed (Parts IV, X), and that no individual's capability is inferred from a group's (Part XII). Equally exposed is a physical attribution whose mechanistic decomposition or map class cannot in principle be stated independently of the desired verdict; one that the physical module has not yet supplied leaves the verdict unsettled (Part XII) and does not by itself expose the attribution.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Attack F — Social and physical realization.** A genuine explanatory or creative achievement whose distributed production, participant structure, or institutional history cannot be represented by the organizations and histories supplied here; or a case in which those records force an attribution that plainly misunderstands who produced, evaluated, or used the [-result.-]{+result, the attributions they force including that construction by an anticipated or imagined critic is owned (Part X), that relay gives (EK) to no one (Part XI), that a final presenter does not inherit ownership of every contribution it reports (Part X), that an outside diagnosis or decisive question stays an outside contribution however it is executed (Parts IV, X), and that no individual's capability is inferred from a group's (Part XII).+} Equally exposed is a physical attribution whose mechanistic decomposition or map class cannot {+in principle +}be stated independently of the desired [-verdict.-]{+verdict; one that the physical module has not yet supplied leaves the verdict unsettled (Part XII) and does not by itself expose the attribution.+}
+~~~
+
+
+## Amendment 4.50
+
+Old text:
+
+~~~text
+**Claim.** A contract \(C\), together with its query, target coupling, and inquiry obligations, is an organization and can be the content \(c\) in (G). An episode whose originative contribution is a new contract can therefore satisfy (G), provided that the construction is substantively question-changing under Part X and the other conjuncts hold.
+~~~
+
+New text:
+
+~~~text
+**Claim.** A contract \(C\), together with its query, target coupling, and inquiry obligations, is an organization and can be the content \(c\) in (G). An episode whose originative contribution is a new contract can therefore satisfy (G), provided that the construction is substantively question-changing under Part X and the other conjuncts hold. The claim concerns a question whose contract and query are fixed; a question whose constraints are still open is not represented as a content, and its finding is not claimed.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Claim.** A contract \(C\), together with its query, target coupling, and inquiry obligations, is an organization and can be the content \(c\) in (G). An episode whose originative contribution is a new contract can therefore satisfy (G), provided that the construction is substantively question-changing under Part X and the other conjuncts hold.{+ The claim concerns a question whose contract and query are fixed; a question whose constraints are still open is not represented as a content, and its finding is not claimed.+}
+~~~
+
+
+## Amendment 4.51
+
+Old text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations; components for its closure, coherence, and dependency conditions; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that the closest prior contract could not. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+New text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that the closest prior contract could not. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and [-obligations;-]{+obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them;+} components for its closure, coherence, and dependency [-conditions;-]{+conditions, each a relation on those values;+} and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O).{+ An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV).+} Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that the closest prior contract could not. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+
+## Amendment 4.52
+
+Old text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that the closest prior contract could not. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+New text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that a prior contract available to the episode could not, against each such prior contract. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that [-the closest-]{+a+} prior contract {+available to the episode +}could [-not.-]{+not, against each such prior contract.+} Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+
+## Amendment 4.53
+
+Old text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that a prior contract available to the episode could not, against each such prior contract. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+New text:
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that a prior contract available to the episode could not, against each such prior contract. Removing the added difference must change one of those organizations, and with it which candidates satisfy (F1), (F2) and (A) (Part X). An inert relabelling or an inert addition, such as a renamed duplicate of a pair of the contract that the query reads as it reads that pair, or a pair whose solutions and readings are those of the unedited pair of a boundary at which that pair is in the contract, supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that a prior contract available to the episode could not, against each such prior contract. Removing the added difference must change one of those [-organizations.-]{+organizations, and with it which candidates satisfy (F1), (F2) and (A) (Part X).+} An inert relabelling or an [-unexercised-]{+inert+} [-addition-]{+addition, such as a renamed duplicate of a pair of the contract that the query reads as it reads that pair, or a pair whose solutions and readings are those of the unedited pair of a boundary at which that pair is in the contract,+} supplies no such change and therefore does not supply originative question-finding. ∎
+~~~
+
+
+## Amendment 4.54
+
+Old text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(o\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(o\) represents \(c\) directed at \(P\) by (R), and (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+New text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(o\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(o\) represents \(c\) directed at \(P\) by (R), and (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The representation the episode deploys is held by the carrier \(o\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is [-one-]{+one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions,+} and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(o\) represents \(c\) directed at \(P\) by (R), and (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+
+## Amendment 4.55
+
+Old text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(o\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(o\) represents \(c\) directed at \(P\) by (R), and (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+New text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(q\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(q\) represents \(c\) directed at \(P\) by (R), and (G) holds. If that subhistory's change \(\Delta\) repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," through an active route that runs through \(q\)'s representation of \(c\), then (P) holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The representation the episode deploys is held by the carrier [-\(o\)-]{+\(q\)+} whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then [-\(o\)-]{+\(q\)+} represents \(c\) directed at \(P\) by (R), and (G) holds. If [-it-]{+that subhistory's change \(\Delta\)+} repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," {+through an active route that runs through \(q\)'s representation of \(c\), +}then (P){+ holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\)+} holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+
+## Amendment 4.56
+
+Old text:
+
+~~~text
+A **table of observed answers** has no component whose relation is replaced by an intervention; it fails (F1) under any contract containing one. A table that genuinely encodes an organization's response to every admitted change is not a table in that sense: it satisfies (F1) as a decomposition does, and it is an account. The word "table" settles nothing; the response under the admitted changes does.
+~~~
+
+New text:
+
+~~~text
+A **table of observed answers** has no component whose relation is replaced by an intervention; it fails (F1) under any contract containing one. A table that genuinely encodes an organization's response to every admitted change is not a table in that sense: it satisfies (F1) as a decomposition does, and, with the judgment stated that none of its components merely restates the answer (Part V), it is an account. The word "table" settles nothing; the response under the admitted changes does.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+A **table of observed answers** has no component whose relation is replaced by an intervention; it fails (F1) under any contract containing one. A table that genuinely encodes an organization's response to every admitted change is not a table in that sense: it satisfies (F1) as a decomposition does, [-and-]{+and, with the judgment stated that none of its components merely restates the answer (Part V),+} it is an account. The word "table" settles nothing; the response under the admitted changes does.
+~~~
+
+
+## Amendment 4.57
+
+Old text:
+
+~~~text
+For the two balances \(M=\begin{pmatrix}1&1&0\\1&0&1\end{pmatrix}\) on nonnegative masses \((x,b_A,b_B)\), the kernel is spanned by \((1,-1,-1)\); the readings identify \(b_B-b_A\) and not \(x\). This is an account of a limitation. "Set \(b_B=0\) because it gives the mass I favour" is not an inference from the readings; its support is circular though its content might be true.
+~~~
+
+New text:
+
+~~~text
+For the two balances \(M=\begin{pmatrix}1&1&0\\1&0&1\end{pmatrix}\) on nonnegative masses \((x,b_A,b_B)\), the kernel is spanned by \((1,-1,-1)\); the readings identify \(b_B-b_A\) and not \(x\). With the judgment stated that no component, each a balance's linear relation, merely restates the answer, this is an account of a limitation. "Set \(b_B=0\) because it gives the mass I favour" is not an inference from the readings; its support is circular though its content might be true.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+For the two balances \(M=\begin{pmatrix}1&1&0\\1&0&1\end{pmatrix}\) on nonnegative masses \((x,b_A,b_B)\), the kernel is spanned by \((1,-1,-1)\); the readings identify \(b_B-b_A\) and not \(x\). [-This-]{+With the judgment stated that no component, each a balance's linear relation, merely restates the answer, this+} is an account of a limitation. "Set \(b_B=0\) because it gives the mass I favour" is not an inference from the readings; its support is circular though its content might be true.
+~~~
+
+
+## Amendment 4.58
+
+Old text:
+
+~~~text
+**Attack A — Sufficiency.** A candidate meeting all five conditions of (E) on an admitted contract, with a non-declared transport, that plainly provides no account. Part V says which of the five each classic attempt fails: a table of observed answers fails (F1); a reversed calculation fails (F2) under the production contract; conclusion-as-premise, and an answer that moves only when it is overwritten, fail non-circular dependence. A table that encodes the response to every admitted change fails none and is an account, so it is not a counterexample; a new attempt must fail none and still explain nothing.
+~~~
+
+New text:
+
+~~~text
+**Attack A — Sufficiency.** A candidate meeting all five conditions of (E) on an admitted contract, with a non-declared transport, that plainly provides no account. Part V says which of the five each classic attempt fails: a table of observed answers fails (F1); a reversed calculation fails (F2) under the production contract; conclusion-as-premise, and an answer that moves only when it is overwritten, fail non-circular dependence. A table that encodes the response to every admitted change, with the judgment stated that no entry merely restates the answer, fails none and is an account, so it is not a counterexample; a new attempt must fail none and still explain nothing.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Attack A — Sufficiency.** A candidate meeting all five conditions of (E) on an admitted contract, with a non-declared transport, that plainly provides no account. Part V says which of the five each classic attempt fails: a table of observed answers fails (F1); a reversed calculation fails (F2) under the production contract; conclusion-as-premise, and an answer that moves only when it is overwritten, fail non-circular dependence. A table that encodes the response to every admitted [-change-]{+change, with the judgment stated that no entry merely restates the answer,+} fails none and is an account, so it is not a counterexample; a new attempt must fail none and still explain nothing.
+~~~
+
+
+## Amendment 4.59
+
+Old text:
+
+~~~text
+**Episodes.** A complete critical episode contains a recognized difficulty, a target available before its criticism, a conjectural objection, and a content-sensitive response. A creative critical episode contains an instance of (G) connected to its inquiry. Closing an episode is a decision, not a proof. The episode's social setting may supply the difficulty, the objection, the checking practice, or the standards by which it is closed; each supply is recorded in the history rather than treated as self-generated by the eventual answerer.
+~~~
+
+New text:
+
+~~~text
+**Episodes.** A complete critical episode contains a recognized difficulty, a target available before its criticism, a conjectural objection, and a content-sensitive response. That an episode contains a recognized difficulty is a criticizable judgment, stated with its ground, and a declared input of a claim that reads a complete critical episode (Part XIV): where it has not been stated, the claim is unsettled wherever its verdict depends on it. A creative critical episode contains an instance of (G) connected to its inquiry. Closing an episode is a decision, not a proof. The episode's social setting may supply the difficulty, the objection, the checking practice, or the standards by which it is closed; each supply is recorded in the history rather than treated as self-generated by the eventual answerer.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Episodes.** A complete critical episode contains a recognized difficulty, a target available before its criticism, a conjectural objection, and a content-sensitive response.{+ That an episode contains a recognized difficulty is a criticizable judgment, stated with its ground, and a declared input of a claim that reads a complete critical episode (Part XIV): where it has not been stated, the claim is unsettled wherever its verdict depends on it.+} A creative critical episode contains an instance of (G) connected to its inquiry. Closing an episode is a decision, not a proof. The episode's social setting may supply the difficulty, the objection, the checking practice, or the standards by which it is closed; each supply is recorded in the history rather than treated as self-generated by the eventual answerer.
+~~~
+
+
+## Amendment 4.60
+
+Old text:
+
+~~~text
+The obligations are declared inputs: \(O\) says what is to be repaired and \(P\) what is to be protected, each as a stated condition over stated occasions, and a protected condition is lost exactly when it fails on an occasion it covers. Their declaration makes no claim that the aims are worth pursuing, and (P) does not rank alternatives. Losses outside \(P\) must be exposed. \(\operatorname{ProducedBy}\) holds when an active route (Part IX) runs from \(\Delta\) to the repair; it credits each contribution the history establishes, and where two sufficient contributions both ran, both are credited and the history supplies no division of credit that it does not contain. A correct account that produced nothing, an act that repaired without an account, and a repair produced through use of an account are three different attributions.
+~~~
+
+New text:
+
+~~~text
+The obligations are declared inputs: \(O\) says what is to be repaired and \(P\) what is to be protected, each as a stated condition over stated occasions, and a protected condition is lost exactly when it fails on an occasion it covers. Their declaration makes no claim that the aims are worth pursuing, and (P) does not rank alternatives. Losses outside \(P\) must be exposed. \(\operatorname{ProducedBy}\) holds when an active route (Part IX) runs from \(\Delta\) to the repair; it credits each contribution the history establishes, and where two sufficient contributions both ran, both are credited and the history supplies no division of credit that it does not contain. A correct account that produced nothing, an act that repaired without an account, and a repair produced through use of an account (\(\operatorname{ProducesVia}\), below) are three different attributions.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The obligations are declared inputs: \(O\) says what is to be repaired and \(P\) what is to be protected, each as a stated condition over stated occasions, and a protected condition is lost exactly when it fails on an occasion it covers. Their declaration makes no claim that the aims are worth pursuing, and (P) does not rank alternatives. Losses outside \(P\) must be exposed. \(\operatorname{ProducedBy}\) holds when an active route (Part IX) runs from \(\Delta\) to the repair; it credits each contribution the history establishes, and where two sufficient contributions both ran, both are credited and the history supplies no division of credit that it does not contain. A correct account that produced nothing, an act that repaired without an account, and a repair produced through use of an account {+(\(\operatorname{ProducesVia}\), below) +}are three different attributions.
+~~~
+
+
+## Amendment 4.61
+
+Old text:
+
+~~~text
+Where an evaluator or checker participates, its own provenance and reference are recorded. Agreement among artifacts generated by one process is not independent evidence. A human, institutional, or mechanical reference is fallible and may itself be revised; its authority does not replace the record of how it was produced.
+~~~
+
+New text:
+
+~~~text
+Where an evaluator or checker participates, its own provenance and reference are recorded. Agreement among artifacts generated by one process is not independent evidence (shared origin, Part IX). A human, institutional, or mechanical reference is fallible and may itself be revised; its authority does not replace the record of how it was produced.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+Where an evaluator or checker participates, its own provenance and reference are recorded. Agreement among artifacts generated by one process is not independent [-evidence.-]{+evidence (shared origin, Part IX).+} A human, institutional, or mechanical reference is fallible and may itself be revised; its authority does not replace the record of how it was produced.
+~~~
+
+
+## Amendment 4.62
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1) and the declared participant setting. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1), the declared participant setting, the declared use task and the declared judgment that the representation is integrated into problem-directed activity. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), [-(CT1)-]{+(CT1), the declared participant setting, the declared use task+} and the declared [-participant-]{+judgment+} [-setting.-]{+that the representation is integrated into problem-directed activity.+} Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and [-Build.-]{+Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty.+} (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.63
+
+Old text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1), the declared participant setting, the declared use task and the declared judgment that the representation is integrated into problem-directed activity. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty. (P) depends on histories and active routes. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+New text:
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1), the declared participant setting, the declared use task and the declared judgment that the representation is integrated into problem-directed activity. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty. (P) depends on histories and active routes. The usability of a receipt depends on histories and on the declared shared-origin relation, and so does the recovery of a carrier's history from records. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1), the declared participant setting, the declared use task and the declared judgment that the representation is integrated into problem-directed activity. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty. (P) depends on histories and active routes. {+The usability of a receipt depends on histories and on the declared shared-origin relation, and so does the recovery of a carrier's history from records. +}(EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+~~~
+
+
+## Amendment 4.64
+
+Old text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the convention of a declared recoding of a carrier (Part VIII); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the contrasts under which an active route is read (Part IX); the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin relation of a receipt, with the grain at which it compares causal histories (Part IX), and the evaluator provenance of a receipt; the use task of a deployment claim (Part X); the independently specified input domain of a capability claim, and the independently specified starting configurations of an achievement claim (Part XII); what a carrier was produced to be, where no population or construction fixes it (Part IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.
+~~~
+
+New text:
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the convention of a declared recoding of a carrier (Part VIII); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the contrasts under which an active route is read (Part IX); the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin relation of a receipt, with the grain at which it compares causal histories (Part IX), and the evaluator provenance of a receipt; the use task of a deployment claim and its judgment that the representation is integrated into problem-directed activity (Part X); the judgment of a claim that reads a complete critical episode that the episode contains a recognized difficulty (Part X); the independently specified input domain of a capability claim, and the independently specified starting configurations of an achievement claim (Part XII); what a carrier was produced to be, where no population or construction fixes it (Part IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the convention of a declared recoding of a carrier (Part VIII); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the contrasts under which an active route is read (Part IX); the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin relation of a receipt, with the grain at which it compares causal histories (Part IX), and the evaluator provenance of a receipt; the use task of a deployment claim {+and its judgment that the representation is integrated into problem-directed activity (Part X); the judgment of a claim that reads a complete critical episode that the episode contains a recognized difficulty +}(Part X); the independently specified input domain of a capability claim, and the independently specified starting configurations of an achievement claim (Part XII); what a carrier was produced to be, where no population or construction fixes it (Part IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.
+~~~
+
+
+## Amendment 4.65
+
+Old text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(q\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(q\) represents \(c\) directed at \(P\) by (R), and (G) holds. If that subhistory's change \(\Delta\) repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," through an active route that runs through \(q\)'s representation of \(c\), then (P) holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\) holds; and since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+New text:
+
+~~~text
+The representation the episode deploys is held by the carrier \(q\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(q\) represents \(c\) directed at \(P\) by (R), and (G) holds. If that subhistory's change \(\Delta\) repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," through an active route that runs through \(q\)'s representation of \(c\), then (P) holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\) holds; and if, besides, the judgments are stated that the surprise at the re-emergence is a difficulty the episode recognizes and that \(q\)'s representation of \(c\) is integrated into the problem-directed activity of predicting where the things re-emerge, then, since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+Changed words:
+
+Removed words are marked [-like this-] and added words {+like this+}.
+
+~~~text
+The representation the episode deploys is held by the carrier \(q\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(q\) represents \(c\) directed at \(P\) by (R), and (G) holds. If that subhistory's change \(\Delta\) repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," through an active route that runs through \(q\)'s representation of \(c\), then (P) holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\) holds; and {+if, besides, the judgments are stated that the surprise at the re-emergence is a difficulty the episode recognizes and that \(q\)'s representation of \(c\) is integrated into the problem-directed activity of predicting where the things re-emerge, then, +}since the account is adequate on its contract and deployable, (EK) holds.
+~~~
+
+
 # Unified difference of the two bodies
 
 ~~~text
 --- later_text_body
 +++ draft_body
-@@ -18,7 +18,7 @@
+@@ -18,11 +18,11 @@
  
  ## What this document claims
  
@@ -2514,6 +4050,11 @@ Removed words are marked [-like this-] and added words {+like this+}.
 +An explanation is a **question-relevant organization of dependencies**, held to a target by a **transport** that is checked only by **what changes when things are changed**. The definition never asks whether a piece of the explanation "is the same kind of thing" as a piece of the world. That question has no independent content: at any level of detail, a *kind* is nothing over and above how a component responds to the changes that level admits, which of them replace it, and which set its ports to what values. Two components no admitted change can separate in these respects, under one correspondence of the changes and of the components' ports and values, are one kind at that level, whatever labels anyone attaches to them (Part II, Derivation 1). Under the exposure, background, and scope conditions of Derivation 11, faithful transports compose, so a faithful model of a faithful model is a faithful model; the organizations and faithful transports that Derivation 11 takes as objects and arrows form a category.
  
  Correspondence between a representation and what it represents is not a primitive here. It is a **relation with a provenance**, directed at a target outside its carrier. A correspondence can be *selected*, retained from varying candidates by a condition the environment enacts on a history of encountered changes; *constructed*, produced by an episode of conjecture and criticism; *induced*, computed from a carrier's own history by a builder that was itself selected or constructed; or merely *declared* by whoever writes the model down. A correspondence with none of these histories is *accidental*. The kinds are told apart by their histories, not their outputs, and the semantics keeps them apart (Part IV). Creativity lives in construction. Selection usually produces the raw material construction works on, directly or through the learners it builds. Declaration is permitted only as a modelling convenience, and a claim about creativity cannot rest on it.
+ 
+-Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class in which questions are inputs: such a class cannot represent question-finding, and question-finding is at least half of creativity.
++Questions have provenance too. A question, meaning its target, its scope of admitted changes and what it asks, can be found as well as answered, and the semantics represents both (Part III, Derivation 5). This is what separates it from any class that takes questions only as inputs: such a class cannot represent question-finding, and finding a question is a creative act on the same footing as answering one.
+ 
+ The **constitutive conjecture** is this: explanatory creativity is fully characterized by (i) organizations and the changes they admit, (ii) transports between organizations checked by change-fidelity alone, (iii) the provenance of those transports and of the questions they serve, and (iv) their physical realization. A genuine explanatory achievement that these four cannot represent counts against the conjecture. A candidate that satisfies all four while plainly explaining nothing counts against it too. Part XV lists what would count.
  
 @@ -44,9 +44,9 @@
  
@@ -2582,7 +4123,7 @@ Removed words are marked [-like this-] and added words {+like this+}.
 -A port \(v\) is an **observation** of \(u\) when it is downstream of \(u\) and \(A\) contains an edit that alters the relation reporting \(v\) without altering \(u\): change only the reading, and the reported part stays as it was. The direction of an organization is a consequence of which edits it admits and how its solutions move under them, not a stipulation about which way an equation is read.
 +A port \(v\) is an **observation** of \(u\) when it is downstream of \(u\) and \(C\) contains an edit that replaces only the component reporting \(v\), altering its relation without altering the values \(u\) takes: change only the reading, and the reported part stays as it was. The direction of an organization is a consequence of which edits it admits and how its solutions move under them, not a stipulation about which way an equation is read.
 +
-+A role built from parts, some of them unknown, is settled wherever every way of settling the unknown parts gives the same verdict, and is unknown otherwise. A part of a role whose comparison \(C\) does not supply is unknown. In the second condition of downstream, each pair \((a,b)\) of \(C\) whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part, which holds where \(\operatorname{proj}_u\operatorname{Sol}_D(a,b)=\operatorname{proj}_u\operatorname{Sol}_D(1,b)\), fails where they differ, and is unknown where \(C\) lacks \((1,b)\); the condition fails where \(C\) has no such pair or one of its parts fails, holds where it has one and all of them hold, and is unknown otherwise. Downstream is the conjunction of the dependence and its second condition, and output and observation are conjunctions that include the downstream roles they need, so each of them fails where one of its parts fails, holds where all its parts hold, and is unknown otherwise.
++A role built from parts, some of them unknown, holds wherever every way of fixing the unknown parts makes it hold, fails wherever every such way makes it fail, and is unknown otherwise. A part of a role whose comparison \(C\) does not supply is unknown. In the second condition of downstream, each pair \((a,b)\) of \(C\) whose edit sets \(w\) alone, replacing only the components that assign the ports it sets, is a part, which holds where \(\operatorname{proj}_u\operatorname{Sol}_D(a,b)=\operatorname{proj}_u\operatorname{Sol}_D(1,b)\), fails where they differ, and is unknown where \(C\) lacks \((1,b)\); the condition fails where \(C\) has no such pair or one of its parts fails, holds where it has one and all of them hold, and is unknown otherwise. Downstream is the conjunction of the dependence and its second condition, and output and observation are conjunctions that include the downstream roles they need, so each of them fails where one of its parts fails, holds where all its parts hold, and is unknown otherwise.
  
  ## Kinds are edit-signatures
  
@@ -2594,6 +4135,29 @@ Removed words are marked [-like this-] and added words {+like this+}.
 +Signatures are compared through a relabelling that disturbs nothing else the contracts record. A **correspondence** between contracts \(C\) and \(C'\), of the same or different organizations, is a one-to-one map \(\alpha\) from \(C\) onto \(C'\), acting on edits and boundaries separately by one-to-one maps, that sends the identity edit to the identity edit, respects composition (two edits compose exactly when their images do, and the composite goes to the composite of the images), and sends an edit to a port-setting edit exactly when the edit is itself port-setting. Correspondences used as isomorphisms have inverses; their composition is the correspondence composed in the obvious order.
  
  Components \(j\) on \(C\) and \(j'\) on \(C'\) are **of one kind across \(\alpha\)** when there are:
+ 
+@@ -182,19 +184,19 @@
+ \]
+ \(O_p\) is the set of obligations being addressed or protected. \(\rho_p\) is the **provenance** of the contract (below).
+ 
+-The optional setting index \(\zeta_p\) records an organization of participants, roles, languages, artifacts, norms, access conditions, and institutional procedures when these bear on the question. It is an organization in the sense of Part II, not an unanalysed bin called "social context." Each included factor has ports and admitted changes. A purely formal or asocial question may leave it null. A claim that a social factor matters must admit a change to it or mark the factor as fixed background.
++The optional setting index \(\zeta_p\) records an organization of participants, roles, languages, artifacts, norms, access conditions, and institutional procedures when these bear on the question. It is an organization in the sense of Part II, not an unanalysed bin called "social context." Each included factor has ports and admitted changes. A purely formal or asocial question may leave it null. A factor of the setting that a claim says matters to the question is a component or port of the target \(D\), and \(\zeta_p\) records which components and ports of \(D\) are setting factors: a change to the factor is an edit of \(D\), admitted in \(C\) when the claim admits it. A factor held fixed as background is marked as Parts II and III allow: a factor that is a component, or the component that assigns a factor that is a port (Part II), is declared background of \(D\), and a port that no component assigns is held fixed by the contract, whose stated scope admits no pair that changes it (Part III). A claim that a social factor matters must admit a change to it or mark the factor as fixed background. Where a claim depends on a setting that is not part of a question's target, as a deployment or a capability does (Parts X, XII), the setting is a declared index (Part XIV).
+ 
+ ## The respect is the query
+ 
+ What a question asks, production, identification, obstruction, rule-status or purpose-achievement, is fixed by the type of \(\mathcal Q\) and the shape of \(C\), not by a label. A production question has a \(\mathcal Q\) that reads an output port and a \(C\) containing interventions on upstream ports. An identification question has a \(\mathcal Q\) that computes a fibre and a \(C\) containing edits to the observed value. An obstruction question has a \(\mathcal Q\) that returns a reachability truth value. Two questions with the same \(D\) and different \((C,\mathcal Q)\) are different questions, and an answer to one is not an answer to the other. A measure that identifies an outcome, with a reliable prediction from it, answers the identification question; whether the measured part also produces the outcome is the production question, and the first answer is not the second.
+ 
+-A question about public agreement is not thereby a question about each participant's understanding. A question about a group's output is not thereby a question about a collective knower. The query and its target make the difference.
++A question about public agreement is not thereby a question about each participant's understanding. A question about a group's output is not thereby a question about a collective knower, a group to which knowledge is attributed as a system under a group boundary (Part XII). The query and its target make the difference.
+ 
+ ## Contracts have provenance
+ 
+ \(\rho_p\) is one of the provenances of Part IV, with the witness required there. A **declared** contract is stipulated by the modeller. A **selected** contract is a retained member of a population under a variation-and-retention history. A **constructed** contract is the result of an episode with a construction witness. An **induced** contract is computed from a system's own history by a builder that was selected or constructed. Any assessment may use any of them. A claim that an episode *found* a question requires \(\rho_p=\text{constructed}\) for the contract in question, with the witness.
+ 
+-Where several participants supply the contract, its provenance records their contributions and the setting in which the contributions became operative. The person who states the final formulation is not presumed to have constructed it.
++Where several participants supply the contract, its provenance records their contributions and the setting in which the contributions became operative. The person who states the final formulation is not presumed to have constructed it, and a participant who only chooses among contracts that others wrote gives the chosen contract no provenance of its own: it keeps the provenance its writing gave it (Part IV).
+ 
+ ## Scope, and a question that can be wrong
  
 @@ -204,7 +206,7 @@
  
@@ -2626,7 +4190,7 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  ## Provenance
  
-@@ -247,7 +249,7 @@
+@@ -247,15 +249,15 @@
  
  **Selected.** There is a population \(\mathcal T\) of candidate transports, present together or one after another, a variation operator \(\mu\) on \(\mathcal T\), a finite history \(H\subseteq C\) of edit–boundary pairs actually encountered, and a **retention condition** \(\rho\) that the environment enacts on the candidates' behaviour at the pairs of \(H\). The transport \(t\) is a member of \(\mathcal T\) that \(\rho\) retained, a survivor of \(H\). No member of the history represents \(t\), \(H\), or \(\rho\). Write \(\operatorname{Sel}(t;\mathcal T,\mu,H,\rho)\), or \(\operatorname{Sel}(t)\) when the data are fixed. The retention condition need not require fidelity. Where errors of different kinds cost differently, it can retain a transport that fails at some pairs of \(H\) by design, as a detector biased toward false alarms fails where nothing was there. A hill-climber that keeps each variant that does better than the last is a population present one member at a time.
  
@@ -2634,6 +4198,29 @@ Removed words are marked [-like this-] and added words {+like this+}.
 +The population \(\mathcal T\) is part of the claim and is fixed before Derivation 3 is applied: what \(H\) leaves open about \(t\) is what \(\mathcal T\) leaves open. A population may be specified by physical architecture, by a stated construction, or by an independently documented learning arrangement. A population stated, enlarged or restricted after the unseen result makes a new claim at a new index, as a narrowing adopted after a failure does (Part III): the record shows when the population was fixed, and the new claim is not the claim made before the result. The restriction that defines \(\mathcal T\) has a provenance of its own; a population restricted by a constructed design has a constructed restriction, whatever then selects within it.
  
  **Constructed.** There is an episode (Part X) whose construction witness prepares \(t\), and in which \(t\), or the organization it targets, is available as a represented target: it is carried as input to some process of the episode other than the one that exploits it, in particular to a critic. A process that exploits a regularity, however well, does not thereby make the regularity available to any other process. Write \(\operatorname{Con}(t;h,e)\).
+ 
+-**Induced.** There is a **builder** \(N\), a process of the system that takes the carrier's own history \(e_o\) of inputs and outcomes and returns a transport, with \(t=N(e_o)\), and \(N\) is selected or constructed. Write \(\operatorname{Ind}(t;N,e_o)\). An induced transport takes its builder's kind: it is selected-induced or constructed-induced, and wherever a clause asks for a selected or a constructed transport, an induced one of that kind qualifies, with the carrier's own history added to its builder's. A learner that retains among candidate transports by a condition is a selection process, and what it retains is selected. A builder that computes a transport from the history without retaining among candidates makes induced transports, as a rule does that takes for its reference point whatever point the night sky is seen to turn around.
++**Induced.** There is a **builder** \(N\), a process of the system that takes the carrier's own history \(e_o\) of inputs and outcomes and returns a transport, with \(t=N(e_o)\), and \(N\) is selected or constructed. Write \(\operatorname{Ind}(t;N,e_o)\). An induced transport takes its builder's kind: it is selected-induced or constructed-induced, and wherever a clause asks for a selected or a constructed transport, an induced one of that kind qualifies, with the carrier's own history added to its builder's. A learner that retains among candidate transports by a condition, representing neither the candidates nor the condition, is a selection process, and what it retains is selected. A builder that computes a transport from the history without retaining among candidates makes induced transports, as a rule does that takes for its reference point whatever point the night sky is seen to turn around.
+ 
+ **Declared.** The transport is entered into a model by its author. Write \(\operatorname{Dec}(t)\).
+ 
+-**Accidental.** None of the above: a physical transport with no producing history of these kinds, such as a chance match or a duplicate assembled without one. Write \(\operatorname{Acc}(t)\).
++**Accidental.** None of the above: a physical transport with no producing history of these kinds, such as a chance match or a duplicate assembled without one. Write \(\operatorname{Acc}(t)\). A choice or retention of a transport by a participant or process that represents it, among candidates that the chooser did not prepare, prepares nothing, however critical the choice, and gives that transport no provenance of its own: the transport keeps the provenance its preparation gave it under these clauses, the choice is recorded as an evaluation (Social and distributed production, below), and a transport that no process of these kinds prepared is accidental, and so makes nothing represent (Representation is derived, below).
+ 
+ A physical system may hold selected transports at the primitive layer and constructed transports at the simulation layer; that is the expected arrangement, not a requirement. Construction may operate on selected material. Selection may continue to operate beneath construction. Neither provenance is reducible to the other: a selected transport has no represented target and no criticism in its history; a constructed one has a represented target, available to processes other than the one that exploits it.
+ 
+@@ -263,9 +265,9 @@
+ 
+ A construction, induction, or selection history may extend across several people, institutions, artifacts, and technical systems. The history records which contributor supplied which carrier, binding, criticism, or evaluation, and under what boundary the contribution became operative. Physical location does not decide ownership. A process inside the declared system boundary belongs to the system even when another agent wrote it; an external diagnosis or decisive question remains an external contribution even when the system executes it.
+ 
+-A public reason or evaluation is not presumed to be the cause of the answer it accompanies. The history distinguishes production of a reason, its communication, its evaluation by another participant, and its active use in changing an answer.
+-
+-Where an evaluator or checker participates, its own provenance and reference are recorded. Agreement among artifacts generated by one process is not independent evidence. A human, institutional, or mechanical reference is fallible and may itself be revised; its authority does not replace the record of how it was produced.
++A public reason or evaluation is not presumed to lie on an active route to the answer it accompanies or to be used in producing it (Part IX). The history distinguishes production of a reason, its communication, its evaluation by another participant, and its active use in changing an answer.
++
++Where an evaluator or checker participates, its own provenance and reference are recorded. Agreement among artifacts generated by one process is not independent evidence (shared origin, Part IX). A human, institutional, or mechanical reference is fallible and may itself be revised; its authority does not replace the record of how it was produced.
+ 
+ **Normal conditions.** The normal conditions of a selected transport are the pairs of its history \(H\); of an induced one, the pairs of its builder's history together with the carrier's own; of a constructed one, the scope stated in its construction. They are fixed by the history before any later failure. A history may be recorded component by component: where component \(j\) was shaped on \(H_j\), its normal conditions are \(H_j\), and Derivation 3 applies to it with \(H_j\) in place of \(H\).
  
 @@ -284,13 +286,13 @@
  
@@ -2653,7 +4240,7 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  A system can represent a false theory: its carrier is faithful to the content, its provenance is directed at the world, and no faithful transport runs from the world to the content, so it misrepresents its target wherever the two part. It can also represent a theory as a formal object, the theory then being its target. Carrier and world meet only in the content they both map to.
  
-@@ -305,49 +307,49 @@
+@@ -305,53 +307,53 @@
  Let \(t\) be selected, directly or by induction, on history \(H\) with a declared contract \(C_t\), and let \(S\) be the simulation organization whose query supplies the expectation. For an edit–boundary pair \((a,b)\in C_t\) actually occurring:
  
  - the **expectation** is \(\operatorname{Ans}_S(\tau(a),\sigma(b))\);
@@ -2721,9 +4308,14 @@ Removed words are marked [-like this-] and added words {+like this+}.
  \operatorname{Account}(\mathcal E)\iff \text{(F1)}\land\text{(F2)}\land\text{(A)}\land\text{NonCircular}\land\text{NonVacuous}. \tag{E}
  \]
 -Every conjunct is a condition on how supplied relations behave under the changes in \(C\). None inspects a label.
-+Every conjunct is a condition on how supplied relations behave under the changes in \(C\), except structural non-restatement within non-circular dependence. Whether a component merely restates the target's answer is a criticizable judgment, read through the cases this Part decides ("\(p\) because \(p\)" and the bell beside the tide), and the semantics supplies no rule that certifies it, as it supplies none for the appropriateness of a scope (Part III). None inspects a label: candidates that differ only by a structure-preserving recoding receive the same verdict on each condition (Derivation 8), and a judgment that tells such candidates apart inspects a label and is not this judgment.
++Every conjunct is a condition on how supplied relations behave under the changes in \(C\), except structural non-restatement within non-circular dependence. Whether a component merely restates the target's answer is a criticizable judgment, read through the cases this Part decides ("\(p\) because \(p\)" and the bell beside the tide), and the semantics supplies no rule that certifies it, as it supplies none for the appropriateness of a scope (Part III). The judgment is a declared input of an account claim (Part XIV): where it has not been stated, the account is unsettled wherever its verdict depends on it, and a positive verdict on an account states it. None inspects a label: candidates that differ only by a structure-preserving recoding receive the same verdict on each condition (Derivation 8), and a judgment that tells such candidates apart inspects a label and is not this judgment.
  
  ## What (E) excludes, and what it does not
+ 
+-A **table of observed answers** has no component whose relation is replaced by an intervention; it fails (F1) under any contract containing one. A table that genuinely encodes an organization's response to every admitted change is not a table in that sense: it satisfies (F1) as a decomposition does, and it is an account. The word "table" settles nothing; the response under the admitted changes does.
++A **table of observed answers** has no component whose relation is replaced by an intervention; it fails (F1) under any contract containing one. A table that genuinely encodes an organization's response to every admitted change is not a table in that sense: it satisfies (F1) as a decomposition does, and, with the judgment stated that none of its components merely restates the answer (Part V), it is an account. The word "table" settles nothing; the response under the admitted changes does.
+ 
+ A **reversed calculation**, identification presented as production, fails (F2) under the production contract: intervening on the upstream port changes the target's downstream value but not the calculation's. It may be faithful under the identification contract, which is a different question (Part III).
  
 @@ -363,7 +365,7 @@
  
@@ -2764,6 +4356,24 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  \[
  \operatorname{CriticalBlock}(K;W,p)\iff W\in\mathsf S_{E,p}\land W\setminus K\notin\mathsf S_{E,p}. \tag{B}
+@@ -436,7 +438,7 @@
+ 
+ Let \(Z\) be the admitted states, \(g:Z\to Y\) the measurement, \(f:Z\to Y'\) the feature. The fibre at \(y\) is \(Z_y=g^{-1}(y)\). The feature is identified at \(y\) exactly when \(Z_y\neq\varnothing\land|f[Z_y]|=1\) (I1). It is identified on every attainable \(y\) exactly when \(f=\bar f\circ g\) for some \(\bar f:g[Z]\to Y'\) defined on the attainable readings (I2). The factorization is not required to assign values to readings that no admitted state can produce; where \(Z\) is empty, the factorization is the empty one. For a linear measurement \(g(z)=Mz\) and a linear feature \(f(z)=u^\top z\), identification on every attainable reading holds exactly when \((Z-Z)\cap\ker M\subseteq\ker u^\top\) (I3): any two admitted states with the same readings agree on the feature. Where every vector of \(\ker M\) is a difference of two admitted states, as for \(Z=\mathbb R^n\) or the nonnegative orthant, this is \(\ker M\subseteq\ker u^\top\). Repeating rows changes no kernel; an independent calibration can (I4). The four are one fact about factorization: \(f\) factors through \(g\) exactly when any two admitted states that \(g\) gives the same reading also get the same feature. (I1) asks this within one fibre, (I3) is the linear case, and (I4) says that repeating a reading leaves those pairs as they were, while pairing \(g\) with an independent calibration removes every pair the calibration tells apart.
+ 
+-For the two balances \(M=\begin{pmatrix}1&1&0\\1&0&1\end{pmatrix}\) on nonnegative masses \((x,b_A,b_B)\), the kernel is spanned by \((1,-1,-1)\); the readings identify \(b_B-b_A\) and not \(x\). This is an account of a limitation. "Set \(b_B=0\) because it gives the mass I favour" is not an inference from the readings; its support is circular though its content might be true.
++For the two balances \(M=\begin{pmatrix}1&1&0\\1&0&1\end{pmatrix}\) on nonnegative masses \((x,b_A,b_B)\), the kernel is spanned by \((1,-1,-1)\); the readings identify \(b_B-b_A\) and not \(x\). With the judgment stated that no component, each a balance's linear relation, merely restates the answer, this is an account of a limitation. "Set \(b_B=0\) because it gives the mass I favour" is not an inference from the readings; its support is circular though its content might be true.
+ 
+ **Information.** In the all-or-nothing sense, a reading carries the information that the feature has value \(v\) exactly when the feature is identified at that reading with value \(v\) (I1). Carrying information and fidelity come apart in both directions. A bell's ringing can identify the state of the tide without being an account of it, and a carrier faithful to a false theory identifies nothing about the world. Graded senses of information need a measure over the admitted states, which the semantics takes as a declared input when a claim invokes one.
+ 
+@@ -452,7 +454,7 @@
+ 
+ ## Odd-order skew-symmetric matrices
+ 
+-Question: why is every odd-order real skew-symmetric matrix singular? Contract, a formal one: remove skewness; remove oddness; remove both; field arithmetic and determinant–invertibility held fixed. The full Leibniz expansion with skewness substituted satisfies (F1) and (F2): every intermediate product is a determinant suborganization whose hidden ports project away. It satisfies (A): the answer is the absence of invertible matrices in the family, and under each contrast the family contains one. Non-circular dependence is witnessed by \(I_3\) under removal of skewness and by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) under removal of oddness. Non-vacuity is witnessed by any nonzero odd skew matrix. The expansion is an account. That a three-line proof is shorter is not a sixth condition.
++Question: why is every odd-order real skew-symmetric matrix singular? Contract, a formal one: remove skewness; remove oddness; remove both; field arithmetic and determinant–invertibility held fixed. The full Leibniz expansion with skewness substituted satisfies (F1) and (F2): every intermediate product is a determinant suborganization whose hidden ports project away. It satisfies (A): the answer is the absence of invertible matrices in the family, and under each contrast the family contains one. Non-circular dependence is witnessed by \(I_3\) under removal of skewness and by \(\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) under removal of oddness. Non-vacuity is witnessed by any nonzero odd skew matrix. No component merely restates the answer: each is an entry, a product of entries or a sum of such products, and none is the singularity asked about. The expansion is an account. That a three-line proof is shorter is not a sixth condition.
+ 
+ ## Constitutive rules
+ 
 @@ -481,7 +483,7 @@
  e_n\le\Lambda^n e_0+\varepsilon\sum_{k<n}\Lambda^k. \tag{T2}
  \]
@@ -2773,14 +4383,117 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  Functional transport, (T1) and (T2) are one commuting square in three settings: it commutes exactly for functions, up to a relation for (T1), and up to \(\varepsilon\) for (T2), where stacking squares adds their defects as the triangle inequality allows.
  
-@@ -595,7 +597,7 @@
+@@ -503,21 +505,21 @@
+ \]
+ A criticism occurrence can exist when (K1) fails. An adverse signal is not a criticism until an organization represents how it bears. A representation only *that* a ground tells against a target, without how, is a signal with a target: it can open an episode, and it becomes a criticism when some organization supplies the account of the defect.
  
- where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content \(c\). The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
+-A failure of a checking method is a criticism of the candidate only when the method is faithful to the requirement being checked. A formally valid objection to an encoding may bear on the encoding rather than on the informal target. The target and contract of the criticism say which.
++A failure of a checking method is a criticism of the candidate only when the method is faithful to the requirement being checked; where the requirement is informal, that the method captures it is a further claim that needs its own leaves (Receipts, below). A formally valid objection to an encoding may bear on the encoding rather than on the informal target. The target and contract of the criticism say which.
  
+ **Reason production, evaluation, and use.** Producing a reason is preparing a justification or argument as content. Evaluating a reason is assessing its bearing, possibly under another participant's question. Using a reason is changing an operative response through a represented account of that bearing. The three may occur separately and in different participants.
+ 
+-A response **uses** a reason when a structural map from the represented objection into the response suborganization preserves role bindings, sends content-preserving recodings that are available to the responder to the same transition, sends content changes to the changes specified by the operative deliberative rule, and lands on an active route. The dependence must run through the represented connection: holding the grounds fixed and editing how they are represented as bearing on the target must change the response as the operative rule specifies. A response that varies with the grounds alone, or stays as it was when the represented connection is reversed, has not used the reason, whatever reasons are reported for it. Using an invalid objection does not make it valid.
++A response **uses** a reason when a structural map from the represented objection into the response suborganization sends the parts of the represented objection that carry its target, alleged defect, grounds and connection (Bearing, above) to distinct parts of the response suborganization, sends content-preserving recodings that are available to the responder to the same transition, sends content changes to the changes specified by the operative deliberative rule, the rule component by which the response suborganization operates (a changed rule is a changed component, Part II), and lands on an active route. The dependence must run through the represented connection, from the part of the response suborganization that receives it: holding the grounds fixed and editing how they are represented as bearing on the target must change the response as the operative rule specifies. A response that varies with the grounds alone, or stays as it was when the represented connection is reversed, has not used the reason, whatever reasons are reported for it. Using an invalid objection does not make it valid.
+ 
+ Reason use is indexed by the responder's resources and by the participant setting. A recoding that preserves content but exceeds the responder's available memory, notation, time, or inferential repertoire is not an admitted recoding for that assessment. The tractability claim and the reason-use claim must use the same resource index. An interaction that supplies a new notation or an external critic changes the setting and may create a new reason-use capacity; it does not retroactively establish that capacity in the solitary setting.
+ 
+-Use is assessed response by response: a reason produced after a response, with no active route into it, reports on that response, and the same reason can be used by a later one. A reason supplied by another participant is an external contribution until its representation and active route into the response are established.
++Use is assessed response by response: a reason produced after a response, with no active route into it, reports on that response, and the same reason can be used by a later one. A reason supplied by another participant remains an external contribution however it is used (Part X, Ownership); the response uses it once its representation and active route into the response are established.
+ 
+ **Standing.** For a system \(s\) and an argument application \(u\) with essential premises \(\operatorname{Prem}(u)\):
+ \[
+ \operatorname{Usable}_s(u)\iff\operatorname{Lic}_s(u)\land\operatorname{Scope}_s(u)\land\forall\psi\in\operatorname{Prem}(u),\ \operatorname{Live}_s(\psi;u). \tag{K2}
+ \]
+-Withdrawing a premise removes a license; it does not make the conclusion false. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
++Withdrawing a premise removes a license; it does not make the conclusion false. The license \(\operatorname{Lic}_s\), the scope \(\operatorname{Scope}_s\), the essential premises \(\operatorname{Prem}\) and their liveness \(\operatorname{Live}_s\) are declared inputs of a standing claim (Part XIV): the semantics records them and does not supply them. A license may be granted by the system's own practice or by a practice of the declared setting. Social authorization may affect the license a practice grants an argument, but the truth or falsity of its conclusion is assessed under the content's contract, not by the authorization alone.
+ 
+ **What a test refutes.** For theory \(T\), background \(B\), set-up \(I\) and observation \(O\) with \(T\land B\land I\Rightarrow O\), an established \(\neg O\) yields \(\neg(T\land B\land I)\) and nothing narrower (K3).
+ 
+@@ -525,18 +527,18 @@
+ 
+ A leaf whose claim was received from a source, and which the receiver cannot derive from leaves of its own, is usable only together with a leaf for the source's reliability on claims of that kind, held independently of the received claim. A trusted source that contradicts a held claim then refutes the conjunction of the source's reliability and the held claim, and nothing narrower (K3).
+ 
+-Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires distinct causal histories, not merely distinct carriers or agents.
++Receipts carry a **shared-origin relation**. Two leaves derived from one event, one dataset, one instrument calibration, one generated specification, or one institutional report are dependent for the claims they share. A quotation, summary, translation, and copied database record derived from the same event do not supply independent confirmation. Independent production requires causal histories that are distinct at the grain of the declared shared-origin relation (Part XIV), not merely distinct carriers or agents. No verdict of the semantics counts receipts, and shared origin is recorded for criticism of a claim that its receipts are independent. A verdict reads the relation only where the text requires independence of origin: a record reconstructed from a claim, or a support generated from it, is not a receipt for it (above); a received leaf is usable only with a reliability leaf held independently of the received claim (above); and a later record derived from a carrier is not a second, independent witness to its history (Part IV).
+ 
+ A receipt from tests covers the pairs tested. A receipt from derivation over an organization covers the contract within the derivation's stated scope. Neither stands in for the other. A receipt for consistency with a formal specification is not a receipt that the specification captures the informal target; that further claim needs its own leaves. A receipt for an evaluator's reliability includes who produced the evaluator, the reference against which it was checked, and any later changes to it.
+ 
+-**Social distribution of receipts.** A receipt may be stored, retrieved, checked, or endorsed by different participants. These processes are recorded separately. Public endorsement establishes a social commitment to the claim, not the truth of the claim. The ability of participants to enter objections, obtain the relevant leaves, and change the standing of a claim is part of the institution's evidential organization.
++**Social distribution of receipts.** A receipt may be stored, retrieved, checked, or endorsed by different participants. These processes are recorded separately. Public endorsement establishes a social commitment to the claim, an event the history records, not the truth of the claim. The ability of participants to enter objections, obtain the relevant leaves, and change the standing of a claim is part of the institution's evidential organization, an organization in the sense of Part II that belongs to the declared setting, or to the system where the institution is the system under its boundary (Part XII).
+ 
+ ---
+ # Part X — Understanding, construction, and origin
+ 
+-**Deployment.** \(\operatorname{Deploy}_{\beta,\ell}(s,c,\xi;U)\) holds when \(s\) at \(\xi\) holds a representation of \(c\), by (R) a faithful transport with provenance directed at a target, integrated into problem-directed activity and supporting the declared use task \(U\) as a retained capability (Part XII). The repertoire \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) is the set of contents deployable in some nontrivial use respect. A system may understand a false theory. A narrow retained use is what it is: it establishes neither the wider understanding it falls short of nor a permanent inability to reach it.
+-
+-Deployment is indexed by the participant setting when the use depends on other people, public notations, records, or institutional permissions. A capability demonstrated only with an external prompt, tool, or critic is a capability of the system under that setting, not automatically of the system without them.
++**Deployment.** \(\operatorname{Deploy}_{\beta,\ell}(s,c,\xi;U)\) holds when \(s\) at \(\xi\) holds a representation of \(c\), by (R) a faithful transport with provenance directed at a target, integrated into problem-directed activity and supporting the declared use task \(U\) as a retained capability (Part XII). The repertoire \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) is the set of contents deployable in some nontrivial use respect. A system may understand a false theory. A narrow retained use is what it is: it establishes neither the wider understanding it falls short of nor a permanent inability to reach it. Problem-directed activity here, and a recognized difficulty in an episode (below), are read in their ordinary sense, and the semantics defines no notion of a problem. That a representation is integrated into problem-directed activity is a criticizable judgment, stated with its ground, and a declared input of a deployment claim (Part XIV), as the use task \(U\) is: where it has not been stated, the claim is unsettled wherever its verdict depends on it, and a positive verdict on deployment states it.
++
++Deployment is indexed by the participant setting when the use depends on other people, public notations, records, or institutional permissions. A capability demonstrated only with an external prompt, tool, or critic is a capability of the system under that setting, not automatically of the system without them. Deployment, the repertoire and (New) are read at the participant setting declared for the claim: \(\operatorname{RepSet}_{\beta,\ell}(s,\xi)\) holds the contents deployable at \(\xi\) in that setting, so a content that \(s\) deployed before only with outside help is not thereby in its repertoire in a setting without that help, and the record shows the help (Episodes, below).
+ 
+ **Construction.** \(\operatorname{Build}_{\beta,\ell}(s,c,h,e)\) holds when an actual subhistory owned by \(s\) and delimited at \(e\) prepares a represented organization for explanatory use of \(c\), contains a nontrivial binding construction relevant to that use, and is not a composition of content-preserving transfers. A construction witness identifies the controlled processes, the incoming carriers, the bindings constructed, and the resulting representation. Reconstruction by a learner is construction; relay is not.
+ 
+@@ -550,26 +552,26 @@
+ \]
+ (New) is assessed at the grain of the content. A notation that makes known contents tractable is not new content at that grain; at the grain of the carrier it is a new organization with edits of its own, and its construction can satisfy (G) there.
+ 
+-**Substantive question construction.** When the content is a contract or query, a new syntactic object is not enough. Let \(c_1\) be the constructed contract-content and \(c_0\) the closest prior contract available to the episode. The construction witness identifies the local difference \(\delta\) prepared between them and an edit that removes exactly that difference while preserving the remainder. The difference is substantive only when at least one of the following holds:
++**Substantive question construction.** When the content is a contract or query, a new syntactic object is not enough. Let \(c_1\) be the constructed contract-content, and let a prior contract \(c_0\) available to the episode be any contract-content in \(\operatorname{RepSet}_{<e}(s,h)\), the repertoire before the episode that (New) reads. For each such \(c_0\), the construction witness identifies the local difference \(\delta\) prepared between \(c_1\) and \(c_0\) and an edit that removes exactly that difference while preserving the remainder, and the construction is substantive only when that difference is substantive for every such \(c_0\). A difference is substantive only when at least one of the following holds:
+ 
+ 1. removing it changes an answer profile or changes where an answer becomes determined;
+ 2. removing it changes the distinctions available to the query, rather than only their labels;
+ 3. removing it changes the criticisms, tests, or checking methods that can be represented and used;
+ 4. removing it changes the target coupling or inquiry obligations so that a different class of accounts can count as answers.
+ 
+-An inert addition or relabelling fails every clause because removing it leaves the inquiry unchanged. The test applies to the added difference, not to whether the whole padded contract remains non-vacuous or sensitive because of content already present. A contract constructed from an available problem is assessed against the prior organization actually available, not against an arbitrarily weaker empty contract invented to make the addition look substantive.
++Removing a difference meets a clause only when it changes which candidates satisfy (F1), (F2) and (A) for the question, a candidate on the larger contract being compared with its restriction to the smaller. An addition is **inert** when removing it changes no such candidate. An added pair is inert when it has a matched pair in the contract at the same boundary, a pair already there or the unedited pair of that boundary where that pair is itself in the contract, such that the target's solutions under the added pair, of each set of its active components with the subnetwork background and of the whole, are its solutions under the matched pair, as a renamed duplicate's are, and the query reads each of those solutions at the added pair as it reads it at the matched pair, a reading that reads the pair included (Part V), so that the answer, read as (A) reads it, is the answer at the matched pair: every such candidate can translate the added pair as it translates the matched pair. An unchanged answer alone does not make a pair inert: an added pair under which the target's solutions change and the queried answer does not, an invariance contrast, is substantive wherever a candidate that satisfies those conditions on the smaller contract has no translation of it that satisfies them, and the candidates decide each case. An inert addition or relabelling fails every clause because removing it leaves the inquiry unchanged. The test applies to the added difference, not to whether the whole padded contract remains non-vacuous or sensitive because of content already present. A contract constructed from an available problem is assessed against the prior organization actually available, not against an arbitrarily weaker empty contract invented to make the addition look substantive.
+ 
+ **Origin.** With \(\operatorname{Attempt}(s,c,p,h,e)\) the relation that \(c\) is actually used to address \(p\),
+ \[
+ \operatorname{Origin}_{\beta,\ell}(s,c,p,h,e)\iff\operatorname{Attempt}(s,c,p,h,e)\land\operatorname{New}(s,c,h,e)\land\operatorname{Build}_{\beta,\ell}(s,c,h,e). \tag{G}
+ \]
+-The content \(c\) may be an organization, a transport, or a contract. When it is a contract, the originative act is the finding of a question and the witness includes substantive question construction. A dimension of variation mentioned in passing is not thereby a port of the account; it becomes one when the account admits changes to it, and adding it is construction only when the local addition does work.
+-
+-**Ownership.** The subhistory in Build is owned by \(s\) when its processes run inside the system boundary and resource contract declared for \(s\) (Part XII). Work supplied from outside that boundary, a diagnosis, a decisive question, an instruction about what to read, remains an outside contribution however it is executed inside; a process that runs inside the boundary is the system's own today whoever wrote it; and where the boundary is drawn decides, not where the process sits in the casing. A critic the system anticipates or imagines is a process inside its boundary, so construction by anticipating criticism is owned.
+-
+-A distributed episode may have several owners under several boundaries. The witness does not force a single author. It records which subhistory is owned by each participant, which contributions are shared, and which are external to the claimed system. A final presenter does not inherit ownership of every contribution it reports. An institution can own a procedure under an institutional boundary without every member owning the understanding that the procedure produces.
+-
+-**Episodes.** A complete critical episode contains a recognized difficulty, a target available before its criticism, a conjectural objection, and a content-sensitive response. A creative critical episode contains an instance of (G) connected to its inquiry. Closing an episode is a decision, not a proof. The episode's social setting may supply the difficulty, the objection, the checking practice, or the standards by which it is closed; each supply is recorded in the history rather than treated as self-generated by the eventual answerer.
++The content \(c\) may be an organization, a transport, or a contract. When it is a contract, the originative act is the finding of a question and the witness includes substantive question construction. A dimension of variation mentioned in passing is not thereby a port of the account; it becomes one when the account admits changes to it, and adding it is construction only when the local addition is substantive in the sense stated above.
++
++**Ownership.** The subhistory in Build is owned by \(s\) when its processes run inside the system boundary and resource contract declared for \(s\) (Part XII). Work supplied from outside that boundary, a diagnosis, a decisive question, an instruction about what to read, remains an outside contribution however it is executed inside; a process that runs inside the boundary is the system's own today whoever wrote it; and where the boundary is drawn decides, not where the process sits in the casing. A critic the system anticipates or imagines is a process inside its boundary, so construction by anticipating criticism is owned. The boundary decides ownership; the participant setting records the conditions under which a claim is made, outside participants, prompts, tools and records included, and makes none of them the system's own (Part III).
++
++A distributed episode may have several owners under several boundaries. The witness does not force a single author. It records which subhistory is owned by each participant, which contributions are shared, and which are external to the claimed system. A final presenter does not inherit ownership of every contribution it reports. An institution can own a procedure under an institutional boundary without every member understanding, in the sense of deploying (Deployment, above), the content that the procedure produces.
++
++**Episodes.** A complete critical episode contains a recognized difficulty, a target available before its criticism, a conjectural objection, and a content-sensitive response. That an episode contains a recognized difficulty is a criticizable judgment, stated with its ground, and a declared input of a claim that reads a complete critical episode (Part XIV): where it has not been stated, the claim is unsettled wherever its verdict depends on it. A creative critical episode contains an instance of (G) connected to its inquiry. Closing an episode is a decision, not a proof. The episode's social setting may supply the difficulty, the objection, the checking practice, or the standards by which it is closed; each supply is recorded in the history rather than treated as self-generated by the eventual answerer.
+ 
+ ---
+ # Part XI — Progress, knowledge, and the normative
+@@ -580,7 +582,7 @@
+ \operatorname{Repair}_{O,P}(\xi,\xi';\Delta)\iff\exists o\in O[\neg o(\xi)\land o(\xi')]\land\forall r\in P[r(\xi)\Rightarrow r(\xi')]\land\operatorname{ProducedBy}(\Delta,\xi,\xi';O). \tag{P}
+ \]
+ 
+-The obligations are declared inputs: \(O\) says what is to be repaired and \(P\) what is to be protected, each as a stated condition over stated occasions, and a protected condition is lost exactly when it fails on an occasion it covers. Their declaration makes no claim that the aims are worth pursuing, and (P) does not rank alternatives. Losses outside \(P\) must be exposed. \(\operatorname{ProducedBy}\) holds when an active route (Part IX) runs from \(\Delta\) to the repair; it credits each contribution the history establishes, and where two sufficient contributions both ran, both are credited and the history supplies no division of credit that it does not contain. A correct account that produced nothing, an act that repaired without an account, and a repair produced through use of an account are three different attributions.
++The obligations are declared inputs: \(O\) says what is to be repaired and \(P\) what is to be protected, each as a stated condition over stated occasions, and a protected condition is lost exactly when it fails on an occasion it covers. Their declaration makes no claim that the aims are worth pursuing, and (P) does not rank alternatives. Losses outside \(P\) must be exposed. \(\operatorname{ProducedBy}\) holds when an active route (Part IX) runs from \(\Delta\) to the repair; it credits each contribution the history establishes, and where two sufficient contributions both ran, both are credited and the history supplies no division of credit that it does not contain. A correct account that produced nothing, an act that repaired without an account, and a repair produced through use of an account (\(\operatorname{ProducesVia}\), below) are three different attributions.
+ 
+ **Created explanatory knowledge.** An epistemic obligation requires a correct account, or the correction of a use through one, to be deployable. With \(O_{\mathrm{ep}}\subseteq O\) the epistemic obligations, and states \(\xi,\xi'\) ordered along \(h\) by the events that realize them,
+ 
+@@ -593,11 +595,11 @@
+ \end{aligned}\tag{EK}
+ \]
+ 
+-where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content \(c\). The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
+-
 -**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member.
-+**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): a designed variant has constructed provenance, owned by its designer; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned; and where there is no such episode, no provenance is assigned beyond what the clauses of Part IV give.
+-
+-**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it. Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
++where \((E_c,p_c,t_c,\Gamma_c)\) is the candidate whose organization and commitments make up the content \(c\); \(\operatorname{Result}(\Delta)\) is the set of contents represented by carriers that the history of \(\Delta\) produced; and \(\operatorname{ProducesVia}(\Delta,c,o;\xi,\xi')\) holds when \(\operatorname{ProducedBy}(\Delta,\xi,\xi';O)\) holds through an active route from \(\Delta\) to the repair of \(o\) that runs through the representation of \(c\) by the carrier by which \(s\) deploys \(c\) (Part X): at that carrier the route depends on a distinction that the transport by which the carrier represents \(c\) translates, so that holding that representation fixed while the rest of the carrier changes leaves the repair as it was. The scope of \(\operatorname{Account}(E_c,p_c,t_c,\Gamma_c)\) is the contract fixed at \(e_c\). A later narrowing of that contract to rescue adequacy is a new claim at a new index, and does not retroactively satisfy (EK).
++
++**Lineages.** A practice retained in a lineage by selection among variants of its carriers, which no member holds as a represented target, has selected provenance at the lineage and no owner. The history of that selection is the record of comparisons among the variants, not of changes applied to one transport. When such a history is used with the selection definitions of Part IV, the record identifies the edit–boundary pairs under which each variant was retained; a narrative about comparisons without those pairs leaves the selection claim incomplete. For Derivation 3, the history \(H\) of the retained practice is the set of pairs under which the retained variant was retained, as the record identifies them. A member who holds the practice by relay holds a dependence with a rule's signature, not an account of why it works, and (EK) holds for no one. Where a member reconstructs the practice and its account, (G) and (EK) are assessed for that member. Where members design some variants, or retain variants by criticism that holds the practice as a represented target, provenance is recorded layer by layer (Part IV): read under the lineage's boundary the practice is a transport of the lineage, and read under a member's boundary a variant is a transport of that member (Part XII), and each has exactly one provenance; a variant designed in an episode whose construction witness prepares it, with the practice available in that episode as a represented target, has constructed provenance, owned by its designer, and a variant said to be designed without such an episode is not thereby constructed; a designer whose design comes before the comparisons and who takes no part in them is not a member of the lineage's selection history; where the variants are retained by comparisons that no member represents, the retained practice has, at the lineage, selected provenance; retention by represented criticism is not selection at the lineage, since a member of its history represents the practice; where an episode's construction witness prepares the retained variant and the practice is available in that episode as a represented target, the variant has constructed provenance, and (G) and (EK) are assessed for the member concerned. Retention by represented criticism prepares nothing and gives the practice no provenance of its own (Part IV): the practice has, at the lineage, the provenance that the clauses of Part IV, read in order under the lineage's boundary, give it from the process that prepared the retained variant, a member's process being a process of the lineage, since the member lies inside its boundary. Where that process is an episode of the kind just named, the practice is constructed at the lineage; where it is a member's selected or constructed builder, the practice is selected-induced or constructed-induced there; where it is an episode in which neither the practice nor its target is available as a represented target, no clause before the accidental one applies, and the practice is accidental at the lineage, as is a practice whose retained variants no process of Part IV's kinds prepared, as when they arose by unintended variation; an accidental practice makes nothing represent there.
++
++**Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it, a system under an institutional boundary to which (EK) is attributed. Knowledge is attributed to an institution only by an instance of (EK) with the institution as \(s\) under its declared boundary (Part XII). The attribution states, with that boundary declaration, the organizations by which the institution gives access to evidence, interprets it competently, takes responsibility for the claim, retrieves it and corrects it; they are not conditions of the attribution beyond what the conjuncts of (EK) read, as deployment, where the institution's retained capability rests on a member's account, reads the retrieval routes that carry it (Part XII). An organization that the attribution does not state is an unsupplied part of the institution's organization, and the attribution is unsettled exactly where a conjunct of (EK) depends on it (Part XIV). Where all five are stated, the verdict is that of (EK); where one is stated to be absent, the verdict is also that of (EK), and the absence defeats the attribution only where a conjunct of (EK) fails without it. Public acceptance is social endorsement, not by itself an instance of (EK).
  
- **Institutional production.** A claim can be produced, authorized, criticized, and retained by different participants. Institutional standing records that history. It does not identify an individual who understands the claim, and it does not by itself create a collective subject that knows it. Where knowledge is attributed to an institution, the attribution specifies access to evidence, competent interpretation, responsibility for the claim, retrieval, and mechanisms of correction. Public acceptance without those organizations is social endorsement, not an instance of (EK).
+ **Worth, and the normative relation.** Repairing an obligation establishes that it was repaired; it establishes nothing about whether the obligation, or the question that led to it, was worth having. Where a claim invokes worth, the semantics takes a **normative relation** \(\mathcal N\) as a declared input and marks the place (Part XIV). The aesthetic case is one such invocation: an effect organization \(\mathcal R\subseteq\mathrm{Act}\times K\times F\) over actions, contexts and effects; a purpose \(G\subseteq K\times F\); achievement of the purpose by action \(a\) in context \(k\),
  
 @@ -619,11 +621,11 @@
  
@@ -2799,8 +4512,39 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  **Retained realization.** For protocol \(\Pi\), task \(T\), constructor attribute \(\mathcal C\), and enabling conditions \(\chi\),
  \[
-@@ -695,15 +697,15 @@
- 1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes, controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
+@@ -637,7 +639,7 @@
+ 
+ **System boundary and continuity.** A capability is attributed to a system under a declared boundary (which processes and resources are the system's) and a declared continuity \(\Omega\) (what makes it the same system through change). A replaced part that preserves the declared continuity leaves the same system; a process run inside the boundary is the system's whoever wrote it; a process run outside it is not the system's however close it sits. Both are declared before the attribution, not chosen after it.
+ 
+-The boundary may include an individual, a dyad, a crew, a laboratory, or another organized system. Its declaration identifies participants, artifacts, records, communication routes, and resource access. An individual's capability is not inferred from the capability of a group to which the individual belongs. A group's retained capability is not inferred from one member's private account unless the required distribution and retrieval routes are present.
++The boundary may include an individual, a dyad, a crew, a laboratory, or another organized system. Its declaration identifies participants, artifacts, records, communication routes, and resource access. An individual's capability is not inferred from the capability of a group to which the individual belongs. A group's retained capability is not inferred from one member's private account unless distribution and retrieval routes, among the communication routes, records and resource access that the group's boundary declaration identifies, carry that account to the members and processes whose executions the capability needs; their presence is a necessary condition only, and the capability is attributed to the group only as owned capability under its boundary (Owned capability, below).
+ 
+ **Owned capability.** \(\operatorname{Can}_{\Omega,\beta}(\xi,T;\chi)\) requires an owned retained realization or an owned, physically admitted, finite construction of one under the same continuity and resource contract. A theorist's description of a protocol is not the system's possession of it. Ownership is grounded in the processes and resources the boundary includes, never in the capability being attributed: "owned because it can, and can because owned" grounds neither.
+ 
+@@ -651,7 +653,7 @@
+ 
+ **Usability.** A task is **usable** by a system \(\xi\) under boundary \(\beta\), written \(\operatorname{Use}_{\Omega,\beta}(\xi,T)\), when it has a retained realization whose required resources lie within the system's reach under its declared resource contract, each input can be set by the system, and each completion can be recognized by a recognizer that does not itself presuppose the capability being attributed. Possibility is not usability. A realization that needs resources beyond reach, or whose completion no admissible recognizer could confirm, shows a task possible and leaves the capability unattributed.
+ 
+-Resources include time, memory, energy, notation, communication bandwidth, access to records, and permitted participation. A recognizer may be socially or institutionally supplied, but then it belongs to the declared setting and its own reliability is a further requirement. An output accepted by an evaluator whose provenance is unknown is not thereby recognizable as correct.
++Resources include time, memory, energy, notation, communication bandwidth, access to records, and permitted participation. A recognizer may be socially or institutionally supplied, but then it belongs to the declared setting, it is not the system's own unless the declared boundary includes it (Part X, Ownership), and its own reliability is a further requirement. An output accepted by an evaluator whose provenance is unknown is not thereby recognizable as correct.
+ 
+ **Selection in the physical module.** A selected provenance \(\operatorname{Sel}(t;\mathcal T,\mu,H,\rho)\) is a claim about a physical history: a population of realized transports, a physically admitted variation operator, and a retention condition enacted by the environment. An induced provenance adds a builder realized in the system and the carrier's own history. Each is fallible and checkable as any physical claim is. The population is the set of transports the physics and the stated construction admit, fixed before the underdetermination claim; a transport that would need a part every member of the population is built without is not in it.
+ 
+@@ -684,7 +686,7 @@
+ \mathsf{UECS}=\{(M,s,\Omega,\beta):M\models\operatorname{RC}\land\operatorname{UU}\land\operatorname{UC}\}. \tag{U3}
+ \]
+ 
+-In (U1) and (U2), \(\chi\) ranges over enabling conditions under which the enabled task is usable by the system (Part XII): resources within its reach under its declared contract, and completions recognizable without presupposing the capability. With \(\chi\) unrestricted, the universal classes would reduce to what the laws allow. Recursion does not entail universality; a historical extension does not certify it; a finite performance record does not establish it.
++In (U1) and (U2), \(\operatorname{Enable}(s,T,\chi)\) holds when \(\chi\) is an enabling condition under which task \(T\) is usable by the system \(s\), whose state is \(\xi_0\), usability under \(\chi\) being read with the retained realization taken at \(\chi\), as (CT1) takes it (usability, Part XII), so \(\chi\) ranges over enabling conditions under which the enabled task is usable by the system: resources within its reach under its declared contract, and completions recognizable without presupposing the capability. With \(\chi\) unrestricted, the universal classes would reduce to what the laws allow. Recursion does not entail universality; a historical extension does not certify it; a finite performance record does not establish it.
+ 
+ ---
+ 
+@@ -692,31 +694,31 @@
+ 
+ **Primitives.** The semantics has two.
+ 
+-1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes, controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
++1. The **physical module** \(\Theta\): substrate state spaces, attributes, admitted processes, the executions \(\operatorname{Exec}\) of a protocol among them (Part XII), controlled-action interpretation, resources, accuracy grades, mechanistic organization, and \(\operatorname{Org}_\ell\), the organization a physical occurrence instantiates at a grain, with value domains read as in Part IV.
  2. The **normative relation** \(\mathcal N\) (N), when a question invokes worth. It is taken as an input and never derived; the aesthetic relation of Part XI is one instance.
  
 -Everything else is derived. Roles, from admitted edits and how solutions move under them (Part II). Kinds, from signatures (K), as isomorphism classes. The respect of a question, from its query (Part III). Provenance, from physical history (Parts IV, XII). Targets and directedness, from couplings and the dependence of retention or construction on tracking (Part IV). Representation, from fidelity and directed provenance (R). Accuracy, designed error, malfunction and limit, from tracking and normal conditions (Part IV). Account, from fidelity under change (E). Fidelity at a standard, from fidelity set by set (Part V). Understanding, construction, newness, origin, repair, knowledge, capability, usability, recursion, universality, from those. Participant and institutional settings are organizations under Part II, not further primitives.
@@ -2808,20 +4552,31 @@ Removed words are marked [-like this-] and added words {+like this+}.
 -**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract and what makes a restriction appropriate (Part III); the restriction operation and the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); the physical decomposition and admissible map class of a mechanistic claim; the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
 -
 -Graded and scoped claims add their own: the standard of a graded claim (Part V), including its uncovered contrast region; the restriction of an omission claim to expected actions (Part VII); a measure over admitted states for a graded claim about information (Part VII). A verdict that depends on one of these is a verdict given the input; where the input is missing, the verdict is unsettled and the semantics says so rather than choosing the input from the verdict wanted.
+-
+-**Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the sketch, through which the sketch's transport from the target factors under the composition conditions (Derivation 11). Refining a model at a level and changing level are two operations, and a claim says which it makes.
+-
+-**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O) and the admitted edits. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, provenance and directedness; accuracy, designed error, malfunction and limit depend on (R) and normal conditions. (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+-
+-**Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any individual or collective candidate.
 +Everything else is derived. Roles, from admitted edits and how solutions move under them (Part II). Kinds, from signatures (K), as isomorphism classes. The respect of a question, from its query (Part III). Provenance, from physical history (Parts IV, XII). Targets and directedness, from couplings and the dependence of retention or construction on tracking (Part IV). Representation, from fidelity and directed provenance (R). Accuracy, designed error, malfunction and limit of a carrier's tracking, from tracking and normal conditions (Part IV); the malfunction and limit of a physical organization, from its operating conditions, production and history (Part XII). Account, from fidelity under change (E). Fidelity at a standard, from fidelity set by set (Part V). Understanding, construction, newness, origin, repair, knowledge, capability, usability, recursion, universality, from those. Participant and institutional settings are organizations under Part II, not further primitives.
 +
-+**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the family of variations in an assessment of support or boundary (Part VI); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the shared-origin and evaluator provenance of a receipt; and what a carrier was produced to be, where no population or construction fixes it (Part IV).
++**Declared inputs.** Besides the two primitives, some claims take stated inputs that the semantics records and does not supply: the obligations \(O\) and \(P\) of a repair, with the occasions each covers (Part XI); the scope of a contract (Part III), and, for the separate claim that a restriction is appropriate, what makes it appropriate, which no condition of an account reads (Part III); the judgment of an account claim that no component merely restates the target's answer (Part V); the family of variations in an assessment of support or boundary (Part VI); the convention of a declared recoding of a carrier (Part VIII); the system boundary, continuity and resource contract of an attribution (Part XII); a mechanistic claim's restriction of the admissible map class that the physical module supplies, where it declares one (Part XII), and the map class of any other claim that ranges over transports (Part IV); the interpretation of a representation claim (Part IV); the candidate population and its fixing before an underdetermination claim; the participant setting where the claim depends on one; the responder's accessible recodings and resources; the contrasts under which an active route is read (Part IX); the license, scope, essential premises and their liveness in a standing claim (Part IX); the shared-origin relation of a receipt, with the grain at which it compares causal histories (Part IX), and the evaluator provenance of a receipt; the use task of a deployment claim and its judgment that the representation is integrated into problem-directed activity (Part X); the judgment of a claim that reads a complete critical episode that the episode contains a recognized difficulty (Part X); the independently specified input domain of a capability claim, and the independently specified starting configurations of an achievement claim (Part XII); what a carrier was produced to be, where no population or construction fixes it (Part IV); and, where a claim needs one, a probability of truth, a merit function or a measure of worth (Part 0), which no definition of the semantics reads. An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are, and the rule of the next paragraph reads it so.
 +
 +Graded and scoped claims add their own: the standard of a graded claim (Part V), including its uncovered contrast region; the restriction of an omission claim to expected actions (Part VII); a measure over admitted states for a graded claim about information (Part VII). A verdict that depends on one of these is a verdict given the input. An input is missing when it is one of these or of the inputs above and has not been stated (the scope of a contract is missing only when the target's admitted changes have not been supplied, Part III), an index the claim needs that has not been declared, a component relation that has not been supplied (Part II), the decomposition or admissible map class of a mechanistic claim where the physical module has not supplied it (Part XII), or the target's admitted changes where they have not been supplied (Part III). A verdict, whether of an account or of one of its conditions, of a role (Part II), of a standard (Part V), or of a support, critical block or boundary (Part VI), depends on its missing inputs when two joint ways of supplying them, each consistent with what has been supplied, give different verdicts; for a role, unknown is one of the verdicts compared. Where every such way gives the same verdict, that verdict is settled; otherwise the verdict is unsettled, and the semantics says so rather than choosing the input from the verdict wanted.
++
++**Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. The participant setting records the conditions under which a claim is made; what is the system's own is decided by the boundary (Part X, Ownership). Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the sketch; where the sketch's transport from the target is the composite of the completion's transport from the target with that transport, and the conditions of Derivation 11 hold for the two, the sketch's transport is faithful because they are, and where they fail, for instance where background compatibility fails, no such conclusion is drawn. Refining a model at a level and changing level are two operations, and a claim says which it makes.
++
++**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those and on the declared judgment that no component merely restates the target's answer. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E); (K2) depends on its declared license, scope, essential premises and their liveness. Deploy depends on (R), (CT1), the declared participant setting, the declared use task and the declared judgment that the representation is integrated into problem-directed activity. Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness against each prior contract in \(\operatorname{RepSet}_{<e}(s,h)\), and so on Deploy, and on (F1), (F2) and (A) for the candidates it compares. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build; a complete critical episode, besides its other conditions, on the declared judgment that it contains a recognized difficulty. (P) depends on histories and active routes. The usability of a receipt depends on histories and on the declared shared-origin relation, and so does the recovery of a carrier's history from records. (EK) depends on (G), (P), (E), Deploy, \(\operatorname{Result}\) and \(\operatorname{ProducesVia}\), which depend on histories, (R), active routes and Deploy. (RC), (U1)–(U3) depend on all of the above, usability and \(\operatorname{Enable}\) included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
++
++**Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any candidate, an individual or a group under a group boundary (Part XII).
  
- **Indices, not primitives.** Grain \(\ell\), boundary \(\beta\), continuity \(\Omega\), contract \(C\), and, where invoked, participant setting \(\zeta\) are declared indices. Every claim is relative to them; none is a predicate that could be true or false. An index that has not been declared is a missing input when the claim needs it. Grain indexes the part–whole level at which an organization is read. A sketch and its completion at one level are not related by a change of level but by a transport from the completion to the sketch, through which the sketch's transport from the target factors under the composition conditions (Derivation 11). Refining a model at a level and changing level are two operations, and a claim says which it makes.
+ ---
+ # Part XV — What defeats this class
  
--**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O) and the admitted edits. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, provenance and directedness; accuracy, designed error, malfunction and limit depend on (R) and normal conditions. (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
-+**Dependence order.** (O) and (Q) depend on nothing. Background restriction depends on the declared background partition. Roles depend on (O), the admitted edits and the contract whose pairs their comparisons read. (K) depends on (O), a contract, and full footprint/value correspondences. (F1) and (F2) depend on (O), the background discipline, the contract and the transport; (A) depends on those, (Q), and the in-scope query induction. (E) depends on those. Composition of transports (Derivation 11) depends on (F1), (F2), exposure, background compatibility, and translated-contract inclusion. (FS) and (FC) depend on those and a declared standard. (S), (B), (D) depend on (E). Provenance depends on physical history; directedness on provenance, couplings and fidelity at pairs. (R) depends on (F1)–(F2), the carrier/content contract interpretation, the declared map class, provenance and directedness; accuracy, designed error, malfunction and limit of a carrier's tracking depend on (R) and normal conditions, and the malfunction and limit of a physical organization on its operating conditions, production and history (Part XII). (K1) depends on (E). Deploy depends on (R) and (CT1). Usability depends on (CT1) and the resource contract. Build depends on histories and (E); substantive question construction additionally depends on a local difference witness. \(\equiv_\ell\) depends on (O) and recoding (Derivation 8). (New) depends on Deploy and \(\equiv_\ell\); (G) on Attempt, (New) and Build. (P) depends on histories and active routes. (EK) depends on (G), (P), (E) and Deploy. (RC), (U1)–(U3) depend on all of the above, usability included. Nothing depends on a predicate meaning "really explains," "is a cause," or "is knowledge." The order is well founded: a representation justified only by its own construction, or an ownership and a capability justified only by each other, has not supplied its place in it, and a separate proof that would supply it counts only when the account uses it.
+ The load-bearing claims, in the order of how much falls if they fail, each with what would refute it. None is protected by notation or by the availability of this document.
  
- **Membership.** The base class: interpretations supplying these data with correct typing, satisfying physical realization wherever a physical attribution is made. The creative-episode class: base interpretations with an instance of (G) connected to a critical episode. The knowledge-creation class: an instance of (EK). The recursive class: (RC). The universal class: (U3). A single originative act does not place its author in the universal class. A group output, an institutional endorsement, or a shared linguistic form does not by itself supply membership for any individual or collective candidate.
- 
-@@ -716,7 +718,7 @@
+-**Attack A — Sufficiency.** A candidate meeting all five conditions of (E) on an admitted contract, with a non-declared transport, that plainly provides no account. Part V says which of the five each classic attempt fails: a table of observed answers fails (F1); a reversed calculation fails (F2) under the production contract; conclusion-as-premise, and an answer that moves only when it is overwritten, fail non-circular dependence. A table that encodes the response to every admitted change fails none and is an account, so it is not a counterexample; a new attempt must fail none and still explain nothing.
++**Attack A — Sufficiency.** A candidate meeting all five conditions of (E) on an admitted contract, with a non-declared transport, that plainly provides no account. Part V says which of the five each classic attempt fails: a table of observed answers fails (F1); a reversed calculation fails (F2) under the production contract; conclusion-as-premise, and an answer that moves only when it is overwritten, fail non-circular dependence. A table that encodes the response to every admitted change, with the judgment stated that no entry merely restates the answer, fails none and is an account, so it is not a counterexample; a new attempt must fail none and still explain nothing.
  
  **Attack B — Necessity.** A genuine explanation whose organization no transport can preserve under any admitted contract. Eliminative explanation (Part VII) is the exposed case.
  
@@ -2829,6 +4584,19 @@ Removed words are marked [-like this-] and added words {+like this+}.
 +**Attack C — Reinstatement of kinds.** A case where a kind-label distinguishes two accounts that share their anchors, on whose components declared background makes no difference, and that no admitted change distinguishes, and the distinction does explanatory work. This refutes Derivations 1 and 2 and reinstates correspondence as primitive.
  
  **Attack D — Genesis.** Any of four:
+ 
+@@ -725,9 +727,9 @@
+ - a genuine case of representation that no directed history underwrites, or a directed history that plainly underwrites none (against (R));
+ - a showing that the primitive layer of Part IV is not what explanation operates on.
+ 
+-**Attack E — Question-finding.** A showing that treating a contract as a content, something that can be constructed, be new, and be the originative contribution of an episode, either trivializes creativity or fails to capture some genuine case of finding the right question (against Derivation 5). A syntactic padding case that has no local substantive-construction witness does not answer this attack; it is excluded by the definition. A genuine case that possesses the local witness and plainly is not question-finding would count.
+-
+-**Attack F — Social and physical realization.** A genuine explanatory or creative achievement whose distributed production, participant structure, or institutional history cannot be represented by the organizations and histories supplied here; or a case in which those records force an attribution that plainly misunderstands who produced, evaluated, or used the result. Equally exposed is a physical attribution whose mechanistic decomposition or map class cannot be stated independently of the desired verdict.
++**Attack E — Question-finding.** A showing that treating a contract as a content, something that can be constructed, be new, and be the originative contribution of an episode, either trivializes creativity or fails to capture some genuine case of finding the right question (against Derivation 5). A syntactic padding case, an inert addition or relabelling (Part X), has no local substantive-construction witness and does not answer this attack; it is excluded by the definition. A genuine case that possesses the local witness and plainly is not question-finding would count.
++
++**Attack F — Social and physical realization.** A genuine explanatory or creative achievement whose distributed production, participant structure, or institutional history cannot be represented by the organizations and histories supplied here; or a case in which those records force an attribution that plainly misunderstands who produced, evaluated, or used the result, the attributions they force including that construction by an anticipated or imagined critic is owned (Part X), that relay gives (EK) to no one (Part XI), that a final presenter does not inherit ownership of every contribution it reports (Part X), that an outside diagnosis or decisive question stays an outside contribution however it is executed (Parts IV, X), and that no individual's capability is inferred from a group's (Part XII). Equally exposed is a physical attribution whose mechanistic decomposition or map class cannot in principle be stated independently of the desired verdict; one that the physical module has not yet supplied leaves the verdict unsettled (Part XII) and does not by itself expose the attribution.
+ 
+ **A mathematical error.** A counterexample to the finite monotone theorem, the block theorem, (I2), (I3), (O1), (T2), (CT2), (FC), or Derivations 1–3 (with the corollary to Derivation 3) and 11 under their stated assumptions.
  
 @@ -739,27 +741,28 @@
  
@@ -2872,7 +4640,7 @@ Removed words are marked [-like this-] and added words {+like this+}.
  
  Without matched anchors the two remain different decompositions that the contract does not separate: the same answers, by different parts.
  
-@@ -771,17 +774,17 @@
+@@ -771,23 +774,23 @@
  
  *Proof.* The component relations \(L_j(a,b)\) are supplied independently for each \((a,b)\). Retention on \(H\) depends only on the candidates' behaviour at the pairs of \(H\), so it constrains only \(\{L_j(a,b):(a,b)\in H\}\). Where \(\mathcal T\) contains a transport with \(L_{j}(a,b)\) altered to another admitted relation for one \((a,b)\notin H\), that transport behaves as \(t\) does on \(H\), so \(\rho\), which reads only behaviour on \(H\), treats the two alike; it differs at \((a,b)\), and retention on \(H\) cannot select between them. Where \(\mathcal T\) contains no such transport, \(H\) is silent on the value at \((a,b)\) and the population fixes it. ∎
  
@@ -2895,6 +4663,15 @@ Removed words are marked [-like this-] and added words {+like this+}.
 +**Consequence.** Surprise is not a feeling added to the semantics; it is the signature of a selected transport meeting a change of its declared contract outside its history. The two responses, extend \(H\) and let variation act, or construct a new transport, are the difference between learning and creating, and the semantics distinguishes them by their witnesses, not by their outcomes.
  
  ## 5. Question-finding is representable
+ 
+-**Claim.** A contract \(C\), together with its query, target coupling, and inquiry obligations, is an organization and can be the content \(c\) in (G). An episode whose originative contribution is a new contract can therefore satisfy (G), provided that the construction is substantively question-changing under Part X and the other conjuncts hold.
+-
+-*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations; components for its closure, coherence, and dependency conditions; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that the closest prior contract could not. Removing the added difference must change one of those organizations. An inert relabelling or an unexercised addition supplies no such change and therefore does not supply originative question-finding. ∎
++**Claim.** A contract \(C\), together with its query, target coupling, and inquiry obligations, is an organization and can be the content \(c\) in (G). An episode whose originative contribution is a new contract can therefore satisfy (G), provided that the construction is substantively question-changing under Part X and the other conjuncts hold. The claim concerns a question whose contract and query are fixed; a question whose constraints are still open is not represented as a content, and its finding is not claimed.
++
++*Proof.* Give the contract-content ports for its edits, boundaries, query distinctions, target couplings, and obligations, the port for its pairs taking as values the pairs of the contract themselves, each read with the target's organization, so that a value carries the edit and boundary it admits and the target's relations under them; components for its closure, coherence, and dependency conditions, each a relation on those values; and admitted edits that add, remove, or alter those structures. It is then a \(D\) in the sense of (O). An encoding that recorded only whether each of a fixed list of pairs is in the contract would admit a recoding of values carrying one contract onto another that differs from it by a pair, and (New) could not tell them apart; with pairs as values, a recoding must carry each pair onto a pair with corresponding relations, and none carries a contract onto one that adds a pair of a new kind. A representation of the contract-content declares its map class and its interpretation (Part IV). Deploy, Build, and New apply. The local witness required for substantive question construction identifies what the new contract can answer, distinguish, test, or couple that a prior contract available to the episode could not, against each such prior contract. Removing the added difference must change one of those organizations, and with it which candidates satisfy (F1), (F2) and (A) (Part X). An inert relabelling or an inert addition, such as a renamed duplicate of a pair of the contract that the query reads as it reads that pair, or a pair whose solutions and readings are those of the unedited pair of a boundary at which that pair is in the contract, supplies no such change and therefore does not supply originative question-finding. ∎
+ 
+ **Consequence.** Finding the right question is a creative act on the same footing as answering one. A semantics that takes questions only as inputs cannot represent this; the present one does, by giving contracts provenance and by requiring the constructed difference to do inquiry-level work. That a question was found says nothing about its worth (Part XI). A new formalism that permits arbitrary syntactic novelty but cannot show what the novelty changes does not answer Attack E.
  
 @@ -809,7 +812,7 @@
  
@@ -2923,7 +4700,7 @@ Removed words are marked [-like this-] and added words {+like this+}.
 -If \(S_1\) was built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, and \(S_1\) is not in the prior repertoire, then (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
 +Two responses. **Selection:** \(H_0\) is extended to include occlusions; \(\mu\) re-tunes \(t_0\) within its population. Two changes in the extended history show what re-tuning faces. Under the occlusion alone, the occupancy runs \(\{1,5\},\{5\},\{3,5\}\). Under the occlusion composed with setting the first thing's velocity to zero while it is hidden, it runs \(\{1,5\},\{5\},\{5\}\). The two agree up to the last step and differ at it, so no rule that predicts occupancy from earlier occupancy fits both. If the population's transports can only predict from occupancy, no member survives the extended history: the fidelity failure is structural, not parametric, and this is Derivation 3's qualification seen from the other side, a population that admits no survivor at the new change. A population whose variation could add a component carrying a thing through occlusion could be repaired by selection; what the construction response below adds is not structure as such but a represented target open to criticism. **Construction:** a new organization \(S_1\) is built with a persistence component per thing that carries its position and velocity through occlusion, separate components for their contingent initial states and a readout component that assigns the occupancy of the cells from the things' positions, which \(S_1\) declares as assembly background, as inputs and readouts are (Part II), so that declared background makes no difference to the persistence components (Part V), and a transport \(t_1\) from \(P\) whose \(\lambda\) sends each persistence component to that thing's continuity subnetwork and whose \(\tau\) translates a displacement or velocity edit at any step after the first into a change of that component's rule from that step on, since setting the edited port would replace the whole component, translates one at the first step into the same change of the component for that thing's initial state, and translates an occlusion of a cell into the edit of the readout component that shows that cell as empty at every step. The query of \(S_1\) is the occupancy of the cells at each step, read through \(t_1\). The two persistence components share the same form of law; the asymmetric initial-state assignments do not break their kind correspondence because they are not fused into those laws. Under (F1) and (F2), \(t_1\) is faithful on the extended contract, whose stated exclusions also list the edits that stay on the line but whose counterparts, with the two things exchanged, would leave it. By Derivation 1, the persistence components have the signature of things on that contract: they respond to displacement and velocity edits as things do, and are invariant under occlusion as things are. No one declared them to be "objects." They are objects because they respond as objects do to what the contract admits.
 +
-+The representation the episode deploys is held by the carrier \(o\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(o\) represents \(c\) directed at \(P\) by (R), and (G) holds. If it repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," then (P) holds; and since the account is adequate on its contract and deployable, (EK) holds.
++The representation the episode deploys is held by the carrier \(q\) whose organization at the episode's grain is \(S_1\). It names a transport \(r\) from \(S_1\) to a content organization \(Q\) of the two things: a continuity component per thing, which \(r\) anchors in that thing's persistence component with all its ports exposed, and, as assembly background, components for the things' initial states and a readout of the occupancy of the cells. \(r\) sends each port, edit and boundary of \(S_1\) to its counterpart in \(Q\); its contract \(C_o\) is the set of pairs to which \(t_1\) translates the extended contract, and the interpretation of the representation claim is \(r\)'s own translation on \(C_o\). \(r\) is faithful on \(C_o\), since at every pair the two sides of (F1) and of (F2) are counterpart relations. The content \(c\) is made up of \(Q\) and the candidate that has the question \(S_1\) answers, the transport \(t_Q\) that anchors and translates as \(t_1\) does with each part of \(S_1\) replaced by its counterpart in \(Q\), and the continuity components of \(Q\) as its active set; that candidate is an account because the candidate of \(S_1\) is one, the judgment that no component of it merely restates the answer included, since its persistence components carry positions forward from velocities and initial states, its initial-state components fix only the things' starting positions and velocities, and none of them holds the occupancy asked about, which the readout computes from the positions, and \(r\) carries the one onto the other (Derivation 8). If \(S_1\) and \(r\) were built by an owned subhistory containing a nontrivial binding construction, the binding of a persistence component to a continuity subnetwork, which held \(P\) as a represented target and prepared \(r\) for use on \(P\), and \(c\) is not in the prior repertoire, then \(q\) represents \(c\) directed at \(P\) by (R), and (G) holds. If that subhistory's change \(\Delta\) repairs the obligation "possess a deployable account of re-emergence after occlusion" while protecting "predict displacements correctly," through an active route that runs through \(q\)'s representation of \(c\), then (P) holds, \(c\) is in \(\operatorname{Result}(\Delta)\), since \(q\) represents it and the history of \(\Delta\) produced \(q\), and \(\operatorname{ProducesVia}\) holds; and if, besides, the judgments are stated that the surprise at the re-emergence is a difficulty the episode recognizes and that \(q\)'s representation of \(c\) is integrated into the problem-directed activity of predicting where the things re-emerge, then, since the account is adequate on its contract and deployable, (EK) holds.
  
  The swap edit is invisible in the sensory field and leaves every occupancy prediction unchanged. Two different claims meet here, and they come apart. Within \(S_1\), the two persistence components are of one kind on the extended contract, which admits each edit addressed to one thing for the other as well: the correspondence that exchanges each edit addressed to one thing with its counterpart for the other carries each component's signature onto the other's (Part II). Between candidates, set \(t_1\) beside the rival that is \(S_1\) with its two things' labels exchanged, so that the first persistence component is anchored to the second thing's continuity and the second to the first's, while every edit is translated as \(t_1\) translates it. On a contract of sensory changes alone, the baseline, the occlusion and the swap, nothing separates the two, and by Derivation 2 they agree there. Neither is an account on that contract: the last occupancy is \(\{3,5\}\) under every one of those changes, so non-circular dependence fails. On the extended contract, displacing the first thing separates them: the target's first thing moves, while the rival moves the model thing that it ties to the target's second thing, and (F2) fails. A rival that also exchanges how the edits are translated is no rival but a recoding of \(t_1\) (Derivation 8). So a claim that "component 1 is really thing 1" has content exactly when the contract contains a change addressed to one thing and not the other. On sensory changes alone it has none: identity, at that grain, is exhausted by trajectory. That is not a defect of \(S_1\); it is the correct report.
  

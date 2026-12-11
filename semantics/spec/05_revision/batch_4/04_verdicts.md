@@ -2,7 +2,7 @@
 title: "CFS revision, batch 4 (the reasoner): the sceptic's verdicts on the amendments"
 created: 2026-12-11
 status: draft
-method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. The sceptic did not run the kernel, the harness, the test suite or the earlier batches' scripts, did not search candidate universes beyond one port of two values per organization, and read the research notes only through the stock-take reports. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it."
+method: "LLM-assisted. One fresh research agent built the candidate draft from the amendments, tried to find a counterexample to every derivation and attack the batch touches, checked every changed clause against the unchanged text, and checked that each amendment does what its finding and the recorded answer say and no more. An amendment the sceptic could not confirm does not stand. The sceptic did not run the kernel, the harness, the test suite or the earlier batches' scripts, did not search candidate universes beyond one port of two values per organization, and read the research notes only through the stock-take reports. No second sceptic checked a verdict, except in the re-check that the last section records if there was a repair round. The repository owner has not reviewed it. After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result."
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
 baseline: "semantics/claude_fable_semantics.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
@@ -508,3 +508,194 @@ The drafter's section 9 rightly sends back items 1 to 11. Missing from it, and w
 - Derivation 11 and the paragraphs batches 1 to 3 repaired were read only where an amended paragraph reads them.
 - The research notes were read only through the stock-take reports 06 to 08, and the book only at pages 191, 211 and 379 and at the drafter's quotations.
 - No kernel, harness or test code was run, and no earlier batch's script was run.
+
+## 9. Re-check after the repair round
+
+A second sceptic, LLM-assisted, re-checked once every item the first sceptic faulted. In this section *the draft* is the candidate draft built after the repair round from the later text and the amendment files of batches 1 to 4, `.superpowers/audit/2026-12-10-revision/revision/batch_4/candidate_recheck/cfs_revision_draft.md` (168 amendments applied, no refusal; its body is the same as the repair agent's candidate). Draft line numbers in this section are lines of that file, and they agree with the line numbers used above, because no line moved. *Ruling k* is ruling k of batch 4 in the ledger, section 8. The owner has reviewed none of the amendments.
+
+Method. I read the repair round (section 11 of `03_amendments.md`), every corrected and new amendment as it stands in the draft, the clauses each one reads (Part II at draft lines 111 and 125 to 129, Part IV at draft lines 244 to 270 and 292 to 311, Part V at draft lines 334 to 348, Parts IX to XIV, and Derivations 5, 6 and 10), and the rulings. I ran the repair round's scripts (`b4r_inert_sufficient.py`, `b4r_reasoner_repaired.py`, and `b4r_text_checks.py` with the draft's path as argument) and the first sceptic's `sk_b4_inert_cases.py`; each exits 0. I wrote one script, `scripts/sceptic/sk_b4r_recheck.py`, which runs in about a second: part 1 searches the sufficient condition for an inert pair over every port map on a three-value port (a universe the repair round did not search), and part 2 is a finite model of the completion rule for the institutional case. Part 1 finds no counterexample in 640 duplicate cases and 352 no-op cases; that is evidence on that universe, not a proof. I did not re-read the research notes, the stock-take or the book, because no ruling or correction in this round turns on a reading I could not take from section 9 of the amendments file, which quotes them.
+
+| Item | First verdict | After the repair | Reason in one sentence |
+|---|---|---|---|
+| 4.04 | stands with correction | repaired | A port factor held fixed is now marked with what Parts II and III give: its assigning component is declared background, or the contract admits no pair that changes it. |
+| 4.13 | stands with correction | repaired | The map now sends the parts of the objection that carry its four elements to distinct parts of the response, and the undefined *parts that take those roles* is gone. |
+| 4.18 | stands with correction | repaired | The false clause is withdrawn and the verdicts that read independence of origin are named, the received leaf of draft line 538 among them. |
+| 4.20 | stands with correction | repaired | The integration judgment is a declared input of a deployment claim, so every conjunct of Deploy is a primitive, an index, a declared input or defined, and Derivation 6 holds as stated. |
+| 4.23 | does not stand | repaired | The description is now a sufficient condition that both counterexamples fail, a wider search finds no case that meets it and is not inert, and the unproved converse is withdrawn. |
+| 4.27 | stands with correction | repaired | ProducesVia now requires the route to run through the carrier's representation of the content, in the sceptic's words. |
+| 4.29 | stands with correction | repaired | The practice's provenance at the lineage is now stated from the process that prepared the retained variant, case by case, and each case agrees with Part IV's clauses read in order. |
+| 4.31 | does not stand | repaired | The verdict is now stated for each of the three cases and the clause can apply, though one phrase, taken from ruling 4, says *a conjunct depends* where the completion rule says *the verdict depends*. |
+| 4.32 | stands with correction | repaired | Group capability is attributed only as owned capability, which draft line 654 defines. |
+| 4.38 | stands with correction | repaired (withdrawn) | The separate entry for an institutional record is withdrawn, as ruling 4(e) says, and no verdict needs it. |
+| 4.39 | does not stand | repaired | The completeness sentence is withdrawn, the missing inputs are listed, and an input another Part names as declared is read by the completion rule. |
+| 4.49 | stands with correction | repaired | The final presenter's attribution is in the words of draft line 582. |
+| 4.51 | stands with correction | repaired | The proof says that the representation of the contract-content declares its class and interpretation, and no longer that every representation claim does. |
+| 4.53 | stands with correction | repaired | Derivation 5's examples now meet the condition of draft line 572, and *and with it* is written. |
+| Substantive question construction (derivation row) | refuted | repaired | The refuted characterization is now a sufficient condition that holds on every case searched, and no converse is claimed. |
+| Derivation 6 (derivation row) | refuted | repaired | With the two judgments declared inputs, every predicate the batch takes up reaches the primitives, the indices or the declared inputs. |
+| Completion rule over this batch's inputs (derivation row) | refuted for the record | repaired | No record is listed any more; an unstated institutional organization is an unsupplied part of an organization, which draft line 714 makes missing. |
+| Conflicts with the unchanged text, 1 to 8 (section 4 above) | eight conflicts | repaired | Each of the eight is removed by the corrected amendment that answers it; the check of each is under that amendment. |
+| Sibling clauses left open (section 4 above) | four left open | repaired | Draft lines 280 and 595 are tied to the text's notions (4.61, 4.60), and the two clauses that ruling 5 leaves as they are are reported to the owner in section 9 of the amendments file. |
+| Changes in what the theory claims without a recorded answer (section 5 above) | three | repaired | 4.31 no longer makes the five organizations conditions, 4.39 no longer blinds the completion rule, and 4.18's clause is withdrawn. |
+| Table of outcomes (section 6 above) | five rows wrong | repaired | C-02, C-06, C-10, A-04, C-01 and N4-07 now name the amendments that close them, and each of those amendments stands. |
+| Restating sentences (section 7 above) | three missed | repaired | Draft lines 51 and 710 hold under the corrected 4.20, draft line 45's inputs are listed, and draft line 35 is left by ruling 11. |
+| Section 9 of the amendments file (section 7 above) | six items missing | repaired | Items 1 to 4, 6, 7, 8, 9 and 11 of that section now report each point the first sceptic named. |
+
+### 4.04
+
+Checked: the case the objection names, a setting factor that is a port and is held fixed. The new sentence gives two ways of marking it, both from Parts II and III: where a component assigns the port (each port is assigned by at most one component, draft line 111), that component is declared background, which draft line 127 permits; where no component assigns it, the contract holds it fixed.
+
+Draft line 197: "a port that no component assigns is held fixed by the contract, whose stated scope admits no pair that changes it"
+
+No new marking is introduced, and the owner's sentence (*must admit a change to it or mark the factor as fixed background*) is kept. Section 9, item 8 of the amendments file reports both consequences: declaring the assigning component background holds fixed every port it assigns, and every account of a question whose target holds a factor said to matter must be faithful to the factor's edits.
+
+Reason: the objection's case now has a marking, and nothing else in the sentence changed.
+
+### 4.13
+
+Checked: draft line 522 now says that the map sends the parts of the represented objection that carry its target, alleged defect, grounds and connection, the four elements Bearing names (draft line 512), to distinct parts of the response suborganization, and that the dependence runs from the part that receives the connection. The word *roles* is not used for the four. The rule half is unchanged:
+
+Draft line 522: "the rule component by which the response suborganization operates"
+
+*Distinct parts* is an ordinary word for components or ports of the suborganization; it introduces no undefined name the verdict reads.
+
+Reason: N4-07 is closed in both halves.
+
+### 4.18
+
+Checked: draft line 540 against draft line 538. The withdrawn clause is gone, and the option is kept:
+
+Draft line 540: "No verdict of the semantics counts receipts, and shared origin is recorded for criticism of a claim that its receipts are independent."
+
+The paragraph then names where a verdict reads the relation: the rule that a reconstructed record or generated support is not a receipt (draft line 536), the received leaf's independently held reliability leaf (draft line 538), and the rule that a later record is no independent witness to a carrier's history (draft line 311). Amendment 4.63 places the relation in the dependence order under the usability of a receipt and the recovery of a carrier's history (draft line 718), and amendment 4.61 points draft line 280 at the relation without making it a verdict place, which agrees with *No verdict ... counts receipts*. The case of the objection, a received leaf whose reliability leaf shares its origin, is now unusable by a verdict the paragraph names.
+
+Reason: the conflict with draft line 538 is removed, and the recorded option (R4.5, option B) is drafted without the withdrawn clause.
+
+### 4.20
+
+Checked: draft line 549 now makes the judgment that a representation is integrated into problem-directed activity a declared input of a deployment claim, stated with its ground, with the completion rule applied:
+
+Draft line 549: "and a declared input of a deployment claim (Part XIV), as the use task \(U\) is"
+
+The reference to Derivation 6 is gone. The judgment is listed at draft line 712 (amendment 4.64) and placed under Deploy at draft line 718 (amendment 4.62). Derivation 6's claim (draft line 809) is unchanged and now holds for Deploy, and so for (New), (G) and (EK), which read it. Draft line 51 (*Everything else is derived*) and draft line 710 also hold, since what is not derived is a primitive, an index or a declared input. The companion judgment of a recognized difficulty (amendment 4.59, draft line 584) is drafted the same way, as ruling 3 asks. The only positive verdict in this batch's parts that reads Deploy, Derivation 10's step to (EK), now states both judgments as hypotheses (amendment 4.65). Derivation 10 also opens with a sentence that the episode deploys a representation (draft line 843); that sentence describes the episode and gives no verdict, so I do not count it as a positive verdict, but the final check may wish to read it.
+
+Reason: Derivation 6 holds as stated, which was the objection.
+
+### 4.23
+
+Checked: the two counterexamples, the controls, the ruling and the sufficient direction.
+
+Draft line 572: "An unchanged answer alone does not make a pair inert"
+
+The sufficient condition now requires a matched pair in the contract at the same boundary (the unedited pair only where it is itself in the contract), equal solutions for each set of active components and for the whole, and readings that agree solution by solution. Case B fails the first requirement and case Q the third; the controls meet the condition and are inert (`b4r_inert_sufficient.py`, claims 1 to 4). The repair departs from ruling 5's words: the ruling asked for equal answers, and the repair asks for equal readings. I agree with the departure. Case Q' of `b4r_inert_sufficient.py` (claim 5) is a renamed duplicate whose readings differ while the operation on sets of readings forgets the difference, so the answers agree, and it is not inert: translating it as the matched pair makes the induced reading ill defined at one model pair (draft line 348), and the identity fails (F2). A condition that is sufficient must therefore be at least as strong as the repair's; the stronger condition entails the ruling's, so nothing the ruling meant to admit as inert is wrongly excluded from the description, which is in any case only sufficient.
+
+I re-derived the sufficient direction: translate the added pair as the matched pair; each side of (F1) and (F2) is the side at the matched pair; the induced reading stays well defined, because the two pairs share one translation and their readings agree; and the induced answer is the matched pair's, which is the added pair's. The argument needs no composition condition on a transport's translation of edits, because Part IV states none (draft lines 244 to 250; the one-to-one conditions of draft line 764 are hypotheses of Derivation 2's corollary only). My script searched what the repair round did not, every port map on a three-value port, many-to-one maps included: 640 duplicate cases and 352 no-op cases meet the condition, and every candidate on the smaller contract extends (`sk_b4r_recheck.py`, claims 1 and 2). This is evidence, not a proof; composite edits and partly exposed anchors were not searched. The converse (*any other added pair is not inert*) is withdrawn, as ruling 5(b) asks, and the invariance-contrast sentence is stated as the ruling words it.
+
+Reason: the description that was refuted is now a sufficient condition that both counterexamples fail and that holds on every case searched.
+
+### 4.27
+
+Checked: draft line 608 requires that the active route run through the representation of \(c\) by the deploying carrier, and says what that means: at the carrier the route depends on a distinction that the representing transport translates, so that holding the representation fixed while the rest of the carrier changes leaves the repair as it was. These are the first sceptic's words. Draft line 595's third attribution now points at ProducesVia (amendment 4.60), and Derivation 10's hypothesis is that the route runs through \(q\)'s representation of \(c\) (amendment 4.55).
+
+Reason: the definition is the recorded option's *through deployment of the account*.
+
+### 4.29
+
+Checked: draft line 610 now gives the practice, at the lineage, the provenance that Part IV's clauses, read in order under the lineage's boundary, give it from the process that prepared the retained variant.
+
+Draft line 610: "no clause before the accidental one applies, and the practice is accidental at the lineage"
+
+I read each case against draft lines 258 to 270. An episode whose construction witness prepares the variant with the practice or its target represented meets the Constructed clause; a member's selected or constructed builder meets the Induced clause and gives its kind; an episode without a represented target meets neither Constructed nor Induced, Selected fails because a member of the retaining history represents the practice, and Declared does not apply, so the practice is accidental; unintended variation is accidental. Retention by represented criticism adds nothing, as draft line 270 (amendment 4.08) says. The general sentence also covers a case the list does not name: a member's selection process that prepared the variant gives the practice selected provenance at the lineage, since the critics are not in that selection's history. The text does not list this case, but it follows from the general sentence, so I do not count it as a gap. The repair's script gives the five named cases. Section 9, item 1 of the amendments file reports the consequence ruling 6 asks for, without softening it: a practice kept by represented criticism gets less at the lineage than one kept by comparisons nobody represents only where its retained variants arose by unintended variation or were prepared in an episode without a represented target.
+
+Reason: the case left open is now stated, and the accidental sentence and its consequence are kept.
+
+### 4.31
+
+Checked: the three cases ruling 4 names, and the case the first sceptic built.
+
+Draft line 612: "the attribution is unsettled exactly where a conjunct of (EK) depends on it (Part XIV)"
+
+Draft line 714: "depends on its missing inputs when two joint ways of supplying them, each consistent with what has been supplied, give different verdicts"
+
+The clause can now apply: an organization the attribution does not state is an unsupplied part of the institution's organization, which draft line 714 makes a missing input, and the text names one conjunct that reads one organization (deployment, through the retrieval routes of draft line 652), which ruling 4(d) allows. Where all five are stated, and where one is stated absent, the verdict is (EK)'s; so C-06's case, an institution that meets (EK) and has no organization for correction, is attributed knowledge, and the paragraph no longer has two readings. The five are not conditions of the attribution, so the change toward option B is gone.
+
+One phrase does not match the completion rule. Where an unstated organization is read by one conjunct and another conjunct of (EK) fails, draft line 714 gives a settled negative verdict, but draft line 612, read literally, says the attribution is unsettled, because a conjunct depends on it (`sk_b4r_recheck.py`, claim 4; the repair's own script, `b4r_reasoner_repaired.py`, gives the settled negative verdict, which is the reading of draft line 714). The phrase is ruling 4(c)'s own wording, and the same ruling says that the general rule of Part XIV applies *and nothing more*, so the paragraph's citation of Part XIV points the reader to the right rule. Under the instruction for this round, a ruling's wording is not a fault of the repair, so I judge the amendment repaired and report the phrase as a doubt for the owner and for the final check. Changing *a conjunct of (EK) depends on it* to *its verdict depends on it* would remove the doubt and change no verdict that draft line 714 gives.
+
+Reason: the clause applies, the three cases have stated verdicts, and the one wording point is the ruling's and goes to the owner.
+
+### 4.32
+
+Checked: draft line 652 against draft line 654.
+
+Draft line 652: "the capability is attributed to the group only as owned capability under its boundary (Owned capability, below)"
+
+Owned capability admits an owned retained realization or an owned finite construction of one, so the narrowing is gone.
+
+Reason: the conflict is removed in the sceptic's words.
+
+### 4.38
+
+Checked: the amendment is withdrawn, and the list at draft line 712 names no record of an institutional attribution (`b4r_text_checks.py`). The statement of the five organizations belongs to the boundary declaration, which the list already names, and an unstated organization is missing under draft line 714. Section 5 of the amendments file gives C-06 the outcome *amended* by 4.31 alone, which is right now that 4.31 stands.
+
+Reason: the withdrawal is what ruling 4(e) asks, and the finding has the right outcome.
+
+### 4.39
+
+Checked: the sentence that called the list complete is withdrawn. The list now holds the declared use task and the integration judgment (draft line 549), the contrasts of an active route (draft line 508), the judgment of a recognized difficulty (draft line 584), the convention of a declared recoding (draft line 500), the input domain and the starting configurations (draft lines 648 and 656), and Part 0's inputs (draft line 45), and it ends:
+
+Draft line 712: "An input that another Part names as declared, stated or independently specified for a claim is an input of that claim as the listed ones are"
+
+So a claim missing its use task or its contrasts is unsettled by draft line 714 where its verdict depends on the input, which removes the change the first sceptic reported. `b4r_text_checks.py` gives every line of the theory that uses the words declared, stated, specified or supplied a disposition, and I ran it on my draft: every claim holds. Two small points remain for the final check, and neither is a fault of the repair. First, the list says of Part 0's inputs that no definition of the semantics reads them; a measure of worth is not the normative relation, which draft line 614 takes as a declared input wherever a claim invokes worth, so the sentence is true, but a reader may confuse the two. Second, the explanatory contents and challenges of draft line 687 are *specified independently of the candidate*; the repair does not list them, and the new last sentence reads them as inputs if they are specified for a claim, so the completion rule is not blind to them either way.
+
+Reason: the false completeness claim is gone and the omitted inputs are listed or reached.
+
+### 4.49
+
+Checked: draft line 742 now says *that a final presenter does not inherit ownership of every contribution it reports (Part X)*, the words of draft line 582. The other forced attributions are in the body: anticipated or imagined critics are inside the boundary (draft line 580), relay gives (EK) to no one (draft line 610), outside contributions stay outside (draft line 580), and no individual capability is inferred from a group's (draft line 652).
+
+Reason: the misstatement is corrected.
+
+### 4.51
+
+Checked: draft line 803.
+
+Draft line 803: "A representation of the contract-content declares its map class and its interpretation (Part IV)."
+
+In an existential proof this states what the representation used declares; it makes no claim about representation claims in general.
+
+Reason: the false clause is removed.
+
+### 4.53
+
+Checked: Derivation 5's examples at draft line 803 are now a renamed duplicate that the query reads as it reads the pair it duplicates, and a pair whose solutions and readings are those of the unedited pair of a boundary at which that pair is in the contract. Each meets the sufficient condition of draft line 572 (a renamed duplicate has the matched pair's solutions, as draft line 572 says). *And with it* is written.
+
+Reason: the examples now meet the corrected condition.
+
+### Derivation and attack rows
+
+Checked: Derivation 6 holds as stated (see 4.20). The completion rule reaches every input this batch declares: the restatement judgment, the two judgments of ruling 3 (`b4r_reasoner_repaired.py` gives unsettled where the judgment is unstated and the rest holds, and a settled negative verdict where another condition fails), the inputs of 4.39, and an unstated institutional organization (see 4.31 for the one wording point). The substantive test's sufficient condition holds on every case searched (see 4.23). Derivation 10's closing paragraph follows on its stated hypotheses with ProducesVia as corrected: \(q\) represents \(c\) and the history of \(\Delta\) produced \(q\), so \(c\in\operatorname{Result}(\Delta)\); the route runs through \(q\)'s representation of \(c\), so ProducesVia holds; and the two judgments are stated, so Deploy and the complete episode have what they read. Deployability is still asserted, and the declared use task of Deploy is not named in the paragraph, as before this batch.
+
+Reason: each refuted row now holds on the text as amended.
+
+### Conflicts, sibling clauses, unrecorded changes, table and restating sentences
+
+Checked: each of the eight conflicts of section 4 above is removed by the corrected amendment that answers it (4.18, 4.39, 4.20, 4.31, 4.32, 4.49, 4.04 and 4.23, in that order). Of the four sibling clauses, draft line 280 now points at the shared-origin relation (4.61), draft line 595 at ProducesVia (4.60), and the last sentence of draft line 572 and clauses 3 and 4 are left as they are by ruling 5 and reported in section 9, items 2 and 3 of the amendments file, in plain words: a question that differs from every prior only in its inquiry obligations or target coupling meets no clause unless the candidates change, and an empty repertoire is met with nothing to compare. The three unrecorded changes of section 5 above are gone (see 4.31, 4.39 and 4.18). The table of outcomes now names amendments that stand for C-02, C-06, C-10, A-04, C-01 and N4-07. Draft lines 51 and 710 hold (see 4.20); draft line 45's inputs are listed (see 4.39); draft line 35 is left by ruling 11. Section 9 of the amendments file now states each item the first sceptic found missing, including the consequences ruling 11 lists for R4.2, R4.3, R4.6, R4.8 and R4.10.
+
+Reason: each point is answered by an amendment that stands or by a report that ruling 5 or ruling 11 asks for.
+
+### New amendments and small corrections
+
+Checked: 4.59 to 4.65 and the corrections of 4.34, 4.40, 4.54 and 4.55. Each new amendment changes only what its ruling names: 4.59 (draft line 584) mirrors 4.20 for the judgment of a recognized difficulty; 4.60 and 4.61 add one cross-reference each and are marked *wording*, which is right, since neither changes a verdict; 4.62 and 4.63 add entries to the dependence order, which stays well founded (Deploy depends on (R), (CT1), the setting, the use task and the judgment, none of which depends on Deploy); 4.64 adds the two judgments to the list; 4.65 states the judgments as hypotheses of Derivation 10's step to (EK). 4.34 (draft line 699) says how usability is read under an enabling condition; 4.40 (draft line 716) reads plainly; 4.54 adds the initial-state components to the ground. 4.55 names the carrier \(q\), so (EK)'s obligation \(o\) is no longer overloaded in the paragraph, but the paragraph still names the carrier's contract with the letter of Part IV's general notation:
+
+Draft line 843: "its contract \(C_o\) is the set of pairs"
+
+Draft line 299 uses \(C_o\) for the contract of a carrier written \(o\); in a paragraph whose carrier is \(q\), \(C_q\) would match. This is a nit the rename brought, and it changes no verdict.
+
+Reason: the new amendments do what their rulings ask, with the one nit above for the final check.
+
+### Open after the repair round
+
+- Draft line 612 (amendment 4.31): the phrase *unsettled exactly where a conjunct of (EK) depends on it*, which is ruling 4(c)'s wording, disagrees with draft line 714 where an unstated organization is read by one conjunct and another conjunct fails; draft line 714 gives a settled negative verdict there. This is a doubt about the ruling's wording for the owner and the final check, not a fault of the repair; replacing the phrase by *its verdict depends on it* changes no verdict of draft line 714.
+- Draft line 843 (amendment 4.55): the carrier's contract is still written \(C_o\) after the carrier was renamed \(q\); a nit for the final check.
+- Draft line 572 (amendment 4.23): the sufficient condition rests on a hand argument and finite searches with single edits only; composite edits and partly exposed anchors were not searched by either round. The repair's departure from ruling 5's words (equal readings instead of equal answers) is a point the owner may wish to confirm.
+- The points that the repair round itself sends to the owner with no later batch (section 11 of `03_amendments.md`): clauses 3 and 4 under ruling 5's gate, the empty repertoire and the last sentence of draft line 572, the classes of draft line 687, and draft line 714's list of verdict kinds. They are consequences of recorded answers and rulings, not faults found in this round.

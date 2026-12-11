@@ -4,6 +4,42 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-11
 
+### CFS revision: batch 4 (the reasoner) done; all four batches are assembled
+- `semantics/spec/05_revision/batch_4/`: the analysis (the fifteen findings of the audit
+  re-checked; seven new findings; fourteen determined repairs; thirteen questions),
+  sixty-four amendments, the sceptics'
+  verdicts and the list of what the harness would need. The amendments change Part 0 (the
+  sentences on questions as inputs and on creativity), the setting index, the provenance
+  clauses, the restatement judgment, reason use, standing, receipts and shared origin,
+  deployment, substantive question construction, episodes, production through an account,
+  lineages, institutions, group capability, usability, Part XIV (declared inputs and the
+  dependence order), Attacks A, E and F, and Derivations 5 and 10.
+- `semantics/spec/05_revision/draft/`: the draft after batch 4, generated from the later
+  text and the amendments of batches 1 to 4 (168 amendments; 870 lines in, 873 out; no line
+  of the draft moved in batch 4). Neither the later text nor the baseline was edited, and
+  nothing under `src/` or `tests/` changed.
+- Thirteen questions that change what the theory claims were answered in the owner's place
+  and can be reversed (ledger, table "Questions of the repair batches", R4.1 to R4.13).
+  Fifteen rulings, the sceptics' doubts about the answers and what is open are recorded
+  under that table.
+- The first sceptic let 44 of the 58 drafted amendments stand, asked for a correction in 11
+  and found that 3 do not stand. The one repair round corrected them, withdrew one amendment
+  and added seven; the re-check found every faulted point repaired.
+- Two recommended options could not be drafted soundly as the analysis worded them (the five
+  organizations of an institution, R4.9; the words for a problem, R4.11), and the rulings say
+  how each was drafted instead. Three judgments are now declared inputs: that a component
+  does not merely restate the answer, that a representation is integrated into
+  problem-directed activity, and that an episode contains a recognized difficulty.
+- The answer that costs most is R4.3. Under it a practice kept by criticism that represents
+  it is accidental at the lineage, and so represents nothing there, where its retained
+  variants arose by unintended variation or were prepared in an episode with no represented
+  target. No amendment softens this; the ledger states it and the option the owner may
+  prefer.
+- Left for the closing batch after the final check: one phrase on an unstated organization
+  of an institution (draft line 612) and one letter in Derivation 10 (draft line 843).
+- Cost of batch 4 in agent tokens: 1,329,783 (analysis 150,439; drafting and sceptic
+  586,965; repair round and re-check 592,379). The four batches together: 6,202,294.
+
 ### CFS revision: batch 3 (transports) done
 - `semantics/spec/05_revision/batch_3/`: the analysis (the thirteen findings of the audit
   re-checked, all standing; five new findings from points that batches 1 and 2 carried

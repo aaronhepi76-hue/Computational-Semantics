@@ -710,7 +710,7 @@ before drafting (Decision 4) and can reverse the answer.
 | R4.4 | Should the license, scope and premise relations of standing, and the result and production-via relations of created knowledge, be defined, declared as inputs, or left undefined? | A: Define production-via as production whose active route passes through deployment of the account, and result as the contents the change's history produced; declare the four standing relations as inputs.; B: Declare all six as inputs.; C: Leave all six undefined and narrow the derivation that every predicate is defined. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | C-02, the undefined names, register entry on these names, ledger item on standing's names |
 | R4.5 | Should receipts that share an upstream source be counted once by a rule, or should the text say that no verdict counts receipts? | A: Add a rule that leaves sharing an origin count once wherever a claim counts receipts.; B: Say that no verdict counts receipts and that shared origin is recorded for criticism. | Option B; the text names where it does require independence of origin (ruling 8 of batch 4 below) | Left to the recommendation (default: least change); the owner can reverse it | C-10, counting part, ledger item on shared origin |
 | R4.6 | Is the repertoire that newness reads made of what the system could deploy at the claim's own setting? | A: Deployment, the repertoire and newness are read at the claim's declared setting, so a content used before only with outside help can be new when the system builds it alone.; B: The repertoire covers every setting, so such a content is not new. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | C-05, newness part |
-| R4.7 | Is an added contrast that changes solutions but not the answer substantive, while a renamed duplicate and a pair that changes nothing are inert? | A: A removed difference counts only if it changes which candidates satisfy fidelity and the question; duplicates and no-op pairs are inert, invariance contrasts are substantive.; B: As A, and invariance contrasts are also inert.; C: Read the clause literally, so every addition is substantive. | Option A; the description of inert pairs is a sufficient condition only, and no converse is claimed (ruling 5 of batch 4 below) | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | A-04, the undefined inert addition, C-01, invariance contrasts, padding exclusion of the question-finding attack, ledger item on the build check and padding |
+| R4.7 | Is an added contrast that changes solutions but not the answer substantive, while a renamed duplicate and a pair that changes nothing are inert? | A: A removed difference counts only if it changes which candidates satisfy fidelity and the question; duplicates and no-op pairs are inert, invariance contrasts are substantive.; B: As A, and invariance contrasts are also inert.; C: Read the clause literally, so every addition is substantive. | Option A; the description of inert pairs is a sufficient condition only, it asks that the readings agree solution by solution, and no converse is claimed (rulings 5 and 12 of batch 4 below) | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | A-04, the undefined inert addition, C-01, invariance contrasts, padding exclusion of the question-finding attack, ledger item on the build check and padding |
 | R4.8 | Must a constructed contract differ substantively from every prior contract available to the episode, rather than from one chosen as closest? | A: Test against each prior in the system's repertoire before the episode.; B: Closest means fewest differing pairs, with each tie tested.; C: The prior is a declared input of the witness. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | C-04, the closest prior |
 | R4.9 | Are access to evidence, interpretation, responsibility, retrieval and correction extra conditions of created knowledge for an institution, or what its record must show? | A: They are what the record of the attribution must show; a record missing one leaves the verdict unsettled where it depends on it.; B: They are five further defined conjuncts for institutions.; C: Leave them and say they are named, not defined. | Option A as ruling 4 of batch 4 below reads it: the five organizations are stated with the boundary declaration and are not further conditions, because the option could not be drafted as worded | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | C-06, the institutional conditions |
 | R4.10 | Should the text represent a question whose constraints are still open, or leave that open and say so? | A: Represent it as a contract-organization with several solutions, so closing a constraint can be a construction.; B: Say question-finding is represented once contract and query are fixed. | Option B | Left to the recommendation (default: least change); the owner can reverse it | register entry on open-constraint questions |
@@ -1155,18 +1155,198 @@ The rule is the one stated for batch 1: take the option that the owner's own tex
 recorded decisions support best and, where they do not decide, the option that changes least
 in what the theory claims. Rulings 1 and 2 were made on the analysis, before the drafting,
 and rulings 3 to 11 on the sceptic's verdicts, before the repair round; the files of batch 4
-cite them by number. Each ruling can be reversed by the owner.
+cite them by number. Rulings 12 to 15 were made on the re-check, after the repair round, and
+no file of the batch cites them. Each ruling can be reversed by the owner.
 
 | No. | Ruling in one plain sentence | Ground | Carried out by |
 |---|---|---|---|
-| 1 | The analysis is taken as it stands although it read neither the stock-take reports, the research notes nor the book: no second analysis is run, the drafter and the sceptic read that material wherever a question or a repair of the batch turns on it, and the sceptic reports for each answer taken what the material shows for it and against it. | The rule of choice reads the owner's text and recorded decisions and then asks which option changes least, so the research and the book cannot choose an option; what they can do is count against an answer, and the owner must see that. A second analysis would cost about as much as the first for a reading the drafter and the sceptic are already told to make. | the drafting and the sceptic's check |
-| 2 | Option A of R4.3 is drafted with its reach stated exactly: the amended text says which transport a bare choice or retention leaves without a provenance of its own, it keeps what the lineage paragraph already gives a member whose own episode prepares or reconstructs the variant, and where Part IV's clauses then give a practice kept by criticism that represents it less, at the lineage, than a practice kept by comparisons nobody represents, the drafter reports that consequence in plain words and does not soften it. | The analysis gives the option's cost as the word "accidental" and does not say what follows from it: an accidental transport makes nothing represent (draft line 311), while a selected one can be directed at a target (draft line 292). The owner should see the consequence as the clauses give it. | the drafting and the sceptic's check |
-| 3 | The two judgments that the answer to R4.11 leaves in ordinary words, that a representation is integrated into problem-directed activity and that an episode contains a recognized difficulty, become declared inputs of the claims that read them, listed in Part XIV and placed in the dependence order; neither phrase is defined, and Derivation 6 is not narrowed. | The sceptic showed that the definition of deployment kept a conjunct that is neither defined, an index nor a declared input, so that Derivation 6 was false as stated. Derivation 6, Part 0 (draft line 51) and draft line 710 are the owner's statement that everything else is derived, and the choice recorded as T-01 keeps it; narrowing the derivation would withdraw part of that statement, and a definition of the word (option A of R4.11, or the book's, Deutsch 2011, p. 191) changes more. The judgment of an account claim (R4.2) and the names of standing (R4.4) were treated the same way. | the repair round of batch 4 |
-| 4 | Option A of R4.9 is drafted so that it can apply: knowledge is attributed to an institution only by (EK) with the institution as the system under its declared boundary; the five organizations are stated with that boundary declaration and are not further conditions; an organization that is not stated leaves the attribution unsettled exactly where a conjunct of (EK) depends on it; one stated to be absent defeats the attribution only where a conjunct of (EK) fails without it; and the separate entry for a record in the list of declared inputs is withdrawn. | The sceptic showed that the clause as drafted could never apply, because no verdict read the record. The owner's sentence (later line 612) says the attribution specifies the five and calls them organizations; Decision 1 adds no institutional requirement; and the analysis's own test of the option is that an institution with no mechanism of correction can know when (EK) holds. | the repair round of batch 4 |
-| 5 | Inertness stays defined through the candidates; the description by solutions becomes a sufficient condition only, restricted as the sceptic requires; the sentence that every other added pair is not inert is withdrawn, and the text says instead that an unchanged answer alone does not make a pair inert; the last sentence of the paragraph and clauses 3 and 4 are left as they are. | The recorded answer to R4.7 is the reading through candidates. The sceptic's two counterexamples refute the description and not the definition; the converse was not proved for composite edits, and no derivation or attack needs it. | the repair round of batch 4 |
-| 6 | Where members keep by represented criticism a variant that a process of Part IV's kinds prepared, the practice has, at the lineage, the provenance that Part IV's clauses, read in order under the lineage's boundary, give it from the preparing process; the retention adds nothing; and where the clauses do not decide a case the text says so and assigns nothing. | Ruling 2 asked for the reach of R4.3's answer to be stated exactly, and the sceptic found this case unstated. A transport's provenance is determined by the process that produced it (draft line 258), and amendment 4.08 says a transport keeps the provenance its preparation gave it; the other reading would make a practice whose variants its members constructed represent nothing at the lineage, which no recorded answer says. | the repair round of batch 4 |
-| 7 | The list of declared inputs gains the inputs the sceptic found missing and any other that the text itself calls declared for a claim; the sentence that calls the list complete is withdrawn, and in its place the paragraph says that an input another Part names as declared for a claim is read by the completion rule as the listed ones are. | The completion rule (draft line 714) reads the list as closed, so an omitted input would escape it. One missed entry falsifies a claim of completeness, and no derivation needs that claim: Derivation 6 reads the dependence order. | the repair round of batch 4 |
-| 8 | The sentence on shared origin keeps that no verdict counts receipts and that shared origin is recorded for criticism, loses the words that it changes no verdict, and names the places where the text itself requires independence of origin, the reliability leaf of a received claim among them. | The recorded answer to R4.5 is that nothing counts receipts, which stays true. The drafted clause said more than that answer and contradicted draft line 538. | the repair round of batch 4 |
-| 9 | A setting factor that is a port is held fixed by what Parts II and III already give: the component that assigns it declared as background, or, where no component assigns it, a contract whose stated scope admits no pair that changes it; no new marking is introduced. | Declared background consists of components (draft line 127), so the drafted sentence could not be met for a port. Each port is assigned by at most one component (draft line 111), and the owner's sentence that such a claim must admit a change or mark the factor as fixed background stays. | the repair round of batch 4 |
-| 10 | Amendments 4.13, 4.27, 4.32, 4.49 and 4.51 are corrected as the sceptic says; Derivation 10's closing paragraph follows the corrected definition of ProducesVia, and the sentence on a repair produced through use of an account (draft line 595) is tied to ProducesVia by a cross-reference. | The sceptic's corrections; no choice is open. The answer recorded for R4.4 defined ProducesVia from the sentence at draft line 595. | the repair round of batch 4 |
-| 11 | The small faults the sceptic names under amendments that stand (4.34, 4.40, 4.54) are corrected without changing a verdict; amendment 4.50 and Part 0's sentence on finding a question stay as they are; the table of outcomes and the list of what is sent back are brought into line, with the consequences the sceptic reports. | Amendment 4.50 uses the words of the recorded option, and Part 0's sentence already defines a question as its target, scope and query. No recorded answer is contradicted by the rest. | the repair round of batch 4 |
+| 1 | The analysis is taken as it stands although it read neither the stock-take reports, the research notes nor the book: no second analysis is run, the drafter and the sceptic read that material wherever a question or a repair of the batch turns on it, and the sceptic reports for each answer taken what the material shows for it and against it. | The rule of choice reads the owner's text and recorded decisions and then asks which option changes least, so the research and the book cannot choose an option; what they can do is count against an answer, and the owner must see that. A second analysis would cost about as much as the first for a reading the drafter and the sceptic are already told to make. | no amendment; section 9 of the amendments file and section 5 of the verdicts file report, answer by answer, what the research and the book show |
+| 2 | Option A of R4.3 is drafted with its reach stated exactly: the amended text says which transport a bare choice or retention leaves without a provenance of its own, it keeps what the lineage paragraph already gives a member whose own episode prepares or reconstructs the variant, and where Part IV's clauses then give a practice kept by criticism that represents it less, at the lineage, than a practice kept by comparisons nobody represents, the drafter reports that consequence in plain words and does not soften it. | The analysis gives the option's cost as the word "accidental" and does not say what follows from it: an accidental transport makes nothing represent (draft line 311), while a selected one can be directed at a target (draft line 292). The owner should see the consequence as the clauses give it. | 4.06, 4.07, 4.08, 4.28, 4.29; section 9, item 1 of the amendments file |
+| 3 | The two judgments that the answer to R4.11 leaves in ordinary words, that a representation is integrated into problem-directed activity and that an episode contains a recognized difficulty, become declared inputs of the claims that read them, listed in Part XIV and placed in the dependence order; neither phrase is defined, and Derivation 6 is not narrowed. | The sceptic showed that the definition of deployment kept a conjunct that is neither defined, an index nor a declared input, so that Derivation 6 was false as stated. Derivation 6, Part 0 (draft line 51) and draft line 710 are the owner's statement that everything else is derived, and the choice recorded as T-01 keeps it; narrowing the derivation would withdraw part of that statement, and a definition of the word (option A of R4.11, or the book's, Deutsch 2011, p. 191) changes more. The judgment of an account claim (R4.2) and the names of standing (R4.4) were treated the same way. | 4.20, 4.59, 4.62, 4.64, 4.65; section 9, item 4 of the amendments file |
+| 4 | Option A of R4.9 is drafted so that it can apply: knowledge is attributed to an institution only by (EK) with the institution as the system under its declared boundary; the five organizations are stated with that boundary declaration and are not further conditions; an organization that is not stated leaves the attribution unsettled exactly where a conjunct of (EK) depends on it; one stated to be absent defeats the attribution only where a conjunct of (EK) fails without it; and the separate entry for a record in the list of declared inputs is withdrawn. | The sceptic showed that the clause as drafted could never apply, because no verdict read the record. The owner's sentence (later line 612) says the attribution specifies the five and calls them organizations; Decision 1 adds no institutional requirement; and the analysis's own test of the option is that an institution with no mechanism of correction can know when (EK) holds. | 4.31; 4.38 withdrawn; section 9, item 7 of the amendments file; one phrase is corrected by ruling 13 |
+| 5 | Inertness stays defined through the candidates; the description by solutions becomes a sufficient condition only, restricted as the sceptic requires; the sentence that every other added pair is not inert is withdrawn, and the text says instead that an unchanged answer alone does not make a pair inert; the last sentence of the paragraph and clauses 3 and 4 are left as they are. | The recorded answer to R4.7 is the reading through candidates. The sceptic's two counterexamples refute the description and not the definition; the converse was not proved for composite edits, and no derivation or attack needs it. | 4.23, 4.53; section 9, items 2 and 3 of the amendments file; the condition is the one ruling 12 records |
+| 6 | Where members keep by represented criticism a variant that a process of Part IV's kinds prepared, the practice has, at the lineage, the provenance that Part IV's clauses, read in order under the lineage's boundary, give it from the preparing process; the retention adds nothing; and where the clauses do not decide a case the text says so and assigns nothing. | Ruling 2 asked for the reach of R4.3's answer to be stated exactly, and the sceptic found this case unstated. A transport's provenance is determined by the process that produced it (draft line 258), and amendment 4.08 says a transport keeps the provenance its preparation gave it; the other reading would make a practice whose variants its members constructed represent nothing at the lineage, which no recorded answer says. | 4.29; section 9, item 1 of the amendments file |
+| 7 | The list of declared inputs gains the inputs the sceptic found missing and any other that the text itself calls declared for a claim; the sentence that calls the list complete is withdrawn, and in its place the paragraph says that an input another Part names as declared for a claim is read by the completion rule as the listed ones are. | The completion rule (draft line 714) reads the list as closed, so an omitted input would escape it. One missed entry falsifies a claim of completeness, and no derivation needs that claim: Derivation 6 reads the dependence order. | 4.39, 4.64; section 9, item 9 of the amendments file |
+| 8 | The sentence on shared origin keeps that no verdict counts receipts and that shared origin is recorded for criticism, loses the words that it changes no verdict, and names the places where the text itself requires independence of origin, the reliability leaf of a received claim among them. | The recorded answer to R4.5 is that nothing counts receipts, which stays true. The drafted clause said more than that answer and contradicted draft line 538. | 4.18, 4.61, 4.63; section 9, item 6 of the amendments file |
+| 9 | A setting factor that is a port is held fixed by what Parts II and III already give: the component that assigns it declared as background, or, where no component assigns it, a contract whose stated scope admits no pair that changes it; no new marking is introduced. | Declared background consists of components (draft line 127), so the drafted sentence could not be met for a port. Each port is assigned by at most one component (draft line 111), and the owner's sentence that such a claim must admit a change or mark the factor as fixed background stays. | 4.04; section 9, item 8 of the amendments file |
+| 10 | Amendments 4.13, 4.27, 4.32, 4.49 and 4.51 are corrected as the sceptic says; Derivation 10's closing paragraph follows the corrected definition of ProducesVia, and the sentence on a repair produced through use of an account (draft line 595) is tied to ProducesVia by a cross-reference. | The sceptic's corrections; no choice is open. The answer recorded for R4.4 defined ProducesVia from the sentence at draft line 595. | 4.13, 4.27, 4.32, 4.49, 4.51, 4.55, 4.60 |
+| 11 | The small faults the sceptic names under amendments that stand (4.34, 4.40, 4.54) are corrected without changing a verdict; amendment 4.50 and Part 0's sentence on finding a question stay as they are; the table of outcomes and the list of what is sent back are brought into line, with the consequences the sceptic reports. | Amendment 4.50 uses the words of the recorded option, and Part 0's sentence already defines a question as its target, scope and query. No recorded answer is contradicted by the rest. | 4.34, 4.40, 4.54; sections 5 and 9 of the amendments file |
+| 12 | The description of inert pairs asks that the query's readings at the added pair and at the matched pair agree solution by solution, where ruling 5 asked only that the two answers be equal. | The repair round found a renamed duplicate whose readings differ while its answers agree and which is not inert (case Q' of `b4r_inert_sufficient.py`). The re-check confirmed the case and searched every port map on a port of three values without finding a pair that meets the stronger condition and is not inert. The stronger condition entails the one ruling 5 worded, and the description is a sufficient condition only, so no verdict turns on which pairs it names. | 4.23 as the repair round left it |
+| 13 | Two small corrections are made in the closing batch after the final check and not in a second repair round. At draft line 612 the attribution of knowledge to an institution is unsettled exactly where its verdict depends on the organization that is not stated, which are the words of the completion rule; the draft says where a conjunct of (EK) depends on it. At draft line 843 the contract of the carrier that amendment 4.55 renamed is written with the carrier's new letter. | The first phrase is ruling 4's own wording. The re-check showed that it and the completion rule (draft line 714) give different verdicts where one conjunct reads the unstated organization and another conjunct fails: the rule gives a settled negative verdict. Ruling 4 meant the rule of Part XIV and nothing beyond it, and the paragraph cites Part XIV. The second is a slip that the renaming left. The design gives a batch one repair round. | the closing batch after the final check |
+| 14 | Five points that the repair round and the re-check name without faulting an amendment go to the final check: the explanatory contents and challenges of draft line 687 are not in the list of declared inputs; draft line 714 lists the kinds of verdict that the completion rule reaches and can be read as closed; Derivation 8 does not say of the two judgments of ruling 3 what draft line 362 says of the restatement judgment; Derivation 10's closing paragraph asserts deployability without naming the use task; and Part 0's sentence on its three inputs can be confused with the normative relation. | Each reads a paragraph that an earlier batch wrote, or that this batch changed only by the words its decision needed, and the final check reads the whole draft. | the watch list of the final check |
+| 15 | The scripts of batch 4 that encode a reading the repair round withdrew, or that read the draft of their own round from a working folder that the repository does not hold, are kept as records and not changed. | Each still exits 0, section 4 of the amendments file marks the two superseded claims, and the draft that the repair round's and the re-check's scripts read is, byte for byte, the draft as batch 4 leaves it. A change to a script alone would need a further agent run. | "what is open" below |
+
+Batch 4 had one repair round, as the design says. Its re-check found every faulted point
+repaired. It raised one doubt about the wording of ruling 4 and found one slip of notation;
+ruling 13 sends both to the closing batch.
+
+### Batch 4: what the sceptics found against the answers taken
+
+No answer was shown to be wrong by a case that the text itself presents. Two recommended
+options could not be drafted soundly as the analysis worded them (R4.9 and R4.11). One needed
+a stronger condition than its analysis gave (R4.7). One costs more than its analysis said
+(R4.3). The first sceptic also read the stock-take reports and the book for each answer, as
+ruling 1 asked. The detail is in section 5 of
+`semantics/spec/05_revision/batch_4/04_verdicts.md` and in section 9 of
+`semantics/spec/05_revision/batch_4/03_amendments.md`. Ids such as F1-7 or E2-11 are the ids
+that the reports under `semantics/audit/09_revision_stocktake/` give their findings, and the
+bracketed Marr tags are the ones those reports give; the book is Deutsch (2011), cited by
+page.
+
+- **R4.1 (a factor that a claim says matters is part of the question's target).** The
+  analysis's evidence holds. One consequence it did not state: every account of such a
+  question must be faithful to the factor's edits, so a claim that a social factor matters
+  cannot be made of a target whose account models the factor coarsely. As drafted, a factor
+  that is a port and is held fixed had no marking. Ruling 9 gives it one from Parts II and
+  III, and declaring the assigning component background holds fixed every port that
+  component assigns, not only the factor.
+- **R4.2 (the judgment that a component does not merely restate the answer is a declared
+  input).** The appropriateness of a scope is treated the same way (draft lines 213 and
+  712). One consequence the analysis did not state: Attack A's defence against a table that
+  encodes every response (draft line 727) now rests on a judgment that the claimant states
+  and the semantics never checks. A critic who holds that the table's entries restate the
+  answer reverses the verdict without any other condition failing.
+- **R4.3 (a bare choice or retention gives no provenance).** This answer costs the most. A
+  practice that members keep by criticism which represents it is accidental at the lineage in
+  two cases: where its retained variants arose by unintended variation, and where they were
+  prepared in an episode in which neither the practice nor its target was represented. An
+  accidental transport makes nothing represent (draft line 311). A practice kept by
+  comparisons that no member represents is selected, and it can represent if its retention
+  depended on tracking (draft line 292). So in those two cases the criticized practice gets
+  less at the lineage than the uncriticized one. In the other cases it is constructed or
+  induced at the lineage (ruling 6), and each member who reconstructs the practice in an
+  episode of their own still has constructed provenance. A further consequence: under
+  amendment 4.07 a proposer paired with a separately written checker that represents its
+  condition is not a selection process, so the programs it keeps have whatever provenance
+  their generation gave them, and are accidental if it gave none (F2-15 [Marr:A]). The book counts
+  against the answer where it calls a holder's choice of whether to enact an idea a further
+  selection process (p. 379), and where it says of a joke created by variation and selection
+  that its funniness was the result of human creativity (p. 373). It counts for the answer
+  where it says that experiment and observation choose between existing theories and are not
+  the source of new ones (p. 32), that the creation of new options is at the heart of
+  decision-making (p. 341), and that evolution within one mind is not meme evolution
+  (p. 394). F2-12 reports that the dispute between blind and sighted variation is unresolved.
+  Option B would give the critic constructed provenance and remove the loss.
+- **R4.4 (production through an account and its result are defined; the four relations of
+  standing are declared inputs).** Draft line 595 already separates a repair produced through
+  use of an account. As drafted, the route had only to pass through the carrier; under
+  ruling 10 it runs through the carrier's representation of the content. Whether a license is
+  social in constitution is contested (F2-2 [Marr:C]), and the answer leaves either source open
+  (amendment 4.16). The owner defined neither Result nor ProducesVia, so both definitions are
+  new.
+- **R4.5 (no verdict counts receipts).** The drafted sentence said that shared origin changes
+  no verdict. Draft line 538 contradicts that: a received leaf is usable only with a
+  reliability leaf held independently of the received claim. Ruling 8 withdrew the words and
+  had the text name where independence of origin is read. The research counts against
+  leaving counting out: combining sources helps only where they are independent (F1-7 [Marr:C]), and
+  whether an individual can discharge dependence on testimony is unresolved (F1-8 [Marr:C]). Option A
+  would count receipts of one origin once wherever a claim counts receipts. X14 stays open.
+- **R4.6 (deployment, the repertoire and newness are read at the claim's declared setting).**
+  For it: draft lines 524 and 551, and the finding that a single reasoner can correct itself
+  (F1-5 [Marr:A]). Against it: an assigned or imagined critic is weaker than an independent one
+  (F1-4 [Marr:A]), and the field may decide what counts as new (F2-14 [Marr:C]), which the text already
+  declines. Two consequences. Origin can be credited at a setting for a content first met
+  with outside help. And a repertoire read at a setting, and with it newness, can rarely be
+  certified for a machine, because novelty can be shown absent but not present (E2-11 [Marr:C]).
+- **R4.7 (a difference counts only if it changes which candidates qualify).** The description
+  by solutions that the drafter wrote called two pairs inert that are not: a pair that
+  changes nothing at a boundary whose unedited pair is not in the contract, and a renamed
+  duplicate under a query that reads the pair. Ruling 5 made the description a sufficient
+  condition and withdrew its converse. The repair round then showed that equal answers do
+  not suffice either, and the condition now asks for equal readings (ruling 12). It rests on
+  an argument by hand and on finite searches with single edits. Two consequences the analysis
+  did not state. Under the gate, clauses 3 and 4 do work only by changing the candidates, so
+  a constructed question that differs from every prior contract only in its inquiry
+  obligations or its target coupling is never substantive, although clause 4 names exactly
+  those (draft line 570). And the audit's sceptic had read clause 3 literally, as met by any
+  added pair; the answer reverses that reading, which is a choice and not a repair.
+- **R4.8 (the test is against every prior contract in the repertoire).** Three consequences.
+  A prior that already holds the constructed contract together with an inert duplicate
+  defeats the construction, which is intended. Where the repertoire holds no contract, the
+  test of draft line 565 is met with nothing to compare, and the owner's last sentence of
+  draft line 572 names a prior that the test does not read. And a test against every prior
+  needs the whole repertoire, which can rarely be certified for a machine (E2-11 [Marr:C]).
+- **R4.9 (the five organizations of an institution).** The option could not be drafted as the
+  analysis worded it. No conjunct of (EK) reads a record, so a record missing an organization
+  could never leave a verdict unsettled. Ruling 4 drafted the option so that it applies.
+  Under it an institution that meets (EK) and has no organization for correction is
+  attributed knowledge. Against the option: the book says that the institutions of science
+  are structured to expose theories to criticism and testing (p. 211); whether a group can
+  know apart from its members is contested, and a collective-intelligence factor failed an
+  independent replication (F1-16 [Marr:C]); and the baseline grades no capacity for correcting error
+  (D4-28). For it: Decision 1. Option B would make the five organizations conditions of the
+  attribution, which moves toward T-08, decided to stay.
+- **R4.10 (a question whose constraints are still open is not represented).** The research
+  identifies ill-defined problems with problems whose constraints are open (E2-2 [Marr:C]) and ties
+  problem finding and the weaknesses of machine discovery to formulation (E2-3 [Marr:C], E2-4 [Marr:A]). So the
+  case the answer leaves unrepresented is the central one in the research on problem
+  finding. Part 0 still says that a question can be found as well as answered and that the
+  semantics represents both (draft line 35). Ruling 11 leaves that sentence, because it
+  defines a question as its target, scope and query.
+- **R4.11 (the words for a problem keep their ordinary sense).** As drafted, the definition
+  of deployment kept a conjunct that was neither defined, an index nor a declared input.
+  Derivation 6 and Part 0's sentence that everything else is derived were then false as
+  stated. Ruling 3 made the two judgments declared inputs. The book defines problems as
+  conflicts between ideas (p. 191), and the owner may prefer a definition; it would change
+  more of what the theory claims than the judgments do.
+- **R4.12 (enabling is usability under enabling conditions).** Nothing was found for or
+  against it.
+- **R4.13 (Part 0's share of creativity is replaced by a claim of equal footing).** Problem
+  finding predicts creativity reliably but weakly in a meta-analysis, and no study measures
+  a share (E2-3 [Marr:C]), which agrees with removing the quantity. The answer removes words the owner
+  wrote: that question-finding is at least half of creativity (later line 37).
+
+### Batch 4: what is open after it
+
+- **Two corrections for the closing batch.** The phrase at draft line 612 and the letter at
+  draft line 843 (ruling 13).
+- **Substantive question construction.** The owner's last sentence of draft line 572 and
+  clauses 3 and 4 are unchanged (ruling 5). Three points follow. A question that differs from
+  every prior only in its inquiry obligations or its target coupling meets no clause. An
+  empty repertoire passes the test with nothing to compare. And no recorded answer covers a
+  prior that is not in the repertoire, which is the case the owner's last sentence names. The
+  sufficient condition for an inert pair is not proved for composite edits or for anchors
+  that expose only some of their ports.
+- **Provenance at the lineage.** Under the answer recorded for R4.3 a practice kept by
+  represented criticism can represent nothing at the lineage in the two cases given above.
+  The owner may prefer option B.
+- **Institutions.** The text names one conjunct of (EK) that reads one of the five
+  organizations: deployment reads the retrieval routes (draft line 652). It asserts no
+  other. Correction is therefore no condition of institutional knowledge, which the book and
+  two findings of the stock-take count against (R4.9 above).
+- **Three judgments are now declared inputs.** That a component does not merely restate the
+  answer, that a representation is integrated into problem-directed activity, and that an
+  episode contains a recognized difficulty. Each is stated with its ground and can be
+  criticized, and the semantics certifies none of them. Derivation 8 does not yet say of the
+  second and third what draft line 362 says of the first (ruling 14).
+- **The list of declared inputs.** It is no longer called complete. The explanatory contents
+  and challenges of draft line 687 are not in it, and draft line 714's list of the kinds of
+  verdict that the completion rule reaches can be read as closed (ruling 14).
+- **Questions with open constraints.** They are not represented (R4.10).
+- **What the batch adds that the owner did not write.** Definitions of Result and ProducesVia
+  (R4.4) and of Enable and Exec (R4.12); the three judgments as declared inputs; the reading
+  of newness at a setting (R4.6); and the removal of the share of creativity from Part 0
+  (R4.13).
+- **Shared origin and objectivity.** Whether receipts of one origin count once (X14) and a
+  positive test of objectivity (X16) stay open.
+- **The record.** The sections of `batch_4/04_verdicts.md` above its section 9 quote the
+  draft as first drafted, and the draft as it stands differs from it at the words the repair
+  round changed. Two claims in the drafter's scripts (`b4d_inert_prior_amended.py` and
+  `b4d_reasoner_amended.py`) encode readings that the repair round withdrew; section 4 of the
+  amendments file marks them as superseded by the scripts whose names begin `b4r_`. Three
+  scripts read the draft of their own round from a working folder outside the repository
+  (`sk_b4_text_checks.py`, `sk_b4r_recheck.py` and `b4r_text_checks.py`; the last takes the
+  draft's path as an argument). Ruling 15 keeps all of them as they are.
+- **What became of the points batch 3 left for batch 4.** Provenance in a lineage is repaired
+  (amendments 4.06 to 4.08, 4.28 and 4.29; question R4.3). Whether a representation claim is
+  a mechanistic claim needed no amendment: draft line 248 already places it among the claims
+  that are not mechanistic. The sentence on a sketch's transport is made conditional on
+  Derivation 11's conditions (amendment 4.40). Derivation 10's closing paragraph follows the
+  definitions as batch 4 leaves them (amendments 4.54, 4.55 and 4.65).
+- **What the kernel would need.** `semantics/spec/05_revision/batch_4/05_harness_follow_up.md`
+  lists ten items. For eight of them the kernel has no code today. The largest is a
+  construction witness that records each prior contract in the repertoire, with tests for
+  inert and non-inert additions (finding D-13).
+- **Cost.** Batch 4 used 1,329,783 agent tokens: the analysis 150,439; drafting and the
+  sceptic 586,965; the repair round and its re-check 592,379. The four batches together used
+  6,202,294.

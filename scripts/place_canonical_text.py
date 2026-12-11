@@ -78,8 +78,8 @@ def main() -> int:
     out_lines = text.split("\n")
     if len(draft_lines) != len(out_lines):
         raise SystemExit("error: the canonical text and the draft differ in their number of lines")
-    first_body_line = len(HEADER_LINES) + 1
-    for i in range(first_body_line - 1, len(draft_lines)):
+    blank_line = len(HEADER_LINES) + 1
+    for i in range(blank_line - 1, len(draft_lines)):
         if draft_lines[i] != out_lines[i]:
             raise SystemExit(f"error: line {i + 1} differs from the draft")
 
@@ -93,9 +93,12 @@ def main() -> int:
         return 0 if same else 1
 
     args.out.write_text(text, encoding="utf-8")
-    print(f"wrote {args.out}: {n_lines} lines; the body begins at line {first_body_line}")
+    print(
+        f"wrote {args.out}: {n_lines} lines; the header is lines 1 to {len(HEADER_LINES)}, "
+        f"line {blank_line} is blank and the text begins at line {blank_line + 1}"
+    )
     print(f"body SHA-256 {digest}")
-    print("every line from the body's first line on is the same line of the draft")
+    print(f"every line from line {blank_line} on is the same line of the draft")
     return 0
 
 

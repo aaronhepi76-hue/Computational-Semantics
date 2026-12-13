@@ -24,6 +24,7 @@ from fable_harness.ir.expr_dag import (
 from fable_harness.ir.organization import (
     AlgebraicReparamDecl,
     CompDecl,
+    ComposeEntry,
     EditCompDeleteTag,
     EditCompositeTag,
     EditDecl,
@@ -1202,6 +1203,225 @@ def make_candidate_account(
     )
 
 
+def make_organization(
+    org_id: str,
+    ports: Mapping[str, PortSort] | Sequence[PortDecl | tuple[str, PortSort]],
+    components: Mapping[str, Sequence[str]] | Sequence[CompDecl | tuple[str, Sequence[str]]],
+    relations: Mapping[str, RelationSpec | ExprDAG]
+    | Sequence[
+        RelationEntry
+        | tuple[str, RelationSpec | ExprDAG]
+        | tuple[str, str, RelationSpec | ExprDAG]
+        | tuple[str, str, str, RelationSpec | ExprDAG]
+    ] = (),
+    *,
+    boundaries: Sequence[str] = ("b0",),
+    identity_edit: str = "id",
+    edits: Sequence[EditDecl] = (),
+    compose_table: Sequence[ComposeEntry | tuple[str, str, str]] = (),
+    auto_fill_baseline_full_rel: bool = True,
+) -> OrganizationIR:
+    """High-level 1-shot builder for OrganizationIR reducing boilerplate.
+
+    Accepts dict or sequence declarations for ports, components, and relations
+    (including bare ExprDAG specs which are automatically wrapped via smt_rel),
+    auto-inserts the identity edit when missing, and optionally fills missing
+    baseline (identity_edit, boundary) component relations with FullRel.
+    """
+    if isinstance(ports, Mapping):
+        port_list = [PortDecl(port_id=pid, sort=psort) for pid, psort in ports.items()]
+    else:
+        port_list = [
+            p if isinstance(p, PortDecl) else PortDecl(port_id=p[0], sort=p[1]) for p in ports
+        ]
+
+    if isinstance(components, Mapping):
+        comp_list = [
+            CompDecl(comp_id=cid, footprint=list(fp)) for cid, fp in components.items()
+        ]
+    else:
+        comp_list = [
+            c if isinstance(c, CompDecl) else CompDecl(comp_id=c[0], footprint=list(c[1]))
+            for c in components
+        ]
+
+    bnd_list = list(boundaries)
+    default_bnd = bnd_list[0] if bnd_list else "b0"
+
+    edit_list = list(edits)
+    if identity_edit not in {ed.edit_id for ed in edit_list}:
+        edit_list.insert(0, identity_edit_decl(identity_edit))
+
+    compose_list = [
+        ce
+        if isinstance(ce, ComposeEntry)
+        else ComposeEntry(second_edit=ce[0], first_edit=ce[1], result_edit=ce[2])
+        for ce in compose_table
+    ]
+
+    def _coerce_spec(spec: RelationSpec | ExprDAG) -> RelationSpec:
+        if isinstance(spec, ExprDAG):
+            return smt_rel(spec, port_sorts=port_list)
+        return spec
+
+    rel_list: list[RelationEntry] = []
+    if isinstance(relations, Mapping):
+        for cid, spec in relations.items():
+            rel_list.append(
+                RelationEntry(
+                    comp_id=cid,
+                    edit_id=identity_edit,
+                    boundary_id=default_bnd,
+                    spec=_coerce_spec(spec),
+                )
+            )
+    else:
+        for item in relations:
+            if isinstance(item, RelationEntry):
+                rel_list.append(item)
+            elif len(item) == 2:
+                cid, spec = item
+                rel_list.append(
+                    RelationEntry(
+                        comp_id=cid,
+                        edit_id=identity_edit,
+                        boundary_id=default_bnd,
+                        spec=_coerce_spec(spec),
+                    )
+                )
+            elif len(item) == 3:
+                cid, eid, spec = item
+                rel_list.append(
+                    RelationEntry(
+                        comp_id=cid,
+                        edit_id=eid,
+                        boundary_id=default_bnd,
+                        spec=_coerce_spec(spec),
+                    )
+                )
+            elif len(item) == 4:
+                cid, eid, bid, spec = item
+                rel_list.append(
+                    RelationEntry(
+                        comp_id=cid,
+                        edit_id=eid,
+                        boundary_id=bid,
+                        spec=_coerce_spec(spec),
+                    )
+                )
+            else:
+                raise CFSIRError(
+                    f"Unsupported relation tuple length {len(item)} in make_organization."
+                )
+
+    if auto_fill_baseline_full_rel:
+        seen_rel = {(r.comp_id, r.edit_id, r.boundary_id) for r in rel_list}
+        for comp in comp_list:
+            for bnd in bnd_list:
+                if (comp.comp_id, identity_edit, bnd) not in seen_rel:
+                    rel_list.append(
+                        RelationEntry(
+                            comp_id=comp.comp_id,
+                            edit_id=identity_edit,
+                            boundary_id=bnd,
+                            spec=FullRel(kind="full_rel"),
+                        )
+                    )
+
+    return OrganizationIR(
+        org_id=org_id,
+        ports=port_list,
+        components=comp_list,
+        boundaries=bnd_list,
+        identity_edit=identity_edit,
+        edits=edit_list,
+        compose_table=compose_list,
+        relations=rel_list,
+    )
+
+
+def build_glossary_bijection_transport(
+    org_canon: OrganizationIR,
+    org_obf: OrganizationIR,
+    *,
+    port_glossary: Mapping[str, str],
+    comp_glossary: Mapping[str, str],
+    edit_glossary: Mapping[str, str] | None = None,
+    boundary_glossary: Mapping[str, str] | None = None,
+    transport_id: str | None = None,
+    direction: Literal["obf_to_canon", "canon_to_obf"] = "obf_to_canon",
+) -> TransportIR:
+    """Build a contravariant/covariant CFS TransportIR from surface glossary bijections.
+
+    Glossaries map canonical identifiers (keys) to obfuscated/dual identifiers (values).
+    - direction='obf_to_canon' treats org_canon as target D (src_org_id) and org_obf as
+      candidate model E (dst_org_id), checking org_obf as an account of org_canon.
+    - direction='canon_to_obf' reverses roles so org_obf is target D and org_canon is model E.
+    """
+    if len(set(port_glossary.values())) != len(port_glossary):
+        raise CFSIRError("port_glossary values must be unique (bijection required).")
+    if len(set(comp_glossary.values())) != len(comp_glossary):
+        raise CFSIRError("comp_glossary values must be unique (bijection required).")
+
+    if edit_glossary is None:
+        obf_edit_ids = {ed.edit_id for ed in org_obf.edits}
+        eff_edit_glossary: dict[str, str] = {org_canon.identity_edit: org_obf.identity_edit}
+        for ed in org_canon.edits:
+            if ed.edit_id != org_canon.identity_edit and ed.edit_id in obf_edit_ids:
+                eff_edit_glossary[ed.edit_id] = ed.edit_id
+    else:
+        eff_edit_glossary = dict(edit_glossary)
+        if org_canon.identity_edit not in eff_edit_glossary:
+            eff_edit_glossary[org_canon.identity_edit] = org_obf.identity_edit
+    if len(set(eff_edit_glossary.values())) != len(eff_edit_glossary):
+        raise CFSIRError("edit_glossary values must be unique (bijection required).")
+
+    if boundary_glossary is None:
+        obf_bnds = set(org_obf.boundaries)
+        eff_boundary_glossary: dict[str, str] = {org_canon.boundaries[0]: org_obf.boundaries[0]}
+        for b in org_canon.boundaries:
+            if b not in eff_boundary_glossary and b in obf_bnds:
+                eff_boundary_glossary[b] = b
+    else:
+        eff_boundary_glossary = dict(boundary_glossary)
+    if len(set(eff_boundary_glossary.values())) != len(eff_boundary_glossary):
+        raise CFSIRError("boundary_glossary values must be unique (bijection required).")
+
+    if direction == "obf_to_canon":
+        tr_id = transport_id or f"tr_glossary_{org_canon.org_id}_to_{org_obf.org_id}"
+        tau = eff_edit_glossary
+        sigma = eff_boundary_glossary
+        lam = {obf_c: [can_c] for can_c, obf_c in comp_glossary.items()}
+        pi = {obf_p: can_p for can_p, obf_p in port_glossary.items()}
+        return make_transport(
+            org_canon,
+            org_obf,
+            transport_id=tr_id,
+            tau=tau,
+            sigma=sigma,
+            lam=lam,
+            pi=pi,
+        )
+    if direction == "canon_to_obf":
+        tr_id = transport_id or f"tr_glossary_{org_obf.org_id}_to_{org_canon.org_id}"
+        tau = {obf_e: can_e for can_e, obf_e in eff_edit_glossary.items()}
+        sigma = {obf_b: can_b for can_b, obf_b in eff_boundary_glossary.items()}
+        lam = {can_c: [obf_c] for can_c, obf_c in comp_glossary.items()}
+        pi = dict(port_glossary)
+        return make_transport(
+            org_obf,
+            org_canon,
+            transport_id=tr_id,
+            tau=tau,
+            sigma=sigma,
+            lam=lam,
+            pi=pi,
+        )
+    raise CFSIRError(
+        f"Unsupported direction {direction!r}; expected 'obf_to_canon' or 'canon_to_obf'."
+    )
+
+
 __all__ = [
     "bool_val",
     "int_val",
@@ -1246,4 +1466,6 @@ __all__ = [
     "make_question",
     "make_transport",
     "make_candidate_account",
+    "make_organization",
+    "build_glossary_bijection_transport",
 ]

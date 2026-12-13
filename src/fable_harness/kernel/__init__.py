@@ -23,10 +23,13 @@ from fable_harness.kernel.f1_portfolio import (
     verify_f1_portfolio,
 )
 from fable_harness.kernel.f2_a_nc_nv import (
+    IdentifiabilityReport,
     QRangeEntry,
     QRangeResult,
     check_account,
+    check_dual_metamorphic,
     check_f2_and_tau,
+    check_identifiability,
     check_query_fidelity,
     compute_qrange,
     eval_noncircular,
@@ -64,10 +67,13 @@ __all__ = [
     "verify_f1_portfolio",
     "QRangeEntry",
     "QRangeResult",
+    "IdentifiabilityReport",
     "check_f2_and_tau",
     "check_query_fidelity",
     "compute_qrange",
     "eval_noncircular",
     "eval_nonvacuous",
     "check_account",
+    "check_identifiability",
+    "check_dual_metamorphic",
 ]

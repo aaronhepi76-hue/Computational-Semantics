@@ -15,7 +15,7 @@ import z3
 from fable_harness.ir.base import SemanticsMode
 from fable_harness.ir.errors import CFSIRError, FragmentViolationError
 from fable_harness.ir.expr_dag import ExprBinOp, ExprVar, FlatExprNode
-from fable_harness.ir.organization import ExtRel, SMTRel
+from fable_harness.ir.organization import ExtRel, OrganizationIR, SMTRel
 from fable_harness.ir.primitives import DeclaredIndices
 from fable_harness.ir.sorts import (
     BoolSort,
@@ -39,7 +39,10 @@ from fable_harness.ir.verdicts import (
     TimeoutDiagnostic,
     VerdictEnvelope,
 )
-from fable_harness.kernel.algebra_checks import check_exposure_completeness
+from fable_harness.kernel.algebra_checks import (
+    check_exposure_completeness,
+    validate_static_and_algebra,
+)
 from fable_harness.kernel.finite_eval import (
     can_use_finite_table_eval,
     try_finite_f1_single_subset,
@@ -73,10 +76,14 @@ DomainKind = Literal["finite", "lra", "lia_nra"]
 
 
 def ensure_shared_context(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
 ) -> tuple[CompiledOrg, CompiledOrg]:
     """Ensure co_d and co_e share one z3.Context for cross-organization checks."""
+    if isinstance(co_d, OrganizationIR):
+        co_d = validate_static_and_algebra(co_d)
+    if isinstance(co_e, OrganizationIR):
+        co_e = validate_static_and_algebra(co_e)
     if co_d.ctx is co_e.ctx:
         return co_d, co_e
     cache: dict[int, tuple[weakref.ref[CompiledOrg], CompiledOrg, CompiledOrg]] | None = getattr(
@@ -975,8 +982,8 @@ def _check_f1_single_subset_compiled(
 
 
 def check_f1_single_subset(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     subset: Sequence[str],
     edit_a: str,
@@ -1050,8 +1057,8 @@ def check_f1_single_subset(
 
 
 def extract_minimal_failing_subset(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     raw_subset: Sequence[str],
     edit_a: str,
@@ -2276,8 +2283,8 @@ def _stage4_qf_witness_subst_cluster(
 
 
 def verify_f1_portfolio(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     active_gamma: Sequence[str],
     contract_pairs: Sequence[tuple[str, str]],

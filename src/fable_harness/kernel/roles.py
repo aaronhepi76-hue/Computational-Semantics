@@ -20,6 +20,7 @@ from fable_harness.ir.organization import (
     EditPortSetTag,
     EditRelationReplaceTag,
     EditReportingTag,
+    OrganizationIR,
 )
 from fable_harness.ir.question import (
     QAttribute,
@@ -32,7 +33,10 @@ from fable_harness.ir.question import (
     QueryAST,
     RespectKind,
 )
-from fable_harness.kernel.algebra_checks import check_boundary_baseline_closure
+from fable_harness.kernel.algebra_checks import (
+    check_boundary_baseline_closure,
+    validate_static_and_algebra,
+)
 from fable_harness.kernel.finite_eval import can_use_finite_single_org, finite_proj_set
 from fable_harness.kernel.z3_compiler import CompiledOrg, _z3_and, _z3_or
 
@@ -3056,7 +3060,7 @@ def _canonical_scalar_key(mv: z3.ExprRef) -> tuple[object, ...] | None:
 
 
 def derive_roles(
-    co: CompiledOrg,
+    co: CompiledOrg | OrganizationIR,
     contract_pairs: list[tuple[str, str]],
     cfs_semantics_mode: SemanticsMode = "strengthened_v1",
     use_interventional_masking: bool = True,
@@ -3064,6 +3068,8 @@ def derive_roles(
     timeout_ms: int = 3000,
 ) -> DerivedRolesResult:
     """Compute Part II derived roles purely from OrganizationIR and contract C."""
+    if isinstance(co, OrganizationIR):
+        co = validate_static_and_algebra(co, timeout_ms=timeout_ms)
     warnings = check_boundary_baseline_closure(co, contract_pairs, cfs_semantics_mode)
     _sanitize_shared_solvers(co)
     eff_timeout = max(1, int(timeout_ms))

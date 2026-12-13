@@ -66,6 +66,7 @@ from fable_harness.ir import (
     bitset_val,
     bool_sort,
     bool_val,
+    build_glossary_bijection_transport,
     comp_decl,
     comp_delete_edit_decl,
     compute_ir_handle,
@@ -81,6 +82,7 @@ from fable_harness.ir import (
     int_sort,
     int_val,
     make_candidate_account,
+    make_organization,
     make_port_set_knob,
     make_question,
     make_transport,
@@ -105,10 +107,15 @@ from fable_harness.ir import (
 )
 from fable_harness.kernel import (
     CompiledOrg,
+    IdentifiabilityReport,
     KernelResourceCaps,
     check_account,
+    check_dual_metamorphic,
     check_f2_and_tau,
+    check_identifiability,
     check_query_fidelity,
+    compute_qrange,
+    derive_roles,
     diagnose_background_placement,
     eval_noncircular,
     eval_nonvacuous,
@@ -4139,6 +4146,222 @@ def test_post_m4_high_level_question_transport_account_builders_and_transcendent
     )
     with pytest.raises(FragmentViolationError, match="AlgebraicReparamDecl.*algebraic_reparam"):
         validate_static_and_algebra(bad_org)
+
+
+def test_post_m5_one_shot_make_organization_dual_metamorphic_and_identifiability() -> None:
+    """Verify make_organization, kernel OrganizationIR auto-compilation, dual metamorphic, and identifiability."""
+    eb_sum = ExprBuilder()
+    eb_sum.eq(eb_sum.var("y"), eb_sum.add(eb_sum.var("u"), eb_sum.var("v")))
+    dag_sum = eb_sum.build()
+
+    knob_u, ed_u, rels_u = make_port_set_knob(
+        "k_u", "u", "set_u_5", [5], baseline_values=[1], boundaries=("b0",)
+    )
+    org_canon = make_organization(
+        "D_post_m5_canon",
+        ports={"u": int_sort(), "v": int_sort(), "y": int_sort()},
+        components=[knob_u, comp_decl("c_v", ["v"]), comp_decl("c_sum", ["u", "v", "y"])],
+        relations=[
+            ("c_v", ext_rel([[2]])),
+            ("c_sum", dag_sum),
+            *rels_u,
+        ],
+        edits=[ed_u],
+    )
+    assert org_canon.identity_edit == "id"
+
+    # Also test auto_fill_baseline_full_rel on an unbounded under-determined organization.
+    org_ambig = make_organization(
+        "D_post_m5_ambig",
+        ports={"u": int_sort(), "v": int_sort(), "y": int_sort()},
+        components={"k_open": ["u"], "c_sum": ["u", "v", "y"]},
+        relations={"c_sum": dag_sum},
+    )
+    assert any(
+        r.comp_id == "k_open" and r.edit_id == "id" and isinstance(r.spec, FullRel)
+        for r in org_ambig.relations
+    )
+
+    eb_obf = ExprBuilder()
+    eb_obf.eq(eb_obf.var("my_0"), eb_obf.add(eb_obf.var("mx_0"), eb_obf.var("mx_1")))
+    dag_obf = eb_obf.build()
+    knob_obf, ed_obf, rels_obf = make_port_set_knob(
+        "mc_knob",
+        "mx_0",
+        "me_5",
+        [5],
+        baseline_values=[1],
+        identity_edit="mid",
+        boundaries=("mb0",),
+    )
+    org_obf = make_organization(
+        "E_post_m5_mystery",
+        ports={"mx_0": int_sort(), "mx_1": int_sort(), "my_0": int_sort()},
+        components=[
+            knob_obf,
+            comp_decl("mc_v", ["mx_1"]),
+            comp_decl("mc_gate", ["mx_0", "mx_1", "my_0"]),
+        ],
+        relations=[
+            ("mc_v", "mid", "mb0", ext_rel([[2]])),
+            ("mc_gate", "mid", "mb0", dag_obf),
+            *rels_obf,
+        ],
+        boundaries=("mb0",),
+        identity_edit="mid",
+        edits=[ed_obf],
+    )
+
+    port_g = {"u": "mx_0", "v": "mx_1", "y": "my_0"}
+    comp_g = {"k_u": "mc_knob", "c_v": "mc_v", "c_sum": "mc_gate"}
+    edit_g = {"id": "mid", "set_u_5": "me_5"}
+    bnd_g = {"b0": "mb0"}
+
+    # Auto-compilation across all kernel functions from raw OrganizationIR.
+    roles_res = derive_roles(org_canon, [("id", "b0"), ("set_u_5", "b0")])
+    assert "y" in roles_res.outputs or "u" in roles_res.inputs
+
+    tr = build_glossary_bijection_transport(
+        org_canon,
+        org_obf,
+        port_glossary=port_g,
+        comp_glossary=comp_g,
+        edit_glossary=edit_g,
+        boundary_glossary=bnd_g,
+        direction="obf_to_canon",
+    )
+    assert tr.src_org_id == org_canon.org_id
+    assert tr.dst_org_id == org_obf.org_id
+
+    pairs = [("id", "b0"), ("set_u_5", "b0")]
+    gamma_obf = ["mc_knob", "mc_v", "mc_gate"]
+    v_f1 = verify_f1_portfolio(org_canon, org_obf, tr, gamma_obf, pairs)
+    assert v_f1.status == "certified"
+
+    v_f2 = check_f2_and_tau(org_canon, org_obf, tr, gamma_obf, pairs)
+    assert v_f2.status == "certified"
+
+    q = make_question(
+        "q_post_m5",
+        org_canon,
+        QProd(kind="production", target_ports=["y"], partition_map=None),
+        contract_pairs=pairs,
+        auto_exclude_other_edits=True,
+    )
+    cand = make_candidate_account(org_obf, tr, q, active_gamma=gamma_obf)
+    v_a = check_query_fidelity(org_canon, org_obf, q, cand)
+    assert v_a.status == "certified"
+
+    qr = compute_qrange(org_canon, org_obf, tr, gamma_obf, pairs, {"q_y": q.query})
+    assert "q_y" in qr.qrange_ids
+
+    v_nc = eval_noncircular(org_canon, org_obf, q, cand)
+    assert v_nc.status == "certified"
+
+    v_nv_single = eval_nonvacuous(org_canon, None, q)
+    assert v_nv_single.status == "certified"
+
+    v_nv_dual = eval_nonvacuous(org_canon, org_obf, q, cand)
+    assert v_nv_dual.status == "certified"
+
+    v_acc = check_account(org_canon, org_obf, q, cand, indices=default_indices())
+    assert v_acc.status == "certified"
+
+    # Reference-free dual metamorphic check: isomorphic pass vs 1-operator sign-bug refutation.
+    v_dual_ok = check_dual_metamorphic(
+        org_canon,
+        org_obf,
+        port_glossary=port_g,
+        comp_glossary=comp_g,
+        edit_glossary=edit_g,
+        boundary_glossary=bnd_g,
+        check_both_directions=True,
+    )
+    assert v_dual_ok.status == "certified"
+
+    eb_bug = ExprBuilder()
+    eb_bug.eq(eb_bug.var("my_0"), eb_bug.sub(eb_bug.var("mx_0"), eb_bug.var("mx_1")))
+    org_obf_bug = make_organization(
+        "E_post_m5_sign_bug",
+        ports={"mx_0": int_sort(), "mx_1": int_sort(), "my_0": int_sort()},
+        components=[
+            knob_obf,
+            comp_decl("mc_v", ["mx_1"]),
+            comp_decl("mc_gate", ["mx_0", "mx_1", "my_0"]),
+        ],
+        relations=[
+            ("mc_v", "mid", "mb0", ext_rel([[2]])),
+            ("mc_gate", "mid", "mb0", eb_bug.build()),
+            *rels_obf,
+        ],
+        boundaries=("mb0",),
+        identity_edit="mid",
+        edits=[ed_obf],
+    )
+    v_dual_bug = check_dual_metamorphic(
+        org_canon,
+        org_obf_bug,
+        port_glossary=port_g,
+        comp_glossary=comp_g,
+        edit_glossary=edit_g,
+        boundary_glossary=bnd_g,
+        check_both_directions=True,
+    )
+    assert v_dual_bug.status == "refuted"
+    assert isinstance(v_dual_bug.counterexample, F1Counterexample)
+
+    # Identifiability report: under-determined latent vs identifying DAG vs infeasible obs vs sensor.
+    rep_amb = check_identifiability(org_ambig, ["y"], "u")
+    assert isinstance(rep_amb, IdentifiabilityReport)
+    assert rep_amb.status == "ambiguous"
+    assert rep_amb.identified is False
+    assert rep_amb.obs_feasible is True
+    assert rep_amb.witness_pair is not None
+    w1, w2 = rep_amb.witness_pair
+    d1 = {pv.port_id: pv.value for pv in w1}
+    d2 = {pv.port_id: pv.value for pv in w2}
+    assert d1["y"] == d2["y"]
+    assert d1["u"] != d2["u"]
+
+    rep_amb_val = check_identifiability(org_ambig, ["y"], "u", obs_values=[10])
+    assert rep_amb_val.status == "ambiguous"
+    assert rep_amb_val.witness_pair is not None
+    va1 = {pv.port_id: pv.value.value for pv in rep_amb_val.witness_pair[0]}
+    va2 = {pv.port_id: pv.value.value for pv in rep_amb_val.witness_pair[1]}
+    assert va1["y"] == 10 and va2["y"] == 10
+    assert va1["u"] != va2["u"]
+
+    eb_feat = ExprBuilder()
+    eb_feat.add(eb_feat.var("u"), eb_feat.var("v"))
+    rep_sum_id = check_identifiability(org_ambig, ["y"], eb_feat.build())
+    assert rep_sum_id.status == "identified"
+    assert rep_sum_id.identified is True
+    assert rep_sum_id.witness_pair is None
+
+    rep_infeasible = check_identifiability(
+        org_canon, ["u"], "v", obs_values=[999], edit_id="set_u_5"
+    )
+    assert rep_infeasible.status == "obs_infeasible"
+    assert rep_infeasible.obs_feasible is False
+    assert rep_infeasible.identified is False
+
+    eb_sen = ExprBuilder()
+    eb_sen.eq(eb_sen.var("s"), eb_sen.var("u"))
+    org_sensor = make_organization(
+        "D_post_m5_sensor",
+        ports={"u": int_sort(), "v": int_sort(), "y": int_sort(), "s": int_sort()},
+        components={
+            "k_open": ["u"],
+            "c_sum": ["u", "v", "y"],
+            "c_obs": ["s", "u"],
+        },
+        relations=[("c_sum", dag_sum), ("c_obs", eb_sen.build())],
+    )
+    rep_sensor = check_identifiability(org_sensor, ["y", "s"], ["u", "v"])
+    assert rep_sensor.status == "identified"
+    assert rep_sensor.identified is True
+    assert rep_sensor.obs_feasible is True
+
 
 
 

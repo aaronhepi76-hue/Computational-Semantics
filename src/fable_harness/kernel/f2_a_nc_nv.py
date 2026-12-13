@@ -5,24 +5,26 @@ from __future__ import annotations
 import itertools
 import json
 import time
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any, Literal
 
 import z3
 
 from fable_harness.ir.base import SemanticsMode
+from fable_harness.ir.builders import build_glossary_bijection_transport
 from fable_harness.ir.errors import (
     CFSIRError,
     FootprintViolationError,
     FragmentViolationError,
 )
-from fable_harness.ir.expr_dag import ExprVar
+from fable_harness.ir.expr_dag import ExprDAG, ExprVar
 from fable_harness.ir.organization import (
     EditCompositeTag,
     EditNoOpTag,
     EditPortSetTag,
     EditReportingTag,
+    OrganizationIR,
     SMTRel,
 )
 from fable_harness.ir.primitives import (
@@ -45,6 +47,9 @@ from fable_harness.ir.sorts import (
     BoolSort,
     EnumSort,
     FiniteSetSort,
+    GroundBool,
+    GroundEnum,
+    GroundInt,
     GroundVal,
     IntRangeSort,
     IntSort,
@@ -73,6 +78,7 @@ from fable_harness.kernel.algebra_checks import (
     diagnose_background_placement,
     extract_minimal_unsat_core,
     resolve_axiom_bridge_comps,
+    validate_static_and_algebra,
 )
 from fable_harness.kernel.f1_portfolio import (
     KernelResourceCaps,
@@ -122,6 +128,21 @@ class QRangeResult:
     qrange_ids: list[str]
     entries: dict[str, QRangeEntry]
     cfs_semantics_mode: SemanticsMode
+
+
+@dataclass(frozen=True)
+class IdentifiabilityReport:
+    """Identifiability and observational ambiguity witnesses under Sol_D(edit, bnd)."""
+
+    identified: bool | None
+    obs_feasible: bool | None
+    edit_id: str
+    boundary_id: str
+    obs_ports: list[str]
+    target_ports: list[str]
+    witness_pair: tuple[list[PortValueBinding], list[PortValueBinding]] | None
+    status: Literal["identified", "ambiguous", "obs_infeasible", "unknown"]
+    details_json: str
 
 
 def _default_indices(contract_id: str = "kernel_contract") -> DeclaredIndices:
@@ -376,8 +397,8 @@ def _is_pure_lra_whole_system(
 
 
 def check_f2_and_tau(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     active_gamma: Sequence[str],
     contract_pairs: Sequence[tuple[str, str]],
@@ -2174,8 +2195,8 @@ def _compare_pair_query_answers(
 
 
 def check_query_fidelity(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     question: QuestionIR,
     cand: CandidateAccountIR,
     cfs_semantics_mode: SemanticsMode | None = None,
@@ -2782,8 +2803,8 @@ def check_query_fidelity(
 
 
 def compute_qrange(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     active_gamma: Sequence[str],
     contract_pairs: Sequence[tuple[str, str]],
@@ -3160,8 +3181,8 @@ class _NcOracle:
 
 
 def eval_noncircular(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     question: QuestionIR,
     cand: CandidateAccountIR,
     cfs_semantics_mode: SemanticsMode | None = None,
@@ -4790,8 +4811,8 @@ def eval_noncircular(
 
 
 def eval_nonvacuous(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg | None,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR | None,
     question: QuestionIR,
     cand: CandidateAccountIR | None = None,
     ledger: ScopeAndNormalLedger | None = None,
@@ -4808,6 +4829,10 @@ def eval_nonvacuous(
     active_caps = caps if caps is not None else KernelResourceCaps()
     active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
+    if co_e is not None:
+        co_d, co_e = ensure_shared_context(co_d, co_e)
+    elif isinstance(co_d, OrganizationIR):
+        co_d = validate_static_and_algebra(co_d, timeout_ms=active_caps.per_call_timeout_ms)
     ctx = co_d.ctx
 
     id_d = co_d.org.identity_edit
@@ -5104,8 +5129,8 @@ def eval_nonvacuous(
 
 
 def check_account(
-    co_d: CompiledOrg,
-    co_e: CompiledOrg,
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
     question: QuestionIR,
     cand: CandidateAccountIR,
     cfs_semantics_mode: SemanticsMode | None = None,
@@ -5581,13 +5606,351 @@ def check_account(
     )
 
 
+def _coerce_obs_ground_val(
+    val: GroundVal | bool | int | str,
+    port_id: str,
+) -> GroundVal:
+    if isinstance(val, (GroundVal,)):
+        return val
+    if isinstance(val, bool):
+        return GroundBool(kind="bool", value=val)
+    if isinstance(val, int):
+        return GroundInt(kind="int", value=val)
+    if isinstance(val, str):
+        return GroundEnum(kind="enum", value=val)
+    raise CFSIRError(
+        f"Unsupported obs_values element type {type(val).__name__} for port {port_id!r}.",
+        port_id=port_id,
+    )
+
+
+def check_identifiability(
+    co_d: CompiledOrg | OrganizationIR,
+    obs_ports: Sequence[str],
+    feature: str | Sequence[str] | ExprDAG,
+    *,
+    obs_values: Sequence[GroundVal | bool | int | str] | None = None,
+    edit_id: str | None = None,
+    boundary_id: str | None = None,
+    timeout_ms: int = 3000,
+) -> IdentifiabilityReport:
+    """Check whether observed ports uniquely identify a latent port or ExprDAG feature."""
+    eff_timeout = max(1, int(timeout_ms))
+    if isinstance(co_d, OrganizationIR):
+        co_d = validate_static_and_algebra(co_d, timeout_ms=eff_timeout)
+    ctx = co_d.ctx
+
+    eff_edit = edit_id if edit_id is not None else co_d.org.identity_edit
+    eff_bnd = boundary_id if boundary_id is not None else co_d.org.boundaries[0]
+    if eff_edit not in co_d.edits:
+        raise CFSIRError(
+            f"Unknown edit_id {eff_edit!r} in organization {co_d.org.org_id!r}.",
+            edit_id=eff_edit,
+        )
+    if eff_bnd not in co_d.org.boundaries:
+        raise CFSIRError(
+            f"Unknown boundary_id {eff_bnd!r} in organization {co_d.org.org_id!r}.",
+            boundary_id=eff_bnd,
+        )
+
+    obs_list = list(dict.fromkeys(obs_ports))
+    if not obs_list:
+        raise CFSIRError("check_identifiability requires non-empty obs_ports.")
+    for pid in obs_list:
+        if pid not in co_d.ports:
+            raise CFSIRError(
+                f"Observed port {pid!r} not found in organization {co_d.org.org_id!r}.",
+                port_id=pid,
+            )
+
+    coerced_obs: list[GroundVal] | None = None
+    if obs_values is not None:
+        if len(obs_values) != len(obs_list):
+            raise CFSIRError(
+                f"obs_values length ({len(obs_values)}) does not match obs_ports length ({len(obs_list)})."
+            )
+        coerced_obs = []
+        for pid, raw_v in zip(obs_list, obs_values):
+            gv = _coerce_obs_ground_val(raw_v, pid)
+            validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
+            coerced_obs.append(gv)
+
+    if isinstance(feature, str):
+        if feature not in co_d.ports:
+            raise CFSIRError(
+                f"Target feature port {feature!r} not found in organization {co_d.org.org_id!r}.",
+                port_id=feature,
+            )
+        target_ports = [feature]
+
+        def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+            return list(env[feature])
+
+    elif isinstance(feature, ExprDAG):
+        target_ports = sorted(feature.free_vars())
+        for pid in target_ports:
+            if pid not in co_d.ports:
+                raise CFSIRError(
+                    f"Feature ExprDAG references unknown port {pid!r} in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+
+        def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+            compiled = co_d.compile_expr(
+                feature, allowed_ports=set(co_d.port_order), env=env, require_bool=False
+            )
+            return list(compiled) if isinstance(compiled, list) else [compiled]
+
+    else:
+        target_ports = list(dict.fromkeys(feature))
+        if not target_ports:
+            raise CFSIRError("feature sequence must specify at least one port.")
+        for pid in target_ports:
+            if pid not in co_d.ports:
+                raise CFSIRError(
+                    f"Target feature port {pid!r} not found in organization {co_d.org.org_id!r}.",
+                    port_id=pid,
+                )
+
+        def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+            return [v for pid in target_ports for v in env[pid]]
+
+    base_details: dict[str, Any] = {
+        "org_id": co_d.org.org_id,
+        "edit_id": eff_edit,
+        "boundary_id": eff_bnd,
+        "obs_ports": obs_list,
+        "target_ports": target_ports,
+        "obs_values": [gv.model_dump(mode="json") for gv in coerced_obs]
+        if coerced_obs is not None
+        else None,
+    }
+
+    z1, _, dom1 = co_d.make_fresh_port_env("__id_z1")
+    phi1 = z3.And(dom1, co_d.sol_formula(eff_edit, eff_bnd, env=z1))
+    if coerced_obs is not None:
+        flt1 = _z3_and(
+            ctx, [co_d.eq_port_val(z1[pid], gv, pid) for pid, gv in zip(obs_list, coerced_obs)]
+        )
+    else:
+        flt1 = z3.BoolVal(True, ctx=ctx)
+
+    s_ne = z3.Solver(ctx=ctx)
+    s_ne.set("timeout", eff_timeout)
+    s_ne.add(phi1, flt1)
+    r_ne = s_ne.check()
+    if r_ne == z3.unknown:
+        return IdentifiabilityReport(
+            identified=None,
+            obs_feasible=None,
+            edit_id=eff_edit,
+            boundary_id=eff_bnd,
+            obs_ports=obs_list,
+            target_ports=target_ports,
+            witness_pair=None,
+            status="unknown",
+            details_json=json.dumps(
+                {**base_details, "reason": "feasibility_timeout"}, sort_keys=True, allow_nan=False
+            ),
+        )
+    if r_ne != z3.sat:
+        return IdentifiabilityReport(
+            identified=False,
+            obs_feasible=False,
+            edit_id=eff_edit,
+            boundary_id=eff_bnd,
+            obs_ports=obs_list,
+            target_ports=target_ports,
+            witness_pair=None,
+            status="obs_infeasible",
+            details_json=json.dumps(
+                {**base_details, "reason": "observation_unreachable"},
+                sort_keys=True,
+                allow_nan=False,
+            ),
+        )
+
+    z2, _, dom2 = co_d.make_fresh_port_env("__id_z2")
+    phi2 = z3.And(dom2, co_d.sol_formula(eff_edit, eff_bnd, env=z2))
+    if coerced_obs is not None:
+        flt2 = _z3_and(
+            ctx, [co_d.eq_port_val(z2[pid], gv, pid) for pid, gv in zip(obs_list, coerced_obs)]
+        )
+    else:
+        flt2 = z3.BoolVal(True, ctx=ctx)
+
+    obs_v1 = [v for pid in obs_list for v in z1[pid]]
+    obs_v2 = [v for pid in obs_list for v in z2[pid]]
+    f1 = _feat_exprs(z1)
+    f2 = _feat_exprs(z2)
+
+    s_id = z3.Solver(ctx=ctx)
+    s_id.set("timeout", eff_timeout)
+    s_id.add(phi1, flt1, phi2, flt2)
+    if obs_v1:
+        s_id.add(_exprs_eq(ctx, obs_v1, obs_v2))
+    s_id.add(z3.Not(_exprs_eq(ctx, f1, f2)))
+    r_id = s_id.check()
+
+    if r_id == z3.unknown:
+        return IdentifiabilityReport(
+            identified=None,
+            obs_feasible=True,
+            edit_id=eff_edit,
+            boundary_id=eff_bnd,
+            obs_ports=obs_list,
+            target_ports=target_ports,
+            witness_pair=None,
+            status="unknown",
+            details_json=json.dumps(
+                {**base_details, "reason": "ambiguity_check_timeout"},
+                sort_keys=True,
+                allow_nan=False,
+            ),
+        )
+    if r_id == z3.unsat:
+        return IdentifiabilityReport(
+            identified=True,
+            obs_feasible=True,
+            edit_id=eff_edit,
+            boundary_id=eff_bnd,
+            obs_ports=obs_list,
+            target_ports=target_ports,
+            witness_pair=None,
+            status="identified",
+            details_json=json.dumps(base_details, sort_keys=True, allow_nan=False),
+        )
+
+    model = s_id.model()
+    w1 = _decode_bindings(co_d, model, co_d.port_order, z1)
+    w2 = _decode_bindings(co_d, model, co_d.port_order, z2)
+    amb_details = {
+        **base_details,
+        "feature_eval_1": [str(model.eval(expr, model_completion=True)) for expr in f1],
+        "feature_eval_2": [str(model.eval(expr, model_completion=True)) for expr in f2],
+    }
+    return IdentifiabilityReport(
+        identified=False,
+        obs_feasible=True,
+        edit_id=eff_edit,
+        boundary_id=eff_bnd,
+        obs_ports=obs_list,
+        target_ports=target_ports,
+        witness_pair=(w1, w2),
+        status="ambiguous",
+        details_json=json.dumps(amb_details, sort_keys=True, allow_nan=False),
+    )
+
+
+def check_dual_metamorphic(
+    org_canon: CompiledOrg | OrganizationIR,
+    org_obf: CompiledOrg | OrganizationIR,
+    *,
+    port_glossary: Mapping[str, str],
+    comp_glossary: Mapping[str, str],
+    edit_glossary: Mapping[str, str] | None = None,
+    boundary_glossary: Mapping[str, str] | None = None,
+    contract_pairs: Sequence[tuple[str, str]] | None = None,
+    active_gamma_obf: Sequence[str] | None = None,
+    subnetwork_background_obf: Sequence[str] = (),
+    cfs_semantics_mode: SemanticsMode = "strengthened_v1",
+    caps: KernelResourceCaps | None = None,
+    indices: DeclaredIndices | None = None,
+    check_both_directions: bool = False,
+    claim_name: str = "check_dual_metamorphic",
+) -> VerdictEnvelope:
+    """Reference-free metamorphic F1 cross-check between dual domain formalisations via glossary bijection."""
+    co_canon, co_obf = ensure_shared_context(org_canon, org_obf)
+    tr_fwd = build_glossary_bijection_transport(
+        co_canon.org,
+        co_obf.org,
+        port_glossary=port_glossary,
+        comp_glossary=comp_glossary,
+        edit_glossary=edit_glossary,
+        boundary_glossary=boundary_glossary,
+        direction="obf_to_canon",
+    )
+    b0 = co_canon.org.boundaries[0]
+    pairs = (
+        list(dict.fromkeys(contract_pairs))
+        if contract_pairs is not None
+        else [
+            (co_canon.org.identity_edit, b0),
+            *[(em.src_edit, b0) for em in tr_fwd.tau if em.src_edit != co_canon.org.identity_edit],
+        ]
+    )
+    gamma_obf = (
+        list(dict.fromkeys(active_gamma_obf))
+        if active_gamma_obf is not None
+        else [am.model_comp for am in tr_fwd.lam]
+    )
+    v_fwd = verify_f1_portfolio(
+        co_canon,
+        co_obf,
+        tr_fwd,
+        gamma_obf,
+        pairs,
+        subnetwork_background=subnetwork_background_obf,
+        cfs_semantics_mode=cfs_semantics_mode,
+        caps=caps,
+        indices=indices,
+        claim_name=claim_name,
+    )
+    if not check_both_directions or v_fwd.status != "certified" or bool(subnetwork_background_obf):
+        return v_fwd
+
+    tr_rev = build_glossary_bijection_transport(
+        co_canon.org,
+        co_obf.org,
+        port_glossary=port_glossary,
+        comp_glossary=comp_glossary,
+        edit_glossary=edit_glossary,
+        boundary_glossary=boundary_glossary,
+        direction="canon_to_obf",
+    )
+    tau_fwd = {m.src_edit: m.dst_edit for m in tr_fwd.tau}
+    sig_fwd = {m.src_boundary: m.dst_boundary for m in tr_fwd.sigma}
+    rev_pairs = [(tau_fwd[a], sig_fwd[b]) for a, b in pairs]
+    gamma_canon = (
+        list(
+            dict.fromkeys(
+                [
+                    j
+                    for am in tr_fwd.lam
+                    if am.model_comp in set(gamma_obf)
+                    for j in am.target_comps
+                ]
+            )
+        )
+        if active_gamma_obf is not None
+        else [am.model_comp for am in tr_rev.lam]
+    )
+    v_rev = verify_f1_portfolio(
+        co_obf,
+        co_canon,
+        tr_rev,
+        gamma_canon,
+        rev_pairs,
+        cfs_semantics_mode=cfs_semantics_mode,
+        caps=caps,
+        indices=indices,
+        claim_name=f"{claim_name}_reverse",
+    )
+    if v_rev.status != "certified":
+        return v_rev
+    return v_fwd
+
+
 __all__ = [
     "QRangeEntry",
     "QRangeResult",
+    "IdentifiabilityReport",
     "check_f2_and_tau",
     "check_query_fidelity",
     "compute_qrange",
     "eval_noncircular",
     "eval_nonvacuous",
     "check_account",
+    "check_identifiability",
+    "check_dual_metamorphic",
 ]

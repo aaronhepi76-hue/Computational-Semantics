@@ -72,6 +72,7 @@ from fable_harness.kernel.algebra_checks import (
     check_exposure_completeness,
     diagnose_background_placement,
     extract_minimal_unsat_core,
+    resolve_axiom_bridge_comps,
 )
 from fable_harness.kernel.f1_portfolio import (
     KernelResourceCaps,
@@ -131,6 +132,22 @@ def _default_indices(contract_id: str = "kernel_contract") -> DeclaredIndices:
         contract_id=contract_id,
         standard_or_metric=None,
     )
+
+
+def _resolve_semantics_mode(
+    question: QuestionIR,
+    cand: CandidateAccountIR | None,
+    explicit_mode: SemanticsMode | None,
+) -> SemanticsMode:
+    if cand is not None and question.cfs_semantics_mode != cand.cfs_semantics_mode:
+        raise CFSIRError(
+            f"Semantics mode mismatch between QuestionIR {question.question_id!r} "
+            f"({question.cfs_semantics_mode!r}) and CandidateAccountIR {cand.candidate_id!r} "
+            f"({cand.cfs_semantics_mode!r}). Align both declarations to the same mode."
+        )
+    if explicit_mode is not None:
+        return explicit_mode
+    return cand.cfs_semantics_mode if cand is not None else question.cfs_semantics_mode
 
 
 def _make_verdict(
@@ -607,110 +624,128 @@ def check_f2_and_tau(
         return rel_e_y_cache[key]
 
     call_timeout = max(1, int(active_caps.per_call_timeout_ms))
+    loop_cap_f2 = max(
+        1,
+        min(int(active_caps.per_loop_timeout_ms), int(active_caps.overall_timeout_ms))
+        if active_caps.overall_timeout_ms is not None
+        else int(active_caps.per_loop_timeout_ms),
+    )
+    t0_f2 = time.perf_counter()
+
+    def _rem_f2_call_cap() -> tuple[int | None, bool, float]:
+        elapsed_f2 = max(0.0, (time.perf_counter() - t0_f2) * 1000.0)
+        rem_f2 = float(loop_cap_f2) - elapsed_f2
+        if rem_f2 <= 0.0:
+            return None, True, float(loop_cap_f2)
+        eff_to = max(1, min(call_timeout, int(rem_f2)))
+        throttled = rem_f2 < float(call_timeout)
+        limit_f2 = float(loop_cap_f2) if throttled else float(min(call_timeout, loop_cap_f2))
+        return eff_to, throttled, limit_f2
+
     pairs_to_check = list(stated_pairs)
     if (
         not is_lra
         and len(pairs_to_check) >= 2
         and call_timeout >= 100
+        and loop_cap_f2 >= 100
         and not any(z3.is_real(v) for v in z_vars)
         and not any(z3.is_real(v) for w in v_e_sub for v in y_env[w])
     ):
-        p_f = [z3.Bool(f"__f2pf_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
-        sf_all = z3.Solver(ctx=ctx)
-        sf_all.set("timeout", call_timeout)
-        sf_all.add(z3.PbEq([(p, 1) for p in p_f], 1))
-        sf_all.add(d_dom)
-        for i, (a_i, b_i) in enumerate(pairs_to_check):
-            ta_i, sb_i = tau_map[a_i], sig_map[b_i]
-            sol_d_i = _z3_and(ctx, [_d_rel(j, a_i, b_i) for j in co_d.comps])
-            sol_e_pi_i = _z3_and(
-                ctx, [pi_def, e_dom_on_pi] + [_e_rel_pi(k, ta_i, sb_i) for k in e_comps_all]
-            )
-            sf_all.add(z3.Implies(p_f[i], z3.And(sol_d_i, z3.Not(sol_e_pi_i))))
-        res_ff = sf_all.check()
-        if res_ff == z3.sat:
-            m_ff = sf_all.model()
-            fail_idx = next(
-                (i for i, p in enumerate(p_f) if z3.is_true(m_ff.eval(p, model_completion=True))),
-                0,
-            )
-            pairs_to_check = pairs_to_check[fail_idx:] + pairs_to_check[:fail_idx]
-        elif res_ff == z3.unsat:
-            p_b = [z3.Bool(f"__f2pb_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
-            sb_all = z3.Solver(ctx=ctx)
-            sb_all.set("timeout", call_timeout)
-            sb_all.set("mbqi", True)
-            sb_all.add(z3.PbEq([(p, 1) for p in p_b], 1))
-            sb_all.add(e_dom)
-            ant_b: list[z3.BoolRef] = [d_dom]
+        eff_fold_f, _, _ = _rem_f2_call_cap()
+        if eff_fold_f is not None:
+            p_f = [z3.Bool(f"__f2pf_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
+            sf_all = z3.Solver(ctx=ctx)
+            sf_all.set("timeout", eff_fold_f)
+            sf_all.add(z3.PbEq([(p, 1) for p in p_f], 1))
+            sf_all.add(d_dom)
             for i, (a_i, b_i) in enumerate(pairs_to_check):
                 ta_i, sb_i = tau_map[a_i], sig_map[b_i]
-                sb_all.add(
-                    z3.Implies(
-                        p_b[i],
-                        _z3_and(ctx, [_e_rel_y(k, ta_i, sb_i) for k in e_comps_all]),
-                    )
+                sol_d_i = _z3_and(ctx, [_d_rel(j, a_i, b_i) for j in co_d.comps])
+                sol_e_pi_i = _z3_and(
+                    ctx, [pi_def, e_dom_on_pi] + [_e_rel_pi(k, ta_i, sb_i) for k in e_comps_all]
                 )
-                ant_b.append(
-                    z3.Implies(
-                        p_b[i],
-                        _z3_and(ctx, [_d_rel(j, a_i, b_i) for j in co_d.comps]),
-                    )
-                )
-            if z_vars:
-                sb_all.add(z3.ForAll(z_vars, z3.Implies(_z3_and(ctx, ant_b), z3.Not(pi_match))))
-            else:
-                sb_all.add(z3.Not(_z3_and(ctx, ant_b + [pi_match])))
-            res_fb = sb_all.check()
-            if res_fb == z3.unsat:
-                if f2_unsettled:
-                    sorted_f2_u = sorted(f2_unsettled)
-                    return _make_verdict(
-                        claim_name,
-                        "unsettled",
-                        active_indices,
-                        cfs_semantics_mode,
-                        summary,
-                        None,
-                        {
-                            "f2_passed": None,
-                            "tau_ok": True,
-                            "pairs_checked": len(stated_pairs),
-                            "unsettled_reasons": sorted_f2_u,
-                        },
-                        unsettled_reasons=sorted_f2_u,
-                    )
-                return _make_verdict(
-                    claim_name,
-                    "certified",
-                    active_indices,
-                    cfs_semantics_mode,
-                    summary,
-                    None,
-                    {"f2_passed": True, "tau_ok": True, "pairs_checked": len(pairs_list)},
-                )
-            if res_fb == z3.sat:
-                m_fb = sb_all.model()
+                sf_all.add(z3.Implies(p_f[i], z3.And(sol_d_i, z3.Not(sol_e_pi_i))))
+            res_ff = sf_all.check()
+            if res_ff == z3.sat:
+                m_ff = sf_all.model()
                 fail_idx = next(
-                    (i for i, p in enumerate(p_b) if z3.is_true(m_fb.eval(p, model_completion=True))),
+                    (i for i, p in enumerate(p_f) if z3.is_true(m_ff.eval(p, model_completion=True))),
                     0,
                 )
                 pairs_to_check = pairs_to_check[fail_idx:] + pairs_to_check[:fail_idx]
+            elif res_ff == z3.unsat:
+                eff_fold_b, _, _ = _rem_f2_call_cap()
+                if eff_fold_b is not None:
+                    p_b = [z3.Bool(f"__f2pb_{i}", ctx=ctx) for i in range(len(pairs_to_check))]
+                    sb_all = z3.Solver(ctx=ctx)
+                    sb_all.set("timeout", eff_fold_b)
+                    sb_all.set("mbqi", True)
+                    sb_all.add(z3.PbEq([(p, 1) for p in p_b], 1))
+                    sb_all.add(e_dom)
+                    ant_b: list[z3.BoolRef] = [d_dom]
+                    for i, (a_i, b_i) in enumerate(pairs_to_check):
+                        ta_i, sb_i = tau_map[a_i], sig_map[b_i]
+                        sb_all.add(
+                            z3.Implies(
+                                p_b[i],
+                                _z3_and(ctx, [_e_rel_y(k, ta_i, sb_i) for k in e_comps_all]),
+                            )
+                        )
+                        ant_b.append(
+                            z3.Implies(
+                                p_b[i],
+                                _z3_and(ctx, [_d_rel(j, a_i, b_i) for j in co_d.comps]),
+                            )
+                        )
+                    if z_vars:
+                        sb_all.add(z3.ForAll(z_vars, z3.Implies(_z3_and(ctx, ant_b), z3.Not(pi_match))))
+                    else:
+                        sb_all.add(z3.Not(_z3_and(ctx, ant_b + [pi_match])))
+                    res_fb = sb_all.check()
+                    if res_fb == z3.unsat:
+                        if f2_unsettled:
+                            sorted_f2_u = sorted(f2_unsettled)
+                            return _make_verdict(
+                                claim_name,
+                                "unsettled",
+                                active_indices,
+                                cfs_semantics_mode,
+                                summary,
+                                None,
+                                {
+                                    "f2_passed": None,
+                                    "tau_ok": True,
+                                    "pairs_checked": len(stated_pairs),
+                                    "unsettled_reasons": sorted_f2_u,
+                                },
+                                unsettled_reasons=sorted_f2_u,
+                            )
+                        return _make_verdict(
+                            claim_name,
+                            "certified",
+                            active_indices,
+                            cfs_semantics_mode,
+                            summary,
+                            None,
+                            {"f2_passed": True, "tau_ok": True, "pairs_checked": len(pairs_list)},
+                        )
+                    if res_fb == z3.sat:
+                        m_fb = sb_all.model()
+                        fail_idx = next(
+                            (i for i, p in enumerate(p_b) if z3.is_true(m_fb.eval(p, model_completion=True))),
+                            0,
+                        )
+                        pairs_to_check = pairs_to_check[fail_idx:] + pairs_to_check[:fail_idx]
 
     for a, b in pairs_to_check:
         ta, sb = tau_map[a], sig_map[b]
-        t0_pair = time.perf_counter()
 
         sol_d = _z3_and(ctx, [d_dom] + [_d_rel(j, a, b) for j in co_d.comps])
         sol_e_pi = _z3_and(ctx, [pi_def, e_dom_on_pi] + [_e_rel_pi(k, ta, sb) for k in e_comps_all])
 
         # Forward: exists z in Sol_D(a, b) such that pi(z) not in Sol_{E|Gamma}(tau(a), sigma(b)).
-        sf = z3.Solver(ctx=ctx)
-        sf.set("timeout", call_timeout)
-        sf.add(sol_d)
-        sf.add(z3.Not(sol_e_pi))
-        res_f = sf.check()
-        if res_f == z3.unknown:
+        eff_f, thr_f, lim_f = _rem_f2_call_cap()
+        if eff_f is None:
             return _make_verdict(
                 claim_name,
                 "timeout",
@@ -720,8 +755,32 @@ def check_f2_and_tau(
                 TimeoutDiagnostic(
                     kind="timeout_diagnostic",
                     stage="f2_forward",
-                    elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                    limit_ms=float(call_timeout),
+                    elapsed_ms=max(0.0, (time.perf_counter() - t0_f2) * 1000.0),
+                    limit_ms=float(loop_cap_f2),
+                    partial_subset_checked=[f"{a},{b}"],
+                ),
+                {"f2_passed": None, "tau_ok": True},
+            )
+        sf = z3.Solver(ctx=ctx)
+        sf.set("timeout", eff_f)
+        sf.add(sol_d)
+        sf.add(z3.Not(sol_e_pi))
+        res_f = sf.check()
+        if res_f == z3.unknown:
+            elapsed_f = max(0.0, (time.perf_counter() - t0_f2) * 1000.0)
+            return _make_verdict(
+                claim_name,
+                "timeout",
+                active_indices,
+                cfs_semantics_mode,
+                summary,
+                TimeoutDiagnostic(
+                    kind="timeout_diagnostic",
+                    stage="f2_forward",
+                    elapsed_ms=elapsed_f,
+                    limit_ms=float(loop_cap_f2)
+                    if (elapsed_f >= float(loop_cap_f2) or thr_f)
+                    else lim_f,
                     partial_subset_checked=[f"{a},{b}"],
                 ),
                 {"f2_passed": None, "tau_ok": True},
@@ -748,15 +807,33 @@ def check_f2_and_tau(
 
         # Backward: exists y in Sol_{E|Gamma}(tau(a), sigma(b)) with no z in Sol_D(a, b) mapping to y.
         sol_e_y = _z3_and(ctx, [e_dom] + [_e_rel_y(k, ta, sb) for k in e_comps_all])
+        eff_b, thr_b, lim_b = _rem_f2_call_cap()
+        if eff_b is None:
+            return _make_verdict(
+                claim_name,
+                "timeout",
+                active_indices,
+                cfs_semantics_mode,
+                summary,
+                TimeoutDiagnostic(
+                    kind="timeout_diagnostic",
+                    stage="f2_backward",
+                    elapsed_ms=max(0.0, (time.perf_counter() - t0_f2) * 1000.0),
+                    limit_ms=float(loop_cap_f2),
+                    partial_subset_checked=[f"{a},{b}"],
+                ),
+                {"f2_passed": None, "tau_ok": True},
+            )
 
         if is_lra and z_vars:
             sb_sol = z3.Solver(ctx=ctx)
-            sb_sol.set("timeout", call_timeout)
+            sb_sol.set("timeout", eff_b)
             g = z3.Goal(ctx=ctx)
             g.add(z3.Exists(z_vars, _z3_and(ctx, [sol_d, pi_match])))
             try:
-                qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), call_timeout)(g)
+                qe_res = z3.TryFor(z3.Tactic("qe", ctx=ctx), eff_b)(g)
             except z3.Z3Exception:
+                elapsed_qe = max(0.0, (time.perf_counter() - t0_f2) * 1000.0)
                 return _make_verdict(
                     claim_name,
                     "timeout",
@@ -766,8 +843,10 @@ def check_f2_and_tau(
                     TimeoutDiagnostic(
                         kind="timeout_diagnostic",
                         stage="f2_backward_qe",
-                        elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                        limit_ms=float(call_timeout),
+                        elapsed_ms=elapsed_qe,
+                        limit_ms=float(loop_cap_f2)
+                        if (elapsed_qe >= float(loop_cap_f2) or thr_b)
+                        else lim_b,
                         partial_subset_checked=[f"{a},{b}"],
                     ),
                     {"f2_passed": None, "tau_ok": True},
@@ -785,7 +864,7 @@ def check_f2_and_tau(
             res_b = sb_sol.check()
         else:
             sb_sol = z3.Solver(ctx=ctx)
-            sb_sol.set("timeout", call_timeout)
+            sb_sol.set("timeout", eff_b)
             sb_sol.set("mbqi", True)
             sb_sol.add(sol_e_y)
             if z_vars:
@@ -794,6 +873,7 @@ def check_f2_and_tau(
                 sb_sol.add(z3.Not(_z3_and(ctx, [sol_d, pi_match])))
             res_b = sb_sol.check()
         if res_b == z3.unknown:
+            elapsed_b = max(0.0, (time.perf_counter() - t0_f2) * 1000.0)
             return _make_verdict(
                 claim_name,
                 "timeout",
@@ -803,8 +883,10 @@ def check_f2_and_tau(
                 TimeoutDiagnostic(
                     kind="timeout_diagnostic",
                     stage="f2_backward",
-                    elapsed_ms=(time.perf_counter() - t0_pair) * 1000.0,
-                    limit_ms=float(call_timeout),
+                    elapsed_ms=elapsed_b,
+                    limit_ms=float(loop_cap_f2)
+                    if (elapsed_b >= float(loop_cap_f2) or thr_b)
+                    else lim_b,
                     partial_subset_checked=[f"{a},{b}"],
                 ),
                 {"f2_passed": None, "tau_ok": True},
@@ -989,7 +1071,10 @@ def _queried_d_ports(co_d: CompiledOrg, query: QueryAST) -> list[str]:
                     f"QConsistent axiom component {cid!r} is not declared in organization {co_d.org.org_id!r}.",
                     comp_id=cid,
                 )
-        return sorted({p for cid in query.axiom_comps for p in co_d.comps[cid].footprint})
+        d_bridges = resolve_axiom_bridge_comps(co_d, query.axiom_comps)
+        return sorted(
+            {p for cid in [*query.axiom_comps, *d_bridges] for p in co_d.comps[cid].footprint}
+        )
     if isinstance(query, QAttribute):
         for cid in query.candidate_comps:
             if cid not in co_d.comps:
@@ -1643,13 +1728,16 @@ def _resolve_qconsistent_eval_scope(
     v_e_sub: Sequence[str],
     axiom_comps: Sequence[str],
 ) -> tuple[list[str], list[str], list[str]]:
-    d_ax_base = list(dict.fromkeys(axiom_comps))
+    d_ax_raw = list(dict.fromkeys(axiom_comps))
+    d_bridges = resolve_axiom_bridge_comps(co_d, d_ax_raw)
+    d_ax_base = list(dict.fromkeys([*d_ax_raw, *d_bridges]))
     ax_set = set(d_ax_base)
     lam_map = {am.model_comp: set(am.target_comps) for am in transport.lam}
     e_ax_anchors = [k for k in e_comps_all if bool(lam_map.get(k, set()) & ax_set)]
     if e_ax_anchors:
         bg_ax = _intersecting_subnetwork_bg(co_e, e_ax_anchors, cand.subnetwork_background)
-        e_eval_comps = list(dict.fromkeys([*e_ax_anchors, *bg_ax]))
+        e_bridges = resolve_axiom_bridge_comps(co_e, e_ax_anchors, allowed_pool=e_comps_all)
+        e_eval_comps = list(dict.fromkeys([*e_ax_anchors, *bg_ax, *e_bridges]))
     else:
         e_eval_comps = list(e_comps_all)
     v_e_eval = _e_subnetwork_ports(co_e, e_eval_comps) or list(v_e_sub)
@@ -2100,7 +2188,7 @@ def check_query_fidelity(
 ) -> VerdictEnvelope:
     """Verify (A) question fidelity and pullback factorization ker(pi) <= ker(psi_Q) (CFS-S05)."""
     active_caps = caps if caps is not None else KernelResourceCaps()
-    active_mode = cfs_semantics_mode if cfs_semantics_mode is not None else cand.cfs_semantics_mode
+    active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
 
@@ -2181,7 +2269,12 @@ def check_query_fidelity(
             )
 
     call_cap = max(1, int(active_caps.per_call_timeout_ms))
-    loop_cap = max(1, int(active_caps.per_loop_timeout_ms))
+    loop_cap = max(
+        1,
+        min(int(active_caps.per_loop_timeout_ms), int(active_caps.overall_timeout_ms))
+        if active_caps.overall_timeout_ms is not None
+        else int(active_caps.per_loop_timeout_ms),
+    )
     t0_qf = time.perf_counter()
 
     def _rem_qf_caps() -> tuple[KernelResourceCaps | None, bool, float]:
@@ -2486,14 +2579,31 @@ def check_query_fidelity(
     if isinstance(question.query, QConsistent):
         unsat_cores: dict[str, list[str]] = {}
         for a, b in stated_pairs_a:
+            cur_caps_mus, _, _ = _rem_qf_caps()
+            if cur_caps_mus is None:
+                return _make_verdict(
+                    claim_name,
+                    "timeout",
+                    active_indices,
+                    active_mode,
+                    summary,
+                    TimeoutDiagnostic(
+                        kind="timeout_diagnostic",
+                        stage="query_consistent_mus",
+                        elapsed_ms=max(0.0, (time.perf_counter() - t0_qf) * 1000.0),
+                        limit_ms=float(loop_cap),
+                        partial_subset_checked=[f"{a},{b}"],
+                    ),
+                    {"a_passed": None, "factorizes": True},
+                )
             core = extract_minimal_unsat_core(
-                co_d, a, b, question.query.axiom_comps, timeout_ms=call_cap
+                co_d, a, b, question.query.axiom_comps, timeout_ms=cur_caps_mus.per_call_timeout_ms
             )
             if core:
                 unsat_cores[f"{a},{b}"] = core
         extra_qf_details["unsat_cores"] = unsat_cores
 
-    if isinstance(question.query, QAttribute) and not a_unsettled:
+    if isinstance(question.query, QAttribute):
         id_d = co_d.org.identity_edit
         cand_list = list(dict.fromkeys(question.query.candidate_comps))
         cand_set = set(cand_list)
@@ -2503,6 +2613,7 @@ def check_query_fidelity(
         stated_set_a = set(stated_pairs_a)
         attr_d_set: set[str] = set()
         attr_e_set: set[str] = set()
+        first_pair_misattr: tuple[str, str, list[str], list[str]] | None = None
         for a, b in stated_pairs_a:
             if a == id_d or (id_d, b) not in stated_set_a:
                 continue
@@ -2580,6 +2691,10 @@ def check_query_fidelity(
             if not eq_out:
                 attr_d_set.update(tested_d)
                 attr_e_set.update(tested_e)
+                if first_pair_misattr is None and not (tested_d <= tested_e):
+                    td_list = [c for c in cand_list if c in tested_d]
+                    te_list = [c for c in cand_list if c in tested_e]
+                    first_pair_misattr = (a, b, td_list, te_list)
 
         attr_d = [c for c in cand_list if c in attr_d_set]
         attr_e = [c for c in cand_list if c in attr_e_set]
@@ -2600,6 +2715,32 @@ def check_query_fidelity(
                     pi_val=None,
                     psi_z1=f"attributed={attr_d}",
                     psi_z2=f"attributed={attr_e}",
+                ),
+                {
+                    "a_passed": False,
+                    "factorizes": True,
+                    "defect_kind": "answer_mismatch",
+                    "queried_e_ports": v_q_e,
+                },
+            )
+        if first_pair_misattr is not None:
+            ma_edit, ma_bnd, td_list, te_list = first_pair_misattr
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                QueryPushforwardCounterexample(
+                    kind="query_pushforward_cex",
+                    defect_kind="answer_mismatch",
+                    edit_id=ma_edit,
+                    boundary_id=ma_bnd,
+                    z1_witness=[],
+                    z2_witness=[],
+                    pi_val=None,
+                    psi_z1=f"attributed={td_list}",
+                    psi_z2=f"attributed={te_list}",
                 ),
                 {
                     "a_passed": False,
@@ -3031,7 +3172,7 @@ def eval_noncircular(
 ) -> VerdictEnvelope:
     """Verify NonCircular under NC++ (strengthened_v1) or strict_baseline (Spec 03 §4.3)."""
     active_caps = caps if caps is not None else KernelResourceCaps()
-    active_mode = cfs_semantics_mode if cfs_semantics_mode is not None else cand.cfs_semantics_mode
+    active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
     ctx = co_e.ctx
@@ -3079,7 +3220,12 @@ def eval_noncircular(
     pi_map = {pm.target_port: pm for pm in cand.transport.pi}
 
     call_cap = max(1, int(active_caps.per_call_timeout_ms))
-    loop_cap = max(1, int(active_caps.per_loop_timeout_ms))
+    loop_cap = max(
+        1,
+        min(int(active_caps.per_loop_timeout_ms), int(active_caps.overall_timeout_ms))
+        if active_caps.overall_timeout_ms is not None
+        else int(active_caps.per_loop_timeout_ms),
+    )
     t0_nc = time.perf_counter()
 
     def _rem_nc_caps() -> tuple[KernelResourceCaps | None, bool, float]:
@@ -4124,7 +4270,11 @@ def eval_noncircular(
                         failed_clause="NC-2b",
                         factor_comps=gamma_q_i,
                         clamping_comps=clamping_comps,
-                        reason=f"Query factor {v_q_i} ({gamma_q_i}) has no non-queried auxiliary/upstream ports.",
+                        reason=(
+                            f"Query factor {v_q_i} ({gamma_q_i}) has no non-queried auxiliary/upstream ports. "
+                            "Guidance: wire an unqueried upstream trigger or auxiliary input component into this "
+                            "mechanism and vary it across contract C so explanatory levers are separable from queried ports."
+                        ),
                     ),
                     {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
                 )
@@ -4166,7 +4316,9 @@ def eval_noncircular(
                         clamping_comps=clamping_comps,
                         reason=(
                             f"Non-queried ports {v_aux_i} in query-connected subnetwork {gamma_q_i} "
-                            "remain constant across all contract pairs in C."
+                            "remain constant across all contract pairs in C. "
+                            "Guidance: include an admitted upstream contrast edit or boundary in C that varies at least "
+                            "one non-queried auxiliary port."
                         ),
                     ),
                     {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
@@ -4261,6 +4413,13 @@ def eval_noncircular(
                     break
 
             if not has_non_clamp_variation:
+                variation_guidance = (
+                    "Guidance: no contrast pair in C changes the answer on this factor; for redundant or parallel "
+                    "backup mechanisms (e.g. A or B), include a joint-failure edit in C that disables backups together."
+                    if not clamping_comps
+                    else "Guidance: add an admitted non-clamp mechanism or upstream contrast edit in C that shifts "
+                    f"the answer without relying solely on standalone clamp(s) {clamping_comps}."
+                )
                 return _make_verdict(
                     claim_name,
                     "refuted",
@@ -4274,7 +4433,7 @@ def eval_noncircular(
                         clamping_comps=clamping_comps,
                         reason=(
                             f"Factor {gamma_q_i} lacks answer variation outside standalone "
-                            f"clamping component(s) {clamping_comps}."
+                            f"clamping component(s) {clamping_comps}. {variation_guidance}"
                         ),
                     ),
                     {"noncircular": False, "failed_clause": "NC-2b", "clamping_comps": clamping_comps},
@@ -4638,6 +4797,7 @@ def eval_nonvacuous(
     ledger: ScopeAndNormalLedger | None = None,
     new_ledger_entry: ScopeLedgerEntry | None = None,
     *,
+    cfs_semantics_mode: SemanticsMode | None = None,
     require_scope_exclusions: bool = True,
     relabelling_edits: Iterable[str] = (),
     caps: KernelResourceCaps | None = None,
@@ -4646,7 +4806,7 @@ def eval_nonvacuous(
 ) -> VerdictEnvelope:
     """Verify NonVacuous: baseline Sol_D(1, b0) != empty, pre-failure scope exclusions, non-relabel."""
     active_caps = caps if caps is not None else KernelResourceCaps()
-    active_mode = cand.cfs_semantics_mode if cand is not None else question.cfs_semantics_mode
+    active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
     ctx = co_d.ctx
 
@@ -4706,13 +4866,38 @@ def eval_nonvacuous(
     nv_unstated = co_d.unstated_triples_for(all_d_comps_nv, [(id_d, b0)])
     stated_d_b0 = [c for c in all_d_comps_nv if not co_d.is_unstated_rel(c, id_d, b0)]
     call_to_nv = max(1, int(active_caps.per_call_timeout_ms))
+    loop_cap_nv = max(
+        1,
+        min(int(active_caps.per_loop_timeout_ms), int(active_caps.overall_timeout_ms))
+        if active_caps.overall_timeout_ms is not None
+        else int(active_caps.per_loop_timeout_ms),
+    )
     t0_nv = time.perf_counter()
+
+    def _nv_call_cap() -> tuple[int | None, float]:
+        elapsed_nv = max(0.0, (time.perf_counter() - t0_nv) * 1000.0)
+        rem_nv = float(loop_cap_nv) - elapsed_nv
+        if rem_nv <= 0.0:
+            return None, float(loop_cap_nv)
+        eff = max(1, min(call_to_nv, int(rem_nv)))
+        lim = (
+            float(loop_cap_nv)
+            if rem_nv < float(call_to_nv)
+            else float(min(call_to_nv, loop_cap_nv))
+        )
+        return eff, lim
+
+    last_nv_lim = float(min(call_to_nv, loop_cap_nv))
     if nv_unstated:
         if stated_d_b0:
-            s_b0 = z3.Solver(ctx=ctx)
-            s_b0.set("timeout", call_to_nv)
-            s_b0.add(co_d.sol_formula(id_d, b0, comp_subset=stated_d_b0))
-            res_b0 = s_b0.check()
+            eff_nv_0, last_nv_lim = _nv_call_cap()
+            if eff_nv_0 is None:
+                res_b0 = z3.unknown
+            else:
+                s_b0 = z3.Solver(ctx=ctx)
+                s_b0.set("timeout", eff_nv_0)
+                s_b0.add(co_d.sol_formula(id_d, b0, comp_subset=stated_d_b0))
+                res_b0 = s_b0.check()
         else:
             res_b0 = z3.sat
     else:
@@ -4724,10 +4909,14 @@ def eval_nonvacuous(
         if sol_b0_fin is not None:
             res_b0 = z3.sat if sol_b0_fin else z3.unsat
         else:
-            s_b0 = z3.Solver(ctx=ctx)
-            s_b0.set("timeout", call_to_nv)
-            s_b0.add(co_d.sol_formula(id_d, b0))
-            res_b0 = s_b0.check()
+            eff_nv_0, last_nv_lim = _nv_call_cap()
+            if eff_nv_0 is None:
+                res_b0 = z3.unknown
+            else:
+                s_b0 = z3.Solver(ctx=ctx)
+                s_b0.set("timeout", eff_nv_0)
+                s_b0.add(co_d.sol_formula(id_d, b0))
+                res_b0 = s_b0.check()
     if (
         res_b0 == z3.unsat
         and isinstance(question.query, QConsistent)
@@ -4749,8 +4938,13 @@ def eval_nonvacuous(
                     res_b0 = z3.sat
                     break
             else:
+                eff_nv_alt, lim_nv_alt = _nv_call_cap()
+                last_nv_lim = lim_nv_alt
+                if eff_nv_alt is None:
+                    saw_alt_unknown = True
+                    break
                 s_alt = z3.Solver(ctx=ctx)
-                s_alt.set("timeout", call_to_nv)
+                s_alt.set("timeout", eff_nv_alt)
                 s_alt.add(co_d.sol_formula(a_alt, b_alt))
                 r_alt = s_alt.check()
                 if r_alt == z3.sat:
@@ -4761,6 +4955,7 @@ def eval_nonvacuous(
         if res_b0 != z3.sat and saw_alt_unknown:
             res_b0 = z3.unknown
     if res_b0 == z3.unknown:
+        elapsed_nv_diag = max(0.0, (time.perf_counter() - t0_nv) * 1000.0)
         return _make_verdict(
             claim_name,
             "timeout",
@@ -4770,8 +4965,8 @@ def eval_nonvacuous(
             TimeoutDiagnostic(
                 kind="timeout_diagnostic",
                 stage="nv_baseline_sol",
-                elapsed_ms=max(0.0, (time.perf_counter() - t0_nv) * 1000.0),
-                limit_ms=float(call_to_nv),
+                elapsed_ms=elapsed_nv_diag,
+                limit_ms=float(loop_cap_nv) if elapsed_nv_diag >= float(loop_cap_nv) else last_nv_lim,
                 partial_subset_checked=[],
             ),
             {"nonvacuous": None},
@@ -4926,7 +5121,7 @@ def check_account(
 ) -> VerdictEnvelope:
     """Evaluate Account(E) <=> (F1) & (F2) & (A) & NonCircular & NonVacuous (CFS Part V (E))."""
     active_caps = caps if caps is not None else KernelResourceCaps()
-    active_mode = cfs_semantics_mode if cfs_semantics_mode is not None else cand.cfs_semantics_mode
+    active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
 
@@ -4974,6 +5169,77 @@ def check_account(
             },
         )
 
+    t0_acc = time.perf_counter()
+    master_budget_ms = float(
+        max(
+            1,
+            int(
+                active_caps.overall_timeout_ms
+                if active_caps.overall_timeout_ms is not None
+                else active_caps.per_loop_timeout_ms
+            ),
+        )
+    )
+    master_deadline = t0_acc + master_budget_ms / 1000.0
+
+    def _stage_caps(
+        stage_name: str,
+        *,
+        exp_ok: bool = True,
+        f1_ok: bool | None = None,
+        f2_ok: bool | None = None,
+        a_ok: bool | None = None,
+        nc_ok: bool | None = None,
+        nv_ok: bool | None = None,
+        warnings: list[str] | None = None,
+        nc_failed_clause: str | None = None,
+    ) -> tuple[KernelResourceCaps | None, VerdictEnvelope | None]:
+        elapsed_acc = max(0.0, (time.perf_counter() - t0_acc) * 1000.0)
+        rem_ms = master_budget_ms - elapsed_acc
+        if rem_ms <= 0.0:
+            sub_v = _make_verdict(
+                stage_name,
+                "timeout",
+                active_indices,
+                active_mode,
+                summary_acc,
+                TimeoutDiagnostic(
+                    kind="timeout_diagnostic",
+                    stage=f"account_{stage_name.lower()}_budget",
+                    elapsed_ms=elapsed_acc,
+                    limit_ms=master_budget_ms,
+                    partial_subset_checked=[],
+                ),
+                {"stage": stage_name, "elapsed_ms": elapsed_acc, "limit_ms": master_budget_ms},
+            )
+            return None, _timeout_account_verdict(
+                sub_v,
+                stage_name,
+                exp_ok=exp_ok,
+                f1_ok=f1_ok,
+                f2_ok=f2_ok,
+                a_ok=a_ok,
+                nc_ok=nc_ok,
+                nv_ok=nv_ok,
+                warnings=warnings,
+                nc_failed_clause=nc_failed_clause,
+            )
+        eff_rem = max(1, int(rem_ms))
+        return (
+            replace(
+                active_caps,
+                per_call_timeout_ms=max(1, min(active_caps.per_call_timeout_ms, eff_rem)),
+                per_loop_timeout_ms=max(1, min(active_caps.per_loop_timeout_ms, eff_rem)),
+                overall_timeout_ms=eff_rem,
+            ),
+            None,
+        )
+
+    s_caps_f1, v_pre_f1 = _stage_caps("F1", exp_ok=True)
+    if v_pre_f1 is not None or s_caps_f1 is None:
+        assert v_pre_f1 is not None
+        return v_pre_f1
+
     v_f1 = verify_f1_portfolio(
         co_d=co_d,
         co_e=co_e,
@@ -4982,8 +5248,9 @@ def check_account(
         contract_pairs=question.contract_pairs,
         subnetwork_background=cand.subnetwork_background,
         cfs_semantics_mode=active_mode,
-        caps=active_caps,
+        caps=s_caps_f1,
         indices=active_indices,
+        overall_deadline=master_deadline,
     )
     d_f1 = json.loads(v_f1.details_json)
     if v_f1.status == "timeout":
@@ -5054,6 +5321,11 @@ def check_account(
         ):
             f1_covers_f2 = True
 
+    s_caps_f2, v_pre_f2 = _stage_caps("F2", exp_ok=exp_ok, f1_ok=f1_ok)
+    if v_pre_f2 is not None or s_caps_f2 is None:
+        assert v_pre_f2 is not None
+        return v_pre_f2
+
     v_f2 = check_f2_and_tau(
         co_d=co_d,
         co_e=co_e,
@@ -5063,7 +5335,7 @@ def check_account(
         subnetwork_background=cand.subnetwork_background,
         assembly_background=cand.assembly_background,
         cfs_semantics_mode=active_mode,
-        caps=active_caps,
+        caps=s_caps_f2,
         indices=active_indices,
         _f1_certified_whole_target=f1_covers_f2,
     )
@@ -5071,13 +5343,18 @@ def check_account(
         return _timeout_account_verdict(v_f2, "F2", exp_ok=exp_ok, f1_ok=f1_ok)
     f2_ok = v_f2.status == "certified"
 
+    s_caps_a, v_pre_a = _stage_caps("A", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok)
+    if v_pre_a is not None or s_caps_a is None:
+        assert v_pre_a is not None
+        return v_pre_a
+
     v_a = check_query_fidelity(
         co_d=co_d,
         co_e=co_e,
         question=question,
         cand=cand,
         cfs_semantics_mode=active_mode,
-        caps=active_caps,
+        caps=s_caps_a,
         indices=active_indices,
         enforce_respect=enforce_respect,
         _f2_certified=f2_ok,
@@ -5086,13 +5363,20 @@ def check_account(
         return _timeout_account_verdict(v_a, "A", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok)
     a_ok = v_a.status == "certified"
 
+    s_caps_nc, v_pre_nc = _stage_caps(
+        "NonCircular", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok, a_ok=a_ok
+    )
+    if v_pre_nc is not None or s_caps_nc is None:
+        assert v_pre_nc is not None
+        return v_pre_nc
+
     v_nc = eval_noncircular(
         co_d=co_d,
         co_e=co_e,
         question=question,
         cand=cand,
         cfs_semantics_mode=active_mode,
-        caps=active_caps,
+        caps=s_caps_nc,
         indices=active_indices,
     )
     if v_nc.status == "timeout":
@@ -5103,16 +5387,31 @@ def check_account(
     nc_ok = v_nc.status == "certified"
     warnings: list[str] = list(d_nc.get("warnings", []))
 
+    s_caps_nv, v_pre_nv = _stage_caps(
+        "NonVacuous",
+        exp_ok=exp_ok,
+        f1_ok=f1_ok,
+        f2_ok=f2_ok,
+        a_ok=a_ok,
+        nc_ok=nc_ok,
+        warnings=warnings,
+        nc_failed_clause=d_nc.get("failed_clause"),
+    )
+    if v_pre_nv is not None or s_caps_nv is None:
+        assert v_pre_nv is not None
+        return v_pre_nv
+
     v_nv = eval_nonvacuous(
         co_d=co_d,
         co_e=co_e,
         question=question,
         cand=cand,
+        cfs_semantics_mode=active_mode,
         ledger=ledger,
         new_ledger_entry=new_ledger_entry,
         require_scope_exclusions=require_scope_exclusions,
         relabelling_edits=relabelling_edits,
-        caps=active_caps,
+        caps=s_caps_nv,
         indices=active_indices,
     )
     if v_nv.status == "timeout":

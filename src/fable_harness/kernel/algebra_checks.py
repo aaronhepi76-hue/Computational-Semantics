@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import deque
 from collections.abc import Sequence
 import itertools
 import json
@@ -250,7 +251,9 @@ def validate_static_and_algebra(
             )
             raise PortSetCylinderError(
                 f"PortSet edit {edit_id!r} on component {comp_id!r} at boundary {b!r} is NOT a pure "
-                f"cylinder over {target_ports_desc} (conjoins/restricts {other_ports}; Z3={res}).",
+                f"cylinder over {target_ports_desc} (conjoins/restricts {other_ports}; Z3={res}). "
+                "Hint: split the toggled port into a dedicated 1-port input component (e.g. via "
+                "make_port_set_knob) or leave non-target ports unconstrained in the edited relation.",
                 edit_id=edit_id,
                 comp_id=comp_id,
                 port_id=tags[0].port_id,
@@ -686,6 +689,100 @@ def diagnose_background_placement(
     return list(dict.fromkeys(warnings))
 
 
+def resolve_axiom_bridge_comps(
+    co: CompiledOrg,
+    axiom_comps: Sequence[str],
+    *,
+    allowed_pool: Sequence[str] | None = None,
+) -> list[str]:
+    """Find non-edited components bridging >=2 distinct axiom_comps via vertex-simple paths."""
+    base_list = [cid for cid in dict.fromkeys(axiom_comps) if cid in co.comps]
+    if len(base_list) < 2:
+        return []
+    base_set = set(base_list)
+    edited_comps = {cid for ed in co.org.edits for cid in ed.repl}
+    pool_ids = (
+        list(dict.fromkeys(allowed_pool)) if allowed_pool is not None else list(co.comps.keys())
+    )
+    eligible = [
+        cid
+        for cid in pool_ids
+        if cid in co.comps
+        and cid not in base_set
+        and cid not in edited_comps
+        and any(
+            not isinstance(co.get_effective_rel_spec(cid, co.org.identity_edit, bnd), FullRel)
+            for bnd in co.org.boundaries
+        )
+    ]
+    if not eligible:
+        return []
+
+    term_ports = {ax: list(co.comps[ax].footprint) for ax in base_list}
+    comp_ports = {cid: list(co.comps[cid].footprint) for cid in eligible}
+    all_bridge_ports = sorted(
+        {p for fp in term_ports.values() for p in fp}
+        | {p for fp in comp_ports.values() for p in fp}
+    )
+
+    def _has_two_disjoint_terminal_paths(start_cid: str) -> bool:
+        adj: dict[Any, list[Any]] = {}
+        cap: dict[tuple[Any, Any], int] = {}
+
+        def _add_edge(u: Any, v: Any) -> None:
+            if (u, v) not in cap:
+                adj.setdefault(u, []).append(v)
+                adj.setdefault(v, []).append(u)
+                cap[(u, v)] = 1
+                cap.setdefault((v, u), 0)
+
+        src = ("src", start_cid)
+        sink = ("sink", start_cid)
+        for p in all_bridge_ports:
+            _add_edge(("pin", p), ("pout", p))
+        for p in comp_ports[start_cid]:
+            _add_edge(src, ("pin", p))
+        for ax in base_list:
+            term_node = ("term", ax)
+            _add_edge(term_node, sink)
+            for p in term_ports[ax]:
+                _add_edge(("pout", p), term_node)
+        for other in eligible:
+            if other == start_cid:
+                continue
+            cin = ("cin", other)
+            cout = ("cout", other)
+            _add_edge(cin, cout)
+            for p in comp_ports[other]:
+                _add_edge(("pout", p), cin)
+                _add_edge(cout, ("pin", p))
+
+        for _ in range(2):
+            parent: dict[Any, Any] = {src: None}
+            queue: deque[Any] = deque([src])
+            found = False
+            while queue and not found:
+                u = queue.popleft()
+                for v in adj.get(u, ()):
+                    if v not in parent and cap.get((u, v), 0) > 0:
+                        parent[v] = u
+                        if v == sink:
+                            found = True
+                            break
+                        queue.append(v)
+            if not found:
+                return False
+            cur = sink
+            while cur != src:
+                prv = parent[cur]
+                cap[(prv, cur)] -= 1
+                cap[(cur, prv)] += 1
+                cur = prv
+        return True
+
+    return [cid for cid in eligible if _has_two_disjoint_terminal_paths(cid)]
+
+
 def extract_minimal_unsat_core(
     co: CompiledOrg,
     edit_id: str,
@@ -713,8 +810,18 @@ def extract_minimal_unsat_core(
                 boundary_id=boundary_id,
             )
 
-    ax_set = set(ax_list)
-    ax_ports = {p for cid in ax_list for p in co.comps[cid].footprint}
+    bridge_comps = resolve_axiom_bridge_comps(co, ax_list)
+    for bc in bridge_comps:
+        if co.is_unstated_rel(bc, edit_id, boundary_id):
+            raise CFSIRError(
+                f"Cannot extract UNSAT core over UnstatedRel bridge component {bc!r}.",
+                comp_id=bc,
+                edit_id=edit_id,
+                boundary_id=boundary_id,
+            )
+
+    ax_set = set(ax_list) | set(bridge_comps)
+    ax_ports = {p for cid in ax_set for p in co.comps[cid].footprint}
 
     def _collect_atomic_tags(t: object) -> list[Any]:
         if isinstance(t, EditCompositeTag):
@@ -738,13 +845,14 @@ def extract_minimal_unsat_core(
                 if ps_cid not in port_set_ctx_comps:
                     port_set_ctx_comps.append(ps_cid)
 
+    ctx_comps = list(dict.fromkeys([*port_set_ctx_comps, *bridge_comps]))
     dom_ports = sorted(
-        ax_ports | {p for cid in port_set_ctx_comps for p in co.comps[cid].footprint}
+        ax_ports | {p for cid in ctx_comps for p in co.comps[cid].footprint}
     )
     dom_formula = co.all_domain_constraints(port_subset=dom_ports)
     ctx_formulas = [
         co.compile_component_rel(cid, edit_id, boundary_id)
-        for cid in port_set_ctx_comps
+        for cid in ctx_comps
     ]
 
     solver = z3.Solver(ctx=co.ctx)
@@ -800,6 +908,7 @@ __all__ = [
     "check_boundary_baseline_closure",
     "check_exposure_completeness",
     "diagnose_background_placement",
+    "resolve_axiom_bridge_comps",
     "extract_minimal_unsat_core",
     "validate_and_echo_organization",
 ]

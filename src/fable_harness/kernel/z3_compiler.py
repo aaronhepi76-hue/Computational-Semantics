@@ -66,6 +66,12 @@ from fable_harness.ir.sorts import (
 )
 from fable_harness.ir.verdicts import PortValueBinding
 
+_TRANSCENDENTAL_OP_HINT = (
+    " Hint: CFS-IR ExprDAG is restricted to decidable arithmetic, boolean, and bitset "
+    "operators; transcendental functions (sin, cos, exp, log, pow) must be represented via "
+    "polynomial or piecewise laws together with an AlgebraicReparamDecl (algebraic_reparam(...))."
+)
+
 
 def canonical_ground_val_key(gv: GroundVal) -> tuple[Any, ...]:
     """Return a hashable, unambiguous canonical comparison key for any GroundVal."""
@@ -569,18 +575,17 @@ class CompiledOrg:
                 f"QF_LIA rejects {type(s).__name__} on port {port_id!r}.",
                 port_id=port_id,
             )
-        if fragment == "QF_LRA" and isinstance(
+        if fragment in ("QF_LRA", "QF_NRA") and isinstance(
             s, (IntSort, IntRangeSort, FiniteSetSort, SymbolicParamSort)
         ):
-            raise FragmentViolationError(
-                f"QF_LRA rejects {type(s).__name__} on port {port_id!r}.",
-                port_id=port_id,
+            hint = (
+                " Hint: use SymFiniteRel or SMTRel(fragment='QF_LIA') for discrete/integer/"
+                "symbolic-parameter ports, or split real-valued laws into a separate component."
+                if isinstance(s, (IntSort, IntRangeSort, SymbolicParamSort))
+                else " Hint: use SymFiniteRel or SMTRel(fragment='QF_BV') for FiniteSetSort ports."
             )
-        if fragment == "QF_NRA" and isinstance(
-            s, (IntSort, IntRangeSort, FiniteSetSort, SymbolicParamSort)
-        ):
             raise FragmentViolationError(
-                f"QF_NRA rejects {type(s).__name__} on port {port_id!r}.",
+                f"{fragment} rejects {type(s).__name__} on port {port_id!r}.{hint}",
                 port_id=port_id,
             )
         if fragment == "QF_BV" and isinstance(
@@ -637,6 +642,14 @@ class CompiledOrg:
         elif isinstance(val, GroundBitSet):
             if fragment in ("QF_LIA", "QF_LRA", "QF_NRA"):
                 raise FragmentViolationError(f"{fragment} rejects GroundBitSet constants.")
+
+    @staticmethod
+    def _untyped_lit_family(v: _CompiledVal) -> str | None:
+        if v.sort_tag[0] in ("enum_lit", "bitset_lit", "tuple_lit"):
+            return str(v.sort_tag[0])
+        if v.sort_tag[0] == "ite_lit":
+            return str(v.sort_tag[1])
+        return None
 
     def _resolve_literal_against_tag(
         self,
@@ -707,6 +720,23 @@ class CompiledOrg:
                 const_int=None,
             )
 
+        if lit_kind == "ite_lit":
+            _, _fam, cond_expr, t_sub, e_sub = lit.sort_tag
+            t_res = self._resolve_literal_against_tag(t_sub, target_tag)
+            e_res = self._resolve_literal_against_tag(e_sub, target_tag)
+            if t_res.sort_tag[0] == "tuple":
+                expr: Any = [
+                    z3.If(cond_expr, ti, ei) for ti, ei in zip(t_res.expr, e_res.expr)
+                ]
+            else:
+                expr = z3.If(cond_expr, t_res.expr, e_res.expr)
+            return _CompiledVal(
+                expr=expr,
+                sort_tag=target_tag,
+                deg=max(t_res.deg, e_res.deg),
+                const_int=None,
+            )
+
         return lit
 
     def _compile_scalar_const_with_tag(
@@ -768,7 +798,7 @@ class CompiledOrg:
         raise FragmentViolationError(f"Unsupported constant value {val!r}.")
 
     def _resolve_pair(self, l: _CompiledVal, r: _CompiledVal) -> tuple[_CompiledVal, _CompiledVal]:
-        lit_tags = ("enum_lit", "bitset_lit", "tuple_lit")
+        lit_tags = ("enum_lit", "bitset_lit", "tuple_lit", "ite_lit")
         l_is_lit = l.sort_tag[0] in lit_tags
         r_is_lit = r.sort_tag[0] in lit_tags
         if l_is_lit and r_is_lit:
@@ -915,7 +945,10 @@ class CompiledOrg:
                         deg=0,
                         const_int=None,
                     )
-                raise FragmentViolationError(f"Unsupported unary op {node.op!r}.", node_idx=node_idx)
+                raise FragmentViolationError(
+                    f"Unsupported unary op {node.op!r}.{_TRANSCENDENTAL_OP_HINT}",
+                    node_idx=node_idx,
+                )
 
             if isinstance(node, ExprBinOp):
                 if node.left >= len(local_vals) or node.right >= len(local_vals):
@@ -1010,8 +1043,14 @@ class CompiledOrg:
                     # op == "mul"
                     deg = l.deg + r.deg
                     if deg >= 2 and fragment in ("QF_LIA", "QF_LRA", "QF_BV"):
+                        hint = (
+                            " Hint: switch SMTRel fragment to 'QF_NRA' (or use smt_rel(expr)) for "
+                            "polynomial variable * variable multiplication."
+                            if fragment in ("QF_LIA", "QF_LRA")
+                            else ""
+                        )
                         raise FragmentViolationError(
-                            f"Non-linear variable * variable multiplication is rejected in fragment {fragment}.",
+                            f"Non-linear variable * variable multiplication is rejected in fragment {fragment}.{hint}",
                             node_idx=node_idx,
                         )
                     c_int = (
@@ -1133,7 +1172,10 @@ class CompiledOrg:
                         node_idx=node_idx,
                     )
 
-                raise FragmentViolationError(f"Unsupported binary op {op!r}.", node_idx=node_idx)
+                raise FragmentViolationError(
+                    f"Unsupported binary op {op!r}.{_TRANSCENDENTAL_OP_HINT}",
+                    node_idx=node_idx,
+                )
 
             if isinstance(node, ExprIte):
                 if (
@@ -1153,18 +1195,21 @@ class CompiledOrg:
                     )
                 t_raw = local_vals[node.then_idx]
                 e_raw = local_vals[node.else_idx]
-                lit_map = {"enum_lit": "enum", "bitset_lit": "finite_set", "tuple_lit": "tuple"}
-                if (
-                    expected_sort_tag is not None
-                    and t_raw.sort_tag[0] in lit_map
-                    and e_raw.sort_tag[0] in lit_map
-                    and lit_map[t_raw.sort_tag[0]] == expected_sort_tag[0]
-                    and lit_map[e_raw.sort_tag[0]] == expected_sort_tag[0]
-                ):
-                    t_val = self._resolve_literal_against_tag(t_raw, expected_sort_tag)
-                    e_val = self._resolve_literal_against_tag(e_raw, expected_sort_tag)
-                else:
-                    t_val, e_val = self._resolve_pair(t_raw, e_raw)
+                t_fam = self._untyped_lit_family(t_raw)
+                e_fam = self._untyped_lit_family(e_raw)
+                if t_fam is not None and e_fam is not None:
+                    if t_fam != e_fam:
+                        raise FragmentViolationError(
+                            f"ExprIte untyped literal branch mismatch: {t_fam!r} vs {e_fam!r}.",
+                            node_idx=node_idx,
+                        )
+                    return _CompiledVal(
+                        expr=None,
+                        sort_tag=("ite_lit", t_fam, c.expr, t_raw, e_raw),
+                        deg=0,
+                        const_int=None,
+                    )
+                t_val, e_val = self._resolve_pair(t_raw, e_raw)
                 if t_val.sort_tag != e_val.sort_tag:
                     raise FragmentViolationError(
                         f"ExprIte branch sort mismatch: {t_val.sort_tag} vs {e_val.sort_tag}.",
@@ -1259,7 +1304,7 @@ class CompiledOrg:
             vals.append(eval_node(node, idx, vals, init_bints))
 
         root = vals[dag.root_idx]
-        if root.sort_tag[0] in ("enum_lit", "bitset_lit", "tuple_lit"):
+        if root.sort_tag[0] in ("enum_lit", "bitset_lit", "tuple_lit", "ite_lit"):
             if expected_sort_tag is not None:
                 root = self._resolve_literal_against_tag(root, expected_sort_tag)
             else:

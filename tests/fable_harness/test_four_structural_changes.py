@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import time
 
 from pydantic import ValidationError
 import pytest
@@ -27,9 +28,13 @@ from fable_harness.ir import (
     EnumSort,
     ExposureDefect,
     ExprBuilder,
+    ExprDAG,
+    ExprUnOp,
+    ExprVar,
     ExtRel,
     F1Counterexample,
     F2TauCounterexample,
+    FiniteSetSort,
     FragmentViolationError,
     FullRel,
     GroundBool,
@@ -41,20 +46,61 @@ from fable_harness.ir import (
     OrganizationIR,
     PortDecl,
     PortMapEntry,
+    PortSetCylinderError,
     QAttribute,
     QConsistent,
     QProd,
+    QueryPushforwardCounterexample,
     QuestionIR,
+    RealSort,
     RelationEntry,
     SMTRel,
     ScopeExclusion,
     SymFiniteRel,
     SymbolicParamSort,
+    TimeoutDiagnostic,
     TransportIR,
+    TupleSort,
     UnstatedRel,
+    algebraic_reparam,
+    bitset_val,
+    bool_sort,
+    bool_val,
+    comp_decl,
+    comp_delete_edit_decl,
     compute_ir_handle,
+    default_indices,
+    enum_sort,
+    enum_val,
+    ext_rel,
+    finite_set_sort,
+    full_rel,
+    identity_edit_decl,
+    infer_smt_fragment,
+    int_range_sort,
+    int_sort,
     int_val,
+    make_candidate_account,
+    make_port_set_knob,
+    make_question,
+    make_transport,
+    noop_edit_decl,
     partition_candidate_background,
+    port_decl,
+    port_map,
+    port_set_edit_decl,
+    real_sort,
+    real_val,
+    rel_entry,
+    rel_replace_edit_decl,
+    reporting_edit_decl,
+    scope_exclusion,
+    smt_rel,
+    sym_finite_rel,
+    symbolic_param_sort,
+    tuple_sort,
+    tuple_val,
+    unstated_rel,
     validate_ground_val_against_sort,
 )
 from fable_harness.kernel import (
@@ -65,13 +111,22 @@ from fable_harness.kernel import (
     check_query_fidelity,
     diagnose_background_placement,
     eval_noncircular,
+    eval_nonvacuous,
     extract_minimal_unsat_core,
     infer_respect,
+    resolve_axiom_bridge_comps,
     validate_and_echo_organization,
     validate_static_and_algebra,
     verify_f1_portfolio,
 )
-from fable_harness.kernel.finite_eval import can_use_finite_single_org
+from fable_harness.kernel.finite_eval import (
+    _eval_finite_expr_dag,
+    can_use_finite_single_org,
+    can_use_finite_table_eval,
+    try_finite_eval_noncircular_answers,
+    try_finite_f2_pairs,
+    try_finite_query_fidelity,
+)
 
 
 def _bool_iff_dag(p1: str, p2: str):
@@ -2445,6 +2500,1647 @@ def test_m6_end_to_end_llm_formalisation_lifecycle() -> None:
     v_bg = check_account(co_d_done, co_e_bg, q_done, cand_bg, cfs_semantics_mode="strengthened_v1")
     assert v_bg.status == "refuted"
     assert isinstance(v_bg.counterexample, F1Counterexample)
+
+
+# ---------------------------------------------------------------------------
+# Post-Audit Milestone 1 & Milestone 2 Regressions & Ergonomic Builders
+# ---------------------------------------------------------------------------
+
+
+def test_post_m1_qattribute_unstated_does_not_mask_refutation() -> None:
+    """QAttribute refutations on stated pairs are never masked by UnstatedRel elsewhere."""
+    ports = [
+        port_decl("a", bool_sort()),
+        port_decl("b", bool_sort()),
+        port_decl("d_aux", bool_sort()),
+        port_decl("y", bool_sort()),
+    ]
+    pis = [port_map(p.port_id) for p in ports]
+
+    eb_a0 = ExprBuilder()
+    eb_a0.eq(eb_a0.var("a"), eb_a0.bool_const(False))
+    eb_a1 = ExprBuilder()
+    eb_a1.eq(eb_a1.var("a"), eb_a1.bool_const(True))
+    eb_b0 = ExprBuilder()
+    eb_b0.eq(eb_b0.var("b"), eb_b0.bool_const(False))
+    eb_b1 = ExprBuilder()
+    eb_b1.eq(eb_b1.var("b"), eb_b1.bool_const(True))
+    eb_d0 = ExprBuilder()
+    eb_d0.eq(eb_d0.var("d_aux"), eb_d0.bool_const(False))
+    eb_y_or = ExprBuilder()
+    eb_y_or.iff(
+        eb_y_or.var("y"),
+        eb_y_or.or_(eb_y_or.var("a"), eb_y_or.var("b"), eb_y_or.var("d_aux")),
+    )
+    eb_y_a_only = ExprBuilder()
+    eb_y_a_only.iff(eb_y_a_only.var("y"), eb_y_a_only.or_(eb_y_a_only.var("a"), eb_y_a_only.var("d_aux")))
+
+    def _mk_attr_org(oid: str, pref: str, *, b_inert: bool = False) -> OrganizationIR:
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports,
+            components=[
+                comp_decl(pref + "c_a", ["a"]),
+                comp_decl(pref + "c_b", ["b"]),
+                comp_decl(pref + "c_draft", ["d_aux"]),
+                comp_decl(pref + "y_gate", ["a", "b", "d_aux", "y"]),
+            ],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[
+                identity_edit_decl("id"),
+                rel_replace_edit_decl("T_a", [pref + "c_a"]),
+                rel_replace_edit_decl("T_b", [pref + "c_b"]),
+                rel_replace_edit_decl("T_draft", [pref + "c_draft"]),
+            ],
+            compose_table=[],
+            relations=[
+                rel_entry(pref + "c_a", sym_finite_rel(eb_a0.build())),
+                rel_entry(pref + "c_a", sym_finite_rel(eb_a1.build()), edit_id="T_a"),
+                rel_entry(pref + "c_b", sym_finite_rel(eb_b0.build())),
+                rel_entry(pref + "c_b", sym_finite_rel(eb_b1.build()), edit_id="T_b"),
+                rel_entry(pref + "c_draft", sym_finite_rel(eb_d0.build())),
+                rel_entry(
+                    pref + "c_draft",
+                    unstated_rel("draft third mechanism"),
+                    edit_id="T_draft",
+                ),
+                rel_entry(
+                    pref + "y_gate",
+                    sym_finite_rel(eb_y_a_only.build() if b_inert else eb_y_or.build()),
+                ),
+            ],
+        )
+
+    d_active = _mk_attr_org("D_attr_active", "", b_inert=False)
+    e_active = _mk_attr_org("E_attr_active", "k_", b_inert=False)
+    co_d = validate_static_and_algebra(d_active)
+    co_e = validate_static_and_algebra(e_active)
+    pairs = [("id", "b0"), ("T_a", "b0"), ("T_b", "b0"), ("T_draft", "b0")]
+    q = QuestionIR(
+        question_id="q_attr_unstated",
+        org_handle=d_active.org_id,
+        baseline_boundary="b0",
+        contract_pairs=pairs,
+        scope_exclusions=[],
+        query=QAttribute(kind="attribution", candidate_comps=["c_a", "c_b"], outcome_ports=["y"]),
+        obligations_O=[],
+        contract_provenance="declared",
+        inferred_respect="attribution",
+        cfs_semantics_mode="strengthened_v1",
+    )
+
+    # Case A: Swapped lam where global attr_d == attr_e == ["c_a", "c_b"], while T_draft is UnstatedRel.
+    tr_swap = TransportIR(
+        transport_id="tr_attr_swap",
+        src_org_id=d_active.org_id,
+        dst_org_id=e_active.org_id,
+        tau=[EditMapEntry(src_edit=eid, dst_edit=eid) for eid, _ in pairs],
+        sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+        lam=[
+            AnchorMapEntry(model_comp="k_c_a", target_comps=["c_b"]),
+            AnchorMapEntry(model_comp="k_c_b", target_comps=["c_a"]),
+            AnchorMapEntry(model_comp="k_c_draft", target_comps=["c_draft"]),
+            AnchorMapEntry(model_comp="k_y_gate", target_comps=["y_gate"]),
+        ],
+        pi=pis,
+    )
+    cand_swap = CandidateAccountIR(
+        candidate_id="cand_attr_swap",
+        question_handle=q.question_id,
+        model_org=e_active,
+        transport=tr_swap,
+        active_gamma=["k_c_a", "k_c_b", "k_c_draft", "k_y_gate"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    v_qf_swap = check_query_fidelity(co_d, co_e, q, cand_swap)
+    assert v_qf_swap.status == "refuted"
+    assert isinstance(v_qf_swap.counterexample, QueryPushforwardCounterexample)
+    v_acc_swap = check_account(co_d, co_e, q, cand_swap)
+    assert v_acc_swap.status == "refuted"
+
+    # Case B: Coarse lumped k_agg anchoring both c_a and c_b while c_b is inert on y -> refuted (not unsettled).
+    d_inert = _mk_attr_org("D_attr_inert", "", b_inert=True)
+    co_di = validate_static_and_algebra(d_inert)
+    eb_ab0 = ExprBuilder()
+    eb_ab0.and_(
+        eb_ab0.eq(eb_ab0.var("a"), eb_ab0.bool_const(False)),
+        eb_ab0.eq(eb_ab0.var("b"), eb_ab0.bool_const(False)),
+    )
+    eb_ab_a = ExprBuilder()
+    eb_ab_a.and_(
+        eb_ab_a.eq(eb_ab_a.var("a"), eb_ab_a.bool_const(True)),
+        eb_ab_a.eq(eb_ab_a.var("b"), eb_ab_a.bool_const(False)),
+    )
+    eb_ab_b = ExprBuilder()
+    eb_ab_b.and_(
+        eb_ab_b.eq(eb_ab_b.var("a"), eb_ab_b.bool_const(False)),
+        eb_ab_b.eq(eb_ab_b.var("b"), eb_ab_b.bool_const(True)),
+    )
+    e_lump = OrganizationIR(
+        org_id="E_attr_lumped",
+        ports=ports,
+        components=[
+            comp_decl("k_agg", ["a", "b"]),
+            comp_decl("k_c_draft", ["d_aux"]),
+            comp_decl("k_y_gate", ["a", "b", "d_aux", "y"]),
+        ],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[
+            identity_edit_decl("id"),
+            rel_replace_edit_decl("T_a", ["k_agg"]),
+            rel_replace_edit_decl("T_b", ["k_agg"]),
+            rel_replace_edit_decl("T_draft", ["k_c_draft"]),
+        ],
+        compose_table=[],
+        relations=[
+            rel_entry("k_agg", sym_finite_rel(eb_ab0.build())),
+            rel_entry("k_agg", sym_finite_rel(eb_ab_a.build()), edit_id="T_a"),
+            rel_entry("k_agg", sym_finite_rel(eb_ab_b.build()), edit_id="T_b"),
+            rel_entry("k_c_draft", sym_finite_rel(eb_d0.build())),
+            rel_entry("k_c_draft", unstated_rel("draft third mechanism"), edit_id="T_draft"),
+            rel_entry("k_y_gate", sym_finite_rel(eb_y_a_only.build())),
+        ],
+    )
+    co_el = validate_static_and_algebra(e_lump)
+    q_inert = q.model_copy(update={"question_id": "q_attr_inert", "org_handle": d_inert.org_id})
+    tr_lump = TransportIR(
+        transport_id="tr_attr_lump",
+        src_org_id=d_inert.org_id,
+        dst_org_id=e_lump.org_id,
+        tau=[EditMapEntry(src_edit=eid, dst_edit=eid) for eid, _ in pairs],
+        sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+        lam=[
+            AnchorMapEntry(model_comp="k_agg", target_comps=["c_a", "c_b"]),
+            AnchorMapEntry(model_comp="k_c_draft", target_comps=["c_draft"]),
+            AnchorMapEntry(model_comp="k_y_gate", target_comps=["y_gate"]),
+        ],
+        pi=pis,
+    )
+    cand_lump = CandidateAccountIR(
+        candidate_id="cand_attr_lump",
+        question_handle=q_inert.question_id,
+        model_org=e_lump,
+        transport=tr_lump,
+        active_gamma=["k_agg", "k_c_draft", "k_y_gate"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    v_qf_lump = check_query_fidelity(co_di, co_el, q_inert, cand_lump)
+    assert v_qf_lump.status == "refuted"
+    assert isinstance(v_qf_lump.counterexample, QueryPushforwardCounterexample)
+    v_acc_lump = check_account(co_di, co_el, q_inert, cand_lump)
+    assert v_acc_lump.status == "refuted"
+
+    # Case C: Faithful partial draft (same D/E with unstated T_draft, faithful lam) -> "unsettled".
+    tr_good = TransportIR(
+        transport_id="tr_attr_good",
+        src_org_id=d_active.org_id,
+        dst_org_id=e_active.org_id,
+        tau=tr_swap.tau,
+        sigma=tr_swap.sigma,
+        lam=[
+            AnchorMapEntry(model_comp="k_" + cid, target_comps=[cid])
+            for cid in ("c_a", "c_b", "c_draft", "y_gate")
+        ],
+        pi=pis,
+    )
+    cand_good = cand_swap.model_copy(update={"candidate_id": "cand_attr_good", "transport": tr_good})
+    assert check_query_fidelity(co_d, co_e, q, cand_good).status == "unsettled"
+    assert check_account(co_d, co_e, q, cand_good).status == "unsettled"
+
+
+def test_post_m1_qconsistent_definitional_bridge_and_dangling_leaf_isolation() -> None:
+    """QConsistent and extract_minimal_unsat_core resolve 1/2-hop bridges while excluding dangling leaves."""
+    ports_1 = [port_decl("p", bool_sort()), port_decl("not_p", bool_sort())]
+    pis_1 = [port_map("p"), port_map("not_p")]
+
+    eb_p0 = ExprBuilder()
+    eb_p0.eq(eb_p0.var("p"), eb_p0.bool_const(False))
+    eb_p1 = ExprBuilder()
+    eb_p1.eq(eb_p1.var("p"), eb_p1.bool_const(True))
+    eb_not = ExprBuilder()
+    eb_not.iff(eb_not.var("not_p"), eb_not.not_(eb_not.var("p")))
+    eb_np1 = ExprBuilder()
+    eb_np1.eq(eb_np1.var("not_p"), eb_np1.bool_const(True))
+    eb_np0 = ExprBuilder()
+    eb_np0.eq(eb_np0.var("not_p"), eb_np0.bool_const(False))
+
+    def _mk_bridge1_org(oid: str, pref: str) -> OrganizationIR:
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports_1,
+            components=[
+                comp_decl(pref + "spec_A", ["p"]),
+                comp_decl(pref + "omega_P", ["p", "not_p"]),
+                comp_decl(pref + "spec_B", ["not_p"]),
+            ],
+            boundaries=["b0", "b_strict"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id"), rel_replace_edit_decl("T_act", [pref + "spec_A"])],
+            compose_table=[],
+            relations=[
+                rel_entry(pref + "spec_A", full_rel(), boundary_id="b0"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p0.build()), boundary_id="b_strict"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p1.build()), edit_id="T_act", boundary_id="b0"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p1.build()), edit_id="T_act", boundary_id="b_strict"),
+                rel_entry(pref + "omega_P", sym_finite_rel(eb_not.build()), boundary_id="b0"),
+                rel_entry(pref + "omega_P", sym_finite_rel(eb_not.build()), boundary_id="b_strict"),
+                rel_entry(pref + "spec_B", full_rel(), boundary_id="b0"),
+                rel_entry(pref + "spec_B", sym_finite_rel(eb_np1.build()), boundary_id="b_strict"),
+            ],
+        )
+
+    d_1 = _mk_bridge1_org("D_b1", "")
+    e_1 = _mk_bridge1_org("E_b1", "k_")
+    co_d1 = validate_static_and_algebra(d_1)
+    co_e1 = validate_static_and_algebra(e_1)
+    assert resolve_axiom_bridge_comps(co_d1, ["spec_A", "spec_B"]) == ["omega_P"]
+    assert extract_minimal_unsat_core(co_d1, "id", "b_strict", ["spec_A", "spec_B"]) == []
+    assert extract_minimal_unsat_core(co_d1, "T_act", "b_strict", ["spec_A", "spec_B"]) == [
+        "spec_A",
+        "spec_B",
+    ]
+
+    pairs = [("id", "b0"), ("id", "b_strict"), ("T_act", "b_strict")]
+    q_1 = QuestionIR(
+        question_id="q_b1",
+        org_handle=d_1.org_id,
+        baseline_boundary="b0",
+        contract_pairs=pairs,
+        scope_exclusions=[],
+        query=QConsistent(kind="consistency", axiom_comps=["spec_A", "spec_B"]),
+        obligations_O=[],
+        contract_provenance="declared",
+        inferred_respect="consistency",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    tr_1 = TransportIR(
+        transport_id="tr_b1",
+        src_org_id=d_1.org_id,
+        dst_org_id=e_1.org_id,
+        tau=[EditMapEntry(src_edit="id", dst_edit="id"), EditMapEntry(src_edit="T_act", dst_edit="T_act")],
+        sigma=[
+            BoundaryMapEntry(src_boundary="b0", dst_boundary="b0"),
+            BoundaryMapEntry(src_boundary="b_strict", dst_boundary="b_strict"),
+        ],
+        lam=[
+            AnchorMapEntry(model_comp="k_" + cid, target_comps=[cid])
+            for cid in ("spec_A", "omega_P", "spec_B")
+        ],
+        pi=pis_1,
+    )
+    placements = [
+        (["k_spec_A", "k_omega_P", "k_spec_B"], [], []),
+        (["k_spec_A", "k_spec_B"], ["k_omega_P"], []),
+        (["k_spec_A", "k_spec_B"], [], ["k_omega_P"]),
+    ]
+    for idx_pl, (act_g, sub_bg, asm_bg) in enumerate(placements):
+        cand_pl = CandidateAccountIR(
+            candidate_id=f"cand_b1_{idx_pl}",
+            question_handle=q_1.question_id,
+            model_org=e_1,
+            transport=tr_1,
+            active_gamma=act_g,
+            subnetwork_background=sub_bg,
+            assembly_background=asm_bg,
+            boundary_ans_ports_e=[],
+            author_boundary_tag="inside_beta",
+            cfs_semantics_mode="strengthened_v1",
+        )
+        v_qf = check_query_fidelity(co_d1, co_e1, q_1, cand_pl)
+        assert v_qf.status == "certified", f"placement {idx_pl} failed: {v_qf.details_json}"
+        assert json.loads(v_qf.details_json)["unsat_cores"] == {"T_act,b_strict": ["spec_A", "spec_B"]}
+        if not sub_bg and not asm_bg:
+            v_acc = check_account(co_d1, co_e1, q_1, cand_pl)
+            assert v_acc.status == "certified", f"account {idx_pl} failed: {v_acc.details_json}"
+            assert json.loads(v_acc.details_json)["unsat_cores"] == {
+                "T_act,b_strict": ["spec_A", "spec_B"]
+            }
+
+    # Subnetwork-background placement also certifies check_account when the twin is anchored in lam(active_gamma).
+    tr_1_bg = tr_1.model_copy(
+        update={
+            "transport_id": "tr_b1_bg",
+            "lam": [
+                AnchorMapEntry(model_comp="k_spec_A", target_comps=["spec_A", "omega_P"]),
+                AnchorMapEntry(model_comp="k_omega_P", target_comps=["omega_P"]),
+                AnchorMapEntry(model_comp="k_spec_B", target_comps=["spec_B"]),
+            ],
+        }
+    )
+    cand_b1_bg = CandidateAccountIR(
+        candidate_id="cand_b1_sub_bg",
+        question_handle=q_1.question_id,
+        model_org=e_1,
+        transport=tr_1_bg,
+        active_gamma=["k_spec_A", "k_spec_B"],
+        subnetwork_background=["k_omega_P"],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    v_acc_bg = check_account(co_d1, co_e1, q_1, cand_b1_bg)
+    assert v_acc_bg.status == "certified", f"sub_bg bridge account failed: {v_acc_bg.details_json}"
+    assert json.loads(v_acc_bg.details_json)["unsat_cores"] == {
+        "T_act,b_strict": ["spec_A", "spec_B"]
+    }
+
+    # Case B: 2-hop chain spec_A -> bridge_1 -> bridge_2 -> spec_B omitted from axiom_comps.
+    ports_2 = [*ports_1, port_decl("mid", bool_sort())]
+    eb_b1 = ExprBuilder()
+    eb_b1.iff(eb_b1.var("mid"), eb_b1.var("p"))
+    eb_b2 = ExprBuilder()
+    eb_b2.iff(eb_b2.var("not_p"), eb_b2.not_(eb_b2.var("mid")))
+
+    def _mk_bridge2_org(oid: str, pref: str) -> OrganizationIR:
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports_2,
+            components=[
+                comp_decl(pref + "spec_A", ["p"]),
+                comp_decl(pref + "bridge_1", ["p", "mid"]),
+                comp_decl(pref + "bridge_2", ["mid", "not_p"]),
+                comp_decl(pref + "spec_B", ["not_p"]),
+            ],
+            boundaries=["b0", "b_strict"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id"), rel_replace_edit_decl("T_act", [pref + "spec_A"])],
+            compose_table=[],
+            relations=[
+                rel_entry(pref + "spec_A", full_rel(), boundary_id="b0"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p0.build()), boundary_id="b_strict"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p1.build()), edit_id="T_act", boundary_id="b0"),
+                rel_entry(pref + "spec_A", sym_finite_rel(eb_p1.build()), edit_id="T_act", boundary_id="b_strict"),
+                rel_entry(pref + "bridge_1", sym_finite_rel(eb_b1.build()), boundary_id="b0"),
+                rel_entry(pref + "bridge_1", sym_finite_rel(eb_b1.build()), boundary_id="b_strict"),
+                rel_entry(pref + "bridge_2", sym_finite_rel(eb_b2.build()), boundary_id="b0"),
+                rel_entry(pref + "bridge_2", sym_finite_rel(eb_b2.build()), boundary_id="b_strict"),
+                rel_entry(pref + "spec_B", full_rel(), boundary_id="b0"),
+                rel_entry(pref + "spec_B", sym_finite_rel(eb_np1.build()), boundary_id="b_strict"),
+            ],
+        )
+
+    d_2 = _mk_bridge2_org("D_b2", "")
+    e_2 = _mk_bridge2_org("E_b2", "k_")
+    co_d2 = validate_static_and_algebra(d_2)
+    co_e2 = validate_static_and_algebra(e_2)
+    assert resolve_axiom_bridge_comps(co_d2, ["spec_A", "spec_B"]) == ["bridge_1", "bridge_2"]
+    assert extract_minimal_unsat_core(co_d2, "T_act", "b_strict", ["spec_A", "spec_B"]) == [
+        "spec_A",
+        "spec_B",
+    ]
+    tr_2 = TransportIR(
+        transport_id="tr_b2",
+        src_org_id=d_2.org_id,
+        dst_org_id=e_2.org_id,
+        tau=tr_1.tau,
+        sigma=tr_1.sigma,
+        lam=[
+            AnchorMapEntry(model_comp="k_" + cid, target_comps=[cid])
+            for cid in ("spec_A", "bridge_1", "bridge_2", "spec_B")
+        ],
+        pi=[*pis_1, port_map("mid")],
+    )
+    cand_2 = CandidateAccountIR(
+        candidate_id="cand_b2",
+        question_handle="q_b2",
+        model_org=e_2,
+        transport=tr_2,
+        active_gamma=["k_spec_A", "k_bridge_1", "k_bridge_2", "k_spec_B"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    q_2 = q_1.model_copy(update={"question_id": "q_b2", "org_handle": d_2.org_id})
+    v_2 = check_account(co_d2, co_e2, q_2, cand_2)
+    assert v_2.status == "certified", f"2-hop bridge check_account failed: {v_2.details_json}"
+    assert json.loads(v_2.details_json)["unsat_cores"] == {"T_act,b_strict": ["spec_A", "spec_B"]}
+
+    # Case C (negative): Dangling leaf contradicting ONLY spec_A must NEVER be pulled in as a bridge.
+    eb_dan = ExprBuilder()
+    eb_dan.and_(
+        eb_dan.eq(eb_dan.var("p"), eb_dan.bool_const(False)),
+        eb_dan.eq(eb_dan.var("extra"), eb_dan.bool_const(True)),
+    )
+    d_dan = OrganizationIR(
+        org_id="D_dangling",
+        ports=[*ports_1, port_decl("extra", bool_sort())],
+        components=[
+            comp_decl("spec_A", ["p"]),
+            comp_decl("omega_P", ["p", "not_p"]),
+            comp_decl("spec_B", ["not_p"]),
+            comp_decl("dangling_conflict", ["p", "extra"]),
+        ],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=[
+            rel_entry("spec_A", sym_finite_rel(eb_p1.build())),
+            rel_entry("omega_P", sym_finite_rel(eb_not.build())),
+            rel_entry("spec_B", sym_finite_rel(eb_np0.build())),
+            rel_entry("dangling_conflict", sym_finite_rel(eb_dan.build())),
+        ],
+    )
+    co_dan = validate_static_and_algebra(d_dan)
+    assert resolve_axiom_bridge_comps(co_dan, ["spec_A", "spec_B"]) == ["omega_P"]
+    assert extract_minimal_unsat_core(co_dan, "id", "b0", ["spec_A", "spec_B"]) == []
+
+
+def test_post_m1_semantics_mode_mismatch_rejected() -> None:
+    """QuestionIR.cfs_semantics_mode != CandidateAccountIR.cfs_semantics_mode raises CFSIRError everywhere."""
+    ports = [port_decl("x", bool_sort()), port_decl("y", bool_sort())]
+    eb_x0 = ExprBuilder()
+    eb_x0.eq(eb_x0.var("x"), eb_x0.bool_const(False))
+    eb_x1 = ExprBuilder()
+    eb_x1.eq(eb_x1.var("x"), eb_x1.bool_const(True))
+    eb_y = ExprBuilder()
+    eb_y.iff(eb_y.var("y"), eb_y.var("x"))
+
+    def _mk_m_org(oid: str, pref: str) -> OrganizationIR:
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports,
+            components=[comp_decl(pref + "cx", ["x"]), comp_decl(pref + "cy", ["x", "y"])],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id"), rel_replace_edit_decl("T1", [pref + "cx"])],
+            compose_table=[],
+            relations=[
+                rel_entry(pref + "cx", sym_finite_rel(eb_x0.build())),
+                rel_entry(pref + "cx", sym_finite_rel(eb_x1.build()), edit_id="T1"),
+                rel_entry(pref + "cy", sym_finite_rel(eb_y.build())),
+            ],
+        )
+
+    co_d = validate_static_and_algebra(_mk_m_org("D_mm", ""))
+    co_e = validate_static_and_algebra(_mk_m_org("E_mm", "k_"))
+    pairs = [("id", "b0"), ("T1", "b0")]
+    q = QuestionIR(
+        question_id="q_mm",
+        org_handle="D_mm",
+        baseline_boundary="b0",
+        contract_pairs=pairs,
+        scope_exclusions=[],
+        query=QProd(kind="production", target_ports=["y"], partition_map=None),
+        obligations_O=[],
+        contract_provenance="declared",
+        inferred_respect="production",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    tr = TransportIR(
+        transport_id="tr_mm",
+        src_org_id="D_mm",
+        dst_org_id="E_mm",
+        tau=[EditMapEntry(src_edit=eid, dst_edit=eid) for eid, _ in pairs],
+        sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+        lam=[
+            AnchorMapEntry(model_comp="k_cx", target_comps=["cx"]),
+            AnchorMapEntry(model_comp="k_cy", target_comps=["cy"]),
+        ],
+        pi=[port_map("x"), port_map("y")],
+    )
+    cand_bad = CandidateAccountIR(
+        candidate_id="cand_mm_bad",
+        question_handle="q_mm",
+        model_org=co_e.org,
+        transport=tr,
+        active_gamma=["k_cx", "k_cy"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strict_baseline",
+    )
+    for fn in (check_account, check_query_fidelity, eval_noncircular, eval_nonvacuous):
+        with pytest.raises(CFSIRError, match="Semantics mode mismatch"):
+            fn(co_d, co_e, q, cand_bad)
+
+    # Matching question & cand modes still allow explicit cfs_semantics_mode override.
+    cand_ok = cand_bad.model_copy(update={"cfs_semantics_mode": "strengthened_v1"})
+    v_ovr = check_account(co_d, co_e, q, cand_ok, cfs_semantics_mode="strict_baseline")
+    assert v_ovr.status == "certified"
+    assert v_ovr.cfs_semantics_mode == "strict_baseline"
+
+
+def test_post_m1_master_deadline_enforced_across_pairs_and_stages(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Shared master countdown bounds multi-pair F1 portfolio and check_account across F1->F2->A->NC->NV."""
+    ports = [port_decl("x", int_sort(0, 10)), port_decl("y", int_sort(0, 10))]
+    eb_x0 = ExprBuilder()
+    eb_x0.eq(eb_x0.var("x"), eb_x0.int_const(0))
+    eb_x1 = ExprBuilder()
+    eb_x1.eq(eb_x1.var("x"), eb_x1.int_const(1))
+    eb_x2 = ExprBuilder()
+    eb_x2.eq(eb_x2.var("x"), eb_x2.int_const(2))
+    eb_x3 = ExprBuilder()
+    eb_x3.eq(eb_x3.var("x"), eb_x3.int_const(3))
+    eb_y = ExprBuilder()
+    eb_y.eq(eb_y.var("y"), eb_y.var("x"))
+
+    def _mk_int_org(oid: str, pref: str) -> OrganizationIR:
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports,
+            components=[comp_decl(pref + "cx", ["x"]), comp_decl(pref + "cy", ["x", "y"])],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[
+                identity_edit_decl("id"),
+                rel_replace_edit_decl("T1", [pref + "cx"]),
+                rel_replace_edit_decl("T2", [pref + "cx"]),
+                rel_replace_edit_decl("T3", [pref + "cx"]),
+            ],
+            compose_table=[],
+            relations=[
+                rel_entry(pref + "cx", smt_rel(eb_x0.build())),
+                rel_entry(pref + "cx", smt_rel(eb_x1.build()), edit_id="T1"),
+                rel_entry(pref + "cx", smt_rel(eb_x2.build()), edit_id="T2"),
+                rel_entry(pref + "cx", smt_rel(eb_x3.build()), edit_id="T3"),
+                rel_entry(pref + "cy", smt_rel(eb_y.build())),
+            ],
+        )
+
+    co_d = validate_static_and_algebra(_mk_int_org("D_to", ""))
+    co_e = validate_static_and_algebra(_mk_int_org("E_to", "k_"))
+    pairs = [("id", "b0"), ("T1", "b0"), ("T2", "b0"), ("T3", "b0")]
+    q = QuestionIR(
+        question_id="q_to",
+        org_handle="D_to",
+        baseline_boundary="b0",
+        contract_pairs=pairs,
+        scope_exclusions=[],
+        query=QProd(kind="production", target_ports=["y"], partition_map=None),
+        obligations_O=[],
+        contract_provenance="declared",
+        inferred_respect="production",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    tr = TransportIR(
+        transport_id="tr_to",
+        src_org_id="D_to",
+        dst_org_id="E_to",
+        tau=[EditMapEntry(src_edit=eid, dst_edit=eid) for eid, _ in pairs],
+        sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+        lam=[
+            AnchorMapEntry(model_comp="k_cx", target_comps=["cx"]),
+            AnchorMapEntry(model_comp="k_cy", target_comps=["cy"]),
+        ],
+        pi=[port_map("x"), port_map("y")],
+    )
+    cand = CandidateAccountIR(
+        candidate_id="cand_to",
+        question_handle="q_to",
+        model_org=co_e.org,
+        transport=tr,
+        active_gamma=["k_cx", "k_cy"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+
+    # 1. verify_f1_portfolio honors overall_timeout_ms cumulatively across pairs even when per_loop_timeout_ms is larger per pair.
+    t_step = [10.0]
+
+    def _steady_clock() -> float:
+        t_step[0] += 0.015
+        return t_step[0]
+
+    with monkeypatch.context() as mp:
+        mp.setattr(time, "perf_counter", _steady_clock)
+        v_f1_ov = verify_f1_portfolio(
+            co_d,
+            co_e,
+            tr,
+            ["k_cx", "k_cy"],
+            pairs,
+            caps=KernelResourceCaps(per_call_timeout_ms=50, per_loop_timeout_ms=80, overall_timeout_ms=90),
+        )
+        assert v_f1_ov.status == "timeout"
+        assert isinstance(v_f1_ov.counterexample, TimeoutDiagnostic)
+
+    # 2. check_account shares a single master countdown across F1 pairs AND across F1 -> F2 -> A -> NC -> NV.
+    calls = [0]
+
+    def _stage_jump_clock() -> float:
+        calls[0] += 1
+        # Advance cleanly by 1ms inside F1, then jump past 100ms once F1 finishes so F2 sees expired budget.
+        return 100.0 + (0.001 * calls[0] if calls[0] <= 18 else 0.120 + 0.001 * calls[0])
+
+    with monkeypatch.context() as mp:
+        mp.setattr(time, "perf_counter", _stage_jump_clock)
+        v_acc_to = check_account(
+            co_d,
+            co_e,
+            q,
+            cand,
+            caps=KernelResourceCaps(per_call_timeout_ms=50, per_loop_timeout_ms=100),
+        )
+        assert v_acc_to.status == "timeout"
+        det = json.loads(v_acc_to.details_json)
+        assert det["timed_out_stage"] in ("F1", "F2")
+
+
+def test_post_m2_expr_ite_untyped_literals_and_ergonomic_builders() -> None:
+    """Deferred ExprIte literal resolution, ergonomic builders, auto-fragment, and diagnostic hints."""
+    # 1. Deferred ExprIte over enum_const, bitset_const, and tuple_val (flat and nested) + finite_eval parity.
+    e_s = enum_sort(["LOW", "MID", "HIGH"])
+    fs_s = finite_set_sort(3)
+    tp_s = tuple_sort([enum_sort(["A", "B"]), int_range_sort(0, 5)])
+    lit_org = OrganizationIR(
+        org_id="Org_ite_lits",
+        ports=[
+            port_decl("c1", bool_sort()),
+            port_decl("c2", bool_sort()),
+            port_decl("mode", e_s),
+            port_decl("flags", fs_s),
+            port_decl("pair_p", tp_s),
+        ],
+        components=[comp_decl("c_all", ["c1", "c2", "mode", "flags", "pair_p"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=[rel_entry("c_all", full_rel())],
+    )
+    co_lit = validate_static_and_algebra(lit_org)
+
+    eb_enum = ExprBuilder()
+    nested_ite = eb_enum.ite(
+        eb_enum.var("c1"),
+        eb_enum.ite(eb_enum.var("c2"), eb_enum.enum_const("LOW"), eb_enum.enum_const("MID")),
+        eb_enum.enum_const("HIGH"),
+    )
+    eb_enum.eq(eb_enum.var("mode"), nested_ite)
+    dag_enum = eb_enum.build()
+    env_lit, _, _ = co_lit.make_fresh_port_env("lit")
+    z3_enum = co_lit.compile_expr(dag_enum, {"c1", "c2", "mode"}, env=env_lit, require_bool=True)
+    assert z3_enum is not None
+
+    # Finite evaluator matches compiled Z3 truth on all (c1, c2, mode) assignments.
+    d_idx = {"c1": 0, "c2": 1, "mode": 2}
+    res_t_t = _eval_finite_expr_dag(co_lit, dag_enum, d_idx, (("b", True), ("b", True), ("e", "LOW")))
+    res_t_f = _eval_finite_expr_dag(co_lit, dag_enum, d_idx, (("b", True), ("b", True), ("e", "HIGH")))
+    res_f_t = _eval_finite_expr_dag(co_lit, dag_enum, d_idx, (("b", False), ("b", True), ("e", "HIGH")))
+    assert res_t_t is not None and res_t_t[0] == ("b", True)
+    assert res_t_f is not None and res_t_f[0] == ("b", False)
+    assert res_f_t is not None and res_f_t[0] == ("b", True)
+
+    eb_bv = ExprBuilder()
+    eb_bv.neq(
+        eb_bv.ite(eb_bv.var("c1"), eb_bv.bitset_const([0, 2]), eb_bv.bitset_const([1])),
+        eb_bv.var("flags"),
+    )
+    assert co_lit.compile_expr(eb_bv.build(), {"c1", "flags"}, env=env_lit, fragment="QF_BV", require_bool=True) is not None
+
+    eb_tp = ExprBuilder()
+    eb_tp.eq(
+        eb_tp.ite(
+            eb_tp.var("c1"),
+            eb_tp.const(tuple_val(enum_val("A"), int_val(1))),
+            eb_tp.const(tuple_val(enum_val("B"), int_val(2))),
+        ),
+        eb_tp.var("pair_p"),
+    )
+    assert co_lit.compile_expr(eb_tp.build(), {"c1", "pair_p"}, env=env_lit, require_bool=True) is not None
+
+    # Invalid unchosen enum branch must still raise FragmentViolationError (and return None in finite_eval).
+    eb_bad_branch = ExprBuilder()
+    eb_bad_branch.eq(
+        eb_bad_branch.var("mode"),
+        eb_bad_branch.ite(eb_bad_branch.var("c1"), eb_bad_branch.enum_const("LOW"), eb_bad_branch.enum_const("BOGUS")),
+    )
+    dag_bad_branch = eb_bad_branch.build()
+    with pytest.raises(FragmentViolationError):
+        co_lit.compile_expr(dag_bad_branch, {"c1", "mode"}, env=env_lit, require_bool=True)
+    assert _eval_finite_expr_dag(co_lit, dag_bad_branch, d_idx, (("b", True), ("b", True), ("e", "LOW"))) is None
+
+    # Untyped ExprIte at root without expected_sort_tag must fail cleanly.
+    eb_root_ite = ExprBuilder()
+    eb_root_ite.ite(eb_root_ite.var("c1"), eb_root_ite.enum_const("LOW"), eb_root_ite.enum_const("HIGH"))
+    dag_root_ite = eb_root_ite.build()
+    with pytest.raises(FragmentViolationError):
+        co_lit.compile_expr(dag_root_ite, {"c1"}, env=env_lit, require_bool=False)
+    assert _eval_finite_expr_dag(co_lit, dag_root_ite, d_idx, (("b", True), ("b", True), ("e", "LOW"))) is None
+
+    # 2. infer_smt_fragment & full ergonomic builders end-to-end (P = I * R + enum ExprIte + make_port_set_knob).
+    ports_phys = [
+        port_decl("i", real_sort(nonnegative=True)),
+        port_decl("r", real_sort(strictly_positive=True)),
+        port_decl("p", real_sort(nonnegative=True)),
+        port_decl("high", bool_sort()),
+        port_decl("regime", enum_sort(["SAFE", "OVERLOAD"])),
+    ]
+    eb_pow = ExprBuilder()
+    eb_pow.eq(eb_pow.var("p"), eb_pow.mul(eb_pow.var("i"), eb_pow.var("r")))
+    dag_pow = eb_pow.build()
+    assert infer_smt_fragment(dag_pow, ports_phys) == "QF_NRA"
+
+    eb_lin_r = ExprBuilder()
+    eb_lin_r.eq(eb_lin_r.var("p"), eb_lin_r.add(eb_lin_r.var("i"), eb_lin_r.real_const(1)))
+    assert infer_smt_fragment(eb_lin_r.build(), ports_phys) == "QF_LRA"
+
+    eb_bv_frag = ExprBuilder()
+    eb_bv_frag.eq(eb_bv_frag.var("flags"), eb_bv_frag.bitset_const([1]))
+    assert infer_smt_fragment(eb_bv_frag.build()) == "QF_BV"
+
+    eb_reg = ExprBuilder()
+    eb_reg.iff(eb_reg.var("high"), eb_reg.gt(eb_reg.var("p"), eb_reg.real_const(10)))
+    dag_hi = eb_reg.build()
+
+    eb_mode = ExprBuilder()
+    eb_mode.eq(
+        eb_mode.var("regime"),
+        eb_mode.ite(eb_mode.var("high"), eb_mode.enum_const("OVERLOAD"), eb_mode.enum_const("SAFE")),
+    )
+    dag_mode = eb_mode.build()
+
+    # Also exercise helper constructors noop_edit_decl, comp_delete_edit_decl, reporting_edit_decl, ext_rel, port_set_edit_decl.
+    _ = (
+        int_sort(0, 5),
+        symbolic_param_sort("sym_k", 3),
+        noop_edit_decl("no_op_helper"),
+        comp_delete_edit_decl("del_helper", ["k_pow"]),
+        reporting_edit_decl("rep_helper", ["k_mode"], reported_port_id="regime", source_port_id="high"),
+        ext_rel([[True, "SAFE"]]),
+        port_set_edit_decl("ps_helper", "k_in_i", "i", [real_val(2)]),
+    )
+
+    def _mk_phys_org(oid: str, pref: str) -> OrganizationIR:
+        c_i, ed_i_hi, rel_i_hi = make_port_set_knob(
+            pref + "in_i",
+            "i",
+            "set_i_hi",
+            [real_val(5)],
+            baseline_values=[real_val(1)],
+            smt_fragment="QF_LRA",
+        )
+        c_r = comp_decl(pref + "in_r", ["r"])
+        c_pow = comp_decl(pref + "pow_law", ["i", "r", "p"])
+        c_hi = comp_decl(pref + "hi_det", ["p", "high"])
+        c_mode = comp_decl(pref + "mode_sel", ["high", "regime"])
+        return OrganizationIR(
+            org_id=oid,
+            ports=ports_phys,
+            components=[c_i, c_r, c_pow, c_hi, c_mode],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id"), ed_i_hi],
+            compose_table=[],
+            relations=[
+                *rel_i_hi,
+                rel_entry(pref + "in_r", ext_rel([[real_val(3)]])),
+                rel_entry(pref + "pow_law", smt_rel(dag_pow, port_sorts=ports_phys)),
+                rel_entry(pref + "hi_det", smt_rel(dag_hi, port_sorts=ports_phys)),
+                rel_entry(pref + "mode_sel", smt_rel(dag_mode, port_sorts=ports_phys)),
+            ],
+        )
+
+    co_pd = validate_static_and_algebra(_mk_phys_org("D_phys", ""))
+    co_pe = validate_static_and_algebra(_mk_phys_org("E_phys", "k_"))
+    pairs_phys = [("id", "b0"), ("set_i_hi", "b0")]
+    q_phys = QuestionIR(
+        question_id="q_phys",
+        org_handle="D_phys",
+        baseline_boundary="b0",
+        contract_pairs=pairs_phys,
+        scope_exclusions=[],
+        query=QProd(kind="production", target_ports=["regime"], partition_map=None),
+        obligations_O=[],
+        contract_provenance="declared",
+        inferred_respect="production",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    tr_phys = TransportIR(
+        transport_id="tr_phys",
+        src_org_id="D_phys",
+        dst_org_id="E_phys",
+        tau=[EditMapEntry(src_edit=eid, dst_edit=eid) for eid, _ in pairs_phys],
+        sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+        lam=[
+            AnchorMapEntry(model_comp="k_" + cid, target_comps=[cid])
+            for cid in ("in_i", "in_r", "pow_law", "hi_det", "mode_sel")
+        ],
+        pi=[port_map(pd.port_id) for pd in ports_phys],
+    )
+    cand_phys = CandidateAccountIR(
+        candidate_id="cand_phys",
+        question_handle="q_phys",
+        model_org=co_pe.org,
+        transport=tr_phys,
+        active_gamma=["k_in_i", "k_in_r", "k_pow_law", "k_hi_det", "k_mode_sel"],
+        subnetwork_background=[],
+        assembly_background=[],
+        boundary_ans_ports_e=[],
+        author_boundary_tag="inside_beta",
+        cfs_semantics_mode="strengthened_v1",
+    )
+    v_phys = check_account(co_pd, co_pe, q_phys, cand_phys)
+    assert v_phys.status == "certified", f"Ergonomic P=I*R+enum-ite failed: {v_phys.details_json}"
+
+    # Verify PortMapEntry.expr_map also compiles and certifies untyped ExprIte over enum_const.
+    eb_pm = ExprBuilder()
+    eb_pm.ite(eb_pm.var("high"), eb_pm.enum_const("OVERLOAD"), eb_pm.enum_const("SAFE"))
+    pm_ite = port_map("regime", ["high"], expr_map=eb_pm.build())
+    assert pm_ite.expr_map is not None
+    compiled_pm_ite = co_pe.compile_expr(
+        pm_ite.expr_map,
+        {"high"},
+        env=co_pe.make_fresh_port_env("pm")[0],
+        expected_sort_tag=co_pe._port_sort_to_tag(co_pe.ports["regime"].sort),
+    )
+    assert compiled_pm_ite is not None
+    q_phys_pm = q_phys.model_copy(
+        update={
+            "question_id": "q_phys_pm",
+            "query": QProd(kind="production", target_ports=["high"], partition_map=None),
+        }
+    )
+    tr_phys_pm = tr_phys.model_copy(
+        update={
+            "transport_id": "tr_phys_ite_pm",
+            "pi": [port_map("i"), port_map("r"), port_map("p"), port_map("high"), pm_ite],
+        }
+    )
+    cand_phys_pm = cand_phys.model_copy(
+        update={
+            "candidate_id": "cand_phys_pm",
+            "question_handle": "q_phys_pm",
+            "transport": tr_phys_pm,
+        }
+    )
+    v_phys_pm = check_account(co_pd, co_pe, q_phys_pm, cand_phys_pm)
+    assert v_phys_pm.status == "certified", f"PortMapEntry ExprIte failed: {v_phys_pm.details_json}"
+
+    # 3. Verify actionable diagnostic hints on PortSetCylinderError, FragmentViolationError, and NC-2b.
+    with pytest.raises(PortSetCylinderError, match="make_port_set_knob"):
+        bad_cyl = OrganizationIR(
+            org_id="Bad_cyl",
+            ports=[port_decl("x", bool_sort()), port_decl("y", bool_sort())],
+            components=[comp_decl("pair_c", ["x", "y"])],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[
+                identity_edit_decl("id"),
+                EditDecl(
+                    edit_id="set_x",
+                    repl=["pair_c"],
+                    edit_tag=EditPortSetTag(
+                        kind="port_set",
+                        port_id="x",
+                        assigned_comp_id="pair_c",
+                        target_values=[bool_val(True)],
+                    ),
+                ),
+            ],
+            compose_table=[],
+            relations=[
+                rel_entry("pair_c", full_rel()),
+                rel_entry(
+                    "pair_c",
+                    sym_finite_rel(
+                        (lambda b: (b.and_(b.eq(b.var("x"), b.bool_const(True)), b.eq(b.var("y"), b.bool_const(True))), b.build())[1])(
+                            ExprBuilder()
+                        )
+                    ),
+                    edit_id="set_x",
+                ),
+            ],
+        )
+        validate_static_and_algebra(bad_cyl)
+
+    with pytest.raises(FragmentViolationError, match="QF_NRA"):
+        bad_mul = OrganizationIR(
+            org_id="Bad_mul",
+            ports=ports_phys[:3],
+            components=[comp_decl("c", ["i", "r", "p"])],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id")],
+            compose_table=[],
+            relations=[rel_entry("c", SMTRel(kind="smt_rel", fragment="QF_LRA", expr=dag_pow))],
+        )
+        validate_static_and_algebra(bad_mul)
+
+    eb_ir = ExprBuilder()
+    eb_ir.eq(eb_ir.var("k"), eb_ir.int_const(1))
+    with pytest.raises(FragmentViolationError, match="SymFiniteRel.*QF_LIA"):
+        bad_sym = OrganizationIR(
+            org_id="Bad_sym",
+            ports=[port_decl("k", symbolic_param_sort("alpha", 4))],
+            components=[comp_decl("c", ["k"])],
+            boundaries=["b0"],
+            identity_edit="id",
+            edits=[identity_edit_decl("id")],
+            compose_table=[],
+            relations=[rel_entry("c", SMTRel(kind="smt_rel", fragment="QF_LRA", expr=eb_ir.build()))],
+        )
+        validate_static_and_algebra(bad_sym)
+
+    # Trigger NC-2b with no non-queried auxiliary ports and assert Guidance: hint.
+    eb_qonly0 = ExprBuilder()
+    eb_qonly0.eq(eb_qonly0.var("y"), eb_qonly0.bool_const(False))
+    eb_qonly1 = ExprBuilder()
+    eb_qonly1.eq(eb_qonly1.var("y"), eb_qonly1.bool_const(True))
+    d_nc = OrganizationIR(
+        org_id="D_nc_hint",
+        ports=[port_decl("x", bool_sort()), port_decl("y", bool_sort())],
+        components=[comp_decl("cx", ["x"]), comp_decl("cy", ["x", "y"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), rel_replace_edit_decl("T1", ["cx"])],
+        compose_table=[],
+        relations=[
+            rel_entry("cx", sym_finite_rel(_bool_eq_const_dag("x", False))),
+            rel_entry("cx", sym_finite_rel(_bool_eq_const_dag("x", True)), edit_id="T1"),
+            rel_entry("cy", sym_finite_rel(_bool_iff_dag("y", "x"))),
+        ],
+    )
+    e_nc = OrganizationIR(
+        org_id="E_nc_hint",
+        ports=[port_decl("x", bool_sort()), port_decl("y", bool_sort())],
+        components=[comp_decl("k_y", ["y"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), rel_replace_edit_decl("T1", ["k_y"])],
+        compose_table=[],
+        relations=[
+            rel_entry("k_y", sym_finite_rel(eb_qonly0.build())),
+            rel_entry("k_y", sym_finite_rel(eb_qonly1.build()), edit_id="T1"),
+        ],
+    )
+    co_ncd = validate_static_and_algebra(d_nc)
+    co_nce = validate_static_and_algebra(e_nc)
+    v_nc_hint = eval_noncircular(
+        co_ncd,
+        co_nce,
+        QuestionIR(
+            question_id="q_nc_hint",
+            org_handle="D_nc_hint",
+            baseline_boundary="b0",
+            contract_pairs=[("id", "b0"), ("T1", "b0")],
+            scope_exclusions=[],
+            query=QProd(kind="production", target_ports=["y"], partition_map=None),
+            obligations_O=[],
+            contract_provenance="declared",
+            inferred_respect="production",
+            cfs_semantics_mode="strengthened_v1",
+        ),
+        CandidateAccountIR(
+            candidate_id="cand_nc_hint",
+            question_handle="q_nc_hint",
+            model_org=e_nc,
+            transport=TransportIR(
+                transport_id="tr_nc_hint",
+                src_org_id="D_nc_hint",
+                dst_org_id="E_nc_hint",
+                tau=[EditMapEntry(src_edit="id", dst_edit="id"), EditMapEntry(src_edit="T1", dst_edit="T1")],
+                sigma=[BoundaryMapEntry(src_boundary="b0", dst_boundary="b0")],
+                lam=[AnchorMapEntry(model_comp="k_y", target_comps=["cx", "cy"])],
+                pi=[port_map("y")],
+            ),
+            active_gamma=["k_y"],
+            subnetwork_background=[],
+            assembly_background=[],
+            boundary_ans_ports_e=[],
+            author_boundary_tag="inside_beta",
+            cfs_semantics_mode="strengthened_v1",
+        ),
+    )
+    assert v_nc_hint.status == "refuted"
+    assert isinstance(v_nc_hint.counterexample, NonCircularityDefect)
+    assert v_nc_hint.counterexample.failed_clause == "NC-2b"
+    assert "Guidance:" in v_nc_hint.counterexample.reason
+
+
+def test_post_m3_finite_fast_path_cliffs_eliminated() -> None:
+    """Milestone 3A: 9-port, card-17, SymFiniteRel, 2048-state, and ExprDAG pi use finite tables."""
+    caps = KernelResourceCaps()
+
+    # 1. 9 Boolean ports (2^9 = 512 <= 4096) qualifies for finite fast path.
+    ports_9 = [port_decl(f"p{i}", bool_sort()) for i in range(9)]
+    comps_9 = [comp_decl("c0", ["p0"])] + [
+        comp_decl(f"c{i}", [f"p{i - 1}", f"p{i}"]) for i in range(1, 9)
+    ]
+    rels_9_base = [
+        rel_entry("c0", ext_rel([[False]])),
+        rel_entry("c0", ext_rel([[True]]), edit_id="T1"),
+    ] + [
+        rel_entry(f"c{i}", ext_rel([[False, False], [True, True]])) for i in range(1, 9)
+    ]
+    org_9d = OrganizationIR(
+        org_id="D_9bool",
+        ports=ports_9,
+        components=comps_9,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), port_set_edit_decl("T1", "c0", "p0", [True])[0]],
+        compose_table=[],
+        relations=rels_9_base,
+    )
+    org_9e = org_9d.model_copy(update={"org_id": "E_9bool"})
+    co_9d = validate_static_and_algebra(org_9d)
+    co_9e = validate_static_and_algebra(org_9e)
+    tr_9 = make_transport(org_9d, org_9e)
+    q_9 = make_question("q_9", org_9d, ["p8"])
+    cand_9 = make_candidate_account(org_9e, tr_9, q_9)
+    assert can_use_finite_single_org(co_9d, caps) is True
+    assert can_use_finite_table_eval(co_9d, co_9e, tr_9, caps) is True
+    assert (
+        try_finite_f2_pairs(
+            co_9d,
+            co_9e,
+            tr_9,
+            [c.comp_id for c in org_9e.components],
+            [p.port_id for p in org_9e.ports],
+            q_9.contract_pairs,
+            {"id": "id", "T1": "T1"},
+            {"b0": "b0"},
+            caps,
+        )
+        == (True, None, None)
+    )
+    assert check_account(
+        co_9d, co_9e, q_9, cand_9, caps=caps, indices=default_indices(), require_scope_exclusions=False
+    ).status == "certified"
+
+    # 2. SymbolicParamSort(card=17 <= 64) qualifies for finite fast path.
+    eb_sym0 = ExprBuilder()
+    eb_sym0.eq(eb_sym0.var("k"), eb_sym0.int_const(0))
+    eb_sym1 = ExprBuilder()
+    eb_sym1.eq(eb_sym1.var("k"), eb_sym1.int_const(1))
+    eb_ymap = ExprBuilder()
+    eb_ymap.iff(eb_ymap.var("y"), eb_ymap.eq(eb_ymap.var("k"), eb_ymap.int_const(0)))
+    org_sd = OrganizationIR(
+        org_id="D_sym17",
+        ports=[port_decl("k", symbolic_param_sort("alpha", 17)), port_decl("y", bool_sort())],
+        components=[comp_decl("ck", ["k"]), comp_decl("cy", ["k", "y"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), rel_replace_edit_decl("T1", ["ck"])],
+        compose_table=[],
+        relations=[
+            rel_entry("ck", sym_finite_rel(eb_sym0.build())),
+            rel_entry("ck", sym_finite_rel(eb_sym1.build()), edit_id="T1"),
+            rel_entry("cy", sym_finite_rel(eb_ymap.build())),
+        ],
+    )
+    org_se = org_sd.model_copy(update={"org_id": "E_sym17"})
+    co_sd = validate_static_and_algebra(org_sd)
+    co_se = validate_static_and_algebra(org_se)
+    tr_s = make_transport(org_sd, org_se)
+    q_s = make_question("q_sym17", org_sd, ["y"])
+    assert can_use_finite_single_org(co_sd, caps) is True
+    assert can_use_finite_table_eval(co_sd, co_se, tr_s, caps) is True
+    assert (
+        try_finite_f2_pairs(
+            co_sd,
+            co_se,
+            tr_s,
+            ["ck", "cy"],
+            ["k", "y"],
+            q_s.contract_pairs,
+            {"id": "id", "T1": "T1"},
+            {"b0": "b0"},
+            caps,
+        )
+        == (True, None, None)
+    )
+
+    # 3. SymFiniteRel-only 6-Boolean-port org qualifies across F2, QF, and NC finite paths.
+    ports_6 = [port_decl(f"s{i}", bool_sort()) for i in range(6)]
+    comps_6 = [comp_decl("c0", ["s0"])] + [
+        comp_decl(f"c{i}", [f"s{i - 1}", f"s{i}"]) for i in range(1, 6)
+    ]
+    rels_6 = [
+        rel_entry("c0", sym_finite_rel(_bool_eq_const_dag("s0", False))),
+        rel_entry("c0", sym_finite_rel(_bool_eq_const_dag("s0", True)), edit_id="T1"),
+    ] + [
+        rel_entry(f"c{i}", sym_finite_rel(_bool_iff_dag(f"s{i - 1}", f"s{i}")))
+        for i in range(1, 6)
+    ]
+    org_6d = OrganizationIR(
+        org_id="D_sym6",
+        ports=ports_6,
+        components=comps_6,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), rel_replace_edit_decl("T1", ["c0"])],
+        compose_table=[],
+        relations=rels_6,
+    )
+    org_6e = org_6d.model_copy(update={"org_id": "E_sym6"})
+    co_6d = validate_static_and_algebra(org_6d)
+    co_6e = validate_static_and_algebra(org_6e)
+    tr_6 = make_transport(org_6d, org_6e)
+    q_6 = make_question("q_6", org_6d, ["s5"])
+    cand_6 = make_candidate_account(org_6e, tr_6, q_6)
+    assert can_use_finite_single_org(co_6d, caps) is True
+    assert (
+        try_finite_f2_pairs(
+            co_6d,
+            co_6e,
+            tr_6,
+            [c.comp_id for c in org_6e.components],
+            [p.port_id for p in org_6e.ports],
+            q_6.contract_pairs,
+            {"id": "id", "T1": "T1"},
+            {"b0": "b0"},
+            caps,
+        )
+        == (True, None, None)
+    )
+    qf_6 = try_finite_query_fidelity(
+        co_6d,
+        co_6e,
+        q_6,
+        cand_6,
+        cand_6.active_gamma,
+        [p.port_id for p in org_6e.ports],
+        ["s5"],
+        "strengthened_v1",
+        caps,
+        True,
+    )
+    assert qf_6 is not None and qf_6[0] is True
+    nc_6 = try_finite_eval_noncircular_answers(
+        co_6d,
+        co_6e,
+        q_6,
+        cand_6,
+        cand_6.active_gamma,
+        [p.port_id for p in org_6e.ports],
+        ["s5"],
+        caps,
+    )
+    assert nc_6 is not None and nc_6[0] is True
+
+    # 4. 2048-state Boolean chain (2^11 = 2048 <= 4096) qualifies for finite QF and NC.
+    ports_11 = [port_decl(f"b{i}", bool_sort()) for i in range(11)]
+    comps_11 = [comp_decl("c0", ["b0"])] + [
+        comp_decl(f"c{i}", [f"b{i - 1}", f"b{i}"]) for i in range(1, 11)
+    ]
+    rels_11 = [
+        rel_entry("c0", ext_rel([[False]])),
+        rel_entry("c0", ext_rel([[True]]), edit_id="T1"),
+    ] + [
+        rel_entry(f"c{i}", ext_rel([[False, False], [True, True]])) for i in range(1, 11)
+    ]
+    org_11d = OrganizationIR(
+        org_id="D_2048",
+        ports=ports_11,
+        components=comps_11,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), port_set_edit_decl("T1", "c0", "b0", [True])[0]],
+        compose_table=[],
+        relations=rels_11,
+    )
+    org_11e = org_11d.model_copy(update={"org_id": "E_2048"})
+    co_11d = validate_static_and_algebra(org_11d)
+    co_11e = validate_static_and_algebra(org_11e)
+    tr_11 = make_transport(org_11d, org_11e)
+    q_11 = make_question("q_11", org_11d, ["b10"])
+    cand_11 = make_candidate_account(org_11e, tr_11, q_11)
+    qf_11 = try_finite_query_fidelity(
+        co_11d,
+        co_11e,
+        q_11,
+        cand_11,
+        cand_11.active_gamma,
+        [p.port_id for p in org_11e.ports],
+        ["b10"],
+        "strengthened_v1",
+        caps,
+        True,
+    )
+    assert qf_11 is not None and qf_11[0] is True
+    nc_11 = try_finite_eval_noncircular_answers(
+        co_11d,
+        co_11e,
+        q_11,
+        cand_11,
+        cand_11.active_gamma,
+        [p.port_id for p in org_11e.ports],
+        ["b10"],
+        caps,
+    )
+    assert nc_11 is not None and nc_11[0] is True
+
+    # 5. Non-trivial discrete ExprDAG in PortMapEntry.expr_map works on finite fast path.
+    eb_xor = ExprBuilder()
+    eb_xor.iff(eb_xor.var("y_d"), eb_xor.xor(eb_xor.var("x1"), eb_xor.var("x2")))
+    eb_eq = ExprBuilder()
+    eb_eq.iff(eb_eq.var("y_e"), eb_eq.eq(eb_eq.var("x1"), eb_eq.var("x2")))
+    eb_not_yd = ExprBuilder()
+    eb_not_yd.not_(eb_not_yd.var("y_d"))
+
+    kx_d, ed_x1_d, kx_rels_d = make_port_set_knob("kx", "x1", "T1", [True], baseline_values=[False])
+    kx_e, ed_x1_e, kx_rels_e = make_port_set_knob("kx", "x1", "T1", [True], baseline_values=[False])
+    org_xd = OrganizationIR(
+        org_id="D_pi_dag",
+        ports=[port_decl("x1", bool_sort()), port_decl("x2", bool_sort()), port_decl("y_d", bool_sort())],
+        components=[kx_d, comp_decl("cx2", ["x2"]), comp_decl("cy", ["x1", "x2", "y_d"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), ed_x1_d],
+        compose_table=[],
+        relations=kx_rels_d + [
+            rel_entry("cx2", sym_finite_rel(_bool_eq_const_dag("x2", True))),
+            rel_entry("cy", sym_finite_rel(eb_xor.build())),
+        ],
+    )
+    org_xe = OrganizationIR(
+        org_id="E_pi_dag",
+        ports=[port_decl("x1", bool_sort()), port_decl("x2", bool_sort()), port_decl("y_e", bool_sort())],
+        components=[kx_e, comp_decl("cx2", ["x2"]), comp_decl("cy", ["x1", "x2", "y_e"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), ed_x1_e],
+        compose_table=[],
+        relations=kx_rels_e + [
+            rel_entry("cx2", sym_finite_rel(_bool_eq_const_dag("x2", True))),
+            rel_entry("cy", sym_finite_rel(eb_eq.build())),
+        ],
+    )
+    co_xd = validate_static_and_algebra(org_xd)
+    co_xe = validate_static_and_algebra(org_xe)
+    tr_x = make_transport(
+        org_xd,
+        org_xe,
+        pi={"x1": "x1", "x2": "x2", "y_e": eb_not_yd.build()},
+    )
+    q_x = make_question("q_pi_dag", org_xd, ["y_d"])
+    cand_x = make_candidate_account(org_xe, tr_x, q_x)
+    assert can_use_finite_table_eval(co_xd, co_xe, tr_x, caps) is True
+    assert (
+        try_finite_f2_pairs(
+            co_xd,
+            co_xe,
+            tr_x,
+            [c.comp_id for c in org_xe.components],
+            ["x1", "x2", "y_e"],
+            q_x.contract_pairs,
+            {"id": "id", "T1": "T1"},
+            {"b0": "b0"},
+            caps,
+        )
+        == (True, None, None)
+    )
+    qf_x = try_finite_query_fidelity(
+        co_xd,
+        co_xe,
+        q_x,
+        cand_x,
+        cand_x.active_gamma,
+        ["x1", "x2", "y_e"],
+        ["y_e"],
+        "strengthened_v1",
+        caps,
+        True,
+    )
+    assert qf_x is not None and qf_x[0] is True
+    assert (
+        check_account(
+            co_xd, co_xe, q_x, cand_x, caps=caps, indices=default_indices(), require_scope_exclusions=False
+        ).status
+        == "certified"
+    )
+
+
+def test_post_m3_coupled_f1_stage4_witness_subst_and_bounded_int_scaling() -> None:
+    """Milestone 3B: Coupled Stage-4 QF witness-port substitution and bounded-Int MBQI fallback."""
+    def _step_dag(p_in: str, p_out: str, delta: int) -> ExprDAG:
+        eb = ExprBuilder()
+        eb.eq(eb.var(p_out), eb.add(eb.var(p_in), eb.int_const(delta)))
+        return eb.build()
+
+    def _diamond_dag(p0: str, p1: str, p2: str, delta: int) -> ExprDAG:
+        eb = ExprBuilder()
+        c1 = eb.eq(eb.var(p1), eb.add(eb.var(p0), eb.int_const(delta)))
+        c2 = eb.eq(eb.var(p2), eb.add(eb.var(p0), eb.int_const(2 * delta)))
+        eb.and_(c1, c2)
+        return eb.build()
+
+    # 1. Coupled 13-component QF_LIA diamond certifies fast via stage4_qf_witness_subst.
+    n_c = 13
+    d_ports = [port_decl(f"x{i}", int_sort()) for i in range(n_c + 1)]
+    e_ports = [port_decl(f"y{i}", int_sort()) for i in range(n_c + 1)]
+    d_comps = []
+    e_comps = []
+    d_rels = []
+    e_rels = []
+    for i in range(n_c):
+        if i + 2 <= n_c and i % 2 == 0:
+            d_comps.append(comp_decl(f"dc{i}", [f"x{i}", f"x{i+1}", f"x{i+2}"]))
+            e_comps.append(comp_decl(f"ec{i}", [f"y{i}", f"y{i+1}", f"y{i+2}"]))
+            d_rels.append(rel_entry(f"dc{i}", smt_rel(_diamond_dag(f"x{i}", f"x{i+1}", f"x{i+2}", 1), "QF_LIA")))
+            e_rels.append(rel_entry(f"ec{i}", smt_rel(_diamond_dag(f"y{i}", f"y{i+1}", f"y{i+2}", 1), "QF_LIA")))
+        else:
+            d_comps.append(comp_decl(f"dc{i}", [f"x{i}", f"x{i+1}"]))
+            e_comps.append(comp_decl(f"ec{i}", [f"y{i}", f"y{i+1}"]))
+            d_rels.append(rel_entry(f"dc{i}", smt_rel(_step_dag(f"x{i}", f"x{i+1}", 1), "QF_LIA")))
+            e_rels.append(rel_entry(f"ec{i}", smt_rel(_step_dag(f"y{i}", f"y{i+1}", 1), "QF_LIA")))
+
+    org_13d = OrganizationIR(
+        org_id="D_lia13",
+        ports=d_ports,
+        components=d_comps,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=d_rels,
+    )
+    org_13e = OrganizationIR(
+        org_id="E_lia13",
+        ports=e_ports,
+        components=e_comps,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=e_rels,
+    )
+    co_13d = validate_static_and_algebra(org_13d)
+    co_13e = validate_static_and_algebra(org_13e)
+    tr_13 = make_transport(
+        org_13d,
+        org_13e,
+        lam={f"ec{i}": [f"dc{i}"] for i in range(n_c)},
+        pi={f"y{i}": f"x{i}" for i in range(n_c + 1)},
+    )
+    t0 = time.perf_counter()
+    v_13 = verify_f1_portfolio(
+        co_13d,
+        co_13e,
+        tr_13,
+        [f"ec{i}" for i in range(n_c)],
+        [("id", "b0")],
+        caps=KernelResourceCaps(per_call_timeout_ms=3000, per_loop_timeout_ms=5000),
+        indices=default_indices(),
+    )
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    det_13 = json.loads(v_13.details_json)
+    assert v_13.status == "certified"
+    assert "stage4_qf_witness_subst" in det_13["stages_used"]
+    assert dt_ms < 2000.0
+
+    # 2. Defective 3-component constraint inside a 9-component QF_LIA cluster passes Stages 1-2 and refutes at size 3.
+    def _hub_int_dag(p1: str, p2: str) -> ExprDAG:
+        eb = ExprBuilder()
+        eb.and_(eb.le(eb.var(p1), eb.int_const(2)), eb.le(eb.var(p2), eb.int_const(1)))
+        return eb.build()
+
+    eb_bg_sum = ExprBuilder()
+    eb_bg_sum.and_(
+        eb_bg_sum.le(eb_bg_sum.var("w_ext"), eb_bg_sum.int_const(1)),
+        eb_bg_sum.le(
+            eb_bg_sum.add(eb_bg_sum.var("w0"), eb_bg_sum.add(eb_bg_sum.var("w1"), eb_bg_sum.var("w2"))),
+            eb_bg_sum.add(eb_bg_sum.int_const(4), eb_bg_sum.var("w_ext")),
+        ),
+    )
+    d_ports9 = [port_decl(f"u{i}", int_sort()) for i in range(9)] + [port_decl("u_hub", int_sort())]
+    e_ports9 = [port_decl(f"w{i}", int_sort()) for i in range(9)] + [
+        port_decl("w_hub", int_sort()),
+        port_decl("w_ext", int_sort()),
+    ]
+    d_comps9 = [comp_decl(f"j{i}", [f"u{i}", "u_hub"]) for i in range(9)]
+    e_comps9 = [comp_decl(f"k{i}", [f"w{i}", "w_hub"]) for i in range(9)] + [
+        comp_decl("k_bg", ["w0", "w1", "w2", "w_ext"])
+    ]
+    d_rels9 = [
+        rel_entry(f"j{i}", smt_rel(_hub_int_dag(f"u{i}", "u_hub"), "QF_LIA")) for i in range(9)
+    ]
+    e_rels9 = [
+        rel_entry(f"k{i}", smt_rel(_hub_int_dag(f"w{i}", "w_hub"), "QF_LIA")) for i in range(9)
+    ] + [rel_entry("k_bg", smt_rel(eb_bg_sum.build(), "QF_LIA"))]
+    org_bad_d = OrganizationIR(
+        org_id="D_lia9_bad",
+        ports=d_ports9,
+        components=d_comps9,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=d_rels9,
+    )
+    org_bad_e = OrganizationIR(
+        org_id="E_lia9_bad",
+        ports=e_ports9,
+        components=e_comps9,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=e_rels9,
+    )
+    tr_bad = make_transport(
+        org_bad_d,
+        org_bad_e,
+        lam={f"k{i}": [f"j{i}"] for i in range(9)},
+        pi={**{f"w{i}": f"u{i}" for i in range(9)}, "w_hub": "u_hub"},
+    )
+    v_bad = verify_f1_portfolio(
+        validate_static_and_algebra(org_bad_d),
+        validate_static_and_algebra(org_bad_e),
+        tr_bad,
+        [f"k{i}" for i in range(9)],
+        [("id", "b0")],
+        subnetwork_background=["k_bg"],
+        caps=KernelResourceCaps(per_call_timeout_ms=3000, per_loop_timeout_ms=5000),
+        indices=default_indices(),
+    )
+    det_bad = json.loads(v_bad.details_json)
+    assert v_bad.status == "refuted"
+    assert det_bad["exposure_complete"] is True
+    assert set(det_bad["minimal_subset"]) == {"k0", "k1", "k2"}
+
+    # 3. Non-substitutable pi over bounded IntSort(0, 2) falls back to stage4_finite_mbqi.
+    eb_sum_d = ExprBuilder()
+    eb_sum_d.eq(eb_sum_d.var("x1"), eb_sum_d.add(eb_sum_d.var("xa"), eb_sum_d.var("xb")))
+    eb_sum_pi = ExprBuilder()
+    eb_sum_pi.add(eb_sum_pi.var("xa"), eb_sum_pi.var("xb"))
+
+    d_bd_ports = [port_decl("xa", int_sort(0, 2)), port_decl("xb", int_sort(0, 2))] + [
+        port_decl(f"x{i}", int_sort(0, 2)) for i in range(1, 8)
+    ]
+    e_bd_ports = [port_decl(f"y{i}", int_sort(0, 2)) for i in range(8)]
+    d_bd_comps = [comp_decl("dc0", ["xa", "xb", "x1"])] + [
+        comp_decl(f"dc{i}", [f"x{i}", f"x{i+1}"]) for i in range(1, 7)
+    ]
+    def _eq_int_dag(a: str, b: str) -> ExprDAG:
+        eb = ExprBuilder()
+        eb.eq(eb.var(a), eb.var(b))
+        return eb.build()
+
+    e_bd_comps = [comp_decl(f"ec{i}", [f"y{i}", f"y{i+1}"]) for i in range(7)]
+    d_bd_rels = [rel_entry("dc0", smt_rel(eb_sum_d.build(), "QF_LIA"))] + [
+        rel_entry(f"dc{i}", smt_rel(_eq_int_dag(f"x{i}", f"x{i+1}"), "QF_LIA")) for i in range(1, 7)
+    ]
+    e_bd_rels = [
+        rel_entry(f"ec{i}", smt_rel(_eq_int_dag(f"y{i}", f"y{i+1}"), "QF_LIA")) for i in range(7)
+    ]
+    org_bd_d = OrganizationIR(
+        org_id="D_bd_int",
+        ports=d_bd_ports,
+        components=d_bd_comps,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=d_bd_rels,
+    )
+    org_bd_e = OrganizationIR(
+        org_id="E_bd_int",
+        ports=e_bd_ports,
+        components=e_bd_comps,
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=e_bd_rels,
+    )
+    pi_bd: dict[str, PortMapEntry | ExprDAG | str] = {"y0": eb_sum_pi.build()}
+    for i in range(1, 8):
+        pi_bd[f"y{i}"] = f"x{i}"
+    tr_bd = make_transport(
+        org_bd_d,
+        org_bd_e,
+        lam={f"ec{i}": [f"dc{i}"] for i in range(7)},
+        pi=pi_bd,
+    )
+    v_bd = verify_f1_portfolio(
+        validate_static_and_algebra(org_bd_d),
+        validate_static_and_algebra(org_bd_e),
+        tr_bd,
+        [f"ec{i}" for i in range(7)],
+        [("id", "b0")],
+        caps=KernelResourceCaps(per_call_timeout_ms=3000, per_loop_timeout_ms=5000),
+        indices=default_indices(),
+    )
+    det_bd = json.loads(v_bd.details_json)
+    assert v_bd.status == "certified"
+    assert "stage4_finite_mbqi" in det_bd["stages_used"]
+
+
+def test_post_m4_high_level_question_transport_account_builders_and_transcendental_hint() -> None:
+    """Milestone 4: High-level assembly builders, NC-3 knob promotion, and transcendental hints."""
+    ports = [
+        port_decl("mode", enum_sort(["fast", "safe"])),
+        port_decl("x", real_sort()),
+        port_decl("y", real_sort()),
+    ]
+    eb_mode = ExprBuilder()
+    eb_mode.eq(eb_mode.var("mode"), eb_mode.enum_const("fast"))
+    eb_law = ExprBuilder()
+    is_fast = eb_law.eq(eb_law.var("mode"), eb_law.enum_const("fast"))
+    sq_expr = eb_law.mul(eb_law.var("x"), eb_law.var("x"))
+    lin_expr = eb_law.mul(eb_law.real_const(2), eb_law.var("x"))
+    eb_law.eq(eb_law.var("y"), eb_law.ite(is_fast, sq_expr, lin_expr))
+    law_dag = eb_law.build()
+
+    kx_d, ed_hi_d, kx_rels_d = make_port_set_knob(
+        "k_x", "x", "T_hi", [real_val(3)], baseline_values=[real_val(1)], smt_fragment="QF_NRA"
+    )
+    kx_e, ed_hi_e, kx_rels_e = make_port_set_knob(
+        "k_x", "x", "T_hi", [real_val(3)], baseline_values=[real_val(1)], smt_fragment="QF_NRA"
+    )
+    excl_edit = noop_edit_decl("T_excl")
+    org_d = OrganizationIR(
+        org_id="D_m4",
+        ports=ports,
+        components=[kx_d, comp_decl("c_mode", ["mode"]), comp_decl("c_mech", ["mode", "x", "y"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), ed_hi_d, excl_edit],
+        compose_table=[],
+        relations=kx_rels_d + [
+            rel_entry("c_mode", smt_rel(eb_mode.build(), port_sorts=ports)),
+            rel_entry("c_mech", smt_rel(law_dag, port_sorts=ports)),
+        ],
+    )
+    org_e = OrganizationIR(
+        org_id="E_m4",
+        ports=ports,
+        components=[kx_e, comp_decl("c_mode", ["mode"]), comp_decl("c_mech", ["mode", "x", "y"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id"), ed_hi_e],
+        compose_table=[],
+        relations=kx_rels_e + [
+            rel_entry("c_mode", smt_rel(eb_mode.build(), port_sorts=ports)),
+            rel_entry("c_mech", smt_rel(law_dag, port_sorts=ports)),
+        ],
+    )
+
+    # make_question auto-completes ("id", "b0"), infers production respect, and auto-excludes T_excl.
+    q = make_question(
+        "q_m4",
+        org_d,
+        ["y"],
+        contract_pairs=[("T_hi", "b0")],
+        auto_exclude_other_edits=True,
+    )
+    assert ("id", "b0") in q.contract_pairs
+    assert q.inferred_respect == "production"
+    assert [se.edit_id for se in q.scope_exclusions] == ["T_excl"]
+    assert scope_exclusion("T_excl").reason_kind == "formal_scope"
+
+    tr = make_transport(org_d, org_e)
+    # Intentionally pass active_gamma omitting k_x to verify make_candidate_account promotes it for NC-3.
+    cand = make_candidate_account(org_e, tr, q, active_gamma=["c_mech"])
+    assert "k_x" in cand.active_gamma
+    assert "c_mode" in cand.assembly_background
+
+    v_acc = check_account(
+        validate_static_and_algebra(org_d),
+        validate_static_and_algebra(org_e),
+        q,
+        cand,
+        indices=default_indices(),
+    )
+    assert v_acc.status == "certified"
+
+    # AlgebraicReparamDecl helper & transcendental operator hint on unsupported ops (sin).
+    reparam = algebraic_reparam("y = exp(x)", "u_exp")
+    assert reparam.auxiliary_port_id == "u_exp"
+    bad_dag = ExprDAG(
+        nodes=[
+            ExprVar(kind="var", port_id="x"),
+            ExprUnOp.model_construct(kind="unop", op="sin", arg=0),
+        ],
+        root_idx=1,
+    )
+    bad_org = OrganizationIR(
+        org_id="D_bad_trig",
+        ports=[port_decl("x", real_sort())],
+        components=[comp_decl("c", ["x"])],
+        boundaries=["b0"],
+        identity_edit="id",
+        edits=[identity_edit_decl("id")],
+        compose_table=[],
+        relations=[rel_entry("c", smt_rel(bad_dag, "QF_NRA"))],
+    )
+    with pytest.raises(FragmentViolationError, match="AlgebraicReparamDecl.*algebraic_reparam"):
+        validate_static_and_algebra(bad_org)
+
+
 
 
 

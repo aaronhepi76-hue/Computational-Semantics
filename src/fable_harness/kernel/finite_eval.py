@@ -1,10 +1,10 @@
-"""Exact relational hash-join fast path for small discrete ExtRel/FullRel organizations."""
+"""Exact relational hash-join fast path for small discrete ExtRel/SymFiniteRel/FullRel organizations."""
 
 from __future__ import annotations
 
 import itertools
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any
 
 from fable_harness.ir.base import SemanticsMode
@@ -17,7 +17,13 @@ from fable_harness.ir.expr_dag import (
     ExprUnOp,
     ExprVar,
 )
-from fable_harness.ir.organization import EditNoOpTag, ExtRel, FullRel, UnstatedRel
+from fable_harness.ir.organization import (
+    EditNoOpTag,
+    ExtRel,
+    FullRel,
+    SymFiniteRel,
+    UnstatedRel,
+)
 from fable_harness.ir.question import QId, QProd, QRule, QuestionIR
 from fable_harness.ir.sorts import (
     BoolSort,
@@ -27,6 +33,7 @@ from fable_harness.ir.sorts import (
     GroundInt,
     GroundVal,
     IntRangeSort,
+    PortSort,
     SymbolicParamSort,
     validate_ground_val_against_sort,
 )
@@ -43,6 +50,11 @@ TagVal = tuple[str, Any]
 
 # Largest number of (pair, subset) checks the finite (F1) fast path enumerates (audit L7-03).
 FINITE_F1_MAX_SUBSETS: int = 4096
+# Unified state-space, component-footprint, per-port, and port-count bounds for exact finite hash joins.
+FINITE_MAX_STATE_ROWS: int = 4096
+FINITE_MAX_COMP_FP_ROWS: int = 1024
+FINITE_MAX_PORT_CARD: int = 64
+FINITE_MAX_PORTS: int = 16
 
 
 def _gv_to_tag(gv: GroundVal) -> TagVal | None:
@@ -71,31 +83,43 @@ def _make_bindings(port_ids: Sequence[str], vals: Sequence[TagVal]) -> list[Port
 
 
 def can_use_finite_single_org(co: CompiledOrg, caps: Any) -> bool:
-    """Return True iff co is small, pure discrete ExtRel/FullRel, and caps >= 100 ms."""
+    """Return True iff co is small, pure discrete ExtRel/SymFiniteRel/FullRel, and caps >= 100 ms."""
     if caps.per_call_timeout_ms < 100 or caps.per_loop_timeout_ms < 100:
         return False
-    if len(co.port_order) > 8:
+    if len(co.port_order) > FINITE_MAX_PORTS:
         return False
+    port_cards: dict[str, int] = {}
+    total_dom_prod = 1
     for p in co.org.ports:
         s = p.sort
         if isinstance(s, BoolSort):
-            continue
-        if isinstance(s, EnumSort):
-            if len(s.symbols) > 16:
+            card = 2
+        elif isinstance(s, EnumSort):
+            card = len(s.symbols)
+        elif isinstance(s, IntRangeSort):
+            card = s.hi - s.lo + 1
+        elif isinstance(s, SymbolicParamSort):
+            card = s.domain_card_bound
+        else:
+            return False
+        if card <= 0 or card > FINITE_MAX_PORT_CARD:
+            return False
+        port_cards[p.port_id] = card
+        total_dom_prod *= card
+        if total_dom_prod > FINITE_MAX_STATE_ROWS:
+            return False
+    for comp in co.org.components:
+        fp_prod = 1
+        for pid in comp.footprint:
+            fp_prod *= port_cards.get(pid, FINITE_MAX_COMP_FP_ROWS + 1)
+            if fp_prod > FINITE_MAX_COMP_FP_ROWS:
                 return False
+    for rel in co.org.relations:
+        if isinstance(rel.spec, (ExtRel, FullRel)):
             continue
-        if isinstance(s, IntRangeSort):
-            if (s.hi - s.lo + 1) > 16:
-                return False
-            continue
-        if isinstance(s, SymbolicParamSort):
-            if s.domain_card_bound > 16:
-                return False
+        if isinstance(rel.spec, SymFiniteRel) and len(rel.spec.expr.nodes) <= 64:
             continue
         return False
-    for rel in co.org.relations:
-        if not isinstance(rel.spec, (ExtRel, FullRel)):
-            return False
     return True
 
 
@@ -129,8 +153,10 @@ def can_use_finite_table_eval(
         return False
     if transport is not None:
         for pm in transport.pi:
+            if pm.expr_map is not None and len(pm.expr_map.nodes) > 64:
+                return False
             if pm.value_map is None:
-                if not (_is_expr_var(pm) or _is_expr_const(pm)):
+                if pm.expr_map is None:
                     return False
             else:
                 if pm.expr_map is not None and not (_is_expr_var(pm) or _is_expr_const(pm)):
@@ -174,9 +200,9 @@ def effective_comp_rows(
     comp_id: str,
     edit_id: str,
     bnd_id: str,
-    max_rows: int = 1024,
+    max_rows: int = FINITE_MAX_STATE_ROWS,
 ) -> tuple[list[str], frozenset[tuple[TagVal, ...]], bool] | None:
-    """Return (footprint, valid_rows, is_full_rel) or None if FullRel product > max_rows."""
+    """Return (footprint, valid_rows, is_full_rel) or None if domain/spec exceeds cap."""
     ed = co.edits[edit_id]
     eff_edit = (
         edit_id
@@ -234,6 +260,38 @@ def effective_comp_rows(
         cache[ckey] = res
         return res
 
+    if isinstance(spec, SymFiniteRel):
+        if len(spec.expr.nodes) > 64:
+            cache[ckey] = None
+            return None
+        fp_cap = min(max_rows, FINITE_MAX_COMP_FP_ROWS)
+        size = 1
+        sym_doms: list[tuple[TagVal, ...]] = []
+        for p in fp:
+            try:
+                d = port_domain(co, p)
+            except TypeError:
+                cache[ckey] = None
+                return None
+            size *= len(d)
+            if size > fp_cap:
+                cache[ckey] = None
+                return None
+            sym_doms.append(d)
+        fp_idx = {p: i for i, p in enumerate(fp)}
+        sym_valid: list[tuple[TagVal, ...]] = []
+        combos: Iterable[tuple[TagVal, ...]] = itertools.product(*sym_doms) if fp else ((),)
+        for tup in combos:
+            ev = _eval_finite_expr_dag(co, spec.expr, fp_idx, tup)
+            if ev is None or ev[1] != ("bool",):
+                cache[ckey] = None
+                return None
+            if bool(ev[0][1]):
+                sym_valid.append(tup)
+        res = (fp, frozenset(sym_valid), False)
+        cache[ckey] = res
+        return res
+
     cache[ckey] = None
     return None
 
@@ -244,7 +302,7 @@ def finite_sol_subnetwork(
     port_list: Sequence[str],
     edit_id: str,
     bnd_id: str,
-    max_rows: int = 1024,
+    max_rows: int = FINITE_MAX_STATE_ROWS,
     *,
     edit_by_comp: Mapping[str, str] | None = None,
 ) -> list[tuple[TagVal, ...]] | None:
@@ -345,7 +403,7 @@ def finite_proj_set(
     proj_ports: Sequence[str],
     edit_id: str,
     bnd_id: str,
-    max_rows: int = 1024,
+    max_rows: int = FINITE_MAX_STATE_ROWS,
     *,
     edit_by_comp: Mapping[str, str] | None = None,
 ) -> frozenset[tuple[TagVal, ...]] | None:
@@ -365,6 +423,16 @@ def finite_proj_set(
     return frozenset(tuple(row[i] for i in proj_pos) for row in sol)
 
 
+def _expected_finite_stag(ps: PortSort) -> tuple[Any, ...] | None:
+    if isinstance(ps, BoolSort):
+        return ("bool",)
+    if isinstance(ps, (IntRangeSort, SymbolicParamSort)):
+        return ("int",)
+    if isinstance(ps, EnumSort):
+        return ("enum", tuple(ps.symbols))
+    return None
+
+
 def _build_pi_evaluators(
     co_d: CompiledOrg,
     co_e: CompiledOrg,
@@ -379,6 +447,7 @@ def _build_pi_evaluators(
             list[int],
             int | None,
             TagVal | None,
+            Callable[[tuple[TagVal, ...]], TagVal | None] | None,
             set[TagVal],
         ]
     ]
@@ -392,6 +461,7 @@ def _build_pi_evaluators(
             list[int],
             int | None,
             TagVal | None,
+            Callable[[tuple[TagVal, ...]], TagVal | None] | None,
             set[TagVal],
         ]
     ] = []
@@ -401,6 +471,8 @@ def _build_pi_evaluators(
         pm = pi_map[w]
         if any(sp not in d_port_idx or sp not in co_d.ports for sp in pm.source_ports):
             return None
+        if pm.expr_map is not None and len(pm.expr_map.nodes) > 64:
+            return None
         try:
             src_dom_sets = [set(port_domain(co_d, sp)) for sp in pm.source_ports]
             e_dom_set = set(port_domain(co_e, w))
@@ -409,6 +481,8 @@ def _build_pi_evaluators(
 
         vmap: dict[tuple[TagVal, ...], TagVal] | None = None
         if pm.value_map is not None:
+            if pm.expr_map is not None and not (_is_expr_var(pm) or _is_expr_const(pm)):
+                return None
             vmap = {}
             canon_seen: dict[tuple[tuple[Any, ...], ...], tuple[Any, ...]] = {}
             for src_vals, dst_val in pm.value_map:
@@ -440,6 +514,7 @@ def _build_pi_evaluators(
         src_indices = [d_port_idx[sp] for sp in pm.source_ports]
         fallback_idx: int | None = None
         const_tag: TagVal | None = None
+        dag_eval: Callable[[tuple[TagVal, ...]], TagVal | None] | None = None
         if _is_expr_var(pm):
             var_pid = pm.expr_map.nodes[0].port_id  # type: ignore[union-attr]
             if var_pid not in d_port_idx or var_pid not in co_d.ports:
@@ -462,9 +537,31 @@ def _build_pi_evaluators(
             if const_tag is None or const_tag not in e_dom_set:
                 return None
         elif pm.value_map is None:
-            return None
+            if pm.expr_map is None:
+                return None
+            target_sort = co_e.ports[w].sort
+            target_stag = _expected_finite_stag(target_sort)
+            if target_stag is None:
+                return None
+            dag_ref = pm.expr_map
 
-        evals.append((w, vmap, src_indices, fallback_idx, const_tag, e_dom_set))
+            def _dag_eval(
+                z_row: tuple[TagVal, ...],
+                *,
+                _dag: ExprDAG = dag_ref,
+                _ts: PortSort = target_sort,
+                _tstag: tuple[Any, ...] = target_stag,
+            ) -> TagVal | None:
+                res_dag = _eval_finite_expr_dag(
+                    co_d, _dag, d_port_idx, z_row, expected_target_sort=_ts
+                )
+                if res_dag is None or res_dag[1] != _tstag:
+                    return None
+                return res_dag[0]
+
+            dag_eval = _dag_eval
+
+        evals.append((w, vmap, src_indices, fallback_idx, const_tag, dag_eval, e_dom_set))
     return evals
 
 
@@ -476,13 +573,14 @@ def _eval_pi_row(
             list[int],
             int | None,
             TagVal | None,
+            Callable[[tuple[TagVal, ...]], TagVal | None] | None,
             set[TagVal],
         ]
     ],
     z_row: tuple[TagVal, ...],
 ) -> tuple[TagVal, ...] | None:
     out: list[TagVal] = []
-    for _, vmap, src_indices, fallback_idx, const_tag, e_dom_set in evals:
+    for _, vmap, src_indices, fallback_idx, const_tag, dag_eval, e_dom_set in evals:
         val: TagVal | None = None
         if vmap is not None:
             sk = tuple(z_row[i] for i in src_indices)
@@ -491,6 +589,8 @@ def _eval_pi_row(
             val = z_row[fallback_idx]
         if val is None and const_tag is not None:
             val = const_tag
+        if val is None and dag_eval is not None:
+            val = dag_eval(z_row)
         if val is None or val not in e_dom_set:
             return None
         out.append(val)
@@ -651,6 +751,10 @@ def try_finite_verify_f1_portfolio(
     """
     if not can_use_finite_table_eval(co_d, co_e, transport, caps):
         return None
+    if not all(isinstance(r.spec, (ExtRel, FullRel)) for r in co_d.org.relations) or not all(
+        isinstance(r.spec, (ExtRel, FullRel)) for r in co_e.org.relations
+    ):
+        return None
     if len(pairs_list) * sum(2 ** len(c) - 1 for c in clusters) > FINITE_F1_MAX_SUBSETS:
         return None
     d_port_idx_full = {p: i for i, p in enumerate(co_d.port_order)}
@@ -788,24 +892,33 @@ def _eval_finite_expr_dag(
     dag: ExprDAG,
     d_idx: dict[str, int],
     z_row: tuple[TagVal, ...],
+    *,
+    expected_target_sort: PortSort | None = None,
 ) -> tuple[TagVal, tuple[Any, ...]] | None:
     """Evaluate a pure discrete (Bool/Enum/IntRange) ExprDAG over z_row; None -> Z3 fallback."""
     if len(dag.nodes) > 64:
         return None
+
+    def _all_lit_syms(lit_tag: tuple[Any, ...]) -> tuple[str, ...]:
+        if lit_tag[0] == "enum_lit":
+            return (str(lit_tag[1]),)
+        if lit_tag[0] == "ite_enum_lit":
+            return tuple(str(s) for s in lit_tag[2])
+        return ()
 
     def _resolve_lit(
         val_tv: TagVal,
         lit_tag: tuple[Any, ...],
         target_tag: tuple[Any, ...],
     ) -> tuple[TagVal, tuple[Any, ...]] | None:
-        if lit_tag[0] != "enum_lit":
+        if lit_tag[0] not in ("enum_lit", "ite_enum_lit"):
             return val_tv, lit_tag
         if target_tag[0] != "enum":
             return None
-        sym = lit_tag[1]
-        if sym not in target_tag[1]:
+        all_syms = _all_lit_syms(lit_tag)
+        if not all_syms or any(sym not in target_tag[1] for sym in all_syms):
             return None
-        return ("e", sym), target_tag
+        return ("e", val_tv[1]), target_tag
 
     def _resolve_pair(
         lv: tuple[TagVal, tuple[Any, ...], int | None],
@@ -816,8 +929,8 @@ def _eval_finite_expr_dag(
     ] | None:
         l_tv, l_tag, l_ci = lv
         r_tv, r_tag, r_ci = rv
-        l_is_lit = l_tag[0] == "enum_lit"
-        r_is_lit = r_tag[0] == "enum_lit"
+        l_is_lit = l_tag[0] in ("enum_lit", "ite_enum_lit")
+        r_is_lit = r_tag[0] in ("enum_lit", "ite_enum_lit")
         if l_is_lit and r_is_lit:
             return None
         if l_is_lit:
@@ -956,21 +1069,33 @@ def _eval_finite_expr_dag(
             cv = vals[node.cond]
             if cv[1] != ("bool",):
                 return None
-            resolved = _resolve_pair(vals[node.then_idx], vals[node.else_idx])
-            if resolved is None:
-                return None
-            tv_branch, ev_branch = resolved
-            if tv_branch[1] != ev_branch[1]:
-                return None
-            chosen = tv_branch if bool(cv[0][1]) else ev_branch
-            vals.append((chosen[0], chosen[1], None))
+            tv_raw = vals[node.then_idx]
+            ev_raw = vals[node.else_idx]
+            if tv_raw[1][0] in ("enum_lit", "ite_enum_lit") and ev_raw[1][0] in (
+                "enum_lit",
+                "ite_enum_lit",
+            ):
+                all_syms = _all_lit_syms(tv_raw[1]) + _all_lit_syms(ev_raw[1])
+                chosen_raw = tv_raw if bool(cv[0][1]) else ev_raw
+                vals.append((chosen_raw[0], ("ite_enum_lit", chosen_raw[0][1], all_syms), None))
+            else:
+                resolved = _resolve_pair(tv_raw, ev_raw)
+                if resolved is None:
+                    return None
+                tv_branch, ev_branch = resolved
+                if tv_branch[1] != ev_branch[1]:
+                    return None
+                chosen = tv_branch if bool(cv[0][1]) else ev_branch
+                vals.append((chosen[0], chosen[1], None))
         else:
             return None
 
     if dag.root_idx >= len(vals):
         return None
     root_tv, root_tag, _ = vals[dag.root_idx]
-    if root_tag[0] == "enum_lit":
+    if root_tag[0] in ("enum_lit", "ite_enum_lit"):
+        if isinstance(expected_target_sort, EnumSort):
+            return _resolve_lit(root_tv, root_tag, ("enum", tuple(expected_target_sort.symbols)))
         return None
     return root_tv, root_tag
 
@@ -1195,7 +1320,7 @@ def try_finite_query_fidelity(
     total_xd = 1
     for dom in d_doms:
         total_xd *= len(dom)
-        if total_xd > 1024:
+        if total_xd > FINITE_MAX_STATE_ROWS:
             return None
     if total_xd == 0:
         return None
@@ -1490,7 +1615,7 @@ def try_finite_eval_noncircular_answers(
     total_xd = 1
     for dom in d_doms:
         total_xd *= len(dom)
-        if total_xd > 1024:
+        if total_xd > FINITE_MAX_STATE_ROWS:
             return None
     if total_xd == 0:
         return None

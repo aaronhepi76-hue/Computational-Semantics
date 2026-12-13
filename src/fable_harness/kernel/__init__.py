@@ -7,6 +7,7 @@ from fable_harness.kernel.algebra_checks import (
     check_exposure_completeness,
     diagnose_background_placement,
     extract_minimal_unsat_core,
+    resolve_axiom_bridge_comps,
     validate_and_echo_organization,
     validate_static_and_algebra,
 )
@@ -46,6 +47,7 @@ __all__ = [
     "check_exposure_completeness",
     "diagnose_background_placement",
     "extract_minimal_unsat_core",
+    "resolve_axiom_bridge_comps",
     "validate_and_echo_organization",
     "DerivedRolesResult",
     "projections_equal",

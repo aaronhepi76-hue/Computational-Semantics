@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 
-from fable_harness.ir.errors import TopologicalCycleError
+from fable_harness.ir.errors import CFSIRError, TopologicalCycleError
 from fable_harness.ir.expr_dag import (
     BinOpKind,
     BodyExprNode,
@@ -19,6 +19,12 @@ from fable_harness.ir.expr_dag import (
     FlatExprNode,
     UnOpKind,
 )
+from fable_harness.ir.organization import (
+    EditCompositeTag,
+    EditPortSetTag,
+    FullRel,
+    OrganizationIR,
+)
 from fable_harness.ir.sorts import (
     GroundBitSet,
     GroundBool,
@@ -29,6 +35,7 @@ from fable_harness.ir.sorts import (
     GroundVal,
     ScalarGroundVal,
 )
+from fable_harness.ir.transport import TransportIR
 
 
 def bool_val(value: bool) -> GroundBool:
@@ -255,6 +262,77 @@ def eq_var_dag(left_port: str, right_port: str) -> ExprDAG:
     return b.build()
 
 
+def partition_candidate_background(
+    model_org: OrganizationIR,
+    transport: TransportIR,
+    active_gamma: Sequence[str],
+    queried_e_ports: Sequence[str],
+) -> tuple[list[str], list[str], list[str]]:
+    """Classify components into (effective_gamma, subnetwork_background, assembly_background)."""
+    comp_map = {c.comp_id: c for c in model_org.components}
+    for g in active_gamma:
+        if g not in comp_map:
+            raise CFSIRError(
+                f"active_gamma component {g!r} not declared in model organization {model_org.org_id!r}.",
+                comp_id=g,
+            )
+
+    port_set_comps: set[str] = set()
+    for ed in model_org.edits:
+        if isinstance(ed.edit_tag, EditPortSetTag):
+            port_set_comps.add(ed.edit_tag.assigned_comp_id)
+        elif isinstance(ed.edit_tag, EditCompositeTag):
+            for st in ed.edit_tag.sub_tags:
+                if isinstance(st, EditPortSetTag):
+                    port_set_comps.add(st.assigned_comp_id)
+
+    lam_map = {am.model_comp: list(am.target_comps) for am in transport.lam}
+    non_full_comps = {
+        rel.comp_id for rel in model_org.relations if not isinstance(rel.spec, FullRel)
+    }
+    queried_set = set(queried_e_ports)
+
+    effective_gamma = list(dict.fromkeys(active_gamma))
+    gamma_set = set(effective_gamma)
+    for comp in model_org.components:
+        cid = comp.comp_id
+        if cid in gamma_set or cid in port_set_comps:
+            continue
+        if (set(comp.footprint) & queried_set) and bool(lam_map.get(cid)):
+            effective_gamma.append(cid)
+            gamma_set.add(cid)
+
+    sub_bg: list[str] = []
+    asm_bg: list[str] = []
+    gamma_ports = {p for g in effective_gamma for p in comp_map[g].footprint}
+    for comp in model_org.components:
+        cid = comp.comp_id
+        if cid in gamma_set:
+            continue
+        fp_set = set(comp.footprint)
+        if cid in port_set_comps:
+            asm_bg.append(cid)
+            continue
+        if fp_set & queried_set:
+            asm_bg.append(cid)
+            continue
+        touching_g = [g for g in effective_gamma if fp_set & set(comp_map[g].footprint)]
+        if not touching_g:
+            asm_bg.append(cid)
+            continue
+        c_anc = set(lam_map.get(cid, []))
+        anchors_covered = (
+            cid not in non_full_comps
+            or (bool(c_anc) and all(c_anc <= set(lam_map.get(g, [])) for g in touching_g))
+        )
+        if fp_set <= gamma_ports and anchors_covered:
+            sub_bg.append(cid)
+        else:
+            asm_bg.append(cid)
+
+    return effective_gamma, sub_bg, asm_bg
+
+
 __all__ = [
     "bool_val",
     "int_val",
@@ -267,4 +345,5 @@ __all__ = [
     "eq_real_dag",
     "eq_two_consts_dag",
     "eq_var_dag",
+    "partition_candidate_background",
 ]

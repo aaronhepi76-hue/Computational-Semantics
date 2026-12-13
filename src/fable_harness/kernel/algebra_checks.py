@@ -28,10 +28,12 @@ from fable_harness.ir.organization import (
     EditIdentityTag,
     EditPortSetTag,
     EditReportingTag,
+    FullRel,
     OrganizationIR,
+    UnstatedRel,
 )
 from fable_harness.ir.schema_adapters import compute_ir_handle
-from fable_harness.ir.transport import TransportIR
+from fable_harness.ir.transport import CandidateAccountIR, TransportIR
 from fable_harness.ir.verdicts import ExposureDefect
 from fable_harness.kernel.z3_compiler import CompiledOrg, _z3_and, _z3_or
 
@@ -70,12 +72,14 @@ def validate_static_and_algebra(
 
     # 1. Eagerly compile all declared relation entries to catch footprint/fragment/sort errors.
     for rel in org.relations:
-        co.compile_relation_spec(rel.comp_id, rel.spec)
+        if not isinstance(rel.spec, UnstatedRel):
+            co.compile_relation_spec(rel.comp_id, rel.spec)
 
     id_e = org.identity_edit
     for b in org.boundaries:
         for comp in org.components:
-            co.compile_component_rel(comp.comp_id, id_e, b)
+            if not co.is_unstated_rel(comp.comp_id, id_e, b):
+                co.compile_component_rel(comp.comp_id, id_e, b)
 
     # 2. Verify every declared algebraic reparameterization auxiliary port exists.
     for rep in co.reparameterizations:
@@ -215,6 +219,14 @@ def validate_static_and_algebra(
                     port_id=tag.port_id,
                     boundary_id=b,
                 )
+        if co.is_unstated_rel(comp_id, edit_id, b):
+            raise PortSetCylinderError(
+                f"PortSet edit {edit_id!r} on component {comp_id!r} at boundary {b!r} cannot use UnstatedRel.",
+                edit_id=edit_id,
+                comp_id=comp_id,
+                port_id=tags[0].port_id,
+                boundary_id=b,
+            )
         rel_expr = co.compile_component_rel(comp_id, edit_id, b)
         target_conj = _z3_and(
             co.ctx,
@@ -309,9 +321,13 @@ def validate_static_and_algebra(
     if reporting_edits:
         from fable_harness.kernel.roles import projections_equal
 
+        all_org_comps = [c.comp_id for c in org.components]
         nonempty_baseline: dict[str, bool] = {}
         sol_1b_cache: dict[str, z3.BoolRef] = {}
         for b in org.boundaries:
+            if co.unstated_triples_for(all_org_comps, [(id_e, b)]):
+                nonempty_baseline[b] = False
+                continue
             sol_1b = co.sol_formula(id_e, b)
             sol_1b_cache[b] = sol_1b
             res_ne = _solve_clauses([sol_1b])
@@ -335,6 +351,8 @@ def validate_static_and_algebra(
             any_v_changed = False
             for b in org.boundaries:
                 if not nonempty_baseline[b]:
+                    continue
+                if co.unstated_triples_for(all_org_comps, [(edit_id, b)]):
                     continue
                 nonempty_seen += 1
                 sol_1b = sol_1b_cache[b]
@@ -515,53 +533,59 @@ def validate_and_echo_organization(
         )
 
     b0 = inp.organization.boundaries[0]
-    sol_1b0 = co.sol_formula(inp.organization.identity_edit, b0)
-    s = z3.Solver(ctx=co.ctx)
-    s.add(sol_1b0)
-
+    all_comp_ids = [c.comp_id for c in inp.organization.components]
+    unstated_1b0 = co.unstated_triples_for(all_comp_ids, [(inp.organization.identity_edit, b0)])
     witnesses: list[list[dict[str, Any]]] = []
-    all_vars = [v for pid in co.port_order for v in co.port_vars[pid]]
+    if unstated_1b0:
+        sol_sat: bool | None = None
+    else:
+        sol_1b0 = co.sol_formula(inp.organization.identity_edit, b0)
+        s = z3.Solver(ctx=co.ctx)
+        s.add(sol_1b0)
 
-    while len(witnesses) < max_witnesses:
-        rem_ms = eff_timeout_ms - (time.perf_counter() - t0) * 1000.0
-        if rem_ms <= 0.0:
-            return ToolHandleOutput(
-                handle="",
-                is_error=True,
-                summary=f"Timeout solving baseline Sol_D({inp.organization.identity_edit!r}, {b0!r}).",
-                echo_json=json.dumps(
-                    {"error_type": "TimeoutError", "boundary_id": b0},
-                    sort_keys=True,
-                    allow_nan=False,
-                ),
-            )
-        s.set("timeout", max(1, int(rem_ms)))
-        res = s.check()
-        if res == z3.unknown:
-            return ToolHandleOutput(
-                handle="",
-                is_error=True,
-                summary=f"Timeout solving baseline Sol_D({inp.organization.identity_edit!r}, {b0!r}).",
-                echo_json=json.dumps(
-                    {"error_type": "TimeoutError", "boundary_id": b0},
-                    sort_keys=True,
-                    allow_nan=False,
-                ),
-            )
-        if res != z3.sat:
-            break
-        m = s.model()
-        bindings = co.decode_model_bindings(m)
-        witnesses.append([b.model_dump(mode="json") for b in bindings])
-        block_eqs = [v == m.eval(v, model_completion=True) for v in all_vars]
-        if not block_eqs:
-            break
-        s.add(z3.Not(_z3_and(co.ctx, block_eqs)))
+        all_vars = [v for pid in co.port_order for v in co.port_vars[pid]]
+
+        while len(witnesses) < max_witnesses:
+            rem_ms = eff_timeout_ms - (time.perf_counter() - t0) * 1000.0
+            if rem_ms <= 0.0:
+                return ToolHandleOutput(
+                    handle="",
+                    is_error=True,
+                    summary=f"Timeout solving baseline Sol_D({inp.organization.identity_edit!r}, {b0!r}).",
+                    echo_json=json.dumps(
+                        {"error_type": "TimeoutError", "boundary_id": b0},
+                        sort_keys=True,
+                        allow_nan=False,
+                    ),
+                )
+            s.set("timeout", max(1, int(rem_ms)))
+            res = s.check()
+            if res == z3.unknown:
+                return ToolHandleOutput(
+                    handle="",
+                    is_error=True,
+                    summary=f"Timeout solving baseline Sol_D({inp.organization.identity_edit!r}, {b0!r}).",
+                    echo_json=json.dumps(
+                        {"error_type": "TimeoutError", "boundary_id": b0},
+                        sort_keys=True,
+                        allow_nan=False,
+                    ),
+                )
+            if res != z3.sat:
+                break
+            m = s.model()
+            bindings = co.decode_model_bindings(m)
+            witnesses.append([b.model_dump(mode="json") for b in bindings])
+            block_eqs = [v == m.eval(v, model_completion=True) for v in all_vars]
+            if not block_eqs:
+                break
+            s.add(z3.Not(_z3_and(co.ctx, block_eqs)))
+        sol_sat = len(witnesses) > 0
 
     echo_payload = {
         "org_id": inp.organization.org_id,
         "baseline_boundary": b0,
-        "sol_d_1_b0_satisfiable": len(witnesses) > 0,
+        "sol_d_1_b0_satisfiable": sol_sat,
         "sol_d_1_b0_sample_witnesses": witnesses,
         "port_set_cylinders": [
             [eid, bid, ok] for eid, bid, ok in getattr(co, "port_set_cylinders", [])
@@ -569,6 +593,7 @@ def validate_and_echo_organization(
         "reparameterizations_declared": [
             r.auxiliary_port_id for r in inp.reparameterizations
         ],
+        "unstated_triples": unstated_1b0,
     }
     return ToolHandleOutput(
         handle=handle,
@@ -581,9 +606,200 @@ def validate_and_echo_organization(
     )
 
 
+def diagnose_background_placement(
+    co_d: CompiledOrg,
+    co_e: CompiledOrg,
+    cand: CandidateAccountIR,
+    queried_e_ports: Sequence[str],
+) -> list[str]:
+    """Flag subnetwork_background components likely to trigger mirror (F1) refutations."""
+    lam_map = {
+        am.model_comp: [j for j in am.target_comps if j in co_d.comps]
+        for am in cand.transport.lam
+    }
+    gamma_list = [g for g in cand.active_gamma if g in co_e.comps]
+    gamma_anchors = {j for g in gamma_list for j in lam_map.get(g, [])}
+
+    port_set_edits_by_comp: dict[str, list[str]] = {}
+    for ed in cand.model_org.edits:
+        if isinstance(ed.edit_tag, EditPortSetTag):
+            port_set_edits_by_comp.setdefault(ed.edit_tag.assigned_comp_id, []).append(ed.edit_id)
+        elif isinstance(ed.edit_tag, EditCompositeTag):
+            for st in ed.edit_tag.sub_tags:
+                if isinstance(st, EditPortSetTag):
+                    port_set_edits_by_comp.setdefault(st.assigned_comp_id, []).append(ed.edit_id)
+
+    def _has_non_full_rel(comp_id: str) -> bool:
+        for ed in co_e.org.edits:
+            for b in co_e.org.boundaries:
+                if not isinstance(co_e.get_effective_rel_spec(comp_id, ed.edit_id, b), FullRel):
+                    return True
+        return False
+
+    queried_set = set(queried_e_ports)
+    warnings: list[str] = []
+    for k in cand.subnetwork_background:
+        if k not in co_e.comps:
+            continue
+        k_fp = set(co_e.comps[k].footprint)
+        k_anchors = set(lam_map.get(k, []))
+        touching_g = [g for g in gamma_list if k_fp & set(co_e.comps[g].footprint)]
+
+        # (a) Assigned/overwritten by EditPortSetTag without target twin inside lam(active_gamma).
+        if k in port_set_edits_by_comp and not (bool(k_anchors) and k_anchors <= gamma_anchors):
+            warnings.append(
+                f"subnetwork_background component {k!r} is overwritten by EditPortSetTag "
+                f"{port_set_edits_by_comp[k]} without a target twin in lam(active_gamma); "
+                "consider moving it to assembly_background."
+            )
+
+        # (b) Non-FullRel background component constraining queried_e_ports outside touching Gamma anchors.
+        if _has_non_full_rel(k) and (k_fp & queried_set):
+            q_ports = sorted(k_fp & queried_set)
+            touching_anc_ports = {
+                p
+                for g in touching_g
+                for j in lam_map.get(g, [])
+                for p in co_d.comps[j].footprint
+            }
+            anc_ok = (
+                bool(k_anchors)
+                and bool(touching_g)
+                and all(k_anchors <= set(lam_map.get(g, [])) for g in touching_g)
+                and (set(q_ports) <= touching_anc_ports or not touching_anc_ports)
+            )
+            if not anc_ok:
+                warnings.append(
+                    f"subnetwork_background component {k!r} constrains queried_e_ports {q_ports} "
+                    f"outside the target anchors of touching active_gamma {touching_g}; "
+                    "consider promoting to active_gamma (if anchored) or moving to assembly_background."
+                )
+        # (c) Non-FullRel background component touching active_gamma whose anchor is outside lam(g).
+        elif _has_non_full_rel(k) and touching_g:
+            if not (bool(k_anchors) and all(k_anchors <= set(lam_map.get(g, [])) for g in touching_g)):
+                warnings.append(
+                    f"subnetwork_background component {k!r} has non-FullRel law touching active_gamma "
+                    f"{touching_g} without anchor coverage inside lam(g); moving it to "
+                    "assembly_background avoids mirror (F1) refutations."
+                )
+
+    return list(dict.fromkeys(warnings))
+
+
+def extract_minimal_unsat_core(
+    co: CompiledOrg,
+    edit_id: str,
+    boundary_id: str,
+    axiom_comps: Sequence[str],
+    timeout_ms: int = 3000,
+) -> list[str]:
+    """Return a minimal unsatisfiable subset of axiom_comps under (edit_id, boundary_id), or []."""
+    if edit_id not in co.edits:
+        raise CFSIRError(f"Unknown edit_id {edit_id!r}.", edit_id=edit_id)
+    if boundary_id not in co.org.boundaries:
+        raise CFSIRError(f"Unknown boundary_id {boundary_id!r}.", boundary_id=boundary_id)
+    ax_list = list(dict.fromkeys(axiom_comps))
+    for cid in ax_list:
+        if cid not in co.comps:
+            raise CFSIRError(f"Unknown axiom component {cid!r}.", comp_id=cid)
+    if not ax_list:
+        return []
+    for cid in ax_list:
+        if co.is_unstated_rel(cid, edit_id, boundary_id):
+            raise CFSIRError(
+                f"Cannot extract UNSAT core over UnstatedRel component {cid!r}.",
+                comp_id=cid,
+                edit_id=edit_id,
+                boundary_id=boundary_id,
+            )
+
+    ax_set = set(ax_list)
+    ax_ports = {p for cid in ax_list for p in co.comps[cid].footprint}
+
+    def _collect_atomic_tags(t: object) -> list[Any]:
+        if isinstance(t, EditCompositeTag):
+            out: list[Any] = []
+            for st in t.sub_tags:
+                out.extend(_collect_atomic_tags(st))
+            return out
+        return [t]
+
+    atomic_tags = _collect_atomic_tags(co.edits[edit_id].edit_tag)
+    port_set_ctx_comps: list[str] = []
+    for t in atomic_tags:
+        if isinstance(t, EditPortSetTag):
+            ps_cid = t.assigned_comp_id
+            if (
+                ps_cid not in ax_set
+                and t.port_id in ax_ports
+                and ps_cid in co.comps
+                and not co.is_unstated_rel(ps_cid, edit_id, boundary_id)
+            ):
+                if ps_cid not in port_set_ctx_comps:
+                    port_set_ctx_comps.append(ps_cid)
+
+    dom_ports = sorted(
+        ax_ports | {p for cid in port_set_ctx_comps for p in co.comps[cid].footprint}
+    )
+    dom_formula = co.all_domain_constraints(port_subset=dom_ports)
+    ctx_formulas = [
+        co.compile_component_rel(cid, edit_id, boundary_id)
+        for cid in port_set_ctx_comps
+    ]
+
+    solver = z3.Solver(ctx=co.ctx)
+    solver.set("timeout", timeout_ms)
+    solver.add(dom_formula)
+    for cf in ctx_formulas:
+        solver.add(cf)
+
+    trackers: list[tuple[str, str, z3.BoolRef]] = []
+    for idx, cid in enumerate(ax_list):
+        tname = f"__mus_{idx}_{cid}"
+        tvar = z3.Bool(tname, ctx=co.ctx)
+        solver.assert_and_track(
+            co.compile_component_rel(cid, edit_id, boundary_id),
+            tvar,
+        )
+        trackers.append((cid, tname, tvar))
+
+    res = solver.check()
+    if res == z3.sat:
+        return []
+    if res != z3.unsat:
+        return list(ax_list)
+
+    core_names = {str(u) for u in solver.unsat_core()}
+    cand = [cid for cid, tname, _tvar in trackers if tname in core_names]
+    if not cand:
+        cand = list(ax_list)
+
+    comp_formulas = {
+        cid: co.compile_component_rel(cid, edit_id, boundary_id)
+        for cid in cand
+    }
+    for cid in list(cand):
+        if len(cand) <= 1:
+            break
+        trial = [c for c in cand if c != cid]
+        shrink_solver = z3.Solver(ctx=co.ctx)
+        shrink_solver.set("timeout", timeout_ms)
+        shrink_solver.add(dom_formula)
+        for cf in ctx_formulas:
+            shrink_solver.add(cf)
+        for tc in trial:
+            shrink_solver.add(comp_formulas[tc])
+        if shrink_solver.check() == z3.unsat:
+            cand = trial
+
+    return cand
+
+
 __all__ = [
     "validate_static_and_algebra",
     "check_boundary_baseline_closure",
     "check_exposure_completeness",
+    "diagnose_background_placement",
+    "extract_minimal_unsat_core",
     "validate_and_echo_organization",
 ]

@@ -47,7 +47,14 @@ class FullRel(StrictModel):
     kind: Literal["full_rel"]
 
 
-RelationSpec = Union[ExtRel, SymFiniteRel, SMTRel, FullRel]
+class UnstatedRel(StrictModel):
+    """Explicit placeholder indicating a component law has not yet been stated."""
+
+    kind: Literal["unstated_rel"]
+    reason: Annotated[str, Field(min_length=1)]
+
+
+RelationSpec = Union[ExtRel, SymFiniteRel, SMTRel, FullRel, UnstatedRel]
 
 
 class AlgebraicReparamDecl(StrictModel):
@@ -119,11 +126,18 @@ class EditRelationReplaceTag(StrictModel):
     kind: Literal["rel_replace"]
 
 
+class EditNoOpTag(StrictModel):
+    """No-op edit tag leaving all component laws at their baseline identity relations."""
+
+    kind: Literal["no_op"]
+
+
 AtomicEditTag = Union[
     EditPortSetTag,
     EditReportingTag,
     EditCompDeleteTag,
     EditRelationReplaceTag,
+    EditNoOpTag,
 ]
 
 
@@ -140,6 +154,7 @@ EditKindTag = Union[
     EditReportingTag,
     EditCompDeleteTag,
     EditRelationReplaceTag,
+    EditNoOpTag,
     EditCompositeTag,
 ]
 
@@ -356,6 +371,7 @@ class OrganizationIR(StrictModel):
                     )
                 sub_comps: set[str] = set()
                 has_rel_replace = False
+                has_no_op = False
                 for st in tag.sub_tags:
                     if isinstance(st, EditPortSetTag):
                         sub_comps.update(_validate_port_set_tag(st, edit.edit_id))
@@ -373,11 +389,20 @@ class OrganizationIR(StrictModel):
                         sub_comps.update(st.deleted_comp_ids)
                     elif isinstance(st, EditRelationReplaceTag):
                         has_rel_replace = True
+                    elif isinstance(st, EditNoOpTag):
+                        has_no_op = True
                 if has_rel_replace:
                     if not sub_comps.issubset(set(edit.repl)) or not edit.repl:
                         raise CFSIRError(
                             f"Composite edit {edit.edit_id!r} repl {edit.repl} must include "
                             f"sub-tag components {sorted(sub_comps)} and be nonempty.",
+                            edit_id=edit.edit_id,
+                        )
+                elif has_no_op:
+                    if not sub_comps.issubset(set(edit.repl)):
+                        raise CFSIRError(
+                            f"Composite edit {edit.edit_id!r} repl {edit.repl} must include "
+                            f"sub-tag components {sorted(sub_comps)}.",
                             edit_id=edit.edit_id,
                         )
                 elif set(edit.repl) != sub_comps:
@@ -432,6 +457,17 @@ class OrganizationIR(StrictModel):
             if rel.boundary_id not in boundary_set:
                 raise CFSIRError(
                     f"Relation entry references unknown boundary_id {rel.boundary_id!r}.",
+                    comp_id=rel.comp_id,
+                    edit_id=rel.edit_id,
+                    boundary_id=rel.boundary_id,
+                )
+            if (
+                rel.edit_id != self.identity_edit
+                and isinstance(edit_map[rel.edit_id].edit_tag, EditNoOpTag)
+            ):
+                raise CFSIRError(
+                    f"Relation entry for ({rel.comp_id!r}, {rel.edit_id!r}, {rel.boundary_id!r}) "
+                    f"cannot override baseline relation on EditNoOpTag edit {rel.edit_id!r}.",
                     comp_id=rel.comp_id,
                     edit_id=rel.edit_id,
                     boundary_id=rel.boundary_id,
@@ -494,6 +530,7 @@ __all__ = [
     "SMTFragment",
     "SMTRel",
     "FullRel",
+    "UnstatedRel",
     "RelationSpec",
     "AlgebraicReparamDecl",
     "CompDecl",
@@ -502,6 +539,7 @@ __all__ = [
     "EditReportingTag",
     "EditCompDeleteTag",
     "EditRelationReplaceTag",
+    "EditNoOpTag",
     "AtomicEditTag",
     "EditCompositeTag",
     "EditKindTag",

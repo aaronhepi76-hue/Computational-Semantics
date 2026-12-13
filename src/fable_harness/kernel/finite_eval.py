@@ -17,7 +17,7 @@ from fable_harness.ir.expr_dag import (
     ExprUnOp,
     ExprVar,
 )
-from fable_harness.ir.organization import ExtRel, FullRel
+from fable_harness.ir.organization import EditNoOpTag, ExtRel, FullRel, UnstatedRel
 from fable_harness.ir.question import QId, QProd, QRule, QuestionIR
 from fable_harness.ir.sorts import (
     BoolSort,
@@ -27,6 +27,7 @@ from fable_harness.ir.sorts import (
     GroundInt,
     GroundVal,
     IntRangeSort,
+    SymbolicParamSort,
     validate_ground_val_against_sort,
 )
 from fable_harness.ir.transport import CandidateAccountIR, PortMapEntry, TransportIR
@@ -85,6 +86,10 @@ def can_use_finite_single_org(co: CompiledOrg, caps: Any) -> bool:
             continue
         if isinstance(s, IntRangeSort):
             if (s.hi - s.lo + 1) > 16:
+                return False
+            continue
+        if isinstance(s, SymbolicParamSort):
+            if s.domain_card_bound > 16:
                 return False
             continue
         return False
@@ -156,6 +161,8 @@ def port_domain(co: CompiledOrg, pid: str) -> tuple[TagVal, ...]:
         dom = tuple(("e", sym) for sym in s.symbols)
     elif isinstance(s, IntRangeSort):
         dom = tuple(("i", v) for v in range(s.lo, s.hi + 1))
+    elif isinstance(s, SymbolicParamSort):
+        dom = tuple(("i", v) for v in range(s.domain_card_bound))
     else:
         raise TypeError(f"Unsupported sort {type(s).__name__} for finite_eval.")
     cache[pid] = dom
@@ -170,7 +177,12 @@ def effective_comp_rows(
     max_rows: int = 1024,
 ) -> tuple[list[str], frozenset[tuple[TagVal, ...]], bool] | None:
     """Return (footprint, valid_rows, is_full_rel) or None if FullRel product > max_rows."""
-    eff_edit = edit_id if comp_id in co.edits[edit_id].repl else co.org.identity_edit
+    ed = co.edits[edit_id]
+    eff_edit = (
+        edit_id
+        if (comp_id in ed.repl and not isinstance(ed.edit_tag, EditNoOpTag))
+        else co.org.identity_edit
+    )
     cache: dict[
         tuple[str, str, str], tuple[list[str], frozenset[tuple[TagVal, ...]], bool] | None
     ] | None = getattr(co, "_finite_comp_rows_cache", None)
@@ -183,6 +195,9 @@ def effective_comp_rows(
 
     fp = list(co.comps[comp_id].footprint)
     spec = co.get_effective_rel_spec(comp_id, edit_id, bnd_id)
+    if isinstance(spec, UnstatedRel):
+        cache[ckey] = None
+        return None
     if isinstance(spec, FullRel):
         size = 1
         doms: list[tuple[TagVal, ...]] = []
@@ -826,7 +841,7 @@ def _eval_finite_expr_dag(
             ps = co_d.ports[node.port_id].sort
             if isinstance(ps, BoolSort):
                 stag: tuple[Any, ...] = ("bool",)
-            elif isinstance(ps, IntRangeSort):
+            elif isinstance(ps, (IntRangeSort, SymbolicParamSort)):
                 stag = ("int",)
             elif isinstance(ps, EnumSort):
                 stag = ("enum", tuple(ps.symbols))
@@ -1587,6 +1602,8 @@ def try_finite_eval_noncircular_answers(
         return {c: tau_1 for c in comps if c not in factor_comps}
 
     def _clamp_eq(k: str, v_q_i: Sequence[str], factor_comps: frozenset[str]) -> bool | None:
+        if not (set(co_e.comps[k].footprint) & set(v_q_i)):
+            return False
         bg_k = _intersecting_sub_bg(co_e, [k], cand.subnetwork_background)
         k_comps = list(
             dict.fromkeys([k, *bg_k, *(c for c in e_comps_all if c not in factor_comps)])

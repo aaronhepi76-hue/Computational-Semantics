@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any, Literal
@@ -30,7 +30,10 @@ from fable_harness.ir.expr_dag import (
 from fable_harness.ir.organization import (
     AlgebraicReparamDecl,
     CompDecl,
+    EditCompDeleteTag,
+    EditCompositeTag,
     EditDecl,
+    EditNoOpTag,
     ExtRel,
     FullRel,
     OrganizationIR,
@@ -38,6 +41,7 @@ from fable_harness.ir.organization import (
     SMTFragment,
     SMTRel,
     SymFiniteRel,
+    UnstatedRel,
 )
 from fable_harness.ir.sorts import (
     BoolSort,
@@ -56,6 +60,7 @@ from fable_harness.ir.sorts import (
     PortSort,
     RealSort,
     ScalarSortUnion,
+    SymbolicParamSort,
     TupleSort,
     validate_ground_val_against_sort,
 )
@@ -274,6 +279,9 @@ class CompiledOrg:
         if isinstance(s, IntRangeSort):
             self.z3_sorts[z3_name] = ("int_range", s, None)
             return z3.Int(sym_name, ctx=self.ctx)
+        if isinstance(s, SymbolicParamSort):
+            self.z3_sorts[z3_name] = ("symbolic_param", s, None)
+            return z3.Int(sym_name, ctx=self.ctx)
         if isinstance(s, FiniteSetSort):
             self.z3_sorts[z3_name] = ("finite_set", s, None)
             return z3.BitVec(sym_name, s.universe_size, ctx=self.ctx)
@@ -291,7 +299,7 @@ class CompiledOrg:
         if isinstance(s, EnumSort):
             z3_es, _ = self._get_or_create_enum_sort(s)
             return z3.Const(z3_name, z3_es)
-        if isinstance(s, (IntRangeSort, IntSort)):
+        if isinstance(s, (IntRangeSort, IntSort, SymbolicParamSort)):
             return z3.Int(z3_name, ctx=self.ctx)
         if isinstance(s, FiniteSetSort):
             return z3.BitVec(z3_name, s.universe_size, ctx=self.ctx)
@@ -308,6 +316,14 @@ class CompiledOrg:
                 [
                     var >= z3.IntVal(s.lo, ctx=self.ctx),
                     var <= z3.IntVal(s.hi, ctx=self.ctx),
+                ],
+            )
+        if isinstance(s, SymbolicParamSort):
+            return _z3_and(
+                self.ctx,
+                [
+                    var >= z3.IntVal(0, ctx=self.ctx),
+                    var <= z3.IntVal(s.domain_card_bound - 1, ctx=self.ctx),
                 ],
             )
         if isinstance(s, IntSort):
@@ -423,7 +439,7 @@ class CompiledOrg:
             assert isinstance(val, GroundEnum)
             _, ctor_map = self._get_or_create_enum_sort(scalar_sort)
             return ctor_map[val.value]
-        if isinstance(scalar_sort, (IntRangeSort, IntSort)):
+        if isinstance(scalar_sort, (IntRangeSort, IntSort, SymbolicParamSort)):
             assert isinstance(val, GroundInt)
             return z3.IntVal(val.value, ctx=self.ctx)
         if isinstance(scalar_sort, RealSort):
@@ -522,7 +538,7 @@ class CompiledOrg:
         if isinstance(s, EnumSort):
             z3_es, _ = self._get_or_create_enum_sort(s)
             return ("enum", z3_es.name(), tuple(s.symbols))
-        if isinstance(s, (IntRangeSort, IntSort)):
+        if isinstance(s, (IntRangeSort, IntSort, SymbolicParamSort)):
             return ("int",)
         if isinstance(s, FiniteSetSort):
             return ("finite_set", s.universe_size)
@@ -553,17 +569,23 @@ class CompiledOrg:
                 f"QF_LIA rejects {type(s).__name__} on port {port_id!r}.",
                 port_id=port_id,
             )
-        if fragment == "QF_LRA" and isinstance(s, (IntSort, IntRangeSort, FiniteSetSort)):
+        if fragment == "QF_LRA" and isinstance(
+            s, (IntSort, IntRangeSort, FiniteSetSort, SymbolicParamSort)
+        ):
             raise FragmentViolationError(
                 f"QF_LRA rejects {type(s).__name__} on port {port_id!r}.",
                 port_id=port_id,
             )
-        if fragment == "QF_NRA" and isinstance(s, (IntSort, IntRangeSort, FiniteSetSort)):
+        if fragment == "QF_NRA" and isinstance(
+            s, (IntSort, IntRangeSort, FiniteSetSort, SymbolicParamSort)
+        ):
             raise FragmentViolationError(
                 f"QF_NRA rejects {type(s).__name__} on port {port_id!r}.",
                 port_id=port_id,
             )
-        if fragment == "QF_BV" and isinstance(s, (RealSort, IntSort, IntRangeSort)):
+        if fragment == "QF_BV" and isinstance(
+            s, (RealSort, IntSort, IntRangeSort, SymbolicParamSort)
+        ):
             raise FragmentViolationError(
                 f"QF_BV rejects {type(s).__name__} on port {port_id!r}.",
                 port_id=port_id,
@@ -1276,11 +1298,45 @@ class CompiledOrg:
             raise CFSIRError(f"Unknown boundary_id {boundary_id!r}.", boundary_id=boundary_id)
 
         ed = self.edits[edit_id]
-        if comp_id not in ed.repl:
+        if isinstance(ed.edit_tag, EditNoOpTag) or comp_id not in ed.repl:
             return self.rel_map[(comp_id, self.org.identity_edit, boundary_id)]
         if (comp_id, edit_id, boundary_id) in self.rel_map:
             return self.rel_map[(comp_id, edit_id, boundary_id)]
+        if (
+            isinstance(ed.edit_tag, EditCompositeTag)
+            and any(isinstance(st, EditNoOpTag) for st in ed.edit_tag.sub_tags)
+            and not any(
+                isinstance(st, EditCompDeleteTag) and comp_id in st.deleted_comp_ids
+                for st in ed.edit_tag.sub_tags
+            )
+        ):
+            return self.rel_map[(comp_id, self.org.identity_edit, boundary_id)]
         return FullRel(kind="full_rel")
+
+    def is_unstated_rel(
+        self,
+        comp_id: str,
+        edit_id: str,
+        boundary_id: str,
+    ) -> bool:
+        """Return True iff the effective RelationSpec at (comp_id, edit_id, boundary_id) is UnstatedRel."""
+        return isinstance(self.get_effective_rel_spec(comp_id, edit_id, boundary_id), UnstatedRel)
+
+    def unstated_triples_for(
+        self,
+        comps: Sequence[str],
+        pairs: Sequence[tuple[str, str]],
+    ) -> list[str]:
+        """Return canonical sorted unique UnstatedRel reason tags for (comps x pairs)."""
+        reasons: set[str] = set()
+        for cid in comps:
+            for edit_id, boundary_id in pairs:
+                spec = self.get_effective_rel_spec(cid, edit_id, boundary_id)
+                if isinstance(spec, UnstatedRel):
+                    reasons.add(
+                        f"unstated_rel:{self.org.org_id}:{cid}@{edit_id},{boundary_id}:{spec.reason}"
+                    )
+        return sorted(reasons)
 
     def compile_relation_spec(
         self,
@@ -1297,6 +1353,13 @@ class CompiledOrg:
 
         if isinstance(spec, FullRel):
             return z3.BoolVal(True, ctx=self.ctx)
+        if isinstance(spec, UnstatedRel):
+            raise CFSIRError(
+                f"Cannot compile UnstatedRel for component {comp_id!r} ({spec.reason!r}) into a Z3 "
+                "formula; check unstated_triples_for() first.",
+                comp_id=comp_id,
+                details={"reason": spec.reason},
+            )
         if isinstance(spec, ExtRel):
             if not spec.rows:
                 return z3.BoolVal(False, ctx=self.ctx)
@@ -1343,7 +1406,12 @@ class CompiledOrg:
             raise CFSIRError(f"Unknown edit_id {edit_id!r}.", edit_id=edit_id)
         if boundary_id not in self.org.boundaries:
             raise CFSIRError(f"Unknown boundary_id {boundary_id!r}.", boundary_id=boundary_id)
-        eff_edit = edit_id if comp_id in self.edits[edit_id].repl else self.org.identity_edit
+        ed = self.edits[edit_id]
+        eff_edit = (
+            edit_id
+            if (comp_id in ed.repl and not isinstance(ed.edit_tag, EditNoOpTag))
+            else self.org.identity_edit
+        )
         if env is None:
             cache_key = (comp_id, eff_edit, boundary_id)
             cached = self._rel_cache.get(cache_key)
@@ -1388,6 +1456,16 @@ class CompiledOrg:
                         ordered_ports.append(pid)
             port_subset = ordered_ports
 
+        unstated = self.unstated_triples_for(comp_ids, [(edit_id, boundary_id)])
+        if unstated:
+            raise CFSIRError(
+                f"Raw sol_formula({edit_id!r}, {boundary_id!r}) called on subnetwork containing "
+                f"UnstatedRel: {unstated}; check unstated_triples_for() first.",
+                edit_id=edit_id,
+                boundary_id=boundary_id,
+                details={"unstated_triples": unstated},
+            )
+
         clauses: list[z3.BoolRef] = [
             self.all_domain_constraints(env_override=env, port_subset=port_subset)
         ]
@@ -1428,7 +1506,7 @@ class CompiledOrg:
             if decl_name in ctor_map:
                 return GroundEnum(kind="enum", value=decl_name)
             raise CFSIRError(f"Cannot decode Enum model value {mv!r} for port {port_id!r}.")
-        if isinstance(scalar_sort, (IntRangeSort, IntSort)):
+        if isinstance(scalar_sort, (IntRangeSort, IntSort, SymbolicParamSort)):
             if isinstance(mv, z3.IntNumRef):
                 return GroundInt(kind="int", value=int(mv.as_long()))
             raise CFSIRError(f"Cannot decode Int model value {mv!r} for port {port_id!r}.")

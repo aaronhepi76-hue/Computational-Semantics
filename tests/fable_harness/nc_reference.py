@@ -221,6 +221,8 @@ def reference_noncircular(case: NcCase) -> Verdict:
 
         clamps_i: list[str] = []                                           # 6.3
         for k in gamma_i:
+            if not (fps[k] & vq_set):
+                continue
             bg_k: list[str] = []                       # connected background: reachable through shared ports
             reach = set(fps[k])
             grew = True

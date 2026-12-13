@@ -26,6 +26,7 @@ from fable_harness.ir.sorts import (
     IntSort,
     RealSort,
     ScalarSortUnion,
+    SymbolicParamSort,
     TupleSort,
     validate_ground_val_against_sort,
 )
@@ -592,12 +593,16 @@ def classify_f1_domain(
     for w in v_e_all:
         sorts_seen.extend(co_e._port_field_sorts[w])
 
-    if all(isinstance(s, (BoolSort, EnumSort, IntRangeSort, FiniteSetSort)) for s in sorts_seen):
+    if all(
+        isinstance(s, (BoolSort, EnumSort, IntRangeSort, FiniteSetSort, SymbolicParamSort))
+        for s in sorts_seen
+    ):
         return "finite"
 
     has_real = any(isinstance(s, RealSort) for s in sorts_seen)
     has_other_non_lra = any(
-        isinstance(s, (IntSort, IntRangeSort, FiniteSetSort, EnumSort)) for s in sorts_seen
+        isinstance(s, (IntSort, IntRangeSort, FiniteSetSort, EnumSort, SymbolicParamSort))
+        for s in sorts_seen
     )
     if has_real and not has_other_non_lra:
         for j in lam_j:
@@ -779,6 +784,12 @@ def _check_f1_single_subset_compiled(
 
     inc_bg = (cfs_semantics_mode == "strengthened_v1") or (len(subset_list) > 1)
     bg_comps = _intersecting_subnetwork_bg(co_e, subset_list, sub_bg_list) if inc_bg else []
+    unstated_sub = sorted(
+        set(co_d.unstated_triples_for(lam_j, [(edit_a, bnd_b)]))
+        | set(co_e.unstated_triples_for([*subset_list, *bg_comps], [(tau_a, sig_b)]))
+    )
+    if unstated_sub:
+        return None, "unstated:" + ";".join(unstated_sub), None
     v_bg_all = sorted(v_u_set | {w for bc in bg_comps for w in co_e.comps[bc].footprint})
     v_bg_ext = sorted(set(v_bg_all) - v_u_set)
     u_pi_def = _z3_and(ctx, [shared_pi_def_map[w] for w in v_u])
@@ -1045,7 +1056,7 @@ def extract_minimal_failing_subset(
         if rem_loop_float <= 0.0:
             return None, None
         call_to = max(1, min(int(timeout_ms), int(rem_loop_float)))
-        ok, _, cex = _check_f1_single_subset_compiled(
+        ok, reason_tag, cex = _check_f1_single_subset_compiled(
             co_d=co_d,
             co_e=co_e,
             transport=transport,
@@ -1067,6 +1078,8 @@ def extract_minimal_failing_subset(
             per_call_cap=int(timeout_ms),
             loop_budget_ms=rem_loop_float,
         )
+        if ok is None and reason_tag.startswith("unstated:"):
+            return True, None
         return ok, cex
 
     best_cex: F1Counterexample | None = None
@@ -1943,6 +1956,8 @@ def verify_f1_portfolio(
         status: Literal["certified", "conditional_certified", "refuted", "unsettled", "timeout"],
         cex: ExposureDefect | F1Counterexample | TimeoutDiagnostic | None,
         details: dict[str, Any],
+        *,
+        unsettled_reasons: Sequence[str] = (),
     ) -> VerdictEnvelope:
         return VerdictEnvelope(
             claim_name=claim_name,
@@ -1956,7 +1971,7 @@ def verify_f1_portfolio(
                     summary=f"active_gamma={gamma_list}, subnetwork_background={sub_bg_list}",
                 )
             ],
-            unsettled_reasons=[],
+            unsettled_reasons=list(unsettled_reasons),
             counterexample=cex,
             details_json=json.dumps(details, sort_keys=True, allow_nan=False),
         )
@@ -2032,6 +2047,209 @@ def verify_f1_portfolio(
                 "per_call_timeout_ms": active_caps.per_call_timeout_ms,
                 "per_loop_timeout_ms": active_caps.per_loop_timeout_ms,
                 "elapsed_ms": elapsed_diag,
+            },
+        )
+
+    lam_map_f1 = {am.model_comp: list(am.target_comps) for am in transport.lam}
+    all_lam_j_f1 = sorted({j for k in gamma_list for j in lam_map_f1.get(k, [])})
+    e_pairs_f1 = [(tau_map[a], sig_map[b]) for a, b in pairs_list]
+    any_f1_unstated = bool(
+        co_d.unstated_triples_for(all_lam_j_f1, pairs_list)
+        or co_e.unstated_triples_for([*gamma_list, *sub_bg_list], e_pairs_f1)
+    )
+    if any_f1_unstated:
+        z_env_u, _, _ = co_d.make_fresh_port_env("__f1z")
+        y_env_u, _, _ = co_e.make_fresh_port_env("__f1y")
+        pi_exprs_u, pi_def_map_u = compile_port_map_with_defs(
+            co_d, co_e, transport, z_env_u, target_ports_e=v_gamma
+        )
+        unsettled_accum: set[str] = set()
+        stages_used.append("partial_stated_subset_sweep")
+        for a, b in pairs_list:
+            ta, sb = tau_map[a], sig_map[b]
+            t0_pair = time.perf_counter()
+            budget_state_u: dict[str, bool] = {"last_call_throttled": False}
+            for cluster in clusters:
+                stated_ge2: list[str] = []
+                for k in cluster:
+                    elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                    rem_loop = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                    if rem_loop <= 0.0:
+                        return _timeout_verdict(
+                            "f1_partial_singleton", t0_pair, [k], throttled_by_loop=True
+                        )
+                    bg_k_ge2 = _intersecting_subnetwork_bg(co_e, [k], sub_bg_list)
+                    bg_k_single = bg_k_ge2 if cfs_semantics_mode == "strengthened_v1" else []
+                    u_k = co_d.unstated_triples_for(
+                        lam_map_f1.get(k, []), [(a, b)]
+                    ) + co_e.unstated_triples_for([k, *bg_k_single], [(ta, sb)])
+                    u_k_ge2 = co_d.unstated_triples_for(
+                        lam_map_f1.get(k, []), [(a, b)]
+                    ) + co_e.unstated_triples_for([k, *bg_k_ge2], [(ta, sb)])
+                    if not u_k_ge2:
+                        stated_ge2.append(k)
+                    else:
+                        unsettled_accum.update(u_k_ge2)
+                    if u_k:
+                        unsettled_accum.update(u_k)
+                        continue
+                    checked_subsets += 1
+                    budget_state_u["last_call_throttled"] = rem_loop < float(
+                        active_caps.per_call_timeout_ms
+                    )
+                    rem_ms = max(1, min(active_caps.per_call_timeout_ms, int(rem_loop)))
+                    dkind_k = classify_f1_domain(
+                        co_d, co_e, transport, [k], sub_bg_list, a, b, ta, sb
+                    )
+                    ok_k, rtag_k, cex_k = _check_f1_single_subset_compiled(
+                        co_d=co_d,
+                        co_e=co_e,
+                        transport=transport,
+                        subset=[k],
+                        subnetwork_background=sub_bg_list,
+                        edit_a=a,
+                        bnd_b=b,
+                        tau_a=ta,
+                        sig_b=sb,
+                        cfs_semantics_mode=cfs_semantics_mode,
+                        domain_kind=dkind_k,
+                        timeout_ms=rem_ms,
+                        skip_forward=False,
+                        shared_z_env=z_env_u,
+                        shared_y_env=y_env_u,
+                        shared_pi_exprs=pi_exprs_u,
+                        shared_pi_def_map=pi_def_map_u,
+                        budget_state=budget_state_u,
+                        per_call_cap=active_caps.per_call_timeout_ms,
+                        loop_budget_ms=rem_loop,
+                    )
+                    if ok_k is None:
+                        if rtag_k.startswith("unstated:"):
+                            unsettled_accum.update(rtag_k[len("unstated:") :].split(";"))
+                            continue
+                        return _timeout_verdict(
+                            "f1_partial_singleton",
+                            t0_pair,
+                            [k],
+                            throttled_by_loop=budget_state_u["last_call_throttled"],
+                        )
+                    if not ok_k:
+                        return _make_verdict(
+                            "refuted",
+                            cex_k,
+                            {
+                                "exposure_complete": True,
+                                "f1_passed": False,
+                                "minimal_subset": [k],
+                                "subsets_checked": checked_subsets,
+                                "clusters": clusters,
+                            },
+                        )
+
+                if len(stated_ge2) >= 2:
+                    sub_clusters = connected_clusters_gamma(
+                        co_d,
+                        co_e,
+                        transport,
+                        stated_ge2,
+                        sub_bg_list,
+                        cfs_semantics_mode=cfs_semantics_mode,
+                    )
+                    for sc in sub_clusters:
+                        if len(sc) < 2:
+                            continue
+                        sc_dkind = classify_f1_domain(
+                            co_d, co_e, transport, sc, sub_bg_list, a, b, ta, sb
+                        )
+                        for sz in range(2, len(sc) + 1):
+                            for sub in itertools.combinations(sc, sz):
+                                elapsed_ms = (time.perf_counter() - t0_pair) * 1000.0
+                                rem_loop_sub = float(active_caps.per_loop_timeout_ms) - elapsed_ms
+                                if rem_loop_sub <= 0.0:
+                                    return _timeout_verdict(
+                                        "f1_partial_subset",
+                                        t0_pair,
+                                        sub,
+                                        throttled_by_loop=True,
+                                    )
+                                checked_subsets += 1
+                                budget_state_u["last_call_throttled"] = rem_loop_sub < float(
+                                    active_caps.per_call_timeout_ms
+                                )
+                                rem_sub_ms = max(
+                                    1, min(active_caps.per_call_timeout_ms, int(rem_loop_sub))
+                                )
+                                ok_s, rtag_s, cex_s = _check_f1_single_subset_compiled(
+                                    co_d=co_d,
+                                    co_e=co_e,
+                                    transport=transport,
+                                    subset=sub,
+                                    subnetwork_background=sub_bg_list,
+                                    edit_a=a,
+                                    bnd_b=b,
+                                    tau_a=ta,
+                                    sig_b=sb,
+                                    cfs_semantics_mode=cfs_semantics_mode,
+                                    domain_kind=sc_dkind,
+                                    timeout_ms=rem_sub_ms,
+                                    skip_forward=False,
+                                    shared_z_env=z_env_u,
+                                    shared_y_env=y_env_u,
+                                    shared_pi_exprs=pi_exprs_u,
+                                    shared_pi_def_map=pi_def_map_u,
+                                    budget_state=budget_state_u,
+                                    per_call_cap=active_caps.per_call_timeout_ms,
+                                    loop_budget_ms=rem_loop_sub,
+                                )
+                                if ok_s is None:
+                                    if rtag_s.startswith("unstated:"):
+                                        unsettled_accum.update(
+                                            rtag_s[len("unstated:") :].split(";")
+                                        )
+                                        continue
+                                    return _timeout_verdict(
+                                        "f1_partial_subset",
+                                        t0_pair,
+                                        sub,
+                                        throttled_by_loop=budget_state_u["last_call_throttled"],
+                                    )
+                                if not ok_s:
+                                    return _make_verdict(
+                                        "refuted",
+                                        cex_s,
+                                        {
+                                            "exposure_complete": True,
+                                            "f1_passed": False,
+                                            "minimal_subset": list(sub),
+                                            "subsets_checked": checked_subsets,
+                                            "clusters": clusters,
+                                        },
+                                    )
+
+        if unsettled_accum:
+            sorted_u = sorted(unsettled_accum)
+            return _make_verdict(
+                "unsettled",
+                None,
+                {
+                    "exposure_complete": True,
+                    "f1_passed": None,
+                    "clusters": clusters,
+                    "subsets_checked": checked_subsets,
+                    "stages_used": sorted(set(stages_used)),
+                    "unsettled_reasons": sorted_u,
+                },
+                unsettled_reasons=sorted_u,
+            )
+        return _make_verdict(
+            "certified",
+            None,
+            {
+                "exposure_complete": True,
+                "f1_passed": True,
+                "clusters": clusters,
+                "subsets_checked": checked_subsets,
+                "stages_used": sorted(set(stages_used)),
             },
         )
 

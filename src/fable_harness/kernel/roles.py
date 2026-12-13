@@ -13,7 +13,7 @@ from typing import Literal
 import z3
 
 from fable_harness.ir.base import SemanticsMode, StrictModel
-from fable_harness.ir.errors import CFSIRError
+from fable_harness.ir.errors import CFSIRError, FootprintViolationError
 from fable_harness.ir.organization import (
     EditCompDeleteTag,
     EditCompositeTag,
@@ -22,6 +22,8 @@ from fable_harness.ir.organization import (
     EditReportingTag,
 )
 from fable_harness.ir.question import (
+    QAttribute,
+    QConsistent,
     QId,
     QObs,
     QProd,
@@ -3766,8 +3768,12 @@ def infer_respect(
         d_comps = list(co.comps.keys()) if use_finite else []
         d_ports = list(co.port_order) if use_finite else []
         u_tports = list(dict.fromkeys(query.target_ports))
+        saw_unstated_upstream = False
         for a, b, ps in pair_port_sets:
             if ps - target_set:
+                if co.unstated_triples_for(list(co.comps.keys()), [(a, b), (id_e, b)]):
+                    saw_unstated_upstream = True
+                    continue
                 if single_tport is not None:
                     cached_eq = eq_cache.get((single_tport, a, b, id_e, b))
                     if cached_eq is None:
@@ -3803,6 +3809,11 @@ def infer_respect(
                     upstream_moved = True
                     break
         if not upstream_moved:
+            if saw_unstated_upstream:
+                return (
+                    "production",
+                    "QProd coupled with upstream interventions on partially unstated organization.",
+                )
             return (
                 "misposed",
                 "QProd interventions outside target_ports do not vary proj_{target_ports} Sol_D relative to (1, b).",
@@ -3833,6 +3844,85 @@ def infer_respect(
         return (
             "purpose_achievement",
             "QPurposeAR effect-subset achievement query (independent of normative relation N).",
+        )
+
+    if isinstance(query, QConsistent):
+        for cid in query.axiom_comps:
+            if cid not in co.comps:
+                raise CFSIRError(
+                    f"QConsistent references unknown component {cid!r}.",
+                    comp_id=cid,
+                )
+        ax_set = set(query.axiom_comps)
+        ax_ports = {p for cid in ax_set for p in co.comps[cid].footprint}
+
+        def _ed_touches_axiom(edit_id: str, ps: set[str]) -> bool:
+            repl_set = set(co.edits[edit_id].repl)
+            return (
+                bool(repl_set & ax_set)
+                or bool(ps & ax_ports)
+                or any(bool(set(co.comps[cid].footprint) & ax_ports) for cid in repl_set)
+            )
+
+        touches_ax = any(
+            a != id_e and _ed_touches_axiom(a, ps)
+            for a, _b, ps in pair_port_sets
+        )
+        multi_boundary = len({b for _a, b in unique_pairs}) > 1
+        if touches_ax or multi_boundary:
+            return (
+                "consistency",
+                "QConsistent joint-satisfiability query coupled with axiom/boundary contrasts in C.",
+            )
+        return (
+            "misposed",
+            "QConsistent contrasts in C do not vary axiom_comps or boundaries.",
+        )
+
+    if isinstance(query, QAttribute):
+        for cid in query.candidate_comps:
+            if cid not in co.comps:
+                raise CFSIRError(
+                    f"QAttribute references unknown candidate component {cid!r}.",
+                    comp_id=cid,
+                )
+        for pid in query.outcome_ports:
+            if pid not in co.ports:
+                raise FootprintViolationError(
+                    f"QAttribute references unknown outcome port {pid!r}.",
+                    port_id=pid,
+                )
+        cand_set = set(query.candidate_comps)
+        out_set = set(query.outcome_ports)
+        cand_ports = {p for cid in cand_set for p in co.comps[cid].footprint}
+        upstream_cand_ports = cand_ports - out_set
+
+        def _ps_out_comps(tag: object) -> set[str]:
+            if isinstance(tag, EditPortSetTag):
+                return {tag.assigned_comp_id} if tag.port_id in out_set else set()
+            if isinstance(tag, EditCompositeTag):
+                out: set[str] = set()
+                for st in tag.sub_tags:
+                    out.update(_ps_out_comps(st))
+                return out
+            return set()
+
+        touches_attr = False
+        for a, _b, ps in pair_port_sets:
+            if a == id_e:
+                continue
+            mech_repl = set(co.edits[a].repl) - _ps_out_comps(co.edits[a].edit_tag)
+            if (mech_repl & cand_set) or (ps & upstream_cand_ports):
+                touches_attr = True
+                break
+        if touches_attr:
+            return (
+                "attribution",
+                "QAttribute query coupled with candidate component or upstream input contrasts in C.",
+            )
+        return (
+            "misposed",
+            "QAttribute contrasts in C neither replace candidate_comps nor vary candidate ports outside outcome_ports.",
         )
 
     return ("misposed", f"Unsupported query variant {type(query).__name__}.")

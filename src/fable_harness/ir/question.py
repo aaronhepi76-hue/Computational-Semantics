@@ -16,7 +16,13 @@ class ScopeExclusion(StrictModel):
     """Explicit pre-failure scope exclusion rationale for an admitted edit outside C."""
 
     edit_id: str
-    reason_kind: Literal["physical_scope", "formal_scope", "normal_condition", "omission_role_limit"]
+    reason_kind: Literal[
+        "physical_scope",
+        "formal_scope",
+        "normal_condition",
+        "omission_role_limit",
+        "fairness_criterion",
+    ]
     rationale: Annotated[str, Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -79,7 +85,22 @@ class QPurposeAR(StrictModel):
     goal_pred: ExprDAG
 
 
-QueryAST = Union[QProd, QId, QObs, QRule, QPurposeAR]
+class QConsistent(StrictModel):
+    """Joint satisfiability of a component axiom subset under each edit pair."""
+
+    kind: Literal["consistency"]
+    axiom_comps: Annotated[list[str], Field(min_length=1)]
+
+
+class QAttribute(StrictModel):
+    """Attribution query identifying candidate components changing outcome_ports."""
+
+    kind: Literal["attribution"]
+    candidate_comps: Annotated[list[str], Field(min_length=1)]
+    outcome_ports: Annotated[list[str], Field(min_length=1)]
+
+
+QueryAST = Union[QProd, QId, QObs, QRule, QPurposeAR, QConsistent, QAttribute]
 
 RespectKind = Literal[
     "production",
@@ -87,6 +108,8 @@ RespectKind = Literal[
     "obstruction",
     "rule_status",
     "purpose_achievement",
+    "consistency",
+    "attribution",
     "misposed",
 ]
 
@@ -121,6 +144,8 @@ __all__ = [
     "QObs",
     "QRule",
     "QPurposeAR",
+    "QConsistent",
+    "QAttribute",
     "QueryAST",
     "RespectKind",
     "QuestionIR",

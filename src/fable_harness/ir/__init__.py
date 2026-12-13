@@ -13,6 +13,7 @@ from fable_harness.ir.builders import (
     eq_two_consts_dag,
     eq_var_dag,
     int_val,
+    partition_candidate_background,
     real_val,
     tuple_val,
 )
@@ -80,6 +81,7 @@ from fable_harness.ir.organization import (
     EditDecl,
     EditIdentityTag,
     EditKindTag,
+    EditNoOpTag,
     EditPortSetTag,
     EditRelationReplaceTag,
     EditReportingTag,
@@ -91,6 +93,7 @@ from fable_harness.ir.organization import (
     SMTFragment,
     SMTRel,
     SymFiniteRel,
+    UnstatedRel,
 )
 from fable_harness.ir.primitives import (
     ActiveRouteRecord,
@@ -113,6 +116,8 @@ from fable_harness.ir.primitives import (
     evaluate_provenance,
 )
 from fable_harness.ir.question import (
+    QAttribute,
+    QConsistent,
     QId,
     QObs,
     QProd,
@@ -149,6 +154,7 @@ from fable_harness.ir.sorts import (
     ScalarGroundVal,
     ScalarPortSort,
     ScalarSortUnion,
+    SymbolicParamSort,
     TupleSort,
     validate_ground_val_against_sort,
 )
@@ -204,6 +210,7 @@ __all__ = [
     "FiniteSetSort",
     "IntSort",
     "RealSort",
+    "SymbolicParamSort",
     "ScalarSortUnion",
     "ScalarPortSort",
     "TupleSort",
@@ -242,12 +249,14 @@ __all__ = [
     "eq_real_dag",
     "eq_two_consts_dag",
     "eq_var_dag",
+    "partition_candidate_background",
     # organization
     "ExtRel",
     "SymFiniteRel",
     "SMTFragment",
     "SMTRel",
     "FullRel",
+    "UnstatedRel",
     "RelationSpec",
     "AlgebraicReparamDecl",
     "CompDecl",
@@ -256,6 +265,7 @@ __all__ = [
     "EditReportingTag",
     "EditCompDeleteTag",
     "EditRelationReplaceTag",
+    "EditNoOpTag",
     "AtomicEditTag",
     "EditCompositeTag",
     "EditKindTag",
@@ -270,6 +280,8 @@ __all__ = [
     "QObs",
     "QRule",
     "QPurposeAR",
+    "QConsistent",
+    "QAttribute",
     "QueryAST",
     "RespectKind",
     "QuestionIR",

@@ -82,6 +82,14 @@ class RealSort(StrictModel):
     strictly_positive: bool
 
 
+class SymbolicParamSort(StrictModel):
+    """Bounded finite symbolic parameter domain [0, domain_card_bound - 1]."""
+
+    kind: Literal["symbolic_param"]
+    param_name: Annotated[str, Field(min_length=1)]
+    domain_card_bound: Annotated[int, Field(ge=2, le=64)]
+
+
 ScalarSortUnion = Union[
     BoolSort,
     EnumSort,
@@ -89,6 +97,7 @@ ScalarSortUnion = Union[
     FiniteSetSort,
     IntSort,
     RealSort,
+    SymbolicParamSort,
 ]
 
 
@@ -112,6 +121,7 @@ PortSort = Union[
     FiniteSetSort,
     IntSort,
     RealSort,
+    SymbolicParamSort,
     TupleSort,
 ]
 
@@ -243,6 +253,24 @@ def validate_ground_val_against_sort(
             )
         return
 
+    if isinstance(target_sort, SymbolicParamSort):
+        if not isinstance(val, GroundInt):
+            raise FragmentViolationError(
+                f"Expected GroundInt{loc}, got {type(val).__name__}.",
+                port_id=port_id or None,
+                details={"expected_sort": "symbolic_param", "actual_kind": val.kind},
+            )
+        if val.value < 0 or val.value >= target_sort.domain_card_bound:
+            raise FragmentViolationError(
+                f"Int value {val.value}{loc} outside SymbolicParamSort [0, {target_sort.domain_card_bound - 1}].",
+                port_id=port_id or None,
+                details={
+                    "value": val.value,
+                    "domain_card_bound": target_sort.domain_card_bound,
+                },
+            )
+        return
+
     if isinstance(target_sort, FiniteSetSort):
         if not isinstance(val, GroundBitSet):
             raise FragmentViolationError(
@@ -336,6 +364,7 @@ __all__ = [
     "FiniteSetSort",
     "IntSort",
     "RealSort",
+    "SymbolicParamSort",
     "ScalarSortUnion",
     "ScalarPortSort",
     "TupleSort",

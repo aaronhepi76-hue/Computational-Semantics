@@ -15,6 +15,7 @@ from fable_harness.ir import (
     CFSIRError,
     CandidateAccountIR,
     CompDecl,
+    CompactVerificationSpec,
     DeclaredIndices,
     DefineOrganizationInput,
     EditCompDeleteTag,
@@ -37,9 +38,12 @@ from fable_harness.ir import (
     FiniteSetSort,
     FragmentViolationError,
     FullRel,
+    GroundBitSet,
     GroundBool,
     GroundEnum,
     GroundInt,
+    GroundReal,
+    GroundTuple,
     IntRangeSort,
     NonCircularityDefect,
     NonVacuityDefect,
@@ -49,6 +53,8 @@ from fable_harness.ir import (
     PortSetCylinderError,
     QAttribute,
     QConsistent,
+    QId,
+    QObs,
     QProd,
     QueryPushforwardCounterexample,
     QuestionIR,
@@ -67,6 +73,7 @@ from fable_harness.ir import (
     bool_sort,
     bool_val,
     build_glossary_bijection_transport,
+    coerce_ground_val_for_sort,
     comp_decl,
     comp_delete_edit_decl,
     compute_ir_handle,
@@ -81,12 +88,18 @@ from fable_harness.ir import (
     int_range_sort,
     int_sort,
     int_val,
+    load_compact_organization,
+    load_compact_spec,
     make_candidate_account,
     make_organization,
     make_port_set_knob,
+    make_qid,
+    make_qobs,
     make_question,
     make_transport,
     noop_edit_decl,
+    parse_expr,
+    parse_sort,
     partition_candidate_background,
     port_decl,
     port_map,
@@ -4361,6 +4374,256 @@ def test_post_m5_one_shot_make_organization_dual_metamorphic_and_identifiability
     assert rep_sensor.status == "identified"
     assert rep_sensor.identified is True
     assert rep_sensor.obs_feasible is True
+
+
+def test_post_m6_parse_expr_parse_sort_and_compact_spec_shorthand() -> None:
+    """Verify Option #1: parse_sort, parse_expr, builder/kernel shorthands, and load_compact_spec."""
+    # 1. All 8 PortSort forms (string and dict shorthands) + ground-value coercion.
+    assert parse_sort("bool") == BoolSort(kind="bool")
+    assert parse_sort("int") == int_sort()
+    assert parse_sort("real") == real_sort()
+    assert parse_sort("int[-2..5]") == IntRangeSort(kind="int_range", lo=-2, hi=5)
+    assert parse_sort("enum[off, low, high]") == EnumSort(kind="enum", symbols=["off", "low", "high"])
+    assert parse_sort("set(4)") == FiniteSetSort(kind="finite_set", universe_size=4)
+    assert parse_sort("param(N<=6)") == SymbolicParamSort(
+        kind="symbolic_param", param_name="N", domain_card_bound=6
+    )
+    ts = parse_sort("tuple(bool, int[0..3], real)")
+    assert isinstance(ts, TupleSort)
+    assert ts == tuple_sort(["bool", "int[0..3]", "real"])
+    assert parse_sort({"kind": "int_range", "lo": 1, "hi": 4}) == int_range_sort(1, 4)
+    pd = port_decl("p_ir", "int[0..3]")
+    assert pd.sort == int_range_sort(0, 3)
+
+    assert coerce_ground_val_for_sort(True, BoolSort(kind="bool")) == GroundBool(kind="bool", value=True)
+    assert coerce_ground_val_for_sort(3, IntRangeSort(kind="int_range", lo=0, hi=5)) == GroundInt(
+        kind="int", value=3
+    )
+    assert coerce_ground_val_for_sort(0.25, real_sort()) == GroundReal(kind="real", num=1, den=4)
+    assert coerce_ground_val_for_sort("1/3", real_sort()) == GroundReal(kind="real", num=1, den=3)
+    assert coerce_ground_val_for_sort(2, real_sort()) == GroundReal(kind="real", num=2, den=1)
+    assert coerce_ground_val_for_sort("low", EnumSort(kind="enum", symbols=["off", "low", "high"])) == GroundEnum(
+        kind="enum", value="low"
+    )
+    assert coerce_ground_val_for_sort([0, 2], FiniteSetSort(kind="finite_set", universe_size=4)) == GroundBitSet(
+        kind="finite_set", elements=[0, 2]
+    )
+    assert coerce_ground_val_for_sort([True, 2, 0.5], ts) == GroundTuple(
+        kind="tuple",
+        items=[
+            GroundBool(kind="bool", value=True),
+            GroundInt(kind="int", value=2),
+            GroundReal(kind="real", num=1, den=2),
+        ],
+    )
+
+    # 2. parse_expr: operators, chained comparisons, ite, EnumSort, RealSort, bitsets, tuples, forall.
+    sorts_full = {
+        "x": "int[0..10]",
+        "y": "int[0..10]",
+        "r": "real",
+        "mode": "enum[off, low, high]",
+        "s": "set(4)",
+        "t": "tuple(int[0..5], real)",
+        "flag": "bool",
+    }
+    dag_chain = parse_expr("0 <= x < y <= 10 and (flag => x % 2 == 0) xor (y == 3)", port_sorts=sorts_full)
+    assert isinstance(dag_chain, ExprDAG)
+    assert dag_chain.free_vars() == {"x", "y", "flag"}
+
+    dag_ite_enum = parse_expr(
+        "ite(mode == high and not (mode == off), y == x + 1, y == 0)",
+        port_sorts=sorts_full,
+    )
+    assert dag_ite_enum.free_vars() == {"mode", "x", "y"}
+
+    dag_real = parse_expr("r == 1.5 and r >= 0", port_sorts=sorts_full)
+    real_rel = smt_rel("r == 1.5 and r >= 0", port_sorts=sorts_full)
+    assert real_rel.fragment == "QF_LRA"
+    assert isinstance(dag_real, ExprDAG)
+
+    dag_set = parse_expr(
+        "0 in s and 3 not in s and ((s | {2}) & ~{3}) \\ {1} == s",
+        port_sorts=sorts_full,
+    )
+    assert dag_set.free_vars() == {"s"}
+
+    dag_tup = parse_expr("(2, true)[0] == 2 and t[0] == x and t.1 == 1.5", port_sorts=sorts_full)
+    assert dag_tup.free_vars() == {"x", "t"}
+
+    dag_fa = parse_expr("forall(i in 0..3, i in s implies i <= x)", port_sorts=sorts_full)
+    assert dag_fa.free_vars() == {"s", "x"}
+
+    # Constant division works in real expressions, while unsupported constructs fail cleanly.
+    assert parse_expr("r == 3 / 2", port_sorts={"r": "real"}).free_vars() == {"r"}
+    for bad_expr in ("x ^ 2 == 4", "x / y == 2", "sin(r) == 0"):
+        with pytest.raises(CFSIRError):
+            parse_expr(bad_expr, port_sorts=sorts_full)
+
+    # 3. Compact make_organization: inferred footprints, shared-comp multi-knobs, @-keys, nonlinear SymFiniteRel.
+    with pytest.raises(CFSIRError):
+        make_organization("D_no_fp", ports={"z": "bool"}, relations={"Free": "full_rel"})
+
+    org_compact = make_organization(
+        "D_post_m6_compact_org",
+        ports={
+            "x": "int[0..3]",
+            "u": "int[0..3]",
+            "v": "int[0..3]",
+            "y": "int[0..9]",
+            "z": "bool",
+        },
+        components={"Free": ["z"], "Draft": ["z"]},
+        knobs=[
+            ("Kx", "x", "e_x2", [2], [1]),
+            ("Kx", "x", "e_x3", [3]),
+            ("Ku", "u", "e_uv", [2], [1]),
+        ],
+        edits=[
+            {"edit_id": "e_swap", "kind": "rel_replace", "repl": ["M"]},
+            "e_unused",
+        ],
+        relations={
+            "M": "y == x + 1",
+            "M@e_swap": "y == 2 * x",
+            "Mul": "y == u * v",
+            "Free": "full_rel",
+            "Draft": "unstated:awaiting_sensor",
+        },
+    )
+    assert len([r for r in org_compact.relations if r.comp_id == "Kx" and r.edit_id == "id"]) == 1
+    assert {c.comp_id: c.footprint for c in org_compact.components}["M"] == ["x", "y"]
+    mul_rel = [r.spec for r in org_compact.relations if r.comp_id == "Mul"][0]
+    assert isinstance(mul_rel, SymFiniteRel)
+
+    # Check bare string org transport preserve rename while formula pi builds ExprDAG.
+    tr_str_rename = make_transport("D_plain", "E_plain", pi={"y": "x"})
+    assert tr_str_rename.pi[0].source_ports == ["x"]
+
+    org_src_pair = make_organization(
+        "D_src_pair",
+        ports={"u": "int[0..5]", "v": "int[0..5]", "y": "int[0..10]"},
+        relations={"Sum": "y == u + v"},
+    )
+    org_dst_s = make_organization(
+        "E_dst_s",
+        ports={"s": "int[0..10]"},
+        relations={"S": "s >= 0"},
+    )
+    tr_formula_pi = make_transport(
+        org_src_pair,
+        org_dst_s,
+        lam={},
+        pi={"s": "u + v"},
+    )
+    assert tr_formula_pi.pi[0].source_ports == ["u", "v"]
+    assert isinstance(tr_formula_pi.pi[0].expr_map, ExprDAG)
+
+    # 4. make_qid, make_qobs, and check_identifiability formula-string feature.
+    qid_obj = make_qid("y", "u + v", obs_value=[5], mode="identified_bool", port_sorts=org_src_pair)
+    assert isinstance(qid_obj, QId) and qid_obj.obs_ports == ["y"]
+    qobs_obj = make_qobs("x == 0", "x == 3", "M", invariant_expr="x % 2 == 0", port_sorts=org_compact)
+    assert isinstance(qobs_obj, QObs) and qobs_obj.invariant_expr is not None
+
+    org_id_test = load_compact_organization(
+        {
+            "org_id": "D_id_formula",
+            "ports": {"u": "int", "v": "int", "y": "int"},
+            "relations": {"C_sum": "y == u + v", "K_open": "u == u"},
+        }
+    )
+    rep_u = check_identifiability(org_id_test, ["y"], "u")
+    assert rep_u.status == "ambiguous"
+    rep_sum = check_identifiability(org_id_test, ["y"], "u + v")
+    assert rep_sum.status == "identified" and rep_sum.identified is True
+    with pytest.raises(CFSIRError):
+        check_identifiability(org_id_test, ["y"], "missing_port")
+
+    # 5. End-to-end load_compact_spec with check_account, check_identifiability, and check_dual_metamorphic.
+    spec_bundle = load_compact_spec(
+        {
+            "target_org": {
+                "org_id": "D_compact_e2e",
+                "ports": {"x": "int[0..5]", "m": "int[0..10]", "y": "int[0..20]", "z": "int[0..5]"},
+                "knobs": [
+                    {"comp_id": "Kx", "port_id": "x", "edit_id": "set_3", "values": [3], "baseline": [1]}
+                ],
+                "relations": {
+                    "Stage1": "m == x + 1",
+                    "Stage2": "y == 2 * m",
+                    "Latent": "z >= 0 and z <= 5",
+                },
+            },
+            "question": {
+                "question_id": "q_e2e",
+                "query": {"kind": "production", "target_ports": ["y"]},
+            },
+            "candidate": {
+                "candidate_id": "cand_e2e",
+                "model_org": {
+                    "org_id": "E_compact_e2e",
+                    "ports": {"ex": "int[0..5]", "em": "int[0..10]", "ey": "int[0..20]", "ez": "int[0..5]"},
+                    "knobs": [
+                        {"comp_id": "EKx", "port_id": "ex", "edit_id": "e_set_3", "values": [3], "baseline": [1]}
+                    ],
+                    "relations": {
+                        "E1": "em == ex + 1",
+                        "E2": "ey == 2 * em",
+                        "EL": "ez >= 0 and ez <= 5",
+                    },
+                },
+                "transport": {
+                    "glossary": {
+                        "port_glossary": {"x": "ex", "m": "em", "y": "ey", "z": "ez"},
+                        "comp_glossary": {"Kx": "EKx", "Stage1": "E1", "Stage2": "E2", "Latent": "EL"},
+                        "edit_glossary": {"id": "id", "set_3": "e_set_3"},
+                    }
+                },
+                "active_gamma": ["EKx", "E1", "E2"],
+            },
+            "identifiability": [{"obs_ports": ["y"], "feature": "m + x"}],
+            "dual_metamorphic": {
+                "org_canon": {
+                    "org_id": "C_dual",
+                    "ports": {"x": "int[0..5]", "y": "int[0..15]"},
+                    "knobs": [("Kx", "x", "set_3", [3], [1])],
+                    "relations": {"Law": "y == 2 * x + 2"},
+                },
+                "org_obf": {
+                    "org_id": "O_dual",
+                    "ports": {"px": "int[0..5]", "py": "int[0..15]"},
+                    "knobs": [("PKx", "px", "pset_3", [3], [1])],
+                    "relations": {"PLaw": "py == 2 * px + 2"},
+                },
+                "port_glossary": {"x": "px", "y": "py"},
+                "comp_glossary": {"Kx": "PKx", "Law": "PLaw"},
+                "edit_glossary": {"id": "id", "set_3": "pset_3"},
+                "check_both_directions": True,
+            },
+        }
+    )
+    assert isinstance(spec_bundle, CompactVerificationSpec)
+    v_acc = check_account(
+        spec_bundle.target_org,
+        spec_bundle.candidate.model_org,
+        spec_bundle.question,
+        spec_bundle.candidate,
+        indices=spec_bundle.indices,
+    )
+    assert v_acc.status == "certified"
+
+    assert spec_bundle.identifiability is not None
+    rep_e2e_id = check_identifiability(
+        spec_bundle.target_org,
+        spec_bundle.identifiability[0]["obs_ports"],
+        spec_bundle.identifiability[0]["feature"],
+    )
+    assert rep_e2e_id.status == "identified" and rep_e2e_id.identified is True
+
+    assert spec_bundle.dual_metamorphic is not None
+    v_dual_e2e = check_dual_metamorphic(**spec_bundle.dual_metamorphic)
+    assert v_dual_e2e.status == "certified"
+
 
 
 

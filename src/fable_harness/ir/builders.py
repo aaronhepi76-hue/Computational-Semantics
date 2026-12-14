@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from typing import Literal
+from typing import Any, Literal
 
 from fable_harness.ir.base import SemanticsMode
 from fable_harness.ir.errors import CFSIRError, TopologicalCycleError
@@ -20,6 +20,15 @@ from fable_harness.ir.expr_dag import (
     ExprVar,
     FlatExprNode,
     UnOpKind,
+)
+from fable_harness.ir.formula_parser import (
+    _coerce_knob_values,
+    _parse_relation_spec_item,
+    coerce_ground_val_for_sort,
+    is_bare_identifier,
+    parse_expr,
+    parse_sort,
+    wrap_expr_rel_spec,
 )
 from fable_harness.ir.organization import (
     AlgebraicReparamDecl,
@@ -427,16 +436,25 @@ def symbolic_param_sort(param_name: str, domain_card_bound: int) -> SymbolicPara
     )
 
 
-def tuple_sort(field_sorts: Sequence[ScalarSortUnion | ScalarPortSort]) -> TupleSort:
-    wrapped = [
-        fs if isinstance(fs, ScalarPortSort) else ScalarPortSort(sort=fs)
-        for fs in field_sorts
-    ]
+def tuple_sort(
+    field_sorts: Sequence[ScalarSortUnion | ScalarPortSort | str | Mapping[str, Any]],
+) -> TupleSort:
+    wrapped: list[ScalarPortSort] = []
+    for fs in field_sorts:
+        if isinstance(fs, ScalarPortSort):
+            wrapped.append(fs)
+        elif isinstance(fs, (str, Mapping)):
+            parsed = parse_sort(fs)
+            if isinstance(parsed, TupleSort):
+                raise CFSIRError("TupleSort field sorts must be scalar sorts, not nested tuples.")
+            wrapped.append(ScalarPortSort(sort=parsed))
+        else:
+            wrapped.append(ScalarPortSort(sort=fs))
     return TupleSort(kind="tuple", field_sorts=wrapped)
 
 
-def port_decl(port_id: str, sort: PortSort) -> PortDecl:
-    return PortDecl(port_id=port_id, sort=sort)
+def port_decl(port_id: str, sort: PortSort | ScalarPortSort | str | Mapping[str, Any]) -> PortDecl:
+    return PortDecl(port_id=port_id, sort=parse_sort(sort))
 
 
 def comp_decl(comp_id: str, footprint: Sequence[str]) -> CompDecl:
@@ -458,8 +476,15 @@ def ext_rel(rows: Iterable[Sequence[GroundVal | bool | int | str]]) -> ExtRel:
     )
 
 
-def sym_finite_rel(expr: ExprDAG) -> SymFiniteRel:
-    return SymFiniteRel(kind="sym_finite_rel", expr=expr)
+def sym_finite_rel(
+    expr: ExprDAG | str,
+    *,
+    port_sorts: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl]
+    | None = None,
+) -> SymFiniteRel:
+    dag = parse_expr(expr, port_sorts=port_sorts) if isinstance(expr, str) else expr
+    return SymFiniteRel(kind="sym_finite_rel", expr=dag)
 
 
 def infer_smt_fragment(
@@ -565,13 +590,21 @@ def infer_smt_fragment(
 
 
 def smt_rel(
-    expr: ExprDAG,
+    expr: ExprDAG | str,
     fragment: SMTFragment | None = None,
     *,
-    port_sorts: Mapping[str, PortSort] | Sequence[PortDecl] | None = None,
+    port_sorts: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl]
+    | None = None,
 ) -> SMTRel:
-    frag = infer_smt_fragment(expr, port_sorts=port_sorts) if fragment is None else fragment
-    return SMTRel(kind="smt_rel", fragment=frag, expr=expr)
+    norm_sorts: Mapping[str, PortSort] | Sequence[PortDecl] | None
+    if isinstance(port_sorts, Mapping):
+        norm_sorts = {pid: parse_sort(ps) for pid, ps in port_sorts.items()}
+    else:
+        norm_sorts = port_sorts
+    dag = parse_expr(expr, port_sorts=norm_sorts) if isinstance(expr, str) else expr
+    frag = infer_smt_fragment(dag, port_sorts=norm_sorts) if fragment is None else fragment
+    return SMTRel(kind="smt_rel", fragment=frag, expr=dag)
 
 
 def rel_entry(
@@ -648,13 +681,15 @@ def port_map(
     target_port: str,
     source_ports: Sequence[str] | None = None,
     *,
-    expr_map: ExprDAG | None = None,
+    expr_map: ExprDAG | str | None = None,
     value_map: Sequence[
         tuple[Sequence[GroundVal | bool | int | str], GroundVal | bool | int | str]
     ]
     | None = None,
+    port_sorts: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl]
+    | None = None,
 ) -> PortMapEntry:
-    srcs = [target_port] if source_ports is None else list(source_ports)
     coerced_vmap = (
         None
         if value_map is None
@@ -663,7 +698,14 @@ def port_map(
             for svs, tv in value_map
         ]
     )
-    eff_expr = expr_map
+    eff_expr = parse_expr(expr_map, port_sorts=port_sorts) if isinstance(expr_map, str) else expr_map
+    if source_ports is None:
+        if eff_expr is not None:
+            srcs = sorted(eff_expr.free_vars()) or [target_port]
+        else:
+            srcs = [target_port]
+    else:
+        srcs = list(source_ports)
     if eff_expr is None and coerced_vmap is None:
         if len(srcs) != 1:
             raise CFSIRError(
@@ -927,6 +969,81 @@ def make_question(
     )
 
 
+def make_qid(
+    obs_ports: str | Sequence[str],
+    feature: str | ExprDAG,
+    *,
+    obs_value: Sequence[GroundVal | bool | int | float | str] | None = None,
+    mode: Literal["fibre", "feature_set", "identified_bool"] = "identified_bool",
+    port_sorts: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl]
+    | OrganizationIR
+    | None = None,
+) -> QId:
+    """Build a QId identification query accepting formula strings for feature_expr."""
+    obs_list = [obs_ports] if isinstance(obs_ports, str) else list(obs_ports)
+    eff_sorts = port_sorts.ports if isinstance(port_sorts, OrganizationIR) else port_sorts
+    feat_dag = parse_expr(feature, port_sorts=eff_sorts) if isinstance(feature, str) else feature
+    coerced_obs: list[GroundVal] | None = None
+    if obs_value is not None:
+        if len(obs_value) != len(obs_list):
+            raise CFSIRError(
+                f"obs_value length ({len(obs_value)}) does not match obs_ports length ({len(obs_list)})."
+            )
+        if isinstance(eff_sorts, Mapping):
+            sort_map = {pid: parse_sort(ps) for pid, ps in eff_sorts.items()}
+        elif eff_sorts is not None:
+            sort_map = {pd.port_id: pd.sort for pd in eff_sorts}
+        else:
+            sort_map = {}
+        coerced_obs = [
+            coerce_ground_val_for_sort(val, sort_map[pid], port_id=pid)
+            if pid in sort_map
+            else _coerce_ground_val(val)  # type: ignore[arg-type]
+            for pid, val in zip(obs_list, obs_value)
+        ]
+    return QId(
+        kind="identification",
+        obs_ports=obs_list,
+        feature_expr=feat_dag,
+        obs_value=coerced_obs,
+        mode=mode,
+    )
+
+
+def make_qobs(
+    start_pred: str | ExprDAG,
+    goal_pred: str | ExprDAG,
+    step_comp: str,
+    *,
+    invariant_expr: str | ExprDAG | None = None,
+    port_sorts: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl]
+    | OrganizationIR
+    | None = None,
+) -> QObs:
+    """Build a QObs obstruction query accepting formula strings for predicates and invariants."""
+    eff_sorts = port_sorts.ports if isinstance(port_sorts, OrganizationIR) else port_sorts
+    s_dag = parse_expr(start_pred, port_sorts=eff_sorts) if isinstance(start_pred, str) else start_pred
+    g_dag = parse_expr(goal_pred, port_sorts=eff_sorts) if isinstance(goal_pred, str) else goal_pred
+    inv_dag = (
+        None
+        if invariant_expr is None
+        else (
+            parse_expr(invariant_expr, port_sorts=eff_sorts)
+            if isinstance(invariant_expr, str)
+            else invariant_expr
+        )
+    )
+    return QObs(
+        kind="obstruction",
+        start_pred=s_dag,
+        goal_pred=g_dag,
+        step_comp=step_comp,
+        invariant_expr=inv_dag,
+    )
+
+
 def make_transport(
     src_org: OrganizationIR | str,
     dst_org: OrganizationIR | str,
@@ -1046,13 +1163,26 @@ def make_transport(
             pi_entries = []
     elif isinstance(pi, Mapping):
         pi_entries = []
+        src_port_ids = (
+            {p.port_id for p in src_org.ports} if isinstance(src_org, OrganizationIR) else set()
+        )
+        src_sorts = src_org.ports if isinstance(src_org, OrganizationIR) else None
         for target_p, val in pi.items():
             if isinstance(val, PortMapEntry):
                 pi_entries.append(val)
             elif isinstance(val, str):
-                pi_entries.append(port_map(target_p, [val]))
+                s_val = val.strip()
+                if s_val in src_port_ids or is_bare_identifier(s_val):
+                    pi_entries.append(port_map(target_p, [s_val]))
+                else:
+                    dag = parse_expr(s_val, port_sorts=src_sorts)
+                    pi_entries.append(
+                        port_map(target_p, sorted(dag.free_vars()) or [target_p], expr_map=dag)
+                    )
             elif isinstance(val, ExprDAG):
-                pi_entries.append(port_map(target_p, sorted(val.free_vars()), expr_map=val))
+                pi_entries.append(
+                    port_map(target_p, sorted(val.free_vars()) or [target_p], expr_map=val)
+                )
             else:
                 raise CFSIRError(
                     f"Unsupported pi mapping value for target_port {target_p!r}.",
@@ -1060,13 +1190,25 @@ def make_transport(
                 )
     else:
         pi_entries = []
+        src_port_ids = (
+            {p.port_id for p in src_org.ports} if isinstance(src_org, OrganizationIR) else set()
+        )
+        src_sorts = src_org.ports if isinstance(src_org, OrganizationIR) else None
         for item in pi:
             if isinstance(item, PortMapEntry):
                 pi_entries.append(item)
             elif isinstance(item, str):
                 pi_entries.append(port_map(item))
             else:
-                pi_entries.append(port_map(item[0], [item[1]]))
+                target_p, rhs = item[0], item[1]
+                s_rhs = rhs.strip()
+                if s_rhs in src_port_ids or is_bare_identifier(s_rhs):
+                    pi_entries.append(port_map(target_p, [s_rhs]))
+                else:
+                    dag = parse_expr(s_rhs, port_sorts=src_sorts)
+                    pi_entries.append(
+                        port_map(target_p, sorted(dag.free_vars()) or [target_p], expr_map=dag)
+                    )
 
     return TransportIR(
         transport_id=transport_id,
@@ -1205,50 +1347,217 @@ def make_candidate_account(
 
 def make_organization(
     org_id: str,
-    ports: Mapping[str, PortSort] | Sequence[PortDecl | tuple[str, PortSort]],
-    components: Mapping[str, Sequence[str]] | Sequence[CompDecl | tuple[str, Sequence[str]]],
-    relations: Mapping[str, RelationSpec | ExprDAG]
+    ports: Mapping[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]
+    | Sequence[PortDecl | tuple[str, PortSort | ScalarPortSort | str | Mapping[str, Any]]],
+    components: Mapping[str, Sequence[str]] | Sequence[CompDecl | tuple[str, Sequence[str]]] | None = None,
+    relations: Mapping[str, RelationSpec | ExprDAG | str | Mapping[str, Any]]
     | Sequence[
         RelationEntry
-        | tuple[str, RelationSpec | ExprDAG]
-        | tuple[str, str, RelationSpec | ExprDAG]
-        | tuple[str, str, str, RelationSpec | ExprDAG]
+        | tuple[str, RelationSpec | ExprDAG | str | Mapping[str, Any]]
+        | tuple[str, str, RelationSpec | ExprDAG | str | Mapping[str, Any]]
+        | tuple[str, str, str, RelationSpec | ExprDAG | str | Mapping[str, Any]]
     ] = (),
     *,
     boundaries: Sequence[str] = ("b0",),
     identity_edit: str = "id",
-    edits: Sequence[EditDecl] = (),
+    edits: Sequence[EditDecl | str | Mapping[str, Any]] = (),
+    knobs: Sequence[Mapping[str, Any] | Sequence[Any]] = (),
     compose_table: Sequence[ComposeEntry | tuple[str, str, str]] = (),
     auto_fill_baseline_full_rel: bool = True,
 ) -> OrganizationIR:
     """High-level 1-shot builder for OrganizationIR reducing boilerplate.
 
-    Accepts dict or sequence declarations for ports, components, and relations
-    (including bare ExprDAG specs which are automatically wrapped via smt_rel),
-    auto-inserts the identity edit when missing, and optionally fills missing
-    baseline (identity_edit, boundary) component relations with FullRel.
+    Accepts dict or sequence declarations for ports (including sort shorthands),
+    optional components (inferring footprints from symbolic relations when omitted),
+    knobs, compact edits, and relations (including formula strings, ``'full_rel'``,
+    ``'unstated'``, ``comp[@edit[@boundary]]`` keys, and bare ExprDAGs auto-wrapped via
+    ``SymFiniteRel`` / ``SMTRel``), auto-inserts the identity edit when missing, and
+    optionally fills missing baseline component relations with ``FullRel``.
     """
     if isinstance(ports, Mapping):
-        port_list = [PortDecl(port_id=pid, sort=psort) for pid, psort in ports.items()]
+        port_list = [PortDecl(port_id=str(pid), sort=parse_sort(psort)) for pid, psort in ports.items()]
     else:
         port_list = [
-            p if isinstance(p, PortDecl) else PortDecl(port_id=p[0], sort=p[1]) for p in ports
+            p if isinstance(p, PortDecl) else PortDecl(port_id=str(p[0]), sort=parse_sort(p[1]))
+            for p in ports
         ]
-
-    if isinstance(components, Mapping):
-        comp_list = [
-            CompDecl(comp_id=cid, footprint=list(fp)) for cid, fp in components.items()
-        ]
-    else:
-        comp_list = [
-            c if isinstance(c, CompDecl) else CompDecl(comp_id=c[0], footprint=list(c[1]))
-            for c in components
-        ]
+    sort_map = {p.port_id: p.sort for p in port_list}
+    port_order_idx = {p.port_id: idx for idx, p in enumerate(port_list)}
 
     bnd_list = list(boundaries)
     default_bnd = bnd_list[0] if bnd_list else "b0"
 
-    edit_list = list(edits)
+    edit_list: list[EditDecl] = []
+    extra_rels: list[RelationEntry] = []
+    knob_comps: dict[str, CompDecl] = {}
+    knob_baselines: dict[tuple[str, str], tuple[int, bool, RelationEntry]] = {}
+
+    def _record_knob_comp(comp_id: str, port_id: str) -> None:
+        if comp_id not in knob_comps:
+            knob_comps[comp_id] = CompDecl(comp_id=comp_id, footprint=[port_id])
+        elif port_id not in knob_comps[comp_id].footprint:
+            knob_comps[comp_id] = CompDecl(
+                comp_id=comp_id,
+                footprint=[*knob_comps[comp_id].footprint, port_id],
+            )
+
+    def _emit_knob_rels(rels: Sequence[RelationEntry], *, explicit_baseline: bool) -> None:
+        for rel in rels:
+            if rel.edit_id != identity_edit:
+                extra_rels.append(rel)
+                continue
+            key = (rel.comp_id, rel.boundary_id)
+            prev = knob_baselines.get(key)
+            if prev is None:
+                knob_baselines[key] = (len(extra_rels), explicit_baseline, rel)
+                extra_rels.append(rel)
+            else:
+                prev_idx, prev_explicit, prev_rel = prev
+                if not explicit_baseline:
+                    continue
+                if not prev_explicit:
+                    extra_rels[prev_idx] = rel
+                    knob_baselines[key] = (prev_idx, True, rel)
+                elif rel.spec != prev_rel.spec:
+                    raise CFSIRError(
+                        f"Conflicting baseline values for knob component {rel.comp_id!r} at boundary {rel.boundary_id!r}.",
+                        comp_id=rel.comp_id,
+                    )
+
+    for raw_ed in edits:
+        if isinstance(raw_ed, EditDecl):
+            edit_list.append(raw_ed)
+        elif isinstance(raw_ed, str):
+            edit_list.append(
+                identity_edit_decl(raw_ed) if raw_ed == identity_edit else noop_edit_decl(raw_ed)
+            )
+        elif isinstance(raw_ed, Mapping):
+            if "edit_tag" in raw_ed:
+                edit_list.append(EditDecl.model_validate(dict(raw_ed)))
+                continue
+            eid = str(raw_ed["edit_id"])
+            ekind = str(raw_ed.get("kind") or ("identity" if eid == identity_edit else "no_op"))
+            if ekind == "identity":
+                edit_list.append(identity_edit_decl(eid))
+            elif ekind == "no_op":
+                edit_list.append(noop_edit_decl(eid))
+            elif ekind == "rel_replace":
+                edit_list.append(rel_replace_edit_decl(eid, list(raw_ed["repl"])))
+            elif ekind == "comp_delete":
+                dels = list(raw_ed.get("deleted_comp_ids") or raw_ed["repl"])
+                edit_list.append(comp_delete_edit_decl(eid, dels))
+            elif ekind == "reporting_edit":
+                edit_list.append(
+                    reporting_edit_decl(
+                        eid,
+                        list(raw_ed.get("repl") or [raw_ed["reporting_comp_id"]]),
+                        reported_port_id=str(raw_ed["reported_port_id"]),
+                        source_port_id=str(raw_ed["source_port_id"]),
+                        reporting_comp_id=raw_ed.get("reporting_comp_id"),
+                    )
+                )
+            elif ekind == "port_set":
+                cid = str(raw_ed["comp_id"])
+                pid = str(raw_ed["port_id"])
+                if pid not in sort_map:
+                    raise CFSIRError(f"port_set edit {eid!r} references unknown port {pid!r}.", port_id=pid)
+                psort = sort_map[pid]
+                raw_vals = raw_ed.get("values") if "values" in raw_ed else raw_ed["target_values"]
+                tvals = _coerce_knob_values(raw_vals, psort, pid)
+                ebnds = list(raw_ed.get("boundaries") or bnd_list)
+                frag_ps: SMTFragment | None = "QF_LRA" if isinstance(psort, RealSort) else None
+                ed_obj, ps_rels = port_set_edit_decl(
+                    eid, cid, pid, tvals, boundaries=ebnds, smt_fragment=frag_ps
+                )
+                edit_list.append(ed_obj)
+                extra_rels.extend(ps_rels)
+            else:
+                raise CFSIRError(f"Unsupported edit kind {ekind!r} in {eid!r}.")
+        else:
+            raise CFSIRError(f"Unsupported edit declaration {raw_ed!r}.")
+
+    for raw_knob in knobs:
+        if isinstance(raw_knob, Mapping):
+            cid = str(raw_knob["comp_id"])
+            pid = str(raw_knob["port_id"])
+            if pid not in sort_map:
+                raise CFSIRError(f"Knob {cid!r} references unknown port {pid!r}.", comp_id=cid, port_id=pid)
+            psort = sort_map[pid]
+            kbnds = list(raw_knob.get("boundaries") or bnd_list)
+            frag_k: SMTFragment | None = "QF_LRA" if isinstance(psort, RealSort) else None
+            bvals = (
+                _coerce_knob_values(raw_knob["baseline"], psort, pid)
+                if raw_knob.get("baseline") is not None
+                else None
+            )
+            if "edits" in raw_knob and isinstance(raw_knob["edits"], Mapping):
+                edit_items = list(raw_knob["edits"].items())
+            elif "edit_id" in raw_knob:
+                v_raw = raw_knob.get("values") if "values" in raw_knob else raw_knob.get("target_values")
+                edit_items = [(str(raw_knob["edit_id"]), v_raw)]
+            else:
+                edit_items = []
+            if edit_items:
+                first_eid, first_vals_raw = edit_items[0]
+                first_vals = _coerce_knob_values(first_vals_raw, psort, pid)
+                _kcomp, first_ed, first_rels = make_port_set_knob(
+                    cid,
+                    pid,
+                    str(first_eid),
+                    first_vals,
+                    boundaries=kbnds,
+                    baseline_values=bvals,
+                    identity_edit=identity_edit,
+                    smt_fragment=frag_k,
+                )
+                _record_knob_comp(cid, pid)
+                edit_list.append(first_ed)
+                _emit_knob_rels(first_rels, explicit_baseline=bvals is not None)
+                for extra_eid, extra_vals_raw in edit_items[1:]:
+                    extra_vals = _coerce_knob_values(extra_vals_raw, psort, pid)
+                    extra_ed, extra_krels = port_set_edit_decl(
+                        str(extra_eid), cid, pid, extra_vals, boundaries=kbnds, smt_fragment=frag_k
+                    )
+                    edit_list.append(extra_ed)
+                    _emit_knob_rels(extra_krels, explicit_baseline=False)
+            else:
+                _record_knob_comp(cid, pid)
+                if bvals is not None:
+                    base_spec = _parse_relation_spec_item({"rows": [[bv] for bv in bvals]}, sort_map)
+                else:
+                    base_spec = full_rel()
+                _emit_knob_rels(
+                    [
+                        RelationEntry(comp_id=cid, edit_id=identity_edit, boundary_id=b, spec=base_spec)  # type: ignore[arg-type]
+                        for b in kbnds
+                    ],
+                    explicit_baseline=bvals is not None,
+                )
+        elif isinstance(raw_knob, (list, tuple)) and len(raw_knob) in (4, 5):
+            cid, pid, eid, tvals_raw = raw_knob[0], raw_knob[1], raw_knob[2], raw_knob[3]
+            bvals_raw = raw_knob[4] if len(raw_knob) == 5 else None
+            if str(pid) not in sort_map:
+                raise CFSIRError(f"Knob {cid!r} references unknown port {pid!r}.", comp_id=str(cid), port_id=str(pid))
+            psort = sort_map[str(pid)]
+            frag_k = "QF_LRA" if isinstance(psort, RealSort) else None
+            tvals = _coerce_knob_values(tvals_raw, psort, str(pid))
+            bvals = _coerce_knob_values(bvals_raw, psort, str(pid)) if bvals_raw is not None else None
+            _kcomp, ked, krels = make_port_set_knob(
+                str(cid),
+                str(pid),
+                str(eid),
+                tvals,
+                boundaries=bnd_list,
+                baseline_values=bvals,
+                identity_edit=identity_edit,
+                smt_fragment=frag_k,
+            )
+            _record_knob_comp(str(cid), str(pid))
+            edit_list.append(ked)
+            _emit_knob_rels(krels, explicit_baseline=bvals is not None)
+        else:
+            raise CFSIRError(f"Unsupported knob specification {raw_knob!r}.")
+
     if identity_edit not in {ed.edit_id for ed in edit_list}:
         edit_list.insert(0, identity_edit_decl(identity_edit))
 
@@ -1259,19 +1568,31 @@ def make_organization(
         for ce in compose_table
     ]
 
-    def _coerce_spec(spec: RelationSpec | ExprDAG) -> RelationSpec:
-        if isinstance(spec, ExprDAG):
-            return smt_rel(spec, port_sorts=port_list)
-        return spec
+    def _coerce_spec(spec: RelationSpec | ExprDAG | str | Mapping[str, Any]) -> RelationSpec:
+        parsed = _parse_relation_spec_item(spec, sort_map)
+        if isinstance(parsed, ExprDAG):
+            return wrap_expr_rel_spec(parsed, sort_map)
+        return parsed
 
-    rel_list: list[RelationEntry] = []
+    rel_list: list[RelationEntry] = list(extra_rels)
     if isinstance(relations, Mapping):
-        for cid, spec in relations.items():
+        for raw_key, spec in relations.items():
+            parts = str(raw_key).split("@")
+            if len(parts) == 1:
+                cid, eid, bid = parts[0], identity_edit, default_bnd
+            elif len(parts) == 2:
+                cid, eid, bid = parts[0], parts[1], default_bnd
+            elif len(parts) == 3:
+                cid, eid, bid = parts[0], parts[1], parts[2]
+            else:
+                raise CFSIRError(
+                    f"Invalid relation key {raw_key!r}; expected comp[@edit[@boundary]]."
+                )
             rel_list.append(
                 RelationEntry(
                     comp_id=cid,
-                    edit_id=identity_edit,
-                    boundary_id=default_bnd,
+                    edit_id=eid,
+                    boundary_id=bid,
                     spec=_coerce_spec(spec),
                 )
             )
@@ -1313,6 +1634,45 @@ def make_organization(
                 raise CFSIRError(
                     f"Unsupported relation tuple length {len(item)} in make_organization."
                 )
+
+    comp_dict: dict[str, CompDecl] = {}
+    if components is not None:
+        if isinstance(components, Mapping):
+            for cid, fp in components.items():
+                comp_dict[str(cid)] = CompDecl(comp_id=str(cid), footprint=list(fp))
+        else:
+            for c in components:
+                if isinstance(c, CompDecl):
+                    comp_dict[c.comp_id] = c
+                else:
+                    comp_dict[str(c[0])] = CompDecl(comp_id=str(c[0]), footprint=list(c[1]))
+
+    for cid, kc in knob_comps.items():
+        comp_dict.setdefault(cid, kc)
+
+    rels_by_comp: dict[str, list[RelationEntry]] = {}
+    for re_entry in rel_list:
+        rels_by_comp.setdefault(re_entry.comp_id, []).append(re_entry)
+
+    for cid, c_rels in rels_by_comp.items():
+        if cid in comp_dict:
+            continue
+        used_vars: set[str] = set()
+        for re_entry in c_rels:
+            if isinstance(re_entry.spec, (SMTRel, SymFiniteRel)):
+                used_vars.update(re_entry.spec.expr.free_vars())
+        if not used_vars:
+            raise CFSIRError(
+                f"Cannot infer footprint for component {cid!r} without symbolic SMTRel/SymFiniteRel; "
+                "declare its footprint in 'components'.",
+                comp_id=cid,
+            )
+        ordered_fp = sorted(used_vars, key=lambda pid: (port_order_idx.get(pid, 10**9), pid))
+        comp_dict[cid] = CompDecl(comp_id=cid, footprint=ordered_fp)
+
+    if components is None and not comp_dict:
+        raise CFSIRError("make_organization requires components, knobs, or symbolic relations.")
+    comp_list = list(comp_dict.values())
 
     if auto_fill_baseline_full_rel:
         seen_rel = {(r.comp_id, r.edit_id, r.boundary_id) for r in rel_list}
@@ -1463,6 +1823,8 @@ __all__ = [
     "default_indices",
     "scope_exclusion",
     "algebraic_reparam",
+    "make_qid",
+    "make_qobs",
     "make_question",
     "make_transport",
     "make_candidate_account",

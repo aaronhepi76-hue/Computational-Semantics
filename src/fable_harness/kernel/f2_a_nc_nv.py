@@ -19,6 +19,7 @@ from fable_harness.ir.errors import (
     FragmentViolationError,
 )
 from fable_harness.ir.expr_dag import ExprDAG, ExprVar
+from fable_harness.ir.formula_parser import is_bare_identifier, parse_expr
 from fable_harness.ir.organization import (
     EditCompositeTag,
     EditNoOpTag,
@@ -5676,15 +5677,33 @@ def check_identifiability(
             coerced_obs.append(gv)
 
     if isinstance(feature, str):
-        if feature not in co_d.ports:
+        if feature in co_d.ports:
+            target_ports = [feature]
+
+            def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+                return list(env[feature])
+
+        elif is_bare_identifier(feature.strip()):
             raise CFSIRError(
                 f"Target feature port {feature!r} not found in organization {co_d.org.org_id!r}.",
                 port_id=feature,
             )
-        target_ports = [feature]
+        else:
+            port_sort_map = {pid: pd.sort for pid, pd in co_d.ports.items()}
+            feature_dag = parse_expr(feature, port_sorts=port_sort_map)
+            target_ports = sorted(feature_dag.free_vars())
+            for pid in target_ports:
+                if pid not in co_d.ports:
+                    raise CFSIRError(
+                        f"Feature ExprDAG references unknown port {pid!r} in organization {co_d.org.org_id!r}.",
+                        port_id=pid,
+                    )
 
-        def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
-            return list(env[feature])
+            def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+                compiled = co_d.compile_expr(
+                    feature_dag, allowed_ports=set(co_d.port_order), env=env, require_bool=False
+                )
+                return list(compiled) if isinstance(compiled, list) else [compiled]
 
     elif isinstance(feature, ExprDAG):
         target_ports = sorted(feature.free_vars())

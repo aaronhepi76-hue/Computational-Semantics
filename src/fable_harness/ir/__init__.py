@@ -30,6 +30,8 @@ from fable_harness.ir.builders import (
     make_candidate_account,
     make_organization,
     make_port_set_knob,
+    make_qid,
+    make_qobs,
     make_question,
     make_transport,
     noop_edit_decl,
@@ -49,6 +51,14 @@ from fable_harness.ir.builders import (
     tuple_sort,
     tuple_val,
     unstated_rel,
+)
+from fable_harness.ir.formula_parser import (
+    CompactVerificationSpec,
+    coerce_ground_val_for_sort,
+    load_compact_organization,
+    load_compact_spec,
+    parse_expr,
+    parse_sort,
 )
 from fable_harness.ir.criticism import (
     ArgumentStandingEntry,
@@ -311,11 +321,20 @@ __all__ = [
     "default_indices",
     "scope_exclusion",
     "algebraic_reparam",
+    "make_qid",
+    "make_qobs",
     "make_question",
     "make_transport",
     "make_candidate_account",
     "make_organization",
     "build_glossary_bijection_transport",
+    # formula_parser & compact spec loader
+    "CompactVerificationSpec",
+    "coerce_ground_val_for_sort",
+    "load_compact_organization",
+    "load_compact_spec",
+    "parse_expr",
+    "parse_sort",
     # organization
     "ExtRel",
     "SymFiniteRel",

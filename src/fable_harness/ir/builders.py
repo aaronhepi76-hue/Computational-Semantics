@@ -6,7 +6,7 @@ from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any, Literal
 
 from fable_harness.ir.base import SemanticsMode
-from fable_harness.ir.errors import CFSIRError, TopologicalCycleError
+from fable_harness.ir.errors import CFSIRError, FootprintViolationError, TopologicalCycleError
 from fable_harness.ir.expr_dag import (
     BinOpKind,
     BodyExprNode,
@@ -24,10 +24,12 @@ from fable_harness.ir.expr_dag import (
 from fable_harness.ir.formula_parser import (
     _coerce_knob_values,
     _parse_relation_spec_item,
+    _require_bool,
     coerce_ground_val_for_sort,
     is_bare_identifier,
     parse_expr,
     parse_sort,
+    validate_question_against_org,
     wrap_expr_rel_spec,
 )
 from fable_harness.ir.organization import (
@@ -939,14 +941,33 @@ def make_question(
         else:
             pairs = [(id_edit, b0)]
     else:
-        raw_pairs = [
-            (item, b0) if isinstance(item, str) else (item[0], item[1])
-            for item in contract_pairs
-        ]
+        if isinstance(contract_pairs, (str, bytes, bytearray, Mapping)):
+            raise CFSIRError(
+                "contract_pairs must be a sequence of edit_id strings or (edit_id, boundary_id) pairs"
+            )
+        raw_pairs: list[tuple[str, str]] = []
+        for item in contract_pairs:
+            if isinstance(item, str):
+                raw_pairs.append((item, b0))
+            elif (
+                not isinstance(item, (bytes, bytearray, Mapping))
+                and hasattr(item, "__len__")
+                and hasattr(item, "__getitem__")
+            ):
+                if len(item) != 2 or not isinstance(item[0], str) or not isinstance(item[1], str):
+                    raise CFSIRError(
+                        f"contract_pairs entry must be a 2-element (edit_id, boundary_id) pair, got {item!r}"
+                    )
+                raw_pairs.append((item[0], item[1]))
+            else:
+                raise CFSIRError(
+                    f"contract_pairs entry must be edit_id str or (edit_id, boundary_id) pair, got {item!r}"
+                )
         pairs = list(dict.fromkeys(raw_pairs))
         if (id_edit, b0) not in pairs:
             pairs = [(id_edit, b0), *pairs]
 
+    _require_bool(auto_exclude_other_edits, field_name="auto_exclude_other_edits")
     if auto_exclude_other_edits and isinstance(target_org, OrganizationIR):
         c_edit_ids = {a for a, _ in pairs}
         for ed in target_org.edits:
@@ -955,7 +976,7 @@ def make_question(
                 excl_list.append(scope_exclusion(ed.edit_id, auto_exclusion_rationale))
 
     eff_respect: RespectKind = q_ast.kind if inferred_respect is None else inferred_respect
-    return QuestionIR(
+    q_ir = QuestionIR(
         question_id=question_id,
         org_handle=eff_handle,
         baseline_boundary=b0,
@@ -967,6 +988,9 @@ def make_question(
         inferred_respect=eff_respect,
         cfs_semantics_mode=cfs_semantics_mode,
     )
+    if isinstance(target_org, OrganizationIR):
+        validate_question_against_org(q_ir, target_org)
+    return q_ir
 
 
 def make_qid(
@@ -1635,17 +1659,35 @@ def make_organization(
                     f"Unsupported relation tuple length {len(item)} in make_organization."
                 )
 
+    _require_bool(auto_fill_baseline_full_rel, field_name="auto_fill_baseline_full_rel")
     comp_dict: dict[str, CompDecl] = {}
     if components is not None:
         if isinstance(components, Mapping):
             for cid, fp in components.items():
-                comp_dict[str(cid)] = CompDecl(comp_id=str(cid), footprint=list(fp))
+                cid_str = str(cid)
+                if cid_str in comp_dict:
+                    raise CFSIRError(f"Duplicate component declaration {cid_str!r}")
+                comp_dict[cid_str] = CompDecl(comp_id=cid_str, footprint=list(fp))
         else:
             for c in components:
                 if isinstance(c, CompDecl):
+                    if c.comp_id in comp_dict:
+                        raise CFSIRError(f"Duplicate component declaration {c.comp_id!r}")
                     comp_dict[c.comp_id] = c
                 else:
-                    comp_dict[str(c[0])] = CompDecl(comp_id=str(c[0]), footprint=list(c[1]))
+                    if (
+                        isinstance(c, (str, bytes, bytearray, Mapping))
+                        or not hasattr(c, "__len__")
+                        or not hasattr(c, "__getitem__")
+                        or len(c) != 2
+                    ):
+                        raise CFSIRError(
+                            f"Component entry must be CompDecl or (comp_id, footprint) pair, got {c!r}"
+                        )
+                    cid_str = str(c[0])
+                    if cid_str in comp_dict:
+                        raise CFSIRError(f"Duplicate component declaration {cid_str!r}")
+                    comp_dict[cid_str] = CompDecl(comp_id=cid_str, footprint=list(c[1]))
 
     for cid, kc in knob_comps.items():
         comp_dict.setdefault(cid, kc)

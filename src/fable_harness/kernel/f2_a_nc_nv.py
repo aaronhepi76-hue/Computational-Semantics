@@ -11,22 +11,43 @@ from typing import Any, Literal
 
 import z3
 
-from fable_harness.ir.base import SemanticsMode
+from fable_harness.ir.base import SemanticsMode, ensure_unique_keys
 from fable_harness.ir.builders import build_glossary_bijection_transport
 from fable_harness.ir.errors import (
     CFSIRError,
     FootprintViolationError,
     FragmentViolationError,
 )
-from fable_harness.ir.expr_dag import ExprDAG, ExprVar
-from fable_harness.ir.formula_parser import is_bare_identifier, parse_expr
+from fable_harness.ir.expr_dag import (
+    BodyExprNode,
+    ExprConst,
+    ExprDAG,
+    ExprFiniteForAll,
+    ExprVar,
+    FlatExprNode,
+)
+from fable_harness.ir.formula_parser import (
+    coerce_ground_val_for_sort,
+    is_bare_identifier,
+    parse_expr,
+)
 from fable_harness.ir.organization import (
+    CompDecl,
+    EditCompDeleteTag,
     EditCompositeTag,
+    EditDecl,
     EditNoOpTag,
     EditPortSetTag,
+    EditRelationReplaceTag,
     EditReportingTag,
+    ExtRel,
+    FullRel,
     OrganizationIR,
+    RelationEntry,
+    RelationSpec,
     SMTRel,
+    SymFiniteRel,
+    UnstatedRel,
 )
 from fable_harness.ir.primitives import (
     DeclaredIndices,
@@ -48,19 +69,30 @@ from fable_harness.ir.sorts import (
     BoolSort,
     EnumSort,
     FiniteSetSort,
+    GroundBitSet,
     GroundBool,
     GroundEnum,
     GroundInt,
+    GroundReal,
+    GroundTuple,
     GroundVal,
     IntRangeSort,
     IntSort,
+    PortDecl,
     PortSort,
     RealSort,
+    ScalarGroundVal,
+    ScalarSortUnion,
     SymbolicParamSort,
     TupleSort,
     validate_ground_val_against_sort,
 )
-from fable_harness.ir.transport import CandidateAccountIR, PortMapEntry, TransportIR
+from fable_harness.ir.transport import (
+    AnchorMapEntry,
+    CandidateAccountIR,
+    PortMapEntry,
+    TransportIR,
+)
 from fable_harness.ir.verdicts import (
     CounterexamplePayload,
     ExposureDefect,
@@ -75,6 +107,7 @@ from fable_harness.ir.verdicts import (
     VerdictEnvelope,
 )
 from fable_harness.kernel.algebra_checks import (
+    check_boundary_baseline_closure,
     check_exposure_completeness,
     diagnose_background_placement,
     extract_minimal_unsat_core,
@@ -2856,6 +2889,7 @@ def compute_qrange(
 
     qrange_ids: list[str] = []
     entries: dict[str, QRangeEntry] = {}
+    ensure_unique_keys([qid for qid, _ in items], label="qrange query_id")
 
     for qid, q_ast in items:
         respect_kind, _ = infer_respect(q_ast, co_d, list(contract_pairs))
@@ -5015,6 +5049,21 @@ def eval_nonvacuous(
 
     # 3. Post-failure narrowing guard against ScopeAndNormalLedger.
     if ledger is not None and new_ledger_entry is not None:
+        if any(e.entry_id == new_ledger_entry.entry_id for e in ledger.entries):
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonVacuityDefect(
+                    kind="non_vacuity_defect",
+                    defect_kind="post_failure_narrowing",
+                    missing_edits=[],
+                    reason=f"Duplicate ScopeLedgerEntry entry_id {new_ledger_entry.entry_id!r}.",
+                ),
+                {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
+            )
         trans_status = ledger.evaluate_append(new_ledger_entry)
         if trans_status == "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING":
             return _make_verdict(
@@ -5028,6 +5077,42 @@ def eval_nonvacuous(
                     defect_kind="post_failure_narrowing",
                     missing_edits=[],
                     reason="NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING",
+                ),
+                {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
+            )
+    if new_ledger_entry is not None:
+        q_excl_ids = {se.edit_id for se in question.scope_exclusions}
+        le_excl_ids = {se.edit_id for se in new_ledger_entry.scope_exclusions}
+        if (
+            set(new_ledger_entry.contract_pairs) != set(question.contract_pairs)
+            or le_excl_ids != q_excl_ids
+        ):
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonVacuityDefect(
+                    kind="non_vacuity_defect",
+                    defect_kind="post_failure_narrowing",
+                    missing_edits=[],
+                    reason="ScopeLedgerEntry contract_pairs or scope_exclusions disagree with QuestionIR.",
+                ),
+                {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
+            )
+        if indices is not None and new_ledger_entry.indices != active_indices:
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonVacuityDefect(
+                    kind="non_vacuity_defect",
+                    defect_kind="post_failure_narrowing",
+                    missing_edits=[],
+                    reason="ScopeLedgerEntry DeclaredIndices disagree with active DeclaredIndices.",
                 ),
                 {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
             )
@@ -5129,6 +5214,501 @@ def eval_nonvacuous(
     )
 
 
+def _default_scalar_val_for_sort(ps: ScalarSortUnion) -> ScalarGroundVal:
+    if isinstance(ps, BoolSort):
+        return GroundBool(kind="bool", value=False)
+    if isinstance(ps, EnumSort):
+        return GroundEnum(kind="enum", value=ps.symbols[0])
+    if isinstance(ps, IntRangeSort):
+        return GroundInt(kind="int", value=ps.lo)
+    if isinstance(ps, SymbolicParamSort):
+        return GroundInt(kind="int", value=0)
+    if isinstance(ps, FiniteSetSort):
+        return GroundBitSet(kind="finite_set", elements=[])
+    if isinstance(ps, IntSort):
+        if ps.lower_bound is not None:
+            return GroundInt(kind="int", value=ps.lower_bound)
+        if ps.upper_bound is not None:
+            return GroundInt(kind="int", value=ps.upper_bound)
+        return GroundInt(kind="int", value=0)
+    if isinstance(ps, RealSort):
+        return GroundReal(kind="real", num=1 if ps.strictly_positive else 0, den=1)
+    raise FragmentViolationError(f"Unsupported scalar sort {ps!r} in semantic projection.")
+
+
+def _default_ground_val_for_sort(ps: PortSort) -> GroundVal:
+    if isinstance(ps, TupleSort):
+        return GroundTuple(
+            kind="tuple",
+            items=[_default_scalar_val_for_sort(fs.sort) for fs in ps.field_sorts],
+        )
+    return _default_scalar_val_for_sort(ps)
+
+
+def _project_expr_nodes(
+    nodes: Sequence[Any],
+    eff_set: set[str],
+    port_map: Mapping[str, PortDecl],
+    bound: frozenset[str],
+) -> list[Any]:
+    projected: list[Any] = []
+    for nd in nodes:
+        if isinstance(nd, ExprVar) and nd.port_id not in bound and nd.port_id not in eff_set:
+            projected.append(
+                ExprConst(kind="const", val=_default_ground_val_for_sort(port_map[nd.port_id].sort))
+            )
+        elif isinstance(nd, ExprFiniteForAll):
+            projected.append(
+                ExprFiniteForAll(
+                    kind="finite_forall",
+                    bound_var=nd.bound_var,
+                    lo=nd.lo,
+                    hi=nd.hi,
+                    body_nodes=_project_expr_nodes(
+                        nd.body_nodes, eff_set, port_map, bound | {nd.bound_var}
+                    ),
+                    body_root=nd.body_root,
+                )
+            )
+        else:
+            projected.append(nd)
+    return projected
+
+
+def _project_rel_spec_to_eff_ports(
+    spec: RelationSpec,
+    old_fp: Sequence[str],
+    eff_fp: Sequence[str],
+    port_map: Mapping[str, PortDecl],
+) -> RelationSpec:
+    if isinstance(spec, (FullRel, UnstatedRel)):
+        return spec
+    eff_set = set(eff_fp)
+    if isinstance(spec, ExtRel):
+        keep_indices = [idx for idx, pid in enumerate(old_fp) if pid in eff_set]
+        new_rows: list[list[GroundVal]] = []
+        seen_rows: set[tuple[Any, ...]] = set()
+        for row in spec.rows:
+            proj_row = [row[idx] for idx in keep_indices]
+            rkey = tuple(canonical_ground_val_key(gv) for gv in proj_row)
+            if rkey not in seen_rows:
+                seen_rows.add(rkey)
+                new_rows.append(proj_row)
+        return ExtRel(kind="ext_rel", rows=new_rows)
+    if isinstance(spec, SymFiniteRel):
+        new_nodes: list[FlatExprNode] = _project_expr_nodes(
+            spec.expr.nodes, eff_set, port_map, frozenset()
+        )
+        return SymFiniteRel(
+            kind="sym_finite_rel",
+            expr=ExprDAG(nodes=new_nodes, root_idx=spec.expr.root_idx),
+        )
+    if isinstance(spec, SMTRel):
+        new_nodes_smt: list[FlatExprNode] = _project_expr_nodes(
+            spec.expr.nodes, eff_set, port_map, frozenset()
+        )
+        return SMTRel(
+            kind="smt_rel",
+            fragment=spec.fragment,
+            expr=ExprDAG(nodes=new_nodes_smt, root_idx=spec.expr.root_idx),
+        )
+    return spec
+
+
+def compute_effective_component_ports(
+    co: CompiledOrg | OrganizationIR,
+    comp_id: str,
+    active_pairs: Sequence[tuple[str, str]],
+    timeout_ms: int = 3000,
+) -> tuple[set[str] | None, bool]:
+    """Determine semantically effective ports of comp_id and whether it is a universal tautology."""
+    co_c = validate_static_and_algebra(co, timeout_ms=timeout_ms) if isinstance(co, OrganizationIR) else co
+    if comp_id not in co_c.comps:
+        raise CFSIRError(f"Unknown component {comp_id!r}.", comp_id=comp_id)
+    pairs = list(dict.fromkeys(active_pairs))
+    if not pairs:
+        return None, False
+    for a, b in pairs:
+        if co_c.is_unstated_rel(comp_id, a, b):
+            return None, False
+
+    fp = list(co_c.comps[comp_id].footprint)
+    eff_to = max(1, int(timeout_ms))
+    u_env, _, dom_u = co_c.make_fresh_port_env("__eff_u", port_ids=fp)
+    v_env, _, dom_v = co_c.make_fresh_port_env("__eff_v", port_ids=fp)
+    rel_u = {pair: co_c.compile_component_rel(comp_id, pair[0], pair[1], env=u_env) for pair in pairs}
+    rel_v = {pair: co_c.compile_component_rel(comp_id, pair[0], pair[1], env=v_env) for pair in pairs}
+
+    s_dep = z3.Solver(ctx=co_c.ctx)
+    s_dep.set("timeout", eff_to)
+    s_dep.add(dom_u, dom_v)
+
+    eff_ports: set[str] = set()
+    for p in fp:
+        other_eq = _z3_and(co_c.ctx, [_exprs_eq(co_c.ctx, u_env[q], v_env[q]) for q in fp if q != p])
+        s_dep.push()
+        try:
+            s_dep.add(other_eq)
+            for pair in pairs:
+                s_dep.push()
+                try:
+                    s_dep.add(rel_u[pair], z3.Not(rel_v[pair]))
+                    r = s_dep.check()
+                finally:
+                    s_dep.pop()
+                if r == z3.unknown:
+                    return None, False
+                if r == z3.sat:
+                    eff_ports.add(p)
+                    break
+        finally:
+            s_dep.pop()
+
+    if eff_ports:
+        return eff_ports, False
+
+    s_taut = z3.Solver(ctx=co_c.ctx)
+    s_taut.set("timeout", eff_to)
+    s_taut.add(dom_u)
+    for pair in pairs:
+        s_taut.push()
+        try:
+            s_taut.add(z3.Not(rel_u[pair]))
+            rt = s_taut.check()
+        finally:
+            s_taut.pop()
+        if rt == z3.unknown:
+            return None, False
+        if rt != z3.unsat:
+            return eff_ports, False
+    return eff_ports, True
+
+
+def _adapt_edit_for_trim(
+    ed: EditDecl,
+    dropped_comps: set[str],
+    trimmed_fp_by_comp: Mapping[str, list[str]],
+) -> tuple[EditDecl, bool]:
+    tag = ed.edit_tag
+    if isinstance(tag, EditNoOpTag):
+        return ed, True
+
+    kept_repl = [cid for cid in ed.repl if cid not in dropped_comps]
+    if not kept_repl:
+        return EditDecl(edit_id=ed.edit_id, repl=[], edit_tag=EditNoOpTag(kind="no_op")), True
+
+    def _port_kept(cid: str, pid: str) -> bool:
+        if cid in dropped_comps:
+            return False
+        if cid in trimmed_fp_by_comp:
+            return pid in trimmed_fp_by_comp[cid]
+        return True
+
+    if isinstance(tag, EditPortSetTag):
+        if not _port_kept(tag.assigned_comp_id, tag.port_id):
+            return (
+                EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=EditRelationReplaceTag(kind="rel_replace")),
+                False,
+            )
+        return EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=tag), False
+
+    if isinstance(tag, EditReportingTag):
+        if not _port_kept(tag.reporting_comp_id, tag.reported_port_id):
+            return (
+                EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=EditRelationReplaceTag(kind="rel_replace")),
+                False,
+            )
+        return EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=tag), False
+
+    if isinstance(tag, EditCompDeleteTag):
+        rem_del = [cid for cid in tag.deleted_comp_ids if cid not in dropped_comps]
+        if not rem_del:
+            return EditDecl(edit_id=ed.edit_id, repl=[], edit_tag=EditNoOpTag(kind="no_op")), True
+        return (
+            EditDecl(
+                edit_id=ed.edit_id,
+                repl=rem_del,
+                edit_tag=EditCompDeleteTag(kind="comp_delete", deleted_comp_ids=rem_del),
+            ),
+            False,
+        )
+
+    if isinstance(tag, EditCompositeTag):
+        kept_subs: list[Any] = []
+        need_rel_replace = False
+        new_repl_set = set(kept_repl)
+        for st in tag.sub_tags:
+            if isinstance(st, EditPortSetTag):
+                if _port_kept(st.assigned_comp_id, st.port_id):
+                    kept_subs.append(st)
+                else:
+                    need_rel_replace = True
+            elif isinstance(st, EditReportingTag):
+                if _port_kept(st.reporting_comp_id, st.reported_port_id):
+                    kept_subs.append(st)
+                else:
+                    need_rel_replace = True
+            elif isinstance(st, EditCompDeleteTag):
+                rem = [cid for cid in st.deleted_comp_ids if cid not in dropped_comps]
+                new_repl_set -= set(st.deleted_comp_ids) & dropped_comps
+                if rem:
+                    kept_subs.append(EditCompDeleteTag(kind="comp_delete", deleted_comp_ids=rem))
+                else:
+                    need_rel_replace = True
+            else:
+                kept_subs.append(st)
+        final_repl = [cid for cid in kept_repl if cid in new_repl_set]
+        if need_rel_replace:
+            if final_repl:
+                kept_subs.append(EditRelationReplaceTag(kind="rel_replace"))
+            else:
+                return EditDecl(edit_id=ed.edit_id, repl=[], edit_tag=EditNoOpTag(kind="no_op")), True
+        if not kept_subs or not final_repl:
+            return EditDecl(edit_id=ed.edit_id, repl=[], edit_tag=EditNoOpTag(kind="no_op")), True
+        if len(kept_subs) == 1:
+            return EditDecl(edit_id=ed.edit_id, repl=final_repl, edit_tag=kept_subs[0]), False
+        return (
+            EditDecl(
+                edit_id=ed.edit_id,
+                repl=final_repl,
+                edit_tag=EditCompositeTag(kind="composite", sub_tags=kept_subs),
+            ),
+            False,
+        )
+
+    return EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=tag), False
+
+
+def check_semantic_noncircularity(
+    co_d: CompiledOrg | OrganizationIR,
+    co_e: CompiledOrg | OrganizationIR,
+    question: QuestionIR,
+    cand: CandidateAccountIR,
+    cfs_semantics_mode: SemanticsMode | None = None,
+    caps: KernelResourceCaps | None = None,
+    indices: DeclaredIndices | None = None,
+    *,
+    claim_name: str = "eval_noncircular",
+) -> VerdictEnvelope | None:
+    """Re-verify NC++ on semantically trimmed footprints/tautologies under strengthened_v1."""
+    active_caps = caps if caps is not None else KernelResourceCaps()
+    active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
+    if active_mode != "strengthened_v1":
+        return None
+    active_indices = indices if indices is not None else _default_indices()
+    co_d, co_e = ensure_shared_context(co_d, co_e)
+
+    tau_map = {m.src_edit: m.dst_edit for m in cand.transport.tau}
+    sig_map = {m.src_boundary: m.dst_boundary for m in cand.transport.sigma}
+    e_pairs: list[tuple[str, str]] = [
+        (tau_map[a], sig_map[b])
+        for a, b in question.contract_pairs
+        if a in tau_map and b in sig_map
+    ]
+    id_e_pair = (
+        co_e.org.identity_edit,
+        sig_map.get(question.baseline_boundary, co_e.org.boundaries[0]),
+    )
+    if id_e_pair not in e_pairs:
+        e_pairs.insert(0, id_e_pair)
+
+    active_e_comps = _e_active_components(
+        cand.active_gamma, cand.subnetwork_background, cand.assembly_background
+    )
+    is_qid = isinstance(question.query, QId)
+    feat_e_ports: set[str] = set()
+    obs_only_e_ports: set[str] = set()
+    edited_e_comps: set[str] = set()
+    if is_qid:
+        feat_d_ports = question.query.feature_expr.free_vars()
+        obs_d_ports = set(question.query.obs_ports)
+        for pm in cand.transport.pi:
+            pm_srcs = set(pm.source_ports)
+            if pm.expr_map is not None:
+                pm_srcs |= pm.expr_map.free_vars()
+            if pm_srcs & feat_d_ports:
+                feat_e_ports.add(pm.target_port)
+            elif pm_srcs & obs_d_ports:
+                obs_only_e_ports.add(pm.target_port)
+        id_d = co_d.org.identity_edit
+        for a, _ in question.contract_pairs:
+            if a != id_d and a in tau_map and tau_map[a] in co_e.edits:
+                edited_e_comps.update(co_e.edits[tau_map[a]].repl)
+
+    def _is_invariant_across_e_pairs(cid: str, fp: Sequence[str]) -> bool:
+        if len(e_pairs) <= 1:
+            return True
+        u_env, _, dom_u = co_e.make_fresh_port_env("__qid_inv", port_ids=fp)
+        base_rel = co_e.compile_component_rel(cid, id_e_pair[0], id_e_pair[1], env=u_env)
+        s_inv = z3.Solver(ctx=co_e.ctx)
+        s_inv.set("timeout", max(1, int(active_caps.per_call_timeout_ms)))
+        s_inv.add(dom_u)
+        for ta, sb in e_pairs:
+            if (ta, sb) == id_e_pair:
+                continue
+            cur_rel = co_e.compile_component_rel(cid, ta, sb, env=u_env)
+            s_inv.push()
+            try:
+                s_inv.add(base_rel != cur_rel)
+                if s_inv.check() != z3.unsat:
+                    return False
+            finally:
+                s_inv.pop()
+        return True
+
+    dropped_taut: set[str] = set()
+    trimmed_fp_by_comp: dict[str, list[str]] = {}
+    for cid in active_e_comps:
+        old_fp = list(co_e.comps[cid].footprint)
+        eff_ports, is_taut = compute_effective_component_ports(
+            co_e, cid, e_pairs, timeout_ms=active_caps.per_call_timeout_ms
+        )
+        if eff_ports is None:
+            continue
+        if not eff_ports and is_taut:
+            dropped_taut.add(cid)
+        elif eff_ports:
+            eff_keep = set(eff_ports)
+            if (
+                is_qid
+                and eff_keep <= obs_only_e_ports
+                and cid not in edited_e_comps
+                and (set(old_fp) & feat_e_ports)
+                and _is_invariant_across_e_pairs(cid, old_fp)
+            ):
+                eff_keep |= set(old_fp) & feat_e_ports
+            if len(eff_keep) < len(old_fp):
+                trimmed_fp_by_comp[cid] = [p for p in old_fp if p in eff_keep]
+
+    if not dropped_taut and not trimmed_fp_by_comp:
+        return None
+
+    sem_gamma = [c for c in cand.active_gamma if c not in dropped_taut]
+    if not sem_gamma:
+        return _make_verdict(
+            claim_name,
+            "refuted",
+            active_indices,
+            active_mode,
+            f"candidate_id={cand.candidate_id}, mode={active_mode}",
+            NonCircularityDefect(
+                kind="non_circularity_defect",
+                failed_clause="NC-2b",
+                witness_components=list(cand.active_gamma),
+                reason="All active_gamma components are semantically tautological under C.",
+            ),
+            {"noncircular": False, "failed_clause": "NC-2b"},
+        )
+
+    kept_comps = [
+        CompDecl(
+            comp_id=c.comp_id,
+            footprint=trimmed_fp_by_comp.get(c.comp_id, list(c.footprint)),
+        )
+        for c in co_e.org.components
+        if c.comp_id not in dropped_taut
+    ]
+    if not kept_comps:
+        return _make_verdict(
+            claim_name,
+            "refuted",
+            active_indices,
+            active_mode,
+            f"candidate_id={cand.candidate_id}, mode={active_mode}",
+            NonCircularityDefect(
+                kind="non_circularity_defect",
+                failed_clause="NC-2b",
+                witness_components=list(cand.active_gamma),
+                reason="All components are semantically tautological under C.",
+            ),
+            {"noncircular": False, "failed_clause": "NC-2b"},
+        )
+
+    new_edits: list[EditDecl] = []
+    noop_edits: set[str] = set()
+    repl_by_edit: dict[str, set[str]] = {}
+    for ed in co_e.org.edits:
+        if ed.edit_id == co_e.org.identity_edit:
+            new_edits.append(ed)
+            repl_by_edit[ed.edit_id] = set()
+            continue
+        new_ed, became_noop = _adapt_edit_for_trim(ed, dropped_taut, trimmed_fp_by_comp)
+        if became_noop:
+            noop_edits.add(ed.edit_id)
+        repl_by_edit[ed.edit_id] = set(new_ed.repl)
+        new_edits.append(new_ed)
+
+    new_rels: list[RelationEntry] = []
+    for rel in co_e.org.relations:
+        if rel.comp_id in dropped_taut:
+            continue
+        if rel.edit_id != co_e.org.identity_edit and (
+            rel.edit_id in noop_edits or rel.comp_id not in repl_by_edit[rel.edit_id]
+        ):
+            continue
+        if rel.comp_id in trimmed_fp_by_comp:
+            proj_spec = _project_rel_spec_to_eff_ports(
+                rel.spec,
+                co_e.comps[rel.comp_id].footprint,
+                trimmed_fp_by_comp[rel.comp_id],
+                co_e.ports,
+            )
+            new_rels.append(
+                RelationEntry(
+                    comp_id=rel.comp_id,
+                    edit_id=rel.edit_id,
+                    boundary_id=rel.boundary_id,
+                    spec=proj_spec,
+                )
+            )
+        else:
+            new_rels.append(rel)
+
+    e_sem = OrganizationIR(
+        org_id=f"{co_e.org.org_id}__semtrim",
+        ports=list(co_e.org.ports),
+        components=kept_comps,
+        boundaries=list(co_e.org.boundaries),
+        identity_edit=co_e.org.identity_edit,
+        edits=new_edits,
+        compose_table=list(co_e.org.compose_table),
+        relations=new_rels,
+    )
+    tr_sem = TransportIR(
+        transport_id=f"{cand.transport.transport_id}__semtrim",
+        src_org_id=cand.transport.src_org_id,
+        dst_org_id=e_sem.org_id,
+        tau=list(cand.transport.tau),
+        sigma=list(cand.transport.sigma),
+        lam=[am for am in cand.transport.lam if am.model_comp not in dropped_taut],
+        pi=list(cand.transport.pi),
+    )
+    cand_sem = CandidateAccountIR(
+        candidate_id=f"{cand.candidate_id}__semtrim",
+        question_handle=cand.question_handle,
+        model_org=e_sem,
+        transport=tr_sem,
+        active_gamma=sem_gamma,
+        subnetwork_background=[c for c in cand.subnetwork_background if c not in dropped_taut],
+        assembly_background=[c for c in cand.assembly_background if c not in dropped_taut],
+        boundary_ans_ports_e=list(cand.boundary_ans_ports_e),
+        author_boundary_tag=cand.author_boundary_tag,
+        cfs_semantics_mode=cand.cfs_semantics_mode,
+    )
+    co_d_s, co_e_s = ensure_shared_context(co_d, e_sem)
+    v_sem = eval_noncircular(
+        co_d=co_d_s,
+        co_e=co_e_s,
+        question=question,
+        cand=cand_sem,
+        cfs_semantics_mode=active_mode,
+        caps=active_caps,
+        indices=active_indices,
+        claim_name=claim_name,
+    )
+    return v_sem if v_sem.status != "certified" else None
+
+
 def check_account(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -5150,6 +5730,26 @@ def check_account(
     active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     active_indices = indices if indices is not None else _default_indices()
     co_d, co_e = ensure_shared_context(co_d, co_e)
+    if co_e.org != cand.model_org:
+        raise CFSIRError(
+            f"CandidateAccountIR.model_org ({cand.model_org.org_id!r}) does not match compiled model organization ({co_e.org.org_id!r}).",
+            details={"co_e_org_id": co_e.org.org_id, "cand_model_org_id": cand.model_org.org_id},
+        )
+    if cand.transport.src_org_id != co_d.org.org_id or cand.transport.dst_org_id != co_e.org.org_id:
+        raise CFSIRError(
+            f"Transport {cand.transport.transport_id!r} endpoints "
+            f"({cand.transport.src_org_id!r} -> {cand.transport.dst_org_id!r}) do not match "
+            f"target/model organizations ({co_d.org.org_id!r} -> {co_e.org.org_id!r}).",
+            details={
+                "src_org_id": cand.transport.src_org_id,
+                "target_org_id": co_d.org.org_id,
+                "dst_org_id": cand.transport.dst_org_id,
+                "model_org_id": co_e.org.org_id,
+            },
+        )
+    bbc_warnings = check_boundary_baseline_closure(
+        co_d, list(question.contract_pairs), active_mode
+    )
 
     _validate_e_comp_groups(
         co_e, cand.active_gamma, cand.subnetwork_background, cand.assembly_background
@@ -5187,7 +5787,7 @@ def check_account(
                 "A": a_ok,
                 "NonCircular": nc_ok,
                 "NonVacuous": nv_ok,
-                "warnings": warnings if warnings is not None else [],
+                "warnings": warnings if warnings is not None else list(bbc_warnings),
                 "nc_failed_clause": nc_failed_clause,
                 "nv_defect_kind": nv_defect_kind,
                 "timed_out_stage": timed_out_stage,
@@ -5305,7 +5905,7 @@ def check_account(
                 "A": False,
                 "NonCircular": False,
                 "NonVacuous": False,
-                "warnings": [],
+                "warnings": list(bbc_warnings),
                 "nc_failed_clause": None,
                 "nv_defect_kind": None,
             },
@@ -5411,7 +6011,29 @@ def check_account(
         )
     d_nc = json.loads(v_nc.details_json)
     nc_ok = v_nc.status == "certified"
-    warnings: list[str] = list(d_nc.get("warnings", []))
+    warnings: list[str] = list(dict.fromkeys([*bbc_warnings, *d_nc.get("warnings", [])]))
+    if nc_ok and active_mode == "strengthened_v1":
+        v_nc_sem = check_semantic_noncircularity(
+            co_d=co_d,
+            co_e=co_e,
+            question=question,
+            cand=cand,
+            cfs_semantics_mode=active_mode,
+            caps=s_caps_nc,
+            indices=active_indices,
+            claim_name=v_nc.claim_name,
+        )
+        if v_nc_sem is not None:
+            if v_nc_sem.status == "timeout":
+                return _timeout_account_verdict(
+                    v_nc_sem, "NonCircular", exp_ok=exp_ok, f1_ok=f1_ok, f2_ok=f2_ok, a_ok=a_ok
+                )
+            v_nc = v_nc_sem
+            d_nc = json.loads(v_nc.details_json)
+            nc_ok = v_nc.status == "certified"
+            for w in d_nc.get("warnings", []):
+                if w not in warnings:
+                    warnings.append(w)
 
     s_caps_nv, v_pre_nv = _stage_caps(
         "NonVacuous",
@@ -5672,25 +6294,32 @@ def check_identifiability(
             )
         coerced_obs = []
         for pid, raw_v in zip(obs_list, obs_values):
-            gv = _coerce_obs_ground_val(raw_v, pid)
+            gv = coerce_ground_val_for_sort(raw_v, co_d.ports[pid].sort, port_id=pid)
             validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
             coerced_obs.append(gv)
 
     if isinstance(feature, str):
+        feat_s = feature.strip()
         if feature in co_d.ports:
             target_ports = [feature]
 
             def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
                 return list(env[feature])
 
-        elif is_bare_identifier(feature.strip()):
+        elif feat_s in co_d.ports:
+            target_ports = [feat_s]
+
+            def _feat_exprs(env: dict[str, list[z3.ExprRef]]) -> list[z3.ExprRef]:
+                return list(env[feat_s])
+
+        elif is_bare_identifier(feat_s) and feat_s not in ("true", "false", "True", "False"):
             raise CFSIRError(
-                f"Target feature port {feature!r} not found in organization {co_d.org.org_id!r}.",
-                port_id=feature,
+                f"Target feature port {feat_s!r} not found in organization {co_d.org.org_id!r}.",
+                port_id=feat_s,
             )
         else:
             port_sort_map = {pid: pd.sort for pid, pd in co_d.ports.items()}
-            feature_dag = parse_expr(feature, port_sorts=port_sort_map)
+            feature_dag = parse_expr(feat_s, port_sorts=port_sort_map)
             target_ports = sorted(feature_dag.free_vars())
             for pid in target_ports:
                 if pid not in co_d.ports:
@@ -5843,10 +6472,25 @@ def check_identifiability(
     model = s_id.model()
     w1 = _decode_bindings(co_d, model, co_d.port_order, z1)
     w2 = _decode_bindings(co_d, model, co_d.port_order, z2)
+
+    def _collect_approx_ports(env_map: dict[str, list[z3.ExprRef]]) -> dict[str, str]:
+        approx: dict[str, str] = {}
+        for pid in co_d.port_order:
+            reps: list[str] = []
+            for v in env_map[pid]:
+                mv = model.eval(v, model_completion=True)
+                if isinstance(mv, z3.AlgebraicNumRef):
+                    reps.append(str(mv))
+            if reps:
+                approx[pid] = ", ".join(reps)
+        return approx
+
+    approx_ports = [_collect_approx_ports(z1), _collect_approx_ports(z2)]
     amb_details = {
         **base_details,
         "feature_eval_1": [str(model.eval(expr, model_completion=True)) for expr in f1],
         "feature_eval_2": [str(model.eval(expr, model_completion=True)) for expr in f2],
+        "approximate_witness_ports": approx_ports,
     }
     return IdentifiabilityReport(
         identified=False,
@@ -5879,6 +6523,8 @@ def check_dual_metamorphic(
     claim_name: str = "check_dual_metamorphic",
 ) -> VerdictEnvelope:
     """Reference-free metamorphic F1 cross-check between dual domain formalisations via glossary bijection."""
+    if not port_glossary or not comp_glossary:
+        raise CFSIRError("check_dual_metamorphic requires non-empty port_glossary and comp_glossary.")
     co_canon, co_obf = ensure_shared_context(org_canon, org_obf)
     tr_fwd = build_glossary_bijection_transport(
         co_canon.org,
@@ -5898,6 +6544,8 @@ def check_dual_metamorphic(
             *[(em.src_edit, b0) for em in tr_fwd.tau if em.src_edit != co_canon.org.identity_edit],
         ]
     )
+    if not pairs:
+        raise CFSIRError("check_dual_metamorphic requires non-empty contract_pairs.")
     gamma_obf = (
         list(dict.fromkeys(active_gamma_obf))
         if active_gamma_obf is not None
@@ -5966,6 +6614,8 @@ __all__ = [
     "IdentifiabilityReport",
     "check_f2_and_tau",
     "check_query_fidelity",
+    "compute_effective_component_ports",
+    "check_semantic_noncircularity",
     "compute_qrange",
     "eval_noncircular",
     "eval_nonvacuous",

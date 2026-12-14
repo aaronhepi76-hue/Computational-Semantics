@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
-from fable_harness.ir.base import StrictModel, SemanticsMode, ensure_unique_keys
+from fable_harness.ir.base import StrictModel, SemanticsMode, ensure_clean_identifier, ensure_unique_keys
 from fable_harness.ir.errors import CFSIRError
 from fable_harness.ir.expr_dag import ExprDAG
 from fable_harness.ir.sorts import GroundVal
@@ -32,6 +32,7 @@ class ScopeExclusion(StrictModel):
                 "ScopeExclusion edit_id must be non-empty.",
                 details={"reason_kind": self.reason_kind},
             )
+        ensure_clean_identifier(self.edit_id, label="ScopeExclusion edit_id")
         return self
 
 
@@ -41,6 +42,21 @@ class QProd(StrictModel):
     kind: Literal["production"]
     target_ports: Annotated[list[str], Field(min_length=1)]
     partition_map: list[tuple[list[GroundVal], str]] | None
+
+    @model_validator(mode="after")
+    def _validate_partition_map_consistency(self) -> QProd:
+        if self.partition_map is not None:
+            seen_labels: dict[tuple[str, ...], str] = {}
+            for vals, label in self.partition_map:
+                key = tuple(v.model_dump_json() for v in vals)
+                prev = seen_labels.get(key)
+                if prev is not None and prev != label:
+                    raise CFSIRError(
+                        f"Conflicting partition_map labels {prev!r} vs {label!r} for identical tuple.",
+                        details={"prev_label": prev, "new_label": label},
+                    )
+                seen_labels[key] = label
+        return self
 
 
 class QId(StrictModel):
@@ -130,6 +146,9 @@ class QuestionIR(StrictModel):
 
     @model_validator(mode="after")
     def _validate_scope_exclusions(self) -> QuestionIR:
+        ensure_clean_identifier(self.question_id, label="question_id")
+        ensure_clean_identifier(self.org_handle, label="org_handle")
+        ensure_clean_identifier(self.baseline_boundary, label="baseline_boundary")
         ensure_unique_keys(
             [se.edit_id for se in self.scope_exclusions],
             label="scope_exclusion edit_id",

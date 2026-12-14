@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
-from fable_harness.ir.base import StrictModel, ensure_unique_keys
+from fable_harness.ir.base import StrictModel, ensure_clean_identifier, ensure_unique_keys
 from fable_harness.ir.errors import EmptyDomainError, FragmentViolationError
 
 
@@ -131,6 +131,11 @@ class PortDecl(StrictModel):
 
     port_id: Annotated[str, Field(min_length=1)]
     sort: PortSort
+
+    @model_validator(mode="after")
+    def _clean_port_id(self) -> PortDecl:
+        ensure_clean_identifier(self.port_id, label="port_id")
+        return self
 
 
 class GroundBool(StrictModel):

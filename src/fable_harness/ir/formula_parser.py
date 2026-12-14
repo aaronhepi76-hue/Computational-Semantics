@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 import re
 from typing import Any, Literal, Union
@@ -11,7 +12,12 @@ from typing import Any, Literal, Union
 from pydantic import TypeAdapter
 
 from fable_harness.ir.base import SemanticsMode
-from fable_harness.ir.errors import CFSIRError, FragmentViolationError, TopologicalCycleError
+from fable_harness.ir.errors import (
+    CFSIRError,
+    FootprintViolationError,
+    FragmentViolationError,
+    TopologicalCycleError,
+)
 from fable_harness.ir.expr_dag import (
     BinOpKind,
     BodyExprNode,
@@ -386,6 +392,14 @@ def coerce_ground_val_for_sort(
     elif isinstance(target_sort, RealSort):
         if isinstance(val, int) and not isinstance(val, bool):
             gv = GroundReal(kind="real", num=val, den=1)
+        elif isinstance(val, Decimal):
+            if not val.is_finite():
+                raise FragmentViolationError(
+                    f"Non-finite decimal {val!r} is not valid for RealSort.",
+                    port_id=port_id or None,
+                )
+            f = Fraction(val)
+            gv = GroundReal(kind="real", num=f.numerator, den=f.denominator)
         elif isinstance(val, float):
             f = Fraction(str(val))
             gv = GroundReal(kind="real", num=f.numerator, den=f.denominator)
@@ -1430,10 +1444,11 @@ def parse_expr(
 
         if isinstance(node, _PPow):
             k = expected_num or _infer_num(node.base, bound)
-            if node.exp == 0:
-                return em.real_const(1, 1) if k == "real" else em.int_const(1)
             eff_k: Literal["int", "real"] = k or "int"
             b_idx = _lower(node.base, em, bound, eff_k)
+            if node.exp == 0:
+                one_idx = em.real_const(1, 1) if k == "real" else em.int_const(1)
+                return em.ite(em.binop("eq", b_idx, b_idx), one_idx, one_idx)
             if node.exp == 1:
                 return b_idx
             acc = b_idx
@@ -1632,12 +1647,188 @@ def _parse_relation_spec_item(
     raise CFSIRError(f"Unsupported relation spec {spec!r}.")
 
 
+_ALLOWED_ORG_KEYS: frozenset[str] = frozenset(
+    {
+        "org_id",
+        "ports",
+        "components",
+        "boundaries",
+        "identity_edit",
+        "edits",
+        "knobs",
+        "compose_table",
+        "relations",
+        "auto_fill_baseline_full_rel",
+    }
+)
+_ALLOWED_QUESTION_KEYS: frozenset[str] = frozenset(
+    {
+        "question_id",
+        "org_handle",
+        "baseline_boundary",
+        "contract_pairs",
+        "scope_exclusions",
+        "auto_exclude_other_edits",
+        "auto_exclusion_rationale",
+        "query",
+        "obligations_O",
+        "contract_provenance",
+        "inferred_respect",
+        "cfs_semantics_mode",
+    }
+)
+_ALLOWED_CANDIDATE_KEYS: frozenset[str] = frozenset(
+    {
+        "candidate_id",
+        "question_handle",
+        "model_org",
+        "transport",
+        "active_gamma",
+        "queried_e_ports",
+        "subnetwork_background",
+        "assembly_background",
+        "boundary_ans_ports_e",
+        "author_boundary_tag",
+        "cfs_semantics_mode",
+    }
+)
+_ALLOWED_TRANSPORT_KEYS: frozenset[str] = frozenset(
+    {
+        "transport_id",
+        "src_org_id",
+        "dst_org_id",
+        "tau",
+        "sigma",
+        "lam",
+        "pi",
+        "glossary",
+        "port_glossary",
+        "comp_glossary",
+        "edit_glossary",
+        "boundary_glossary",
+        "direction",
+    }
+)
+_ALLOWED_LEDGER_KEYS: frozenset[str] = frozenset({"prior_entries", "new_entry"})
+ALLOWED_COMPACT_SPEC_KEYS: frozenset[str] = frozenset(
+    {
+        "target_org",
+        "question",
+        "candidate",
+        "indices",
+        "ledger",
+        "identifiability",
+        "dual_metamorphic",
+    }
+)
+
+
+def _validate_allowed_keys(
+    mapping: Mapping[str, Any],
+    allowed: frozenset[str],
+    *,
+    context: str,
+) -> None:
+    unknown = sorted(set(mapping.keys()) - allowed)
+    if unknown:
+        raise CFSIRError(
+            f"Unknown key(s) {unknown} in {context}.",
+            details={"context": context, "unknown_keys": unknown},
+        )
+
+
+def _require_bool(val: Any, *, field_name: str) -> bool:
+    if not isinstance(val, bool):
+        raise CFSIRError(
+            f"Expected boolean for {field_name!r}, got {type(val).__name__} ({val!r}).",
+            details={"field": field_name, "value": repr(val)},
+        )
+    return val
+
+
+def validate_question_against_org(question: QuestionIR, target_org: OrganizationIR) -> None:
+    """Validate QuestionIR scope_exclusions and query ports/components against target_org."""
+    admitted_edits = {ed.edit_id for ed in target_org.edits}
+    c_edits = {a for a, _ in question.contract_pairs}
+    for se in question.scope_exclusions:
+        if se.edit_id not in admitted_edits:
+            raise CFSIRError(
+                f"ScopeExclusion references unknown edit_id {se.edit_id!r} in organization {target_org.org_id!r}.",
+                edit_id=se.edit_id,
+            )
+        if se.edit_id in c_edits:
+            raise CFSIRError(
+                f"Edit {se.edit_id!r} cannot be both in contract_pairs and in scope_exclusions.",
+                edit_id=se.edit_id,
+            )
+
+    port_ids = {p.port_id for p in target_org.ports}
+    comp_ids = {c.comp_id for c in target_org.components}
+    q = question.query
+    referenced_ports: list[str] = []
+    referenced_comps: list[str] = []
+    if isinstance(q, QProd):
+        referenced_ports.extend(q.target_ports)
+        if q.partition_map is not None:
+            for row_idx, (vals, _lbl) in enumerate(q.partition_map):
+                if len(vals) != len(q.target_ports):
+                    raise CFSIRError(
+                        f"partition_map row {row_idx} has arity {len(vals)}, expected {len(q.target_ports)}.",
+                        details={"row_idx": row_idx},
+                    )
+    elif isinstance(q, QId):
+        referenced_ports.extend(q.obs_ports)
+        referenced_ports.extend(sorted(q.feature_expr.free_vars()))
+        if q.obs_value is not None and len(q.obs_value) != len(q.obs_ports):
+            raise CFSIRError(
+                f"QId obs_value length ({len(q.obs_value)}) does not match obs_ports ({len(q.obs_ports)})."
+            )
+    elif isinstance(q, QObs):
+        referenced_ports.extend(sorted(q.start_pred.free_vars()))
+        referenced_ports.extend(sorted(q.goal_pred.free_vars()))
+        if q.invariant_expr is not None:
+            referenced_ports.extend(sorted(q.invariant_expr.free_vars()))
+        referenced_comps.append(q.step_comp)
+    elif isinstance(q, QRule):
+        referenced_ports.extend(q.state_ports)
+        referenced_ports.extend(q.status_ports)
+        referenced_comps.append(q.rule_comp)
+        if q.query_state is not None and len(q.query_state) != len(q.state_ports):
+            raise CFSIRError(
+                f"QRule query_state length ({len(q.query_state)}) does not match state_ports ({len(q.state_ports)})."
+            )
+    elif isinstance(q, QPurposeAR):
+        referenced_ports.extend([*q.effect_ports, q.action_port, q.context_port])
+        referenced_ports.extend(sorted(q.goal_pred.free_vars()))
+    elif isinstance(q, QConsistent):
+        referenced_comps.extend(q.axiom_comps)
+    elif isinstance(q, QAttribute):
+        referenced_ports.extend(q.outcome_ports)
+        referenced_comps.extend(q.candidate_comps)
+
+    for pid in referenced_ports:
+        if pid not in port_ids:
+            raise FootprintViolationError(
+                f"Question {question.question_id!r} references unknown port {pid!r} "
+                f"in organization {target_org.org_id!r}.",
+                port_id=pid,
+            )
+    for cid in referenced_comps:
+        if cid not in comp_ids:
+            raise CFSIRError(
+                f"Question {question.question_id!r} references unknown component {cid!r} "
+                f"in organization {target_org.org_id!r}.",
+                comp_id=cid,
+            )
+
+
 def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> OrganizationIR:
     """Build OrganizationIR from a full OrganizationIR, canonical dict, or compact shorthand dict."""
     if isinstance(data, OrganizationIR):
         return data
     if not isinstance(data, Mapping):
         raise CFSIRError(f"Expected OrganizationIR or mapping, got {type(data).__name__}.")
+    _validate_allowed_keys(data, _ALLOWED_ORG_KEYS, context="organization")
 
     from fable_harness.ir.builders import (
         comp_delete_edit_decl,
@@ -1686,10 +1877,18 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
                     PortDecl(port_id=str(item["port_id"]), sort=parse_sort(item["sort"]))
                 )
             else:
+                if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
+                    raise CFSIRError(f"Invalid port entry {item!r}; expected (port_id, sort).")
                 port_list.append(PortDecl(port_id=str(item[0]), sort=parse_sort(item[1])))
     sort_map = {p.port_id: p.sort for p in port_list}
 
-    bnd_list = list(data.get("boundaries") or ("b0",))
+    if "boundaries" in data and data["boundaries"] is not None:
+        raw_bnds = data["boundaries"]
+        if not isinstance(raw_bnds, Sequence) or isinstance(raw_bnds, (str, bytes)):
+            raise CFSIRError(f"Organization spec 'boundaries' must be a list of strings, got {raw_bnds!r}.")
+        bnd_list = list(raw_bnds)
+    else:
+        bnd_list = ["b0"]
     if not bnd_list:
         raise CFSIRError("Organization spec 'boundaries' must be non-empty.")
     default_bnd = bnd_list[0]
@@ -1747,7 +1946,7 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
             else:
                 raise CFSIRError(f"Unsupported edit kind {ekind!r} in {eid!r}.")
         else:
-            raise CFSIRError(f"Unsupported edit declaration {raw_ed!r}.")
+            raise CFSIRError(f"Unsupported edit specification {raw_ed!r}.")
 
     knob_baselines: dict[tuple[str, str], tuple[int, bool, RelationEntry]] = {}
 
@@ -1929,14 +2128,22 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
     elif raw_comps is not None:
         for item in raw_comps:
             if isinstance(item, CompDecl):
-                comp_dict[item.comp_id] = item
+                c_obj = item
             elif isinstance(item, Mapping):
-                comp_dict[str(item["comp_id"])] = CompDecl(
+                c_obj = CompDecl(
                     comp_id=str(item["comp_id"]),
                     footprint=list(item["footprint"]),
                 )
             else:
-                comp_dict[str(item[0])] = CompDecl(comp_id=str(item[0]), footprint=list(item[1]))
+                if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
+                    raise CFSIRError(f"Invalid component entry {item!r}; expected (comp_id, footprint).")
+                c_obj = CompDecl(comp_id=str(item[0]), footprint=list(item[1]))
+            if c_obj.comp_id in comp_dict:
+                raise CFSIRError(
+                    f"Duplicate component declaration {c_obj.comp_id!r}.",
+                    comp_id=c_obj.comp_id,
+                )
+            comp_dict[c_obj.comp_id] = c_obj
 
     for cid, kc in knob_comps.items():
         comp_dict.setdefault(cid, kc)
@@ -1965,6 +2172,9 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
     if not comp_dict:
         raise CFSIRError("Organization spec must define at least one component.")
 
+    auto_fill_raw = data.get("auto_fill_baseline_full_rel", True)
+    auto_fill = _require_bool(auto_fill_raw, field_name="auto_fill_baseline_full_rel")
+
     compose_raw = data.get("compose_table") or ()
     return make_organization(
         str(data.get("org_id") or "org_compact"),
@@ -1975,8 +2185,17 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
         identity_edit=id_edit,
         edits=edit_list,
         compose_table=compose_raw,
-        auto_fill_baseline_full_rel=bool(data.get("auto_fill_baseline_full_rel", True)),
+        auto_fill_baseline_full_rel=auto_fill,
     )
+
+
+def _lookup_port_sort(sort_map: Mapping[str, PortSort], pid: str) -> PortSort:
+    if pid not in sort_map:
+        raise FootprintViolationError(
+            f"Query references unknown port {pid!r}.",
+            port_id=pid,
+        )
+    return sort_map[pid]
 
 
 def _normalize_query(
@@ -1998,13 +2217,27 @@ def _normalize_query(
         pm_raw = qdict.get("partition_map")
         if pm_raw is not None:
             tports = list(qdict["target_ports"])
-            pm_coerced = [
-                (
-                    [coerce_ground_val_for_sort(v, sort_map[pid], port_id=pid) for pid, v in zip(tports, vals)],
-                    str(lbl),
+            pm_coerced: list[tuple[list[GroundVal], str]] = []
+            for row_idx, item in enumerate(pm_raw):
+                if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
+                    raise CFSIRError(
+                        f"Invalid partition_map entry at index {row_idx}: expected (values, label)."
+                    )
+                vals, lbl = item[0], item[1]
+                if not isinstance(vals, Sequence) or isinstance(vals, (str, bytes)):
+                    raise CFSIRError(
+                        f"Invalid partition_map coordinates at row {row_idx}: expected sequence, got {type(vals).__name__}."
+                    )
+                if len(vals) != len(tports):
+                    raise CFSIRError(
+                        f"partition_map row {row_idx} has {len(vals)} coordinate(s), expected {len(tports)} for target_ports {tports}."
+                    )
+                pm_coerced.append(
+                    (
+                        [coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid) for pid, v in zip(tports, vals)],
+                        str(lbl),
+                    )
                 )
-                for vals, lbl in pm_raw
-            ]
             qdict["partition_map"] = pm_coerced
         else:
             qdict.setdefault("partition_map", None)
@@ -2018,11 +2251,18 @@ def _normalize_query(
         feat_dag = parse_expr(feat_raw, port_sorts=sort_map) if isinstance(feat_raw, str) else ExprDAG.model_validate(feat_raw)
         obs_ports = list(qdict["obs_ports"])
         obs_val_raw = qdict.get("obs_value") if "obs_value" in qdict else qdict.get("obs_values")
-        obs_val = (
-            [coerce_ground_val_for_sort(v, sort_map[pid], port_id=pid) for pid, v in zip(obs_ports, obs_val_raw)]
-            if obs_val_raw is not None
-            else None
-        )
+        obs_val: list[GroundVal] | None = None
+        if obs_val_raw is not None:
+            if not isinstance(obs_val_raw, Sequence) or isinstance(obs_val_raw, (str, bytes)):
+                raise CFSIRError("Identification obs_values must be a sequence matching obs_ports.")
+            if len(obs_val_raw) != len(obs_ports):
+                raise CFSIRError(
+                    f"Identification obs_values length ({len(obs_val_raw)}) does not match obs_ports length ({len(obs_ports)})."
+                )
+            obs_val = [
+                coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid)
+                for pid, v in zip(obs_ports, obs_val_raw)
+            ]
         return QId(
             kind="identification",
             obs_ports=obs_ports,
@@ -2051,8 +2291,14 @@ def _normalize_query(
         qst_raw = qdict.get("query_state")
         if qst_raw is not None:
             sp_list = list(qdict["state_ports"])
+            if not isinstance(qst_raw, Sequence) or isinstance(qst_raw, (str, bytes)):
+                raise CFSIRError("QRule query_state must be a sequence matching state_ports.")
+            if len(qst_raw) != len(sp_list):
+                raise CFSIRError(
+                    f"QRule query_state length ({len(qst_raw)}) does not match state_ports length ({len(sp_list)})."
+                )
             qdict["query_state"] = [
-                coerce_ground_val_for_sort(v, sort_map[pid], port_id=pid)
+                coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid)
                 for pid, v in zip(sp_list, qst_raw)
             ]
         else:
@@ -2068,8 +2314,8 @@ def _normalize_query(
             effect_ports=list(qdict["effect_ports"]),
             action_port=ap,
             context_port=cp,
-            action_val=coerce_ground_val_for_sort(qdict["action_val"], sort_map[ap], port_id=ap),
-            context_val=coerce_ground_val_for_sort(qdict["context_val"], sort_map[cp], port_id=cp),
+            action_val=coerce_ground_val_for_sort(qdict["action_val"], _lookup_port_sort(sort_map, ap), port_id=ap),
+            context_val=coerce_ground_val_for_sort(qdict["context_val"], _lookup_port_sort(sort_map, cp), port_id=cp),
             goal_pred=parse_expr(gp, port_sorts=sort_map) if isinstance(gp, str) else ExprDAG.model_validate(gp),
         )
 
@@ -2093,6 +2339,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         scope_exclusion,
     )
 
+    _validate_allowed_keys(data, ALLOWED_COMPACT_SPEC_KEYS, context="verification spec")
     if "target_org" not in data or "question" not in data:
         raise CFSIRError("Spec must provide 'target_org' and 'question'.")
 
@@ -2103,6 +2350,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
     if isinstance(raw_q, QuestionIR):
         question = raw_q
     elif isinstance(raw_q, Mapping):
+        _validate_allowed_keys(raw_q, _ALLOWED_QUESTION_KEYS, context="question")
         if (
             "org_handle" in raw_q
             and "inferred_respect" in raw_q
@@ -2131,11 +2379,22 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 for se in raw_excl
             ]
             raw_pairs = raw_q.get("contract_pairs")
-            pairs_arg = (
-                [p if isinstance(p, str) else (str(p[0]), str(p[1])) for p in raw_pairs]
-                if raw_pairs is not None
-                else None
-            )
+            pairs_arg: list[tuple[str, str] | str] | None = None
+            if raw_pairs is not None:
+                if not isinstance(raw_pairs, Sequence) or isinstance(raw_pairs, (str, bytes)):
+                    raise CFSIRError("question 'contract_pairs' must be a list of edit IDs or 2-element (edit_id, boundary_id) pairs.")
+                pairs_arg = []
+                for p in raw_pairs:
+                    if isinstance(p, str):
+                        pairs_arg.append(p)
+                    elif isinstance(p, Sequence) and not isinstance(p, (str, bytes)) and len(p) == 2:
+                        pairs_arg.append((str(p[0]), str(p[1])))
+                    else:
+                        raise CFSIRError(
+                            f"Invalid contract_pairs entry {p!r}; expected edit_id string or 2-element (edit_id, boundary_id) pair."
+                        )
+            auto_excl_raw = raw_q.get("auto_exclude_other_edits", False)
+            auto_excl = _require_bool(auto_excl_raw, field_name="auto_exclude_other_edits")
             sem_mode: SemanticsMode = raw_q.get("cfs_semantics_mode") or "strengthened_v1"
             question = make_question(
                 str(raw_q.get("question_id") or "q_compact"),
@@ -2145,7 +2404,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 org_handle=raw_q.get("org_handle"),
                 baseline_boundary=raw_q.get("baseline_boundary"),
                 scope_exclusions=excl_items,
-                auto_exclude_other_edits=bool(raw_q.get("auto_exclude_other_edits", False)),
+                auto_exclude_other_edits=auto_excl,
                 obligations_O=raw_q.get("obligations_O") or (),
                 contract_provenance=raw_q.get("contract_provenance") or "declared",
                 inferred_respect=raw_q.get("inferred_respect"),
@@ -2154,6 +2413,8 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
     else:
         raise CFSIRError(f"Expected QuestionIR or mapping, got {type(raw_q).__name__}.")
 
+    validate_question_against_org(question, target_org)
+
     raw_cand = data.get("candidate")
     if raw_cand is None:
         tr = make_transport(target_org, target_org)
@@ -2161,6 +2422,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
     elif isinstance(raw_cand, CandidateAccountIR):
         cand = raw_cand
     elif isinstance(raw_cand, Mapping):
+        _validate_allowed_keys(raw_cand, _ALLOWED_CANDIDATE_KEYS, context="candidate")
         if (
             isinstance(raw_cand.get("model_org"), Mapping)
             and isinstance(raw_cand.get("transport"), Mapping)
@@ -2196,6 +2458,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
             elif isinstance(raw_tr, TransportIR):
                 tr = raw_tr
             elif isinstance(raw_tr, Mapping):
+                _validate_allowed_keys(raw_tr, _ALLOWED_TRANSPORT_KEYS, context="transport")
                 if "glossary" in raw_tr or ("port_glossary" in raw_tr and "comp_glossary" in raw_tr):
                     g = dict(raw_tr["glossary"]) if "glossary" in raw_tr else dict(raw_tr)
                     tr = build_glossary_bijection_transport(
@@ -2270,6 +2533,9 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
     new_entry_obj: ScopeLedgerEntry | None = None
     if data.get("ledger") is not None:
         raw_ledger = data["ledger"]
+        if not isinstance(raw_ledger, Mapping):
+            raise CFSIRError(f"Expected mapping for 'ledger', got {type(raw_ledger).__name__}.")
+        _validate_allowed_keys(raw_ledger, _ALLOWED_LEDGER_KEYS, context="ledger")
         prior = [ScopeLedgerEntry.model_validate(dict(e)) for e in raw_ledger.get("prior_entries", [])]
         ledger_obj = ScopeAndNormalLedger(prior)
         if raw_ledger.get("new_entry") is not None:
@@ -2302,11 +2568,13 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
 
 
 __all__ = [
+    "ALLOWED_COMPACT_SPEC_KEYS",
     "is_bare_identifier",
     "parse_sort",
     "coerce_ground_val_for_sort",
     "parse_expr",
     "wrap_expr_rel_spec",
+    "validate_question_against_org",
     "CompactVerificationSpec",
     "load_compact_organization",
     "load_compact_spec",

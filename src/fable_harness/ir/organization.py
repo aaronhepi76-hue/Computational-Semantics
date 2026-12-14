@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import Field, model_validator
 
-from fable_harness.ir.base import StrictModel, ensure_unique_keys
+from fable_harness.ir.base import StrictModel, ensure_clean_identifier, ensure_unique_keys
 from fable_harness.ir.errors import CFSIRError, FragmentViolationError
 from fable_harness.ir.expr_dag import ExprDAG
 from fable_harness.ir.sorts import (
@@ -74,6 +74,7 @@ class CompDecl(StrictModel):
 
     @model_validator(mode="after")
     def _unique_footprint(self) -> CompDecl:
+        ensure_clean_identifier(self.comp_id, label="comp_id")
         ensure_unique_keys(self.footprint, label=f"footprint port in component {self.comp_id!r}")
         return self
 
@@ -166,6 +167,11 @@ class EditDecl(StrictModel):
     repl: list[str]
     edit_tag: EditKindTag
 
+    @model_validator(mode="after")
+    def _clean_edit_id(self) -> EditDecl:
+        ensure_clean_identifier(self.edit_id, label="edit_id")
+        return self
+
 
 class ComposeEntry(StrictModel):
     """Partial monoid entry encoding second_edit o first_edit = result_edit."""
@@ -198,6 +204,7 @@ class OrganizationIR(StrictModel):
 
     @model_validator(mode="after")
     def _validate_structure(self) -> OrganizationIR:
+        ensure_clean_identifier(self.org_id, label="org_id")
         ensure_unique_keys([p.port_id for p in self.ports], label="port_id")
         ensure_unique_keys([c.comp_id for c in self.components], label="comp_id")
         ensure_unique_keys([e.edit_id for e in self.edits], label="edit_id")
@@ -206,6 +213,7 @@ class OrganizationIR(StrictModel):
         for b in self.boundaries:
             if not b:
                 raise CFSIRError("Boundary identifier must be non-empty.")
+            ensure_clean_identifier(b, label="boundary_id")
 
         port_map = {p.port_id: p for p in self.ports}
         comp_map = {c.comp_id: c for c in self.components}

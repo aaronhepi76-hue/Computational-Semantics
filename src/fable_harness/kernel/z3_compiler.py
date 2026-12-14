@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
+import re
 from typing import Any, Literal
 
 import z3
@@ -71,6 +72,15 @@ _TRANSCENDENTAL_OP_HINT = (
     "operators; transcendental functions (sin, cos, exp, log, pow) must be represented via "
     "polynomial or piecewise laws together with an AlgebraicReparamDecl (algebraic_reparam(...))."
 )
+
+
+def _safe_z3_slug(text: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9_]", "_", text)
+    return slug[:48] if slug else "sym"
+
+
+def _is_clean_ascii_symbol(text: str) -> bool:
+    return bool(text) and all(32 <= ord(ch) < 127 for ch in text)
 
 
 def canonical_ground_val_key(gv: GroundVal) -> tuple[Any, ...]:
@@ -227,6 +237,8 @@ class CompiledOrg:
             local_used = set(self.ports.keys())
         if ctx_used is None:
             ctx_used = self._get_ctx_used_var_names()
+        p_idx = len(self.port_vars)
+        slug = _safe_z3_slug(p.port_id)
         s = p.sort
         if isinstance(s, TupleSort):
             vars_list: list[z3.ExprRef] = []
@@ -235,16 +247,19 @@ class CompiledOrg:
             for idx, fs in enumerate(s.field_sorts):
                 cand_name = f"{p.port_id}__f{idx}"
                 cand_sym = f"{self._var_prefix}{cand_name}"
-                if cand_name in local_used or cand_sym in ctx_used:
-                    suffix = 1
-                    while True:
-                        alt_name = f"__tup_{p.port_id}__f{idx}_{suffix}"
-                        alt_sym = f"{self._var_prefix}{alt_name}"
-                        if alt_name not in local_used and alt_sym not in ctx_used:
-                            cand_name = alt_name
-                            cand_sym = alt_sym
-                            break
-                        suffix += 1
+                if cand_name in local_used or cand_sym in ctx_used or not _is_clean_ascii_symbol(cand_sym):
+                    if cand_name in local_used:
+                        suffix = 1
+                        while f"__tup_{p.port_id}__f{idx}_{suffix}" in local_used:
+                            suffix += 1
+                        cand_name = f"__tup_{p.port_id}__f{idx}_{suffix}"
+                    base_sym = f"{self._var_prefix}p{p_idx}__{slug}__f{idx}"
+                    cand_sym = base_sym
+                    if cand_sym in ctx_used:
+                        suffix = 1
+                        while f"{base_sym}__c{suffix}" in ctx_used:
+                            suffix += 1
+                        cand_sym = f"{base_sym}__c{suffix}"
                 local_used.add(cand_name)
                 ctx_used.add(cand_sym)
                 vars_list.append(self._make_scalar_var(cand_name, fs.sort, sym_name_override=cand_sym))
@@ -255,13 +270,17 @@ class CompiledOrg:
             self._port_field_sorts[p.port_id] = field_sorts
         else:
             z3_name = p.port_id
-            base_sym = f"{self._var_prefix}{z3_name}"
-            sym_name = base_sym
-            if sym_name in ctx_used:
-                suffix = 1
-                while f"{base_sym}__c{suffix}" in ctx_used:
-                    suffix += 1
-                sym_name = f"{base_sym}__c{suffix}"
+            raw_sym = f"{self._var_prefix}{z3_name}"
+            if _is_clean_ascii_symbol(raw_sym) and raw_sym not in ctx_used:
+                sym_name = raw_sym
+            else:
+                base_sym = f"{self._var_prefix}p{p_idx}__{slug}"
+                sym_name = base_sym
+                if sym_name in ctx_used:
+                    suffix = 1
+                    while f"{base_sym}__c{suffix}" in ctx_used:
+                        suffix += 1
+                    sym_name = f"{base_sym}__c{suffix}"
             ctx_used.add(sym_name)
             self.port_vars[p.port_id] = [self._make_scalar_var(z3_name, s, sym_name_override=sym_name)]
             self.port_z3_names[p.port_id] = [sym_name]
@@ -410,20 +429,21 @@ class CompiledOrg:
             ctx_used.add(sym)
             return sym
 
-        for pid in target_pids:
+        for p_idx, pid in enumerate(target_pids):
             if pid not in self.ports:
                 raise FootprintViolationError(f"Unknown port {pid!r}.", port_id=pid)
             p = self.ports[pid]
+            slug = _safe_z3_slug(pid)
             if isinstance(p.sort, TupleSort):
                 vs: list[z3.ExprRef] = []
                 for idx, fs in enumerate(p.sort.field_sorts):
-                    sym = _alloc_fresh_name(f"{eff_prefix}__t__{pid}__f{idx}")
+                    sym = _alloc_fresh_name(f"{eff_prefix}__t{p_idx}__{slug}__f{idx}")
                     v = self._fresh_scalar_var(sym, fs.sort)
                     vs.append(v)
                     vars_list.append(v)
                 env[pid] = vs
             else:
-                sym = _alloc_fresh_name(f"{eff_prefix}__s__{pid}")
+                sym = _alloc_fresh_name(f"{eff_prefix}__s{p_idx}__{slug}")
                 v = self._fresh_scalar_var(sym, p.sort)
                 env[pid] = [v]
                 vars_list.append(v)

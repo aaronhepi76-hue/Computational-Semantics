@@ -33,8 +33,19 @@ def ensure_unique_keys(keys: Iterable[Hashable], label: str = "key") -> list[Any
     return ordered
 
 
+def ensure_clean_identifier(value: str, label: str = "identifier") -> str:
+    """Reject NUL and ASCII control characters that truncate or corrupt solver symbols."""
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
+        raise CFSIRError(
+            f"Invalid control character in {label} {value!r}.",
+            details={"label": label, "value": repr(value)},
+        )
+    return value
+
+
 __all__ = [
     "StrictModel",
     "SemanticsMode",
     "ensure_unique_keys",
+    "ensure_clean_identifier",
 ]

@@ -447,4 +447,13 @@ __all__ = [
     "transform_schema_for_anthropic",
     "desugar_prefix_items",
     "audit_json_schema_invariants",
+    "ALLOWED_COMPACT_SPEC_KEYS",
+    "ensure_clean_identifier",
+    "validate_question_against_org",
 ]
+
+from fable_harness.ir.base import ensure_clean_identifier  # noqa: E402
+from fable_harness.ir.formula_parser import (  # noqa: E402
+    ALLOWED_COMPACT_SPEC_KEYS,
+    validate_question_against_org,
+)

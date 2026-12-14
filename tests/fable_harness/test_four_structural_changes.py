@@ -4625,6 +4625,464 @@ def test_post_m6_parse_expr_parse_sort_and_compact_spec_shorthand() -> None:
     assert v_dual_e2e.status == "certified"
 
 
+def test_audit_remediation_m1_identifiers_precision_and_irrational_flag() -> None:
+    from decimal import Decimal
+    import pytest
+    from pydantic import ValidationError
+    from fable_harness.ir import (
+        CFSIRError,
+        PortDecl,
+        ScopeExclusion,
+        bool_sort,
+        coerce_ground_val_for_sort,
+        ensure_clean_identifier,
+        load_compact_organization,
+        load_compact_spec,
+        real_sort,
+        real_val,
+    )
+    from fable_harness.kernel import (
+        CompiledOrg,
+        check_account,
+        check_identifiability,
+        extract_minimal_unsat_core,
+    )
+
+    with pytest.raises((CFSIRError, ValidationError)):
+        ensure_clean_identifier("bad\x00id", "port_id")
+    with pytest.raises((CFSIRError, ValidationError)):
+        PortDecl(port_id="bad\nport", sort=bool_sort())
+    with pytest.raises((CFSIRError, ValidationError)):
+        ScopeExclusion(edit_id="bad\tid", rationale="control char")
+
+    # Colliding/non-ASCII Z3 port names stay isolated in compact spec verification.
+    sym_spec = load_compact_spec(
+        {
+            "target_org": {
+                "org_id": "D_sym_collision",
+                "ports": {"a-b": "bool", "a_b": "bool", "α": "bool"},
+                "knobs": [("K_flip", "a-b", "e_flip", [True], [False])],
+                "relations": {
+                    "R_copy": {"rows": [[False, False], [True, True]]},
+                    "R_out": {"rows": [[False, False], [True, True]]},
+                },
+                "components": {
+                    "R_copy": ["a-b", "a_b"],
+                    "R_out": ["a_b", "α"],
+                },
+            },
+            "question": {
+                "question_id": "q_sym",
+                "query": {"kind": "production", "target_ports": ["α"]},
+            },
+            "candidate": {
+                "candidate_id": "c_sym",
+                "model_org": {
+                    "org_id": "E_sym_collision",
+                    "ports": {"ea": "bool", "eb": "bool", "ec": "bool"},
+                    "knobs": [("EK_flip", "ea", "ee_flip", [True], [False])],
+                    "relations": {"ER_copy": "eb == ea", "ER_out": "ec == eb"},
+                },
+                "transport": {
+                    "glossary": {
+                        "port_glossary": {"a-b": "ea", "a_b": "eb", "α": "ec"},
+                        "comp_glossary": {"K_flip": "EK_flip", "R_copy": "ER_copy", "R_out": "ER_out"},
+                        "edit_glossary": {"id": "id", "e_flip": "ee_flip"},
+                    }
+                },
+                "active_gamma": ["EK_flip", "ER_copy", "ER_out"],
+            },
+        }
+    )
+    v_sym = check_account(
+        sym_spec.target_org,
+        sym_spec.candidate.model_org,
+        sym_spec.question,
+        sym_spec.candidate,
+        indices=sym_spec.indices,
+    )
+    assert v_sym.status == "certified"
+
+    # A03: MUS extraction stays isolated even when ports use tracker-like names.
+    mus_org = load_compact_organization(
+        {
+            "org_id": "Org_mus_collision",
+            "ports": {"_mus_track_0": "bool", "mus_track_0": "bool"},
+            "relations": {
+                "C_sat": "_mus_track_0 == False and mus_track_0 == False",
+                "C_unsat": "_mus_track_0 == True",
+            },
+        }
+    )
+    co_mus = CompiledOrg(mus_org)
+    assert extract_minimal_unsat_core(co_mus, "id", "b0", ["C_sat"]) == []
+    assert sorted(extract_minimal_unsat_core(co_mus, "id", "b0", ["C_sat", "C_unsat"])) == [
+        "C_sat",
+        "C_unsat",
+    ]
+
+    # Decimal literal preserves exact 25-digit decimal precision without IEEE-754 float drift.
+    dec_val = coerce_ground_val_for_sort(Decimal("0.1234567890123456789012347"), real_sort())
+    assert dec_val == real_val(1234567890123456789012347, 10**25)
+
+    # Irrational identifiability witness marks approximate_witness_ports instead of silent decimal truncation.
+    import json
+
+    irr_org = load_compact_organization(
+        {
+            "org_id": "Org_irr_sqrt2",
+            "ports": {"x": "real", "y": "real"},
+            "relations": {"R_sq": "y == x * x and y == 2"},
+        }
+    )
+    rep_irr = check_identifiability(
+        irr_org,
+        obs_ports=["y"],
+        feature="x",
+    )
+    assert rep_irr.status == "ambiguous"
+    assert rep_irr.identified is False
+    irr_details = json.loads(rep_irr.details_json)
+    assert "x" in irr_details["approximate_witness_ports"][0]
+    assert "x" in irr_details["approximate_witness_ports"][1]
+
+
+def test_audit_remediation_m2_semantic_noncircularity_and_tautology_clamps() -> None:
+    from fable_harness.ir import load_compact_spec
+    from fable_harness.kernel import check_account, check_semantic_noncircularity
+
+    spec_taut = load_compact_spec(
+        {
+            "target_org": {
+                "org_id": "D_clamp_target",
+                "ports": {"x": "int[0..3]", "y": "int[0..3]"},
+                "knobs": [("Kx", "x", "e_set2", [2], [1])],
+                "relations": {"Law": "y == x"},
+            },
+            "question": {
+                "question_id": "q_clamp",
+                "query": {"kind": "production", "target_ports": ["y"]},
+            },
+            "candidate": {
+                "candidate_id": "c_taut",
+                "model_org": {
+                    "org_id": "E_clamp_model",
+                    "ports": {"ex": "int[0..3]", "ey": "int[0..3]"},
+                    "knobs": [("EKx", "ex", "ee_set2", [2], [1])],
+                    "relations": {
+                        "ELaw": "ey == ex",
+                        "EPaddedClamp": "ex == ex and ey == 2",
+                    },
+                },
+                "transport": {
+                    "glossary": {
+                        "port_glossary": {"x": "ex", "y": "ey"},
+                        "comp_glossary": {"Kx": "EKx", "Law": "ELaw"},
+                        "edit_glossary": {"id": "id", "e_set2": "ee_set2"},
+                    }
+                },
+                "active_gamma": ["EKx", "EPaddedClamp"],
+            },
+        }
+    )
+    nc_sem = check_semantic_noncircularity(
+        spec_taut.target_org,
+        spec_taut.candidate.model_org,
+        spec_taut.question,
+        spec_taut.candidate,
+        "strengthened_v1",
+    )
+    assert nc_sem is not None and nc_sem.status == "refuted"
+    v_taut = check_account(
+        spec_taut.target_org,
+        spec_taut.candidate.model_org,
+        spec_taut.question,
+        spec_taut.candidate,
+        indices=spec_taut.indices,
+    )
+    assert v_taut.status == "refuted"
+
+    # Adversarial QId channel: co pads dummy non-queried port u ("eo == True and (eu == eu)")
+    # onto a constant observation channel while cx has no upstream link to u -> still refuted.
+    import json
+
+    qid_pad = load_compact_spec(
+        {
+            "target_org": {
+                "org_id": "D_qid_pad",
+                "ports": {"u": "bool", "x": "bool", "o": "bool"},
+                "edits": [
+                    {"edit_id": "set_u", "kind": "rel_replace", "repl": ["cu"]},
+                    {"edit_id": "flip_x", "kind": "rel_replace", "repl": ["cx"]},
+                ],
+                "relations": {
+                    "cu": "u == False",
+                    "cu@set_u": "u == True",
+                    "cx": "x == True",
+                    "cx@flip_x": "x == True or x == False",
+                    "co": "o == True and (u == u and x == x)",
+                },
+                "components": {
+                    "cu": ["u"],
+                    "cx": ["x"],
+                    "co": ["u", "x", "o"],
+                },
+            },
+            "question": {
+                "question_id": "q_qid_pad",
+                "contract_pairs": ["id", "set_u", "flip_x"],
+                "query": {"kind": "identification", "obs_ports": ["o"], "feature": "x"},
+            },
+            "candidate": {
+                "candidate_id": "cand_qid_pad",
+                "model_org": {
+                    "org_id": "D_qid_pad",
+                    "ports": {"u": "bool", "x": "bool", "o": "bool"},
+                    "edits": [
+                        {"edit_id": "set_u", "kind": "rel_replace", "repl": ["cu"]},
+                        {"edit_id": "flip_x", "kind": "rel_replace", "repl": ["cx"]},
+                    ],
+                    "relations": {
+                        "cu": "u == False",
+                        "cu@set_u": "u == True",
+                        "cx": "x == True",
+                        "cx@flip_x": "x == True or x == False",
+                        "co": "o == True and (u == u and x == x)",
+                    },
+                    "components": {
+                        "cu": ["u"],
+                        "cx": ["x"],
+                        "co": ["u", "x", "o"],
+                    },
+                },
+                "transport": {
+                    "glossary": {
+                        "port_glossary": {"u": "u", "x": "x", "o": "o"},
+                        "comp_glossary": {"cu": "cu", "cx": "cx", "co": "co"},
+                        "edit_glossary": {"id": "id", "set_u": "set_u", "flip_x": "flip_x"},
+                    }
+                },
+                "active_gamma": ["cu", "cx", "co"],
+            },
+        }
+    )
+    v_qid_pad = check_account(
+        qid_pad.target_org,
+        qid_pad.candidate.model_org,
+        qid_pad.question,
+        qid_pad.candidate,
+        indices=qid_pad.indices,
+    )
+    assert v_qid_pad.status == "refuted"
+    assert json.loads(v_qid_pad.details_json)["conjunct_status"]["NonCircular"] == "false"
+
+
+def test_audit_remediation_m3_ledger_binding_dual_and_ident_f33() -> None:
+    import pytest
+    from fable_harness.ir import (
+        CFSIRError,
+        QProd,
+        ScopeAndNormalLedger,
+        ScopeLedgerEntry,
+        bool_val,
+        classify_ledger_transition,
+        default_indices,
+        load_compact_organization,
+    )
+    from fable_harness.kernel import check_dual_metamorphic, check_identifiability
+
+    # Ledger transition classification and deep-copy isolation.
+    idx = default_indices(contract_id="c_ledger")
+    e_prev = ScopeLedgerEntry(
+        entry_id="e0",
+        timestamp_event="t0",
+        indices=idx,
+        scope_exclusions=[],
+        normal_conditions_desc="normal",
+        contract_pairs=[("id", "b0"), ("e1", "b0"), ("e2", "b0")],
+        failure_events_preceding=[],
+    )
+    e_narrow = ScopeLedgerEntry(
+        entry_id="e1",
+        timestamp_event="t1",
+        indices=idx,
+        scope_exclusions=[],
+        normal_conditions_desc="normal",
+        contract_pairs=[("id", "b0"), ("e1", "b0")],
+        failure_events_preceding=[],
+    )
+    assert (
+        classify_ledger_transition(e_prev, e_narrow)
+        == "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING"
+    )
+    ledger = ScopeAndNormalLedger([e_prev])
+    e_prev.scope_exclusions.append("mutated_after_init")
+    assert ledger.entries[0].scope_exclusions == []
+
+    # QProd overlapping partition_map blocks fail fast (F29).
+    with pytest.raises(Exception):
+        QProd(
+            kind="production",
+            target_ports=["y"],
+            partition_map=[([bool_val(True)], "A"), ([bool_val(True)], "B")],
+        )
+
+    # Empty glossaries / pairs in check_dual_metamorphic raise CFSIRError.
+    dual_a = load_compact_organization(
+        {
+            "org_id": "DualA",
+            "ports": {"x": "bool", "y": "bool"},
+            "knobs": [("Kx", "x", "e_set", [True], [False])],
+            "relations": {"Law": "y == x"},
+        }
+    )
+    dual_b = load_compact_organization(
+        {
+            "org_id": "DualB",
+            "ports": {"px": "bool", "py": "bool"},
+            "knobs": [("PKx", "px", "pe_set", [True], [False])],
+            "relations": {"PLaw": "py == px"},
+        }
+    )
+    with pytest.raises(CFSIRError):
+        check_dual_metamorphic(
+            dual_a,
+            dual_b,
+            port_glossary={},
+            comp_glossary={"Kx": "PKx", "Law": "PLaw"},
+            edit_glossary={"id": "id", "e_set": "pe_set"},
+        )
+
+    # F33 == C19 mathematical equivalence: baseline id forces lamp == False so obs lamp == True
+    # without edit_id is obs_infeasible, while edit_id="toggle" identifies sw == True.
+    lamp_org = load_compact_organization(
+        {
+            "org_id": "LampSwitch",
+            "ports": {"sw": "bool", "lamp": "bool"},
+            "knobs": [("Ksw", "sw", "toggle", [True], [False])],
+            "relations": {"RLamp": "lamp == sw"},
+        }
+    )
+    rep_f33 = check_identifiability(
+        lamp_org,
+        obs_ports=["lamp"],
+        feature="sw",
+        obs_values=[{"kind": "bool", "value": True}],
+    )
+    rep_c19 = check_identifiability(
+        lamp_org,
+        obs_ports=["lamp"],
+        feature="sw",
+        obs_values=[True],
+    )
+    assert rep_f33.status == "obs_infeasible"
+    assert rep_c19.status == "obs_infeasible"
+
+    rep_toggle = check_identifiability(
+        lamp_org,
+        obs_ports=["lamp"],
+        feature="  sw  ",
+        obs_values=[True],
+        edit_id="toggle",
+    )
+    assert rep_toggle.status == "identified" and rep_toggle.identified is True
+
+
+def test_audit_remediation_m4_strict_parser_and_builders() -> None:
+    import pytest
+    from pydantic import ValidationError
+    from fable_harness.ir import (
+        CFSIRError,
+        QProd,
+        load_compact_organization,
+        load_compact_spec,
+        make_organization,
+        make_question,
+    )
+
+    org = make_organization(
+        org_id="StrictOrg",
+        ports={"x": "int[0..3]", "y": "int[0..3]"},
+        relations={"Law": "y == x"},
+    )
+    q_valid = QProd(kind="production", target_ports=["y"], partition_map=None)
+    # _PPow must evaluate base before exp==0 short-circuit so missing_port is preserved and rejected.
+    with pytest.raises((CFSIRError, ValidationError)):
+        load_compact_organization(
+            {
+                "org_id": "PowUndefined",
+                "ports": {"x": "int[0..3]", "y": "int[0..3]"},
+                "relations": {"BadPow": "y == (missing_port ** 0)"},
+            }
+        )
+    # Explicit empty boundaries rejected (F26).
+    with pytest.raises(CFSIRError):
+        load_compact_organization(
+            {
+                "org_id": "EmptyBounds",
+                "ports": {"x": "bool"},
+                "boundaries": [],
+            }
+        )
+    # Duplicate components rejected in both load_compact_organization and make_organization (F27).
+    with pytest.raises(CFSIRError):
+        load_compact_organization(
+            {
+                "org_id": "DupComps",
+                "ports": {"x": "bool"},
+                "components": [("C1", ["x"]), ("C1", ["x"])],
+            }
+        )
+    with pytest.raises(CFSIRError):
+        make_organization(
+            org_id="DupCompsBuilder",
+            ports={"x": "bool"},
+            components=[("C1", ["x"]), ("C1", ["x"])],
+        )
+    # Strict booleans reject string "false" and integer 1 (F19).
+    with pytest.raises(CFSIRError):
+        make_organization(
+            org_id="BadBoolOrg",
+            ports={"x": "bool"},
+            auto_fill_baseline_full_rel="false",  # type: ignore[arg-type]
+        )
+    with pytest.raises(CFSIRError):
+        make_question(
+            question_id="q_bad_bool",
+            query=q_valid,
+            target_org=org,
+            auto_exclude_other_edits="false",  # type: ignore[arg-type]
+        )
+    # Contract pair arity & unknown question port/edit validation against target_org (F20/F21/F30).
+    with pytest.raises(CFSIRError):
+        make_question(
+            question_id="q_bad_pair",
+            query=q_valid,
+            target_org=org,
+            contract_pairs=[("id",)],  # type: ignore[list-item]
+        )
+    with pytest.raises(CFSIRError):
+        make_question(
+            question_id="q_unknown_port",
+            query=QProd(kind="production", target_ports=["nonexistent_port"], partition_map=None),
+            target_org=org,
+        )
+    # Unknown top-level key rejected in load_compact_spec (F22).
+    with pytest.raises(CFSIRError):
+        load_compact_spec(
+            {
+                "target_org": {
+                    "org_id": "ValidOrg",
+                    "ports": {"x": "bool", "y": "bool"},
+                    "relations": {"Law": "y == x"},
+                },
+                "question": {"question_id": "q1", "query": {"kind": "production", "target_ports": ["y"]}},
+                "unexpected_top_key": True,
+            }
+        )
+
+
+
 
 
 

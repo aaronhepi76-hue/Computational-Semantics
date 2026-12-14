@@ -375,10 +375,10 @@ def classify_ledger_transition(
     new: ScopeLedgerEntry,
 ) -> LedgerTransitionStatus:
     """Classify a transition from prior to new ScopeLedgerEntry under the post-failure guard."""
-    narrowed = set(new.contract_pairs) < set(prior.contract_pairs)
+    narrowed = bool(set(prior.contract_pairs) - set(new.contract_pairs))
     if not narrowed:
         return "CONSISTENT"
-    if new.failure_events_preceding and new.indices.contract_id == prior.indices.contract_id:
+    if new.indices.contract_id == prior.indices.contract_id:
         return "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING"
     return "NEW_INDEX_CLAIM"
 
@@ -394,8 +394,8 @@ class ScopeAndNormalLedger:
 
     @property
     def entries(self) -> list[ScopeLedgerEntry]:
-        """Return shallow copy of recorded ledger entries."""
-        return list(self._entries)
+        """Return deep copy of recorded ledger entries."""
+        return [e.model_copy(deep=True) for e in self._entries]
 
     def evaluate_append(self, new_entry: ScopeLedgerEntry) -> LedgerTransitionStatus:
         """Classify appending new_entry against all prior ledger entries without mutating."""
@@ -434,7 +434,7 @@ class ScopeAndNormalLedger:
         if status == "NEW_INDEX_CLAIM":
             for prior in self._entries:
                 if (
-                    set(new_entry.contract_pairs) < set(prior.contract_pairs)
+                    bool(set(prior.contract_pairs) - set(new_entry.contract_pairs))
                     and new_entry.indices.contract_id == prior.indices.contract_id
                 ):
                     raise PostFailureNarrowingError(
@@ -446,7 +446,7 @@ class ScopeAndNormalLedger:
                             "contract_id": new_entry.indices.contract_id,
                         },
                     )
-        self._entries.append(new_entry)
+        self._entries.append(new_entry.model_copy(deep=True))
         return status
 
 

@@ -861,9 +861,20 @@ def extract_minimal_unsat_core(
     for cf in ctx_formulas:
         solver.add(cf)
 
+    used_names: set[str] = (
+        set(co.ports.keys())
+        | {n for names in co.port_z3_names.values() for n in names}
+        | set(co._get_ctx_used_var_names())
+    )
     trackers: list[tuple[str, str, z3.BoolRef]] = []
     for idx, cid in enumerate(ax_list):
-        tname = f"__mus_{idx}_{cid}"
+        salt = 0
+        while True:
+            tname = f"__mus_trk_{idx}_{salt}"
+            if tname not in used_names:
+                used_names.add(tname)
+                break
+            salt += 1
         tvar = z3.Bool(tname, ctx=co.ctx)
         solver.assert_and_track(
             co.compile_component_rel(cid, edit_id, boundary_id),

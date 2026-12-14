@@ -1,0 +1,51 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": {
+      "sw": "bool",
+      "mid": "bool",
+      "lamp": "bool"
+    },
+    "knobs": [
+      {
+        "comp_id": "K_sw",
+        "port_id": "sw",
+        "edit_id": "toggle",
+        "values": [
+          true
+        ],
+        "baseline": [
+          false
+        ]
+      }
+    ],
+    "relations": {
+      "Relay": "mid == sw",
+      "Bulb": "lamp == mid"
+    }
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "query": {
+      "target_ports": [
+        "lamp"
+      ],
+      "partition_map": [
+        [
+          [
+            false,
+            true
+          ],
+          "off"
+        ],
+        [
+          [
+            true,
+            false
+          ],
+          "on"
+        ]
+      ]
+    }
+  }
+}

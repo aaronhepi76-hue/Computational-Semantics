@@ -1,0 +1,403 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............              [100%]
+=================================== FAILURES ===================================
+__________________________ test_must_not_certify[F01] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F02] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F03] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F06] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F13] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F14] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F15] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F16] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F17] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F18] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F19] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F20] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F21] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F22] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F23] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F24] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F25] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F26] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F27] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F28] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F29] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F30] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+__________________________ test_must_not_certify[F38] __________________________
+audit/test_regressions.py:89: in test_must_not_certify
+    assert r["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+_____________________ test_raw_json_must_not_certify[F37] ______________________
+audit/test_regressions.py:94: in test_raw_json_must_not_certify
+    assert via_cli(k)["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+_____________________ test_raw_json_must_not_certify[F39] ______________________
+audit/test_regressions.py:94: in test_raw_json_must_not_certify
+    assert via_cli(k)["account_status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+____________________ test_no_vacuous_dual_certificate[F11] _____________________
+audit/test_regressions.py:103: in test_no_vacuous_dual_certificate
+    assert r["dual_metamorphic"]["status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+____________________ test_no_vacuous_dual_certificate[F12] _____________________
+audit/test_regressions.py:103: in test_no_vacuous_dual_certificate
+    assert r["dual_metamorphic"]["status"] != "certified"
+E   AssertionError: assert 'certified' != 'certified'
+_________________________ test_clamp_warning[F04-True] _________________________
+audit/test_regressions.py:108: in test_clamp_warning
+    assert any("direct_output_clamp" in w for w in run(k)["warnings"]) == should_warn
+E   assert False == True
+E    +  where False = any(<generator object test_clamp_warning.<locals>.<genexpr> at 0x7f3c59c29cb0>)
+________________________ test_clamp_warning[F05-False] _________________________
+audit/test_regressions.py:108: in test_clamp_warning
+    assert any("direct_output_clamp" in w for w in run(k)["warnings"]) == should_warn
+E   assert True == False
+E    +  where True = any(<generator object test_clamp_warning.<locals>.<genexpr> at 0x7f3c59c88110>)
+__________________ test_irrational_witness_is_exact_or_marked __________________
+audit/test_regressions.py:117: in test_irrational_witness_is_exact_or_marked
+    assert Fraction(val["num"], val["den"]) ** 2 == 2
+E   assert (Fraction(-1709679290002018430137083, 1208925819614629174706176) ** 2) == 2
+E    +  where Fraction(-1709679290002018430137083, 1208925819614629174706176) = Fraction(-1709679290002018430137083, 1208925819614629174706176)
+________________ test_complete_routes_are_not_idle[F08-names0] _________________
+audit/test_regressions.py:123: in test_complete_routes_are_not_idle
+    assert all(marks[n]["mark"] != "idle" for n in names)
+E   assert False
+E    +  where False = all(<generator object test_complete_routes_are_not_idle.<locals>.<genexpr> at 0x7f3c59c8b440>)
+________________ test_complete_routes_are_not_idle[F09-names1] _________________
+audit/test_regressions.py:123: in test_complete_routes_are_not_idle
+    assert all(marks[n]["mark"] != "idle" for n in names)
+E   assert False
+E    +  where False = all(<generator object test_complete_routes_are_not_idle.<locals>.<genexpr> at 0x7f3c59c29630>)
+_____________________ test_tautology_has_no_backup_credit ______________________
+audit/test_regressions.py:128: in test_tautology_has_no_backup_credit
+    assert run("F10")["component_marks"]["Idle"]["mark"] == "idle"
+E   AssertionError: assert 'two_routes' == 'idle'
+E     
+E     - idle
+E     + two_routes
+__________________ test_bad_question_is_not_a_counterexample ___________________
+audit/test_regressions.py:136: in test_bad_question_is_not_a_counterexample
+    assert r["account_status"] not in {"certified", "refuted"}
+E   AssertionError: assert 'refuted' not in {'certified', 'refuted'}
+___________ test_diagnostic_preserves_primary_report[F32-unsettled] ____________
+audit/test_regressions.py:150: in test_diagnostic_preserves_primary_report
+    r = via_cli(k)
+        ^^^^^^^^^^
+audit/test_regressions.py:50: in via_cli
+    assert "Traceback" not in p.stderr, p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E         raise SystemExit(main())
+E                          ^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+E         report = evaluate_spec(data)
+E                  ^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+E         _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+E         rep = check_identifiability(
+E               ^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5749, in check_identifiability
+E         phi1 = z3.And(dom1, co_d.sol_formula(eff_edit, eff_bnd, env=z1))
+E                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/z3_compiler.py", line 1506, in sol_formula
+E         raise CFSIRError(
+E     fable_harness.ir.errors.CFSIRError: Raw sol_formula('id', 'b0') called on subnetwork containing UnstatedRel: ['unstated_rel:switch_lamp_target:Relay@id,b0:pending formalisation']; check unstated_triples_for() first.
+E     
+E   assert 'Traceback' not in 'Traceback (...r() first.\n'
+E     
+E     'Traceback' is contained here:
+E       Traceback (most recent call last):
+E     ? +++++++++
+E         File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E           raise SystemExit(main())
+E                            ^^^^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________ test_diagnostic_preserves_primary_report[F33-certified] ____________
+audit/test_regressions.py:150: in test_diagnostic_preserves_primary_report
+    r = via_cli(k)
+        ^^^^^^^^^^
+audit/test_regressions.py:50: in via_cli
+    assert "Traceback" not in p.stderr, p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E         raise SystemExit(main())
+E                          ^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+E         report = evaluate_spec(data)
+E                  ^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+E         _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+E         rep = check_identifiability(
+E               ^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5675, in check_identifiability
+E         gv = _coerce_obs_ground_val(raw_v, pid)
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5622, in _coerce_obs_ground_val
+E         raise CFSIRError(
+E     fable_harness.ir.errors.CFSIRError: Unsupported obs_values element type dict for port 'lamp'.
+E     
+E   assert 'Traceback' not in "Traceback (...rt 'lamp'.\n"
+E     
+E     'Traceback' is contained here:
+E       Traceback (most recent call last):
+E     ? +++++++++
+E         File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E           raise SystemExit(main())
+E                            ^^^^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________ test_diagnostic_preserves_primary_report[F34-certified] ____________
+audit/test_regressions.py:150: in test_diagnostic_preserves_primary_report
+    r = via_cli(k)
+        ^^^^^^^^^^
+audit/test_regressions.py:50: in via_cli
+    assert "Traceback" not in p.stderr, p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E         raise SystemExit(main())
+E                          ^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+E         report = evaluate_spec(data)
+E                  ^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+E         _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+E         rep = check_identifiability(
+E               ^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5676, in check_identifiability
+E         validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
+E       File "/workspace/Fable-audit/source/src/fable_harness/ir/sorts.py", line 313, in validate_ground_val_against_sort
+E         raise FragmentViolationError(
+E     fable_harness.ir.errors.FragmentViolationError: Expected GroundReal for port 'w', got GroundEnum.
+E     
+E   assert 'Traceback' not in 'Traceback (...roundEnum.\n'
+E     
+E     'Traceback' is contained here:
+E       Traceback (most recent call last):
+E     ? +++++++++
+E         File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E           raise SystemExit(main())
+E                            ^^^^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+___________ test_diagnostic_preserves_primary_report[F35-certified] ____________
+audit/test_regressions.py:150: in test_diagnostic_preserves_primary_report
+    r = via_cli(k)
+        ^^^^^^^^^^
+audit/test_regressions.py:50: in via_cli
+    assert "Traceback" not in p.stderr, p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E         raise SystemExit(main())
+E                          ^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+E         report = evaluate_spec(data)
+E                  ^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+E         _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+E         rep = check_identifiability(
+E               ^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5687, in check_identifiability
+E         raise CFSIRError(
+E     fable_harness.ir.errors.CFSIRError: Target feature port 'bad_port' not found in organization 'switch_lamp_target'.
+E     
+E   assert 'Traceback' not in "Traceback (...p_target'.\n"
+E     
+E     'Traceback' is contained here:
+E       Traceback (most recent call last):
+E     ? +++++++++
+E         File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E           raise SystemExit(main())
+E                            ^^^^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+__________ test_diagnostic_preserves_primary_report[F36-not_settled] ___________
+audit/test_regressions.py:150: in test_diagnostic_preserves_primary_report
+    r = via_cli(k)
+        ^^^^^^^^^^
+audit/test_regressions.py:50: in via_cli
+    assert "Traceback" not in p.stderr, p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E         raise SystemExit(main())
+E                          ^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+E         report = evaluate_spec(data)
+E                  ^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 409, in evaluate_spec
+E         base_bundle = load_compact_spec(base_payload)
+E                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       File "/workspace/Fable-audit/source/src/fable_harness/ir/formula_parser.py", line 2288, in load_compact_spec
+E         dual_d["org_canon"] = load_compact_organization(dual_d["org_canon"])
+E                                                         ~~~~~~^^^^^^^^^^^^^
+E     KeyError: 'org_canon'
+E     
+E   assert 'Traceback' not in "Traceback (...org_canon'\n"
+E     
+E     'Traceback' is contained here:
+E       Traceback (most recent call last):
+E     ? +++++++++
+E         File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+E           raise SystemExit(main())
+E                            ^^^^^^...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________________ test_candidate_is_bound_to_model _______________________
+audit/test_regressions.py:162: in test_candidate_is_bound_to_model
+    assert v.status != "certified"
+E   assert 'certified' != 'certified'
+E    +  where 'certified' = VerdictEnvelope(claim_name='check_account', status='certified', indices=DeclaredIndices(grain_l='declared_default', bo...rue", "NonCircular": "true", "NonVacuous": "true"}, "nc_failed_clause": null, "nv_defect_kind": null, "warnings": []}').status
+_________________ test_duplicate_query_names_cannot_contradict _________________
+audit/test_regressions.py:180: in test_duplicate_query_names_cannot_contradict
+    assert set(r.qrange_ids) == {k for k, v in r.entries.items() if v.passes_a}
+E   AssertionError: assert {'same'} == set()
+E     
+E     Extra items in the left set:
+E     'same'
+E     Use -v to get more diff
+____________________________ test_satisfiable_core _____________________________
+audit/test_regressions.py:188: in test_satisfiable_core
+    assert extract_minimal_unsat_core(validate_static_and_algebra(o), "id", "b0", ["A"]) == []
+E   AssertionError: assert ['A'] == []
+E     
+E     Left contains one more item: 'A'
+E     Use -v to get more diff
+___________________ test_ledger_cannot_be_edited_via_reader ____________________
+audit/test_regressions.py:197: in test_ledger_cannot_be_edited_via_reader
+    assert ("old", "b0") in b.ledger.entries[0].contract_pairs
+E   AssertionError: assert ('old', 'b0') in [('id', 'b0'), ('toggle', 'b0')]
+E    +  where [('id', 'b0'), ('toggle', 'b0')] = ScopeLedgerEntry(entry_id='e1', timestamp_event='t1', indices=DeclaredIndices(grain_l='l_default', boundary_beta='b0',...b0'), ('toggle', 'b0')], scope_exclusions=[], normal_conditions_desc='ordinary operation', failure_events_preceding=[]).contract_pairs
+_____________________ test_rejects_surplus_values[query0] ______________________
+audit/test_regressions.py:216: in test_rejects_surplus_values
+    with pytest.raises((CFSIRError, ValidationError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE any of (CFSIRError, ValidationError)
+_____________________ test_rejects_surplus_values[query1] ______________________
+audit/test_regressions.py:216: in test_rejects_surplus_values
+    with pytest.raises((CFSIRError, ValidationError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE any of (CFSIRError, ValidationError)
+___________________________ test_feature_whitespace ____________________________
+audit/test_regressions.py:222: in test_feature_whitespace
+    assert check_identifiability(d, ["lamp"], " sw ").identified
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+source/src/fable_harness/kernel/f2_a_nc_nv.py:5687: in check_identifiability
+    raise CFSIRError(
+E   fable_harness.ir.errors.CFSIRError: Target feature port ' sw ' not found in organization 'switch_lamp_target'.
+=========================== short test summary info ============================
+FAILED audit/test_regressions.py::test_must_not_certify[F01] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F02] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F03] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F06] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F13] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F14] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F15] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F16] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F17] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F18] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F19] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F20] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F21] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F22] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F23] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F24] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F25] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F26] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F27] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F28] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F29] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F30] - AssertionError...
+FAILED audit/test_regressions.py::test_must_not_certify[F38] - AssertionError...
+FAILED audit/test_regressions.py::test_raw_json_must_not_certify[F37] - Asser...
+FAILED audit/test_regressions.py::test_raw_json_must_not_certify[F39] - Asser...
+FAILED audit/test_regressions.py::test_no_vacuous_dual_certificate[F11] - Ass...
+FAILED audit/test_regressions.py::test_no_vacuous_dual_certificate[F12] - Ass...
+FAILED audit/test_regressions.py::test_clamp_warning[F04-True] - assert False...
+FAILED audit/test_regressions.py::test_clamp_warning[F05-False] - assert True...
+FAILED audit/test_regressions.py::test_irrational_witness_is_exact_or_marked
+FAILED audit/test_regressions.py::test_complete_routes_are_not_idle[F08-names0]
+FAILED audit/test_regressions.py::test_complete_routes_are_not_idle[F09-names1]
+FAILED audit/test_regressions.py::test_tautology_has_no_backup_credit - Asser...
+FAILED audit/test_regressions.py::test_bad_question_is_not_a_counterexample
+FAILED audit/test_regressions.py::test_diagnostic_preserves_primary_report[F32-unsettled]
+FAILED audit/test_regressions.py::test_diagnostic_preserves_primary_report[F33-certified]
+FAILED audit/test_regressions.py::test_diagnostic_preserves_primary_report[F34-certified]
+FAILED audit/test_regressions.py::test_diagnostic_preserves_primary_report[F35-certified]
+FAILED audit/test_regressions.py::test_diagnostic_preserves_primary_report[F36-not_settled]
+FAILED audit/test_regressions.py::test_candidate_is_bound_to_model - assert '...
+FAILED audit/test_regressions.py::test_duplicate_query_names_cannot_contradict
+FAILED audit/test_regressions.py::test_satisfiable_core - AssertionError: ass...
+FAILED audit/test_regressions.py::test_ledger_cannot_be_edited_via_reader - A...
+FAILED audit/test_regressions.py::test_rejects_surplus_values[query0] - Faile...
+FAILED audit/test_regressions.py::test_rejects_surplus_values[query1] - Faile...
+FAILED audit/test_regressions.py::test_feature_whitespace - fable_harness.ir....
+46 failed, 13 passed in 9.26s

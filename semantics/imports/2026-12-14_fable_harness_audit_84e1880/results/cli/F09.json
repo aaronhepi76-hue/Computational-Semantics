@@ -1,0 +1,90 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "true",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "true",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "certified",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "relaxed 'Bulb' had no effect even when sibling backups ['D1', 'D2'] were disabled",
+      "mark": "idle"
+    },
+    "D1": {
+      "backup_partners": [
+        "D2"
+      ],
+      "change_tried": "alone and pairwise: survived; removing backup group ['D1', 'D2'] together broke explanation",
+      "mark": "two_routes",
+      "route_arity": 2
+    },
+    "D2": {
+      "backup_partners": [
+        "D1"
+      ],
+      "change_tried": "alone and pairwise: survived; removing backup group ['D1', 'D2'] together broke explanation",
+      "mark": "two_routes",
+      "route_arity": 2
+    },
+    "K_sw": {
+      "change_tried": "relaxed 'K_sw'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "boundary_id": "b0",
+        "defect_kind": "answer_mismatch",
+        "edit_id": "id",
+        "kind": "query_pushforward_cex",
+        "pi_val": null,
+        "psi_z1": "<extra in E|Gamma>",
+        "psi_z2": "(True)",
+        "z1_witness": [],
+        "z2_witness": [
+          {
+            "port_id": "lamp",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          }
+        ]
+      },
+      "mark": "held"
+    },
+    "Relay": {
+      "change_tried": "relaxed 'Relay' had no effect even when sibling backups ['D1', 'D2'] were disabled",
+      "mark": "idle"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "true",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true"
+  },
+  "counterexample": null,
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

@@ -1,0 +1,7 @@
+usage: htv_fable_check.py [-h] --spec SPEC
+
+Hard-to-Vary declarative Z3 checker CLI.
+
+options:
+  -h, --help   show this help message and exit
+  --spec SPEC  Path to JSON verification spec.

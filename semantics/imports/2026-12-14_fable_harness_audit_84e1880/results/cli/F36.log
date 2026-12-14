@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+    report = evaluate_spec(data)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 409, in evaluate_spec
+    base_bundle = load_compact_spec(base_payload)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/source/src/fable_harness/ir/formula_parser.py", line 2288, in load_compact_spec
+    dual_d["org_canon"] = load_compact_organization(dual_d["org_canon"])
+                                                    ~~~~~~^^^^^^^^^^^^^
+KeyError: 'org_canon'
+

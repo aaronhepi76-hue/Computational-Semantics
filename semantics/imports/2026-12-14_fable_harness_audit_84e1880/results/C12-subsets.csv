@@ -1,0 +1,33 @@
+kept,dropped,baseline_lamp_set,toggle_lamp_set,oracle_fidelity,relaxed_A,pruned_NC,pruned_Account
+,B2 B3 Bulb K_sw Relay,01,01,False,refuted,no active parts,no active parts
+B2,B3 Bulb K_sw Relay,01,01,False,refuted,refuted,refuted
+B3,B2 Bulb K_sw Relay,01,01,False,refuted,refuted,refuted
+Bulb,B2 B3 K_sw Relay,01,01,False,refuted,refuted,refuted
+K_sw,B2 B3 Bulb Relay,01,01,False,refuted,refuted,refuted
+Relay,B2 B3 Bulb K_sw,01,01,False,refuted,refuted,refuted
+B2 B3,Bulb K_sw Relay,01,01,False,refuted,refuted,refuted
+B2 Bulb,B3 K_sw Relay,01,01,False,refuted,refuted,refuted
+B2 K_sw,B3 Bulb Relay,01,01,False,refuted,refuted,refuted
+B2 Relay,B3 Bulb K_sw,01,01,False,refuted,refuted,refuted
+B3 Bulb,B2 K_sw Relay,01,01,False,refuted,refuted,refuted
+B3 K_sw,B2 Bulb Relay,01,01,False,refuted,refuted,refuted
+B3 Relay,B2 Bulb K_sw,01,01,False,refuted,refuted,refuted
+Bulb K_sw,B2 B3 Relay,01,01,False,refuted,refuted,refuted
+Bulb Relay,B2 B3 K_sw,01,01,False,refuted,refuted,refuted
+K_sw Relay,B2 B3 Bulb,01,01,False,refuted,refuted,refuted
+B2 B3 Bulb,K_sw Relay,01,01,False,refuted,refuted,refuted
+B2 B3 K_sw,Bulb Relay,01,01,False,refuted,refuted,refuted
+B2 B3 Relay,Bulb K_sw,01,01,False,refuted,refuted,refuted
+B2 Bulb K_sw,B3 Relay,01,01,False,refuted,refuted,refuted
+B2 Bulb Relay,B3 K_sw,01,01,False,refuted,refuted,refuted
+B2 K_sw Relay,B3 Bulb,0,1,True,certified,certified,certified
+B3 Bulb K_sw,B2 Relay,01,01,False,refuted,refuted,refuted
+B3 Bulb Relay,B2 K_sw,01,01,False,refuted,refuted,refuted
+B3 K_sw Relay,B2 Bulb,0,1,True,certified,certified,certified
+Bulb K_sw Relay,B2 B3,0,1,True,certified,certified,certified
+B2 B3 Bulb K_sw,Relay,01,01,False,refuted,refuted,refuted
+B2 B3 Bulb Relay,K_sw,01,01,False,refuted,refuted,refuted
+B2 B3 K_sw Relay,Bulb,0,1,True,certified,certified,certified
+B2 Bulb K_sw Relay,B3,0,1,True,certified,certified,certified
+B3 Bulb K_sw Relay,B2,0,1,True,certified,certified,certified
+B2 B3 Bulb K_sw Relay,,0,1,True,certified,certified,certified

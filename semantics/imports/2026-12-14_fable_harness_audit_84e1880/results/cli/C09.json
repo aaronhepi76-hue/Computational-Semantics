@@ -1,0 +1,63 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "false",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "false",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": "NC-2b",
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Answer": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "Coin": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "false",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "false",
+    "NonVacuous": "true"
+  },
+  "counterexample": {
+    "clamping_comps": [
+      "Answer"
+    ],
+    "factor_comps": [
+      "Answer"
+    ],
+    "failed_clause": "NC-2b",
+    "kind": "non_circularity_defect",
+    "reason": "Query factor ['y'] (['Answer']) has no non-queried auxiliary/upstream ports. Guidance: wire an unqueried upstream trigger or auxiliary input component into this mechanism and vary it across contract C so explanatory levers are separable from queried ports."
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "two_switches",
+  "question_id": "q_compact",
+  "target_org_id": "two_switches",
+  "warnings": [
+    "direct_output_clamp: component 'Answer' constrains only queried output port(s) ['y'] without reading any upstream port and cannot count as an explanatory backup route."
+  ]
+}

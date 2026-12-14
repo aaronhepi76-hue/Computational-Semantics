@@ -1,0 +1,82 @@
+{
+  "account_details": {
+    "A": false,
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": false,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "false",
+      "Account": "false",
+      "ExposureComplete": "true",
+      "F1": "false",
+      "F2": "false",
+      "NonCircular": "true",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "K": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "R": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "A": "false",
+    "Account": "false",
+    "ExposureComplete": "true",
+    "F1": "false",
+    "F2": "false",
+    "NonCircular": "true",
+    "NonVacuous": "true"
+  },
+  "counterexample": {
+    "boundary_id": "b0",
+    "direction": "forward",
+    "edit_id": "go",
+    "kind": "f1_counterexample",
+    "raw_subset": [
+      "K"
+    ],
+    "subset_U": [
+      "K"
+    ],
+    "y_witness": [
+      {
+        "port_id": "x",
+        "value": {
+          "den": 10000000000000000,
+          "kind": "real",
+          "num": 10000000000000001
+        }
+      }
+    ],
+    "z_witness": [
+      {
+        "port_id": "x",
+        "value": {
+          "den": 10000000000000000,
+          "kind": "real",
+          "num": 10000000000000001
+        }
+      }
+    ]
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "rounded",
+  "question_id": "q_compact",
+  "target_org_id": "target",
+  "warnings": []
+}

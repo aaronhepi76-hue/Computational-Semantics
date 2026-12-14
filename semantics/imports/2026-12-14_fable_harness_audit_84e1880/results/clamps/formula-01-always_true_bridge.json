@@ -1,0 +1,43 @@
+{
+  "target_org": {
+    "org_id": "two_switches",
+    "ports": {
+      "x": "bool",
+      "y": "bool"
+    },
+    "edits": [
+      {
+        "edit_id": "flip",
+        "kind": "rel_replace",
+        "repl": [
+          "Coin",
+          "Answer"
+        ]
+      }
+    ],
+    "relations": {
+      "Coin": "not x",
+      "Answer": "y",
+      "Coin@flip": "x",
+      "Answer@flip": "not y",
+      "Bridge": "x == x and y == y"
+    },
+    "components": {
+      "Coin": [
+        "x"
+      ],
+      "Answer": [
+        "y"
+      ],
+      "Bridge": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  "question": {
+    "query": [
+      "y"
+    ]
+  }
+}

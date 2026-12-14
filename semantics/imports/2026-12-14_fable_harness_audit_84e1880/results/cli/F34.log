@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+    report = evaluate_spec(data)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+    _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+    rep = check_identifiability(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5676, in check_identifiability
+    validate_ground_val_against_sort(gv, co_d.ports[pid].sort, port_id=pid)
+  File "/workspace/Fable-audit/source/src/fable_harness/ir/sorts.py", line 313, in validate_ground_val_against_sort
+    raise FragmentViolationError(
+fable_harness.ir.errors.FragmentViolationError: Expected GroundReal for port 'w', got GroundEnum.
+

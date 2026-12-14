@@ -1,0 +1,62 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": true,
+    "NonVacuous": false,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "false",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "true",
+      "NonVacuous": "false"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": "silent_exclusions",
+    "warnings": []
+  },
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "K_sw": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "Relay": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "false",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "true",
+    "NonVacuous": "false"
+  },
+  "counterexample": {
+    "defect_kind": "silent_exclusions",
+    "kind": "non_vacuity_defect",
+    "missing_edits": [
+      "unused"
+    ],
+    "reason": "Admitted edit(s) ['unused'] excluded from C without stated ScopeExclusion."
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

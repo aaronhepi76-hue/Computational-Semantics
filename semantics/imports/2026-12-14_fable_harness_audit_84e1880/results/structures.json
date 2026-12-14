@@ -1,0 +1,430 @@
+{
+  "clamps": {
+    "runs": 48,
+    "counts": {
+      "always_true_bridge": {
+        "certified": 8
+      },
+      "disconnected": {
+        "refuted": 8
+      },
+      "pad_answer": {
+        "certified": 8
+      },
+      "pad_coin": {
+        "certified": 8
+      },
+      "true_wire": {
+        "certified": 8
+      },
+      "wider_footprint": {
+        "certified": 8
+      }
+    },
+    "certified_presets_without_wire": 32,
+    "certified_presets_without_wire_or_warning": 16
+  },
+  "routes": {
+    "C12": {
+      "subsets": 32,
+      "oracle_success_count": 7,
+      "minimal_oracle_supports": [
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_A_NC_supports": [
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_full_account_supports": [
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_oracle_cut_sets": [
+        [
+          "K_sw"
+        ],
+        [
+          "Relay"
+        ],
+        [
+          "B2",
+          "B3",
+          "Bulb"
+        ]
+      ],
+      "A_NC_vs_oracle_differences": 0,
+      "full_account_vs_oracle_differences": 0,
+      "reported_idle_but_in_minimal_support": [],
+      "reported_as_backup_but_in_no_minimal_support": [],
+      "impossible_arity": []
+    },
+    "F08": {
+      "subsets": 64,
+      "oracle_success_count": 23,
+      "minimal_oracle_supports": [
+        [
+          "Direct",
+          "K_sw"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_A_NC_supports": [
+        [
+          "Direct",
+          "K_sw"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_full_account_supports": [
+        [
+          "Direct",
+          "K_sw"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_oracle_cut_sets": [
+        [
+          "K_sw"
+        ],
+        [
+          "B2",
+          "Bulb",
+          "Direct"
+        ],
+        [
+          "B2",
+          "Direct",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "Direct",
+          "R2"
+        ],
+        [
+          "Direct",
+          "R2",
+          "Relay"
+        ]
+      ],
+      "A_NC_vs_oracle_differences": 0,
+      "full_account_vs_oracle_differences": 0,
+      "reported_idle_but_in_minimal_support": [
+        "B2",
+        "Bulb",
+        "R2",
+        "Relay"
+      ],
+      "reported_as_backup_but_in_no_minimal_support": [],
+      "impossible_arity": [
+        "Direct"
+      ]
+    },
+    "F09": {
+      "subsets": 32,
+      "oracle_success_count": 13,
+      "minimal_oracle_supports": [
+        [
+          "D1",
+          "K_sw"
+        ],
+        [
+          "D2",
+          "K_sw"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_A_NC_supports": [
+        [
+          "D1",
+          "K_sw"
+        ],
+        [
+          "D2",
+          "K_sw"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_full_account_supports": [
+        [
+          "D1",
+          "K_sw"
+        ],
+        [
+          "D2",
+          "K_sw"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_oracle_cut_sets": [
+        [
+          "K_sw"
+        ],
+        [
+          "Bulb",
+          "D1",
+          "D2"
+        ],
+        [
+          "D1",
+          "D2",
+          "Relay"
+        ]
+      ],
+      "A_NC_vs_oracle_differences": 0,
+      "full_account_vs_oracle_differences": 0,
+      "reported_idle_but_in_minimal_support": [
+        "Bulb",
+        "Relay"
+      ],
+      "reported_as_backup_but_in_no_minimal_support": [],
+      "impossible_arity": []
+    },
+    "F10": {
+      "subsets": 256,
+      "oracle_success_count": 98,
+      "minimal_oracle_supports": [
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_A_NC_supports": [
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_full_account_supports": [
+        [
+          "B2",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B2",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "B3",
+          "K_sw",
+          "Relay"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R2"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "R3"
+        ],
+        [
+          "Bulb",
+          "K_sw",
+          "Relay"
+        ]
+      ],
+      "minimal_oracle_cut_sets": [
+        [
+          "K_sw"
+        ],
+        [
+          "B2",
+          "B3",
+          "Bulb"
+        ],
+        [
+          "R2",
+          "R3",
+          "Relay"
+        ]
+      ],
+      "A_NC_vs_oracle_differences": 0,
+      "full_account_vs_oracle_differences": 0,
+      "reported_idle_but_in_minimal_support": [],
+      "reported_as_backup_but_in_no_minimal_support": [
+        "Idle"
+      ],
+      "impossible_arity": []
+    }
+  }
+}

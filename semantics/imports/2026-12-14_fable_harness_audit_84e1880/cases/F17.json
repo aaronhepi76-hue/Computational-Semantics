@@ -1,0 +1,113 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": {
+      "sw": "bool",
+      "mid": "bool",
+      "lamp": "bool"
+    },
+    "knobs": [
+      {
+        "comp_id": "K_sw",
+        "port_id": "sw",
+        "baseline": [
+          false
+        ],
+        "edits": {
+          "toggle": [
+            true
+          ],
+          "old": [
+            false
+          ]
+        }
+      }
+    ],
+    "relations": {
+      "Relay": "mid == sw",
+      "Bulb": "lamp == mid"
+    }
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "query": [
+      "lamp"
+    ],
+    "scope_exclusions": [
+      {
+        "edit_id": "old",
+        "reason_kind": "formal_scope",
+        "rationale": "Only upward transition retained"
+      }
+    ]
+  },
+  "indices": {
+    "grain_l": "l_default",
+    "boundary_beta": "b0",
+    "continuity_omega": "Omega_default",
+    "contract_id": "htv_q_lamp",
+    "standard_or_metric": null
+  },
+  "ledger": {
+    "prior_entries": [
+      {
+        "entry_id": "e1",
+        "timestamp_event": "t1",
+        "indices": {
+          "grain_l": "l_default",
+          "boundary_beta": "b0",
+          "continuity_omega": "Omega_default",
+          "contract_id": "htv_q_lamp",
+          "standard_or_metric": null
+        },
+        "contract_pairs": [
+          [
+            "id",
+            "b0"
+          ],
+          [
+            "toggle",
+            "b0"
+          ],
+          [
+            "old",
+            "b0"
+          ]
+        ],
+        "scope_exclusions": [],
+        "normal_conditions_desc": "ordinary operation",
+        "failure_events_preceding": []
+      }
+    ],
+    "new_entry": {
+      "entry_id": "e2",
+      "timestamp_event": "t2",
+      "indices": {
+        "grain_l": "l_default",
+        "boundary_beta": "b0",
+        "continuity_omega": "Omega_default",
+        "contract_id": "htv_q_lamp",
+        "standard_or_metric": null
+      },
+      "contract_pairs": [
+        [
+          "id",
+          "b0"
+        ],
+        [
+          "toggle",
+          "b0"
+        ]
+      ],
+      "scope_exclusions": [
+        {
+          "edit_id": "old",
+          "reason_kind": "formal_scope",
+          "rationale": "Only upward transition retained"
+        }
+      ],
+      "normal_conditions_desc": "ordinary operation",
+      "failure_events_preceding": []
+    }
+  }
+}

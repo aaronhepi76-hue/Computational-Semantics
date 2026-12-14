@@ -1,0 +1,1179 @@
+{
+  "C01": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Bundled example",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "ident": "identified",
+      "Bulb": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "ident": "identified"
+    }
+  },
+  "C02": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Full IR round trip",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Bulb": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "C03": {
+    "kind": "control",
+    "group": "reference",
+    "title": "No active commitments",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "not_settled"
+    },
+    "observed": {
+      "status": "not_settled",
+      "clamp": false
+    }
+  },
+  "C04": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Identity alone",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "not_settled"
+    },
+    "observed": {
+      "status": "not_settled",
+      "clamp": false,
+      "Bulb": "unknown",
+      "K_sw": "unknown",
+      "Relay": "unknown"
+    }
+  },
+  "C05": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Inverted bulb",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "C06": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Two inversions cancel",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "C07": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Explicit answer at the boundary",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "non_circularity_defect"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "non_circularity_defect"
+    }
+  },
+  "C08": {
+    "kind": "control",
+    "group": "diagnostics",
+    "title": "Unstated relay",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "unsettled"
+    },
+    "observed": {
+      "status": "unsettled",
+      "clamp": false,
+      "Bulb": "not_settled",
+      "K_sw": "not_settled",
+      "Relay": "not_settled"
+    }
+  },
+  "C09": {
+    "kind": "control",
+    "group": "clamp",
+    "title": "Disconnected preset",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "clamp": true
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": true,
+      "Answer": "refuted",
+      "Coin": "refuted",
+      "ce": "non_circularity_defect"
+    }
+  },
+  "C10": {
+    "kind": "control",
+    "group": "clamp",
+    "title": "Genuine bridge plus preset",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "idle"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "idle",
+      "Bridge": "held",
+      "Coin": "held"
+    }
+  },
+  "F01": {
+    "kind": "finding",
+    "group": "clamp",
+    "title": "Tautology hides a preset",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held",
+      "Coin": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held",
+      "Coin": "held"
+    }
+  },
+  "F02": {
+    "kind": "finding",
+    "group": "clamp",
+    "title": "Unused input changes the verdict",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held",
+      "Coin": "held"
+    }
+  },
+  "F03": {
+    "kind": "finding",
+    "group": "clamp",
+    "title": "An always-true bridge gets credit",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "held",
+      "Bridge": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "held",
+      "Bridge": "held",
+      "Coin": "held"
+    }
+  },
+  "F04": {
+    "kind": "finding",
+    "group": "warnings",
+    "title": "Renaming ports loses the warning",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "idle"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "idle",
+      "Bridge": "held",
+      "Coin": "held"
+    }
+  },
+  "F05": {
+    "kind": "finding",
+    "group": "warnings",
+    "title": "A tautology triggers a clamp warning",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": true,
+      "Idle": "idle"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": true,
+      "Bulb": "held",
+      "Idle": "idle",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "L01": {
+    "kind": "limit",
+    "group": "clamp",
+    "title": "Strict mode accepts the preset",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "clamp": true
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "held",
+      "Coin": "idle"
+    }
+  },
+  "C11": {
+    "kind": "control",
+    "group": "symbols",
+    "title": "Independent bits versus equal bits",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ident": "ambiguous"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "R": "refuted",
+      "Relay": "refuted",
+      "ident": "ambiguous",
+      "ce": "f1_counterexample"
+    }
+  },
+  "F06": {
+    "kind": "finding",
+    "group": "symbols",
+    "title": "Two distinct port IDs share one solver variable",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "ident": "identified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "R": "idle",
+      "Relay": "held",
+      "ident": "identified"
+    }
+  },
+  "F07": {
+    "kind": "finding",
+    "group": "evidence",
+    "title": "Irrational witnesses exported as exact rationals",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "ident": "ambiguous"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "Root": "idle",
+      "ident": "ambiguous"
+    }
+  },
+  "C12": {
+    "kind": "control",
+    "group": "routes",
+    "title": "Three parallel bulbs",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Bulb": "two_routes",
+      "arity": 3
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "B2": "two_routes",
+      "B3": "two_routes",
+      "Bulb": "two_routes",
+      "K_sw": "held",
+      "Relay": "held",
+      "arity": 3
+    }
+  },
+  "F08": {
+    "kind": "finding",
+    "group": "routes",
+    "title": "Two routes of arity one",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Direct": "two_routes",
+      "arity": 1,
+      "Relay": "idle"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "B2": "idle",
+      "Bulb": "idle",
+      "Direct": "two_routes",
+      "K_sw": "held",
+      "R2": "idle",
+      "Relay": "idle",
+      "arity": 1
+    }
+  },
+  "F09": {
+    "kind": "finding",
+    "group": "routes",
+    "title": "Two direct routes hide a serial route",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "D1": "two_routes",
+      "arity": 2,
+      "Relay": "idle",
+      "Bulb": "idle"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "idle",
+      "D1": "two_routes",
+      "D2": "two_routes",
+      "K_sw": "held",
+      "Relay": "idle",
+      "arity": 2
+    }
+  },
+  "F10": {
+    "kind": "finding",
+    "group": "routes",
+    "title": "Independent groups give a tautology backup credit",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Idle": "two_routes",
+      "arity": 7
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "B2": "two_routes",
+      "B3": "two_routes",
+      "Bulb": "two_routes",
+      "Idle": "two_routes",
+      "K_sw": "held",
+      "R2": "two_routes",
+      "R3": "two_routes",
+      "Relay": "two_routes",
+      "arity": 7
+    }
+  },
+  "C13": {
+    "kind": "control",
+    "group": "dual",
+    "title": "Opposite dual model",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "refuted"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "refuted"
+    }
+  },
+  "F11": {
+    "kind": "finding",
+    "group": "dual",
+    "title": "Empty dual contract earns a certificate",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "certified"
+    }
+  },
+  "F12": {
+    "kind": "finding",
+    "group": "dual",
+    "title": "Zero components compared in both directions",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "certified"
+    }
+  },
+  "L02": {
+    "kind": "limit",
+    "group": "dual",
+    "title": "Partial glossary compares only shared parts",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "certified"
+    }
+  },
+  "L03": {
+    "kind": "limit",
+    "group": "dual",
+    "title": "Only the first boundary is checked by default",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "certified"
+    }
+  },
+  "C14": {
+    "kind": "control",
+    "group": "dual",
+    "title": "Explicit second boundary",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "dual": "refuted"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "dual": "refuted"
+    }
+  },
+  "F13": {
+    "kind": "finding",
+    "group": "scope",
+    "title": "Missing baseline at the second boundary",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "C15": {
+    "kind": "control",
+    "group": "history",
+    "title": "Post-failure subset",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "non_vacuity_defect"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "non_vacuity_defect"
+    }
+  },
+  "F14": {
+    "kind": "finding",
+    "group": "history",
+    "title": "Replace a failed pair with an unrelated one",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "F15": {
+    "kind": "finding",
+    "group": "history",
+    "title": "Declared ledger and actual scope disagree",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "F16": {
+    "kind": "finding",
+    "group": "history",
+    "title": "Ledger uses a fresh ID while the verdict keeps the old ID",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "F17": {
+    "kind": "finding",
+    "group": "history",
+    "title": "Verdict and ledger append disagree",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "F18": {
+    "kind": "finding",
+    "group": "history",
+    "title": "Duplicate ledger entry ID",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "C16": {
+    "kind": "control",
+    "group": "history",
+    "title": "Fresh contract ID on both sides",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "C17": {
+    "kind": "control",
+    "group": "scope",
+    "title": "Silent omission",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "non_vacuity_defect"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "non_vacuity_defect"
+    }
+  },
+  "F19": {
+    "kind": "finding",
+    "group": "scope",
+    "title": "The string false enables exclusions",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F20": {
+    "kind": "finding",
+    "group": "scope",
+    "title": "Phantom scope condition",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Bulb": "held_if"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "F21": {
+    "kind": "finding",
+    "group": "scope",
+    "title": "Included edit also counts as excluded",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Bulb": "held_if"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held_if",
+      "K_sw": "held_if",
+      "Relay": "held_if"
+    }
+  },
+  "L04": {
+    "kind": "limit",
+    "group": "builder",
+    "title": "The builder expands an explicit active set",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "Bulb": "held",
+      "K_sw": "held"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F22": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "Misspelled candidate silently becomes a self-check",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F23": {
+    "kind": "finding",
+    "group": "binding",
+    "title": "Full transport names unrelated organizations",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "L05": {
+    "kind": "limit",
+    "group": "binding",
+    "title": "Object handles are not resolved",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F24": {
+    "kind": "finding",
+    "group": "parser",
+    "title": "Division by zero disappears under exponent zero",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F25": {
+    "kind": "finding",
+    "group": "parser",
+    "title": "Undeclared free name disappears under exponent zero",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F26": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "Empty boundary list is replaced",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F27": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "Duplicate components silently overwrite",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F28": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "Extra partition coordinates vanish",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F29": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "Conflicting partition labels are accepted",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F30": {
+    "kind": "finding",
+    "group": "builder",
+    "title": "A three-element contract pair is truncated",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "F31": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "Invalid question reported as a refutation",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "FootprintViolationError"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "FootprintViolationError"
+    }
+  },
+  "F32": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "Unstated relay plus diagnostic loses the report",
+    "returncode": 1,
+    "match": true,
+    "expected": {
+      "error": "CFSIRError"
+    },
+    "observed": {
+      "error": "CFSIRError"
+    }
+  },
+  "F33": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "Serialized Boolean observations fail to load",
+    "returncode": 1,
+    "match": true,
+    "expected": {
+      "error": "CFSIRError"
+    },
+    "observed": {
+      "error": "CFSIRError"
+    }
+  },
+  "F34": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "Real observation read as an enum",
+    "returncode": 1,
+    "match": true,
+    "expected": {
+      "error": "FragmentViolationError"
+    },
+    "observed": {
+      "error": "FragmentViolationError"
+    }
+  },
+  "F35": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "One invalid diagnostic discards earlier results",
+    "returncode": 1,
+    "match": true,
+    "expected": {
+      "error": "CFSIRError"
+    },
+    "observed": {
+      "error": "CFSIRError"
+    }
+  },
+  "F36": {
+    "kind": "finding",
+    "group": "diagnostics",
+    "title": "Bad optional input suppresses the empty-set stop",
+    "returncode": 1,
+    "match": true,
+    "expected": {
+      "error": "KeyError"
+    },
+    "observed": {
+      "error": "KeyError"
+    }
+  },
+  "F37": {
+    "kind": "finding",
+    "group": "parser",
+    "title": "Duplicate JSON candidate keys lose the first model",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held"
+    }
+  },
+  "C18": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Inconsistent semantics modes",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "CFSIRError"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "Relay": "refuted",
+      "ce": "CFSIRError"
+    }
+  },
+  "C19": {
+    "kind": "control",
+    "group": "reference",
+    "title": "Impossible observation",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "ident": "obs_infeasible"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "Relay": "held",
+      "ident": "obs_infeasible"
+    }
+  },
+  "C20": {
+    "kind": "control",
+    "group": "symbols",
+    "title": "Query the independent bit directly",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ident": "ambiguous"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "Bulb": "refuted",
+      "K_sw": "refuted",
+      "R": "refuted",
+      "Relay": "refuted",
+      "ident": "ambiguous",
+      "ce": "f1_counterexample"
+    }
+  },
+  "F38": {
+    "kind": "finding",
+    "group": "symbols",
+    "title": "The main answer itself differs under both edits",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified",
+      "ident": "identified",
+      "clamp": false
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "Bulb": "held",
+      "K_sw": "held",
+      "R": "held",
+      "Relay": "held",
+      "ident": "identified"
+    }
+  },
+  "C21": {
+    "kind": "control",
+    "group": "precision",
+    "title": "Exact decimal string",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    },
+    "observed": {
+      "status": "refuted",
+      "clamp": false,
+      "K": "refuted",
+      "R": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "F39": {
+    "kind": "finding",
+    "group": "precision",
+    "title": "JSON number loses the deciding digit",
+    "returncode": 0,
+    "match": true,
+    "expected": {
+      "status": "certified"
+    },
+    "observed": {
+      "status": "certified",
+      "clamp": false,
+      "K": "held",
+      "R": "held"
+    }
+  }
+}

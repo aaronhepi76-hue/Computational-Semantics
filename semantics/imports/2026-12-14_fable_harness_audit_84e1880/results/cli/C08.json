@@ -1,0 +1,59 @@
+{
+  "account_details": {
+    "A": "unsettled",
+    "Account": "unsettled",
+    "ExposureComplete": "true",
+    "F1": "unsettled",
+    "F2": "unsettled",
+    "NonCircular": "unsettled",
+    "NonVacuous": "unsettled",
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "unsettled",
+      "Account": "unsettled",
+      "ExposureComplete": "true",
+      "F1": "unsettled",
+      "F2": "unsettled",
+      "NonCircular": "unsettled",
+      "NonVacuous": "unsettled"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "unsettled_reasons": [
+      "unstated_rel:switch_lamp_target:Relay@id,b0:pending formalisation",
+      "unstated_rel:switch_lamp_target:Relay@toggle,b0:pending formalisation"
+    ],
+    "warnings": []
+  },
+  "account_status": "unsettled",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "whole account status=unsettled",
+      "mark": "not_settled"
+    },
+    "K_sw": {
+      "change_tried": "whole account status=unsettled",
+      "mark": "not_settled"
+    },
+    "Relay": {
+      "change_tried": "whole account status=unsettled",
+      "mark": "not_settled"
+    }
+  },
+  "conjunct_status": {
+    "A": "unsettled",
+    "Account": "unsettled",
+    "ExposureComplete": "true",
+    "F1": "unsettled",
+    "F2": "unsettled",
+    "NonCircular": "unsettled",
+    "NonVacuous": "unsettled"
+  },
+  "counterexample": null,
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

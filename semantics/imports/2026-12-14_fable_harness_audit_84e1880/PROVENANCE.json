@@ -1,0 +1,23 @@
+{
+  "method": "LLM-assisted local testing, 2026-12-14",
+  "repository": "https://github.com/aaronhepi76-hue/Computational-Semantics.git",
+  "branch": "claude/symbolic-cognition-literature-review-a8q2bq",
+  "commit": "84e1880c021fe6f707640ea8fd0340e530f22fb4",
+  "tree": "afec10a563a0a38d4371cb25f9599885e73fa220",
+  "tracked_files_verified_against_git_blobs": 970,
+  "attachment": {
+    "file": "original/hard-to-vary-retrofitted _1_.zip",
+    "sha256": "c5b86f5787cb6d68d7737aca2495a2c244769bd4c3ed2d85abc4ed0ccf0a0d8e",
+    "files": 27
+  },
+  "python_versions": [
+    "3.12.14",
+    "3.12.16"
+  ],
+  "dependencies": "results/tested-packages.txt",
+  "upstream_command": "FABLE_SLA_SCALE=2.0 make test-harness HARNESS_PYTHON=../venv/bin/python",
+  "upstream_recheck": "python run.py --upstream",
+  "audit": "python run.py",
+  "repair_tests": "python run.py --regressions",
+  "scope": "Local functional checks of the unmodified kernel, IR, attached checker and relevant documentation. No Git metadata, interpreter or dependency cache included."
+}

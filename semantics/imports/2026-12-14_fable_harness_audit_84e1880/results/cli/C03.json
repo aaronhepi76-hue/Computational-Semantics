@@ -1,0 +1,21 @@
+{
+  "account_status": "not_settled",
+  "candidate_id": "cand_default",
+  "component_marks": {},
+  "conjunct_status": {
+    "A": "unsettled",
+    "Account": "unsettled",
+    "ExposureComplete": "unsettled",
+    "F1": "unsettled",
+    "F2": "unsettled",
+    "NonCircular": "unsettled",
+    "NonVacuous": "false"
+  },
+  "counterexample": null,
+  "honest_stop": "Not settled: empty_active_gamma, because a check with no varying intervention or working part tests nothing and cannot earn a pass.",
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

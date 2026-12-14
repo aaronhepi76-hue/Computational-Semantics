@@ -1,0 +1,35 @@
+{
+  "mode": "default",
+  "checks": 5807,
+  "counts": {
+    "diagnostic.id.None": 32,
+    "diagnostic.id.False": 32,
+    "diagnostic.id.True": 32,
+    "F1": 512,
+    "F2": 512,
+    "A.production": 512,
+    "A.partition": 512,
+    "A.id": 512,
+    "A.fixed_id": 512,
+    "A.fibre": 512,
+    "A.features": 512,
+    "A.fixed_features": 512,
+    "A.consistency": 512,
+    "A.rule": 256,
+    "A.purpose": 256,
+    "witness": 31,
+    "diagnostic.on.None": 16,
+    "diagnostic.on.False": 16,
+    "diagnostic.on.True": 16
+  },
+  "status_counts": {
+    "obs_infeasible": 57,
+    "certified": 1798,
+    "refuted": 3834,
+    "identified": 56,
+    "ambiguous": 31,
+    "valid": 31
+  },
+  "disagreements": 0,
+  "by_check": {}
+}

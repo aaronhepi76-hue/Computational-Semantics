@@ -1,0 +1,114 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": {
+      "sw": "bool",
+      "mid": "bool",
+      "lamp": "bool",
+      "x": "bool",
+      "x\u0000free": "bool"
+    },
+    "knobs": [
+      {
+        "comp_id": "K_sw",
+        "port_id": "sw",
+        "edit_id": "toggle",
+        "values": [
+          true
+        ],
+        "baseline": [
+          false
+        ]
+      }
+    ],
+    "relations": {
+      "Relay": "mid == sw",
+      "Bulb": "lamp == mid",
+      "R": {
+        "rows": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "components": {
+      "R": [
+        "x",
+        "x\u0000free"
+      ]
+    }
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "query": [
+      "lamp"
+    ]
+  },
+  "candidate": {
+    "model_org": {
+      "org_id": "M",
+      "ports": {
+        "sw": "bool",
+        "mid": "bool",
+        "lamp": "bool",
+        "x": "bool",
+        "x\u0000free": "bool"
+      },
+      "knobs": [
+        {
+          "comp_id": "K_sw",
+          "port_id": "sw",
+          "edit_id": "toggle",
+          "values": [
+            true
+          ],
+          "baseline": [
+            false
+          ]
+        }
+      ],
+      "relations": {
+        "Relay": "mid == sw",
+        "Bulb": "lamp == mid",
+        "R": {
+          "rows": [
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "components": {
+        "R": [
+          "x",
+          "x\u0000free"
+        ]
+      }
+    }
+  },
+  "identifiability": {
+    "feature": "x\u0000free",
+    "obs_ports": [
+      "x"
+    ]
+  }
+}

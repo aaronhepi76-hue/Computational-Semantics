@@ -1,0 +1,151 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "true",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "true",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "certified",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "relaxed 'Bulb'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "boundary_id": "b0",
+        "defect_kind": "answer_mismatch",
+        "edit_id": "id",
+        "kind": "query_pushforward_cex",
+        "pi_val": null,
+        "psi_z1": "<extra in E|Gamma>",
+        "psi_z2": "(True)",
+        "z1_witness": [],
+        "z2_witness": [
+          {
+            "port_id": "lamp\u0000free",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          }
+        ]
+      },
+      "mark": "held"
+    },
+    "K_sw": {
+      "change_tried": "relaxed 'K_sw'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "boundary_id": "b0",
+        "defect_kind": "answer_mismatch",
+        "edit_id": "id",
+        "kind": "query_pushforward_cex",
+        "pi_val": null,
+        "psi_z1": "<extra in E|Gamma>",
+        "psi_z2": "(True)",
+        "z1_witness": [],
+        "z2_witness": [
+          {
+            "port_id": "lamp\u0000free",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          }
+        ]
+      },
+      "mark": "held"
+    },
+    "R": {
+      "change_tried": "relaxed 'R'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "clamping_comps": [],
+        "factor_comps": [],
+        "failed_clause": "NC-1",
+        "kind": "non_circularity_defect",
+        "reason": "No port in E|Gamma corresponds to queried ports V_{Q, D}."
+      },
+      "mark": "held"
+    },
+    "Relay": {
+      "change_tried": "relaxed 'Relay'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "boundary_id": "b0",
+        "defect_kind": "answer_mismatch",
+        "edit_id": "id",
+        "kind": "query_pushforward_cex",
+        "pi_val": null,
+        "psi_z1": "<extra in E|Gamma>",
+        "psi_z2": "(True)",
+        "z1_witness": [],
+        "z2_witness": [
+          {
+            "port_id": "lamp\u0000free",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          }
+        ]
+      },
+      "mark": "held"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "true",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true"
+  },
+  "counterexample": null,
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "identifiability": [
+    {
+      "boundary_id": "b0",
+      "details": {
+        "boundary_id": "b0",
+        "edit_id": "id",
+        "obs_ports": [
+          "lamp"
+        ],
+        "obs_values": null,
+        "org_id": "switch_lamp_target",
+        "target_ports": [
+          "lamp\u0000free"
+        ]
+      },
+      "edit_id": "id",
+      "identified": true,
+      "obs_feasible": true,
+      "obs_ports": [
+        "lamp"
+      ],
+      "status": "identified",
+      "target_ports": [
+        "lamp\u0000free"
+      ],
+      "witness_pair": null
+    }
+  ],
+  "model_org_id": "incomplete",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

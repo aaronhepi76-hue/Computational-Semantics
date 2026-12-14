@@ -1,0 +1,473 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": [
+      {
+        "port_id": "sw",
+        "sort": {
+          "kind": "bool"
+        }
+      },
+      {
+        "port_id": "mid",
+        "sort": {
+          "kind": "bool"
+        }
+      },
+      {
+        "port_id": "lamp",
+        "sort": {
+          "kind": "bool"
+        }
+      }
+    ],
+    "components": [
+      {
+        "comp_id": "K_sw",
+        "footprint": [
+          "sw"
+        ]
+      },
+      {
+        "comp_id": "Relay",
+        "footprint": [
+          "sw",
+          "mid"
+        ]
+      },
+      {
+        "comp_id": "Bulb",
+        "footprint": [
+          "mid",
+          "lamp"
+        ]
+      }
+    ],
+    "boundaries": [
+      "b0"
+    ],
+    "identity_edit": "id",
+    "edits": [
+      {
+        "edit_id": "id",
+        "repl": [],
+        "edit_tag": {
+          "kind": "identity"
+        }
+      },
+      {
+        "edit_id": "toggle",
+        "repl": [
+          "K_sw"
+        ],
+        "edit_tag": {
+          "kind": "port_set",
+          "port_id": "sw",
+          "assigned_comp_id": "K_sw",
+          "target_values": [
+            {
+              "kind": "bool",
+              "value": true
+            }
+          ]
+        }
+      }
+    ],
+    "compose_table": [],
+    "relations": [
+      {
+        "comp_id": "K_sw",
+        "edit_id": "id",
+        "boundary_id": "b0",
+        "spec": {
+          "kind": "ext_rel",
+          "rows": [
+            [
+              {
+                "kind": "bool",
+                "value": false
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "comp_id": "K_sw",
+        "edit_id": "toggle",
+        "boundary_id": "b0",
+        "spec": {
+          "kind": "ext_rel",
+          "rows": [
+            [
+              {
+                "kind": "bool",
+                "value": true
+              }
+            ]
+          ]
+        }
+      },
+      {
+        "comp_id": "Relay",
+        "edit_id": "id",
+        "boundary_id": "b0",
+        "spec": {
+          "kind": "smt_rel",
+          "fragment": "QF_LIA",
+          "expr": {
+            "nodes": [
+              {
+                "kind": "var",
+                "port_id": "mid"
+              },
+              {
+                "kind": "var",
+                "port_id": "sw"
+              },
+              {
+                "kind": "binop",
+                "op": "eq",
+                "left": 0,
+                "right": 1
+              }
+            ],
+            "root_idx": 2
+          }
+        }
+      },
+      {
+        "comp_id": "Bulb",
+        "edit_id": "id",
+        "boundary_id": "b0",
+        "spec": {
+          "kind": "smt_rel",
+          "fragment": "QF_LIA",
+          "expr": {
+            "nodes": [
+              {
+                "kind": "var",
+                "port_id": "lamp"
+              },
+              {
+                "kind": "var",
+                "port_id": "mid"
+              },
+              {
+                "kind": "binop",
+                "op": "eq",
+                "left": 0,
+                "right": 1
+              }
+            ],
+            "root_idx": 2
+          }
+        }
+      }
+    ]
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "org_handle": "switch_lamp_target",
+    "baseline_boundary": "b0",
+    "contract_pairs": [
+      [
+        "id",
+        "b0"
+      ],
+      [
+        "toggle",
+        "b0"
+      ]
+    ],
+    "scope_exclusions": [],
+    "query": {
+      "kind": "production",
+      "target_ports": [
+        "lamp"
+      ],
+      "partition_map": null
+    },
+    "obligations_O": [],
+    "contract_provenance": "declared",
+    "inferred_respect": "production",
+    "cfs_semantics_mode": "strengthened_v1"
+  },
+  "candidate": {
+    "candidate_id": "cand_default",
+    "question_handle": "q_lamp",
+    "model_org": {
+      "org_id": "switch_lamp_target",
+      "ports": [
+        {
+          "port_id": "sw",
+          "sort": {
+            "kind": "bool"
+          }
+        },
+        {
+          "port_id": "mid",
+          "sort": {
+            "kind": "bool"
+          }
+        },
+        {
+          "port_id": "lamp",
+          "sort": {
+            "kind": "bool"
+          }
+        }
+      ],
+      "components": [
+        {
+          "comp_id": "K_sw",
+          "footprint": [
+            "sw"
+          ]
+        },
+        {
+          "comp_id": "Relay",
+          "footprint": [
+            "sw",
+            "mid"
+          ]
+        },
+        {
+          "comp_id": "Bulb",
+          "footprint": [
+            "mid",
+            "lamp"
+          ]
+        }
+      ],
+      "boundaries": [
+        "b0"
+      ],
+      "identity_edit": "id",
+      "edits": [
+        {
+          "edit_id": "id",
+          "repl": [],
+          "edit_tag": {
+            "kind": "identity"
+          }
+        },
+        {
+          "edit_id": "toggle",
+          "repl": [
+            "K_sw"
+          ],
+          "edit_tag": {
+            "kind": "port_set",
+            "port_id": "sw",
+            "assigned_comp_id": "K_sw",
+            "target_values": [
+              {
+                "kind": "bool",
+                "value": true
+              }
+            ]
+          }
+        }
+      ],
+      "compose_table": [],
+      "relations": [
+        {
+          "comp_id": "K_sw",
+          "edit_id": "id",
+          "boundary_id": "b0",
+          "spec": {
+            "kind": "ext_rel",
+            "rows": [
+              [
+                {
+                  "kind": "bool",
+                  "value": false
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "comp_id": "K_sw",
+          "edit_id": "toggle",
+          "boundary_id": "b0",
+          "spec": {
+            "kind": "ext_rel",
+            "rows": [
+              [
+                {
+                  "kind": "bool",
+                  "value": true
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "comp_id": "Relay",
+          "edit_id": "id",
+          "boundary_id": "b0",
+          "spec": {
+            "kind": "smt_rel",
+            "fragment": "QF_LIA",
+            "expr": {
+              "nodes": [
+                {
+                  "kind": "var",
+                  "port_id": "mid"
+                },
+                {
+                  "kind": "var",
+                  "port_id": "sw"
+                },
+                {
+                  "kind": "binop",
+                  "op": "eq",
+                  "left": 0,
+                  "right": 1
+                }
+              ],
+              "root_idx": 2
+            }
+          }
+        },
+        {
+          "comp_id": "Bulb",
+          "edit_id": "id",
+          "boundary_id": "b0",
+          "spec": {
+            "kind": "smt_rel",
+            "fragment": "QF_LIA",
+            "expr": {
+              "nodes": [
+                {
+                  "kind": "var",
+                  "port_id": "lamp"
+                },
+                {
+                  "kind": "var",
+                  "port_id": "mid"
+                },
+                {
+                  "kind": "binop",
+                  "op": "eq",
+                  "left": 0,
+                  "right": 1
+                }
+              ],
+              "root_idx": 2
+            }
+          }
+        }
+      ]
+    },
+    "transport": {
+      "transport_id": "tr_default",
+      "src_org_id": "wrong_source",
+      "dst_org_id": "wrong_model",
+      "tau": [
+        {
+          "src_edit": "id",
+          "dst_edit": "id"
+        },
+        {
+          "src_edit": "toggle",
+          "dst_edit": "toggle"
+        }
+      ],
+      "sigma": [
+        {
+          "src_boundary": "b0",
+          "dst_boundary": "b0"
+        }
+      ],
+      "lam": [
+        {
+          "model_comp": "K_sw",
+          "target_comps": [
+            "K_sw"
+          ]
+        },
+        {
+          "model_comp": "Relay",
+          "target_comps": [
+            "Relay"
+          ]
+        },
+        {
+          "model_comp": "Bulb",
+          "target_comps": [
+            "Bulb"
+          ]
+        }
+      ],
+      "pi": [
+        {
+          "target_port": "sw",
+          "source_ports": [
+            "sw"
+          ],
+          "value_map": null,
+          "expr_map": {
+            "nodes": [
+              {
+                "kind": "var",
+                "port_id": "sw"
+              }
+            ],
+            "root_idx": 0
+          }
+        },
+        {
+          "target_port": "mid",
+          "source_ports": [
+            "mid"
+          ],
+          "value_map": null,
+          "expr_map": {
+            "nodes": [
+              {
+                "kind": "var",
+                "port_id": "mid"
+              }
+            ],
+            "root_idx": 0
+          }
+        },
+        {
+          "target_port": "lamp",
+          "source_ports": [
+            "lamp"
+          ],
+          "value_map": null,
+          "expr_map": {
+            "nodes": [
+              {
+                "kind": "var",
+                "port_id": "lamp"
+              }
+            ],
+            "root_idx": 0
+          }
+        }
+      ]
+    },
+    "active_gamma": [
+      "K_sw",
+      "Relay",
+      "Bulb"
+    ],
+    "subnetwork_background": [],
+    "assembly_background": [],
+    "boundary_ans_ports_e": [],
+    "author_boundary_tag": "inside_beta",
+    "cfs_semantics_mode": "strengthened_v1"
+  },
+  "indices": {
+    "grain_l": "l_default",
+    "boundary_beta": "b0",
+    "continuity_omega": "Omega_default",
+    "contract_id": "htv_q_lamp",
+    "standard_or_metric": null
+  }
+}

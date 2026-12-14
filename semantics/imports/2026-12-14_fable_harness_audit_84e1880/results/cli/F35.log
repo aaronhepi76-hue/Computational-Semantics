@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 835, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 829, in main
+    report = evaluate_spec(data)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 820, in evaluate_spec
+    _run_optional_diagnostics(out, target_org, ident_entries, dual_cfg)
+  File "/workspace/Fable-audit/hard-to-vary/scripts/htv_fable_check.py", line 318, in _run_optional_diagnostics
+    rep = check_identifiability(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/Fable-audit/source/src/fable_harness/kernel/f2_a_nc_nv.py", line 5687, in check_identifiability
+    raise CFSIRError(
+fable_harness.ir.errors.CFSIRError: Target feature port 'bad_port' not found in organization 'switch_lamp_target'.
+

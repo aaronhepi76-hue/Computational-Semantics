@@ -1,0 +1,31 @@
+{
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "K_sw": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "Relay": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "Account": "false"
+  },
+  "counterexample": {
+    "details": {},
+    "kind": "CFSIRError",
+    "message": "Semantics mode mismatch between QuestionIR 'q_lamp' ('strict_baseline') and CandidateAccountIR 'cand_default' ('strengthened_v1'). Align both declarations to the same mode."
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

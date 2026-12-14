@@ -1,0 +1,642 @@
+{
+  "C01": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Bundled example",
+    "reason": "The lamp follows the switch and the observation determines the feature.",
+    "match": {
+      "status": "certified",
+      "ident": "identified",
+      "Bulb": "held"
+    }
+  },
+  "C02": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Full IR round trip",
+    "reason": "The full serialized lamp should agree with the compact lamp.",
+    "match": {
+      "status": "certified",
+      "Bulb": "held"
+    }
+  },
+  "C03": {
+    "group": "reference",
+    "kind": "control",
+    "title": "No active commitments",
+    "reason": "The attachment should stop before assigning credit.",
+    "match": {
+      "status": "not_settled"
+    }
+  },
+  "C04": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Identity alone",
+    "reason": "No intervention is available.",
+    "match": {
+      "status": "not_settled"
+    }
+  },
+  "C05": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Inverted bulb",
+    "reason": "Only the candidate reverses the lamp.",
+    "match": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "C06": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Two inversions cancel",
+    "reason": "The final lamp agrees, but the relay is wrong.",
+    "match": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "C07": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Explicit answer at the boundary",
+    "reason": "The boundary copy should be rejected.",
+    "match": {
+      "status": "refuted",
+      "ce": "non_circularity_defect"
+    }
+  },
+  "C08": {
+    "group": "diagnostics",
+    "kind": "control",
+    "title": "Unstated relay",
+    "reason": "The lack of a relay law should remain unresolved.",
+    "match": {
+      "status": "unsettled"
+    }
+  },
+  "C09": {
+    "group": "clamp",
+    "kind": "control",
+    "title": "Disconnected preset",
+    "reason": "Two independent switches change together. The second one directly fixes y.",
+    "match": {
+      "status": "refuted",
+      "clamp": true
+    }
+  },
+  "C10": {
+    "group": "clamp",
+    "kind": "control",
+    "title": "Genuine bridge plus preset",
+    "reason": "The bridge x = y derives y without the preset. Expect a warning and no backup credit for the preset.",
+    "match": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "idle"
+    }
+  },
+  "F01": {
+    "group": "clamp",
+    "kind": "finding",
+    "title": "Tautology hides a preset",
+    "reason": "The same preset as C09 gains a reference to x that is true for both values. Its output is independent of x. The certificate and both held marks survive without a warning.",
+    "match": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held",
+      "Coin": "held"
+    }
+  },
+  "F02": {
+    "group": "clamp",
+    "kind": "finding",
+    "title": "Unused input changes the verdict",
+    "reason": "Only the declared footprint of Answer changes from C09. Neither law reads x. All four possible assignments give exactly the same results as before.",
+    "match": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "held"
+    }
+  },
+  "F03": {
+    "group": "clamp",
+    "kind": "finding",
+    "title": "An always-true bridge gets credit",
+    "reason": "The added bridge excludes zero rows. All three components earn held marks, including the preset, even though the warning recognizes it.",
+    "match": {
+      "status": "certified",
+      "clamp": true,
+      "Answer": "held",
+      "Bridge": "held"
+    }
+  },
+  "F04": {
+    "group": "warnings",
+    "kind": "finding",
+    "title": "Renaming ports loses the warning",
+    "reason": "The one-to-one renaming of C10 maps x to a and y to b. The same preset is present and the warning disappears.",
+    "match": {
+      "status": "certified",
+      "clamp": false,
+      "Answer": "idle"
+    }
+  },
+  "F05": {
+    "group": "warnings",
+    "kind": "finding",
+    "title": "A tautology triggers a clamp warning",
+    "reason": "The law permits both possible lamp values, so it cannot force an output.",
+    "match": {
+      "status": "certified",
+      "clamp": true,
+      "Idle": "idle"
+    }
+  },
+  "L01": {
+    "group": "clamp",
+    "kind": "limit",
+    "title": "Strict mode accepts the preset",
+    "reason": "This weaker mode uses block removal and documents its warning. Compare C09. This is a known difference in the modes.",
+    "match": {
+      "status": "certified",
+      "clamp": true
+    }
+  },
+  "C11": {
+    "group": "symbols",
+    "kind": "control",
+    "title": "Independent bits versus equal bits",
+    "reason": "The model loses two rows of R and observing x leaves the other bit free.",
+    "match": {
+      "status": "refuted",
+      "ident": "ambiguous"
+    }
+  },
+  "F06": {
+    "group": "symbols",
+    "kind": "finding",
+    "title": "Two distinct port IDs share one solver variable",
+    "reason": "A legal JSON escape changes the second name in C11. The model still loses two rows, yet every account check passes and the independent bit is reported identified.",
+    "match": {
+      "status": "certified",
+      "ident": "identified"
+    }
+  },
+  "F07": {
+    "group": "evidence",
+    "kind": "finding",
+    "title": "Irrational witnesses exported as exact rationals",
+    "reason": "Ambiguity is correct. Neither reported rational satisfies x squared equals 2. The API evidence file gives the exact residuals.",
+    "match": {
+      "status": "certified",
+      "ident": "ambiguous"
+    }
+  },
+  "C12": {
+    "group": "routes",
+    "kind": "control",
+    "title": "Three parallel bulbs",
+    "reason": "Any one bulb is sufficient after the relay.",
+    "match": {
+      "status": "certified",
+      "Bulb": "two_routes",
+      "arity": 3
+    }
+  },
+  "F08": {
+    "group": "routes",
+    "kind": "finding",
+    "title": "Two routes of arity one",
+    "reason": "There are three paths. The direct path gets no partners and an arity of one. Both complete two-hop paths are labeled idle.",
+    "match": {
+      "status": "certified",
+      "Direct": "two_routes",
+      "arity": 1,
+      "Relay": "idle"
+    }
+  },
+  "F09": {
+    "group": "routes",
+    "kind": "finding",
+    "title": "Two direct routes hide a serial route",
+    "reason": "Removing D1 and D2 leaves the original working relay path. Neither original part is idle when that path is the only survivor.",
+    "match": {
+      "status": "certified",
+      "D1": "two_routes",
+      "arity": 2,
+      "Relay": "idle",
+      "Bulb": "idle"
+    }
+  },
+  "F10": {
+    "group": "routes",
+    "kind": "finding",
+    "title": "Independent groups give a tautology backup credit",
+    "reason": "No single component can rescue two serial stages. The checker groups all seven survivors together and calls the tautology a backup.",
+    "match": {
+      "status": "certified",
+      "Idle": "two_routes",
+      "arity": 7
+    }
+  },
+  "C13": {
+    "group": "dual",
+    "kind": "control",
+    "title": "Opposite dual model",
+    "reason": "The dual alone is refuted. The primary account remains valid.",
+    "match": {
+      "status": "certified",
+      "dual": "refuted"
+    }
+  },
+  "F11": {
+    "group": "dual",
+    "kind": "finding",
+    "title": "Empty dual contract earns a certificate",
+    "reason": "C13 still contains opposite bulb laws. An empty comparison provides no evidence for a match.",
+    "match": {
+      "status": "certified",
+      "dual": "certified"
+    }
+  },
+  "F12": {
+    "group": "dual",
+    "kind": "finding",
+    "title": "Zero components compared in both directions",
+    "reason": "The empty component glossary is accepted as a bijection. Both directions miss the inverted bulb.",
+    "match": {
+      "status": "certified",
+      "dual": "certified"
+    }
+  },
+  "L02": {
+    "group": "dual",
+    "kind": "limit",
+    "title": "Partial glossary compares only shared parts",
+    "reason": "There is no indication in the wrapper status that the differing bulb was omitted. This is a scoped F1 check.",
+    "match": {
+      "status": "certified",
+      "dual": "certified"
+    }
+  },
+  "L03": {
+    "group": "dual",
+    "kind": "limit",
+    "title": "Only the first boundary is checked by default",
+    "reason": "The models differ at b1, which is omitted from the default comparison. C14 includes it.",
+    "match": {
+      "status": "certified",
+      "dual": "certified"
+    }
+  },
+  "C14": {
+    "group": "dual",
+    "kind": "control",
+    "title": "Explicit second boundary",
+    "reason": "With the complete contract the differing bulb at b1 is detected.",
+    "match": {
+      "status": "certified",
+      "dual": "refuted"
+    }
+  },
+  "F13": {
+    "group": "scope",
+    "kind": "finding",
+    "title": "Missing baseline at the second boundary",
+    "reason": "The strengthened closure helper rejects this same contract. The account check certifies it.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "C15": {
+    "group": "history",
+    "kind": "control",
+    "title": "Post-failure subset",
+    "reason": "Dropping old while keeping the same contract ID is detected.",
+    "match": {
+      "status": "refuted",
+      "ce": "non_vacuity_defect"
+    }
+  },
+  "F14": {
+    "group": "history",
+    "kind": "finding",
+    "title": "Replace a failed pair with an unrelated one",
+    "reason": "The old pair is removed after failure and toggle is added. The ID is reused. A strict-subset test misses the removal.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F15": {
+    "group": "history",
+    "kind": "finding",
+    "title": "Declared ledger and actual scope disagree",
+    "reason": "The ledger claims the failed pair still belongs to the contract while the question excludes it.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F16": {
+    "group": "history",
+    "kind": "finding",
+    "title": "Ledger uses a fresh ID while the verdict keeps the old ID",
+    "reason": "Only the ledger gets the replacement ID. The actual indices still identify the old contract.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F17": {
+    "group": "history",
+    "kind": "finding",
+    "title": "Verdict and ledger append disagree",
+    "reason": "The official append operation rejects narrowing under the same ID even without failure events. The account accepts the entry.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F18": {
+    "group": "history",
+    "kind": "finding",
+    "title": "Duplicate ledger entry ID",
+    "reason": "The account accepts e1 twice. Appending this proposed entry to the same ledger raises a duplicate-ID error.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "C16": {
+    "group": "history",
+    "kind": "control",
+    "title": "Fresh contract ID on both sides",
+    "reason": "The ledger and verdict agree on a distinct claim after narrowing.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "C17": {
+    "group": "scope",
+    "kind": "control",
+    "title": "Silent omission",
+    "reason": "Boolean false leaves an admitted edit without an exclusion.",
+    "match": {
+      "status": "refuted",
+      "ce": "non_vacuity_defect"
+    }
+  },
+  "F19": {
+    "group": "scope",
+    "kind": "finding",
+    "title": "The string false enables exclusions",
+    "reason": "A nonempty string is interpreted as true. A single type change to C17 generates an unrequested scope exclusion.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F20": {
+    "group": "scope",
+    "kind": "finding",
+    "title": "Phantom scope condition",
+    "reason": "No edit named missing exists.",
+    "match": {
+      "status": "certified",
+      "Bulb": "held_if"
+    }
+  },
+  "F21": {
+    "group": "scope",
+    "kind": "finding",
+    "title": "Included edit also counts as excluded",
+    "reason": "The intervention is in both the contract and the exclusions. The mark becomes conditional even though the intervention was tested.",
+    "match": {
+      "status": "certified",
+      "Bulb": "held_if"
+    }
+  },
+  "L04": {
+    "group": "builder",
+    "kind": "limit",
+    "title": "The builder expands an explicit active set",
+    "reason": "Relay alone is submitted and all three parts end up active. The builder intentionally promotes components but the wrapper does not flag the change.",
+    "match": {
+      "status": "certified",
+      "Bulb": "held",
+      "K_sw": "held"
+    }
+  },
+  "F22": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "Misspelled candidate silently becomes a self-check",
+    "reason": "The inverted model in C05 is supplied under a misspelled top-level key. The result certifies the target against itself.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F23": {
+    "group": "binding",
+    "kind": "finding",
+    "title": "Full transport names unrelated organizations",
+    "reason": "Neither transport endpoint identifies the supplied organization. The full IR still certifies.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "L05": {
+    "group": "binding",
+    "kind": "limit",
+    "title": "Object handles are not resolved",
+    "reason": "The local kernel checks the supplied objects. No registry verifies either handle. An integrating driver needs to do this.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F24": {
+    "group": "parser",
+    "kind": "finding",
+    "title": "Division by zero disappears under exponent zero",
+    "reason": "Lowering the outer power returns one without validating its base. The formula parser rejects the unwrapped division.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F25": {
+    "group": "parser",
+    "kind": "finding",
+    "title": "Undeclared free name disappears under exponent zero",
+    "reason": "The same early return hides an invalid port name before footprint checks.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F26": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "Empty boundary list is replaced",
+    "reason": "An explicit empty list becomes b0 despite a nonempty-boundary check in the loader.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F27": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "Duplicate components silently overwrite",
+    "reason": "A second Relay declaration replaces a conflicting one before the unique-key validator sees the input.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F28": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "Extra partition coordinates vanish",
+    "reason": "Two values per row for one port are truncated before the kernel validates their lengths.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F29": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "Conflicting partition labels are accepted",
+    "reason": "The same output value has two labels. Reversing the rows changes the answer. See the API evidence.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F30": {
+    "group": "builder",
+    "kind": "finding",
+    "title": "A three-element contract pair is truncated",
+    "reason": "The compact parser drops unbound before IR validation.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "F31": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "Invalid question reported as a refutation",
+    "reason": "A nonexistent port causes a footprint error. The wrapper labels every component refuted, despite having tested no well-formed query.",
+    "match": {
+      "status": "refuted",
+      "ce": "FootprintViolationError"
+    }
+  },
+  "F32": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "Unstated relay plus diagnostic loses the report",
+    "reason": "C08 gives a valid unresolved report. An optional feature check raises an uncaught exception before JSON output.",
+    "match": {
+      "error": "CFSIRError"
+    }
+  },
+  "F33": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "Serialized Boolean observations fail to load",
+    "reason": "The equivalent compact Boolean works in C01. A full GroundBool mapping reaches a coercer that accepts neither mapping nor full JSON.",
+    "match": {
+      "error": "CFSIRError"
+    }
+  },
+  "F34": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "Real observation read as an enum",
+    "reason": "The primary account uses an exact half. The optional observation parser treats its rational string as an enum and aborts the CLI.",
+    "match": {
+      "error": "FragmentViolationError"
+    }
+  },
+  "F35": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "One invalid diagnostic discards earlier results",
+    "reason": "A valid primary verdict and first diagnostic are lost when the second feature is invalid.",
+    "match": {
+      "error": "CFSIRError"
+    }
+  },
+  "F36": {
+    "group": "diagnostics",
+    "kind": "finding",
+    "title": "Bad optional input suppresses the empty-set stop",
+    "reason": "An empty active set normally produces the stop in C03. An incomplete dual block causes a raw lookup error before the stop is emitted.",
+    "match": {
+      "error": "KeyError"
+    }
+  },
+  "F37": {
+    "group": "parser",
+    "kind": "finding",
+    "title": "Duplicate JSON candidate keys lose the first model",
+    "reason": "The raw file deliberately contains two candidate members. The last null replaces the inverted candidate and triggers a self-check.",
+    "match": {
+      "status": "certified"
+    }
+  },
+  "C18": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Inconsistent semantics modes",
+    "reason": "This branch catches the mismatch between the question and candidate.",
+    "match": {
+      "status": "refuted",
+      "ce": "CFSIRError"
+    }
+  },
+  "C19": {
+    "group": "reference",
+    "kind": "control",
+    "title": "Impossible observation",
+    "reason": "A lit lamp at baseline has no witness.",
+    "match": {
+      "status": "certified",
+      "ident": "obs_infeasible"
+    }
+  },
+  "C20": {
+    "group": "symbols",
+    "kind": "control",
+    "title": "Query the independent bit directly",
+    "reason": "The target admits both answers under both edits. The model permits only the value of lamp.",
+    "match": {
+      "status": "refuted",
+      "ident": "ambiguous"
+    }
+  },
+  "F38": {
+    "group": "symbols",
+    "kind": "finding",
+    "title": "The main answer itself differs under both edits",
+    "reason": "Only a port name changes from C20. Both target answers are possible each time. The candidate admits only false at baseline and only true after the toggle. The account and its query-fidelity check both certify.",
+    "match": {
+      "status": "certified",
+      "ident": "identified",
+      "clamp": false
+    }
+  },
+  "C21": {
+    "group": "precision",
+    "kind": "control",
+    "title": "Exact decimal string",
+    "reason": "The target sets x to 1.0000000000000001 and the model sets it to 1.0. The output equals x.",
+    "match": {
+      "status": "refuted",
+      "ce": "f1_counterexample"
+    }
+  },
+  "F39": {
+    "group": "precision",
+    "kind": "finding",
+    "title": "JSON number loses the deciding digit",
+    "reason": "Removing quotes from the exact decimal in C21 rounds it to 1.0 before conversion to a rational. The distinct changes collapse to one value.",
+    "match": {
+      "status": "certified"
+    }
+  }
+}

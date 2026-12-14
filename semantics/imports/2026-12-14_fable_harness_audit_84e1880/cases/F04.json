@@ -1,0 +1,68 @@
+{
+  "target_org": {
+    "org_id": "two_switches",
+    "ports": {
+      "x": "bool",
+      "y": "bool"
+    },
+    "edits": [
+      {
+        "edit_id": "flip",
+        "kind": "rel_replace",
+        "repl": [
+          "Coin",
+          "Answer"
+        ]
+      }
+    ],
+    "relations": {
+      "Coin": "not x",
+      "Coin@flip": "x",
+      "Answer": "not y",
+      "Answer@flip": "y",
+      "Bridge": "x == y"
+    }
+  },
+  "question": {
+    "query": [
+      "y"
+    ]
+  },
+  "candidate": {
+    "model_org": {
+      "org_id": "renamed",
+      "ports": {
+        "a": "bool",
+        "b": "bool"
+      },
+      "edits": [
+        {
+          "edit_id": "flip",
+          "kind": "rel_replace",
+          "repl": [
+            "Coin",
+            "Answer"
+          ]
+        }
+      ],
+      "relations": {
+        "Coin": "not a",
+        "Coin@flip": "a",
+        "Answer": "not b",
+        "Answer@flip": "b",
+        "Bridge": "a == b"
+      }
+    },
+    "transport": {
+      "port_glossary": {
+        "x": "a",
+        "y": "b"
+      },
+      "comp_glossary": {
+        "Coin": "Coin",
+        "Answer": "Answer",
+        "Bridge": "Bridge"
+      }
+    }
+  }
+}

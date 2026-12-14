@@ -1,0 +1,13 @@
+{
+  "checks": 3072,
+  "counts": {
+    "F1.certified": 256,
+    "F2.certified": 256,
+    "A.refuted": 992,
+    "F1.refuted": 768,
+    "F2.refuted": 768,
+    "A.certified": 32
+  },
+  "disagreements": 0,
+  "by_check": {}
+}

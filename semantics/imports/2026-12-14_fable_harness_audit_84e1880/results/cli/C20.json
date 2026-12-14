@@ -1,0 +1,197 @@
+{
+  "account_details": {
+    "A": false,
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": false,
+    "F2": false,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "false",
+      "Account": "false",
+      "ExposureComplete": "true",
+      "F1": "false",
+      "F2": "false",
+      "NonCircular": "true",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "K_sw": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "R": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "Relay": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "A": "false",
+    "Account": "false",
+    "ExposureComplete": "true",
+    "F1": "false",
+    "F2": "false",
+    "NonCircular": "true",
+    "NonVacuous": "true"
+  },
+  "counterexample": {
+    "boundary_id": "b0",
+    "direction": "forward",
+    "edit_id": "id",
+    "kind": "f1_counterexample",
+    "raw_subset": [
+      "R"
+    ],
+    "subset_U": [
+      "R"
+    ],
+    "y_witness": [
+      {
+        "port_id": "hidden",
+        "value": {
+          "kind": "bool",
+          "value": false
+        }
+      },
+      {
+        "port_id": "lamp",
+        "value": {
+          "kind": "bool",
+          "value": true
+        }
+      }
+    ],
+    "z_witness": [
+      {
+        "port_id": "hidden",
+        "value": {
+          "kind": "bool",
+          "value": false
+        }
+      },
+      {
+        "port_id": "lamp",
+        "value": {
+          "kind": "bool",
+          "value": true
+        }
+      }
+    ]
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "identifiability": [
+    {
+      "boundary_id": "b0",
+      "details": {
+        "boundary_id": "b0",
+        "edit_id": "id",
+        "feature_eval_1": [
+          "False"
+        ],
+        "feature_eval_2": [
+          "True"
+        ],
+        "obs_ports": [
+          "lamp"
+        ],
+        "obs_values": null,
+        "org_id": "switch_lamp_target",
+        "target_ports": [
+          "hidden"
+        ]
+      },
+      "edit_id": "id",
+      "identified": false,
+      "obs_feasible": true,
+      "obs_ports": [
+        "lamp"
+      ],
+      "status": "ambiguous",
+      "target_ports": [
+        "hidden"
+      ],
+      "witness_pair": [
+        [
+          {
+            "port_id": "hidden",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "port_id": "lamp",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "port_id": "mid",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "port_id": "sw",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          }
+        ],
+        [
+          {
+            "port_id": "hidden",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          },
+          {
+            "port_id": "lamp",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "port_id": "mid",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          },
+          {
+            "port_id": "sw",
+            "value": {
+              "kind": "bool",
+              "value": false
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "model_org_id": "incomplete",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

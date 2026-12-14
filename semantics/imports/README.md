@@ -69,3 +69,11 @@ section 7 of the decisions ledger,
   `d23ea42`.
 - Provenance: LLM-assisted import; the packages themselves are LLM-assisted work by
   another system. No model names or versions are recorded.
+
+## Fable Harness adversarial test report (imported 2026-12-14)
+
+[`2026-12-14_fable_harness_audit_84e1880/`](2026-12-14_fable_harness_audit_84e1880/START_HERE.md)
+is a third owner-supplied package: an adversarial test report on the harness and an attached
+checker at commit `84e1880`, with 45 failure scenarios. It is **not covered** by the audit
+named above and has not been verified by this repository. Its `START_HERE.md` says what was
+left out of the import and why.

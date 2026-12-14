@@ -1,0 +1,73 @@
+{
+  "target_org": {
+    "org_id": "two_switches",
+    "ports": {
+      "x": "bool",
+      "y": "bool"
+    },
+    "edits": [
+      {
+        "edit_id": "flip",
+        "kind": "rel_replace",
+        "repl": [
+          "Coin",
+          "Answer"
+        ]
+      }
+    ],
+    "relations": {
+      "Coin": {
+        "rows": [
+          [
+            false
+          ]
+        ]
+      },
+      "Answer": {
+        "rows": [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ]
+      },
+      "Coin@flip": {
+        "rows": [
+          [
+            true
+          ]
+        ]
+      },
+      "Answer@flip": {
+        "rows": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "components": {
+      "Coin": [
+        "x"
+      ],
+      "Answer": [
+        "x",
+        "y"
+      ]
+    }
+  },
+  "question": {
+    "query": [
+      "y"
+    ]
+  }
+}

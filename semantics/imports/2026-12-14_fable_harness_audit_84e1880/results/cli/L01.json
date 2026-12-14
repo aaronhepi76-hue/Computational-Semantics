@@ -1,0 +1,74 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": true,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": true,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "true",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "true",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": null,
+    "nv_defect_kind": null,
+    "warnings": [
+      "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK"
+    ]
+  },
+  "account_status": "certified",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Answer": {
+      "change_tried": "relaxed 'Answer'; surviving model failed query fidelity (A) or non-circularity (NC++)",
+      "counterexample": {
+        "boundary_id": "b0",
+        "defect_kind": "answer_mismatch",
+        "edit_id": "id",
+        "kind": "query_pushforward_cex",
+        "pi_val": null,
+        "psi_z1": "<extra in E|Gamma>",
+        "psi_z2": "(True)",
+        "z1_witness": [],
+        "z2_witness": [
+          {
+            "port_id": "y",
+            "value": {
+              "kind": "bool",
+              "value": true
+            }
+          }
+        ]
+      },
+      "mark": "held"
+    },
+    "Coin": {
+      "change_tried": "relaxed 'Coin' alone and with every surviving peer; (A) and (NC++) still held",
+      "mark": "idle"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "true",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "true",
+    "NonVacuous": "true"
+  },
+  "counterexample": null,
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "two_switches",
+  "question_id": "q_compact",
+  "target_org_id": "two_switches",
+  "warnings": [
+    "direct_output_clamp: component 'Answer' constrains only queried output port(s) ['y'] without reading any upstream port and cannot count as an explanatory backup route."
+  ]
+}

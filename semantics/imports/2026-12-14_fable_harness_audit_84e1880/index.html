@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fable Harness · Failure catalog</title>
+<style>
+:root{--ink:#172b2c;--green:#006651;--light:#f5f5ef;--rust:#942f15;--rule:#d6ddd9}
+*{box-sizing:border-box}body{margin:0;background:var(--light);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#122f31;color:#f3f7ee;padding:38px 0 34px}
+main,header>div{width:min(1080px,92%);margin:auto}
+.small,code,pre,.id,.type{font-family:ui-monospace,monospace}
+.small,.type{font-size:12px;letter-spacing:.045em;text-transform:uppercase;font-weight:650}
+.small{color:#99dcca}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;font-weight:570;letter-spacing:-.045em;margin:18px 0}
+header p{max-width:750px;color:#dbe9e5;font-size:17px;margin-bottom:25px}
+nav,.tools,.refs{display:flex;gap:12px 21px;flex-wrap:wrap;align-items:center}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+header a{color:#b0eddc}a:hover{text-decoration-thickness:2px}
+section{margin:28px 0 54px}.tools{margin-bottom:18px;gap:10px}
+input,select{padding:12px;border:1px solid #9cafac;border-radius:5px;background:white;color:var(--ink);font:inherit}
+input{flex:1;min-width:180px;}#count{margin-left:auto;font-weight:600;font-size:14px}
+summary{display:grid;grid-template-columns:58px 100px 1fr 24px;align-items:center;gap:10px;cursor:pointer;padding:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';text-align:right;font-size:20px;font-weight:400}
+details[open] summary:after{content:'−'}
+summary:hover{background:#f2f8f6}details{border-top:1px solid var(--rule);background:white}
+.id{font-size:15px;color:#475e5e}.type{color:var(--rust)}.control .type{color:var(--green)}.limit .type{color:#6d5627}
+details[open]{border-left:4px solid var(--green)}
+details[open] summary{padding-left:11px}
+article{padding:0 46px 23px 193px}article p{margin-top:0;max-width:735px}pre{background:#f1f5f4;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:5px;font-size:13px;max-height:290px;overflow:auto}
+.loc,footer{font-size:14px;color:#506563;overflow-wrap:anywhere}
+footer{margin-bottom:42px}code{overflow-wrap:anywhere}
+@media(max-width:700px){summary{grid-template-columns:44px 1fr 18px;gap:6px}.type{grid-column:2}.title{grid-column:1/3}summary:after{grid-area:1/3}article{padding:0 15px 20px 12px}input{flex-basis:100%}select{max-width:55%}.tools{gap:6px}#count{flex-basis:100%}}
+</style></head><body><header><div>
+<div class="small">Fable Harness &nbsp; / &nbsp; 84e1880 &nbsp; / &nbsp; 14 Dec 2026</div>
+<h1>Failure catalog</h1>
+<p>45 reproducible failure scenarios, 21 controls and 9 limits. Related cases can share a cause. Open a row to see the test, the recorded result and the code involved.</p>
+<nav><a href="README.md">Audit report</a><a href="results/regressions.log">Regression log</a><a href="results/structures.json">Subset evidence</a><a href="results/cli.csv">CLI table</a><a href="results/upstream.log">Upstream suite</a></nav>
+</div></header><main><section><div class="tools">
+<input type="search" id="term" placeholder="Search by ID, symptom or component" aria-label="Search cases">
+<select id="kind" aria-label="Case type"><option value="">All types</option><option value="finding">Findings</option><option value="control">Controls</option><option value="limit">Limits</option></select>
+<select id="area" aria-label="Area"><option value="">All areas</option><option value="api">API</option><option value="binding">Binding</option><option value="builder">Builder</option><option value="clamp">Clamp</option><option value="diagnostics">Diagnostics</option><option value="dual">Dual</option><option value="evidence">Evidence</option><option value="history">History</option><option value="parser">Parser</option><option value="precision">Precision</option><option value="reference">Reference</option><option value="routes">Routes</option><option value="scope">Scope</option><option value="symbols">Symbols</option><option value="warnings">Warnings</option></select>
+<span id="count" aria-live="polite">75 cases</span></div>
+<div id="list"><details id="F38" class="finding" data-area="symbols">
+<summary><span class="id">F38</span><span class="type">finding</span><strong class="title">The main answer itself differs under both edits</strong></summary>
+<article><p>Only a port name changes from C20. Both target answers are possible each time. The candidate admits only false at baseline and only true after the toggle. The account and its query-fidelity check both certify.</p><p class="loc">SYMBOLS · kernel/z3_compiler.py 220–315 and 388–433</p>
+<div class="refs"><a href="cases/F38.json">Input</a><a href="results/cli/F38.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;R&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;ident&quot;: &quot;identified&quot;
+}</pre><code>python run.py --case F38</code></article></details>
+<details id="F01" class="finding" data-area="clamp">
+<summary><span class="id">F01</span><span class="type">finding</span><strong class="title">Tautology hides a preset</strong></summary>
+<article><p>The same preset as C09 gains a reference to x that is true for both values. Its output is independent of x. The certificate and both held marks survive without a warning.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/F01.json">Input</a><a href="results/cli/F01.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Answer&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F01</code></article></details>
+<details id="F39" class="finding" data-area="precision">
+<summary><span class="id">F39</span><span class="type">finding</span><strong class="title">JSON number loses the deciding digit</strong></summary>
+<article><p>Removing quotes from the exact decimal in C21 rounds it to 1.0 before conversion to a rational. The distinct changes collapse to one value.</p><p class="loc">PRECISION · attachment 824–831 and ir/formula_parser.py 339–412</p>
+<div class="refs"><a href="cases/F39.json">Input</a><a href="results/cli/F39.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;K&quot;: &quot;held&quot;,
+  &quot;R&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F39</code></article></details>
+<details id="A01" class="finding" data-area="api">
+<summary><span class="id">A01</span><span class="type">finding</span><strong class="title">A certificate can refer to a different model</strong></summary>
+<article><p>The same candidate embeds an inverted bulb. Passing the target as the separate model argument reverses the verdict. The kernel never checks that both model inputs agree.</p><p class="loc">API · kernel/f2_a_nc_nv.py, check_account</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;input_case&quot;: &quot;C05&quot;,
+  &quot;embedded&quot;: &quot;org_sha256:11a8a2821548e03838e6ddfab26ad6ab7cf0b1882d28a267ffc121bb269bd2d5&quot;,
+  &quot;separate&quot;: &quot;org_sha256:e1baa4e06d499341b0108bbe947d9cbb7f7555b445f85fd2a37f09a99d6544ca&quot;,
+  &quot;proper&quot;: {
+    &quot;claim_name&quot;: &quot;check_account&quot;,
+    &quot;status&quot;: &quot;refuted&quot;,
+    &quot;indices&quot;: {
+      &quot;grain_l&quot;: &quot;l_default&quot;,
+      &quot;boundary_beta&quot;: &quot;b0&quot;,
+      &quot;continuity_omega&quot;: &quot;Omega_default&quot;,
+      &quot;contract_id&quot;: &quot;htv_q_lamp&quot;,
+      &quot;standard_or_metric&quot;: null
+    },
+    &quot;cfs_semantics_mode&quot;: &quot;strengthened_v1&quot;,
+    &quot;given&quot;: [
+      {
+        &quot;source_kind&quot;: &quot;declared_input&quot;,
+        &quot;field_path&quot;: &quot;candidate&quot;,
+        &quot;summary&quot;: &quot;candidate_id=cand_default, question_id=q_lamp&quot;
+      }
+    ],
+    &quot;unsettled_reasons&quot;: [],
+    &quot;counterexample&quot;: {
+      &quot;kind&quot;: &quot;f1_counterexample&quot;,
+      &quot;subset_U&quot;: [
+        &quot;Bulb&quot;
+      ],
+      &quot;raw_subset&quot;: [
+        &quot;Bulb&quot;
+      ],
+      &quot;edit_id&quot;: &quot;toggle&quot;,
+      &quot;boundary_id&quot;: &quot;b0&quot;,
+      &quot;direction&quot;: &quot;forward&quot;,
+      &quot;y_witness&quot;: [
+        {
+          &quot;port_id&quot;: &quot;lamp&quot;,
+          &quot;value&quot;: {
+            &quot;kind&quot;: &quot;bool&quot;,
+            &quot;value&quot;: false
+          }
+        },
+        {
+          &quot;port_id&quot;: &quot;mid&quot;,
+          &quot;value&quot;: {
+            &quot;kind&quot;: &quot;bool&quot;,
+            &quot;value&quot;: false
+          }
+        }
+      ],
+      &quot;z_witness&quot;: [
+        {
+          &quot;port_id&quot;: &quot;lamp&quot;,
+          &quot;value&quot;: {
+            &quot;kind&quot;: &quot;bool&quot;,
+            &quot;value&quot;: false
+          }
+        },
+        {
+          &quot;port_id&quot;: &quot;mid&quot;,
+          &quot;value&quot;: {
+            &quot;kind&quot;: &quot;bool&quot;,
+            &quot;value&quot;: false
+          }
+        }
+      ]
+    },
+    &quot;details_json&quot;: &quot;{\&quot;A\&quot;: false, \&quot;Account\&quot;: false, \&quot;ExposureComplete\&quot;: true, \&quot;F1\&quot;: false, \&quot;F2\&quot;: false, \&quot;NonCircular\&quot;: true, \&quot;NonVacuous\&quot;: true, \&quot;background_warnings\&quot;: [], \&quot;conjunct_status\&quot;: {\&quot;A\&quot;: \&quot;false\&quot;, \&quot;Account\&quot;: \&quot;false\&quot;, \&quot;ExposureComplete\&quot;: \&quot;true\&quot;, \&quot;F1\&quot;: \&quot;false\&quot;, \&quot;F2\&quot;: \&quot;false\&quot;, \&quot;NonCircular\&quot;: \&quot;true\&quot;, \&quot;NonVacuous\&quot;: \&quot;true\&quot;}, \&quot;nc_failed_clause\&quot;: null, \&quot;nv_defect_kind\&quot;: null, \&quot;warnings\&quot;: []}&quot;
+  },
+  &quot;swapped&quot;: {
+    &quot;claim_name&quot;: &quot;check_account&quot;,
+    &quot;status&quot;: &quot;certified&quot;,
+    &quot;indices&quot;: {
+      &quot;grain_l&quot;: &quot;declared_default&quot;,
+      &quot;boundary_beta&quot;: &quot;declared_default&quot;,
+      &quot;continuity_omega&quot;: &quot;declared_default&quot;,
+      &quot;contract_id&quot;: &quot;kernel_contract&quot;,
+      &quot;standard_or_metric&quot;: null
+    },
+    &quot;cfs_semantics_mode&quot;: &quot;strengthened_v1&quot;,
+    &quot;given&quot;: [
+      {
+        &quot;source_kind&quot;: &quot;declared_input&quot;,
+        &quot;field_path&quot;: &quot;candidate&quot;,
+        &quot;summary&quot;: &quot;candidate_id=cand_default, question_id=q_lamp&quot;
+      }
+    ],
+    &quot;unsettled_reasons&quot;: [],
+    &quot;counterexample&quot;: null,
+    &quot;details_json&quot;: &quot;{\&quot;A\&quot;: true, \&quot;Account\&quot;: true, \&quot;ExposureComplete\&quot;: true, \&quot;F1\&quot;: true, \&quot;F2\&quot;: true, \&quot;NonCircular\&quot;: true, \&quot;NonVacuous\&quot;: true, \&quot;background_warnings\&quot;: [], \&quot;conjunct_status\&quot;: {\&quot;A\&quot;: \&quot;true\&quot;, \&quot;Account\&quot;: \&quot;true\&quot;, \&quot;ExposureComplete\&quot;: \&quot;true\&quot;, \&quot;F1\&quot;: \&quot;true\&quot;, \&quot;F2\&quot;: \&quot;true\&quot;, \&quot;NonCircular\&quot;: \&quot;true\&quot;, \&quot;NonVacuous\&quot;: \&quot;true\&quot;}, \&quot;nc_failed_clause\&quot;: null, \&quot;nv_defect_kind\&quot;: null, \&quot;warnings\&quot;: []}&quot;
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="F08" class="finding" data-area="routes">
+<summary><span class="id">F08</span><span class="type">finding</span><strong class="title">Two routes of arity one</strong></summary>
+<article><p>There are three paths. The direct path gets no partners and an arity of one. Both complete two-hop paths are labeled idle.</p><p class="loc">ROUTES · attachment 715–808</p>
+<div class="refs"><a href="cases/F08.json">Input</a><a href="results/cli/F08.json">Output</a><a href="results/F08-subsets.csv">All subsets</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;B2&quot;: &quot;idle&quot;,
+  &quot;Bulb&quot;: &quot;idle&quot;,
+  &quot;Direct&quot;: &quot;two_routes&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;R2&quot;: &quot;idle&quot;,
+  &quot;Relay&quot;: &quot;idle&quot;,
+  &quot;arity&quot;: 1
+}</pre><code>python run.py --case F08</code></article></details>
+<details id="F14" class="finding" data-area="history">
+<summary><span class="id">F14</span><span class="type">finding</span><strong class="title">Replace a failed pair with an unrelated one</strong></summary>
+<article><p>The old pair is removed after failure and toggle is added. The ID is reused. A strict-subset test misses the removal.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/F14.json">Input</a><a href="results/cli/F14.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F14</code></article></details>
+<details id="F13" class="finding" data-area="scope">
+<summary><span class="id">F13</span><span class="type">finding</span><strong class="title">Missing baseline at the second boundary</strong></summary>
+<article><p>The strengthened closure helper rejects this same contract. The account check certifies it.</p><p class="loc">SCOPE · kernel/algebra_checks.py 386–414 and kernel/f2_a_nc_nv.py 5132–5160</p>
+<div class="refs"><a href="cases/F13.json">Input</a><a href="results/cli/F13.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F13</code></article></details>
+<details id="A03" class="finding" data-area="api">
+<summary><span class="id">A03</span><span class="type">finding</span><strong class="title">A satisfiable law is reported as an unsatisfiable core</strong></summary>
+<article><p>The single permitted row sets the port to false. A solver tracking variable with the same name forces it true. A name change alone turns an empty core into [A].</p><p class="loc">API · kernel/algebra_checks.py, extract_minimal_unsat_core</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;ordinary&quot;: {
+    &quot;input&quot;: {
+      &quot;ports&quot;: {
+        &quot;ordinary&quot;: &quot;bool&quot;
+      },
+      &quot;components&quot;: {
+        &quot;A&quot;: [
+          &quot;ordinary&quot;
+        ]
+      },
+      &quot;relations&quot;: {
+        &quot;A&quot;: {
+          &quot;rows&quot;: [
+            [
+              false
+            ]
+          ]
+        }
+      }
+    },
+    &quot;core&quot;: [],
+    &quot;feasible&quot;: true
+  },
+  &quot;__mus_0_A&quot;: {
+    &quot;input&quot;: {
+      &quot;ports&quot;: {
+        &quot;__mus_0_A&quot;: &quot;bool&quot;
+      },
+      &quot;components&quot;: {
+        &quot;A&quot;: [
+          &quot;__mus_0_A&quot;
+        ]
+      },
+      &quot;relations&quot;: {
+        &quot;A&quot;: {
+          &quot;rows&quot;: [
+            [
+              false
+            ]
+          ]
+        }
+      }
+    },
+    &quot;core&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;feasible&quot;: true
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="F11" class="finding" data-area="dual">
+<summary><span class="id">F11</span><span class="type">finding</span><strong class="title">Empty dual contract earns a certificate</strong></summary>
+<article><p>C13 still contains opposite bulb laws. An empty comparison provides no evidence for a match.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/F11.json">Input</a><a href="results/cli/F11.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;certified&quot;
+}</pre><code>python run.py --case F11</code></article></details>
+<details id="F07" class="finding" data-area="evidence">
+<summary><span class="id">F07</span><span class="type">finding</span><strong class="title">Irrational witnesses exported as exact rationals</strong></summary>
+<article><p>Ambiguity is correct. Neither reported rational satisfies x squared equals 2. The API evidence file gives the exact residuals.</p><p class="loc">EVIDENCE · kernel/z3_compiler.py 1557–1565</p>
+<div class="refs"><a href="cases/F07.json">Input</a><a href="results/cli/F07.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;Root&quot;: &quot;idle&quot;,
+  &quot;ident&quot;: &quot;ambiguous&quot;
+}</pre><code>python run.py --case F07</code></article></details>
+<details id="A02" class="finding" data-area="api">
+<summary><span class="id">A02</span><span class="type">finding</span><strong class="title">One query ID is both passing and failing</strong></summary>
+<article><p>The first query asks about mid and passes. A failing lamp query overwrites the dictionary entry but leaves the same ID on the passing list.</p><p class="loc">API · kernel/f2_a_nc_nv.py, compute_qrange</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;input_case&quot;: &quot;C05&quot;,
+  &quot;queries&quot;: [
+    {
+      &quot;kind&quot;: &quot;production&quot;,
+      &quot;target_ports&quot;: [
+        &quot;mid&quot;
+      ],
+      &quot;partition_map&quot;: null
+    },
+    {
+      &quot;kind&quot;: &quot;production&quot;,
+      &quot;target_ports&quot;: [
+        &quot;lamp&quot;
+      ],
+      &quot;partition_map&quot;: null
+    }
+  ],
+  &quot;passing&quot;: [
+    &quot;same&quot;
+  ],
+  &quot;stored_pass&quot;: false,
+  &quot;stored_verdict&quot;: {
+    &quot;claim_name&quot;: &quot;check_query_fidelity&quot;,
+    &quot;status&quot;: &quot;refuted&quot;,
+    &quot;indices&quot;: {
+      &quot;grain_l&quot;: &quot;declared_default&quot;,
+      &quot;boundary_beta&quot;: &quot;declared_default&quot;,
+      &quot;continuity_omega&quot;: &quot;declared_default&quot;,
+      &quot;contract_id&quot;: &quot;kernel_contract&quot;,
+      &quot;standard_or_metric&quot;: null
+    },
+    &quot;cfs_semantics_mode&quot;: &quot;strengthened_v1&quot;,
+    &quot;given&quot;: [
+      {
+        &quot;source_kind&quot;: &quot;declared_input&quot;,
+        &quot;field_path&quot;: &quot;candidate&quot;,
+        &quot;summary&quot;: &quot;question_id=same, query=production&quot;
+      }
+    ],
+    &quot;unsettled_reasons&quot;: [],
+    &quot;counterexample&quot;: {
+      &quot;kind&quot;: &quot;query_pushforward_cex&quot;,
+      &quot;defect_kind&quot;: &quot;answer_mismatch&quot;,
+      &quot;edit_id&quot;: &quot;id&quot;,
+      &quot;boundary_id&quot;: &quot;b0&quot;,
+      &quot;z1_witness&quot;: [
+        {
+          &quot;port_id&quot;: &quot;lamp&quot;,
+          &quot;value&quot;: {
+            &quot;kind&quot;: &quot;bool&quot;,
+            &quot;value&quot;: false
+          }
+        }
+      ],
+      &quot;z2_witness&quot;: [],
+      &quot;pi_val&quot;: null,
+      &quot;psi_z1&quot;: &quot;(False)&quot;,
+      &quot;psi_z2&quot;: &quot;&lt;missing in E|Gamma&gt;&quot;
+    },
+    &quot;details_json&quot;: &quot;{\&quot;a_passed\&quot;: false, \&quot;defect_kind\&quot;: \&quot;answer_mismatch\&quot;, \&quot;factorizes\&quot;: true, \&quot;queried_e_ports\&quot;: [\&quot;lamp\&quot;]}&quot;
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="A04" class="finding" data-area="api">
+<summary><span class="id">A04</span><span class="type">finding</span><strong class="title">Reading the append-only ledger exposes mutable history</strong></summary>
+<article><p>Removing one pair through the entries property changes the stored past without an append. The same post-failure claim changes from refuted to certified.</p><p class="loc">API · ir/primitives.py, ScopeAndNormalLedger.entries</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;input_case&quot;: &quot;C15&quot;,
+  &quot;before&quot;: &quot;refuted&quot;,
+  &quot;after&quot;: &quot;certified&quot;,
+  &quot;stored_after&quot;: {
+    &quot;entry_id&quot;: &quot;e1&quot;,
+    &quot;timestamp_event&quot;: &quot;t1&quot;,
+    &quot;indices&quot;: {
+      &quot;grain_l&quot;: &quot;l_default&quot;,
+      &quot;boundary_beta&quot;: &quot;b0&quot;,
+      &quot;continuity_omega&quot;: &quot;Omega_default&quot;,
+      &quot;contract_id&quot;: &quot;htv_q_lamp&quot;,
+      &quot;standard_or_metric&quot;: null
+    },
+    &quot;contract_pairs&quot;: [
+      [
+        &quot;id&quot;,
+        &quot;b0&quot;
+      ],
+      [
+        &quot;toggle&quot;,
+        &quot;b0&quot;
+      ]
+    ],
+    &quot;scope_exclusions&quot;: [],
+    &quot;normal_conditions_desc&quot;: &quot;ordinary operation&quot;,
+    &quot;failure_events_preceding&quot;: []
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="A06" class="finding" data-area="api">
+<summary><span class="id">A06</span><span class="type">finding</span><strong class="title">Extra observation and rule-state coordinates vanish</strong></summary>
+<article><p>One port is given two Boolean values. The compact loader silently discards the second value in both query families. Compare the production partition case F28.</p><p class="loc">API · ir/formula_parser.py, _normalize_query</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;identification&quot;: {
+    &quot;raw&quot;: {
+      &quot;kind&quot;: &quot;identification&quot;,
+      &quot;obs_ports&quot;: [
+        &quot;lamp&quot;
+      ],
+      &quot;feature&quot;: &quot;sw&quot;,
+      &quot;obs_values&quot;: [
+        true,
+        false
+      ]
+    },
+    &quot;normalized&quot;: {
+      &quot;kind&quot;: &quot;identification&quot;,
+      &quot;obs_ports&quot;: [
+        &quot;lamp&quot;
+      ],
+      &quot;feature_expr&quot;: {
+        &quot;nodes&quot;: [
+          {
+            &quot;kind&quot;: &quot;var&quot;,
+            &quot;port_id&quot;: &quot;sw&quot;
+          }
+        ],
+        &quot;root_idx&quot;: 0
+      },
+      &quot;obs_value&quot;: [
+        {
+          &quot;kind&quot;: &quot;bool&quot;,
+          &quot;value&quot;: true
+        }
+      ],
+      &quot;mode&quot;: &quot;identified_bool&quot;
+    }
+  },
+  &quot;rule_status&quot;: {
+    &quot;raw&quot;: {
+      &quot;kind&quot;: &quot;rule_status&quot;,
+      &quot;rule_comp&quot;: &quot;Bulb&quot;,
+      &quot;state_ports&quot;: [
+        &quot;mid&quot;
+      ],
+      &quot;status_ports&quot;: [
+        &quot;lamp&quot;
+      ],
+      &quot;query_state&quot;: [
+        true,
+        false
+      ]
+    },
+    &quot;normalized&quot;: {
+      &quot;kind&quot;: &quot;rule_status&quot;,
+      &quot;rule_comp&quot;: &quot;Bulb&quot;,
+      &quot;state_ports&quot;: [
+        &quot;mid&quot;
+      ],
+      &quot;status_ports&quot;: [
+        &quot;lamp&quot;
+      ],
+      &quot;query_state&quot;: [
+        {
+          &quot;kind&quot;: &quot;bool&quot;,
+          &quot;value&quot;: true
+        }
+      ]
+    }
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="A07" class="finding" data-area="api">
+<summary><span class="id">A07</span><span class="type">finding</span><strong class="title">Equivalent feature strings take inconsistent parsing paths</strong></summary>
+<article><p>A bare feature surrounded by spaces and an unparenthesized Boolean constant are both treated as unknown ports. Parentheses are enough to make the same expressions work.</p><p class="loc">API · kernel/f2_a_nc_nv.py, check_identifiability</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;sw&quot;: &quot;identified&quot;,
+  &quot; sw &quot;: {
+    &quot;error&quot;: &quot;CFSIRError&quot;,
+    &quot;message&quot;: &quot;Target feature port &#x27; sw &#x27; not found in organization &#x27;switch_lamp_target&#x27;.&quot;
+  },
+  &quot;(sw)&quot;: &quot;identified&quot;,
+  &quot;true&quot;: {
+    &quot;error&quot;: &quot;CFSIRError&quot;,
+    &quot;message&quot;: &quot;Target feature port &#x27;true&#x27; not found in organization &#x27;switch_lamp_target&#x27;.&quot;
+  },
+  &quot;(true)&quot;: &quot;identified&quot;
+}</pre><code>python run.py</code></article></details>
+<details id="F02" class="finding" data-area="clamp">
+<summary><span class="id">F02</span><span class="type">finding</span><strong class="title">Unused input changes the verdict</strong></summary>
+<article><p>Only the declared footprint of Answer changes from C09. Neither law reads x. All four possible assignments give exactly the same results as before.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/F02.json">Input</a><a href="results/cli/F02.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Answer&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F02</code></article></details>
+<details id="F03" class="finding" data-area="clamp">
+<summary><span class="id">F03</span><span class="type">finding</span><strong class="title">An always-true bridge gets credit</strong></summary>
+<article><p>The added bridge excludes zero rows. All three components earn held marks, including the preset, even though the warning recognizes it.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/F03.json">Input</a><a href="results/cli/F03.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: true,
+  &quot;Answer&quot;: &quot;held&quot;,
+  &quot;Bridge&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F03</code></article></details>
+<details id="F04" class="finding" data-area="warnings">
+<summary><span class="id">F04</span><span class="type">finding</span><strong class="title">Renaming ports loses the warning</strong></summary>
+<article><p>The one-to-one renaming of C10 maps x to a and y to b. The same preset is present and the warning disappears.</p><p class="loc">WARNINGS · attachment 475–507 and ir/builders.py 1244–1264</p>
+<div class="refs"><a href="cases/F04.json">Input</a><a href="results/cli/F04.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Answer&quot;: &quot;idle&quot;,
+  &quot;Bridge&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F04</code></article></details>
+<details id="F05" class="finding" data-area="warnings">
+<summary><span class="id">F05</span><span class="type">finding</span><strong class="title">A tautology triggers a clamp warning</strong></summary>
+<article><p>The law permits both possible lamp values, so it cannot force an output.</p><p class="loc">WARNINGS · attachment 475–507 and ir/builders.py 1244–1264</p>
+<div class="refs"><a href="cases/F05.json">Input</a><a href="results/cli/F05.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: true,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;Idle&quot;: &quot;idle&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F05</code></article></details>
+<details id="F06" class="finding" data-area="symbols">
+<summary><span class="id">F06</span><span class="type">finding</span><strong class="title">Two distinct port IDs share one solver variable</strong></summary>
+<article><p>A legal JSON escape changes the second name in C11. The model still loses two rows, yet every account check passes and the independent bit is reported identified.</p><p class="loc">SYMBOLS · kernel/z3_compiler.py 220–315 and 388–433</p>
+<div class="refs"><a href="cases/F06.json">Input</a><a href="results/cli/F06.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;R&quot;: &quot;idle&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;ident&quot;: &quot;identified&quot;
+}</pre><code>python run.py --case F06</code></article></details>
+<details id="F09" class="finding" data-area="routes">
+<summary><span class="id">F09</span><span class="type">finding</span><strong class="title">Two direct routes hide a serial route</strong></summary>
+<article><p>Removing D1 and D2 leaves the original working relay path. Neither original part is idle when that path is the only survivor.</p><p class="loc">ROUTES · attachment 715–808</p>
+<div class="refs"><a href="cases/F09.json">Input</a><a href="results/cli/F09.json">Output</a><a href="results/F09-subsets.csv">All subsets</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;idle&quot;,
+  &quot;D1&quot;: &quot;two_routes&quot;,
+  &quot;D2&quot;: &quot;two_routes&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;idle&quot;,
+  &quot;arity&quot;: 2
+}</pre><code>python run.py --case F09</code></article></details>
+<details id="F10" class="finding" data-area="routes">
+<summary><span class="id">F10</span><span class="type">finding</span><strong class="title">Independent groups give a tautology backup credit</strong></summary>
+<article><p>No single component can rescue two serial stages. The checker groups all seven survivors together and calls the tautology a backup.</p><p class="loc">ROUTES · attachment 715–808</p>
+<div class="refs"><a href="cases/F10.json">Input</a><a href="results/cli/F10.json">Output</a><a href="results/F10-subsets.csv">All subsets</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;B2&quot;: &quot;two_routes&quot;,
+  &quot;B3&quot;: &quot;two_routes&quot;,
+  &quot;Bulb&quot;: &quot;two_routes&quot;,
+  &quot;Idle&quot;: &quot;two_routes&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;R2&quot;: &quot;two_routes&quot;,
+  &quot;R3&quot;: &quot;two_routes&quot;,
+  &quot;Relay&quot;: &quot;two_routes&quot;,
+  &quot;arity&quot;: 7
+}</pre><code>python run.py --case F10</code></article></details>
+<details id="F12" class="finding" data-area="dual">
+<summary><span class="id">F12</span><span class="type">finding</span><strong class="title">Zero components compared in both directions</strong></summary>
+<article><p>The empty component glossary is accepted as a bijection. Both directions miss the inverted bulb.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/F12.json">Input</a><a href="results/cli/F12.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;certified&quot;
+}</pre><code>python run.py --case F12</code></article></details>
+<details id="F15" class="finding" data-area="history">
+<summary><span class="id">F15</span><span class="type">finding</span><strong class="title">Declared ledger and actual scope disagree</strong></summary>
+<article><p>The ledger claims the failed pair still belongs to the contract while the question excludes it.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/F15.json">Input</a><a href="results/cli/F15.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F15</code></article></details>
+<details id="F16" class="finding" data-area="history">
+<summary><span class="id">F16</span><span class="type">finding</span><strong class="title">Ledger uses a fresh ID while the verdict keeps the old ID</strong></summary>
+<article><p>Only the ledger gets the replacement ID. The actual indices still identify the old contract.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/F16.json">Input</a><a href="results/cli/F16.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F16</code></article></details>
+<details id="F17" class="finding" data-area="history">
+<summary><span class="id">F17</span><span class="type">finding</span><strong class="title">Verdict and ledger append disagree</strong></summary>
+<article><p>The official append operation rejects narrowing under the same ID even without failure events. The account accepts the entry.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/F17.json">Input</a><a href="results/cli/F17.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F17</code></article></details>
+<details id="F18" class="finding" data-area="history">
+<summary><span class="id">F18</span><span class="type">finding</span><strong class="title">Duplicate ledger entry ID</strong></summary>
+<article><p>The account accepts e1 twice. Appending this proposed entry to the same ledger raises a duplicate-ID error.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/F18.json">Input</a><a href="results/cli/F18.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F18</code></article></details>
+<details id="F19" class="finding" data-area="scope">
+<summary><span class="id">F19</span><span class="type">finding</span><strong class="title">The string false enables exclusions</strong></summary>
+<article><p>A nonempty string is interpreted as true. A single type change to C17 generates an unrequested scope exclusion.</p><p class="loc">SCOPE · ir/formula_parser.py 2148</p>
+<div class="refs"><a href="cases/F19.json">Input</a><a href="results/cli/F19.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F19</code></article></details>
+<details id="F20" class="finding" data-area="scope">
+<summary><span class="id">F20</span><span class="type">finding</span><strong class="title">Phantom scope condition</strong></summary>
+<article><p>No edit named missing exists.</p><p class="loc">SCOPE · kernel/f2_a_nc_nv.py 4814–5131 and attachment 568–586</p>
+<div class="refs"><a href="cases/F20.json">Input</a><a href="results/cli/F20.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F20</code></article></details>
+<details id="F21" class="finding" data-area="scope">
+<summary><span class="id">F21</span><span class="type">finding</span><strong class="title">Included edit also counts as excluded</strong></summary>
+<article><p>The intervention is in both the contract and the exclusions. The mark becomes conditional even though the intervention was tested.</p><p class="loc">SCOPE · kernel/f2_a_nc_nv.py 4814–5131 and attachment 568–586</p>
+<div class="refs"><a href="cases/F21.json">Input</a><a href="results/cli/F21.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case F21</code></article></details>
+<details id="F22" class="finding" data-area="builder">
+<summary><span class="id">F22</span><span class="type">finding</span><strong class="title">Misspelled candidate silently becomes a self-check</strong></summary>
+<article><p>The inverted model in C05 is supplied under a misspelled top-level key. The result certifies the target against itself.</p><p class="loc">BUILDER · ir/formula_parser.py 2160–2165</p>
+<div class="refs"><a href="cases/F22.json">Input</a><a href="results/cli/F22.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F22</code></article></details>
+<details id="F23" class="finding" data-area="binding">
+<summary><span class="id">F23</span><span class="type">finding</span><strong class="title">Full transport names unrelated organizations</strong></summary>
+<article><p>Neither transport endpoint identifies the supplied organization. The full IR still certifies.</p><p class="loc">BINDING · ir/transport.py 73–168 and kernel/f2_a_nc_nv.py 5132–5160</p>
+<div class="refs"><a href="cases/F23.json">Input</a><a href="results/cli/F23.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F23</code></article></details>
+<details id="F24" class="finding" data-area="parser">
+<summary><span class="id">F24</span><span class="type">finding</span><strong class="title">Division by zero disappears under exponent zero</strong></summary>
+<article><p>Lowering the outer power returns one without validating its base. The formula parser rejects the unwrapped division.</p><p class="loc">PARSER · ir/formula_parser.py 1414–1443</p>
+<div class="refs"><a href="cases/F24.json">Input</a><a href="results/cli/F24.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F24</code></article></details>
+<details id="F25" class="finding" data-area="parser">
+<summary><span class="id">F25</span><span class="type">finding</span><strong class="title">Undeclared free name disappears under exponent zero</strong></summary>
+<article><p>The same early return hides an invalid port name before footprint checks.</p><p class="loc">PARSER · ir/formula_parser.py 1414–1443</p>
+<div class="refs"><a href="cases/F25.json">Input</a><a href="results/cli/F25.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F25</code></article></details>
+<details id="F26" class="finding" data-area="builder">
+<summary><span class="id">F26</span><span class="type">finding</span><strong class="title">Empty boundary list is replaced</strong></summary>
+<article><p>An explicit empty list becomes b0 despite a nonempty-boundary check in the loader.</p><p class="loc">BUILDER · ir/formula_parser.py 1692</p>
+<div class="refs"><a href="cases/F26.json">Input</a><a href="results/cli/F26.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F26</code></article></details>
+<details id="F27" class="finding" data-area="builder">
+<summary><span class="id">F27</span><span class="type">finding</span><strong class="title">Duplicate components silently overwrite</strong></summary>
+<article><p>A second Relay declaration replaces a conflicting one before the unique-key validator sees the input.</p><p class="loc">BUILDER · ir/formula_parser.py 1925–1940</p>
+<div class="refs"><a href="cases/F27.json">Input</a><a href="results/cli/F27.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F27</code></article></details>
+<details id="F28" class="finding" data-area="builder">
+<summary><span class="id">F28</span><span class="type">finding</span><strong class="title">Extra partition coordinates vanish</strong></summary>
+<article><p>Two values per row for one port are truncated before the kernel validates their lengths.</p><p class="loc">BUILDER · ir/formula_parser.py 1995–2012</p>
+<div class="refs"><a href="cases/F28.json">Input</a><a href="results/cli/F28.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F28</code></article></details>
+<details id="F29" class="finding" data-area="builder">
+<summary><span class="id">F29</span><span class="type">finding</span><strong class="title">Conflicting partition labels are accepted</strong></summary>
+<article><p>The same output value has two labels. Reversing the rows changes the answer. See the API evidence.</p><p class="loc">BUILDER · kernel/finite_eval.py 1137–1154 and kernel/f2_a_nc_nv.py 1279–1308</p>
+<div class="refs"><a href="cases/F29.json">Input</a><a href="results/cli/F29.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F29</code></article></details>
+<details id="F30" class="finding" data-area="builder">
+<summary><span class="id">F30</span><span class="type">finding</span><strong class="title">A three-element contract pair is truncated</strong></summary>
+<article><p>The compact parser drops unbound before IR validation.</p><p class="loc">BUILDER · ir/formula_parser.py 2133–2139</p>
+<div class="refs"><a href="cases/F30.json">Input</a><a href="results/cli/F30.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F30</code></article></details>
+<details id="F31" class="finding" data-area="diagnostics">
+<summary><span class="id">F31</span><span class="type">finding</span><strong class="title">Invalid question reported as a refutation</strong></summary>
+<article><p>A nonexistent port causes a footprint error. The wrapper labels every component refuted, despite having tested no well-formed query.</p><p class="loc">DIAGNOSTICS · attachment 302–355, 538–566 and 810–831</p>
+<div class="refs"><a href="cases/F31.json">Input</a><a href="results/cli/F31.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;FootprintViolationError&quot;
+}</pre><code>python run.py --case F31</code></article></details>
+<details id="F32" class="finding" data-area="diagnostics">
+<summary><span class="id">F32</span><span class="type">finding</span><strong class="title">Unstated relay plus diagnostic loses the report</strong></summary>
+<article><p>C08 gives a valid unresolved report. An optional feature check raises an uncaught exception before JSON output.</p><p class="loc">DIAGNOSTICS · attachment 302–355, 538–566 and 810–831</p>
+<div class="refs"><a href="cases/F32.json">Input</a><a href="results/cli/F32.log">Output</a></div><pre>{
+  &quot;error&quot;: &quot;CFSIRError&quot;
+}</pre><code>python run.py --case F32</code></article></details>
+<details id="F33" class="finding" data-area="diagnostics">
+<summary><span class="id">F33</span><span class="type">finding</span><strong class="title">Serialized Boolean observations fail to load</strong></summary>
+<article><p>The equivalent compact Boolean works in C01. A full GroundBool mapping reaches a coercer that accepts neither mapping nor full JSON.</p><p class="loc">DIAGNOSTICS · kernel/f2_a_nc_nv.py 5610–5626</p>
+<div class="refs"><a href="cases/F33.json">Input</a><a href="results/cli/F33.log">Output</a></div><pre>{
+  &quot;error&quot;: &quot;CFSIRError&quot;
+}</pre><code>python run.py --case F33</code></article></details>
+<details id="F34" class="finding" data-area="diagnostics">
+<summary><span class="id">F34</span><span class="type">finding</span><strong class="title">Real observation read as an enum</strong></summary>
+<article><p>The primary account uses an exact half. The optional observation parser treats its rational string as an enum and aborts the CLI.</p><p class="loc">DIAGNOSTICS · kernel/f2_a_nc_nv.py 5610–5626</p>
+<div class="refs"><a href="cases/F34.json">Input</a><a href="results/cli/F34.log">Output</a></div><pre>{
+  &quot;error&quot;: &quot;FragmentViolationError&quot;
+}</pre><code>python run.py --case F34</code></article></details>
+<details id="F35" class="finding" data-area="diagnostics">
+<summary><span class="id">F35</span><span class="type">finding</span><strong class="title">One invalid diagnostic discards earlier results</strong></summary>
+<article><p>A valid primary verdict and first diagnostic are lost when the second feature is invalid.</p><p class="loc">DIAGNOSTICS · attachment 302–355, 538–566 and 810–831</p>
+<div class="refs"><a href="cases/F35.json">Input</a><a href="results/cli/F35.log">Output</a></div><pre>{
+  &quot;error&quot;: &quot;CFSIRError&quot;
+}</pre><code>python run.py --case F35</code></article></details>
+<details id="F36" class="finding" data-area="diagnostics">
+<summary><span class="id">F36</span><span class="type">finding</span><strong class="title">Bad optional input suppresses the empty-set stop</strong></summary>
+<article><p>An empty active set normally produces the stop in C03. An incomplete dual block causes a raw lookup error before the stop is emitted.</p><p class="loc">DIAGNOSTICS · attachment 302–355, 538–566 and 810–831</p>
+<div class="refs"><a href="cases/F36.json">Input</a><a href="results/cli/F36.log">Output</a></div><pre>{
+  &quot;error&quot;: &quot;KeyError&quot;
+}</pre><code>python run.py --case F36</code></article></details>
+<details id="F37" class="finding" data-area="parser">
+<summary><span class="id">F37</span><span class="type">finding</span><strong class="title">Duplicate JSON candidate keys lose the first model</strong></summary>
+<article><p>The raw file deliberately contains two candidate members. The last null replaces the inverted candidate and triggers a self-check.</p><p class="loc">PARSER · attachment 824–831</p>
+<div class="refs"><a href="cases/F37.json">Input</a><a href="results/cli/F37.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case F37</code></article></details>
+<details id="A05" class="limit" data-area="api">
+<summary><span class="id">A05</span><span class="type">limit</span><strong class="title">Compiled results go stale after in-place edits</strong></summary>
+<article><p>The compiled object still points to the changed organization but retains old component laws. Recompile after mutation. This test deliberately modifies a live object.</p><p class="loc">API · kernel/z3_compiler.py, CompiledOrg.__init__</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;before&quot;: &quot;obs_infeasible&quot;,
+  &quot;cached&quot;: &quot;obs_infeasible&quot;,
+  &quot;fresh&quot;: &quot;identified&quot;,
+  &quot;same_object&quot;: true,
+  &quot;changed&quot;: {
+    &quot;org_id&quot;: &quot;switch_lamp_target&quot;,
+    &quot;ports&quot;: [
+      {
+        &quot;port_id&quot;: &quot;sw&quot;,
+        &quot;sort&quot;: {
+          &quot;kind&quot;: &quot;bool&quot;
+        }
+      },
+      {
+        &quot;port_id&quot;: &quot;mid&quot;,
+        &quot;sort&quot;: {
+          &quot;kind&quot;: &quot;bool&quot;
+        }
+      },
+      {
+        &quot;port_id&quot;: &quot;lamp&quot;,
+        &quot;sort&quot;: {
+          &quot;kind&quot;: &quot;bool&quot;
+        }
+      }
+    ],
+    &quot;components&quot;: [
+      {
+        &quot;comp_id&quot;: &quot;K_sw&quot;,
+        &quot;footprint&quot;: [
+          &quot;sw&quot;
+        ]
+      },
+      {
+        &quot;comp_id&quot;: &quot;Relay&quot;,
+        &quot;footprint&quot;: [
+          &quot;sw&quot;,
+          &quot;mid&quot;
+        ]
+      },
+      {
+        &quot;comp_id&quot;: &quot;Bulb&quot;,
+        &quot;footprint&quot;: [
+          &quot;mid&quot;,
+          &quot;lamp&quot;
+        ]
+      }
+    ],
+    &quot;boundaries&quot;: [
+      &quot;b0&quot;
+    ],
+    &quot;identity_edit&quot;: &quot;id&quot;,
+    &quot;edits&quot;: [
+      {
+        &quot;edit_id&quot;: &quot;id&quot;,
+        &quot;repl&quot;: [],
+        &quot;edit_tag&quot;: {
+          &quot;kind&quot;: &quot;identity&quot;
+        }
+      },
+      {
+        &quot;edit_id&quot;: &quot;toggle&quot;,
+        &quot;repl&quot;: [
+          &quot;K_sw&quot;
+        ],
+        &quot;edit_tag&quot;: {
+          &quot;kind&quot;: &quot;port_set&quot;,
+          &quot;port_id&quot;: &quot;sw&quot;,
+          &quot;assigned_comp_id&quot;: &quot;K_sw&quot;,
+          &quot;target_values&quot;: [
+            {
+              &quot;kind&quot;: &quot;bool&quot;,
+              &quot;value&quot;: true
+            }
+          ]
+        }
+      }
+    ],
+    &quot;compose_table&quot;: [],
+    &quot;relations&quot;: [
+      {
+        &quot;comp_id&quot;: &quot;K_sw&quot;,
+        &quot;edit_id&quot;: &quot;id&quot;,
+        &quot;boundary_id&quot;: &quot;b0&quot;,
+        &quot;spec&quot;: {
+          &quot;kind&quot;: &quot;ext_rel&quot;,
+          &quot;rows&quot;: [
+            [
+              {
+                &quot;kind&quot;: &quot;bool&quot;,
+                &quot;value&quot;: false
+              }
+            ]
+          ]
+        }
+      },
+      {
+        &quot;comp_id&quot;: &quot;K_sw&quot;,
+        &quot;edit_id&quot;: &quot;toggle&quot;,
+        &quot;boundary_id&quot;: &quot;b0&quot;,
+        &quot;spec&quot;: {
+          &quot;kind&quot;: &quot;ext_rel&quot;,
+          &quot;rows&quot;: [
+            [
+              {
+                &quot;kind&quot;: &quot;bool&quot;,
+                &quot;value&quot;: true
+              }
+            ]
+          ]
+        }
+      },
+      {
+        &quot;comp_id&quot;: &quot;Relay&quot;,
+        &quot;edit_id&quot;: &quot;id&quot;,
+        &quot;boundary_id&quot;: &quot;b0&quot;,
+        &quot;spec&quot;: {
+          &quot;kind&quot;: &quot;smt_rel&quot;,
+          &quot;fragment&quot;: &quot;QF_LIA&quot;,
+          &quot;expr&quot;: {
+            &quot;nodes&quot;: [
+              {
+                &quot;kind&quot;: &quot;var&quot;,
+                &quot;port_id&quot;: &quot;mid&quot;
+              },
+              {
+                &quot;kind&quot;: &quot;var&quot;,
+                &quot;port_id&quot;: &quot;sw&quot;
+              },
+              {
+                &quot;kind&quot;: &quot;binop&quot;,
+                &quot;op&quot;: &quot;eq&quot;,
+                &quot;left&quot;: 0,
+                &quot;right&quot;: 1
+              }
+            ],
+            &quot;root_idx&quot;: 2
+          }
+        }
+      },
+      {
+        &quot;comp_id&quot;: &quot;Bulb&quot;,
+        &quot;edit_id&quot;: &quot;id&quot;,
+        &quot;boundary_id&quot;: &quot;b0&quot;,
+        &quot;spec&quot;: {
+          &quot;kind&quot;: &quot;smt_rel&quot;,
+          &quot;fragment&quot;: &quot;QF_LIA&quot;,
+          &quot;expr&quot;: {
+            &quot;nodes&quot;: [
+              {
+                &quot;kind&quot;: &quot;var&quot;,
+                &quot;port_id&quot;: &quot;lamp&quot;
+              },
+              {
+                &quot;kind&quot;: &quot;var&quot;,
+                &quot;port_id&quot;: &quot;mid&quot;
+              },
+              {
+                &quot;kind&quot;: &quot;binop&quot;,
+                &quot;op&quot;: &quot;neq&quot;,
+                &quot;left&quot;: 0,
+                &quot;right&quot;: 1
+              }
+            ],
+            &quot;root_idx&quot;: 2
+          }
+        }
+      }
+    ]
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="A08" class="limit" data-area="api">
+<summary><span class="id">A08</span><span class="type">limit</span><strong class="title">Non-vacuity by itself can accept a no-change test</strong></summary>
+<article><p>Standalone non-vacuity accepts a named no-op. With a candidate it accepts a port set back to the baseline. The full account rejects both, so this is a limit of the individual check.</p><p class="loc">API · kernel/f2_a_nc_nv.py, eval_nonvacuous</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;noop&quot;: {
+    &quot;input&quot;: {
+      &quot;target_org&quot;: {
+        &quot;org_id&quot;: &quot;switch_lamp_target&quot;,
+        &quot;ports&quot;: {
+          &quot;sw&quot;: &quot;bool&quot;,
+          &quot;mid&quot;: &quot;bool&quot;,
+          &quot;lamp&quot;: &quot;bool&quot;
+        },
+        &quot;relations&quot;: {
+          &quot;Relay&quot;: &quot;mid == sw&quot;,
+          &quot;Bulb&quot;: &quot;lamp == mid&quot;
+        },
+        &quot;edits&quot;: [
+          &quot;change&quot;
+        ]
+      },
+      &quot;question&quot;: {
+        &quot;question_id&quot;: &quot;q_lamp&quot;,
+        &quot;query&quot;: [
+          &quot;lamp&quot;
+        ]
+      }
+    },
+    &quot;standalone&quot;: &quot;certified&quot;,
+    &quot;with_candidate&quot;: &quot;refuted&quot;,
+    &quot;account&quot;: &quot;refuted&quot;
+  },
+  &quot;identical&quot;: {
+    &quot;input&quot;: {
+      &quot;target_org&quot;: {
+        &quot;org_id&quot;: &quot;switch_lamp_target&quot;,
+        &quot;ports&quot;: {
+          &quot;sw&quot;: &quot;bool&quot;,
+          &quot;mid&quot;: &quot;bool&quot;,
+          &quot;lamp&quot;: &quot;bool&quot;
+        },
+        &quot;knobs&quot;: [
+          {
+            &quot;comp_id&quot;: &quot;K_sw&quot;,
+            &quot;port_id&quot;: &quot;sw&quot;,
+            &quot;edit_id&quot;: &quot;toggle&quot;,
+            &quot;values&quot;: [
+              false
+            ],
+            &quot;baseline&quot;: [
+              false
+            ]
+          }
+        ],
+        &quot;relations&quot;: {
+          &quot;Relay&quot;: &quot;mid == sw&quot;,
+          &quot;Bulb&quot;: &quot;lamp == mid&quot;
+        }
+      },
+      &quot;question&quot;: {
+        &quot;question_id&quot;: &quot;q_lamp&quot;,
+        &quot;query&quot;: [
+          &quot;lamp&quot;
+        ]
+      }
+    },
+    &quot;standalone&quot;: &quot;certified&quot;,
+    &quot;with_candidate&quot;: &quot;certified&quot;,
+    &quot;account&quot;: &quot;refuted&quot;
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="A09" class="limit" data-area="api">
+<summary><span class="id">A09</span><span class="type">limit</span><strong class="title">Empty scopes at lower-level APIs</strong></summary>
+<article><p>Some universally quantified subchecks return certified on an empty scope. They are insufficient by themselves to attest to an account. F11 and F12 expose this in the optional dual check.</p><p class="loc">API · kernel/f1_portfolio.py and kernel/f2_a_nc_nv.py</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;no_pairs_verify_f1_portfolio&quot;: &quot;certified&quot;,
+  &quot;no_pairs_check_f2_and_tau&quot;: &quot;certified&quot;,
+  &quot;no_parts_verify_f1_portfolio&quot;: &quot;certified&quot;,
+  &quot;no_parts_check_f2_and_tau&quot;: &quot;refuted&quot;
+}</pre><code>python run.py</code></article></details>
+<details id="A10" class="limit" data-area="api">
+<summary><span class="id">A10</span><span class="type">limit</span><strong class="title">A port named true is interpreted as a literal</strong></summary>
+<article><p>The IR permits this port name while the compact formula treats it as a keyword. The resulting formula constrains no variable.</p><p class="loc">API · ir/formula_parser.py, parse_primary</p>
+<div class="refs"><a href="audit/api.py">Test</a><a href="results/api.json">Evidence</a></div><pre>{
+  &quot;v&quot;: {
+    &quot;input&quot;: {
+      &quot;ports&quot;: {
+        &quot;v&quot;: &quot;bool&quot;,
+        &quot;o&quot;: &quot;bool&quot;
+      },
+      &quot;components&quot;: {
+        &quot;Set&quot;: [
+          &quot;v&quot;
+        ]
+      },
+      &quot;relations&quot;: {
+        &quot;Set&quot;: &quot;v == true&quot;
+      }
+    },
+    &quot;free&quot;: [
+      &quot;v&quot;
+    ],
+    &quot;feature_status&quot;: &quot;identified&quot;
+  },
+  &quot;true&quot;: {
+    &quot;input&quot;: {
+      &quot;ports&quot;: {
+        &quot;true&quot;: &quot;bool&quot;,
+        &quot;o&quot;: &quot;bool&quot;
+      },
+      &quot;components&quot;: {
+        &quot;Set&quot;: [
+          &quot;true&quot;
+        ]
+      },
+      &quot;relations&quot;: {
+        &quot;Set&quot;: &quot;true == true&quot;
+      }
+    },
+    &quot;free&quot;: [],
+    &quot;feature_status&quot;: &quot;ambiguous&quot;
+  }
+}</pre><code>python run.py</code></article></details>
+<details id="L01" class="limit" data-area="clamp">
+<summary><span class="id">L01</span><span class="type">limit</span><strong class="title">Strict mode accepts the preset</strong></summary>
+<article><p>This weaker mode uses block removal and documents its warning. Compare C09. This is a known difference in the modes.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/L01.json">Input</a><a href="results/cli/L01.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: true,
+  &quot;Answer&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;idle&quot;
+}</pre><code>python run.py --case L01</code></article></details>
+<details id="L02" class="limit" data-area="dual">
+<summary><span class="id">L02</span><span class="type">limit</span><strong class="title">Partial glossary compares only shared parts</strong></summary>
+<article><p>There is no indication in the wrapper status that the differing bulb was omitted. This is a scoped F1 check.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/L02.json">Input</a><a href="results/cli/L02.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;certified&quot;
+}</pre><code>python run.py --case L02</code></article></details>
+<details id="L03" class="limit" data-area="dual">
+<summary><span class="id">L03</span><span class="type">limit</span><strong class="title">Only the first boundary is checked by default</strong></summary>
+<article><p>The models differ at b1, which is omitted from the default comparison. C14 includes it.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/L03.json">Input</a><a href="results/cli/L03.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;certified&quot;
+}</pre><code>python run.py --case L03</code></article></details>
+<details id="L04" class="limit" data-area="builder">
+<summary><span class="id">L04</span><span class="type">limit</span><strong class="title">The builder expands an explicit active set</strong></summary>
+<article><p>Relay alone is submitted and all three parts end up active. The builder intentionally promotes components but the wrapper does not flag the change.</p><p class="loc">BUILDER · ir/formula_parser.py 1635–2302</p>
+<div class="refs"><a href="cases/L04.json">Input</a><a href="results/cli/L04.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case L04</code></article></details>
+<details id="L05" class="limit" data-area="binding">
+<summary><span class="id">L05</span><span class="type">limit</span><strong class="title">Object handles are not resolved</strong></summary>
+<article><p>The local kernel checks the supplied objects. No registry verifies either handle. An integrating driver needs to do this.</p><p class="loc">BINDING · ir/transport.py 73–168 and kernel/f2_a_nc_nv.py 5132–5160</p>
+<div class="refs"><a href="cases/L05.json">Input</a><a href="results/cli/L05.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case L05</code></article></details>
+<details id="C01" class="control" data-area="reference">
+<summary><span class="id">C01</span><span class="type">control</span><strong class="title">Bundled example</strong></summary>
+<article><p>The lamp follows the switch and the observation determines the feature.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C01.json">Input</a><a href="results/cli/C01.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;ident&quot;: &quot;identified&quot;
+}</pre><code>python run.py --case C01</code></article></details>
+<details id="C02" class="control" data-area="reference">
+<summary><span class="id">C02</span><span class="type">control</span><strong class="title">Full IR round trip</strong></summary>
+<article><p>The full serialized lamp should agree with the compact lamp.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C02.json">Input</a><a href="results/cli/C02.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;
+}</pre><code>python run.py --case C02</code></article></details>
+<details id="C03" class="control" data-area="reference">
+<summary><span class="id">C03</span><span class="type">control</span><strong class="title">No active commitments</strong></summary>
+<article><p>The attachment should stop before assigning credit.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C03.json">Input</a><a href="results/cli/C03.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;not_settled&quot;,
+  &quot;clamp&quot;: false
+}</pre><code>python run.py --case C03</code></article></details>
+<details id="C04" class="control" data-area="reference">
+<summary><span class="id">C04</span><span class="type">control</span><strong class="title">Identity alone</strong></summary>
+<article><p>No intervention is available.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C04.json">Input</a><a href="results/cli/C04.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;not_settled&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;unknown&quot;,
+  &quot;K_sw&quot;: &quot;unknown&quot;,
+  &quot;Relay&quot;: &quot;unknown&quot;
+}</pre><code>python run.py --case C04</code></article></details>
+<details id="C05" class="control" data-area="reference">
+<summary><span class="id">C05</span><span class="type">control</span><strong class="title">Inverted bulb</strong></summary>
+<article><p>Only the candidate reverses the lamp.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C05.json">Input</a><a href="results/cli/C05.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;f1_counterexample&quot;
+}</pre><code>python run.py --case C05</code></article></details>
+<details id="C06" class="control" data-area="reference">
+<summary><span class="id">C06</span><span class="type">control</span><strong class="title">Two inversions cancel</strong></summary>
+<article><p>The final lamp agrees, but the relay is wrong.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C06.json">Input</a><a href="results/cli/C06.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;f1_counterexample&quot;
+}</pre><code>python run.py --case C06</code></article></details>
+<details id="C07" class="control" data-area="reference">
+<summary><span class="id">C07</span><span class="type">control</span><strong class="title">Explicit answer at the boundary</strong></summary>
+<article><p>The boundary copy should be rejected.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C07.json">Input</a><a href="results/cli/C07.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;non_circularity_defect&quot;
+}</pre><code>python run.py --case C07</code></article></details>
+<details id="C08" class="control" data-area="diagnostics">
+<summary><span class="id">C08</span><span class="type">control</span><strong class="title">Unstated relay</strong></summary>
+<article><p>The lack of a relay law should remain unresolved.</p><p class="loc">DIAGNOSTICS · attachment 302–355, 538–566 and 810–831</p>
+<div class="refs"><a href="cases/C08.json">Input</a><a href="results/cli/C08.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;unsettled&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;not_settled&quot;,
+  &quot;K_sw&quot;: &quot;not_settled&quot;,
+  &quot;Relay&quot;: &quot;not_settled&quot;
+}</pre><code>python run.py --case C08</code></article></details>
+<details id="C09" class="control" data-area="clamp">
+<summary><span class="id">C09</span><span class="type">control</span><strong class="title">Disconnected preset</strong></summary>
+<article><p>Two independent switches change together. The second one directly fixes y.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/C09.json">Input</a><a href="results/cli/C09.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: true,
+  &quot;Answer&quot;: &quot;refuted&quot;,
+  &quot;Coin&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;non_circularity_defect&quot;
+}</pre><code>python run.py --case C09</code></article></details>
+<details id="C10" class="control" data-area="clamp">
+<summary><span class="id">C10</span><span class="type">control</span><strong class="title">Genuine bridge plus preset</strong></summary>
+<article><p>The bridge x = y derives y without the preset. Expect a warning and no backup credit for the preset.</p><p class="loc">CLAMP · kernel/f2_a_nc_nv.py 4200–4481 and attachment 471–507</p>
+<div class="refs"><a href="cases/C10.json">Input</a><a href="results/cli/C10.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: true,
+  &quot;Answer&quot;: &quot;idle&quot;,
+  &quot;Bridge&quot;: &quot;held&quot;,
+  &quot;Coin&quot;: &quot;held&quot;
+}</pre><code>python run.py --case C10</code></article></details>
+<details id="C11" class="control" data-area="symbols">
+<summary><span class="id">C11</span><span class="type">control</span><strong class="title">Independent bits versus equal bits</strong></summary>
+<article><p>The model loses two rows of R and observing x leaves the other bit free.</p><p class="loc">SYMBOLS · kernel/z3_compiler.py 220–315 and 388–433</p>
+<div class="refs"><a href="cases/C11.json">Input</a><a href="results/cli/C11.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;R&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ident&quot;: &quot;ambiguous&quot;,
+  &quot;ce&quot;: &quot;f1_counterexample&quot;
+}</pre><code>python run.py --case C11</code></article></details>
+<details id="C12" class="control" data-area="routes">
+<summary><span class="id">C12</span><span class="type">control</span><strong class="title">Three parallel bulbs</strong></summary>
+<article><p>Any one bulb is sufficient after the relay.</p><p class="loc">ROUTES · attachment 715–808</p>
+<div class="refs"><a href="cases/C12.json">Input</a><a href="results/cli/C12.json">Output</a><a href="results/C12-subsets.csv">All subsets</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;B2&quot;: &quot;two_routes&quot;,
+  &quot;B3&quot;: &quot;two_routes&quot;,
+  &quot;Bulb&quot;: &quot;two_routes&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;arity&quot;: 3
+}</pre><code>python run.py --case C12</code></article></details>
+<details id="C13" class="control" data-area="dual">
+<summary><span class="id">C13</span><span class="type">control</span><strong class="title">Opposite dual model</strong></summary>
+<article><p>The dual alone is refuted. The primary account remains valid.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/C13.json">Input</a><a href="results/cli/C13.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;refuted&quot;
+}</pre><code>python run.py --case C13</code></article></details>
+<details id="C14" class="control" data-area="dual">
+<summary><span class="id">C14</span><span class="type">control</span><strong class="title">Explicit second boundary</strong></summary>
+<article><p>With the complete contract the differing bulb at b1 is detected.</p><p class="loc">DUAL · kernel/f2_a_nc_nv.py 5864–5958 and ir/builders.py 1703–1798</p>
+<div class="refs"><a href="cases/C14.json">Input</a><a href="results/cli/C14.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;dual&quot;: &quot;refuted&quot;
+}</pre><code>python run.py --case C14</code></article></details>
+<details id="C15" class="control" data-area="history">
+<summary><span class="id">C15</span><span class="type">control</span><strong class="title">Post-failure subset</strong></summary>
+<article><p>Dropping old while keeping the same contract ID is detected.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/C15.json">Input</a><a href="results/cli/C15.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;non_vacuity_defect&quot;
+}</pre><code>python run.py --case C15</code></article></details>
+<details id="C16" class="control" data-area="history">
+<summary><span class="id">C16</span><span class="type">control</span><strong class="title">Fresh contract ID on both sides</strong></summary>
+<article><p>The ledger and verdict agree on a distinct claim after narrowing.</p><p class="loc">HISTORY · ir/primitives.py 354–450 and kernel/f2_a_nc_nv.py 5000–5055</p>
+<div class="refs"><a href="cases/C16.json">Input</a><a href="results/cli/C16.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held_if&quot;,
+  &quot;K_sw&quot;: &quot;held_if&quot;,
+  &quot;Relay&quot;: &quot;held_if&quot;
+}</pre><code>python run.py --case C16</code></article></details>
+<details id="C17" class="control" data-area="scope">
+<summary><span class="id">C17</span><span class="type">control</span><strong class="title">Silent omission</strong></summary>
+<article><p>Boolean false leaves an admitted edit without an exclusion.</p><p class="loc">SCOPE · kernel/f2_a_nc_nv.py 4814–5131 and attachment 568–586</p>
+<div class="refs"><a href="cases/C17.json">Input</a><a href="results/cli/C17.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;non_vacuity_defect&quot;
+}</pre><code>python run.py --case C17</code></article></details>
+<details id="C18" class="control" data-area="reference">
+<summary><span class="id">C18</span><span class="type">control</span><strong class="title">Inconsistent semantics modes</strong></summary>
+<article><p>This branch catches the mismatch between the question and candidate.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C18.json">Input</a><a href="results/cli/C18.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;CFSIRError&quot;
+}</pre><code>python run.py --case C18</code></article></details>
+<details id="C19" class="control" data-area="reference">
+<summary><span class="id">C19</span><span class="type">control</span><strong class="title">Impossible observation</strong></summary>
+<article><p>A lit lamp at baseline has no witness.</p><p class="loc">REFERENCE · attachment 363–566</p>
+<div class="refs"><a href="cases/C19.json">Input</a><a href="results/cli/C19.json">Output</a></div><pre>{
+  &quot;status&quot;: &quot;certified&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;held&quot;,
+  &quot;K_sw&quot;: &quot;held&quot;,
+  &quot;Relay&quot;: &quot;held&quot;,
+  &quot;ident&quot;: &quot;obs_infeasible&quot;
+}</pre><code>python run.py --case C19</code></article></details>
+<details id="C20" class="control" data-area="symbols">
+<summary><span class="id">C20</span><span class="type">control</span><strong class="title">Query the independent bit directly</strong></summary>
+<article><p>The target admits both answers under both edits. The model permits only the value of lamp.</p><p class="loc">SYMBOLS · kernel/z3_compiler.py 220–315 and 388–433</p>
+<div class="refs"><a href="cases/C20.json">Input</a><a href="results/cli/C20.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;Bulb&quot;: &quot;refuted&quot;,
+  &quot;K_sw&quot;: &quot;refuted&quot;,
+  &quot;R&quot;: &quot;refuted&quot;,
+  &quot;Relay&quot;: &quot;refuted&quot;,
+  &quot;ident&quot;: &quot;ambiguous&quot;,
+  &quot;ce&quot;: &quot;f1_counterexample&quot;
+}</pre><code>python run.py --case C20</code></article></details>
+<details id="C21" class="control" data-area="precision">
+<summary><span class="id">C21</span><span class="type">control</span><strong class="title">Exact decimal string</strong></summary>
+<article><p>The target sets x to 1.0000000000000001 and the model sets it to 1.0. The output equals x.</p><p class="loc">PRECISION · attachment 824–831 and ir/formula_parser.py 339–412</p>
+<div class="refs"><a href="cases/C21.json">Input</a><a href="results/cli/C21.json">Output</a><a href="results/api.json">API evidence</a></div><pre>{
+  &quot;status&quot;: &quot;refuted&quot;,
+  &quot;clamp&quot;: false,
+  &quot;K&quot;: &quot;refuted&quot;,
+  &quot;R&quot;: &quot;refuted&quot;,
+  &quot;ce&quot;: &quot;f1_counterexample&quot;
+}</pre><code>python run.py --case C21</code></article></details></div>
+</section><footer>Local files only. From this directory, <code>python run.py --quick</code> replays ten examples.
+See <a href="README.md">README.md</a> for installation and interpretation. LLM-assisted analysis.</footer></main>
+<script>
+const term=document.querySelector('#term'),kind=document.querySelector('#kind'),area=document.querySelector('#area');
+const rows=Array.from(document.querySelectorAll('details'));
+function filter(){
+ let n=0;
+ for (const row of rows){
+ const ok=(!kind.value||row.classList.contains(kind.value))&&(!area.value||area.value===row.dataset.area)&&
+ row.textContent.toLowerCase().includes(term.value.trim().toLowerCase());
+ row.hidden=!ok;if(ok)n++;
+ }
+ document.querySelector('#count').textContent=n+(n===1?' case':' cases');
+}
+for (const input of [term,kind,area]){input.addEventListener('input',filter);input.addEventListener('change',filter)}
+function focusCase(){const el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==='DETAILS'){term.value=kind.value=area.value='';filter();el.open=true;el.scrollIntoView()}}
+addEventListener('hashchange',focusCase);focusCase();
+</script></body></html>

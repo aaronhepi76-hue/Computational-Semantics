@@ -1,0 +1,33 @@
+kept,dropped,baseline_lamp_set,toggle_lamp_set,oracle_fidelity,relaxed_A,pruned_NC,pruned_Account
+,Bulb D1 D2 K_sw Relay,01,01,False,refuted,no active parts,no active parts
+Bulb,D1 D2 K_sw Relay,01,01,False,refuted,refuted,refuted
+D1,Bulb D2 K_sw Relay,01,01,False,refuted,refuted,refuted
+D2,Bulb D1 K_sw Relay,01,01,False,refuted,refuted,refuted
+K_sw,Bulb D1 D2 Relay,01,01,False,refuted,refuted,refuted
+Relay,Bulb D1 D2 K_sw,01,01,False,refuted,refuted,refuted
+Bulb D1,D2 K_sw Relay,01,01,False,refuted,refuted,refuted
+Bulb D2,D1 K_sw Relay,01,01,False,refuted,refuted,refuted
+Bulb K_sw,D1 D2 Relay,01,01,False,refuted,refuted,refuted
+Bulb Relay,D1 D2 K_sw,01,01,False,refuted,refuted,refuted
+D1 D2,Bulb K_sw Relay,01,01,False,refuted,refuted,refuted
+D1 K_sw,Bulb D2 Relay,0,1,True,certified,certified,certified
+D1 Relay,Bulb D2 K_sw,01,01,False,refuted,refuted,refuted
+D2 K_sw,Bulb D1 Relay,0,1,True,certified,certified,certified
+D2 Relay,Bulb D1 K_sw,01,01,False,refuted,refuted,refuted
+K_sw Relay,Bulb D1 D2,01,01,False,refuted,refuted,refuted
+Bulb D1 D2,K_sw Relay,01,01,False,refuted,refuted,refuted
+Bulb D1 K_sw,D2 Relay,0,1,True,certified,certified,certified
+Bulb D1 Relay,D2 K_sw,01,01,False,refuted,refuted,refuted
+Bulb D2 K_sw,D1 Relay,0,1,True,certified,certified,certified
+Bulb D2 Relay,D1 K_sw,01,01,False,refuted,refuted,refuted
+Bulb K_sw Relay,D1 D2,0,1,True,certified,certified,certified
+D1 D2 K_sw,Bulb Relay,0,1,True,certified,certified,certified
+D1 D2 Relay,Bulb K_sw,01,01,False,refuted,refuted,refuted
+D1 K_sw Relay,Bulb D2,0,1,True,certified,certified,certified
+D2 K_sw Relay,Bulb D1,0,1,True,certified,certified,certified
+Bulb D1 D2 K_sw,Relay,0,1,True,certified,certified,certified
+Bulb D1 D2 Relay,K_sw,01,01,False,refuted,refuted,refuted
+Bulb D1 K_sw Relay,D2,0,1,True,certified,certified,certified
+Bulb D2 K_sw Relay,D1,0,1,True,certified,certified,certified
+D1 D2 K_sw Relay,Bulb,0,1,True,certified,certified,certified
+Bulb D1 D2 K_sw Relay,,0,1,True,certified,certified,certified

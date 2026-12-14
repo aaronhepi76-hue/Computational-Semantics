@@ -1,0 +1,112 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": {
+      "sw": "bool",
+      "mid": "bool",
+      "lamp": "bool",
+      "hidden": "bool"
+    },
+    "knobs": [
+      {
+        "comp_id": "K_sw",
+        "port_id": "sw",
+        "edit_id": "toggle",
+        "values": [
+          true
+        ],
+        "baseline": [
+          false
+        ]
+      }
+    ],
+    "relations": {
+      "Relay": "mid == sw",
+      "Bulb": "lamp == mid",
+      "R": {
+        "rows": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ]
+      }
+    },
+    "components": {
+      "R": [
+        "lamp",
+        "hidden"
+      ]
+    }
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "query": [
+      "hidden"
+    ]
+  },
+  "candidate": {
+    "model_org": {
+      "org_id": "incomplete",
+      "ports": {
+        "sw": "bool",
+        "mid": "bool",
+        "lamp": "bool",
+        "hidden": "bool"
+      },
+      "knobs": [
+        {
+          "comp_id": "K_sw",
+          "port_id": "sw",
+          "edit_id": "toggle",
+          "values": [
+            true
+          ],
+          "baseline": [
+            false
+          ]
+        }
+      ],
+      "relations": {
+        "Relay": "mid == sw",
+        "Bulb": "lamp == mid",
+        "R": {
+          "rows": [
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        }
+      },
+      "components": {
+        "R": [
+          "lamp",
+          "hidden"
+        ]
+      }
+    }
+  },
+  "identifiability": {
+    "obs_ports": [
+      "lamp"
+    ],
+    "feature": "hidden"
+  }
+}

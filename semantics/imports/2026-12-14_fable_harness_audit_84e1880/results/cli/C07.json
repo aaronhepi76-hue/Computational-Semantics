@@ -1,0 +1,65 @@
+{
+  "account_details": {
+    "A": true,
+    "Account": false,
+    "ExposureComplete": true,
+    "F1": true,
+    "F2": true,
+    "NonCircular": false,
+    "NonVacuous": true,
+    "background_warnings": [],
+    "conjunct_status": {
+      "A": "true",
+      "Account": "false",
+      "ExposureComplete": "true",
+      "F1": "true",
+      "F2": "true",
+      "NonCircular": "false",
+      "NonVacuous": "true"
+    },
+    "nc_failed_clause": "NC-2a",
+    "nv_defect_kind": null,
+    "warnings": []
+  },
+  "account_status": "refuted",
+  "candidate_id": "cand_default",
+  "component_marks": {
+    "Bulb": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "K_sw": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    },
+    "Relay": {
+      "change_tried": "whole account status=refuted",
+      "mark": "refuted"
+    }
+  },
+  "conjunct_status": {
+    "A": "true",
+    "Account": "false",
+    "ExposureComplete": "true",
+    "F1": "true",
+    "F2": "true",
+    "NonCircular": "false",
+    "NonVacuous": "true"
+  },
+  "counterexample": {
+    "clamping_comps": [],
+    "factor_comps": [
+      "Bulb",
+      "K_sw",
+      "Relay"
+    ],
+    "failed_clause": "NC-2a",
+    "kind": "non_circularity_defect",
+    "reason": "Queried port(s) ['lamp'] sit in unanalysed boundary_ans_ports_e."
+  },
+  "honesty_note": "Z3 certifies internal structural fit, non-circularity, non-vacuity, and identifiability within the declared model \u2014 never external empirical truth.",
+  "model_org_id": "switch_lamp_target",
+  "question_id": "q_lamp",
+  "target_org_id": "switch_lamp_target",
+  "warnings": []
+}

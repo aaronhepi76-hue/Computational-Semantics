@@ -1,0 +1,55 @@
+{
+  "target_org": {
+    "org_id": "target",
+    "ports": {
+      "x": "real",
+      "y": "real"
+    },
+    "knobs": [
+      {
+        "comp_id": "K",
+        "port_id": "x",
+        "edit_id": "go",
+        "values": [
+          "1.0000000000000001"
+        ],
+        "baseline": [
+          0
+        ]
+      }
+    ],
+    "relations": {
+      "R": "y == x"
+    }
+  },
+  "candidate": {
+    "model_org": {
+      "org_id": "rounded",
+      "ports": {
+        "x": "real",
+        "y": "real"
+      },
+      "knobs": [
+        {
+          "comp_id": "K",
+          "port_id": "x",
+          "edit_id": "go",
+          "values": [
+            "1.0"
+          ],
+          "baseline": [
+            0
+          ]
+        }
+      ],
+      "relations": {
+        "R": "y == x"
+      }
+    }
+  },
+  "question": {
+    "query": [
+      "y"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "target_org": {
+    "org_id": "switch_lamp_target",
+    "ports": {
+      "sw": "bool",
+      "mid": "bool",
+      "lamp": "bool"
+    },
+    "knobs": [
+      {
+        "comp_id": "K_sw",
+        "port_id": "sw",
+        "edit_id": "toggle",
+        "values": [
+          true
+        ],
+        "baseline": [
+          false
+        ]
+      }
+    ],
+    "relations": {
+      "Relay": "mid == sw",
+      "Bulb": "lamp == mid",
+      "Relay@id@b1": "mid == sw",
+      "Bulb@id@b1": "lamp == mid"
+    },
+    "boundaries": [
+      "b0",
+      "b1"
+    ]
+  },
+  "question": {
+    "question_id": "q_lamp",
+    "query": [
+      "lamp"
+    ]
+  },
+  "dual_metamorphic": {
+    "org_canon": {
+      "org_id": "switch_lamp_target",
+      "ports": {
+        "sw": "bool",
+        "mid": "bool",
+        "lamp": "bool"
+      },
+      "knobs": [
+        {
+          "comp_id": "K_sw",
+          "port_id": "sw",
+          "edit_id": "toggle",
+          "values": [
+            true
+          ],
+          "baseline": [
+            false
+          ]
+        }
+      ],
+      "relations": {
+        "Relay": "mid == sw",
+        "Bulb": "lamp == mid",
+        "Relay@id@b1": "mid == sw",
+        "Bulb@id@b1": "lamp == mid"
+      },
+      "boundaries": [
+        "b0",
+        "b1"
+      ]
+    },
+    "org_obf": {
+      "org_id": "different",
+      "ports": {
+        "sw": "bool",
+        "mid": "bool",
+        "lamp": "bool"
+      },
+      "knobs": [
+        {
+          "comp_id": "K_sw",
+          "port_id": "sw",
+          "edit_id": "toggle",
+          "values": [
+            true
+          ],
+          "baseline": [
+            false
+          ]
+        }
+      ],
+      "relations": {
+        "Relay": "mid == sw",
+        "Bulb": "lamp == mid",
+        "Relay@id@b1": "mid == sw",
+        "Bulb@id@b1": "lamp != mid"
+      },
+      "boundaries": [
+        "b0",
+        "b1"
+      ]
+    },
+    "comp_glossary": {
+      "K_sw": "K_sw",
+      "Relay": "Relay",
+      "Bulb": "Bulb"
+    },
+    "port_glossary": {
+      "sw": "sw",
+      "mid": "mid",
+      "lamp": "lamp"
+    },
+    "check_both_directions": true,
+    "contract_pairs": [
+      [
+        "id",
+        "b0"
+      ],
+      [
+        "toggle",
+        "b0"
+      ],
+      [
+        "id",
+        "b1"
+      ],
+      [
+        "toggle",
+        "b1"
+      ]
+    ]
+  }
+}

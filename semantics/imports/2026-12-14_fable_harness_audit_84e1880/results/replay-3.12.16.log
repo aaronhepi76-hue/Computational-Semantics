@@ -1,0 +1,126 @@
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/cli.py --out /workspace/verify/replay
+C01  confirmed Bundled example
+C02  confirmed Full IR round trip
+C03  confirmed No active commitments
+C04  confirmed Identity alone
+C05  confirmed Inverted bulb
+C06  confirmed Two inversions cancel
+C07  confirmed Explicit answer at the boundary
+C08  confirmed Unstated relay
+C09  confirmed Disconnected preset
+C10  confirmed Genuine bridge plus preset
+F01  confirmed Tautology hides a preset
+F02  confirmed Unused input changes the verdict
+F03  confirmed An always-true bridge gets credit
+F04  confirmed Renaming ports loses the warning
+F05  confirmed A tautology triggers a clamp warning
+L01  confirmed Strict mode accepts the preset
+C11  confirmed Independent bits versus equal bits
+F06  confirmed Two distinct port IDs share one solver variable
+F07  confirmed Irrational witnesses exported as exact rationals
+C12  confirmed Three parallel bulbs
+F08  confirmed Two routes of arity one
+F09  confirmed Two direct routes hide a serial route
+F10  confirmed Independent groups give a tautology backup credit
+C13  confirmed Opposite dual model
+F11  confirmed Empty dual contract earns a certificate
+F12  confirmed Zero components compared in both directions
+L02  confirmed Partial glossary compares only shared parts
+L03  confirmed Only the first boundary is checked by default
+C14  confirmed Explicit second boundary
+F13  confirmed Missing baseline at the second boundary
+C15  confirmed Post-failure subset
+F14  confirmed Replace a failed pair with an unrelated one
+F15  confirmed Declared ledger and actual scope disagree
+F16  confirmed Ledger uses a fresh ID while the verdict keeps the old ID
+F17  confirmed Verdict and ledger append disagree
+F18  confirmed Duplicate ledger entry ID
+C16  confirmed Fresh contract ID on both sides
+C17  confirmed Silent omission
+F19  confirmed The string false enables exclusions
+F20  confirmed Phantom scope condition
+F21  confirmed Included edit also counts as excluded
+L04  confirmed The builder expands an explicit active set
+F22  confirmed Misspelled candidate silently becomes a self-check
+F23  confirmed Full transport names unrelated organizations
+L05  confirmed Object handles are not resolved
+F24  confirmed Division by zero disappears under exponent zero
+F25  confirmed Undeclared free name disappears under exponent zero
+F26  confirmed Empty boundary list is replaced
+F27  confirmed Duplicate components silently overwrite
+F28  confirmed Extra partition coordinates vanish
+F29  confirmed Conflicting partition labels are accepted
+F30  confirmed A three-element contract pair is truncated
+F31  confirmed Invalid question reported as a refutation
+F32  confirmed Unstated relay plus diagnostic loses the report
+F33  confirmed Serialized Boolean observations fail to load
+F34  confirmed Real observation read as an enum
+F35  confirmed One invalid diagnostic discards earlier results
+F36  confirmed Bad optional input suppresses the empty-set stop
+F37  confirmed Duplicate JSON candidate keys lose the first model
+C18  confirmed Inconsistent semantics modes
+C19  confirmed Impossible observation
+C20  confirmed Query the independent bit directly
+F38  confirmed The main answer itself differs under both edits
+C21  confirmed Exact decimal string
+F39  confirmed JSON number loses the deciding digit
+{('control', 'confirmed'): 21, ('finding', 'confirmed'): 39, ('limit', 'confirmed'): 5}
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/api.py --out /workspace/verify/replay
+A01 confirmed A certificate can refer to a different model
+A02 confirmed One query ID is both passing and failing
+A03 confirmed A satisfiable law is reported as an unsatisfiable core
+A04 confirmed Reading the append-only ledger exposes mutable history
+A05 confirmed Compiled results go stale after in-place edits
+A06 confirmed Extra observation and rule-state coordinates vanish
+A07 confirmed Equivalent feature strings take inconsistent parsing paths
+A08 confirmed Non-vacuity by itself can accept a no-change test
+A09 confirmed Empty scopes at lower-level APIs
+A10 confirmed A port named true is interpreted as a literal
+F06 confirmed
+F07 confirmed
+F13 confirmed
+C15 confirmed
+C16 confirmed
+F14 confirmed
+F15 confirmed
+F16 confirmed
+F17 confirmed
+F18 confirmed
+F24 confirmed
+F25 confirmed
+F26 confirmed
+F27 confirmed
+F28 confirmed
+F30 confirmed
+L04 confirmed
+F19 confirmed
+F22 confirmed
+F29 confirmed
+C20 confirmed
+F38 confirmed
+C21 confirmed
+F39 confirmed
+Counter({'cross-check': 24, 'finding': 6, 'limit': 4})
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/structures.py --out /workspace/verify/replay
+C12 {'subsets': 32, 'oracle_success_count': 7, 'minimal_oracle_supports': [['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'Relay']], 'minimal_A_NC_supports': [['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'Relay']], 'minimal_full_account_supports': [['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'Relay']], 'minimal_oracle_cut_sets': [['K_sw'], ['Relay'], ['B2', 'B3', 'Bulb']], 'A_NC_vs_oracle_differences': 0, 'full_account_vs_oracle_differences': 0, 'reported_idle_but_in_minimal_support': [], 'reported_as_backup_but_in_no_minimal_support': [], 'impossible_arity': []}
+F08 {'subsets': 64, 'oracle_success_count': 23, 'minimal_oracle_supports': [['Direct', 'K_sw'], ['B2', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'Relay']], 'minimal_A_NC_supports': [['Direct', 'K_sw'], ['B2', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'Relay']], 'minimal_full_account_supports': [['Direct', 'K_sw'], ['B2', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'Relay']], 'minimal_oracle_cut_sets': [['K_sw'], ['B2', 'Bulb', 'Direct'], ['B2', 'Direct', 'Relay'], ['Bulb', 'Direct', 'R2'], ['Direct', 'R2', 'Relay']], 'A_NC_vs_oracle_differences': 0, 'full_account_vs_oracle_differences': 0, 'reported_idle_but_in_minimal_support': ['B2', 'Bulb', 'R2', 'Relay'], 'reported_as_backup_but_in_no_minimal_support': [], 'impossible_arity': ['Direct']}
+F09 {'subsets': 32, 'oracle_success_count': 13, 'minimal_oracle_supports': [['D1', 'K_sw'], ['D2', 'K_sw'], ['Bulb', 'K_sw', 'Relay']], 'minimal_A_NC_supports': [['D1', 'K_sw'], ['D2', 'K_sw'], ['Bulb', 'K_sw', 'Relay']], 'minimal_full_account_supports': [['D1', 'K_sw'], ['D2', 'K_sw'], ['Bulb', 'K_sw', 'Relay']], 'minimal_oracle_cut_sets': [['K_sw'], ['Bulb', 'D1', 'D2'], ['D1', 'D2', 'Relay']], 'A_NC_vs_oracle_differences': 0, 'full_account_vs_oracle_differences': 0, 'reported_idle_but_in_minimal_support': ['Bulb', 'Relay'], 'reported_as_backup_but_in_no_minimal_support': [], 'impossible_arity': []}
+F10 {'subsets': 256, 'oracle_success_count': 98, 'minimal_oracle_supports': [['B2', 'K_sw', 'R2'], ['B2', 'K_sw', 'R3'], ['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'R2'], ['B3', 'K_sw', 'R3'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'R3'], ['Bulb', 'K_sw', 'Relay']], 'minimal_A_NC_supports': [['B2', 'K_sw', 'R2'], ['B2', 'K_sw', 'R3'], ['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'R2'], ['B3', 'K_sw', 'R3'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'R3'], ['Bulb', 'K_sw', 'Relay']], 'minimal_full_account_supports': [['B2', 'K_sw', 'R2'], ['B2', 'K_sw', 'R3'], ['B2', 'K_sw', 'Relay'], ['B3', 'K_sw', 'R2'], ['B3', 'K_sw', 'R3'], ['B3', 'K_sw', 'Relay'], ['Bulb', 'K_sw', 'R2'], ['Bulb', 'K_sw', 'R3'], ['Bulb', 'K_sw', 'Relay']], 'minimal_oracle_cut_sets': [['K_sw'], ['B2', 'B3', 'Bulb'], ['R2', 'R3', 'Relay']], 'A_NC_vs_oracle_differences': 0, 'full_account_vs_oracle_differences': 0, 'reported_idle_but_in_minimal_support': [], 'reported_as_backup_but_in_no_minimal_support': ['Idle'], 'impossible_arity': []}
+{'runs': 48, 'counts': {'always_true_bridge': {'certified': 8}, 'disconnected': {'refuted': 8}, 'pad_answer': {'certified': 8}, 'pad_coin': {'certified': 8}, 'true_wire': {'certified': 8}, 'wider_footprint': {'certified': 8}}, 'certified_presets_without_wire': 32, 'certified_presets_without_wire_or_warning': 16}
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/truth_tables.py --out /workspace/verify/replay
+{'mode': 'default', 'checks': 5807, 'counts': Counter({'F1': 512, 'F2': 512, 'A.production': 512, 'A.partition': 512, 'A.id': 512, 'A.fixed_id': 512, 'A.fibre': 512, 'A.features': 512, 'A.fixed_features': 512, 'A.consistency': 512, 'A.rule': 256, 'A.purpose': 256, 'diagnostic.id.None': 32, 'diagnostic.id.False': 32, 'diagnostic.id.True': 32, 'witness': 31, 'diagnostic.on.None': 16, 'diagnostic.on.False': 16, 'diagnostic.on.True': 16}), 'status_counts': Counter({'refuted': 3834, 'certified': 1798, 'obs_infeasible': 57, 'identified': 56, 'ambiguous': 31, 'valid': 31}), 'disagreements': 0, 'by_check': Counter()}
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/truth_tables.py --fallback --out /workspace/verify/replay
+{'mode': 'fallback', 'checks': 5807, 'counts': Counter({'F1': 512, 'F2': 512, 'A.production': 512, 'A.partition': 512, 'A.id': 512, 'A.fixed_id': 512, 'A.fibre': 512, 'A.features': 512, 'A.fixed_features': 512, 'A.consistency': 512, 'A.rule': 256, 'A.purpose': 256, 'diagnostic.id.None': 32, 'diagnostic.id.False': 32, 'diagnostic.id.True': 32, 'witness': 31, 'diagnostic.on.None': 16, 'diagnostic.on.False': 16, 'diagnostic.on.True': 16}), 'status_counts': Counter({'refuted': 3834, 'certified': 1798, 'obs_infeasible': 57, 'identified': 56, 'ambiguous': 31, 'valid': 31}), 'disagreements': 0, 'by_check': Counter()}
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/projections.py --out /workspace/verify/replay
+project-default {'checks': 3072, 'counts': Counter({'A.refuted': 992, 'F1.refuted': 768, 'F2.refuted': 768, 'F1.certified': 256, 'F2.certified': 256, 'A.certified': 32}), 'disagreements': 0, 'by_check': Counter()}
+
+Running /workspace/verify/../venv16/bin/python /workspace/verify/audit/projections.py --fallback --out /workspace/verify/replay
+project-fallback {'checks': 3072, 'counts': Counter({'A.refuted': 992, 'F1.refuted': 768, 'F2.refuted': 768, 'F1.certified': 256, 'F2.certified': 256, 'A.certified': 32}), 'disagreements': 0, 'by_check': Counter()}
+
+Recorded behavior reproduced. This includes the documented failures. See replay/.

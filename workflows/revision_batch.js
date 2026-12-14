@@ -19,9 +19,12 @@ export const meta = {
 // args: {
 //   root, title (the research-notes folder), date (YYYY-MM-DD),
 //   stage: 'analysis' | 'drafting' | 'repair' | 'final',
-//   batch: one object of workflows/revision_batches.json (not needed for the stage 'final'). Two optional keys serve a
-//     closing batch after the final check: dir (its folder under 05_revision/, instead of batch_N) and findings_where
-//     (a sentence saying where its findings are written up, instead of the audit's reports),
+//   batch: one object of workflows/revision_batches.json (not needed for the stage 'final'). Three optional keys serve a
+//     closing batch after the final check: closing (true: the batch has no analysis stage, its points are those of the
+//     final check, and its prompts say so), dir (its folder under 05_revision/, instead of batch_N) and findings_where
+//     (a sentence saying where its findings are written up, instead of the audit's reports). A closing batch runs the
+//     stages 'drafting' and 'repair' only, and its entry needs the keys n, name, findings, judged, parts, derivations,
+//     ledger and unchecked,
 //   models: { research, coding },
 //   prior: null for batch 1, else { files: [amendment files of earlier batches, in order], draft, difference, lineMap, summary },
 //   decisions: [{ id, question, answer, by: 'the owner' | 'left to the recommendation', reading }]   (drafting, repair)
@@ -45,6 +48,10 @@ const models = args.models || {}
 const prior = args.prior || null
 const extras = args.extras || {}
 const asked = args.owner_asked === true
+// A closing batch follows the final check (design, section 11). It has no analysis stage: its points are those of
+// the final check, and its questions are settled by rulings that the ledger records.
+const closing = !!(b && b.closing === true)
+const pick = (usual, atClosing) => (closing ? atClosing : usual)
 
 const later = root + '/semantics/claude_fable_semantics_later_text.md'
 const base = root + '/semantics/claude_fable_semantics.md'
@@ -55,6 +62,7 @@ const audit = root + '/semantics/audit/12_later_text_audit'
 const stock = root + '/semantics/audit/09_revision_stocktake'
 const design = root + '/docs/superpowers/specs/2026-12-10-cfs-revision-design.md'
 const rev = root + '/semantics/spec/05_revision'
+const fcheck = rev + '/final_check'
 const bdir = rev + '/' + (b && b.dir ? b.dir : 'batch_' + n)
 const work = root + '/.superpowers/audit/2026-12-10-revision'
 const scratch = work + '/revision/' + (b && b.dir ? b.dir : 'batch_' + n)
@@ -76,7 +84,13 @@ const STANDING = prior
   ? `THE DRAFT AS IT STANDS. The batches before this one produced a draft: ${prior.draft}. A script generated it from the later text and the amendment files ${prior.files.join(', ')}. ${prior.difference} shows every amendment with its old and new text, and ${prior.lineMap} maps the lines of the later text to the lines of the draft. This batch builds on that draft: where an earlier amendment changed a paragraph, the draft's paragraph is the text, and the later text's paragraph is history. ${prior.summary || ''}`
   : `THE DRAFT AS IT STANDS. No batch has run yet, so the draft as it stands is the later text itself, from its line 13 to its line 882. Cite it by later-text line.`
 
-const BATCH = `THIS BATCH: batch ${n}, "${b.name}".
+const BATCH = closing ? `THIS BATCH: the closing batch, which follows the final check of the whole draft. It is batch ${n} in the numbering of amendments and of ids.
+- Points. ${b.findings}
+- Already judged by the final check's sceptic: ${b.judged}
+- Where the clauses live: ${b.parts}.
+- Derivations and attacks: ${b.derivations}.
+- Open ledger items the points bear on: ${b.ledger}.
+- Not in this batch: ${b.unchecked}` : `THIS BATCH: batch ${n}, "${b.name}".
 - Groups (the numbers are those of section 3 of the audit's index): ${b.groups}.
 - Findings. ${b.findings}
 - Already judged by a sceptic: ${b.judged}
@@ -96,6 +110,7 @@ const DECIDED_CORE = `WHAT THE OWNER HAS DECIDED. The record is the ledger, ${le
 const DECIDED = DECIDED_CORE + (prior ? ' The answers recorded for the questions of earlier batches are in the same table, and they bind this batch.' : '')
 
 const CITE_BATCH = 'Cite a paragraph that no amendment has changed by its later-text line, and a paragraph that an amendment changed or inserted by its draft line.'
+const CITE_CLOSING = 'Cite every paragraph of the text by its draft line, because the draft is the text this batch amends. Add the later-text line only where you compare the draft with the later text.'
 
 const rules = (writes, extra, cite) => `RULES FOR EVERYTHING YOU WRITE
 - Plain complete sentences. Define an id or a term before using it. Write "LLM-assisted" where provenance is stated; name no model and no version.
@@ -122,7 +137,9 @@ design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"${more ? '\n' 
 layer: semantics (revision of the later text; see ADR-0005)
 ---`
 
-const READ_TEXT = prior
+const READ_TEXT = closing
+  ? `1. The draft in full, in order: ${prior ? prior.draft : ''}. It is the text this batch amends, and you read all of it. Its Part 0 says what it claims and what it deliberately does not claim. The later text and ${prior ? prior.difference : ''} are its history: consult them only where a point turns on what an earlier amendment changed.`
+  : prior
   ? `1. The later text in full, in order (about 20,000 words). Its Part 0 (later lines 29 to 86) says what it claims and what it deliberately does not claim. Then ${prior.difference} in full, and in the draft every paragraph an earlier batch changed or inserted.`
   : `1. The later text in full, in order (about 20,000 words). Its Part 0 (later lines 29 to 86) says what it claims and what it deliberately does not claim.`
 
@@ -321,9 +338,19 @@ const decisionLines = () => (args.decisions || []).map((d) => (d.by === 'the own
 const repairLines = () => (args.repairs || []).map((r) => `- ${r.id}: ${r.line}`).join('\n') || '- (none)'
 const objectionLines = () => (args.objections || []).length
   ? 'The owner objected to these determined repairs. Do not draft them as the analysis describes; follow the owner\'s words:\n' + args.objections.map((o) => `- ${o.id}: "${o.words}"`).join('\n')
-  : (asked ? 'The owner objected to none of the determined repairs.' : 'The owner has not yet seen the determined repairs. They are drafted as the analysis describes them.')
+  : (asked ? 'The owner objected to none of the determined repairs.' : pick('The owner has not yet seen the determined repairs. They are drafted as the analysis describes them.', 'The owner has not yet seen the determined repairs. Each is drafted as its line above says and as the final check requires of a correct repair.'))
 
-const HAPPENED = () => `WHAT HAS HAPPENED IN THIS BATCH
+const HAPPENED = () => closing ? `WHAT HAS HAPPENED BEFORE THIS BATCH
+This is the closing batch, which the design provides after the final check (${design}, section 11). It is not one of the four batches, and it has no analysis stage. The four batches produced the draft. Two readers then read the whole of it: one the formal core with every derivation (${fcheck}/01_formal_core.md; its findings are FC-NN), the other the rest and the bookkeeping (${fcheck}/02_rest_and_bookkeeping.md; its findings are FR-NN). A sceptic judged what they rated serious (${fcheck}/03_verdicts.md). Those three files are the source for what each point of this batch is, why it stands and what a correct repair must do. A point that the sceptic judged stands as the sceptic states it: where the verdict is "stands with correction", the corrected statement replaces the reader's. A point that no sceptic judged is one reader's view: before a repair is drafted for it, it is put to the draft once more, and if it does not stand, nothing is drafted for it and it gets the outcome "does not stand", with the reason.
+
+The orchestrating session sorted the points this batch repairs into determined repairs (W${n}.k) and questions that change what the theory claims (R${n}.k). The owner asked not to be asked such questions first. So each question was settled by the rule that governs a recommended answer: ${RULE_OF_CHOICE}. The answer is recorded in the ledger (${ledger}, section 8, the table "Questions of the repair batches") as left to the recommendation, with the options it was chosen from, so that the owner can reverse it. The recorded answers are repeated here.
+
+${decisionLines()}
+
+The determined repairs, in a line each:
+${repairLines()}
+
+${objectionLines()}` : `WHAT HAS HAPPENED IN THIS BATCH
 A research agent analysed the batch (${bdir}/01_analysis.md)${extras.code ? `, and a coding agent ran the existing kernel, unchanged, on the cases its options turn on (${bdir}/02_code_runs.md)` : ''}${extras.rejudge ? `; a second research agent then re-judged the recommendations that rested on a run which came out otherwise (${bdir}/01a_recommendations_after_code_runs.md)` : ''}. The analysis sorted the standing findings into determined repairs (W${n}.k) and questions that change what the theory claims (R${n}.k). ${asked ? `The orchestrating session put the questions to the owner. The answers are recorded in the ledger (${ledger}, section 8, the table "Questions of the repair batches") in the owner's words, with a reading of each. They are repeated here.` : `The owner asked not to be asked the questions of each batch first. So the answer recorded for each question in the ledger (${ledger}, section 8, the table "Questions of the repair batches") is the option the analysis recommended, marked "left to the recommendation", unless the owner has answered it in the owner's own words. The recorded answers are repeated here; the analysis describes each option in full.`}
 
 ${decisionLines()}
@@ -383,8 +410,8 @@ Write the batch's amendments: exact old and new paragraphs that carry out each r
 
 READ FIRST, IN THIS ORDER
 ${READ_TEXT}
-2. The design, ${design}: sections 3, 7 (steps 5 to 8) and 8.
-3. ${bdir}/01_analysis.md in full${extras.rejudge ? ', then ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ', then ' + bdir + '/02_code_runs.md' : ''}.
+2. The design, ${design}: sections 3, 7 (steps 5 to 8)${pick(' and 8', ', 8 and 11')}.
+3. ${pick(`${bdir}/01_analysis.md in full${extras.rejudge ? ', then ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ', then ' + bdir + '/02_code_runs.md' : ''}`, `The final check in full: ${fcheck}/01_formal_core.md, ${fcheck}/02_rest_and_bookkeeping.md and ${fcheck}/03_verdicts.md. For each point of this batch note its statement, its lines and what a correct repair must do`)}.
 4. ${READ_FINDINGS}
 5. The ledger, ${ledger}: section 8, for the questions of this batch and the owner's decisions.
 6. The scripts in ${bdir}/scripts/ and those the findings cite.
@@ -392,7 +419,7 @@ ${b.book ? BOOK_READING.replace(/^\d+\./, '7.') + '\n' : ''}
 ${FORMAT}
 
 HOW TO WRITE THE AMENDMENTS
-- Carry out each recorded answer and each determined repair (leaving out any repair the owner objected to). Where an answer is the owner's own and its reading seems to go beyond the owner's words, follow the owner's words and say so in section 9. Where an answer was left to the recommendation, carry out the recommended option as the analysis describes it and no more: do not improve on it, and do not take another option. If you find while drafting that the recommended option is unsound, do not draft around the fault: say so in section 9, with the evidence.
+- Carry out each recorded answer and each determined repair (leaving out any repair the owner objected to). Where an answer is the owner's own and its reading seems to go beyond the owner's words, follow the owner's words and say so in section 9. Where an answer was left to the recommendation, carry out the recommended option as ${pick('the analysis describes it', 'the ledger records it')} and no more: do not improve on it, and do not take another option. If you find while drafting that the recommended option is unsound, do not draft around the fault: say so in section 9, with the evidence.
 - Change only what the repair needs. Inside an amended paragraph, every word that the repair does not need to change stays character for character. A paragraph with no finding against it is not touched. No rewriting for style.
 - Write new text in the later text's own manner: its notation, its names for the Parts, its labels for conditions, its numbering of derivations and its way of writing formulas. Introduce a new label only where a finding requires one.
 - The economy rule: no new name that is not defined before it is used, and no new clause that no condition, derivation or attack uses.
@@ -401,7 +428,7 @@ HOW TO WRITE THE AMENDMENTS
 - No history in the text. New text never mentions a version or a revision of the document, an earlier or a later wording, the repository's two texts, the draft, an audit, a finding, an amendment, the ledger or a decision of the owner, and it never uses wording such as "now", "no longer", "formerly" or "as revised" that makes sense only against an earlier wording. The theory's own technical words (the baseline pair of a contract, a history, the revision of a contract) are not affected. If a paragraph you amend already holds a remark about the document's history, say so in section 10; do not remove it without a finding.
 - An amendment that changes what the theory claims carries the id of a question with a recorded answer. If you find while drafting that a repair you were given as determined changes what the theory claims, or that an answer needs a further choice that no recorded answer covers, do not draft it: put it in section 9 with the reason, the options and the option you would recommend.
 - One amendment for each paragraph where that is possible, so that each can be judged alone. Order the amendments by the lines of the text, except where one works on text that an earlier one produced.
-- Bring the sentences that restate what you changed into agreement with it. Section 11 of the analysis lists them; look for others in Part 0, in Part VI, in Part XIV (the declared inputs at later line 712, the indices at 716, the dependence order at 718, and membership) and in Part XV. Each such amendment names the finding it follows from.
+- Bring the sentences that restate what you changed into agreement with it. ${pick('Section 11 of the analysis lists them; look for others in Part 0, in Part VI, in Part XIV (the declared inputs at later line 712, the indices at 716, the dependence order at 718, and membership) and in Part XV.', 'The final check names some of them; look for others in Part 0, in Part VI, in Part XIV (the declared inputs, the completion rule, the indices, the dependence order, and membership) and in Part XV.')} Each such amendment names the finding it follows from.
 - A finding about the code produces no amendment. It goes into section 8.
 - Copy old text from the file; do not write it from memory. Print the line (for example with: sed -n '336p' FILE) and copy it.
 
@@ -409,21 +436,21 @@ BUILD AND CHECK
 1. Check that the amendments apply: python3 ${build} --later ${later} --amendments ${amendFiles} --check
 2. Build the candidate draft outside the repository's tracked folders: ${buildCmd(scratch + '/candidate')}. It writes cfs_revision_draft.md, difference_from_later_text.md and line_map.tsv. Read the difference file: under each amendment it marks the changed words. Confirm that each amendment changes what you meant and nothing else.
 3. Do not write into ${rev}/draft/. The orchestrating session builds the draft there after the sceptic.
-The candidate draft, ${scratch}/candidate/cfs_revision_draft.md, is "the draft" for your line numbers: cite a paragraph you amended or inserted as Draft line N of it, and an unchanged paragraph by its later-text line.
+The candidate draft, ${scratch}/candidate/cfs_revision_draft.md, is "the draft" for your line numbers: ${pick('cite a paragraph you amended or inserted as Draft line N of it, and an unchanged paragraph by its later-text line', 'cite every paragraph as Draft line N of it')}.
 
 THEN RE-CHECK THE DERIVATIONS AND ATTACKS
-For each of these: ${b.derivations}; and for any other derivation or attack that uses a clause you amended. Work from the candidate draft and give each one status: holds as stated; holds with a hypothesis that the amended text now states (quote the hypothesis from the candidate draft); or not claimed (the amended text says so; quote it). Give a proof sketch tied to lines. Re-run the finite cases on the amended definitions: where a script of the audit or of the analysis decided a finding, write its counterpart for the amended text, and where a derivation can be searched on small organizations, search it. If a derivation cannot be made to hold and cannot honestly be marked, say so plainly in section 4 and in the structured result. Do not paper over it.
-For a derivation outside this batch that uses an amended clause, a short note is enough: which clause, and whether the change can affect it. A final check re-verifies every derivation on the whole draft.
+For each of these: ${b.derivations}; and for any other derivation or attack that uses a clause you amended. Work from the candidate draft and give each one status: holds as stated; holds with a hypothesis that the amended text now states (quote the hypothesis from the candidate draft); or not claimed (the amended text says so; quote it). Give a proof sketch tied to lines. Re-run the finite cases on the amended definitions: where a script of ${pick('the audit or of the analysis', 'the final check or of an earlier batch')} decided a finding, write its counterpart for the amended text, and where a derivation can be searched on small organizations, search it. If a derivation cannot be made to hold and cannot honestly be marked, say so plainly in section 4 and in the structured result. Do not paper over it.
+${pick('For a derivation outside this batch that uses an amended clause, a short note is enough: which clause, and whether the change can affect it. A final check re-verifies every derivation on the whole draft.', 'This batch is the last, and no later check re-verifies the derivations. So treat every derivation and attack that uses a clause you amended in the same way, wherever it stands in the text.')}
 
 ${SCRIPTS(bdir + '/scripts')}
 A script of yours encodes the definitions as the candidate draft states them, word for word, and says so: where the words of the draft admit a case, the script admits it. A script that encodes what you meant, and not what the draft says, shows nothing about the draft.
 
-${rules(`${amendFile}, scripts under ${bdir}/scripts/ and build output under ${scratch}/`)}
+${rules(`${amendFile}, scripts under ${bdir}/scripts/ and build output under ${scratch}/`, undefined, pick(undefined, CITE_CLOSING))}
 
 OUTPUT
 Write ${amendFile}. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
 
-${frontMatter('amendments', 'LLM-assisted. One research agent wrote the amendments from the analysis of the batch and the answers recorded in the ledger, checked by script that each applies to the draft as it stood, and re-checked the derivations and attacks the batch touches against the amended text. <one sentence on what was not done>. A sceptic then judged every amendment; the verdicts are in 04_verdicts.md. If the sceptic faulted an amendment, one repair round followed, and the last section of this file records it. The repository owner has not approved any amendment.', 'analysis: \"' + brel + '/01_analysis.md"')}
+${frontMatter('amendments', 'LLM-assisted. One research agent wrote the amendments from ' + pick('the analysis of the batch', 'the final check of the whole draft') + ' and the answers recorded in the ledger, checked by script that each applies to the draft as it stood, and re-checked the derivations and attacks the batch touches against the amended text. <one sentence on what was not done>. A sceptic then judged every amendment; the verdicts are in 04_verdicts.md. If the sceptic faulted an amendment, one repair round followed, and the last section of this file records it. The repository owner has not approved any amendment.', pick('analysis: \"' + brel + '/01_analysis.md"', 'final_check: "semantics/spec/05_revision/final_check/"'))}
 
 Then a first-level heading with the title; one sentence saying that nothing in the file edits either text and that no amendment is approved until the owner says so; then these sections, in this order and with these headings:
 
@@ -436,7 +463,7 @@ The amendment blocks, in order, and nothing else but a short sentence where two 
 ## 4. Derivations and attacks after the amendments
 A table: Derivation or attack | Status | Reason in one sentence | Script. Then one third-level heading for each, with the proof sketch and the finite cases.
 ## 5. Every finding of the batch and its outcome
-A table: Finding | Outcome | By which amendments | Reason in one sentence. The outcome is one of: amended; no change needed; does not stand; harness follow-up; left open by the owner's decision; open: needs the owner (for a finding whose repair is in section 9). Every finding of the batch, and every finding the analysis added, appears exactly once.
+A table: Finding | Outcome | By which amendments | Reason in one sentence. The outcome is one of: amended; no change needed; does not stand; harness follow-up; left open by the owner's decision; open: needs the owner (for a finding whose repair is in section 9). ${pick('Every finding of the batch, and every finding the analysis added, appears exactly once.', 'Every point of the batch appears exactly once.')}
 ## 6. Positions, register entries and choices of theory
 For each position of the later text on an open ledger item that lives in this batch: kept, corrected or reversed, and by which amendments. The same for each register entry. One line for each choice of theory, saying that the theory stays where it is, or which decision of the owner moved it.
 ## 7. New names and new clauses
@@ -466,28 +493,28 @@ ${HAPPENED()}
 A drafter then wrote the batch's amendments: ${amendFile}.
 
 YOUR TASK
-Amendments that survive you go to the owner as the repaired text of this batch, and the later batches are built on them. So try to break them. You have two duties. The first is to break the batch: for every derivation and attack the batch touches, look for a counterexample under the amended text, and check every new or changed clause against the unchanged text for conflict. The second is fidelity: each amendment does what its finding and the recorded answer say and no more, and nothing in what the theory claims changes without a recorded answer. When you cannot confirm that an amendment is sound, it does not stand.
+${pick('Amendments that survive you go to the owner as the repaired text of this batch, and the later batches are built on them.', 'Amendments that survive you go into the text that is put in place as the one canonical text of the theory, and no later check reads them.')} So try to break them. You have two duties. The first is to break the batch: for every derivation and attack the batch touches, look for a counterexample under the amended text, and check every new or changed clause against the unchanged text for conflict. The second is fidelity: each amendment does what its finding and the recorded answer say and no more, and nothing in what the theory claims changes without a recorded answer. When you cannot confirm that an amendment is sound, it does not stand.
 
 READ FIRST, IN THIS ORDER
 ${READ_TEXT}
 2. Build the candidate draft yourself, so that you read what the amendments produce and not what anyone says they produce: ${buildCmd(scratch + '/candidate_sceptic')}. If the build fails, that is your first finding: report it, and judge what you can from the amendments file. Read the difference file it writes in full; under each amendment it marks the changed words. The candidate draft, ${scratch}/candidate_sceptic/cfs_revision_draft.md, is "the draft" for your line numbers.
 3. ${amendFile} in full.
 4. The design, ${design}: sections 3, 7 (step 6) and 8.
-5. ${bdir}/01_analysis.md${extras.rejudge ? ', ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ' and ' + bdir + '/02_code_runs.md' : ''}, for what each finding and each question is. Read them as claims, not as facts.
+5. ${pick(`${bdir}/01_analysis.md${extras.rejudge ? ', ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ' and ' + bdir + '/02_code_runs.md' : ''}`, `The final check's three files (${fcheck}/01_formal_core.md, ${fcheck}/02_rest_and_bookkeeping.md and ${fcheck}/03_verdicts.md)`)}, for what each finding and each question is. Read them as claims, not as facts.
 6. ${READ_FINDINGS}
 7. The ledger, ${ledger}: section 8, for the recorded answers: the owner's own words where the owner answered, and otherwise the recommended option, marked as left to the recommendation.
 ${b.book ? BOOK_READING.replace(/^\d+\./, '8.') + '\n' : ''}
 ${FORMAT}
 
 FOR EACH AMENDMENT, CHECK
-a. The finding. Does the new text close each finding it names, as the finding stands after the audit's sceptic and the analysis? Put the finding's own case to the amended text.
-b. The decision. For an amendment that names a question: does it carry out the recorded answer and no more? Where the owner answered, the owner's words decide. Where the answer was left to the recommendation, the option as the analysis describes it decides. For an amendment marked "wording": is there any organization, contract, transport, question or account on which a condition, a verdict, the statement of a derivation or the reach of an attack comes out differently after the amendment than before it, other than the case the finding shows to be broken? If there is, the amendment changes what the theory claims and needs a decision.
+a. The finding. Does the new text close each finding it names, as the finding stands after ${pick("the audit's sceptic and the analysis", "the final check's sceptic, or, for a point that no sceptic judged, as its reader states it (then judge first whether the point itself is right)")}? Put the finding's own case to the amended text.
+b. The decision. For an amendment that names a question: does it carry out the recorded answer and no more? Where the owner answered, the owner's words decide. Where the answer was left to the recommendation, the option as ${pick('the analysis describes it', 'the ledger records it')} decides. For an amendment marked "wording": is there any organization, contract, transport, question or account on which a condition, a verdict, the statement of a derivation or the reach of an attack comes out differently after the amendment than before it, other than the case the finding shows to be broken? If there is, the amendment changes what the theory claims and needs a decision.
 c. Nothing else changed. Compare old and new word by word. A change that the finding and the decision do not need is a fault, however harmless it looks.
-d. The unchanged text. Search the whole candidate draft for every other use of each notion the amendment changes, in every Part, the Parts of later batches included, and check that each use still reads correctly and that no clause now conflicts with another. A conflict that the later text already had, and that the audit lists under a later batch, is noted as such and is not a fault of this amendment. A conflict that the amendment creates is.
+d. The unchanged text. Search the whole candidate draft for every other use of each notion the amendment changes, in every Part, the Parts of later batches included, and check that each use still reads correctly and that no clause now conflicts with another. ${pick('A conflict that the later text already had, and that the audit lists under a later batch, is noted as such and is not a fault of this amendment.', 'A conflict that the draft already had before this batch is noted as such, with its lines, and is not a fault of this amendment.')} A conflict that the amendment creates is.
 e. Economy. Every new name is defined before it is used. Every new clause is used by some condition, derivation or attack.
 f. The manner. The notation, the labels and the numbering are the later text's.
 g. No history. The new text says nothing about the document's own history: no version, revision, earlier or later wording, draft, audit, finding, amendment, ledger or decision of the owner, and no wording such as "now", "no longer" or "formerly" that makes sense only against an earlier wording. The theory's own technical words (the baseline pair of a contract, a history, the revision of a contract) are not affected.
-h. The recommendation, for an amendment whose answer was left to it. The owner did not choose this option. Look for evidence the analysis missed that the owner's text intends otherwise, and for a consequence of the option that the analysis did not state. This does not change your verdict on the amendment, which is judged against the recorded answer. Report what you find in section 5, so that the owner sees it.
+h. The recommendation, for an amendment whose answer was left to it. The owner did not choose this option. ${pick("Look for evidence the analysis missed that the owner's text intends otherwise, and for a consequence of the option that the analysis did not state.", "Look for evidence that the owner's text intends otherwise, and for a consequence of the option that the ledger's record of it does not state.")} This does not change your verdict on the amendment, which is judged against the recorded answer. Report what you find in section 5, so that the owner sees it.
 i. Required, not permitted. Where the finding, the recorded answer or a determined repair restricts something, find the sentence of the new text that requires the restriction and put the excluded case to its words. Words that only permit, or that leave an unchanged sentence beside them still admitting the case, do not carry the restriction out.
 j. Sibling clauses. For each fault an amendment repairs in one clause, look for the same fault in every other clause that uses the same kind of thing (an edit, a pair, a set, a map, a boundary), and put the same case to it. Report a sibling that is left open. It is a fault of the amendment where the finding, the recorded answer or the determined repair covers the sibling. Otherwise it is something the batch leaves open: list it in section 4 under a third-level heading "### Sibling clauses left open", and in the structured result.
 
@@ -506,7 +533,7 @@ VERDICTS ON AMENDMENTS
 
 ${SCRIPTS(bdir + '/scripts/sceptic')}
 
-${rules(`${bdir}/04_verdicts.md, scripts under ${bdir}/scripts/sceptic/ and build output under ${scratch}/`)}
+${rules(`${bdir}/04_verdicts.md, scripts under ${bdir}/scripts/sceptic/ and build output under ${scratch}/`, undefined, pick(undefined, CITE_CLOSING))}
 
 OUTPUT
 Write ${bdir}/04_verdicts.md. Create the file early and add to it as you go. It starts with exactly this front matter, with the one bracketed sentence filled in:
@@ -568,7 +595,7 @@ ${READ_TEXT}
 2. ${bdir}/04_verdicts.md in full, with the sceptic's scripts in ${bdir}/scripts/sceptic/.
 3. ${amendFile} in full, and the candidate draft it builds: ${buildCmd(scratch + '/candidate_before_repair')}.
 4. The design, ${design}: sections 3, 7 (steps 5 to 7) and 8.
-5. ${bdir}/01_analysis.md${extras.rejudge ? ', ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ' and ' + bdir + '/02_code_runs.md' : ''}, and the findings the faulted amendments answer, in the audit's reports (${audit}/).
+5. ${pick(`${bdir}/01_analysis.md${extras.rejudge ? ', ' + bdir + '/01a_recommendations_after_code_runs.md' : ''}${extras.code ? ' and ' + bdir + '/02_code_runs.md' : ''}, and the findings the faulted amendments answer, in the audit's reports (${audit}/)`, `The final check's three files (${fcheck}/01_formal_core.md, ${fcheck}/02_rest_and_bookkeeping.md and ${fcheck}/03_verdicts.md), for the points the faulted amendments answer`)}.
 6. The ledger, ${ledger}: section 8, for the recorded answers: the owner's own words where the owner answered, and otherwise the recommended option, marked as left to the recommendation.
 
 ${FORMAT}
@@ -578,7 +605,7 @@ WHAT TO DO
 2. Where the sceptic is right, correct the amendment in ${amendFile}, in place, keeping its id. Change only what the objection requires. The rules the drafter worked under still hold: carry out the recorded answer and the finding and no more; every word the repair does not need stays character for character; the later text's own manner; no new name that is not defined before use and no new clause that nothing uses; nothing in the new text about the document's own history (no version, revision, earlier wording, audit, finding, amendment or decision, and no "now", "no longer" or "formerly" that makes sense only against an earlier wording); an amendment that changes what the theory claims names a question with a recorded answer. Where the objection is that something is not restricted, the corrected text requires the restriction in words that exclude the case (a sentence that says what may serve restricts nothing), and no unchanged sentence beside it still admits the case. Then look for the same fault in every sibling clause that uses the same kind of thing: where a ruling or a recorded answer covers the sibling, correct it too; where none does, treat it under item 3.
 3. If an amendment cannot be made sound, withdraw it: remove its block, do not reuse its id, and give its finding the outcome it now has. ${asked
   ? 'If making it sound needs a choice that no recorded answer covers, withdraw it and put the question in section 9, with the options and the option you would recommend.'
-  : `If making it sound needs a choice that changes what the theory claims and that no recorded answer and no ruling covers, it is a new question. Give it the next unused id of the form R${n}.k and set it out in section 9 as the analysis sets out its questions: the question in one plain sentence, the evidence of the owner's intent with line numbers, two to four options with what each does and what it costs, and the option you recommend with its basis (${RULE_OF_CHOICE}). Draft the recommended option and name the question in the amendment's decision line, so that it can be found and undone. Only where no option can be called the smallest change, withdraw the amendment and give its finding the outcome "open: needs the owner".`}
+  : `If making it sound needs a choice that changes what the theory claims and that no recorded answer and no ruling covers, it is a new question. Give it the next unused id of the form R${n}.k and set it out in section 9 ${pick('as the analysis sets out its questions', 'in this form')}: the question in one plain sentence, the evidence of the owner's intent with line numbers, two to four options with what each does and what it costs, and the option you recommend with its basis (${RULE_OF_CHOICE}). Draft the recommended option and name the question in the amendment's decision line, so that it can be found and undone. Only where no option can be called the smallest change, withdraw the amendment and give its finding the outcome "open: needs the owner".`}
 4. Where the sceptic found a restating sentence that was missed or a finding without a right outcome, add the amendment (with the next unused id) or correct the table.
 5. Do not touch an amendment the sceptic let stand, unless a correction requires a matching change in it; then say so.
 6. Bring sections 2 and 4 to 10 of the file into agreement with the amendments as they now are, and re-check every derivation and attack that a corrected amendment touches, with scripts where a finite case decides it.
@@ -587,7 +614,7 @@ WHAT TO DO
 
 ${SCRIPTS(bdir + '/scripts')}
 
-${rules(`${amendFile} (which you edit in place), scripts under ${bdir}/scripts/ and build output under ${scratch}/`)}
+${rules(`${amendFile} (which you edit in place), scripts under ${bdir}/scripts/ and build output under ${scratch}/`, undefined, pick(undefined, CITE_CLOSING))}
 
 WHEN YOU FINISH
 Run the check, the build and every script the file cites once more. Check the quotations of the whole file: ${checkCmd(amendFile, scratch + '/candidate/cfs_revision_draft.md')}. Fix every failure. Then return the structured result: the file; whether the check passed; for each faulted item what was done and why in one plain sentence written for the owner; any new question you set out, with its options and the one drafted; the table of outcomes as it now stands, every finding of the batch once; the ids of every amendment now in the file, in order; what remains open; and anything that went wrong.`
@@ -616,7 +643,7 @@ ${READ_TEXT}
 2. ${bdir}/04_verdicts.md in full, with the first sceptic's scripts in ${bdir}/scripts/sceptic/.
 3. ${amendFile} in full. Build the candidate draft yourself: ${buildCmd(scratch + '/candidate_recheck')}. Read the difference file in full. The candidate draft, ${scratch}/candidate_recheck/cfs_revision_draft.md, is "the draft" for your line numbers.
 4. The design, ${design}: sections 3, 7 (steps 6 and 7) and 8.
-5. The ledger, ${ledger}: section 8, for the recorded answers: the owner's own words where the owner answered, and otherwise the recommended option, marked as left to the recommendation. The analysis (${bdir}/01_analysis.md) and the audit's reports (${audit}/) for the findings the faulted amendments answer.
+5. The ledger, ${ledger}: section 8, for the recorded answers: the owner's own words where the owner answered, and otherwise the recommended option, marked as left to the recommendation. ${pick(`The analysis (${bdir}/01_analysis.md) and the audit's reports (${audit}/) for the findings the faulted amendments answer.`, `The final check's three files (${fcheck}/01_formal_core.md, ${fcheck}/02_rest_and_bookkeeping.md and ${fcheck}/03_verdicts.md) for the points the faulted amendments answer.`)}
 
 ${FORMAT}
 
@@ -629,7 +656,7 @@ Give each item one verdict: repaired; still fails (say exactly what fails); or t
 
 ${SCRIPTS(bdir + '/scripts/sceptic')}
 
-${rules(`the new section of ${bdir}/04_verdicts.md described below, scripts under ${bdir}/scripts/sceptic/ and build output under ${scratch}/`)}
+${rules(`the new section of ${bdir}/04_verdicts.md described below, scripts under ${bdir}/scripts/sceptic/ and build output under ${scratch}/`, undefined, pick(undefined, CITE_CLOSING))}
 
 OUTPUT
 Add a last section to ${bdir}/04_verdicts.md, "## 9. Re-check after the repair round", and change nothing above it except the method line of the front matter, to whose end you add this sentence: "After one repair round a second sceptic re-checked the faulted amendments once; section 9 records the result." The section holds a table, Item | First verdict | After the repair | Reason in one sentence; then one third-level heading for each item with "Checked:" and "Reason:"; then a list headed "Open after the repair round", which says "Nothing." if nothing is open.
@@ -1360,6 +1387,8 @@ const FINAL_SCEPTIC_SCHEMA = {
 // ---------------------------------------------------------------------------
 
 if (!root || !b || !date || !models.research) throw new Error('args needs root, batch (except for the stage "final"), date and models.research')
+
+if (closing && args.stage !== 'drafting' && args.stage !== 'repair') throw new Error('a closing batch runs the stages drafting and repair only')
 
 if (args.stage === 'analysis') {
   phase('Analysis')

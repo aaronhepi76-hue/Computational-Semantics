@@ -4,6 +4,41 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Semantics revision: the closing batch is done
+
+- The closing batch repaired what the final check found, with the owner's answers to R5.1
+  (Decision 5: a rule a machine can check against an answer that moves only when it is
+  overwritten) and R5.3 (Decision 6: a creative critical episode is a complete critical
+  episode). It has 64 amendments after one repair round, and the draft now has 232
+  (`semantics/spec/05_revision/draft/`, 883 lines). The files are in
+  `semantics/spec/05_revision/closing_batch/`.
+- The re-check found each of the 35 points that went to the repair round repaired. It found
+  two new faults of wording, which stay open with their repairs (ruling 18 in the ledger): a
+  hypothesis in the closing paragraph of Derivation 10 (draft line 843) and the pairs named
+  at Attack B (draft line 729).
+- Four questions arose in the batch and were answered by the rule of choice (R5.10 to R5.13).
+  The ledger (`semantics/spec/04_decision_brief.md`, end of section 8) now records all
+  eighteen rulings of the batch with what carried each out, what was found against each
+  answer taken, and what is open. The revision index (`semantics/spec/05_revision/00_index.md`)
+  is regenerated.
+- The checks: the draft builds from the five amendment files with the body of the later text
+  unchanged; every script of the batch exits 0; the quotations in the amendments file match
+  the draft; `tests/revision` passes (55); `make validate` reports 0 errors. The baseline and
+  the later text are not edited.
+- Cost: 904,486 agent tokens for the closing batch. The four batches, the final check and the
+  closing batch together used 8,601,452.
+
+### Semantics: a first attack round on the new rule
+
+- `semantics/audit/14_rule_attack_round/` records two independent attacks on the rule of R5.1
+  as it stands in the draft (draft lines 121, 354, 362, 370 and 729), run as part of a trial
+  the owner asked for. Ten findings, seven of them reached by both rounds: two ways to pass
+  the conditions a machine can check without a genuine account, two kinds of genuine account
+  that the rule refuses and Attack B does not name, two idle clauses and four faults of
+  wording. Each round's scripts exit 0. No third party has checked the findings, the text is
+  not changed, and the findings wait for the analysis that follows the owner's own attack
+  results (Decision 5).
+
 ### Harness: review of what the hardening commits close and leave open
 - `semantics/audit/13_harness_audit_package/04_hardening_review.md`: the diff of the owner's
   commits `d5ce748` and `d775163` read against the 21 cause groups of the mapping, and

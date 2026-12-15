@@ -5,12 +5,14 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import re
 from typing import Any, Literal
 
 import z3
 
 from fable_harness.ir.errors import (
+    StaleCompiledOrgError,
     CFSIRError,
     FootprintViolationError,
     FragmentViolationError,
@@ -83,6 +85,9 @@ def _is_clean_ascii_symbol(text: str) -> bool:
     return bool(text) and all(32 <= ord(ch) < 127 for ch in text)
 
 
+INTERNAL_SYMBOL_PREFIX = "__"  # solver names beginning with this are reserved for the kernel's own use
+
+
 def canonical_ground_val_key(gv: GroundVal) -> tuple[Any, ...]:
     """Return a hashable, unambiguous canonical comparison key for any GroundVal."""
     if isinstance(gv, GroundBool):
@@ -141,7 +146,9 @@ class CompiledOrg:
         reparameterizations: list[AlgebraicReparamDecl] | None = None,
         var_prefix: str = "",
     ) -> None:
-        self.org = org
+        self.org = org.model_copy(deep=True)
+        org = self.org
+        self.source_fingerprint: str = self._fingerprint()
         self.ctx: z3.Context = ctx if ctx is not None else z3.Context()
         self.reparameterizations: list[AlgebraicReparamDecl] = (
             list(reparameterizations) if reparameterizations is not None else []
@@ -182,6 +189,16 @@ class CompiledOrg:
         ctx_used = self._get_ctx_used_var_names()
         for p in org.ports:
             self._init_port(p, local_used=local_used, ctx_used=ctx_used)
+
+    def _fingerprint(self) -> str:
+        return hashlib.sha256(self.org.model_dump_json(warnings=False).encode("utf-8")).hexdigest()
+
+    def assert_fresh(self) -> None:
+        """Raise StaleCompiledOrgError when self.org no longer matches the compiled snapshot."""
+        if self._fingerprint() != self.source_fingerprint:
+            raise StaleCompiledOrgError(
+                f"CompiledOrg for {self.org.org_id!r} was changed after compilation; recompile it.",
+            )
 
     def _get_ctx_used_var_names(self) -> set[str]:
         used: set[str] | None = getattr(self.ctx, "_fable_used_var_names", None)
@@ -247,7 +264,12 @@ class CompiledOrg:
             for idx, fs in enumerate(s.field_sorts):
                 cand_name = f"{p.port_id}__f{idx}"
                 cand_sym = f"{self._var_prefix}{cand_name}"
-                if cand_name in local_used or cand_sym in ctx_used or not _is_clean_ascii_symbol(cand_sym):
+                if (
+                    cand_name in local_used
+                    or cand_sym in ctx_used
+                    or not _is_clean_ascii_symbol(cand_sym)
+                    or p.port_id.startswith(INTERNAL_SYMBOL_PREFIX)
+                ):
                     if cand_name in local_used:
                         suffix = 1
                         while f"__tup_{p.port_id}__f{idx}_{suffix}" in local_used:
@@ -271,7 +293,11 @@ class CompiledOrg:
         else:
             z3_name = p.port_id
             raw_sym = f"{self._var_prefix}{z3_name}"
-            if _is_clean_ascii_symbol(raw_sym) and raw_sym not in ctx_used:
+            if (
+                _is_clean_ascii_symbol(raw_sym)
+                and raw_sym not in ctx_used
+                and not p.port_id.startswith(INTERNAL_SYMBOL_PREFIX)
+            ):
                 sym_name = raw_sym
             else:
                 base_sym = f"{self._var_prefix}p{p_idx}__{slug}"

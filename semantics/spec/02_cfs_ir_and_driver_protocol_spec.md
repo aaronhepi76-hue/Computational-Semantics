@@ -103,6 +103,9 @@ To respect `CFS-S11` (stratifying CFS Part II's unrestricted semantic domains fr
 - `GroundTuple(kind: Literal["tuple"], items: list[Union[GroundBool, GroundEnum, GroundInt, GroundReal, GroundBitSet]])` (arity & field sorts validated against `TupleSort.field_sorts`)
 - `GroundVal = Union[GroundBool, GroundEnum, GroundInt, GroundReal, GroundBitSet, GroundTuple]`
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R8; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> The compact loader (`load_compact_spec`, `load_compact_organization`, `coerce_ground_val_for_sort`) refuses the following inputs instead of repairing them. A binary floating-point number is accepted for a real port only if its shortest decimal form has at most 15 significant digits, and it then denotes that decimal exactly; otherwise it is refused, and the value must be given as a string (`"n/d"` or a decimal) or a `Decimal`. A key given with an empty string or null for `question_id`, `cfs_semantics_mode`, `candidate_id`, `transport_id`, `org_id` or `identity_edit`, or `"candidate": null`, is refused; a default applies only when the key is absent. Digits lost before the loader receives a value (for example by a JSON reader that parses numbers as binary floats) cannot be detected here.
+
 **Static + Semantic Nonemptiness Gate:** Every declared port MUST pass both syntactic range validation and a per-port Z3 satisfiability check (`s.check() == z3.sat` on `domain_constraint_for_port(port_id)`) before `OrganizationIR` assembly (`CFS` Part II: *"each with a nonempty value domain $X_v$"*).
 
 ---
@@ -263,6 +266,9 @@ QueryAST = Union[QProd, QId, QObs, QRule, QPurposeAR]
 | `QRule` | `kind: Literal["rule_status"]`, `rule_comp: str`, `state_ports: list[str]` (`min_length=1`), `status_ports: list[str]` (`min_length=1`), `query_state: list[GroundVal] \| None` | Evaluates the status fibre $\{\sigma \in \Sigma : (z, \sigma) \in \mathrm{Rule}(a, b)\}$ of `rule_comp` at $(a, b)$. |
 | `QPurposeAR` | `kind: Literal["purpose_achievement"]`, `effect_ports: list[str]` (`min_length=1`), `action_port: str`, `context_port: str`, `action_val: GroundVal`, `context_val: GroundVal`, `goal_pred: ExprDAG` | Evaluates `(AR)`: $\mathcal R[a, b; \text{act}, k] \neq \varnothing \land \mathcal R[a, b; \text{act}, k] \subseteq G[k]$ strictly independently of $\mathcal N$. |
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R8; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `QProd.partition_map` is a function: two keys that denote the same values (for reals, the same rational after normalization, so `1/2` and `2/4` are one key) may not carry different labels, whether the question is built by the loader or directly.
+
 #### `QuestionIR` Stored Record
 
 ```python
@@ -342,6 +348,9 @@ class CandidateAccountIR(StrictModel):
 - **Subnetwork Background-Coupling Flag (`CFS-S03`):** Computes whether any component in `subnetwork_background` shares a port with $V_\Gamma$ (`has_subnetwork_background_coupling`). When `True` under `strengthened_v1`, `check_account` Stage 1 enforces `Sol_{E|U}` with `subnetwork_background` and mandates quantifier-free folded forward `(F1)` checks over all $U \subseteq \Gamma$ rather than trusting singleton forward checks; `assembly_background` is included in `Sol_{E|Γ}` for `(F2)`/`(A)`/`NC-bg` while `(F1)` evaluates $\operatorname{Sol}^{\text{pure}}_{E|U}$ and `compose_transports` enforces Derivation 11 background compatibility $\operatorname{Sol}_{(E|\Gamma)|\lambda'(U)} = \operatorname{Sol}_{E|\lambda'(U)}$. `check_support` verifies $W$-independence of both background lists before enabling subset `(F1)` memoization.
 - **Ownership Gate (`Audit 01 C1`):** `author_boundary_tag == "outside_beta"` flags the candidate as an outside contribution (cannot satisfy owned `Build` / `(G)` / `(EK)` in `record_construction_witness`).
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `make_candidate_account` refuses an `active_gamma` that is given and empty. When it is given and the candidate the builder returns has a different `active_gamma` (duplicates removed), the compact loader records the change in `CompactVerificationSpec.builder_notices`.
+
 ---
 
 ### 2.7 External Primitives ($\Theta$, $\mathcal N$), Indices, Provenance, Criticisms, Receipts, Standards & Verdicts
@@ -394,6 +403,9 @@ Given `prior: ScopeLedgerEntry` and `new: ScopeLedgerEntry` on the ledger:
   - If `new.indices.contract_id != prior.indices.contract_id`, classify as **`NEW_INDEX_CLAIM`** logged as a legitimate **new claim at a distinct new index** (`prior` remains unchanged at its historical index).
 - If `set(new.contract_pairs) < set(prior.contract_pairs)` with `not new.failure_events_preceding`, classify as `NEW_INDEX_CLAIM` (requires distinct `contract_id`).
 - Otherwise `CONSISTENT`.
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R7; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> This describes the code of commits `d5ce748` and `d775163` and extends it; ledger item A13 (whether a change of the stated index needs a new index) remains the owner's to decide, and this block is to be rewritten to the owner's answer. Where it differs from the bullets above, they record the earlier text and this block the code. (1) Any `contract_pairs` dropped from `prior` under the same `contract_id` is classified `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING`, with or without failure events (the code's present rule). (2) When `new.failure_events_preceding` is non-empty and the stated scope differs, that is, the sorted triples `(edit_id, reason_kind, rationale)` of `scope_exclusions` differ, under the same `contract_id`, the result is also `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING`. (3) Whenever a ledger is supplied to `eval_nonvacuous` or `check_account`, the question's own pairs and exclusions, under the active `contract_id` and with the failure events the ledger records under that id, are classified against every ledger entry as if appended; `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING` refutes `NonVacuous` with `defect_kind="post_failure_narrowing"`, whether or not a new entry is supplied.
 
 #### 2.7.3 Ordered Provenance (`Sel → Con → Ind → Dec → Acc`), Relay-vs-Reconstruction, and Obligation Outcomes
 
@@ -609,6 +621,9 @@ class VerdictEnvelope(StrictModel):
 3. **`"refuted"`:** Solver/validator refuted the claim with a concrete counterexample populated in `counterexample` (and serialized diagnostic detail in `details_json`).
 4. **`"unsettled"`:** Required external primitive ($\Theta$, $\mathcal N$) or declared input (`O`, `P`, `scope_exclusions`, `normal_conditions`, prior repertoire/history facts) is missing or incomplete; `unsettled_reasons` MUST list every missing dependency (`Audit 01 M1`).
 5. **`"timeout"`:** Verification exceeded `per_call_timeout_ms` (default `3000`) or `per_loop_timeout_ms` (default `5000`) or a `CFS-S12` configurable resource cap; `counterexample` MUST carry `TimeoutDiagnostic`.
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> The `details_json` of a `check_account` verdict reached after all its conjuncts have run (`"certified"`, `"refuted"` or `"unsettled"`, not an early exposure refutation or a `"timeout"`) names what was checked: `active_gamma`, `subnetwork_background` and `assembly_background` as used, and `cfs_semantics_mode`.
 
 ---
 

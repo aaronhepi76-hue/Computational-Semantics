@@ -4,6 +4,29 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Harness: first wave of gap repairs (plan 2026-12-15-harness-gap-repairs)
+- Repairs made, each test-first with one commit: R1 (an undecided dependence, tautology or
+  identification-exception comparison in the semantic re-check gives `timeout`, stage
+  `nc_semantic_recheck`; an unstated relation gives `unsettled`), R2 (`cfs_semantics_mode` in
+  every verdict's details; the `strict_baseline` warning covers the re-check), R4 (tests for the
+  re-check's paths; the all-tautological refutation no longer raises), R7 (the contract history
+  compares the stated scope), R8 (the loader refuses a null candidate, empty keys and floats of
+  more than 15 digits; `QProd` partition keys normalized), R9 (empty `active_gamma` refused; the
+  verdict names the sets checked), R11 (a dual comparison with an incomplete glossary is
+  unsettled), R12 (reserved `__` prefix for internal solver names), R15 (compiled organizations
+  snapshot their source and refuse staleness).
+- Spec sections amended, as marked blocks: spec 03 sections 2.1, 3.3, 4.3 and 7.3; spec 02
+  sections 2.1, 2.5, 2.6, 2.7.2 and 2.7.6 (the R10 blocks of 2.1 and 2.7.6 were not entered).
+- Not done: R10 (Task 12) was stopped, because the existing test
+  `test_w5_06_shadow_discrete_and_continuous_interval_and_algebraic_num` expects a decoded
+  irrational value to be a `GroundReal`. Decision D1 and Tasks 3 and 4 moved to the second plan
+  (ruling 8), so V5 and V6 stay open.
+- Suite: `3 failed, 516 passed` (the two allowed failures, and `test_sla_telemetry` failing for
+  missing package metadata in the worktree); honest accounts and the package's controls
+  unchanged. Review section 8 records the probe results, one row for each claim line; the
+  wrapper `scripts/hr_after_wave1_remaining_claims.py` runs the claims of the two probe scripts
+  that now stop at their first (refused) input.
+
 ### Semantics: the canonical text is in place
 
 - `semantics/claude_fable_semantics.md` is now the canonical text of the semantics: the

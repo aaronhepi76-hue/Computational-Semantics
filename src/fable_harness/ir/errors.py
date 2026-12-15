@@ -29,6 +29,10 @@ class CFSIRError(ValueError):
         self.details: dict[str, Any] = dict(details) if details is not None else {}
 
 
+class StaleCompiledOrgError(CFSIRError):
+    """Raised when a CompiledOrg's organization no longer matches the fingerprint taken at compilation."""
+
+
 class TopologicalCycleError(CFSIRError):
     """Raised when an ExprDAG or HistoryRecord violates topological acyclicity."""
 
@@ -69,6 +73,7 @@ class PostFailureNarrowingError(CFSIRError):
 
 __all__ = [
     "CFSIRError",
+    "StaleCompiledOrgError",
     "TopologicalCycleError",
     "EmptyDomainError",
     "FootprintViolationError",

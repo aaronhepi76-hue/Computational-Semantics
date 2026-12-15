@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from fractions import Fraction
 import re
+import sys
 from typing import Any, Literal, Union
 
 from pydantic import TypeAdapter
@@ -342,6 +343,23 @@ def _parse_rational_fraction(text: str) -> Fraction:
         raise FragmentViolationError(f"Invalid real constant {text!r}: {exc}") from exc
 
 
+def _float_sig_digits(val: float) -> int:
+    """Number of significant decimal digits in the shortest representation of a finite float."""
+    return len(Decimal(repr(val)).normalize().as_tuple().digits)
+
+
+def _present_nonempty(mapping: Mapping[str, Any], key: str, default: Any, context: str) -> Any:
+    """Return mapping[key] when present and non-empty; the default when absent; refuse "" and None."""
+    if key not in mapping:
+        return default
+    val = mapping[key]
+    if val is None or (isinstance(val, str) and val == ""):
+        raise CFSIRError(
+            f"{context} {key!r} was given as {val!r}; omit the key to use the default, or give a non-empty value."
+        )
+    return val
+
+
 def coerce_ground_val_for_sort(
     val: Any,
     sort: PortSort | ScalarPortSort,
@@ -401,6 +419,15 @@ def coerce_ground_val_for_sort(
             f = Fraction(val)
             gv = GroundReal(kind="real", num=f.numerator, den=f.denominator)
         elif isinstance(val, float):
+            if _float_sig_digits(val) > sys.float_info.dig:
+                raise FragmentViolationError(
+                    f"Float {val!r} for port {port_id!r} has more than {sys.float_info.dig} significant "
+                    "digits and may have lost digits; give it as a string such as \"n/d\" or a Decimal."
+                    if port_id
+                    else f"Float {val!r} has more than {sys.float_info.dig} significant digits and may "
+                    "have lost digits; give it as a string such as \"n/d\" or a Decimal.",
+                    port_id=port_id or None,
+                )
             f = Fraction(str(val))
             gv = GroundReal(kind="real", num=f.numerator, den=f.denominator)
         elif isinstance(val, Fraction):
@@ -1545,6 +1572,7 @@ class CompactVerificationSpec:
     new_ledger_entry: ScopeLedgerEntry | None
     identifiability: list[dict[str, Any]] | None
     dual_metamorphic: dict[str, Any] | None
+    builder_notices: tuple[str, ...] = ()
 
 
 def _is_finite_port_sort(ps: PortSort) -> bool:
@@ -1892,7 +1920,7 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
     if not bnd_list:
         raise CFSIRError("Organization spec 'boundaries' must be non-empty.")
     default_bnd = bnd_list[0]
-    id_edit = str(data.get("identity_edit") or "id")
+    id_edit = str(_present_nonempty(data, "identity_edit", "id", "organization"))
 
     edit_list: list[EditDecl] = []
     extra_rels: list[RelationEntry] = []
@@ -2230,7 +2258,7 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
 
     compose_raw = data.get("compose_table") or ()
     return make_organization(
-        str(data.get("org_id") or "org_compact"),
+        str(_present_nonempty(data, "org_id", "org_compact", "organization")),
         ports=port_list,
         components=list(comp_dict.values()),
         relations=rel_entries,
@@ -2639,6 +2667,8 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         question = raw_q
     elif isinstance(raw_q, Mapping):
         _validate_allowed_keys(raw_q, _ALLOWED_QUESTION_KEYS, context="question")
+        _present_nonempty(raw_q, "question_id", None, "question")
+        _present_nonempty(raw_q, "cfs_semantics_mode", None, "question")
         if (
             "org_handle" in raw_q
             and "inferred_respect" in raw_q
@@ -2703,6 +2733,8 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
 
     validate_question_against_org(question, target_org)
 
+    if "candidate" in data and data["candidate"] is None:
+        raise CFSIRError("'candidate' is null; omit the key for a self-check or give a candidate")
     raw_cand = data.get("candidate")
     if raw_cand is None:
         tr = make_transport(target_org, target_org)
@@ -2711,6 +2743,8 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         cand = raw_cand
     elif isinstance(raw_cand, Mapping):
         _validate_allowed_keys(raw_cand, _ALLOWED_CANDIDATE_KEYS, context="candidate")
+        _present_nonempty(raw_cand, "candidate_id", None, "candidate")
+        _present_nonempty(raw_cand, "cfs_semantics_mode", None, "candidate")
         if (
             isinstance(raw_cand.get("model_org"), Mapping)
             and isinstance(raw_cand.get("transport"), Mapping)
@@ -2737,6 +2771,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 for pm in raw_cand["transport"]["pi"]
             )
         ):
+            _present_nonempty(raw_cand["transport"], "transport_id", None, "transport")
             cand = CandidateAccountIR.model_validate(dict(raw_cand))
         else:
             model_org = (
@@ -2751,6 +2786,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 tr = raw_tr
             elif isinstance(raw_tr, Mapping):
                 _validate_allowed_keys(raw_tr, _ALLOWED_TRANSPORT_KEYS, context="transport")
+                _present_nonempty(raw_tr, "transport_id", None, "transport")
                 if "glossary" in raw_tr or ("port_glossary" in raw_tr and "comp_glossary" in raw_tr):
                     g = dict(raw_tr["glossary"]) if "glossary" in raw_tr else dict(raw_tr)
                     tr = build_glossary_bijection_transport(
@@ -2825,6 +2861,16 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         dual_d["org_obf"] = load_compact_organization(dual_d["org_obf"])
         dual_norm = dual_d
 
+    builder_notices: list[str] = []
+    if isinstance(raw_cand, Mapping) and raw_cand.get("active_gamma") is not None:
+        supplied_gamma = list(dict.fromkeys(raw_cand["active_gamma"]))
+        if list(cand.active_gamma) != supplied_gamma:
+            builder_notices.append(
+                f"active_gamma supplied as {supplied_gamma} was checked as {list(cand.active_gamma)}; "
+                f"subnetwork_background {list(cand.subnetwork_background)}; "
+                f"assembly_background {list(cand.assembly_background)}"
+            )
+
     return CompactVerificationSpec(
         target_org=target_org,
         question=question,
@@ -2834,6 +2880,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         new_ledger_entry=new_entry_obj,
         identifiability=ident_norm,
         dual_metamorphic=dual_norm,
+        builder_notices=tuple(builder_notices),
     )
 
 

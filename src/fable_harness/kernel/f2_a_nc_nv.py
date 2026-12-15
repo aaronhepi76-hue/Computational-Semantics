@@ -218,6 +218,8 @@ def _make_verdict(
     field_path: str = "candidate",
     unsettled_reasons: Sequence[str] = (),
 ) -> VerdictEnvelope:
+    if "cfs_semantics_mode" not in details:
+        details = {**details, "cfs_semantics_mode": cfs_semantics_mode}
     return VerdictEnvelope(
         claim_name=claim_name,
         status=status,
@@ -4654,8 +4656,38 @@ def eval_noncircular(
         ncpp_res = _run_nc_pp(oracle)
         if ncpp_res.status == "timeout":
             return ncpp_res
+        sem_refutes = False
+        if ncpp_res.status == "certified":
+            cur_caps_sem, _, _ = _rem_nc_caps()
+            if cur_caps_sem is None:
+                return _nc_timeout_verdict(
+                    "nc_semantic_recheck",
+                    [],
+                    throttled_by_loop=True,
+                    limit_ms_hint=float(loop_cap),
+                )
+            sem_res = check_semantic_noncircularity(
+                co_d,
+                co_e,
+                question,
+                cand,
+                "strengthened_v1",
+                caps=cur_caps_sem,
+                indices=active_indices,
+                claim_name=claim_name,
+            )
+            if sem_res is not None:
+                if sem_res.status == "timeout":
+                    sem_diag = sem_res.counterexample
+                    return _nc_timeout_verdict(
+                        "nc_semantic_recheck",
+                        list(getattr(sem_diag, "partial_subset_checked", [])),
+                        throttled_by_loop=False,
+                        limit_ms_hint=float(getattr(sem_diag, "limit_ms", call_cap)),
+                    )
+                sem_refutes = sem_res.status == "refuted"
         warnings: list[str] = []
-        if ncpp_res.status == "refuted":
+        if ncpp_res.status == "refuted" or sem_refutes:
             warnings.append("BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK")
         return _make_verdict(
             claim_name,
@@ -5174,6 +5206,43 @@ def eval_nonvacuous(
                 {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
             )
 
+    if ledger is not None:
+        q_failure_events = sorted(
+            {
+                ev
+                for le in ledger.entries
+                if le.indices.contract_id == active_indices.contract_id
+                for ev in le.failure_events_preceding
+            }
+        )
+        q_entry = ScopeLedgerEntry(
+            entry_id="__question__",
+            timestamp_event="__question__",
+            indices=active_indices,
+            contract_pairs=list(question.contract_pairs),
+            scope_exclusions=list(question.scope_exclusions),
+            normal_conditions_desc="",
+            failure_events_preceding=q_failure_events,
+        )
+        if ledger.evaluate_append(q_entry) == "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING":
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonVacuityDefect(
+                    kind="non_vacuity_defect",
+                    defect_kind="post_failure_narrowing",
+                    missing_edits=[],
+                    reason=(
+                        "The question's contract or stated scope differs from the ledger's history "
+                        f"under contract_id {active_indices.contract_id}; assign a new contract_id."
+                    ),
+                ),
+                {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
+            )
+
     # 4. Explicit ScopeExclusion for every admitted edit outside A_C.
     c_edits = {a for a, _ in pairs_list}
     if require_scope_exclusions:
@@ -5372,22 +5441,35 @@ def _project_rel_spec_to_eff_ports(
     return spec
 
 
+@dataclass(frozen=True)
+class EffectivePortsResult:
+    """Outcome of the dependence and tautology tests of one component (spec 03 section 4.3)."""
+
+    outcome: Literal["decided", "undecided", "unstated"]
+    ports: frozenset[str]  # effective ports; empty unless outcome == "decided"
+    tautology: bool  # full relation at every pair; False unless decided
+    unstated: tuple[tuple[str, str, str], ...]  # (comp_id, edit_id, boundary_id) when outcome == "unstated"
+
+
 def compute_effective_component_ports(
     co: CompiledOrg | OrganizationIR,
     comp_id: str,
     active_pairs: Sequence[tuple[str, str]],
     timeout_ms: int = 3000,
-) -> tuple[set[str] | None, bool]:
+) -> EffectivePortsResult:
     """Determine semantically effective ports of comp_id and whether it is a universal tautology."""
     co_c = validate_static_and_algebra(co, timeout_ms=timeout_ms) if isinstance(co, OrganizationIR) else co
+    co_c.assert_fresh()
     if comp_id not in co_c.comps:
         raise CFSIRError(f"Unknown component {comp_id!r}.", comp_id=comp_id)
     pairs = list(dict.fromkeys(active_pairs))
     if not pairs:
-        return None, False
-    for a, b in pairs:
-        if co_c.is_unstated_rel(comp_id, a, b):
-            return None, False
+        raise CFSIRError("compute_effective_component_ports needs at least one active pair.", comp_id=comp_id)
+    unstated_triples = tuple(
+        (comp_id, a, b) for a, b in pairs if co_c.is_unstated_rel(comp_id, a, b)
+    )
+    if unstated_triples:
+        return EffectivePortsResult("unstated", frozenset(), False, unstated_triples)
 
     fp = list(co_c.comps[comp_id].footprint)
     eff_to = max(1, int(timeout_ms))
@@ -5414,7 +5496,7 @@ def compute_effective_component_ports(
                 finally:
                     s_dep.pop()
                 if r == z3.unknown:
-                    return None, False
+                    return EffectivePortsResult("undecided", frozenset(), False, ())
                 if r == z3.sat:
                     eff_ports.add(p)
                     break
@@ -5422,7 +5504,7 @@ def compute_effective_component_ports(
             s_dep.pop()
 
     if eff_ports:
-        return eff_ports, False
+        return EffectivePortsResult("decided", frozenset(eff_ports), False, ())
 
     s_taut = z3.Solver(ctx=co_c.ctx)
     s_taut.set("timeout", eff_to)
@@ -5435,10 +5517,10 @@ def compute_effective_component_ports(
         finally:
             s_taut.pop()
         if rt == z3.unknown:
-            return None, False
+            return EffectivePortsResult("undecided", frozenset(), False, ())
         if rt != z3.unsat:
-            return eff_ports, False
-    return eff_ports, True
+            return EffectivePortsResult("decided", frozenset(), False, ())
+    return EffectivePortsResult("decided", frozenset(), True, ())
 
 
 def _adapt_edit_for_trim(
@@ -5536,6 +5618,39 @@ def _adapt_edit_for_trim(
     return EditDecl(edit_id=ed.edit_id, repl=kept_repl, edit_tag=tag), False
 
 
+def _qid_relation_invariance(
+    co_e: CompiledOrg,
+    cid: str,
+    fp: Sequence[str],
+    e_pairs: Sequence[tuple[str, str]],
+    id_e_pair: tuple[str, str],
+    timeout_ms: int,
+) -> Literal["invariant", "varies", "undecided"]:
+    """Whether the relation of ``cid`` at every pair of ``e_pairs`` equals its relation at ``id_e_pair``."""
+    if len(e_pairs) <= 1:
+        return "invariant"
+    u_env, _, dom_u = co_e.make_fresh_port_env("__qid_inv", port_ids=fp)
+    base_rel = co_e.compile_component_rel(cid, id_e_pair[0], id_e_pair[1], env=u_env)
+    s_inv = z3.Solver(ctx=co_e.ctx)
+    s_inv.set("timeout", max(1, int(timeout_ms)))
+    s_inv.add(dom_u)
+    for ta, sb in e_pairs:
+        if (ta, sb) == id_e_pair:
+            continue
+        cur_rel = co_e.compile_component_rel(cid, ta, sb, env=u_env)
+        s_inv.push()
+        try:
+            s_inv.add(base_rel != cur_rel)
+            r = s_inv.check()
+        finally:
+            s_inv.pop()
+        if r == z3.unknown:
+            return "undecided"
+        if r != z3.unsat:
+            return "varies"
+    return "invariant"
+
+
 def check_semantic_noncircularity(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -5548,6 +5663,7 @@ def check_semantic_noncircularity(
     claim_name: str = "eval_noncircular",
 ) -> VerdictEnvelope | None:
     """Re-verify NC++ on semantically trimmed footprints/tautologies under strengthened_v1."""
+    t0_recheck = time.perf_counter()
     active_caps = caps if caps is not None else KernelResourceCaps()
     active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     if active_mode != "strengthened_v1":
@@ -5592,36 +5708,46 @@ def check_semantic_noncircularity(
             if a != id_d and a in tau_map and tau_map[a] in co_e.edits:
                 edited_e_comps.update(co_e.edits[tau_map[a]].repl)
 
-    def _is_invariant_across_e_pairs(cid: str, fp: Sequence[str]) -> bool:
-        if len(e_pairs) <= 1:
-            return True
-        u_env, _, dom_u = co_e.make_fresh_port_env("__qid_inv", port_ids=fp)
-        base_rel = co_e.compile_component_rel(cid, id_e_pair[0], id_e_pair[1], env=u_env)
-        s_inv = z3.Solver(ctx=co_e.ctx)
-        s_inv.set("timeout", max(1, int(active_caps.per_call_timeout_ms)))
-        s_inv.add(dom_u)
-        for ta, sb in e_pairs:
-            if (ta, sb) == id_e_pair:
-                continue
-            cur_rel = co_e.compile_component_rel(cid, ta, sb, env=u_env)
-            s_inv.push()
-            try:
-                s_inv.add(base_rel != cur_rel)
-                if s_inv.check() != z3.unsat:
-                    return False
-            finally:
-                s_inv.pop()
-        return True
+    decided_so_far: list[str] = []
+
+    def _recheck_timeout() -> VerdictEnvelope:
+        return _make_verdict(
+            claim_name,
+            "timeout",
+            active_indices,
+            active_mode,
+            f"candidate_id={cand.candidate_id}, mode={active_mode}",
+            TimeoutDiagnostic(
+                kind="timeout_diagnostic",
+                stage="nc_semantic_recheck",
+                elapsed_ms=max(0.0, (time.perf_counter() - t0_recheck) * 1000.0),
+                limit_ms=float(active_caps.per_call_timeout_ms),
+                partial_subset_checked=list(decided_so_far),
+            ),
+            {"noncircular": None, "stage": "nc_semantic_recheck"},
+        )
 
     dropped_taut: set[str] = set()
     trimmed_fp_by_comp: dict[str, list[str]] = {}
     for cid in active_e_comps:
         old_fp = list(co_e.comps[cid].footprint)
-        eff_ports, is_taut = compute_effective_component_ports(
+        eff_res = compute_effective_component_ports(
             co_e, cid, e_pairs, timeout_ms=active_caps.per_call_timeout_ms
         )
-        if eff_ports is None:
-            continue
+        if eff_res.outcome == "undecided":
+            return _recheck_timeout()
+        if eff_res.outcome == "unstated":
+            return _make_verdict(
+                claim_name,
+                "unsettled",
+                active_indices,
+                active_mode,
+                f"candidate_id={cand.candidate_id}, mode={active_mode}",
+                None,
+                {"noncircular": None, "stage": "nc_semantic_recheck"},
+                unsettled_reasons=[f"{c}@{a}@{b}" for c, a, b in eff_res.unstated],
+            )
+        eff_ports, is_taut = eff_res.ports, eff_res.tautology
         if not eff_ports and is_taut:
             dropped_taut.add(cid)
         elif eff_ports:
@@ -5631,11 +5757,17 @@ def check_semantic_noncircularity(
                 and eff_keep <= obs_only_e_ports
                 and cid not in edited_e_comps
                 and (set(old_fp) & feat_e_ports)
-                and _is_invariant_across_e_pairs(cid, old_fp)
             ):
-                eff_keep |= set(old_fp) & feat_e_ports
+                inv = _qid_relation_invariance(
+                    co_e, cid, old_fp, e_pairs, id_e_pair, active_caps.per_call_timeout_ms
+                )
+                if inv == "undecided":
+                    return _recheck_timeout()
+                if inv == "invariant":
+                    eff_keep |= set(old_fp) & feat_e_ports
             if len(eff_keep) < len(old_fp):
                 trimmed_fp_by_comp[cid] = [p for p in old_fp if p in eff_keep]
+        decided_so_far.append(cid)
 
     if not dropped_taut and not trimmed_fp_by_comp:
         return None
@@ -5651,7 +5783,8 @@ def check_semantic_noncircularity(
             NonCircularityDefect(
                 kind="non_circularity_defect",
                 failed_clause="NC-2b",
-                witness_components=list(cand.active_gamma),
+                factor_comps=list(cand.active_gamma),
+                clamping_comps=sorted(dropped_taut & set(cand.active_gamma)),
                 reason="All active_gamma components are semantically tautological under C.",
             ),
             {"noncircular": False, "failed_clause": "NC-2b"},
@@ -5665,21 +5798,6 @@ def check_semantic_noncircularity(
         for c in co_e.org.components
         if c.comp_id not in dropped_taut
     ]
-    if not kept_comps:
-        return _make_verdict(
-            claim_name,
-            "refuted",
-            active_indices,
-            active_mode,
-            f"candidate_id={cand.candidate_id}, mode={active_mode}",
-            NonCircularityDefect(
-                kind="non_circularity_defect",
-                failed_clause="NC-2b",
-                witness_components=list(cand.active_gamma),
-                reason="All components are semantically tautological under C.",
-            ),
-            {"noncircular": False, "failed_clause": "NC-2b"},
-        )
 
     new_edits: list[EditDecl] = []
     noop_edits: set[str] = set()
@@ -6205,6 +6323,9 @@ def check_account(
             "background_warnings": bg_warnings,
             "nc_failed_clause": d_nc.get("failed_clause"),
             "nv_defect_kind": d_nv.get("defect_kind"),
+            "active_gamma": list(cand.active_gamma),
+            "subnetwork_background": list(cand.subnetwork_background),
+            "assembly_background": list(cand.assembly_background),
         }
         if "unsat_cores" in d_a_det:
             details_ref["unsat_cores"] = d_a_det["unsat_cores"]
@@ -6241,6 +6362,9 @@ def check_account(
             "background_warnings": bg_warnings,
             "nc_failed_clause": None,
             "nv_defect_kind": None,
+            "active_gamma": list(cand.active_gamma),
+            "subnetwork_background": list(cand.subnetwork_background),
+            "assembly_background": list(cand.assembly_background),
         }
         if "unsat_cores" in d_a_det:
             details_un["unsat_cores"] = d_a_det["unsat_cores"]
@@ -6270,6 +6394,9 @@ def check_account(
         "background_warnings": bg_warnings,
         "nc_failed_clause": d_nc.get("failed_clause"),
         "nv_defect_kind": d_nv.get("defect_kind"),
+        "active_gamma": list(cand.active_gamma),
+        "subnetwork_background": list(cand.subnetwork_background),
+        "assembly_background": list(cand.assembly_background),
     }
     if "unsat_cores" in d_a_det:
         details["unsat_cores"] = d_a_det["unsat_cores"]
@@ -6318,6 +6445,7 @@ def check_identifiability(
     eff_timeout = max(1, int(timeout_ms))
     if isinstance(co_d, OrganizationIR):
         co_d = validate_static_and_algebra(co_d, timeout_ms=eff_timeout)
+    co_d.assert_fresh()
     ctx = co_d.ctx
 
     eff_edit = edit_id if edit_id is not None else co_d.org.identity_edit
@@ -6603,6 +6731,33 @@ def check_dual_metamorphic(
     )
     if not pairs:
         raise CFSIRError("check_dual_metamorphic requires non-empty contract_pairs.")
+    compared_components = sorted([k, v] for k, v in comp_glossary.items())
+    uncompared = sorted(c for c in co_canon.comps if c not in comp_glossary) + sorted(
+        c for c in co_obf.comps if c not in set(comp_glossary.values())
+    )
+    dual_details = {
+        "compared_components": compared_components,
+        "uncompared_components": uncompared,
+        "compared_pairs": [list(p) for p in pairs],
+    }
+
+    def _with_dual_details(v: VerdictEnvelope) -> VerdictEnvelope:
+        merged = {**json.loads(v.details_json), **dual_details}
+        return v.model_copy(
+            update={"details_json": json.dumps(merged, sort_keys=True, allow_nan=False)}
+        )
+
+    if uncompared:
+        return _make_verdict(
+            claim_name,
+            "unsettled",
+            indices or _default_indices(),
+            cfs_semantics_mode,
+            "check_dual_metamorphic: the glossary does not name every component",
+            None,
+            dict(dual_details),
+            unsettled_reasons=[f"uncompared_component:{c}" for c in uncompared],
+        )
     gamma_obf = (
         list(dict.fromkeys(active_gamma_obf))
         if active_gamma_obf is not None
@@ -6621,7 +6776,7 @@ def check_dual_metamorphic(
         claim_name=claim_name,
     )
     if not check_both_directions or v_fwd.status != "certified" or bool(subnetwork_background_obf):
-        return v_fwd
+        return _with_dual_details(v_fwd)
 
     tr_rev = build_glossary_bijection_transport(
         co_canon.org,
@@ -6661,14 +6816,15 @@ def check_dual_metamorphic(
         claim_name=f"{claim_name}_reverse",
     )
     if v_rev.status != "certified":
-        return v_rev
-    return v_fwd
+        return _with_dual_details(v_rev)
+    return _with_dual_details(v_fwd)
 
 
 __all__ = [
     "QRangeEntry",
     "QRangeResult",
     "IdentifiabilityReport",
+    "EffectivePortsResult",
     "check_f2_and_tau",
     "check_query_fidelity",
     "compute_effective_component_ports",

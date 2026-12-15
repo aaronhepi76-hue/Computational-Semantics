@@ -9,8 +9,9 @@ All notable changes to the research corpus and its method. Newest first.
 - R5 (assignment as declared data, `CompDecl.assigns`; requirements (i) and (ii); the witness clause; spec 02 section 2, 2.4, 2.7.6 and spec 03 section 4.3) and R6 (the judgment of non-restatement as a declared input, `CandidateAccountIR.restatement_judgment`; spec 02 section 2.6 and spec 03 section 4.3).
 - R10 (approximated irrational values named beside the verdict, key `approximate_values` in `details_json`; spec 02 section 2.7.6).
 - A brute-force reference of the rule and the measured table E1 recorded as tests; two small tests (strict re-check budget; narrowed exception).
-- Suite: `3 failed, 583 passed` in a worktree (`2 failed, 584 passed` in the main checkout; the failures are the allowed ones). Section 9 added to `semantics/audit/13_harness_audit_package/04_hardening_review.md`.
-- Open decisions for the owner: the default mode; the four genuine accounts the rule refuses (A1-F5, A2-F2, A1-F5b, `d_univ`); that a stated judgment is trusted.
+- Suite: `3 failed, 584 passed` in a worktree (expected `2 failed, 585 passed` in the main checkout, where the worktree-only failure does not occur; the others are the allowed ones). Section 9 added to `semantics/audit/13_harness_audit_package/04_hardening_review.md`.
+- Fix round of the review: in v2 a pair whose unedited pair has no solution is not a witness (spec 03 section 4.3); the close-out states how the table was re-measured, that v2 with a stated judgment certifies the background co-replacement that v1 refutes, and that organization handles change.
+- Open decisions for the owner: the default mode; the four genuine accounts the rule refuses (A1-F5, A2-F2, A1-F5b, `d_univ`); that a stated judgment is trusted; the changed organization handles.
 
 ### Harness: first wave of gap repairs (plan 2026-12-15-harness-gap-repairs)
 - Repairs made, each test-first with one commit: R1 (an undecided dependence, tautology or

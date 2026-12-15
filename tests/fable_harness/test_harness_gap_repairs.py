@@ -393,5 +393,5 @@ def test_r8_empty_transport_id_in_canonical_candidate_is_refused():
     b = load_compact_spec({**C01, "candidate": {}})
     cand = b.candidate.model_dump(mode="json")
     cand["transport"]["transport_id"] = ""
-    with pytest.raises(Exception):
+    with pytest.raises(CFSIRError):
         load_compact_spec({**C01, "candidate": cand})

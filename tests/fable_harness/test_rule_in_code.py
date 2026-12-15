@@ -503,3 +503,26 @@ def test_t9_approximated_value_is_named_beside_the_verdict(mode):
     assert v.status == "refuted"
     assert d["approximate_values"]["d"]["x"] == "(root-obj (+ (^ x 2) (- 2)) 1)"
     assert "approximate_values" not in run(c01(mode=mode))[1]
+
+
+def test_t10_strict_path_without_budget_at_the_recheck_times_out(monkeypatch):
+    import time as real_time
+    import types
+
+    import fable_harness.kernel.f2_a_nc_nv as nc_mod
+
+    jumped = {"now": False}
+    real_make = nc_mod._make_verdict
+
+    def spy(claim, status, *a, **k):
+        if status == "certified":
+            jumped["now"] = True
+        return real_make(claim, status, *a, **k)
+
+    clock = types.SimpleNamespace(perf_counter=lambda: real_time.perf_counter() + (1e6 if jumped["now"] else 0.0),
+                                  monotonic=real_time.monotonic, time=real_time.time, sleep=real_time.sleep)
+    monkeypatch.setattr(nc_mod, "_make_verdict", spy)
+    monkeypatch.setattr(nc_mod, "time", clock)
+    v, d = run(c01(mode=ST, assigns=None), "nc")
+    assert v.status == "timeout" and d["cfs_semantics_mode"] == ST
+    assert v.counterexample.stage == "nc_semantic_recheck"

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Iterator, Sequence
+import contextlib
+import contextvars
+import functools
+import json
 from dataclasses import dataclass
 from fractions import Fraction
 import hashlib
@@ -134,6 +138,39 @@ class _CompiledVal:
     sort_tag: tuple[Any, ...]
     deg: int
     const_int: int | None
+
+
+_APPROX_VALUES: contextvars.ContextVar[dict[str, dict[str, str]] | None] = contextvars.ContextVar(
+    "_APPROX_VALUES", default=None
+)
+
+
+@contextlib.contextmanager
+def recording_approximate_values() -> Iterator[dict[str, dict[str, str]]]:
+    """Record port values decoded as approximations; a nested call shares the outer record."""
+    outer = _APPROX_VALUES.get()
+    if outer is not None:
+        yield outer
+        return
+    rec: dict[str, dict[str, str]] = {}
+    token = _APPROX_VALUES.set(rec)
+    try:
+        yield rec
+    finally:
+        _APPROX_VALUES.reset(token)
+
+
+def reports_approximate_values(fn: Callable[..., Any]) -> Callable[..., Any]:
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        with recording_approximate_values() as rec:
+            out = fn(*args, **kwargs)
+            if rec and hasattr(out, "details_json") and hasattr(out, "model_copy"):
+                d = json.loads(out.details_json)
+                d["approximate_values"] = {o: dict(sorted(m.items())) for o, m in sorted(rec.items())}
+                out = out.model_copy(update={"details_json": json.dumps(d, sort_keys=True, allow_nan=False)})
+            return out
+    return wrapper
 
 
 class CompiledOrg:
@@ -1606,6 +1643,9 @@ class CompiledOrg:
                 frac = mv.as_fraction()
                 return GroundReal(kind="real", num=int(frac.numerator), den=int(frac.denominator))
             if isinstance(mv, z3.AlgebraicNumRef):
+                rec = _APPROX_VALUES.get()
+                if rec is not None:
+                    rec.setdefault(self.org.org_id, {})[port_id] = mv.sexpr()
                 frac = mv.approx(20).as_fraction()
                 return GroundReal(kind="real", num=int(frac.numerator), den=int(frac.denominator))
             if isinstance(mv, z3.IntNumRef):

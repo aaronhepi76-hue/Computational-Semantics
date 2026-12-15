@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import Field, model_validator
 
@@ -98,6 +98,23 @@ class TransportIR(StrictModel):
         return self
 
 
+class RestatementJudgment(StrictModel):
+    """The claimant's stated judgment of structural non-restatement (declared input; never assessed)."""
+
+    judgment: Literal["no_component_restates", "component_restates"]
+    stated_by: Annotated[str, Field(min_length=1)]
+    statement: Annotated[str, Field(min_length=1)]
+    restating_components: list[str]
+
+    @model_validator(mode="after")
+    def _judgment_matches_components(self) -> RestatementJudgment:
+        if self.judgment == "no_component_restates" and self.restating_components:
+            raise CFSIRError("A judgment that no component restates the answer names no restating component.")
+        if self.judgment == "component_restates" and not self.restating_components:
+            raise CFSIRError("A judgment that a component restates the answer names at least one component.")
+        return self
+
+
 class CandidateAccountIR(StrictModel):
     """Explanatory candidate account E = (E, p, t, Gamma) with disjoint background scoping."""
 
@@ -111,6 +128,14 @@ class CandidateAccountIR(StrictModel):
     boundary_ans_ports_e: list[str]
     author_boundary_tag: Literal["inside_beta", "outside_beta"]
     cfs_semantics_mode: SemanticsMode
+    restatement_judgment: Annotated[list[RestatementJudgment], Field(max_length=1)]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _judgment_absent_is_empty(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "restatement_judgment" not in data:
+            return {**data, "restatement_judgment": []}
+        return data
 
     @model_validator(mode="after")
     def _validate_component_and_port_sets(self) -> CandidateAccountIR:
@@ -158,6 +183,14 @@ class CandidateAccountIR(StrictModel):
                 details={"overlap": overlap},
             )
 
+        for jd in self.restatement_judgment:
+            unknown = sorted(set(jd.restating_components) - comp_ids)
+            if unknown:
+                raise CFSIRError(
+                    f"restatement_judgment names unknown components {unknown}.",
+                    details={"unknown_components": unknown},
+                )
+
         unknown_ports = sorted(set(self.boundary_ans_ports_e) - port_ids)
         if unknown_ports:
             raise CFSIRError(
@@ -189,4 +222,5 @@ __all__ = [
     "PortMapEntry",
     "TransportIR",
     "CandidateAccountIR",
+    "RestatementJudgment",
 ]

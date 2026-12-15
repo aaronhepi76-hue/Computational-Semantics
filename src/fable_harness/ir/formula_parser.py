@@ -1687,6 +1687,7 @@ _ALLOWED_ORG_KEYS: frozenset[str] = frozenset(
         "compose_table",
         "relations",
         "auto_fill_baseline_full_rel",
+        "assigns",
     }
 )
 _ALLOWED_QUESTION_KEYS: frozenset[str] = frozenset(
@@ -1718,6 +1719,7 @@ _ALLOWED_CANDIDATE_KEYS: frozenset[str] = frozenset(
         "boundary_ans_ports_e",
         "author_boundary_tag",
         "cfs_semantics_mode",
+        "restatement_judgment",
     }
 )
 _ALLOWED_TRANSPORT_KEYS: frozenset[str] = frozenset(
@@ -2214,6 +2216,7 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
                 c_obj = CompDecl(
                     comp_id=str(item["comp_id"]),
                     footprint=list(item["footprint"]),
+                    assigns=list(item.get("assigns", [])),
                 )
             else:
                 if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
@@ -2252,6 +2255,24 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
 
     if not comp_dict:
         raise CFSIRError("Organization spec must define at least one component.")
+
+    assigns_raw = data.get("assigns")
+    if assigns_raw is not None:
+        if not isinstance(assigns_raw, Mapping):
+            raise CFSIRError("'assigns' must map each assigned port to the component that assigns it.")
+        by_comp: dict[str, list[str]] = {}
+        for pid, cid in assigns_raw.items():
+            if str(cid) not in comp_dict:
+                raise CFSIRError(
+                    f"'assigns' names unknown component {cid!r} for port {pid!r}.",
+                    port_id=str(pid),
+                )
+            by_comp.setdefault(str(cid), []).append(str(pid))
+        for cid, ports in by_comp.items():
+            old_c = comp_dict[cid]
+            comp_dict[cid] = CompDecl(
+                comp_id=old_c.comp_id, footprint=list(old_c.footprint), assigns=[*old_c.assigns, *ports]
+            )
 
     auto_fill_raw = data.get("auto_fill_baseline_full_rel", True)
     auto_fill = _require_bool(auto_fill_raw, field_name="auto_fill_baseline_full_rel")
@@ -2812,6 +2833,11 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
             else:
                 raise CFSIRError(f"Unsupported transport specification {raw_tr!r}.")
 
+            raw_rj = raw_cand.get("restatement_judgment")
+            if isinstance(raw_rj, (list, tuple)):
+                if len(raw_rj) > 1:
+                    raise CFSIRError("'restatement_judgment' takes one judgment, not several.")
+                raw_rj = raw_rj[0] if raw_rj else None
             cand = make_candidate_account(
                 model_org,
                 tr,
@@ -2825,6 +2851,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 boundary_ans_ports_e=raw_cand.get("boundary_ans_ports_e") or (),
                 author_boundary_tag=raw_cand.get("author_boundary_tag") or "inside_beta",
                 cfs_semantics_mode=raw_cand.get("cfs_semantics_mode"),
+                restatement_judgment=raw_rj,
             )
     else:
         raise CFSIRError(f"Unsupported candidate specification {raw_cand!r}.")

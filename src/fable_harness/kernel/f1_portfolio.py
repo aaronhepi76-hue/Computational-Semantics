@@ -50,6 +50,7 @@ from fable_harness.kernel.finite_eval import (
 )
 from fable_harness.kernel.z3_compiler import (
     CompiledOrg,
+    reports_approximate_values,
     _z3_and,
     _z3_or,
     canonical_ground_val_key,
@@ -830,7 +831,7 @@ def _check_f1_single_subset_compiled(
         | {sp for w in v_u if w in pi_map for sp in pi_map[w].source_ports}
     )
 
-    inc_bg = (cfs_semantics_mode == "strengthened_v1") or (len(subset_list) > 1)
+    inc_bg = (cfs_semantics_mode in ("strengthened_v1", "strengthened_v2")) or (len(subset_list) > 1)
     bg_comps = _intersecting_subnetwork_bg(co_e, subset_list, sub_bg_list) if inc_bg else []
     unstated_sub = sorted(
         set(co_d.unstated_triples_for(lam_j, [(edit_a, bnd_b)]))
@@ -2284,6 +2285,7 @@ def _stage4_qf_witness_subst_cluster(
     return True, None, None
 
 
+@reports_approximate_values
 def verify_f1_portfolio(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -2460,7 +2462,7 @@ def verify_f1_portfolio(
                             used_overall=used_ov_k,
                         )
                     bg_k_ge2 = _intersecting_subnetwork_bg(co_e, [k], sub_bg_list)
-                    bg_k_single = bg_k_ge2 if cfs_semantics_mode == "strengthened_v1" else []
+                    bg_k_single = bg_k_ge2 if cfs_semantics_mode in ("strengthened_v1", "strengthened_v2") else []
                     u_k = co_d.unstated_triples_for(
                         lam_map_f1.get(k, []), [(a, b)]
                     ) + co_e.unstated_triples_for([k, *bg_k_single], [(ta, sb)])

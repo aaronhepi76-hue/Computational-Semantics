@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Union
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import Field, model_validator
 
@@ -71,11 +71,28 @@ class CompDecl(StrictModel):
 
     comp_id: Annotated[str, Field(min_length=1)]
     footprint: Annotated[list[str], Field(min_length=1)]
+    assigns: list[str]
+
+    @model_validator(mode="before")
+    @classmethod
+    def _assigns_absent_is_empty(cls, data: Any) -> Any:
+        if isinstance(data, dict) and "assigns" not in data:
+            return {**data, "assigns": []}
+        return data
 
     @model_validator(mode="after")
     def _unique_footprint(self) -> CompDecl:
         ensure_clean_identifier(self.comp_id, label="comp_id")
         ensure_unique_keys(self.footprint, label=f"footprint port in component {self.comp_id!r}")
+        ensure_unique_keys(self.assigns, label=f"assigned port in component {self.comp_id!r}")
+        outside = [p for p in self.assigns if p not in self.footprint]
+        if outside:
+            raise CFSIRError(
+                f"Component {self.comp_id!r} assigns port(s) {outside} outside its footprint "
+                f"{list(self.footprint)}.",
+                comp_id=self.comp_id,
+                port_id=outside[0],
+            )
         return self
 
 
@@ -236,6 +253,18 @@ class OrganizationIR(StrictModel):
                         port_id=pid,
                         details={"available_ports": list(port_map.keys())},
                     )
+
+        assigner_of: dict[str, str] = {}
+        for comp in self.components:
+            for pid in comp.assigns:
+                if pid in assigner_of:
+                    raise CFSIRError(
+                        f"Port {pid!r} is assigned by two components, {assigner_of[pid]!r} and "
+                        f"{comp.comp_id!r}.",
+                        comp_id=comp.comp_id,
+                        port_id=pid,
+                    )
+                assigner_of[pid] = comp.comp_id
 
         def _validate_port_set_tag(tag: EditPortSetTag, edit_id: str) -> set[str]:
             if tag.assigned_comp_id not in comp_map:

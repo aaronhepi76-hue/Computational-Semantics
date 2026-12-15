@@ -78,6 +78,8 @@ All classes below inherit from `StrictModel(BaseModel)` with `model_config = Con
 SemanticsMode = Literal["strengthened_v1", "strict_baseline"]
 ```
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** `SemanticsMode` has a third value, `"strengthened_v2"`. It runs every check of `"strengthened_v1"` (Boundary-Baseline Closure, background components in the subset checks, the role rules of `"strengthened_v1"`), except non-circular dependence, which it decides by the rule of the canonical text, `semantics/claude_fable_semantics.md`, Part V, the paragraph that opens "**Non-circular dependence.** The answer follows by evaluating the assembled candidate" (line 354), as spec 03 §4.3 states it for this mode. `"strengthened_v1"` and `"strict_baseline"` keep every verdict they give. Every default stays `"strengthened_v1"`. Under that default the kernel still certifies inputs that restate their answer (the hardening review's V1, V2, V5 and V6, and control C10). A `BoundaryBaselineClosureError` names the mode under which it was raised.
+
 ### 2.1 Multi-Sorted Port Algebra (`PortSort`, `PortDecl`, `GroundVal`)
 
 To respect `CFS-S11` (stratifying CFS Part II's unrestricted semantic domains from decidable solver fragments), every port declares one sort from the closed 7-sort `PortSort` union:
@@ -222,6 +224,8 @@ EditKindTag = Union[
 ]
 ```
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** `CompDecl` has a third field, `assigns: list[PortId]`, the ports the component assigns. The canonical text, Part II, "Organizations" (line 111, the paragraph that opens "\(V\) is a set of ports"): "Each port is **assigned** by at most one component, which has it in its footprint; ... which component assigns which port is part of the organization's data." Validators, in every mode: the list has no repeats; every port in it is in the component's footprint; no port is in the `assigns` of two components of one `OrganizationIR` (each failure refuses the input with a `ValueError` whose message names the component and the port: a `CFSIRError`, which pydantic reports as a `ValidationError` when the model's validator raises it). When the key is absent it is `[]`. No assigner is ever derived: not for knobs, not from roles, not from footprints. The compact organization takes `"assigns": {port: component}`; a component written as a mapping may carry `"assigns": [port, ...]`. Every copy of an organization that the kernel makes keeps each component's `assigns`, restricted to the ports of its (possibly trimmed) footprint. Only mode `"strengthened_v2"` reads the field (spec 03 §4.3).
+
 #### Static, Algebraic, and Z3 Organization Validators
 
 1. **Baseline Inheritance & Deletion Resolution (`get_effective_rel_spec(j, a, b)`):**
@@ -350,6 +354,9 @@ class CandidateAccountIR(StrictModel):
 
 > **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
 > `make_candidate_account` refuses an `active_gamma` that is given and empty. When it is given and the candidate the builder returns has a different `active_gamma` (duplicates removed), the compact loader records the change in `CompactVerificationSpec.builder_notices`.
+
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R6; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** The canonical text, Part V (line 362, the paragraph that opens "Every conjunct is a condition on how supplied relations behave"): "Whether a component merely restates the target's answer is a criticizable judgment ... The judgment is a declared input of an account claim (Part XIV): where it has not been stated, the account is unsettled wherever its verdict depends on it, and a positive verdict on an account states it." `CandidateAccountIR` has the field `restatement_judgment: list[RestatementJudgment]`, of length 0 or 1; `[]` means not stated, and is the value when the key is absent. `RestatementJudgment` has `judgment` (`"no_component_restates"` or `"component_restates"`), `stated_by` and `statement` (non-empty strings: who states it, and the statement in words), and `restating_components` (component ids of `model_org`; empty exactly when `judgment` is `"no_component_restates"`). The kernel stores and reports the judgment; it does not assess it. Only mode `"strengthened_v2"` reads it (spec 03 §4.3). A false judgment therefore yields a certified verdict that carries the false statement.
 
 ---
 
@@ -624,6 +631,11 @@ class VerdictEnvelope(StrictModel):
 
 > **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
 > The `details_json` of a `check_account` verdict reached after all its conjuncts have run (`"certified"`, `"refuted"` or `"unsettled"`, not an early exposure refutation or a `"timeout"`) names what was checked: `active_gamma`, `subnetwork_background` and `assembly_background` as used, and `cfs_semantics_mode`.
+
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** In mode `"strengthened_v2"`, the `details_json` of `eval_noncircular` and of `check_account` carries two further keys whenever non-circular dependence was decided (not on a `"timeout"`, and not when `check_account` stops at an exposure refutation before that conjunct). `nc_rule` is an object: `read_ports` (list); `requirement` (the requirement that decided the verdict: `read_ports`, `boundary_input`, `read_port_assigned`, `assigner_constrains`, `relation_stated`, `block_witness`, `restatement_judgment`, or `null` when certified); and, where reached, `unassigned_read_ports`, `idle_assignments` (component to ports), `excluded_components`, `pairs_examined` (pair `"a,b"` to one of `unedited_pair_not_in_C`, `replaces_no_block_of_gamma`, `replaces_excluded:<components>`, `no_solution`, `answer_unchanged`, `witness`) and `witness` (`[a, b]`). `restatement_judgment` is the stated judgment as an object, or `null`. Neither key appears in the other modes.
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R10; entered under the owner's general instruction of 2026-12-15, not individually approved).** A port value that the solver gives as an irrational algebraic number is exported as a `GroundReal` holding a rational approximation (20 decimal digits), as before; the value itself carries no mark. The verdict carries the mark beside it: in every mode, the `details_json` of `check_account`, `check_f2_and_tau`, `check_query_fidelity`, `check_dual_metamorphic` and `verify_f1_portfolio` has the key `approximate_values` whenever any value decoded during the call was approximated. Its value maps organization id to port id (for a tuple field, the decoder's field name) to the solver's exact description of the number (for √2, `(root-obj (+ (^ x 2) (- 2)) 1)`). A port can be named that was decoded only for a message. Two exports have no details to carry the key: `check_f1_single_subset`, which returns a tuple, and `validate_and_echo_organization`, which writes its witnesses to `echo_json`. `check_identifiability` reports `approximate_witness_ports` as before.
 
 ---
 

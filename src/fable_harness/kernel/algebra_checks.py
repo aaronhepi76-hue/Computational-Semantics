@@ -403,9 +403,9 @@ def check_boundary_baseline_closure(
     if not missing_baselines:
         return []
 
-    if cfs_semantics_mode == "strengthened_v1":
+    if cfs_semantics_mode in ("strengthened_v1", "strengthened_v2"):
         raise BoundaryBaselineClosureError(
-            f"Boundary-Baseline Closure violated under strengthened_v1: contract is missing "
+            f"Boundary-Baseline Closure violated under {cfs_semantics_mode}: contract is missing "
             f"baseline pair(s) {missing_baselines}.",
             edit_id=id_e,
             boundary_id=missing_baselines[0][1],

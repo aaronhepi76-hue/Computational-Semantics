@@ -3076,7 +3076,7 @@ def derive_roles(
 
     if masking_mode_override is not None:
         masking_mode: Literal["interventional", "slice", "none"] = masking_mode_override
-    elif cfs_semantics_mode == "strengthened_v1":
+    elif cfs_semantics_mode in ("strengthened_v1", "strengthened_v2"):
         masking_mode = "interventional" if use_interventional_masking else "none"
     else:
         masking_mode = "slice" if use_interventional_masking else "none"

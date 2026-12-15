@@ -139,6 +139,7 @@ from fable_harness.kernel.finite_eval import (
 from fable_harness.kernel.roles import infer_respect
 from fable_harness.kernel.z3_compiler import (
     CompiledOrg,
+    reports_approximate_values,
     _z3_and,
     _z3_or,
     canonical_ground_val_key,
@@ -433,6 +434,7 @@ def _is_pure_lra_whole_system(
     return True
 
 
+@reports_approximate_values
 def check_f2_and_tau(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -2231,6 +2233,7 @@ def _compare_pair_query_answers(
     return True, None
 
 
+@reports_approximate_values
 def check_query_fidelity(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -2517,7 +2520,7 @@ def check_query_fidelity(
     if (
         not a_unsettled
         and _f2_certified
-        and active_mode == "strengthened_v1"
+        and active_mode in ("strengthened_v1", "strengthened_v2")
         and (
             (isinstance(question.query, QProd) and question.query.partition_map is None)
             or (isinstance(question.query, QId) and question.query.mode == "feature_set")
@@ -4715,6 +4718,143 @@ def eval_noncircular(
             fin_proj_cache[key] = finite_proj_set(co_e, comps, sub_ports, proj_ports, ta, sb)
         return fin_proj_cache[key]
 
+    def _run_nc_v2() -> VerdictEnvelope:
+        """Non-circular dependence as the canonical text states it (Part V), mode strengthened_v2."""
+        read_ports = list(dict.fromkeys([*v_q_e, *v_q_orphan]))
+        comps_all = list(e_comps_all)
+        gamma_set_v2 = set(gamma_list)
+        rule: dict[str, Any] = {"read_ports": read_ports}
+        judg = list(cand.restatement_judgment)
+        jd = judg[0].model_dump(mode="json") if judg else None
+
+        def _ref(clause: str, requirement: str, reason: str, extra: dict[str, Any],
+                 fc: Sequence[str] = ()) -> VerdictEnvelope:
+            return _make_verdict(
+                claim_name, "refuted", active_indices, active_mode, summary,
+                NonCircularityDefect(kind="non_circularity_defect", failed_clause=clause,
+                                     factor_comps=list(fc), clamping_comps=[], reason=reason),
+                {"noncircular": False, "failed_clause": clause, "warnings": [],
+                 "nc_rule": {**rule, "requirement": requirement, **extra}, "restatement_judgment": jd},
+            )
+
+        def _unsettled(requirement: str, reasons: list[str], extra: dict[str, Any]) -> VerdictEnvelope:
+            return _make_verdict(
+                claim_name, "unsettled", active_indices, active_mode, summary, None,
+                {"noncircular": None, "warnings": [], "unsettled_reasons": reasons,
+                 "nc_rule": {**rule, "requirement": requirement, **extra}, "restatement_judgment": jd},
+                unsettled_reasons=reasons,
+            )
+
+        if not read_ports:
+            return _ref("NC-1", "read_ports", "The query reads no port of the assembled candidate.", {})
+        bnd = sorted(set(read_ports) & set(cand.boundary_ans_ports_e))
+        if bnd:
+            return _ref("NC-2a", "boundary_input", f"Read port(s) {bnd} are unanalysed boundary inputs.", {})
+        assigner = {p: c for c in comps_all for p in co_e.comps[c].assigns}
+        unassigned = [p for p in read_ports if p not in assigner]
+        if unassigned:
+            return _ref("NC-1", "read_port_assigned",
+                        f"Read port(s) {unassigned} have no assigner in the assembled candidate.",
+                        {"unassigned_read_ports": unassigned})
+        t_pairs = list(dict.fromkeys((tau_map[a], sig_map[b]) for a, b in pairs_list))
+        eff: dict[str, frozenset[str]] = {}
+        unstated_v2: list[str] = []
+        for c in comps_all:
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_constrains", list(eff), throttled_by_loop=True,
+                                           limit_ms_hint=float(loop_cap))
+            r = compute_effective_component_ports(co_e, c, t_pairs, timeout_ms=rc.per_call_timeout_ms)
+            if r.outcome == "undecided":
+                return _nc_timeout_verdict("nc_rule_constrains", list(eff), throttled_by_loop=thr, limit_ms_hint=lim)
+            if r.outcome == "unstated":
+                unstated_v2.extend(f"{t[0]}@{t[1]}@{t[2]}" for t in r.unstated)
+                continue
+            eff[c] = r.ports
+        idle = {c: sorted(set(co_e.comps[c].assigns) - eff[c]) for c in eff if set(co_e.comps[c].assigns) - eff[c]}
+        if idle:
+            return _ref("NC-2b", "assigner_constrains",
+                        f"Component(s) assign port(s) they constrain at no translated pair of C: {idle}.",
+                        {"idle_assignments": idle}, fc=sorted(idle))
+        if unstated_v2:
+            return _unsettled("relation_stated", sorted(set(unstated_v2)), {})
+        read_set = set(read_ports)
+        excluded = sorted({assigner[p] for p in read_ports} | {c for c, ps in eff.items() if ps & read_set})
+        examined: dict[str, str] = {}
+        witness: tuple[str, str] | None = None
+        env1, dom1, _, _, _ = _get_nc_envs()
+        t1 = tau_map[id_d]
+        for a, b in pairs_list:
+            if a == id_d:
+                continue
+            key = f"{a},{b}"
+            if (id_d, b) not in pair_set:
+                examined[key] = "unedited_pair_not_in_C"
+                continue
+            ta, sb = tau_map[a], sig_map[b]
+            repl = set(co_e.edits[ta].repl)
+            if not (repl & gamma_set_v2):
+                examined[key] = "replaces_no_block_of_gamma"
+                continue
+            if repl & set(excluded):
+                examined[key] = "replaces_excluded:" + ",".join(sorted(repl & set(excluded)))
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            s = z3.Solver(ctx=ctx)
+            s.set("timeout", max(1, int(rc.per_call_timeout_ms)))
+            s.add(_sol_e(env1, dom1, ta, sb, None))
+            rs = s.check()
+            if rs == z3.unknown:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr, limit_ms_hint=lim)
+            if rs == z3.unsat:
+                examined[key] = "no_solution"
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            s = z3.Solver(ctx=ctx)
+            s.set("timeout", max(1, int(rc.per_call_timeout_ms)))
+            s.add(_sol_e(env1, dom1, t1, sb, None))
+            rs = s.check()
+            if rs == z3.unknown:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr, limit_ms_hint=lim)
+            if rs == z3.unsat:
+                examined[key] = "unedited_pair_no_solution"
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            eq, thr2, lim2 = _pair_ans_eq_z3(ta, t1, sb, list(v_q_e) or read_ports, None, rc)
+            if eq is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr or thr2, limit_ms_hint=lim2)
+            if eq:
+                examined[key] = "answer_unchanged"
+                continue
+            examined[key] = "witness"
+            witness = (a, b)
+            break
+        wd: dict[str, Any] = {"excluded_components": excluded, "pairs_examined": examined}
+        if witness is None:
+            return _ref("NC-3", "block_witness", "No pair of C is a block witness under the canonical rule.", wd,
+                        fc=sorted(gamma_set_v2))
+        wd["witness"] = [witness[0], witness[1]]
+        if judg and judg[0].judgment == "component_restates":
+            return _ref("NC-2a", "restatement_judgment",
+                        f"The claimant states that {judg[0].restating_components} restate the answer.",
+                        wd, fc=judg[0].restating_components)
+        if not judg:
+            reason = ("restatement_judgment_not_stated: the judgment of structural non-restatement is a "
+                      "declared input (canonical text, Part V)")
+            return _unsettled("restatement_judgment", [reason], wd)
+        return _make_verdict(claim_name, "certified", active_indices, active_mode, summary, None,
+                             {"noncircular": True, "warnings": [], "restatement_judgment": jd,
+                              "nc_rule": {**rule, **wd, "requirement": None}})
+
+    if active_mode == "strengthened_v2":
+        return _run_nc_v2()
+
     e_pairs_nc = list(
         dict.fromkeys(
             [(tau_map[id_d], sig_map[b0])]
@@ -5794,6 +5934,7 @@ def check_semantic_noncircularity(
         CompDecl(
             comp_id=c.comp_id,
             footprint=trimmed_fp_by_comp.get(c.comp_id, list(c.footprint)),
+            assigns=[p for p in c.assigns if p in trimmed_fp_by_comp.get(c.comp_id, list(c.footprint))],
         )
         for c in co_e.org.components
         if c.comp_id not in dropped_taut
@@ -5884,6 +6025,7 @@ def check_semantic_noncircularity(
     return v_sem if v_sem.status != "certified" else None
 
 
+@reports_approximate_values
 def check_account(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -6331,6 +6473,9 @@ def check_account(
             details_ref["unsat_cores"] = d_a_det["unsat_cores"]
         if "attributed_components" in d_a_det:
             details_ref["attributed_components"] = d_a_det["attributed_components"]
+        for _k in ("nc_rule", "restatement_judgment"):
+            if _k in d_nc:
+                details_ref[_k] = d_nc[_k]
         return _make_verdict(
             claim_name,
             "refuted",
@@ -6370,6 +6515,9 @@ def check_account(
             details_un["unsat_cores"] = d_a_det["unsat_cores"]
         if "attributed_components" in d_a_det:
             details_un["attributed_components"] = d_a_det["attributed_components"]
+        for _k in ("nc_rule", "restatement_judgment"):
+            if _k in d_nc:
+                details_un[_k] = d_nc[_k]
         return _make_verdict(
             claim_name,
             "unsettled",
@@ -6402,6 +6550,9 @@ def check_account(
         details["unsat_cores"] = d_a_det["unsat_cores"]
     if "attributed_components" in d_a_det:
         details["attributed_components"] = d_a_det["attributed_components"]
+    for _k in ("nc_rule", "restatement_judgment"):
+        if _k in d_nc:
+            details[_k] = d_nc[_k]
     return _make_verdict(
         claim_name,
         "certified",
@@ -6690,6 +6841,7 @@ def check_identifiability(
     )
 
 
+@reports_approximate_values
 def check_dual_metamorphic(
     org_canon: CompiledOrg | OrganizationIR,
     org_obf: CompiledOrg | OrganizationIR,

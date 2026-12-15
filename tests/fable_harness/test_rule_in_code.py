@@ -318,3 +318,172 @@ def test_t7_first_half_of_the_exclusion_changes_no_verdict():
             gamma = list(load_compact_spec(to_compact(case)).candidate.active_gamma)
             for judgment in (None, "no_component_restates"):
                 assert reference_rule(case, gamma, judgment) == reference_rule(case, gamma, judgment, first_half=False)
+
+
+HONEST = {
+    "H1": ({"sw": "bool", "mid": "bool", "lamp": "bool"}, {"Relay": "mid == sw", "Bulb": "lamp == mid"}, None,
+           {"sw": "K_sw", "mid": "Relay", "lamp": "Bulb"}),
+    "H2": ({"sw": "bool", "en": "bool", "lamp": "bool"}, {"Enable": "en", "Gate": "lamp == (sw and en)"}, None,
+           {"sw": "K_sw", "en": "Enable", "lamp": "Gate"}),
+    "H3": ({"sw": "bool", "en": "bool", "lamp": "bool", "aux": "bool"},
+           {"Enable": "en", "Gate": "lamp == (sw and en)", "Spare": "aux or not aux"}, None,
+           {"sw": "K_sw", "en": "Enable", "lamp": "Gate"}),
+    "H4": ({"sw": "bool", "m1": "bool", "m2": "bool", "lamp": "bool"},
+           {"R1": "m1 == sw", "R2": "m2 == sw", "Bulb": "lamp == (m1 or m2)"}, None,
+           {"sw": "K_sw", "m1": "R1", "m2": "R2", "lamp": "Bulb"}),
+    "H6": ({"sw": "bool", "mid": "bool", "lamp": "bool"}, {"Relay": "mid == sw", "Bulb": "lamp == mid"},
+           {"Relay": ["mid", "sw", "lamp"], "Bulb": ["lamp", "mid"]}, {"sw": "K_sw", "mid": "Relay", "lamp": "Bulb"}),
+}
+
+
+def honest(name, mode=V2):
+    ports, rels, comps, asg = HONEST[name]
+    org = {"org_id": "h", "ports": ports, "relations": rels, "knobs": KNOB, "assigns": asg}
+    if comps:
+        org["components"] = comps
+    return {"target_org": org, "question": {"question_id": "q", "query": ["lamp"], "cfs_semantics_mode": mode}}
+
+
+@pytest.mark.parametrize("name", sorted(HONEST))
+def test_t8_honest_accounts(name):
+    assert run(honest(name, V1))[0].status == "certified"
+    assert run(honest(name))[0].status == "unsettled"
+    assert run(with_judgment(honest(name)))[0].status == "certified"
+
+
+def test_t8_known_tricks_are_refused_in_v2_and_still_certified_in_v1():
+    v1_redundant = two_switches("not y and not x", "y and x", assigns=XY)
+    for spec in (C10(assigns=XY), v1_redundant):
+        assert run(with_judgment({**spec, "question": {**spec["question"], "cfs_semantics_mode": V1}}))[0].status == "certified"
+        v, d = run(with_judgment(spec))
+        assert v.status == "refuted" and nc_clause(v, d) == "NC-3"
+
+
+@pytest.mark.parametrize("who", ["S", "Dm"])
+def test_t8_equilibrium_account_is_refused_finding_for_the_owner(who):
+    r04 = {"kind": "int_range", "lo": 0, "hi": 4}
+    spec = {"target_org": {"org_id": "a1f5b", "ports": {"p": r04, "q": r04},
+            "edits": [{"edit_id": "dshift", "kind": "rel_replace", "repl": ["Dm"]},
+                      {"edit_id": "sshift", "kind": "rel_replace", "repl": ["S"]}],
+            "relations": {"S": "q == p", "Dm": "q == 4 - p", "Dm@dshift": "q == 2 - p", "S@sshift": "q == p - 2"},
+            "assigns": {"p": who, "q": "Dm" if who == "S" else "S"}},
+            "question": {"contract_pairs": ["id", "dshift", "sshift"], "query": ["p"], "cfs_semantics_mode": V2}}
+    assert run(with_judgment({**spec, "question": {**spec["question"], "cfs_semantics_mode": V1}}))[0].status == "certified"
+    v, d = run(with_judgment(spec))
+    assert v.status == "refuted" and nc_clause(v, d) == "NC-3"
+    assert set(d["nc_rule"]["pairs_examined"].values()) == {"replaces_excluded:Dm", "replaces_excluded:S"}
+
+
+from pathlib import Path  # noqa: E402
+
+PKG = Path(__file__).resolve().parents[2] / "semantics" / "imports" / "2026-12-14_fable_harness_audit_84e1880" / "cases"
+
+
+def package_case(name, assigns):
+    spec = json.loads((PKG / f"{name}.json").read_text())
+    orgs = [spec["target_org"]]
+    if isinstance((spec.get("candidate") or {}).get("model_org"), dict):
+        orgs.append(spec["candidate"]["model_org"])
+    for org in orgs:
+        if isinstance(org.get("components"), list) and org["components"] and isinstance(org["components"][0], dict):
+            for c in org["components"]:
+                c["assigns"] = [p for p, k in assigns.items() if k == c["comp_id"]]
+        else:
+            org["assigns"] = dict(assigns)
+    return spec
+
+
+def mode_of(spec, mode):
+    s = copy.deepcopy(spec)
+    s["question"]["cfs_semantics_mode"] = mode
+    if "cfs_semantics_mode" in (s.get("candidate") or {}):
+        s["candidate"]["cfs_semantics_mode"] = mode
+    if isinstance((s.get("candidate") or {}).get("model_org"), dict) and "restatement_judgment" in s["candidate"]:
+        s["candidate"]["restatement_judgment"] = [s["candidate"]["restatement_judgment"]]
+    return s
+
+
+def compact(org_id, ports, relations, assigns, query, pairs=None, edits=None, knobs=None, components=None, candidate=None):
+    org = {"org_id": org_id, "ports": ports, "relations": relations, "assigns": assigns}
+    for k, v in (("edits", edits), ("knobs", knobs), ("components", components)):
+        if v is not None:
+            org[k] = v
+    q = {"question_id": "q", "query": query}
+    if pairs is not None:
+        q["contract_pairs"] = pairs
+    spec = {"target_org": org, "question": q}
+    if candidate is not None:
+        spec["candidate"] = candidate
+    return spec
+
+
+def rel_edits(*pairs):
+    return [{"edit_id": e, "kind": k, "repl": r} for e, k, r in pairs]
+
+
+def _v2_bridge():
+    spec = two_switches("not y", "y", extra={"Bridge": "not (x and y)", "Bridge@flip": "x or not y"}, assigns=XY)
+    spec["target_org"]["edits"][0]["repl"] = ["Coin", "Answer", "Bridge"]
+    return spec
+
+
+R01, R02 = {"kind": "int_range", "lo": 0, "hi": 1}, {"kind": "int_range", "lo": 0, "hi": 2}
+HONEST_STATUS = ("certified", "unsettled", "certified", "NC-2a")
+E1_ROWS = {
+    "H5 linear real chain": (compact("h5", {"u": "real", "v": "real", "w": "real"}, {"A": "v == 2*u + 1", "B": "w == v - 3"},
+        {"u": "K", "v": "A", "w": "B"}, ["w"],
+        knobs=[{"comp_id": "K", "port_id": "u", "edit_id": "push", "values": ["1"], "baseline": ["0"]}]), HONEST_STATUS),
+    "H7 deletion of the relay": (compact("h7", {"sw": "bool", "mid": "bool", "lamp": "bool"},
+        {"Relay": "mid == sw", "Bulb": "lamp == mid", "Pull": "not mid or sw"}, C01_ASSIGNS, ["lamp"],
+        pairs=["id", "toggle", "cut"], knobs=KNOB, edits=rel_edits(("cut", "comp_delete", ["Relay"]))), HONEST_STATUS),
+    "H1' knob declared active": ({**c01(), "candidate": {"active_gamma": ["K_sw", "Relay", "Bulb"]}}, HONEST_STATUS),
+    **{f"{c} control": (package_case(c, C01_ASSIGNS), HONEST_STATUS) for c in ("C02", "C12", "C13", "C14", "C16", "C19")},
+    "F02": (package_case("F02", XY), ("refuted", "NC-3", "NC-3", "NC-3")),
+    "F03": (package_case("F03", XY), ("refuted", "NC-3", "NC-3", "NC-3")),
+    "V2 bridge": (_v2_bridge(), ("certified", "NC-3", "NC-3", "NC-3")),
+    "R6 chain Pin-Copy": (compact("chain", {"z": "bool", "y": "bool"}, {"Pin": "not z", "Pin@flip": "z", "Copy": "y == z"},
+        {"z": "Pin", "y": "Copy"}, ["y"], edits=rel_edits(("flip", "rel_replace", ["Pin"]))), HONEST_STATUS),
+    "A1-F1 case 1": (compact("a1f1", {"u": "bool", "v": "bool", "y": "bool"}, {"G": "y == (u == v)", "R": "u == v", "R@flipR": "u != v"},
+        {"y": "G", "u": "R", "v": "R"}, ["y"], pairs=["id", "delR", "flipR"],
+        edits=rel_edits(("delR", "comp_delete", ["R"]), ("flipR", "rel_replace", ["R"]))), HONEST_STATUS),
+    "A1-F1 case 2": (compact("a1f1b", {"u": R02, "y": "bool"}, {"G": "y == (u >= 1)", "R": "u >= 1", "R@flipR": "u == 0"},
+        {"y": "G", "u": "R"}, ["y"], pairs=["id", "delR", "flipR"],
+        edits=rel_edits(("delR", "comp_delete", ["R"]), ("flipR", "rel_replace", ["R"]))), HONEST_STATUS),
+    "A1-F4 input in background": (compact("a1f4", {"x": "bool", "y": "bool"}, {"G": "y == x"}, {"x": "Ix", "y": "G"}, ["y"],
+        knobs=[{"comp_id": "Ix", "port_id": "x", "edit_id": "setx0", "values": [False], "baseline": [True]}]), HONEST_STATUS),
+    "A1-F4b input declared background": (compact("a1f4", {"x": "bool", "y": "bool"}, {"G": "y == x"}, {"x": "Ix", "y": "G"}, ["y"],
+        knobs=[{"comp_id": "Ix", "port_id": "x", "edit_id": "setx0", "values": [False], "baseline": [True]}],
+        candidate={"active_gamma": ["G"], "assembly_background": ["Ix"], "subnetwork_background": []}),
+        ("refuted", "NC-3", "NC-3", "NC-3")),
+    "A1-F5 rule edit on the assigner": (compact("a1f5", {"x": "bool", "y": "bool"}, {"Ix": "x", "G": "y == x", "G@rule": "y == (not x)"},
+        {"x": "Ix", "y": "G"}, ["y"], pairs=["id", "rule"], edits=rel_edits(("rule", "rel_replace", ["G"])),
+        candidate={"active_gamma": ["Ix", "G"]}), ("refuted", "NC-3", "NC-3", "NC-3")),
+    "A2-F1 relay restatement": (compact("a2f1", {"q": "bool", "x": "bool", "y": "bool"},
+        {"R": "q == x", "X": "x == y", "X@e": "x != y", "Y": "y"}, {"q": "R", "x": "X", "y": "Y"}, ["q"],
+        pairs=["id", "e"], edits=rel_edits(("e", "rel_replace", ["X"]))), HONEST_STATUS),
+    "A2-F2 OR gate replaced by AND": (compact("a2f2", {"q": "bool", "x": "bool", "y": "bool"},
+        {"G": "q == (x or y)", "G@and": "q == (x and y)", "Xb": "x", "Yb": "not y"}, {"q": "G", "x": "Xb", "y": "Yb"}, ["q"],
+        pairs=["id", "and"], edits=rel_edits(("and", "rel_replace", ["G"])), candidate={"active_gamma": ["G"]}),
+        ("refuted", "NC-3", "NC-3", "NC-3")),
+    "d_univ": (compact("D_qid_univ", {"u": R01, "x": R01, "o": R01},
+        {"cx": {"rows": [[0, 0], [1, 1]]}, "cx@flip_cx": {"rows": [[0, 0], [0, 1], [1, 1]]}, "co": {"rows": [[0, 1], [1, 1]]}},
+        {"u": "cu", "x": "cx", "o": "co"}, {"kind": "identification", "obs_ports": ["o"], "feature": "x", "mode": "identified_bool"},
+        pairs=["id", "set_u1", "flip_cx"], edits=rel_edits(("flip_cx", "rel_replace", ["cx"])),
+        knobs=[{"comp_id": "cu", "port_id": "u", "edit_id": "set_u1", "values": [1], "baseline": [0]}],
+        components={"cx": ["u", "x"], "co": ["x", "o"]}, candidate={"active_gamma": ["cu", "cx", "co"]}),
+        ("certified", "NC-3", "NC-3", "NC-3")),
+}
+
+
+@pytest.mark.parametrize("name", sorted(E1_ROWS))
+def test_t8_e1_row(name):
+    spec, (v1, v2, v2j, v2r) = E1_ROWS[name]
+    restating = sorted(set(spec["target_org"].get("assigns", {}).values()) or ["Bulb"])[:1]
+    if "assigns" not in spec["target_org"]:
+        comps = spec["target_org"]["components"]
+        restating = [next(c["comp_id"] for c in comps if c["assigns"])]
+    got_v1 = run(mode_of(spec, V1))[0].status
+    got = [run(mode_of(s, V2)) for s in (spec, with_judgment(spec), with_judgment(spec, {**RESTATES, "restating_components": restating}))]
+    short = [v.status if v.status != "refuted" else nc_clause(v, d) for v, d in got]
+    assert got_v1 == v1
+    assert short == [v2, v2j, v2r]

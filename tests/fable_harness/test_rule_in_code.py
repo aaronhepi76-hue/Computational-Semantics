@@ -291,3 +291,30 @@ def test_t6_glossary_transport_gives_the_same_verdict():  # Review Focus 4
         d = json.loads(v.details_json)
         assert v.status == status and d["nc_rule"]["witness"] == ["toggle", "b0"]
         assert d["nc_rule"]["read_ports"] == ["L"]
+
+
+from tests.fable_harness.nc_rule_reference import random_rule_case, reference_rule, to_compact  # noqa: E402
+
+
+@pytest.mark.parametrize("assign_rate", [0.8, 1.0])
+def test_t7_kernel_agrees_with_the_reference_on_random_organizations(assign_rate):
+    seen = set()
+    for seed in range(150):
+        case = random_rule_case(seed, assign_rate)
+        for judgment in (None, "no_component_restates", "component_restates"):
+            b = load_compact_spec(to_compact(case, judgment=judgment))
+            v = eval_noncircular(b.target_org, b.candidate.model_org, b.question, b.candidate, caps=CAPS)
+            got = (v.status, json.loads(v.details_json).get("failed_clause"))
+            want = reference_rule(case, list(b.candidate.active_gamma), judgment)
+            assert got == want, (seed, judgment)
+            seen.add(want)
+    assert {("certified", None), ("unsettled", None), ("refuted", "NC-3"), ("refuted", "NC-2b")} <= seen
+
+
+def test_t7_first_half_of_the_exclusion_changes_no_verdict():
+    for rate in (0.8, 1.0):
+        for seed in range(300):
+            case = random_rule_case(seed, rate)
+            gamma = list(load_compact_spec(to_compact(case)).candidate.active_gamma)
+            for judgment in (None, "no_component_restates"):
+                assert reference_rule(case, gamma, judgment) == reference_rule(case, gamma, judgment, first_half=False)

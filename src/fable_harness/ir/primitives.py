@@ -435,7 +435,7 @@ class ScopeAndNormalLedger:
         if status == "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING":
             raise PostFailureNarrowingError(
                 f"NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING: entry {new_entry.entry_id!r} "
-                f"narrows contract_pairs after failure events {new_entry.failure_events_preceding} "
+                f"narrows contract_pairs or changes the stated scope after failure events {new_entry.failure_events_preceding} "
                 f"while reusing contract_id {new_entry.indices.contract_id!r}. Assign a distinct "
                 "new contract_id in DeclaredIndices.",
                 details={

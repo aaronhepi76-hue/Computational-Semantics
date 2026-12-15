@@ -1,0 +1,126 @@
+"""Tests of plan 2026-12-15-harness-gap-repairs (LLM-assisted). Inputs from the review's sections 3 and 6."""
+from __future__ import annotations
+
+import copy
+import json
+
+import pytest
+
+import fable_harness.kernel.f2_a_nc_nv as f2_mod
+from fable_harness.ir import load_compact_spec
+from fable_harness.kernel import KernelResourceCaps, check_account, eval_noncircular
+
+CAPS = KernelResourceCaps(per_call_timeout_ms=4000, per_loop_timeout_ms=15000)
+
+F01 = {"target_org": {"org_id": "two_switches", "ports": {"x": "bool", "y": "bool"},
+       "edits": [{"edit_id": "flip", "kind": "rel_replace", "repl": ["Coin", "Answer"]}],
+       "relations": {"Coin": "not x", "Coin@flip": "x",
+                     "Answer": "not y and (x or not x)", "Answer@flip": "y and (x or not x)"}},
+       "question": {"query": ["y"]}}
+
+
+def switch_lamp(edits=None, org_id="switch_lamp_target"):
+    """The switch-relay-bulb target (package control C01) in compact form."""
+    knob = {"comp_id": "K_sw", "port_id": "sw", "baseline": [False]}
+    knob.update({"edits": edits} if edits else {"edit_id": "toggle", "values": [True]})
+    return {"org_id": org_id, "ports": {"sw": "bool", "mid": "bool", "lamp": "bool"},
+            "knobs": [knob], "relations": {"Relay": "mid == sw", "Bulb": "lamp == mid"}}
+
+
+def account(spec, caps=CAPS, **kw):
+    b = load_compact_spec(spec)
+    v = check_account(b.target_org, b.candidate.model_org, b.question, b.candidate,
+                      indices=b.indices, ledger=b.ledger, new_ledger_entry=b.new_ledger_entry,
+                      caps=caps, **kw)
+    return b, v
+
+
+def details(v):
+    return json.loads(v.details_json)
+
+
+SOS = ("((a1*a2*a3 - a4*a5*a6 + 1)**2 + (a1*a4 - a2*a5 + a3*a6 - 1)**2"
+       " + (a1+a2+a3+a4+a5+a6)**2*(a1*a6-a2*a5)**2 >= 0)")
+
+
+def v3_spec():
+    s = copy.deepcopy(F01)
+    org = s["target_org"]
+    org["ports"].update({f"a{i}": "real" for i in range(1, 7)})
+    org["relations"]["Answer"] += f" and {SOS}"
+    org["relations"]["Answer@flip"] += f" and {SOS}"
+    return s
+
+
+def test_r1_v3_is_not_certified():
+    _, v = account(v3_spec())
+    assert v.status != "certified"
+
+
+def test_r1_undecided_dependence_gives_timeout(monkeypatch):
+    real = f2_mod.compute_effective_component_ports
+
+    def fake(co, comp_id, pairs, timeout_ms=3000):
+        if comp_id == "Answer":
+            return f2_mod.EffectivePortsResult("undecided", frozenset(), False, ())
+        return real(co, comp_id, pairs, timeout_ms=timeout_ms)
+
+    monkeypatch.setattr(f2_mod, "compute_effective_component_ports", fake)
+    _, v = account(F01)
+    assert v.status == "timeout"
+    assert v.counterexample.stage == "nc_semantic_recheck"
+
+
+def test_r1_timeout_names_stage_and_decided_components(monkeypatch):
+    # Review Focus 1: Coin is examined before Answer and is decided.
+    real = f2_mod.compute_effective_component_ports
+
+    def fake(co, comp_id, pairs, timeout_ms=3000):
+        if comp_id == "Answer":
+            return f2_mod.EffectivePortsResult("undecided", frozenset(), False, ())
+        return real(co, comp_id, pairs, timeout_ms=timeout_ms)
+
+    monkeypatch.setattr(f2_mod, "compute_effective_component_ports", fake)
+    b = load_compact_spec(F01)
+    v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
+                                             b.candidate, "strengthened_v1", caps=CAPS)
+    assert v.status == "timeout" and v.counterexample.stage == "nc_semantic_recheck"
+    assert "Answer" not in v.counterexample.partial_subset_checked
+
+
+def test_r1_unstated_gives_unsettled(monkeypatch):
+    def fake(co, comp_id, pairs, timeout_ms=3000):
+        return f2_mod.EffectivePortsResult("unstated", frozenset(), False, ((comp_id, "flip", "b0"),))
+
+    monkeypatch.setattr(f2_mod, "compute_effective_component_ports", fake)
+    b = load_compact_spec(F01)
+    v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
+                                             b.candidate, "strengthened_v1", caps=CAPS)
+    assert v.status == "unsettled" and v.unsettled_reasons
+
+
+def v6_spec(co, fp, mode=None):
+    q = {"question_id": "qq", "contract_pairs": ["id", "flip_s"],
+         "query": {"kind": "identification", "obs_ports": ["o"], "feature": "x"}}
+    if mode:
+        q["cfs_semantics_mode"] = mode
+    return {"target_org": {"org_id": "q", "ports": {"s": "bool", "x": "bool", "o": "bool"},
+            "edits": [{"edit_id": "flip_s", "kind": "rel_replace", "repl": ["cs"]}],
+            "relations": {"cs": "s", "cs@flip_s": "s or not s", "cx": "x == s", "co": co},
+            "components": {"cs": ["s"], "cx": ["x", "s"], "co": fp}}, "question": q}
+
+
+def test_r1_undecided_identification_comparison_is_timeout(monkeypatch):
+    spec = v6_spec("o and (x or not x)", ["o", "x"])
+    b = load_compact_spec(spec)
+    calls = []
+
+    def fake(co_e, cid, fp, e_pairs, id_e_pair, timeout_ms):
+        calls.append(cid)
+        return "undecided"
+
+    monkeypatch.setattr(f2_mod, "_qid_relation_invariance", fake)
+    v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
+                                             b.candidate, "strengthened_v1", caps=CAPS)
+    assert calls, "the exception's comparison was not reached"
+    assert v.status == "timeout" and v.counterexample.stage == "nc_semantic_recheck"

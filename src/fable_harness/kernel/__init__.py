@@ -23,6 +23,7 @@ from fable_harness.kernel.f1_portfolio import (
     verify_f1_portfolio,
 )
 from fable_harness.kernel.f2_a_nc_nv import (
+    EffectivePortsResult,
     IdentifiabilityReport,
     QRangeEntry,
     QRangeResult,
@@ -70,6 +71,7 @@ __all__ = [
     "QRangeEntry",
     "QRangeResult",
     "IdentifiabilityReport",
+    "EffectivePortsResult",
     "check_f2_and_tau",
     "check_query_fidelity",
     "check_semantic_noncircularity",

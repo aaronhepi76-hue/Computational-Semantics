@@ -83,6 +83,9 @@ def _is_clean_ascii_symbol(text: str) -> bool:
     return bool(text) and all(32 <= ord(ch) < 127 for ch in text)
 
 
+INTERNAL_SYMBOL_PREFIX = "__"  # solver names beginning with this are reserved for the kernel's own use
+
+
 def canonical_ground_val_key(gv: GroundVal) -> tuple[Any, ...]:
     """Return a hashable, unambiguous canonical comparison key for any GroundVal."""
     if isinstance(gv, GroundBool):
@@ -247,7 +250,12 @@ class CompiledOrg:
             for idx, fs in enumerate(s.field_sorts):
                 cand_name = f"{p.port_id}__f{idx}"
                 cand_sym = f"{self._var_prefix}{cand_name}"
-                if cand_name in local_used or cand_sym in ctx_used or not _is_clean_ascii_symbol(cand_sym):
+                if (
+                    cand_name in local_used
+                    or cand_sym in ctx_used
+                    or not _is_clean_ascii_symbol(cand_sym)
+                    or p.port_id.startswith(INTERNAL_SYMBOL_PREFIX)
+                ):
                     if cand_name in local_used:
                         suffix = 1
                         while f"__tup_{p.port_id}__f{idx}_{suffix}" in local_used:
@@ -271,7 +279,11 @@ class CompiledOrg:
         else:
             z3_name = p.port_id
             raw_sym = f"{self._var_prefix}{z3_name}"
-            if _is_clean_ascii_symbol(raw_sym) and raw_sym not in ctx_used:
+            if (
+                _is_clean_ascii_symbol(raw_sym)
+                and raw_sym not in ctx_used
+                and not p.port_id.startswith(INTERNAL_SYMBOL_PREFIX)
+            ):
                 sym_name = raw_sym
             else:
                 base_sym = f"{self._var_prefix}p{p_idx}__{slug}"

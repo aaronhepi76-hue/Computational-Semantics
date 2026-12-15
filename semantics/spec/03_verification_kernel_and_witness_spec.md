@@ -71,6 +71,9 @@ This specification defines the normative **Gap 2 verification kernel** and **Gap
 | `RealSort(kind="real", nonnegative, strictly_positive)` | — | `z3.Real(name)` | `v > 0` if `strictly_positive`, else `v >= 0` if `nonnegative`, else `True` |
 | `TupleSort(kind="tuple", field_sorts)` | `len(field_sorts) >= 1` (`ScalarPortSort` items) | Flattened scalar sub-variables `["{port_id}__f0", ..., "{port_id}__f{m-1}"]` | Conjunction of scalar domain guards across `field_sorts` |
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R12; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> Solver names beginning with `__` are reserved for the kernel's own selectors, trackers and fresh copies. A port whose id begins with `__` is given a generated solver name, so no port can denote the same solver constant as an internal name.
+
 **Normative Flattening Rule for `TupleSort`:** `TupleSort` ports MUST be flattened into scalar Z3 variables `{port_id}__f{idx}` rather than `z3.Datatype` tuples so that `QF_LRA`, `QF_NRA`, and pure-conjunctive `Tactic("qe")` operate directly on arithmetic/boolean scalars without datatype quantifier overhead.
 
 **Zero-`eval()` `ExprDAG` Compilation (`compile_expr`):**

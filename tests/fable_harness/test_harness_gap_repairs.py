@@ -295,3 +295,15 @@ def test_r11_partial_glossary_is_unsettled():
                                contract_pairs=[("id", "b0")], check_both_directions=True)
     assert v.status == "unsettled"
     assert details(v)["uncompared_components"] == ["Bulb", "Relay", "Bulb", "Relay"]
+
+
+from fable_harness.kernel import CompiledOrg  # noqa: E402
+
+
+def test_r12_port_cannot_take_selector_name():
+    org = load_compact_organization({**switch_lamp(), "ports": {"__f1s1_Relay": "bool", "mid": "bool", "lamp": "bool"},
+                                     "knobs": [{"comp_id": "K_sw", "port_id": "__f1s1_Relay", "edit_id": "toggle",
+                                                "values": [True], "baseline": [False]}],
+                                     "relations": {"Relay": "mid == __f1s1_Relay", "Bulb": "lamp == mid"}})
+    name = CompiledOrg(org).port_vars["__f1s1_Relay"][0].decl().name()
+    assert not name.startswith("__")

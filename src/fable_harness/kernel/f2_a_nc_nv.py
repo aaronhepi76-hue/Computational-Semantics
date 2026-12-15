@@ -5739,7 +5739,8 @@ def check_semantic_noncircularity(
             NonCircularityDefect(
                 kind="non_circularity_defect",
                 failed_clause="NC-2b",
-                witness_components=list(cand.active_gamma),
+                factor_comps=list(cand.active_gamma),
+                clamping_comps=sorted(dropped_taut & set(cand.active_gamma)),
                 reason="All active_gamma components are semantically tautological under C.",
             ),
             {"noncircular": False, "failed_clause": "NC-2b"},
@@ -5753,21 +5754,6 @@ def check_semantic_noncircularity(
         for c in co_e.org.components
         if c.comp_id not in dropped_taut
     ]
-    if not kept_comps:
-        return _make_verdict(
-            claim_name,
-            "refuted",
-            active_indices,
-            active_mode,
-            f"candidate_id={cand.candidate_id}, mode={active_mode}",
-            NonCircularityDefect(
-                kind="non_circularity_defect",
-                failed_clause="NC-2b",
-                witness_components=list(cand.active_gamma),
-                reason="All components are semantically tautological under C.",
-            ),
-            {"noncircular": False, "failed_clause": "NC-2b"},
-        )
 
     new_edits: list[EditDecl] = []
     noop_edits: set[str] = set()

@@ -139,3 +139,44 @@ def test_r2_strict_baseline_warns_on_f01():
     d = details(v)
     assert d["cfs_semantics_mode"] == "strict_baseline"
     assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in d["warnings"]
+
+
+from fable_harness.ir import (EditCompDeleteTag, EditCompositeTag, EditDecl, EditNoOpTag,  # noqa: E402
+                              EditPortSetTag, EditRelationReplaceTag, EditReportingTag, bool_val)
+
+ALL_TAUT = {"target_org": {"org_id": "taut", "ports": {"x": "bool", "y": "bool"},
+            "edits": [{"edit_id": "flip", "kind": "rel_replace", "repl": ["K", "T"]}],
+            "relations": {"K": "not x", "K@flip": "x", "T": "y or not y", "T@flip": "y or not y"},
+            "components": {"K": ["x"], "T": ["x", "y"]}},
+            "question": {"query": ["y"]},
+            "candidate": {"active_gamma": ["T"], "subnetwork_background": [], "assembly_background": ["K"]}}
+
+
+def test_r4_f01_recheck_replaces_verdict():
+    _, v = account(F01)
+    assert v.status == "refuted" and details(v)["nc_failed_clause"] == "NC-2b"
+
+
+def test_r4_all_active_tautological_is_refuted():
+    b = load_compact_spec(ALL_TAUT)
+    v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
+                                             b.candidate, "strengthened_v1", caps=CAPS)
+    assert v.status == "refuted"
+    assert v.counterexample.failed_clause == "NC-2b"
+    assert v.counterexample.factor_comps == ["T"] and v.counterexample.clamping_comps == ["T"]
+
+
+def test_r4_adapt_edit_branches():
+    adapt = f2_mod._adapt_edit_for_trim
+    rep = EditDecl(edit_id="r", repl=["R"], edit_tag=EditReportingTag(
+        kind="reporting_edit", reporting_comp_id="R", reported_port_id="p", source_port_id="s"))
+    new, noop = adapt(rep, set(), {"R": ["q"]})
+    assert not noop and isinstance(new.edit_tag, EditRelationReplaceTag)
+    dele = EditDecl(edit_id="d", repl=["A"], edit_tag=EditCompDeleteTag(kind="comp_delete", deleted_comp_ids=["A"]))
+    new, noop = adapt(dele, {"A"}, {})
+    assert noop and isinstance(new.edit_tag, EditNoOpTag) and new.repl == []
+    ps = EditPortSetTag(kind="port_set", port_id="p", assigned_comp_id="A", target_values=[bool_val(True)])
+    comp = EditDecl(edit_id="c", repl=["A", "B"], edit_tag=EditCompositeTag(
+        kind="composite", sub_tags=[ps, EditCompDeleteTag(kind="comp_delete", deleted_comp_ids=["B"])]))
+    new, noop = adapt(comp, {"B"}, {"A": ["q"]})
+    assert not noop and new.repl == ["A"] and isinstance(new.edit_tag, EditRelationReplaceTag)

@@ -2,6 +2,81 @@
 
 All notable changes to the research corpus and its method. Newest first.
 
+## 2026-12-15
+
+### Harness: the owner's hardening commits, and the audit package's cases rerun against them
+- The owner pushed two commits to the harness, `d5ce748` and `d775163` (13 files under
+  `src/` and `tests/`): stricter validation of the IR, a check of non-circular dependence
+  that asks which ports a component's relation really depends on, guards on the contract
+  ledger, numeric precision, and shorthands for queries, transports, edits and query ranges.
+  The repository's own suite at `d775163`: 543 passed, and the two known failures in
+  `tests/fable_harness/test_validate_repo.py`.
+- `semantics/audit/13_harness_audit_package/03_replay_after_hardening.md`: every recorded
+  case of the outside test report run against the harness at `d775163`. The report states
+  results and judges nothing.
+- Of the 39 command-line failure scenarios, 28 give a different result and 11 give the
+  recorded one. Of the 28, ten are now refuted, fifteen now end in an error, one went from
+  refuted to an error, and two (F33, F34) went from a recorded error to certified. All 21
+  controls and all 5 limits give the recorded status.
+- The package's regression suite: 12 failed and 47 passed (46 failed and 13 passed at
+  `84e1880`); nothing that passed before fails now. Of the ten API probes, four give the
+  recorded result, three now raise an error and three give different values. Of the 48 runs
+  of the preset-answer variants, 40 are refuted and the 8 with a true wire are certified, as
+  recorded; no variant without the wire is certified (32 were).
+- Cost in agent tokens: 185,214.
+
+### CFS revision: the owner's two answers and the questions of the closing batch
+- Ledger (`semantics/spec/04_decision_brief.md`, section 8): Decision 5 and Decision 6, in
+  the owner's words with the session's reading. Decision 5: the trick of an account whose
+  answer moves only when it is overwritten is to be excluded by a rule a machine can check
+  (every port a question reads must be assigned by a component, and a component may assign
+  only ports its relation really constrains). Decision 6: a creative critical episode must
+  be a complete critical episode.
+- Ledger: rows R5.1 to R5.9 in the table of questions (R5.1 and R5.3 are the owner's; the
+  other seven are answered in the owner's place and can be reversed), the entry of the final
+  check, and three rulings made before the closing batch's drafting.
+- `workflows/revision_batches.json` has the closing batch's entry, and the closing mode of
+  `workflows/revision_batch.js` now tells its agents which questions the owner answered.
+
+## 2026-12-14
+
+### Outside test report on the harness: imported, replayed and mapped
+- `semantics/imports/2026-12-14_fable_harness_audit_84e1880/`: an adversarial test report
+  on the harness at commit `84e1880`, supplied by the owner (65 command-line cases, ten API
+  probes, a regression suite, and the checker script the report was run through, which is
+  not code of this repository).
+- `semantics/audit/13_harness_audit_package/01_replay.md`: all 65 command-line cases, the
+  API probes, the structure comparisons and the clamp table reproduce against the harness at
+  `84e1880`; the package's regression suite gives 46 failed and 13 passed, as it records.
+- `semantics/audit/13_harness_audit_package/02_mapping.md`: where each of the 45 failure
+  scenarios sits. Seventeen sit in kernel or IR code that does not do what its spec or the
+  text asks, fifteen in the reading of input, nine in the checker script alone, and four in
+  a spec that the code follows. Nineteen are soundness failures. Twenty-one causes are named
+  (G01 to G21), and nine things the harness needs before its verdicts can be relied on are
+  listed in priority order.
+- Two points reach the text and go to the closing batch of the revision. H-01: the draft
+  excludes an account that merely presets its answer only when the component that fixes the
+  answer is declared to assign the port the question reads. H-02: the draft does not say
+  against which pair the change of answer that the block witness asks for is compared.
+- Cost in agent tokens: 115,805 for the replay and 333,317 for the mapping.
+
+### CFS revision: the final check of the whole draft
+- `semantics/spec/05_revision/final_check/`: a reader's report on the formal core (findings
+  FC-01 to FC-16), a reader's report on the rest and the bookkeeping (FR-01 to FR-22), a
+  sceptic's verdicts on what they rated serious, and ten scripts.
+- Derivations 1, 2, 3, 4, 5, 7, 8 and 9 hold. Derivations 6, 10 and 11 hold only with a
+  condition the text does not state.
+- Serious and standing after the sceptic: the sufficient condition for an inert added pair
+  (FC-11; draft lines 572 and 803), the closing paragraph of Derivation 10 (FC-15 and FR-21;
+  draft line 843), Derivation 10 as a whole, and FR-13, which the sceptic raised to serious:
+  the text does not say whether a creative critical episode is a complete critical episode.
+- Thirty-seven recorded answers were checked; three are carried out only in part (R4.2,
+  R4.9, R4.11).
+- Because serious points stand, the repaired text is not put in place until the closing
+  batch has run and its sceptic has passed the repairs.
+- Cost in agent tokens: 1,001,498, and 493,174 more for a first run that stopped at a usage
+  limit before it wrote anything.
+
 ## 2026-12-11
 
 ### CFS revision: batch 4 (the reasoner) done; all four batches are assembled

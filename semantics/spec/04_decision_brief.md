@@ -1644,3 +1644,53 @@ batch had run and its re-check had passed the repairs.
 - **What does not follow the text yet.** The specs 00 to 04, the kernel and the tests
   implement or cite the first text. What the kernel would need is listed, batch by batch, in
   the `05_harness_follow_up.md` files under `semantics/spec/05_revision/`.
+
+### Harness repairs, first wave: merged (2026-12-15)
+
+The owner's instruction of 2026-12-15 was to fill the gaps the outside test report and the
+review of the hardening commits found, without waiting for approval of each step. This entry
+records the first wave. Nothing in it is a decision of the owner.
+
+- **What was done.** Nine repairs of
+  `semantics/audit/13_harness_audit_package/04_hardening_review.md`, section 6, under the plan
+  `docs/superpowers/plans/2026-12-15-harness-gap-repairs.md`: R1 (a solver that cannot decide
+  the dependence test gives a time-out and no longer a certified verdict), R2 (every verdict
+  names the mode it was computed in; the warning of `strict_baseline` covers the re-check), R4
+  (tests for the re-check's paths, and one crash repaired), R7 (the contract history compares
+  the stated scope as well as the pairs), R8 (the loader refuses a null candidate, empty
+  identifiers and floating-point numbers it cannot read exactly), R9 (an empty active set is
+  refused and the verdict names the sets it checked), R11 (a comparison that covers only part
+  of its glossary is unsettled), R12 (a reserved prefix for the solver's internal names) and
+  R15 (a compiled organization cannot go stale unnoticed). Section 8 of the hardening review
+  records, for each claim line of each probe script, whether it still holds and where the
+  value comes from.
+- **How it was checked.** A second agent audited the plan's spec amendments before coding. An
+  independent reviewer read the finished branch: no critical finding, two important, six
+  minor. One fix round followed, and the reviewer confirmed it. On the merged tree the harness
+  suite gives 2 failed (the two permitted) and 517 passed with no warning, `make validate`
+  reports 0 errors, the seven honest accounts stay certified, and the outside package's 21
+  controls are confirmed.
+- **Spec amendments entered, not individually approved.** Eleven marked blocks, each beginning
+  `> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R<n>; entered under
+  the owner's general instruction of 2026-12-15, not individually approved).**`: in spec 02 for
+  R8 (two), R9 (two) and R7; in spec 03 for R12, R15, R11, R1 (two) and R2. Each is the owner's
+  to keep, rewrite or delete; deleting a block reverses it.
+- **Rulings made in the owner's place.** Rulings 1 to 11 of the plan, in its section "Rulings
+  this plan rests on". After the plan: (a) R10 (irrational values the kernel exports are
+  marked) was stopped and stays open, because the plan's design contradicts an existing test
+  that expects such a value to be an ordinary real, and the plan forbids changing an existing
+  expectation; it goes to the second wave as a design question. (b) Two minor review points
+  stay open and go to the second wave: there is no test for the case where the time budget is
+  spent before the re-check, and one new test accepts any exception where one kind is meant.
+- **What stays open after the wave.** The rule against a restated answer is not in the code:
+  the inputs V1 and V2, the chain case and the control C10 are certified as before (R5 and R6,
+  the second wave). The stand-alone check still certifies what the full check refuses (V5), and
+  the exception for identification questions stands (V6): both were moved to the second wave by
+  ruling 8, to be decided once against the text's rule. R10. The two situations of ruling 10 in
+  which the dual comparison compares less than its glossary names. R13 (the outside report's
+  wrapper script, which is not code of this repository). R14, the owner's items B1 and A13 of
+  this ledger. The outside package's own 59 tests of desired behaviour fail in the same 12
+  places before and after the wave: the wave repaired variants that the review found. Which
+  of those 12 the second wave closes, and why the others stay, is for its plan to state.
+- **Cost, on the harness measure.** Plan 334,453; audit of the amendments 241,220; coding,
+  with the fix round, 319,524; review, with the re-review, 278,815; together 1,174,012.

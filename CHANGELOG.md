@@ -26,6 +26,15 @@ All notable changes to the research corpus and its method. Newest first.
   unchanged. Review section 8 records the probe results, one row for each claim line; the
   wrapper `scripts/hr_after_wave1_remaining_claims.py` runs the claims of the two probe scripts
   that now stop at their first (refused) input.
+- Review and merge: an independent review of the branch found no critical fault, two important
+  ones (a time-out in `strict_baseline` labelled with the other mode; the table of section 8
+  incomplete) and six minor ones; one fix round dealt with all but two minor points, which stay
+  open (no test for the case where the time budget is spent before the re-check; one test
+  accepts any exception). On the merged tree: `2 failed, 517 passed` (the two allowed failures),
+  no warning; the seven honest accounts stay certified; the outside package's 21 controls are
+  confirmed, and its own 59 tests of desired behaviour fail in the same 12 places as before the
+  wave, which repairs variants our review found and not those 12. The ledger records the
+  rulings, the eleven marked spec amendments and what stays open (end of section 8).
 
 ### Semantics: the canonical text is in place
 

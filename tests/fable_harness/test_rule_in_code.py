@@ -153,3 +153,29 @@ def test_t3_inconsistent_judgment_is_refused(bad):
     load_compact_spec(with_judgment(c01(mode=V1), RESTATES))
     with pytest.raises((CFSIRError, ValidationError)):
         load_compact_spec(with_judgment(c01(mode=V1), bad))
+
+
+@pytest.mark.parametrize("assigns", [None, {"sw": "K_sw", "mid": "Relay"}])
+def test_t4_read_port_without_assigner_is_refused(assigns):
+    for entry in ("account", "nc"):
+        v, d = run(c01(assigns=assigns), entry)
+        assert v.status == "refuted" and nc_clause(v, d) == "NC-1"
+        assert d["nc_rule"]["requirement"] == "read_port_assigned"
+        assert d["nc_rule"]["unassigned_read_ports"] == ["lamp"]
+
+
+def test_t4_idle_assignment_is_refused():
+    v, d = run(F01(assigns={"x": "Answer", "y": "Answer"}))
+    assert v.status == "refuted" and nc_clause(v, d) == "NC-2b"
+    assert d["nc_rule"]["idle_assignments"] == {"Answer": ["x"]}
+
+
+def test_t4_undecided_dependence_is_a_timeout_at_its_stage():  # Review Focus 5 (V3)
+    poly = (" and ((a1*a2*a3 - a4*a5*a6 + 1)**2 + (a1*a4 - a2*a5 + a3*a6 - 1)**2"
+            " + (a1+a2+a3+a4+a5+a6)**2*(a1*a6-a2*a5)**2 >= 0)")
+    spec = F01(assigns=XY)
+    spec["target_org"]["ports"].update({f"a{i}": "real" for i in range(1, 7)})
+    for k in ("Answer", "Answer@flip"):
+        spec["target_org"]["relations"][k] += poly
+    v, _ = run(spec, "nc")
+    assert v.status == "timeout" and v.counterexample.stage == "nc_rule_constrains"

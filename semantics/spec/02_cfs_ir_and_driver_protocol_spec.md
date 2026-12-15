@@ -632,6 +632,9 @@ class VerdictEnvelope(StrictModel):
 > **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
 > The `details_json` of a `check_account` verdict reached after all its conjuncts have run (`"certified"`, `"refuted"` or `"unsettled"`, not an early exposure refutation or a `"timeout"`) names what was checked: `active_gamma`, `subnetwork_background` and `assembly_background` as used, and `cfs_semantics_mode`.
 
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** In mode `"strengthened_v2"`, the `details_json` of `eval_noncircular` and of `check_account` carries two further keys whenever non-circular dependence was decided (not on a `"timeout"`, and not when `check_account` stops at an exposure refutation before that conjunct). `nc_rule` is an object: `read_ports` (list); `requirement` (the requirement that decided the verdict: `read_ports`, `boundary_input`, `read_port_assigned`, `assigner_constrains`, `relation_stated`, `block_witness`, `restatement_judgment`, or `null` when certified); and, where reached, `unassigned_read_ports`, `idle_assignments` (component to ports), `excluded_components`, `pairs_examined` (pair `"a,b"` to one of `unedited_pair_not_in_C`, `replaces_no_block_of_gamma`, `replaces_excluded:<components>`, `no_solution`, `answer_unchanged`, `witness`) and `witness` (`[a, b]`). `restatement_judgment` is the stated judgment as an object, or `null`. Neither key appears in the other modes.
+
 ---
 
 ## 3. Normative 12-Tool MCP Driver Protocol

@@ -4717,10 +4717,66 @@ def eval_noncircular(
 
     def _run_nc_v2() -> VerdictEnvelope:
         """Non-circular dependence as the canonical text states it (Part V), mode strengthened_v2."""
-        reason = "nc_rule_incomplete: the rule of mode strengthened_v2 is not yet implemented"
-        return _make_verdict(claim_name, "unsettled", active_indices, active_mode, summary, None,
-                             {"noncircular": None, "warnings": [], "unsettled_reasons": [reason]},
-                             unsettled_reasons=[reason])
+        read_ports = list(dict.fromkeys([*v_q_e, *v_q_orphan]))
+        comps_all = list(e_comps_all)
+        gamma_set_v2 = set(gamma_list)
+        rule: dict[str, Any] = {"read_ports": read_ports}
+        judg = list(cand.restatement_judgment)
+        jd = judg[0].model_dump(mode="json") if judg else None
+
+        def _ref(clause: str, requirement: str, reason: str, extra: dict[str, Any],
+                 fc: Sequence[str] = ()) -> VerdictEnvelope:
+            return _make_verdict(
+                claim_name, "refuted", active_indices, active_mode, summary,
+                NonCircularityDefect(kind="non_circularity_defect", failed_clause=clause,
+                                     factor_comps=list(fc), clamping_comps=[], reason=reason),
+                {"noncircular": False, "failed_clause": clause, "warnings": [],
+                 "nc_rule": {**rule, "requirement": requirement, **extra}, "restatement_judgment": jd},
+            )
+
+        def _unsettled(requirement: str, reasons: list[str], extra: dict[str, Any]) -> VerdictEnvelope:
+            return _make_verdict(
+                claim_name, "unsettled", active_indices, active_mode, summary, None,
+                {"noncircular": None, "warnings": [], "unsettled_reasons": reasons,
+                 "nc_rule": {**rule, "requirement": requirement, **extra}, "restatement_judgment": jd},
+                unsettled_reasons=reasons,
+            )
+
+        if not read_ports:
+            return _ref("NC-1", "read_ports", "The query reads no port of the assembled candidate.", {})
+        bnd = sorted(set(read_ports) & set(cand.boundary_ans_ports_e))
+        if bnd:
+            return _ref("NC-2a", "boundary_input", f"Read port(s) {bnd} are unanalysed boundary inputs.", {})
+        assigner = {p: c for c in comps_all for p in co_e.comps[c].assigns}
+        unassigned = [p for p in read_ports if p not in assigner]
+        if unassigned:
+            return _ref("NC-1", "read_port_assigned",
+                        f"Read port(s) {unassigned} have no assigner in the assembled candidate.",
+                        {"unassigned_read_ports": unassigned})
+        t_pairs = list(dict.fromkeys((tau_map[a], sig_map[b]) for a, b in pairs_list))
+        eff: dict[str, frozenset[str]] = {}
+        unstated_v2: list[str] = []
+        for c in comps_all:
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_constrains", list(eff), throttled_by_loop=True,
+                                           limit_ms_hint=float(loop_cap))
+            r = compute_effective_component_ports(co_e, c, t_pairs, timeout_ms=rc.per_call_timeout_ms)
+            if r.outcome == "undecided":
+                return _nc_timeout_verdict("nc_rule_constrains", list(eff), throttled_by_loop=thr, limit_ms_hint=lim)
+            if r.outcome == "unstated":
+                unstated_v2.extend(f"{t[0]}@{t[1]}@{t[2]}" for t in r.unstated)
+                continue
+            eff[c] = r.ports
+        idle = {c: sorted(set(co_e.comps[c].assigns) - eff[c]) for c in eff if set(co_e.comps[c].assigns) - eff[c]}
+        if idle:
+            return _ref("NC-2b", "assigner_constrains",
+                        f"Component(s) assign port(s) they constrain at no translated pair of C: {idle}.",
+                        {"idle_assignments": idle}, fc=sorted(idle))
+        if unstated_v2:
+            return _unsettled("relation_stated", sorted(set(unstated_v2)), {})
+        # WITNESS (Task 5 replaces from here to the end of the function)
+        return _unsettled("nc_rule_incomplete", ["nc_rule_incomplete: the witness clause is not yet implemented"], {})
 
     if active_mode == "strengthened_v2":
         return _run_nc_v2()
@@ -6342,6 +6398,9 @@ def check_account(
             details_ref["unsat_cores"] = d_a_det["unsat_cores"]
         if "attributed_components" in d_a_det:
             details_ref["attributed_components"] = d_a_det["attributed_components"]
+        for _k in ("nc_rule", "restatement_judgment"):
+            if _k in d_nc:
+                details_ref[_k] = d_nc[_k]
         return _make_verdict(
             claim_name,
             "refuted",
@@ -6381,6 +6440,9 @@ def check_account(
             details_un["unsat_cores"] = d_a_det["unsat_cores"]
         if "attributed_components" in d_a_det:
             details_un["attributed_components"] = d_a_det["attributed_components"]
+        for _k in ("nc_rule", "restatement_judgment"):
+            if _k in d_nc:
+                details_un[_k] = d_nc[_k]
         return _make_verdict(
             claim_name,
             "unsettled",
@@ -6413,6 +6475,9 @@ def check_account(
         details["unsat_cores"] = d_a_det["unsat_cores"]
     if "attributed_components" in d_a_det:
         details["attributed_components"] = d_a_det["attributed_components"]
+    for _k in ("nc_rule", "restatement_judgment"):
+        if _k in d_nc:
+            details[_k] = d_nc[_k]
     return _make_verdict(
         claim_name,
         "certified",

@@ -5804,6 +5804,7 @@ def check_semantic_noncircularity(
         CompDecl(
             comp_id=c.comp_id,
             footprint=trimmed_fp_by_comp.get(c.comp_id, list(c.footprint)),
+            assigns=[p for p in c.assigns if p in trimmed_fp_by_comp.get(c.comp_id, list(c.footprint))],
         )
         for c in co_e.org.components
         if c.comp_id not in dropped_taut

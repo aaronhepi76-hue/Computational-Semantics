@@ -1687,6 +1687,7 @@ _ALLOWED_ORG_KEYS: frozenset[str] = frozenset(
         "compose_table",
         "relations",
         "auto_fill_baseline_full_rel",
+        "assigns",
     }
 )
 _ALLOWED_QUESTION_KEYS: frozenset[str] = frozenset(
@@ -2214,6 +2215,7 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
                 c_obj = CompDecl(
                     comp_id=str(item["comp_id"]),
                     footprint=list(item["footprint"]),
+                    assigns=list(item.get("assigns", [])),
                 )
             else:
                 if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
@@ -2252,6 +2254,24 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
 
     if not comp_dict:
         raise CFSIRError("Organization spec must define at least one component.")
+
+    assigns_raw = data.get("assigns")
+    if assigns_raw is not None:
+        if not isinstance(assigns_raw, Mapping):
+            raise CFSIRError("'assigns' must map each assigned port to the component that assigns it.")
+        by_comp: dict[str, list[str]] = {}
+        for pid, cid in assigns_raw.items():
+            if str(cid) not in comp_dict:
+                raise CFSIRError(
+                    f"'assigns' names unknown component {cid!r} for port {pid!r}.",
+                    port_id=str(pid),
+                )
+            by_comp.setdefault(str(cid), []).append(str(pid))
+        for cid, ports in by_comp.items():
+            old_c = comp_dict[cid]
+            comp_dict[cid] = CompDecl(
+                comp_id=old_c.comp_id, footprint=list(old_c.footprint), assigns=[*old_c.assigns, *ports]
+            )
 
     auto_fill_raw = data.get("auto_fill_baseline_full_rel", True)
     auto_fill = _require_bool(auto_fill_raw, field_name="auto_fill_baseline_full_rel")

@@ -86,3 +86,52 @@ def test_t1_closure_error_names_the_active_mode():
     co = validate_static_and_algebra(load_compact_spec(c01(mode=V1, assigns=None)).target_org)
     with pytest.raises(BoundaryBaselineClosureError, match="under strengthened_v2"):
         check_boundary_baseline_closure(co, [("toggle", "b0")], V2)
+
+
+def test_t2_assignment_is_loaded_in_every_mode():
+    for mode in (V1, ST, V2):
+        b = load_compact_spec(c01(mode=mode))
+        for org in (b.target_org, b.candidate.model_org):
+            assert {c.comp_id: c.assigns for c in org.components} == {"K_sw": ["sw"], "Relay": ["mid"], "Bulb": ["lamp"]}
+
+
+def test_t2_no_assignment_declared_is_empty_and_v1_unchanged():
+    b = load_compact_spec(c01(mode=V1, assigns=None))
+    assert all(c.assigns == [] for c in b.target_org.components)
+    assert run(c01(mode=V1, assigns=None))[0].status == "certified"
+    assert run(c01(mode=V1))[0].status == "certified"
+
+
+@pytest.mark.parametrize("assigns", [{"lamp": "Relay"}, {"lamp": "Nobody"}])
+def test_t2_assignment_outside_footprint_or_to_unknown_component_is_refused(assigns):
+    load_compact_spec(c01(mode=V1, assigns={"lamp": "Bulb"}))
+    with pytest.raises((CFSIRError, ValidationError), match="outside its footprint|unknown component"):
+        load_compact_spec(c01(mode=V1, assigns=assigns))
+
+
+def test_t2_two_assigners_of_one_port_are_refused():
+    spec = c01(mode=V1, assigns=None)
+    spec["target_org"]["components"] = [
+        {"comp_id": "Relay", "footprint": ["sw", "mid"], "assigns": ["mid"]},
+        {"comp_id": "Bulb", "footprint": ["mid", "lamp"], "assigns": ["mid", "lamp"]},
+    ]
+    with pytest.raises((CFSIRError, ValidationError), match="assigned by two components"):
+        load_compact_spec(spec)
+
+
+def test_t2_trimmed_copy_carries_assignment(monkeypatch):
+    import fable_harness.kernel.f2_a_nc_nv as nc_mod
+
+    made = []
+
+    def spy(**kw):
+        made.append(nc_mod_compdecl(**kw))
+        return made[-1]
+
+    nc_mod_compdecl = nc_mod.CompDecl
+    monkeypatch.setattr(nc_mod, "CompDecl", spy)
+    spec = c01(mode=V1, assigns={"sw": "Bulb", "mid": "Relay", "lamp": "Bulb"})
+    spec["target_org"]["components"] = {"Relay": ["mid", "sw"], "Bulb": ["lamp", "mid", "sw"]}
+    assert run(spec)[0].status == "certified"
+    bulb = [c for c in made if c.comp_id == "Bulb"]
+    assert [(c.footprint, c.assigns) for c in bulb] == [(["lamp", "mid"], ["lamp"])]

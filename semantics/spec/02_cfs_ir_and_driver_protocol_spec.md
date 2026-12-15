@@ -224,6 +224,8 @@ EditKindTag = Union[
 ]
 ```
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** `CompDecl` has a third field, `assigns: list[PortId]`, the ports the component assigns. The canonical text, Part II, "Organizations" (line 111, the paragraph that opens "\(V\) is a set of ports"): "Each port is **assigned** by at most one component, which has it in its footprint; ... which component assigns which port is part of the organization's data." Validators, in every mode: the list has no repeats; every port in it is in the component's footprint; no port is in the `assigns` of two components of one `OrganizationIR` (each failure refuses the input with a `ValueError` whose message names the component and the port: a `CFSIRError`, which pydantic reports as a `ValidationError` when the model's validator raises it). When the key is absent it is `[]`. No assigner is ever derived: not for knobs, not from roles, not from footprints. The compact organization takes `"assigns": {port: component}`; a component written as a mapping may carry `"assigns": [port, ...]`. Every copy of an organization that the kernel makes keeps each component's `assigns`, restricted to the ports of its (possibly trimmed) footprint. Only mode `"strengthened_v2"` reads the field (spec 03 §4.3).
+
 #### Static, Algebraic, and Z3 Organization Validators
 
 1. **Baseline Inheritance & Deletion Resolution (`get_effective_rel_spec(j, a, b)`):**

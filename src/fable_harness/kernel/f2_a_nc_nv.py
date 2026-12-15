@@ -4775,8 +4775,60 @@ def eval_noncircular(
                         {"idle_assignments": idle}, fc=sorted(idle))
         if unstated_v2:
             return _unsettled("relation_stated", sorted(set(unstated_v2)), {})
-        # WITNESS (Task 5 replaces from here to the end of the function)
-        return _unsettled("nc_rule_incomplete", ["nc_rule_incomplete: the witness clause is not yet implemented"], {})
+        read_set = set(read_ports)
+        excluded = sorted({assigner[p] for p in read_ports} | {c for c, ps in eff.items() if ps & read_set})
+        examined: dict[str, str] = {}
+        witness: tuple[str, str] | None = None
+        env1, dom1, _, _, _ = _get_nc_envs()
+        t1 = tau_map[id_d]
+        for a, b in pairs_list:
+            if a == id_d:
+                continue
+            key = f"{a},{b}"
+            if (id_d, b) not in pair_set:
+                examined[key] = "unedited_pair_not_in_C"
+                continue
+            ta, sb = tau_map[a], sig_map[b]
+            repl = set(co_e.edits[ta].repl)
+            if not (repl & gamma_set_v2):
+                examined[key] = "replaces_no_block_of_gamma"
+                continue
+            if repl & set(excluded):
+                examined[key] = "replaces_excluded:" + ",".join(sorted(repl & set(excluded)))
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            s = z3.Solver(ctx=ctx)
+            s.set("timeout", max(1, int(rc.per_call_timeout_ms)))
+            s.add(_sol_e(env1, dom1, ta, sb, None))
+            rs = s.check()
+            if rs == z3.unknown:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr, limit_ms_hint=lim)
+            if rs == z3.unsat:
+                examined[key] = "no_solution"
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            eq, thr2, lim2 = _pair_ans_eq_z3(ta, t1, sb, list(v_q_e) or read_ports, None, rc)
+            if eq is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr or thr2, limit_ms_hint=lim2)
+            if eq:
+                examined[key] = "answer_unchanged"
+                continue
+            examined[key] = "witness"
+            witness = (a, b)
+            break
+        wd: dict[str, Any] = {"excluded_components": excluded, "pairs_examined": examined}
+        if witness is None:
+            return _ref("NC-3", "block_witness", "No pair of C is a block witness under the canonical rule.", wd,
+                        fc=sorted(gamma_set_v2))
+        wd["witness"] = [witness[0], witness[1]]
+        # JUDGMENT (Task 6 replaces from here to the end of the function)
+        reason = ("restatement_judgment_not_stated: the judgment of structural non-restatement is a declared "
+                  "input (canonical text, Part V)")
+        return _unsettled("restatement_judgment", [reason], wd)
 
     if active_mode == "strengthened_v2":
         return _run_nc_v2()

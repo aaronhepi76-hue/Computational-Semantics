@@ -179,3 +179,40 @@ def test_t4_undecided_dependence_is_a_timeout_at_its_stage():  # Review Focus 5 
         spec["target_org"]["relations"][k] += poly
     v, _ = run(spec, "nc")
     assert v.status == "timeout" and v.counterexample.stage == "nc_rule_constrains"
+
+
+def test_t5_witness_found_and_unsettled_without_judgment():
+    v, d = run(c01())
+    assert v.status == "unsettled"
+    assert d["nc_rule"]["witness"] == ["toggle", "b0"]
+    assert any(r.startswith("restatement_judgment_not_stated") for r in v.unsettled_reasons)
+
+
+@pytest.mark.parametrize("spec,excluded", [
+    (F01(assigns=XY), ["Answer"]),
+    (C10(assigns=XY), ["Answer", "Bridge"]),
+    (C10(assigns={"x": "Coin", "y": "Bridge"}), ["Answer", "Bridge"]),  # Review Focus 1
+])
+def test_t5_contrast_replacing_an_assigner_or_constrainer_is_no_witness(spec, excluded):
+    for entry in ("account", "nc"):
+        v, d = run(with_judgment(spec), entry)
+        assert v.status == "refuted" and nc_clause(v, d) == "NC-3"
+        assert d["nc_rule"]["excluded_components"] == excluded
+        assert d["nc_rule"]["pairs_examined"]["flip,b0"].startswith("replaces_excluded:")
+
+
+def test_t5_contrast_with_no_solution_is_no_witness():  # Review Focus 3
+    spec = {"target_org": {"org_id": "ns", "ports": {"sw": "bool", "mid": "bool", "lamp": "bool"},
+            "edits": [{"edit_id": "cut", "kind": "rel_replace", "repl": ["Relay"]}],
+            "relations": {"Src": "sw", "Relay": "mid == sw", "Relay@cut": "mid and not mid", "Bulb": "lamp == mid"},
+            "assigns": {"sw": "Src", "mid": "Relay", "lamp": "Bulb"}},
+            "question": {"question_id": "q", "query": ["lamp"], "contract_pairs": ["id", "cut"], "cfs_semantics_mode": V2}}
+    v, d = run(with_judgment(spec))
+    assert v.status == "refuted" and d["nc_rule"]["pairs_examined"] == {"cut,b0": "no_solution"}
+
+
+def test_t5_contrast_on_background_only_is_no_witness():
+    spec = with_judgment(c01(candidate={"active_gamma": ["Relay", "Bulb"], "assembly_background": ["K_sw"],
+                                        "subnetwork_background": []}))
+    v, d = run(spec)
+    assert v.status == "refuted" and d["nc_rule"]["pairs_examined"] == {"toggle,b0": "replaces_no_block_of_gamma"}

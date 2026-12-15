@@ -21,9 +21,11 @@ All notable changes to the research corpus and its method. Newest first.
   `test_w5_06_shadow_discrete_and_continuous_interval_and_algebraic_num` expects a decoded
   irrational value to be a `GroundReal`. Decision D1 and Tasks 3 and 4 moved to the second plan
   (ruling 8), so V5 and V6 stay open.
-- Suite: `3 failed, 512 passed` (the two allowed failures, and `test_sla_telemetry` failing for
+- Suite: `3 failed, 516 passed` (the two allowed failures, and `test_sla_telemetry` failing for
   missing package metadata in the worktree); honest accounts and the package's controls
-  unchanged. Review section 8 records the probe results.
+  unchanged. Review section 8 records the probe results, one row for each claim line; the
+  wrapper `scripts/hr_after_wave1_remaining_claims.py` runs the claims of the two probe scripts
+  that now stop at their first (refused) input.
 
 ### Harness: review of what the hardening commits close and leave open
 - `semantics/audit/13_harness_audit_package/04_hardening_review.md`: the diff of the owner's

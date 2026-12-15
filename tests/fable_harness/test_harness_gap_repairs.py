@@ -222,3 +222,44 @@ def test_r7_rationale_change_needs_new_index():
                                           "new_entry": entry("e2", PAIRS, ex_a2, ["f"], "htv_q_lamp_v2")},
                                    contract_id="htv_q_lamp_v2"))
     assert v_new.status == "certified"
+
+
+from fractions import Fraction  # noqa: E402
+
+from fable_harness.ir import (CFSIRError, FragmentViolationError, GroundReal, QProd,  # noqa: E402
+                              coerce_ground_val_for_sort, real_sort)
+
+C01 = {"target_org": switch_lamp(), "question": {"question_id": "q_lamp", "query": ["lamp"]}}
+
+
+def test_r8_null_candidate_refused():
+    with pytest.raises(CFSIRError):
+        load_compact_spec({**C01, "candidate": None})
+
+
+@pytest.mark.parametrize("key", ["cfs_semantics_mode", "question_id"])
+def test_r8_empty_strings_refused(key):
+    with pytest.raises(CFSIRError):
+        load_compact_spec({**C01, "question": {**C01["question"], key: ""}})
+
+
+def test_r8_long_float_refused():
+    with pytest.raises(FragmentViolationError):
+        coerce_ground_val_for_sort(0.1234567890123456789012347, real_sort())
+
+
+def test_r8_float_digit_boundary():
+    # Review Focus 4.
+    v = coerce_ground_val_for_sort(0.1, real_sort())
+    assert Fraction(v.num, v.den) == Fraction(1, 10)
+    v = coerce_ground_val_for_sort(0.25, real_sort())
+    assert Fraction(v.num, v.den) == Fraction(1, 4)
+    with pytest.raises(FragmentViolationError):
+        coerce_ground_val_for_sort(0.30000000000000004, real_sort())
+
+
+def test_r8_partition_map_normalized():
+    with pytest.raises(Exception):
+        QProd(kind="production", target_ports=["w"],
+              partition_map=[([GroundReal(kind="real", num=1, den=2)], "low"),
+                             ([GroundReal(kind="real", num=2, den=4)], "high")])

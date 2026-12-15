@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Annotated, Literal, Union
+from fractions import Fraction
+from typing import Annotated, Any, Literal, Union
 
 from pydantic import Field, model_validator
 
@@ -10,6 +11,19 @@ from fable_harness.ir.base import StrictModel, SemanticsMode, ensure_clean_ident
 from fable_harness.ir.errors import CFSIRError
 from fable_harness.ir.expr_dag import ExprDAG
 from fable_harness.ir.sorts import GroundVal
+
+
+def _ground_val_partition_key(gv: Any) -> Any:
+    """Hashable key under which equal ground values coincide (reals by rational value)."""
+    kind = getattr(gv, "kind", None)
+    if kind == "real":
+        den = int(gv.den)
+        return ("real", Fraction(int(gv.num), den)) if den != 0 else ("real", gv.num, gv.den)
+    if kind == "finite_set":
+        return ("finite_set", tuple(sorted({int(el) for el in gv.elements})))
+    if kind == "tuple":
+        return ("tuple", tuple(_ground_val_partition_key(item) for item in gv.items))
+    return gv.model_dump_json()
 
 
 class ScopeExclusion(StrictModel):
@@ -46,9 +60,9 @@ class QProd(StrictModel):
     @model_validator(mode="after")
     def _validate_partition_map_consistency(self) -> QProd:
         if self.partition_map is not None:
-            seen_labels: dict[tuple[str, ...], str] = {}
+            seen_labels: dict[tuple[Any, ...], str] = {}
             for vals, label in self.partition_map:
-                key = tuple(v.model_dump_json() for v in vals)
+                key = tuple(_ground_val_partition_key(v) for v in vals)
                 prev = seen_labels.get(key)
                 if prev is not None and prev != label:
                     raise CFSIRError(

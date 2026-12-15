@@ -103,6 +103,9 @@ To respect `CFS-S11` (stratifying CFS Part II's unrestricted semantic domains fr
 - `GroundTuple(kind: Literal["tuple"], items: list[Union[GroundBool, GroundEnum, GroundInt, GroundReal, GroundBitSet]])` (arity & field sorts validated against `TupleSort.field_sorts`)
 - `GroundVal = Union[GroundBool, GroundEnum, GroundInt, GroundReal, GroundBitSet, GroundTuple]`
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R8; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> The compact loader (`load_compact_spec`, `load_compact_organization`, `coerce_ground_val_for_sort`) refuses the following inputs instead of repairing them. A binary floating-point number is accepted for a real port only if its shortest decimal form has at most 15 significant digits, and it then denotes that decimal exactly; otherwise it is refused, and the value must be given as a string (`"n/d"` or a decimal) or a `Decimal`. A key given with an empty string or null for `question_id`, `cfs_semantics_mode`, `candidate_id`, `transport_id`, `org_id` or `identity_edit`, or `"candidate": null`, is refused; a default applies only when the key is absent. Digits lost before the loader receives a value (for example by a JSON reader that parses numbers as binary floats) cannot be detected here.
+
 **Static + Semantic Nonemptiness Gate:** Every declared port MUST pass both syntactic range validation and a per-port Z3 satisfiability check (`s.check() == z3.sat` on `domain_constraint_for_port(port_id)`) before `OrganizationIR` assembly (`CFS` Part II: *"each with a nonempty value domain $X_v$"*).
 
 ---
@@ -262,6 +265,9 @@ QueryAST = Union[QProd, QId, QObs, QRule, QPurposeAR]
 | `QObs` | `kind: Literal["obstruction"]`, `start_pred: ExprDAG`, `goal_pred: ExprDAG`, `step_comp: str`, `invariant_expr: ExprDAG \| None` | Returns reachability truth value (`Bool`), certified `False` under `(O1)` when `invariant_expr` is step-invariant across `step_comp` and separates `start_pred` from `goal_pred`. |
 | `QRule` | `kind: Literal["rule_status"]`, `rule_comp: str`, `state_ports: list[str]` (`min_length=1`), `status_ports: list[str]` (`min_length=1`), `query_state: list[GroundVal] \| None` | Evaluates the status fibre $\{\sigma \in \Sigma : (z, \sigma) \in \mathrm{Rule}(a, b)\}$ of `rule_comp` at $(a, b)$. |
 | `QPurposeAR` | `kind: Literal["purpose_achievement"]`, `effect_ports: list[str]` (`min_length=1`), `action_port: str`, `context_port: str`, `action_val: GroundVal`, `context_val: GroundVal`, `goal_pred: ExprDAG` | Evaluates `(AR)`: $\mathcal R[a, b; \text{act}, k] \neq \varnothing \land \mathcal R[a, b; \text{act}, k] \subseteq G[k]$ strictly independently of $\mathcal N$. |
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R8; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `QProd.partition_map` is a function: two keys that denote the same values (for reals, the same rational after normalization, so `1/2` and `2/4` are one key) may not carry different labels, whether the question is built by the loader or directly.
 
 #### `QuestionIR` Stored Record
 

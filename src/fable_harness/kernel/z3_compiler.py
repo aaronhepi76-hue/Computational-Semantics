@@ -5,12 +5,14 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
+import hashlib
 import re
 from typing import Any, Literal
 
 import z3
 
 from fable_harness.ir.errors import (
+    StaleCompiledOrgError,
     CFSIRError,
     FootprintViolationError,
     FragmentViolationError,
@@ -144,7 +146,9 @@ class CompiledOrg:
         reparameterizations: list[AlgebraicReparamDecl] | None = None,
         var_prefix: str = "",
     ) -> None:
-        self.org = org
+        self.org = org.model_copy(deep=True)
+        org = self.org
+        self.source_fingerprint: str = self._fingerprint()
         self.ctx: z3.Context = ctx if ctx is not None else z3.Context()
         self.reparameterizations: list[AlgebraicReparamDecl] = (
             list(reparameterizations) if reparameterizations is not None else []
@@ -185,6 +189,16 @@ class CompiledOrg:
         ctx_used = self._get_ctx_used_var_names()
         for p in org.ports:
             self._init_port(p, local_used=local_used, ctx_used=ctx_used)
+
+    def _fingerprint(self) -> str:
+        return hashlib.sha256(self.org.model_dump_json().encode("utf-8")).hexdigest()
+
+    def assert_fresh(self) -> None:
+        """Raise StaleCompiledOrgError when self.org no longer matches the compiled snapshot."""
+        if self._fingerprint() != self.source_fingerprint:
+            raise StaleCompiledOrgError(
+                f"CompiledOrg for {self.org.org_id!r} was changed after compilation; recompile it.",
+            )
 
     def _get_ctx_used_var_names(self) -> set[str]:
         used: set[str] | None = getattr(self.ctx, "_fable_used_var_names", None)

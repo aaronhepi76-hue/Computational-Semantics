@@ -84,6 +84,8 @@ def ensure_shared_context(
         co_d = validate_static_and_algebra(co_d)
     if isinstance(co_e, OrganizationIR):
         co_e = validate_static_and_algebra(co_e)
+    co_d.assert_fresh()
+    co_e.assert_fresh()
     if co_d.ctx is co_e.ctx:
         return co_d, co_e
     cache: dict[int, tuple[weakref.ref[CompiledOrg], CompiledOrg, CompiledOrg]] | None = getattr(

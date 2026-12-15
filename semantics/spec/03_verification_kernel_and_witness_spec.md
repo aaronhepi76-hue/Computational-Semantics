@@ -74,6 +74,9 @@ This specification defines the normative **Gap 2 verification kernel** and **Gap
 > **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R12; entered under the owner's general instruction of 2026-12-15, not individually approved).**
 > Solver names beginning with `__` are reserved for the kernel's own selectors, trackers and fresh copies. A port whose id begins with `__` is given a generated solver name, so no port can denote the same solver constant as an internal name.
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R15; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `CompiledOrg` compiles a private copy of the organization it is given, so later changes to the caller's object do not reach it; a change to the copy itself (`CompiledOrg.org`) is detected by a fingerprint when the object next enters `ensure_shared_context`, `check_identifiability` or `compute_effective_component_ports`, and is refused there with `StaleCompiledOrgError`.
+
 **Normative Flattening Rule for `TupleSort`:** `TupleSort` ports MUST be flattened into scalar Z3 variables `{port_id}__f{idx}` rather than `z3.Datatype` tuples so that `QF_LRA`, `QF_NRA`, and pure-conjunctive `Tactic("qe")` operate directly on arithmetic/boolean scalars without datatype quantifier overhead.
 
 **Zero-`eval()` `ExprDAG` Compilation (`compile_expr`):**

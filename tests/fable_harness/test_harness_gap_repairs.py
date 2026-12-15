@@ -307,3 +307,22 @@ def test_r12_port_cannot_take_selector_name():
                                      "relations": {"Relay": "mid == __f1s1_Relay", "Bulb": "lamp == mid"}})
     name = CompiledOrg(org).port_vars["__f1s1_Relay"][0].decl().name()
     assert not name.startswith("__")
+
+
+from fable_harness.kernel import check_identifiability, validate_static_and_algebra  # noqa: E402
+
+
+def test_r15_caller_mutation_does_not_reach_compiled():
+    d = load_compact_organization(switch_lamp())
+    co = validate_static_and_algebra(d)
+    before = check_identifiability(co, ["lamp"], "sw", obs_values=[True]).status
+    d.relations[:] = [r for r in d.relations if r.comp_id != "Bulb"]
+    assert co.org != d
+    assert check_identifiability(co, ["lamp"], "sw", obs_values=[True]).status == before
+
+
+def test_r15_mutating_compiled_copy_is_refused():
+    co = validate_static_and_algebra(load_compact_organization(switch_lamp()))
+    co.org.relations.pop()
+    with pytest.raises(CFSIRError):
+        check_identifiability(co, ["lamp"], "sw", obs_values=[True])

@@ -5453,6 +5453,7 @@ def compute_effective_component_ports(
 ) -> EffectivePortsResult:
     """Determine semantically effective ports of comp_id and whether it is a universal tautology."""
     co_c = validate_static_and_algebra(co, timeout_ms=timeout_ms) if isinstance(co, OrganizationIR) else co
+    co_c.assert_fresh()
     if comp_id not in co_c.comps:
         raise CFSIRError(f"Unknown component {comp_id!r}.", comp_id=comp_id)
     pairs = list(dict.fromkeys(active_pairs))
@@ -6438,6 +6439,7 @@ def check_identifiability(
     eff_timeout = max(1, int(timeout_ms))
     if isinstance(co_d, OrganizationIR):
         co_d = validate_static_and_algebra(co_d, timeout_ms=eff_timeout)
+    co_d.assert_fresh()
     ctx = co_d.ctx
 
     eff_edit = edit_id if edit_id is not None else co_d.org.identity_edit

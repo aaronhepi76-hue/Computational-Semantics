@@ -387,3 +387,11 @@ def test_m5_unknown_inside_comparison_helper_is_undecided_and_timeout(monkeypatc
     v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
                                              b.candidate, "strengthened_v1", caps=CAPS)
     assert v.status == "timeout" and v.counterexample.stage == "nc_semantic_recheck"
+
+
+def test_r8_empty_transport_id_in_canonical_candidate_is_refused():
+    b = load_compact_spec({**C01, "candidate": {}})
+    cand = b.candidate.model_dump(mode="json")
+    cand["transport"]["transport_id"] = ""
+    with pytest.raises(Exception):
+        load_compact_spec({**C01, "candidate": cand})

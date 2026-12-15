@@ -2771,6 +2771,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 for pm in raw_cand["transport"]["pi"]
             )
         ):
+            _present_nonempty(raw_cand["transport"], "transport_id", None, "transport")
             cand = CandidateAccountIR.model_validate(dict(raw_cand))
         else:
             model_org = (

@@ -1898,11 +1898,64 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
     extra_rels: list[RelationEntry] = []
     knob_comps: dict[str, CompDecl] = {}
 
-    for raw_ed in data.get("edits") or ():
+    raw_edits_input = data.get("edits")
+    if raw_edits_input is None:
+        edits_iter: list[Any] = []
+    elif isinstance(raw_edits_input, Mapping):
+        edits_iter = []
+        for raw_eid_k, raw_ed_v in raw_edits_input.items():
+            eid_s = str(raw_eid_k)
+            if isinstance(raw_ed_v, EditDecl):
+                if raw_ed_v.edit_id != eid_s:
+                    raise CFSIRError(
+                        f"Edit mapping key {eid_s!r} disagrees with EditDecl.edit_id {raw_ed_v.edit_id!r}.",
+                        edit_id=eid_s,
+                    )
+                edits_iter.append(raw_ed_v)
+            elif isinstance(raw_ed_v, Mapping):
+                ed_map = dict(raw_ed_v)
+                if "edit_tag" not in ed_map and "edit_id" not in ed_map:
+                    ed_map["edit_id"] = eid_s
+                edits_iter.append(ed_map)
+            elif isinstance(raw_ed_v, Sequence) and not isinstance(raw_ed_v, (str, bytes, bytearray)):
+                if not all(isinstance(c, str) for c in raw_ed_v):
+                    raise CFSIRError(
+                        f"edits[{eid_s!r}] target component list must contain only strings, got {raw_ed_v!r}.",
+                        edit_id=eid_s,
+                    )
+                edits_iter.append({"edit_id": eid_s, "kind": "rel_replace", "repl": list(raw_ed_v)})
+            else:
+                raise CFSIRError(f"Unsupported edit mapping value {raw_ed_v!r} for {eid_s!r}.", edit_id=eid_s)
+    elif isinstance(raw_edits_input, Sequence) and not isinstance(raw_edits_input, (str, bytes, bytearray)):
+        edits_iter = list(raw_edits_input)
+    else:
+        raise CFSIRError(
+            f"Organization spec 'edits' must be a sequence or mapping, got {type(raw_edits_input).__name__}."
+        )
+
+    for raw_ed in edits_iter:
         if isinstance(raw_ed, EditDecl):
             edit_list.append(raw_ed)
         elif isinstance(raw_ed, str):
             edit_list.append(identity_edit_decl(raw_ed) if raw_ed == id_edit else noop_edit_decl(raw_ed))
+        elif (
+            isinstance(raw_ed, Sequence)
+            and not isinstance(raw_ed, (str, bytes, bytearray, Mapping))
+        ):
+            if len(raw_ed) != 2 or not isinstance(raw_ed[0], str):
+                raise CFSIRError(
+                    f"Tuple edit shorthand must be (edit_id, repl_comps), got {raw_ed!r}."
+                )
+            repl_seq = raw_ed[1]
+            if (
+                not isinstance(repl_seq, Sequence)
+                or isinstance(repl_seq, (str, bytes, bytearray))
+                or not all(isinstance(c, str) for c in repl_seq)
+            ):
+                raise CFSIRError(
+                    f"Tuple edit repl for {raw_ed[0]!r} must be a sequence of component ID strings, got {repl_seq!r}."
+                )
+            edit_list.append(rel_replace_edit_decl(raw_ed[0], list(repl_seq)))
         elif isinstance(raw_ed, Mapping):
             if "edit_tag" in raw_ed:
                 edit_list.append(EditDecl.model_validate(dict(raw_ed)))
@@ -2189,6 +2242,80 @@ def load_compact_organization(data: OrganizationIR | Mapping[str, Any]) -> Organ
     )
 
 
+_ALLOWED_QPROD_KEYS: frozenset[str] = frozenset({"kind", "target_ports", "partition_map"})
+_ALLOWED_QID_KEYS: frozenset[str] = frozenset(
+    {"kind", "obs_ports", "feature", "feature_expr", "obs_value", "obs_values", "mode"}
+)
+_ALLOWED_QOBS_KEYS: frozenset[str] = frozenset(
+    {"kind", "start_pred", "goal_pred", "step_comp", "invariant_expr"}
+)
+_ALLOWED_QRULE_KEYS: frozenset[str] = frozenset(
+    {"kind", "state_ports", "status_ports", "rule_comp", "query_state"}
+)
+_ALLOWED_QPURPOSE_KEYS: frozenset[str] = frozenset(
+    {
+        "kind",
+        "effect_ports",
+        "action_port",
+        "action_val",
+        "context_port",
+        "context_val",
+        "goal_pred",
+    }
+)
+_ALLOWED_QCONSISTENT_KEYS: frozenset[str] = frozenset({"kind", "axiom_comps"})
+_ALLOWED_QATTRIBUTE_KEYS: frozenset[str] = frozenset(
+    {"kind", "candidate_comps", "outcome_ports"}
+)
+
+
+def _as_str_list(val: Any, *, field_name: str) -> list[str]:
+    if isinstance(val, str):
+        return [val]
+    if isinstance(val, Sequence) and not isinstance(val, (bytes, bytearray, Mapping)):
+        out: list[str] = []
+        for idx, item in enumerate(val):
+            if not isinstance(item, str):
+                raise CFSIRError(
+                    f"{field_name}[{idx}] must be a string, got {type(item).__name__} ({item!r})."
+                )
+            out.append(item)
+        return out
+    raise CFSIRError(
+        f"{field_name} must be a string or sequence of strings, got {type(val).__name__}."
+    )
+
+
+def resolve_port_sort_map(
+    port_sorts: Mapping[str, Any] | Sequence[Any] | OrganizationIR | None,
+) -> dict[str, PortSort]:
+    """Normalize dict/sequence/OrganizationIR port sort declarations into {port_id: PortSort}."""
+    if port_sorts is None:
+        return {}
+    if isinstance(port_sorts, OrganizationIR):
+        return {p.port_id: p.sort for p in port_sorts.ports}
+    if isinstance(port_sorts, Mapping):
+        return {str(pid): parse_sort(ps) for pid, ps in port_sorts.items()}
+    if isinstance(port_sorts, Sequence) and not isinstance(port_sorts, (str, bytes, bytearray)):
+        out: dict[str, PortSort] = {}
+        for idx, item in enumerate(port_sorts):
+            if isinstance(item, PortDecl):
+                out[item.port_id] = item.sort
+            elif (
+                isinstance(item, Sequence)
+                and not isinstance(item, (str, bytes, bytearray, Mapping))
+                and len(item) == 2
+                and isinstance(item[0], str)
+            ):
+                out[item[0]] = parse_sort(item[1])
+            else:
+                raise CFSIRError(
+                    f"port_sorts[{idx}] must be PortDecl or (port_id, sort), got {item!r}."
+                )
+        return out
+    raise CFSIRError(f"Unsupported port_sorts container type {type(port_sorts).__name__}.")
+
+
 def _lookup_port_sort(sort_map: Mapping[str, PortSort], pid: str) -> PortSort:
     if pid not in sort_map:
         raise FootprintViolationError(
@@ -2198,69 +2325,154 @@ def _lookup_port_sort(sort_map: Mapping[str, PortSort], pid: str) -> PortSort:
     return sort_map[pid]
 
 
+def _coerce_query_val(val: Any, sort_map: Mapping[str, PortSort], pid: str) -> GroundVal:
+    if sort_map:
+        return coerce_ground_val_for_sort(val, _lookup_port_sort(sort_map, pid), port_id=pid)
+    if isinstance(val, (GroundBool, GroundEnum, GroundInt, GroundReal, GroundBitSet, GroundTuple)):
+        return val
+    if isinstance(val, bool):
+        return GroundBool(kind="bool", value=val)
+    if isinstance(val, int):
+        return GroundInt(kind="int", value=val)
+    if isinstance(val, str):
+        return GroundEnum(kind="enum", value=val)
+    if isinstance(val, Mapping) and "kind" in val:
+        return _GROUND_VAL_ADAPTER.validate_python(dict(val))
+    raise CFSIRError(
+        f"Cannot coerce query value {val!r} for port {pid!r} without port_sorts or target_org."
+    )
+
+
 def _normalize_query(
     raw_q: Any,
     sort_map: Mapping[str, PortSort],
-) -> QueryAST | Sequence[str]:
+) -> QueryAST | list[str]:
     if isinstance(raw_q, (QProd, QId, QObs, QRule, QPurposeAR, QConsistent, QAttribute)):
         return raw_q
     if isinstance(raw_q, str):
         return [raw_q]
-    if isinstance(raw_q, Sequence):
-        return [str(x) for x in raw_q]
+    if isinstance(raw_q, Sequence) and not isinstance(raw_q, (bytes, bytearray, Mapping)):
+        return _as_str_list(raw_q, field_name="query target_ports")
     if not isinstance(raw_q, Mapping):
         raise CFSIRError(f"Unsupported query specification {raw_q!r}.")
 
     qdict = dict(raw_q)
     qkind = qdict.get("kind")
+    expr_sorts: Mapping[str, PortSort] | None = sort_map or None
+
     if qkind == "production" or (qkind is None and "target_ports" in qdict):
+        _validate_allowed_keys(qdict, _ALLOWED_QPROD_KEYS, context="production query")
+        if "target_ports" not in qdict:
+            raise CFSIRError("Production query requires 'target_ports'.")
+        tports = _as_str_list(qdict["target_ports"], field_name="target_ports")
         pm_raw = qdict.get("partition_map")
+        pm_coerced: list[tuple[list[GroundVal], str]] | None = None
         if pm_raw is not None:
-            tports = list(qdict["target_ports"])
-            pm_coerced: list[tuple[list[GroundVal], str]] = []
-            for row_idx, item in enumerate(pm_raw):
-                if not isinstance(item, Sequence) or isinstance(item, (str, bytes)) or len(item) != 2:
-                    raise CFSIRError(
-                        f"Invalid partition_map entry at index {row_idx}: expected (values, label)."
+            pm_coerced = []
+            if isinstance(pm_raw, Mapping):
+                for k_raw, lbl in pm_raw.items():
+                    if len(tports) == 1:
+                        ps0 = sort_map.get(tports[0])
+                        if (
+                            isinstance(k_raw, tuple)
+                            and isinstance(ps0, TupleSort)
+                            and len(k_raw) == len(ps0.field_sorts)
+                        ):
+                            vals_seq: list[Any] = [k_raw]
+                        elif isinstance(k_raw, Sequence) and not isinstance(
+                            k_raw, (str, bytes, bytearray)
+                        ):
+                            if len(k_raw) != 1:
+                                raise CFSIRError(
+                                    f"partition_map key {k_raw!r} has {len(k_raw)} coordinate(s), expected 1 for target_ports {tports}."
+                                )
+                            vals_seq = list(k_raw)
+                        else:
+                            vals_seq = [k_raw]
+                    else:
+                        if (
+                            not isinstance(k_raw, Sequence)
+                            or isinstance(k_raw, (str, bytes, bytearray))
+                            or len(k_raw) != len(tports)
+                        ):
+                            raise CFSIRError(
+                                f"partition_map key {k_raw!r} must be a {len(tports)}-tuple matching target_ports {tports}."
+                            )
+                        vals_seq = list(k_raw)
+                    pm_coerced.append(
+                        (
+                            [
+                                _coerce_query_val(v, sort_map, pid)
+                                for pid, v in zip(tports, vals_seq)
+                            ],
+                            str(lbl),
+                        )
                     )
-                vals, lbl = item[0], item[1]
-                if not isinstance(vals, Sequence) or isinstance(vals, (str, bytes)):
-                    raise CFSIRError(
-                        f"Invalid partition_map coordinates at row {row_idx}: expected sequence, got {type(vals).__name__}."
+            elif isinstance(pm_raw, Sequence) and not isinstance(pm_raw, (str, bytes, bytearray)):
+                for row_idx, item in enumerate(pm_raw):
+                    if (
+                        not isinstance(item, Sequence)
+                        or isinstance(item, (str, bytes, bytearray))
+                        or len(item) != 2
+                    ):
+                        raise CFSIRError(
+                            f"Invalid partition_map entry at index {row_idx}: expected (values, label)."
+                        )
+                    vals, lbl = item[0], item[1]
+                    if not isinstance(vals, Sequence) or isinstance(vals, (str, bytes, bytearray)):
+                        raise CFSIRError(
+                            f"Invalid partition_map coordinates at row {row_idx}: expected sequence, got {type(vals).__name__}."
+                        )
+                    if len(vals) != len(tports):
+                        raise CFSIRError(
+                            f"partition_map row {row_idx} has {len(vals)} coordinate(s), expected {len(tports)} for target_ports {tports}."
+                        )
+                    pm_coerced.append(
+                        (
+                            [_coerce_query_val(v, sort_map, pid) for pid, v in zip(tports, vals)],
+                            str(lbl),
+                        )
                     )
-                if len(vals) != len(tports):
-                    raise CFSIRError(
-                        f"partition_map row {row_idx} has {len(vals)} coordinate(s), expected {len(tports)} for target_ports {tports}."
-                    )
-                pm_coerced.append(
-                    (
-                        [coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid) for pid, v in zip(tports, vals)],
-                        str(lbl),
-                    )
+            else:
+                raise CFSIRError(
+                    f"partition_map must be a sequence or mapping, got {type(pm_raw).__name__}."
                 )
-            qdict["partition_map"] = pm_coerced
-        else:
-            qdict.setdefault("partition_map", None)
-        qdict["kind"] = "production"
-        return QProd.model_validate(qdict)
+        return QProd(kind="production", target_ports=tports, partition_map=pm_coerced)
 
     if qkind == "identification" or (qkind is None and "obs_ports" in qdict):
-        feat_raw = qdict.get("feature_expr") if "feature_expr" in qdict else qdict.get("feature")
+        _validate_allowed_keys(qdict, _ALLOWED_QID_KEYS, context="identification query")
+        if "obs_ports" not in qdict:
+            raise CFSIRError("Identification query requires 'obs_ports'.")
+        if "feature" in qdict and "feature_expr" in qdict:
+            raise CFSIRError(
+                "Identification query cannot specify both 'feature' and 'feature_expr'."
+            )
+        if "obs_value" in qdict and "obs_values" in qdict:
+            raise CFSIRError(
+                "Identification query cannot specify both 'obs_value' and 'obs_values'."
+            )
+        feat_raw = qdict["feature_expr"] if "feature_expr" in qdict else qdict.get("feature")
         if feat_raw is None:
             raise CFSIRError("Identification query requires 'feature_expr' or 'feature'.")
-        feat_dag = parse_expr(feat_raw, port_sorts=sort_map) if isinstance(feat_raw, str) else ExprDAG.model_validate(feat_raw)
-        obs_ports = list(qdict["obs_ports"])
-        obs_val_raw = qdict.get("obs_value") if "obs_value" in qdict else qdict.get("obs_values")
+        feat_dag = (
+            parse_expr(feat_raw, port_sorts=expr_sorts)
+            if isinstance(feat_raw, str)
+            else ExprDAG.model_validate(feat_raw)
+        )
+        obs_ports = _as_str_list(qdict["obs_ports"], field_name="obs_ports")
+        obs_val_raw = qdict["obs_value"] if "obs_value" in qdict else qdict.get("obs_values")
         obs_val: list[GroundVal] | None = None
         if obs_val_raw is not None:
-            if not isinstance(obs_val_raw, Sequence) or isinstance(obs_val_raw, (str, bytes)):
+            if not isinstance(obs_val_raw, Sequence) or isinstance(
+                obs_val_raw, (str, bytes, bytearray)
+            ):
                 raise CFSIRError("Identification obs_values must be a sequence matching obs_ports.")
             if len(obs_val_raw) != len(obs_ports):
                 raise CFSIRError(
                     f"Identification obs_values length ({len(obs_val_raw)}) does not match obs_ports length ({len(obs_ports)})."
                 )
             obs_val = [
-                coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid)
+                _coerce_query_val(v, sort_map, pid)
                 for pid, v in zip(obs_ports, obs_val_raw)
             ]
         return QId(
@@ -2272,60 +2484,136 @@ def _normalize_query(
         )
 
     if qkind == "obstruction" or (qkind is None and "start_pred" in qdict and "goal_pred" in qdict):
+        _validate_allowed_keys(qdict, _ALLOWED_QOBS_KEYS, context="obstruction query")
+        for req_k in ("start_pred", "goal_pred", "step_comp"):
+            if req_k not in qdict:
+                raise CFSIRError(f"Obstruction query missing required key {req_k!r}.")
+        if not isinstance(qdict["step_comp"], str):
+            raise CFSIRError(
+                f"Obstruction query 'step_comp' must be a string, got {type(qdict['step_comp']).__name__}."
+            )
         sp = qdict["start_pred"]
         gp = qdict["goal_pred"]
         inv = qdict.get("invariant_expr")
         return QObs(
             kind="obstruction",
-            start_pred=parse_expr(sp, port_sorts=sort_map) if isinstance(sp, str) else ExprDAG.model_validate(sp),
-            goal_pred=parse_expr(gp, port_sorts=sort_map) if isinstance(gp, str) else ExprDAG.model_validate(gp),
-            step_comp=str(qdict["step_comp"]),
+            start_pred=(
+                parse_expr(sp, port_sorts=expr_sorts)
+                if isinstance(sp, str)
+                else ExprDAG.model_validate(sp)
+            ),
+            goal_pred=(
+                parse_expr(gp, port_sorts=expr_sorts)
+                if isinstance(gp, str)
+                else ExprDAG.model_validate(gp)
+            ),
+            step_comp=qdict["step_comp"],
             invariant_expr=(
-                (parse_expr(inv, port_sorts=sort_map) if isinstance(inv, str) else ExprDAG.model_validate(inv))
+                (
+                    parse_expr(inv, port_sorts=expr_sorts)
+                    if isinstance(inv, str)
+                    else ExprDAG.model_validate(inv)
+                )
                 if inv is not None
                 else None
             ),
         )
 
-    if qkind == "rule_status":
+    if qkind in ("rule_status", "rule") or (qkind is None and "rule_comp" in qdict):
+        _validate_allowed_keys(qdict, _ALLOWED_QRULE_KEYS, context="rule_status query")
+        for req_k in ("state_ports", "status_ports", "rule_comp"):
+            if req_k not in qdict:
+                raise CFSIRError(f"Rule query missing required key {req_k!r}.")
+        if not isinstance(qdict["rule_comp"], str):
+            raise CFSIRError(
+                f"Rule query 'rule_comp' must be a string, got {type(qdict['rule_comp']).__name__}."
+            )
+        sp_list = _as_str_list(qdict["state_ports"], field_name="state_ports")
+        st_list = _as_str_list(qdict["status_ports"], field_name="status_ports")
         qst_raw = qdict.get("query_state")
+        qst_coerced: list[GroundVal] | None = None
         if qst_raw is not None:
-            sp_list = list(qdict["state_ports"])
-            if not isinstance(qst_raw, Sequence) or isinstance(qst_raw, (str, bytes)):
+            if not isinstance(qst_raw, Sequence) or isinstance(qst_raw, (str, bytes, bytearray)):
                 raise CFSIRError("QRule query_state must be a sequence matching state_ports.")
             if len(qst_raw) != len(sp_list):
                 raise CFSIRError(
                     f"QRule query_state length ({len(qst_raw)}) does not match state_ports length ({len(sp_list)})."
                 )
-            qdict["query_state"] = [
-                coerce_ground_val_for_sort(v, _lookup_port_sort(sort_map, pid), port_id=pid)
-                for pid, v in zip(sp_list, qst_raw)
+            qst_coerced = [
+                _coerce_query_val(v, sort_map, pid) for pid, v in zip(sp_list, qst_raw)
             ]
-        else:
-            qdict.setdefault("query_state", None)
-        return QRule.model_validate(qdict)
+        return QRule(
+            kind="rule_status",
+            state_ports=sp_list,
+            status_ports=st_list,
+            rule_comp=qdict["rule_comp"],
+            query_state=qst_coerced,
+        )
 
-    if qkind == "purpose_achievement":
+    if qkind in ("purpose_achievement", "purpose_ar") or (
+        qkind is None and "action_port" in qdict and "goal_pred" in qdict
+    ):
+        _validate_allowed_keys(qdict, _ALLOWED_QPURPOSE_KEYS, context="purpose_achievement query")
+        for req_k in (
+            "effect_ports",
+            "action_port",
+            "action_val",
+            "context_port",
+            "context_val",
+            "goal_pred",
+        ):
+            if req_k not in qdict:
+                raise CFSIRError(f"Purpose-AR query missing required key {req_k!r}.")
         gp = qdict["goal_pred"]
         ap = str(qdict["action_port"])
         cp = str(qdict["context_port"])
         return QPurposeAR(
             kind="purpose_achievement",
-            effect_ports=list(qdict["effect_ports"]),
+            effect_ports=_as_str_list(qdict["effect_ports"], field_name="effect_ports"),
             action_port=ap,
             context_port=cp,
-            action_val=coerce_ground_val_for_sort(qdict["action_val"], _lookup_port_sort(sort_map, ap), port_id=ap),
-            context_val=coerce_ground_val_for_sort(qdict["context_val"], _lookup_port_sort(sort_map, cp), port_id=cp),
-            goal_pred=parse_expr(gp, port_sorts=sort_map) if isinstance(gp, str) else ExprDAG.model_validate(gp),
+            action_val=_coerce_query_val(qdict["action_val"], sort_map, ap),
+            context_val=_coerce_query_val(qdict["context_val"], sort_map, cp),
+            goal_pred=(
+                parse_expr(gp, port_sorts=expr_sorts)
+                if isinstance(gp, str)
+                else ExprDAG.model_validate(gp)
+            ),
         )
 
-    if qkind == "consistency":
-        return QConsistent.model_validate(qdict)
+    if qkind == "consistency" or (qkind is None and "axiom_comps" in qdict):
+        _validate_allowed_keys(qdict, _ALLOWED_QCONSISTENT_KEYS, context="consistency query")
+        if "axiom_comps" not in qdict:
+            raise CFSIRError("Consistency query requires 'axiom_comps'.")
+        return QConsistent(
+            kind="consistency",
+            axiom_comps=_as_str_list(qdict["axiom_comps"], field_name="axiom_comps"),
+        )
 
-    if qkind == "attribution":
-        return QAttribute.model_validate(qdict)
+    if qkind == "attribution" or (qkind is None and "candidate_comps" in qdict):
+        _validate_allowed_keys(qdict, _ALLOWED_QATTRIBUTE_KEYS, context="attribution query")
+        for req_k in ("candidate_comps", "outcome_ports"):
+            if req_k not in qdict:
+                raise CFSIRError(f"Attribution query missing required key {req_k!r}.")
+        return QAttribute(
+            kind="attribution",
+            candidate_comps=_as_str_list(qdict["candidate_comps"], field_name="candidate_comps"),
+            outcome_ports=_as_str_list(qdict["outcome_ports"], field_name="outcome_ports"),
+        )
 
     raise CFSIRError(f"Unsupported query specification kind {qkind!r}.")
+
+
+def parse_query(
+    raw_q: Any,
+    port_sorts: Mapping[str, Any] | Sequence[Any] | OrganizationIR | None = None,
+) -> QueryAST:
+    """Parse a QueryAST object, target-port shorthand, or compact query mapping into QueryAST."""
+    sort_map = resolve_port_sort_map(port_sorts)
+    norm = _normalize_query(raw_q, sort_map)
+    if isinstance(norm, list):
+        return QProd(kind="production", target_ports=norm, partition_map=None)
+    return norm
 
 
 def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
@@ -2361,10 +2649,10 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
             and "scope_exclusions" in raw_q
         ):
             qd = dict(raw_q)
-            qd["query"] = _normalize_query(qd["query"], sort_map)
+            qd["query"] = parse_query(qd["query"], sort_map)
             question = QuestionIR.model_validate(qd)
         else:
-            q_ast_or_ports = _normalize_query(raw_q["query"], sort_map)
+            q_ast_or_ports = parse_query(raw_q["query"], sort_map)
             raw_excl = raw_q.get("scope_exclusions") or ()
             excl_items = [
                 (
@@ -2433,16 +2721,20 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
             and "question_handle" in raw_cand
             and "knobs" not in raw_cand["model_org"]
             and isinstance(raw_cand["model_org"].get("components"), list)
+            and isinstance(raw_cand["model_org"].get("edits"), list)
+            and all(isinstance(e, Mapping) and "edit_tag" in e for e in raw_cand["model_org"]["edits"])
             and all(isinstance(p.get("sort"), Mapping) for p in raw_cand["model_org"].get("ports", []) if isinstance(p, Mapping))
             and all(
                 not isinstance(r.get("spec"), str)
                 for r in raw_cand["model_org"].get("relations", [])
                 if isinstance(r, Mapping)
             )
+            and isinstance(raw_cand["transport"].get("pi"), list)
             and all(
-                not isinstance(pm.get("expr_map"), str)
-                for pm in raw_cand["transport"].get("pi", [])
-                if isinstance(pm, Mapping)
+                isinstance(pm, Mapping)
+                and not isinstance(pm.get("expr_map"), str)
+                and not isinstance(pm.get("value_map"), Mapping)
+                for pm in raw_cand["transport"]["pi"]
             )
         ):
             cand = CandidateAccountIR.model_validate(dict(raw_cand))
@@ -2472,28 +2764,6 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                         direction=raw_tr.get("direction") or "obf_to_canon",
                     )
                 else:
-                    pi_raw = raw_tr.get("pi")
-                    if isinstance(pi_raw, list):
-                        pi_norm: Any = []
-                        for item in pi_raw:
-                            if isinstance(item, Mapping) and isinstance(item.get("expr_map"), str):
-                                dag = parse_expr(item["expr_map"], port_sorts=target_org.ports)
-                                pi_norm.append(
-                                    PortMapEntry(
-                                        target_port=str(item["target_port"]),
-                                        source_ports=list(item.get("source_ports") or sorted(dag.free_vars())),
-                                        value_map=item.get("value_map"),
-                                        expr_map=dag,
-                                    )
-                                )
-                            else:
-                                pi_norm.append(
-                                    PortMapEntry.model_validate(dict(item))
-                                    if isinstance(item, Mapping) and "target_port" in item
-                                    else item
-                                )
-                    else:
-                        pi_norm = pi_raw
                     tr = make_transport(
                         target_org,
                         model_org,
@@ -2501,7 +2771,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                         tau=raw_tr.get("tau"),
                         sigma=raw_tr.get("sigma"),
                         lam=raw_tr.get("lam"),
-                        pi=pi_norm,
+                        pi=raw_tr.get("pi"),
                     )
             else:
                 raise CFSIRError(f"Unsupported transport specification {raw_tr!r}.")
@@ -2570,9 +2840,11 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
 __all__ = [
     "ALLOWED_COMPACT_SPEC_KEYS",
     "is_bare_identifier",
+    "resolve_port_sort_map",
     "parse_sort",
     "coerce_ground_val_for_sort",
     "parse_expr",
+    "parse_query",
     "wrap_expr_rel_spec",
     "validate_question_against_org",
     "CompactVerificationSpec",

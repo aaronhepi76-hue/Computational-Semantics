@@ -5082,6 +5082,346 @@ def test_audit_remediation_m4_strict_parser_and_builders() -> None:
         )
 
 
+def test_post_m7_complete_builder_and_qrange_shorthands() -> None:
+    """Verify full builder/kernel shorthand parity, sort coercion, glossary routing, and fail-fast errors."""
+    from fable_harness.ir import (
+        PortSortsInput,
+        QPurposeAR,
+        QRule,
+        make_qattribute,
+        make_qconsistent,
+        make_qprod,
+        make_qpurpose_ar,
+        make_qrule,
+        parse_query,
+        resolve_port_sort_map,
+    )
+
+    assert PortSortsInput is not None
+
+    # 1. Organization edits dict/tuple shorthands & low-level relation/knob shorthands.
+    org_dict_edits = make_organization(
+        "OrgDictEdits",
+        ports={"x": "int[0..2]", "y": "int[0..2]", "aux": "bool"},
+        components={"C_law": ["x", "y"], "C_aux": ["aux"]},
+        relations={"C_law": "y == x", "C_law@e_rep": "y == x", "C_aux": "aux == True"},
+        edits={
+            "id": {"kind": "identity"},
+            "e_rep": ["C_law"],
+            "e_del": {"kind": "comp_delete", "deleted_comp_ids": ["C_aux"]},
+        },
+    )
+    org_tuple_edits = make_organization(
+        "OrgTupleEdits",
+        ports={"x": "int[0..2]", "y": "int[0..2]"},
+        components={"C_law": ["x", "y"]},
+        relations={"C_law": "y == x", "C_law@e_rep": "y == x"},
+        edits=["id", ("e_rep", ["C_law"])],
+    )
+    org_compact_edits = load_compact_organization(
+        {
+            "org_id": "OrgCompactEdits",
+            "ports": {"x": "int[0..2]", "y": "int[0..2]"},
+            "components": {"C_law": ["x", "y"]},
+            "relations": {"C_law": "y == x", "C_law@e_rep": "y == x"},
+            "edits": {"id": {"kind": "identity"}, "e_rep": ["C_law"]},
+        }
+    )
+    assert [ed.edit_id for ed in org_dict_edits.edits] == ["id", "e_rep", "e_del"]
+    assert isinstance(org_dict_edits.edits[1].edit_tag, EditRelationReplaceTag)
+    assert isinstance(org_dict_edits.edits[2].edit_tag, EditCompDeleteTag)
+    assert org_tuple_edits.edits == org_compact_edits.edits
+    assert resolve_port_sort_map(org_tuple_edits)["x"] == int_range_sort(0, 2)
+
+    ext = ext_rel([[0, 1], [1, 0]], footprint=["x", "y"], port_sorts={"x": "int[0..1]", "y": "int[0..1]"})
+    assert isinstance(ext, ExtRel)
+    assert ext.rows[0] == [int_val(0), int_val(1)]
+
+    sym = sym_finite_rel("y == x", port_sorts={"x": "bool", "y": "bool"})
+    assert isinstance(sym, SymFiniteRel)
+
+    sr = smt_rel("r == 1.5", port_sorts={"r": "real"})
+    re_entry = rel_entry("C_r", "r == 1.5", port_sorts={"r": "real"})
+    assert isinstance(sr, SMTRel) and sr.fragment == "QF_LRA"
+    assert isinstance(re_entry.spec, SMTRel) and re_entry.spec.fragment == "QF_LRA"
+
+    ed_r, rels_r = port_set_edit_decl("set_r", "k_r", "r", 2.5, port_sort="real")
+    assert isinstance(ed_r.edit_tag, EditPortSetTag)
+    assert ed_r.edit_tag.target_values == [real_val(5, 2)]
+    assert isinstance(rels_r[0].spec, SMTRel) and rels_r[0].spec.fragment == "QF_LRA"
+
+    comp_m, ed_m, rels_m = make_port_set_knob(
+        "k_m",
+        "mode",
+        "set_hi",
+        "HI",
+        baseline_values="LO",
+        port_sort="enum[LO,HI]",
+    )
+    assert comp_m.footprint == ["mode"]
+    assert isinstance(ed_m.edit_tag, EditPortSetTag)
+    assert ed_m.edit_tag.target_values == [enum_val("HI")]
+    assert isinstance(rels_m[0].spec, ExtRel)
+    assert rels_m[0].spec.rows == [[enum_val("LO")]]
+
+    # 2. All 7 QueryAST builders, parse_query, and make_question shorthands.
+    qp_single = make_qprod("m", partition_map={"LO": "low", "HI": "high"}, port_sorts={"m": "enum[LO,HI]"})
+    assert qp_single.partition_map == [([enum_val("LO")], "low"), ([enum_val("HI")], "high")]
+    qp_multi = make_qprod(
+        ["m", "flag"],
+        partition_map={("LO", True): "lo_t", ("HI", False): "hi_f"},
+        port_sorts={"m": "enum[LO,HI]", "flag": "bool"},
+    )
+    assert isinstance(qp_multi, QProd) and len(qp_multi.partition_map or []) == 2
+
+    qid_f = make_qid(
+        "y",
+        "x + z",
+        obs_value=[3],
+        mode="feature_set",
+        port_sorts={"x": "int", "z": "int", "y": "int"},
+    )
+    assert isinstance(qid_f, QId) and qid_f.obs_value == [int_val(3)]
+
+    qobs_s = make_qobs("s == 0", "s == 2", "Step", invariant_expr="s >= 0", port_sorts={"s": "int"})
+    assert isinstance(qobs_s, QObs) and qobs_s.invariant_expr is not None
+
+    qr_s = make_qrule(
+        "st",
+        "ok",
+        "RuleComp",
+        query_state=["READY"],
+        port_sorts={"st": "enum[IDLE,READY]", "ok": "bool"},
+    )
+    assert isinstance(qr_s, QRule) and qr_s.query_state == [enum_val("READY")]
+
+    qpar_s = make_qpurpose_ar(
+        "eff",
+        "act",
+        "GO",
+        "ctx",
+        1,
+        "eff == 1",
+        port_sorts={"eff": "int[0..1]", "act": "enum[STOP,GO]", "ctx": "int[0..1]"},
+    )
+    assert isinstance(qpar_s, QPurposeAR)
+    assert qpar_s.action_val == enum_val("GO") and qpar_s.context_val == int_val(1)
+
+    qcons_s = make_qconsistent("Ax1")
+    qattr_s = make_qattribute(["C1", "C2"], "out")
+    assert isinstance(qcons_s, QConsistent) and qcons_s.axiom_comps == ["Ax1"]
+    assert isinstance(qattr_s, QAttribute) and qattr_s.outcome_ports == ["out"]
+
+    assert parse_query("y") == QProd(kind="production", target_ports=["y"], partition_map=None)
+    assert parse_query(["x", "y"]) == QProd(kind="production", target_ports=["x", "y"], partition_map=None)
+    assert parse_query({"kind": "consistency", "axiom_comps": "Ax1"}) == qcons_s
+    assert parse_query({"kind": "attribution", "candidate_comps": ["C1", "C2"], "outcome_ports": "out"}) == qattr_s
+
+    d_org = make_organization(
+        "TargetLinearD",
+        ports={"x": "int[0..2]", "y": "int[0..2]"},
+        knobs=[{"comp_id": "Kx", "port_id": "x", "edit_id": "set_x", "values": [2], "baseline": [1]}],
+        relations={"Law": "y == x"},
+    )
+    q_dict = make_question(
+        "q_dict",
+        d_org,
+        {
+            "kind": "identification",
+            "obs_ports": "y",
+            "feature": "x + 1",
+            "obs_values": [2],
+            "mode": "feature_set",
+        },
+    )
+    assert isinstance(q_dict.query, QId) and q_dict.query.obs_value == [int_val(2)]
+
+    q_standalone = make_question(
+        "q_standalone",
+        "org_handle_str",
+        {
+            "kind": "identification",
+            "obs_ports": "y",
+            "feature": "x + 1",
+            "obs_values": [2],
+            "mode": "feature_set",
+        },
+        contract_pairs=["id", "set_x"],
+        port_sorts={"x": "int", "y": "int"},
+    )
+    assert q_standalone.org_handle == "org_handle_str"
+    assert isinstance(q_standalone.query, QId) and q_standalone.query.obs_value == [int_val(2)]
+
+    # 3. port_map, make_transport, make_candidate_account, load_compact_spec, compute_qrange.
+    pm_enum = port_map(
+        "ye",
+        ["yd"],
+        value_map={"LO": 0, "HI": 1},
+        port_sorts={"yd": "enum[LO,HI]"},
+        target_sort="int[0..1]",
+    )
+    assert pm_enum.value_map == [([enum_val("LO")], int_val(0)), ([enum_val("HI")], int_val(1))]
+
+    e_obf = make_organization(
+        "ModelObfE",
+        ports={"px": "int[0..2]", "py": "int[0..2]"},
+        knobs=[{"comp_id": "K_px", "port_id": "px", "edit_id": "e_set_px", "values": [2], "baseline": [1]}],
+        relations={"C_law_e": "py == px"},
+    )
+    gl = {
+        "port_glossary": {"x": "px", "y": "py"},
+        "comp_glossary": {"Kx": "K_px", "Law": "C_law_e"},
+        "edit_glossary": {"id": "id", "set_x": "e_set_px"},
+    }
+    tr_gl = make_transport(d_org, e_obf, glossary=gl)
+    assert tr_gl.src_org_id == d_org.org_id and tr_gl.dst_org_id == e_obf.org_id
+
+    tr_pi_dict = make_transport(
+        d_org,
+        e_obf,
+        tau={"id": "id", "set_x": "e_set_px"},
+        lam={"K_px": ["Kx"], "C_law_e": ["Law"]},
+        pi={
+            "px": {"source_ports": ["x"], "value_map": {0: 0, 1: 1, 2: 2}},
+            "py": {"source_ports": ["y"], "expr_map": "y"},
+        },
+    )
+    q_y = make_question("q_y", d_org, "y")
+
+    cand_self = make_candidate_account(d_org, None, q_y)
+    assert check_account(d_org, d_org, q_y, cand_self).status == "certified"
+
+    cand_pi_dict = make_candidate_account(e_obf, tr_pi_dict, q_y)
+    assert check_account(d_org, e_obf, q_y, cand_pi_dict).status == "certified"
+
+    cand_gl = make_candidate_account(e_obf, {"glossary": gl}, q_y, target_org=d_org)
+    cand_gl_flat = make_candidate_account(e_obf, dict(gl), q_y, target_org=d_org)
+    assert check_account(d_org, e_obf, q_y, cand_gl).status == "certified"
+    assert check_account(d_org, e_obf, q_y, cand_gl_flat).status == "certified"
+
+    compact_loaded = load_compact_spec(
+        {
+            "target_org": {
+                "org_id": "CompactTargetD",
+                "ports": {"x": "int[0..2]", "y": "int[0..2]"},
+                "components": {"Kx": ["x"], "Law": ["x", "y"]},
+                "edits": {"id": {"kind": "identity"}, "set_x": ["Kx"]},
+                "relations": {"Kx@id": "x == 1", "Kx@set_x": "x == 2", "Law": "y == x"},
+            },
+            "question": {"question_id": "q_cmp", "query": "y"},
+            "candidate": {
+                "candidate_id": "cand_cmp",
+                "model_org": {
+                    "org_id": "CompactModelE",
+                    "ports": {"px": "int[0..2]", "py": "int[0..2]"},
+                    "components": {"K_px": ["px"], "C_law_e": ["px", "py"]},
+                    "edits": {"id": {"kind": "identity"}, "e_set_px": ["K_px"]},
+                    "relations": {"K_px@id": "px == 1", "K_px@e_set_px": "px == 2", "C_law_e": "py == px"},
+                },
+                "transport": {
+                    "tau": {"id": "id", "set_x": "e_set_px"},
+                    "lam": {"K_px": ["Kx"], "C_law_e": ["Law"]},
+                    "pi": [
+                        {"target_port": "px", "source_ports": ["x"], "value_map": {0: 0, 1: 1, 2: 2}},
+                        {"target_port": "py", "source_ports": ["y"], "expr_map": "y"},
+                    ],
+                },
+            },
+        }
+    )
+    assert (
+        check_account(
+            compact_loaded.target_org,
+            compact_loaded.candidate.model_org,
+            compact_loaded.question,
+            compact_loaded.candidate,
+        ).status
+        == "certified"
+    )
+
+    qr_res = compute_qrange(
+        d_org,
+        d_org,
+        make_transport(d_org, d_org),
+        active_gamma=["Kx", "Law"],
+        contract_pairs=["id", "set_x"],
+        queries={
+            "qp": "y",
+            "qid_f": {
+                "kind": "identification",
+                "obs_ports": "y",
+                "feature": "x",
+                "obs_values": [2],
+                "mode": "identified_bool",
+            },
+        },
+    )
+    assert set(qr_res.qrange_ids) == {"qp", "qid_f"}
+
+    # 4. Fail-fast negative validation across shorthand entrypoints.
+    with pytest.raises(CFSIRError):
+        parse_query({"kind": "production", "target_ports": ["y"], "bogus": 1})
+    with pytest.raises(CFSIRError):
+        parse_query({"kind": "identification", "obs_ports": ["y"], "feature": "x", "feature_expr": "x"})
+    with pytest.raises(CFSIRError):
+        parse_query(
+            {
+                "kind": "identification",
+                "obs_ports": ["y"],
+                "feature": "x",
+                "obs_value": [1],
+                "obs_values": [1],
+            }
+        )
+    with pytest.raises(CFSIRError):
+        make_qprod(
+            ["x", "y"],
+            partition_map={(1,): "bad"},
+            port_sorts={"x": "int[0..1]", "y": "int[0..1]"},
+        )
+    with pytest.raises(CFSIRError):
+        make_question("q_bad_excl", d_org, "y", scope_exclusions=[("set_x",)])  # type: ignore[list-item]
+    with pytest.raises(CFSIRError):
+        make_transport(d_org, e_obf, glossary=gl, pi={"px": "x"})
+    with pytest.raises(CFSIRError):
+        make_candidate_account(e_obf, {"glossary": gl}, q_y)
+    with pytest.raises(CFSIRError):
+        make_candidate_account(e_obf, {"glossary": gl, **gl}, q_y, target_org=d_org)
+    with pytest.raises(CFSIRError):
+        make_organization(
+            "BadEditKey",
+            ports={"x": "bool"},
+            components={"C": ["x"]},
+            edits={"e1": noop_edit_decl("e2")},
+        )
+    with pytest.raises(CFSIRError):
+        make_organization(
+            "BadEditTuple",
+            ports={"x": "bool"},
+            components={"C": ["x"]},
+            edits=[(123, ["C"])],  # type: ignore[list-item]
+        )
+    with pytest.raises(CFSIRError):
+        compute_qrange(
+            d_org,
+            d_org,
+            make_transport(d_org, d_org),
+            active_gamma=["Kx", "Law"],
+            contract_pairs=[],
+            queries={"qp": "y"},
+        )
+    with pytest.raises(CFSIRError):
+        compute_qrange(
+            d_org,
+            d_org,
+            make_transport(d_org, d_org),
+            active_gamma=["Kx", "Law"],
+            contract_pairs=["id", "set_x"],
+            queries={"bad": "no_such_port"},
+        )
+
+
+
 
 
 

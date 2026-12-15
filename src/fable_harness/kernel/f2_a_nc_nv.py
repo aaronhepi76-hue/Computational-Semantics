@@ -30,6 +30,7 @@ from fable_harness.ir.formula_parser import (
     coerce_ground_val_for_sort,
     is_bare_identifier,
     parse_expr,
+    parse_query,
 )
 from fable_harness.ir.organization import (
     CompDecl,
@@ -2841,8 +2842,9 @@ def compute_qrange(
     co_e: CompiledOrg | OrganizationIR,
     transport: TransportIR,
     active_gamma: Sequence[str],
-    contract_pairs: Sequence[tuple[str, str]],
-    queries: dict[str, QueryAST] | Sequence[tuple[str, QueryAST]],
+    contract_pairs: Sequence[tuple[str, str] | str],
+    queries: Mapping[str, QueryAST | Mapping[str, Any] | str]
+    | Sequence[tuple[str, QueryAST | Mapping[str, Any] | str]],
     *,
     baseline_boundary: str | None = None,
     subnetwork_background: Sequence[str] = (),
@@ -2859,19 +2861,73 @@ def compute_qrange(
         raise CFSIRError(
             "compute_qrange requires non-empty contract_pairs when baseline_boundary is None."
         )
-    items = list(queries.items()) if isinstance(queries, dict) else list(queries)
+    if isinstance(queries, Mapping):
+        items: list[tuple[str, Any]] = []
+        for qk, qv in queries.items():
+            if not isinstance(qk, str):
+                raise CFSIRError(f"compute_qrange query_id keys must be str, got {qk!r}.")
+            items.append((qk, qv))
+    elif isinstance(queries, Sequence) and not isinstance(queries, (str, bytes, bytearray)):
+        items = []
+        for raw_item in queries:
+            if (
+                not isinstance(raw_item, Sequence)
+                or isinstance(raw_item, (str, bytes, bytearray))
+                or len(raw_item) != 2
+                or not isinstance(raw_item[0], str)
+            ):
+                raise CFSIRError(
+                    f"compute_qrange query sequence entries must be (query_id, query) 2-tuples, got {raw_item!r}."
+                )
+            items.append((raw_item[0], raw_item[1]))
+    else:
+        raise CFSIRError(
+            f"compute_qrange queries must be a mapping or sequence of (query_id, query) pairs, got {type(queries).__name__}."
+        )
     if not contract_pairs and items:
         raise CFSIRError("compute_qrange requires non-empty contract_pairs for QuestionIR.")
 
     _validate_e_comp_groups(co_e, active_gamma, subnetwork_background, assembly_background)
     _validate_anchor_targets(co_d, transport, active_gamma)
-    b0 = baseline_boundary if baseline_boundary is not None else contract_pairs[0][1]
+    if baseline_boundary is not None:
+        b0 = baseline_boundary
+    else:
+        first_cp = contract_pairs[0]
+        if isinstance(first_cp, str):
+            b0 = co_d.org.boundaries[0]
+        elif (
+            isinstance(first_cp, Sequence)
+            and not isinstance(first_cp, (bytes, bytearray))
+            and len(first_cp) == 2
+            and isinstance(first_cp[1], str)
+        ):
+            b0 = first_cp[1]
+        else:
+            raise CFSIRError(
+                f"compute_qrange contract_pairs entries must be edit_id str or (edit_id, boundary_id) 2-tuple, got {first_cp!r}."
+            )
     if b0 not in co_d.org.boundaries:
         raise CFSIRError(
             f"Unknown baseline_boundary {b0!r} in organization {co_d.org.org_id!r}.",
             boundary_id=b0,
         )
-    pairs_list = list(dict.fromkeys(contract_pairs))
+    norm_pairs: list[tuple[str, str]] = []
+    for raw_cp in contract_pairs:
+        if isinstance(raw_cp, str):
+            norm_pairs.append((raw_cp, b0))
+        elif (
+            isinstance(raw_cp, Sequence)
+            and not isinstance(raw_cp, (bytes, bytearray))
+            and len(raw_cp) == 2
+            and isinstance(raw_cp[0], str)
+            and isinstance(raw_cp[1], str)
+        ):
+            norm_pairs.append((raw_cp[0], raw_cp[1]))
+        else:
+            raise CFSIRError(
+                f"compute_qrange contract_pairs entries must be edit_id str or (edit_id, boundary_id) 2-tuple, got {raw_cp!r}."
+            )
+    pairs_list = list(dict.fromkeys(norm_pairs))
     _validate_transport_pairs(co_d, co_e, transport, pairs_list)
 
     cand = CandidateAccountIR(
@@ -2891,13 +2947,14 @@ def compute_qrange(
     entries: dict[str, QRangeEntry] = {}
     ensure_unique_keys([qid for qid, _ in items], label="qrange query_id")
 
-    for qid, q_ast in items:
-        respect_kind, _ = infer_respect(q_ast, co_d, list(contract_pairs))
+    for qid, q_raw in items:
+        q_ast = parse_query(q_raw, port_sorts=co_d.org)
+        respect_kind, _ = infer_respect(q_ast, co_d, list(pairs_list))
         q_ir = QuestionIR(
             question_id=qid,
             org_handle="qrange_org",
             baseline_boundary=b0,
-            contract_pairs=list(contract_pairs),
+            contract_pairs=list(pairs_list),
             scope_exclusions=[],
             query=q_ast,
             obligations_O=["QRange"],

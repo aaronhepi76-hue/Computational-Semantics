@@ -1,8 +1,8 @@
 ---
 title: "Harness repairs, second wave: the text's rule against a restated answer in the code: implementation plan"
 date: 2026-12-15
-status: proposed
-method: "LLM-assisted plan. The rule is the canonical text's (semantics/claude_fable_semantics.md, Part II and Part V); the repairs are R5, R6 and R10 of semantics/audit/13_harness_audit_package/04_hardening_review.md. Measurements were made in a scratch copy on 2026-12-15. Nothing in this plan has been executed. The repository owner has not reviewed it."
+status: "carried out on 2026-12-15, with one fix round after its review; not reviewed or approved by the repository owner"
+method: "LLM-assisted plan. The rule is the canonical text's (semantics/claude_fable_semantics.md, Part II and Part V); the repairs are R5, R6 and R10 of semantics/audit/13_harness_audit_package/04_hardening_review.md. Measurements were made in a scratch copy on 2026-12-15. When it was written, nothing in it had been executed. It was carried out on 2026-12-15, Tasks 1 to 11, with one fix round after its review (a witness needs an answer at the unedited pair; wording of the close-out); the result is recorded in semantics/spec/04_decision_brief.md, end of section 8. The repository owner has not reviewed it."
 ---
 
 # Harness Repairs, Second Wave: The Text's Rule Against a Restated Answer in the Code: Implementation Plan

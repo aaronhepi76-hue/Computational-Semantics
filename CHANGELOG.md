@@ -12,6 +12,14 @@ All notable changes to the research corpus and its method. Newest first.
 - Suite: `3 failed, 584 passed` in a worktree (expected `2 failed, 585 passed` in the main checkout, where the worktree-only failure does not occur; the others are the allowed ones). Section 9 added to `semantics/audit/13_harness_audit_package/04_hardening_review.md`.
 - Fix round of the review: in v2 a pair whose unedited pair has no solution is not a witness (spec 03 section 4.3); the close-out states how the table was re-measured, that v2 with a stated judgment certifies the background co-replacement that v1 refutes, and that organization handles change.
 - Open decisions for the owner: the default mode; the four genuine accounts the rule refuses (A1-F5, A2-F2, A1-F5b, `d_univ`); that a stated judgment is trusted; the changed organization handles.
+- Review and merge: an independent review of the branch found no critical or important fault and
+  six minor ones; one fix round dealt with five of them (the sixth concerns the attribution lines
+  of commits, which stay), and a scoped re-review confirmed it, leaving one minor point on a test's
+  assertion. On the merged tree: `2 failed, 585 passed` (the two allowed failures), no warning;
+  the seven honest accounts stay certified under the default; the outside package's 21 controls
+  are confirmed, and its own 59 tests of desired behaviour fail in the same 12 places, by name, as
+  before the wave. The ledger records the rulings, the nine marked spec amendments, the decisions
+  waiting for the owner and what stays open (end of section 8).
 
 ### Harness: first wave of gap repairs (plan 2026-12-15-harness-gap-repairs)
 - Repairs made, each test-first with one commit: R1 (an undecided dependence, tautology or

@@ -1694,3 +1694,87 @@ records the first wave. Nothing in it is a decision of the owner.
   of those 12 the second wave closes, and why the others stay, is for its plan to state.
 - **Cost, on the harness measure.** Plan 334,453; audit of the amendments 241,220; coding,
   with the fix round, 319,524; review, with the re-review, 278,815; together 1,174,012.
+
+### Harness repairs, second wave: the text's rule in the code, merged (2026-12-15)
+
+The owner's Decision 5 of 2026-12-15 asked for a rule change first, to be attacked afterwards.
+The canonical text carries the rule (Part V, line 354). This entry records the wave that puts
+that rule into the kernel, so that it can be attacked there. Nothing in it is a decision of
+the owner.
+
+- **What was done.** The plan `docs/superpowers/plans/2026-12-15-harness-rule-in-code.md`,
+  Tasks 1 to 11. The kernel has a third setting, `strengthened_v2`. It is `strengthened_v1`
+  in every check except non-circular dependence, which it decides by the text's rule: every
+  port the query reads is assigned by a component; each component constrains the ports it
+  assigns; and a pair of the contract is a witness, replacing a block of the active part and
+  no component that assigns or constrains a read port, with the answer changed. Assignment is
+  declared in the input and never inferred (R5). The judgment that no component merely
+  restates the answer is a declared input on the claim (R6). An irrational value the kernel
+  exports is named beside the verdict as an approximation (R10). The two existing settings
+  keep every verdict, and the default is still `strengthened_v1`. Section 9 of
+  `semantics/audit/13_harness_audit_package/04_hardening_review.md` holds the measured table
+  and one complete input that shows how to call the new setting.
+- **What the new setting decides, measured (the plan's table E1; section 9 of the review).**
+  The seven honest accounts and the controls that pass today are unsettled until the judgment
+  is stated, certified once it is, and refuted when the claimant names a restating component.
+  The known tricks are refuted: the control C10, the outside report's F01 to F03, the variants
+  V1, V2 and V5. An input that declares no assignment is refuted. Four genuine accounts are
+  refuted that the text's own list of refusals (Attack B, line 729) does not name: two whose
+  contrast changes the rule of the component that assigns the read port (the default refuses
+  these two as well, at another clause), an equilibrium of two components that each constrain
+  the read port, and an identification question whose contrast varies the feature through its
+  assigner (the default certifies these two). Some inputs are certified once a judgment is stated
+  although the present default refuses them or they restate: the unpadded form of V6, the
+  background co-replacement of the attack round's case F3, and the restaters of its case F1.
+  For those the verdict rests on the stated judgment alone, which the kernel does not assess.
+- **How it was checked.** A second agent audited the plan's spec amendments and its code
+  for the rule against the text before coding: two amendments stood and six were corrected. An
+  independent reviewer read the finished branch: no critical finding, none important, six
+  minor. One fix round followed (below), and a second reviewer confirmed it. On the merged
+  tree: the harness suite gives 2 failed (the two permitted) and 585 passed with no
+  warning; `tests/revision` gives 55 passed; `make validate` reports 0 errors; the
+  seven honest accounts stay certified under the default; the outside package's 21 controls
+  are confirmed; and its own regression tests fail in the same 12 places, by name, as before
+  the wave.
+- **Spec amendments entered, not individually approved.** Nine marked blocks, each beginning
+  `> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R<n>`: in spec 02
+  for R5 (three: the opening of section 2, section 2.4, section 2.7), R6 (section 2.6) and R10
+  (section 2.7); in spec 03, section 4.3, for R5 (three, one of them from the fix round) and
+  R6. Eight name the owner's Decision 5 and one (R10) the general instruction of 2026-12-15.
+  Each is the owner's to keep, rewrite or delete; deleting a block reverses it.
+- **Rulings made in the owner's place.** Rulings 1 to 9 of the plan, in its section "Rulings
+  this plan rests on", and its section "Readings taken". The ones that carry most: (a) the
+  rule lives in a third setting and the default does not change; (b) assignment is declared,
+  and a read port with no declared assigner fails; (c) no certified verdict in the new setting
+  without a stated judgment, which follows line 362 where lines 354 and 362 disagree on when
+  the judgment is needed; (d) a witness may also replace background components, because no
+  words of the text forbid it; (e) R10 marks the value beside it and not in it, because an
+  existing test requires the value to stay an ordinary real. After the review: (f) a pair
+  whose unedited pair has no solution is not a witness, because the text compares with "its
+  value at (1,b)" and the reading that certifies less was taken; (g) the changed handles
+  (below) are recorded and not repaired in this wave.
+- **Decisions waiting for the owner.** (1) The default: keep `strengthened_v1`, under which
+  the known tricks are still certified, or switch to the new setting, which changes 10
+  existing tests and refuses every input that declares no assignment. (2) The four genuine
+  accounts the rule refuses: accept them and name them in Attack B, or narrow the exclusion in
+  the text. (3) The judgment is trusted as stated: keep it a declared input, or require
+  someone other than the claimant to state it. (4) Whether a witness may replace background
+  components with the block. (5) Whether the mark on an approximated value belongs inside the
+  value, as the outside package's own test expects, which would change an existing test.
+  (6) The content-addressed handle of every organization changed, also for inputs that declare
+  nothing new and in the two existing settings, because the canonical form now carries the
+  empty new fields; no verdict changed and nothing in the repository looks a handle up, but a
+  handle recorded before the wave no longer matches. Leaving empty values out of the canonical
+  form would restore the old handles.
+- **What stays open after the wave.** Under the default setting everything the first wave
+  left open on the rule is unchanged: V1, V2, the chain case and C10 are certified, the
+  stand-alone check certifies what the full check refuses (V5), and the exception for
+  identification questions stands (V6). The wave closes none of the outside package's 12
+  failing regression tests: by the plan's reading eleven fail in the package's own wrapper
+  and one expects the mark inside the value. The attack round's case F2 (a query that reads
+  the edit) cannot be written in the kernel's input form. One minor point of the second
+  review (a test asserts the failed clause in the details and not on the defect). R13, R14,
+  the owner's items B1 and A13, and the two situations of the first wave's ruling 10.
+- **Cost, on the harness measure.** Plan 346,936; audit of the amendments and the rule
+  315,140; coding 194,602 and 169,830, and the fix round 131,698; review 283,488 and the
+  re-review 132,521; together 1,574,215.

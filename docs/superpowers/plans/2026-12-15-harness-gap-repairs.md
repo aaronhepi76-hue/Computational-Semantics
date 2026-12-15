@@ -1,8 +1,8 @@
 ---
 title: "Harness gap repairs after the outside test report: implementation plan, first wave"
 date: 2026-12-15
-status: proposed
-method: "LLM-assisted plan. The repairs come from semantics/audit/13_harness_audit_package/04_hardening_review.md, section 6, and from probes run against commit d775163 on 2026-12-15. Nothing in this plan has been executed. The repository owner has not reviewed it."
+status: "carried out on 2026-12-15, except Tasks 3, 4 and 12; not reviewed or approved by the repository owner"
+method: "LLM-assisted plan. The repairs come from semantics/audit/13_harness_audit_package/04_hardening_review.md, section 6, and from probes run against commit d775163 on 2026-12-15. When it was written, nothing in it had been executed. It was carried out on 2026-12-15, except Tasks 3, 4 and 12; the result is recorded in semantics/spec/04_decision_brief.md, end of section 8. The repository owner has not reviewed it."
 ---
 
 # Harness Gap Repairs, First Wave: Implementation Plan

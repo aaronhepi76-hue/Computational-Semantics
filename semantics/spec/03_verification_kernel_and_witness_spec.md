@@ -191,6 +191,9 @@ For each pair $(a, b) \in C$:
      4. On `sat`, run **pure-conjunctive** `Tactic("qe")` on `Exists(z_lam, And(sol_lam_U*, phi_U*(z) == y))` to obtain exact polyhedron $P_{U^*}(y)$ (keeping all selectors `s_k` outside `qe`!) and add blocking clause $\bigl(\bigvee_{k \in C_r \setminus U^*} s_k\bigr) \lor \neg P_{U^*}(y)$ to the outer solver.
    - **Coupled `QF_LIA` / `QF_NRA` Clusters (`|C_r| >= 3`):** Execute breadth-first `per_subset` under `per_loop_timeout_ms`, cleanly emitting `"timeout"` if exhausted.
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R11; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `check_dual_metamorphic` (an `(F1)` cross-check of two formalisations through a glossary) compares only the components its glossary names. When a component of either organization is not named, the result is `"unsettled"`, with one `unsettled_reasons` entry per such component; every result lists in `details_json` the glossary's component pairs (`compared_components`), the components the glossary does not name (`uncompared_components`, those of the first organization then those of the second) and the contract pairs (`compared_pairs`).
+
 ### 3.4 Cardinality-Minimal Counterexample Extraction (`extract_minimal_failing_subset`)
 
 Whenever any stage surfaces a failing subset `U_raw` (for direction `"forward"` or `"backward"`):

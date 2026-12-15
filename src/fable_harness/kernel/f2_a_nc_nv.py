@@ -6723,6 +6723,33 @@ def check_dual_metamorphic(
     )
     if not pairs:
         raise CFSIRError("check_dual_metamorphic requires non-empty contract_pairs.")
+    compared_components = sorted([k, v] for k, v in comp_glossary.items())
+    uncompared = sorted(c for c in co_canon.comps if c not in comp_glossary) + sorted(
+        c for c in co_obf.comps if c not in set(comp_glossary.values())
+    )
+    dual_details = {
+        "compared_components": compared_components,
+        "uncompared_components": uncompared,
+        "compared_pairs": [list(p) for p in pairs],
+    }
+
+    def _with_dual_details(v: VerdictEnvelope) -> VerdictEnvelope:
+        merged = {**json.loads(v.details_json), **dual_details}
+        return v.model_copy(
+            update={"details_json": json.dumps(merged, sort_keys=True, allow_nan=False)}
+        )
+
+    if uncompared:
+        return _make_verdict(
+            claim_name,
+            "unsettled",
+            indices or _default_indices(),
+            cfs_semantics_mode,
+            "check_dual_metamorphic: the glossary does not name every component",
+            None,
+            dict(dual_details),
+            unsettled_reasons=[f"uncompared_component:{c}" for c in uncompared],
+        )
     gamma_obf = (
         list(dict.fromkeys(active_gamma_obf))
         if active_gamma_obf is not None
@@ -6741,7 +6768,7 @@ def check_dual_metamorphic(
         claim_name=claim_name,
     )
     if not check_both_directions or v_fwd.status != "certified" or bool(subnetwork_background_obf):
-        return v_fwd
+        return _with_dual_details(v_fwd)
 
     tr_rev = build_glossary_bijection_transport(
         co_canon.org,
@@ -6781,8 +6808,8 @@ def check_dual_metamorphic(
         claim_name=f"{claim_name}_reverse",
     )
     if v_rev.status != "certified":
-        return v_rev
-    return v_fwd
+        return _with_dual_details(v_rev)
+    return _with_dual_details(v_fwd)
 
 
 __all__ = [

@@ -276,3 +276,22 @@ def test_r9_used_sets_reported():
     assert d["active_gamma"] == b.candidate.active_gamma
     assert d["assembly_background"] == b.candidate.assembly_background
     assert bool(b.builder_notices) == (b.candidate.active_gamma != ["Bulb"])
+
+
+from fable_harness.ir import load_compact_organization  # noqa: E402
+from fable_harness.kernel import check_dual_metamorphic  # noqa: E402
+
+
+def test_r11_partial_glossary_is_unsettled():
+    canon = {"org_id": "canon", "ports": {"sw": "bool", "mid": "bool", "lamp": "bool"},
+             "knobs": [{"comp_id": "K_sw", "port_id": "sw", "edit_id": "toggle", "values": [True], "baseline": [False]}],
+             "relations": {"Relay": "mid == sw", "Bulb": "lamp == mid"}}
+    obf = copy.deepcopy(canon)
+    obf["org_id"] = "obf"
+    obf["relations"]["Bulb"] = "lamp != mid"
+    oc, oo = load_compact_organization(canon), load_compact_organization(obf)
+    pg = {"sw": "sw", "mid": "mid", "lamp": "lamp"}
+    v = check_dual_metamorphic(oc, oo, port_glossary=pg, comp_glossary={"K_sw": "K_sw"},
+                               contract_pairs=[("id", "b0")], check_both_directions=True)
+    assert v.status == "unsettled"
+    assert details(v)["uncompared_components"] == ["Bulb", "Relay", "Bulb", "Relay"]

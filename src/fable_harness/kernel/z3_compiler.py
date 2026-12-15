@@ -191,7 +191,7 @@ class CompiledOrg:
             self._init_port(p, local_used=local_used, ctx_used=ctx_used)
 
     def _fingerprint(self) -> str:
-        return hashlib.sha256(self.org.model_dump_json().encode("utf-8")).hexdigest()
+        return hashlib.sha256(self.org.model_dump_json(warnings=False).encode("utf-8")).hexdigest()
 
     def assert_fresh(self) -> None:
         """Raise StaleCompiledOrgError when self.org no longer matches the compiled snapshot."""

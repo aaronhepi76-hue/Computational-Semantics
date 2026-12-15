@@ -4,6 +4,21 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Audit of the construction side of the semantics
+- `semantics/audit/15_construction_side/`: three independent readers' reports (what the canonical
+  text says of how questions, conjectures and accounts are produced; what the harness code and its
+  specifications build, search for or return to a proposer; the designs for machine search, the
+  notation probe and the repository's research on proposers) and a summary whose writer checked 38
+  of their claims against the evidence (33 hold, 5 hold in part, none fails; three corrections
+  listed). The answer: almost nothing on the construction side is built. The text states what a
+  finished history must show for something to count as constructed and gives no procedure; the
+  driver protocol for a language model exists as message formats only; the checker works and its
+  refusals support a local repair; the checks that would judge a claim of construction are
+  specified and not built; no model has been run as a proposer against the harness.
+- No new literature search and no call to a model service were part of the audit. The quotations of
+  the canonical text in the four files pass `scripts/check_quotations.py`. The ledger points to the
+  summary's ten questions for the owner (end of section 8).
+
 ### Harness: second wave, the text's rule against a restated answer (plan 2026-12-15-harness-rule-in-code)
 - New semantics mode `strengthened_v2`, which decides non-circular dependence by the canonical text's rule (Part V). The default stays `strengthened_v1`; v1 and strict keep every verdict.
 - R5 (assignment as declared data, `CompDecl.assigns`; requirements (i) and (ii); the witness clause; spec 02 section 2, 2.4, 2.7.6 and spec 03 section 4.3) and R6 (the judgment of non-restatement as a declared input, `CandidateAccountIR.restatement_judgment`; spec 02 section 2.6 and spec 03 section 4.3).

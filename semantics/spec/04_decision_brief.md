@@ -1778,3 +1778,36 @@ the owner.
 - **Cost, on the harness measure.** Plan 346,936; audit of the amendments and the rule
   315,140; coding 194,602 and 169,830, and the fix round 131,698; review 283,488 and the
   re-review 132,521; together 1,574,215.
+
+### Audit of the construction side: questions for the owner (2026-12-15)
+
+The owner asked for an audit of what is already built or working on the construction side of
+the semantics: everything that concerns how a question, a conjecture or an account is
+produced, as distinct from checked. The audit is `semantics/audit/15_construction_side/`;
+start with `00_summary.md`. Nothing in it is a decision of the owner, and it changes no text,
+spec or code.
+
+- **What it found.** Almost nothing on the construction side is built. The canonical text
+  states what a finished history must show for something to count as constructed, new, owned
+  or originative, and gives no procedure for producing anything. No code proposes or revises
+  a candidate. The protocol through which a language model would drive the harness exists as
+  message formats only. The checker works, and a refusal says where a candidate failed, which
+  is enough for a local repair. The checks that would judge a claim of construction are
+  specified and not built. The one experiment (the notation probe) did not test a model as a
+  proposer.
+- **How it was checked.** Three readers worked apart; a fourth agent checked 38 of their
+  claims against the evidence (33 hold, 5 hold in part, none fails) and wrote the summary,
+  which lists three corrections and what the audit does not show.
+- **The questions, in the order in which the answers are needed** (the summary's section 8
+  gives the options and, where the evidence favours one, a recommendation): (1) what the
+  conjecture side is for: histories credited as the machine's own construction, a useful
+  source of candidates whatever their provenance, or both as separate claims; (2) what
+  "blind" means in the thought that a language model cannot be a blind proposer; (3) where
+  the boundary of the system lies and whether the tag may default; (4) whether a critic
+  inside the preparing episode makes a generator's output constructed (line 264 against line
+  270); (5) whether questions with open terms, and problems, are to be represented; (6) which
+  design a specification should build on; (7) whether the evaluators of Part X must come
+  first; (8) whether refusals should say more; (9) whether proposer experiments come before
+  or after the specification; (10) what the "symbolic dictionary" is meant to be.
+- **Cost, on the harness measure.** Readers 195,086, 279,068 and 307,134; the check and
+  summary 197,575; together 978,863.

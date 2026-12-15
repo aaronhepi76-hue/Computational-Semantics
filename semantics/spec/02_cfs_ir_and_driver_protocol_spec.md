@@ -395,6 +395,9 @@ Given `prior: ScopeLedgerEntry` and `new: ScopeLedgerEntry` on the ledger:
 - If `set(new.contract_pairs) < set(prior.contract_pairs)` with `not new.failure_events_preceding`, classify as `NEW_INDEX_CLAIM` (requires distinct `contract_id`).
 - Otherwise `CONSISTENT`.
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R7; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> This describes the code of commits `d5ce748` and `d775163` and extends it; ledger item A13 (whether a change of the stated index needs a new index) remains the owner's to decide, and this block is to be rewritten to the owner's answer. Where it differs from the bullets above, they record the earlier text and this block the code. (1) Any `contract_pairs` dropped from `prior` under the same `contract_id` is classified `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING`, with or without failure events (the code's present rule). (2) When `new.failure_events_preceding` is non-empty and the stated scope differs, that is, the sorted triples `(edit_id, reason_kind, rationale)` of `scope_exclusions` differ, under the same `contract_id`, the result is also `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING`. (3) Whenever a ledger is supplied to `eval_nonvacuous` or `check_account`, the question's own pairs and exclusions, under the active `contract_id` and with the failure events the ledger records under that id, are classified against every ledger entry as if appended; `NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING` refutes `NonVacuous` with `defect_kind="post_failure_narrowing"`, whether or not a new entry is supplied.
+
 #### 2.7.3 Ordered Provenance (`Sel → Con → Ind → Dec → Acc`), Relay-vs-Reconstruction, and Obligation Outcomes
 
 `evaluate_provenance(transport_id, theta, declared_transport_ids)` applies Part IV's strict clause ordering (never collapsing `Selected` into `Constructed`):

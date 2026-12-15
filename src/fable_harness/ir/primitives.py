@@ -370,6 +370,13 @@ LedgerTransitionStatus = Literal[
 ]
 
 
+def scope_exclusion_key(
+    exclusions: Sequence[ScopeExclusion],
+) -> tuple[tuple[str, str, str], ...]:
+    """Sorted (edit_id, reason_kind, rationale) triples of the stated scope exclusions."""
+    return tuple(sorted((se.edit_id, se.reason_kind, se.rationale) for se in exclusions))
+
+
 def classify_ledger_transition(
     prior: ScopeLedgerEntry,
     new: ScopeLedgerEntry,
@@ -377,6 +384,12 @@ def classify_ledger_transition(
     """Classify a transition from prior to new ScopeLedgerEntry under the post-failure guard."""
     narrowed = bool(set(prior.contract_pairs) - set(new.contract_pairs))
     if not narrowed:
+        if (
+            new.failure_events_preceding
+            and new.indices.contract_id == prior.indices.contract_id
+            and scope_exclusion_key(new.scope_exclusions) != scope_exclusion_key(prior.scope_exclusions)
+        ):
+            return "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING"
         return "CONSISTENT"
     if new.indices.contract_id == prior.indices.contract_id:
         return "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING"

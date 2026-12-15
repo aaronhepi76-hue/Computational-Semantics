@@ -180,3 +180,45 @@ def test_r4_adapt_edit_branches():
         kind="composite", sub_tags=[ps, EditCompDeleteTag(kind="comp_delete", deleted_comp_ids=["B"])]))
     new, noop = adapt(comp, {"B"}, {"A": ["q"]})
     assert not noop and new.repl == ["A"] and isinstance(new.edit_tag, EditRelationReplaceTag)
+
+
+IDX = {"grain_l": "l_default", "boundary_beta": "b0", "continuity_omega": "Omega_default",
+       "contract_id": "htv_q_lamp", "standard_or_metric": None}
+EX_A = [{"edit_id": "old", "reason_kind": "formal_scope", "rationale": "A: only upward transitions"}]
+EX_B = [{"edit_id": "old", "reason_kind": "physical_scope", "rationale": "B: another stated scope"}]
+PAIRS = [["id", "b0"], ["toggle", "b0"]]
+
+
+def entry(eid, pairs, excl, fails, contract_id="htv_q_lamp"):
+    return {"entry_id": eid, "timestamp_event": eid, "indices": {**IDX, "contract_id": contract_id},
+            "contract_pairs": pairs, "scope_exclusions": excl,
+            "normal_conditions_desc": "ordinary operation", "failure_events_preceding": fails}
+
+
+def ledger_spec(q_excl, ledger, contract_id="htv_q_lamp"):
+    return {"target_org": switch_lamp(edits={"toggle": [True], "old": [False]}),
+            "question": {"question_id": "q_lamp", "query": ["lamp"], "scope_exclusions": q_excl},
+            "indices": {**IDX, "contract_id": contract_id}, "ledger": ledger}
+
+
+def test_r7_v11_scope_change_after_failure_is_refused():
+    _, v = account(ledger_spec(EX_B, {"prior_entries": [entry("e1", PAIRS, EX_A, [])],
+                                      "new_entry": entry("e2", PAIRS, EX_B, ["failed_once"])}))
+    assert v.status == "refuted" and details(v)["nv_defect_kind"] == "post_failure_narrowing"
+
+
+def test_r7_v10_disagreeing_history_without_new_entry_is_refused():
+    _, v = account(ledger_spec(EX_A, {"prior_entries": [entry("e1", [["id", "b0"], ["old", "b0"]], [], ["failed_old"])]}))
+    assert v.status == "refuted" and details(v)["nv_defect_kind"] == "post_failure_narrowing"
+
+
+def test_r7_rationale_change_needs_new_index():
+    # Review Focus 3.
+    ex_a2 = [{**EX_A[0], "rationale": "A, reworded"}]
+    _, v_same = account(ledger_spec(ex_a2, {"prior_entries": [entry("e1", PAIRS, EX_A, [])],
+                                           "new_entry": entry("e2", PAIRS, ex_a2, ["f"])}))
+    assert v_same.status == "refuted"
+    _, v_new = account(ledger_spec(ex_a2, {"prior_entries": [entry("e1", PAIRS, EX_A, [])],
+                                          "new_entry": entry("e2", PAIRS, ex_a2, ["f"], "htv_q_lamp_v2")},
+                                   contract_id="htv_q_lamp_v2"))
+    assert v_new.status == "certified"

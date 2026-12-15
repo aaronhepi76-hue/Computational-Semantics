@@ -5200,6 +5200,43 @@ def eval_nonvacuous(
                 {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
             )
 
+    if ledger is not None:
+        q_failure_events = sorted(
+            {
+                ev
+                for le in ledger.entries
+                if le.indices.contract_id == active_indices.contract_id
+                for ev in le.failure_events_preceding
+            }
+        )
+        q_entry = ScopeLedgerEntry(
+            entry_id="__question__",
+            timestamp_event="__question__",
+            indices=active_indices,
+            contract_pairs=list(question.contract_pairs),
+            scope_exclusions=list(question.scope_exclusions),
+            normal_conditions_desc="",
+            failure_events_preceding=q_failure_events,
+        )
+        if ledger.evaluate_append(q_entry) == "NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING":
+            return _make_verdict(
+                claim_name,
+                "refuted",
+                active_indices,
+                active_mode,
+                summary,
+                NonVacuityDefect(
+                    kind="non_vacuity_defect",
+                    defect_kind="post_failure_narrowing",
+                    missing_edits=[],
+                    reason=(
+                        "The question's contract or stated scope differs from the ledger's history "
+                        f"under contract_id {active_indices.contract_id}; assign a new contract_id."
+                    ),
+                ),
+                {"nonvacuous": False, "defect_kind": "post_failure_narrowing"},
+            )
+
     # 4. Explicit ScopeExclusion for every admitted edit outside A_C.
     c_edits = {a for a, _ in pairs_list}
     if require_scope_exclusions:

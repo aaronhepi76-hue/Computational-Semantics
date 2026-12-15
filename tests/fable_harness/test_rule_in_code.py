@@ -216,3 +216,78 @@ def test_t5_contrast_on_background_only_is_no_witness():
                                         "subnetwork_background": []}))
     v, d = run(spec)
     assert v.status == "refuted" and d["nc_rule"]["pairs_examined"] == {"toggle,b0": "replaces_no_block_of_gamma"}
+
+
+def test_t6_stated_judgment_certifies_and_is_carried():
+    for entry in ("account", "nc"):
+        v, d = run(with_judgment(c01()), entry)
+        assert v.status == "certified" and d["restatement_judgment"] == JUDGMENT
+        assert d["nc_rule"]["witness"] == ["toggle", "b0"]
+
+
+def test_t6_claimant_says_a_component_restates():
+    v, d = run(with_judgment(c01(), RESTATES))
+    assert v.status == "refuted" and nc_clause(v, d) == "NC-2a"
+    assert d["nc_rule"]["requirement"] == "restatement_judgment"
+
+
+def test_t6_single_answer_becoming_several_is_a_change():  # attack round 1, F1, case 0
+    spec = {"target_org": {"org_id": "a1f1c", "ports": {"u": "bool", "y": "bool"},
+            "edits": [{"edit_id": "delR", "kind": "comp_delete", "repl": ["R"]},
+                      {"edit_id": "flipR", "kind": "rel_replace", "repl": ["R"]}],
+            "relations": {"G": "y == u", "R": "u", "R@flipR": "not u"}, "assigns": {"y": "G", "u": "R"}},
+            "question": {"contract_pairs": ["id", "delR", "flipR"], "query": ["y"], "cfs_semantics_mode": V2}}
+    v, d = run(with_judgment(spec))
+    assert v.status == "certified" and d["nc_rule"]["witness"] == ["delR", "b0"]
+
+
+def test_t6_background_co_replacement_passes_the_rule():  # Review Focus 2
+    spec = {"target_org": {"org_id": "f3", "ports": {"a": "bool", "b": "bool", "lamp": "bool"},
+            "edits": [{"edit_id": "flip", "kind": "rel_replace", "repl": ["Src", "Bg"]}],
+            "relations": {"Src": "a", "Src@flip": "a", "Bg": "b", "Bg@flip": "not b", "Bulb": "lamp == b"},
+            "assigns": {"a": "Src", "b": "Bg", "lamp": "Bulb"}},
+            "question": {"question_id": "q", "query": ["lamp"], "contract_pairs": ["id", "flip"], "cfs_semantics_mode": V2},
+            "candidate": {"active_gamma": ["Src"]}}
+    v, d = run(spec)
+    assert v.status == "unsettled" and d["assembly_background"] == ["Bg"]
+    v, d = run(with_judgment(spec))
+    assert v.status == "certified" and d["nc_rule"]["witness"] == ["flip", "b0"]
+
+
+def test_t6_eval_noncircular_alone_applies_the_rule():  # V5
+    v, d = run(with_judgment(F01(assigns=XY)), "nc")
+    assert v.status == "refuted" and d["failed_clause"] == "NC-3"
+
+
+@pytest.mark.parametrize("co,fp", [("o and (x or not x)", ["o", "x"]), ("o", ["o"])])
+def test_t6_identification_queries_get_no_exception(co, fp):  # V6, padded and unpadded
+    spec = {"target_org": {"org_id": "q", "ports": {"s": "bool", "x": "bool", "o": "bool"},
+            "edits": [{"edit_id": "flip_s", "kind": "rel_replace", "repl": ["cs"]}],
+            "relations": {"cs": "s", "cs@flip_s": "s or not s", "cx": "x == s", "co": co},
+            "components": {"cs": ["s"], "cx": ["x", "s"], "co": fp}, "assigns": {"s": "cs", "x": "cx", "o": "co"}},
+            "question": {"question_id": "qq", "contract_pairs": ["id", "flip_s"], "cfs_semantics_mode": V2,
+                         "query": {"kind": "identification", "obs_ports": ["o"], "feature": "x"}}}
+    assert run(spec)[0].status == "unsettled"
+    v, d = run(with_judgment(spec))
+    assert v.status == "certified" and d["nc_rule"]["witness"] == ["flip_s", "b0"]
+
+
+def test_t6_glossary_transport_gives_the_same_verdict():  # Review Focus 4
+    from fable_harness.ir import load_compact_organization
+    from fable_harness.ir.builders import build_glossary_bijection_transport, make_candidate_account
+
+    b = load_compact_spec(c01())
+    model = load_compact_organization({
+        "org_id": "renamed", "ports": {"S": "bool", "M": "bool", "L": "bool"},
+        "knobs": [{"comp_id": "KS", "port_id": "S", "edit_id": "push", "values": [True], "baseline": [False]}],
+        "relations": {"R": "M == S", "B": "L == M"}, "assigns": {"S": "KS", "M": "R", "L": "B"}})
+    tr = build_glossary_bijection_transport(
+        b.target_org, model, port_glossary={"sw": "S", "mid": "M", "lamp": "L"},
+        comp_glossary={"K_sw": "KS", "Relay": "R", "Bulb": "B"},
+        edit_glossary={"id": "id", "toggle": "push"}, boundary_glossary={"b0": "b0"})
+    for judgment, status in ((None, "unsettled"), (JUDGMENT, "certified")):
+        cand = make_candidate_account(model, tr, b.question, target_org=b.target_org, restatement_judgment=judgment)
+        v = check_account(b.target_org, model, b.question, cand, indices=b.indices, caps=CAPS, claim_name="Account")
+        d = json.loads(v.details_json)
+        assert v.status == status and d["nc_rule"]["witness"] == ["toggle", "b0"]
+        assert d["nc_rule"]["read_ports"] == ["L"]

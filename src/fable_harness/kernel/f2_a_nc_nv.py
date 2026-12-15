@@ -4825,10 +4825,17 @@ def eval_noncircular(
             return _ref("NC-3", "block_witness", "No pair of C is a block witness under the canonical rule.", wd,
                         fc=sorted(gamma_set_v2))
         wd["witness"] = [witness[0], witness[1]]
-        # JUDGMENT (Task 6 replaces from here to the end of the function)
-        reason = ("restatement_judgment_not_stated: the judgment of structural non-restatement is a declared "
-                  "input (canonical text, Part V)")
-        return _unsettled("restatement_judgment", [reason], wd)
+        if judg and judg[0].judgment == "component_restates":
+            return _ref("NC-2a", "restatement_judgment",
+                        f"The claimant states that {judg[0].restating_components} restate the answer.",
+                        wd, fc=judg[0].restating_components)
+        if not judg:
+            reason = ("restatement_judgment_not_stated: the judgment of structural non-restatement is a "
+                      "declared input (canonical text, Part V)")
+            return _unsettled("restatement_judgment", [reason], wd)
+        return _make_verdict(claim_name, "certified", active_indices, active_mode, summary, None,
+                             {"noncircular": True, "warnings": [], "restatement_judgment": jd,
+                              "nc_rule": {**rule, **wd, "requirement": None}})
 
     if active_mode == "strengthened_v2":
         return _run_nc_v2()

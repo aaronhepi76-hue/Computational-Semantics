@@ -4,6 +4,28 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Harness: review of what the hardening commits close and leave open
+- `semantics/audit/13_harness_audit_package/04_hardening_review.md`: the diff of the owner's
+  commits `d5ce748` and `d775163` read against the 21 cause groups of the mapping, and
+  attacked again with variants of the outside report's cases. Eight probe scripts
+  (`scripts/hr_*.py`) reproduce every claim; each exits 0.
+- By cause group: 6 are removed, 9 are blocked only for the instance the report gave, and
+  6 are not addressed. By the report's 45 scenarios: 11 removed, 22 blocked for the
+  instance only, 12 not addressed.
+- Fifteen variants (V1 to V15) get a wrong result or get an input accepted that should be
+  refused. Five of them are attacks on the new check of non-circular dependence that end
+  in certified: a dependence that is real but excludes nothing, a relation the solver gives
+  up on, the mode `strict_baseline`, the check called on its own, and identification
+  questions. An unstated relation is stopped. Seven honest accounts keep their verdict:
+  no reverse error was found.
+- The review lists fifteen repairs (R1 to R15). R5 and R6 wait for the rule the closing
+  batch of the text's revision fixes; R13 concerns the outside report's own script; R14 is
+  two decisions that are the owner's (ledger items B1 and A13). The rest go into a first
+  wave of patches, planned in `docs/superpowers/plans/2026-12-15-harness-gap-repairs.md`.
+- Two rules are in the code ahead of their specs: the closure rule (B1) and the
+  contract-history rule (A13). The review says so and decides neither.
+- Cost in agent tokens: 367,714.
+
 ### Harness: the owner's hardening commits, and the audit package's cases rerun against them
 - The owner pushed two commits to the harness, `d5ce748` and `d775163` (13 files under
   `src/` and `tests/`): stricter validation of the IR, a check of non-circular dependence

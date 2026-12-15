@@ -272,3 +272,45 @@ Each item is complete in itself. "Spec first" names the section that must be ame
 [Marr:I] What stopped. Task 12 (R10, exported values exact or marked) was stopped and its uncommitted changes reverted: with the algebraic value exported as `GroundRealApprox`, the existing test `tests/fable_harness/test_w5_part7.py::test_w5_06_shadow_discrete_and_continuous_interval_and_algebraic_num` fails at `assert isinstance(decoded_h, GroundReal)`, because it expects the decoded irrational value to be a `GroundReal`. The plan forbids changing an existing expectation, so the decoder and the spec 02 amendments of R10 were not entered. Tasks 3 and 4 were not executed (ruling 8), so V5 (the stand-alone check) and V6 (identification questions) stay open. The two situations in which `check_dual_metamorphic` still compares less than its glossary names (a narrower `active_gamma_obf`; a subnetwork background with both directions requested, ruling 10) stay an open gap.
 
 [Marr:I] Suite. `FABLE_SLA_SCALE=2.0 PYTHONPATH=src python -m pytest tests/fable_harness -q`: `3 failed, 516 passed` (no warning). The failures are the two allowed ones in `test_validate_repo.py` and `test_sla_telemetry.py::test_collect_env_telemetry_b118_fields`, which fails in the worktree with "Missing package metadata for fable-harness" (the package is not installed from the worktree); it is not related to any repair. The honest accounts stay certified (seven of seven) and the 13 `test_controls[...]` cases of the package's regression file pass, after every task.
+
+
+## 9. After the second wave of repairs (added by the coding agent)
+
+[Marr:I] Method. LLM-assisted. The table below was re-measured on 2026-12-15 in the worktree with all of plan `2026-12-15-harness-rule-in-code` in place, through `check_account` (and `eval_noncircular` where noted), caps 4,000 / 15,000 ms. "v1" is `strengthened_v1`; "v2" is `strengthened_v2` with no judgment; "v2 + J" states the judgment "no component restates"; "v2 + R" names a restating component. Every row of the plan's table E1 was reproduced without difference. The rows are run by the tests `test_t8_honest_accounts`, `test_t8_known_tricks_are_refused_in_v2_and_still_certified_in_v1`, `test_t8_equilibrium_account_is_refused_finding_for_the_owner` and `test_t8_e1_row`, and by the tests of Tasks 4 to 6.
+
+| Input | v1 | v2 | v2 + J | v2 + R |
+|---|---|---|---|---|
+| Honest accounts H1 to H7; H1' (knob declared active) | certified | unsettled | certified | refuted NC-2a |
+| Controls C01, C02, C12, C13, C14, C16, C19 | certified | unsettled | certified | refuted NC-2a |
+| C10, F01, F02, F03, V1 | certified (C10, V1); refuted NC-2b (F01 to F03) | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| V2 (bridge) | certified | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| V5 (`eval_noncircular` alone on F01) | certified | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| V6, padded and unpadded (identification) | certified / refuted NC-2b | unsettled | certified | refuted NC-2a |
+| Chain Pin to Copy | certified | unsettled | certified | refuted NC-2a |
+| Restaters of attack round 1, F1 (cases 0, 1, 2) | certified | unsettled | certified | refuted NC-2a |
+| A1-F4 (input knob, in Gamma by default) | certified | unsettled | certified | refuted NC-2a |
+| A2-F1 (relay restatement) | certified | unsettled | certified | refuted NC-2a |
+| H1'' and A1-F4b (input declared assembly background) | refuted NC-3 | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| A1-F5 (rule edit on the assigner) | refuted NC-2b | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| A1-F5b equilibrium, `p` assigned by `S` or by `Dm` | certified | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| A2-F2 (OR gate replaced by AND) | refuted NC-2b | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| `d_univ` | certified | refuted NC-3 | refuted NC-3 | refuted NC-3 |
+| H1u (lamp left unassigned), H1n (no assignment) | certified | refuted NC-1 | refuted NC-1 | refuted NC-1 |
+
+[Marr:A] R5 (assignment as declared data, requirements (i) and (ii), the witness clause) is shown by `test_t2_*`, `test_t4_*`, `test_t5_*` and the agreement of the kernel with a brute-force reference, `test_t7_kernel_agrees_with_the_reference_on_random_organizations`. R6 (the judgment as a declared input, read by v2) is shown by `test_t3_*`, `test_t6_*` and `test_t8_honest_accounts`. R10 (approximated values named beside the verdict) is shown by `test_t9_approximated_value_is_named_beside_the_verdict`. The mode value itself is shown by `test_t1_*`.
+
+Open points for the owner (plan, "After this plan"). First, the default mode stays `strengthened_v1`, so the known tricks (C10, V1, V2, V5, V6) are still certified by default; making v2 the default would change 10 existing tests and refuse every account that declares no assignment. Second, the rule as written refuses four genuine accounts that the text's own list of refusals (Attack B) does not name: a contrast that changes the rule of the component that assigns the read port (A1-F5, A2-F2); an equilibrium of two components, each of which constrains the read port (A1-F5b); and an identification question whose contrast varies the feature through its assigner (`d_univ`). Third, a false judgment yields a certified verdict that carries the false statement; the kernel does not assess it.
+
+How to call the new mode. The following compact input gives `certified` through `load_compact_spec` and `check_account`. Without `restatement_judgment` it gives `unsettled`, and without `assigns` it gives `refuted` at `NC-1`.
+
+```json
+{"target_org": {"org_id": "switch_lamp_target",
+                "ports": {"sw": "bool", "mid": "bool", "lamp": "bool"},
+                "knobs": [{"comp_id": "K_sw", "port_id": "sw", "edit_id": "toggle", "values": [true], "baseline": [false]}],
+                "relations": {"Relay": "mid == sw", "Bulb": "lamp == mid"},
+                "assigns": {"sw": "K_sw", "mid": "Relay", "lamp": "Bulb"}},
+ "question": {"question_id": "q_lamp", "query": ["lamp"], "cfs_semantics_mode": "strengthened_v2"},
+ "candidate": {"restatement_judgment": {"judgment": "no_component_restates", "stated_by": "the claimant",
+               "statement": "No component of the account merely restates the state of the lamp.",
+               "restating_components": []}}}
+```

@@ -4,6 +4,14 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Harness: second wave, the text's rule against a restated answer (plan 2026-12-15-harness-rule-in-code)
+- New semantics mode `strengthened_v2`, which decides non-circular dependence by the canonical text's rule (Part V). The default stays `strengthened_v1`; v1 and strict keep every verdict.
+- R5 (assignment as declared data, `CompDecl.assigns`; requirements (i) and (ii); the witness clause; spec 02 section 2, 2.4, 2.7.6 and spec 03 section 4.3) and R6 (the judgment of non-restatement as a declared input, `CandidateAccountIR.restatement_judgment`; spec 02 section 2.6 and spec 03 section 4.3).
+- R10 (approximated irrational values named beside the verdict, key `approximate_values` in `details_json`; spec 02 section 2.7.6).
+- A brute-force reference of the rule and the measured table E1 recorded as tests; two small tests (strict re-check budget; narrowed exception).
+- Suite: `3 failed, 583 passed` in a worktree (`2 failed, 584 passed` in the main checkout; the failures are the allowed ones). Section 9 added to `semantics/audit/13_harness_audit_package/04_hardening_review.md`.
+- Open decisions for the owner: the default mode; the four genuine accounts the rule refuses (A1-F5, A2-F2, A1-F5b, `d_univ`); that a stated judgment is trusted.
+
 ### Harness: first wave of gap repairs (plan 2026-12-15-harness-gap-repairs)
 - Repairs made, each test-first with one commit: R1 (an undecided dependence, tautology or
   identification-exception comparison in the semantic re-check gives `timeout`, stage

@@ -78,6 +78,8 @@ All classes below inherit from `StrictModel(BaseModel)` with `model_config = Con
 SemanticsMode = Literal["strengthened_v1", "strict_baseline"]
 ```
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R5; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** `SemanticsMode` has a third value, `"strengthened_v2"`. It runs every check of `"strengthened_v1"` (Boundary-Baseline Closure, background components in the subset checks, the role rules of `"strengthened_v1"`), except non-circular dependence, which it decides by the rule of the canonical text, `semantics/claude_fable_semantics.md`, Part V, the paragraph that opens "**Non-circular dependence.** The answer follows by evaluating the assembled candidate" (line 354), as spec 03 §4.3 states it for this mode. `"strengthened_v1"` and `"strict_baseline"` keep every verdict they give. Every default stays `"strengthened_v1"`. Under that default the kernel still certifies inputs that restate their answer (the hardening review's V1, V2, V5 and V6, and control C10). A `BoundaryBaselineClosureError` names the mode under which it was raised.
+
 ### 2.1 Multi-Sorted Port Algebra (`PortSort`, `PortDecl`, `GroundVal`)
 
 To respect `CFS-S11` (stratifying CFS Part II's unrestricted semantic domains from decidable solver fragments), every port declares one sort from the closed 7-sort `PortSort` union:

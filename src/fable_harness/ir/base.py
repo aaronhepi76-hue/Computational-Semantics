@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 
 from fable_harness.ir.errors import CFSIRError
 
-SemanticsMode = Literal["strengthened_v1", "strict_baseline"]
+SemanticsMode = Literal["strengthened_v1", "strict_baseline", "strengthened_v2"]
 
 
 class StrictModel(BaseModel):

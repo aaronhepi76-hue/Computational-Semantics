@@ -669,7 +669,7 @@ def try_finite_f1_single_subset(
     if evals is None:
         return None
 
-    inc_bg = (cfs_semantics_mode == "strengthened_v1") or (len(subset) > 1)
+    inc_bg = (cfs_semantics_mode in ("strengthened_v1", "strengthened_v2")) or (len(subset) > 1)
     bg_comps = _intersecting_sub_bg(co_e, subset, subnetwork_background) if inc_bg else []
     v_bg_all = sorted(v_u_set | {w for bc in bg_comps for w in co_e.comps[bc].footprint})
     e_idx = {w: i for i, w in enumerate(v_bg_all)}

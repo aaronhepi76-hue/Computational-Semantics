@@ -2517,7 +2517,7 @@ def check_query_fidelity(
     if (
         not a_unsettled
         and _f2_certified
-        and active_mode == "strengthened_v1"
+        and active_mode in ("strengthened_v1", "strengthened_v2")
         and (
             (isinstance(question.query, QProd) and question.query.partition_map is None)
             or (isinstance(question.query, QId) and question.query.mode == "feature_set")
@@ -4714,6 +4714,16 @@ def eval_noncircular(
         if key not in fin_proj_cache:
             fin_proj_cache[key] = finite_proj_set(co_e, comps, sub_ports, proj_ports, ta, sb)
         return fin_proj_cache[key]
+
+    def _run_nc_v2() -> VerdictEnvelope:
+        """Non-circular dependence as the canonical text states it (Part V), mode strengthened_v2."""
+        reason = "nc_rule_incomplete: the rule of mode strengthened_v2 is not yet implemented"
+        return _make_verdict(claim_name, "unsettled", active_indices, active_mode, summary, None,
+                             {"noncircular": None, "warnings": [], "unsettled_reasons": [reason]},
+                             unsettled_reasons=[reason])
+
+    if active_mode == "strengthened_v2":
+        return _run_nc_v2()
 
     e_pairs_nc = list(
         dict.fromkeys(

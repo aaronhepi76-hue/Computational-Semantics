@@ -1624,6 +1624,7 @@ def make_candidate_account(
     boundary_ans_ports_e: Sequence[str] = (),
     author_boundary_tag: Literal["inside_beta", "outside_beta"] = "inside_beta",
     cfs_semantics_mode: SemanticsMode | None = None,
+    restatement_judgment: Mapping[str, Any] | None = None,
 ) -> CandidateAccountIR:
     """High-level builder for CandidateAccountIR auto-partitioning gamma and backgrounds."""
     if isinstance(transport, TransportIR):
@@ -1846,6 +1847,7 @@ def make_candidate_account(
         boundary_ans_ports_e=list(boundary_ans_ports_e),
         author_boundary_tag=author_boundary_tag,
         cfs_semantics_mode=eff_mode,
+        restatement_judgment=[] if restatement_judgment is None else [dict(restatement_judgment)],
     )
 
 

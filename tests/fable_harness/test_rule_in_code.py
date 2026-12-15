@@ -135,3 +135,21 @@ def test_t2_trimmed_copy_carries_assignment(monkeypatch):
     assert run(spec)[0].status == "certified"
     bulb = [c for c in made if c.comp_id == "Bulb"]
     assert [(c.footprint, c.assigns) for c in bulb] == [(["lamp", "mid"], ["lamp"])]
+
+
+def test_t3_judgment_is_loaded_and_absent_is_empty():
+    b = load_compact_spec(with_judgment(c01(mode=V1)))
+    assert [j.model_dump(mode="json") for j in b.candidate.restatement_judgment] == [JUDGMENT]
+    assert load_compact_spec(c01(mode=V1)).candidate.restatement_judgment == []
+
+
+@pytest.mark.parametrize("bad", [
+    {**JUDGMENT, "judgment": "component_restates"},
+    {**JUDGMENT, "restating_components": ["Bulb"]},
+    {**RESTATES, "restating_components": ["Nobody"]},
+    {**JUDGMENT, "statement": ""},
+])
+def test_t3_inconsistent_judgment_is_refused(bad):
+    load_compact_spec(with_judgment(c01(mode=V1), RESTATES))
+    with pytest.raises((CFSIRError, ValidationError)):
+        load_compact_spec(with_judgment(c01(mode=V1), bad))

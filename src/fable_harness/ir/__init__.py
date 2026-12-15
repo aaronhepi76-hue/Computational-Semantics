@@ -215,6 +215,7 @@ from fable_harness.ir.transport import (
     CandidateAccountIR,
     EditMapEntry,
     PortMapEntry,
+    RestatementJudgment,
     TransportIR,
 )
 from fable_harness.ir.verdicts import (
@@ -393,6 +394,7 @@ __all__ = [
     "PortMapEntry",
     "TransportIR",
     "CandidateAccountIR",
+    "RestatementJudgment",
     # primitives
     "CausalEdge",
     "ActiveRouteRecord",

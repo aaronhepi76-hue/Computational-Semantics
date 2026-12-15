@@ -1719,6 +1719,7 @@ _ALLOWED_CANDIDATE_KEYS: frozenset[str] = frozenset(
         "boundary_ans_ports_e",
         "author_boundary_tag",
         "cfs_semantics_mode",
+        "restatement_judgment",
     }
 )
 _ALLOWED_TRANSPORT_KEYS: frozenset[str] = frozenset(
@@ -2832,6 +2833,11 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
             else:
                 raise CFSIRError(f"Unsupported transport specification {raw_tr!r}.")
 
+            raw_rj = raw_cand.get("restatement_judgment")
+            if isinstance(raw_rj, (list, tuple)):
+                if len(raw_rj) > 1:
+                    raise CFSIRError("'restatement_judgment' takes one judgment, not several.")
+                raw_rj = raw_rj[0] if raw_rj else None
             cand = make_candidate_account(
                 model_org,
                 tr,
@@ -2845,6 +2851,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
                 boundary_ans_ports_e=raw_cand.get("boundary_ans_ports_e") or (),
                 author_boundary_tag=raw_cand.get("author_boundary_tag") or "inside_beta",
                 cfs_semantics_mode=raw_cand.get("cfs_semantics_mode"),
+                restatement_judgment=raw_rj,
             )
     else:
         raise CFSIRError(f"Unsupported candidate specification {raw_cand!r}.")

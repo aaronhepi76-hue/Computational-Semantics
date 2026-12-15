@@ -355,6 +355,9 @@ class CandidateAccountIR(StrictModel):
 > **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
 > `make_candidate_account` refuses an `active_gamma` that is given and empty. When it is given and the candidate the builder returns has a different `active_gamma` (duplicates removed), the compact loader records the change in `CompactVerificationSpec.builder_notices`.
 
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-rule-in-code, repair R6; entered under the owner's Decision 5 of 2026-12-15; the wording is not individually approved).** The canonical text, Part V (line 362, the paragraph that opens "Every conjunct is a condition on how supplied relations behave"): "Whether a component merely restates the target's answer is a criticizable judgment ... The judgment is a declared input of an account claim (Part XIV): where it has not been stated, the account is unsettled wherever its verdict depends on it, and a positive verdict on an account states it." `CandidateAccountIR` has the field `restatement_judgment: list[RestatementJudgment]`, of length 0 or 1; `[]` means not stated, and is the value when the key is absent. `RestatementJudgment` has `judgment` (`"no_component_restates"` or `"component_restates"`), `stated_by` and `statement` (non-empty strings: who states it, and the statement in words), and `restating_components` (component ids of `model_org`; empty exactly when `judgment` is `"no_component_restates"`). The kernel stores and reports the judgment; it does not assess it. Only mode `"strengthened_v2"` reads it (spec 03 §4.3). A false judgment therefore yields a certified verdict that carries the false statement.
+
 ---
 
 ### 2.7 External Primitives ($\Theta$, $\mathcal N$), Indices, Provenance, Criticisms, Receipts, Standards & Verdicts

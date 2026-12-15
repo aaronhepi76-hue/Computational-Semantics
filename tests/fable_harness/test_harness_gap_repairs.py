@@ -361,3 +361,29 @@ def test_i1_strict_recheck_timeout_through_check_account(monkeypatch):
     assert v.status == "timeout"
     assert "strengthened_v1" not in v.details_json
     assert details(v)["cfs_semantics_mode"] == "strict_baseline"
+
+
+import z3  # noqa: E402
+
+
+def test_m5_unknown_inside_comparison_helper_is_undecided_and_timeout(monkeypatch):
+    b = load_compact_spec(v6_spec("o and (x or not x)", ["o", "x"]))
+    co_e = f2_mod.validate_static_and_algebra(b.candidate.model_org)
+    pairs = [("id", "b0"), ("flip_s", "b0")]
+    with monkeypatch.context() as m:
+        m.setattr(z3.Solver, "check", lambda self, *a: z3.unknown)
+        assert f2_mod._qid_relation_invariance(co_e, "co", ["o", "x"], pairs, ("id", "b0"), 1000) == "undecided"
+    # the real solver decides the same call
+    assert f2_mod._qid_relation_invariance(co_e, "co", ["o", "x"], pairs, ("id", "b0"), 1000) == "invariant"
+
+    real_helper = f2_mod._qid_relation_invariance
+
+    def unknown_only_inside(*a, **k):
+        with monkeypatch.context() as m:
+            m.setattr(z3.Solver, "check", lambda self, *args: z3.unknown)
+            return real_helper(*a, **k)
+
+    monkeypatch.setattr(f2_mod, "_qid_relation_invariance", unknown_only_inside)
+    v = f2_mod.check_semantic_noncircularity(b.target_org, b.candidate.model_org, b.question,
+                                             b.candidate, "strengthened_v1", caps=CAPS)
+    assert v.status == "timeout" and v.counterexample.stage == "nc_semantic_recheck"

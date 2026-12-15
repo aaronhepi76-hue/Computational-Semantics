@@ -218,6 +218,8 @@ def _make_verdict(
     field_path: str = "candidate",
     unsettled_reasons: Sequence[str] = (),
 ) -> VerdictEnvelope:
+    if "cfs_semantics_mode" not in details:
+        details = {**details, "cfs_semantics_mode": cfs_semantics_mode}
     return VerdictEnvelope(
         claim_name=claim_name,
         status=status,
@@ -4654,8 +4656,32 @@ def eval_noncircular(
         ncpp_res = _run_nc_pp(oracle)
         if ncpp_res.status == "timeout":
             return ncpp_res
+        sem_refutes = False
+        if ncpp_res.status == "certified":
+            cur_caps_sem, _, _ = _rem_nc_caps()
+            if cur_caps_sem is None:
+                return _nc_timeout_verdict(
+                    "nc_semantic_recheck",
+                    [],
+                    throttled_by_loop=True,
+                    limit_ms_hint=float(loop_cap),
+                )
+            sem_res = check_semantic_noncircularity(
+                co_d,
+                co_e,
+                question,
+                cand,
+                "strengthened_v1",
+                caps=cur_caps_sem,
+                indices=active_indices,
+                claim_name=claim_name,
+            )
+            if sem_res is not None:
+                if sem_res.status == "timeout":
+                    return sem_res
+                sem_refutes = sem_res.status == "refuted"
         warnings: list[str] = []
-        if ncpp_res.status == "refuted":
+        if ncpp_res.status == "refuted" or sem_refutes:
             warnings.append("BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK")
         return _make_verdict(
             claim_name,

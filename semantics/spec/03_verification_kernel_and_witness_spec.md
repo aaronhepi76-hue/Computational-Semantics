@@ -247,6 +247,9 @@ For question $p = (D, C, b_0, \mathcal{Q}, O_p, \rho_p)$ with closed 5-variant `
 
 - **Mode `"strict_baseline"`:** Evaluates only `NC-2a`, naive `len(V_aux) > 0`, and global Clause 2 `NC-3` across $\Gamma$ (`BlockRemovalOnly`), emitting diagnostic warning `BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK` whenever `NC++` would reject the candidate (documenting `Theorem NC-1`: naive block removal passes `"p because p"` with `del_law`, `Cand_dummy_port_lump`, and `"bell beside tide"`).
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R2; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> In `"strict_baseline"` the warning `BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK` is emitted whenever the strengthened check would refute, the semantic re-check included; the strict verdict itself is unchanged, except that a re-check that cannot decide makes it `"timeout"` (§7.3). Every verdict of `eval_noncircular`, `eval_nonvacuous`, `check_query_fidelity` and `check_account` records the mode it was computed in under the `details_json` key `cfs_semantics_mode`.
+
 **`NonVacuous` Verifier (`eval_nonvacuous`) & Contract Question-Finding Gate (`CFS-S07`):**
 1. `(1, b_0) ∈ C` and Z3 confirms `Sol_D(1, b_0) ≠ ∅`.
 2. Every admitted edit $a \in A_D \setminus A_C$ (or pair `(a, b) ∈ (A_D × B_D) \ C`) has a non-empty `ScopeExclusion` recorded **prior to any failure** in `ScopeAndNormalLedger`; any post-failure narrowing reusing the same `contract_id` fails with `NonVacuityDefect(kind="non_vacuity_defect", defect_kind="post_failure_narrowing", ...)` (`NEW_INDEX_CLAIM_REQUIRED_POST_FAILURE_NARROWING`).

@@ -124,3 +124,18 @@ def test_r1_undecided_identification_comparison_is_timeout(monkeypatch):
                                              b.candidate, "strengthened_v1", caps=CAPS)
     assert calls, "the exception's comparison was not reached"
     assert v.status == "timeout" and v.counterexample.stage == "nc_semantic_recheck"
+
+
+def test_r2_mode_in_details():
+    _, v = account(F01)
+    assert details(v)["cfs_semantics_mode"] == "strengthened_v1"
+
+
+def test_r2_strict_baseline_warns_on_f01():
+    s = copy.deepcopy(F01)
+    s["question"]["cfs_semantics_mode"] = "strict_baseline"
+    _, v = account(s)
+    assert v.status == "certified"
+    d = details(v)
+    assert d["cfs_semantics_mode"] == "strict_baseline"
+    assert "BASELINE_NONCIRCULAR_EXPOSES_CLAMP_OR_DISCONNECTED_BLOCK" in d["warnings"]

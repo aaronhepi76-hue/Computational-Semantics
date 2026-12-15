@@ -1605,3 +1605,42 @@ section 9 of `semantics/spec/05_revision/closing_batch/04_verdicts.md` and in se
   127,701, whose run was cut off by a restart of the machine after it had written its file;
   the repair round and its re-check 452,538. The four batches, the final check and the closing
   batch together used 8,601,452.
+
+### The canonical text is in place (2026-12-15)
+
+Under Decision 4 (item Y1) the repaired text was put in place on 2026-12-15, after the closing
+batch had run and its re-check had passed the repairs.
+
+- **What was done.** The text that `semantics/claude_fable_semantics.md` held was moved,
+  bytes unchanged, to `semantics/claude_fable_semantics_first_text.md` (SHA-256 begins
+  `5a5bb9878bc4e2eb`). The revision draft
+  (`semantics/spec/05_revision/draft/cfs_revision_draft.md`: the owner's later text with the
+  232 amendments of batches 1 to 4 and the closing batch) was written to
+  `semantics/claude_fable_semantics.md` under a plain header by
+  `scripts/place_canonical_text.py`. From line 10 on the two files are the same line for
+  line, so a draft line of the closing batch is that line of the canonical text. The text
+  carries no history of versions. The later text keeps its path.
+- **What "the baseline" means in earlier files.** Every file written before the placing that
+  cites `semantics/claude_fable_semantics.md` by line, or calls it the baseline, means the
+  first text. Those files are not rewritten. This holds for sections 1 to 7 of this ledger
+  and for everything in section 8 above this entry.
+- **How the text changes from here.** The canonical file is generated and is not edited by
+  hand. The owner's notes on it, and what the attacks on the rule of R5.1 find, become
+  amendments under `semantics/spec/05_revision/`, and the draft and the canonical file are
+  then rebuilt.
+- **What stands open in the text as placed.** The two faults of wording of ruling 18 of the
+  closing batch, and the points listed above under "Closing batch: what is open after it".
+  Also the findings of a first attack round on the rule of R5.1
+  (`semantics/audit/14_rule_attack_round/`), which no third party has checked: two ways to
+  pass the conditions a machine can check without a genuine account, two kinds of genuine
+  account that the rule refuses and Attack B does not name, two idle clauses and four faults
+  of wording.
+- **A ruling made in the owner's place.** The findings of the attack round did not hold back
+  the placing. The condition of Decision 4 is that the closing batch has run and its re-check
+  has passed the repairs, and that is met. The owner's Decision 5 expects the rule to be
+  attacked again before it is analysed further, so a second repair of the rule now would be
+  made twice. The cost: the canonical text carries a rule that is known to be passable. The
+  owner can reverse this, and the first text returns to its path by one move.
+- **What does not follow the text yet.** The specs 00 to 04, the kernel and the tests
+  implement or cite the first text. What the kernel would need is listed, batch by batch, in
+  the `05_harness_follow_up.md` files under `semantics/spec/05_revision/`.

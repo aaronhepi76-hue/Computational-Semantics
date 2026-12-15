@@ -54,7 +54,7 @@ const closing = !!(b && b.closing === true)
 const pick = (usual, atClosing) => (closing ? atClosing : usual)
 
 const later = root + '/semantics/claude_fable_semantics_later_text.md'
-const base = root + '/semantics/claude_fable_semantics.md'
+const base = root + '/semantics/claude_fable_semantics_first_text.md'
 const ledger = root + '/semantics/spec/04_decision_brief.md'
 const register = root + '/semantics/audit/10_revision_gap_register.md'
 const comparison = root + '/semantics/audit/11_later_text_comparison.md'
@@ -132,7 +132,7 @@ created: ${date}
 status: draft
 method: "${method}"
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
-baseline: "semantics/claude_fable_semantics.md (not edited)"
+baseline: "semantics/claude_fable_semantics_first_text.md (not edited)"
 design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"${more ? '\n' + more : ''}
 layer: semantics (revision of the later text; see ADR-0005)
 ---`

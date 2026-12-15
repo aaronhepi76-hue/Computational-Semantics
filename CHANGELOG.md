@@ -4,6 +4,23 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Semantics: the canonical text is in place
+
+- `semantics/claude_fable_semantics.md` is now the canonical text of the semantics: the
+  owner's later text with the 232 amendments of the revision, under a plain header and with
+  no history of versions in it (the owner's Decision 4). It is generated from the revision
+  draft by `scripts/place_canonical_text.py`, whose `--check` verifies it, and it is not
+  edited by hand.
+- The text that file held before is kept, bytes unchanged, as
+  `semantics/claude_fable_semantics_first_text.md`. Everything written before 2026-12-15 that
+  cites `semantics/claude_fable_semantics.md` by line, or calls it the baseline, means that
+  first text; none of those files is rewritten. `CLAUDE.md`, `README.md`,
+  `semantics/README.md`, the revision index and the ledger say so, and the batch script reads
+  the first text as its baseline.
+- Open in the text as placed: the two faults of wording of ruling 18, and the findings of the
+  first attack round on the rule of R5.1, which did not hold back the placing (ledger, end of
+  section 8). The specs, the kernel and the tests still implement the first text.
+
 ### Semantics revision: the closing batch is done
 
 - The closing batch repaired what the final check found, with the owner's answers to R5.1

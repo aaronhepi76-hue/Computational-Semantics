@@ -35,14 +35,18 @@ there, not in a new file.
   keys with `verification = verified` or `corrected`. Verification records for
   `semantics/research/` are stored separately in `semantics/research/verification/*.json`
   and checked by `make validate`.
-- **Versioned CFS baseline:** [`claude_fable_semantics.md`](claude_fable_semantics.md)
-  remains the versioned baseline. Research, audits, and specifications test its
-  definitions and theorems and propose explicit strengthenings for author approval
-  before updating the baseline.
-  A later text supplied by the owner sits beside it as
-  [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md). It is the
-  text the revision of 2026-12-10 starts from, not the baseline; whether it becomes the
-  baseline is ledger item Y1.
+- **Canonical CFS text:** [`claude_fable_semantics.md`](claude_fable_semantics.md) is the
+  canonical text of the semantics, put in place on 2026-12-15 (ledger, Decision 4). It is
+  generated from the revision draft by `scripts/place_canonical_text.py` and is not edited by
+  hand. Research, audits and specifications test its definitions and theorems and propose
+  explicit strengthenings for author approval; an approved change enters as an amendment
+  under [`spec/05_revision/`](spec/05_revision/00_index.md), followed by a rebuild.
+  The text that file held before is kept as
+  [`claude_fable_semantics_first_text.md`](claude_fable_semantics_first_text.md), and the
+  owner's later text, from which the revision started, as
+  [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md). Files
+  written before 2026-12-15 that cite `claude_fable_semantics.md` by line, or call it the
+  baseline, mean the first text.
 - **Spec-before-code discipline:** Formal build proposals and harness/CFS-refinement
   specifications are written and audited in `semantics/spec/` (alongside research
   agendas in `semantics/research/` and audits in `semantics/audit/`) before production
@@ -52,8 +56,9 @@ there, not in a new file.
 
 | Path | What it is | Provenance |
 |------|------------|------------|
-| [`claude_fable_semantics.md`](claude_fable_semantics.md) | The Claude Fable Semantics (CFS): a structural class of explanatory creativity, with selected and constructed correspondence (Parts 0–XVI). | User-supplied baseline, imported 2026-12-05. Body byte-for-byte unchanged; changes only via explicit strengthening proposals approved by its author (ADR-0005). |
-| [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md) | A later text of CFS (Parts 0–XVI): 163 lines new or rewritten against the baseline, Parts VI and XIII unchanged. **Not the baseline.** On 2026-12-10 the owner chose it as the text the revision starts from. It was audited on the same day ([`audit/12_later_text_audit/`](audit/12_later_text_audit/00_index.md)); its own header was written at import, before that audit. The specs, kernel and tests are keyed to the baseline. | User-supplied, imported 2026-12-10. Lines 13 to 882 are the supplied file byte-for-byte; compared with the baseline in [`audit/11_later_text_comparison.md`](audit/11_later_text_comparison.md). |
+| [`claude_fable_semantics.md`](claude_fable_semantics.md) | The Claude Fable Semantics (CFS): a structural class of explanatory creativity, with selected and constructed correspondence (Parts 0–XVI). | Canonical text since 2026-12-15: the owner's later text with the 232 amendments of the revision ([`spec/05_revision/`](spec/05_revision/00_index.md)) under a plain header. Generated, not edited by hand; `scripts/place_canonical_text.py --check` verifies it against the revision draft. Changes only via amendments approved by its author (ADR-0005). |
+| [`claude_fable_semantics_first_text.md`](claude_fable_semantics_first_text.md) | The text of CFS that the repository held as `claude_fable_semantics.md` until 2026-12-15 (785 lines). The specs 00 to 04, the audits, the kernel and the tests written before that date cite it by line and call it the baseline. | User-supplied, imported 2026-12-05. Bytes unchanged by the move (SHA-256 begins `5a5bb9878bc4e2eb`). |
+| [`claude_fable_semantics_later_text.md`](claude_fable_semantics_later_text.md) | A later text of CFS (Parts 0–XVI): 163 lines new or rewritten against the first text, Parts VI and XIII unchanged. On 2026-12-10 the owner chose it as the text the revision starts from. It was audited on the same day ([`audit/12_later_text_audit/`](audit/12_later_text_audit/00_index.md)); its own header was written at import, before that audit. The specs, kernel and tests are keyed to the first text. | User-supplied, imported 2026-12-10. Lines 13 to 882 are the supplied file byte-for-byte; compared with the first text in [`audit/11_later_text_comparison.md`](audit/11_later_text_comparison.md). |
 | [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) | "Symbolic Languages and Harness Architectures for Claude Fable Semantics": survey of proposed symbolic languages and harness stacks. | Owner-supplied Google Doc ([original](https://docs.google.com/document/d/1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g/edit)), imported 2026-12-05 (`status: audited`). Read alongside [`audit/00_audit_summary.md`](audit/00_audit_summary.md). |
 | [`research/clean_gdoc_export.py`](research/clean_gdoc_export.py) | Mechanical cleanup applied to the Google Docs Markdown export (heading bold markers, Works cited layout, URL escapes). | Committed so the import can be repeated and checked. |
 | [`research/00_gaps_1_2_5_research_agenda.md`](research/00_gaps_1_2_5_research_agenda.md) | Slice 1 (Gaps 1, 2, 5) research agenda across Tracks R1–R3 and spec-readiness gates `G1–G4`. | LLM-assisted research design (`status: verified`). |
@@ -93,7 +98,7 @@ there, not in a new file.
   - **Spec update ([`spec/03_verification_kernel_and_witness_spec.md`](spec/03_verification_kernel_and_witness_spec.md)):** documented the `W3-01a` `NC (strict / NC++) = True / False` expectation under `CFS-S01` (`NC++` rejects constant auxiliary dummy ports).
   - **M1/M2-scoped Witness Coverage & SLAs ([`../tests/fable_harness/`](../tests/fable_harness/)):** `36/45` `W1–W5` rows + M2 `(F1)` slice of `W4-09` (`65 baseline M1/M2 tests + Track-1 regression & CI coverage suites` across `test_schema_compat.py`, `test_ir_and_algebra.py`, `test_w1_deriv10.py`, `test_w2_grouping.py`, `test_w3_nonaccounts.py`, `test_w4_kernel.py`, `test_w5_part7.py`, plus `test_normative_coverage.py`, `test_validate_repo.py`, `test_sla_telemetry.py`, and Track-1 regression suites; see [`../tests/fable_harness/normative_coverage.json`](../tests/fable_harness/normative_coverage.json) and [`../tests/fable_harness/sla_telemetry.py`](../tests/fable_harness/sla_telemetry.py) for `FABLE_SLA_SCALE` / `B118` telemetry; `conftest.py` flushes cross-test Z3 finalizers).
 - **Milestones M3–M5 (Pending):** `kernel/{kinds_equiv,clingo_support,clingo_receipts}.py`, `mcp/{server,handles,metamorphic}.py`, M3 rows (`W1-05a`, `W1-05b`, `W1-07a`, `W1-07b`, `W1-08`, `W4-02`, `W4-03`, `W4-04`, `W4-05`), M3 `W4-09` sub-benchmarks (`(S)` cache, `(K)`, `≡_ℓ`), and all `18` `W6` rows (`W6-T01`–`W6-T12`, `W6-AttA`–`W6-AttE`, `W6-Meta`) remain pending per [`spec/00_build_proposal_overview.md`](spec/00_build_proposal_overview.md) and [`../tests/fable_harness/normative_coverage.json`](../tests/fable_harness/normative_coverage.json).
-- **Baseline integrity:** [`claude_fable_semantics.md`](claude_fable_semantics.md) and [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) remain unchanged.
+- **Baseline integrity:** [`claude_fable_semantics_first_text.md`](claude_fable_semantics_first_text.md) (the text these milestones were built against, then named `claude_fable_semantics.md`) and [`research/symbolic_languages_for_fable_harness.md`](research/symbolic_languages_for_fable_harness.md) remain unchanged.
 
 ## Rules for files here
 
@@ -104,7 +109,7 @@ there, not in a new file.
   JSON arrays of objects with at least `key`, `authors`, `year`, `title`, and `status`
   (`make validate` checks this).
 - Never conflate Marr levels (`[Marr:C|A|I]`) with the CFS part–whole grain index `ℓ`.
-- Do not silently edit imported bodies (`claude_fable_semantics.md`,
+- Do not silently edit imported bodies (`claude_fable_semantics_first_text.md`,
   `claude_fable_semantics_later_text.md`, `symbolic_languages_for_fable_harness.md`). Propose CFS amendments explicitly for
   author approval (`ADR-0005`); for the Google Doc, re-export with
   `gdrive readonly export 1jP7d7n9f3r33lufkXTYuchChX1rXrqt8UCGQaDlKu9g export.md --format md`

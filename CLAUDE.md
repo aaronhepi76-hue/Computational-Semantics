@@ -94,12 +94,24 @@ The decisions ledger is `semantics/spec/04_decision_brief.md`: every decision wa
 the repository owner, with a summary table in its section 2. Read it before proposing a
 change to CFS, the specs or the harness. Nothing in it is approved until the owner says so.
 
-A later text of the semantics, supplied by the owner, sits beside the baseline as
-`semantics/claude_fable_semantics_later_text.md`. The owner chose it on 2026-12-10 as the
-text the revision starts from. It is not the baseline: the specs, audits, kernel and tests
-cite `semantics/claude_fable_semantics.md` by line. Do not edit either file. The register
-of gaps is `semantics/audit/10_revision_gap_register.md`, the comparison of the two
-texts is `semantics/audit/11_later_text_comparison.md`, and the audit of the later text is
-`semantics/audit/12_later_text_audit/` (start with its `00_index.md`). The repair of the later
-text is under `semantics/spec/05_revision/` (start with its `00_index.md`); the owner's
-decisions on it are at the end of section 8 of the ledger.
+The canonical text of the semantics is `semantics/claude_fable_semantics.md`. It was put in
+place on 2026-12-15 under the owner's Decision 4 (ledger, end of section 8). It is generated:
+it is the revision draft (`semantics/spec/05_revision/draft/cfs_revision_draft.md`) under a
+plain header, written by `scripts/place_canonical_text.py`, whose `--check` verifies it. Do
+not edit it by hand. A change to the text is an amendment under `semantics/spec/05_revision/`
+that the owner approves, followed by a rebuild of the draft and of the canonical file.
+
+The text that file held before is kept unchanged as
+`semantics/claude_fable_semantics_first_text.md`, and the owner's later text, from which the
+revision started, as `semantics/claude_fable_semantics_later_text.md`. Do not edit either.
+Everything written before 2026-12-15 that cites `semantics/claude_fable_semantics.md` by
+line, or calls it "the baseline", means the first text: the specs 00 to 04, the audits, the
+kernel, the tests, the imports and the relation sections. In the files of the revision,
+"draft line N" as the closing batch uses it is line N of the canonical text.
+
+The register of gaps is `semantics/audit/10_revision_gap_register.md`, the comparison of the
+first text and the later text is `semantics/audit/11_later_text_comparison.md`, and the audit
+of the later text is `semantics/audit/12_later_text_audit/` (start with its `00_index.md`).
+The repair is under `semantics/spec/05_revision/` (start with its `00_index.md`); the owner's
+decisions on it are at the end of section 8 of the ledger. A first attack on the text's rule
+against a restated answer is in `semantics/audit/14_rule_attack_round/`.

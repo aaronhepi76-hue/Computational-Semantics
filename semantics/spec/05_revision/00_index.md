@@ -7,13 +7,15 @@ design: "docs/superpowers/specs/2026-12-10-cfs-revision-design.md"
 plan: "docs/superpowers/plans/2026-12-11-cfs-repair-batches.md"
 ledger: "semantics/spec/04_decision_brief.md (section 8)"
 text: "semantics/claude_fable_semantics_later_text.md (not edited)"
-baseline: "semantics/claude_fable_semantics.md (not edited)"
+baseline: "semantics/claude_fable_semantics_first_text.md (not edited)"
 layer: semantics (revision of the later text; see ADR-0005)
 ---
 
 # CFS revision: index of the repair batches
 
-Nothing in this folder edits the baseline, the later text, a spec, the kernel or the tests. Nothing in it is approved until the owner says so.
+Nothing in this folder edits the first text, the later text, a spec, the kernel or the tests. Nothing in it is approved until the owner says so.
+
+**The canonical text (2026-12-15).** Under the owner's Decision 4 the draft of this folder (`draft/cfs_revision_draft.md`) was put in place as the canonical text, `semantics/claude_fable_semantics.md`, under a plain header. `scripts/place_canonical_text.py` writes that file from the draft, and its `--check` verifies it; from line 10 on the two files are the same line for line, so a draft line of the closing batch is that line of the canonical text. The text that the canonical file's path held before is kept unchanged as `semantics/claude_fable_semantics_first_text.md`. In every file of this folder, "the baseline" and `semantics/claude_fable_semantics.md (not edited)` in a header mean that first text. A later change to the text is a new amendments file here, a rebuild of the draft and a rebuild of the canonical file.
 
 ## 1. What this folder is
 

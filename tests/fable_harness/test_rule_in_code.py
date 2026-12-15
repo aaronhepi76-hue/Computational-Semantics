@@ -487,3 +487,19 @@ def test_t8_e1_row(name):
     short = [v.status if v.status != "refuted" else nc_clause(v, d) for v, d in got]
     assert got_v1 == v1
     assert short == [v2, v2j, v2r]
+
+
+def _square_root(org_id, y):
+    return {"org_id": org_id, "ports": {"x": "real", "y": "real", "s": "bool"},
+            "knobs": [{"comp_id": "K", "port_id": "s", "edit_id": "t", "values": [True], "baseline": [False]}],
+            "relations": {"Sq": f"x*x == 2 and y == {y}"}}
+
+
+@pytest.mark.parametrize("mode", [V1, ST, V2])
+def test_t9_approximated_value_is_named_beside_the_verdict(mode):
+    spec = {"target_org": _square_root("d", 0), "question": {"query": ["y"], "cfs_semantics_mode": mode},
+            "candidate": {"model_org": _square_root("e", 1)}}
+    v, d = run(spec)
+    assert v.status == "refuted"
+    assert d["approximate_values"]["d"]["x"] == "(root-obj (+ (^ x 2) (- 2)) 1)"
+    assert "approximate_values" not in run(c01(mode=mode))[1]

@@ -50,6 +50,7 @@ from fable_harness.kernel.finite_eval import (
 )
 from fable_harness.kernel.z3_compiler import (
     CompiledOrg,
+    reports_approximate_values,
     _z3_and,
     _z3_or,
     canonical_ground_val_key,
@@ -2284,6 +2285,7 @@ def _stage4_qf_witness_subst_cluster(
     return True, None, None
 
 
+@reports_approximate_values
 def verify_f1_portfolio(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,

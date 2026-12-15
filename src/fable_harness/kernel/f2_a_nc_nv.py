@@ -139,6 +139,7 @@ from fable_harness.kernel.finite_eval import (
 from fable_harness.kernel.roles import infer_respect
 from fable_harness.kernel.z3_compiler import (
     CompiledOrg,
+    reports_approximate_values,
     _z3_and,
     _z3_or,
     canonical_ground_val_key,
@@ -433,6 +434,7 @@ def _is_pure_lra_whole_system(
     return True
 
 
+@reports_approximate_values
 def check_f2_and_tau(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -2231,6 +2233,7 @@ def _compare_pair_query_answers(
     return True, None
 
 
+@reports_approximate_values
 def check_query_fidelity(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -6010,6 +6013,7 @@ def check_semantic_noncircularity(
     return v_sem if v_sem.status != "certified" else None
 
 
+@reports_approximate_values
 def check_account(
     co_d: CompiledOrg | OrganizationIR,
     co_e: CompiledOrg | OrganizationIR,
@@ -6825,6 +6829,7 @@ def check_identifiability(
     )
 
 
+@reports_approximate_values
 def check_dual_metamorphic(
     org_canon: CompiledOrg | OrganizationIR,
     org_obf: CompiledOrg | OrganizationIR,

@@ -1789,6 +1789,11 @@ def make_candidate_account(
         seed_gamma = cand1 or cand2 or cand3 or [model_org.components[0].comp_id]
     else:
         seed_gamma = list(dict.fromkeys(active_gamma))
+        if not seed_gamma:
+            raise CFSIRError(
+                "active_gamma was given empty; omit it to let the builder choose, "
+                "or name at least one component"
+            )
 
     if subnetwork_background is None and assembly_background is None:
         eff_gamma, sub_bg, asm_bg = partition_candidate_background(

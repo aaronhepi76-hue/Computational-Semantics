@@ -1572,6 +1572,7 @@ class CompactVerificationSpec:
     new_ledger_entry: ScopeLedgerEntry | None
     identifiability: list[dict[str, Any]] | None
     dual_metamorphic: dict[str, Any] | None
+    builder_notices: tuple[str, ...] = ()
 
 
 def _is_finite_port_sort(ps: PortSort) -> bool:
@@ -2859,6 +2860,16 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         dual_d["org_obf"] = load_compact_organization(dual_d["org_obf"])
         dual_norm = dual_d
 
+    builder_notices: list[str] = []
+    if isinstance(raw_cand, Mapping) and raw_cand.get("active_gamma") is not None:
+        supplied_gamma = list(dict.fromkeys(raw_cand["active_gamma"]))
+        if list(cand.active_gamma) != supplied_gamma:
+            builder_notices.append(
+                f"active_gamma supplied as {supplied_gamma} was checked as {list(cand.active_gamma)}; "
+                f"subnetwork_background {list(cand.subnetwork_background)}; "
+                f"assembly_background {list(cand.assembly_background)}"
+            )
+
     return CompactVerificationSpec(
         target_org=target_org,
         question=question,
@@ -2868,6 +2879,7 @@ def load_compact_spec(data: Mapping[str, Any]) -> CompactVerificationSpec:
         new_ledger_entry=new_entry_obj,
         identifiability=ident_norm,
         dual_metamorphic=dual_norm,
+        builder_notices=tuple(builder_notices),
     )
 
 

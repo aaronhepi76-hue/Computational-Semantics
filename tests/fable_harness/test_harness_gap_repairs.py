@@ -263,3 +263,16 @@ def test_r8_partition_map_normalized():
         QProd(kind="production", target_ports=["w"],
               partition_map=[([GroundReal(kind="real", num=1, den=2)], "low"),
                              ([GroundReal(kind="real", num=2, den=4)], "high")])
+
+
+def test_r9_empty_active_gamma_refused():
+    with pytest.raises(CFSIRError):
+        load_compact_spec({**C01, "candidate": {"active_gamma": []}})
+
+
+def test_r9_used_sets_reported():
+    b, v = account({**C01, "candidate": {"active_gamma": ["Bulb"]}})
+    d = details(v)
+    assert d["active_gamma"] == b.candidate.active_gamma
+    assert d["assembly_background"] == b.candidate.assembly_background
+    assert bool(b.builder_notices) == (b.candidate.active_gamma != ["Bulb"])

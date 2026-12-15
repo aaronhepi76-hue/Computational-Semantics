@@ -6316,6 +6316,9 @@ def check_account(
             "background_warnings": bg_warnings,
             "nc_failed_clause": d_nc.get("failed_clause"),
             "nv_defect_kind": d_nv.get("defect_kind"),
+            "active_gamma": list(cand.active_gamma),
+            "subnetwork_background": list(cand.subnetwork_background),
+            "assembly_background": list(cand.assembly_background),
         }
         if "unsat_cores" in d_a_det:
             details_ref["unsat_cores"] = d_a_det["unsat_cores"]
@@ -6352,6 +6355,9 @@ def check_account(
             "background_warnings": bg_warnings,
             "nc_failed_clause": None,
             "nv_defect_kind": None,
+            "active_gamma": list(cand.active_gamma),
+            "subnetwork_background": list(cand.subnetwork_background),
+            "assembly_background": list(cand.assembly_background),
         }
         if "unsat_cores" in d_a_det:
             details_un["unsat_cores"] = d_a_det["unsat_cores"]
@@ -6381,6 +6387,9 @@ def check_account(
         "background_warnings": bg_warnings,
         "nc_failed_clause": d_nc.get("failed_clause"),
         "nv_defect_kind": d_nv.get("defect_kind"),
+        "active_gamma": list(cand.active_gamma),
+        "subnetwork_background": list(cand.subnetwork_background),
+        "assembly_background": list(cand.assembly_background),
     }
     if "unsat_cores" in d_a_det:
         details["unsat_cores"] = d_a_det["unsat_cores"]

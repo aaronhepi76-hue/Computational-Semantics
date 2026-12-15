@@ -348,6 +348,9 @@ class CandidateAccountIR(StrictModel):
 - **Subnetwork Background-Coupling Flag (`CFS-S03`):** Computes whether any component in `subnetwork_background` shares a port with $V_\Gamma$ (`has_subnetwork_background_coupling`). When `True` under `strengthened_v1`, `check_account` Stage 1 enforces `Sol_{E|U}` with `subnetwork_background` and mandates quantifier-free folded forward `(F1)` checks over all $U \subseteq \Gamma$ rather than trusting singleton forward checks; `assembly_background` is included in `Sol_{E|Γ}` for `(F2)`/`(A)`/`NC-bg` while `(F1)` evaluates $\operatorname{Sol}^{\text{pure}}_{E|U}$ and `compose_transports` enforces Derivation 11 background compatibility $\operatorname{Sol}_{(E|\Gamma)|\lambda'(U)} = \operatorname{Sol}_{E|\lambda'(U)}$. `check_support` verifies $W$-independence of both background lists before enabling subset `(F1)` memoization.
 - **Ownership Gate (`Audit 01 C1`):** `author_boundary_tag == "outside_beta"` flags the candidate as an outside contribution (cannot satisfy owned `Build` / `(G)` / `(EK)` in `record_construction_witness`).
 
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> `make_candidate_account` refuses an `active_gamma` that is given and empty. When it is given and the candidate the builder returns has a different `active_gamma` (duplicates removed), the compact loader records the change in `CompactVerificationSpec.builder_notices`.
+
 ---
 
 ### 2.7 External Primitives ($\Theta$, $\mathcal N$), Indices, Provenance, Criticisms, Receipts, Standards & Verdicts
@@ -618,6 +621,9 @@ class VerdictEnvelope(StrictModel):
 3. **`"refuted"`:** Solver/validator refuted the claim with a concrete counterexample populated in `counterexample` (and serialized diagnostic detail in `details_json`).
 4. **`"unsettled"`:** Required external primitive ($\Theta$, $\mathcal N$) or declared input (`O`, `P`, `scope_exclusions`, `normal_conditions`, prior repertoire/history facts) is missing or incomplete; `unsettled_reasons` MUST list every missing dependency (`Audit 01 M1`).
 5. **`"timeout"`:** Verification exceeded `per_call_timeout_ms` (default `3000`) or `per_loop_timeout_ms` (default `5000`) or a `CFS-S12` configurable resource cap; `counterexample` MUST carry `TimeoutDiagnostic`.
+
+> **Amendment of 2026-12-15 (plan 2026-12-15-harness-gap-repairs, repair R9; entered under the owner's general instruction of 2026-12-15, not individually approved).**
+> The `details_json` of a `check_account` verdict reached after all its conjuncts have run (`"certified"`, `"refuted"` or `"unsettled"`, not an early exposure refutation or a `"timeout"`) names what was checked: `active_gamma`, `subnetwork_background` and `assembly_background` as used, and `cfs_semantics_mode`.
 
 ---
 

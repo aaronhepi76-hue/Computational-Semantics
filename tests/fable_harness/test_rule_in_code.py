@@ -526,3 +526,14 @@ def test_t10_strict_path_without_budget_at_the_recheck_times_out(monkeypatch):
     v, d = run(c01(mode=ST, assigns=None), "nc")
     assert v.status == "timeout" and d["cfs_semantics_mode"] == ST
     assert v.counterexample.stage == "nc_semantic_recheck"
+
+
+def test_fix_witness_needs_an_answer_at_the_unedited_pair():  # review point M6
+    spec = {"target_org": {"org_id": "ns2", "ports": {"sw": "bool", "lamp": "bool"},
+            "edits": [{"edit_id": "fix", "kind": "rel_replace", "repl": ["Src"]}],
+            "relations": {"Src": "sw and not sw", "Src@fix": "sw", "Bulb": "lamp == sw"},
+            "assigns": {"sw": "Src", "lamp": "Bulb"}},
+            "question": {"question_id": "q", "query": ["lamp"], "contract_pairs": ["id", "fix"], "cfs_semantics_mode": V2}}
+    v, d = run(with_judgment(spec), "nc")
+    assert v.status == "refuted" and d["failed_clause"] == "NC-3"
+    assert d["nc_rule"]["pairs_examined"]["fix,b0"] == "unedited_pair_no_solution"

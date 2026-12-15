@@ -49,7 +49,7 @@ def reference_rule(case, gamma, judgment, *, first_half=True):
     base = _answer(case, "id") if "id" in contract else None
     witness = base is not None and any(
         e != "id" and set(case["edits"][e]["repl"]) & set(gamma) and not set(case["edits"][e]["repl"]) & excluded
-        and _sols(case, e) and _answer(case, e) != base for e in contract)
+        and _sols(case, e) and _sols(case, "id") and _answer(case, e) != base for e in contract)
     if not witness:
         return ("refuted", "NC-3")
     if judgment is None:

@@ -4814,6 +4814,18 @@ def eval_noncircular(
             rc, thr, lim = _rem_nc_caps()
             if rc is None:
                 return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
+            s = z3.Solver(ctx=ctx)
+            s.set("timeout", max(1, int(rc.per_call_timeout_ms)))
+            s.add(_sol_e(env1, dom1, t1, sb, None))
+            rs = s.check()
+            if rs == z3.unknown:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr, limit_ms_hint=lim)
+            if rs == z3.unsat:
+                examined[key] = "unedited_pair_no_solution"
+                continue
+            rc, thr, lim = _rem_nc_caps()
+            if rc is None:
+                return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=True, limit_ms_hint=float(loop_cap))
             eq, thr2, lim2 = _pair_ans_eq_z3(ta, t1, sb, list(v_q_e) or read_ports, None, rc)
             if eq is None:
                 return _nc_timeout_verdict("nc_rule_witness", [key], throttled_by_loop=thr or thr2, limit_ms_hint=lim2)

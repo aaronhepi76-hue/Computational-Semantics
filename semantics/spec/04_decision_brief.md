@@ -670,6 +670,67 @@ Reading (the orchestrating session's; it was put to the owner in the conversatio
   only in its history; and the re-keying of the specs, the kernel and the tests to the
   canonical text, which is separate work (design, section 11).
 
+**Decision 5, 2026-12-15: an account that only restates the answer is excluded by a rule
+a machine can check.** The owner was told what the outside test report on the harness shows
+about the draft (`semantics/audit/13_harness_audit_package/02_mapping.md`, point H-01): the
+draft excludes an account whose answer moves only when it is overwritten, provided the
+component that fixes the answer is declared to assign the port the question reads. Where no
+component is declared to assign that port, or a component that does not constrain it is,
+only the restatement judgment stands in the way. The owner was asked "How should the
+tautology trick be excluded?" and offered two ways. The first: "By a rule a machine can
+check (my recommendation, given your worry about the verifier): every port a question reads
+must be assigned by a component, and a component may assign only ports its relation really
+constrains. This adds a well-formedness condition to organizations." The second: "By the
+restatement judgment: the text says the judgment decides such cases. This changes least in
+the theory, but the exclusion stays uncheckable without a human judgment." The owner
+answered:
+
+> A rule change first. Do the change and I'll get an army of LLMs to try to break if again
+> and bring you the results for further analysis.
+
+Reading:
+
+- The rule is chosen over the judgment. It goes into the text in the closing batch as
+  question R5.1, and into the kernel after that.
+- The owner's words do not fix the wording of the rule. The session told the owner the same
+  day that the rule as offered has a hole, and how it reads the answer; that reading is
+  ruling 1 of the closing batch, below. The owner had said not to wait for a reply.
+- "First" is read as: the rule now, and what the attack shows afterwards is a further
+  revision. The restatement judgment stays in the text for the cases the rule does not
+  decide.
+- The owner will have other LLMs attack the result and bring back what they find.
+
+**Decision 6, 2026-12-15: a creative critical episode is a complete critical episode.** The
+final check found that the text does not say whether a creative critical episode, which
+created knowledge reads, must be a complete critical episode (its finding FR-13). The owner
+was asked: "Must a "creative critical episode" be a complete critical episode (recognized
+difficulty, prior target, conjectural objection, content-sensitive response) that also
+contains new content?" The options were "Yes (my recommendation): it is what the name says
+and what batch 4 assumed. Derivation 10 must then state those four parts." and "No: created
+knowledge needs only new content connected to the inquiry, and nothing in the theory then
+reads the recognized-difficulty judgment." The owner answered:
+
+> And yes to the second question, although it should be relative to what the LLM already
+> knows and can verify externally -- which I suppose is already assumed.
+
+Reading:
+
+- Yes. It is question R5.3 of the closing batch.
+- "Relative to what the LLM already knows": the draft already says this. Newness is read
+  against the reasoner's own repertoire before the episode (draft lines 559 to 565), at the
+  claim's setting (the answer recorded for R4.6).
+- "And can verify externally": the newness clause does not say this. The session told the
+  owner the same day that it takes this to belong with criticism and not with newness. The
+  closing batch reports where the draft already makes criticism answer to something outside
+  the reasoner, and adds no new condition (ruling 3 of the closing batch). Whether the owner
+  means a further condition is open until the owner says so.
+
+In the same message the owner wrote: "Ok start with the gap filling. If you disagree with
+anything, please let me know now with an explanation why, then continue with the tautology
+patch and any others you've discovered." and "No need to wait for my response or permission
+since everything stays local for now." This is read as: the closing batch and the repairs to
+the code go ahead without further questions, inside this repository and its branch.
+
 ### Questions of the repair batches
 
 One row for each question that changes what the theory claims, entered when its batch's
@@ -677,6 +738,12 @@ analysis is done. The options and the reasoning are in the batch's analysis
 (`semantics/spec/05_revision/batch_N/01_analysis.md`); this table records what was asked
 and what was taken. "Left to the recommendation" means that the owner was not asked
 before drafting (Decision 4) and can reverse the answer.
+
+The rows R5.1 to R5.9 belong to the closing batch, which follows the final check and has no
+analysis. Their options and reasoning are in the final check
+(`semantics/spec/05_revision/final_check/`) and, for R5.1 and R5.2, in section 5 of
+`semantics/audit/13_harness_audit_package/02_mapping.md`. The owner answered R5.1 and R5.3
+(Decisions 5 and 6).
 
 | Id | Question in one plain sentence | Options | Answer taken | Whose answer | Settles |
 |---|---|---|---|---|---|
@@ -717,6 +784,15 @@ before drafting (Decision 4) and can reverse the answer.
 | R4.11 | Should problem-directed activity and recognized difficulty be tied to a question's obligations, or left in their ordinary sense and said to be so? | A: Tie them to addressing some question's obligations.; B: Say the words are read in their ordinary sense. | Option B, with the two judgments it leaves in ordinary words made declared inputs (ruling 3 of batch 4 below) | Left to the recommendation (default: least change); the owner can reverse it | register entry on the word problem |
 | R4.12 | Should enabling be defined as usability under enabling conditions, with executions counted among the physical module's admitted processes? | A: Close it as the text's own reading of enabling conditions gives it.; B: Leave it and narrow the derivation that every predicate is defined. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | register entry on enabling and execution |
 | R4.13 | Should the opening part's claim that question-finding is at least half of creativity be replaced by the body's structural claim? | A: Replace the quantity by the claim that finding and answering a question are on one footing.; B: Keep it and say it is not a measure. | Option A | Left to the recommendation (evidence of the owner's intent); the owner can reverse it | register entry on the quantity |
+| R5.1 | How is an account whose answer moves only when it is overwritten to fail non-circular dependence when the overwritten component is not declared to assign the port the question reads? | 1: The restatement judgment decides such a case, so a checker answers unsettled until the judgment is stated.; 2: A rule a machine can check: every port a question reads must be assigned by a component, and a component may assign only ports its relation really constrains.; 3: Make the witness clause semantic: the witnessing edit replaces no component whose relation constrains a read port, whatever the assignment says. | Option 2, in the owner's words "A rule change first", as ruling 1 of the closing batch reads it | The owner (Decision 5) | H-01 of `semantics/audit/13_harness_audit_package/02_mapping.md`; FC-08; cases F01 to F03 of the outside test report |
+| R5.2 | Against which pair is the change of answer under the witnessing edit measured, and must that pair be in the contract? | 1: Against the unedited pair at the same boundary, which must be in the contract.; 2: Against the unedited pair at the same boundary, in the contract or not.; 3: Against any pair of the contract at the same boundary. | Option 1 | Left to the recommendation (evidence of the owner's intent: the answer recorded for R1.1 reads role comparisons this way); the owner can reverse it | H-02 of the same report |
+| R5.3 | Must a creative critical episode, which created knowledge reads, be a complete critical episode that also contains new content? | Yes: it has a recognized difficulty, a target available before its criticism, a conjectural objection and a content-sensitive response, and Derivation 10 states them.; No: created knowledge needs only new content connected to the inquiry, and no claim then reads the recognized-difficulty judgment. | Yes, in the owner's words "And yes to the second question", with the owner's qualification read as ruling 3 of the closing batch says | The owner (Decision 6) | FR-13; the part of FC-15 and of Derivation 10 that waited on it |
+| R5.4 | What is the base of Attempt, the clause that a content is used to address a question, on which Derivation 6 rests? | A: A fact about the history, placed in the dependence order: the content is used on an active route of the episode in addressing the question, and nothing more is meant.; B: A declared input of the claim.; C: More than a fact of the history is meant, for example an aim the reasoner represents, and it gets a definition. | Option A | Left to the recommendation (default: least change; the final check's sceptic found that Derivation 6 holds on this reading); the owner can reverse it | FC-12; Derivation 6 |
+| R5.5 | Where Parts IX and X speak of a represented input, objection, connection, organization or target, is the representation relation (R) meant, or the operational sense in which a represented target is carried as input to another process? | A: The operational sense wherever the text makes no claim under (R), said phrase by phrase, so that no phrase gains a dependence on declared map classes or interpretations.; B: (R) throughout, so that reason use and Build read declared map classes and interpretations. | Option A | Left to the recommendation (default: least change; the final check found that every representation claim the text makes is already bound to (R), and that Derivation 6 holds on the operational reading); the owner can reverse it | FR-08; the second half of the sceptic's verdict on Derivation 6 |
+| R5.6 | Does the repertoire that newness reads consist of what the reasoner could deploy before the episode, so that a verdict of newness reads the inputs deployment needs for prior contents, and what makes a use respect nontrivial? | A: State what follows from the text as it stands: the repertoire is what the reasoner could deploy before the episode at the claim's setting, a verdict of newness is unsettled where it depends on a deployment input of a prior content that is not stated, and a nontrivial use respect is said by what the text already requires of a use task.; B: Read the repertoire without deployment: every content the reasoner held before the episode counts.; C: Make the repertoire a declared input of the claim. | Option A | Left to the recommendation (evidence: the answer recorded for R4.6 reads the repertoire as what the system could deploy at the claim's setting, and the owner's words in Decision 6, "relative to what the LLM already knows"); the owner can reverse it | FR-11 |
+| R5.7 | The word usable is said of an argument's application, of a receipt and of a task: what makes a receipt usable, and does (K2) govern receipts? | A: Keep the three uses apart in the wording, leave a receipt's usability as the text now gives it, by what it excludes, and do not extend (K2) to receipts.; B: Extend (K2) to receipts.; C: Give receipts a positive condition of usability of their own. | Option A | Left to the recommendation (default: least change; no derivation reads the difference); the owner can reverse it | FR-10 |
+| R5.8 | Must Part 0 itself say that some claims take stated inputs that are neither primitives, indices nor derived (the three declared judgments), or is Part 0 read with Part XIV's list? | A: Part 0 says it, in the theory's own voice.; B: Part 0 stays as it is and is read with Part XIV's list of declared inputs. | Option A | Left to the recommendation (it changes no claim of the body and removes a sentence that a reader of Part 0 alone would take to be false; it reverses the part of ruling 3 of batch 4 that kept draft lines 51 and 710 as they were); the owner can reverse it | FR-01 |
+| R5.9 | Must Part 0's sentence that the semantics represents the finding of a question carry the limit Derivation 5 states, that a question whose constraints are still open is not represented? | A: Part 0 states the limit.; B: Part 0 stays as it is (ruling 11 of batch 4). | Option A | Left to the recommendation (it changes no claim of the body; it reverses the part of ruling 11 of batch 4 that left the sentence); the owner can reverse it | FR-03 |
 
 ### Batch 1: rulings made in the owner's place
 
@@ -1350,3 +1426,38 @@ page.
 - **Cost.** Batch 4 used 1,329,783 agent tokens: the analysis 150,439; drafting and the
   sceptic 586,965; the repair round and its re-check 592,379. The four batches together used
   6,202,294.
+
+### Final check (run on 2026-12-14)
+
+Two readers read the whole draft, and a sceptic then judged what they rated serious. Their
+files are in `semantics/spec/05_revision/final_check/`.
+
+- **Derivations.** Derivations 1, 2, 3, 4, 5, 7, 8 and 9 hold. Derivations 6, 10 and 11 hold
+  only with a condition the text does not state. The sceptic tried Derivations 2, 3 and 5
+  again and confirmed them.
+- **Serious and standing after the sceptic.** FC-11: the sufficient condition for an inert
+  added pair fails whenever composition ties the added edit to edits already in the contract
+  (draft lines 572 and 803). FC-15 and FR-21: Derivation 10's closing paragraph concludes (G)
+  and (EK) from hypotheses that omit conjuncts those conclusions need (draft line 843).
+  FR-13, which the sceptic raised to serious: the text does not say whether a creative
+  critical episode is a complete critical episode. And Derivation 10 as a whole.
+- **Other findings.** Sixteen in the formal core (FC-01 to FC-16) and twenty-two in the rest
+  and the bookkeeping (FR-01 to FR-22), most of them moderate or minor.
+- **Recorded answers.** Thirty-seven were checked. Three are carried out only in part: R4.2,
+  R4.9 and R4.11.
+- **What follows.** The closing batch that the design provides repairs what stands. Because
+  serious points stand, the text is not put in place until that batch has run and its
+  sceptic has passed the repairs (Decision 4, item Y1).
+- **Cost.** 1,001,498 agent tokens, and 493,174 more for a first run that stopped at a usage
+  limit before it wrote anything.
+
+### Closing batch: rulings made in the owner's place, before the drafting
+
+The rule is the one stated for batch 1. The files of the closing batch cite these rulings by
+number. Each can be reversed by the owner.
+
+| No. | Ruling in one plain sentence | Ground | Carried out by |
+|---|---|---|---|
+| 1 | The owner's answer to R5.1 chooses a rule a machine can check and does not fix its wording, so the rule is drafted to meet five requirements: (a) it also excludes the case where the component declared to assign the read port constrains it only weakly and another component fixes the answer, so the exclusion reaches every component that fixes or restricts a port the question reads and not only the declared assigner; (b) "constrains" is defined exactly, and the definition says over which pairs it is taken; (c) where the rule cannot decide a case, for example a component whose relation depends on the read port but removes no solution of the organization, or an answer fixed through a chain of components, the text says so and leaves the case to the restatement judgment, with the verdict unsettled where that judgment is not stated; (d) every example that the text itself calls an account is checked against the rule and stays an account, or the text says what it must declare to be one; (e) the rule is stated so that a check of the kind the kernel now makes, which finds the ports a relation depends on over the pairs of the contract, drops a component whose relation is the full relation and tests again, can decide it on a finite organization, without the text being bent to that code, and each difference between the rule and the code goes to the harness follow-up. | The owner's words in Decision 5. The session's reply to the owner of 2026-12-15 gave (a), (b) and (c) with their reasons, and the owner had said not to wait for an answer. The mapping's point H-01 gives the options. If this reading is wrong, the amendments that rest on R5.1 are redone. | (entered when the batch has run) |
+| 2 | Every point of the final check that needs a choice gets an answer by the rule of choice and a row in the table of questions (R5.2 and R5.4 to R5.9); none is left open for the owner's reading except FC-02, which is a consequence of the answers recorded for R1.2 and R2.8 and is recorded without a change to the text. | Decision 4 as read: each question that changes what the theory claims gets the recommended answer and is recorded with its options, so that the owner can overrule it. This replaces the session's working note of 2026-12-14, which would have left FR-08, FR-10 and FR-11 open. | (entered when the batch has run) |
+| 3 | The owner's qualification to Decision 6 adds no condition to the text in this batch: "relative to what the LLM already knows" is what newness already says (draft lines 559 to 565, R4.6, R5.6); for "can verify externally" the drafter reports where the draft already makes criticism and its response answer to something outside the reasoner and may add a sentence that points there; and if carrying out the owner's words would need a new condition, it is set out as a new question for the owner and not drafted. | The owner wrote "which I suppose is already assumed", which asks for a check and not for a change. A new condition on created knowledge would change what the theory claims with no answer that covers it. | (entered when the batch has run) |

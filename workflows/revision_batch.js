@@ -332,6 +332,7 @@ Then a first-level heading with the title, one section per run named above, and 
 // Stages: drafting and repair
 // ---------------------------------------------------------------------------
 
+const ownerAnswered = (args.decisions || []).filter((d) => d.by === 'the owner').map((d) => d.id)
 const decisionLines = () => (args.decisions || []).map((d) => (d.by === 'the owner'
   ? `- ${d.id}. ${d.question} The owner's answer: "${d.answer}". Reading: ${d.reading}`
   : `- ${d.id}. ${d.question} Answer recorded, left to the recommendation: ${d.answer}. ${d.reading}`)).join('\n') || '- (none recorded)'
@@ -343,7 +344,7 @@ const objectionLines = () => (args.objections || []).length
 const HAPPENED = () => closing ? `WHAT HAS HAPPENED BEFORE THIS BATCH
 This is the closing batch, which the design provides after the final check (${design}, section 11). It is not one of the four batches, and it has no analysis stage. The four batches produced the draft. Two readers then read the whole of it: one the formal core with every derivation (${fcheck}/01_formal_core.md; its findings are FC-NN), the other the rest and the bookkeeping (${fcheck}/02_rest_and_bookkeeping.md; its findings are FR-NN). A sceptic judged what they rated serious (${fcheck}/03_verdicts.md). Those three files are the source for what each point of this batch is, why it stands and what a correct repair must do. A point that the sceptic judged stands as the sceptic states it: where the verdict is "stands with correction", the corrected statement replaces the reader's. A point that no sceptic judged is one reader's view: before a repair is drafted for it, it is put to the draft once more, and if it does not stand, nothing is drafted for it and it gets the outcome "does not stand", with the reason.
 
-The orchestrating session sorted the points this batch repairs into determined repairs (W${n}.k) and questions that change what the theory claims (R${n}.k). The owner asked not to be asked such questions first. So each question was settled by the rule that governs a recommended answer: ${RULE_OF_CHOICE}. The answer is recorded in the ledger (${ledger}, section 8, the table "Questions of the repair batches") as left to the recommendation, with the options it was chosen from, so that the owner can reverse it. The recorded answers are repeated here.
+The orchestrating session sorted the points this batch repairs into determined repairs (W${n}.k) and questions that change what the theory claims (R${n}.k). The owner asked not to be asked such questions first. So each question${ownerAnswered.length ? ' that the owner did not answer' : ''} was settled by the rule that governs a recommended answer: ${RULE_OF_CHOICE}. The answer is recorded in the ledger (${ledger}, section 8, the table "Questions of the repair batches") as left to the recommendation, with the options it was chosen from, so that the owner can reverse it.${ownerAnswered.length ? ` The owner answered ${ownerAnswered.join(' and ')} in the owner's own words, which the ledger records in the same section under "Decisions the owner has taken"; for those the owner's words decide, and the reading given with each is the orchestrating session's.` : ''} The recorded answers are repeated here.
 
 ${decisionLines()}
 

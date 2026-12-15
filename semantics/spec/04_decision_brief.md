@@ -1811,3 +1811,7 @@ spec or code.
   or after the specification; (10) what the "symbolic dictionary" is meant to be.
 - **Cost, on the harness measure.** Readers 195,086, 279,068 and 307,134; the check and
   summary 197,575; together 978,863.
+- **Answered by the owner on 2026-12-15 (question 10).** Asked whether the "symbolic
+  dictionary" means a representation language for conjectures that a proposer writes in, or
+  the machine's own internal repertoire that it builds and reorganises itself, the owner
+  answered: "The first one". The other nine questions are open.

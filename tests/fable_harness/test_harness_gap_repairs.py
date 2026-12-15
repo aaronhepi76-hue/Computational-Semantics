@@ -326,3 +326,38 @@ def test_r15_mutating_compiled_copy_is_refused():
     co.org.relations.pop()
     with pytest.raises(CFSIRError):
         check_identifiability(co, ["lamp"], "sw", obs_values=[True])
+
+
+def _strict_f01():
+    s = copy.deepcopy(F01)
+    s["question"]["cfs_semantics_mode"] = "strict_baseline"
+    return s
+
+
+def _undecided_answer(monkeypatch):
+    real = f2_mod.compute_effective_component_ports
+
+    def fake(co, comp_id, pairs, timeout_ms=3000):
+        if comp_id == "Answer":
+            return f2_mod.EffectivePortsResult("undecided", frozenset(), False, ())
+        return real(co, comp_id, pairs, timeout_ms=timeout_ms)
+
+    monkeypatch.setattr(f2_mod, "compute_effective_component_ports", fake)
+
+
+def test_i1_strict_recheck_timeout_carries_strict_mode(monkeypatch):
+    _undecided_answer(monkeypatch)
+    b = load_compact_spec(_strict_f01())
+    v = eval_noncircular(b.target_org, b.candidate.model_org, b.question, b.candidate, caps=CAPS)
+    assert v.status == "timeout"
+    assert v.counterexample.stage == "nc_semantic_recheck"
+    assert v.cfs_semantics_mode == "strict_baseline"
+    assert details(v)["cfs_semantics_mode"] == "strict_baseline"
+
+
+def test_i1_strict_recheck_timeout_through_check_account(monkeypatch):
+    _undecided_answer(monkeypatch)
+    _, v = account(_strict_f01())
+    assert v.status == "timeout"
+    assert "strengthened_v1" not in v.details_json
+    assert details(v)["cfs_semantics_mode"] == "strict_baseline"

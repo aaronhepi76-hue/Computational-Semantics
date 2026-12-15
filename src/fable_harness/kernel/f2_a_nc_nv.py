@@ -4678,7 +4678,13 @@ def eval_noncircular(
             )
             if sem_res is not None:
                 if sem_res.status == "timeout":
-                    return sem_res
+                    sem_diag = sem_res.counterexample
+                    return _nc_timeout_verdict(
+                        "nc_semantic_recheck",
+                        list(getattr(sem_diag, "partial_subset_checked", [])),
+                        throttled_by_loop=False,
+                        limit_ms_hint=float(getattr(sem_diag, "limit_ms", call_cap)),
+                    )
                 sem_refutes = sem_res.status == "refuted"
         warnings: list[str] = []
         if ncpp_res.status == "refuted" or sem_refutes:
@@ -5657,6 +5663,7 @@ def check_semantic_noncircularity(
     claim_name: str = "eval_noncircular",
 ) -> VerdictEnvelope | None:
     """Re-verify NC++ on semantically trimmed footprints/tautologies under strengthened_v1."""
+    t0_recheck = time.perf_counter()
     active_caps = caps if caps is not None else KernelResourceCaps()
     active_mode = _resolve_semantics_mode(question, cand, cfs_semantics_mode)
     if active_mode != "strengthened_v1":
@@ -5701,7 +5708,6 @@ def check_semantic_noncircularity(
             if a != id_d and a in tau_map and tau_map[a] in co_e.edits:
                 edited_e_comps.update(co_e.edits[tau_map[a]].repl)
 
-    t0_recheck = time.perf_counter()
     decided_so_far: list[str] = []
 
     def _recheck_timeout() -> VerdictEnvelope:

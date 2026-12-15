@@ -4,6 +4,14 @@ All notable changes to the research corpus and its method. Newest first.
 
 ## 2026-12-15
 
+### Research note 33: "hard to vary" as a criterion for explanations
+- `research_notes/Symbolic cognition across minds and machines/33_hard_to_vary_explanation_criteria.md`
+  (draft, 60 cited works, all awaiting verification): what Deutsch means by an explanation being
+  hard to vary, the published analyses and the one published critique, the neighbouring criteria,
+  and the mechanical procedures that vary or remove parts of a structured object and observe what
+  breaks. It ends with nine separately testable conditions and a list of what the literature says
+  cannot be captured mechanically. Not yet merged into the bibliography, matrix or chapters.
+
 ### Audit of the construction side of the semantics
 - `semantics/audit/15_construction_side/`: three independent readers' reports (what the canonical
   text says of how questions, conjectures and accounts are produced; what the harness code and its

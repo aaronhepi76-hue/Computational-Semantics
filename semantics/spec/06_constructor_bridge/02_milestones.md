@@ -2,7 +2,7 @@
 title: "Constructor bridge 02: milestones for building the constructor, in order, each with a test"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after two rounds of audits; in the second, an agent built M1 and M5 as first written, and the one-target construction now in M1 and M5 was tried on the present checker (scripts and outputs kept with the second round's audits, folders build/ and try/). Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after three rounds of audits; in the second, an agent built M1 and M5 as first written, and the one-target construction now in M1 and M5 was tried on the present checker (folders build/ and try/ of the second round); in the third, the try was re-run with probe worlds and its anchor map and M5's rule were swapped (folders rerun/ and swap/ of the third round). Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -15,9 +15,8 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 
 # Constructor bridge 02: milestones
 
-Each milestone says what is built, what it takes in and puts out, a test that tells whether it is done, what it
-leaves out, and what on file shows an agent of the kind that builds this repository can do it, and what does not.
-A step whose method is not known is in section 7 of the theory, not here.
+Each milestone says what is built, what it takes in and puts out, a test, what it leaves out, and what on file
+shows an agent can do it, and what does not. A step whose method is not known is in theory section 7.
 
 Rules for every milestone:
 
@@ -44,17 +43,19 @@ cde389c2e4dba916, `lang1b.py` 87d14803a66eeb9c, `statements.l1` 5e8237bdb0029d0d
 cde952cffcfbe85b), compiled as one target with one question per world. M4 adds X009's two-locus worlds on the
 runner side.
 
-- For it: it is the only case on file with a family of worlds, two rival accounts and code; compiled as one
-  target it is the one place where the text's own \(\operatorname{Pres}\) has been computed, and where the
-  checker's verdicts depend on the worlds (the try, theory section 4.4).
-- Against it: the target and the worlds were written by someone holding the gene-level theory (C002, C013), so
-  G passes as a relation compared with itself; its content is about O. Every available reader holds the answer,
+- For it: it is the only case on file with a family of worlds, two rival accounts and code, and the one place
+  where the text's own \(\operatorname{Pres}\) has been computed with the present checker (the try, theory
+  section 4.4). It tests machinery: that compiles load and run, that \(\operatorname{Pres}\) and the marks are
+  computed, and that a refutation at a state no world has is reported as one.
+- Against it: on F1 the checker separates only the worlds the runner separates, under one anchor map chosen
+  after the first encoding showed nothing; every refutation is at a state no world has and every certificate
+  compares a relation with itself. So F1 carries no content about G or O, and no milestone using it tests for
+  any. Its target and worlds were written by an answer holder (C002, C013; Q001). Every available reader holds the answer,
   so it cannot test the parser's independence (M8). And it is the case the owner, told of it, questioned.
 
 **Alternative: Derivation 10** (lines 835 to 847). Its target was written by the text, not by an answer holder;
-it has two candidates (\(S_0\), selected, which no member of its population survives on the extended history,
-line 841; \(S_1\), constructed), a rival (\(S_1\) with its two things' labels exchanged, line 845), two
-contracts that separate them, and built witnesses (`tests/fable_harness/test_w1_deriv10.py`, manifest rows
+it has two candidates (\(S_0\) selected, \(S_1\) constructed), a label-swap rival (line 845), and built
+witnesses (`tests/fable_harness/test_w1_deriv10.py`, manifest rows
 W1-01 onwards present). It has no family of worlds. It could replace F1 in M1 to M3 (compile, record,
 replay) as a non-circular companion, with F1 kept for M4 to M7.
 
@@ -67,7 +68,8 @@ so that no proposer or reader holds the answer.
   argument (it hard-codes `strengthened_v1` twice) and returning, per verdict, the relations compared and the
   conjunct statuses; (b) a one-target compile of W1 to W5 as in the try: parameters as components at W0's
   values, one joint edit per world, one question per world with contract {identity, that world's edit}, bounds
-  in [0, 1] written into each update relation on both sides, and an anchor map stated in a file before the run.
+  in [0, 1] and a positivity bound (mean survival above zero) written into each update relation on both sides,
+  and an anchor map stated in a file before the run.
 - **Takes in:** the four X008 files above (digests asserted); the checker at a named commit, in both modes.
 - **Puts out:** a table per compile: each cell's status, conjunct statuses, the pair at which a refutation was
   decided and its witness, and the *same relation* mark (theory, section 4.6).
@@ -78,14 +80,19 @@ so that no proposer or reader holds the answer.
   lines 107 and 108 for the two that carry a line), W7 (one), M (one), Xb (three, lines 33 to 35), as in X008's
   output files; a refusal for a missing line carries none. In `strengthened_v2`, every cell has
   `NonCircular` false with `read_port_assigned` (read from the conjunct statuses, not the envelope's single
-  counterexample). (b) The one-target compile, both modes: G certified in W1 to W5, every cell *same relation*;
-  O, anchored to the target's update and passing-share component, certified in W1 and W5, refuted in W2, W3 and
-  W4, each decided at that world's own edit; the alternative anchor maps in the try's file give their filed
-  verdicts.
+  counterexample). (b) The one-target compile, both modes, reproduces a choice made after the
+  fact, so it checks machinery only: G certified in W1 to W5; O, anchored to the target's update and the
+  passing-share component, certified in W1 and W5, refuted in W2, W3 and W4 at each world's own edit, with
+  conjunct statuses (in W2, `NonVacuous` and `NonCircular` false as well); every certified cell, O's in W1 and
+  W5 included, marked *same relation* as computed on the target side after the transport; every refutation's
+  witness reported as no world's state. The seven anchor maps of the third round's swap (`swap/results_runs.md`)
+  give their filed verdicts. Two probe worlds give O certified (cost varied alone) and refuted (share 51/100,
+  start 1/2). Timeouts are recorded as such, and the test re-runs a timed-out cell once. One further map, stated before any run by someone
+  other than the try's writer with its expected verdicts filed, is run and reported whatever it gives.
 - **Left out:** any change to X008's parser; worlds outside one target (W6, B1); the unchecked ledger and the
   other columns of X008's README.
 - **Shown doable by:** an agent built (a) from the first draft in about 245 lines with one cell wrong in the
-  draft, not the code (54 of 67 belongs to Ob); the try built (b) in about 200 lines, ten checks in about 3
+  draft, not the code (54 of 67 belongs to Ob); the try built (b) in about 200 lines, ten checks in 2 to 3
   seconds. Not shown: (b) from a stated specification by someone other than its writer.
 
 ## M2. Specify the language and the record, and audit the specification
@@ -114,9 +121,8 @@ so that no proposer or reader holds the answer.
   (b) adding W3′ (W3 with passing 6/10 for 9/10) and running *vary* reports new cells for W3′ only, every earlier
   event's digest unchanged; (c) an event without writer or boundary tag is refused; (d) an edit of an earlier
   event is refused; (e) dropping a world from a stated set of jobs after a result is recorded as a new index,
-  and the old index's verdicts stay readable. The built scope ledger (`ScopeLedgerEntry`,
-  `ir/primitives.py` line 354; `ScopeAndNormalLedger.evaluate_append`, line 413) may classify that transition,
-  with world ids written as contract-pair strings; verdicts are kept by the record, not the ledger. Its rule is
+  and the old index's verdicts stay readable. The built scope ledger (`ir/primitives.py` lines 354,
+  413) may classify that transition; verdicts are kept by the record. Its rule is
   the owner's open item A13.
 - **Left out:** provenance classification; search over the record; the timing of a family of operators (S-5).
 - **Shown doable by:** nothing on file replays from a log; the sessions' log had no tags and was edited in place
@@ -129,7 +135,7 @@ so that no proposer or reader holds the answer.
   the runner transmits in that world (the haplotype at recombination 0).
 - **Takes in:** X009's worlds and Gm, Gl, Gh as account blocks.
 - **Done when:** X009's part A table is reproduced from the language (Gm 0 of 600; Gl and Gh with the filed
-  counts, for example 60 of 60 at r = 0.01 and 24 of 26 at r = 0.5 in world L); Gm marked by its quantity; Gh
+  counts, for example in world L, Gl and Gh 60 of 60 at r = 0.01, and Gl 24 and Gh 26 of 60 at r = 0.5); Gm marked by its quantity; Gh
   marked in the r = 0 worlds; Gl in E0 and N and Gh in E0, which fail 0 of 60 there, not marked.
 - **Left out:** rule R (X009 part B), written by the answer holder; epistasis.
 - **Shown doable by:** X009's arithmetic, in plain code outside L1, re-run by an auditor. Not shown: a two-locus
@@ -158,13 +164,16 @@ so that no proposer or reader holds the answer.
   worlds and marks.
 - **Done when:** with expectations filed first: \(\operatorname{Pres}(\{W1,W5\})=\{G,O\}\) and
   \(\operatorname{Pres}(F)=\{G\}\) for every filed \(F\) holding one of W2 to W4, with G's column all *same
-  relation*; runner relation on F1, Ob out at W2 to W4 and W6, Cb out at W2 to W6, Gb kept in W0 to W6, W5 the
+  relation*, and O's in W1 and W5 also, so no certified cell carries content; runner relation on F1, Ob out at W2 to W4 and W6, Cb out at W2 to W6, Gb kept in W0 to W6, W5 the
   only world separating Ob from Cb; B1 not comparable; on M4's worlds, the filed outcomes; hand-made tables with
-  known answers pass.
+  known answers pass. A case where the two relations disagree, filed first, shows that they are kept apart
+  (the F1 subsets cannot: merged and separate agree on all 31, third round's swap): M1(a)'s
+  `strengthened_v2` cells, which refute G in W1 to W5 with `NonCircular` false, beside the runner cells, where
+  G holds; the report keeps G in the runner column and out of the checker column, and no merged row exists.
 - **Left out:** supports and critical blocks (lines 410, 416), which need subset verdicts (spec 03 §6.2;
   manifest W4-02, W4-03 pending).
-- **Shown doable by:** an agent built the runner half of the first draft in about 130 lines and 0.1 s of tests,
-  and named the eight decisions settled above; the try computed \(\operatorname{Pres}\) from ten checks.
+- **Shown doable by:** an agent built the runner half of the first draft (about 130 lines) and named the
+  decisions settled above; the try computed \(\operatorname{Pres}\) from ten checks.
 
 ## M6. Operators that vary without reading how a variant fares
 
@@ -172,7 +181,9 @@ so that no proposer or reader holds the answer.
   stretch or span), applied only to a family stated as an event before any run; a test that the operator module
   cannot read a verdict. A changed stretch or span is recorded as proposed until stated (Q003's assumption).
 - **Takes in:** the gene-level account and its rivals as named options (the fifteenth session's move 2); M1(b)'s
-  worlds; M4's worlds; one new world with drive and linkage, its coming-apart detected by X003's definition A.
+  worlds; M4's worlds; one new world with drive and linkage, its coming-apart detected by X003's definition A over a
+  family of states that is a stated input (X003 found none over its 16 states and 8 of 24 once 8 low-frequency
+  states were added; C013).
 - **Done when:** every stated variant runs or is refused by name; M5's tables are produced; the report states
   how many variants tie in every world, and, for each world filed as contrary, whether any variant within the
   family's stated small edits survives it and the rest (note 33's item 4 at the family's level); the module
@@ -184,15 +195,18 @@ so that no proposer or reader holds the answer.
 ## M7. How much of a claim the present checker can settle
 
 - **Built:** X010's 30 grain-claim checks written again with anchor lists (`lam`; `formula_parser.py` lines
-  2824 to 2831) and with bounds written into each relation, as in the try; the anchor maps stated in a file first.
+  2824 to 2831) and with bounds and a positivity bound written into each relation; the anchor maps stated in a file first, both
+  by a person and by the footprint rule of theory section 4.3.
 - **Puts out:** per check, the verdict, the pair it was decided at, and what it turned on.
 - **Done when:** all 30 are run and each is classed as settled at a world's own edit, decided at the identity pair
   by the relations' form, turning on the edit or the contract rather than the claim (as Gm's six refusals in
-  X010 did), or timed out, with the expected count filed first. Either outcome completes the milestone; the
-  count decides whether A009's query kind goes to the owner.
+  X010 did), or timed out (timeouts re-run once and recorded; they are not deterministic), with the expected count
+  filed first, and each refutation's witness reported as a world's state or not. The verdicts under the
+  footprint rule's maps are compared with those under the stated maps. Either outcome completes the milestone;
+  the count decides whether A009's query kind goes to the owner.
 - **Left out:** any change to the kernel.
-- **Shown doable by:** the try's bounds in relations moved every witness into range on one-locus worlds. Not
-  shown: two-locus worlds compiled this way.
+- **Shown doable by:** the try's bounds in relations put witnesses' values in [0, 1] on one-locus worlds, but
+  admitted the empty population. Not shown: two-locus worlds compiled this way.
 
 ## M8. The parser: words into statements
 

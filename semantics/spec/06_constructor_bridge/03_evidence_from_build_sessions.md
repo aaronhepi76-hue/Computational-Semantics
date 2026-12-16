@@ -2,7 +2,7 @@
 title: "Constructor bridge 03: findings from the build sessions of 2026-12-16 that the theory and the milestones rest on or that cut against them"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A), and section 6 reports the second round's trials of the proposal itself; every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A), and sections 6 and 6a report the second and third rounds' trials of the proposal itself; every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -27,14 +27,18 @@ Cost, as the brief records it: a reader as served cost about 119,000 tokens on a
 which about 66,000 were there before it opened its sheet; a session cost about 217,000.
 
 The brief also carries, in summary, the findings of an earlier trial on the same day; the details below (two
-problems, the judges) are from that trial's own report, in the same untracked area. It was a trial of a
+problems, the judges) are from that trial's own report (`.superpowers/audit/2026-12-16-counter/report.md`,
+untracked). It was a trial of a
 procedure for proposing explanations to small invented problems with a sealed answer (two problems; two writers of different model
 families; one or two runs a cell; one blind judge a problem). Plain proposing gave one explanation a run; the
 procedure gave three or four, of two to four kinds; it found no more of the hidden mechanism than a one-line
 instruction; no arm found one essential part of the harder problem; a list of guesses first did not help;
 one call per way of varying cost four to six times the tokens for no more variety; no arm invented an
-observation. A criticism method run three times on one explanation moved it toward saying less: wrong
-predictions on held-back cases became no prediction, not right ones. That trial's report was not audited here.
+observation. The report's own limits: false claims rose with the number of candidates, about two a candidate on
+one problem; the other problem was too easy (every run stated all four parts), so it cannot show whether the
+procedure helps find anything. The brief adds (`brief/02_what_is_known.md`, lines 60 to 61), not from that
+report, that a criticism method run three times on one explanation moved it toward saying less: wrong
+predictions on held-back cases became no prediction, not right ones. That trial was not audited here.
 
 ## 2. The language and the gene-level case (sessions 1 to 10)
 
@@ -61,7 +65,7 @@ loses the blending world for the organism rivals. Its own reading: G's claim hol
 how a copying world is run, and its certificates carry nothing (result 2; C005); its checkable content is
 relative to the rival and to the family, which the session wrote (C002, C013); the primitives are the world description's vocabulary (C018). *Re-run for this
 file* on the present checker in its default mode `strengthened_v1`, from a scratch copy: same compile-down
-verdicts (W1 to W5; W0 is the base and is not compiled), in about 5 seconds. An auditor's re-run with the mode
+verdicts (W1 to W5; W0 is the base and is not compiled), in 2 to 3 seconds. An auditor's re-run with the mode
 set to `strengthened_v2` refuted all ten cells at non-circular dependence, for want of a declared assigner.
 *Found in round 2:* the compile made each world its own target with one edit per differing parameter, so no
 pair set drive and cost together and W3's coming-apart state never reached the checker; the target's update
@@ -116,7 +120,9 @@ classified as generated. Against: a free copy grain overfit a frequency-dependen
 chooses among parts the world description names and does not invent one (C009).
 
 **X003 and X004 (session 3).** A mechanical definition of the two interests coming apart (observed change against
-organism accounting) flagged 0 of 15 organism-only worlds and 13 of 15 drive worlds. A token-factorising
+organism accounting) flagged 0 of 15 organism-only worlds and 13 of 15 drive worlds. Its first miss: in a weak-drive world with costly
+DD it flagged nothing over the 16 states written for another purpose, and 8 of 24 once 8 low-frequency states
+were added; the family of states decided what could be found (C013). A token-factorising
 operator fitted Mendelian and drive tables and refused blending, uniparental and 40 random tables, but had to be
 told the arity and the hidden splitting: it checks a proposed part, it does not propose one (C014).
 
@@ -228,16 +234,33 @@ among options a reader had listed, which audit B calls the "nearest thing to a p
   W5 and refuted in W2, W3 and W4 at each world's own edit. Anchored to every parameter component, O is refuted
   everywhere at the identity pair. Bounds written into the update relations move every witness into range;
   bounds in the model's background alone made G fail too. The target, worlds and anchor maps were written by the
-  writer of this proposal, who holds the gene-level theory.
+  writer of this proposal, who holds the gene-level theory, and the second anchor map was chosen after the first
+  encoding had shown nothing, with no expectations file (its expected outcome is the question in the script's header).
+
+## 6a. Trials of this proposal (round 3, not build sessions)
+
+- **The try re-run with probes** (the third round's evidence reader; re-run again for the third revision, same
+  output). O's refutations all have one witness, frequency 3/4, homozygote fitnesses 0, heterozygote 1/2, with
+  the world's own passing share: no world's state. Probe worlds varying cost alone or heterozygote fitness alone
+  certify O; one with share 51/100 refutes it. So under the anchor map the verdict turns on the passing share
+  alone, and separates the worlds the runner already separates. A positivity bound changes no verdict; the
+  all-parameter map's witness is an empty population; one re-run gave a refutation where the filed run timed
+  out. Computed after the transport, O's W1 and W5 certificates compare a relation with itself.
+- **Swaps** (the third round's swap reader; two runs repeated for the third revision). The anchor list, not
+  dropping the port, is what makes O's verdicts depend on the worlds: X008's O exactly, under the same map,
+  gives the same verdicts. Of seven maps, only that one does; the others refute O everywhere at the identity
+  pair. A rule over footprints that reads no verdict gives that map for O and the glossary map for G (tried on
+  these two only). On F1's 31 subsets the merged relation and the separate ones never differ, in either mode, so
+  F1 cannot test M5's rule against merging.
 
 ## 7. Which claims of the other two files rest on what
 
 | Claim | For it | Against it |
 |---|---|---|
-| The checker compares mechanisms; how a theory is compiled decides what it says (theory §3, §4.4) | X008 as compiled; the one-target try; X010 | the try's target and anchor maps were written by an answer holder; C022 |
+| On F1 the checker adds nothing the runner shows; compile and anchor map decide its verdicts (theory §3, §4.4) | X008 as compiled; the try; the round 3 probes and swaps; X010 | one case; target, worlds and map written by an answer holder, map chosen after the fact; C022 |
 | Inputs left to the builder let the answer in (theory §3, §4.3) | C002 to C024 as listed; C028 (one same-words case) | C030 is a choice of what to run, not of how to translate; untested the other way |
 | The language's line kinds each do work (theory §4.1) | X008; X009 (outside L1; 28 non-trivial cells for R); X020 | X011 result 3 ("noise"); X013 (base-dependent split); C006, C018, C019 |
-| The model as parser, without the answer (theory §4.2) | D013, C028; X018 readers differ by tens | cost; readers are the same model; C023; every reader holds the gene-level answer |
+| The model as parser, without the answer (theory §4.2) | D013, C028; X018 readers differ by 3.3 and 17.5 | cost; readers are the same model; C023; every reader holds the gene-level answer |
 | Variation blind to fit; retention by the text's Pres and the runner relation (theory §4.4) | X021's pairing; X009 part B; X002; the try | X020 crossing found nothing the translator had not joined; on the bench retention was by fit; C029; C032 devised after the results |
 | Recombination does not make a part (theory §5) | both audits; A012 | edge: X021's mother's kind; drive in mothers only (audit B) |
 | The record carries replay and tags (theory §4.5) | the index carried sixteen sessions; auditors re-ran programs | no author or boundary field; two in-place edits; no replay |

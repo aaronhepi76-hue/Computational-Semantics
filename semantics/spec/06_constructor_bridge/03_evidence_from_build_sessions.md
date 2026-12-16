@@ -2,7 +2,7 @@
 title: "Constructor bridge 03: findings from the build sessions of 2026-12-16 that the theory and the milestones rest on or that cut against them"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A); every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A), and section 6 reports the second round's trials of the proposal itself; every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -50,20 +50,24 @@ about theories.
 language (problem, world, account), about 15 lines an account and 10 a world, with a strict parser that
 refuses unknown or missing lines by name, runners for copying and blending worlds, claim checks over a family
 of eight worlds, compile-down of one-generation two-allele instances to the checker, an unchecked ledger and an
-append-only record. Results: G's claim holds wherever it applies; O's fails 54 of 67, 80 of 80, 80 of 80 and
-20 of 120 one-generation checks in W2, W3, W4, W6; in W3 the driving variant fixes while mean survival falls
+append-only record. Results: G's claim holds wherever it applies; O's fails 54 of 80, 80 of 80, 80 of 80 and
+20 of 120 one-generation checks in W2, W3, W4, W6 (the README's 54 of 67 is part B's Ob, whose check skips a
+variant once it is lost); in W3 the driving variant fixes while mean survival falls
 from 0.995 to 0.5; the checker certified G in W1 to W5 and refuted O in W2 to W4. In part B, with no
 quantities supplied, each account defined its quantity in one line and the verdicts were reproduced exactly; a
-third reading (carriers counted once, Cb) also failed at W5, 40 of 80. Misses the session reported: refusals
+third reading (carriers counted once, Cb) also failed at W5, 40 of 80, and at W6, 21 of 120. Misses the session reported: refusals
 name the language's own lines and steer toward its form (C019); a transient spread in W6 gets no reading; part B
 loses the blending world for the organism rivals. Its own reading: G's claim holds everywhere because it is
-how a copying world is run, and its certificates carry nothing (result 2; C005): the compile-down target is
-written with the same copying relation as G (`lang1.py`, `org("", True)`), so the checker's content is O's
-refutations; so its checkable content is relative to the rival and to the family, which
-the session wrote (C002, C013); the primitives are the world description's vocabulary (C018). *Re-run for this
+how a copying world is run, and its certificates carry nothing (result 2; C005); its checkable content is
+relative to the rival and to the family, which the session wrote (C002, C013); the primitives are the world description's vocabulary (C018). *Re-run for this
 file* on the present checker in its default mode `strengthened_v1`, from a scratch copy: same compile-down
 verdicts (W1 to W5; W0 is the base and is not compiled), in about 5 seconds. An auditor's re-run with the mode
 set to `strengthened_v2` refuted all ten cells at non-circular dependence, for want of a declared assigner.
+*Found in round 2:* the compile made each world its own target with one edit per differing parameter, so no
+pair set drive and cost together and W3's coming-apart state never reached the checker; the target's update
+was G's relation, and where passing is not varied O's as well, so seven of the ten cells compare a relation
+with itself; O's three refutations were decided at the identity pair with a witness frequency of 2 (a trial
+build of the first milestone and a re-run by the second round's reader of the text and code).
 
 **X009 (session 7).** Two loci with recombination. A statement that reads a gene's success off the run's state
 (Gm) failed 0 of 600 checks; statements that name a grain and use its own effect (Gl, locus; Gh, haplotype)
@@ -210,16 +214,32 @@ among options a reader had listed, which audit B calls the "nearest thing to a p
   (observed targets need a declared tolerance) is open. Q008 (filed by session 16 from an auditor): does a
   theory joined by a translator or the layer from stated parts count as produced?
 
-## 6. Which claims of the other two files rest on what
+## 6. Trials of this proposal (round 2, not build sessions)
+
+- **A trial build of M1 and M5 as first drafted.** M1's test failed on one cell, copied wrong into the draft
+  (54 of 67 for O); every other cell matched X008. M5's runner half passed on F1; its builder had to decide eight
+  matters the draft left open, two of which changed which accounts survive. The second milestones draft settles
+  them.
+- **The one-target try.** X008's W1 to W5 written as one target, one joint edit per world, one question per
+  world, one model and transport per account: loads and runs on the present checker in both modes, ten checks
+  in about 3 seconds. With O written as X008 wrote it, every world gives the same verdicts (G certified, O
+  refuted at the identity pair), so \(\operatorname{Pres}(F)=\{G\}\) for every \(F\). With O written without the
+  passing-share port and anchored to the target's update and passing-share component, O is certified in W1 and
+  W5 and refuted in W2, W3 and W4 at each world's own edit. Anchored to every parameter component, O is refuted
+  everywhere at the identity pair. Bounds written into the update relations move every witness into range;
+  bounds in the model's background alone made G fail too. The target, worlds and anchor maps were written by the
+  writer of this proposal, who holds the gene-level theory.
+
+## 7. Which claims of the other two files rest on what
 
 | Claim | For it | Against it |
 |---|---|---|
-| A theory is claims over a family; the checker checks mechanisms (theory §3) | X008 (O's refutations), X010 | C005 (G's certificates carry nothing); C022 (the encoding may be the fault; X010 chose the glossary form) |
+| The checker compares mechanisms; how a theory is compiled decides what it says (theory §3, §4.4) | X008 as compiled; the one-target try; X010 | the try's target and anchor maps were written by an answer holder; C022 |
 | Inputs left to the builder let the answer in (theory §3, §4.3) | C002 to C024 as listed; C028 (one same-words case) | C030 is a choice of what to run, not of how to translate; untested the other way |
 | The language's line kinds each do work (theory §4.1) | X008; X009 (outside L1; 28 non-trivial cells for R); X020 | X011 result 3 ("noise"); X013 (base-dependent split); C006, C018, C019 |
 | The model as parser, without the answer (theory §4.2) | D013, C028; X018 readers differ by tens | cost; readers are the same model; C023; every reader holds the gene-level answer |
-| Variation blind to fit; retention (theory §4.4) | X021's pairing; X009 part B; X002 | X020 crossing found nothing the translator had not joined; retention was by fit, not Account; C029; C032 devised after the results |
+| Variation blind to fit; retention by the text's Pres and the runner relation (theory §4.4) | X021's pairing; X009 part B; X002; the try | X020 crossing found nothing the translator had not joined; on the bench retention was by fit; C029; C032 devised after the results |
 | Recombination does not make a part (theory §5) | both audits; A012 | edge: X021's mother's kind; drive in mothers only (audit B) |
 | The record carries replay and tags (theory §4.5) | the index carried sixteen sessions; auditors re-ran programs | no author or boundary field; two in-place edits; no replay |
-| F1 as a machinery fixture (milestones) | X008 re-run | C002, C013; C005; not chosen by the owner |
+| F1 as a machinery fixture (milestones) | X008 re-run; the try | C002, C013; C005; not chosen by the owner; Derivation 10 is non-circular |
 | Each milestone can be built by such an agent | X008, X009, X010, X020, the index | X011 count; C028; two-locus runner, computed flag, replay and world lines for the bench are not on file |

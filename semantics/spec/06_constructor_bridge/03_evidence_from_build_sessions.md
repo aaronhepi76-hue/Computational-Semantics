@@ -2,7 +2,7 @@
 title: "Constructor bridge 03: findings from the build sessions of 2026-12-16 that the theory and the milestones rest on or that cut against them"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Read from the build sessions' workspace, which is kept outside the repository: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A); every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A); every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -21,13 +21,14 @@ second session on, one of a set of working rules of the owner's for the step it 
 event-log index of accounts (A), criticisms (C), experiments (X), decisions (D), questions for the owner (Q)
 and session notes (S); each entry has a file, and the index is generated from the log. Two auditors read
 sessions 11 to 15 after the fifteenth ended; a sixteenth session worked after the audits. The workspace is
-kept outside the repository; this file is where a reader of the repository finds what was found.
+in the working tree but not tracked by git; this file is where a reader of the repository finds what was found.
 
 Cost, as the brief records it: a reader as served cost about 119,000 tokens on average in sessions 11 to 14, of
 which about 66,000 were there before it opened its sheet; a session cost about 217,000.
 
-The brief also carries the findings of an earlier trial, on the same day, of a procedure for proposing
-explanations to small invented problems with a sealed answer (two problems; two writers of different model
+The brief also carries, in summary, the findings of an earlier trial on the same day; the details below (two
+problems, the judges) are from that trial's own report, in the same untracked area. It was a trial of a
+procedure for proposing explanations to small invented problems with a sealed answer (two problems; two writers of different model
 families; one or two runs a cell; one blind judge a problem). Plain proposing gave one explanation a run; the
 procedure gave three or four, of two to four kinds; it found no more of the hidden mechanism than a one-line
 instruction; no arm found one essential part of the harder problem; a list of guesses first did not help;
@@ -35,7 +36,7 @@ one call per way of varying cost four to six times the tokens for no more variet
 observation. A criticism method run three times on one explanation moved it toward saying less: wrong
 predictions on held-back cases became no prediction, not right ones. That trial's report was not audited here.
 
-## 2. The language and the owner's case (sessions 1 to 10)
+## 2. The language and the gene-level case (sessions 1 to 10)
 
 No auditor read sessions 1 to 10. Where a session criticised its own work, the criticism is named.
 
@@ -56,26 +57,34 @@ quantities supplied, each account defined its quantity in one line and the verdi
 third reading (carriers counted once, Cb) also failed at W5, 40 of 80. Misses the session reported: refusals
 name the language's own lines and steer toward its form (C019); a transient spread in W6 gets no reading; part B
 loses the blending world for the organism rivals. Its own reading: G's claim holds everywhere because it is
-how a copying world is run (C005), so its checkable content is relative to the rival and to the family, which
+how a copying world is run, and its certificates carry nothing (result 2; C005): the compile-down target is
+written with the same copying relation as G (`lang1.py`, `org("", True)`), so the checker's content is O's
+refutations; so its checkable content is relative to the rival and to the family, which
 the session wrote (C002, C013); the primitives are the world description's vocabulary (C018). *Re-run for this
-file* on the present checker from a scratch copy: same compile-down verdicts, W0 to W5, in about 5 seconds.
+file* on the present checker in its default mode `strengthened_v1`, from a scratch copy: same compile-down
+verdicts (W1 to W5; W0 is the base and is not compiled), in about 5 seconds. An auditor's re-run with the mode
+set to `strengthened_v2` refuted all ten cells at non-circular dependence, for want of a declared assigner.
 
 **X009 (session 7).** Two loci with recombination. A statement that reads a gene's success off the run's state
 (Gm) failed 0 of 600 checks; statements that name a grain and use its own effect (Gl, locus; Gh, haplotype)
-failed in every world with disequilibrium and selection elsewhere, and neither was right everywhere. A rule R
-tying grain to recombination and span made a claim in 39 of 60 cells and held in all 39, and failed in 3 real
-cells under epistasis (part C). Against it: C021, the grains, worlds and R were written by the answer holder,
-and the haplotype grain at r = 0 is again an identity. *Re-run for this file* (part A): failure counts as
-filed, in under a second.
+failed in worlds with disequilibrium and selection elsewhere (Gh also in N), and neither was right everywhere.
+A rule R tying grain to recombination and span made a claim, by its output file, in 42 of 60 cells (the README
+says 39); 14 are ties in world N, which cannot fail, and it held in the other 28; it failed in 3 real cells
+under epistasis (part C). R ranks the two grains and predicts no value: in L at r = 0.1, k = 100, the grain it
+picks is off by 0.29 (C021 point 3). Against it: C021, the grains, worlds and R were written by the answer holder,
+and the haplotype grain at r = 0 is again an identity. X009 was plain code outside L1; nothing was added to the
+language. *Re-run for this file* (part A): failure counts as filed, in under a second.
 
 **X010 (session 8).** The grain claims sent to the repository checker. Of 30 checks none was settled for the
 claim's own reason: the component map had to be one-to-one, so a coarse claim had no part to answer to until
 the session wrote one into the target; ports are unbounded reals, so refusals came from empty populations,
 negative frequencies and recombination above 1; Gm was certified only where the edit reached it, and refused
-under non-circularity elsewhere. Against it: C022, the encoding was the session's and may be the fault. *Noted
-for this file:* the one-to-one requirement is in the compact loader's glossary path
-(`src/fable_harness/ir/builders.py` lines 2304 to 2306); the full transport format carries anchor lists
-(`src/fable_harness/ir/transport.py` line 30), and the text allows anchors of several components (line 246).
+under non-circularity elsewhere; one refusal was "outside exposed anchor footprint". X010 did not try holding
+ports in range with components. Against it: C022, the encoding was the session's and may be the fault. *Noted
+for this file:* the one-to-one requirement is in the glossary builder (`src/fable_harness/ir/builders.py`
+lines 2285 to 2307), which the compact loader calls only for a transport given as a glossary; given `lam`, the
+loader builds anchor lists (`formula_parser.py` lines 2824 to 2831), and an auditor certified a small spec with
+one coarse component anchored to two. The text allows such anchors (line 246). X010 chose the glossary form.
 
 **X011 and X013 (sessions 9 and 10).** Operations on the problem before any theory, run mechanically on 285
 one-locus worlds: clash cases found from the problem's words, the lines each clash rests on by minimal resets,
@@ -85,7 +94,10 @@ under the second, none, and the passing line repairs every case: read by copies,
 only drive. Against: a problem worded in terms of survival does not reach drive without a cost, the case that
 most separates the theories (X011 miss 1); both readings, the base and the split rule were the session's
 (C023); which clash splits depends on the declared base (X013, C024); and X011's count of 13 splits came from a
-looser rule than the one it stated, which gives 6 (X013).
+looser rule than the one it stated, which gives 6 (X013); under the `min` base reading A's first clash does not
+split, under `mean` nearly everything does, and only the fair-passing contrast survives every base, "a
+consequence of the reading, not a finding about the space" (X013); against a rival list holding Cb, the step
+found no new world: "noise" (X011 result 3).
 
 **A007 to A010.** The accounts drawn from these: three levels (A007); the replicator's stretch and span named in
 the account, bookkeeping claims marked (A008); claims, not mechanism parts, as what should go down, needing a
@@ -105,17 +117,20 @@ operator fitted Mendelian and drive tables and refused blending, uniparental and
 told the arity and the hidden splitting: it checks a proposed part, it does not propose one (C014).
 
 **X020 (session 15).** A keyless translator's program for one reply, with named options, crossed by code without
-looking at fits: 54 of 54 programs ran; 26 crossings the translator had not written gave 2 near (18.9, 23.4).
-The proposer's own best account was 1870.9 behind; joined with its fifth-listed candidate for another
-sub-question, 16.0. Stock pairings of one weight gained nothing (2170.5, 2171.7, 1862.8). A sex mirror of one
+looking at fits: all ran (54, as C031 counts them, with the translator's grid; the output files hold 47 fit
+rows); the 26 crossings the translator had not written gave 2 near (18.9, 23.4), both drive variants of the
+16.0. The 16.0 itself, the proposer's best (1870.9 behind) joined with its fifth-listed candidate for another
+sub-question, was written by translator t2b, asked for "the combinations", and refitted by X020 as a control.
+Crossing found nothing near that the translator had not joined. Stock pairings of one weight gained nothing (2170.5, 2171.7, 1862.8). A sex mirror of one
 stated part, chosen by the session, gave 9.7, the nearest on file. Gains were in the yearly-series term, about
 99% of every total; nothing was redrawn. Audits: re-run, 9.7 and 1862.8 as filed; "crossing stated parts is
 mechanical, but the operator list and the one operator that did best were written by the holder of the
 answer, and the pool cannot hold" the unstated parts (audit B); "the mirror that did best was the holder's
 choice" (audit A).
 
-**X021 (session 16, after the audits).** The mirror applied as a rule to every role-reading part: on the pairing
-part it gives the 9.7 program with no choice by the session; the other mirrors failed outright (two, gaps over
+**X021 (session 16, after the audits).** The mirror applied as a rule to every part the session read as reading
+a role: on the pairing part it gives the 9.7 program with no choice of pairing (which lines read a role was the
+session's choice); the mirror there yields a relation no source stated in that form, the mother's kind; the other mirrors failed outright (two, gaps over
 13,000,000), were clearly worse (76.3, 64.0), gained slightly far from near (552.0 to 545.6), or could not be told
 apart by the records (the drive's sex, 21.8 and 11.5 against 16.0 and 9.7). Redraws: the earlier criterion
 (observed gap ordinary under the rival's own world) puts out the hidden mechanism as well (16.0: z -3.07; 9.7:
@@ -123,7 +138,7 @@ z -1.90). A replacement, each program's own fit on the records against its fit o
 hidden mechanism (1 of 12 draws higher) and puts out both near rivals (12 of 12 higher, by at least 95 and 121)
 (C032). Against: the test is one-sided; the hidden mechanism fits the real records better than 11 of its 12
 draws, which may mean the redraw design differs from how the records were made; and it needs worlds to draw
-from, which the owner's case has only where a session writes them. No auditor has read session 16.
+from, which the gene-level case has only where a session writes them. No auditor has read session 16.
 
 **A012 (session 15).** The account drawn from X020: pool every stated part, factor by a keyless translator,
 cross and mirror blind to fit, select by runs. Its own list against it: pool closure (no crossing reaches a
@@ -133,8 +148,8 @@ a bound, and whether factoring and crossing count as preparation.
 ## 4. Proposers, readers and translators
 
 **X005 and X006 (sessions 4 and 5).** Two invented problems with a hidden mechanism made by a generator the
-session wrote; four fresh copies proposed explanations. No reply stated the off-menu part (three units, unequal
-numbers from the two parents), the narrow reading of key item K3; all housed the father/mother split elsewhere.
+session wrote; four fresh copies proposed explanations. No reply stated the off-menu parts (three units, key item K2;
+unequal numbers from the two parents, the narrow reading of K3); all housed the father/mother split elsewhere.
 X006 ran 14 stated proposals as programs: broods alone did not separate the best replies from the hidden
 mechanism (-148.9 against -148.8), the yearly series did (gaps 254 to 21829). Against: the key's item K3 admitted
 the commonest alternative and its reading was fixed only after the replies (C016); the run form and the
@@ -154,20 +169,28 @@ readers given the answers differ from each other as much as from the third, so n
 exceeds the within-pair difference.
 
 **X018 and X019 (sessions 13 and 14).** Replies translated into runs by readers without the key (68 and 47
-programs from one reply). The answer holder's translation had dropped a stated part, worth about 1200 (C028); on
-later records the holder's translation of a patched theory was 1101 behind, a keyless reader's 16.0 (C030).
+programs from one reply). The answer holder's translation had dropped a stated part, worth about 1200 (C028);
+the two keyless readers differed from each other by 3 on H3 (19.4 against 22.7) and 17.5 on H1. On later records
+the holder translated one reply's H1, 1101 behind; the keyless reader of that reply got 1100.6, "my figure to the
+decimal"; the 16.0 came from the other reply, which the holder had not translated (C030; X019). So C028 is the
+one same-words case; C030 is the holder's choice of what to run.
 Practice changed: readers without the key translate (D013). Audits: re-run, 19.4, 121.5 and 16.0 as filed; "the
 strongest evidence on file for" keyless translation (audit A); the redraw criterion as applied would also put
 out the hidden mechanism (both).
 
 **What no source did.** Both auditors went through sessions 11 to 15 item by item: every new item was a join of
 stated parts, a selection by a fit, or a mirror; no source stated a part absent from everything it had been
-shown, and the off-menu parts were stated by nobody. Session 16 added no such item.
+shown, and the off-menu parts were stated by nobody. Session 16 added no such item. Two items mark the edge:
+the mirror's relation in X021 (the mother's kind), and drive in mothers only, first stated by a fit's choice
+among options a reader had listed, which audit B calls the "nearest thing to a part from a program".
 
 ## 5. The record and the practice
 
-- **The index.** Written in the first session; used by all sixteen. Both auditors re-ran figures from the files it
-  points to (seven and three) and all came out as filed; neither found an invented figure.
+- **The index.** Written in the first session; used by all sixteen. Both auditors re-ran figures from the
+  experiment folders it points to (seven and three) and all came out as filed; neither found an invented figure.
+  That was re-running programs, not replay: the index tool lists, shows, greps, adds, renders and checks. The
+  index has no author or boundary field, though D002 item 2 asked for boundary tags; and the record was edited
+  in place twice (X010's `run.py`; X011's "Correction made in place").
 - **Stale statuses.** Two standing decisions rested on facts that had stopped being true; session 12 found one
   "false on its face" (C026, D012).
 - **The fault that keeps coming back.** In each session that built something, the worlds, families, primitives,
@@ -176,25 +199,27 @@ shown, and the off-menu parts were stated by nobody. Session 16 added no such it
   against it, was named from session 6 on and not done.
 - **Drift.** Sessions 11 to 15 worked on the test bench and did not touch the language, the checker or the
   gene-level case (both audits); the two written steps back to that case (session 14's reframing 3, session 15's
-  move 2) were not tried. Session 16's map of the record: every item compared on the owner's case dates from
+  move 2) were not tried. Session 16's map of the record: every item compared on the gene-level case dates from
   sessions 6 to 8 and was written by the answer holder.
 - **The working rules.** After the audits three of the owner's working rules were reworded (one no longer counts
   sessions without a new account as a sign; one asks for two parts; one says a check that needs an experiment is
   run as one). Both audits rated the five steps 2, 3, 2, 2, 2 on their scale. Audit B adds that in two of the
   five steps the facts handed over already named the step, and audit A that the run one rule is credited with
   had already been planned, so a rule's own share is unclear.
-- **Questions left with the owner.** Q001 to Q008 are open. Q008 (filed by session 16 from an auditor): does a
+- **Questions left with the owner.** Q001 to Q008 are open; among them Q003, may the layer propose a grain? C010
+  (observed targets need a declared tolerance) is open. Q008 (filed by session 16 from an auditor): does a
   theory joined by a translator or the layer from stated parts count as produced?
 
 ## 6. Which claims of the other two files rest on what
 
 | Claim | For it | Against it |
 |---|---|---|
-| A theory is claims over a family; the checker checks mechanisms (theory §3) | X008, X010 | C022 (the encoding may be the fault) |
-| Declared inputs left to the builder let the answer in (theory §3, §4.3) | C002 to C024 as listed; C028, C030 | none on file; untested the other way |
-| The language's line kinds each do work (theory §4.1) | X008, X009, X011, X020 | C006, C018, C019 |
-| The model as parser, without the answer (theory §4.2) | D013, C028, C030 | cost; X018 within-pair spread; C023 |
-| Variation blind to fit, retention by runs (theory §4.4) | X020, X021, X002 | X009 (bookkeeping ties), C029, C032 limits |
-| Recombination cannot make a part (theory §5) | both audits; A012 | none on file |
-| First case F1 runs and is the owner's (milestones) | X008 re-run | C002, C013 |
-| Each milestone can be built by such an agent | X008, X009, X010, X020, the index | X011 count; holder's omissions (C028) |
+| A theory is claims over a family; the checker checks mechanisms (theory §3) | X008 (O's refutations), X010 | C005 (G's certificates carry nothing); C022 (the encoding may be the fault; X010 chose the glossary form) |
+| Inputs left to the builder let the answer in (theory §3, §4.3) | C002 to C024 as listed; C028 (one same-words case) | C030 is a choice of what to run, not of how to translate; untested the other way |
+| The language's line kinds each do work (theory §4.1) | X008; X009 (outside L1; 28 non-trivial cells for R); X020 | X011 result 3 ("noise"); X013 (base-dependent split); C006, C018, C019 |
+| The model as parser, without the answer (theory §4.2) | D013, C028; X018 readers differ by tens | cost; readers are the same model; C023; every reader holds the gene-level answer |
+| Variation blind to fit; retention (theory §4.4) | X021's pairing; X009 part B; X002 | X020 crossing found nothing the translator had not joined; retention was by fit, not Account; C029; C032 devised after the results |
+| Recombination does not make a part (theory §5) | both audits; A012 | edge: X021's mother's kind; drive in mothers only (audit B) |
+| The record carries replay and tags (theory §4.5) | the index carried sixteen sessions; auditors re-ran programs | no author or boundary field; two in-place edits; no replay |
+| F1 as a machinery fixture (milestones) | X008 re-run | C002, C013; C005; not chosen by the owner |
+| Each milestone can be built by such an agent | X008, X009, X010, X020, the index | X011 count; C028; two-locus runner, computed flag, replay and world lines for the bench are not on file |

@@ -2,7 +2,7 @@
 title: "Constructor bridge 01: how to get from what the semantics states to a constructor of conjectures that can be built"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after five rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/claude_fable_semantics.md
   - semantics/audit/15_construction_side/00_summary.md
@@ -23,8 +23,7 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 quoted from that line. "Evidence file" is `03_evidence_from_build_sessions.md` beside this one, which holds
 every run, cell and count this file draws on; an identifier such as X008 or C028 names an entry of the build
 sessions' record. The tags `[Marr:C]`, `[Marr:A]` and `[Marr:I]` mark claims about what is computed, by what
-procedure, and in what machinery; they are not the text's grain index ℓ. Proposals the text does not make are in
-section 6; decisions that are the owner's, in section 9.
+procedure, and in what machinery; they are not the text's grain index ℓ.
 
 ## 1. The short answer
 
@@ -43,14 +42,13 @@ apart: the text's \(\operatorname{Pres}\), which the present checker can compute
 edits of one target, and the constructor's runner relation for claims the checker cannot take; (5) an
 **append-only record** with replay, the owner's "traversal space"; (6) a **person** who states the inputs
 through which, in the build sessions, the answer could enter. Parts (5) and (6) are this proposal's design, not
-consequences of the text. Nobody yet knows how to build a step that brings into the pool a part no source stated
-(sections 5, 7). [Marr:C]
+consequences of the text. [Marr:C]
 
 ## 2. What the semantics gives a constructor
 
 - **The test.** Where an instance compiles, `check_account` (`src/fable_harness/kernel/f2_a_nc_nv.py` line 6029)
-  decides it in one of three modes (`strict_baseline`, `strengthened_v1`, the default, and `strengthened_v2`);
-  which mode is the default is the owner's open decision (ledger, "Harness repairs, second wave"). [Marr:I]
+  decides it in one of three modes (`strict_baseline`, `strengthened_v1`, the default, and `strengthened_v2`).
+  [Marr:I]
 - **Stated inputs, and when they are fixed.** Among the stated inputs the text lists
   (Draft line 712: "the family of variations in an assessment of support or boundary (Part VI)") and the
   restatement judgment (Draft line 362: "The judgment is a declared input of an account claim"). It forbids
@@ -69,10 +67,10 @@ consequences of the text. Nobody yet knows how to build a step that brings into 
 - **Retention.** Draft line 419: "For a declared family \(\mathcal V\) of organization edits";
   Draft line 437: "each job \(f\) a question \(p_f\)", with
   Draft line 437: "\(\operatorname{Account}(E_\upsilon,p_f,t_\upsilon,\Gamma_\upsilon)\)", one transport per
-  variant across the jobs. Where a verdict depends on a missing input, Part VI's sets are found jointly
+  variant across the jobs. Where (E) depends on a missing input, (S), (B) and (D) are found jointly
   (Draft line 413: "one way for all the candidates at once"). Spec 03 §6.2 item 3 specifies
-  \(\operatorname{Pres}\) in Clingo over verified verdicts, and spec 02's tool 9 its interface; neither is built
-  (W4-04 pending). [Marr:A]
+  \(\operatorname{Pres}\) in Clingo over verified verdicts, and spec 02's tool 9 its interface, built as a
+  schema (`CheckSupportInput`); the evaluation is not built (W4-04 pending). [Marr:A]
 - **What a record keeps.** The text asks it of a history
   (Draft line 276: "The history records which contributor supplied which carrier, binding, criticism, or evaluation");
   this proposal models its record on that. Two rules on choosing, which this proposal applies to its record by
@@ -95,11 +93,12 @@ consequences of the text. Nobody yet knows how to build a step that brings into 
 ## 3. Two findings that shape the bridge
 
 **The checker can compute the text's relation on worlds that are parameter edits of one target; what it adds to
-the runner is not settled.** On X008's worlds, compiled as one target with one question per world, the present
-checker ran unchanged and \(\operatorname{Pres}\) was computed (evidence file, sections 6 to 6c). What the
-verdicts show beyond what the runner shows has been stated differently in each round of audit, because it turns
-on readings the text does not fix: which variants are in the family, and whether a refutation is at a state a
-world has. M1 and M5 report the cells under each stated reading; this file draws no verdict from them. [Marr:I]
+the runner is settled on one case only.** On X008's worlds, compiled as one target with one question per world,
+the present checker ran unchanged and \(\operatorname{Pres}\) was computed (evidence file, sections 6 to 6d).
+What its verdicts add to the runner's turns on readings the text does not fix: which variants are in the family,
+and whether a refutation is at a state a world has. Asked at each world's own state, the checker gave every
+variant of O the runner's one-generation verdict, whatever its anchor list (section 6d); off world states the
+question is open. M1 and M5 report the cells under each reading. [Marr:I]
 
 **Who writes an input matters.** In every session that built something, the worlds, families, quantities,
 readings, bases, operators or translations were written by the session holding the answer (C002, C009, C013,
@@ -148,8 +147,8 @@ states parts for the pool. It is not asked to rank, list ten or fill a large for
 triggers of divergence, confabulation or form filling. [Marr:A]
 
 The parser should not hold the answer the run is about, on the strength of C028, which is one case; the keyless
-readers on file were the same model as the session, "closer to one opinion than to two" (brief of the build
-sessions).
+readers on file were the same model as the session, and the brief of the build sessions says two readers of one
+sheet are "closer to one opinion than to two".
 
 *Against it.* A reader cost about 119,000 tokens. No reading of a problem's words has been written by a reader
 without the answer (C023).
@@ -175,11 +174,13 @@ Where a person accepts a model's proposal, the record keeps the model as writer 
 event (Draft lines 209 and 270, by analogy, above). Each event carries a writer and a boundary tag. The tool
 schemas require the tag (`ir/mcp_schemas.py` line 125, `ir/transport.py` line 129); the compact loader defaults
 it to inside (`ir/formula_parser.py` line 2852), a contract's provenance to "declared" (line 2748), and an
-automatic exclusion's rationale to "pre-failure formal scope" (`ir/builders.py` line 1070). A compile states all
-three. [Marr:I]
+automatic exclusion's rationale to "pre-failure formal scope" (`ir/builders.py` line 1070), and it ignores a
+stated automatic rationale (`ir/formula_parser.py` lines 1701, 2735 to 2748). A compile states the first two and
+gives its exclusions explicitly. [Marr:I]
 
-*Against it.* The owner said "much of the creativity has to be left to the machine". The text permits a machine
-to fix an input it computes without reading a verdict; this rule withholds that until a run shows it harmless.
+*Against it.* The owner said "much of the creativity has to be left to the machine". Apart from line 712's three
+kinds, the text does not say who states an input; this rule withholds inputs from a machine until a run shows
+that harmless.
 
 *What would show it wrong.* A run in which a machine-fixed input gives the same verdicts as a person-stated one,
 on a case where the person does not hold the answer.
@@ -203,19 +204,19 @@ one target. A variant survives a stated set of worlds when its claims hold by th
 constructor's own relation, reported beside \(\operatorname{Pres}\), never merged with it; how a claim that does
 not apply enters is the owner's (section 9, item 11). [Marr:A]
 
-**Variation.** The operators never read a verdict, so variation is blind to how a variant fares. Done so far:
-crossing a translator's options found no near program it had not written (X020); a mirror over lines the session
-had chosen reached the best fit on file, which a later test puts out (X021, C032). Nothing in the harness
-generates variants of an account; its attack probes (W6-AttA to W6-AttE, pending) test the checker.
+**Variation.** The operators never read a verdict, so variation is blind to how a variant fares; what was tried
+is in the evidence file (X020, X021). Nothing in the harness generates variants of an account; its attack probes
+(W6-AttA to W6-AttE, pending) test the checker.
 
-**How much of hard to vary is mechanical.** Given a fixed family of operators and a fixed set of jobs, note 33's
-mechanical conditions are computable from the two relations: no idle part (a variant that drops the part
-survives the same jobs); no prediction-preserving variant (no other variant survives them); resistance to
-accommodation, read as item 4 of the note's "Considerations for a mechanical procedure" reads it, at the
-family's level (for a contrary world, no variant reachable by the family's stated small edits survives it and
-the rest). Not mechanical: the family itself, which every formal reconstruction must fix and the criterion does
-not supply (note 33, KQ2 takeaway); the level at which a part is idle rather than robustly irrelevant (item 41
-of the note's main list); any part not in the pool. [Marr:A]
+**How much of hard to vary is mechanical.** Given a fixed family of operators and a fixed set of jobs, three of
+note 33's conditions are computable from the two relations: no idle part (a variant that drops the part survives
+the same jobs); no prediction-preserving variant (no other variant survives them); resistance to accommodation,
+read as item 4 of the note's "Considerations for a mechanical procedure" reads it, at the family's level (for a
+contrary world, no variant reachable by the family's stated small edits survives it and the rest). Not
+mechanical: the family itself, which every formal reconstruction must fix and the criterion does not supply
+(note 33, KQ2 takeaway); the level at which a part is idle rather than robustly irrelevant (item 41 of the
+note's main list); any part not in the pool. The note's other conditions, such as independent support of parts,
+are not computed here. [Marr:A]
 
 *Against it.* On the gene-level case the target, the variants and the worlds were written by the answer holder,
 and one variant was added after the first had shown nothing. On the bench, "near" was set mostly by one term of
@@ -237,10 +238,10 @@ changed with the second harness wave without any verdict changing (ledger, secon
 The harness has pieces: spec 02 §3.2 specifies a handle registry and a replay log and requires replay to be
 "`100%` deterministic"; `compute_ir_handle` and the `ReplayLogEntry` schema (with mode, runtime versions and
 seed, and no writer or boundary field) are built, the registry and replay are not. `HistoryRecord` holds events
-with an acyclic precedence; `ScopeAndNormalLedger` is append-only and forces a new index when an entry after a
-recorded failure narrows a contract (`ir/primitives.py` lines 398 to 462), keyed on one contract. Timed-out
-cells are not deterministic, so replay cannot meet spec 02's requirement for them. M2 decides what the record
-extends.
+with an acyclic precedence; `ScopeAndNormalLedger` is append-only and refuses an entry that narrows a contract's
+pairs under the same contract id, whether or not a failure preceded (`ir/primitives.py` lines 380 to 396, 399 to
+462). Timed-out cells are not deterministic, so replay cannot meet spec 02's requirement for them. M2 decides
+what the record extends.
 
 *For it.* The sessions' log carried sixteen sessions. *Against it.* Auditors re-ran programs, not a replay; the
 log had no writer or boundary tags, was edited in place twice, and hand-written statuses went stale (C026,
@@ -259,10 +260,10 @@ into a verdict; and its *origin*: who wrote the target, and from which candidate
 runner. A cell whose target was written from the candidate's own update, or a runner claim read off how the
 runner computes the world (X008 result 2; X009's Gm), is no receipt for that candidate (Draft line 540, above).
 
-For a refutation the cell keeps the pair it was decided at and the checker's witness on both sides
-(`F1Counterexample.y_witness` and `z_witness`). Whether a refutation bears on the claim or on the encoding
-(Draft line 518, above) turns in part on whether it can be witnessed at a state some world has; the readings of
-that question differ, and M1 reports each. [Marr:A]
+For a refutation the cell keeps the pair it was decided at and the checker's witness: both sides
+(`F1Counterexample.y_witness` and `z_witness`) for a forward failure, otherwise the model side alone. Whether a
+refutation bears on the claim or on the encoding (Draft line 518, above) turns in part on whether it can be
+witnessed at a state some world has; the readings of that question differ, and M1 reports each. [Marr:A]
 
 *What would show it wrong.* A refutation at a world's own state, from a target written by someone else, that a
 person who does not hold the theory judges to be no criticism of the claim.
@@ -300,8 +301,9 @@ These are candidates for the owner. None edits the text.
   (Draft line 266: "A learner that retains among candidate transports by a condition, representing neither the candidates nor the condition, is a selection process"),
   or open. Spec 02 §2.7.3 and the built `evaluate_provenance` (`ir/primitives.py` line 466) already answer part
   of this for the first text: a generate-and-filter loop whose history does not represent \(t\), \(H\), \(\rho\)
-  is `Selected`; one whose history does falls through toward `Constructed`. There is no outcome "evaluation",
-  which line 270 gives a representing chooser. Audit 15, question 4; Q008.
+  is `Selected`; for one whose history does, the classification passes on to the later classes (Constructed,
+  Induced, Declared, Accidental, then unsettled). There is no outcome "evaluation", which line 270 gives a
+  representing chooser. Audit 15, question 4; Q008.
 - **S-5. When the family of variations is fixed.** The text fixes the time of the inputs listed in section 2,
   and not of Draft line 419's family. S-5 asks the same of it as Draft line 262 asks of a population: fixed
   before the assessment, and a variant added after a result a new claim at a new index. It bears on Q002
@@ -311,12 +313,14 @@ These are candidates for the owner. None edits the text.
 
 For the checker, not the text: a declared target-side background (a gap against
 Draft line 332: "together with the target's subnetwork background"); upper bounds and conditions over several
-ports, which sorts do not give; a query kind for claims (A009).
+ports, which sorts do not give; a query kind for claims (A009); a loader that keeps a stated automatic exclusion
+rationale.
 
 ## 7. What is not known
 
 - **How a part nobody stated comes to be stated**, and how (New) could be checked for it (section 5).
-- **Whether the checker's relation says more than the runner's** on any case (section 3).
+- **Whether the checker's relation says more than the runner's** on any case other than F1's one-generation
+  worlds at their own states (section 3).
 - **Whether a reading of a problem's words can be written without the answer** (C023).
 - **What a world is where the targets are observed.** From literature nothing can be redrawn (A011, C032), and
   exact fit fails on observed targets without a stated tolerance (C010).
@@ -332,9 +336,6 @@ problem. [Marr:C]
 
 - Its rule that a person states the inputs was in every session played by the session holding the answer. A rule
   never kept in practice has not been tested.
-- The only checker runs over a family of worlds used a target, worlds and variants written by this file's
-  writer, who holds the gene-level theory.
-- What those runs show has been restated in every round of audit (section 3).
 - No source has stated a part outside what it had been shown (section 5), and nothing here remedies that.
 
 ## 9. Decisions that are the owner's
@@ -346,29 +347,29 @@ problem. [Marr:C]
 3. **The first case** (`02_milestones.md`). The owner has not chosen one.
 4. **S-1, S-2, S-3, S-5:** amend, keep above the text, or neither; and whether problems are represented (audit
    15, question 5).
-5. **Transport-only variants.** The text's family is of "organization edits" (Draft line 419, above); a change
-   of transport alone makes a new candidate
-   (Draft line 431: "belongs to a new candidate with its own assessment"), which the text does not call a member
-   of \(\mathcal V\). Spec 02's tool 9 takes members as candidate handles, which would admit it. Either the
-   family may hold such variants, or each transport is assessed as its own candidate and \(\operatorname{Pres}\)
-   ranges over organizations only.
+5. **Transport-only variants.** The text's family is of "organization edits" (Draft line 419, above); a
+   candidate includes its transport
+   (Draft line 330: "An explanatory candidate for question \(p\) is an organization \(E\), a transport"), so a
+   change of transport alone makes another candidate, which the text does not call a member of \(\mathcal V\).
+   Spec 02's tool 9 takes members as candidate handles, which would admit it. Either the family may hold such
+   variants, or each transport is assessed as its own candidate and \(\operatorname{Pres}\) ranges over
+   organizations only. On F1 the choice changes no verdict at a world's own state (evidence file, section 6d).
 6. **\(\operatorname{Pres}\): its rule and its place.** Spec 03 §6.2 item 3 is closed-world: a variant with no
-   verified verdict on a job fails it, so a timed-out cell counts as a failure, although a timeout "MUST NEVER
-   be coerced" into a verdict (spec 03 §7.3). The text settles a verdict that depends on a missing input
-   jointly, one way of supplying it for all candidates (Draft line 413, above), which spec 03's rule does not
-   do. M5 follows spec 03 and reports beside each \(\operatorname{Pres}\) which variants an unsettled or
-   timed-out cell put out. Whether to keep spec 03's rule or implement the joint rule, and whether
-   \(\operatorname{Pres}\) is built as the kernel's pending item (W4-04) or on the constructor's side, is the
-   owner's.
+   verified verdict on a job fails it. M5 follows it, reporting apart the variants an unsettled and a timed-out
+   cell put out. (a) Unsettled cells: keep spec 03's rule, or extend to \(\operatorname{Pres}\) the joint rule
+   the text states for (S), (B) and (D) (Draft line 413, above), which would be this proposal's extension. (b)
+   Timed-out cells: the text has none; spec 03 §6.2 counts one as a failure although §7.3 says a timeout "MUST
+   NEVER be coerced" into a verdict, a repair inside spec 03. (c) Whether \(\operatorname{Pres}\) is built as
+   the kernel's pending item (W4-04) or on the constructor's side.
 7. **The checker:** which mode the constructor's checker cells use (second wave, decision 1), and the requests
    at the end of section 6.
 8. **What "blind" means** (audit 15, question 2). This plan reads the owner's "blind just means random
-   variation" as "operators that read no verdict", which is narrower than random. The sessions' assumption
-   (Q004, A004b) was that the model may propose and operators check, with the record saying who proposed.
+   variation" as "operators that read no verdict", which is narrower than random (Q004, A004b).
 9. **Questions this plan answers by default, for the owner to confirm or overrule:** a small loop on the L1
    language rather than the twelve-tool protocol (audit 15, question 6); the specification before proposer
    experiments (question 9); refusals that say more (question 8), which bears on M2; a proposer shown its
-   earlier write-up once (Q005, D005), which bears on M10.
+   earlier write-up and the world's answers to records it asked for, once (Q005, in D012's extended form; D005
+   is weakened), which bears on M10.
 10. **Q008** (does a join made by the layer count as produced?), **Q003** (may the layer propose a grain?), and
     whether a machine may add variants by a rule over footprints (the evidence file, section 6a).
 11. **A runner claim that does not apply.** (i) A world where one of a variant's claims does not apply is not

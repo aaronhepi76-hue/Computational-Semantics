@@ -2,7 +2,7 @@
 title: "Constructor bridge 02: milestones for building the constructor, in order, each with a test"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after five rounds of audits: agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -17,9 +17,9 @@ layer: semantics (proposal for a constructor above the checker; see ADR-0005)
 
 # Constructor bridge 02: milestones
 
-Each milestone says what of it the harness already has, extends or lacks (**Exists, extends, new**), what is
-built, a test, what it leaves out, and what on file shows an agent can do it. A step whose method is not known
-is in theory section 7. Cells, variants and counts on file are in the evidence file, cited by section.
+Each milestone says what the harness has of it (**Exists, extends, new**), what is built, a test, what it leaves
+out, and what shows an agent can do it. A step whose method is not known is in theory section 7. Cells, variants
+and counts on file are in the evidence file, cited by section.
 
 M1 to M10 are this file's milestones. The manifest's `milestone` field names the harness's own (for example
 W4-04, "pending Milestone M3 clingo_support.py"); this file writes those as *harness M3*.
@@ -47,7 +47,7 @@ Rules for every milestone:
 The fixtures live in the build sessions' workspace and in the audit rounds' folders, outside the repository's
 tracked layers. Bringing them into `tests/fable_constructor/fixtures/` is a step for the owner to approve; this
 revision does not take it. Each file is copied unchanged and its sha256 asserted by the test that uses it (first
-16 hex digits, computed on 2026-12-16; all thirty checked again in the fifth round).
+16 hex digits; all thirty checked in the fifth and sixth rounds).
 
 | For | From | File: sha256 prefix |
 |---|---|---|
@@ -74,9 +74,7 @@ The owner has not chosen a first case. This is the file's proposal.
 one question per world; M4 adds X009's two-locus worlds on the runner side.
 
 - For it: it is the only case on file in L1 with a family of worlds, two rival accounts and code, and the one
-  place where \(\operatorname{Pres}\) has been computed with the present checker. It tests machinery: that
-  compiles load and run, that \(\operatorname{Pres}\) and the runner relation are computed, that each cell
-  carries what theory section 4.6 asks.
+  place where \(\operatorname{Pres}\) has been computed with the present checker. It tests machinery only.
 - Against it: its target, worlds and variants were written by an answer holder (C002, C013; Q001), and one
   variant was added after the first had shown nothing; no milestone using it tests for content about G or O.
   Every available reader holds the answer, so it cannot test the parser's independence (M8). The owner, told of
@@ -84,17 +82,16 @@ one question per world; M4 adds X009's two-locus worlds on the runner side.
 
 **Beside it, for M3 only: Derivation 10** (Draft lines 835 to 847). Its target was written by the text; the
 kernel's encoding by agents who knew the verdict. Its witnesses are in `tests/fable_harness/test_w1_deriv10.py`;
-rows W1-05a, W1-05b, W1-07a, W1-07b and W1-08 are pending, and the witnesses do not encode the composed
-occlusion runs (`semantics/spec/05_revision/batch_3/02_code_runs.md` line 193). It has no worlds and is not in
-L1, so it serves M3's record and replay of kernel checks from its built IR.
+rows W1-05a, W1-05b, W1-07a, W1-07b and W1-08 are pending. It has no worlds and is not in L1, so it serves M3's
+record and replay of kernel checks from its built IR.
 
 **First case for content (M9, M10): a sealed invented problem**, written by a session that then takes no part.
 
 ## M1. The fixture, in two compiles
 
 - **Exists, extends, new.** Exists: `load_compact_spec`, `check_account` in three modes, anchor lists (`lam`),
-  port sorts, both sides of a refutation's witness (`F1Counterexample.y_witness`, `z_witness`). Extends: X008's
-  `compile_down`. New: the one-target compile and the cell report, as fixture code.
+  port sorts, a refutation's witness (`F1Counterexample`). Extends: X008's `compile_down`. New: the one-target
+  compile and the cell report, as fixture code.
 - **Built:** (a) a copy of X008's library with `compile_down` given a mode argument and returning, per cell, the
   conjunct statuses and the envelope's details. (b) A one-target compile of W1 to W5: parameters as components
   at W0's values, one joint edit per world, one question per world with contract {identity, that world's edit};
@@ -105,20 +102,22 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
   255 non-empty subsets of F1 (W0 to W6 and B1).
 - **Takes in:** the files of the table above; the checker at a named commit, in both modes; in
   `strengthened_v2`, once with declared assignment and a script-stated judgment, once with no assignment.
-- **Puts out:** per cell, its status, conjunct statuses, the pair at which a refutation was decided, both sides
-  of its witness, its origin, and whether it is at a world's state under each of three readings: (r1) the
-  returned witness, both sides, is some world's state; (r2) some witness exists at the state of the world of the
-  pair the checker reported (a solver call with every parameter pinned); (r3) some witness exists at the state
-  of the world of some pair of the contract.
+- **Puts out:** per cell, its status, conjunct statuses, the pair at which a refutation was decided, its witness
+  (both sides for a forward failure, the model side otherwise), its origin, and whether it is at a world's state
+  under each of three readings: (r1) the returned witness is some world's state; (r2) some witness exists at the
+  state of the world of the pair the checker reported; (r3) some witness exists at the state of the world of
+  some pair of the contract. M1's specification settles how (r2) and (r3) are asked and what they mean for a
+  backward failure (evidence file, section 6d).
 - **Done when:** (a) reproduces X008's figures as filed (evidence file, section 2 and 6b), with `NonCircular` in
   `strengthened_v2` read from the details (`nc_failed_clause`); (b) every cell is reported in both modes and
   both bound settings, against expectations filed first; the three world-state counts are reported beside the
-  values the evidence file (section 6c) found by arithmetic, and a difference is reported, not fixed. Timeouts
-  are recorded as such and re-run once.
+  values the evidence file (sections 6c and 6d) found by arithmetic and on the checker, and a difference is
+  reported, not fixed. Timeouts are recorded as such and re-run once.
 - **Left out:** any change to X008's parser; worlds outside one target (W6, B1).
 - **Shown doable by:** the fourth round's builder passed the previous text's test (98 assertions, one of them a
-  report), and a second agent re-ran it with identical cells (evidence file, sections 6b and 6c). Not run by
-  anyone: reading `nc_failed_clause`, the origin field, readings (r2) and (r3), the no-assignment v2 run.
+  report), and a second agent re-ran it with identical cells (evidence file, sections 6b and 6c). (r2) and (r3)
+  have been run only by a sixth-round reader's script (evidence file, section 6d). Not run by anyone: reading
+  `nc_failed_clause`, the origin field, the no-assignment v2 run.
 
 ## M2. Specify the language and the record, and audit the specification
 
@@ -134,10 +133,11 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
   determinism, which timed-out cells do not meet), `HistoryRecord`, or neither; what replay compares for a
   timed-out cell; what *vary* does when a world is added to one target (re-run every job on the new target, or
   keep old cells with the digests of the target and transports they were computed on and refuse to mix digests);
-  whether a set of jobs is an entry of `ScopeAndNormalLedger`, which keys on one contract; that background,
-  boundary and family are recorded before the checks that read them; a variant's identity; the loader defaults a
-  compile states (boundary tag, contract provenance, exclusion rationale); refusals that say more (audit 15,
-  question 8).
+  whether a set of jobs is an entry of `ScopeAndNormalLedger`, which keys on one contract and refuses any
+  narrowing under one contract id; that background, boundary and family are recorded before the checks that read
+  them; a variant's identity; the loader defaults a compile states (boundary tag, contract provenance) and that
+  exclusions are given explicitly, since the loader ignores a stated automatic rationale; refusals that say more
+  (audit 15, question 8).
 - **Done when:** a script parses P1, W0 to W6 and B1 of `statements.l1` and P2, Gb, Ob and Cb of
   `statements_b.l1`; refuses T1, W7, M and Xb as M1 records them, G and O of `statements.l1` as menu forms, and
   five ill-formed blocks written beforehand; parses `update:` and `transport:` lines for G and the variants of
@@ -149,17 +149,16 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
 ## M3. The record, with replay and vary
 
 - **Exists, extends, new.** Exists: `compute_ir_handle`, the `ReplayLogEntry` schema, and `ScopeAndNormalLedger`
-  (append-only, refuses duplicates, forces a new index for a narrowing after a recorded failure;
-  `ir/primitives.py` lines 398 to 462). Extends, as M2 settles: spec 02 §3.2's registry and replay, and the
-  ledger's rule to sets of jobs. New: replay and vary over the constructor's events.
+  (append-only, refuses duplicates, refuses a narrowing under the same contract id; `ir/primitives.py` lines 399
+  to 462). Extends, as M2 settles: spec 02 §3.2's registry and replay, and the ledger's rule to sets of jobs.
+  New: replay and vary over the constructor's events.
 - **Built:** M2's record; *replay* and *vary* (re-run with one stated input changed, reporting the cells that
   changed).
 - **Done when:** (a) replay of M1's runs gives M1's tables at the same commit and versions, a timed-out cell
   compared as M2 settled; (b) adding W3′ (W3 with passing 6/10 for 9/10) and running *vary* does what M2
   settled, with no earlier event's digest changed; (c) an event without writer or boundary tag is refused; (d)
-  an edit of an earlier event is refused; (e) dropping a world from a stated set of jobs after a result is a new
-  index, and the old index's verdicts stay readable; (f) Derivation 10's present witnesses, recorded and
-  replayed from their built IR, give their verdicts.
+  an edit of an earlier event is refused; (e) Derivation 10's present `check_account` witnesses (W1-03c,
+  W1-04a/b, W1-06a to d), recorded and replayed from their built IR, give their verdicts.
 - **Left out:** provenance classification; search over the record.
 - **Shown doable by:** the ledger's guard is built and tested; nothing on file replays from a log.
 
@@ -180,22 +179,26 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
 
 - **Exists, extends, new.** Exists, specified, not built: \(\operatorname{Pres}(F)\) and
   \(\operatorname{Boundary}_{E,p}\) in Clingo over verified `acc(v, p)` facts (spec 03 §6.2 item 3), its witness
-  W4-04 (pending, harness M3), and its interface (spec 02, tool 9). New: the runner relation and the report.
-  Where \(\operatorname{Pres}\) is built is the owner's (theory, section 9, item 6).
+  W4-04 (pending, harness M3), and its interface (spec 02, tool 9), built as a schema (`CheckSupportInput`);
+  M5's specification says whether it uses it. New: the runner relation and the report. Where
+  \(\operatorname{Pres}\) is built is the owner's (theory, section 9, item 6).
 - **Built:** a function that returns, for checker cells, \(\operatorname{Pres}(F)\)
   (Draft line 437: "each job \(f\) a question \(p_f\)") by spec 03's rule for every \(F\) in M1's checker list,
-  with, beside it, the variants an unsettled or timed-out cell put out; for runner cells, the runner relation
-  for every subset in M1's runner list; within each relation, the worlds separating each pair of variants. The
-  two relations are reported side by side, never merged, each variant under its own name.
+  with, beside it, the variants an unsettled cell put out and, separately, those a timed-out cell put out; for
+  runner cells, the runner relation for every subset in M1's runner list; within each relation, the worlds
+  separating each pair of variants. The two relations are reported side by side, never merged, each variant
+  under its own name; M5's specification states which runner subset a checker job is compared with, since every
+  checker job holds the identity pair at W0.
 - **Families.** \(\operatorname{Pres}\) is computed for the family of G and every transport variant of O, and
   for each family of G and one variant of O, so either answer to theory section 9, item 5 can be read off.
 - **Runner claims.** Every claim of an account enters. A claim that does not apply, or whose verdict is neither
   holds nor fails, is handled under each reading of theory section 9, item 11, and both are reported.
 - **Done when**, with expectations filed first: the checker relation over all families and both modes; the
-  runner relation for part A (G, O) and part B (Gb, Ob, Cb) under both readings; M4's worlds; W4-04's expected
-  values (`pres_F = ['v0','v1']`, `pres_F_prime = ['v0']`, inclusion holds); hand-made tables with known
-  answers, among them one with an `unsettled` and one with a `timeout` cell; and a layout case, M1(b)'s
-  no-assignment v2 cells beside the runner cells, which tests the report's form.
+  runner relation for part A (G, O, from M1's copy of X008's library, outside the record) and part B (Gb, Ob,
+  Cb) under both readings; M4's worlds; W4-04's expected values (`pres_F = ['v0','v1']`, `pres_F_prime =
+  ['v0']`, inclusion holds, `boundary_p1` with 8 differing pairs); hand-made tables with known answers, among
+  them one with an `unsettled` and one with a `timeout` cell; and a layout case, M1(b)'s no-assignment v2 cells
+  beside the runner cells, which tests the report's form.
 - **Left out:** supports and critical blocks (spec 03 §6.1 to §6.2; W4-02, W4-03 pending).
 - **Shown doable by:** the fourth round's builder passed the previous text's test (35 assertions) on one
   variant, and the fifth round's re-run gave identical output and extended it to all nine variants (evidence
@@ -204,10 +207,10 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
 ## M6. Operators that vary without reading how a variant fares
 
 - **Exists, extends, new.** Nothing in the harness generates variants of an account. Its attack probes (W6-AttA
-  to W6-AttE, spec 03 §8.6.2, pending) test the checker; W6-AttD (retention over sixteen fixed transports) and
-  W6-AttC (relabellings) can serve as fixtures for the no-verdict test. `evaluate_provenance` classifies a
-  selection record (theory, S-3); the specification says whether M6 calls it or records retention as an
-  evaluation. New: operators on account blocks.
+  to W6-AttE, spec 03 §8.6.2, pending) test the checker; W6-AttD and W6-AttC could serve as fixtures for the
+  no-verdict test once built. `evaluate_provenance` classifies a selection record (theory, S-3); the
+  specification says whether M6 calls it or records retention as an evaluation. New: operators on account
+  blocks.
 - **Built:** operators (cross named options, drop a part, mirror a role, change a transport, propose a changed
   stretch or span), applied only to a family stated as an event before any run; a test that the operator module
   cannot read a verdict. A changed stretch or span is recorded as proposed until stated (Q003's assumption).
@@ -238,15 +241,15 @@ L1, so it serves M3's record and replay of kernel checks from its built IR.
 
 ## M8. The parser: words into statements
 
-- **Exists, extends, new.** Spec 02's driver exists as schemas only (audit 15, F7) and is not used. New: the
-  sheet and the quoting script.
+- **Exists, extends, new.** Spec 02's driver exists as schemas only (audit 15, `02_what_the_code_builds.md`, F7)
+  and is not used. New: the sheet and the quoting script.
 - **Built:** a sheet that hands a reader words and the language's specification and asks for statements, each
   line quoting its words, every reading its own block; a script that lists the sentences no line quotes.
 - **Takes in:** P1's problem text; the words of X008's accounts G and O; one passage the owner chooses.
 - **Done when:** two readers' replies are on file with expectations written before; M5 is run on each reader's
   accounts; the report says which readings each wrote and how the readers differ from each other and from X008's
   accounts.
-- **Left out:** proposing; ranking; any claim of independence from the answer. On P1 every reader holds it.
+- **Left out:** proposing; ranking; any claim of independence from the answer.
 - **Shown doable by:** keyless readers wrote runnable programs from replies (X018, X019). Not shown: a reader
   writing this language. About 119,000 tokens a reader.
 
@@ -266,14 +269,10 @@ A measurement, done when run and recorded, whatever it finds.
 - **Built:** a new hidden mechanism in M9's lines, written by a session that then takes no part; records drawn
   from it; proposers asked only to explain; M8's parser; M6's operators; M5's retention.
 - **Takes in**, filed before the replies: retention criterion; treatment of the yearly-series term (about 99% of
-  every bench total); tolerance; how many rounds a proposer has and what it is shown between them (Q005; D005:
-  once).
+  every bench total); tolerance; how many rounds a proposer has and what it is shown between them (Q005, in
+  D012's extended form; D005 is weakened).
 - **Done when:** the survivors are on file and, for each part of each, whether it or a relabelling of it appears
   in anything any source was shown; a second agent re-runs the retention. That comparison is an upper bound on
   newness, not (New) (theory, section 5): it cannot see what the proposer already knew.
 - **Shown doable by:** each piece exists as bench code, not in the language.
 
-## After M10
-
-Whether a part absent from every pool ever enters it, and by what, is the open problem of theory section 5. M10
-is the first place it could be seen; if it is not, the record says where every survivor's parts came from.

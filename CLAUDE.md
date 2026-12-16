@@ -118,3 +118,7 @@ against a restated answer is in `semantics/audit/14_rule_attack_round/`.
 The audit of the construction side (what is stated, specified, built and shown to work on how
 questions, conjectures and accounts are produced, as distinct from checked) is
 `semantics/audit/15_construction_side/` (start with its `00_summary.md`).
+A proposal for a constructor above the checker (a theory of the bridge from the semantics to a
+constructor of conjectures, and ten milestones) is `semantics/spec/06_constructor_bridge/` (start
+with its `00_index.md`); its decisions for the owner are in the last subsection of the ledger's
+section 8. It is a draft: nothing in it is approved and no code has been written for it.

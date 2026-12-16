@@ -1815,3 +1815,51 @@ spec or code.
   dictionary" means a representation language for conjectures that a proposer writes in, or
   the machine's own internal repertoire that it builds and reorganises itself, the owner
   answered: "The first one". The other nine questions are open.
+
+### Proposal for a constructor above the checker: decisions for the owner (2026-12-16)
+
+The owner chose the layer above the checker as the next thing to work on ("The harder one to
+build lol"), and on 2026-12-16 asked for "a strong theory that builds the bridge between the
+semantics and an actual constructor" with "clear buildable milestones" that an agent can in fact build, and then for revision and
+audit cycles "until the revisions become pedantic". The proposal is `semantics/spec/06_constructor_bridge/`; start with its
+`00_index.md`. Nothing in it is a decision of the owner, and it changes no text, spec or code.
+
+- **What it says.** The canonical text is a theory of acceptance and states no procedure for
+  producing a candidate. A constructor above the checker has six parts: a statement language
+  (the owner's "symbolic dictionary"), a language model used as a semantic parser, a stated
+  family of operators that vary a candidate without reading how it fares, retention by the
+  text's own hard-to-vary relation and by a separate relation over runs, an append-only record
+  that can be replayed and varied (the owner's "traversal space"), and a person who states the
+  inputs. Recombining stated parts does not make a part nobody stated; how such a part comes to
+  be stated is not known. Ten milestones, M1 to M10, lead from a fixture for the machinery to
+  a measured run on a sealed problem.
+- **How it was checked.** Seven rounds of readings by agents who had not seen the proposal,
+  two of them attempts to build the first milestones from the document alone. Findings that
+  change a claim or a build, by round: 29, 39, 14, 32, 23, 15, 5 (the last on the changed
+  passages only). The fourth round's build passed the tests then stated for M1 and M5 and was
+  re-run with identical cells; the clauses added to those milestones since have not been built.
+- **The decisions, in the order of the theory's section 9:** (1) what the constructor is for:
+  a source of candidates, or credited construction, which needs the Part X evaluators first;
+  (2) who states the inputs, and where the boundary lies; (3) the first case: the proposal
+  offers the gene-level worlds as a fixture for machinery only and a sealed invented problem
+  for content, and the owner has chosen neither; (4) whether the candidates S-1 (worlds that
+  differ in components), S-2 (a starting object, a problem), S-3 (the provenance of what the
+  constructor makes and keeps) and S-5 (when the family of variations is fixed) become
+  amendments, stay above the text, or neither; (5) whether a change of transport alone makes a
+  member of the family of variants (line 419 against line 330); (6) the rule for
+  \(\operatorname{Pres}\) where a cell is unsettled or timed out, and whether it is built in
+  the kernel (W4-04) or on the constructor's side; (7) which mode the constructor's checker
+  cells use, and four requests to the checker; (8) what "blind" means; (9) four questions the
+  proposal answers by default, to confirm or overrule (audit 15's questions 6, 8 and 9, and
+  what a proposer is shown between rounds); (10) whether a join made by the layer counts as
+  produced, whether the layer may propose a grain, and whether a machine may add variants by a
+  rule; (11) how a claim that does not apply in a world is counted; (12) what a world is where
+  targets are observed, and the tolerance. Items 1, 2, 4, 8 and 9 take up questions 1 to 9 of
+  the audit of the construction side (previous subsection), which stay open.
+- **A step that needs the owner's word before M1.** The fixtures live outside the tracked
+  repository; the table "What has to be brought in first" of `02_milestones.md` lists them
+  with their hashes.
+- **Cost, on the harness measure.** Drafting and seven revisions, fifteen readers and builders
+  and the one build session that preceded them: 4,984,744 together. The figure for the
+  drafting agent adds a reading of its context at each revision and is not a meter of what was
+  billed; the orchestrating session's own use is not in it.

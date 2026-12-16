@@ -2,7 +2,7 @@
 title: "Constructor bridge 01: how to get from what the semantics states to a constructor of conjectures that can be built"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Written from the canonical text (cited by line, with the words relied on quoted beside each claim and checked with scripts/check_quotations.py), the audit of the construction side (its summary and 02_what_the_code_builds.md), the decisions ledger, specs 02 and 03, the manifest tests/fable_harness/normative_coverage.json, the checker's code, research note 33 and the record of the build sessions of 2026-12-16 (sixteen sessions and two audits, read in their workspace, which git does not track; what this file rests on is set out in 03_evidence_from_build_sessions.md). Revised after six rounds of audits, with trial builds of two milestones in the second and fourth rounds and a re-run of the fourth round's build in the fifth; the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only; the fifth revision consolidated the file, moving runs, cells and procedures to the evidence file and the milestones. The revision notes are kept with the audits. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/claude_fable_semantics.md
   - semantics/audit/15_construction_side/00_summary.md
@@ -94,11 +94,12 @@ consequences of the text. [Marr:C]
 
 **The checker can compute the text's relation on worlds that are parameter edits of one target; what it adds to
 the runner is settled on one case only.** On X008's worlds, compiled as one target with one question per world,
-the present checker ran unchanged and \(\operatorname{Pres}\) was computed (evidence file, sections 6 to 6d).
+the present checker ran unchanged and \(\operatorname{Pres}\) was computed (evidence file, sections 6 to 6c).
 What its verdicts add to the runner's turns on readings the text does not fix: which variants are in the family,
 and whether a refutation is at a state a world has. Asked at each world's own state, the checker gave every
-variant of O the runner's one-generation verdict, whatever its anchor list (section 6d); off world states the
-question is open. M1 and M5 report the cells under each reading. [Marr:I]
+variant of O the runner's one-generation verdict on W0 to W5, whatever its transport (section 6d; the probe
+worlds have no runner verdict); off world states the question is open. M1 and M5 report the cells under each
+reading. [Marr:I]
 
 **Who writes an input matters.** In every session that built something, the worlds, families, quantities,
 readings, bases, operators or translations were written by the session holding the answer (C002, C009, C013,
@@ -319,8 +320,8 @@ rationale.
 ## 7. What is not known
 
 - **How a part nobody stated comes to be stated**, and how (New) could be checked for it (section 5).
-- **Whether the checker's relation says more than the runner's** on any case other than F1's one-generation
-  worlds at their own states (section 3).
+- **Whether the checker's relation says more than the runner's** on any case other than F1's worlds W0 to W5 at
+  their own states (section 3).
 - **Whether a reading of a problem's words can be written without the answer** (C023).
 - **What a world is where the targets are observed.** From literature nothing can be redrawn (A011, C032), and
   exact fit fails on observed targets without a stated tolerance (C010).
@@ -364,7 +365,7 @@ problem. [Marr:C]
 7. **The checker:** which mode the constructor's checker cells use (second wave, decision 1), and the requests
    at the end of section 6.
 8. **What "blind" means** (audit 15, question 2). This plan reads the owner's "blind just means random
-   variation" as "operators that read no verdict", which is narrower than random (Q004, A004b).
+   variation" as "operators that read no verdict", which is narrower than random.
 9. **Questions this plan answers by default, for the owner to confirm or overrule:** a small loop on the L1
    language rather than the twelve-tool protocol (audit 15, question 6); the specification before proposer
    experiments (question 9); refusals that say more (question 8), which bears on M2; a proposer shown its

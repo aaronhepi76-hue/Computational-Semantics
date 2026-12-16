@@ -2,7 +2,7 @@
 title: "Constructor bridge 02: milestones for building the constructor, in order, each with a test"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Derived from 01_bridge_theory.md and from what the build sessions of 2026-12-16 built and ran (03_evidence_from_build_sessions.md). Revised after six rounds of audits (the sixth revision made corrections only, and the seventh, after a seventh round read the passages the sixth changed, made corrections only): agents built M1 and M5 in the second and fourth rounds, and a second agent re-ran the fourth round's build in the fifth; readers set the milestones against specs 02 and 03, audit 15, the coverage manifest and the code. The fifth revision moved cell lists and variant lists to the evidence file. Quotations of the canonical text were checked with scripts/check_quotations.py. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/03_evidence_from_build_sessions.md
@@ -47,7 +47,7 @@ Rules for every milestone:
 The fixtures live in the build sessions' workspace and in the audit rounds' folders, outside the repository's
 tracked layers. Bringing them into `tests/fable_constructor/fixtures/` is a step for the owner to approve; this
 revision does not take it. Each file is copied unchanged and its sha256 asserted by the test that uses it (first
-16 hex digits; all thirty checked in the fifth and sixth rounds).
+16 hex digits; all thirty-two checked in the seventh round).
 
 | For | From | File: sha256 prefix |
 |---|---|---|
@@ -57,6 +57,7 @@ revision does not take it. Each file is copied unchanged and its sha256 asserted
 | M1 (b), variants | `.superpowers/bridge/round_3/swap/run/` | `swap1.py` 8e599cb77e5cfc13; `swap2.py` eca5ea2744b50687 |
 | M1, M5, as references | `.superpowers/bridge/round_4/build/m1/` | `m1a.py` 664f67166c796c1a; `m1b.py` a06ff3774aaa9e55; `same_relation.py` 8b307ed7b27675ab; `test_m1.py` 6afa401a965799ea; `anchor_maps.json` a7c47dc9c37b2a11; `expected_m1.md` 8d715a6f2c2299f8; `lang1_changes.diff` 2f044f239e3a84ff |
 | M5, as references | `.superpowers/bridge/round_4/build/m5/` | `retention.py` c742ccef83cbf925; `test_m5.py` 6192ddb6fa6d2318; `expected_m5.md` c1d318d56b5343dd |
+| M1 (b), references for (r2) and (r3) | `.superpowers/bridge/round_6/rerun/m1/` | `m1b_atstate.py` 8e2a52eb3261b385 (the rebased form); `m1b_pinned.py` 31bd88df0b4ad489 (the form that gives false refutations) |
 | M6 | `.superpowers/construction/env/work/experiments/X003_two_interests_kept/` | `run.py` 6d319acf42bd03e7; `run_v2_low_pD.py` 91ddcb7248a37658 |
 | M4 | `.superpowers/construction/env/work/experiments/X009_grain_of_the_claim/` | `run.py` 09b18bc3d9e99912; `run_b.py` 196057dee232b411 |
 | M7 | `.superpowers/construction/env/work/experiments/X010_checker_share/` | `run.py` 7ea74da58bde811a; `run_v4.py` f0d30ab92c935b77 |
@@ -95,9 +96,10 @@ record and replay of kernel checks from its built IR.
 - **Built:** (a) a copy of X008's library with `compile_down` given a mode argument and returning, per cell, the
   conjunct statuses and the envelope's details. (b) A one-target compile of W1 to W5: parameters as components
   at W0's values, one joint edit per world, one question per world with contract {identity, that world's edit};
-  each job's scope exclusions stated with a writer and a true rationale; lower bounds from sorts, upper bounds
-  and a positivity bound in each update relation on both sides; the variants of evidence section 6b stated in a
-  file before the run; probe worlds Wc and Wt as further edits of the same target.
+  each job's scope exclusions given explicitly (`scope_exclusions`, never `auto_exclude_other_edits`) with a
+  writer and a true rationale; lower bounds from sorts, upper bounds and a positivity bound in each update
+  relation on both sides; the variants of evidence section 6b stated in a file before the run; probe worlds Wc
+  and Wt as further edits of the same target.
 - **Subset lists, filed here.** For the checker, all 31 non-empty subsets of {W1, …, W5}; for the runner, all
   255 non-empty subsets of F1 (W0 to W6 and B1).
 - **Takes in:** the files of the table above; the checker at a named commit, in both modes; in
@@ -106,8 +108,9 @@ record and replay of kernel checks from its built IR.
   (both sides for a forward failure, the model side otherwise), its origin, and whether it is at a world's state
   under each of three readings: (r1) the returned witness is some world's state; (r2) some witness exists at the
   state of the world of the pair the checker reported; (r3) some witness exists at the state of the world of
-  some pair of the contract. M1's specification settles how (r2) and (r3) are asked and what they mean for a
-  backward failure (evidence file, section 6d).
+  some pair of the contract. M1's specification settles how (r1) is compared, how (r2) and (r3) are asked, and
+  what each means for a backward failure or an empty anchor; each is read from `F1` and its witness (evidence
+  file, section 6d).
 - **Done when:** (a) reproduces X008's figures as filed (evidence file, section 2 and 6b), with `NonCircular` in
   `strengthened_v2` read from the details (`nc_failed_clause`); (b) every cell is reported in both modes and
   both bound settings, against expectations filed first; the three world-state counts are reported beside the
@@ -150,7 +153,7 @@ record and replay of kernel checks from its built IR.
 
 - **Exists, extends, new.** Exists: `compute_ir_handle`, the `ReplayLogEntry` schema, and `ScopeAndNormalLedger`
   (append-only, refuses duplicates, refuses a narrowing under the same contract id; `ir/primitives.py` lines 399
-  to 462). Extends, as M2 settles: spec 02 §3.2's registry and replay, and the ledger's rule to sets of jobs.
+  to 462). Extends, if M2 so settles: spec 02 §3.2's registry and replay, and the ledger's rule to sets of jobs.
   New: replay and vary over the constructor's events.
 - **Built:** M2's record; *replay* and *vary* (re-run with one stated input changed, reporting the cells that
   changed).
@@ -188,7 +191,7 @@ record and replay of kernel checks from its built IR.
   runner cells, the runner relation for every subset in M1's runner list; within each relation, the worlds
   separating each pair of variants. The two relations are reported side by side, never merged, each variant
   under its own name; M5's specification states which runner subset a checker job is compared with, since every
-  checker job holds the identity pair at W0.
+  checker job holds the identity pair at W0; the probe worlds have no runner cells.
 - **Families.** \(\operatorname{Pres}\) is computed for the family of G and every transport variant of O, and
   for each family of G and one variant of O, so either answer to theory section 9, item 5 can be read off.
 - **Runner claims.** Every claim of an account enters. A claim that does not apply, or whose verdict is neither
@@ -236,8 +239,8 @@ record and replay of kernel checks from its built IR.
   reported beside the person's. Either outcome completes the milestone; the count decides whether A009's query
   kind goes to the owner.
 - **Left out:** any change to the kernel.
-- **Shown doable by:** the try's bounds put witnesses in [0, 1] on one-locus worlds. Not shown: two-locus
-  worlds.
+- **Shown doable by:** the witnesses of the try's bounded runs are in [0, 1] on one-locus worlds (evidence file,
+  sections 6a and 6b). Not shown: two-locus worlds.
 
 ## M8. The parser: words into statements
 
@@ -270,7 +273,7 @@ A measurement, done when run and recorded, whatever it finds.
   from it; proposers asked only to explain; M8's parser; M6's operators; M5's retention.
 - **Takes in**, filed before the replies: retention criterion; treatment of the yearly-series term (about 99% of
   every bench total); tolerance; how many rounds a proposer has and what it is shown between them (Q005, in
-  D012's extended form; D005 is weakened).
+  D012's extended form, theory section 9, item 9; D005 is weakened).
 - **Done when:** the survivors are on file and, for each part of each, whether it or a relabelling of it appears
   in anything any source was shown; a second agent re-runs the retention. That comparison is an upper bound on
   newness, not (New) (theory, section 5): it cannot see what the proposer already knew.

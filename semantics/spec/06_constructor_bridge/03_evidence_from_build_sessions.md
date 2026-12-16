@@ -2,7 +2,7 @@
 title: "Constructor bridge 03: findings from the build sessions of 2026-12-16 that the theory and the milestones rest on or that cut against them"
 created: 2026-12-16
 status: draft
-method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A), and sections 6, 6a and 6b report the second, third and fourth rounds' trials of the proposal itself; every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Revised again after the second to fifth rounds; section 6c reports the fifth round's re-run and the checks run for the fifth revision, and section 6d the sixth round's runs on the checker. Nothing here is approved, and the repository owner has not reviewed it."
+method: "LLM-assisted. Read from the build sessions' workspace, which git does not track: the sessions' brief, the generated index of the record and the entries cited, the sixteenth session's files as they stood when it closed, and the two audits of sessions 11 to 15. Two experiments were re-run for this file from copies on a scratch area (X008's compile-down and X009's part A), and sections 6, 6a and 6b report the second, third and fourth rounds' trials of the proposal itself; every other figure is as the sessions filed it and, for sessions 11 to 15, as the auditors re-ran or read it. No session's work was repeated beyond those two runs. Revised after a first round of two audits, whose re-runs (X008 parts A and B, X009 parts A to C, X013, X021's summaries, X008 in the checker's second mode) are cited where they changed a figure; the revision note is kept with the audits. Revised again after the second to sixth rounds; section 6c reports the fifth round's re-run and the checks run for the fifth revision, and section 6d the sixth round's runs on the checker. A seventh round read the passages the sixth revision changed, and a seventh revision made corrections only. Nothing here is approved, and the repository owner has not reviewed it."
 sources:
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
   - semantics/spec/06_constructor_bridge/02_milestones.md
@@ -261,9 +261,9 @@ options a reader had listed, which audit B calls the "nearest thing to a part fr
 - **A second trial build of M1 and M5**, from the milestones as revised in round 3, with expectations filed
   before each first run (`.superpowers/bridge/round_4/build/`). M1 passed 98 assertions (one of them a report
   that asserts nothing), both modes, with and without the positivity bound, in 432 checker calls with no
-  timeout; M5 passed 35. Both passed only after the builder settled readings the text left open (round 4 audit,
-  findings 1 to 14). The world-state reading was changed after the first run failed four filed assertions, and
-  one M5 count (24 for 28, an arithmetic slip) after its first run.
+  timeout; M5 passed 35. Both passed only after the builder settled readings the text left open
+  (`round_4/audit_build.md`, findings 1 to 14). The world-state reading was changed after the first run failed
+  four filed assertions, and one M5 count (24 for 28, an arithmetic slip) after its first run.
 - **The variants of O** (`round_4/build/m1/anchor_maps.json`). Each is the try's O (X008's O without the `t`
   port), differing only in the anchor list of O's update component; every other component is anchored to its
   counterpart. Filed (\(O_{\text{anch}}\)): [Gen, Kt]. S1a: [Gen]. S1c: the glossary transport
@@ -291,10 +291,10 @@ options a reader had listed, which audit B calls the "nearest thing to a part fr
   script change no cell. Over all nine variants of \(\mathcal V\), both modes, with and without positivity,
   \(\operatorname{Pres}=\{G,O_{\text{anch}}\}\) on the subsets of {W1, W5} and \(\{G\}\) on the 28 others (round
   4 `retention.py`; no cell was undecided, so spec 03's rule gives the same sets).
-- **The checker returns both sides of a witness.** `F1Counterexample` has `z_witness`, the target side, filled
-  on a forward failure (`ir/verdicts.py` lines 241 to 251; `kernel/f1_portfolio.py` lines 876 to 897). The round
-  4 build read a key that does not exist, so its target-side witnesses were empty; a backward failure or an
-  empty anchor has no target side in any case.
+- **The checker returns both sides of a witness on a forward failure.** `F1Counterexample` has `z_witness`, the
+  target side, filled on a forward failure (`ir/verdicts.py` lines 241 to 251; `kernel/f1_portfolio.py` lines
+  876 to 897). The round 4 build read a key that does not exist, so its target-side witnesses were empty; a
+  backward failure or an empty anchor has no target side in any case.
 - **At each world's own state O's update and the target's differ where the passing share is not 1/2**: next
   frequency W2 43/250 against 1/10; W3 167/995 against 19/199; W4 214/3995 against 39/799; Wt 101/200 against
   1/2; equal in W0, W1, W5 and Wc (exact arithmetic on the two relations, `world_state_witness.py`, run again
@@ -318,8 +318,10 @@ options a reader had listed, which audit B calls the "nearest thing to a part fr
   same cells). The target was rebuilt with each world's state as its base and the identity pair alone. The `F1`
   conjunct is false for all eight variants of O in W2, W3, W4 and Wt, forward, with the world's state as witness
   (target side: next frequency 43/250, 167/995, 214/3995 and 101/200), and true in W0, W1, W5 and Wc; G's is
-  true in all eight worlds. Every status is `refuted` (no edit, so `NonVacuous` and `NonCircular` fail); the
-  reading is taken from `F1`.
+  true in all eight worlds. On W0 to W5 the variants' `F1` verdicts are the runner's one-generation verdicts for
+  O on part A (section 6c, last bullet: out in W2, W3, W4; kept in W0, W1, W5); Wc and Wt have no runner
+  verdict. Every status is `refuted` (no edit, so `NonVacuous` and `NonCircular` fail); the reading is taken
+  from `F1`.
 - **A first form of the call gives false refutations.** Adding the pins to each relation of M1(b)'s one target
   with a one-edit contract (`m1b_pinned.py`) left cells decided at the identity pair, where the pins contradict
   the base; `far` came out refuted there in W1, W5 and Wc, where the rebased form gives `F1` true.
@@ -329,7 +331,7 @@ options a reader had listed, which audit B calls the "nearest thing to a part fr
 | Claim | For it | Against it |
 |---|---|---|
 | The checker computes \(\operatorname{Pres}\) on parameter-varied worlds of one target (theory §3, §4.4) | the try; the round 4 build and its round 5 re-run, all nine variants | one case; target, worlds and variants written by an answer holder, one variant added after the first showed nothing; C022 |
-| What the checker adds to the runner is settled on one case only (theory §3) | §6c, §6d: at world states every variant of O gets the runner's one-generation verdict | one case; target, worlds and variants written by an answer holder |
+| What the checker adds to the runner is settled on one case only (theory §3) | §6d with §6c's part A: at the states of W0 to W5 every variant of O gets the runner's one-generation verdict | one case; target, worlds and variants written by an answer holder |
 | Retention by spec 03's \(\operatorname{Pres}\) and a runner relation by its own list (milestones, M5) | spec 03 §6.2 item 3 and §7.3; round 4 build and round 5 re-run (which tested the round 3 rules, not spec 03's) | not-applicable reading changes survivors; W4-04 pending; no case where the relations disagree on content |
 | Who writes an input matters (theory §3, §4.3) | C002 to C024 as listed; X003, X013, the try (inputs decide verdicts); C028 (one same-words case) | C030 is a choice of what to run, not of how to translate; steering not shown beyond C028 |
 | The language's line kinds each do work (theory §4.1) | X008; X009 (outside L1; 28 non-trivial cells for R); X020 | X011 result 3 ("noise"); X013 (base-dependent split); C006, C018, C019 |

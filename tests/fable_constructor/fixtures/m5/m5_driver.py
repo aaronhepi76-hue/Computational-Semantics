@@ -106,7 +106,11 @@ def file_pair_families(rec: Record) -> dict:
         e = rec.append("input", PAIR_WRITER,
                        input_payload("family", {"members": [{"name": "G", "event": var["G"]}, {"name": o, "event": var[o]}]}),
                        reads=[var["G"], var[o]])
-        fams["G+" + o] = {"input": e["digest"], "seq": e["seq"], "members": ["G", o]}
+        fams["G+" + o] = {"input": e["digest"], "seq": e["seq"]}
+    for name, f in fams.items():          # the members the relation is computed for, read back from the event
+        ev = rec.get(f["input"])
+        assert ev["kind"] == "input" and ev["payload"]["role"] == "family", name
+        f["members"] = [m["name"] for m in ev["payload"]["value"]["members"]]
     return fams
 
 
@@ -148,9 +152,9 @@ def stated() -> list[dict]:
     return json.load(open(STATED))["marks"]
 
 
-def mark_checker(cells: list[dict]) -> None:
+def mark_checker(cells: list[dict], configuration: str) -> None:
     for m in stated():
-        if m["side"] != "checker":
+        if m["side"] != "checker" or (m["configurations"] != "all" and configuration not in m["configurations"]):
             continue
         for c in cells:
             if c["variant"] in m["variants"] and c["job"] in m["jobs"]:
@@ -185,8 +189,8 @@ def run(tmpdir: str) -> dict:
         cells, meta = R.checker_cells_of_job_set(rec1, js["digest"], v9["input"])
         seqs = [rec1.get(c["event"])["seq"] for c in cells]
         first_check_seq = min(seqs) if first_check_seq is None else min(first_check_seq, min(seqs))
-        mark_checker(cells)
         conf = meta.pop("configuration")
+        mark_checker(cells, conf)
         fams = {}
         for name, f in families.items():
             if name == "V9":

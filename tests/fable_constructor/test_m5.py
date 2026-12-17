@@ -56,7 +56,8 @@ def rep(res):
 def h1_cells(mutate=None) -> list[dict]:
     h = H["h1"]
     cells = [{"variant": c["variant"], "job": c["job"], "result": {"status": c["result"]},
-              "rerun": {"status": c["rerun"]} if c["rerun"] else None, "mode": h["mode"]} for c in h["cells"]]
+              "rerun": {"status": c["rerun"]} if c["rerun"] else None, "mode": h["mode"], "target": h["target"],
+              "transport": "transport of " + c["variant"], "checker": dict(h["checker"])} for c in h["cells"]]
     return mutate(cells) if mutate else cells
 
 
@@ -74,6 +75,13 @@ def test_w4_04() -> None:
     assert got["boundary_pairs"]["p1"] == e["boundary_pairs_p1"]
     assert len(got["boundary_pairs"]["p2"]) == e["boundary_pairs_p2_count"]
     assert len(got["boundary_pairs_union"]) == e["boundary_pairs_union_count"]
+    # fix round 1, ruling 7: the inclusion by the package's own check, W4-04 as a certified-or-refuted table
+    acc = {tuple(x) for x in w["acc"]}
+    cells = [{"variant": v, "job": j, "result": {"status": "certified" if (v, j) in acc else "refuted"}, "rerun": None,
+              "checker": {"commit": "W4-04, by hand"}} for v in w["members"] for j in w["jobs"]]
+    rel = R.checker_relation(cells, w["members"], w["jobs"], [w["F"], w["F_prime"]])
+    assert [r["pres_F"] for r in rel["rows"]] == [e["pres_F"], e["pres_F_prime"]]
+    assert rel["inclusion"] == e["inclusion_by_code"]
 
 
 def test_h1() -> None:
@@ -84,7 +92,98 @@ def test_h1() -> None:
     assert {p: len(v) for p, v in rel["boundary_pairs"].items()} == e["boundary_pairs_counts"]
     assert {k: v for k, v in rel["separating"].items() if v} == e["separating"]
     assert {p: len(v) for p, v in rel["boundary_undecided"].items()} == e["boundary_undecided_counts"]
-    assert rel["inclusion"] == {"pairs": e["inclusion_pairs"], "holds": True, "violations": []}
+    assert rel["inclusion"] == {"pairs": e["inclusion_pairs"], "holds": True, "violations": [], "undecided": []}
+    assert [R.render_checker_row(r, h["members"]) for r in rel["rows"]] == E["h1_render"]
+
+
+def _forced(monkeypatch, calls) -> None:
+    """Fix round 1, ruling 1: the solves whose wait is forced to report not finished (1 is the boundary's solve,
+    2 onward the rows in order); `calls` None forces every one."""
+    n = {"k": 0}
+    real = R._wait
+
+    def wait(handle, seconds):
+        n["k"] += 1
+        done = real(handle, seconds)
+        return False if calls is None or n["k"] in calls else done
+    monkeypatch.setattr(R, "_wait", wait)
+
+
+def test_h1_timeout(monkeypatch) -> None:
+    h, e = H["h1"], E["h1_timeout"]
+    _forced(monkeypatch, {e["forced_row"] + 2})
+    rel = R.checker_relation(h1_cells(), h["members"], h["jobs"], h1_subsets())
+    row = rel["rows"][e["forced_row"]]
+    assert {k: row[k] for k in e["row"]} == e["row"]
+    assert all(r["solve"] == "ok" for i, r in enumerate(rel["rows"]) if i != e["forced_row"])
+    assert rel["inclusion"] == e["inclusion"]
+    assert [R.render_checker_row(r, h["members"]) for r in rel["rows"]] == e["render"]
+
+
+def test_h1_all_timeout(monkeypatch) -> None:
+    h, e = H["h1"], E["h1_timeout"]["all_timeout"]
+    _forced(monkeypatch, None)
+    rel = R.checker_relation(h1_cells(), h["members"], h["jobs"], h1_subsets())
+    assert rel["boundary_solve"] == e["boundary_solve"]
+    assert rel["boundary_pairs"] == e["boundary_pairs"] and rel["boundary_pairs_union"] == e["boundary_pairs_union"]
+    assert rel["boundary_undecided"] == e["boundary_undecided"]
+    assert [r["solve"] for r in rel["rows"]] == e["rows_solve"]
+    assert rel["inclusion"]["pairs"] - len(rel["inclusion"]["undecided"]) == e["inclusion_decided_pairs"]
+    assert rel["inclusion"]["violations"] == []
+
+
+def _set(v, j, **kw):
+    def m(cells):
+        for c in cells:
+            if (c["variant"], c["job"]) == (v, j):
+                c.update(kw)
+        return cells
+    return m
+
+
+def _set_variant(v, **kw):
+    def m(cells):
+        for c in cells:
+            if c["variant"] == v and c["job"] == "p2":
+                c.update(kw)
+        return cells
+    return m
+
+
+H1_MUT = {"checker None on a/p1": _set("a", "p1", checker=None), "mode None on a/p1": _set("a", "p1", mode=None),
+          "target None on a/p1": _set("a", "p1", target=None), "second target on a/p1": _set("a", "p1", target="t2"),
+          "second transport for a": _set_variant("a", transport="other"),
+          "second checker on a/p1": _set("a", "p1", checker={"commit": "other"}),
+          "variant z": lambda cs: cs + [dict(cs[0], variant="z")], "job p9": lambda cs: cs + [dict(cs[0], job="p9")]}
+
+
+@pytest.mark.parametrize("name", list(E["refusals"]["h1"]))
+def test_h1_refusals_fix_round_1(name) -> None:
+    h = H["h1"]
+    subs = h1_subsets() + ([["p9"]] if name == "subset names p9" else [])
+    cells = h1_cells() if name == "subset names p9" else h1_cells(H1_MUT[name])
+    with pytest.raises(RecordError) as ex:
+        R.checker_relation(cells, h["members"], h["jobs"], subs)
+    assert ex.value.code == E["refusals"]["h1"][name]
+
+
+def test_other_table_refusals() -> None:
+    with pytest.raises(RecordError) as ex:
+        R.pres_and_boundary(["v0"], ["p1"], [("v9", "p1")], [["p1"]])
+    assert ex.value.code == E["refusals"]["w4_04 acc fact v9"]
+    h = H["h2"]
+    cells = [{"account": c["account"], "world": w, "claim": c["claim"], "verdict": v}
+             for c in h["cells"] for w, v in zip(h["worlds"], c["verdicts"])]
+    with pytest.raises(RecordError) as ex:
+        R.runner_relation(cells + [dict(cells[0], world="w9")], h["accounts"], h["worlds"], E["h2"]["subsets"])
+    assert ex.value.code == E["refusals"]["h2"]["world w9"]
+    drop = [c for c in cells if (c["account"], c["claim"], c["world"]) != ("y", "c2", "w3")]
+    with pytest.raises(RecordError) as ex:
+        R.runner_relation(drop, h["accounts"], h["worlds"], E["h2"]["subsets"])
+    assert ex.value.code == E["refusals"]["h2"]["y c2 missing at w3"]
+    with pytest.raises(RecordError) as ex:
+        R.side_by_side("c", "f", [["W1"]], {"part A": [["W1"]]}, "W0", ["W0", "W1"])
+    assert ex.value.code == E["refusals"]["side_by_side off the runner list"]
 
 
 def _drop_d_p3(cells):
@@ -169,7 +268,16 @@ def test_records(res) -> None:
     assert res["checker_differences"] == []
     df = res["report"]["derived_from"]
     m1 = df["m1_record"]
-    assert m1["after_m5"]["seq"] == m1["as_read"]["seq"] + 8       # the eight pair families, nothing else
+    # fix round 1, ruling 3: what M5 files, by kind, role and members, read from the record
+    rec = res["m1"]["rec"]
+    v9 = rec.get(res["report"]["families"]["V9"]["input"])["payload"]["value"]["members"]
+    var = {m["name"]: m["event"] for m in v9}
+    filed = rec.events[m1["as_read"]["seq"] + 1: m1["after_m5"]["seq"] + 1]
+    got = [(e["kind"], e["payload"]["role"], e["payload"]["value"]["members"], sorted(e["reads"])) for e in filed]
+    want = [("input", "family", [{"name": n, "event": var[n]} for n in f["members"]], sorted(var[n] for n in f["members"]))
+            for k, f in E["families"].items() if k != "V9"]
+    assert got == want
+    assert [res["report"]["families"][k]["input"] for k in E["families"] if k != "V9"] == [e["digest"] for e in filed]
     assert df["m4_record"]["after_m5"] == df["m4_record"]["as_read"]
 
 
@@ -211,7 +319,40 @@ def test_checker(rep, conf) -> None:
         assert all(not v for v in g["boundary_undecided"].values()) is e["boundary_undecided_empty"]
         assert g["separating"] == e["separating"], fam
         assert g["probe_cells"] == e["probe_cells"], fam
-        assert g["inclusion"] == {"pairs": E["inclusion_pairs"], "holds": True, "violations": []}
+        assert g["inclusion"] == {"pairs": E["inclusion_pairs"], "holds": True, "violations": [], "undecided": []}
+        assert g["boundary_solve"] == "ok"
+        if conf in E["boundary_pairs_lists"] and fam in E["boundary_pairs_lists"][conf]:      # ruling 2
+            bl = E["boundary_pairs_lists"][conf][fam]
+            assert g["boundary_pairs"] == bl["per_job"], fam
+            assert g["boundary_pairs_union"] == bl["union"], fam
+        # ruling 11: every cell's marks by value
+        assert {v: {j: c["marks"] for j, c in js.items()} for v, js in g["cells"].items()} == \
+            {v: E["checker_cell_marks"][v] for v in g["members"]}, fam
+
+
+def test_record_step_refusals(res, rep) -> None:
+    """Fix round 1, rulings 8 and 9: mixed_digests and mixed_labels on the record, and an empty selection."""
+    rec = res["m1"]["rec"]
+    fam = rep["families"]["V9"]["input"]
+    js = {c: rep["checker"][c]["job_set"] for c in rep["checker"]}
+
+    def checks(*confs):
+        return [c for k in confs for c in R.derive.checks_of_job_set(rec, js[k]) if fam in c["reads"]]
+    r = E["refusals"]["record"]
+    with pytest.raises(RecordError) as ex:
+        R.checker_cells_of_checks(rec, checks("strengthened_v1/pos", "strengthened_v1/nopos"), "two job sets")
+    assert ex.value.code == r["v1/pos with v1/nopos"]
+    with pytest.raises(RecordError) as ex:
+        R.checker_cells_of_checks(rec, checks("strengthened_v1/pos", "strengthened_v2_unassigned/pos"), "two job sets")
+    assert ex.value.code == r["v1/pos with v2_unassigned/pos"]
+    with pytest.raises(RecordError) as ex:
+        R.checker_cells_of_job_set(rec, js["strengthened_v1/pos"], rep["families"]["G+O_anch"]["input"])
+    assert ex.value.code == r["a job set with a family no check reads"]
+
+
+def test_render_pair_family(rep) -> None:
+    lines = R.render(rep, "strengthened_v1/pos", "G+O_anch")
+    assert [ln.split(" || ")[0] for ln in lines] == E["render_G+O_anch_v1_pos"]
 
 
 def test_worlds_unadmitted_and_conjecture(rep) -> None:
@@ -255,6 +396,32 @@ def test_runner(rep, src) -> None:
             mk = {t: {a: sum(a in r["kept_on_marked_cells_only"][t] for r in rows) for a in g["accounts"]}
                   for t in R.ORIGIN_READINGS}
             assert mk == er["orders"][o]["kept_on_marked_cells_only_counts"], (rd, o)
+            # ruling 11: row by row, kept/out/not comparable, and the worlds failed and not comparable
+            assert {a: letters(rows, a) for a in g["accounts"]} == E["runner_row_letters"][src][rd][o], (rd, o)
+            per = er["per_world"]
+            for r in rows:
+                assert r["failed_worlds"] == {a: [w for w in r["S"] if per[a][w] == "fails"] for a in g["accounts"]}
+                assert r["nc_worlds"] == {a: [w for w in r["S"] if per[a][w] == "not comparable"] for a in g["accounts"]}
+    # ruling 11: the cells' marks by value
+    got = {a: {w: [c["marks"] for c in cs.values()] for w, cs in ws.items()} for a, ws in g["cells"].items()}
+    if src in E["runner_cell_marks"]:
+        want = {a: {w: [{"T1": m, "T2": m} for m in ms] for w, ms in ws.items()} for a, ws in E["runner_cell_marks"][src].items()}
+    else:
+        want = {a: {w: [m4_marks(a, w)] for w in g["worlds"]} for a in g["accounts"]}
+    assert got == want
+
+
+M4E = json.load(open(os.path.join(HERE, "fixtures", "m4", "expected_m4.json")))
+
+
+def m4_marks(a: str, w: str) -> dict:
+    """expected_m5.json's m4_cell_marks_rule, over expected_m4.json."""
+    if a in M4E["origins"]:
+        nr, org = M4E["no_receipt"][a][w], M4E["origins"][a][w]
+    else:
+        c = M4E["one_locus"][a][w]
+        nr, org = c["no_receipt"], {"T1": c["origin"], "T2": c["origin"]}
+    return {t: (["no_receipt"] if nr else []) + list(org[t]) for t in R.ORIGIN_READINGS}
 
 
 # ------------------------------------------------------------------------------------------------ side by side (8.3, 8.6)

@@ -39,6 +39,25 @@ boundary(U,V,P) :- boundary(V,U,P).
 PROGRAM_SHA256 = hashlib.sha256(PROGRAM.encode("utf-8")).hexdigest()
 
 
+def _wait(handle: Any, seconds: float) -> bool:
+    """Wait for an asynchronous solve; a test may replace this to force a timeout (fix round 1, ruling 1)."""
+    return handle.wait(seconds)
+
+
+def _solve(ctl: Any, timeout_ms: int) -> list[clingo.Symbol] | None:
+    """One solve under the limit: the shown atoms of the one answer set, or None if it did not finish."""
+    seen: list[list[clingo.Symbol]] = []
+    handle = ctl.solve(on_model=lambda m: seen.append(list(m.symbols(shown=True))), async_=True)
+    if not _wait(handle, timeout_ms / 1000.0):
+        handle.cancel()
+        handle.get()
+        return None
+    handle.get()
+    if len(seen) != 1:
+        raise RuntimeError(f"spec 03's program gave {len(seen)} answer sets")
+    return seen[0]
+
+
 def _q(s: str) -> str:
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
@@ -59,42 +78,37 @@ def pres_and_boundary(members: list[str], jobs: list[str], acc: Iterable[tuple[s
     ctl = clingo.Control(["--warn=none"])
     ctl.add("base", [], facts + PROGRAM)
     ctl.ground([("base", [])])
-    rows, boundary_atoms = [], None
     for F in subsets:
         for p in F:
             if p not in jobs:
                 raise RecordError("not_in_table", f"subset {F} names {p}, which is not a job of the table")
+
+    def bnd_of(syms: list) -> list:
+        return sorted((s.arguments[0].string, s.arguments[1].string, s.arguments[2].string) for s in syms if s.name == "boundary")
+
+    # the boundary does not depend on in_f: one solve for it, under the limit, before the rows
+    for p in jobs:
+        ctl.assign_external(clingo.Function("in_f", [clingo.String(p)]), False)
+    first = _solve(ctl, timeout_ms)
+    boundary_atoms = None if first is None else bnd_of(first)
+    rows = []
+    for F in subsets:
         for p in jobs:
             ctl.assign_external(clingo.Function("in_f", [clingo.String(p)]), p in F)
-        seen: list[list[clingo.Symbol]] = []
-        handle = ctl.solve(on_model=lambda m: seen.append(list(m.symbols(shown=True))), async_=True)
-        done = handle.wait(timeout_ms / 1000.0)
-        if not done:
-            handle.cancel()
-            handle.get()
+        syms = _solve(ctl, timeout_ms)
+        if syms is None:
             rows.append({"F": list(F), "pres_F": None, "solve": "timeout"})
             continue
-        handle.get()
-        if len(seen) != 1:
-            raise RuntimeError(f"spec 03's program gave {len(seen)} answer sets for F = {F}")
-        syms = seen[0]
         pres = {s.arguments[0].string for s in syms if s.name == "pres_f"}
-        bnd = sorted((s.arguments[0].string, s.arguments[1].string, s.arguments[2].string) for s in syms if s.name == "boundary")
-        boundary_atoms = bnd if boundary_atoms is None else boundary_atoms
-        if bnd != boundary_atoms:
+        if boundary_atoms is not None and bnd_of(syms) != boundary_atoms:
             raise RuntimeError("boundary atoms changed with in_f")
         twin = [v for v in members if all((v, p) in acc for p in F)]
         got = [v for v in members if v in pres]
         if got != twin:
             raise RuntimeError(f"Clingo's Pres {got} is not the Python twin's {twin} for F = {F}")
         rows.append({"F": list(F), "pres_F": got, "solve": "ok"})
-    if boundary_atoms is None:          # no subset given: one solve for the boundary
-        for p in jobs:
-            ctl.assign_external(clingo.Function("in_f", [clingo.String(p)]), False)
-        seen = []
-        ctl.solve(on_model=lambda m: seen.append(list(m.symbols(shown=True))))
-        boundary_atoms = sorted((s.arguments[0].string, s.arguments[1].string, s.arguments[2].string)
-                                for s in seen[0] if s.name == "boundary")
+    if boundary_atoms is None:
+        return {"rows": rows, "boundary_solve": "timeout", "boundary_pairs": None, "boundary_pairs_union": None}
     order = {v: i for i, v in enumerate(members)}
     bp = {p: sorted(([u, v] for u, v, q in boundary_atoms if q == p), key=lambda x: (order[x[0]], order[x[1]]))
           for p in jobs}
@@ -103,7 +117,7 @@ def pres_and_boundary(members: list[str], jobs: list[str], acc: Iterable[tuple[s
     if bp != twin_bp:
         raise RuntimeError("Clingo's boundary pairs are not the Python twin's")
     union = sorted({(u, v) for p in jobs for u, v in bp[p]}, key=lambda x: (order[x[0]], order[x[1]]))
-    return {"rows": rows, "boundary_pairs": bp, "boundary_pairs_union": [list(x) for x in union]}
+    return {"rows": rows, "boundary_solve": "ok", "boundary_pairs": bp, "boundary_pairs_union": [list(x) for x in union]}
 
 
 # ================================================================================================ checker tables
@@ -116,7 +130,8 @@ def checker_table(cells: list[dict], members: list[str], jobs: list[str], extra_
     """Decisions 5, 9 and 22: validate a plain table of checker cells and index it by (variant, job). A cell is
     {variant, job, result: {status...}, rerun: {status...}|None} with, optionally, mode, target, transport, checker,
     marks, event. Refuses a status outside the five, a cell outside the table, two cells for one (variant, job), a
-    missing cell, and a mix of modes, targets, transports for one variant, or checkers."""
+    missing cell, a cell without a checker, and a mix of modes, targets, transports for one variant, or checkers,
+    where a cell without the field counts as a value once any cell has it (fix round 1, ruling 5)."""
     allowed_jobs = list(jobs) + list(extra_jobs)
     by: dict[tuple[str, str], dict] = {}
     for c in cells:
@@ -132,14 +147,19 @@ def checker_table(cells: list[dict], members: list[str], jobs: list[str], extra_
     missing = [f"{v}/{j}" for v in members for j in jobs if (v, j) not in by]
     if missing:
         raise RecordError("missing_cell", f"no cell for {missing}")
+    nock = [f"{c['variant']}/{c['job']}" for c in cells if c.get("checker") is None]
+    if nock:
+        raise RecordError("no_checker", f"cells without a checker: {nock}")
     for field, code in (("mode", "mixed_modes"), ("target", "mixed_digests"), ("checker", "mixed_checkers")):
-        vals = {canonical(c[field]) for c in cells if c.get(field) is not None}
-        if len(vals) > 1:
-            raise RecordError(code, f"the cells carry {len(vals)} values of {field}")
+        # where any cell carries the field, a cell without it is a second value (fix round 1, ruling 5)
+        if any(c.get(field) is not None for c in cells):
+            vals = {canonical(c.get(field)) for c in cells}
+            if len(vals) > 1:
+                raise RecordError(code, f"the cells carry {len(vals)} values of {field}, a missing one counted")
     tr: dict[str, set] = {}
-    for c in cells:
-        if c.get("transport") is not None:
-            tr.setdefault(c["variant"], set()).add(c["transport"])
+    if any(c.get("transport") is not None for c in cells):
+        for c in cells:
+            tr.setdefault(c["variant"], set()).add(c.get("transport"))
     bad = sorted(v for v, t in tr.items() if len(t) > 1)
     if bad:
         raise RecordError("mixed_digests", f"variants with more than one transport: {bad}")
@@ -168,10 +188,18 @@ def checker_relation(cells: list[dict], members: list[str], jobs: list[str], sub
     rows = []
     for r in pb["rows"]:
         F = r["F"]
-        pres = r["pres_F"] if r["pres_F"] is not None else []
+        rtr = [f"{v}/{j}" for v in members for j in F if read_through_rerun(by[(v, j)])]
+        if r["solve"] != "ok":          # not decided: no value, no out-list (decision 7; fix round 1, ruling 1)
+            row = {"F": F, "pres_F": None, "out_refuted": None, "out_unsettled": None, "out_timeout": None,
+                   "out_error": None, "read_through_rerun": rtr, "pres_on_marked_cells_only": None, "solve": r["solve"]}
+            if worlds_of is not None:
+                row["worlds"] = worlds_of(F)
+            rows.append(row)
+            continue
+        pres = r["pres_F"]
         out = {k: [] for k in ("refuted", "unsettled", "timeout", "error")}
         for v in members:
-            if v in pres and r["solve"] == "ok":
+            if v in pres:
                 continue
             st = [eff[(v, j)] for j in F]
             if "refuted" in st:
@@ -182,25 +210,28 @@ def checker_relation(cells: list[dict], members: list[str], jobs: list[str], sub
                     out[s].append(v)
         row = {"F": F, "pres_F": r["pres_F"], "out_refuted": out["refuted"], "out_unsettled": out["unsettled"],
                "out_timeout": out["timeout"], "out_error": out["error"],
-               "read_through_rerun": [f"{v}/{j}" for v in members for j in F if read_through_rerun(by[(v, j)])],
+               "read_through_rerun": rtr,
                "pres_on_marked_cells_only": [v for v in pres if all(by[(v, j)].get("marks") for j in F)],
                "solve": r["solve"]}
         if worlds_of is not None:
             row["worlds"] = worlds_of(F)
         rows.append(row)
     pos = {tuple(r["F"]): r for r in rows}
-    violations = []
+    violations, not_decided = [], []
     pairs = 0
     for F in subsets:
         for G in subsets:
             if set(F) < set(G):
                 pairs += 1
                 a, b = pos[tuple(F)]["pres_F"], pos[tuple(G)]["pres_F"]
-                if a is None or b is None or not set(b) <= set(a):
-                    violations.append([F, G])
+                if a is None or b is None:          # a solve that did not finish decides no pair
+                    not_decided.append([list(F), list(G)])
+                elif not set(b) <= set(a):
+                    violations.append([list(F), list(G)])
     decided = {"certified", "refuted"}
-    undecided = {p: [[u, v] for u, v in pb["boundary_pairs"][p]
-                     if not (eff[(u, p)] in decided and eff[(v, p)] in decided)] for p in jobs}
+    undecided = None if pb["boundary_pairs"] is None else {
+        p: [[u, v] for u, v in pb["boundary_pairs"][p] if not (eff[(u, p)] in decided and eff[(v, p)] in decided)]
+        for p in jobs}
     sep = {f"{u}|{v}": [j for j in jobs if {eff[(u, j)], eff[(v, j)]} == decided] for u, v in combinations(members, 2)}
     return {"members": list(members), "jobs": list(jobs),
             "cells": {v: {j: {"event": by[(v, j)].get("event"), "status": _status(by[(v, j)]["result"]),
@@ -208,7 +239,8 @@ def checker_relation(cells: list[dict], members: list[str], jobs: list[str], sub
                               "marks": list(by[(v, j)].get("marks") or [])}
                           for j in jobs + probe_jobs if (v, j) in by} for v in members},
             "rows": rows,
-            "inclusion": {"pairs": pairs, "holds": not violations, "violations": violations},
+            "inclusion": {"pairs": pairs, "holds": not violations, "violations": violations, "undecided": not_decided},
+            "boundary_solve": pb["boundary_solve"],
             "boundary_pairs": pb["boundary_pairs"], "boundary_pairs_union": pb["boundary_pairs_union"],
             "boundary_undecided": undecided, "separating": sep,
             "probe_cells": {v: {j: eff[(v, j)] for j in probe_jobs if (v, j) in by} for v in members}}
@@ -264,6 +296,10 @@ def runner_relation(cells: list[dict], accounts: list[str], worlds: list[str], s
     missing = [f"{a}/{w}" for a in accounts for w in worlds if (a, w) not in by]
     if missing:
         raise RecordError("missing_cell", f"no runner cell for {missing}")
+    claims = {(a, cl) for a, w, cl in seen}
+    gaps = sorted(f"{a}/{cl}/{w}" for a, cl in claims for w in worlds if (a, w, cl) not in seen)
+    if gaps:          # a claim with a cell in one world and none in another (fix round 1, ruling 4)
+        raise RecordError("missing_claim", f"claims without a cell in some world: {gaps}")
     for S in subsets:
         for w in S:
             if w not in worlds:
@@ -321,6 +357,22 @@ def side_by_side(configuration: str, family: str, checker_subsets: list[list[str
     return out
 
 
+def render_checker_row(row: dict, members: list[str]) -> str:
+    """Decision 21's left side: each variant in, or out with the lists it is in; a row whose solve did not finish
+    is written as not decided (fix round 1, rulings 1 and 6)."""
+    head = f"F={'+'.join(row['F'])}: "
+    if row["solve"] != "ok":
+        return head + f"not decided (solve {row['solve']})"
+    parts = []
+    for v in members:
+        if v in row["pres_F"]:
+            parts.append(f"{v} in")
+            continue
+        lists = [k for k in ("refuted", "unsettled", "timeout", "error") if v in row["out_" + k]]
+        parts.append(f"{v} out ({', '.join(lists)})")
+    return head + ", ".join(parts)
+
+
 def render(report: dict, configuration: str, family: str) -> list[str]:
     """Decision 21: one line per F; the checker row left of a single ' || ', the runner rows right of it."""
     ck = report["checker"][configuration]["families"][family]
@@ -328,9 +380,7 @@ def render(report: dict, configuration: str, family: str) -> list[str]:
     for e in report["side_by_side"]:
         if e["configuration"] != configuration or e["family"] != family:
             continue
-        row = ck["rows"][e["checker_row"]]
-        left = f"F={'+'.join(row['F'])}: " + ", ".join(
-            f"{v} {'in' if row['pres_F'] and v in row['pres_F'] else 'out'}" for v in ck["members"])
+        left = render_checker_row(ck["rows"][e["checker_row"]], ck["members"])
         right = []
         for src, ent in e["runner"].items():
             rel = report["runner"][src]
@@ -383,10 +433,18 @@ def checker_cells_of_job_set(rec: Record, js_digest: str, family_digest: str) ->
     """The checks of one job set that read the family, as a plain table, and the configuration read from their
     labels (refused, mixed_labels, if they disagree)."""
     checks = [c for c in derive.checks_of_job_set(rec, js_digest) if family_digest in c["reads"]]
+    return checker_cells_of_checks(rec, checks, f"job set {js_digest}", js_digest)
+
+
+def checker_cells_of_checks(rec: Record, checks: list[dict], what: str, js_digest: str | None = None) -> tuple[list[dict], dict]:
+    """The record step on a given set of checks: refused if empty (`empty_table`), then as checker_cells_of, then
+    the configuration from the labels (`mixed_labels`)."""
+    if not checks:
+        raise RecordError("empty_table", f"{what}: no check is selected")
     cells = checker_cells_of(rec, checks)
     labels = {(c["label"] or {}).get("run", None) for c in cells}, {(c["label"] or {}).get("bound", None) for c in cells}
     if len(labels[0]) != 1 or len(labels[1]) != 1:
-        raise RecordError("mixed_labels", f"job set {js_digest} holds checks of {labels}")
+        raise RecordError("mixed_labels", f"{what} holds checks of {labels}")
     run, bound = next(iter(labels[0])), next(iter(labels[1]))
     return cells, {"configuration": f"{run}/{bound}", "job_set": js_digest, "mode": cells[0]["mode"],
                    "target_content_digest": cells[0]["target"], "checker": cells[0]["checker"]}

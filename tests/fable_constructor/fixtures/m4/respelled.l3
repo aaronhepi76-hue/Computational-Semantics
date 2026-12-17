@@ -1,0 +1,27 @@
+# M4 fixture (fix round 1, the review's finding 1.3; ruling 3): three accounts equal in value to Gm and Gh of
+# x009.l3 and spelled otherwise, over X9. Written by the M4 build agent (a model); their expected cells were filed
+# before the code of the fix round ran. They show the limit of `no_receipt`, which is textual (07 specification,
+# section 4.3): none of the three is marked, though each is the runner's step in value.
+# Gmo: Gm with its factors reordered. Gmx: Gm in X009's own form (pred_Gm: copies over two, divided by the mean
+# survival). Gho: Gh with its factors reordered.
+
+account Gmo gene-level, read off the run's state, factors reordered
+  replicator: locus A
+  span: 1
+  quantity nextm(R) = run_sum(run_share(g,R)*run_freq(g)*run_survive(g)) / run_sum(run_freq(g)*run_survive(g))
+  claim predicts next nextm over X9
+end
+
+account Gmx gene-level, read off the run's state, in X009's form
+  replicator: locus A
+  span: 1
+  quantity nextm(R) = run_sum(run_freq(g)*run_survive(g)*count(g,R)) / (2*run_sum(run_freq(g)*run_survive(g)))
+  claim predicts next nextm over X9
+end
+
+account Gho gene-level, haplotype grain, factors reordered
+  replicator: stretch A-B
+  span: 1
+  quantity nextg(R) = sum(share(g,R)*freq(g)*survive(g)) / sum(freq(g)*survive(g))
+  claim predicts next nextg over X9
+end

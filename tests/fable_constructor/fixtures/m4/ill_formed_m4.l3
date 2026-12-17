@@ -246,3 +246,17 @@ account K18 ill-formed
   quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
   claim follows change q over X9
 end
+
+# K19: one locus, with a recombine line (added in M4 fix round 1, the review's finding 1.6, with its expected
+# refusals filed before the parser was changed): a one-locus world, refused on its recombine line alone
+world K19
+  heredity copying
+  locus A: A a
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  recombine A B 1/10
+  start A 1/2
+  run 10
+end

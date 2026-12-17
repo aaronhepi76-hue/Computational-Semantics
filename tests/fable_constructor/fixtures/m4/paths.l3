@@ -1,0 +1,86 @@
+# M4 fixture (fix round 1, the review's findings 1.4, 2.2 and 3.3; ruling 4): the paths of a cell that the
+# fixtures of x009.l3 and one_locus.l3 do not reach. Written by the M4 build agent (a model) from the reviewer's
+# drive_paths.py; their expected cells were filed before the code of the fix round ran.
+# Wabs: A absent at the start. Wdead: every survival at locus A is 0, so the run's mean survival is 0 at t = 0.
+# Wshort: a run of 3 generations. Qdiv divides by p(R), which is 0 for R = A in Wabs. Qspan5 has span 5.
+
+world Wabs
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 0
+  start A-b 0
+  start a-B 0
+  start a-b 1
+  run 10
+end
+
+world Wdead
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 0
+  survive Aa 0
+  survive aa 0
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/2
+  start A-b 0
+  start a-B 0
+  start a-b 1/2
+  run 10
+end
+
+world Wshort
+  heredity copying
+  locus A: A a
+  locus B: B b
+  per-organism 2
+  survive AA 1
+  survive Aa 1
+  survive aa 1
+  survive BB 1
+  survive Bb 1
+  survive bb 1
+  survive-across-loci product
+  recombine A B 1/10
+  start A-B 1/2
+  start A-b 0
+  start a-B 0
+  start a-b 1/2
+  run 3
+end
+
+account Qdiv divides by the unit's own share
+  replicator: locus A
+  span: 1
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g)) * p(R) / p(R)
+  claim predicts next q over XP
+end
+
+account Qstep the step at the grain
+  replicator: locus A
+  span: 1
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over XP
+end
+
+account Qspan5 the step at the grain, span 5
+  replicator: locus A
+  span: 5
+  quantity q(R) = sum(freq(g)*survive(g)*share(g,R)) / sum(freq(g)*survive(g))
+  claim predicts next q over XP
+end

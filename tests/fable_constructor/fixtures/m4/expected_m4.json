@@ -47,7 +47,8 @@
    "K15": "L3",
    "K16": "L3",
    "K17": "L3",
-   "K18": "L3"
+   "K18": "L3",
+   "K19": "L3"
   },
   "m2_and_m3_sources": "every block L2"
  },
@@ -55,7 +56,8 @@
   "K1": [
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a `recombine` line that could be read"
    ]
   ],
   "K2": [
@@ -65,7 +67,8 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a `recombine` line that could be read"
    ]
   ],
   "K3": [
@@ -89,7 +92,8 @@
   "K6": [
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a `survive-across-loci` line that could be read"
    ]
   ],
   "K7": [
@@ -105,7 +109,8 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a `recombine` line that could be read"
    ]
   ],
   "K9": [
@@ -115,7 +120,8 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a span that could be read, for the predicted next shares"
    ]
   ],
   "K10": [
@@ -133,7 +139,8 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a span that could be read, for the predicted next shares"
    ]
   ],
   "K11": [
@@ -143,7 +150,8 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a span that could be read, for the predicted next shares"
    ]
   ],
   "K12": [
@@ -153,13 +161,15 @@
    ],
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a span that could be read, for the predicted next shares"
    ]
   ],
   "K13": [
    [
     null,
-    "missing_line"
+    "missing_line",
+    "missing: a span that could be read, for the predicted next shares"
    ]
   ],
   "K14": [
@@ -202,6 +212,12 @@
    [
     247,
     "claim_not_run"
+   ]
+  ],
+  "K19": [
+   [
+    259,
+    "not_a_locus"
    ]
   ]
  },
@@ -746,56 +762,198 @@
      "run_state"
     ]
    }
-  }
- },
- "origin_asserted": {
-  "Gm": {
-   "E0": true,
-   "L0": false,
-   "L001": true,
-   "L01": true,
-   "L05": true,
-   "H0": false,
-   "H001": true,
-   "H01": true,
-   "H05": true,
-   "N": true
   },
-  "Gl": {
-   "E0": true,
-   "L0": false,
-   "L001": true,
-   "L01": true,
-   "L05": true,
-   "H0": false,
-   "H001": true,
-   "H01": true,
-   "H05": true,
-   "N": true
+  "Gl5": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
   },
-  "Gh": {
-   "E0": true,
-   "L0": true,
-   "L001": true,
-   "L01": true,
-   "L05": true,
-   "H0": true,
-   "H001": true,
-   "H01": true,
-   "H05": true,
-   "N": true
+  "Gl20": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
   },
-  "Gr": {
-   "E0": true,
-   "L0": false,
-   "L001": true,
-   "L01": true,
-   "L05": true,
-   "H0": false,
-   "H001": true,
-   "H01": true,
-   "H05": true,
-   "N": true
+  "Gh5": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
+  },
+  "Gh20": {
+   "E0": {
+    "T1": [],
+    "T2": []
+   },
+   "L0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "L001": {
+    "T1": [],
+    "T2": []
+   },
+   "L01": {
+    "T1": [],
+    "T2": []
+   },
+   "L05": {
+    "T1": [],
+    "T2": []
+   },
+   "H0": {
+    "T1": [
+     "transmitted_unit"
+    ],
+    "T2": [
+     "transmitted_unit"
+    ]
+   },
+   "H001": {
+    "T1": [],
+    "T2": []
+   },
+   "H01": {
+    "T1": [],
+    "T2": []
+   },
+   "H05": {
+    "T1": [],
+    "T2": []
+   },
+   "N": {
+    "T1": [],
+    "T2": []
+   }
   }
  },
  "origin_reported_not_asserted": [
@@ -888,6 +1046,54 @@
    "H01": false,
    "H05": false,
    "N": false
+  },
+  "Gl5": {
+   "E0": false,
+   "L0": false,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": false,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  },
+  "Gl20": {
+   "E0": false,
+   "L0": false,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": false,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  },
+  "Gh5": {
+   "E0": false,
+   "L0": true,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": true,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
+  },
+  "Gh20": {
+   "E0": false,
+   "L0": true,
+   "L001": false,
+   "L01": false,
+   "L05": false,
+   "H0": true,
+   "H001": false,
+   "H01": false,
+   "H05": false,
+   "N": false
   }
  },
  "Gr": {
@@ -943,7 +1149,56 @@
    "5": 56,
    "20": 41
   },
-  "failures": "reported, not asserted"
+  "failures": {
+   "Gl5": {
+    "E0": 0,
+    "L0": 56,
+    "L001": 56,
+    "L01": 56,
+    "L05": 25,
+    "H0": 56,
+    "H001": 56,
+    "H01": 56,
+    "H05": 24,
+    "N": 0
+   },
+   "Gl20": {
+    "E0": 0,
+    "L0": 41,
+    "L001": 41,
+    "L01": 41,
+    "L05": 25,
+    "H0": 41,
+    "H001": 41,
+    "H01": 41,
+    "H05": 23,
+    "N": 0
+   },
+   "Gh5": {
+    "E0": 0,
+    "L0": 0,
+    "L001": 56,
+    "L01": 56,
+    "L05": 26,
+    "H0": 0,
+    "H001": 56,
+    "H01": 56,
+    "H05": 26,
+    "N": 56
+   },
+   "Gh20": {
+    "E0": 0,
+    "L0": 0,
+    "L001": 41,
+    "L01": 41,
+    "L05": 26,
+    "H0": 0,
+    "H001": 41,
+    "H01": 41,
+    "H05": 25,
+    "N": 41
+   }
+  }
  },
  "one_locus": {
   "Gc": {
@@ -1114,7 +1369,7 @@
  },
  "record": {
   "statements": 30,
-  "refusals": 18,
+  "refusals": 19,
   "inputs": 2,
   "runner_cells": 96,
   "replay": 1,
@@ -1136,5 +1391,514 @@
  "_changed_after_run": {
   "run": "run 1 of test_m4.py (commit 7002f97)",
   "what": "origin_reported_not_asserted: added Gl5 and Gl20 in L0 and H0, which the filed list left out; their origin differs between T1 and T2 as Gl's does (locus grain at r = 0)"
+ },
+ "run_state": {
+  "Gm": true,
+  "Gl": false,
+  "Gh": false,
+  "Gr": true,
+  "Gl5": false,
+  "Gh5": false,
+  "Gl20": false,
+  "Gh20": false,
+  "Gc": false,
+  "Gcm": true
+ },
+ "respelled": {
+  "source": "respelled.l3",
+  "Gmo": {
+   "E0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state",
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L001": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L01": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L05": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state",
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H001": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H01": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H05": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "N": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   }
+  },
+  "Gmx": {
+   "E0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state",
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L001": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L01": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L05": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state",
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H001": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H01": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H05": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   },
+   "N": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "run_state"
+     ],
+     "T2": [
+      "run_state"
+     ]
+    },
+    "no_receipt": false
+   }
+  },
+  "Gho": {
+   "E0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "L0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "transmitted_unit"
+     ],
+     "T2": [
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "L001": {
+    "verdict": "fails",
+    "failures": 60,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "L01": {
+    "verdict": "fails",
+    "failures": 60,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "L05": {
+    "verdict": "fails",
+    "failures": 26,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "H0": {
+    "verdict": "holds",
+    "failures": 0,
+    "checks": 60,
+    "origin": {
+     "T1": [
+      "transmitted_unit"
+     ],
+     "T2": [
+      "transmitted_unit"
+     ]
+    },
+    "no_receipt": false
+   },
+   "H001": {
+    "verdict": "fails",
+    "failures": 60,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "H01": {
+    "verdict": "fails",
+    "failures": 60,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "H05": {
+    "verdict": "fails",
+    "failures": 25,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   "N": {
+    "verdict": "fails",
+    "failures": 60,
+    "checks": 60,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   }
+  }
+ },
+ "paths": {
+  "source": "paths.l3",
+  "cells": [
+   {
+    "account": "Qdiv",
+    "world": "Wabs",
+    "verdict": "unevaluable",
+    "not_applicable_reason": null,
+    "span": 1,
+    "counts": {
+     "checks": 0
+    },
+    "failures": 0,
+    "first_failures": null,
+    "max_error": null,
+    "unevaluable_at": {
+     "t": 0,
+     "unit": "A",
+     "reason": "a division by zero"
+    },
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   {
+    "account": "Qstep",
+    "world": "Wdead",
+    "verdict": "unevaluable",
+    "not_applicable_reason": null,
+    "span": 1,
+    "counts": {
+     "checks": 0
+    },
+    "failures": 0,
+    "first_failures": null,
+    "max_error": null,
+    "unevaluable_at": {
+     "t": 0,
+     "unit": null,
+     "reason": "the run's mean survival is 0"
+    },
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   {
+    "account": "Qspan5",
+    "world": "Wdead",
+    "verdict": "unevaluable",
+    "not_applicable_reason": null,
+    "span": 5,
+    "counts": {
+     "checks": 0
+    },
+    "failures": 0,
+    "first_failures": null,
+    "max_error": null,
+    "unevaluable_at": {
+     "t": 0,
+     "unit": null,
+     "reason": "the run's mean survival is 0"
+    },
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   },
+   {
+    "account": "Qspan5",
+    "world": "Wshort",
+    "verdict": "not applicable",
+    "not_applicable_reason": "the span leaves no check in this world",
+    "span": 5,
+    "counts": null,
+    "failures": null,
+    "first_failures": null,
+    "max_error": null,
+    "unevaluable_at": null,
+    "origin": {
+     "T1": [],
+     "T2": []
+    },
+    "no_receipt": false
+   }
+  ]
+ },
+ "_fix_round_1": {
+  "filed": "2026-12-17, in M4 fix round 1, before the code of the round ran (rulings 1 to 6 of fix_round_1.md)",
+  "after_runs": "span.failures (the 40 counts) are filed after run 2 of test_m4.py (stage 2, commit 7002f97), whose cells they are; the reviewer recomputed every one of them from X009's own pred_Gl and step. They are not part of M4's Done when. respelled: the values the reviewer drove by hand (L0, H05) and Gm's and Gh's filed values; paths: the reviewer's drive_paths.py, with the unit the round adds.",
+  "changed": "refusals: block-level rows carry their reason (ruling 5); K19 added (ruling 6); origins and no_receipt now cover the span accounts and every reading is compared (ruling 2), so origin_asserted is gone; run_state by account (ruling 2); record.refusals 18 to 19 (K19)."
  }
 }

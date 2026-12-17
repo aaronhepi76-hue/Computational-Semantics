@@ -201,6 +201,22 @@
    "for": "M6",
    "sha256": "91ddcb7248a376586aabacd871df0dad25efa25142e68747095c09ead9635547",
    "table_prefix": "91ddcb7248a37658"
+  },
+  {
+   "path": "brought_in/x010/run.py",
+   "source": ".superpowers/construction/env/work/experiments/X010_checker_share/run.py",
+   "for": "M7",
+   "sha256": "7ea74da58bde811a4744df01d60b54fb2bb279af7ffbe14251a03332cbdcd955",
+   "table_prefix": "7ea74da58bde811a",
+   "_writer": "M7 build agent (LLM-assisted), 2026-12-17"
+  },
+  {
+   "path": "brought_in/x010/run_v4.py",
+   "source": ".superpowers/construction/env/work/experiments/X010_checker_share/run_v4.py",
+   "for": "M7",
+   "sha256": "f0d30ab92c935b77caea37cfa76b8b8ec2a02342ca10c9e6fcf8c79b7557ef27",
+   "table_prefix": "f0d30ab92c935b77",
+   "_writer": "M7 build agent (LLM-assisted), 2026-12-17"
   }
  ]
 }

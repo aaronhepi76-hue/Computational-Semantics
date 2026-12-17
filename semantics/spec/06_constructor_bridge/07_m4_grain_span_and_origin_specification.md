@@ -243,7 +243,7 @@ list of (line number, code) pairs in `expected_m4.json` (a block-level refusal h
 | K7 | `survive AABB 1`, every locus genotype also stated | `not_a_genotype` (at the line, where L2 refuses it at block level) |
 | K8 | `recombine A C 1/10` | `not_a_locus` (line), `missing_line` (block) |
 | K9 | a `predicts` claim, no `replicator:` and no `span:` line | `grain_not_stated` (claim line), `missing_line` (block) |
-| K10 | `replicator: stretch A-A` | `replicator_not_read`; `grain_not_stated` on the `span:` line and on the claim line |
+| K10 | `replicator: stretch A-A` | `replicator_not_read`; `grain_not_stated` on the `span:` line and on the claim line; `missing_line` (block: no span read) |
 | K11 | `span: 0` | `value_out_of_range` (line), `missing_line` (block) |
 | K12 | two `span:` lines | `second_line` (second line), `missing_line` (block) |
 | K13 | a `predicts` claim, replicator, no `span:` line | `missing_line` |

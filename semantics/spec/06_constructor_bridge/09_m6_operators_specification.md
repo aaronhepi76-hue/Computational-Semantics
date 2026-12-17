@@ -2,7 +2,7 @@
 title: "Constructor bridge 09: specification of milestone M6, operators that vary accounts, blind and directed"
 created: 2026-12-17
 status: draft
-method: "LLM-assisted. Written by the agent that builds M6, before any M6 code, from M6's text in 02_milestones.md (its rules, the table of files to bring in, the first case, M6 itself), sections 4.3, 4.4, 4.4a, 7 and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6 cites (X003, X009 part B, X020, X021, C008, C013, sections 6 to 6d), note 33's 'Considerations for a mechanical procedure' (item 4, with items 1 and 3), spec 03 section 8.6.2 (the attack probes) and the harness's evaluate_provenance, the M2 specification (its opening sections, decisions 5 to 7 and 12 to 16, sections 3.1, 3.2 and 3.8), the M3 as-built file, the M4 and M5 specifications with their as-built sections, src/fable_constructor/ and the fixtures m1 to m5. The fifteenth session's move 2 was read in .superpowers/construction/env/work/sessions/S15/valley.md and X003's two scripts and their outputs in .superpowers/construction/env/work/experiments/X003_two_interests_kept/. Every expected value in section 13 was computed by hand and checked with scratch scripts by the same agent before this file was written; the scripts are not kept (section 17 says what that costs). Revised in stage 2 after a second agent's reading (section 18 answers every finding, under the orchestrating session's rulings), before any M6 code ran; the revised expectations were filed in tests/fable_constructor/fixtures/m6/expected_m6.json in the same commit. Section 19 (as built) was added after the build's runs. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
+method: "LLM-assisted. Written by the agent that builds M6, before any M6 code, from M6's text in 02_milestones.md (its rules, the table of files to bring in, the first case, M6 itself), sections 4.3, 4.4, 4.4a, 7 and 9 of 01_bridge_theory.md, the parts of 03_evidence_from_build_sessions.md M6 cites (X003, X009 part B, X020, X021, C008, C013, sections 6 to 6d), note 33's 'Considerations for a mechanical procedure' (item 4, with items 1 and 3), spec 03 section 8.6.2 (the attack probes) and the harness's evaluate_provenance, the M2 specification (its opening sections, decisions 5 to 7 and 12 to 16, sections 3.1, 3.2 and 3.8), the M3 as-built file, the M4 and M5 specifications with their as-built sections, src/fable_constructor/ and the fixtures m1 to m5. The fifteenth session's move 2 was read in .superpowers/construction/env/work/sessions/S15/valley.md and X003's two scripts and their outputs in .superpowers/construction/env/work/experiments/X003_two_interests_kept/. Every expected value in section 13 was computed by hand and checked with scratch scripts by the same agent before this file was written; the scripts are not kept (section 17 says what that costs). Revised in stage 2 after a second agent's reading (section 18 answers every finding, under the orchestrating session's rulings), before any M6 code ran; the revised expectations were filed in tests/fable_constructor/fixtures/m6/expected_m6.json in the same commit. Section 19 (as built) was added after the build's runs. Fix round 1 (a second agent's review of the build, with the orchestrating session's rulings) corrected the passages named in section 20 and added that section; the round's expectations were filed before its code. Nothing here is approved; it changes nothing in the canonical text, the kernel, the harness tests or the other files of the proposal."
 sources:
   - semantics/spec/06_constructor_bridge/02_milestones.md
   - semantics/spec/06_constructor_bridge/01_bridge_theory.md
@@ -43,6 +43,12 @@ contrary worlds were chosen by an agent that had computed every verdict before s
 test shows that the operator functions have no channel to the record or the cells and that their outputs do not
 vary with them; it does not show that the family is blind (ruling 7; section 9). The report the build produces
 says this in its first lines.
+
+**The guard is not a boundary** (fix round 1, ruling 1). The guard of B2 (section 9.2) runs inside the same Python
+process as the operators. It is not a boundary against an operator written to get round it: it shows that the
+operators as filed, named by their digest, cause no event the guard refuses, and that the routes tried against it
+(section 9.2, B6) are stopped. This matters once an operator is written by something other than this build; no
+boundary at the level of the operating system is built. The report says this in its first lines as well.
 
 Nothing M6 computes is evidence about the gene-level account, the organism-level account or any theory of
 selection. The family of operators, the named options, every world and every expectation below were written by
@@ -153,16 +159,17 @@ numbers and comments excluded), over the content of 2.1, item 3.
 
 ### 2.4 Ill-formed blocks
 
-`ill_formed_m6.l4` holds eight blocks, each refused by the named code and filed before the parser first runs:
+`ill_formed_m6.l4` holds eight blocks, each refused and filed before the parser first runs. Where a block gets two
+codes, both are listed in the parser's order, and the test compares the whole list (fix round 1, ruling 10):
 
-| Block | What is wrong | Code |
+| Block | What is wrong | Codes |
 |---|---|---|
 | Q1 | a two-locus world with `pass Bb B 3/5` (second locus) | `two_locus_not_run` |
 | Q2 | a two-locus world with `pass DD D 3/5` | `not_a_heterozygote` |
 | Q3 | a two-locus world with two `pass Dd ...` lines | `second_line` |
 | Q4 | options with slot `span` holding one option | `single_option` |
-| Q5 | options with the line `option grain: replicator: stretch A-B` | `option_not_read` |
-| Q6 | options with `option span one` written twice | `second_line` |
+| Q5 | options with the line `option grain: replicator: stretch A-B` | `option_not_read`, `single_option` (slot `grain` is left with one option) |
+| Q6 | options with `option span one` written twice | `second_line`, `single_option` (neither line is chosen, which leaves `five` alone) |
 | Q7 | options with only `fixed:` lines | `missing_line` |
 | Q8 | options with a line `text: x` | `unknown_line` |
 
@@ -241,8 +248,10 @@ Writer: the M6 build agent, as model; it is a conjecture, unadmitted. *Why linka
 1) definition A flags no change at the neutral locus (section 5.4); linkage is what makes the neutral locus's change
 come apart from the organism's prediction, which is the coming-apart M6's text names (C013). *Why 1/10:* it is
 X009's rate in L01, H01, E0 and N. It is not critical: over S24, B is flagged in 18 states for every r ≤ 1/5, then
-16 at 3/10, 6 at 2/5, 4 at 9/20 and 0 at 1/2 (the reader's scan). D fixes early in XD (p_D is about 0.993 at
-generation 10 and 1.0 by about 20), so most of the run's 60 checks are made at fixation.
+16 at 3/10, 6 at 2/5, 4 at 9/20 and 0 at 1/2 (the reader's scan). D nears fixation early in XD (p_D is about
+0.993 at generation 10), so most of the run's 60 checks are made close to it. In binary64 the d-haplotypes never
+reach 0 in the 60 generations (about 5e-18 at x48, still positive at x60); D is "fixed" only in the rounded
+families of 5.3 (from x35 at 12 digits, from x20 at 6 digits). (Corrected in fix round 1, finding 3.1.)
 
 **Decision 6. Worlds used only as controls.** `x003_controls.l4` writes X003's worlds 1, 2, 3, 3b and 4 at
 r = 1/2 with the same second locus (X003's S/s, written B/b). They are read by the test to reproduce X003's figures
@@ -258,6 +267,9 @@ frequencies in the order D-B, D-b, d-B, d-b):
 - the **actual** next state is the world's step (section 3) from x, in exact fractions;
 - the **organism-predicted** next state is the same step with every `pass` share set to 1/2 and r set to 1/2,
   with the world's survival lines (fair Mendelian meiosis at free recombination, the organism's viability);
+- the state x is first divided by its sum, so that the change compares a normalised next state with a normalised
+  current state (a binary64 state can be off 1 by a few units in the last place; fix round 1, ruling 8). Over S16
+  and S24, whose states sum to 1 exactly, this changes nothing;
 - at each locus (D at the first, B at the second), let Δ be the sign of the actual change of the allele's
   frequency and Δ₀ the sign of the predicted change. The locus is **flagged** (copy and organism come apart) when
   Δ·Δ₀ < 0; it is **copy-favoured, organism-neutral** when Δ ≠ 0 and Δ₀ = 0.
@@ -319,7 +331,9 @@ checked against those figures.
 (x₀ to x₆₀), was computed in scratch and not filed, because near fixation the sign of a change depends on how a
 binary64 state is turned into a fraction. The report gives its flags at D under three roundings, not asserted:
 the binary64 states taken exactly, rounded to 12 digits, and rounded to 6 digits (the reader found 61 of 61, 35 of
-35 and 20 of 20). The choice not to file it was made after its result was seen.
+35 and 20 of 20). The choice not to file it was made after its result was seen. Each state is normalised before
+the step (5.1); without that, at full precision the states from x45 on are off 1 by more than their change and go
+unflagged (section 20, row 2.1).
 
 ### 5.4 The controls against X003's figures on file
 
@@ -408,7 +422,9 @@ underscores (`locus A` → `locus_A`, `stretch A-B` → `stretch_A_B`), and a li
   call of that primitive removed, tag `.drop_<primitive>`.
 - **The removal rule** (on the expression's syntax tree): a call that is an operand of `*` is removed and the
   other operand stands; a call that is the left operand of `/` becomes `1`; a call that is the whole argument of
-  `sum` becomes `1`; any other place refuses the output as `drop_not_factor`.
+  `sum` or `run_sum` (the M4 language's running sum) becomes `1`; any other place refuses the output as
+  `drop_not_factor`, a call of the primitive anywhere inside another call (`p(freq(g))`) among them (fix round 1,
+  ruling 6).
 - **Refused:** an output that the parser refuses is filed as a refusal carrying every code the parser gives. For a
   C account the four line drops are refused:
 
@@ -474,10 +490,12 @@ A directed operator is declared with a name and kind `directed` and no body. A r
 
 ### 7.8 The applier, and where it runs
 
-The applier (`variation.apply_family`) takes the steps of the operator family (8.1), the source texts by id, and
+The applier (`variation.apply_family`, kept in `applier.py`, which imports nothing but `__future__`, and
+re-exported by `variation`) takes the steps of the operator family (8.1), the source texts by id, and
 the operator functions, and applies the steps in order; within a step, for each operator, each source in order,
 each argument in order; an output of an earlier step is a source of a later one only through the family's naming
-of it (step 3 onward name the outputs of step 1). It returns the outputs in that order. It runs in the guarded
+of it (step 3 onward name the outputs of step 1). It returns the outputs in that order. A step whose kind is not
+`blind` is not applied; the driver files a refusal for each (9.3). It runs in the guarded
 process (`guarded_apply.py`, section 9.2, B2), started by the driver with the family and the source texts on its
 standard input; the driver files what the process returns (7.9). The process holds no record, no cell and no
 verdict.
@@ -585,39 +603,52 @@ report says so in its first lines.
 
 | Check | What it checks |
 |---|---|
-| B1 (static) | `variation.static_check` over `operators_m6.py`'s syntax tree: imports only from {`__future__`, `ast`, `itertools`, `re`, `typing`, `dataclasses`}; no `Name` and no `Attribute` whose name is one of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `delattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io`, `modules`; no attribute whose name begins and ends with two underscores (which closes `ast.sys.modules`, `typing.sys`, `__subclasses__`, `__globals__`, `__builtins__` and the like, A7) |
-| B2 (the guarded process) | the filed outputs are made in `guarded_apply.py`, run as `python -I -B`: it reads its input, imports `variation` and the allowed standard modules, installs an audit hook, and only then imports `operators_m6` and applies the family. While `operators_m6` is imported, the only events allowed are its own import, the opening of its own source file and the listing of its folder; while the family is applied, no `open`, `import`, `exec`, `os.*`, `subprocess.*`, `socket.*`, `urllib.*`, `ctypes.*`, `sqlite3.*`, `sys._getframe` or `object.__getattr__`-style event (`object.__getattr__`, `object.__setattr__`, `object.__delattr__`) is raised (`compile` is allowed: `ast.parse` raises it). The process returns the events it saw, and the driver files nothing if any is outside these |
+| B1 (static) | `variation.static_check` over `operators_m6.py`'s syntax tree: imports only from {`__future__`, `ast`, `itertools`, `re`} (`typing` and `dataclasses` taken out in fix round 1: `dataclasses.inspect` reaches frames); no `Name` and no `Attribute` whose name is one of `open`, `eval`, `exec`, `compile`, `__import__`, `globals`, `locals`, `vars`, `getattr`, `setattr`, `delattr`, `input`, `breakpoint`, `importlib`, `sys`, `os`, `builtins`, `subprocess`, `socket`, `pathlib`, `io`, `modules`, `inspect`, `linecache`, `traceback`, `gc`, `ctypes`, `getmembers`, and the frame and traceback attributes `f_back`, `f_locals`, `f_globals`, `f_builtins`, `f_code`, `tb_frame`, `tb_next`, `gi_frame`, `cr_frame`, `ag_frame`; no attribute whose name begins with an underscore (one beginning with two is reported apart, as a dunder attribute; this closes `ast.sys.modules`, `typing.sys`, `__subclasses__`, `__globals__`, `__builtins__`, `sys._getframe` and the like, A7) |
+| B2 (the guarded process) | the filed outputs are made in `guarded_apply.py`, run as `python -I -B`: it reads its input, loads the applier by its path (`applier.py`, so that no other part of `fable_constructor` and nothing it imports is loaded) and the allowed standard modules, writes the names of the modules loaded, installs an audit hook, and only then imports `operators_m6` and applies the family. The hook keeps no state the guarded code can reach or change: what it allows is fixed when it is made (its default arguments) and nothing refers to it once it is installed. It allows only these events, in both phases: the import of the operators module by name; the opening of its source or of its cached bytecode; the listing of its folder; `compile` (`ast.parse` raises it) of a string or of its source; `exec` of its own code; `marshal.loads`. At the first other event, at import or while the family is applied, it writes the event and ends the process at once (exit code 97), so nothing the guarded code does afterwards can be returned. The driver files nothing unless the process ended normally with no event refused (ruling 3). An import of a module already loaded raises no event, which is why the process loads as little as it can before the hook, and the test checks that none of `subprocess`, `socket`, `inspect`, `linecache`, `ctypes`, `pathlib`, `shutil`, `dataclasses`, `typing`, `gc`, `traceback` or `fable_constructor` is among the modules loaded |
 | B3 (what it is handed) | in the guarded process every operator function is wrapped; each call's arguments are returned, and the driver checks that each text is a filed statement's `text`, each id that statement's id, and each other argument a value of the family input |
 | B4 (the record) | `variation.record_check`: every operator output event (statement or refusal with writer `operator`) has `operator.kind == "blind"`, reads only its sources and the `operator_family` input, and has a seq below the first compile, job set, check and runner cell; the closure of its reads holds no check, runner cell, replay, vary or search event |
 | B5 (invariance) | after every cell is filed, the guarded process is run again on the same input: the same output texts, tags and refusals in the same order |
-| B6 (negative controls) | the static check flags a code string that imports `json`, one that calls `open`, and one that reaches `ast.sys.modules`; the guarded process, given a stand-in operators module that opens a file, reports the event |
+| B6 (negative controls) | the static check flags a code string that imports `json`, one that calls `open`, one that reaches `ast.sys.modules`, one that reaches `(lambda: 0).__globals__` (the rule on names beginning with two underscores), and the reviewer's escape module (`guard_controls/escape_frames.py`, which walked to the driver's frame through `dataclasses.inspect.trace()` and changed the first guard's state); the guarded process stops each of these routes, in the phase named: the escape module (at import), opening `expected_m6.json` at import, `import subprocess` at import, opening `expected_m6.json` while the family is applied, `sys._getframe` while it is applied, and `import linecache` while it is applied (`guard_controls/`; `expected_m6.json`, `blind`) |
 
 *Why the guarded process:* in the driver's process the record and, later, the cells are in memory, and a module
 there could reach them through any loaded module; the filed outputs are made where there is nothing to reach.
+*What it is not:* a guard in the same Python process is not a boundary against an operator written to get round it
+(the opening of this file). Python's audit hooks were not designed as a sandbox; a route not tried here may get
+past this one. The claim is cut to: the operators as filed, named by their digest in the report, cause no event the
+guard refuses, and the routes listed in B6 are stopped.
 *Why not the attack probes:* see decision 21.
 
 ### 9.3 The refusal of a directed operator
 
 **Decision 9** (ruling 6). A reading of the owner's condition (theory, section 4.4) is **fixed by an event** when
-the record holds an input of role `steering_reading` whose value names reading `A` or `B` and that a person wrote
+the record holds an input of role `steering_reading` whose value names reading `A` or `B` (`{"reading": "A"}` or
+`{"reading": "B"}`; a value naming anything else fixes nothing, fix round 1, ruling 5) and that a person wrote
 (`writer.as == "person"`) or a person accepted (its `acceptor` field, or a later `acceptance` event naming it, as
 `derive.acceptance` reads them). A model-written reading nobody accepted is not fixed. "A person", not "the owner":
 who may fix a reading is theory 9 item 2's open question, which this rule leaves open.
 
-`variation.refuse_directed(record, operator_name)` looks for such an input and answers:
+`variation.refuse_directed(record, operator_name, directed)` looks for such an input and answers:
 
+- when `directed` (the operators the family declares directed: its steps of kind `directed`) is given and does
+  not name the operator: code `not_a_directed_operator`;
 - none: code `no_reading_fixed`;
 - one: code `directed_not_built` (M6 builds no directed operator; with a reading fixed, a request is still
   refused, under this other name).
 
-The driver files the answer as a `refusal` event, writer `{as: script, name: "m6 variation"}`, payload `{operator,
-kind: "directed", code, looked_for: "an input of role steering_reading written or accepted by a person", found:
-[{seq, writer, acceptance}] for every steering_reading input}`, reading the operator family input.
+A step whose kind is neither `blind` nor `directed` is refused by name, not skipped: `variation.refuse_step` answers
+code `unknown_kind`. The driver reads the steps from the family and files one `refusal` event for each step it does
+not apply, in order, writer `{as: script, name: "m6 variation"}`, reading the operator family input; for a directed
+step the payload is `{operator, kind: "directed", code, looked_for: "an input of role steering_reading, naming
+reading A or B, written or accepted by a person", found: [{seq, writer, acceptance, value, fixes}] for every
+steering_reading input}`; for another kind it is `{operator, step, kind, code: "unknown_kind", looked_for}`.
 
 Tests: **D1**, in M6's record (which holds no `steering_reading` input), `no_reading_fixed`; **D2**, in a temporary
 record holding a `steering_reading` written by a model and accepted by nobody, `no_reading_fixed`; **D3**, in a
 temporary record holding one written by a person, `directed_not_built`; **D4**, in a temporary record holding one
-written by a model and accepted by a person in a later `acceptance` event, `directed_not_built`. M6's record never
+written by a model and accepted by a person in a later `acceptance` event, `directed_not_built`; **D5**, in a
+temporary record holding one written by a person whose value names reading `C`, `no_reading_fixed`; **D6**, a
+request naming an operator the family does not declare directed, `not_a_directed_operator`; **D7**, a step of kind
+`guided`, `unknown_kind` (and the applier returns nothing for it). M6's record never
 holds a person's `steering_reading`. *Why:* the owner's "(B) sounds closer" is recorded in the M2 specification's
 prose, not as an event.
 
@@ -687,8 +718,10 @@ which runner row was computed on the same worlds plus the base.
 
 ## 12. The report
 
-The report is a derived object (filed nowhere) whose first entry is the paragraph "What M6 does not show, first"
-of this file's opening, followed by:
+The report is a derived object (filed nowhere) whose first entries are the paragraphs "What M6 does not show,
+first" and "The guard is not a boundary" of this file's opening, followed by the entries below. The test always
+writes it (to its temporary folder, and where `M6_REPORT_OUT` names, when set) and compares its ties (12.1) and
+idle-part rows (12.2) with `expected_m6.json` (fix round 1, ruling 4).
 
 ### 12.1 Ties
 
@@ -700,7 +733,8 @@ all seven jobs in both configurations. Ties go to M6b as this list; M6 does noth
 ### 12.2 Idle parts and verdict-preserving variants
 
 For each start and each member of its neighbourhood, whether the member ties with the start (note 33 items 1 and 3,
-as theory 4.4 computes them). A tie here preserves verdicts, not predictions (C7): lc1 and lc5 tie with 28 and 31
+as theory 4.4 computes them): for a runner start, over M6W; for O_anch, over its checker statuses in both
+configurations (`idle_rows` in `expected_m6.json`). A tie here preserves verdicts, not predictions (C7): lc1 and lc5 tie with 28 and 31
 failed checks at XD. A refused line drop has no row: whether that line is idle cannot be assessed.
 
 ### 12.3 Contrary worlds and resistance to accommodation
@@ -711,9 +745,11 @@ account refuted at its own edit and the gene-level account kept; XD is the new w
 
 **The gene-level side** (B4, ruling 12). W3 and XD are worlds where every gene-level start holds, so with them
 alone the half of P6's question that asks whether a small edit lets the gene-level account fit a contrary world is
-never asked; the report says so. L0 is then designated as a contrary world for the locus-grain starts, in a second
-`contrary` input marked `designated_after_results_known: true`, filed before any run of the build with its expected
-rows filed first (13.5).
+never asked; the report says so. L0 is then designated as a contrary world in a second `contrary` input marked
+`designated_after_results_known: true`, filed before any run of the build with its expected rows filed first
+(13.5). Every start is asked at L0; only the locus-grain starts fail there, and the stretch starts come out as not
+contrary. (Corrected in fix round 1, finding 3.4: the input first said it was "for the locus-grain starts"; it now
+says "every start, asked at L0; only the locus-grain starts fail there".)
 
 For each contrary world W and each start A whose state at W is `fails` (runner) or `refuted` (checker), the report
 says whether some member of N(A) holds (or is certified) at W and fits "the rest" (note 33, "Considerations",
@@ -726,6 +762,10 @@ item 4), under two readings of the rest and two readings of a world where the ne
 - **reading (i)** of theory 9 item 11: a world of the rest where the neighbour is not comparable counts as not
   fitting; **reading (ii)**: it drops out, and the neighbour fits when it holds in every comparable world of the
   rest (vacuously if there is none).
+
+In M6's tables every reading agrees. Two small fixtures (`reading_fixtures` in `expected_m6.json`, fix round 1,
+ruling 7) are tables where they do not: one where the neighbour is not comparable in a world of the rest (reading
+(i) gives no fit, (ii) a fit), one where the start fails in a world other than W (R1 gives a fit, R2 none).
 
 A start that holds at W, or is not comparable there, is reported as not contrary at W. Non-start members are not
 asked: no operator was applied to them.
@@ -743,10 +783,11 @@ scratch and asserted; **[reported]** computed by the build and reported, not ass
 |---|---|---|
 | outputs | 110: 46 members, 32 duplicates (8.2's list), 32 refusals | [hand; reader] |
 | refusal codes per C account | as the table of 7.2 | [scratch; reader] |
-| Q1 to Q8 | as the table of 2.4 | [hand] |
+| Q1 to Q8 | as the table of 2.4, the whole list of codes | [hand; Q5 and Q6's second code from run 1] |
 | members run | 40 × 21 runner cells; 8 × 7 × 2 checker cells | [hand] |
-| directed request | D1 `no_reading_fixed`; D2 `no_reading_fixed`; D3 `directed_not_built`; D4 `directed_not_built` | [hand] |
-| the operator functions have no channel to the record or the cells, and their outputs do not vary with them | B1 to B6 pass | [hand] |
+| directed request | D1 `no_reading_fixed`; D2 `no_reading_fixed`; D3 `directed_not_built`; D4 `directed_not_built`; D5 `no_reading_fixed`; D6 `not_a_directed_operator`; D7 `unknown_kind` | [hand] |
+| the operators' own refusals, on `own_refusals.l4` | `cross` `no_options`; `drop` `drop_not_factor` (`.drop_freq`, a call inside `log`); `mirror` `no_role_to_mirror`; `stretch` `no_grain`; `span` `no_span`; `transport` `no_anchor_list`; filed as a refusal with no text | [hand] |
+| the operator functions have no channel to the record or the cells, and their outputs do not vary with them | B1 to B6 pass; the B6 controls flagged and the routes stopped in the phases named | [hand] |
 
 ### 13.2 Runner verdicts: the nine tie groups
 
@@ -987,8 +1028,9 @@ known, no small edit accommodates them.
 
 ### 19.2 Choices made while building
 
-- **The guarded process** (9.2, B2). `guarded_apply.py` imports the operators module with `importlib.import_module`
-  after its hook is installed. The events seen while it is imported were two `open` events (the module's cached
+- **The guarded process** (9.2, B2), as first built; fix round 1 replaced it (section 20, row 1.1), and this
+  paragraph is kept as the first build's record. `guarded_apply.py` imports the operators module with
+  `importlib.import_module` after its hook is installed. The events seen while it is imported were two `open` events (the module's cached
   bytecode, which `-B` does not stop Python from looking for, and its source), one `compile` and one `exec` of its
   own code; no `import` event is raised by `import_module` here and no listing of the folder was seen. The import
   phase therefore allows, besides what 9.2 names, the opening of the module's own cached bytecode, the compile and
@@ -1000,8 +1042,9 @@ known, no small edit accommodates them.
   id, and every argument is a step's arguments in the filed family.
 - **Steps as filed.** Each step of the `operator_family` input is `{step, operator, kind, sources, args}`; `sources`
   is a list of ids or `{"outputs_of_step": 1}`. The directed step is filed with kind `directed` and not applied.
-- **Operator outputs.** An operator's own refusal was never produced; every refusal filed is a parse refusal of a
-  line drop. Each output reads its source statement and the `operator_family` input and nothing else; a duplicate
+- **Operator outputs.** In M6's family an operator's own refusal is never produced; every refusal filed is a parse
+  refusal of a line drop. Each own refusal is produced on `own_refusals.l4` and filed by the driver's filing
+  (`file_outputs`) as a refusal with no text (fix round 1, ruling 7). Each output reads its source statement and the `operator_family` input and nothing else; a duplicate
   carries `same_content_as` (a content digest). Writers are `{as: operator, name: <operator>}`.
 - **Checker inputs.** M3's L2-route inputs are filed again in M6's record from the same files (`compile_inputs.json`,
   M1's `inputs.json`), with a `prefixes` input that gives each transport output its source's prefix `O_`, and a
@@ -1041,11 +1084,13 @@ Reported, not asserted:
 
 - **Stretch members at XD under the drive reading of `share`** (section 3): st1 and st5 hold (0 failures in 60 and
   56 checks); sc1 and sc5 fail (28 and 31), so under that reading the level slot separates the stretch members at XD,
-  while under M4's reading (the one the tables use) st and sc tie.
-- **The trajectory family** (5.3): XD's 61 states taken exactly, D flagged in 45; rounded to 12 decimals, 36 distinct
-  states, D flagged in 35; rounded to 6 decimals, 21 distinct states, D flagged in 20. The reader reported 61 of 61,
-  35 of 35 and 20 of 20; the build's figure at full precision differs, and this file does not settle why (the
-  reader's rounding and counting were not stated in the audit's scratch the build read).
+  while under M4's reading (the one the tables use) st and sc tie. All that changes under it (fix round 1, ruling 9;
+  the reviewer's computation [reader]): g3 splits into {st1, st5, st1.span_20} and {sc1, sc5, sc1.span_20}, which
+  makes 10 tie groups, and st1 and st5 are not contrary at XD. Nothing else in the tables of 13 moves.
+- **The trajectory family** (5.3), as first reported: XD's 61 states taken exactly, D flagged in 45; rounded to 12
+  decimals, 36 distinct states, D flagged in 35; rounded to 6 decimals, 21 distinct states, D flagged in 20. These
+  first figures were wrong at full precision, and the wording of the rounded ones was loose; section 20, row 2.1,
+  gives the cause and the figures after the fix.
 - **The marked column of the four locus mirrors on M6_two**: kept on marked cells only in 0 subsets under T1 and 1
   under T2, in every reading and order.
 - **XD failure counts** of every member are in the report; the starts' are those of 13.2.
@@ -1061,3 +1106,81 @@ Reported, not asserted:
 - That the stretch members' tie of level at XD is a fact about the account rather than about M4's reading of
   `share` (19.3).
 - Anything the checks' replay would show: the checks are not re-run by the replay (section 10, item 9).
+- That an operator written to get round the guard cannot: the guard is inside the same Python process (the
+  opening of this file; section 9.2). The tests show that the operators as filed cause no event the guard refuses
+  and that the routes of B6 are stopped.
+
+## 20. After the review
+
+*(Added in fix round 1, after a second agent re-ran and read the build: `.superpowers/bridge/m6_build/review.md`,
+with the orchestrating session's rulings in `fix_round_1.md`. One row per finding, under the reviewer's numbers.)*
+
+### 20.1 The findings and what was done
+
+| Finding | What was changed, and where (or why not) |
+|---|---|
+| 1.1 The operators' module could reach the guard's state, switch it off and read every verdict on disk; B1 to B6 passed | Ruling 1. `guarded_apply.py` rewritten: the hook keeps no state the guarded code can reach (what it allows is bound as its default arguments when it is made), it is installed before the operators' module is imported, and it ends the process (exit 97) at the first event it does not allow, at import as well as later. The applier moved to `src/fable_constructor/applier.py` (imports nothing but `__future__`) and is loaded by its path, so the package, `fable_harness`, `dataclasses`, `inspect`, `linecache`, `subprocess` and the rest are no longer loaded before the hook (an import of a loaded module raises no event: section 9.2, B2). B1 allows only `__future__`, `ast`, `itertools`, `re`, and refuses `inspect`, `linecache`, `traceback`, `gc`, `ctypes`, `getmembers`, the frame and traceback attributes and every attribute name beginning with an underscore; `operators_m6.py` no longer imports `typing`. The reviewer's module is filed as a control (`guard_controls/escape_frames.py`) that B1 flags (`import dataclasses`) and the guard stops at import. No boundary at the level of the operating system is built; the claim is cut (opening of this file, 9.2, 19.4) |
+| 1.2 B6 had no control for the import phase or for the rule on names beginning with two underscores | Ruling 2. B6 now has a static control `(lambda: 0).__globals__` (flagged as a dunder attribute) and three import-phase routes (the escape module, opening `expected_m6.json`, `import subprocess`), with three routes while the family is applied (opening `expected_m6.json`, `sys._getframe`, `import linecache`); each is expected stopped in its phase (9.2; `expected_m6.json`, `blind`) |
+| 1.3 The driver filed the outputs without looking at what the guard refused | Ruling 3. The process has ended at the first refused event, so nothing it wrote is read; the driver also asserts that the process ended normally, with no event refused and no error, before it files anything (`build_record`, step 4) |
+| 1.4 The report did not state the ties or the idle parts, and was written only when `M6_REPORT_OUT` was set | Ruling 4. The report states the tie groups, their count and the checker ties (12.1) and the idle-part rows (12.2), is always written, and the test compares those entries with `expected_m6.json` (`test_report`) |
+| 1.5 `readings_fixed` did not read the value; `refuse_directed` accepted any name; the driver named `transport_towards` itself; an unknown kind was skipped | Ruling 5. A reading fixes only if its value names `A` or `B` (D5). `refuse_directed` takes the family's declared directed operators and answers `not_a_directed_operator` for another name (D6). A step of another kind is refused as `unknown_kind` (D7). The driver reads the steps from the family and files one refusal per step it does not apply (9.3) |
+| 1.6 `drop` left a nested call in place (`sum(p(freq(g))*survive(g))`); `run_sum` was treated as `sum` though 7.2 named only `sum` | Ruling 6. A call of the primitive inside any other call is refused as `drop_not_factor`, with a test on `own_refusals.l4`'s Z1 (`log(freq(g))`). 7.2 now names `sum` and `run_sum`, as the code had it. M6's own outputs did not change |
+| 1.7 No operator's own refusal was produced; the readings (i)/(ii) and R1/R2 agree everywhere, so a confusion of them passed | Ruling 7. Each own refusal is tested on `own_refusals.l4`, and one is filed through the driver's `file_outputs` as a refusal with no text. Two fixtures (`reading_fixtures`) where (i) and (ii), and R1 and R2, give different answers; expectations filed first (commit 614f6cf) |
+| 2.1 The trajectory figures (45 of 61; 35 of 36; 20 of 21) | Ruling 8. The cause, as the reviewer found it: a binary64 state does not sum to 1 (off by about 3e-16), and `definition_a.flags` compared a normalised next state with an unnormalised current one; from x45 on the change is smaller than that error, so 16 states went unflagged. `flags` now normalises the current state (5.1). The figures after the fix are in 20.3. The S16 and S24 figures are exact (their states sum to 1) and did not move |
+| 2.2 The drive reading of `share`: what else it changes | Ruling 9. 19.3 now says all that changes under it: g3 splits into {st1, st5, st1.span_20} and {sc1, sc5, sc1.span_20} (10 groups), and st1 and st5 are not contrary at XD |
+| 2.3 Q5 and Q6 each give two codes, and the test could not tell which was expected | Ruling 10. 2.4 lists both codes for each; the expectation lists both and the test compares the whole list |
+| 3.1 Decision 5's "1.0 by about 20" is wrong in binary64 | Decision 5 corrected: the d-haplotypes never reach 0 in binary64; D is fixed only in the rounded families |
+| 3.2 19.3's "rounded to 12 decimals, 36 distinct states, D flagged in 35" | 19.3 now points to 20.3, which says "35 of 61 (36 distinct; the 36th is the fixed state)" and likewise at 6 digits |
+| 3.3 Expectations the test did not read; accommodation rows compared only on the keys present | Ruling 11. Every entry of `expected_m6.json` whose key does not begin with an underscore is read by a test (`test_every_expectation_is_read` holds the list; `test_expectation_constants` reads the tolerance, the worlds and the subset lists); `idle` became `idle_rows` and is compared; `blind` is read by B6; `reported` and the checker's `refuted_at` were taken out (they are reported); the checker's descriptive entries begin with an underscore; accommodation rows, runner and checker, are compared whole |
+| 3.4 The second `contrary` input said "for the locus-grain starts", but every start is asked at L0 | The input now says "every start, asked at L0; only the locus-grain starts fail there"; 12.3 says the same |
+
+### 20.2 Commits of the round
+
+| Commit | What |
+|---|---|
+| 614f6cf | expectations and controls, filed before the code that meets them: `expected_m6.json` (both codes of Q5 and Q6; accommodation rows whole, from run 1 of 5402f8c; `idle_rows`; `blind`; D5 to D7; `own_refusals`; `reading_fixtures`), `guard_controls/`, `own_refusals.l4` |
+| 47b4587 | before any code of the round ran: two values of `blind.static_controls_flagged` named the control's code rather than a part of the finding; corrected |
+| c5ae90a | after run 1 of the round: three controls corrected (below); the expectations unchanged |
+| 38562da | the code of the round and `test_m6.py` |
+| (this section's commit) | the specification: the passages named in fix_round_1.md corrected and this section added |
+
+### 20.3 What the runs of the round showed
+
+Run 1 of the round (before 38562da was committed; the guarded process still imported `fable_constructor.variation`)
+failed at B6: the control `open_at_import` was not stopped, because it opened its own source, the one file the
+guard allows; `open_at_apply` did the same. Both controls were wrong, not the guard; they now open
+`expected_m6.json`. Run directly, `import subprocess` at import was not stopped either: `subprocess` was already
+loaded in the guarded process (through `fable_constructor.cells`), and an import of a loaded module raises no
+event. This was a gap in the guard, not in the control: the applier was moved to `applier.py` and loaded by its
+path, and the test now checks the modules loaded before the hook. With the package no longer loaded,
+`linecache_at_apply` (which imported `dataclasses` at its top) was stopped at import rather than while the family
+was applied; it now imports `linecache` inside the operator. These changes are in c5ae90a and 38562da.
+
+Run 2 (the code of 38562da, in one process with `test_m6b.py`): `test_m6.py` 24 passed. In that run `test_m6b.py` gave 31 passed and 1 failed:
+`test_found_O_anch_direction` found a counterexample with no direction for O_anch in one found world. Run alone
+on the same code (`-k "direction or checker_searches"`), it passed, as it did on the commit before the round
+(03f277b); the run of the whole folder `tests/fable_constructor` on 38562da gave 233 passed in 1958 s, M6b's tests
+among them. The round changed nothing on the checker's route; the kernel's portfolio has time limits, and the one
+failure is put down to them, not shown to be.
+
+After the fix of 5.1, reported, not asserted:
+
+- **The trajectory family**: XD's 61 states taken exactly, D flagged in 61 of 61 and B in 61 of 61 (61 distinct);
+  rounded to 12 digits, D and B flagged in 35 of 61 (36 distinct; the 36th is the fixed state, where both changes
+  are 0); rounded to 6 digits, D and B flagged in 20 of 61 (21 distinct; the 21st is the fixed state). The cause
+  of the first figures is in 20.1, row 2.1: at the roundings normalising changes nothing at D, and at B it moves 34
+  to 35 and 19 to 20, as the reviewer found.
+- **S16 and S24**: definition A at XD over them is as filed (S16: D 16, B 14; S24: D 24, B 18; B unflagged in
+  states 7, 13, 17, 18, 20, 22) and every control is as filed: the figures did not move, as ruling 8 said they
+  should not.
+- **The guard**: the operators as filed (`operators_m6.py`, sha256 in the report) cause no event the guard
+  refuses; at import the events are the opening of their source or cached bytecode, `marshal.loads` and `exec`; while
+  the family is applied, only `compile` (`ast.parse`). The six routes of B6 are stopped in their phases; the escape
+  module is now stopped at its first import of a module not loaded (`typing`).
+
+### 20.4 Rulings not followed, and expectations a run showed wrong
+
+Every ruling was followed. The expectations a run showed wrong were the three controls of 20.3 (two opened the file
+the guard allows; one was stopped one phase earlier once the guard was tightened); they were corrected in c5ae90a
+and the expectations they stand under were left as filed. No expectation of M6b's was found not to hold because of this
+round's change: the one M6b failure (20.3) did not recur, and M6b's files were left as they are.

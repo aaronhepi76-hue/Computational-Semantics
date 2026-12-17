@@ -1,8 +1,10 @@
 """The case of M6b of the constructor bridge (semantics/spec/06_constructor_bridge/10_m6b_separating_world_search_
 specification.md, "the M6b specification"): files the sources, statements, the sets and the stated worlds, every
 runner cell and checker cell, then per search the bits (an input), the sweep (fable_constructor.search, handed
-positions and bits only), the search event and the found worlds; replays the statements and runner cells; and builds
-the report from the record. Also the runner functions of decision 9 and the static check of section 6.5 (N1).
+positions and bits only, run in the guarded process of guarded_sweep.py, whose result is what is filed), the search
+event and the found worlds; replays the statements and runner cells; and builds the report from the record. Also the
+runner functions of decision 9 and the static check of section 6.5 (N1). Fix round 1: account blocks (ruling 2), every
+filed sweep guarded (ruling 1), the report's first lines and fixed_before_run (ruling 5), `only_jobs` taken out (ruling 7).
 
 Fixture code for a test. It imports M1's, M2's, M3's, M4's and M6's fixture code read-only. Writer: the M6b build
 agent (LLM-assisted), 2026-12-17.
@@ -39,12 +41,14 @@ from fable_constructor import derive, retention as RT, separation as SEP  # noqa
 from fable_constructor.cells import call_record, checker_provenance, effective, file_check, file_compile  # noqa: E402
 from fable_constructor.record import Record, file_sha256, input_payload  # noqa: E402
 from fable_constructor.replay import replay  # noqa: E402
-from fable_constructor.search import Differ, sweep  # noqa: E402
 
 TAG = "inside_beta"   # stated by the M6b build agent for every person or model event; not a judgment
 DRIVER = os.path.abspath(__file__)
 X008 = os.path.join(FIX, "brought_in", "x008")
 SEARCH_PY = os.path.join(SRC_DIR, "fable_constructor", "search.py")
+GUARD = os.path.join(HERE, "guarded_sweep.py")
+GUARD_CONTROLS = os.path.join(HERE, "guard_controls")
+STOPPED = 97
 SRC = {"statements.l1": os.path.join(X008, "statements.l1"), "statements_b.l1": os.path.join(X008, "statements_b.l1"),
        "accounts_m2.l2": os.path.join(FIX, "m2", "accounts_m2.l2"), "x009.l3": os.path.join(FIX, "m4", "x009.l3"),
        "set_m6b.l2": os.path.join(HERE, "set_m6b.l2")}
@@ -69,6 +73,8 @@ W_BITS = {"name": "fable_constructor.separation (m6b driver)", "as": "script"}
 W_RX = {"name": "X008's runner (M1's copy, lang1_m1), on a world statement (m6b_driver.run_x008)", "as": "runner"}
 W_RB = {"name": "lang1b (X008 part B), on a world statement (m6b_driver.run_lang1b)", "as": "runner"}
 W_R6 = {"name": "runner_m6", "as": "runner"}
+W_BLOCK = {"name": "the M6b build agent's driver (m6b_driver.py), one account's block of a source by its parser", "as": "script"}
+BLOCK_OF = {"G": ("statements.l1", "L1"), "O": ("statements.l1", "L1"), "Ob": ("statements_b.l1", "L1b")}
 
 
 def W_SEARCH(sid: str) -> dict:
@@ -135,6 +141,50 @@ READINGS_TEXT = {
     "R3": "item 11 (i) and (ii), equal",
     "R4": "item 11 (i) and (ii), equal; tolerance 1e-9",
 }
+
+
+# Whether each search's outcome was fixed before the run, and by what (fix round 1, ruling 5; the review's 2.1)
+_GO_BY = ("G holds in every copying world (C005), so a world's bit is whether O fails there and the outcome rests on "
+          "O's verdicts alone; the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_GO and separate the pair "
+          "on file, so something is found; and a world without a pass line cannot separate the pair (9.1's hand "
+          "argument), so every found world adds pass het@1: (2)")
+_CK_BY = ("how S_ck is built: every world's target has the background's components, so (2) cannot come out "
+          "(decision 18); and the grid's copies of W2, W3 and W4 (g242, g080, g076) are in S_ck and separate the pair "
+          "on file, so something is found: (1)")
+FIXED_BEFORE_RUN = {
+    "R1": {"fixed": True, "by": _GO_BY, "open": "the list of worlds of S_GO where O fails"},
+    "R2": {"fixed": True, "by": _GO_BY, "open": "the list of worlds of S_GO where O fails"},
+    "C1": {"fixed": True, "by": _CK_BY, "open": "the list of found worlds"},
+    "C2": {"fixed": True, "by": _CK_BY, "open": "the list of found worlds"},
+    "R3": {"fixed": True, "by": "the identity of 9.3: in every copying world the sign of carriers(R) - 1 is the sign of "
+           "organism_next(R) - p(R), and both runners check on the same trajectory, so O and Ob agree on every world "
+           "anyone could add: none found", "open": None},
+    "R4": {"fixed": True, "by": "runner_m4.applies: every world of S_gl1 is one-locus, where Gh has no verdict, so no "
+           "bit is True: none found", "open": None},
+}
+
+
+def not_shown(search_sha256: str) -> list[str]:
+    """The report's first lines: M6b's own list of what the test does not show, and what the guard shows (fix round 1,
+    rulings 1 and 5)."""
+    return [
+        "On its first case M6b tests search, record and report, not finding the unknown: every world, set, account, "
+        "runner, target, line kind and expectation here was written by holders of the gene-level answer, and every "
+        "world, found or not, is unadmitted.",
+        "G holds in every copying world (C005), so for G and O reading only whether the verdicts differ cannot be told "
+        "from aiming at O's failure; the outcome of every search was fixed before the run (each search's "
+        "fixed_before_run says by what), and what was open was the list of worlds where O fails (R1, R2) and the list "
+        "of found worlds (C1, C2).",
+        "The passing share is a line the answer holder wrote (C018; C024 point 3), and Wt already separates Gu and "
+        "O_anch on the checker.",
+        "The checker cells cover one target's parameter edits (S-1).",
+        "\"None found\" is relative to a set an answer holder wrote (C013); each result holds under one reading of "
+        "item 11 and one transport; no found world is shown admissible.",
+        "Every filed sweep ran in a guarded process that ends at the first event it does not allow, but a guard inside "
+        "the same Python process is not a boundary against a search written to get round it. What is shown is that "
+        f"the search as filed (src/fable_constructor/search.py, sha256 {search_sha256}) caused no refused event in "
+        "any filed sweep, and that the routes tried against the guard (fixtures/m6b/guard_controls/) are stopped.",
+    ]
 
 
 class RefusedSearch(Exception):
@@ -226,9 +276,9 @@ def inp(rec: Record, role: str, value, writer: dict, reads=()) -> dict:
     return rec.append("input", writer, input_payload(role, value), reads=list(reads), boundary=TAG)
 
 
-def build_record(path: str, progress=None, with_checks: bool = True, only_jobs: list | None = None) -> dict:
-    """Files everything before the searches: sources, statements, sets, stated worlds, runner and checker cells.
-    `only_jobs` restricts the checker cells to the named worlds (a smoke run; the test never passes it)."""
+def build_record(path: str, progress=None, with_checks: bool = True) -> dict:
+    """Files everything before the searches: sources, account blocks, statements, sets, stated worlds, runner and
+    checker cells."""
     say = progress or (lambda *_: None)
     rec = Record(path)
     ev: dict = {"src": {}, "stmt": {}, "sets": {}, "stated": {}, "cells": [], "checks": {}, "ck_js": {}}
@@ -237,6 +287,15 @@ def build_record(path: str, progress=None, with_checks: bool = True, only_jobs: 
         w = W_SET if k == "set_m6b.l2" else (W_X008 if k == "statements_b.l1" else M6.writer_of(k, ""))
         ev["src"][k] = rec.append("source", w, {"file": rel(SRC[k]), "text": raw.decode("utf-8"),
                                                 "sha256": file_sha256(SRC[k]), "language": LANGUAGE[k]}, boundary=TAG)
+    # one input per account of G, O and Ob naming its block of the source, so a search reads two accounts and not
+    # the source, which also holds F1's worlds, those left out of the ties among them (fix round 1, ruling 2)
+    ev["acc_block"] = {}
+    for acc, (k, lang) in BLOCK_OF.items():
+        parse = L.parse if lang == "L1" else LB.parse
+        b = next(b for b in parse(ev["src"][k]["payload"]["text"]) if b.id == acc and b.kind == "account")
+        ev["acc_block"][acc] = inp(rec, "account_block", {"account": acc, "source": ev["src"][k]["digest"],
+                                                          "language": lang, "text": b.text},
+                                   W_BLOCK, [ev["src"][k]["digest"]])
     pool = [(k, L4.parse(ev["src"][k]["payload"]["text"])) for k in L4_SOURCES]
     L4.resolve(pool)
     blocks = {k: {b.id: b for b in bs} for k, bs in pool}
@@ -330,8 +389,6 @@ def build_record(path: str, progress=None, with_checks: bool = True, only_jobs: 
         ev["checker"] = checker
         common = [ev[k]["digest"] for k in ("target", "prefixes", "runs", "bounds", "judgment")]
         jobs = [(w, "P6b", "S_ck") for w in fams["S_ck"]] + [(w, "P1t", "F1t") for w in CK_JOBS]
-        if only_jobs is not None:
-            jobs = [j for j in jobs if j[0] in only_jobs]
         for n, (x, prob, fam) in enumerate(jobs):
             if n % 25 == 0:
                 say(f"checker {n}/{len(jobs)}")
@@ -436,13 +493,12 @@ def searchable(tie: dict, control: bool) -> None:
 # ------------------------------------------------------------------------------------------------ the searches
 
 def account_events(rec: Record, pair: list[str]) -> list[dict]:
-    """The events that file the two accounts: the L1 source for G and O, the L1b source for Ob, else statements."""
+    """The events that file the two accounts: the account_block input for G, O and Ob (fix round 1, ruling 2), else
+    the account statement."""
     out = []
     for a in pair:
-        if a in ("G", "O"):
-            out.append(next(e for e in rec.of_kind("source") if e["payload"]["language"] == "L1"))
-        elif a == "Ob":
-            out.append(next(e for e in rec.of_kind("source") if e["payload"]["language"] == "L1b"))
+        if a in BLOCK_OF:
+            out.append(next(e for e in rec.inputs("account_block") if e["payload"]["value"]["account"] == a))
         else:
             out.append(next(e for e in rec.of_kind("statement") if e["payload"]["id"] == a
                             and e["payload"]["block_kind"] == "account"))
@@ -469,9 +525,32 @@ def file_bits(rec: Record, s: dict, table=None, index=None) -> tuple[dict, list[
     return e, [rec.get(c) for c in cells]
 
 
-def run_search(rec: Record, s: dict, table=None, index=None, sweep_fn=sweep) -> dict:
-    """6.2: the tie (refused if not tied, but for a control), the bits input, the sweep handed positions and bits,
-    the search event and the found worlds."""
+class GuardStopped(Exception):
+    pass
+
+
+def guarded_run(positions: list[int], bits: list[bool], search_path: str = SEARCH_PY, python: str | None = None) -> dict:
+    """A sweep in the guarded process (guarded_sweep.py, `-I -B`): positions and bits on standard input, the hook in
+    place before the search module is loaded, the process ended (exit 97) at the first event it does not allow."""
+    req = {"search_path": search_path, "positions": positions, "bits": bits}
+    res = subprocess.run([python or sys.executable, "-I", "-B", GUARD], input=json.dumps(req), capture_output=True,
+                         text=True, timeout=300)
+    events, stopped = [], None
+    for line in res.stderr.splitlines():
+        if line.startswith(("ok ", "STOPPED ")):
+            st, ev_ = line.split(" ", 2)[:2]
+            events.append([st, ev_])
+            if st == "STOPPED":
+                stopped = ev_
+    result = json.loads(res.stdout)["result"] if res.returncode == 0 and res.stdout else None
+    return {"returncode": res.returncode, "result": result, "events": events, "stopped": stopped,
+            "stderr": res.stderr[-2000:]}
+
+
+def run_search(rec: Record, s: dict, table=None, index=None) -> dict:
+    """6.2: the tie (refused if not tied, but for a control), the bits input, the sweep handed positions and bits in
+    the guarded process (fix round 1, ruling 1: what is filed is what that process returns), the search event and the
+    found worlds. A sweep the guard stops is not filed."""
     t = tie_of(rec, s, table, index)
     searchable(t, s["control"])
     bits_ev, _ = file_bits(rec, s, table, index)
@@ -479,8 +558,10 @@ def run_search(rec: Record, s: dict, table=None, index=None, sweep_fn=sweep) -> 
     worlds = st["payload"]["value"]["worlds"]
     bits = bits_ev["payload"]["value"]["bits"]
     positions = list(range(len(worlds)))
-    differ = Differ({p: bits[p] for p in positions})
-    res = sweep_fn(positions, differ)
+    g = guarded_run(positions, bits)
+    if g["returncode"] != 0 or g["stopped"] or g["result"] is None:
+        raise GuardStopped(f"{s['id']}: the guarded sweep ended with {g['returncode']} at {g['stopped']}: {g['stderr']}")
+    res = g["result"]
     accs = account_events(rec, s["pair"])
     found = [{"position": p, "world": worlds[p]["id"], "statement": worlds[p]["statement"],
               "content_digest": rec.get(worlds[p]["statement"])["payload"]["content_digest"], "admission": None}
@@ -490,8 +571,10 @@ def run_search(rec: Record, s: dict, table=None, index=None, sweep_fn=sweep) -> 
                "configuration": s.get("configuration"), "control": s["control"], "set": st["digest"],
                "bits": bits_ev["digest"], "swept": res["swept"], "positions": len(positions), "handed": res["handed"],
                "found": found, "first": found[0]["world"] if found else None,
-               "code": {"file": rel(SEARCH_PY), "sha256": file_sha256(SEARCH_PY)}}
-    reads = [bits_ev["digest"], st["digest"]] + list(dict.fromkeys(e["digest"] for e in accs))
+               "code": {"file": rel(SEARCH_PY), "sha256": file_sha256(SEARCH_PY)},
+               "guard": {"process": rel(GUARD), "sha256": file_sha256(GUARD), "flags": "-I -B",
+                         "returncode": g["returncode"], "events": g["events"]}}
+    reads = [bits_ev["digest"], st["digest"]] + [e["digest"] for e in accs]
     sev = rec.append("search", W_SEARCH(s["id"]), payload, reads=reads)
     filed = []
     for f in found:
@@ -499,17 +582,18 @@ def run_search(rec: Record, s: dict, table=None, index=None, sweep_fn=sweep) -> 
         p = {k: sp[k] for k in ("text", "language", "parser", "id", "name", "block_kind", "content", "content_digest")}
         p["found_by"] = sev["digest"]
         filed.append(rec.append("statement", W_SEARCH(s["id"]), p, reads=[sev["digest"], f["statement"]], boundary=TAG))
-    return {"tie": t, "bits": bits_ev, "search": sev, "found": filed, "sweep": res, "handed_args": (positions, differ)}
+    return {"tie": t, "bits": bits_ev, "search": sev, "found": filed, "sweep": res, "guard": g,
+            "handed_args": (positions, bits)}
 
 
-def run_searches(rec: Record, sweep_fn=sweep) -> dict:
+def run_searches(rec: Record) -> dict:
     table = runner_table(rec)
     index = checker_index(rec) if rec.of_kind("check") else {}
     out = {}
     for s in SEARCHES:
         if s["side"] == "checker" and not index:
             continue
-        out[s["id"]] = run_search(rec, s, table, index, sweep_fn)
+        out[s["id"]] = run_search(rec, s, table, index)
     return out
 
 
@@ -553,7 +637,11 @@ def report(rec: Record) -> dict:
     table = runner_table(rec)
     index = checker_index(rec) if rec.of_kind("check") else {}
     head = json.load(open(rec.head_path))
-    out: dict = {"record": {"head": head}, "notice": [], "ties": {}, "searches": {}, "gl_gh": {}, "not_searched": []}
+    sevs = {e["payload"]["search"]: e for e in rec.of_kind("search")}
+    codes = sorted({e["payload"]["code"]["sha256"] for e in sevs.values()}) or [file_sha256(SEARCH_PY)]
+    assert len(codes) == 1, f"the searches of one record ran different code: {codes}"
+    out: dict = {"record": {"head": head}, "notice": not_shown(codes[0]), "ties": {}, "searches": {}, "gl_gh": {},
+                 "not_searched": [], "read_through_rerun": []}
     for tname, (pair, side, lst, worlds, left, why) in STATED.items():
         v = stated_of(rec, tname)["payload"]["value"]
         out["ties"][tname] = {"pair": pair, "side": side, "list": lst, "worlds": [w["id"] for w in v["worlds"]],
@@ -573,7 +661,6 @@ def report(rec: Record) -> dict:
     for n in NOT_SEARCHED:
         out["not_searched"].append({"pair": n["pair"], "claims": n["claims"], "reading": n["reading"],
                                     "why": f"{out['ties'][n['stated']]['by'][n['tie_key']]['tie']} on {n['stated']}"})
-    sevs = {e["payload"]["search"]: e for e in rec.of_kind("search")}
     for s in SEARCHES:
         if s["id"] not in sevs:
             continue
@@ -602,7 +689,9 @@ def report(rec: Record) -> dict:
                "language": "L2", "tie": t["tie"],
                "set": {"input": st["digest"], "name": s["set"], "size": len(order), "swept": sev["payload"]["swept"]},
                "bits": sev["payload"]["bits"], "found": found, "first": sev["payload"]["first"],
-               "classes": SEP.classes(vs, order), **oc}
+               "classes": SEP.classes(vs, order), **oc, "fixed_before_run": FIXED_BEFORE_RUN[s["id"]],
+               "code": sev["payload"]["code"],
+               "guard": {k: sev["payload"]["guard"][k] for k in ("process", "sha256", "flags", "returncode")}}
         if oc["outcome"] == "none_found_in_set":
             row["says"] = "none found in the set, swept; leaving (1) beyond it, (3) and (4) open"
         if s["side"] == "checker":
@@ -614,6 +703,13 @@ def report(rec: Record) -> dict:
                         ref.setdefault(w, {})[a] = _refutation(c)
             row["refutations"] = ref
         out["searches"][s["id"]] = row
+    # checker cells whose first call timed out, read through the re-run (fix round 1: the cells that can move
+    # between runs are named; a cell that timed out twice has no verdict and is in classes.no_verdict)
+    for (w, conf), cells in sorted(index.items()):
+        for a, c in sorted(cells.items()):
+            if RT.read_through_rerun(c):
+                out["read_through_rerun"].append({"world": w, "configuration": conf, "variant": a,
+                                                  "status": RT.effective_status(c)})
     # Gl and Gh by language (decision 19)
     l2 = out["ties"]["T_gl1"]["by"]["one claim"]
     l3 = out["ties"]["T_gl2"]["by"]["one claim"]
@@ -634,8 +730,14 @@ def report(rec: Record) -> dict:
 N1_BANNED = ("open", "eval", "exec", "compile", "__import__", "globals", "locals", "vars", "getattr", "setattr",
              "delattr", "input", "breakpoint", "importlib", "sys", "os", "builtins", "subprocess", "socket", "pathlib",
              "io", "json", "pickle", "inspect", "gc", "modules", "record", "retention", "derive", "separation",
-             "fable_harness")
+             "fable_harness",
+             # fix round 1, ruling 1: frame, generator, coroutine and traceback attributes, and what reaches them
+             "linecache", "traceback", "ctypes", "marshal", "types", "weakref", "getmembers", "currentframe",
+             "exc_info", "f_back", "f_locals", "f_globals", "f_builtins", "f_code", "f_trace", "tb_frame", "tb_next",
+             "gi_frame", "gi_code", "gi_yieldfrom", "cr_frame", "cr_code", "cr_await", "ag_frame", "ag_code",
+             "ag_await")
 N1_DUNDER_OK = ("__init__", "__call__", "__slots__")
+N1_PRIVATE_OK = ("_bits",)      # Differ's one slot
 
 
 def static_check(source: str) -> list[str]:
@@ -645,6 +747,8 @@ def static_check(source: str) -> list[str]:
     def dunder(name: str, what: str, line: int) -> None:
         if name.startswith("__") and name not in N1_DUNDER_OK:
             out.append(f"line {line}: {what} {name}")
+        elif name.startswith("_") and not name.startswith("__") and name not in N1_PRIVATE_OK:
+            out.append(f"line {line}: {what} {name} (private)")
 
     for node in ast.walk(ast.parse(source)):
         ln = getattr(node, "lineno", 0)
@@ -670,13 +774,5 @@ def static_check(source: str) -> list[str]:
     return out
 
 
-def n2_run(positions: list[int], bits: list[bool], search_path: str = SEARCH_PY, python: str | None = None) -> dict:
-    """N2: the sweep in a fresh process (-I -B) under an audit hook installed after the module is loaded."""
-    req = {"search_path": search_path, "positions": positions, "bits": bits}
-    res = subprocess.run([python or sys.executable, "-I", "-B", os.path.join(HERE, "n2_sweep.py")],
-                         input=json.dumps(req), capture_output=True, text=True, timeout=300)
-    return {"returncode": res.returncode, "stdout": res.stdout, "stderr": res.stderr[-2000:]}
-
-
-__all__ = ["build_record", "run_searches", "run_search", "run_replay", "report", "static_check", "n2_run",
+__all__ = ["build_record", "run_searches", "run_search", "run_replay", "report", "static_check", "guarded_run",
            "run_x008", "run_lang1b", "RefusedSearch", "searchable", "tie_of"]

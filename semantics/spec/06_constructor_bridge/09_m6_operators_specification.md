@@ -975,3 +975,89 @@ known, no small edit accommodates them.
 ## 19. As built
 
 *(Added after the build's runs.)*
+
+### 19.1 Commits
+
+| Commit | What |
+|---|---|
+| 02d90c8 | X003's two scripts brought in unchanged, with manifest entries |
+| 5662aff | this specification revised (sections 1 to 18), `m6.l4`, `ill_formed_m6.l4`, `x003_controls.l4` and `expected_m6.json`, before any M6 code |
+| c883c33 | `record.py`: the four input roles of decision 2, alone; the M2 to M5 tests passed after it (112 passed) |
+| 5402f8c | the code of section 1 and `test_m6.py`, before the test first ran |
+
+### 19.2 Choices made while building
+
+- **The guarded process** (9.2, B2). `guarded_apply.py` imports the operators module with `importlib.import_module`
+  after its hook is installed. The events seen while it is imported were two `open` events (the module's cached
+  bytecode, which `-B` does not stop Python from looking for, and its source), one `compile` and one `exec` of its
+  own code; no `import` event is raised by `import_module` here and no listing of the folder was seen. The import
+  phase therefore allows, besides what 9.2 names, the opening of the module's own cached bytecode, the compile and
+  exec of its own code, `marshal.loads` and `object.__getattr__`. While the family was applied the only events were
+  24 `compile` events (`ast.parse`). The standard modules the operators import, `__future__` among them, are
+  imported before the hook, so their import raises nothing.
+- **What the guarded process is handed.** The texts of NS and O_anch and the steps; the texts of step 1's outputs are
+  made inside it. B3 checks that every text an operator was handed is the `text` of a filed statement with the same
+  id, and every argument is a step's arguments in the filed family.
+- **Steps as filed.** Each step of the `operator_family` input is `{step, operator, kind, sources, args}`; `sources`
+  is a list of ids or `{"outputs_of_step": 1}`. The directed step is filed with kind `directed` and not applied.
+- **Operator outputs.** An operator's own refusal was never produced; every refusal filed is a parse refusal of a
+  line drop. Each output reads its source statement and the `operator_family` input and nothing else; a duplicate
+  carries `same_content_as` (a content digest). Writers are `{as: operator, name: <operator>}`.
+- **Checker inputs.** M3's L2-route inputs are filed again in M6's record from the same files (`compile_inputs.json`,
+  M1's `inputs.json`), with a `prefixes` input that gives each transport output its source's prefix `O_`, and a
+  `restatement_judgment` input (M1's, writer the M1 fixture script, as a script) that every compile reads. One job set
+  per configuration. Each check's `judgment` is `{judgment, stated_by, script_stated: true}` in
+  strengthened_v2_assigned and null in strengthened_v1.
+- **Neighbourhoods** are read from the record by `variation.neighbourhood` (operator statements whose
+  `operator.sources` is the start and whose operator is a small edit, mapped through `same_content_as` to the first
+  statement with that content).
+- **The checker side of accommodation** is computed per configuration (a status other than certified or refuted is
+  read as not comparable); both configurations give the same rows.
+- **The record is built in the test's temporary folder** and not kept; the test loads it again (`Record.load`) after
+  the replay.
+
+### 19.3 What the runs showed
+
+Run 1 of `test_m6.py` (commit 5402f8c): 20 passed in 112 s. No expectation was changed after it. In particular:
+
+- 110 outputs: 46 members (V_rn 40, V_ck's six), 32 duplicates exactly as filed, 32 refusals with the codes of 7.2;
+  Q1 to Q8 refused by their codes; the transport outputs are S1d, S1e, B9, S1a and S1c by digest, and add_survive_dd
+  is new.
+- 840 runner cells and 112 checks. The nine tie groups, the error bounds, the failure counts on file in
+  `expected_m4.json`, the 33 `no_receipt` cells and every count of 13.4 are as filed. Every cell in a world without
+  drive equals `runner_m4.run_cell` field for field (800 cells).
+- The exact step applied one step ahead to each binary64 state of XD differs from the next binary64 state by at most
+  3.3e-16.
+- The checker statuses of 13.3 hold in both configurations, add_survive_dd included, so the strengthened_v2_assigned
+  column over the L2 route is now computed by the build, not only by the reader. `Pres`, the boundary counts (24, 14,
+  14, 14, 24; union 26), the inclusion check (180 pairs), `pres_on_marked_cells_only` = [Gu] and the seven pair
+  families are as filed; the side by side has 496 entries with the counts of 13.3.
+- Accommodation: every row of 13.5, under R1 and R2 and readings (i) and (ii); no start is accommodated. Checker:
+  O_anch at W3 has no neighbour certified there, in either configuration.
+- Definition A at XD and all five controls are as filed; X3b over S24 (reported) gives no flag.
+- B1 to B6 pass; D1 to D4 give the filed codes; the replay of 106 statements and 840 runner cells is all `same`.
+
+Reported, not asserted:
+
+- **Stretch members at XD under the drive reading of `share`** (section 3): st1 and st5 hold (0 failures in 60 and
+  56 checks); sc1 and sc5 fail (28 and 31), so under that reading the level slot separates the stretch members at XD,
+  while under M4's reading (the one the tables use) st and sc tie.
+- **The trajectory family** (5.3): XD's 61 states taken exactly, D flagged in 45; rounded to 12 decimals, 36 distinct
+  states, D flagged in 35; rounded to 6 decimals, 21 distinct states, D flagged in 20. The reader reported 61 of 61,
+  35 of 35 and 20 of 20; the build's figure at full precision differs, and this file does not settle why (the
+  reader's rounding and counting were not stated in the audit's scratch the build read).
+- **The marked column of the four locus mirrors on M6_two**: kept on marked cells only in 0 subsets under T1 and 1
+  under T2, in every reading and order.
+- **XD failure counts** of every member are in the report; the starts' are those of 13.2.
+
+### 19.4 What the tests do not show
+
+- That the family is blind: its writer computed every verdict before stating it (9.1). The six checks show only
+  that the operator functions have no channel to the record or the cells and that their outputs do not vary with
+  them.
+- Anything about a directed operator beyond its refusal; which reading of the owner's condition holds; who may fix
+  a reading (theory 9 item 2).
+- That L0's rows were not chosen to come out as they do: L0 was designated after the results were known.
+- That the stretch members' tie of level at XD is a fact about the account rather than about M4's reading of
+  `share` (19.3).
+- Anything the checks' replay would show: the checks are not re-run by the replay (section 10, item 9).

@@ -241,7 +241,9 @@ def compare(R: dict) -> list[dict]:
                 if (cp.get("pair"), cp.get("y"), cp.get("z")) != (cn.get("pair"), cn.get("y"), cn.get("z")):
                     diff_w.append((v, w))
         chk("b", f"{run}: positivity changes no verdict", not diff_v, diff_v, [])
-        chk("b", f"{run}: positivity changes no witness", not diff_w, diff_w, [])
+        want_w = sorted((v, w) for v in EB["positivity_changes_nothing"]["witnesses_differ_for"] for w in EB["jobs"])
+        chk("b", f"{run}: positivity changes the witness of exactly the filed variants, in every job",
+            sorted(diff_w) == want_w, sorted(diff_w), want_w)
     # subset lists
     sl = R["subset_lists"]
     chk("lists", "subset lists", (len(sl["checker"]), len(sl["runner"])) == (E["subset_lists"]["checker"], E["subset_lists"]["runner"]),

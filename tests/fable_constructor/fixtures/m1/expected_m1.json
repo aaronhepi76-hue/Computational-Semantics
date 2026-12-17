@@ -71,7 +71,9 @@
    "F1_conjunct_as_in": "strengthened_v1",
    "counts": {"certified": 0, "refuted": 63}
   },
-  "positivity_changes_nothing": {"_source": "evidence 6b: 'Positivity changes no verdict or witness'", "verdicts": true, "witnesses": true},
+  "positivity_changes_nothing": {"_source": "evidence 6b: 'Positivity changes no verdict or witness'", "verdicts": true,
+   "witnesses_differ_for": ["B9", "S1d", "S1e", "far"],
+   "_changed_after_run_1": "Filed first as 'witnesses: true' (no witness changes). Run 1 (commit b98ffc3, 2026-12-17) found that for S1d, S1e, far and B9, in all seven jobs and all three runs, the backward-failure witness at the identity pair has saa 1/2 with the positivity bound and saa 0 (an empty population) without it. The round 4 build's own outputs on file show the same difference (out_m1b_strengthened_v1_f1.txt against its _nopos twin), so the evidence file's sentence holds for verdicts and for O_anch's witness, not for these four variants' witnesses. Reported, not fixed."},
   "readings": {
    "_note": "asked only of cells whose F1 conjunct is false (specification, decision 9); counts per configuration over the 7 jobs",
    "asked": 53,

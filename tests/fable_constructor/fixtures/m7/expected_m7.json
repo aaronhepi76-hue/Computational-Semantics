@@ -1,6 +1,6 @@
 {
- "_what": "M7's expectations (11_m7_checker_share_specification.md, section 6 as revised in stage 2, and section 12). Filed and committed before the first run that computes any of them. Each per-cell rule gives the outcomes allowed (one where the value is predicted; several where it is not, ruling 6), the non-circularity status where predicted, whether the subset's two sides depend on the pair (ruling 2, structural), (r1') where it is vacuous (ruling 6), whether the cells it covers were seen in the reader's run before this file was written (stage_2.md: 'marked as filed after that run was seen'), and where the value comes from. Outcomes: F1@id, F1@e (refuted by F1 at that pair), NC (refuted by NonCircular, F1 true), certified, exposure (ExposureDefect), timeout (after one re-run), other, error. At-state outcomes: witness, no_witness, exposure, timeout.",
- "_writer": "M7 build agent (LLM-assisted), 2026-12-17, stage 2, before any M7 checker call; written knowing the reader's runs (audit.md) for the cells marked seen",
+ "_what": "M7's expectations (11_m7_checker_share_specification.md, section 6 as revised in stage 2, and section 12). Filed and committed before the first run that computes any of them. Each per-cell rule gives the outcomes allowed (one where the value is predicted; several where it is not, ruling 6), the non-circularity status where predicted, whether the subset's two sides depend on the pair (ruling 2, structural), (r1') where it is vacuous (ruling 6), whether the cells it covers were seen in the reader's run before this file was written (stage_2.md: 'marked as filed after that run was seen'), and where the value comes from. Outcomes: F1@id, F1@e (refuted by F1 at that pair), NC (refuted by NonCircular, F1 true), certified, exposure (ExposureDefect), timeout (after one re-run), other, error. At-state outcomes: witness, no_witness, exposure, timeout. Fix round 1 (ruling 1): each rule now files `settles_as`, the one outcome the cell must have if it settles, and nothing about whether it settles; a cell that times out passes, whichever cell; `allowed_in_stage_2` keeps the outcomes stage 2 allowed. `control_step` and `gm4_bv` are the cells rulings 3 and 4 add, filed after the second agent's two calls on each were seen.",
+ "_writer": "M7 build agent (LLM-assisted), 2026-12-17, stage 2, before any M7 checker call; written knowing the reader's runs (audit.md) for the cells marked seen; restructured in fix round 1 by the same agent (LLM-assisted), before any run of round 1's code",
  "provenance": {
   "commit": "bbe94755cc4004906eac6f16e4153897c5a04082",
   "tree_clean": true,
@@ -340,12 +340,41 @@
    "alternative": "A0",
    "variant": "Gm-A",
    "bound": "*",
-   "world": "*",
-   "allowed": [
-    "timeout"
+   "world": [
+    "E0",
+    "L0",
+    "L001",
+    "L01",
+    "L05",
+    "N"
    ],
    "seen": "the reader's run: E0 box, E0 state, L0 box, N state, H0 box, H0 state (first call only, 20 s; E0 box and H0 state also at 150 s)",
-   "source": "B1; filed as timeout (ruling 4)"
+   "source": "B1; filed as timeout (ruling 4)",
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "timeout"
+   ],
+   "round_1": "Ruling 1: filed as the outcome if the cell settles. The claim holds by hand and by the runner in every world (F1 true); where the edit is r alone (E0, L0 to L05 and N in A0 and A1; every target of A2) NC-2b refutes it, as fixed before the run for every account (6.7); elsewhere it is certified. Was ['timeout'] only."
+  },
+  {
+   "alternative": "A0",
+   "variant": "Gm-A",
+   "bound": "*",
+   "world": [
+    "H0",
+    "H001",
+    "H01",
+    "H05"
+   ],
+   "seen": "the reader's run: E0 box, E0 state, L0 box, N state, H0 box, H0 state (first call only, 20 s; E0 box and H0 state also at 150 s)",
+   "source": "B1; filed as timeout (ruling 4)",
+   "nc": "true",
+   "settles_as": "certified",
+   "allowed_in_stage_2": [
+    "timeout"
+   ],
+   "round_1": "Ruling 1: filed as the outcome if the cell settles. The claim holds by hand and by the runner in every world (F1 true); where the edit is r alone (E0, L0 to L05 and N in A0 and A1; every target of A2) NC-2b refutes it, as fixed before the run for every account (6.7); elsewhere it is certified. Was ['timeout'] only."
   },
   {
    "alternative": "A0",
@@ -359,14 +388,15 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: E0, L0, N (N corrected, B4)",
    "source": "worked out; B4",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -378,13 +408,14 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: H0",
    "source": "worked out",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -397,14 +428,15 @@
     "L01",
     "L05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: E0, L0",
    "source": "worked out",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -416,11 +448,15 @@
     "H01",
     "H05"
    ],
-   "allowed": [
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
+   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps",
+   "nc": "true",
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
     "timeout"
    ],
-   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
-   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps"
+   "round_1": "Ruling 1: the hand-worked refutation filed before run 1 (F1@id, NonCircular true, pair-independent), as the outcome if the cell settles; run 1 changed it to ['timeout'] only."
   },
   {
    "alternative": "A0",
@@ -429,23 +465,25 @@
    "world": [
     "N"
    ],
-   "allowed": [
-    "NC"
-   ],
    "seen": "the reader's run: N",
    "source": "worked out",
-   "nc": "NC-2b"
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "NC"
+   ]
   },
   {
    "alternative": "A0",
    "variant": "Gl-A",
    "bound": "*",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": "the reader's run: E0 box",
-   "source": "worked out"
+   "source": "worked out",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "alternative": "A0",
@@ -459,13 +497,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: E0",
    "source": "worked out",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -477,13 +516,14 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: H0",
    "source": "worked out",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -497,13 +537,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: L001",
    "source": "worked out",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -512,14 +553,16 @@
    "world": [
     "H0"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": "the reader's run: H0 (stage nc_semantic_recheck, 32 s); run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): refuted at id (1 s)",
    "source": "changed after run 1: was ['timeout'] (the reader's run); the two runs differ, so neither is predicted (B8)",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A0",
@@ -530,14 +573,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted: refuted at id as H0 box, or a timeout as H0 state (B8)",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A0",
@@ -550,14 +595,15 @@
     "L01",
     "L05",
     "N"
-   ],
-   "allowed": [
-    "F1@id"
    ],
    "seen": "the reader's run: E0",
    "source": "worked out",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -569,13 +615,14 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: H0",
    "source": "worked out",
    "nc": "true",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -589,13 +636,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: L001",
    "source": "worked out",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A0",
@@ -607,25 +655,56 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "true",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A1",
    "variant": "Gm-A",
    "bound": "state",
-   "world": "*",
-   "allowed": [
-    "timeout"
+   "world": [
+    "E0",
+    "L0",
+    "L001",
+    "L01",
+    "L05",
+    "N"
    ],
    "seen": null,
-   "source": "by extension of B1: the subset that times out does not depend on the pair"
+   "source": "by extension of B1: the subset that times out does not depend on the pair",
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "timeout"
+   ],
+   "round_1": "Ruling 1: filed as the outcome if the cell settles. The claim holds by hand and by the runner in every world (F1 true); where the edit is r alone (E0, L0 to L05 and N in A0 and A1; every target of A2) NC-2b refutes it, as fixed before the run for every account (6.7); elsewhere it is certified. Was ['timeout'] only."
+  },
+  {
+   "alternative": "A1",
+   "variant": "Gm-A",
+   "bound": "state",
+   "world": [
+    "H0",
+    "H001",
+    "H01",
+    "H05"
+   ],
+   "seen": null,
+   "source": "by extension of B1: the subset that times out does not depend on the pair",
+   "nc": "true",
+   "settles_as": "certified",
+   "allowed_in_stage_2": [
+    "timeout"
+   ],
+   "round_1": "Ruling 1: filed as the outcome if the cell settles. The claim holds by hand and by the runner in every world (F1 true); where the edit is r alone (E0, L0 to L05 and N in A0 and A1; every target of A2) NC-2b refutes it, as fixed before the run for every account (6.7); elsewhere it is certified. Was ['timeout'] only."
   },
   {
    "alternative": "A1",
@@ -637,15 +716,16 @@
     "L001",
     "L01",
     "L05"
-   ],
-   "allowed": [
-    "F1@e"
    ],
    "seen": "the reader's run: L0 (same subset and witness, at e_L0)",
    "source": "B2",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e"
+   ]
   },
   {
    "alternative": "A1",
@@ -657,11 +737,15 @@
     "H01",
     "H05"
    ],
-   "allowed": [
+   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
+   "source": "changed after run 1: was ['F1@e'] (worked out); the checker does not settle F1 here within the caps",
+   "nc": "true",
+   "pair_dependent": false,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
     "timeout"
    ],
-   "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
-   "source": "changed after run 1: was ['F1@e'] (worked out); the checker does not settle F1 here within the caps"
+   "round_1": "Ruling 1: the hand-worked refutation filed before run 1 (F1@e, NonCircular true, pair-independent), as the outcome if the cell settles; run 1 changed it to ['timeout'] only."
   },
   {
    "alternative": "A1",
@@ -670,23 +754,25 @@
    "world": [
     "N"
    ],
-   "allowed": [
-    "NC"
-   ],
    "seen": null,
    "source": "as A0",
-   "nc": "NC-2b"
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "NC"
+   ]
   },
   {
    "alternative": "A1",
    "variant": "Gl-A",
    "bound": "state",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": null,
-   "source": "as A0"
+   "source": "as A0",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "alternative": "A1",
@@ -700,13 +786,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@e"
-   ],
    "seen": "the reader's run: L001 (same subset and witness, at e_L001)",
    "source": "B2",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e"
+   ]
   },
   {
    "alternative": "A1",
@@ -718,14 +805,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@e",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A1",
@@ -734,14 +823,16 @@
    "world": [
     "L0"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted: at e_L0 Gh's r = 0 is the world's, so F1 holds there or times out before id",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A1",
@@ -750,14 +841,16 @@
    "world": [
     "H0"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": "the reader's run, under box: timeout (40 s)",
    "source": "not predicted",
    "nc": "true",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A1",
@@ -770,13 +863,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@e"
-   ],
    "seen": null,
    "source": "worked out: Kr is in the anchors, and at e_<tag> the world's r is not Gh's 0",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e"
+   ]
   },
   {
    "alternative": "A1",
@@ -787,25 +881,30 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@e",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "true",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A2",
    "variant": "Gm-A",
    "bound": "state",
    "world": "*",
-   "allowed": [
+   "seen": null,
+   "source": "by extension of B1",
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
     "timeout"
    ],
-   "seen": null,
-   "source": "by extension of B1"
+   "round_1": "Ruling 1: filed as the outcome if the cell settles. The claim holds by hand and by the runner in every world (F1 true); where the edit is r alone (E0, L0 to L05 and N in A0 and A1; every target of A2) NC-2b refutes it, as fixed before the run for every account (6.7); elsewhere it is certified. Was ['timeout'] only."
   },
   {
    "alternative": "A2",
@@ -821,25 +920,27 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "worked out: the state is free on Gl_L0's anchors at both pairs; (r1') vacuous added after run 1 (seen by reading while run 1 was going): in A2 no survival is knobbed, so Gl_L0 carries no state variable in the H targets either",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A2",
    "variant": "Gl-A",
    "bound": "state",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": null,
-   "source": "as A0"
+   "source": "as A0",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "alternative": "A2",
@@ -851,13 +952,14 @@
     "L01",
     "L05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "worked out: Kr is not anchored, so r is free on the target side at both pairs",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A2",
@@ -869,14 +971,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A2",
@@ -890,14 +994,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@e",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted: at id the base's r = 0 is Gh's, so F1 holds there or times out; at e_<tag> it is not",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@e",
+   "allowed_in_stage_2": [
+    "F1@e",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A2",
@@ -906,13 +1012,14 @@
    "world": [
     "L0"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "worked out: the base L05 has r = 1/2 at id",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A2",
@@ -921,14 +1028,16 @@
    "world": [
     "H0"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8); the base H05 has r = 1/2 at id",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A3",
@@ -942,12 +1051,13 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "NC"
-   ],
    "seen": null,
    "source": "X010's v4 Gm on file (with a glossary, real sorts, separate edits) and the reader's control E0; not run in this form",
-   "nc": "NC-2b"
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "NC"
+   ]
   },
   {
    "alternative": "A3",
@@ -959,23 +1069,25 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "certified"
-   ],
    "seen": null,
    "source": "X010's v4 Gm on file and the reader's control H0; not run in this form",
-   "nc": "true"
+   "nc": "true",
+   "settles_as": "certified",
+   "allowed_in_stage_2": [
+    "certified"
+   ]
   },
   {
    "alternative": "A3",
    "variant": "Gm4-A",
    "bound": "state",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": null,
-   "source": "worked out: reading a leaves Gm_pA0 unexposed"
+   "source": "worked out: reading a leaves Gm_pA0 unexposed",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "alternative": "A3",
@@ -989,13 +1101,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): F1@id in all ten, subset [Gm_M], backward, a model point with x0_0 = x0_2 = x0_3 = 0 and pA0 = 1/2 (its implicit x0_1 = 1/2), off the simplex the target's state bound imposes",
    "source": "changed after run 1: was ['timeout', 'NC'] (not predicted); Gm4's M does not mention x0_1, so no simplex is stated on it (decision 6), while the target's G0_h carry one",
    "pair_dependent": false,
-   "nc": "NC-2b"
+   "nc": "NC-2b",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1007,13 +1120,14 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): F1@id in all ten, subset [Gm_M], backward, a model point with x0_0 = x0_2 = x0_3 = 0 and pA0 = 1/2 (its implicit x0_1 = 1/2), off the simplex the target's state bound imposes",
    "source": "changed after run 1: was ['timeout', 'certified'] (not predicted); Gm4's M does not mention x0_1, so no simplex is stated on it (decision 6), while the target's G0_h carry one",
    "pair_dependent": false,
-   "nc": "true"
+   "nc": "true",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1026,15 +1140,16 @@
     "L01",
     "L05",
     "N"
-   ],
-   "allowed": [
-    "F1@id"
    ],
    "seen": null,
    "source": "worked out: PM leaves x0_0, x0_2, x0_3 free and has no simplex (in N its pA1 is pA0 over their sum)",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1046,24 +1161,26 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "worked out",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
    "variant": "Gl-A",
    "bound": "state",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": null,
-   "source": "as A0"
+   "source": "as A0",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "alternative": "A3",
@@ -1076,14 +1193,15 @@
     "L01",
     "L05"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "as A0 state (PM is in no anchor list)",
    "nc": "NC-2b",
    "pair_dependent": false,
-   "r1p": "vacuous"
+   "r1p": "vacuous",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1094,12 +1212,16 @@
     "H001",
     "H01",
     "H05"
-   ],
-   "allowed": [
-    "timeout"
    ],
    "seen": "run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): timeout in all four (stage f1_stage1_folded_forward, H05 in A0 f1_shrink_forward), the re-run too",
-   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps"
+   "source": "changed after run 1: was ['F1@id'] (worked out); the checker does not settle F1 here within the caps",
+   "nc": "true",
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the hand-worked refutation filed before run 1 (F1@id, NonCircular true, pair-independent), as the outcome if the cell settles; run 1 changed it to ['timeout'] only."
   },
   {
    "alternative": "A3",
@@ -1108,12 +1230,13 @@
    "world": [
     "N"
    ],
-   "allowed": [
+   "seen": null,
+   "source": "as A0 state",
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
     "NC"
-   ],
-   "seen": null,
-   "source": "as A0 state",
-   "nc": "NC-2b"
+   ]
   },
   {
    "alternative": "A3",
@@ -1127,13 +1250,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "as A0 state",
    "nc": "NC-2b",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1145,14 +1269,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "true",
-   "pair_dependent": false
+   "pair_dependent": false,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   },
   {
    "alternative": "A3",
@@ -1166,13 +1292,14 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "F1@id"
-   ],
    "seen": null,
    "source": "as A0 state",
    "nc": "NC-2b",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "alternative": "A3",
@@ -1184,14 +1311,16 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
    "seen": null,
    "source": "not predicted (B8)",
    "nc": "true",
-   "pair_dependent": true
+   "pair_dependent": true,
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id",
+    "timeout"
+   ],
+   "round_1": "Ruling 1: the settled one of the two outcomes allowed in stage 2."
   }
  ],
  "atstate": [
@@ -1200,11 +1329,12 @@
    "variant": "Gm-A",
    "bound": "*",
    "world": "*",
-   "allowed": [
-    "no_witness"
-   ],
    "seen": "the reader's run: E0 box",
-   "source": "runner: Gm equals the truth in every world"
+   "source": "runner: Gm equals the truth in every world",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
+    "no_witness"
+   ]
   },
   {
    "form": "spec",
@@ -1220,11 +1350,12 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "witness"
-   ],
    "seen": "the reader's run: L0 box",
-   "source": "runner, (pA)"
+   "source": "runner, (pA)",
+   "settles_as": "witness",
+   "allowed_in_stage_2": [
+    "witness"
+   ]
   },
   {
    "form": "spec",
@@ -1234,22 +1365,24 @@
     "E0",
     "N"
    ],
-   "allowed": [
-    "no_witness"
-   ],
    "seen": null,
-   "source": "runner, (pA)"
+   "source": "runner, (pA)",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
+    "no_witness"
+   ]
   },
   {
    "form": "spec",
    "variant": "Gl-A",
    "bound": "*",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": "the reader's run: E0 box",
-   "source": "worked out"
+   "source": "worked out",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "form": "spec",
@@ -1263,12 +1396,13 @@
     "H01",
     "H05",
     "N"
-   ],
-   "allowed": [
-    "witness"
    ],
    "seen": "the reader's run: N box",
-   "source": "runner, (grain)"
+   "source": "runner, (grain)",
+   "settles_as": "witness",
+   "allowed_in_stage_2": [
+    "witness"
+   ]
   },
   {
    "form": "spec",
@@ -1279,12 +1413,14 @@
     "L0",
     "H0"
    ],
-   "allowed": [
+   "seen": null,
+   "source": "runner, (grain); a timeout is possible where F1 must be shown true (B8) and leaves the reading not decided",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
     "no_witness",
     "timeout"
    ],
-   "seen": null,
-   "source": "runner, (grain); a timeout is possible where F1 must be shown true (B8) and leaves the reading not decided"
+   "round_1": "Ruling 1: the settled one of the two."
   },
   {
    "form": "spec",
@@ -1299,11 +1435,12 @@
     "H05",
     "N"
    ],
-   "allowed": [
-    "witness"
-   ],
    "seen": null,
-   "source": "runner, (grain)"
+   "source": "runner, (grain)",
+   "settles_as": "witness",
+   "allowed_in_stage_2": [
+    "witness"
+   ]
   },
   {
    "form": "spec",
@@ -1314,12 +1451,14 @@
     "L0",
     "H0"
    ],
-   "allowed": [
+   "seen": "the reader's run: E0 box no witness (16 s of 20); H0 state timeout (40 s)",
+   "source": "runner, (grain); B8",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
     "no_witness",
     "timeout"
    ],
-   "seen": "the reader's run: E0 box no witness (16 s of 20); H0 state timeout (40 s)",
-   "source": "runner, (grain); B8"
+   "round_1": "Ruling 1: the settled one of the two."
   },
   {
    "form": "x010",
@@ -1335,11 +1474,12 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "witness"
-   ],
    "seen": null,
-   "source": "runner, (pA): PM is A's true next share at the pinned state"
+   "source": "runner, (pA): PM is A's true next share at the pinned state",
+   "settles_as": "witness",
+   "allowed_in_stage_2": [
+    "witness"
+   ]
   },
   {
    "form": "x010",
@@ -1349,46 +1489,52 @@
     "E0",
     "N"
    ],
-   "allowed": [
-    "no_witness"
-   ],
    "seen": null,
-   "source": "runner, (pA)"
+   "source": "runner, (pA)",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
+    "no_witness"
+   ]
   },
   {
    "form": "x010",
    "variant": "Gm4-X",
    "bound": "*",
    "world": "*",
-   "allowed": [
+   "seen": null,
+   "source": "run only if its main cell is refuted at F1 (not expected)",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
     "no_witness",
     "timeout"
    ],
-   "seen": null,
-   "source": "run only if its main cell is refuted at F1 (not expected)"
+   "round_1": "Ruling 1: the settled one of the two."
   },
   {
    "form": "x010",
    "variant": "Gm4-A",
    "bound": "*",
    "world": "*",
-   "allowed": [
-    "exposure"
-   ],
    "seen": null,
-   "source": "run only if needed (not expected)"
+   "source": "run only if needed (not expected)",
+   "settles_as": "exposure",
+   "allowed_in_stage_2": [
+    "exposure"
+   ]
   },
   {
    "form": "x010",
    "variant": "Gm4-B",
    "bound": "*",
    "world": "*",
-   "allowed": [
+   "seen": null,
+   "source": "run only if needed (not expected)",
+   "settles_as": "no_witness",
+   "allowed_in_stage_2": [
     "no_witness",
     "timeout"
    ],
-   "seen": null,
-   "source": "run only if needed (not expected)"
+   "round_1": "Ruling 1: the settled one of the two."
   }
  ],
  "control": [
@@ -1402,12 +1548,13 @@
     "L05",
     "N"
    ],
-   "allowed": [
-    "NC"
-   ],
    "seen": "the reader's run: E0",
    "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)",
-   "nc": "NC-2b"
+   "nc": "NC-2b",
+   "settles_as": "NC",
+   "allowed_in_stage_2": [
+    "NC"
+   ]
   },
   {
    "account": "Gm",
@@ -1417,99 +1564,52 @@
     "H01",
     "H05"
    ],
-   "allowed": [
-    "certified"
-   ],
    "seen": "the reader's run: H0",
-   "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)"
+   "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)",
+   "settles_as": "certified",
+   "allowed_in_stage_2": [
+    "certified"
+   ]
   },
   {
    "account": "Gl",
    "world": "*",
-   "allowed": [
-    "F1@id"
-   ],
    "seen": "the reader's run: E0",
    "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)",
    "subset": [
     "Gl_L0"
    ],
-   "direction": "forward"
+   "direction": "forward",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
+    "F1@id"
+   ]
   },
   {
    "account": "Gh",
-   "world": [
-    "E0",
-    "L0",
-    "L001",
-    "L01",
-    "L05",
-    "N"
-   ],
-   "allowed": [
-    "F1@id"
-   ],
-   "seen": "the reader's run: E0",
-   "source": "X010's filed run (output_v4_k1_cap20000.json, output_v3_k1_cap20000.json)",
+   "world": "*",
+   "seen": "the reader's run: E0; run 1, run 2 and the second agent's run: refuted at id, [Gh_G0_3], forward, wherever settled; in the H worlds X010's filed run, the reader's run, run 1, run 2 and the second agent's run each timed out in some cells and not in others (H0, H001, H01, H05)",
+   "source": "X010's filed run (output_v3_k1_cap20000.json) wherever it settled; the H rules of stage 2 (two outcomes, changed after run 1 and run 2) merged into this one",
    "subset": [
     "Gh_G0_3"
    ],
-   "direction": "forward"
-  },
-  {
-   "account": "Gh",
-   "world": [
-    "H001",
-    "H05"
-   ],
-   "allowed": [
-    "F1@id",
-    "timeout"
-   ],
-   "seen": "the reader's run: refuted at id; run 1: refuted at id; run 2 (2026-12-17, 19:26 to 20:42 UTC, the whole tests/fable_constructor folder, the run of record): both calls timed out (nc_semantic_recheck), in both worlds",
-   "source": "changed after run 2: was ['F1@id'] (on file, the reader's run and run 1); X010's filed run refuted at id",
-   "subset": [
-    "Gh_G0_3"
-   ],
-   "direction": "forward"
-  },
-  {
-   "account": "Gh",
-   "world": [
-    "H0"
-   ],
-   "allowed": [
-    "timeout",
+   "direction": "forward",
+   "settles_as": "F1@id",
+   "allowed_in_stage_2": [
     "F1@id"
    ],
-   "seen": "the reader's run: H0 timeout (38 s, nc_semantic_recheck); run 1 (2026-12-17, 18:11 to 19:00 UTC, the first run of test_m7.py): first call timed out, the re-run refuted at id ([Gh_G0_3]) (read through the re-run)",
-   "source": "changed after run 1: was ['timeout'] (on file, and the reader's run); filed timeout (21.67 s)",
-   "subset": [
-    "Gh_G0_3"
-   ],
-   "direction": "forward"
-  },
-  {
-   "account": "Gh",
-   "world": [
-    "H01"
-   ],
-   "allowed": [
-    "timeout",
-    "F1@id"
-   ],
-   "seen": "the reader's run: refuted at id (timeout resolved)",
-   "source": "filed as timeout (20.6 s); resolved in the reader's run"
+   "round_1": "Ruling 1: one rule for the ten worlds, with subset and direction (1.5: H01's rule had neither)"
   }
  ],
  "longcap": {
   "variant": "Gm-A",
   "alternative": "A0",
-  "allowed": [
-   "timeout"
-  ],
   "seen": "the reader's run: E0 box and H0 state at 150 s / 300 s",
-  "source": "B1; ruling 4"
+  "source": "B1; ruling 4",
+  "settles_as": "as A0's Gm-A cells (cells rules): NC in E0, L0 to L05 and N, certified in the H worlds",
+  "allowed_in_stage_2": [
+   "timeout"
+  ]
  },
  "exposure": {
   "Gl-A": {
@@ -4028,5 +4128,793 @@
    ]
   }
  },
- "_counts": "Generated from the per-cell rules above by m7_driver.expected_count_table() before any checker call: per alternative | label | bound, each count's [least, greatest] over every allowed outcome; least == greatest where the expectations fix it. The test asserts the run's count lies in the range. Regenerated after run 1 from the changed rules, with `read through re-run` given the range [0, cells] (which calls settle only on the re-run changes between runs)."
+ "_counts": "Generated from the per-cell rules above by m7_driver.expected_count_table() before any checker call: per alternative | label | bound, each count's [least, greatest] over every allowed outcome; least == greatest where the expectations fix it. The test asserts the run's count lies in the range. Regenerated after run 1 from the changed rules, with `read through re-run` given the range [0, cells] (which calls settle only on the re-run changes between runs).",
+ "control_step": [
+  {
+   "account": "Gm",
+   "world": "*",
+   "settles_as": "F1@id",
+   "seen": "the second agent's calls (exp_ctl_gm_many_E0.json, exp_ctl_gm_many_H01.json): E0 refuted at id in 0.49 s, backward, subset [Gm_I_1, Gm_M], Gm_x0_1 = 9/20 from Gm_I_1 while M's pA0 - x0_0 = 0 (a degenerate point); H01 timeout at 20 s",
+   "source": "worked out from the E0 call: the backward subset [Gm_I_1, Gm_M] does not hold Gm_P0, so M's implicit x0_1 (pA0 - x0_0) is tied to Gm_I_1's x0_1 in no world; a refutation there is at a point of no world, as at E0",
+   "filed": "filed after the second agent's two calls were seen (fix_round_1.md, rulings 3 and 4; review.md 1.2 and 1.3; rerun/scratch/exp_*.json)"
+  }
+ ],
+ "gm4_bv": [
+  {
+   "alternative": "A3",
+   "variant": "Gm4-Bv",
+   "bound": "state",
+   "world": "*",
+   "settles_as": "F1@id",
+   "seen": "the second agent's calls (exp_gm4b_simplex_E0.json, exp_gm4b_simplex_H01.json; the bound added to Gm_M alone): E0 refuted at id in 1.36 s, backward, subset [Gm_I_1, Gm_M], Gm_x0_1 = 9/20 from Gm_I_1 while M's pA0 - x0_0 = 1; H01 timeout at 20 s",
+   "source": "worked out from the E0 call: reading b adds the target's P0 to Gm_M's anchors, but the model's subset [Gm_I_1, Gm_M] does not hold Gm_P0, so stating the bound over v4's ports does not tie M's implicit x0_1 to Gm_I_1's",
+   "filed": "filed after the second agent's two calls were seen (fix_round_1.md, rulings 3 and 4; review.md 1.2 and 1.3; rerun/scratch/exp_*.json)"
+  }
+ ],
+ "reported_apart": {
+  "Gm4-B": "off the simplex: says nothing about the account (review 1.3; ruling 4). Every count that includes Gm4-B's cells (A3, rule b) is also given without them.",
+  "Gm4-Bv": "Gm4-B with the bound written over v4's own ports; not under any label, not counted with the labels' cells"
+ },
+ "update_components": {
+  "_what": "B11: the component of each account counted as its update component, for no_receipt's textual rule (M2 decision 14, compared with each of its anchors) and named in the report",
+  "Gm": [
+   "Gm_M"
+  ],
+  "Gm4": [
+   "Gm_M"
+  ],
+  "Gl": [
+   "Gl_L0"
+  ],
+  "Gh": [
+   "Gh_G0_0",
+   "Gh_G0_1",
+   "Gh_G0_2",
+   "Gh_G0_3"
+  ]
+ },
+ "transport_writers": {
+  "spec_form": {
+   "as": "model"
+  },
+  "x010_form": {
+   "as": "model"
+  }
+ },
+ "manifest": {
+  "brought_in/x010/run.py": {
+   "for": "M7",
+   "sha256": "7ea74da58bde811a4744df01d60b54fb2bb279af7ffbe14251a03332cbdcd955"
+  },
+  "brought_in/x010/run_v4.py": {
+   "for": "M7",
+   "sha256": "f0d30ab92c935b77caea37cfa76b8b8ec2a02342ca10c9e6fcf8c79b7557ef27"
+  }
+ },
+ "report_head": [
+  "M7: how much of a claim the present checker can settle (11_m7_checker_share_specification.md).",
+  "No person took part; the transports labelled stated were written by an LLM agent holding the gene-level answer (A3's stated maps are X010's own glossary, also a model's); no person stated a transport.",
+  "Every world is a conjecture and unadmitted.",
+  "Mode strengthened_v1; checker: src/fable_harness at commit bbe94755cc4004906eac6f16e4153897c5a04082 (tree clean: True); python 3.12.3, z3-solver 5.5.0.0, clingo 5.8.3, pydantic 2.14.4.",
+  "Caps: 20000 ms a call and 40000 ms a loop, a timed-out call re-run once; the long second cap, 60000 / 120000 ms once, on A0's Gm-A cells alone (m7_longcap.json).",
+  "What this run does not show:",
+  "- which cells time out: the timeouts are this machine's at these caps, and which cells time out changes from run to run; a timed-out cell has no verdict;",
+  "- that a longer cap would settle anything: a longer cap was tried for A0's Gm-A alone;",
+  "- replay: the record is kept, compressed, beside these files, and a test derives the cells from it again with no checker call; no test re-runs a check from it;",
+  "- anything about Gm's account from Gm4-B's refutations (A3, rule b): they are at points off the simplex, and are counted apart;",
+  "- the same question as Gm-A in the control's Gm: it is checked against PM, a copy of itself; the like-for-like control (Gm_M anchored to the step) is reported beside it;",
+  "- a person's judgment: no person stated a transport, and the stated maps of Gm and Gl in A0 to A2 equal the rule's (reading b)."
+ ],
+ "run_of_record": {
+  "_what": "What run 2 (the run of record; 2026-12-17, 19:26 to 20:42 UTC; report/) showed, taken from its stored files in fix round 1 (ruling 1), asserted by a static test over those files: the counts (section 13.4's table), which main, at-state and control cells timed out, and the Gm-A line of its report.",
+  "run": "run 2",
+  "counts": {
+   "A0|stated|box": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 20,
+    "timeout": 10,
+    "exposure": 0,
+    "F1 false": 20,
+    "decided at id": 20,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 20,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 6,
+    "r2 true": 0,
+    "r3 true": 15,
+    "read through re-run": 1,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 20,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 10,
+    "settled S0/pA": 8,
+    "settled S0/grain": 15,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 8,
+    "settled S3/grain": 15,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A0|rule a|box": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 20,
+    "timeout": 10,
+    "exposure": 10,
+    "F1 false": 10,
+    "decided at id": 10,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 0,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 0,
+    "r2 true": 0,
+    "r3 true": 7,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 10,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 10,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 10,
+    "settled S0/pA": 0,
+    "settled S0/grain": 7,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 0,
+    "settled S3/grain": 7,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 0,
+    "settled S1'/grain by vacuity only": 0
+   },
+   "A0|rule b|box": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 20,
+    "timeout": 10,
+    "exposure": 0,
+    "F1 false": 20,
+    "decided at id": 20,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 10,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 6,
+    "r2 true": 0,
+    "r3 true": 15,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 20,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 10,
+    "settled S0/pA": 8,
+    "settled S0/grain": 15,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 8,
+    "settled S3/grain": 15,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A0|stated|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 14,
+    "exposure": 0,
+    "F1 false": 15,
+    "decided at id": 15,
+    "decided at e": 0,
+    "NC defect (F1 true)": 1,
+    "pair independent": 15,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 5,
+    "r2 true": 0,
+    "r3 true": 11,
+    "read through re-run": 1,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 15,
+    "turned on: contrast_does_not_move_query": 1,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 14,
+    "settled S0/pA": 4,
+    "settled S0/grain": 11,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 4,
+    "settled S3/grain": 11,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A0|rule a|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 20,
+    "timeout": 10,
+    "exposure": 10,
+    "F1 false": 10,
+    "decided at id": 10,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 0,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 0,
+    "r2 true": 0,
+    "r3 true": 7,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 10,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 10,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 10,
+    "settled S0/pA": 0,
+    "settled S0/grain": 7,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 0,
+    "settled S3/grain": 7,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 0,
+    "settled S1'/grain by vacuity only": 0
+   },
+   "A0|rule b|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 14,
+    "exposure": 0,
+    "F1 false": 15,
+    "decided at id": 15,
+    "decided at e": 0,
+    "NC defect (F1 true)": 1,
+    "pair independent": 5,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 5,
+    "r2 true": 0,
+    "r3 true": 11,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 15,
+    "turned on: contrast_does_not_move_query": 1,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 14,
+    "settled S0/pA": 4,
+    "settled S0/grain": 11,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 4,
+    "settled S3/grain": 11,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A1|stated|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 14,
+    "exposure": 0,
+    "F1 false": 15,
+    "decided at id": 0,
+    "decided at e": 15,
+    "NC defect (F1 true)": 1,
+    "pair independent": 15,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 5,
+    "r2 true": 11,
+    "r3 true": 11,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 11,
+    "turned on: claim_off_world_state": 4,
+    "turned on: contrast_does_not_move_query": 1,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 14,
+    "settled S0/pA": 4,
+    "settled S0/grain": 11,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 4,
+    "settled S2/grain": 11,
+    "settled S2W/pA": 4,
+    "settled S2W/grain": 11,
+    "settled S3/pA": 4,
+    "settled S3/grain": 11,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A1|rule a|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 19,
+    "timeout": 11,
+    "exposure": 10,
+    "F1 false": 9,
+    "decided at id": 1,
+    "decided at e": 8,
+    "NC defect (F1 true)": 0,
+    "pair independent": 0,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 0,
+    "r2 true": 7,
+    "r3 true": 7,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 7,
+    "turned on: claim_off_world_state": 2,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 10,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 11,
+    "settled S0/pA": 0,
+    "settled S0/grain": 7,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 7,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 7,
+    "settled S3/pA": 0,
+    "settled S3/grain": 7,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 0,
+    "settled S1'/grain by vacuity only": 0
+   },
+   "A1|rule b|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 15,
+    "timeout": 15,
+    "exposure": 0,
+    "F1 false": 14,
+    "decided at id": 1,
+    "decided at e": 13,
+    "NC defect (F1 true)": 1,
+    "pair independent": 5,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 5,
+    "r2 true": 11,
+    "r3 true": 11,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 11,
+    "turned on: claim_off_world_state": 3,
+    "turned on: contrast_does_not_move_query": 1,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 15,
+    "settled S0/pA": 4,
+    "settled S0/grain": 11,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 4,
+    "settled S2/grain": 11,
+    "settled S2W/pA": 4,
+    "settled S2W/grain": 11,
+    "settled S3/pA": 4,
+    "settled S3/grain": 11,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A2|stated|state": {
+    "cells": 24,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 8,
+    "exposure": 0,
+    "F1 false": 16,
+    "decided at id": 16,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 16,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 8,
+    "r2 true": 10,
+    "r3 true": 14,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 10,
+    "turned on: claim_off_world_state": 6,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 8,
+    "settled S0/pA": 8,
+    "settled S0/grain": 14,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 8,
+    "settled S2/grain": 8,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 8,
+    "settled S3/grain": 14,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 8,
+    "settled S1'/grain by vacuity only": 8
+   },
+   "A2|rule a|state": {
+    "cells": 24,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 8,
+    "exposure": 8,
+    "F1 false": 8,
+    "decided at id": 2,
+    "decided at e": 6,
+    "NC defect (F1 true)": 0,
+    "pair independent": 0,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 0,
+    "r2 true": 8,
+    "r3 true": 6,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 8,
+    "turned on: claim_off_world_state": 0,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 8,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 8,
+    "settled S0/pA": 0,
+    "settled S0/grain": 6,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 6,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 6,
+    "settled S3/pA": 0,
+    "settled S3/grain": 6,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 0,
+    "settled S1'/grain by vacuity only": 0
+   },
+   "A2|rule b|state": {
+    "cells": 24,
+    "certified": 0,
+    "refuted": 16,
+    "timeout": 8,
+    "exposure": 0,
+    "F1 false": 16,
+    "decided at id": 10,
+    "decided at e": 6,
+    "NC defect (F1 true)": 0,
+    "pair independent": 8,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 8,
+    "r2 true": 16,
+    "r3 true": 14,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 16,
+    "turned on: claim_off_world_state": 0,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 8,
+    "settled S0/pA": 8,
+    "settled S0/grain": 14,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 8,
+    "settled S2/grain": 14,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 6,
+    "settled S3/pA": 8,
+    "settled S3/grain": 14,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 8,
+    "settled S1'/grain by vacuity only": 8
+   },
+   "A3|stated|state": {
+    "cells": 30,
+    "certified": 4,
+    "refuted": 26,
+    "timeout": 0,
+    "exposure": 0,
+    "F1 false": 20,
+    "decided at id": 20,
+    "decided at e": 0,
+    "NC defect (F1 true)": 6,
+    "pair independent": 20,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 6,
+    "r2 true": 0,
+    "r3 true": 15,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 20,
+    "turned on: contrast_does_not_move_query": 6,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 4,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 0,
+    "settled S0/pA": 8,
+    "settled S0/grain": 15,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 8,
+    "settled S3/grain": 15,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   },
+   "A3|rule a|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 30,
+    "timeout": 0,
+    "exposure": 20,
+    "F1 false": 10,
+    "decided at id": 10,
+    "decided at e": 0,
+    "NC defect (F1 true)": 0,
+    "pair independent": 0,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 0,
+    "r2 true": 0,
+    "r3 true": 7,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 10,
+    "turned on: contrast_does_not_move_query": 0,
+    "turned on: exposure": 20,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 0,
+    "settled S0/pA": 0,
+    "settled S0/grain": 7,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 0,
+    "settled S3/grain": 7,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 0,
+    "settled S1'/grain by vacuity only": 0
+   },
+   "A3|rule b|state": {
+    "cells": 30,
+    "certified": 0,
+    "refuted": 26,
+    "timeout": 4,
+    "exposure": 0,
+    "F1 false": 25,
+    "decided at id": 25,
+    "decided at e": 0,
+    "NC defect (F1 true)": 1,
+    "pair independent": 15,
+    "r1 true": 0,
+    "r1 vacuous": 0,
+    "r1' true": 0,
+    "r1' vacuous": 5,
+    "r2 true": 0,
+    "r3 true": 11,
+    "read through re-run": 0,
+    "turned on: claim_at_world_state": 0,
+    "turned on: claim_off_world_state": 25,
+    "turned on: contrast_does_not_move_query": 1,
+    "turned on: exposure": 0,
+    "turned on: no_receipt": 0,
+    "turned on: claim_certified": 0,
+    "turned on: other_conjunct": 0,
+    "turned on: timeout": 4,
+    "settled S0/pA": 4,
+    "settled S0/grain": 11,
+    "settled S1/pA": 0,
+    "settled S1/grain": 0,
+    "settled S1'/pA": 0,
+    "settled S1'/grain": 0,
+    "settled S2/pA": 0,
+    "settled S2/grain": 0,
+    "settled S2W/pA": 0,
+    "settled S2W/grain": 0,
+    "settled S3/pA": 4,
+    "settled S3/grain": 11,
+    "settled S1/pA by vacuity only": 0,
+    "settled S1/grain by vacuity only": 0,
+    "settled S1'/pA by vacuity only": 4,
+    "settled S1'/grain by vacuity only": 4
+   }
+  },
+  "timed_out": {
+   "cells": [
+    "A0|E0|box|Gm-A",
+    "A0|E0|state|Gm-A",
+    "A0|L0|box|Gm-A",
+    "A0|L0|state|Gm-A",
+    "A0|L001|box|Gm-A",
+    "A0|L001|state|Gm-A",
+    "A0|L01|box|Gm-A",
+    "A0|L01|state|Gm-A",
+    "A0|L05|box|Gm-A",
+    "A0|L05|state|Gm-A",
+    "A0|H0|box|Gm-A",
+    "A0|H0|state|Gm-A",
+    "A0|H0|state|Gl-B",
+    "A0|H001|box|Gm-A",
+    "A0|H001|state|Gm-A",
+    "A0|H001|state|Gl-B",
+    "A0|H01|box|Gm-A",
+    "A0|H01|state|Gm-A",
+    "A0|H01|state|Gl-B",
+    "A0|H05|box|Gm-A",
+    "A0|H05|state|Gm-A",
+    "A0|H05|state|Gl-B",
+    "A0|N|box|Gm-A",
+    "A0|N|state|Gm-A",
+    "A1|E0|state|Gm-A",
+    "A1|L0|state|Gm-A",
+    "A1|L001|state|Gm-A",
+    "A1|L01|state|Gm-A",
+    "A1|L05|state|Gm-A",
+    "A1|H0|state|Gm-A",
+    "A1|H0|state|Gl-B",
+    "A1|H0|state|Gh-R",
+    "A1|H001|state|Gm-A",
+    "A1|H001|state|Gl-B",
+    "A1|H01|state|Gm-A",
+    "A1|H01|state|Gl-B",
+    "A1|H05|state|Gm-A",
+    "A1|H05|state|Gl-B",
+    "A1|N|state|Gm-A",
+    "A2|L0|state|Gm-A",
+    "A2|L001|state|Gm-A",
+    "A2|L01|state|Gm-A",
+    "A2|L05|state|Gm-A",
+    "A2|H0|state|Gm-A",
+    "A2|H001|state|Gm-A",
+    "A2|H01|state|Gm-A",
+    "A2|H05|state|Gm-A",
+    "A3|H0|state|Gl-B",
+    "A3|H001|state|Gl-B",
+    "A3|H01|state|Gl-B",
+    "A3|H05|state|Gl-B"
+   ],
+   "at_state": [],
+   "control": [
+    "H001|Gh",
+    "H05|Gh"
+   ]
+  },
+  "gm_a_line": "  A0 cells: 20; effective outcomes: timeout 20"
+ }
 }

@@ -21,12 +21,13 @@ INPUT_ROLES = ("base_world", "job_family", "family", "variant", "target_update",
                "bound_setting", "run", "assignment", "restatement_judgment", "query", "contract_provenance",
                "scope_exclusion", "resource_caps", "runner", "built_ir", "set_searched", "target",
                "tolerance",       # M4 (07 specification, 5.3): what counts as passing a runner check
-               "operator_family", "contrary", "state_family", "steering_reading")   # M6 (09 specification, decision 2)
+               "operator_family", "contrary", "state_family", "steering_reading",   # M6 (09 specification, decision 2)
+               "stated_worlds", "separation_bits")   # M6b (10 specification, decision 2)
 JOB_SET_FORMS = ("one_target", "at_state", "compile_down")
 # Who may file a kind of event (fix round 1, ruling 3): a cell is filed by what ran it; the record's own steps by a
 # machine. Kinds not listed may be filed by any writer.
 WRITERS_OF_KIND = {"check": ("checker",), "runner_cell": ("runner",), "compile": MACHINE_AS, "job_set": MACHINE_AS,
-                   "replay": MACHINE_AS, "vary": MACHINE_AS}
+                   "replay": MACHINE_AS, "vary": MACHINE_AS, "search": ("search",)}
 
 
 class RecordError(Exception):
@@ -258,12 +259,15 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
         _need(p.get("role") in INPUT_ROLES, "input_role", f"{p.get('role')!r} is not an input role", seq)
         _need("value" in p, "payload", "an input has a value", seq)
         v = p["value"]
-        if p["role"] in ("job_family", "base_world") and isinstance(v, dict):
+        if p["role"] in ("job_family", "base_world", "set_searched", "stated_worlds") and isinstance(v, dict):
             named = ([v["base"]] if "base" in v else []) + [w["statement"] for w in v.get("worlds", [])] + (
-                [v["statement"]] if "statement" in v else [])
+                [v["statement"]] if "statement" in v else []) + [w["statement"] for w in v.get("left_out", [])]
             for d in named:
                 _ref(by, d, ("statement",), seq, f"the {p['role']}")
                 _need(d in ev["reads"], "payload_ref", f"the {p['role']} names {d} and does not read it", seq)
+        if p["role"] == "separation_bits":
+            sets = [r for r in rs if r["kind"] == "input" and r["payload"]["role"] == "set_searched"]
+            _need(len(sets) == 1, "reads", "a separation_bits input reads exactly one set_searched input (M6b)", seq)
         if p["role"] == "family" and isinstance(v, dict):
             for m in v.get("members", []):
                 e = _ref(by, m.get("event"), ("statement", "input"), seq, "the family")
@@ -272,6 +276,13 @@ def _validate_kind(ev: dict, by: dict[str, dict], seq: int) -> None:
         check_stored_digests(ev, seq)
     elif k == "source":
         check_stored_digests(ev, seq)
+    elif k == "search":
+        # M6b (10 specification, decision 2): one set, one input of bits, and otherwise only the two accounts
+        roles = [r["payload"]["role"] for r in rs if r["kind"] == "input"]
+        _need(roles.count("set_searched") == 1, "reads", "a search reads exactly one set_searched input", seq)
+        _need(roles.count("separation_bits") == 1, "reads", "a search reads exactly one separation_bits input", seq)
+        others = [r for r in rs if not (r["kind"] == "input" and r["payload"]["role"] in ("set_searched", "separation_bits"))]
+        _need(all(is_account(r) for r in others), "reads", "a search reads its set, its bits and accounts, nothing else", seq)
     elif k == "statement":
         for f in ("text", "language", "parser", "block_kind", "content", "content_digest"):
             _need(f in p, "payload", f"a statement names its {f}", seq)

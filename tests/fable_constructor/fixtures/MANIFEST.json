@@ -150,6 +150,22 @@
    "for": "M1 (b), references for (r2) and (r3)",
    "sha256": "31bd88df0b4ad4898485b7c60e1bd0b73d9473bdde6a64d5b7d0a9a3aff8c78a",
    "table_prefix": "31bd88df0b4ad489"
+  },
+  {
+   "path": "brought_in/x009/run.py",
+   "source": ".superpowers/construction/env/work/experiments/X009_grain_of_the_claim/run.py",
+   "for": "M4, M6b",
+   "sha256": "09b18bc3d9e99912b4afc8ababb6a704de236a3ed09cc253a030f317fbea0e9d",
+   "table_prefix": "09b18bc3d9e99912",
+   "_writer": "M4 build agent (LLM-assisted), 2026-12-17"
+  },
+  {
+   "path": "brought_in/x009/run_b.py",
+   "source": ".superpowers/construction/env/work/experiments/X009_grain_of_the_claim/run_b.py",
+   "for": "M4, M6b",
+   "sha256": "196057dee232b41198a19b476cc3650f2df771765f8a969b5236cc16b7b33240",
+   "table_prefix": "196057dee232b411",
+   "_writer": "M4 build agent (LLM-assisted), 2026-12-17"
   }
  ]
 }

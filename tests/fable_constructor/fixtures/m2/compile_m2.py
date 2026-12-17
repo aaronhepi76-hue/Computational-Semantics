@@ -62,7 +62,30 @@ def same_locus(base: dict, worlds: dict[str, dict]) -> None:
 
 # --------------------------------------------------------------------------------------- the update line
 
+def _has_call(node: ast.AST) -> bool:
+    return any(isinstance(n, ast.Call) for n in ast.walk(node))
+
+
+def _fold(node: ast.AST) -> Fraction:
+    """An integer subexpression, evaluated exactly; a division by zero is a compile refusal."""
+    if isinstance(node, ast.Constant):
+        return Fraction(node.value)
+    if isinstance(node, ast.UnaryOp):
+        return -_fold(node.operand)
+    a, b = _fold(node.left), _fold(node.right)
+    if isinstance(node.op, ast.Div):
+        if b == 0:
+            raise CompileRefusal("division_by_zero", f"`{ast.unparse(node)}` divides by zero")
+        return a / b
+    return {ast.Add: a + b, ast.Sub: a - b, ast.Mult: a * b}[type(node.op)]
+
+
 def _factors(node: ast.AST, power: int = 1) -> list[tuple[ast.AST, int]]:
+    if not _has_call(node):
+        v = _fold(node)
+        if power < 0 and v == 0:
+            raise CompileRefusal("division_by_zero", f"`{ast.unparse(node)}` is a divisor equal to zero")
+        return [(ast.Constant(value=v), power)]
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mult):
         return _factors(node.left, power) + _factors(node.right, power)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
@@ -148,10 +171,11 @@ def update_relation(update: str, w: dict, x, bound: str, pins: dict | None = Non
 # -------------------------------------------------------------------------------------------- organizations
 
 def organization(update: str, prefix: str, base_world: dict, base: dict, worlds: dict[str, dict], bound: str,
-                 assigned: bool) -> tuple[dict, dict, list[str]]:
-    """The organization of a target (prefix '') or a candidate (its prefix), as M1 (b)'s compile_b.Build.org."""
+                 assigned: bool, pins: dict | None = None) -> tuple[dict, dict, list[str]]:
+    """The organization of a target (prefix '') or a candidate (its prefix), as M1 (b)'s compile_b.Build.org.
+    With `pins` (a world's state) and no worlds it is the rebased at-state form of section 2.9."""
     x = lambda n: prefix + n  # noqa: E731
-    rel, reads = update_relation(update, base_world, x, bound)
+    rel, reads = update_relation(update, base_world, x, bound, pins)
     comp = {k: COMP[k] for k in PARAMS if k in reads}
     ports = {x(k): PORT_SORT for k in reads + ["p1"]}
     rels = {prefix + "Gen": rel}
@@ -225,13 +249,13 @@ def transport(tr: dict, prefix: str, comp: dict, reads: list[str], worlds: dict,
 
 def candidate(account_id: str, account: dict, prefix: str, mode: str, assigned: bool, judgment: dict | None,
               boundary_tag: str, base_world: dict, base: dict, worlds: dict[str, dict], bound: str,
-              target_comp: dict) -> dict:
+              target_comp: dict, pins: dict | None = None) -> dict:
     """The candidate of section 2.6. `boundary_tag` is stated by the compile's caller, never defaulted."""
     if account.get("update") is None or account.get("transport") is None:
         raise CompileRefusal("no_route", f"account {account_id} has no update and transport lines")
     if boundary_tag not in ("inside_beta", "outside_beta"):
         raise CompileRefusal("boundary_tag", "the compile states the boundary tag: inside_beta or outside_beta")
-    mo, comp, reads = organization(account["update"], prefix, base_world, base, worlds, bound, assigned)
+    mo, comp, reads = organization(account["update"], prefix, base_world, base, worlds, bound, assigned, pins)
     cand = {"candidate_id": "cand_" + account_id, "cfs_semantics_mode": mode, "model_org": mo,
             "transport": transport(account["transport"], prefix, comp, reads, worlds, base_world["alleles"],
                                    target_comp),
@@ -241,3 +265,85 @@ def candidate(account_id: str, account: dict, prefix: str, mode: str, assigned: 
         cand["restatement_judgment"] = [{"judgment": judgment["judgment"], "stated_by": judgment["stated_by"],
                                          "statement": judgment["statement"], "restating_components": []}]
     return cand
+
+
+# ------------------------------------------------------------------------------------------- the question
+
+QUERY = {"kind": "production", "target_ports": ["p1"]}   # an input (role `query`): the next share is asked about
+
+
+def question(job: str | None, worlds: dict, mode: str, excl: dict | None, provenance: str = "declared") -> dict:
+    """Section 2.9. A job of the one target: `q_<world>`, contract {id, e<world>}, every other world's edit excluded
+    with the stated reason kind and a rationale from the stated template. `job` None: the at-state form, contract
+    {id}, no exclusions."""
+    if job is None:
+        return {"question_id": "q_at_state", "cfs_semantics_mode": mode, "query": QUERY,
+                "contract_pairs": ["id"], "contract_provenance": provenance}
+    if job not in worlds:
+        raise CompileRefusal("not_one_target", f"job {job} is not a world of the target")
+    return {"question_id": "q_" + job, "cfs_semantics_mode": mode, "query": QUERY,
+            "contract_pairs": ["id", "e" + job], "contract_provenance": provenance,
+            "scope_exclusions": [{"edit_id": "e" + w, "reason_kind": excl["reason_kind"],
+                                  "rationale": excl["rationale_template"].format(edit="e" + w, world=w, job=job)}
+                                 for w in worlds if w != job]}
+
+
+def compile_spec(target_update: str, account_id: str, account: dict, prefix: str, mode: str, assigned: bool,
+                 judgment: dict | None, boundary_tag: str, base_world: dict, base: dict, worlds: dict[str, dict],
+                 bound: str, job: str | None, excl: dict | None) -> dict:
+    """The whole spec passed to the loader for one cell. `job` None: the at-state form at `base` (worlds empty,
+    every parameter pinned at base)."""
+    pins = base if job is None else None
+    ws = {} if job is None else worlds
+    target, target_comp, _ = organization(target_update, "", base_world, base, ws, bound, assigned, pins)
+    cand = candidate(account_id, account, prefix, mode, assigned, judgment, boundary_tag, base_world, base, ws, bound,
+                     target_comp, pins)
+    return {"target_org": target, "question": question(job, worlds, mode, excl), "candidate": cand}
+
+
+# ------------------------------------------------------------------------------- what the loader fills (S7)
+
+def _has(d: dict, path: str) -> bool:
+    cur: object = d
+    for k in path.split("."):
+        if not isinstance(cur, dict) or k not in cur:
+            return False
+        cur = cur[k]
+    return True
+
+
+def loader_record(spec: dict) -> dict:
+    """Load the spec as the checker's caller would, and write down everything the loader built: the loaded objects
+    (canonical JSON) and, by path, every value the loader filled that the spec did not state. The compile is the
+    writer of both (S7). Calls no checker."""
+    from fable_harness.ir import load_compact_spec
+    b = load_compact_spec(spec)
+    cand = b.candidate.model_dump(mode="json")
+    loaded = {"target_org": b.target_org.model_dump(mode="json"), "question": b.question.model_dump(mode="json"),
+              "candidate": cand, "indices": b.indices.model_dump(mode="json")}
+    c, q, t = spec["candidate"], spec["question"], spec["candidate"]["transport"]
+    glossary = "glossary" in t
+    filled: dict[str, object] = {}
+
+    def fill(path: str, stated: bool, value: object) -> None:
+        if not stated:
+            filled[path] = value
+
+    for side, org, dumped in (("target_org", spec["target_org"], loaded["target_org"]),
+                              ("model_org", c["model_org"], cand["model_org"])):
+        fill(f"{side}.boundaries", "boundaries" in org, dumped["boundaries"])
+        fill(f"{side}.compose_table", "compose_table" in org, dumped["compose_table"])
+    for k in ("org_handle", "baseline_boundary", "obligations_O", "inferred_respect", "contract_provenance",
+              "cfs_semantics_mode"):
+        fill(f"question.{k}", k in q, loaded["question"][k])
+    fill("question.contract_pairs.boundary", all(not isinstance(x, str) for x in q.get("contract_pairs", [])),
+         loaded["question"]["contract_pairs"])
+    for k in ("question_handle", "subnetwork_background", "assembly_background", "boundary_ans_ports_e",
+              "author_boundary_tag", "restatement_judgment", "candidate_id", "cfs_semantics_mode"):
+        fill(f"candidate.{k}", k in c, cand[k])
+    fill("transport.sigma", "sigma" in t, cand["transport"]["sigma"])
+    fill("transport.transport_id", "transport_id" in t, cand["transport"]["transport_id"])
+    if glossary:
+        fill("transport.direction", "direction" in t, "obf_to_canon")
+    fill("indices", "indices" in spec, loaded["indices"])
+    return {"loaded": loaded, "loader_filled": filled}

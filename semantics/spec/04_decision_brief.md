@@ -1863,3 +1863,17 @@ audit cycles "until the revisions become pedantic". The proposal is `semantics/s
   and the one build session that preceded them: 4,984,744 together. The figure for the
   drafting agent adds a reading of its context at each revision and is not a meter of what was
   billed; the orchestrating session's own use is not in it.
+- **Answered by the owner on 2026-12-17 (items 1 and 3).** On the first case: "Natural
+  selection is the first case, although I will add more detail soon." On what the constructor
+  is for: "A construction is for candidates. Construction can come later." So the constructor
+  is built as a source of candidates, and credit as construction (the Part X evaluators, S-3)
+  is deferred. The further detail on the first case has not yet been given.
+- **Asked back by the owner on 2026-12-17 (item 2, open).** On who states the inputs the owner
+  asked what "inputs" covers: "Are you talking about a sentence from a language we haven't
+  created yet? The evidence and test cases? Or something else?" The owner also put a design
+  point as a question: where the layer below gives two rival accounts the same verdict,
+  "shouldn't the constructor be tasked with searching for more distinctive variations until
+  the bottom half can give a different verdict? Especially since the constructor is the actual
+  creative interface?" The proposal as it stands has no milestone for such a search: its M6
+  detects that two accounts come apart on a stated world and reports how many variants tie,
+  and its section 4.3 leaves the worlds to a person. Not yet worked into the proposal.

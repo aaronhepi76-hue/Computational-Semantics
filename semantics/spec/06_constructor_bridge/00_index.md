@@ -176,9 +176,11 @@ table says which.
 | M3, the record with replay and vary | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `src/fable_constructor/`, `tests/fable_constructor/test_m3.py`, `06_m3_record_as_built.md` |
 | M4, grain and span lines, two-locus worlds, the origin of a runner claim | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `07_m4_grain_span_and_origin_specification.md`, `src/fable_constructor/origin.py`, `tests/fable_constructor/fixtures/m4/`, `test_m4.py` |
 | M5, retention | built; re-run and reviewed by a second agent; fixes made; tests run by the orchestrating session | `08_m5_retention_specification.md`, `src/fable_constructor/retention.py`, `tests/fable_constructor/fixtures/m5/`, `test_m5.py` |
-| M6, operators | specification written and read (11 points that change the build); build under way | `09_m6_operators_specification.md` |
-| M6b, the search for a separating world | specification written and read (11 points that change the build; every expected sweep recomputed in full by the reader); not built | `10_m6b_separating_world_search_specification.md` |
-| M7, how much of a claim the checker can settle | specification being written | |
+| M6, operators | built; re-run and reviewed by a second agent (its recomputation agrees with every filed figure it sampled; it got past the guard of the test that the operators read no verdict); fixes under way | `09_m6_operators_specification.md`, `src/fable_constructor/variation.py`, `tests/fable_constructor/fixtures/m6/`, `test_m6.py` |
+| M6b, the search for a separating world | built (tests run by the builder only); not yet re-run by a second agent | `10_m6b_separating_world_search_specification.md`, `src/fable_constructor/search.py`, `separation.py`, `tests/fable_constructor/fixtures/m6b/`, `test_m6b.py` |
+| M7, how much of a claim the checker can settle | specification written and read (11 points that change the build); not built | `11_m7_checker_share_specification.md` |
+| M8, the parser sheet | specification written and read (12 points that change the build); not built | `12_m8_parser_sheet_specification.md` |
+| M9, world lines for the sealed problem | specification written; being read; not built | `13_m9_world_lines_specification.md` |
 
 **M3.** M1's runs were made again with the record on (about 1,900 events: every source, statement, input,
 compile, check and runner cell, each with its writer), and a replay of that record gave the same result for

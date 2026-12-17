@@ -941,4 +941,73 @@ rulings on them are in the same folder (`stage_2.md`). Each row says what was ch
 
 ## 15. As built
 
-*(After the build.)*
+### 15.1 Commits, in order
+
+1. `b957d97`: this specification after the reading (section 14), with `make_set.py`, `set_m6b.l2` and
+   `expected_m6b.json`, before any M6b code.
+2. `ff1b978`: the change to `record.py` (decision 2), alone.
+3. `c3e3e8d`: `search.py`, `separation.py`, `kinds_m6b.py`, `m6b_driver.py`, `n2_sweep.py` and `test_m6b.py`.
+4. This section.
+
+Nothing was brought in and the manifest is unchanged (decision 1).
+
+### 15.2 Choices made while building
+
+- **The runner functions** (decision 9) read the world statement's text with `lang1_m1.parse` (G, O, Ob) or its
+  parsed content with `runner_m6.run_cell` (Gl, Gh); the account is parsed from the source text the cell reads, cached
+  per text. Their references are `x008_runner_m6b` (`lang1_m1.py`, with `compile_a.py`, `m3_driver.py` and the
+  driver as the files it reads) and `lang1b_m6b` (`lang1b.py`, with `lang1.py`, `m3_driver.py` and the driver); Gl and
+  Gh use M6's runner reference unchanged and M6's `runner_from_record` on replay. The runner part of a G, O or Ob
+  cell is M3's `runner_part`.
+- **The checker's verdicts** are read by grouping the checks by job set (one world and one configuration each) and
+  calling `retention.checker_cells_of_checks` on each group, so each call has one target (A4). The route is M6's
+  `m6_driver.m6_spec`; the compile reference names it (`route: m6_driver.m6_spec`).
+- **The bits of a runner search** read only the cells of the claims the search names: R1's bits input reads G's
+  `follows` cells and O's cells, not G's other two claims.
+- **R1, R3 and R4** are computed under reading (i), and the driver asserts that (ii) gives the same verdict pair on
+  every world of the set before it files the bits.
+- **R4's background**, where the pair has no tie world, is the kinds of every world of its stated list (decision
+  17).
+- **The refutation fields** carry the counterexample's kind, the clause, the failed conjuncts and the pair. The
+  kernel's recorded reason for a clause, which 9.2 marked [reported], is not carried into the report: the cell holds
+  only the digest of `details_json`. That part of 9.2 is not built.
+- **A smoke parameter**: `build_record(..., only_jobs=[...])` restricts the checker cells to named worlds. It was used
+  once, before the test's first run, on 11 worlds; the test never passes it.
+- **The record rule of decision 2** is tested on a small record the test builds, with negative controls for a
+  search filed by a model, a search that reads a cell, a search that reads no bits, a set that does not read the
+  statement it names, and bits that read no set.
+
+### 15.3 What the runs showed
+
+- **Run 1 of `test_m6b.py`** (at `c3e3e8d`, `FABLE_SLA_SCALE=2.0`): 32 passed in 652 s. No expectation was changed
+  after a run. The record held 5595 events: the 1060 checks agreed with the filed checker table in both
+  configurations, including the 3 worlds where both accounts are refuted, with the clause per configuration (A7).
+  The replay of the statements and runner cells gave `same` for every row.
+- **The whole folder** (`tests/fable_constructor`, after `c3e3e8d`): 229 passed in 2247 s. The record change broke
+  nothing in M1 to M6.
+- Before the test's first run, the driver was run twice from scratch: the runner part alone, and the checker on 11
+  worlds. Both agreed with the filed expectations.
+
+### 15.4 Whether each item of "Done when" is shown
+
+| M6b's "Done when" | Shown? |
+|---|---|
+| the search has run on the three pairs, each result next to an expectation filed first | yes: R1, R2 (G and O, runner), C1, C2 (Gu and O_anch, checker), R3 (O and Ob), R4 (Gl and Gh on the grid), plus the pair on X9 as a stated list, all beside `expected_m6b.json` (`b957d97`, before any code) |
+| either outcome completing it | yes: the outcomes are (2) for R1 and R2, (1) for C1 and C2, and none found for R3 and R4. Gl and Gh are reported per language |
+| for O and Ob the report says only that none was found | yes: `none_found_in_set`, with the text "none found in the set, swept; leaving (1) beyond it, (3) and (4) open" |
+| the reads-nothing-else test passes | yes, as narrowed in 6.5: N1 to N6 pass (with N4 a property of the bit) |
+| a second agent re-runs it | not yet |
+
+### 15.5 What the tests do not show
+
+- That the search could not have been aimed. The tests show what `search.py` reads, and that positions carry no lines.
+  The driver chooses the set and the order and holds the map from positions to worlds.
+- N1 is syntactic. It refuses the names and attributes it lists, every name beginning with two underscores, and the
+  listed names as strings. A route that builds a forbidden name at run time from other strings is caught only by N2's
+  hook, and only for the events the hook lists.
+- The checks are not re-run by the replay, only the statements and runner cells. The checker table rests on the one
+  run inside the test, compared with the filed expectations.
+- That the one-edit form gives M1 (b)'s verdicts beyond the seven jobs checked.
+- Anything about the accounts. Every outcome holds for the sets, runners, target, kinds and stated lists written by an
+  answer holder, and three of the six searches (C1, C2, R4) could only come out as they did, given how their sets are
+  built (decision 18).

@@ -3811,10 +3811,10 @@
    "B6"
   ],
   "static_controls_flagged": {
-   "import json": "import",
+   "import json": "import json",
    "open": "name open",
-   "ast.sys.modules": "name sys",
-   "dunder": "(lambda: 0).__globals__",
+   "ast.sys.modules": "attribute sys",
+   "dunder": "dunder attribute __globals__",
    "escape_frames": "import dataclasses"
   },
   "routes_stopped": {
@@ -3825,7 +3825,8 @@
    "getframe_at_apply": "apply",
    "linecache_at_apply": "apply"
   },
-  "_note": "the operators as filed (named by digest in the report) cause no event the guard refuses, and these routes are stopped; a guard inside the same Python process is not a boundary against an operator written to get round it"
+  "_note": "the operators as filed (named by digest in the report) cause no event the guard refuses, and these routes are stopped; a guard inside the same Python process is not a boundary against an operator written to get round it",
+  "_static_controls": "each value is a part of one finding static_check gives on the control; the controls' sources are in test_m6.py (import json; a function returning open('x'); import ast and ast.sys.modules; (lambda: 0).__globals__) and guard_controls/escape_frames.py"
  },
  "idle_rows": {
   "NS.locus.transmission.one": {

@@ -4,39 +4,187 @@
  "_acceptor": null,
  "w4_04": {
   "_source": "spec 03, witness W4-04",
-  "members": ["v0", "v1", "v2", "v3"],
-  "jobs": ["p1", "p2"],
-  "acc": [["v0", "p1"], ["v1", "p1"], ["v0", "p2"]],
-  "F": ["p1"],
-  "F_prime": ["p1", "p2"]
+  "members": [
+   "v0",
+   "v1",
+   "v2",
+   "v3"
+  ],
+  "jobs": [
+   "p1",
+   "p2"
+  ],
+  "acc": [
+   [
+    "v0",
+    "p1"
+   ],
+   [
+    "v1",
+    "p1"
+   ],
+   [
+    "v0",
+    "p2"
+   ]
+  ],
+  "F": [
+   "p1"
+  ],
+  "F_prime": [
+   "p1",
+   "p2"
+  ]
  },
  "h1": {
   "_what": "checker cells; each cell is its first result and, where the first timed out, its re-run",
-  "members": ["a", "b", "c", "d", "e", "f", "g"],
-  "jobs": ["p1", "p2", "p3"],
+  "members": [
+   "a",
+   "b",
+   "c",
+   "d",
+   "e",
+   "f",
+   "g"
+  ],
+  "jobs": [
+   "p1",
+   "p2",
+   "p3"
+  ],
   "mode": "strengthened_v1",
+  "target": "target of H1",
+  "transport": "transport of <variant>, one per variant",
+  "checker": {
+   "commit": "H1, by hand"
+  },
   "cells": [
-   {"variant": "a", "job": "p1", "result": "certified", "rerun": null},
-   {"variant": "a", "job": "p2", "result": "certified", "rerun": null},
-   {"variant": "a", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "b", "job": "p1", "result": "certified", "rerun": null},
-   {"variant": "b", "job": "p2", "result": "unsettled", "rerun": null},
-   {"variant": "b", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "c", "job": "p1", "result": "certified", "rerun": null},
-   {"variant": "c", "job": "p2", "result": "timeout", "rerun": "timeout"},
-   {"variant": "c", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "d", "job": "p1", "result": "refuted", "rerun": null},
-   {"variant": "d", "job": "p2", "result": "unsettled", "rerun": null},
-   {"variant": "d", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "e", "job": "p1", "result": "timeout", "rerun": "certified"},
-   {"variant": "e", "job": "p2", "result": "certified", "rerun": null},
-   {"variant": "e", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "f", "job": "p1", "result": "certified", "rerun": null},
-   {"variant": "f", "job": "p2", "result": "error", "rerun": null},
-   {"variant": "f", "job": "p3", "result": "certified", "rerun": null},
-   {"variant": "g", "job": "p1", "result": "unsettled", "rerun": null},
-   {"variant": "g", "job": "p2", "result": "timeout", "rerun": "timeout"},
-   {"variant": "g", "job": "p3", "result": "certified", "rerun": null}
+   {
+    "variant": "a",
+    "job": "p1",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "a",
+    "job": "p2",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "a",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "b",
+    "job": "p1",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "b",
+    "job": "p2",
+    "result": "unsettled",
+    "rerun": null
+   },
+   {
+    "variant": "b",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "c",
+    "job": "p1",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "c",
+    "job": "p2",
+    "result": "timeout",
+    "rerun": "timeout"
+   },
+   {
+    "variant": "c",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "d",
+    "job": "p1",
+    "result": "refuted",
+    "rerun": null
+   },
+   {
+    "variant": "d",
+    "job": "p2",
+    "result": "unsettled",
+    "rerun": null
+   },
+   {
+    "variant": "d",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "e",
+    "job": "p1",
+    "result": "timeout",
+    "rerun": "certified"
+   },
+   {
+    "variant": "e",
+    "job": "p2",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "e",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "f",
+    "job": "p1",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "f",
+    "job": "p2",
+    "result": "error",
+    "rerun": null
+   },
+   {
+    "variant": "f",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   },
+   {
+    "variant": "g",
+    "job": "p1",
+    "result": "unsettled",
+    "rerun": null
+   },
+   {
+    "variant": "g",
+    "job": "p2",
+    "result": "timeout",
+    "rerun": "timeout"
+   },
+   {
+    "variant": "g",
+    "job": "p3",
+    "result": "certified",
+    "rerun": null
+   }
   ],
   "refused_variants": {
    "missing_cell": "remove d/p3",
@@ -47,17 +195,92 @@
  },
  "h2": {
   "_what": "runner cells: account, claim, and the verdict in each world",
-  "accounts": ["x", "y", "z", "u", "t"],
-  "worlds": ["w1", "w2", "w3"],
+  "accounts": [
+   "x",
+   "y",
+   "z",
+   "u",
+   "t"
+  ],
+  "worlds": [
+   "w1",
+   "w2",
+   "w3"
+  ],
   "cells": [
-   {"account": "x", "claim": "c1", "verdicts": ["holds", "holds", "fails"]},
-   {"account": "y", "claim": "c1", "verdicts": ["holds", "holds", "holds"]},
-   {"account": "y", "claim": "c2", "verdicts": ["not applicable", "holds", "read"]},
-   {"account": "z", "claim": "c1", "verdicts": ["not applicable", "not applicable", "holds"]},
-   {"account": "z", "claim": "c2", "verdicts": ["read", "not applicable", "fails"]},
-   {"account": "u", "claim": "c1", "verdicts": ["holds", "fails", "not applicable"]},
-   {"account": "t", "claim": "c1", "verdicts": ["fails", "holds", "holds"]},
-   {"account": "t", "claim": "c2", "verdicts": ["not applicable", "holds", "holds"]}
+   {
+    "account": "x",
+    "claim": "c1",
+    "verdicts": [
+     "holds",
+     "holds",
+     "fails"
+    ]
+   },
+   {
+    "account": "y",
+    "claim": "c1",
+    "verdicts": [
+     "holds",
+     "holds",
+     "holds"
+    ]
+   },
+   {
+    "account": "y",
+    "claim": "c2",
+    "verdicts": [
+     "not applicable",
+     "holds",
+     "read"
+    ]
+   },
+   {
+    "account": "z",
+    "claim": "c1",
+    "verdicts": [
+     "not applicable",
+     "not applicable",
+     "holds"
+    ]
+   },
+   {
+    "account": "z",
+    "claim": "c2",
+    "verdicts": [
+     "read",
+     "not applicable",
+     "fails"
+    ]
+   },
+   {
+    "account": "u",
+    "claim": "c1",
+    "verdicts": [
+     "holds",
+     "fails",
+     "not applicable"
+    ]
+   },
+   {
+    "account": "t",
+    "claim": "c1",
+    "verdicts": [
+     "fails",
+     "holds",
+     "holds"
+    ]
+   },
+   {
+    "account": "t",
+    "claim": "c2",
+    "verdicts": [
+     "not applicable",
+     "holds",
+     "holds"
+    ]
+   }
   ]
- }
+ },
+ "_fix_round_1": "h1 target, transport and checker added in M5 fix round 1 (ruling 5), after the stage 2 runs, so that H1 reaches the mix checks; each H1 cell carries them"
 }
